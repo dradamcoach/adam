@@ -214,7 +214,7 @@ export function createTests(c) {
       o += '<div class="ap-card"><b>' + esc(L(t.ar, t.en)) + '</b>';
       rows.slice(0, 6).forEach((e, i) => {
         const prev = rows[i + 1]; let d = '';
-        if (prev && typeof e.v === 'number' && typeof prev.v === 'number' && e.v !== prev.v) { const better = t.hi ? e.v > prev.v : e.v < prev.v; d = ' <span style="color:' + (better ? '#2ee07a' : '#f59e0b') + '">' + (better ? '▲' : '▼') + '</span>'; }
+        if (prev && typeof e.v === 'number' && typeof prev.v === 'number' && e.v !== prev.v) { const better = t.hi ? e.v > prev.v : e.v < prev.v; d = ' <span style="color:' + (better ? '#22c55e' : '#f59e0b') + '">' + (better ? '▲' : '▼') + '</span>'; }
         o += '<div class="ap-row" style="margin-top:6px"><span class="mu">' + esc(e.d) + '</span><span>' + esc(fmt(e)) + d + (i === 0 && rate(e) ? '<br><small class="mu">' + esc(rate(e)) + '</small>' : '') + '</span><button type="button" class="ap-btn small ghost danger" data-tdel="' + esc(e.d + '|' + e.k + '|' + e.v) + '">×</button></div>';
       });
       o += '</div>';
@@ -225,7 +225,7 @@ export function createTests(c) {
   /* ---------- views ---------- */
   function live(extra) {
     return '<div class="ap-card" style="text-align:center"><div id="tt-big" style="font-size:64px;font-weight:800;line-height:1.1;margin:6px 0">…</div><div id="tt-sub" class="mu" style="min-height:22px"></div>' +
-      '<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0;overflow:hidden"><div id="tt-bar" style="height:100%;width:0;background:#2ee07a"></div></div><div id="tt-mini" class="mu"></div>' + (extra || '') + '</div>';
+      '<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0;overflow:hidden"><div id="tt-bar" style="height:100%;width:0;background:#22c55e"></div></div><div id="tt-mini" class="mu"></div>' + (extra || '') + '</div>';
   }
   const p = (txt) => '<p class="ap-p">' + esc(txt) + '</p>';
   const inp = (id, label, val, w, step) => '<label class="ap-p" style="display:block;margin:6px 0">' + esc(label) + ' <input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val === undefined ? '' : val) + '" style="width:' + (w || 100) + 'px"></label>';

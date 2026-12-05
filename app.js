@@ -41,6 +41,9 @@ import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from './library/hub-defs.js';
 
+/* أجهزة ضعيفة (معالج ≤4 أو رام ≤2GB): بنوقف الحركة الخلفية عشان الموبايل ميبطّأش */
+try { if ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2) document.documentElement.classList.add('low-end'); } catch (e) { /* تجاهل */ }
+
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
    Firestore بيرفض أي حقل قيمته undefined ويرمي الشاشة كلها في الخطأ.
@@ -12398,22 +12401,22 @@ ctabConsult.addEventListener('click', function () {
 /* أيقونات مرسومة — مش إيموچي كيبورد. كل واحدة جواها مسارها بس،
    والـsvg نفسه بيتبني في iconSvg() */
 const UI_ICONS = {
-  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#2ee07a)"/>',
+  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#22c55e)"/>',
+  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#22c55e)"/>',
+  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
+  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,#22c55e)"/>',
+  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#22c55e)"/>',
+  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
+  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,#22c55e)"/>',
+  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#22c55e)"/>',
+  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,#22c55e)"/>',
+  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
+  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#22c55e)"/>',
   water:     '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
   clients:   '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
   shield:    '<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z"/><polyline points="9 12 11 14 15 9.5"/>',
@@ -14179,7 +14182,7 @@ const SQ_TEST_TEMPLATES = [
 ];
 const SQ_TEST_LEVELS = [
   { ar: 'ضعيف', en: 'Weak', color: '#ff5a5f' }, { ar: 'مقبول', en: 'Fair', color: '#ff9f43' }, { ar: 'جيد', en: 'Good', color: '#ffc94a' },
-  { ar: 'جيد جداً', en: 'Very good', color: '#8ddb5c' }, { ar: 'ممتاز', en: 'Excellent', color: '#2ee07a' }
+  { ar: 'جيد جداً', en: 'Very good', color: '#8ddb5c' }, { ar: 'ممتاز', en: 'Excellent', color: '#22c55e' }
 ];
 let sqPaintRun = null;
 let squadTestId = '';
@@ -14458,7 +14461,7 @@ function sqBuildTestsDoc(kind) {
    squads/{id}.visibility: { mode: 'all' | 'leaders' | 'selected', emails[] }
    المخطط الموسمي (seasonPlans.viewers) بيتحدّث بنفس القايمة — وده مفروض من القواعد.
    ============================================================ */
-const SQ_GROUP_COLORS = ['#2ee07a', '#5cc2ff', '#ffc94a', '#ff7a7a', '#b794ff', '#ff9f43', '#4de2d0', '#f06fb5'];
+const SQ_GROUP_COLORS = ['#22c55e', '#5cc2ff', '#ffc94a', '#ff7a7a', '#b794ff', '#ff9f43', '#4de2d0', '#f06fb5'];
 
 function sqL(ar, en) { return lang === 'ar' ? ar : en; }
 function sqGroups(sq) { return Array.isArray(sq && sq.groups) ? sq.groups : []; }
@@ -15044,14 +15047,14 @@ function sqMyLogForm(items) {
     check.type = 'button';
     check.className = 'sq-check' + (squadMyLog.items[i].done ? ' on' : '');
     check.setAttribute('aria-label', t('sq_mark_done'));
-    check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#2ee07a' : '#94a3b8');
+    check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#22c55e' : '#94a3b8');
     check.addEventListener('click', function () {
       squadMyLog.items[i].done = !squadMyLog.items[i].done;
       squadMyLog.items[i].at = squadMyLog.items[i].done ? new Date().toISOString() : '';
       if (squadMyLog.items[i].done && !squadMyLog.startedAt) { squadMyLog.startedAt = squadMyLog.items[i].at; if (sqPaintRun) sqPaintRun(); }
       row.classList.toggle('done', squadMyLog.items[i].done);
       check.classList.toggle('on', squadMyLog.items[i].done);
-      check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#2ee07a' : '#94a3b8');
+      check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#22c55e' : '#94a3b8');
       sqQueueSave(true);
     });
     row.append(main, check);
@@ -42159,17 +42162,17 @@ function tourPlace() {
    ============================================================ */
 
 const STORY_CHAPTERS = [
-  { key: 'intro',  c: '#2ee07a', ms: 6500, scene: 'intro' },
+  { key: 'intro',  c: '#22c55e', ms: 6500, scene: 'intro' },
   { key: 'womb',   c: '#f472b6', ms: 7000, scene: 'womb',   team: ['coach', 'nutritionist', 'doctor'] },
   { key: 'born',   c: '#7dd3fc', ms: 7000, scene: 'born',   team: ['physio', 'nutritionist', 'doctor'] },
   { key: 'child',  c: '#facc15', ms: 6500, scene: 'child',  team: ['coach', 'nutritionist'] },
-  { key: 'strong', c: '#2ee07a', ms: 6500, scene: 'strong', team: ['coach', 'nutritionist', 'sports_medicine'] },
+  { key: 'strong', c: '#22c55e', ms: 6500, scene: 'strong', team: ['coach', 'nutritionist', 'sports_medicine'] },
   { key: 'fall',   c: '#fb923c', ms: 7000, scene: 'fall',   team: ['ortho', 'physio', 'rehab'] },
   { key: 'work',   c: '#818cf8', ms: 6500, scene: 'work',   team: ['coach', 'nutritionist', 'doctor'] },
   { key: 'family', c: '#fb7185', ms: 7000, scene: 'family', team: ['coach', 'nutritionist', 'psychologist'] },
   { key: 'old',    c: '#2dd4bf', ms: 7000, scene: 'old',    team: ['doctor', 'pharmacist', 'physio'] },
   { key: 'mind',   c: '#a78bfa', ms: 7000, scene: 'mind',   team: ['psychologist'] },
-  { key: 'end',    c: '#2ee07a', ms: 9000, scene: 'end' }
+  { key: 'end',    c: '#22c55e', ms: 9000, scene: 'end' }
 ];
 /* أيقونات المراحل التسعة (قبل الميلاد ← الدعم النفسي) — خط واحد، viewBox 24 */
 const STORY_ICONS = [
@@ -42572,22 +42575,22 @@ const GLYPHS = {
   gem:     ['#a78bfa', '<path class="gf gs" d="M6.5 4h11L21 9l-9 11.5L3 9z"/><path class="gs" d="M3 9h18M9 4L7.5 9 12 20.5 16.5 9 15 4"/>'],
   hexgem:  ['#67e8f9', '<path class="gf gs" d="M12 2.8l7.8 4.5v9.4L12 21.2l-7.8-4.5V7.3z"/><path class="gs" d="M12 7.2l4.2 2.4v4.8L12 16.8l-4.2-2.4V9.6z"/>'],
   target:  ['#f87171', '<circle class="gf gs" cx="11" cy="13" r="8"/><circle class="gs" cx="11" cy="13" r="4.4"/><circle class="gs" cx="11" cy="13" r="1"/><path class="gs" d="M11 13l8-8M16.2 4.6h3.2v3.2"/>'],
-  dumbbell:['#2ee07a', '<path class="gf" d="M5.2 7h3v10h-3zM15.8 7h3v10h-3z"/><path class="gs" d="M5.2 7h3v10h-3zM15.8 7h3v10h-3zM8.2 12h7.6M3 9.5v5M21 9.5v5"/>'],
-  arm: ['#2ee07a', '<path class="gf gs" d="M3.5 20v-4.2c0-2.7 2.3-4.6 4.9-4.1.9-2 3.3-2.6 5-1.3l-.9-3.6a2.3 2.3 0 0 1 4.4-1.2l1.6 5.3c1.3 4.4-1.4 9.1-6.1 9.1z"/><path class="gs" d="M8.4 11.7c.3 1.6 1.9 2.6 3.6 2.2M12.9 6.5l2.6-.8"/>'],
+  dumbbell:['#22c55e', '<path class="gf" d="M5.2 7h3v10h-3zM15.8 7h3v10h-3z"/><path class="gs" d="M5.2 7h3v10h-3zM15.8 7h3v10h-3zM8.2 12h7.6M3 9.5v5M21 9.5v5"/>'],
+  arm: ['#22c55e', '<path class="gf gs" d="M3.5 20v-4.2c0-2.7 2.3-4.6 4.9-4.1.9-2 3.3-2.6 5-1.3l-.9-3.6a2.3 2.3 0 0 1 4.4-1.2l1.6 5.3c1.3 4.4-1.4 9.1-6.1 9.1z"/><path class="gs" d="M8.4 11.7c.3 1.6 1.9 2.6 3.6 2.2M12.9 6.5l2.6-.8"/>'],
   heart:   ['#fb7185', '<path class="gf gs" d="M12 20s-7.6-4.6-7.6-9.9A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.6 2.5C19.6 15.4 12 20 12 20z"/>'],
   shield:  ['#60a5fa', '<path class="gf gs" d="M12 3l7.5 3v5.6c0 4.3-3.1 8-7.5 9.4-4.4-1.4-7.5-5.1-7.5-9.4V6z"/><path class="gs" d="M8.8 12l2.2 2.2 4.3-4.4"/>'],
   lock:    ['#94a3b8', '<rect class="gf gs" x="5" y="10.5" width="14" height="10" rx="3"/><path class="gs" d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.2"/>'],
   camera:  ['#e2e8f0', '<path class="gf gs" d="M4 8.2h3.2L9 5.5h6l1.8 2.7H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z"/><circle class="gs" cx="12" cy="13.6" r="3.6"/>'],
   scan:    ['#38bdf8', '<circle class="gf gs" cx="10.5" cy="10.5" r="6.5"/><path class="gs" d="M15.3 15.3l5 5M7 10.8h1.6l1.1-2.4 1.6 4.6 1-2.2H14"/>'],
   calendar:['#818cf8', '<rect class="gf gs" x="3.5" y="5" width="17" height="15.5" rx="3"/><path class="gs" d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>'],
-  check:   ['#2ee07a', '<circle class="gf gs" cx="12" cy="12" r="8.6"/><path class="gs" d="M8 12.3l2.7 2.7 5.3-5.6"/>'],
+  check:   ['#22c55e', '<circle class="gf gs" cx="12" cy="12" r="8.6"/><path class="gs" d="M8 12.3l2.7 2.7 5.3-5.6"/>'],
   close:   ['#94a3b8', '<path class="gs" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>'],
   pin:     ['#f87171', '<path class="gf gs" d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle class="gs" cx="12" cy="9.8" r="2.4"/>'],
-  compass: ['#2ee07a', '<circle class="gf gs" cx="12" cy="12" r="8.6"/><path class="gs" d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>'],
+  compass: ['#22c55e', '<circle class="gf gs" cx="12" cy="12" r="8.6"/><path class="gs" d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>'],
   bell:    ['#fbbf24', '<path class="gf gs" d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10z"/><path class="gs" d="M10.2 19.8a2 2 0 0 0 3.6 0"/>'],
   sparkle: ['#c4b5fd', '<path class="gf gs" d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path class="gs" d="M19 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'],
   users:   ['#60a5fa', '<circle class="gf gs" cx="9" cy="8.5" r="3.2"/><path class="gf gs" d="M3 19.5c0-3.4 2.7-6 6-6s6 2.6 6 6z"/><circle class="gs" cx="16.6" cy="9.3" r="2.6"/><path class="gs" d="M16.2 14c2.7-.2 4.8 2 4.8 5"/>'],
-  rebound: ['#2ee07a', '<path class="gf" d="M12 4a8 8 0 1 1-7.4 5"/><path class="gs" d="M4.6 9A8 8 0 1 0 12 4M4.3 4.5v4.6h4.6"/><path class="gs" d="M12 15.5v-7M9.2 11.2L12 8.4l2.8 2.8"/>'],
+  rebound: ['#22c55e', '<path class="gf" d="M12 4a8 8 0 1 1-7.4 5"/><path class="gs" d="M4.6 9A8 8 0 1 0 12 4M4.3 4.5v4.6h4.6"/><path class="gs" d="M12 15.5v-7M9.2 11.2L12 8.4l2.8 2.8"/>'],
   steps:   ['#38bdf8', '<path class="gf gs" d="M7.6 3.5c1.8 0 3 2.4 2.8 5.1-.1 1.8-1 2.9-2.6 2.9S5 10.3 5 8.2C5 5.6 6 3.5 7.6 3.5zM16.4 9c1.6 0 2.6 2.1 2.6 4.7 0 2.1-1.2 3.3-2.8 3.3s-2.5-1.1-2.6-2.9C13.4 11.4 14.6 9 16.4 9z"/><path class="gs" d="M6 14.3h4.2M13.8 19.8H18"/>'],
   route:   ['#a3e635', '<circle class="gf gs" cx="6" cy="18" r="2.4"/><circle class="gf gs" cx="18" cy="6" r="2.4"/><path class="gs" d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6" stroke-dasharray="2.2 2.4"/>'],
   rocket:  ['#f472b6', '<path class="gf gs" d="M14.5 3.5c3 0 6 3 6 6-2 3.8-5 6.4-8.4 7.9L6.6 12C8.1 8.5 10.7 5.5 14.5 3.5z"/><circle class="gs" cx="15" cy="9" r="1.8"/><path class="gs" d="M6.6 12l-3 .9 2.4-4.1 3.7-.6M12.1 17.4l-.9 3 4.1-2.4.6-3.7M6.9 17.1L4 20"/>'],
@@ -42595,21 +42598,21 @@ const GLYPHS = {
   hundred: ['#f87171', '<circle class="gf gs" cx="12" cy="12" r="8.8"/><path class="gs" d="M6.6 10.4l1.3-.9v5"/><ellipse class="gs" cx="11.6" cy="12" rx="1.5" ry="2.5"/><ellipse class="gs" cx="16" cy="12" rx="1.5" ry="2.5"/>'],
   bowl:    ['#4ade80', '<path class="gf gs" d="M3.5 12h17c0 4.6-3.8 8-8.5 8s-8.5-3.4-8.5-8z"/><path class="gs" d="M8 12c-.4-2.6 1-4.6 3.2-5.2M12.5 12c.2-3 2.2-5.4 5.4-6-.2 2.9-2 5.3-5 6M7 9.2c1.3-.2 2.4.4 3 1.4"/>'],
   chip:    ['#a78bfa', '<rect class="gf gs" x="6" y="6" width="12" height="12" rx="3"/><path class="gs" d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3M10 14.5l2-5 2 5M10.6 13h2.8"/>'],
-  grid:    ['#2ee07a', '<rect class="gf gs" x="4" y="4" width="7" height="7" rx="2"/><rect class="gs" x="13" y="4" width="7" height="7" rx="2"/><rect class="gs" x="4" y="13" width="7" height="7" rx="2"/><rect class="gf gs" x="13" y="13" width="7" height="7" rx="2"/>'],
+  grid:    ['#22c55e', '<rect class="gf gs" x="4" y="4" width="7" height="7" rx="2"/><rect class="gs" x="13" y="4" width="7" height="7" rx="2"/><rect class="gs" x="4" y="13" width="7" height="7" rx="2"/><rect class="gf gs" x="13" y="13" width="7" height="7" rx="2"/>'],
   layers:  ['#818cf8', '<path class="gf gs" d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path class="gs" d="M3.5 12.5L12 17l8.5-4.5M3.5 16.2L12 20.7l8.5-4.5"/>'],
   warning: ['#fbbf24', '<path class="gf gs" d="M12 3.6l9.4 16.4H2.6z"/><path class="gs" d="M12 9.8v4.4M12 17.2v.3"/>'],
   bandage: ['#fb923c', '<rect class="gf gs" x="2.8" y="8.2" width="18.4" height="7.6" rx="3.8" transform="rotate(-40 12 12)"/><path class="gs" d="M10.4 10.4h.1M13.6 10.4h.1M10.4 13.6h.1M13.6 13.6h.1"/>'],
-  adam:    ['#2ee07a', '<circle class="gf gs" cx="12" cy="12" r="9"/><path class="gs" d="M7.8 16.5L12 7l4.2 9.5M9.4 13.1h5.2"/>'],
+  adam:    ['#22c55e', '<circle class="gf gs" cx="12" cy="12" r="9"/><path class="gs" d="M7.8 16.5L12 7l4.2 9.5M9.4 13.1h5.2"/>'],
   mail:    ['#60a5fa', '<rect class="gf gs" x="3" y="5.5" width="18" height="13" rx="3"/><path class="gs" d="M4 7.5l8 5.6 8-5.6"/>'],
   sun:     ['#fbbf24', '<circle class="gf gs" cx="12" cy="12" r="4.2"/><path class="gs" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>'],
   moon:    ['#c4b5fd', '<path class="gf gs" d="M19.5 14.6A7.9 7.9 0 0 1 9.4 4.5a7.9 7.9 0 1 0 10.1 10.1z"/>'],
   tag:     ['#f472b6', '<path class="gf gs" d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.8 6.8a1.4 1.4 0 0 1-2 0z"/><circle class="gs" cx="8" cy="8" r="1.4"/>'],
   bottle:  ['#38bdf8', '<path class="gf gs" d="M9.5 7.5h5l1.5 3v9a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 19.5v-9z"/><path class="gs" d="M10 3.5h4v4h-4zM8 12.5h8"/>'],
-  shirt:   ['#2ee07a', '<path class="gf gs" d="M8.5 3.5L3.5 6.5l2 4 2-1v11h9v-11l2 1 2-4-5-3c-.5 1.7-1.8 2.6-3.5 2.6S9 5.2 8.5 3.5z"/>'],
+  shirt:   ['#22c55e', '<path class="gf gs" d="M8.5 3.5L3.5 6.5l2 4 2-1v11h9v-11l2 1 2-4-5-3c-.5 1.7-1.8 2.6-3.5 2.6S9 5.2 8.5 3.5z"/>'],
   flag:    ['#f87171', '<path class="gf gs" d="M5.5 4.5c4-2 7 2 11 0v9c-4 2-7-2-11 0z"/><path class="gs" d="M5.5 21V3.5"/>'],
   burst:   ['#facc15', '<path class="gs" d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/><circle class="gf gs" cx="12" cy="12" r="3"/>'],
-  home:    ['#2ee07a', '<path class="gf gs" d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H14V15h-4v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>'],
-  run:     ['#2ee07a', '<circle class="gf gs" cx="15" cy="4.8" r="2"/><path class="gs" d="M9 21l2.6-5.4 2.9 2.4V22M6.6 11.2l3.2-3.3 4.5.6 2.4 3.2 3 .8M9.8 7.9l1.8 7.7M4 14.5l3.4-.4 1.4-2.2"/>'],
+  home:    ['#22c55e', '<path class="gf gs" d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H14V15h-4v5.5H5.5A1.5 1.5 0 0 1 4 19z"/>'],
+  run:     ['#22c55e', '<circle class="gf gs" cx="15" cy="4.8" r="2"/><path class="gs" d="M9 21l2.6-5.4 2.9 2.4V22M6.6 11.2l3.2-3.3 4.5.6 2.4 3.2 3 .8M9.8 7.9l1.8 7.7M4 14.5l3.4-.4 1.4-2.2"/>'],
   swords: ['#f87171', '<path class="gf gs" d="M12 3l7.5 3v5.6c0 4.3-3.1 8-7.5 9.4-4.4-1.4-7.5-5.1-7.5-9.4V6z"/><path class="gs" d="M12 6.5v12.8M8 9.5l8 6M16 9.5l-8 6"/>'],
   ball:    ['#e2e8f0', '<circle class="gf gs" cx="12" cy="12" r="8.6"/><path class="gs" d="M12 8.2l3.2 2.3-1.2 3.8h-4l-1.2-3.8zM12 3.4v4.8M15.2 10.5l4.6-1.5M14 14.3l2.9 3.9M10 14.3l-2.9 3.9M8.8 10.5L4.2 9"/>'],
   clap:    ['#facc15', '<path class="gf gs" d="M8.6 20.5c-2.7-1.5-4.4-4.6-3.6-7.6l1.3-5a1.3 1.3 0 0 1 2.5.7L8 12l4.1-6.8a1.3 1.3 0 0 1 2.2 1.3L11.8 11l3.6-5.3a1.3 1.3 0 0 1 2.2 1.4L14.4 12l2.6-3a1.3 1.3 0 0 1 2 1.6c-1.7 3-3.3 6.6-5.5 8.9-1.4 1.5-3.4 1.9-4.9 1z"/><path class="gs" d="M16.8 3.5l.8-1.4M19.6 5l1.4-.8M20.5 8h1.4"/>'],
