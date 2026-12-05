@@ -1741,3 +1741,62 @@ img.sq-zoomable { cursor: zoom-in; }
 #adam-v2 .av2-grid .av2-tile svg { color: #dbe5f3; }
 .appbar-btn .appbar-icon { --ic-accent: #2ee07a; }
 .appbar-btn.on .appbar-icon { color: #ffffff; }
+
+/* كاشف توافق الإشعارات (الرئيسية) */
+.push-compat-banner { display: block; }
+.push-compat-banner.hidden { display: none; }
+.push-compat-banner strong { display: block; font-size: 14px; }
+.push-compat-banner p { margin: 4px 0 8px; font-size: 12.5px; font-weight: 400; line-height: 1.8; color: var(--ink); }
+.push-compat-banner .pcb-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.card .push-compat-banner button.link { margin: 0; font-size: 13px; }
+.card .push-compat-banner button.pcb-open { color: var(--warn); font-weight: 700; text-decoration: underline; }
+
+/* اختيار الأكل: شريط النهارده + آخر اللي اتسجّل + عرض أكتر */
+.picker-today { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font-size: 12px; color: var(--muted); }
+.picker-today:empty { display: none; }
+.picker-today .pt-head { color: var(--brand); font-weight: 800; }
+.picker-today .pt-cell { font-weight: 700; color: var(--ink); }
+.picker-list li.picker-sub { list-style: none; margin: 4px 2px 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.picker-list li.picker-more { list-style: none; text-align: center; padding: 11px; margin: 2px 0 8px; border-radius: 12px; border: 1px dashed var(--line); color: var(--brand); font-size: 13px; font-weight: 800; cursor: pointer; }
+
+/* ---------- ثبات الشاشات: ما يتغطاش حاجة بالعناصر الثابتة ---------- */
+/* 1) الشريط السفلي للعميل: المسافة تحسب safe-area (آيفون بخط الهوم) بدل رقم ثابت */
+body.on-client { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+/* 2) الصفحة الرئيسية: آخر الصفحة (روابط الخصوصية/الشروط/الدعم) تخلص فوق زر «ابدأ مجانًا» الثابت */
+body.on-welcome { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+/* 3) اللغة والجرس: في الشاشات الداخلية بيسكرولوا مع الصفحة بدل ما يغطّوا الرؤوس اللاصقة (شات، حفظ الخطة...)
+   الصفحة الرئيسية فيها fixed زي ما هي */
+body:not(.on-welcome) .lang-toggle,
+body:not(.on-welcome) .notif-bell { position: absolute; }
+
+/* ---------- ديسكتوب: شاشات الإدارة والمتخصصين أعرض من عمود الموبايل (440px) ----------
+   الموبايل والتابلت الصغير ما بيتغيّروش. شاشة العميل والدخول والتسجيل تفضل عمود تطبيق. */
+@media (min-width: 900px) {
+  #admin-panel-screen.card, #clients-screen.card, #adherence-screen.card, #clearance-screen.card,
+  #providers-screen.card, #provider-home-screen.card, #coach-screen.card, #library-screen.card,
+  #mylib-screen.card, #med-library-screen.card, #plan-screen.card, #client-profile-screen.card,
+  #bookings-screen.card, #team-screen.card, #team-view-screen.card, #hub-screen.card {
+    max-width: 860px;
+  }
+}
+
+/* ---------- أهداف اللمس: 44px على الأقل (أزرار الرجوع والتبويبات والأزرار الثانوية) ---------- */
+.card button.link { min-height: 44px; margin-bottom: 0; }
+.card button.secondary { min-height: 44px; }
+.card .tab { min-height: 44px; }
+.card button.wa-icon-btn { width: 44px; height: 44px; min-width: 44px; }
+.card button.chat-tool-btn { min-width: 44px; min-height: 44px; }
+/* أزرار صغيرة بالتصميم (شرائح وأزرار مصغّرة): نكبّر منطقة اللمس من غير ما يتغيّر شكلها */
+.card .mini-btn, .card .chip { position: relative; }
+.card .mini-btn::after, .card .chip::after { content: ''; position: absolute; inset: -9px -4px; }
+.card button.link { min-width: 44px; }
+.card .tab { min-width: 44px; }
+.card input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]) { min-height: 44px; }
+.card a.av2-fb { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.card button.ib-ai-btn { min-height: 44px; }
+
+/* ---------- نافذة "براندي": فوق الدوك العائم، وبتتمرّر لوحدها، وما بيتحركش اللي وراها ---------- */
+.brand-ov { z-index: 100001; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+body.brand-open { overflow: hidden; }
+.brand-sheet { max-height: none; }

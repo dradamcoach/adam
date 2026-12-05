@@ -772,7 +772,7 @@ body > p {
 
 .choice-row.selected .choice-icon {
   background: var(--brand);
-  color: #fff;
+  color: #06210f;
 }
 
 .choice-label {
@@ -804,7 +804,7 @@ body > p {
 .choice-row.selected .choice-check {
   border-color: var(--brand);
   background: var(--brand);
-  color: #fff;
+  color: #06210f;
 }
 
 .choice-check .ui-icon {
@@ -954,7 +954,7 @@ body > p {
   border-radius: 50%;
   border: none;
   background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-  color: #fff;
+  color: #06210f;
   font-size: 22px;
   display: flex;
   align-items: center;
@@ -10150,3 +10150,68 @@ body.sheet-open { overflow: hidden; }
 .lightbox-shot { position: relative; }
 .exc-media::after { inset-inline-end: 3px; bottom: 3px; width: 16px; height: 16px; border-radius: 4px; }
 .exs-media .exs-media-hint { inset-inline-start: 10px; }
+
+/* تطبيق native: إخفاء دخول جوجل (انظر app.js) */
+html.native-app .google-btn,
+html.native-app .google-hint,
+html.native-app .or-sep { display: none !important; }
+
+/* تطبيق native: إخفاء زر الاشتراك في بانر المتخصص (Apple 3.1.1) */
+html.native-app #provider-sub-banner-btn { display: none !important; }
+
+/* روابط الخصوصية والشروط والدعم */
+.legal-links { display:flex; justify-content:center; gap:10px; padding:14px 0 22px; font-size:13px; color:var(--muted,#9fb0d0); }
+.legal-links a { color:inherit; text-decoration:underline; }
+
+.legal-owner { text-align:center; font-size:12px; color:var(--muted,#9fb0d0); margin:-14px 0 22px; }
+
+/* حلقة تركيز واضحة للتنقل بالكيبورد (WCAG 2.4.7) */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #22c55e !important;
+  outline-offset: 2px !important;
+}
+
+/* زر «قولنا بتدور على إيه» في الأقسام الفاضية */
+a.request-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; margin: 10px 0; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-weight: 700; text-decoration: none; }
+a.request-cta:hover { filter: brightness(1.08); }
+
+/* Landing hero (mobile): primary action before the tall phone mockup; decorative background must not widen the page */
+/* decorative background stays inside the viewport and behind content (no overflow:hidden on the hero, so the specialty band is not clipped) */
+@media (max-width: 559px) {
+  .hero2 { display: flex; flex-direction: column; }
+  .hero2 > * { order: 5; }
+  .hero2 > .hero-bg { order: 0; position: absolute; inset-inline: -16px; opacity: 0.1; z-index: 0; }
+  .hero2 > .hero2-badge { order: 1; }
+  .hero2 > .hero2-title { order: 2; }
+  .hero2 > .hero2-sub { order: 3; }
+  .hero2 > .hero-band { order: 4; }
+  .hero2 > .hero2-cta { order: 5; }
+  .hero2 > .hero2-trust { order: 6; }
+  .hero2 > .hero2-phone { order: 7; align-self: center; }
+}
+
+/* لوحة الالتزام: حالة «مش معروف» لما القراءة تفشل */
+.card li.adh-card.state-unknown { border-inline-start-color: #94a3b8; }
+.adh-pill.unknown { background: rgba(148,163,184,.16); color: #cbd5e1; border-color: rgba(148,163,184,.35); }
+
+/* ===== ساتر البداية (boot splash) ===== */
+#boot-splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: #060b17;
+  transition: opacity .4s ease;
+}
+#boot-splash.done { opacity: 0; pointer-events: none; }
+#boot-splash .bs-logo {
+  font-size: 34px; font-weight: 800; letter-spacing: 10px; color: #3ef0b0;
+  font-family: inherit; direction: ltr; padding-inline-start: 10px;
+}
+#boot-splash .bs-ring {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 3px solid rgba(62, 240, 176, .18); border-top-color: #3ef0b0;
+  animation: bs-spin 1s linear infinite;
+}
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+
+/* شكاويي: .card li بتخلي كل li صف أفقي — كارت الشكوى لازم يبقى عمودي */
+#cmp-list li { display: block; }

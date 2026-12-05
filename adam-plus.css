@@ -304,3 +304,18 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 
 /* رسمات الشاشات (ADAM art) */
 .ap-art { width: min(240px, 72%); margin: 6px auto 0; --hairline-plate: #0e1520; --hairline-hi: #2ee07a; --hairline-edge: #6fbf93; --hairline-mid: #3f7a5c; --hairline-lo: #2a4a3a; }
+
+/* الشريط العايم (تمرين مصغّر/أغاني) ما يغطّيش آخر الصفوف: padding بقدر ارتفاعه */
+body.ap-dock-on .ap-body { padding-bottom: calc(var(--apd-h, 0px) + 110px); }
+body.ap-dock-on.on-client { padding-bottom: calc(var(--apd-h, 0px) + 96px + env(safe-area-inset-bottom, 0px)); }
+
+/* مشغل التمرين/الإطالة على شاشات قصيرة (موبايل): نصغّر الصورة والعدّاد عشان أزرار التشغيل تفضل ظاهرة بدل ما تنزل تحت الشاشة */
+@media (max-height: 900px) {
+  .ap-player:not(.ap-xl) .ap-pimg { min-height: 84px; }
+  .ap-player:not(.ap-xl) .ap-pimg img { width: 112px; height: 84px; }
+  .ap-player:not(.ap-xl) .ap-pring { width: 120px; height: 120px; }
+  .ap-player:not(.ap-xl) .ap-pring b { font-size: 36px; }
+}
+@media (max-height: 780px) {
+  .ap-player:not(.ap-xl) .ap-pimg { display: none; }
+}

@@ -81,9 +81,22 @@ const real = {
 };
 const fb = () => window.__ADAM_FB_MOCK || real;
 
+/* مهلة لأي قراءة شبكة: بدل «جاري التحميل...» للأبد لما النت ضعيف أو الاتصال معلّق.
+   الرقم التسلسلي بيمنع محاولة قديمة (اتخطّت بالمهلة) إنها تكتب في الحالة بعد ما محاولة جديدة بدأت */
+function withTimeoutP(p, ms) {
+  return new Promise((res, rej) => {
+    const t = setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms);
+    Promise.resolve(p).then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); });
+  });
+}
+let loadSeq = 0;
+
 /* ---------------------------------------------------------------- حالة */
 let EMAIL = '';
 let plus = { v: 1, ts: 0, checkins: {}, journey: null, train: null, nutri: null, pain: [], foodq: {}, fast: null, ramadan: false, travel: false, goal: '', chals: {}, profile: null, set: null, sessions: [], skipProfile: false, weekly: null, weeksDone: 0, chalDone: 0, fav: {}, rswap: {}, cart: {}, stretch: { days: {} }, circ: { list: [] } };
+/* D1: نسخة البداية + مالك الحالة الحالي، عشان حالة حساب ما تتسرّبش لحساب تاني من غير ريفرش */
+const PLUS_INIT = JSON.parse(JSON.stringify(plus));
+let plusOwner = null;
 let saveTimer = null;
 const lsKey = () => 'adamplus:' + (EMAIL || 'guest');
 
@@ -92,18 +105,22 @@ function persist() {
   try { localStorage.setItem(lsKey(), JSON.stringify(plus)); } catch (e) { /* مفيش تخزين */ }
   if (!EMAIL) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => { try { await fb().savePlus(EMAIL, plus); } catch (e) { /* محليًا بس */ } }, 1500);
+  /* D1: الحفظ المؤجل بيمسك إيميل صاحبه ونسخة من حالته وقت الطلب، مش المتغيّرين العامّين وقت التنفيذ */
+  const saveEmail = EMAIL; const snap = JSON.parse(JSON.stringify(plus));
+  saveTimer = setTimeout(async () => { try { await fb().savePlus(saveEmail, snap); } catch (e) { /* محليًا بس */ } }, 1500);
 }
-async function loadState() {
-  EMAIL = (await fb().email()) || '';
+/* الجزء المحلي من تحميل الحالة: بيشتغل من غير نت (localStorage + ترحيل الزائر + تجهيز الافتراضيات) */
+function applyLocalState() {
   try { const raw = localStorage.getItem(lsKey()); if (raw) plus = Object.assign(plus, JSON.parse(raw)); } catch (e) { /* تجاهل */ }
-  if (EMAIL) { try { const r = await fb().loadPlus(EMAIL); if (r && (r.ts || 0) > (plus.ts || 0)) plus = Object.assign(plus, r); } catch (e) { /* تجاهل */ } }
   if (EMAIL) {
     try {
       const g = localStorage.getItem('adamplus:guest');
       if (g) { const gp = JSON.parse(g); if (!plus.ts || plus.ts < 1) plus = Object.assign(plus, gp); else if (!plus.profile && gp.profile) plus.profile = gp.profile; localStorage.removeItem('adamplus:guest'); plus.ts = Date.now(); }
     } catch (e) { /* تجاهل */ }
   }
+  applyStateDefaults();
+}
+function applyStateDefaults() {
   plus.sessions = plus.sessions || []; plus.checkins = plus.checkins || {}; plus.pain = plus.pain || []; plus.foodq = plus.foodq || {}; plus.chals = plus.chals || {}; plus.fav = plus.fav || {}; plus.rswap = plus.rswap || {}; plus.cart = plus.cart || {}; plus.stretch = plus.stretch || { days: {} }; plus.stretch.days = plus.stretch.days || {}; plus.circ = plus.circ || { list: [] }; plus.circ.list = plus.circ.list || [];
   /* حماية: لو خطة التمرين المحفوظة ناقصة أو قديمة، نصلحها بدل ما الشاشة تقع */
   try {
@@ -114,6 +131,33 @@ async function loadState() {
       t.days = t.days.filter((d) => d && typeof d === 'object' && isFinite(d.wd) && d.wd >= 0 && d.wd <= 6).map((d) => { if (!Array.isArray(d.items)) d.items = []; if (!SPLIT_NAME[d.kind]) d.kind = 'custom'; return d; });
     } else if (t) plus.train = null;
   } catch (e) { plus.train = null; }
+}
+
+/* التحميل الكامل (محلي + سحابي). لو محاولة أقدم ردّت متأخر بعد ما اتخطّيت، الرقم التسلسلي بيوقفها قبل ما تلمس الحالة */
+async function loadState() {
+  const mySeq = ++loadSeq;
+  EMAIL = (await fb().email()) || '';
+  if (mySeq !== loadSeq) return;
+  if (plusOwner !== null && plusOwner !== EMAIL) plus = JSON.parse(JSON.stringify(PLUS_INIT));
+  plusOwner = EMAIL;
+  applyLocalState();
+  if (EMAIL) {
+    try {
+      const r = await fb().loadPlus(EMAIL);
+      if (mySeq !== loadSeq) return;
+      if (r && (r.ts || 0) > (plus.ts || 0)) plus = Object.assign(plus, r);
+    } catch (e) { /* تجاهل */ }
+  }
+}
+
+/* محلي بس: لو الشبكة واقعة نكمّل بالبيانات اللي على الجهاز بدل ما الشاشة تقفل */
+async function loadStateLocal() {
+  const mySeq = ++loadSeq;
+  try { EMAIL = (await fb().email()) || ''; } catch (e) { EMAIL = ''; }
+  if (mySeq !== loadSeq) return;
+  if (plusOwner !== null && plusOwner !== EMAIL) plus = JSON.parse(JSON.stringify(PLUS_INIT));
+  plusOwner = EMAIL;
+  applyLocalState();
 }
 
 /* ---------------------------------------------------------------- الإطار */
@@ -135,7 +179,25 @@ function ensureOverlay() {
   $('#ap-close', ov).addEventListener('click', close);
   return ov;
 }
-function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
+function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => { t.classList.remove('on'); t.textContent = ''; }, 2600); }
+
+/* تحميل حالة ADAM+ بمهلة ٨ ثواني لكل جزء — قبل كده قراءة معلّقة كانت بتسيب الشاشة «جاري التحميل...» للأبد */
+async function loadAll() {
+  try { await Promise.all([withTimeoutP(loadState(), 8000), withTimeoutP(loadExtras(), 8000)]); return true; } catch (e) { return false; }
+}
+
+/* شاشة فشل التحميل: إعادة محاولة أو كمّل بالبيانات اللي على الجهاز */
+function drawLoadError(tab, arg) {
+  const body = $('#ap-body'); if (!body) return;
+  body.innerHTML = '<div class="ap-empty"><p>' + esc(L('التحميل أخد وقت أطول من المعتاد ومخلصش. الاتصال ممكن يكون ضعيف.', 'Loading took longer than usual and did not finish. Your connection may be weak.')) + '</p><div class="ap-row"><button type="button" class="ap-btn" id="ap-retry">' + esc(L('إعادة المحاولة', 'Try again')) + '</button><button type="button" class="ap-btn small ghost" id="ap-offline">' + esc(L('كمل بالبيانات اللي على جهازك', 'Continue with on-device data')) + '</button></div></div>';
+  $('#ap-retry', body).addEventListener('click', () => { open(tab, arg); });
+  $('#ap-offline', body).addEventListener('click', async () => {
+    body.innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>';
+    try { await withTimeoutP(loadStateLocal(), 8000); } catch (e) { /* نكمّل بالموجود */ }
+    try { await withTimeoutP(loadExtras(), 8000); } catch (e) { /* المكتبات الأساسية موجودة */ }
+    routeTab(tab, arg);
+  });
+}
 
 export async function open(tab, arg) {
   const ov = ensureOverlay();
@@ -143,7 +205,12 @@ export async function open(tab, arg) {
   ov.classList.remove('hidden');
   document.body.classList.add('ap-lock');
   $('#ap-body').innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>';
-  await Promise.all([loadState(), loadExtras()]);
+  const ok = await loadAll();
+  if (!ok) { drawLoadError(tab, arg); return; }
+  routeTab(tab, arg);
+}
+
+function routeTab(tab, arg) {
   if (tab === 'watch') { go('me'); setTimeout(() => { const e = $('#ap-php'); if (e) e.scrollIntoView({ block: 'center' }); }, 120); return; }
   if (tab === 'guest') { go(plus.profile || plus.skipProfile ? 'journeys' : 'me'); if (curTab === 'me') { sub.first = true; draw(); } return; }
   if (tab === 'bio') tab = 'biomech';
@@ -186,7 +253,7 @@ function draw() {
   watchArt(body);
   const keepTop = (KEEP_SCROLL[curTab] && lastDrawTab === curTab && !(PL && !PL.min)) ? body.scrollTop : 0;
   const fn = { music: viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch }[curTab];
-  try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حصلت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
+  try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me' && !body.querySelector('.ap-guest')) { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حصلت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -572,7 +639,9 @@ const SR = { muscle: [4, '8-12'], strength: [5, '4-6'], fat: [3, '12-15'], fitne
 
 function genTrain(p, seed) {
   const allowed = EQUIP_SETS[p.equip || 'gym'];
-  const pool = exAll.filter((e) => (e.category === 'strength') && (!allowed || allowed.indexOf(e.equipment) !== -1));
+  /* «منزل» و«وزن الجسم»: نستبعد تمارين محتاجة بار تعلّق أو متوازي/حلقات حتى لو موسومة «body only» */
+  const needsBarOrBars = (e) => /pull-?up|chin-?up|\bdips?\b|hanging|muscle-?up|rope climb|toes to bar|lever|\brings?\b|inverted/i.test(String((e.name && (e.name.en || e.name)) || ''));
+  const pool = exAll.filter((e) => (e.category === 'strength') && (!allowed || (allowed.indexOf(e.equipment) !== -1 && !needsBarOrBars(e))));
   const used = {};
   const days = SPLITS[p.days || 3].map((kind, di) => {
     const items = [];
@@ -964,7 +1033,7 @@ function weeklyCard() {
   let h = '<div class="ap-card ap-week"><div class="ap-row"><b>' + esc(L('تحدي الأسبوع', 'This week\'s challenge')) + '</b>' + (done ? '<span class="ap-ok">' + esc(L('خلص', 'Done')) + '</span>' : '<span class="mu">' + esc(L('بيتجدد كل سبت', 'Renews every Saturday')) + '</span>') + '</div>';
   h += '<div class="ap-wtitle">' + esc(L(w.ar, w.en)) + '</div><div class="ap-bar"><i style="width:' + pct + '%"></i></div><small class="mu">' + Number(val).toLocaleString('en-US') + ' / ' + Number(w.goal).toLocaleString('en-US') + ' ' + esc(L(w.unit.ar, w.unit.en)) + '</small>';
   if (w.kind === 'sum') h += '<div class="ap-chips">' + w.quick.map((q) => '<button type="button" data-wadd="' + q + '">+' + q.toLocaleString('en-US') + '</button>').join('') + '<button type="button" data-wundo="1" class="ghost">' + esc(L('تراجع', 'Undo')) + '</button></div>';
-  else h += '<div class="ap-chips"><button type="button" data-wday="1" class="' + (wk.days[stamp()] ? 'on' : '') + '">' + esc(wk.days[stamp()] ? L('النهاردة تمّ', 'Done today') : L('سجّل النهاردة', 'Log today')) + '</button></div>';
+  else h += '<div class="ap-chips"><button type="button" data-wday="1" class="' + (wk.days[stamp()] ? 'on' : '') + '">' + esc(wk.days[stamp()] ? L('النهاردة تمّ · اضغط للتراجع', 'Done today · tap to undo') : L('سجّل النهاردة', 'Log today')) + '</button></div>';
   if (plus.weeksDone) h += '<small class="mu">' + esc(L('أسابيع خلصتها: ', 'Weeks completed: ') + plus.weeksDone) + '</small>';
   return h + '</div>';
 }
@@ -1189,7 +1258,7 @@ function daySteps(items, opt) {
       });
       if (!(gi === lastG && r === rounds)) {
         const nxt = r < rounds ? its.map(nm).join(' + ') : (nextG ? nextG.items.map(nm).join(' + ') : '');
-        out.push({ kind: 'rest', dur: rest, name: nxt || nm(its[0]), label: L('راحة، الجاي:', 'Rest, next:'), cue: '', img: img0 });
+        out.push({ kind: 'rest', dur: rest, name: nxt || nm(its[0]), label: L('راحة، الجاي:', 'Rest, next:'), cue: r < rounds ? L('السيت الجاي ', 'Next set ') + (r + 1) + '/' + rounds : '', img: img0 });
       }
     }
   });
@@ -1220,14 +1289,20 @@ function stopPlayer() {
 }
 function finishSession(P) {
   const avg = hr.n ? Math.round(hr.sum / hr.n) : 0;
-  P.sum = { sec: Math.round(P.active), avg: avg, max: hr.max, cnt: P.cnt || 0 };
+  const workTotal = P.steps.filter((x) => x.kind === 'work').length;
+  P.sum = { sec: Math.round(P.active), avg: avg, max: hr.max, cnt: P.cnt || 0, w: P.workDone || 0, k: P.skip || 0, tot: workTotal };
+  /* لو كل خطوات التمرين اتخطّت ومفيش ولا واحدة اتنفّذت: ما نسجّلش جلسة */
+  if (workTotal > 0 && !P.workDone) { P.sum.none = true; return; }
   plus.sessions = plus.sessions || [];
-  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0 });
+  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0, w: P.workDone || 0, k: P.skip || 0 });
   plus.sessions = plus.sessions.slice(0, 150);
   persist();
 }
-function plNext() {
+function plNext(skipped) {
   const P = PL; if (!P || P.finished) return;
+  /* بنعدّ الخطوات اللي اتنفّذت فعلًا والخطوات اللي اتخطّت، عشان التخطي ما يتحسبش إنجاز */
+  const cur = P.steps[P.i];
+  if (cur && cur.kind === 'work') { if (skipped === true) P.skip = (P.skip || 0) + 1; else P.workDone = (P.workDone || 0) + 1; }
   P.i++;
   if (P.i >= P.steps.length) {
     P.finished = true; clearInterval(playT); try { if (wakeLock) wakeLock.release(); } catch (e) { /* تجاهل */ } wakeLock = null;
@@ -1288,7 +1363,7 @@ function viewPlayer(body) {
   const P = PL;
   if (P.finished) {
     const sm = P.sum || {}; const mins = Math.max(1, Math.round((sm.sec || 0) / 60));
-    body.innerHTML = '<div class="ap-card ap-win" style="margin-top:40px"><b style="font-size:24px">' + esc(L('أحسنت! خلصت', 'Nice work! Finished')) + '</b><p class="ap-p">' + esc(P.opt.title || '') + ' · ' + mins + ' ' + esc(L('دقيقة', 'min')) + '</p>' + (sm.cnt ? '<p class="ap-p">' + esc(L('عدد الجولات ', 'Rounds completed ')) + sm.cnt + '</p>' : '') + (sm.avg ? '<p class="ap-p">' + esc(L('متوسط النبض ', 'Average heart rate ')) + sm.avg + ' · ' + esc(L('أعلى نبض ', 'Max ')) + sm.max + '</p>' : '') + '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pend">' + esc(L('رجوع', 'Back')) + '</button></div>';
+    body.innerHTML = '<div class="ap-card ap-win" style="margin-top:40px"><b style="font-size:24px">' + esc(sm.none ? L('وصلت لآخر التمرين', 'You reached the end') : L('أحسنت! خلصت', 'Nice work! Finished')) + '</b><p class="ap-p">' + esc(P.opt.title || '') + ' · ' + mins + ' ' + esc(L('دقيقة', 'min')) + '</p>' + (sm.none ? '<p class="ap-p">' + esc(L('تخطّيت كل الخطوات من غير ما تنفّذ ولا تمرين، فالجلسة دي ما اتسجّلتش.', 'You skipped every step without doing any exercise, so this session was not logged.')) + '</p>' : (sm.k ? '<p class="ap-p">' + esc(L('نفّذت ' + sm.w + ' من ' + sm.tot + ' خطوة، وتخطّيت ' + sm.k + '.', 'You did ' + sm.w + ' of ' + sm.tot + ' steps and skipped ' + sm.k + '.')) + '</p>' : '')) + (sm.cnt ? '<p class="ap-p">' + esc(L('عدد الجولات ', 'Rounds completed ')) + sm.cnt + '</p>' : '') + (sm.avg ? '<p class="ap-p">' + esc(L('متوسط النبض ', 'Average heart rate ')) + sm.avg + ' · ' + esc(L('أعلى نبض ', 'Max ')) + sm.max + '</p>' : '') + '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pend">' + esc(L('رجوع', 'Back')) + '</button></div>';
     $('#ap-pend', body).addEventListener('click', () => { stopPlayer(); draw(); });
     return;
   }
@@ -1300,7 +1375,7 @@ function viewPlayer(body) {
   $('#ap-pmus', body).addEventListener('click', () => { musicToggle(); paintPlayer(); });
   $('#ap-psnd', body).addEventListener('click', () => { const o = ['chime', 'voice', 'off']; const c = cfg().snd; plus.set = Object.assign({}, plus.set || {}, { snd: o[(o.indexOf(c) + 1) % 3] }); persist(); if (plus.set.snd !== 'off') cue('set'); paintPlayer(); });
   $('#ap-pvib', body).addEventListener('click', () => { plus.set = Object.assign({}, plus.set || {}, { vib: cfg().vib === false }); persist(); buzz(80); paintPlayer(); });
-  $('#ap-pskip', body).addEventListener('click', plNext);
+  $('#ap-pskip', body).addEventListener('click', () => plNext(true));
   $('#ap-pcnt', body).addEventListener('click', () => { PL.cnt = (PL.cnt || 0) + 1; cue('set'); paintPlayer(); });
   $('#ap-pbig', body).addEventListener('click', () => { PL.big = !PL.big; try { const ov = document.getElementById('adam-plus'); if (PL.big) { if (ov && ov.requestFullscreen && !document.fullscreenElement) ov.requestFullscreen().catch(() => {}); } else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) { /* تجاهل */ } paintPlayer(); });
   $('#ap-pdone', body).addEventListener('click', () => { cue('set'); plNext(); });
@@ -1374,7 +1449,17 @@ function musicRebuild() {
     plus.music = { link: c }; persist(); box.innerHTML = ''; musicRebuild(); dockRender();
   });
 }
-function dockRender() {
+/* مسافة تحت المحتوى بقدر ارتفاع الشريط العايم، عشان ما يغطّيش صفوف القوايم */
+function dockPad() {
+  requestAnimationFrame(() => {
+    const d = document.getElementById('ap-dock');
+    const h = (!d || d.classList.contains('hidden')) ? 0 : Math.round(d.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--apd-h', h + 'px');
+    document.body.classList.toggle('ap-dock-on', h > 0);
+  });
+}
+function dockRender() { dockRender0(); dockPad(); }
+function dockRender0() {
   const d = dockEl(); const pill = $('#apd-pill', d); const mus = $('#apd-music', d);
   const showPill = !!(PL && PL.min);
   pill.classList.toggle('hidden', !showPill);
@@ -2396,6 +2481,8 @@ function progDetail(el, pr) {
   let h = '<button type="button" class="ap-back" id="ap-pback">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(nameOf(pr)) + '</b></div>';
   if (pr.desc) h += '<p class="ap-p mu">' + esc(pick(pr.desc)) + '</p>';
   h += '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div></div>';
+  const pk = progKcal(pr);
+  h += '<div class="ap-note">' + esc(L('الأرقام فوق هي إجمالي يوم ' + (di + 1) + ' بس. ' + (pr.targets && pr.targets.kcal ? 'هدف البرنامج' : 'متوسط البرنامج') + ' حوالي ' + pk + ' سعرة في اليوم، والأيام بتختلف عن بعض شوية.', 'The numbers above are the total for day ' + (di + 1) + ' only. The program ' + (pr.targets && pr.targets.kcal ? 'target' : 'average') + ' is about ' + pk + ' kcal per day, and days differ a little.')) + '</div>';
   h += chips(pr.days.map((_, i) => [i, L('يوم ', 'Day ') + (i + 1)]), di, 'pd');
   Object.keys(day).forEach((m) => {
     const items = day[m] || []; if (!items.length) return;
@@ -2414,6 +2501,8 @@ function progDetail(el, pr) {
 /* ================================================================ سؤال اليوم (نافذة أول الدخول) */
 export async function quickCheck() {
   if (document.getElementById('ap-qc')) return;
+  /* الجولة التعريفية مفتوحة: مانفتحش «سؤال اليوم» فوقها */
+  if (document.querySelector('div#tour:not(.hidden)')) return;
   try { if (sessionStorage.getItem('adam-qc-dismissed') === stamp()) return; } catch (e) { /* تجاهل */ }
   await loadState();
   if (!EMAIL) return;
@@ -2454,7 +2543,8 @@ export async function summary() {
   return { ready: ready, todayDone: todayDone, foodCount: foods.length };
 }
 export async function todayOwn() {
-  await Promise.all([loadState(), loadExtras()]);
+  const ok = await loadAll();
+  if (!ok) return { has: false, items: [], loadFailed: true };
   const wd = dayIdx(new Date());
   const day = plus.train && plus.train.days.find((x) => x.wd === wd);
   if (!day) return { has: !!(plus.train && plus.train.days.length), items: [] };
