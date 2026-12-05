@@ -87,6 +87,7 @@
       <div class="hero2-cta">
         <button type="button" id="hero2-start-btn" data-t="welcome_start_btn">ابدأ مجانًا</button>
         <button type="button" id="hero2-demo-btn" class="secondary" data-t="hero2_demo_btn">شوف برنامج نموذجي ↓</button>
+        <button type="button" id="hero2-lib-btn" class="secondary" data-t="welcome_lib_btn">مكتبة التمارين</button>
       </div>
 
       <div class="hero2-trust">
@@ -220,6 +221,7 @@
       <p class="welcome-cta-note" data-t="welcome_cta_note">مجاني دلوقتي — سجّل بإيميلك وابدأ</p>
       <button type="button" id="welcome-start-btn" data-t="welcome_start_btn">ابدأ مجانًا</button>
       <button type="button" id="welcome-guest-btn" class="welcome-guest-btn" data-t="welcome_guest_btn">جرّب من غير حساب</button>
+      <button type="button" id="welcome-lib-btn" class="welcome-guest-btn" data-t="welcome_lib_btn">مكتبة التمارين</button>
       <p class="welcome-guest-note" data-t="welcome_guest_note">اتفرّج وجرّب وبياناتك على جهازك — الإيميل بعدين لو حبيت</p>
       <p class="welcome-login-row">
         <span data-t="welcome_login_hint">عندك حساب بالفعل؟</span>
@@ -1187,6 +1189,7 @@
     <p class="verify-text" id="verify-text"></p>
     <p class="hint-text" data-t="verify_why">ده عشان نتأكد إن الإيميل بتاعك فعلًا</p>
     <p class="hint-text" data-t="verify_spam">مش لاقي الرسالة؟ بص في الـ Spam</p>
+    <p class="hint-text hidden" id="verify-coach-note" data-t="verify_coach_note">مدربك ضافك على ADAM، وبياناتك مقفولة لحد ما تأكّد إيميلك. أكّده من الرسالة وهتفتحلك على طول.</p>
     <button type="button" id="verify-done-btn" data-t="verify_done_btn">أكّدت خلاص</button>
     <button type="button" id="verify-resend-btn" class="secondary" data-t="verify_resend_btn">ابعت الرسالة تاني</button>
     <p class="message" id="verify-message"></p>
@@ -2359,9 +2362,11 @@
         <p class="hint-text" data-t="ib_ai_hint">بعد الحفظ فريق الإنبودي بيحلّل القياس ويبعته لأخصائي التغذية ومدربك</p>
         <div class="ib-ai-extra hidden" id="ib-ai-extra"></div>
         <div class="row">
-          <input id="ib-date" type="date">
+          <input id="ib-date" type="date" data-t-ph="fld_date">
           <input id="ib-weight" type="number" data-t-ph="calc_weight_kg">
         </div>
+        <details class="ib-more" id="ib-more">
+          <summary data-t="ib_more">تفاصيل أكتر (اختياري)</summary>
         <div class="row four">
           <input id="ib-bodyfat" type="number" data-t-ph="ib_bodyfat">
           <input id="ib-muscle" type="number" data-t-ph="ib_muscle">
@@ -2375,6 +2380,7 @@
           <span data-t="choose_image">اختر صورة (اختياري)</span>
           <input type="file" id="ib-file" accept="image/*">
         </label>
+        </details>
         <div class="preview-box hidden" id="ib-preview-box">
           <img id="ib-preview" alt="">
           <button type="button" id="ib-remove-image" class="delete"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
@@ -2395,10 +2401,10 @@
         <h3 data-t="checkin_add_title">إضافة تقرير متابعة</h3>
         <select id="ci-period"></select>
         <div class="row four">
-          <select id="ci-energy"></select>
-          <select id="ci-sleep"></select>
-          <select id="ci-soreness"></select>
-          <select id="ci-adherence"></select>
+          <select id="ci-energy" data-t-lbl="energy_label"></select>
+          <select id="ci-sleep" data-t-lbl="sleep_label"></select>
+          <select id="ci-soreness" data-t-lbl="soreness_label"></select>
+          <select id="ci-adherence" data-t-lbl="adherence_label"></select>
         </div>
         <input id="ci-note" data-t-ph="checkin_note_ph">
         <button id="ci-add-btn" class="secondary" data-t="checkin_save_btn">+ إرسال التقرير</button>
@@ -2413,7 +2419,7 @@
       <div class="add-box">
         <h3 data-t="appt_title">موعد القياس / الـ InBody الجاي</h3>
         <div class="row">
-          <input id="appt-date" type="date">
+          <input id="appt-date" type="date" data-t-ph="fld_date">
           <input id="appt-time" type="time">
         </div>
         <input id="appt-note" data-t-ph="appt_note_ph">
@@ -2430,7 +2436,7 @@
   <button id="logout-btn" class="link hidden" data-t="logout">تسجيل الخروج</button>
   <button id="delete-account-btn" class="link hidden" data-t="delete_account_btn">حذف حسابي</button>
   <nav id="legal-links" class="legal-links" aria-label="legal"><a href="privacy.html" target="_blank" rel="noopener" data-t="legal_privacy">الخصوصية</a><span aria-hidden="true">·</span><a href="terms.html" target="_blank" rel="noopener" data-t="legal_terms">الشروط</a><span aria-hidden="true">·</span><a href="support.html" target="_blank" rel="noopener" data-t="legal_support">الدعم</a></nav>
-  <p class="legal-owner" data-t="legal_owner">ADAM — إدارة المدرب أحمد عناني · مصر</p>
+  <p class="legal-owner" data-t="legal_owner">ADAM</p>
 
   <!-- تفاصيل التمرين والوصفة وحقوق الصور — شيت واحد بيتملي من الجافاسكريبت -->
   <div class="hidden" id="anat-overlay" style="position:fixed;inset:0;z-index:70;background:#0b1016;flex-direction:column">

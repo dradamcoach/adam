@@ -205,9 +205,18 @@ export async function open(tab, arg) {
   ov.classList.remove('hidden');
   document.body.classList.add('ap-lock');
   $('#ap-body').innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>';
-  const ok = await loadAll();
-  if (!ok) { drawLoadError(tab, arg); return; }
+  /* بنفتح بالبيانات اللي على الجهاز فورًا، والتحديث من النت بيكمّل في الخلفية (مفيش انتظار ٨ ثواني على نت ضعيف) */
+  try { await withTimeoutP(loadStateLocal(), 4000); }
+  catch (e) { drawLoadError(tab, arg); return; }
   routeTab(tab, arg);
+  const mySeq = loadSeq, before = plus.ts || 0;
+  withTimeoutP(Promise.all([loadState(), loadExtras()]), 20000).then(() => {
+    const ov = document.getElementById('adam-plus');
+    if (!ov || ov.classList.contains('hidden')) return;
+    const a = document.activeElement;
+    const typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && ov.contains(a);
+    if ((plus.ts || 0) !== before && !typing && !(PL && !PL.min)) draw();
+  }).catch(() => { toast(L('شغّال بالبيانات اللي على الجهاز دلوقتي. هنحدّثها لما النت يتحسّن.', 'Working with data on this device. We will refresh when your connection improves.')); });
 }
 
 function routeTab(tab, arg) {
@@ -1490,27 +1499,62 @@ function dockUpdate() {
 }
 
 /* ================================================================ الأغاني */
+const MU_SVC = [
+  { id: 'spotify', n: 'Spotify', re: /spotify\.com/, open: 'https://open.spotify.com/', c: '#1db954' },
+  { id: 'anghami', n: 'أنغامي', en: 'Anghami', re: /anghami\.com/, open: 'https://play.anghami.com/', c: '#7b2ff7' },
+  { id: 'youtube', n: 'YouTube', re: /youtube\.com|youtu\.be/, open: 'https://www.youtube.com/', c: '#e62117' },
+  { id: 'soundcloud', n: 'SoundCloud', re: /soundcloud\.com/, open: 'https://soundcloud.com/', c: '#ff5500' }
+];
+/* صورة لكل حالة تمرين (من صور ADAM الموجودة) */
+const MU_IMG = { gym: 'cat-strength', cardio: 'cat-speed', hiit: 'cat-conditioning', cf: 'cat-crossfit', stations: 'cat-functional', classes: 'sp-dance', combat: 'sp-kickboxing', team: 'sp-futsal', swim: 'sp-water_polo', calm: 'cat-mobility' };
+const MU_Q = { gym: 'gym workout', cardio: 'running cardio', hiit: 'hiit tabata', arabic: 'arabic workout', cf: 'crossfit', stations: 'circuit training', classes: 'zumba pilates spin', combat: 'boxing workout', team: 'football training', swim: 'swimming', calm: 'stretching relaxing' };
+/* لينك بحث جاهز جوه الخدمة نفسها (بيفتح برا التطبيق) عشان العميل ملقيش نفسه قدام كام قايمة بس */
+function muSearch(svc, mood) {
+  const q = encodeURIComponent(MU_Q[mood] || 'workout');
+  return ({ spotify: 'https://open.spotify.com/search/', anghami: 'https://play.anghami.com/search/', youtube: 'https://www.youtube.com/results?search_query=', soundcloud: 'https://soundcloud.com/search?q=' })[svc.id] + q;
+}
+const MU_NOTE = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
 function viewMusic(body) {
   const link = musicLinkNow(); const coach = plClean(coachLink());
+  const cur = MU_SVC.find((x) => link && x.re.test(link));
+  const pickId = sub.msvc || (cur && cur.id) || '';
+  const svc = MU_SVC.find((x) => x.id === pickId);
+  const sname = (x) => (lang() === 'ar' ? x.n : (x.en || x.n));
   let h = guestBanner();
-  h += '<div class="ap-sec"><b>' + esc(L('أغاني التمرين', 'Workout music')) + '</b></div><div class="ap-card"><p class="ap-p">' + esc(L('الزق لينك قايمة أغاني من Spotify أو يوتيوب أو أنغامي أو SoundCloud، وهتشتغل في مشغّل صغير تقدر تحركه في الشاشة وتسيبه شغال وانت بتتنقل أو بتتمرن.', 'Paste a playlist link from Spotify, YouTube, Anghami or SoundCloud. It plays in a small player you can drag around and leave running while you browse or train.')) + '</p>';
-  h += '<div class="apd-in" style="margin:10px 0"><input id="mu-link" type="url" inputmode="url" placeholder="https://" value="' + esc((plus.music && plus.music.link) || '') + '"><button type="button" id="mu-save">' + esc(L('احفظ وشغّل', 'Save and play')) + '</button></div>';
-  h += '<div class="ap-actions">' + (link ? '<button type="button" class="ap-btn" id="mu-play">' + esc(L('شغّل المشغّل', 'Open player')) + '</button>' : '') + (coach && coach !== link ? '<button type="button" class="ap-btn ghost" id="mu-coach">' + esc(L('استخدم قايمة مدربك', 'Use my coach playlist')) + '</button>' : '') + (plus.music && plus.music.link ? '<button type="button" class="ap-btn ghost danger" id="mu-clear">' + esc(L('امسح اللينك', 'Remove link')) + '</button>' : '') + '</div></div>';
-  const mood = sub.mmood || 'all';
-  h += '<div class="ap-sec"><b>' + esc(L('قوائم جاهزة', 'Ready playlists')) + '</b><span>' + esc(L('اضغط على قايمة وتشتغل فورًا', 'tap one to play')) + '</span></div><div class="ap-card">' + chips(MUSIC_MOODS.map((m) => [m[0], L(m[1], m[2])]), mood, 'mmood');
-  h += MUSIC_LISTS.filter((x) => mood === 'all' || x.mood === mood).map((x) => '<div class="ap-row" style="margin-top:8px"><b>' + esc(L(x.ar, x.en)) + '</b><span class="mu">' + esc(x.url.indexOf('youtube') !== -1 ? 'YouTube' : 'Spotify') + '</span><button type="button" class="ap-btn small' + (link === x.url ? '' : ' ghost') + '" data-mplay="' + esc(x.id) + '">' + esc(link === x.url ? L('شغّال', 'Playing') : L('شغّل', 'Play')) + '</button></div>').join('');
-  h += '<div class="ap-note">' + esc(L('القوائم دي عامة من أصحابها، ممكن صاحب القايمة يحذفها أو يغيرها. لو قايمة مش بتشتغل جرّب غيرها أو الزق لينكك. سبوتيفاي من غير تسجيل دخول بيشغل مقاطع قصيرة.', 'These are public playlists owned by others and may change or disappear. If one does not play, try another or paste your own link. Spotify without sign-in plays short previews.')) + '</div></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('هات لينك قايمة', 'Get a playlist link')) + '</b></div><div class="ap-card"><div class="ap-chips"><a class="ap-chip" target="_blank" rel="noopener" href="https://open.spotify.com/">Spotify</a><a class="ap-chip" target="_blank" rel="noopener" href="https://music.youtube.com/">YouTube Music</a><a class="ap-chip" target="_blank" rel="noopener" href="https://play.anghami.com/">Anghami</a><a class="ap-chip" target="_blank" rel="noopener" href="https://soundcloud.com/">SoundCloud</a></div>';
-  h += '<div class="ap-step"><div class="ap-wk">1</div><div class="ap-st"><span class="ap-p">' + esc(L('افتح التطبيق واختار قايمة تمرين.', 'Open the app and pick a workout playlist.')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">2</div><div class="ap-st"><span class="ap-p">' + esc(L('اضغط مشاركة ثم نسخ اللينك.', 'Tap Share, then Copy link.')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">3</div><div class="ap-st"><span class="ap-p">' + esc(L('الزقه فوق واضغط "احفظ وشغّل".', 'Paste it above and tap "Save and play".')) + '</span></div></div>';
-  h += '<div class="ap-note">' + esc(L('الأغاني بتتشغّل من خدمتها نفسها (لازم حسابك فيها). أحيانًا الموبايل بيوقفها لما الشاشة تقفل. ADAM مش بيخزّن أي أغاني.', 'Songs play from their own service (you need your account there). Phones sometimes pause them when the screen locks. ADAM does not store any songs.')) + '</div></div>';
+  if (link) {
+    h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('شغّال عندك', 'Now set')) + '</b><span class="mu">' + esc(cur ? sname(cur) : '') + '</span></div><div class="ap-actions"><button type="button" class="ap-btn" id="mu-play">' + esc(L('شغّل', 'Play')) + '</button><button type="button" class="ap-btn ghost danger" id="mu-clear">' + esc(L('شيل', 'Remove')) + '</button></div></div>';
+  }
+  h += '<div class="ap-sec"><b>' + esc(L('بتسمع منين؟', 'Where do you listen?')) + '</b></div><div class="mu-svcs">' + MU_SVC.map((x) => '<button type="button" class="mu-svc' + (x.id === pickId ? ' on' : '') + '" data-msvc="' + x.id + '" style="--c:' + x.c + '">' + MU_NOTE + '<span>' + esc(sname(x)) + '</span></button>').join('') + '</div>';
+  if (svc) {
+    const all = MUSIC_LISTS.filter((x) => svc.re.test(x.url));
+    const moods = MUSIC_MOODS.filter((m) => m[0] !== 'all');
+    if (moods.length) {
+      const mood = sub.mmood && moods.some((m) => m[0] === sub.mmood) ? sub.mmood : moods[0][0];
+      h += '<div class="ap-sec"><b>' + esc(L('إنت بتتمرن إيه؟', 'What are you training?')) + '</b></div><div class="mu-moods">' + moods.map((m) => {
+        const im = MU_IMG[m[0]];
+        return '<button type="button" class="mu-mood' + (m[0] === mood ? ' on' : '') + '" data-mmood="' + m[0] + '">' + (im ? '<img loading="lazy" decoding="async" alt="" src="adam-images/ad-' + im + '.jpg">' : '<i>' + MU_NOTE + '</i>') + '<span>' + esc(L(m[1], m[2])) + '</span></button>';
+      }).join('') + '</div>';
+      if (mood) {
+        const mm = moods.find((m) => m[0] === mood);
+        h += '<div class="ap-card">' + all.filter((x) => x.mood === mood).map((x) => '<div class="ap-row" style="margin-top:8px"><b>' + esc(L(x.ar, x.en)) + '</b><button type="button" class="ap-btn small' + (link === plClean(x.url) ? ' ghost' : '') + '" data-mplay="' + esc(x.id) + '">' + esc(L('شغّل', 'Play')) + '</button></div>').join('') + '<div class="ap-actions" style="margin-top:10px"><a class="ap-btn ghost" target="_blank" rel="noopener" href="' + esc(muSearch(svc, mood)) + '">' + esc(L('قوائم أكتر في ' + svc.n, 'More playlists on ' + sname(svc))) + ' ↗</a></div></div>';
+      }
+    }
+    h += '<div class="ap-card"><p class="ap-p">' + esc(L('عندك قايمتك؟ افتح ' + svc.n + '، انسخ لينك القايمة، والزقه هنا.', 'Have your own? Open ' + sname(svc) + ', copy the playlist link and paste it here.')) + '</p>';
+    h += '<div class="apd-in" style="margin:10px 0"><input id="mu-link" type="url" inputmode="url" placeholder="https://" value=""><button type="button" id="mu-save">' + esc(L('احفظ وشغّل', 'Save and play')) + '</button></div>';
+    h += '<div class="ap-actions"><a class="ap-btn ghost" target="_blank" rel="noopener" href="' + esc(svc.open) + '">' + esc(L('افتح ' + svc.n, 'Open ' + sname(svc))) + '</a>' + (coach && coach !== link ? '<button type="button" class="ap-btn ghost" id="mu-coach">' + esc(L('قايمة مدربك', 'My coach playlist')) + '</button>' : '') + '</div></div>';
+  }
+  h += '<div class="ap-note">' + esc(L('الأغاني بتتشغّل من خدمتها نفسها (لازم حسابك فيها)، وADAM مش بيخزّن أي أغاني. أحيانًا الموبايل بيوقفها لما الشاشة تقفل.', 'Songs play from their own service (you need an account there) and ADAM stores no songs. Your phone may pause them when the screen locks.')) + '</div>';
   body.innerHTML = h;
   wireGuest(body);
-  const save = (v) => { const c = plClean(v); if (!c) { toast(L('اللينك ده مش مدعوم. استخدم Spotify أو يوتيوب أو أنغامي أو SoundCloud.', 'Unsupported link. Use Spotify, YouTube, Anghami or SoundCloud.')); return; } plus.music = { link: c }; persist(); const box = document.getElementById('apd-music'); if (box) box.innerHTML = ''; musicOn = 'open'; musicRebuild(); dockRender(); draw(); };
+  const save = (v) => {
+    const c = plClean(v);
+    if (!c) { toast(L('اللينك ده مش مدعوم. استخدم Spotify أو أنغامي أو يوتيوب أو SoundCloud.', 'Unsupported link. Use Spotify, Anghami, YouTube or SoundCloud.')); return; }
+    plus.music = { link: c }; persist(); const box = document.getElementById('apd-music'); if (box) box.innerHTML = ''; musicOn = 'open'; musicRebuild(); dockRender(); draw();
+  };
+  $$('[data-msvc]', body).forEach((x) => x.addEventListener('click', () => { sub.msvc = x.dataset.msvc; sub.mmood = ''; draw(); }));
   $$('[data-mmood]', body).forEach((x) => x.addEventListener('click', () => { sub.mmood = x.dataset.mmood; draw(); }));
   $$('[data-mplay]', body).forEach((x) => x.addEventListener('click', () => { const it = MUSIC_LISTS.find((m) => m.id === x.dataset.mplay); if (it) save(it.url); }));
-  $('#mu-save', body).addEventListener('click', () => save($('#mu-link', body).value));
+  const sv = $('#mu-save', body); if (sv) sv.addEventListener('click', () => save($('#mu-link', body).value));
   const pl = $('#mu-play', body); if (pl) pl.addEventListener('click', () => { musicOn = 'open'; musicRebuild(); dockRender(); });
   const co = $('#mu-coach', body); if (co) co.addEventListener('click', () => save(coach));
   const cl = $('#mu-clear', body); if (cl) cl.addEventListener('click', () => { plus.music = null; persist(); const box = document.getElementById('apd-music'); if (box) box.innerHTML = ''; musicOn = 'none'; dockRender(); draw(); });
@@ -2327,6 +2371,16 @@ function gather(body, d) { const fl = {}; $$('[data-flag]', body).forEach((c) =>
 
 /* ================================================================ المكتبة */
 const MUS = { chest: ['صدر', 'Chest'], shoulders: ['كتف', 'Shoulders'], biceps: ['باي', 'Biceps'], triceps: ['ترايسبس', 'Triceps'], forearms: ['ساعد', 'Forearms'], abdominals: ['بطن', 'Abs'], quadriceps: ['فخذ أمامي', 'Quads'], hamstrings: ['فخذ خلفي', 'Hamstrings'], glutes: ['مؤخرة', 'Glutes'], calves: ['سمانة', 'Calves'], lats: ['ضهر عريض', 'Lats'], 'middle back': ['منتصف الضهر', 'Mid back'], 'lower back': ['أسفل الضهر', 'Lower back'], traps: ['تراباس', 'Traps'], neck: ['رقبة', 'Neck'], adductors: ['باطن الفخذ', 'Adductors'], abductors: ['خارج الفخذ', 'Abductors'] };
+/* صور ADAM: بترجع رابط الصورة لو موجودة، وإلا فاضي (من غير صورة مكسورة) */
+const AP_IMG = { cat: ['agility','athletic','conditioning','core','crossfit','functional','mobility','plyometrics','rehab','speed','strength','tactical','testing','track','warmup'], eq: ['balanceboard','battlerope','bodyonly','box','ladder','miniband','sandbag','suspension','wall'] };
+function apImg(kind, key) {
+  const k = String(key || '').toLowerCase().replace(/[\s_-]+/g, '');
+  return (AP_IMG[kind] || []).indexOf(k) !== -1 ? 'adam-images/ad-' + kind + '-' + k + '.jpg' : '';
+}
+function apBanner(kind, key, label) {
+  const u = apImg(kind, key);
+  return u ? '<div class="ap-banner"><img loading="lazy" decoding="async" alt="" src="' + esc(u) + '"><span>' + esc(label) + '</span></div>' : '';
+}
 const CATL = { strength: ['قوة', 'Strength'], core: ['بطن وكور', 'Core'], warmup: ['إحماء', 'Warm-up'], mobility: ['مرونة', 'Mobility'], rehab: ['تأهيل', 'Rehab'], athletic: ['أداء رياضي', 'Athletic'], functional: ['وظيفي', 'Functional'], stretching: ['إطالة', 'Stretching'], cardio: ['كارديو', 'Cardio'], plyometrics: ['بلايومترك', 'Plyometrics'], conditioning: ['تكييف', 'Conditioning'], testing: ['اختبارات', 'Testing'], tactical: ['تكتيك', 'Tactical'], speed: ['سرعة', 'Speed'] };
 const EQL = { 'body only': ['وزن الجسم', 'Bodyweight'], dumbbell: ['دمبل', 'Dumbbell'], barbell: ['بار', 'Barbell'], cable: ['كابل', 'Cable'], machine: ['جهاز', 'Machine'], bands: ['استك', 'Bands'], kettlebells: ['كيتل بيل', 'Kettlebell'], 'smith machine': ['سميث', 'Smith machine'], bench: ['بنش', 'Bench'], 'pullup bar': ['عقلة', 'Pull-up bar'], 'exercise ball': ['كورة', 'Exercise ball'], 'medicine ball': ['ميديسن بول', 'Medicine ball'], 'mini band': ['ميني باند', 'Mini band'], 'foam roll': ['فوم رولر', 'Foam roller'], other: ['أخرى', 'Other'] };
 const FCAT = { protein: ['بروتين', 'Protein'], dairy: ['ألبان', 'Dairy'], carb: ['نشويات', 'Carbs'], veg: ['خضار', 'Vegetables'], fruit: ['فاكهة', 'Fruit'], fat: ['دهون', 'Fats'], dish: ['أطباق', 'Dishes'], drink: ['مشروبات', 'Drinks'], supplement: ['مكملات', 'Supplements'] };
@@ -2376,12 +2430,30 @@ async function libExView(el) {
   loadingBox(el); await loadLib();
   const cats = Array.from(new Set(libEx.map((e) => e.category))).filter(Boolean);
   const muscles = Object.keys(MUS), eqs = Array.from(new Set(libEx.map((e) => e.equipment))).filter(Boolean);
-  let h = '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('دوّر على تمرين: سكوات، صدر، دمبل...', 'Search an exercise: squat, chest, dumbbell...')) + '" value="' + esc(sub.q || '') + '"></div>';
+  const home = !sub.cat && !sub.eqp && !sub.mus && !(sub.q || '').trim() && !sub.all;
+  if (home) {
+    const tile = (kind, key, label, attr) => { const u = apImg(kind, key); return '<button type="button" class="lb-tile" data-' + attr + '="' + esc(key) + '">' + (u ? '<img loading="lazy" decoding="async" alt="" src="' + esc(u) + '">' : '<i></i>') + '<span>' + esc(label) + '</span></button>'; };
+    let hh = '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('دوّر على تمرين: سكوات، صدر، دمبل...', 'Search an exercise: squat, chest, dumbbell...')) + '" value=""></div>';
+    hh += '<div class="ap-sec"><b>' + esc(L('اختار القسم', 'Pick a section')) + '</b></div><div class="lb-grid">' + cats.map((c) => tile('cat', c, tl(CATL, c), 'hcat')).join('') + '</div>';
+    const eqImg = eqs.filter((q) => apImg('eq', q));
+    if (eqImg.length) hh += '<div class="ap-sec"><b>' + esc(L('أو حسب الأداة', 'Or by equipment')) + '</b></div><div class="lb-grid">' + eqImg.map((q) => tile('eq', q, tl(EQL, q), 'heq')).join('') + '</div>';
+    hh += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="lb-all">' + esc(L('كل التمارين', 'All exercises')) + '</button></div>';
+    el.innerHTML = hh;
+    $$('[data-hcat]', el).forEach((b) => b.addEventListener('click', () => { sub.cat = b.dataset.hcat; sub.n = 30; libExView(el); }));
+    $$('[data-heq]', el).forEach((b) => b.addEventListener('click', () => { sub.eqp = b.dataset.heq; sub.n = 30; libExView(el); }));
+    $('#lb-all', el).addEventListener('click', () => { sub.all = true; sub.n = 30; libExView(el); });
+    $('#ap-lq', el).addEventListener('input', (e) => { sub.q = e.target.value; sub.n = 30; if ((sub.q || '').trim()) libExView(el); });
+    return;
+  }
+  let h = '<div class="ap-actions"><button type="button" class="ap-btn ghost small" id="lb-back">' + esc('‹ ' + L('الأقسام', 'Sections')) + '</button></div>';
+  h += '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('دوّر على تمرين: سكوات، صدر، دمبل...', 'Search an exercise: squat, chest, dumbbell...')) + '" value="' + esc(sub.q || '') + '"></div>';
   h += chips([['', L('كل الأنواع', 'All types')]].concat(cats.map((c) => [c, tl(CATL, c)])), sub.cat || '', 'lcat');
   h += '<div class="ap-two"><select id="ap-lmus" class="ap-select"><option value="">' + esc(L('كل العضلات', 'All muscles')) + '</option>' + muscles.map((m) => '<option value="' + esc(m) + '"' + (sub.mus === m ? ' selected' : '') + '>' + esc(tl(MUS, m)) + '</option>').join('') + '</select><select id="ap-leq" class="ap-select"><option value="">' + esc(L('كل المعدات', 'All equipment')) + '</option>' + eqs.map((m) => '<option value="' + esc(m) + '"' + (sub.eqp === m ? ' selected' : '') + '>' + esc(tl(EQL, m)) + '</option>').join('') + '</select></div>';
+  h += apBanner('cat', sub.cat, tl(CATL, sub.cat)) + (sub.eqp ? apBanner('eq', sub.eqp, tl(EQL, sub.eqp)) : '');
   h += '<div class="ap-note" id="ap-lcount"></div><div class="ap-card" id="ap-llist"></div><div id="ap-lmore"></div>';
   el.innerHTML = h;
   $$('[data-lcat]', el).forEach((b) => b.addEventListener('click', () => { sub.cat = b.dataset.lcat; sub.n = 30; libExView(el); }));
+  { const bk = $('#lb-back', el); if (bk) bk.addEventListener('click', () => { sub.cat = ''; sub.eqp = ''; sub.mus = ''; sub.q = ''; sub.all = false; libExView(el); }); }
   $('#ap-lmus', el).addEventListener('change', (e) => { sub.mus = e.target.value; sub.n = 30; paintEx(el); });
   $('#ap-leq', el).addEventListener('change', (e) => { sub.eqp = e.target.value; sub.n = 30; paintEx(el); });
   $('#ap-lq', el).addEventListener('input', (e) => { sub.q = e.target.value; sub.n = 30; paintEx(el); });
@@ -2408,7 +2480,8 @@ async function libTplView(el) {
   if (sub.openT) return tplDetail(el, tplAll.find((t) => t.id === sub.openT));
   const groups = Array.from(new Set(tplAll.map((t) => t.group))).filter(Boolean);
   let h = '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('دوّر: مبتدئ، كرة قدم، ظهر...', 'Search: beginner, football, back...')) + '" value="' + esc(sub.q || '') + '"></div>';
-  h += chips([['', L('الكل', 'All')]].concat(groups.map((g) => [g, SPORT_GROUPS[g] ? nameOf(SPORT_GROUPS[g]) : g])), sub.grp || '', 'lgrp');
+  const GIMG = { none: 'cat-functional', endurance: 'sp-marathon', team: 'sp-futsal', racket: 'sp-padel', combat: 'sp-kickboxing', strength: 'sp-powerlifting', athletics: 'sp-sprint', water: 'sp-water_polo', gymnastic: 'sp-calisthenics', winter: 'sp-skiing', other: 'sp-parkour' };
+  h += '<div class="lb-grid">' + [['', L('الكل', 'All')]].concat(groups.map((g) => [g, SPORT_GROUPS[g] ? nameOf(SPORT_GROUPS[g]) : g])).map((g) => '<button type="button" class="lb-tile' + ((sub.grp || '') === g[0] ? ' on' : '') + '" data-lgrp="' + esc(g[0]) + '">' + (GIMG[g[0]] ? '<img loading="lazy" decoding="async" alt="" src="adam-images/ad-' + GIMG[g[0]] + '.jpg">' : '<i></i>') + '<span>' + esc(g[1]) + '</span></button>').join('') + '</div>';
   h += '<div class="ap-note" id="ap-lcount"></div><div class="ap-card" id="ap-llist"></div><div id="ap-lmore"></div>';
   el.innerHTML = h;
   $$('[data-lgrp]', el).forEach((b) => b.addEventListener('click', () => { sub.grp = b.dataset.lgrp; sub.n = 30; libTplView(el); }));

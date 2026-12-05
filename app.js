@@ -172,7 +172,7 @@ const TEXT = {
     legal_privacy: 'الخصوصية',
     legal_terms: 'الشروط',
     legal_support: 'الدعم',
-    legal_owner: 'ADAM — إدارة المدرب أحمد عناني · مصر',
+    legal_owner: 'ADAM',
     native_sub_note: 'إدارة الاشتراك والدفع مش متاحة داخل التطبيق.',
     delete_account_btn: 'حذف حسابي',
     delacc_title: 'حذف حسابك نهائيًا',
@@ -745,6 +745,8 @@ const TEXT = {
     ib_visceral: 'الدهون الحشوية (مستوى)',
     ib_water: 'نسبة الماء بالجسم %',
     ib_notes: 'ملاحظات (اختياري)',
+    ib_more: 'تفاصيل أكتر (اختياري)',
+    fld_date: 'التاريخ',
     ib_save_btn: '+ حفظ القياس',
     ib_saved_msg: 'تم حفظ القياس',
     ib_history_title: 'سجل القياسات',
@@ -841,6 +843,12 @@ const TEXT = {
     exs_loading: 'بنحمّل التفاصيل...',
     exs_animated: 'البداية والنهاية',
     exs_add: 'أضف للبرنامج',
+    exs_share_title: 'ابعت التمرين',
+    exs_share_coach: 'لمدربي',
+    exs_share_friend: 'لصديق',
+    exs_share_text: 'شوف التمرين ده على ADAM: ',
+    exs_share_copied: 'اللينك اتنسخ',
+    welcome_lib_btn: 'مكتبة التمارين',
     exs_prescribe: 'الوصفة',
     exs_howto: 'طريقة الأداء',
     exs_cues: 'نصايح الأداء',
@@ -882,6 +890,9 @@ const TEXT = {
     verify_text: 'بعتنا رسالة على {email}. افتحها ودوس على اللينك اللي جواها، وبعدين ارجع هنا.',
     verify_why: 'ده عشان نتأكد إن الإيميل بتاعك فعلًا — رسايل فريقك وإشعاراتك هتوصل عليه.',
     verify_spam: 'مش لاقي الرسالة؟ بص في الـ Spam أو الرسايل غير المرغوب فيها.',
+    verify_coach_note: 'مدربك ضافك على ADAM، وبياناتك مقفولة لحد ما تأكّد إيميلك. أكّده من الرسالة وهتفتحلك على طول.',
+    verify_resent_auto: 'بعتنالك الرسالة تاني لوحدنا. بص في الـ Spam برضه.',
+    err_invalid_email: 'اكتب إيميل صحيح.',
     verify_done_btn: 'أكّدت خلاص',
     verify_resend_btn: 'ابعت الرسالة تاني',
     verify_resend_wait: 'تقدر تبعت تاني بعد {n} ثانية',
@@ -3093,7 +3104,7 @@ const TEXT = {
     legal_privacy: 'Privacy',
     legal_terms: 'Terms',
     legal_support: 'Support',
-    legal_owner: 'ADAM — operated by coach Ahmed Enany · Egypt',
+    legal_owner: 'ADAM',
     native_sub_note: 'Subscription and payment management is not available inside the app.',
     delete_account_btn: 'Delete my account',
     delacc_title: 'Delete your account permanently',
@@ -3665,6 +3676,8 @@ const TEXT = {
     ib_visceral: 'Visceral fat (level)',
     ib_water: 'Body water %',
     ib_notes: 'Notes (optional)',
+    ib_more: 'More details (optional)',
+    fld_date: 'Date',
     ib_save_btn: '+ Save measurement',
     ib_saved_msg: 'Measurement saved',
     ib_history_title: 'Measurement history',
@@ -3761,6 +3774,12 @@ const TEXT = {
     exs_loading: 'Loading details...',
     exs_animated: 'Start and end position',
     exs_add: 'Add to program',
+    exs_share_title: 'Send this exercise',
+    exs_share_coach: 'To my coach',
+    exs_share_friend: 'To a friend',
+    exs_share_text: 'Check this exercise on ADAM: ',
+    exs_share_copied: 'Link copied',
+    welcome_lib_btn: 'Exercise library',
     exs_prescribe: 'Prescription',
     exs_howto: 'How to do it',
     exs_cues: 'Coaching cues',
@@ -3802,6 +3821,9 @@ const TEXT = {
     verify_text: 'We sent a message to {email}. Open it, tap the link inside, then come back here.',
     verify_why: 'This makes sure the email is really yours — your team’s messages and your notifications go there.',
     verify_spam: 'Can’t find it? Check your Spam or Junk folder.',
+    verify_coach_note: 'Your coach added you to ADAM, and your data stays locked until you verify your email. Verify it from the message and it opens right away.',
+    verify_resent_auto: 'We sent the message again automatically. Check your Spam folder too.',
+    err_invalid_email: 'Enter a valid email.',
     verify_done_btn: 'I’ve confirmed',
     verify_resend_btn: 'Send it again',
     verify_resend_wait: 'You can resend in {n} seconds',
@@ -6011,6 +6033,7 @@ function errText(error) {
   if (code === 'permission-denied') return t('err_permission');
   if (code === 'unavailable' || code === 'auth/network-request-failed') return t('err_network');
   if (code === 'timeout') return t('err_timeout');
+  if (code === 'auth/invalid-email') return t('err_invalid_email');
   return t('problem') + ((error && error.message) || '');
 }
 
@@ -6098,6 +6121,25 @@ function daysMini() {
 
 const langButton = document.getElementById('lang-btn');
 
+/* كل خانة في الحاسبات والمتابعة ليها عنوان ثابت فوقها: الـ placeholder بيختفي أول ما العميل يكتب
+   فبينسى الخانة دي كانت إيه (والكلمة كانت بتتقص على الموبايل). بنستخدم نفس النصوص الموجودة */
+function adamFieldLabels() {
+  document.querySelectorAll('#calculators-screen input[data-t-ph], #progress-screen input[data-t-ph], #progress-screen select[data-t-lbl]').forEach(function (inp) {
+    let wrap = inp.parentElement;
+    if (!wrap || !wrap.classList.contains('fld')) {
+      wrap = document.createElement('label');
+      wrap.className = 'fld';
+      const cap = document.createElement('span');
+      cap.className = 'fld-lbl';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(cap);
+      wrap.appendChild(inp);
+    }
+    const cap = wrap.querySelector('.fld-lbl');
+    if (cap) cap.textContent = inp.getAttribute('data-t-lbl') ? t(inp.getAttribute('data-t-lbl')) : (inp.placeholder || '');
+  });
+}
+
 function applyLanguage() {
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
@@ -6110,6 +6152,7 @@ function applyLanguage() {
   document.querySelectorAll('[data-t-ph]').forEach(function (node) {
     node.placeholder = t(node.getAttribute('data-t-ph'));
   });
+  adamFieldLabels();
 
   document.querySelectorAll('[data-t-title]').forEach(function (node) {
     const text = t(node.getAttribute('data-t-title'));
@@ -7763,6 +7806,11 @@ delAccountButton.addEventListener('click', function () {
 });
 
 onAuthStateChanged(auth, async function (user) {
+  // شريط التمرين المصغّر بتاع حساب تاني (أو بعد الخروج) لازم يختفي
+  try {
+    const who = ((user && user.email) || '').toLowerCase();
+    if (!who || (fx.owner && fx.owner !== who)) { fxHideMini(); fx.owner = ''; }
+  } catch (e) { /* تجاهل */ }
   try { await routeUser(user); } finally { hideBootSplash(); }
 });
 
@@ -7853,7 +7901,7 @@ async function routeUser(user) {
   /* J1: فشل قراءة المتخصص مش معناه «عميل جديد»: شاشة إعادة محاولة بدل التحويل للتسجيل.
      استثناء: إيميل مش مؤكد + رفض صلاحية = مسار التأكيد (مش تسجيل، ومش حلقة إعادة محاولة) */
   if (providerReadFailed) {
-    if (user.emailVerified === false && providerReadError && providerReadError.code === 'permission-denied') { showVerifyScreen(user); return; }
+    if (user.emailVerified === false && providerReadError && providerReadError.code === 'permission-denied') { showVerifyScreen(user, 'denied'); return; }
     showLoadError(); return;
   }
 
@@ -7914,7 +7962,7 @@ async function routeUser(user) {
       clientDoc = null;
       /* مستند اتعمل له من مدرب قبل ما يسجّل = لازم يأكد إيميله الأول */
       if (user.emailVerified === false && error && error.code === 'permission-denied') {
-        showVerifyScreen(user);
+        showVerifyScreen(user, 'denied');
         return;
       }
       /* J1: أي فشل قراءة تاني = حالة مجهولة، مش حساب جديد (ما نكتبش trialStartedAt على عميل موجود) */
@@ -10180,6 +10228,7 @@ function showCoachDay() {
 
     const head = document.createElement('div');
     head.className = 'section-head';
+    { const sp = adamImgEl('sec', key, 'sec-photo'); if (sp) head.appendChild(sp); }
 
     const title = document.createElement('div');
     title.className = 'section-name';
@@ -17657,7 +17706,7 @@ document.getElementById('focus-log-toggle').addEventListener('click', function (
    أدوات وضع التمرين: تصغير، مؤقت راحة، تذكير بالتسجيل، أغاني
    كلها اختيارية ومابتغيّرش بيانات البرنامج
    ============================================================ */
-const fx = { restEnd: 0, workStart: 0, tick: 0, remind: 0, mini: false };
+const fx = { restEnd: 0, workStart: 0, tick: 0, remind: 0, mini: false, owner: '' };
 
 function fxGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
 function fxSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -17716,11 +17765,14 @@ function fxHideMini() {
   fx.mini = false;
   const m = document.getElementById('focus-mini');
   if (m) m.classList.add('hidden');
+  document.body.classList.remove('fx-mini-on');
 }
 
 function fxMinimize() {
   if (!focusEntry()) return;
   fx.mini = true;
+  fx.owner = ((auth.currentUser && auth.currentUser.email) || '').toLowerCase();
+  document.body.classList.add('fx-mini-on'); // مساحة تحت الصفحة عشان الشريط ميغطيش المحتوى
   focusMode.classList.add('hidden');
   document.body.classList.remove('focus-open');
   showClientDay();
@@ -18724,6 +18776,7 @@ function showClientDay() {
 
       const head = document.createElement('div');
       head.className = 'section-head';
+      { const sp = adamImgEl('sec', key, 'sec-photo'); if (sp) head.appendChild(sp); }
 
       const title = document.createElement('div');
       title.className = 'section-name';
@@ -23009,6 +23062,14 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 function adamOpenGuest() {
   import('./adam-plus.js').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
+(function () {
+  ['welcome-lib-btn', 'hero2-lib-btn'].forEach(function (id) {
+    var lb = document.getElementById(id);
+    if (lb) lb.addEventListener('click', function () {
+      import('./adam-plus.js').then(function (m) { m.open('libex'); }).catch(function (e) { if (window.console) console.error(e); });
+    });
+  });
+})();
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
   if (gb) gb.addEventListener('click', adamOpenGuest);
@@ -24481,7 +24542,9 @@ function renderChoiceRows(container, keys, iconMap, labelFn, currentValue, onPic
     icon.className = 'choice-icon';
     // الخرايط القديمة بتحط SVG جاهز، والجديدة بتحط اسم أيقونة من UI_ICONS
     const art = iconMap[key];
-    if (typeof art === 'string' && art.charAt(0) === '<') icon.innerHTML = art;
+    const photo = container === obSportRows ? adamImgEl('sp', key, 'choice-photo') : null;
+    if (photo) { icon.classList.add('has-photo'); icon.appendChild(photo); }
+    else if (typeof art === 'string' && art.charAt(0) === '<') icon.innerHTML = art;
     else if (UI_ICONS[art]) icon.appendChild(iconSvg(art, 'ui-icon'));
     else icon.textContent = art;
     row.appendChild(icon);
@@ -24976,15 +25039,47 @@ function sportGroupIconMap() {
   return map;
 }
 
+/* صورة تمثّل كل نوع رياضة (من صور ADAM) */
+const SPORT_GROUP_IMG = { none: 'cat-functional', endurance: 'sp-marathon', team: 'sp-futsal', racket: 'sp-padel', combat: 'sp-kickboxing', strength: 'sp-powerlifting', athletics: 'sp-sprint', water: 'sp-water_polo', gymnastic: 'sp-calisthenics', winter: 'sp-skiing', other: 'sp-parkour' };
+
 function renderSportGroupDial() {
-  renderChoiceDial('sport-group-ring', 'sport-group-center', SPORT_GROUP_KEYS, sportGroupIconMap(), sportGroupName, selectedSportGroup, t('pick_sport_group'), function (key) {
-    if (selectedSportGroup !== key) {
-      selectedSportGroup = key;
-      obSport.value = '';
+  const dial = document.getElementById('sport-group-dial');
+  if (!dial) return;
+  dial.classList.add('hidden');
+  let grid = document.getElementById('sport-group-grid');
+  if (!grid) {
+    grid = document.createElement('div');
+    grid.id = 'sport-group-grid';
+    grid.className = 'sg-grid';
+    dial.parentNode.appendChild(grid);
+  }
+  grid.innerHTML = '';
+  SPORT_GROUP_KEYS.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sg-tile' + (key === selectedSportGroup ? ' on' : '');
+    const im = SPORT_GROUP_IMG[key];
+    if (im) {
+      const img = document.createElement('img');
+      img.src = 'adam-images/ad-' + im + '.jpg';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      b.appendChild(img);
     }
-    renderSportGroupDial();
-    renderSportRows();
-  }, dialRadius() + 14);
+    const sp = document.createElement('span');
+    sp.textContent = sportGroupName(key);
+    b.appendChild(sp);
+    b.addEventListener('click', function () {
+      if (selectedSportGroup !== key) {
+        selectedSportGroup = key;
+        obSport.value = '';
+      }
+      renderSportGroupDial();
+      renderSportRows();
+    });
+    grid.appendChild(b);
+  });
 }
 
 function renderSportRows() {
@@ -25127,6 +25222,28 @@ function toggleInList(list, key) {
   const i = list.indexOf(key);
   if (i === -1) list.push(key);
   else list.splice(i, 1);
+}
+
+
+/* ---------- صور ADAM (رياضات / أدوات / تصنيفات / أقسام) ---------- */
+const ADAM_IMG_KEYS = {"sp":["archery","badminton","baseball","beach_volley","bjj","bodybuilding","bowling","calisthenics","cheerleading","climbing","cricket","crossfit","dance","diving","equestrian","fencing","freediving","futsal","golf","handball","high_jump","hockey","hurdles","hyrox","ice_skating","javelin","judo","karate","kickboxing","kids_sports","kitesurf","kungfu","long_jump","marathon","middle_dist","mma","muaythai","padel","para_sports","parkour","pilates","powerlifting","rugby","shooting","shot_put","skating","skiing","snooker","sprint","squash","strongman","surfing","table_tennis","taekwondo","trail_running","triathlon","walking","water_polo","weightlifting","wrestling","wushu","yoga"],"cat":["agility","athletic","conditioning","core","crossfit","functional","mobility","plyometrics","rehab","speed","strength","tactical","testing","track","warmup"],"eq":["balanceboard","battlerope","bodyonly","box","ladder","miniband","sandbag","suspension","wall"],"sec":["cardio","flexibility","main","mobility","warmup"],"mv":["bench","curl"]};
+/* بيرجّع رابط الصورة لو موجودة، وإلا null (من غير صورة مكسورة) */
+function adamImgUrl(kind, key) {
+  const list = ADAM_IMG_KEYS[kind];
+  const k = String(key || '').toLowerCase().replace(/[\s-]+/g, '');
+  const hit = list && list.find(function (x) { return x.replace(/_/g, '') === k.replace(/_/g, ''); });
+  return hit ? 'adam-images/ad-' + kind + '-' + hit + '.jpg' : null;
+}
+function adamImgEl(kind, key, cls) {
+  const url = adamImgUrl(kind, key);
+  if (!url) return null;
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.className = cls || 'adam-photo';
+  return img;
 }
 
 function renderMultiRows(container, keys, iconMap, labelFn, chosen, onPick) {
@@ -33756,7 +33873,9 @@ function verifySoftStart(user) {
   const email = (user.email || '').toLowerCase();
   let sent = '';
   try { sent = localStorage.getItem('adam-verify-sent:' + email) || ''; } catch (e) { sent = ''; }
-  if (!sent && verifySentFor !== email) {
+  const lastTs = Date.parse(sent);
+  const stale = !sent || isNaN(lastTs) || (Date.now() - lastTs) > 24 * 3600 * 1000;
+  if (stale && verifySentFor !== email) {
     verifySentFor = email;
     try { localStorage.setItem('adam-verify-sent:' + email, new Date().toISOString()); } catch (e) { /* عادي */ }
     sendVerifyMail(user, null);
@@ -33890,10 +34009,25 @@ function paintVerifyCooldown() {
   }
 }
 
-function showVerifyScreen(user) {
+var verifyAutoTimer = null;
+function showVerifyScreen(user, reason) {
   verifyUser = user;
   showScreen(document.getElementById('verify-screen'));
   document.getElementById('verify-message').textContent = '';
+  // لو الشاشة ظهرت عشان القواعد رفضت القراءة (مدرب ضاف العميل مثلًا) بنشرح السبب بدل خطأ صلاحيات
+  const note = document.getElementById('verify-coach-note');
+  if (note) note.classList.toggle('hidden', reason !== 'denied');
+  // لو لسه واقف على الشاشة بعد ٣ دقايق: نعيد الإرسال لوحدنا مرة (الرسالة ساعات بتروح Spam)
+  clearTimeout(verifyAutoTimer);
+  verifyAutoTimer = setTimeout(function () {
+    const scr = document.getElementById('verify-screen');
+    const u = auth.currentUser;
+    if (!scr || scr.classList.contains('hidden') || !u || u.emailVerified !== false) return;
+    sendVerifyMail(u, null).then(function () {
+      const m = document.getElementById('verify-message');
+      if (m && Date.now() < verifyCooldownUntil) m.textContent = t('verify_resent_auto');
+    });
+  }, 180000);
   paintVerifyText();
   paintVerifyCooldown();
   // أول مرة نشوف الحساب ده في الجلسة دي: نبعت الرسالة تلقائي
@@ -35145,6 +35279,35 @@ async function openExerciseSheet(ex) {
   });
   actions.appendChild(addBtn);
   body.appendChild(actions);
+
+  /* إرسال التمرين: للمدرب (بيفتح الشات والرسالة جاهزة والعميل هو اللي يدوس إرسال) أو لصديق (مشاركة أو نسخ لينك) */
+  const shareUrl = location.origin + '/?ex=' + encodeURIComponent(ex.id);
+  const shareText = t('exs_share_text') + exerciseLibName(ex);
+  const share = el('div', 'exs-share');
+  share.appendChild(el('h4', 'exs-h', t('exs_share_title')));
+  const srow = el('div', 'exs-share-row');
+  if (typeof clientEmail !== 'undefined' && clientEmail && !chatViewerIsCoach()) {
+    const cb = el('button', 'secondary', t('exs_share_coach'));
+    cb.type = 'button';
+    cb.addEventListener('click', function () {
+      closeExSheet();
+      openChatTeam(clientEmail, clientScreen);
+      setTimeout(function () { chatInput.value = shareText + '\n' + shareUrl; chatInput.focus(); }, 250);
+    });
+    srow.appendChild(cb);
+  }
+  const fb = el('button', 'secondary', t('exs_share_friend'));
+  fb.type = 'button';
+  fb.addEventListener('click', async function () {
+    try {
+      if (navigator.share) { await navigator.share({ title: exerciseLibName(ex), text: shareText, url: shareUrl }); return; }
+      await navigator.clipboard.writeText(shareText + '\n' + shareUrl);
+      fb.textContent = t('exs_share_copied');
+    } catch (e) { /* العميل لغى المشاركة */ }
+  });
+  srow.appendChild(fb);
+  share.appendChild(srow);
+  body.appendChild(share);
 }
 
 /* ---------- الشيت: الوصفة ---------- */
@@ -40778,6 +40941,7 @@ function ibExtraChips(extra) {
         if (v.date) ibDateInput.value = v.date;
         put(ibWeightInput, v.weight);
         put(ibBodyfatInput, v.bodyFat);
+        { const mo = document.getElementById('ib-more'); if (mo) mo.open = true; }
         put(ibMuscleInput, v.muscleMass);
         put(ibVisceralInput, v.visceralFat);
         put(ibWaterInput, v.bodyWater);
@@ -46203,4 +46367,19 @@ async function backfillTeamEmails(docs) {
     el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* لينك تمرين مبعوت من صديق أو مدرب (?ex=ID): بيفتح شيت التمرين من غير حساب */
+(function () {
+  try {
+    const id = new URLSearchParams(location.search).get('ex');
+    if (!id || !/^[A-Za-z0-9_.-]{1,80}$/.test(id)) return;
+    window.addEventListener('load', function () {
+      setTimeout(async function () {
+        try { await ensureExtraLibrary(); } catch (e) {}
+        const ex = libraryEntryById(id);
+        if (ex) openExerciseSheet(ex);
+      }, 1200);
+    });
+  } catch (e) { /* تجاهل */ }
 })();
