@@ -74,6 +74,14 @@ export const FOOD_LIBRARY_EXTRA = [
   { id: 'almond_butter',     cat: 'fat', ar: 'زبدة لوز',                      en: 'Almond butter',               c: 614, p: 21,   cb: 19,   f: 56 },
   { id: 'hazelnut_spread',   cat: 'fat', ar: 'شوكولاتة بالبندق (نوتيلا)',     en: 'Chocolate hazelnut spread',   c: 539, p: 6.3,  cb: 57.5, f: 31 },
   { id: 'toum',              cat: 'fat', ar: 'تومية (صوص توم)',               en: 'Toum (garlic sauce)',         c: 600, p: 1,    cb: 5,    f: 64 },
+  /* زيوت الطبخ المنتشرة في السوق المصري — كلها دهون صافية تقريبًا، فالفرق
+     في نوع الدهون مش في السعرات. القيم من جداول USDA لكل 100 جم. */
+  { id: 'soybean_oil',       cat: 'fat', ar: 'زيت صويا',                      en: 'Soybean oil',                 c: 884, p: 0,    cb: 0,    f: 100 },
+  { id: 'corn_oil',          cat: 'fat', ar: 'زيت ذرة',                       en: 'Corn oil',                    c: 900, p: 0,    cb: 0,    f: 100 },
+  { id: 'blend_oil',         cat: 'fat', ar: 'زيت خليط (صويا وعباد)',         en: 'Blended vegetable oil',       c: 884, p: 0,    cb: 0,    f: 100 },
+  { id: 'cottonseed_oil',    cat: 'fat', ar: 'زيت بذرة القطن',                en: 'Cottonseed oil',              c: 884, p: 0,    cb: 0,    f: 100 },
+  { id: 'canola_oil',        cat: 'fat', ar: 'زيت كانولا',                    en: 'Canola oil',                  c: 884, p: 0,    cb: 0,    f: 100 },
+  { id: 'veg_ghee',          cat: 'fat', ar: 'سمن نباتي',                     en: 'Vegetable ghee (shortening)', c: 884, p: 0,    cb: 0,    f: 100 },
 
   /* ---------------- أكلات مصرية وبيتي ---------------- */
   { id: 'mahshi_kousa',      cat: 'dish', ar: 'محشي كوسة',                    en: 'Stuffed zucchini',            c: 110, p: 2.5,  cb: 16,   f: 4 },
@@ -227,6 +235,12 @@ export const FOOD_SERVINGS_EXTRA = {
   almond_butter:     [['tbsp', 16], ['thumb', 12]],
   hazelnut_spread:   [['tbsp', 19], ['tsp', 7]],
   toum:              [['tbsp', 15], ['tsp', 5]],
+  soybean_oil:       [['tbsp', 14], ['tsp', 4.5]],
+  corn_oil:          [['tbsp', 14], ['tsp', 4.5]],
+  blend_oil:         [['tbsp', 14], ['tsp', 4.5]],
+  cottonseed_oil:    [['tbsp', 14], ['tsp', 4.5]],
+  canola_oil:        [['tbsp', 14], ['tsp', 4.5]],
+  veg_ghee:          [['tbsp', 13], ['tsp', 4.5]],
 
   /* أكلات */
   mahshi_kousa:      [['piece', 70], ['plate', 250]],
