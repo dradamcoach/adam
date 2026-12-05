@@ -836,6 +836,17 @@ const TEXT = {
     level_2: 'متوسط',
     level_3: 'متقدم',
     lib_media_only: 'بصورة بس',
+    mm_btn: 'خريطة العضلات',
+    mm_male: 'رجل',
+    mm_female: 'ست',
+    mm_front: 'من قدام',
+    mm_back: 'من ورا',
+    mm_hint: 'دوس على عضلة تشوف تمارينها',
+    mm_primary: 'بتدرّبها أساسي',
+    mm_secondary: 'بتشتغل معاها',
+    mm_clear: 'مسح الاختيار',
+    mm_err: 'مقدرناش نفتح الخريطة دلوقتي',
+    mm_selected: 'العضلة:',
     lib_safe_only: 'مناسب للعميل',
     lib_credits_link: 'حقوق الصور',
     quick_add: 'إضافة سريعة',
@@ -3767,6 +3778,17 @@ const TEXT = {
     level_2: 'Intermediate',
     level_3: 'Advanced',
     lib_media_only: 'With image only',
+    mm_btn: 'Muscle map',
+    mm_male: 'Male',
+    mm_female: 'Female',
+    mm_front: 'Front',
+    mm_back: 'Back',
+    mm_hint: 'Tap a muscle to see its exercises',
+    mm_primary: 'Main muscle',
+    mm_secondary: 'Also works',
+    mm_clear: 'Clear selection',
+    mm_err: 'Could not open the map right now',
+    mm_selected: 'Muscle:',
     lib_safe_only: 'Safe for this client',
     lib_credits_link: 'Image credits',
     quick_add: 'Quick add',
@@ -6595,6 +6617,8 @@ const mylibScreen = document.getElementById('mylib-screen');
 const clientScreen = document.getElementById('client-screen');
 let coachPreviewOn = false; // معاينة كمدرب (للمالك فقط)
 let previewMode = false; // معاينة كعميل (للمالك فقط)
+function personalFlagGet() { try { return localStorage.getItem('adam_personal') || ''; } catch (e) { return ''; } }
+function personalFlagSet(v) { try { if (v) localStorage.setItem('adam_personal', v); else localStorage.removeItem('adam_personal'); } catch (e) {} }
 let personalMode = false; // «أنا كعميل»: المدرب/المتخصص/العامل يستخدم ADAM لنفسه ببياناته الحقيقية
 const foodScreen = document.getElementById('food-screen');
 const supplementsScreen = document.getElementById('supplements-screen');
@@ -7384,7 +7408,7 @@ function showScreen(screen) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
-  if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
+  if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; personalFlagSet(''); paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen);
   const delAccBtn = document.getElementById('delete-account-btn');
@@ -7732,7 +7756,7 @@ async function wipeOwnAccount(email) {
   await killSub('chats', 'messages');
   await killSub('inbody', 'scans');
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
-  for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
+  for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
     try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
   }
   // مستند العميل (clients) آخر واحد وبس لو كل اللي قبله اتمسح: لو أي مسح فشل بنسيبه
@@ -7868,6 +7892,7 @@ document.getElementById('load-error-retry').addEventListener('click', async func
 async function routeUser(user) {
   if (!user) {
     routeSeq++;
+    personalFlagSet('');
     currentProviderEmail = '';
     currentProviderSpecialty = '';
     currentProviderSpecialties = [];
@@ -7944,6 +7969,7 @@ async function routeUser(user) {
     // المنصة لمتخصص من غير تخصص. لو المستند موجود فعلاً (كوتش تاني
     // مُضاف بتخصص coach) فالتحديث آمن عادي
     if (providerData) touchProviderActivity(email);
+    if (personalFlagGet() === email) startPersonalClient();
   } else if (providerData) {
     currentProviderEmail = email;
     currentProviderSpecialties = loginSpecs;
@@ -7953,6 +7979,7 @@ async function routeUser(user) {
     showScreen(clientsScreen);
     loadClients();
     touchProviderActivity(email);
+    if (personalFlagGet() === email) startPersonalClient();
   } else {
     let clientDoc = null;
     const clientRes = await clientRead;
@@ -11174,6 +11201,36 @@ if (deleteMyTemplateBtn) {
 }
 
 sportTemplatePick.addEventListener('change', refreshMyTemplateButtons);
+sportTemplatePick.addEventListener('change', renderTemplatePhoto);
+
+/* صورة القالب المختار (رياضته أو نوعه) تحت القايمة — إضافة على الاختيار الموجود */
+const TPL_GROUP_IMG = { none: 'cat-functional', endurance: 'sp-marathon', team: 'sp-futsal', racket: 'sp-padel', combat: 'sp-kickboxing', strength: 'sp-powerlifting', athletics: 'sp-sprint', water: 'sp-water_polo', gymnastic: 'sp-calisthenics', winter: 'sp-skiing', other: 'sp-parkour' };
+function renderTemplatePhoto() {
+  let box = document.getElementById('sport-template-photo');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'sport-template-photo';
+    box.className = 'tpl-photo hidden';
+    sportTemplatePick.parentNode.insertBefore(box, sportTemplatePick.nextSibling);
+  }
+  box.innerHTML = '';
+  const tpl = templateById(sportTemplatePick.value);
+  if (!tpl) { box.classList.add('hidden'); return; }
+  let img = tpl.sport ? adamImgEl('sp', tpl.sport, 'tpl-photo-img') : null;
+  if (!img && TPL_GROUP_IMG[tpl.group]) {
+    img = document.createElement('img');
+    img.src = 'adam-images/ad-' + TPL_GROUP_IMG[tpl.group] + '.jpg';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.className = 'tpl-photo-img';
+  }
+  if (!img) { box.classList.add('hidden'); return; }
+  box.appendChild(img);
+  const cap = document.createElement('span');
+  cap.textContent = templateTitle(tpl);
+  box.appendChild(cap);
+  box.classList.remove('hidden');
+}
 
 coachSport.addEventListener('change', async function () {
   currentClientSport = coachSport.value;
@@ -11451,6 +11508,24 @@ function mergeRemoteLibrary(remote) {
   remoteLeftovers = merged;
   rebuildLibraryData();
 
+  // الأسماء العربية (مسودة معتمدة الأسلوب) لتمارين المكتبة الخارجية — ملف بيانات مستقل
+  import('./library/db-names-ar.js').then(function (mod) {
+    const names = mod.DB_NAMES_AR || {};
+    let touched = 0;
+    remoteLeftovers.forEach(function (ex) {
+      const n = names[ex.id];
+      if (!n) return;
+      ex.name = { ar: n[0], en: ex.name.en };
+      ex.howTo = { ar: n[1], en: (ex.howTo && ex.howTo.en) || '' };
+      delete ex._prepped; delete ex._nameN;
+      touched++;
+    });
+    if (touched) {
+      rebuildLibraryData();
+      if (typeof renderLibrary === 'function' && document.getElementById('library-screen') && !document.getElementById('library-screen').classList.contains('hidden')) renderLibrary();
+    }
+  }).catch(function () { /* الأسماء الإنجليزي بتفضل شغالة */ });
+
   /*
    * مرحلة تانية: التمارين العربية اللي اسمها الإنجليزي مش مطابق حرفيًا
    * لاسم في المكتبة الكبيرة (زي "Barbell Bench Press" مقابل
@@ -11675,6 +11750,8 @@ function rebuildLibraryFilters() {
     libEquip.appendChild(option);
   });
 
+  renderEquipStrip(equipment);
+
   if (levelSel) {
     levelSel.innerHTML = '';
     [['', t('lib_all_levels')], ['1', t('level_1')], ['2', t('level_2')], ['3', t('level_3')]].forEach(function (o) {
@@ -11722,6 +11799,40 @@ function categoryIconSvg(key) {
   return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
 }
 
+/* شريط أدوات بالصور فوق الفلاتر: بيضيف على القايمة مش بيشيلها. الأدوات اللي ليها صورة بس */
+function renderEquipStrip(equipment) {
+  let strip = document.getElementById('lib-eq-strip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'lib-eq-strip';
+    strip.className = 'photo-strip';
+    const filters = libEquip.closest('.filters');
+    if (!filters || !filters.parentNode) return;
+    filters.parentNode.insertBefore(strip, filters);
+  }
+  strip.innerHTML = '';
+  const withImg = equipment.filter(function (k) { return adamImgUrl('eq', k); });
+  if (!withImg.length) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+  withImg.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ps-item' + (libEquip.value === key ? ' on' : '');
+    b.appendChild(adamImgEl('eq', key, 'ps-img'));
+    const sp = document.createElement('span');
+    sp.textContent = equipName(key);
+    b.appendChild(sp);
+    b.addEventListener('click', function () {
+      libEquip.value = (libEquip.value === key) ? '' : key;
+      resetLibPage();
+      renderLibrary();
+      Array.prototype.forEach.call(strip.children, function (c) { c.classList.remove('on'); });
+      if (libEquip.value === key) b.classList.add('on');
+    });
+    strip.appendChild(b);
+  });
+}
+
 function renderCategoryChips(categories) {
   libChips.innerHTML = '';
 
@@ -11734,7 +11845,8 @@ function renderCategoryChips(categories) {
 
     const icon = document.createElement('span');
     icon.className = 'inline-icon';
-    icon.innerHTML = categoryIconSvg(key);
+    const catPhoto = key ? adamImgEl('cat', key, 'chip-photo') : null;
+    if (catPhoto) icon.appendChild(catPhoto); else icon.innerHTML = categoryIconSvg(key);
     chip.appendChild(icon);
 
     const label = document.createElement('span');
@@ -11787,6 +11899,10 @@ function renderSubChips() {
  */
 const LIB_PAGE = 60;
 let libShown = LIB_PAGE;
+/* خريطة العضلات: العضلة المختارة (id) وبيانات الخريطة بعد ما تتحمّل */
+let mmSel = '';
+let mmData = null;
+const mmRankById = {};
 
 function resetLibPage() { libShown = LIB_PAGE; }
 
@@ -11805,9 +11921,18 @@ function renderLibrary() {
   const scored = [];
   libraryData.forEach(function (exercise, index) {
     prepLibEntry(exercise);
-    if (category && exercise._g !== category) return;
-    if (libActiveSub && exercise._s !== libActiveSub) return;
+    if (exercise._dupOf) return; // نسخة مكررة بتظهر مرة واحدة تحت التمرين الأساسي (ex_)
+    if (!mmSel && category && exercise._g !== category && (exercise._also || []).indexOf(category) === -1) return;
+    if (!mmSel && libActiveSub && exercise._s !== libActiveSub && (exercise._alsoSub || []).indexOf(libActiveSub) === -1) return;
     if (muscle && (exercise.primaryMuscles || []).indexOf(muscle) === -1) return;
+    let mmRank = 0;
+    if (mmSel) {
+      const mm = mmData && mmData.MM_MAP[exercise.id];
+      if (!mm) return;
+      mmRank = mm[0].indexOf(mmSel) !== -1 ? 0 : (mm[1].indexOf(mmSel) !== -1 ? 1 : -1);
+      if (mmRank < 0) return;
+      mmRankById[exercise.id] = mmRank;
+    }
     if (equip && exercise.equipment !== equip) return;
     if (level && String(exercise.level || '') !== level) return;
     if (libMediaOnly && !exercise._media && !(exercise.images && exercise.images.length) && !libraryImageFor('exercise_' + exercise.id)) return;
@@ -11825,9 +11950,10 @@ function renderLibrary() {
       if (exercise._nameN.indexOf(q) === 0) score += 30;
       else if (exercise._nameN.indexOf(q) !== -1) score += 15;
     }
-    scored.push({ ex: exercise, score: score, index: index });
+    scored.push({ ex: exercise, score: score, index: index, rank: mmRank });
   });
-  if (tokens.length) scored.sort(function (a, b) { return (b.score - a.score) || (a.index - b.index); });
+  if (mmSel) scored.sort(function (a, b) { return (a.rank - b.rank) || (b.score - a.score) || (a.index - b.index); });
+  else if (tokens.length) scored.sort(function (a, b) { return (b.score - a.score) || (a.index - b.index); });
   const matches = scored.map(function (row) { return row.ex; });
 
   libGrid.innerHTML = '';
@@ -11837,6 +11963,7 @@ function renderLibrary() {
     const card = document.createElement('div');
     card.className = 'ex-card';
     card.setAttribute('data-id', exercise.id);
+    if (mmSel && mmRankById[exercise.id] === 1) { card.classList.add('mm-sec'); card.setAttribute('data-mm', t('mm_secondary')); }
 
     const libImageKey = 'exercise_' + exercise.id;
     const libPhoto = libraryImageFor(libImageKey);
@@ -11935,6 +12062,8 @@ function renderLibrary() {
     libMessage.textContent = fill('count_ex', { n: matches.length });
   }
 
+  if (typeof mmPaint === 'function') mmPaint();
+
   renderMoreBtn('lib-more-btn', libGrid, matches.length, shown.length, function () {
     libShown += LIB_PAGE;
     renderLibrary();
@@ -11961,7 +12090,7 @@ function renderMoreBtn(id, afterEl, total, shownCount, onMore) {
 
 libSearch.addEventListener('input', function () { resetLibPage(); renderLibrary(); });
 libMuscle.addEventListener('change', function () { resetLibPage(); renderLibrary(); });
-libEquip.addEventListener('change', function () { resetLibPage(); renderLibrary(); });
+libEquip.addEventListener('change', function () { resetLibPage(); renderLibrary(); const st = document.getElementById('lib-eq-strip'); if (st) Array.prototype.forEach.call(st.children, function (c, i) { c.classList.remove('on'); }); });
 
 /* ============================ ضغط الصور ============================ */
 
@@ -16465,12 +16594,12 @@ function touchClientActivity(email) {
    بنحدّث "آخر دخول" */
 function paintPreviewBar() {
   let bar = document.getElementById('preview-bar');
-  if (!previewMode) { if (bar) bar.style.display = 'none'; return; }
+  if (!previewMode) { if (bar) bar.style.display = 'none'; document.body.classList.remove('has-pbar'); return; }
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'preview-bar';
     bar.className = 'preview-bar';
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(20,20,24,.94);color:#fff;font-size:12px;white-space:nowrap';
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(20,20,24,.94);color:#fff;font-size:12px;white-space:nowrap';
     const note = document.createElement('span');
     note.className = 'preview-note';
     bar.appendChild(note);
@@ -16485,6 +16614,7 @@ function paintPreviewBar() {
   bar.querySelector('.preview-note').textContent = t(personalMode ? 'personal_note' : 'preview_note');
   bar.querySelector('.preview-exit').textContent = t(personalMode ? 'personal_exit' : 'preview_exit');
   bar.style.display = 'flex';
+  document.body.classList.add('has-pbar');
 }
 
 function demoExercise(libId, ar, en, sets, reps, rest) {
@@ -16565,6 +16695,7 @@ async function startPersonalClient() {
   if (!user || !user.email || !currentProviderEmail) return;
   previewMode = true;
   personalMode = true;
+  personalFlagSet(user.email.toLowerCase());
   showScreen(clientScreen);
   paintPreviewBar();
   await loadClient(user.email.toLowerCase());
@@ -16681,6 +16812,7 @@ async function loadClient(email) {
     showClientNutrition();
     showClientActivity();
     refreshClientConsultBadge();
+    adamRemPublish(email);
   } catch (error) {
     progress.textContent = errText(error);
   }
@@ -22277,6 +22409,7 @@ function refreshAll() {
   if (!clearanceScreen.classList.contains('hidden') && clearanceRows.length) renderClearanceList();
   if (!providersScreen.classList.contains('hidden')) { fillSpecialtySelect(); loadProviders(); }
   if (!providerHomeScreen.classList.contains('hidden') && currentProviderData) showProviderHome(currentProviderData);
+  try { ensureOwnLinks(); document.querySelectorAll('.cp-back-link').forEach(function (b) { b.textContent = '\u2039 ' + t('back_generic'); }); } catch (e) {}
   if (!onboardingScreen.classList.contains('hidden')) { fillGenderSelect(); fillDobSelects(); fillActivitySelect(); fillSportSelect(obSport, true); fillGoalSelect(); renderGenderRows(); renderActivityTiles(); renderSportGroupDial(); renderSportRows(); renderGoalTiles(); renderFocusChips(); fillWorkNatureSelect(); renderWorkNatureRows(); fillTrainingDaysSelect(); renderTrainingDaysRows(); renderScheduleRows(); renderChosenSports(); renderSourceRow(); fillSleepQualitySelect(); fillSleepExtraSelects(); applyOnboardingMode(); fillMealsPerDaySelect(); renderMealsPerDayRows(); }
   if (!teamScreen.classList.contains('hidden')) loadTeamPicker(selectedTeam, true);
   if (!injuryScreen.classList.contains('hidden')) { refreshHotspots(); loadInjuryHistory(); }
@@ -34957,6 +35090,29 @@ function rebuildLibraryData() {
   });
   libraryData = base.concat(leftovers);
   libraryData.forEach(prepLibEntry);
+  mergeDupPairs();
+}
+
+/* الأربع تمارين المكررة: ex_ هو الأساسي، و dr_ بيشاور عليه وبيتخبّى من القايمة.
+ * الوسوم بتتدمج، والتمرين الأساسي بيظهر كمان تحت قسم النسخة المخفية.
+ * النسخة dr_ بتفضل موجودة في البيانات عشان الخطط اللي بتشاور عليها بالـid. */
+const LIB_DUP_PAIRS = { dr_kb_swing: 'ex_kettlebell_swing', dr_box_jump: 'ex_box_jump', dr_battle_ropes: 'ex_battle_ropes', dr_shuttle_run: 'ex_shuttle_run' };
+function mergeDupPairs() {
+  const byId = {};
+  libraryData.forEach(function (ex) { byId[ex.id] = ex; });
+  Object.keys(LIB_DUP_PAIRS).forEach(function (dupId) {
+    const dup = byId[dupId], main = byId[LIB_DUP_PAIRS[dupId]];
+    if (!dup || !main) return;
+    dup._dupOf = main.id;
+    ['tags', 'cautions'].forEach(function (k) {
+      if (!dup[k] || !dup[k].length) return;
+      main[k] = (main[k] || []).concat(dup[k].filter(function (t) { return (main[k] || []).indexOf(t) === -1; }));
+    });
+    main._also = main._also || [];
+    main._alsoSub = main._alsoSub || [];
+    if (dup._g && dup._g !== main._g && main._also.indexOf(dup._g) === -1) main._also.push(dup._g);
+    if (dup._s && dup._s !== main._s && main._alsoSub.indexOf(dup._s) === -1) main._alsoSub.push(dup._s);
+  });
 }
 
 function ensureExtraLibrary() {
@@ -46383,3 +46539,408 @@ async function backfillTeamEmails(docs) {
     });
   } catch (e) { /* تجاهل */ }
 })();
+
+
+/* ============================================================
+   تذكيرات العميل (منبّهات): وجبات، تمرين، تأهيل، حجوزات، رحلة
+   ------------------------------------------------------------
+   التطبيق بيحسب المواعيد من بيانات العميل نفسها وبيحطها في
+   reminders/{email}. سكريبت Apps Script (reminders.gs) بيبعتها
+   كإشعار موبايل في ميعادها، حتى والتطبيق مقفول. وفي نسخة
+   Capacitor بتتجدول محليًا على الجهاز كمان (الأدق) وساعتها
+   السيرفر بيتخطّاه. شغّالة على طول من غير إعدادات.
+   مفيش أي ميعاد بيتخمّن: لو مفيش وقت مكتوب لحاجة، ماتتذكّرش.
+   ============================================================ */
+const REM_LEAD_TRAIN = 30;      /* دقيقة قبل التمرين */
+const REM_LEAD_BOOK = 0;
+const REM_DEFAULTS = { firstMeal: '08:00', lastMeal: '20:00', rehab: '17:00', journey: '18:00', bookingMorning: '08:00', bookingEve: '18:00' };
+let remLast = 0;
+
+function remHHMM(mins) {
+  mins = ((mins % 1440) + 1440) % 1440;
+  return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0');
+}
+function remMins(hhmm) {
+  const p = String(hhmm || '').split(':');
+  const h = Number(p[0]), m = Number(p[1]);
+  return (isNaN(h) || isNaN(m)) ? null : h * 60 + m;
+}
+function remPretty(hhmm) { return prettyTime(hhmm); }
+/* ترتيب أيام التطبيق: 0 = السبت. اليوم في JS: 0 = الأحد */
+function remDow(appDay) { return (Number(appDay) + 6) % 7; }
+
+async function adamRemBuild(email) {
+  const items = [];
+  const seen = {};
+  function add(it) { const k = [it.k, it.d ? it.d.join('') : it.date, it.t].join('|'); if (seen[k]) return; seen[k] = 1; items.push(it); }
+
+  /* تمارين: من برنامج المدرب (الأولوية) وبعدين جدول العميل لو اليوم مالوش وقت في البرنامج */
+  const trainTimes = {};
+  (clientWeek || []).forEach(function (day, idx) {
+    if (!day || day.rest) return;
+    daySessions(day).forEach(function (sess) {
+      if (!sess || !sess.time || remMins(sess.time) === null) return;
+      trainTimes[idx] = true;
+      const lead = REM_LEAD_TRAIN;
+      add({ k: 'train', d: [remDow(idx)], t: remHHMM(remMins(sess.time) - lead), lead: lead,
+        ar: 'تمرينك ' + (lead ? 'بعد ' + lead + ' دقيقة' : 'دلوقتي') + ' (' + remPretty(sess.time) + ')',
+        en: 'Your workout starts ' + (lead ? 'in ' + lead + ' minutes' : 'now') + ' (' + remPretty(sess.time) + ')' });
+    });
+  });
+  const sched = (clientRecord && Array.isArray(clientRecord.sportSchedule)) ? clientRecord.sportSchedule : [];
+  sched.forEach(function (r) {
+    if (!r || !r.time || remMins(r.time) === null || trainTimes[r.day]) return;
+    const lead = REM_LEAD_TRAIN;
+    add({ k: 'train', d: [remDow(r.day)], t: remHHMM(remMins(r.time) - lead), lead: lead,
+      ar: 'تمرينك بعد ' + lead + ' دقيقة (' + remPretty(r.time) + ')', en: 'Your workout starts in ' + lead + ' minutes (' + remPretty(r.time) + ')' });
+  });
+
+  /* وجبات: الأيام اللي فيها أكل في الخطة، موزّعة بين أول وآخر وجبة */
+  const first = remMins(clientRecord && clientRecord.firstMealTime) !== null ? clientRecord.firstMealTime : REM_DEFAULTS.firstMeal;
+  const last = remMins(clientRecord && clientRecord.lastMealTime) !== null ? clientRecord.lastMealTime : REM_DEFAULTS.lastMeal;
+  const names = { breakfast: ['الفطار', 'Breakfast'], lunch: ['الغدا', 'Lunch'], dinner: ['العشا', 'Dinner'], snack: ['سناك', 'Snack'] };
+  const order = ['breakfast', 'snack', 'lunch', 'dinner'];
+  ((clientNutrition && clientNutrition.week) || []).forEach(function (day, idx) {
+    const keys = order.filter(function (key) { return day && day.meals && Array.isArray(day.meals[key]) && day.meals[key].length; });
+    if (!keys.length) return;
+    const a = remMins(first), b = Math.max(remMins(last), remMins(first));
+    keys.forEach(function (key, i) {
+      const at = keys.length === 1 ? a : Math.round(a + (b - a) * i / (keys.length - 1));
+      add({ k: 'meal', d: [remDow(idx)], t: remHHMM(at), lead: 0,
+        ar: 'ميعاد ' + names[key][0], en: 'Time for ' + names[key][1].toLowerCase() });
+    });
+  });
+
+  /* تأهيل: يوميًا لو عنده برنامج تأهيل (الجلسة بتتعمل جوه البرنامج من غير وقت محدد) */
+  if (typeof rehabHasContent === 'function' && rehabHasContent(clientRehab)) {
+    add({ k: 'rehab', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.rehab, lead: 0, ar: 'جلسة التأهيل بتاعتك النهاردة', en: 'Your rehab session for today' });
+  }
+
+  /* حجوزات اتأكدت/مطلوبة وتاريخها لسه جاي: قبلها بيوم بالليل وصباح اليوم نفسه */
+  try {
+    const bookings = await fetchClientBookings(email);
+    const todayStr = new Date().toISOString().slice(0, 10);
+    bookings.forEach(function (b) {
+      if (!b.date || b.status === 'cancelled' || b.status === 'rejected' || String(b.date) < todayStr) return;
+      const d = new Date(b.date + 'T12:00:00');
+      if (isNaN(d.getTime())) return;
+      const prev = new Date(d.getTime() - 86400000).toISOString().slice(0, 10);
+      add({ k: 'booking', date: prev, t: REM_DEFAULTS.bookingEve, lead: 0, ar: 'عندك ميعاد بكرة مع المتخصص', en: 'You have an appointment tomorrow' });
+      add({ k: 'booking', date: String(b.date), t: REM_DEFAULTS.bookingMorning, lead: 0, ar: 'عندك ميعاد النهاردة مع المتخصص', en: 'You have an appointment today' });
+    });
+  } catch (e) { /* من غير حجوزات */ }
+
+  /* رحلة شغّالة: تذكير يومي */
+  try {
+    const cd = await getDoc(doc(db, 'checkins', email));
+    const pj = cd.exists() && cd.data().plus ? cd.data().plus.journey : null;
+    if (pj && pj.id) add({ k: 'journey', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.journey, lead: 0, ar: 'خطوة النهاردة في رحلتك', en: "Today's step in your journey" });
+  } catch (e) { /* من غير رحلة */ }
+
+  return items.slice(0, 120);
+}
+
+/* Capacitor: جدولة محلية على الجهاز. بترجع true لو اتجدولت (فالسيرفر يتخطّى الجهاز) */
+async function adamRemNative(items) {
+  try {
+    const LN = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if (!LN) return false;
+    const perm = await LN.requestPermissions();
+    if (!perm || perm.display !== 'granted') return false;
+    const pending = await LN.getPending();
+    if (pending && pending.notifications && pending.notifications.length) await LN.cancel({ notifications: pending.notifications.filter(function (n) { return n.extra && n.extra.adamRem; }).map(function (n) { return { id: n.id }; }) });
+    const list = [];
+    let id = 1000;
+    items.forEach(function (it) {
+      const m = remMins(it.t);
+      const text = lang === 'en' ? it.en : it.ar;
+      if (it.d) {
+        it.d.forEach(function (dow) {
+          list.push({ id: id++, title: 'ADAM', body: text, extra: { adamRem: 1 }, schedule: { on: { weekday: dow + 1, hour: Math.floor(m / 60), minute: m % 60 }, allowWhileIdle: true } });
+        });
+      } else if (it.date) {
+        const at = new Date(it.date + 'T' + it.t + ':00');
+        if (at.getTime() > Date.now()) list.push({ id: id++, title: 'ADAM', body: text, extra: { adamRem: 1 }, schedule: { at: at, allowWhileIdle: true } });
+      }
+    });
+    if (list.length) await LN.schedule({ notifications: list.slice(0, 60) });
+    return true;
+  } catch (e) { return false; }
+}
+
+async function adamRemPublish(email) {
+  try {
+    if (!email || !db) return;
+    if (previewMode && !personalMode) return;
+    if (Date.now() - remLast < 60000) return;
+    remLast = Date.now();
+    const items = await adamRemBuild(email);
+    const native = await adamRemNative(items);
+    await setDoc(doc(db, 'reminders', email), {
+      items: items,
+      tz: (-new Date().getTimezoneOffset()) || 0,
+      lang: lang,
+      native: !!native,
+      updatedAt: new Date().toISOString()
+    });
+  } catch (e) { /* التذكيرات مش لازم توقف التطبيق */ }
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && clientEmail && !document.getElementById('client-screen').classList.contains('hidden')) {
+    adamRemPublish(clientEmail);
+  }
+});
+
+
+/* ============================ خريطة العضلات في المكتبة ============================
+ * زرار «خريطة العضلات» بيفتح لوحة فيها جسم (رجل/ست، قدام/ورا). الدوس على عضلة
+ * بيفلتر المكتبة على التمارين اللي بتدرّبها (الأساسية الأول، وبعدها اللي بتشتغل
+ * معاها). البيانات في adam-musclemap-data.js وبتتحمّل أول مرة بس.
+ */
+let mmSex = 'male';
+let mmView = 'front';
+
+/*
+ * الجسم والـoverlay والمناطق والأسماء وربط التمارين كلها ملفات في فولدر muscle-map/
+ * (مش مدموجة في الكود). لو الرسم اتبدّل بملفات جديدة بنفس الـids والـviewBox،
+ * بيشتغل من غير تغيير في الكود:
+ *   muscle-map/{male,female}-{front,back}.svg          الجسم
+ *   muscle-map/overlay-{male,female}-{front,back}.svg  طبقة المناطق (data-region) بنفس الإحداثيات
+ *   muscle-map/regions.json                            الأسماء (label_ar / label_en / detail_anatomical)
+ *   muscle-map/exercise-regions.json                   ربط التمارين بالعضلات
+ * لو الجسم نفسه فيه مناطق (data-region) بنستخدمها، وإلا بنركّب الـoverlay فوقه.
+ */
+const MM_DIR = 'muscle-map/';
+const MM_KEYS = ['male-front', 'male-back', 'female-front', 'female-back'];
+let mmLoading = null;
+
+function mmFetch(name, asJson, optional) {
+  return fetch(MM_DIR + name).then(function (res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' ' + name);
+    return asJson ? res.json() : res.text();
+  }).catch(function (err) {
+    if (optional) return '';
+    throw err;
+  });
+}
+
+function mmCompose(bodyText, overlayText) {
+  const parse = function (txt) { return new DOMParser().parseFromString(txt, 'image/svg+xml'); };
+  const doc = parse(bodyText);
+  const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error('bad svg');
+  // أسماء الـdefs بتاخد بادئة عشان متتعارضش مع باقي الصفحة
+  const renames = {};
+  root.querySelectorAll('defs [id]').forEach(function (n) {
+    const id = n.getAttribute('id');
+    renames[id] = 'mm-' + id;
+    n.setAttribute('id', 'mm-' + id);
+  });
+  root.querySelectorAll('*').forEach(function (n) {
+    ['fill', 'stroke', 'filter', 'clip-path', 'mask'].forEach(function (attr) {
+      const v = n.getAttribute(attr);
+      if (v && v.indexOf('url(#') !== -1) {
+        n.setAttribute(attr, v.replace(/url\(#([^)]+)\)/g, function (m, id) { return 'url(#' + (renames[id] || id) + ')'; }));
+      }
+    });
+  });
+  let groups = Array.prototype.slice.call(root.querySelectorAll('[data-region]'));
+  if (!groups.length && overlayText) {
+    const ov = parse(overlayText);
+    const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    layer.setAttribute('class', 'adm-overlay');
+    ov.documentElement.querySelectorAll('[data-region]').forEach(function (g) {
+      const copy = document.importNode(g, true);
+      copy.classList.add('adm-ov');
+      layer.appendChild(copy);
+    });
+    root.appendChild(layer);
+    groups = Array.prototype.slice.call(layer.querySelectorAll('[data-region]'));
+  }
+  groups.forEach(function (g) { g.classList.add('adm-r'); });
+  root.removeAttribute('width');
+  root.removeAttribute('height');
+  root.setAttribute('class', 'mm-svg');
+  root.setAttribute('role', 'img');
+  const regions = groups.map(function (g) { return g.getAttribute('data-region'); });
+  return { html: new XMLSerializer().serializeToString(root), regions: regions };
+}
+
+/* الشكل الجديد: صورة حقيقية لشخصية ADAM كـ<img> تحت طبقة المناطق (overlay) في نفس الصندوق بالظبط.
+ *   muscle-map/body-{male,female}-{front,back}.jpg      الجسم (٨٩٦×١٢٠٠)
+ *   muscle-map/overlay-{male,female}-{front,back}.svg   المناطق data-region (٨٩٦×١٢٠٠)
+ * لو الـJPG أو الـoverlay مش موجود أو فشل تحميله، الوضع ده بيرجع للرسم القديم {key}.svg (لكل وضع لوحده) من غير ما الشاشة تقع. */
+function mmComposePhoto(key, overlayText) {
+  const doc = new DOMParser().parseFromString(overlayText, 'image/svg+xml');
+  const root = doc.documentElement;
+  if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) throw new Error('bad svg');
+  const renames = {};
+  root.querySelectorAll('defs [id]').forEach(function (n) {
+    const id = n.getAttribute('id');
+    renames[id] = 'mmp-' + key + '-' + id;
+    n.setAttribute('id', renames[id]);
+  });
+  root.querySelectorAll('*').forEach(function (n) {
+    ['fill', 'stroke', 'filter', 'clip-path', 'mask'].forEach(function (attr) {
+      const v = n.getAttribute(attr);
+      if (v && v.indexOf('url(#') !== -1) {
+        n.setAttribute(attr, v.replace(/url\(#([^)]+)\)/g, function (m, id) { return 'url(#' + (renames[id] || id) + ')'; }));
+      }
+    });
+  });
+  if (!root.getAttribute('viewBox')) root.setAttribute('viewBox', '0 0 896 1200');
+  const groups = Array.prototype.slice.call(root.querySelectorAll('[data-region]'));
+  if (!groups.length) throw new Error('no regions');
+  groups.forEach(function (g) { g.classList.add('adm-r'); g.classList.add('adm-ov'); });
+  root.removeAttribute('width');
+  root.removeAttribute('height');
+  root.setAttribute('class', 'mm-svg mm-photo');
+  root.setAttribute('role', 'img');
+  const html = '<div class="mm-stack"><img class="mm-photo-base" src="' + MM_DIR + 'body-' + key + '.jpg" alt="" draggable="false">' +
+    new XMLSerializer().serializeToString(root) + '</div>';
+  return { html: html, regions: groups.map(function (g) { return g.getAttribute('data-region'); }) };
+}
+
+function mmProbeImage(url) {
+  return new Promise(function (resolve) {
+    const im = new Image();
+    im.onload = function () { resolve(true); };
+    im.onerror = function () { resolve(false); };
+    im.src = url;
+  });
+}
+
+// وضع واحد: صورة + overlay، وإلا الرسم القديم لنفس الوضع
+function mmLoadView(key) {
+  return Promise.all([mmFetch('overlay-' + key + '.svg', false, true), mmProbeImage(MM_DIR + 'body-' + key + '.jpg')]).then(function (r) {
+    if (r[0] && r[0].indexOf('<svg') !== -1 && r[1]) {
+      try { return mmComposePhoto(key, r[0]); } catch (e) { /* نرجع للقديم */ }
+    }
+    return mmFetch(key + '.svg', false).then(function (body) { return mmCompose(body, ''); });
+  });
+}
+
+function mmLoad() {
+  if (mmData) return Promise.resolve(mmData);
+  if (mmLoading) return mmLoading;
+  const jobs = [mmFetch('regions.json', true), mmFetch('exercise-regions.json', true)];
+  MM_KEYS.forEach(function (k) { jobs.push(mmLoadView(k)); });
+  mmLoading = Promise.all(jobs).then(function (res) {
+    const regionsJson = res[0];
+    const exRegions = res[1];
+    const MM_VIEWS = {};
+    const present = {};
+    MM_KEYS.forEach(function (k, i) {
+      const c = res[2 + i];
+      MM_VIEWS[k] = c.html;
+      c.regions.forEach(function (r) { (present[r] = present[r] || {})[k] = true; });
+    });
+    const MM_REGIONS = {};
+    (regionsJson.muscles || []).forEach(function (m) {
+      MM_REGIONS[m.svg_id || m.id] = { ar: m.label_ar, en: m.label_en, med: m.detail_anatomical || '', views: Object.keys(present[m.svg_id || m.id] || {}) };
+    });
+    const MM_MAP = {};
+    exRegions.forEach(function (x) {
+      const row = [x.primary || [], x.secondary || [], x.flags || []];
+      if (x.duplicate_of) row.push(x.duplicate_of);
+      MM_MAP[x.id] = row;
+    });
+    mmData = { MM_VIEWS: MM_VIEWS, MM_REGIONS: MM_REGIONS, MM_MAP: MM_MAP };
+    return mmData;
+  }).catch(function (err) {
+    mmLoading = null;
+    throw err;
+  });
+  return mmLoading;
+}
+
+function mmName(id) {
+  const r = mmData && mmData.MM_REGIONS[id];
+  if (!r) return id;
+  return lang === 'en' ? r.en : r.ar;
+}
+
+function mmSelect(id) {
+  mmSel = (mmSel === id) ? '' : id;
+  resetLibPage();
+  renderLibrary();
+}
+
+function mmPaint() {
+  const panel = document.getElementById('mm-panel');
+  if (!panel || panel.classList.contains('hidden') || !mmData) return;
+  const host = document.getElementById('mm-svg');
+  const key = mmSex + '-' + mmView;
+  if (host.getAttribute('data-key') !== key || host.getAttribute('data-lang') !== lang) {
+    host.innerHTML = mmData.MM_VIEWS[key];
+    host.setAttribute('data-key', key);
+    host.setAttribute('data-lang', lang);
+    host.querySelectorAll('.adm-r').forEach(function (g) {
+      const id = g.getAttribute('data-region');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', mmName(id));
+    });
+  }
+  host.querySelectorAll('.adm-r').forEach(function (g) {
+    g.classList.toggle('on', g.getAttribute('data-region') === mmSel);
+  });
+  panel.querySelectorAll('[data-mm-sex]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mm-sex') === mmSex); });
+  panel.querySelectorAll('[data-mm-view]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mm-view') === mmView); });
+  const info = document.getElementById('mm-info');
+  info.innerHTML = '';
+  if (!mmSel) {
+    info.textContent = t('mm_hint');
+    return;
+  }
+  const r = mmData.MM_REGIONS[mmSel];
+  const head = document.createElement('div');
+  head.className = 'mm-name';
+  head.textContent = mmName(mmSel);
+  const med = document.createElement('div');
+  med.className = 'mm-med';
+  med.setAttribute('dir', 'ltr');
+  med.textContent = r.med;
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'link mm-clear';
+  clear.textContent = t('mm_clear');
+  clear.addEventListener('click', function () { mmSelect(mmSel); });
+  info.appendChild(head);
+  info.appendChild(med);
+  info.appendChild(clear);
+}
+
+function mmInit() {
+  const btn = document.getElementById('lib-map-btn');
+  const panel = document.getElementById('mm-panel');
+  if (!btn || !panel) return;
+  btn.addEventListener('click', function () {
+    if (!panel.classList.contains('hidden')) {
+      panel.classList.add('hidden');
+      btn.classList.remove('active');
+      return;
+    }
+    mmLoad().then(function () {
+      panel.classList.remove('hidden');
+      btn.classList.add('active');
+      mmPaint();
+    }).catch(function () {
+      libMessage.textContent = t('mm_err');
+    });
+  });
+  panel.addEventListener('click', function (event) {
+    const sex = event.target.closest('[data-mm-sex]');
+    if (sex) { mmSex = sex.getAttribute('data-mm-sex'); mmPaint(); return; }
+    const view = event.target.closest('[data-mm-view]');
+    if (view) { mmView = view.getAttribute('data-mm-view'); mmPaint(); return; }
+    const g = event.target.closest('.adm-r');
+    if (g) mmSelect(g.getAttribute('data-region'));
+  });
+  panel.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const g = event.target.closest && event.target.closest('.adm-r');
+    if (g) { event.preventDefault(); mmSelect(g.getAttribute('data-region')); }
+  });
+}
+mmInit();

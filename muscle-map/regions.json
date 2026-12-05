@@ -1,0 +1,184 @@
+{
+ "deep": [
+  {
+   "id": "rotator-cuff",
+   "label_ar": "كفة الكتف",
+   "label_en": "Rotator cuff"
+  },
+  {
+   "id": "deep-core",
+   "label_ar": "الكور العميق",
+   "label_en": "Deep core"
+  }
+ ],
+ "unresolved": [
+  "المقرية merged into الضامة (inferred)",
+  "الكم = triceps (inferred)",
+  "regions below the fold on Adam's board not seen"
+ ],
+ "naming_rule": "Adam, Dec 5: map names are everyday Egyptian Arabic; the anatomical name appears only as a small detail line inside the muscle's details.",
+ "muscles": [
+  {
+   "id": "chest-upper",
+   "label_ar": "أعلى الصدر",
+   "label_en": "Upper chest",
+   "detail_anatomical": "Pectoralis major (clavicular head)",
+   "svg_id": "chest-upper"
+  },
+  {
+   "id": "chest-lower",
+   "label_ar": "أسفل الصدر",
+   "label_en": "Lower chest",
+   "detail_anatomical": "Pectoralis major (sternal head)",
+   "svg_id": "chest-lower"
+  },
+  {
+   "id": "deltoid-front",
+   "label_ar": "الكتف الأمامي",
+   "label_en": "Front shoulder",
+   "detail_anatomical": "Anterior deltoid",
+   "svg_id": "deltoid-front"
+  },
+  {
+   "id": "deltoid-side",
+   "label_ar": "الكتف الجانبي",
+   "label_en": "Side shoulder",
+   "detail_anatomical": "Lateral deltoid",
+   "svg_id": "deltoid-side"
+  },
+  {
+   "id": "deltoid-rear",
+   "label_ar": "الكتف الخلفي",
+   "label_en": "Rear shoulder",
+   "detail_anatomical": "Posterior deltoid",
+   "svg_id": "deltoid-rear"
+  },
+  {
+   "id": "biceps",
+   "label_ar": "الباي",
+   "label_en": "Biceps",
+   "detail_anatomical": "Biceps brachii, brachialis",
+   "svg_id": "biceps"
+  },
+  {
+   "id": "triceps",
+   "label_ar": "التراي",
+   "label_en": "Triceps",
+   "detail_anatomical": "Triceps brachii",
+   "svg_id": "triceps"
+  },
+  {
+   "id": "forearms",
+   "label_ar": "الساعد",
+   "label_en": "Forearm",
+   "detail_anatomical": "Forearm flexors and extensors",
+   "svg_id": "forearms"
+  },
+  {
+   "id": "traps",
+   "label_ar": "الترابيس",
+   "label_en": "Traps",
+   "detail_anatomical": "Trapezius",
+   "svg_id": "traps"
+  },
+  {
+   "id": "neck",
+   "label_ar": "الرقبة",
+   "label_en": "Neck",
+   "detail_anatomical": "Sternocleidomastoid, neck extensors",
+   "svg_id": "neck"
+  },
+  {
+   "id": "abs",
+   "label_ar": "البطن",
+   "label_en": "Abs",
+   "detail_anatomical": "Rectus abdominis",
+   "svg_id": "abs"
+  },
+  {
+   "id": "obliques",
+   "label_ar": "الجوانب",
+   "label_en": "Sides (love handles area)",
+   "detail_anatomical": "Internal and external obliques",
+   "svg_id": "obliques"
+  },
+  {
+   "id": "lats",
+   "label_ar": "الظهر العريض",
+   "label_en": "Wide back (lats)",
+   "detail_anatomical": "Latissimus dorsi",
+   "svg_id": "lats"
+  },
+  {
+   "id": "midback",
+   "label_ar": "وسط الظهر",
+   "label_en": "Mid back",
+   "detail_anatomical": "Rhomboids, middle and lower trapezius",
+   "svg_id": "midback"
+  },
+  {
+   "id": "lowerback",
+   "label_ar": "أسفل الظهر",
+   "label_en": "Lower back",
+   "detail_anatomical": "Erector spinae",
+   "svg_id": "lowerback"
+  },
+  {
+   "id": "glutes",
+   "label_ar": "الأرداف",
+   "label_en": "Glutes (butt)",
+   "detail_anatomical": "Gluteus maximus and medius",
+   "svg_id": "glutes"
+  },
+  {
+   "id": "quads",
+   "label_ar": "الفخد الأمامي",
+   "label_en": "Front thigh",
+   "detail_anatomical": "Quadriceps",
+   "svg_id": "quads"
+  },
+  {
+   "id": "hamstrings",
+   "label_ar": "خلفية الفخد",
+   "label_en": "Back of thigh",
+   "detail_anatomical": "Hamstrings (biceps femoris, semitendinosus, semimembranosus)",
+   "svg_id": "hamstrings"
+  },
+  {
+   "id": "adductors",
+   "label_ar": "الضامة",
+   "label_en": "Inner thigh",
+   "detail_anatomical": "Adductor group",
+   "svg_id": "adductors"
+  },
+  {
+   "id": "calves",
+   "label_ar": "السمانة",
+   "label_en": "Calves",
+   "detail_anatomical": "Gastrocnemius, soleus",
+   "svg_id": "calves"
+  },
+  {
+   "id": "tibialis",
+   "label_ar": "مقدمة الساق",
+   "label_en": "Front of shin",
+   "detail_anatomical": "Tibialis anterior",
+   "svg_id": "tibialis"
+  }
+ ],
+ "groups_on_map": {
+  "chest": [
+   "chest-upper",
+   "chest-lower"
+  ],
+  "shoulders": [
+   "deltoid-front",
+   "deltoid-side",
+   "deltoid-rear"
+  ],
+  "calves_tile": [
+   "calves",
+   "tibialis"
+  ]
+ }
+}
