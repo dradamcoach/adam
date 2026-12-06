@@ -323,8 +323,8 @@ body.ap-dock-on.on-client { padding-bottom: calc(var(--apd-h, 0px) + 96px + env(
 /* صور الوصفات: الصورة فوق الشكل البديل، ولو فشلت بتتشال والبديل يفضل ظاهر */
 .ap-fart { position: relative; }
 .ap-fart .ap-rimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #101a1d; }
-.ap-rphoto { margin: 10px 0 12px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.06); aspect-ratio: 16 / 10; }
-.ap-rphoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ap-rphoto { margin: 10px 0 12px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.06); aspect-ratio: 1 / 1; }
+.ap-rphoto img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* شبكة الوصفات: مربعات صورتين في الصف، الصورة تملأ المربع والاسم تحتها */
 .ap-rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; max-width: 780px; }
