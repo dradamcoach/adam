@@ -327,7 +327,11 @@ body.ap-dock-on.on-client { padding-bottom: calc(var(--apd-h, 0px) + 96px + env(
 .ap-rphoto img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* شبكة الوصفات: مربعات صورتين في الصف، الصورة تملأ المربع والاسم تحتها */
-.ap-rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; max-width: 780px; }
+.ap-rgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+@media (min-width: 640px) { .ap-rgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .ap-rgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .ap-rgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1500px) { .ap-rgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .ap-rtile { display: flex; flex-direction: column; gap: 7px; align-items: stretch; background: none; border: 0; padding: 0; margin: 0; text-align: start; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ap-rtile .ap-rtimg { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.06); }
 .ap-rtile .ap-rtimg svg { width: 100%; height: 100%; display: block; }
