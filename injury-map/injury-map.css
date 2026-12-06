@@ -1,0 +1,224 @@
+/* =====================================================================
+   ADAM — خريطة الإصابات (شاشة بلاغ الإصابة)
+   نفس لغة مكتبة البيوميكانيك: أسود قريب من الأسود + ليمون واحد، خط Cairo.
+   كل الكلاسات بادئتها .inj- عشان ماتتعارضش مع أي حاجة في التطبيق.
+   ===================================================================== */
+
+.inj {
+  --bg: #060a09;
+  --surface: #101817;
+  --surface-2: #16211f;
+  --ink: #e8f2ee;
+  --muted: #92a49e;
+  --line: #22312d;
+  --lime: #c6ff00;
+  --lime-soft: rgba(198, 255, 0, .10);
+  --bad: #ff6f7a;
+  --r: 16px;
+
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 22px;
+  overflow: hidden;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 14px 18px;
+  box-sizing: border-box;
+  min-height: min(844px, 100svh);
+  display: flex;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+.inj *, .inj *::before, .inj *::after { box-sizing: border-box; }
+.inj button { font: inherit; }
+.inj button:not(.inj-cta) { color: inherit; }
+
+/* ---------- الهيدر ---------- */
+.inj-head { display: flex; align-items: center; gap: 10px; }
+.inj-back {
+  flex: none; width: 38px; height: 38px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 0 0 4px;
+}
+.inj-back:hover { border-color: #33463f; }
+.inj-head-tx { min-width: 0; }
+.inj-kicker {
+  display: block; font-size: 10px; letter-spacing: .18em; font-weight: 700;
+  color: var(--lime); line-height: 1;
+}
+.inj-head h2 { margin: 3px 0 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+
+.inj-prog { height: 3px; border-radius: 99px; background: var(--surface-2); margin: 12px 0 4px; overflow: hidden; }
+.inj-prog i { display: block; height: 100%; background: var(--lime); border-radius: 99px; transition: width .25s ease; }
+
+/* ---------- جسم الشاشة ---------- */
+.inj-body { padding-top: 12px; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.inj-scroll { flex: 1 1 auto; display: grid; align-content: center; gap: 12px; overflow: auto; min-height: 0; }
+.inj-foot { padding-top: 14px; }
+.inj-step { display: grid; gap: 12px; }
+.inj-qwrap { display: grid; gap: 6px; margin-bottom: 2px; }
+.inj-ctx {
+  justify-self: start; display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid rgba(198, 255, 0, .35); background: var(--lime-soft);
+  border-radius: 99px; padding: 3px 12px; font-size: 12.5px; font-weight: 700; color: var(--lime);
+}
+.inj-ctx i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+.inj-q-c { text-align: center; }
+.inj-q { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.35; }
+.inj-hint { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.inj-hint-c { text-align: center; }
+
+/* ---------- الخريطة ---------- */
+.inj-step-map { gap: 10px; align-content: start; }
+.inj-segs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.inj-seg {
+  display: inline-flex; border: 1px solid var(--line); border-radius: 99px;
+  overflow: hidden; background: var(--surface);
+}
+.inj-seg button {
+  border: 0; background: transparent; padding: 6px 14px; font-size: 12.5px;
+  color: var(--muted); cursor: pointer; white-space: nowrap;
+}
+.inj-seg button.on { background: var(--lime); color: #0b1008; font-weight: 700; }
+
+.inj-stack {
+  position: relative; height: min(49vh, 405px); aspect-ratio: 896 / 1200;
+  margin: 0 auto; border-radius: 18px; overflow: hidden;
+  background: #0b0f0e; border: 1px solid var(--line);
+}
+.inj-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: fill; pointer-events: none; user-select: none;
+}
+.inj-svgwrap { position: absolute; inset: 0; }
+.inj-svgwrap svg { display: block; width: 100%; height: 100%; }
+
+/* الـoverlay الجديد بيحط data-region على الـpath نفسه (مش على group)،
+   فبنستهدف الاتنين: العنصر نفسه وأي شكل جواه. */
+.inj-svg [data-region],
+.inj-svg [data-region] :is(path, polygon, polyline, rect, ellipse, circle) {
+  fill: transparent; fill-opacity: 1; stroke: none; cursor: pointer; pointer-events: all;
+  transition: fill .15s;
+}
+.inj-svg [data-region]:hover,
+.inj-svg [data-region]:hover :is(path, polygon) { fill: rgba(228, 255, 90, .22); }
+.inj-svg [data-region].on,
+.inj-svg [data-region].on :is(path, polygon) { fill: rgba(228, 255, 90, .62); }
+.inj-svg [data-region]:focus-visible,
+.inj-svg [data-region]:focus-visible :is(path, polygon) { stroke: #e4ff5a; stroke-width: 3; }
+.inj-svg [data-region] { outline: none; }
+
+.inj-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 0; }
+.inj-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--lime); background: var(--lime-soft);
+  color: var(--ink); border-radius: 99px; padding: 3px 6px 3px 12px;
+  font-size: 12.5px; cursor: pointer;
+}
+.inj-chip i { font-style: normal; font-size: 14px; opacity: .7; padding: 0 4px; }
+
+/* ---------- الاختيارات ---------- */
+.inj-opts { display: grid; gap: 9px; }
+.inj-opt {
+  display: flex; align-items: center; gap: 12px; text-align: start;
+  min-height: 56px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface);
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.inj-opt:hover { border-color: #33463f; }
+.inj-opt-t { flex: 1; font-size: 15px; line-height: 1.45; }
+.inj-opt-s { font-size: 12px; color: var(--muted); }
+.inj-tick {
+  flex: none; width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid #3a4b45;
+}
+.inj-opt.on { border-color: var(--lime); background: var(--lime-soft); }
+.inj-opt.on .inj-tick { border-color: var(--lime); background: var(--lime); box-shadow: inset 0 0 0 4px var(--surface); }
+
+/* ---------- مقياس الألم ---------- */
+.inj-scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin-top: 4px; }
+.inj-num {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 10px; height: 44px; font-size: 14px; font-weight: 700;
+  cursor: pointer; padding: 0;
+}
+.inj-num.on { background: var(--lime); border-color: var(--lime); color: #0b1008; }
+.inj-scale-ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: -4px; }
+
+/* ---------- النتيجة ---------- */
+.inj-card {
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--r); padding: 14px; display: grid; gap: 8px;
+}
+.inj-lab { font-size: 11px; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.inj-area { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.inj-sum { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink); }
+.inj-progs { display: grid; gap: 8px; }
+.inj-prog-row {
+  display: flex; align-items: baseline; gap: 10px; justify-content: space-between;
+  border: 1px solid var(--line); background: var(--surface-2);
+  border-radius: 12px; padding: 9px 12px;
+}
+.inj-prog-n { font-size: 14px; font-weight: 700; line-height: 1.45; }
+.inj-prog-p { flex: none; font-size: 11.5px; color: var(--lime); background: var(--lime-soft); border-radius: 99px; padding: 1px 9px; }
+
+.inj-alert {
+  border: 1px solid color-mix(in srgb, var(--bad) 55%, transparent);
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  border-radius: var(--r); padding: 14px; display: grid; gap: 6px;
+}
+.inj-alert b { color: var(--bad); font-size: 16px; }
+.inj-alert p { margin: 0; font-size: 13.5px; line-height: 1.7; color: #ffd9dc; }
+
+.inj-note { display: grid; gap: 6px; }
+.inj-note span { font-size: 12.5px; color: var(--muted); }
+.inj-note textarea {
+  width: 100%; resize: none; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); padding: 10px 12px;
+  font: inherit; font-size: 14px; line-height: 1.6;
+}
+.inj-note textarea:focus { outline: none; border-color: var(--lime); }
+
+.inj-sent {
+  border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700;
+  background: var(--lime-soft); color: var(--lime); border: 1px solid var(--lime);
+  text-align: center;
+}
+
+/* ---------- الزر ---------- */
+.inj-cta {
+  width: 100%; min-height: 52px; border-radius: 16px; border: 0;
+  background: var(--lime); color: #0b1008; font-size: 16px; font-weight: 700;
+  cursor: pointer; margin-top: 2px;
+}
+.inj-cta:disabled { background: var(--surface-2); color: #5f706a; cursor: not-allowed; }
+.inj-cta-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .inj * { transition: none !important; }
+}
+
+/* Keep the source glute contour unchanged, allow the body texture to show through. */
+.inj-svg [data-region="glutes"].on { fill: rgba(228,255,90,.25); stroke: #c6ff00; stroke-width: 2; }
+.inj .inj-cta { color: #0b1008; }
+.inj-q { font-size: 23px; }
+
+/* Header, question and footer anchors stay fixed; choices use the free space. */
+.inj { height: min(844px, 100svh); min-height: 0; }
+.inj-head, .inj-prog { flex-shrink: 0; }
+.inj-scroll { display: flex; flex-direction: column; align-content: initial; }
+.inj-step { flex: 1; min-height: min-content; display: flex; flex-direction: column; }
+.inj-qwrap { flex: none; }
+.inj-opts { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.inj-opt { flex: 0 0 auto; width: 100%; }
+.inj[data-step="result"] .inj-note { flex: 1; display: flex; flex-direction: column; }
+.inj[data-step="result"] .inj-note textarea { flex: 1; min-height: 120px; }
+.inj[data-step="map"] .inj-stack { flex: 0 0 auto; }
+.inj[data-step="map"] .inj-step { gap: 8px; }
+.inj-scale { margin-top: 24px; flex: none; }
+
+/* A normal choice list with one persistent bottom action. */
+.inj-opts { flex: 0; display: grid; gap: 12px; padding-block: 6px; }
+.inj-opts { width: 100%; flex: 0 0 auto; grid-template-columns: minmax(0,1fr); }
+.inj .inj-cta:disabled { color: #92a49e; background: #16211f; }
