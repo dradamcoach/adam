@@ -319,3 +319,16 @@ body.ap-dock-on.on-client { padding-bottom: calc(var(--apd-h, 0px) + 96px + env(
 @media (max-height: 780px) {
   .ap-player:not(.ap-xl) .ap-pimg { display: none; }
 }
+
+/* صور الوصفات: الصورة فوق الشكل البديل، ولو فشلت بتتشال والبديل يفضل ظاهر */
+.ap-fart { position: relative; }
+.ap-fart .ap-rimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #101a1d; }
+.ap-rphoto { margin: 10px 0 12px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.06); aspect-ratio: 16 / 10; }
+.ap-rphoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* شبكة الوصفات: مربعات صورتين في الصف، الصورة تملأ المربع والاسم تحتها */
+.ap-rgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+.ap-rtile { display: flex; flex-direction: column; gap: 7px; align-items: stretch; background: none; border: 0; padding: 0; margin: 0; text-align: start; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ap-rtile .ap-rtimg { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.06); }
+.ap-rtile .ap-rtimg svg { width: 100%; height: 100%; display: block; }
+.ap-rtile .ap-rtname { font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

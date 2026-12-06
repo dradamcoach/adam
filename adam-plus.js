@@ -12,6 +12,7 @@ import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js';
+import { recipeImgUrl } from './library/recipe-images.js';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { createTests } from './adam-plus-tests.js';
@@ -2085,11 +2086,16 @@ function rTotals(r) {
   rIng(r).forEach((it) => { const n = foodNutr(it.id, it.g); t.kcal += n.kcal; t.p += n.p; t.c += n.c; t.f += n.f; t.g += it.g; });
   const s = r.serv || 1; return { kcal: t.kcal / s, p: t.p / s, c: t.c / s, f: t.f / s, g: t.g / s };
 }
-const R_IMG = new Set(['r_af_chicken_breast','r_af_eggplant','r_af_falafel','r_af_fish','r_af_kofta','r_af_nuggets','r_af_shrimp','r_af_sweetpotato','r_af_veg','r_af_wedges','r_af_wings','r_avocado_toast','r_chicken_brown_rice','r_chicken_kofta_oven','r_chicken_potato_tray','r_chicken_shawarma_wrap','r_cottage_veg','r_dr_green_avocado','r_dt_orange','r_fish_veg','r_foul_light','r_greek_bowl','r_hummus_plate','r_koshari_light','r_lentil_stew','r_molokhia_chicken','r_oat_pancakes','r_oats_banana','r_okra_meat','r_shakshouka_light','r_spinach_eggah','r_sweet_potato_tuna','r_tuna_pasta','r_veg_chicken_soup']);
+/* شكل بديل لو مفيش أيقونة صنف: طبق بسيط، عشان مفيش حاجة تبان مكسورة */
+const R_PLATE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/></svg>';
+/* الشكل البديل (أيقونة الصنف الأول أو الطبق) — ده اللي بيفضل ظاهر لو الوصفة ملهاش صورة */
 function rArt(r) {
-  if (R_IMG.has(r.id)) return '<img src="media-recipes/' + r.id + '.jpg" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">';
-  try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; }
+  try { const f = FOOD_BY_ID[r.ing[0][0]]; return (f ? foodArt(f) : '') || R_PLATE; } catch (e) { return R_PLATE; }
 }
+/* صورة الوصفة (من library/recipe-images.js) فوق الشكل البديل؛ لو الملف مش موجود أو فشل تحميله بتتشال والبديل يفضل */
+function rPic(r) { const u = recipeImgUrl(r.id); return rArt(r) + (u ? '<img class="ap-rimg" data-rimg="1" loading="lazy" decoding="async" alt="" src="' + esc(u) + '">' : ''); }
+function rPhoto(r) { const u = recipeImgUrl(r.id); return u ? '<div class="ap-rphoto"><img data-rimg="p" loading="lazy" decoding="async" alt="' + esc(nameOf(r)) + '" src="' + esc(u) + '"></div>' : ''; }
+function rWire(root) { $$('img[data-rimg]', root).forEach((im) => im.addEventListener('error', () => { const el = im.dataset.rimg === 'p' ? im.parentNode : im; if (el && el.parentNode) el.parentNode.removeChild(el); }, { once: true })); }
 function viewRecipes(body) {
   if (sub.openRc) return viewRecipeDetail(body, R_BY_ID[sub.openRc]);
   const meal = sub.rmeal || 'all';
@@ -2103,9 +2109,10 @@ function viewRecipes(body) {
   h += '<div class="ap-note">' + list.length + esc(L(' وصفة', ' recipes')) + '</div>';
   if (meal === 'drink' || tag === 'detox') h += '<div class="ap-note">' + esc(L('مشروبات الديتوكس هي مية منكّهة وعصاير طبيعية بتساعدك تشرب سوايل أكتر. مفيش مشروب بيطرد السموم من الجسم، ده شغل الكبد والكلى. ولو عندك سكر أو ضغط أو حمل أو أمراض كلى استشر طبيب قبل أي نظام غذائي.', 'Detox drinks are flavored water and natural juices that help you drink more fluids. No drink flushes toxins; that is the job of your liver and kidneys. If you have diabetes, high blood pressure, pregnancy or kidney disease, ask your doctor before changing your diet.')) + '</div>';
   if (tag === 'airfry') h += '<div class="ap-note">' + esc(L('أزمنة وحرارة الإيرفراير تقريبية وبتختلف من جهاز للتاني. اتأكد إن الفراخ واللحمة استوت من جوه.', 'Air fryer times and temperatures are approximate and vary by model. Make sure chicken and meat are cooked through.')) + '</div>';
-  h += list.length ? '<div class="ap-card">' + list.map((r) => { const t = rTotals(r); return '<button type="button" class="ap-ex ap-exrow" data-rc="' + r.id + '"><span class="ap-th ap-fart">' + rArt(r) + '</span><span class="ap-exn"><b>' + esc(nameOf(r)) + '</b><small>' + Math.round(t.kcal) + ' ' + esc(L('سعرة', 'kcal')) + ' · ' + Math.round(t.p) + esc(L(' جم بروتين', ' g protein')) + ' · ' + r.min + esc(L(' د', ' min')) + '</small></span>' + (plus.fav[r.id] ? '<em class="ap-fav on"></em>' : '<em>›</em>') + '</button>'; }).join('') + '</div>' : '<div class="ap-empty small">' + esc(meal === 'fav' ? L('لسه مفيش وصفات في المفضلة.', 'No favorites yet.') : L('مفيش وصفة مطابقة.', 'No matching recipes.')) + '</div>';
+  h += list.length ? '<div class="ap-rgrid">' + list.map((r) => '<button type="button" class="ap-rtile" data-rc="' + r.id + '"><span class="ap-fart ap-rtimg">' + rPic(r) + '</span><b class="ap-rtname">' + esc(nameOf(r)) + '</b></button>').join('') + '</div>' : '<div class="ap-empty small">' + esc(meal === 'fav' ? L('لسه مفيش وصفات في المفضلة.', 'No favorites yet.') : L('مفيش وصفة مطابقة.', 'No matching recipes.')) + '</div>';
   h += '<div class="ap-note">' + esc(L('الأرقام الغذائية محسوبة من مكتبة ADAM وتقديرية. لو عندك حساسية أو حالة صحية استشر أخصائي تغذية.', 'Nutrition numbers are calculated from the ADAM food library and are estimates. If you have an allergy or health condition, consult a dietitian.')) + '</div>';
   body.innerHTML = h;
+  rWire(body);
   const qi = $('#ap-rq', body); if (qi) qi.addEventListener('change', () => { sub.rq = qi.value; draw(); });
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => { sub.rmeal = b.dataset.rm; draw(); }));
   $$('[data-rt]', body).forEach((b) => b.addEventListener('click', () => { sub.rtag = b.dataset.rt; draw(); }));
@@ -2125,6 +2132,7 @@ function viewRecipeDetail(body, r) {
   const sel = sub.srv || r.serv; const k = sel / r.serv; const t = rTotals(r);
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
   h += '<div class="ap-hero ap-rhero"><span class="ap-fart big">' + rArt(r) + '</span><h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطار', 'Breakfast'], lunch: ['غدا', 'Lunch'], dinner: ['عشا', 'Dinner'], snack: ['سناك', 'Snack'], drink: ['مشروبات', 'Drinks'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
+  h += rPhoto(r);
   h += '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div><small class="mu">' + esc(L('للحصة الواحدة', 'Per serving')) + '</small></div>';
   h += '<div class="ap-row"><b>' + esc(L('عدد الحصص', 'Servings')) + '</b><span class="ap-step2"><button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div>';
   h += '<div class="ap-sec"><b>' + esc(L('المكونات', 'Ingredients')) + '</b></div><div class="ap-card">';
@@ -2134,6 +2142,7 @@ function viewRecipeDetail(body, r) {
   h += '<div class="ap-sec"><b>' + esc(L('الطريقة', 'Method')) + '</b></div><div class="ap-card">' + r.st[lang()].map((s, i) => '<div class="ap-step"><div class="ap-wk">' + (i + 1) + '</div><div class="ap-st"><span class="ap-p">' + esc(s) + '</span></div></div>').join('') + '</div>';
   h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في أكلي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('ضيفها للمشتريات', 'Add to shopping list')) + '</button><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('شيلها من المفضلة', 'Remove favorite') : L('ضيفها للمفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
   body.innerHTML = h;
+  rWire(body);
   $('#ap-back', body).addEventListener('click', () => { sub.openRc = ''; draw(); });
   $('#ap-sminus', body).addEventListener('click', () => { sub.srv = Math.max(1, sel - 1); draw(); });
   $('#ap-splus', body).addEventListener('click', () => { sub.srv = Math.min(8, sel + 1); draw(); });
