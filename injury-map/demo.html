@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ADAM — معاينة خريطة الإصابات</title>
+<link rel="stylesheet" href="../fonts/cairo.css">
+<link rel="stylesheet" href="injury-map.css">
+<style>
+  html, body { margin: 0; background: #050807; color: #e8f2ee; font-family: 'Cairo', sans-serif; }
+  body { display: grid; place-items: center; min-height: 100vh; padding: 0; }
+  .phone {
+    width: min(100vw, 390px); min-height: min(844px, 100svh); background: #060a09;
+    position: relative; overflow: hidden;
+  }
+  .phone::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 60% at 50% 0%, rgba(198,255,0,.06), transparent 60%);
+  }
+  #mount { position: relative; z-index: 1; }
+  /* إطار الموبايل بيظهر بس في المعاينة على الديسكتوب */
+  @media (min-width: 460px) {
+    body { padding: 24px 0; }
+    .phone { border-radius: 34px; border: 1px solid #1b2a26; box-shadow: 0 30px 80px -30px #000; }
+  }
+</style>
+</head>
+<body>
+<div class="phone"><div id="mount"></div></div>
+
+<script type="module">
+  import { mountInjuryMap } from './injury-map.js';
+
+  const q = new URLSearchParams(location.search);
+  const flags = (q.get('flags') || '').split(',').filter(Boolean);
+
+  const map = mountInjuryMap(document.getElementById('mount'), {
+    lang: q.get('lang') || 'ar',
+    sex: q.get('sex') || 'male',
+    t: k => k === 'res_sent' ? (q.get('lang') === 'en' ? 'Preview only. Nothing was sent.' : 'معاينة فقط. لم يُرسل أي بلاغ.') : '',
+    onSubmit: function (report) {
+      window.__lastReport = report;
+      console.log('report', JSON.stringify(report));
+    }
+  });
+
+  map.ready.then(function () {
+    map.set({
+      view: q.get('view') || 'front',
+      regions: (q.get('region') || '').split(',').filter(Boolean),
+      place: q.get('place') || '',
+      onset: q.get('onset') || '',
+      mechanism: q.get('mech') || '',
+      pain: q.get('pain') !== null ? parseInt(q.get('pain'), 10) : null,
+      flags: flags,
+      note: q.get('note') || '',
+      sent: q.get('sent') === '1'
+    });
+    const step = q.get('step');
+    if (step) map.go(step);
+    document.documentElement.setAttribute('data-ready', '1');
+  });
+</script>
+</body>
+</html>
