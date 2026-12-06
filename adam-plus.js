@@ -2085,7 +2085,11 @@ function rTotals(r) {
   rIng(r).forEach((it) => { const n = foodNutr(it.id, it.g); t.kcal += n.kcal; t.p += n.p; t.c += n.c; t.f += n.f; t.g += it.g; });
   const s = r.serv || 1; return { kcal: t.kcal / s, p: t.p / s, c: t.c / s, f: t.f / s, g: t.g / s };
 }
-function rArt(r) { try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; } }
+const R_IMG = new Set(['r_af_chicken_breast','r_af_eggplant','r_af_falafel','r_af_fish','r_af_kofta','r_af_nuggets','r_af_shrimp','r_af_sweetpotato','r_af_veg','r_af_wedges','r_af_wings','r_avocado_toast','r_chicken_brown_rice','r_chicken_kofta_oven','r_chicken_potato_tray','r_chicken_shawarma_wrap','r_cottage_veg','r_dr_green_avocado','r_dt_orange','r_fish_veg','r_foul_light','r_greek_bowl','r_hummus_plate','r_koshari_light','r_lentil_stew','r_molokhia_chicken','r_oat_pancakes','r_oats_banana','r_okra_meat','r_shakshouka_light','r_spinach_eggah','r_sweet_potato_tuna','r_tuna_pasta','r_veg_chicken_soup']);
+function rArt(r) {
+  if (R_IMG.has(r.id)) return '<img src="media-recipes/' + r.id + '.jpg" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">';
+  try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; }
+}
 function viewRecipes(body) {
   if (sub.openRc) return viewRecipeDetail(body, R_BY_ID[sub.openRc]);
   const meal = sub.rmeal || 'all';
