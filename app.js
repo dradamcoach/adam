@@ -1,3 +1,4 @@
+const ADAM_ICONS = window.ADAM_ICONS || {}; /* filled by adam-icons.js */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, initializeFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -36,6 +37,9 @@ import { NUTRITION_PROGRAMS_SPORTS } from './library/programs-sports.js';
 import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
+import { GIF_MAP } from './library/gif-map.js';
+import { ADAM_MEDIA } from './library/adam-media.js';
+import { EXERCISE_LEVELS } from './library/exercise-levels.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
@@ -127,32 +131,32 @@ const TEXT = {
     login_title: 'تسجيل الدخول',
     login_btn: 'دخول',
     forgot_password: 'نسيت كلمة السر؟',
-    reset_need_email: 'اكتب إيميلك في الخانة اللي فوق الأول، وبعدين دوس "نسيت كلمة السر؟"',
-    reset_sent: 'لو الإيميل ده مسجّل عندنا، هيوصلك رابط لتغيير كلمة السر. دوّر في الوارد وفي الـ Spam كمان. ولو بتدخل بحساب جوجل، استخدم زرار جوجل.',
-    reset_bad_email: 'الإيميل مكتوب غلط، راجعه وجرّب تاني',
-    reset_wait: 'استنى دقيقة وجرّب تاني',
-    reset_failed: 'معرفناش نبعت الرابط دلوقتي، جرّب بعد شوية',
-    email: 'الإيميل',
-    password: 'الباسورد',
-    logging_in: 'جاري الدخول...',
-    bad_login: 'الإيميل أو الباسورد غلط',
+    reset_need_email: "اكتب بريدك الإلكتروني في الحقل أعلاه أولًا، ثم اضغط \"نسيت كلمة السر؟\"",
+    reset_sent: "إذا كان بريدك الإلكتروني مسجّلًا لدينا، فستصلك رسالة لتغيير كلمة السر. راجع البريد الوارد ومجلد Spam أيضًا. وإذا كنت تسجّل بحساب جوجل، فاستخدم زر جوجل.",
+    reset_bad_email: "البريد الإلكتروني غير صحيح، راجعه وحاول مجددًا",
+    reset_wait: "انتظر دقيقة وحاول مجددًا",
+    reset_failed: "تعذّر إرسال الرابط الآن، حاول بعد قليل",
+    email: "البريد الإلكتروني",
+    password: "كلمة السر",
+    logging_in: "جارٍ تسجيل الدخول...",
+    bad_login: "البريد الإلكتروني أو كلمة السر غير صحيحة",
     logout: 'تسجيل الخروج',
-    lead_consent_pre: 'بإرسال رسالتك أنت موافق على استخدام بياناتك للرد عليك حسب',
-    ob_health_consent: 'أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع بس عشان يجهّز برنامجي. وأقدر أسحب موافقتي بحذف حسابي.',
-    ob_health_consent_needed: 'لازم توافق على استخدام بياناتك الصحية عشان نكمّل.',
-    signup_consent_pre: 'بالتسجيل أنت موافق على',
-    chat_reports_title: 'بلاغات الشات',
-    chat_reports_hint: 'بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إنك راجعتها.',
+    lead_consent_pre: "بإرسال رسالتك، توافق على استخدام بياناتك للرد عليك وفقًا لـ",
+    ob_health_consent: "أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع فقط لإعداد برنامجي. ويمكنني سحب موافقتي بحذف حسابي.",
+    ob_health_consent_needed: "تجب الموافقة على استخدام بياناتك الصحية للمتابعة.",
+    signup_consent_pre: "بالتسجيل، توافق على",
+    chat_reports_title: "بلاغات المحادثات",
+    chat_reports_hint: "بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إتمام المراجعة.",
     adm_tab_reports: 'البلاغات',
-    rep_none: 'مفيش بلاغات.',
+    rep_none: "لا توجد بلاغات.",
     rep_new: 'جديد',
     rep_reviewed: 'تمت المراجعة',
-    rep_mark_reviewed: 'سجّل إنها اتراجعت',
+    rep_mark_reviewed: "سجّل إتمام المراجعة",
     rep_from: 'من',
     rep_about: 'المحادثة',
     rep_messages: 'آخر الرسائل',
     chat_more_btn: 'المزيد',
-    chat_blocked_note: 'حظرت المحادثة دي. رسائل الطرف التاني مخفية.',
+    chat_blocked_note: "حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.",
     chat_report_btn: 'بلّغ عن المحادثة',
     chat_block_btn: 'احظر',
     chat_unblock_btn: 'إلغاء الحظر',
@@ -161,50 +165,50 @@ const TEXT = {
     chat_report_r_abuse: 'إساءة أو تحرش',
     chat_report_r_spam: 'رسائل مزعجة أو إعلانات',
     chat_report_r_inappropriate: 'محتوى غير لائق',
-    chat_report_r_other: 'سبب تاني',
+    chat_report_r_other: "سبب آخر",
     chat_report_details_ph: 'تفاصيل إضافية (اختياري)',
     chat_report_send: 'إرسال البلاغ',
-    chat_report_sent: 'وصل بلاغك، هنراجعه.',
-    chat_report_hint: 'هيوصل للإدارة آخر رسائل المحادثة مع البلاغ.',
+    chat_report_sent: "وصل بلاغك، وسنراجعه.",
+    chat_report_hint: "ستصل آخر رسائل المحادثة إلى الإدارة مع البلاغ.",
     chat_blocked_toast: 'تم الحظر.',
-    chat_unblocked_toast: 'اتلغى الحظر.',
+    chat_unblocked_toast: "أُلغي الحظر.",
     chat_cancel: 'إلغاء',
     legal_privacy: 'الخصوصية',
     legal_terms: 'الشروط',
     legal_support: 'الدعم',
     legal_owner: 'ADAM',
-    native_sub_note: 'إدارة الاشتراك والدفع مش متاحة داخل التطبيق.',
+    native_sub_note: "إدارة الاشتراك والدفع غير متاحة داخل التطبيق.",
     delete_account_btn: 'حذف حسابي',
     delacc_title: 'حذف حسابك نهائيًا',
-    delacc_warn: 'هيتمسح حسابك وكل بياناتك (الخطط والمتابعة والشات والتمارين وسجل الأكل والحجوزات والبلاغات). مفيش رجوع.',
-    delacc_type: 'اكتب إيميلك للتأكيد:',
+    delacc_warn: "سيُحذف حسابك وجميع بياناتك (الخطط والمتابعة والمحادثات والتمارين وسجل الطعام والحجوزات والبلاغات). لا يمكن التراجع.",
+    delacc_type: "اكتب بريدك الإلكتروني للتأكيد:",
     delacc_confirm: 'احذف حسابي نهائيًا',
     delacc_cancel: 'إلغاء',
-    delacc_working: 'جاري الحذف...',
-    delacc_relogin: 'لأمانك لازم تكون دخلت حالًا. اخرج وادخل تاني وبعدين جرّب الحذف.',
-    delacc_provider: 'ده حساب متخصص/مدرب. تواصل مع الإدارة لحذفه.',
-    delacc_partial: 'مقدرناش نمسح كل البيانات، وجزء منها ممكن يكون اتمسح فعلًا. حاول تاني أو تواصل مع الدعم.',
-    delacc_auth_failed: 'بياناتك اتمسحت، لكن مقدرناش نقفل حساب الدخول نفسه. حاول تاني أو تواصل مع الدعم.',
-    delacc_auth_relogin: 'بياناتك اتمسحت، لكن قفل حساب الدخول محتاج تسجيل دخول جديد. اخرج وادخل تاني وكرر الحذف، أو تواصل مع الدعم.',
-    delacc_done: 'اتحذف حسابك.',
+    delacc_working: "جارٍ الحذف...",
+    delacc_relogin: "لحمايتك، يجب أن يكون تسجيل دخولك حديثًا. سجّل الخروج ثم الدخول وحاول الحذف مجددًا.",
+    delacc_provider: "هذا حساب متخصص أو مدرب. تواصل مع الإدارة لحذفه.",
+    delacc_partial: "تعذّر حذف جميع البيانات، وربما حُذف جزء منها بالفعل. حاول مجددًا أو تواصل مع الدعم.",
+    delacc_auth_failed: "حُذفت بياناتك، لكن تعذّر إغلاق حساب الدخول نفسه. حاول مجددًا أو تواصل مع الدعم.",
+    delacc_auth_relogin: "حُذفت بياناتك، لكن إغلاق حساب الدخول يتطلب تسجيل دخول جديدًا. سجّل الخروج ثم الدخول وكرر الحذف، أو تواصل مع الدعم.",
+    delacc_done: "حُذف حسابك.",
 
     my_clients: 'عملائي',
     client_name: 'اسم العميل',
-    client_email: 'إيميله',
+    client_email: "بريده الإلكتروني",
     add_client: '+ إضافة عميل',
     quick_add_coach_btn: '+ إضافة مدرب جديد',
-    pv_specialty_coach_hint: 'اختيار "كوتش" بيدّي صلاحيات مدرب كاملة (يشوف ويدير العملاء المربوطين بيه كمدرب)، وأي تخصص تاني بيشوف بس العملاء اللي متضافين لفريقه',
+    pv_specialty_coach_hint: "يمنح اختيار \"كوتش\" صلاحيات المدرب الكاملة (عرض العملاء المرتبطين به كمدرب وإدارتهم)، أما التخصصات الأخرى فتعرض فقط العملاء المضافين إلى فريق المتخصص",
     admin_team_badge: 'فريق إداري',
-    grant_admin_team_label: 'صلاحية إدارية كاملة (زي صاحب المنصة بالظبط)',
-    loading: 'جاري التحميل...',
-    no_clients: 'مفيش عملاء لسه، ضيف عميل تحت',
-    clients_search_ph: 'ابحث باسم العميل أو إيميله',
-    coach_muscle_label: 'العضلة المستهدفة النهاردة',
-    coach_muscle_hint: 'لما تفتح المكتبة هتلاقيها مفلترة على العضلة دي على طول',
-    save_day_as_template: 'احفظ اليوم ده كقالب',
-    delete_my_template: 'امسح القالب',
-    my_template_name_ph: 'اسم القالب (مثلاً: يوم دفع — لاعبين كورة)',
-    my_template_hint: 'القالب بيتحفظ باسمك وبيظهر لك في أي عميل — والمتخصصين التانيين يقدروا يستعملوه كمان',
+    grant_admin_team_label: "صلاحية إدارية كاملة (مثل صاحب المنصة تمامًا)",
+    loading: "جارٍ التحميل...",
+    no_clients: "لا يوجد عملاء بعد، أضف عميلًا أدناه",
+    clients_search_ph: "ابحث باسم العميل أو بريده الإلكتروني",
+    coach_muscle_label: "العضلة المستهدفة اليوم",
+    coach_muscle_hint: "عند فتح المكتبة، ستُعرض تمارين هذه العضلة مباشرة",
+    save_day_as_template: "احفظ هذا اليوم كقالب",
+    delete_my_template: "احذف القالب",
+    my_template_name_ph: "اسم القالب (مثلًا: يوم دفع للاعبي كرة القدم)",
+    my_template_hint: "يُحفظ القالب باسمك ويظهر لك لدى أي عميل، ويمكن للمتخصصين الآخرين استخدامه أيضًا",
     my_template_save: 'حفظ',
     my_template_cancel: 'إلغاء',
     my_templates_group: 'قوالبي',
@@ -213,37 +217,37 @@ const TEXT = {
     tpl_group_group: 'قوالب {group}',
     tpl_group_types: 'أنواع التدريب والدريلز',
     tpl_group_general: 'لياقة عامة',
-    back_simple: '‹ رجوع',
+    back_simple: 'رجوع',
     sq_title: 'فرق التمرين',
-    sq_intro: 'فريق بيتمرن سوا بنفس البرنامج: موسم بمراحله، جلسة كل يوم، وكل لاعب بيسجّل اللي عمله والفريق كله شايف بعض لايف.',
+    sq_intro: "فريق يتدرّب معًا بالبرنامج نفسه: موسم بمراحله، وجلسة كل يوم، وكل لاعب يسجّل أداءه ويطّلع الفريق على نشاط بعضه مباشرة.",
     sq_new: 'فريق جديد',
     sq_name_ph: 'اسم الفريق',
-    sq_pick_members: 'اللاعبين (من عملاءك)',
-    sq_create: 'اعمل الفريق',
-    sq_none: 'مفيش فرق لسه — اعمل أول فريق من تحت.',
+    sq_pick_members: "اللاعبون (من عملائك)",
+    sq_create: "أنشئ الفريق",
+    sq_none: "لا توجد فرق بعد، أنشئ فريقك الأول أدناه.",
     sq_need_name: 'اكتب اسم الفريق.',
     sq_members_n: '{n} لاعب',
-    sq_today: 'النهارده',
+    sq_today: "اليوم",
     sq_rest_day: 'راحة',
-    sq_tab_today: 'النهارده',
+    sq_tab_today: "اليوم",
     sq_tab_season: 'الموسم',
-    sq_tab_players: 'اللاعبين',
+    sq_tab_players: "اللاعبون",
     sq_tab_groups: 'المجموعات',
     sq_tab_attendance: 'الحضور',
     sq_tab_reports: 'التقارير',
     sq_tab_tests: 'الاختبارات',
     sq_tab_talk: 'النقاش',
     sq_tab_staff: 'الجهاز الفني',
-    sq_none_staff: 'لسه محدش ضافك في جهاز فني لفريق. أول ما مدرب رئيسي يضيفك هتلاقي الفريق هنا.',
-    sq_you_staff: 'انت في الجهاز الفني',
-    sq_role_lead: 'انت المدرب الرئيسي — البرنامج والقرار النهائي عندك.',
-    sq_role_staff: 'انت في الجهاز الفني — القرار النهائي للمدرب الرئيسي ({name}).',
+    sq_none_staff: "لم تُضف بعد إلى الجهاز الفني لأي فريق. سيظهر الفريق هنا عندما يضيفك مدرب رئيسي.",
+    sq_you_staff: "أنت ضمن الجهاز الفني",
+    sq_role_lead: "أنت المدرب الرئيسي، والبرنامج والقرار النهائي بيدك.",
+    sq_role_staff: "أنت ضمن الجهاز الفني، والقرار النهائي للمدرب الرئيسي ({name}).",
     sq_lead_coach: 'المدرب الرئيسي',
-    sq_suggest_today: 'اقترح جلسة تانية للنهارده:',
+    sq_suggest_today: "اقترح جلسة أخرى لليوم:",
     sq_suggest_auto: 'اقتراح تغيير جلسة.',
-    sq_suggest_sent: 'اقتراحك اتبعت للمدرب الرئيسي.',
-    sq_note_sent: 'اتكتبت.',
-    sq_readonly_note: 'البرنامج بيعدّله المدرب الرئيسي بس. لو عندك تعديل ابعته كـ«اقتراح» من تبويب النقاش.',
+    sq_suggest_sent: "أُرسل اقتراحك إلى المدرب الرئيسي.",
+    sq_note_sent: "تمت الكتابة.",
+    sq_readonly_note: "يعدّل المدرب الرئيسي البرنامج وحده. إذا كان لديك تعديل، فأرسله كـ«اقتراح» من تبويب النقاش.",
     sq_log_for: 'سجّل له',
     sq_log_save: 'احفظ جلسة {name}',
     sq_note_btn: 'ملاحظة',
@@ -253,42 +257,42 @@ const TEXT = {
     sq_about_team: 'عن الفريق كله',
     sq_about_x: 'عن {name}',
     sq_talk_ph_note: 'اكتب ملاحظتك (حمل، إصابة، أكل، نوم، أداء…)',
-    sq_talk_ph_suggest: 'اكتب التعديل اللي بتقترحه وليه…',
-    sq_talk_send: 'ابعت',
-    sq_talk_empty: 'لسه مفيش نقاش — أول ملاحظة من عندك.',
-    sq_st_pending: 'مستني الرئيسي',
-    sq_st_approved: 'اتوافق عليه',
-    sq_st_rejected: 'اترفض',
-    sq_approved: 'اتوافق عليه',
-    sq_rejected: 'اترفض',
+    sq_talk_ph_suggest: "اكتب التعديل المقترح وسببه…",
+    sq_talk_send: "أرسل",
+    sq_talk_empty: "لا يوجد نقاش بعد، اكتب الملاحظة الأولى.",
+    sq_st_pending: "بانتظار المدرب الرئيسي",
+    sq_st_approved: "تمت الموافقة عليه",
+    sq_st_rejected: "رُفض",
+    sq_approved: "تمت الموافقة عليه",
+    sq_rejected: "رُفض",
     sq_approve: 'موافق',
     sq_reject: 'رفض',
     sq_change_line: 'التغيير: يوم {date} ← {tpl}',
-    sq_staff_intro: 'ضيف مدربين وأخصائيين تغذية ومؤهلين وأطباء يتابعوا معاك. هيقدروا يشوفوا ويسجّلوا ويكتبوا ملاحظات ويقترحوا — والبرنامج نفسه مايتغيّرش غير بموافقتك.',
-    sq_add_staff: '+ ضيف للجهاز الفني',
+    sq_staff_intro: "أضف مدربين وأخصائيي تغذية وتأهيل وأطباء للمتابعة معك. يمكنهم الاطلاع والتسجيل وكتابة الملاحظات وتقديم الاقتراحات، ولن يتغيّر البرنامج نفسه إلا بموافقتك.",
+    sq_add_staff: "+ أضف إلى الجهاز الفني",
     sq_tab_me: 'إنجازاتي',
     sq_phase_off: 'خارج الموسم',
     sq_phase_pre: 'تحضير',
     sq_phase_in: 'الموسم',
     sq_phase_prevent: 'وقاية واستشفاء',
-    sq_starts_in: 'الموسم بيبدأ بعد {n} يوم',
-    sq_season_over: 'الموسم خلص — ظبّط موسم جديد من تبويب الموسم.',
+    sq_starts_in: "يبدأ الموسم بعد {n} يوم",
+    sq_season_over: "انتهى الموسم، أعدّ موسمًا جديدًا من تبويب الموسم.",
     sq_week_of: '{phase} — أسبوع {w} من {n} · الموسم: أسبوع {tw} من {tn}',
-    sq_change_today: 'جلسة النهارده (بتتبدّل لليوم ده بس):',
+    sq_change_today: "جلسة اليوم (يتغيّر هذا اليوم فقط):",
     sq_rest: 'راحة',
     sq_reps_done: 'عدّاتك',
     sq_time_done: 'زمنك الفعلي',
     sq_hr_done: 'نبضك',
     sq_load_kg: 'الوزن كجم',
-    sq_mark_done: 'خلصته',
-    sq_f_minutes: 'الدقايق',
+    sq_mark_done: "أكملته",
+    sq_f_minutes: "الدقائق",
     sq_f_rpe: 'المجهود ١-١٠',
     sq_f_hr: 'متوسط النبض',
     sq_f_kcal: 'الحرق (سعر)',
-    sq_rpe_hint: 'المجهود: ١ سهل جدًا — ١٠ أقصى حاجة. النبض والحرق من ساعتك لو معاك (اختياري).',
-    sq_board: 'الفريق دلوقتي',
-    sq_board_sum: '{a} من {n} بدأوا النهارده',
-    sq_not_started: 'لسه ما بدأش',
+    sq_rpe_hint: "المجهود: ١ سهل جدًا و١٠ أقصى مجهود. أدخل النبض والحرق من ساعتك إن توفرت (اختياري).",
+    sq_board: "الفريق الآن",
+    sq_board_sum: "بدأ {a} من {n} اليوم",
+    sq_not_started: "لم يبدأ بعد",
     sq_m_reps: '{n} عدّة',
     sq_m_vol: '{n} كجم حجم',
     sq_m_min: '{n} دقيقة',
@@ -296,45 +300,45 @@ const TEXT = {
     sq_m_kcal: '{n} سعر',
     sq_season_start: 'بداية الموسم',
     sq_weeks: 'أسابيع',
-    sq_remove_phase: 'شيل المرحلة',
-    sq_add_phase: 'ضيف مرحلة',
+    sq_remove_phase: "احذف المرحلة",
+    sq_add_phase: "أضف مرحلة",
     sq_save_season: 'احفظ الموسم',
-    sq_saved: 'اتحفظ — اللاعبين هيشوفوا البرنامج الجديد.',
-    sq_acwr_hint: 'الحمل = المجهود × الدقايق. ACWR = حمل آخر ٧ أيام ÷ متوسط الأسبوع في آخر ٤ أسابيع. فوق ١٫٥ = زيادة مفاجئة وخطر إصابة، تحت ٠٫٨ = الحمل نازل.',
+    sq_saved: "تم الحفظ، وسيظهر البرنامج الجديد للاعبين.",
+    sq_acwr_hint: "الحمل = المجهود × الدقائق. ACWR = حمل آخر ٧ أيام ÷ المتوسط الأسبوعي في آخر ٤ أسابيع. أعلى من ١٫٥ = زيادة مفاجئة وخطر إصابة، وأقل من ٠٫٨ = انخفاض الحمل.",
     sq_p_sessions: '{n} جلسة في ٤ أسابيع',
     sq_p_acute: 'حمل ٧ أيام {n}',
     sq_p_chronic: 'متوسط أسبوعي {n}',
-    sq_p_nodata: 'لسه مفيش بيانات كفاية',
+    sq_p_nodata: "لا توجد بيانات كافية بعد",
     sq_flag_ok: 'تمام',
     sq_flag_high: 'حمل عالي',
-    sq_flag_low: 'حمل واطي',
-    sq_remove_member: 'شيله من الفريق',
-    sq_add_members: 'ضيف لاعبين',
-    sq_add_btn: 'ضيف',
-    sq_s_sessions: 'جلسة الموسم ده',
+    sq_flag_low: "حمل منخفض",
+    sq_remove_member: "احذفه من الفريق",
+    sq_add_members: "أضف لاعبين",
+    sq_add_btn: "أضف",
+    sq_s_sessions: "جلسة هذا الموسم",
     sq_s_reps: 'عدّة',
     sq_s_load7: 'حمل ٧ أيام',
-    sq_me_flag_ok: 'حملك ماشي بتوازن — كمّل كده.',
-    sq_me_flag_high: 'حملك زاد فجأة الأسبوع ده — نام كويس، اشرب ميه، وقول لمدربك لو حاسس بتعب أو ألم.',
-    sq_me_flag_low: 'حملك أقل من المعتاد — لو في سبب (إصابة أو ظروف) قول لمدربك.',
+    sq_me_flag_ok: "حملك التدريبي متوازن، استمر.",
+    sq_me_flag_high: "زاد حملك التدريبي فجأة هذا الأسبوع. نم جيدًا، واشرب الماء، وأخبر مدربك إذا شعرت بتعب أو ألم.",
+    sq_me_flag_low: "حملك أقل من المعتاد. إذا كان هناك سبب (إصابة أو ظروف)، فأخبر مدربك.",
     sq_weekly_load: 'حملك في آخر ٦ أسابيع',
-    sq_this_week: 'ده',
+    sq_this_week: "هذا",
     sq_weeks_ago: '-{n}',
     sq_home_kicker: 'فريقي · {name}',
-    notif_t_squad_joined: 'انضميت لفريق تمرين',
-    notif_t_squad_staff: 'اتضفت للجهاز الفني',
-    notif_b_squad_staff: 'اتضفت للجهاز الفني لفريق {name} — تقدر تتابع وتسجّل وتكتب ملاحظات.',
+    notif_t_squad_joined: "انضممت إلى فريق تمرين",
+    notif_t_squad_staff: "أُضفت إلى الجهاز الفني",
+    notif_b_squad_staff: "أُضفت إلى الجهاز الفني لفريق {name}. يمكنك المتابعة والتسجيل وكتابة الملاحظات.",
     notif_t_squad_note: 'ملاحظة جديدة في الفريق',
     notif_b_squad_note: '{name} كتب ملاحظة في فريق {team}.',
-    notif_t_squad_suggest: 'اقتراح مستني موافقتك',
+    notif_t_squad_suggest: "اقتراح ينتظر موافقتك",
     notif_b_squad_suggest: '{name} اقترح تغيير في برنامج فريق {team}.',
-    notif_t_squad_decided: 'اتردّ على اقتراحك',
+    notif_t_squad_decided: "ورد رد على اقتراحك",
     notif_b_squad_decided: 'اقتراحك في فريق {team}: {state}.',
-    notif_b_squad_joined: 'مدربك ضافك لفريق {name} — افتحه وشوف جلسة النهارده.',
-    notif_t_squad_session: 'برنامج الفريق اتحدّث',
-    notif_b_squad_session: 'فيه تغيير في جلسات فريق {name}.',
-    pl_label: 'قايمة أغاني للتمرين (اختياري)',
-    pl_ph: 'لينك Spotify أو يوتيوب أو أنغامي',
+    notif_b_squad_joined: "أضافك مدربك إلى فريق {name}. افتحه واطّلع على جلسة اليوم.",
+    notif_t_squad_session: "حُدّث برنامج الفريق",
+    notif_b_squad_session: "يوجد تغيير في جلسات فريق {name}.",
+    pl_label: "قائمة أغاني للتمرين (اختياري)",
+    pl_ph: "رابط Spotify أو يوتيوب أو أنغامي",
     pl_save: 'احفظ',
     pl_open: 'شغّل أغاني التمرين',
     ds_title: 'ملخص يومي',
@@ -343,88 +347,88 @@ const TEXT = {
     ds_train: 'التمرين',
     ds_rest_day: 'يوم راحة',
     ds_sets: '{a} من {b} مجموعة · {c} من {d} تمرين',
-    ds_food: 'الأكل',
+    ds_food: "الطعام",
     ds_kcal_of: '{a} من {b} سعرة',
     ds_kcal_only: '{a} سعرة',
     ds_protein: 'بروتين {n} جم',
-    ds_water: 'المية',
+    ds_water: "الماء",
     ds_cups: '{a} من {b} كوب',
     ds_sleep: 'النوم والجاهزية',
-    ds_sleep_none: 'لسه مجاوبتش على سؤال اليوم',
+    ds_sleep_none: "لم تُجب عن سؤال اليوم بعد",
     ds_ready: 'الجاهزية {n}%',
     ds_watch: 'الساعة',
-    ds_watch_none: 'مفيش قياس من الساعة النهاردة',
+    ds_watch_none: "لا يوجد قياس من الساعة اليوم",
     ds_watch_val: 'نبض {a} متوسط · {m} أعلى · حرق {k} سعرة · {t} دقيقة',
-    ds_note: 'الأرقام دي من اللي سجّلته في التطبيق. القياس طول اليوم من الساعة محتاج تطبيق موبايل.',
-    ds_close: 'اقفل',
+    ds_note: "هذه الأرقام مما سجّلته في التطبيق. القياس من الساعة طوال اليوم يتطلب تطبيقًا للهاتف.",
+    ds_close: "أغلق",
 
     fx_watch: 'ساعة',
     fw_avg: 'متوسط',
     fw_max: 'أعلى',
     fw_kcal: 'سعرة',
     fw_time: 'مدة',
-    fw_connect: 'وصّل الساعة',
+    fw_connect: "صِل الساعة",
     fw_reconnect: 'أعد التوصيل',
     fw_save: 'إنهاء وحفظ',
-    fw_unsupported: 'التوصيل بالساعة بيشتغل على أندرويد + كروم بس. على الآيفون محتاجين تطبيق.',
-    fw_hint: 'فعّل «بث النبض» في ساعتك أو استخدم سوار نبض بلوتوث، وبعدين دوس وصّل.',
-    fw_live: 'متوصّل — بيتسجّل النبض',
-    fw_lost: 'الاتصال اتقطع',
-    fw_saved: 'اتحفظ: متوسط نبض {a} · حرق {k} سعرة',
-    fw_nodata: 'مفيش بيانات نبض لسه',
+    fw_unsupported: "الاتصال بالساعة يعمل على أندرويد وكروم فقط. ويتطلب تطبيقًا على الآيفون.",
+    fw_hint: "فعّل «بث النبض» في ساعتك أو استخدم سوار نبض بلوتوث، ثم اضغط على اتصال.",
+    fw_live: "متصل، جارٍ تسجيل النبض",
+    fw_lost: "انقطع الاتصال",
+    fw_saved: "تم الحفظ: متوسط النبض {a} · الحرق {k} سعرة",
+    fw_nodata: "لا توجد بيانات نبض بعد",
     fw_zone: 'منطقة {z}',
 
     fx_min: 'صغّر التمرين',
-    fx_expand: 'كمّل التمرين',
+    fx_expand: "تابع التمرين",
     fx_timer: 'مؤقت',
     fx_music: 'أغاني',
     fx_rest: 'ابدأ راحة',
     fx_work: 'ابدأ تمرين',
     fx_stop: 'إيقاف',
-    fx_auto: 'ابدأ الراحة تلقائي بعد كل مجموعة',
+    fx_auto: "ابدأ الراحة تلقائيًا بعد كل مجموعة",
     fx_save: 'حفظ',
     fx_open_ext: 'افتح في التطبيق',
-    fx_rest_done: 'خلصت الراحة — كمّل المجموعة اللي بعدها',
-    fx_remind: 'متنساش تسجّل تمرينك',
+    fx_rest_done: "انتهت الراحة، تابع المجموعة التالية",
+    fx_remind: "لا تنسَ تسجيل تمرينك",
     fx_set_n: 'المجموعات: {a} من {b}',
 
-    pl_bad: 'ده مش لينك قايمة أغاني — الزق لينك من Spotify أو يوتيوب أو أنغامي أو SoundCloud.',
-    pl_saved: 'اتحفظت — العميل هيلاقي زرار الأغاني فوق تمرينه.',
-    pl_removed: 'اتشالت القايمة.',
-    f4_title: 'أول أسبوع معانا',
+    pl_bad: "هذا ليس رابط قائمة أغاني. الصق رابطًا من Spotify أو يوتيوب أو أنغامي أو SoundCloud.",
+    pl_saved: "تم الحفظ، وسيظهر زر الأغاني للعميل أعلى تمرينه.",
+    pl_removed: "حُذفت القائمة.",
+    f4_title: "أسبوعك الأول معنا",
     f4_day: 'يوم {n} من ٧',
-    f4_s1: 'اتعرّف على برنامجك',
-    f4_b1: 'افتح برنامج النهارده واتفرّج على التمارين — من غير ما تعمل حاجة لسه.',
+    f4_s1: "تعرّف على برنامجك",
+    f4_b1: "افتح برنامج اليوم واطّلع على التمارين، دون تنفيذ أي منها بعد.",
     f4_s2: 'أول تمرين',
-    f4_b2: 'اعمل أول تمرين النهارده، ولو ١٠ دقايق بس. البداية هي أهم خطوة.',
-    f4_s3: 'ابعت فيديو التكنيك لمدربك',
-    f4_b3: 'صوّر نفسك ١٠–١٥ ثانية وإنت بتعمل تمرين أساسي من برنامجك، وابعته لمدربك في الشات عشان يراجع التكنيك ويظبطلك الأوزان.',
-    f4_s4: 'سجّل أكلك أو ميتك',
-    f4_b4: 'سجّل وجبة واحدة أو كوبايات الميه النهارده — عشان فريقك يعرف يساعدك.',
-    f4_s5: 'التمرين التاني',
-    f4_b5: 'اعمل تاني تمرين في برنامجك. التكرار هو اللي بيبني العادة.',
-    f4_s6: 'كلّم مدربك',
-    f4_b6: 'ابعت لمدربك رسالة في الشات وقوله أول أيام كانت عاملة إزاي، وإيه اللي صعب عليك.',
-    f4_s7: 'شوف أسبوعك',
-    f4_b7: 'افتح صفحة تقدّمك وشوف عملت إيه في أول أسبوع.',
-    f4_go: 'يلا بينا',
-    f4_tomorrow: 'برافو — خطوة بكرة: {next}',
-    f4_all_done: 'خلصت أول أسبوع — إنت كده بدأت فعلًا.',
-    other_coaches_templates_group: 'قوالب متخصصين تانيين',
-    template_day_empty: 'اليوم ده فاضي — ضيف تمارين الأول وبعدين احفظه كقالب',
-    template_needs_name: 'اكتب اسم للقالب',
-    template_saved: 'اتحفظ القالب "{name}" ({count} تمرين) — هتلاقيه في قوالبي',
-    template_deleted: 'اتمسح القالب "{name}"',
-    client_injury_flag: 'بلاغ إصابة محتاج مراجعة',
-    client_injury_flag_many: '{n} بلاغات إصابة محتاجة مراجعة',
-    no_client_search_results: 'مفيش عميل بالاسم أو الإيميل ده',
-    need_name_email: 'اكتب الاسم والإيميل',
-    adding: 'جاري الإضافة...',
-    no_activity: 'مفيش نشاط النهاردة',
-    done_count: 'خلّص {n} تمارين النهاردة',
+    f4_b2: "نفّذ تمرينك الأول اليوم، ولو لمدة ١٠ دقائق فقط. البداية هي أهم خطوة.",
+    f4_s3: "أرسل فيديو الأداء إلى مدربك",
+    f4_b3: "صوّر نفسك لمدة ١٠–١٥ ثانية أثناء أداء تمرين أساسي من برنامجك، وأرسله إلى مدربك في المحادثة لمراجعة الأداء وضبط الأوزان.",
+    f4_s4: "سجّل طعامك أو ماءك",
+    f4_b4: "سجّل وجبة واحدة أو أكواب الماء اليوم ليساعدك فريقك.",
+    f4_s5: "التمرين الثاني",
+    f4_b5: "نفّذ التمرين الثاني في برنامجك. التكرار يبني العادة.",
+    f4_s6: "تواصل مع مدربك",
+    f4_b6: "أرسل إلى مدربك رسالة في المحادثة تخبره فيها عن أيامك الأولى وما صعُب عليك.",
+    f4_s7: "راجع أسبوعك",
+    f4_b7: "افتح صفحة تقدّمك وراجع ما أنجزته في أسبوعك الأول.",
+    f4_go: "لنبدأ",
+    f4_tomorrow: "أحسنت، خطوة الغد: {next}",
+    f4_all_done: "أتممت أسبوعك الأول، لقد بدأت بالفعل.",
+    other_coaches_templates_group: "قوالب متخصصين آخرين",
+    template_day_empty: "هذا اليوم فارغ. أضف تمارين أولًا ثم احفظه كقالب",
+    template_needs_name: "اكتب اسمًا للقالب",
+    template_saved: "تم حفظ القالب \"{name}\" ({count} تمرين)، وستجده في قوالبي",
+    template_deleted: "حُذف القالب \"{name}\"",
+    client_injury_flag: "بلاغ إصابة يحتاج إلى مراجعة",
+    client_injury_flag_many: "{n} بلاغات إصابة تحتاج إلى مراجعة",
+    no_client_search_results: "لا يوجد عميل بهذا الاسم أو البريد الإلكتروني",
+    need_name_email: "اكتب الاسم والبريد الإلكتروني",
+    adding: "جارٍ الإضافة...",
+    no_activity: "لا يوجد نشاط اليوم",
+    done_count: "أكمل {n} تمارين اليوم",
 
-    back_clients: '‹ رجوع لقائمة العملاء',
-    back_program: '‹ رجوع للبرنامج',
+    back_clients: 'رجوع لقائمة العملاء',
+    back_program: 'رجوع للبرنامج',
     program_of: 'برنامج {name}',
     day_title: 'اسم اليوم (صدر وترايسبس)',
     rest_day: 'يوم راحة',
@@ -436,127 +440,127 @@ const TEXT = {
     ex_reps: 'تكرار',
     add_ex: '+ إضافة تمرين',
     save_program: 'حفظ البرنامج',
-    fill_ex: 'كمّل بيانات التمرين',
-    saving: 'جاري الحفظ...',
-    saved: 'اتحفظ البرنامج',
-    problem: 'حصلت مشكلة: ',
-    err_permission: 'مش مسموح لحسابك يفتح البيانات دي. لو إيميلك لسه مش مؤكد، أكّده من رسالة التفعيل وسجّل دخول تاني. ولو المشكلة مستمرة كلّم الدعم.',
-    err_network: 'مفيش اتصال بالإنترنت دلوقتي. جرّب تاني بعد شوية.',
-    err_timeout: 'التحميل أخد وقت أطول من المعتاد ومخلصش. الاتصال ممكن يكون ضعيف. جرّب تاني.',
+    fill_ex: "أكمل بيانات التمرين",
+    saving: "جارٍ الحفظ...",
+    saved: "تم حفظ البرنامج",
+    problem: "حدثت مشكلة: ",
+    err_permission: "لا يُسمح لحسابك بالاطلاع على هذه البيانات. إذا لم تؤكّد بريدك الإلكتروني بعد، فأكّده من رسالة التفعيل وسجّل الدخول مجددًا. وإذا استمرت المشكلة، فتواصل مع الدعم.",
+    err_network: "لا يوجد اتصال بالإنترنت الآن. حاول مجددًا بعد قليل.",
+    err_timeout: "استغرق التحميل وقتًا أطول من المعتاد ولم يكتمل. قد يكون الاتصال ضعيفًا. حاول مجددًا.",
     retry_btn: 'إعادة المحاولة',
-    load_error_title: 'مقدرناش نحمّل حسابك',
-    load_error_text: 'ما قدرناش نقرا بيانات حسابك دلوقتي. جرّب تاني، ولو المشكلة فضلت كلّم الدعم.',
-    load_error_pending: 'بنحاول...',
-    health_recovered_keep: 'قدرنا نقرا ملفك الصحي. إجاباتك الصحية زي ما كتبتها. راجعها ودوس «{btn}» تاني عشان تتحفظ.',
-    health_recovered_saved: 'قدرنا نقرا ملفك الصحي ورجّعنا قسم الصحة زي المحفوظ. راجعه ودوس «{btn}» تاني.',
-    health_conflict: 'لقينا ملف صحي محفوظ مختلف عن اللي كتبته. اختار الأول: استخدم المحفوظ، أو خلّي اللي كتبته (هيحل محل المحفوظ لما تدوس «{btn}»).',
+    load_error_title: "تعذّر تحميل حسابك",
+    load_error_text: "تعذّرت قراءة بيانات حسابك الآن. حاول مجددًا، وإذا استمرت المشكلة فتواصل مع الدعم.",
+    load_error_pending: "نحاول...",
+    health_recovered_keep: "تمت قراءة ملفك الصحي. إجاباتك الصحية كما كتبتها. راجعها واضغط على «{btn}» مجددًا لحفظها.",
+    health_recovered_saved: "تمت قراءة ملفك الصحي واستعادة قسم الصحة المحفوظ. راجعه واضغط على «{btn}» مجددًا.",
+    health_conflict: "عُثر على ملف صحي محفوظ يختلف عما كتبته. اختر أولًا: استخدام المحفوظ، أو الاحتفاظ بما كتبته (سيحل محل المحفوظ عند الضغط على «{btn}»).",
     health_use_saved: 'استخدم المحفوظ',
-    health_keep_typed: 'خلّي اللي كتبته',
-    health_keep_typed_done: 'تمام، إجاباتك الصحية زي ما كتبتها. دوس «{btn}» تاني عشان تتحفظ.',
-    health_choose_first: 'اختار الأول: استخدم الملف الصحي المحفوظ أو خلّي اللي كتبته.',
-    load_error_retry: 'جرّب تاني',
-    health_load_failed: 'ما قدرناش نقرا الملف الصحي. ده مش معناه إن مفيش حالات. اقفل ملف العميل وافتحه تاني قبل ما تعتمد على الشاشة.',
-    health_load_failed_save: 'ما قدرناش نقرا ملفك الصحي، فمحفظناش أي حاجة من الفورم عشان ما نمسحش حالاتك. دوس «{btn}» تاني نحاول نقراه.',
-    health_load_failed_n: 'ما قدرناش نقرا الملف الصحي لبعض الطلبات، فالحالة مش معروفة.',
-    health_load_failed_client: 'ما قدرناش نقرا ملفك الصحي دلوقتي.',
-    health_load_failed_client_sub: 'ده مش معناه إن مفيش حالات مسجّلة. حدّث الصفحة، ولو المشكلة فضلت كلّم الكوتش.',
-    team_read_failed: 'ما قدرناش نقرا فريقك الحالي، فمحفظناش التغيير. اقفل شاشة الفريق وافتحها تاني.',
-    adh_partial: 'بعض بيانات العملاء ما قدرناش نقراها، فأرقام «لا نشاط» ممكن تكون مش دقيقة. جرّب تاني أو راجع الصلاحيات.',
+    health_keep_typed: "احتفظ بما كتبته",
+    health_keep_typed_done: "إجاباتك الصحية كما كتبتها. اضغط على «{btn}» مجددًا لحفظها.",
+    health_choose_first: "اختر أولًا: استخدام الملف الصحي المحفوظ أو الاحتفاظ بما كتبته.",
+    load_error_retry: "حاول مجددًا",
+    health_load_failed: "تعذّرت قراءة الملف الصحي. هذا لا يعني عدم وجود حالات. أغلق ملف العميل وافتحه مجددًا قبل الاعتماد على الشاشة.",
+    health_load_failed_save: "تعذّرت قراءة ملفك الصحي، لذلك لم تُحفظ بيانات النموذج حتى لا تُحذف حالاتك. اضغط على «{btn}» مجددًا لإعادة المحاولة.",
+    health_load_failed_n: "تعذّرت قراءة الملف الصحي لبعض الطلبات، لذا فالحالة غير معروفة.",
+    health_load_failed_client: "تعذّرت قراءة ملفك الصحي الآن.",
+    health_load_failed_client_sub: "هذا لا يعني عدم وجود حالات مسجّلة. حدّث الصفحة، وإذا استمرت المشكلة فتواصل مع المدرب.",
+    team_read_failed: "تعذّرت قراءة فريقك الحالي، لذلك لم يُحفظ التغيير. أغلق شاشة الفريق وافتحها مجددًا.",
+    adh_partial: "تعذّرت قراءة بعض بيانات العملاء، لذا قد تكون أرقام «لا نشاط» غير دقيقة. حاول مجددًا أو راجع الصلاحيات.",
 
     library_title: 'مكتبة التمارين',
     search_ex: 'ابحث عن تمرين...',
     all_muscles: 'كل العضلات',
     all_equipment: 'كل الأدوات',
-    loading_library: 'جاري تحميل المكتبة...',
-    library_failed: 'مش قادر أحمّل المكتبة، اتأكد من النت',
-    no_matches: 'مفيش تمارين بالمواصفات دي',
-    showing: 'بيعرض {a} من {b} — ضيّق البحث',
+    loading_library: "جارٍ تحميل المكتبة...",
+    library_failed: "تعذّر تحميل المكتبة، تحقّق من اتصال الإنترنت",
+    no_matches: "لا توجد تمارين بهذه المواصفات",
+    showing: "يُعرض {a} من {b}، ضيّق نطاق البحث",
     count_ex: '{n} تمرين',
-    added_ex: 'اتضاف: {name} — عدّل المجموعات والتكرار لو تحب',
+    added_ex: "أُضيف: {name}. عدّل المجموعات والتكرار إن رغبت",
 
     mylib_title: 'مكتبتي الخاصة',
-    mylib_hint: 'التمارين اللي بتضيفها هنا بتفضل محفوظة ليك',
+    mylib_hint: "تظل التمارين التي تضيفها هنا محفوظة لك",
     add_new_ex: 'إضافة تمرين جديد',
     ex_notes: 'ملاحظات (اختياري)',
     save_to_mylib: '+ حفظ في مكتبتي',
-    mylib_empty: 'مكتبتك فاضية — ضيف أول تمرين تحت',
+    mylib_empty: "مكتبتك فارغة، أضف أول تمرين أدناه",
     need_ex_name: 'اكتب اسم التمرين',
-    mylib_saved: 'اتحفظ في مكتبتك',
-    confirm_delete: 'تمسح التمرين ده من مكتبتك؟',
+    mylib_saved: "حُفظ في مكتبتك",
+    confirm_delete: "هل تريد حذف هذا التمرين من مكتبتك؟",
     choose_image: 'اختر صورة (اختياري)',
     image_chosen: 'تغيير الصورة',
-    image_too_big: 'الصورة كبيرة، اختار واحدة أصغر من 3 ميجا',
-    preparing_image: 'جاري تجهيز الصورة...',
-    image_failed: 'مش قادر أقرا الصورة دي، جرب صورة تانية',
-    image_uploaded: 'اتضافت الصورة',
+    image_too_big: "الصورة كبيرة، اختر صورة أصغر من 3 ميجا",
+    preparing_image: "جارٍ تجهيز الصورة...",
+    image_failed: "تعذّرت قراءة هذه الصورة، جرّب صورة أخرى",
+    image_uploaded: "أُضيفت الصورة",
     add_photo_short: 'أضف صورة',
     change_photo: 'غيّر الصورة',
     add_template_photo: '+ صورة للبرنامج',
-    pick_template_first: 'اختار برنامج من القائمة الأول',
+    pick_template_first: "اختر برنامجًا من القائمة أولًا",
     start_position: 'وضع البداية',
     end_position: 'وضع النهاية',
     exercise_image: 'صورة التمرين',
-    no_image: 'مفيش صورة للتمرين ده',
+    no_image: "لا توجد صورة لهذا التمرين",
     tab_training: 'تمرين',
     tab_rehab: 'تأهيل',
     tab_injuries: 'إصابات',
     tab_consult: 'استشارة',
-    consult_hint: 'دوّن هنا ملاحظاتك وتوصياتك لهذا العميل — هتفضل محفوظة وتقدر تعدّلها في أي وقت.',
+    consult_hint: "دوّن هنا ملاحظاتك وتوصياتك لهذا العميل. ستظل محفوظة ويمكنك تعديلها في أي وقت.",
     consult_notes_label: 'ملاحظات وتوصيات',
     consult_notes_ph: 'اكتب ملاحظاتك أو توصياتك للعميل هنا...',
     consult_save_btn: 'حفظ الملاحظات',
-    consult_saved_msg: 'اتحفظت الملاحظات',
+    consult_saved_msg: "حُفظت الملاحظات",
     consult_requests_title: 'طلبات استشارة من العميل',
-    consult_no_requests: 'مفيش طلبات استشارة من العميل ده',
+    consult_no_requests: "لا توجد طلبات استشارة من هذا العميل",
     consult_status_pending: 'في انتظار الرد',
     consult_status_answered: 'تم الرد',
-    consult_asked_on: 'اتبعت في',
+    consult_asked_on: "أُرسل في",
     consult_note_updated: 'آخر تحديث',
     client_consult_ask_title: 'اطلب استشارة',
-    client_consult_ask_hint: 'اختار المتخصص واكتب سؤالك أو شكوتك — هيوصله ويرد عليك هنا',
+    client_consult_ask_hint: "اختر المتخصص واكتب سؤالك أو شكواك. سيصله الطلب ويرد عليك هنا",
     client_consult_pick_provider: '— اختر المتخصص —',
     client_consult_text_ph: 'اكتب سؤالك أو شكوتك بالتفصيل...',
     client_consult_send_btn: 'إرسال الطلب',
-    client_consult_need_fields: 'اختار المتخصص واكتب سؤالك الأول',
-    client_consult_sent_msg: 'اتبعت طلبك — هيوصله وهيرد عليك',
+    client_consult_need_fields: "اختر المتخصص واكتب سؤالك أولًا",
+    client_consult_sent_msg: "تم إرسال طلبك، وسيصل إلى المتخصص ليرد عليك",
     client_consult_replies_title: 'ردود فريقك',
-    client_consult_no_replies: 'مفيش ردود لسه — أول ما متخصص يكتبلك هتلاقيه هنا',
+    client_consult_no_replies: "لا توجد ردود بعد. سيظهر رد المتخصص هنا عند إرساله",
     client_consult_requests_title: 'طلباتك السابقة',
-    client_consult_no_requests: 'لسه ما طلبتش أي استشارة',
+    client_consult_no_requests: "لم تطلب أي استشارة بعد",
     nav_complaints: 'شكاويي',
-    complaints_open_btn: 'عندك شكوى؟ قولنا ›',
+    complaints_open_btn: "هل لديك شكوى؟ أخبرنا ›",
     complaints_title: 'شكاويي',
-    complaints_hint: 'لو حصلت مشكلة في التمرين أو مع المدرب أو في الدفع، اكتبها هنا — فريق ADAM بيقرأ كل شكوى ويرد عليك في نفس المكان ده.',
+    complaints_hint: "إذا واجهت مشكلة في التمرين أو مع المدرب أو في الدفع، فاكتبها هنا. يقرأ فريق ADAM كل شكوى ويرد عليك في المكان نفسه.",
     complaints_new_title: 'شكوى جديدة',
-    complaints_type_label: 'الشكوى عن إيه؟',
+    complaints_type_label: "ما موضوع الشكوى؟",
     complaints_type_coach: 'المدرب',
     complaints_type_workout: 'التمرين',
     complaints_type_payment: 'الدفع',
-    complaints_type_other: 'حاجة تانية',
-    complaints_about_label: 'مين من فريقك؟',
-    complaints_about_none: '— اختار —',
+    complaints_type_other: "شيء آخر",
+    complaints_about_label: "من من فريقك؟",
+    complaints_about_none: "— اختر —",
     complaints_about_prefix: 'بخصوص',
-    complaints_payment_hint: 'شكاوى الدفع بيراجعها المسؤول بنفسه — اكتب رقم العملية أو تاريخ التحويل لو معاك، وده بيسرّع الرد.',
-    complaints_medical_label: 'الشكوى فيها كلام طبي أو صحي؟',
-    complaints_medical_hint: 'لو آه، بيقراها متخصص مؤهل قبل أي رد.',
+    complaints_payment_hint: "يراجع المسؤول شكاوى الدفع بنفسه. اكتب رقم العملية أو تاريخ التحويل إن توفر لتسريع الرد.",
+    complaints_medical_label: "هل تتضمن الشكوى تفاصيل طبية أو صحية؟",
+    complaints_medical_hint: "إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.",
     complaints_text_label: 'اكتب شكوتك',
-    complaints_text_ph: 'احكيلنا إيه اللي حصل بالتفصيل...',
-    complaints_send_btn: 'ابعت الشكوى',
-    complaints_need_text: 'اكتب شكوتك الأول',
+    complaints_text_ph: "اشرح لنا ما حدث بالتفصيل...",
+    complaints_send_btn: "أرسل الشكوى",
+    complaints_need_text: "اكتب شكواك أولًا",
     complaints_sent_msg: 'تم الإرسال',
     complaints_ack_title: 'وصلت شكوتك',
-    complaints_ack_body: 'استلمنا شكوتك وهي مع فريق ADAM دلوقتي. هنراجعها وهنرد عليك هنا في «شكاويي» — مش محتاج تعمل حاجة تانية.',
+    complaints_ack_body: "وصلت شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.",
     complaints_list_title: 'شكاويي',
-    complaints_empty: 'مفيش شكاوى لسه — لو حصلت مشكلة اكتبها من فوق.',
+    complaints_empty: "لا توجد شكاوى بعد. إذا واجهت مشكلة فاكتبها أعلاه.",
     complaints_reply_title: 'رد فريق ADAM',
-    complaints_sent_on: 'اتبعتت في',
+    complaints_sent_on: "أُرسلت في",
     complaints_status_new: 'جديدة',
     complaints_status_processing: 'قيد المعالجة',
     complaints_status_replied: 'تم الرد',
     complaints_status_closed: 'مغلقة',
-    admin_complaints_title: 'شكاوي العملاء',
-    admin_complaints_hint: 'راجع الشكوى واكتب الرد — الرد بيظهر للعميل في «شكاويي» وبيوصله إشعار. شكاوى الدفع والصحية ممنوع يترد عليها بأي نص تلقائي.',
-    adm_tab_complaints: 'الشكاوي',
+    admin_complaints_title: "شكاوى العملاء",
+    admin_complaints_hint: "راجع الشكوى واكتب الرد. يظهر الرد للعميل في «شكاويي» ويصله إشعار. يُمنع الرد على شكاوى الدفع والشكاوى الصحية بأي نص تلقائي.",
+    adm_tab_complaints: "الشكاوى",
     complaints_filter_urgent: 'مستعجل',
     complaints_filter_all: 'الكل',
     complaints_urgent_payment: 'دفع',
@@ -565,46 +569,46 @@ const TEXT = {
     complaints_reply_ph: 'اكتب ردك للعميل هنا...',
     complaints_send_reply: 'حفظ الرد وإبلاغ العميل',
     complaints_close_btn: 'إغلاق الشكوى',
-    complaints_reply_saved: 'اتحفظ الرد ووصل إشعار للعميل',
-    complaints_none: 'مفيش شكاوى في الفلتر ده',
-    complaints_need_reply: 'اكتب الرد الأول — مفيش شكوى بتتقفل من غير رد',
+    complaints_reply_saved: "حُفظ الرد ووصل إشعار إلى العميل",
+    complaints_none: "لا توجد شكاوى ضمن هذا الفلتر",
+    complaints_need_reply: "اكتب الرد أولًا، لا تُغلق أي شكوى دون رد",
     notif_t_complaint: 'شكوى جديدة من {name}',
     notif_b_complaint: '{type} — {text}',
     notif_t_complaint_urgent: 'شكوى مستعجلة من {name}',
     notif_b_complaint_urgent: '{type} — {text}',
     notif_t_complaint_reply: 'رد فريق ADAM على شكوتك',
-    notif_b_complaint_reply: 'شكوتك اتحدّثت — افتح «شكاويي» وشوف الرد.',
+    notif_b_complaint_reply: "تم تحديث شكواك. افتح «شكاويي» لقراءة الرد.",
     add_to: 'إضافة إلى',
     save_rehab: 'حفظ برنامج التأهيل',
-    saved_rehab: 'اتحفظ برنامج التأهيل',
+    saved_rehab: "حُفظ برنامج التأهيل",
     injury_name: 'اسم الإصابة',
-    injury_about: 'شرح الإصابة (يقراه العميل)',
-    injury_about_ph: 'اكتب شرح مبسط للإصابة، أسبابها، وإيه المتوقع في التأهيل...',
+    injury_about: "شرح الإصابة (يقرؤه العميل)",
+    injury_about_ph: "اكتب شرحًا مبسّطًا للإصابة وأسبابها وما يُتوقّع في التأهيل...",
     current_phase: 'المرحلة الحالية',
     add_phase: '+ إضافة مرحلة',
     add_to_phase: 'إضافة تمرين إلى مرحلة',
     phase: 'مرحلة',
     phase_name: 'اسم المرحلة',
     phase_goal: 'هدف المرحلة',
-    phase_criteria: 'معايير الانتقال للمرحلة اللي بعدها',
+    phase_criteria: "معايير الانتقال إلى المرحلة التالية",
     now: 'الحالية',
-    no_phases: 'مفيش مراحل لسه — ضيف أول مرحلة',
-    no_rehab: 'مفيش برنامج تأهيل مسنود ليك',
-    no_training: 'مفيش برنامج تمرين مسنود ليك',
-    confirm_delete_phase: 'تمسح المرحلة دي وكل تمارينها؟',
+    no_phases: "لا توجد مراحل بعد، أضف المرحلة الأولى",
+    no_rehab: "لا يوجد برنامج تأهيل مسند إليك",
+    no_training: "لا يوجد برنامج تمرين مسند إليك",
+    confirm_delete_phase: "هل تريد حذف هذه المرحلة وجميع تمارينها؟",
     sec_warmup: 'إحماء',
     sec_main: 'التمرين الأساسي',
     sec_cardio: 'كارديو',
     sec_mobility: 'موبيليتي',
     sec_flexibility: 'إطالة',
-    section_empty: 'مفيش تمارين هنا',
+    section_empty: "لا توجد تمارين هنا",
     use_template: 'استخدم قالب جاهز',
     apply_template: 'تحميل القالب',
     tpl_show_client: 'اعرض اسم البرنامج للعميل (اختياري)',
-    template_note: 'القوالب مسودة مبدئية مبنية على مبادئ التأهيل العامة — راجعها وعدّلها حسب حالة العميل قبل ما تسندها.',
+    template_note: "القوالب مسودات أولية مبنية على مبادئ التأهيل العامة. راجعها وعدّلها وفق حالة العميل قبل إسنادها.",
     pick_template: '— اختر قالب —',
-    confirm_template: 'ده هيستبدل برنامج التأهيل الحالي بالكامل. تكمل؟',
-    template_loaded: 'اتحمّل القالب — راجعه وعدّله قبل الحفظ',
+    confirm_template: "سيُستبدل برنامج التأهيل الحالي بالكامل. هل تريد المتابعة؟",
+    template_loaded: "حُمّل القالب، راجعه وعدّله قبل الحفظ",
     all_categories: 'كل الأنواع',
     cat_strength: 'قوة',
     cat_crossfit: 'كروس فيت',
@@ -613,9 +617,9 @@ const TEXT = {
     cat_conditioning: 'كارديو وتكييف',
     cat_track: 'جري وألعاب قوى ومضمار',
     welcome_mail_title: 'الرسالة الترحيبية التلقائية',
-    welcome_mail_hint: 'أي حد يسيب إيميله في صفحة التعريف بيوصله شرح كامل عن البرنامج فورًا. الرابط ده بتجيبه من Google Apps Script (خطوة واحدة مكتوبة في ملف الشرح).',
-    welcome_url_ph: 'رابط Apps Script (بيبدأ بـ https://script.google.com/macros/s/...)',
-    welcome_secret_ph: 'كلمة السر اللي كتبتها في السكريبت',
+    welcome_mail_hint: "يصل شرح كامل عن البرنامج فورًا إلى كل من يترك بريده الإلكتروني في صفحة التعريف. يمكنك الحصول على هذا الرابط من Google Apps Script (خطوة واحدة في ملف الشرح).",
+    welcome_url_ph: "رابط Apps Script (يبدأ بـ https://script.google.com/macros/s/...)",
+    welcome_secret_ph: "كلمة السر التي كتبتها في السكريبت",
     welcome_on_label: 'فعّل الإرسال التلقائي',
     cat_stretching: 'إطالة',
     cat_cardio: 'كارديو',
@@ -627,10 +631,10 @@ const TEXT = {
     ex_load: 'الحمل',
     ex_rpe: 'الشدة',
     ex_tempo: 'تيمبو',
-    per_set_add: '+ حدد كل مجموعة لوحدها',
+    per_set_add: "+ حدّد كل مجموعة على حدة",
     per_set_edit: 'عدّل تفاصيل كل مجموعة',
     per_set_hide: 'اخفِ تفاصيل المجموعات',
-    per_set_clear: 'امسح تفاصيل المجموعات',
+    per_set_clear: "احذف تفاصيل المجموعات",
     per_set_weight: 'الوزن (كجم)',
     anatomy_add: '+ تفاصيل تشريحية (اختياري)',
     anatomy_edit: 'عدّل التفاصيل التشريحية',
@@ -638,8 +642,8 @@ const TEXT = {
     ex_photo_add: '+ إضافة صورة للتمرين',
     ex_photo_change: 'تغيير صورة التمرين',
     ex_photo_remove: 'حذف الصورة',
-    doc_too_big: 'البرنامج بقى كبير جدًا بسبب الصور — امسح صورة أو اتنين من التمارين وجرّب تحفظ تاني',
-    doc_size_warning: 'حجم البرنامج قرّب على الحد الأقصى بسبب الصور — خلي بالك',
+    doc_too_big: "أصبح حجم البرنامج كبيرًا جدًا بسبب الصور. احذف صورة أو صورتين من التمارين وحاول الحفظ مجددًا",
+    doc_size_warning: "اقترب حجم البرنامج من الحد الأقصى بسبب الصور، انتبه لذلك",
     anatomy_section_title: 'تفاصيل تشريحية (اختياري)',
     anatomy_howto: 'طريقة الأداء',
     anatomy_goal: 'الهدف من التمرين',
@@ -650,19 +654,19 @@ const TEXT = {
     anatomy_injury_benefit: 'مدى إفادته للإصابة',
     back_generic: 'رجوع',
     tile_preview: 'معاينة كعميل',
-    tile_personal: 'أنا كعميل (تمرين وأكل لنفسي)',
-    personal_note: 'وضعك الشخصي — بياناتك إنت',
+    tile_personal: "وضعي كعميل (تمرين وطعام لنفسي)",
+    personal_note: "وضعك الشخصي، بياناتك أنت",
     personal_exit: 'رجوع لحساب العمل',
     tile_preview_coach: 'معاينة كمدرب',
-    cpv_pick: 'اختار مدرب تشوف التطبيق بعينه',
-    cpv_plain: 'مدرب جديد (من غير براند)',
-    cpv_note: 'معاينة كمدرب. متعدلش حاجة هنا',
+    cpv_pick: "اختر مدربًا لمعاينة التطبيق من حسابه",
+    cpv_plain: "مدرب جديد (دون علامة تجارية)",
+    cpv_note: "معاينة كمدرب. لا تعدّل أي شيء هنا",
     cpv_exit: 'خروج',
     tile_feedback: 'ملاحظات',
-    tile_brand: 'براندي',
+    tile_brand: "علامتي التجارية",
     tile_dirreq: 'ظهوري في الدليل',
     tile_diradm: 'اعتماد الدليل',
-    tile_brand_admin: 'براند المدربين',
+    tile_brand_admin: "علامات المدربين التجارية",
     preview_exit: 'خروج من المعاينة',
     preview_note: 'وضع المعاينة — بيانات تجريبية',
     open_calc_btn: 'الحاسبات',
@@ -683,9 +687,9 @@ const TEXT = {
     calc_lift_weight: 'الوزن المرفوع',
     calc_reps_done: 'عدد العدات',
     calc_tdee_manual: 'السعرات اليومية (TDEE)',
-    calc_macro_hint: 'سيب خانة السعرات فاضية وهياخدها تلقائي لو حسبت BMR/TDEE فوق',
+    calc_macro_hint: "اترك حقل السعرات فارغًا لتُستخدم النتيجة تلقائيًا إذا حسبت BMR/TDEE أعلاه",
     calc_resting_hr: 'نبض الراحة (اختياري)',
-    calc_exercise_minutes: 'دقايق التمرين (اختياري)',
+    calc_exercise_minutes: "دقائق التمرين (اختياري)",
     calc_unit_weight: 'الوزن',
     calc_unit_height: 'الطول',
     calc_unit_distance: 'المسافة',
@@ -696,14 +700,14 @@ const TEXT = {
     calc_in: 'بوصة',
     calc_km: 'كم',
     calc_mi: 'ميل',
-    calc_need_numbers: 'دخل أرقام صحيحة',
-    calc_hr_range: 'السن لازم يكون بين ٥ و١٠٠، ونبض الراحة بين ٢٠ و٢٠٠ وأقل من أقصى نبض.',
+    calc_need_numbers: "أدخل أرقامًا صحيحة",
+    calc_hr_range: "يجب أن يكون السن بين ٥ و١٠٠، ونبض الراحة بين ٢٠ و٢٠٠ وأقل من أقصى نبض.",
     calc_unit_bad: 'اكتب رقم صفر أو أكبر.',
-    act_level_sedentary: 'قليل الحركة (شغل مكتبي)',
+    act_level_sedentary: "قليل الحركة (عمل مكتبي)",
     act_level_light: 'نشاط خفيف (1-3 أيام/أسبوع)',
     act_level_moderate: 'نشاط متوسط (3-5 أيام/أسبوع)',
     act_level_active: 'نشاط عالي (6-7 أيام/أسبوع)',
-    act_level_very_active: 'نشاط عالي جدًا (شغل بدني + تمرين)',
+    act_level_very_active: "نشاط عالٍ جدًا (عمل بدني وتمرين)",
     goal_maintenance: 'ثبات الوزن',
     goal_cutting: 'تنشيف',
     goal_aggressive_cut: 'تنشيف سريع',
@@ -745,14 +749,14 @@ const TEXT = {
     ib_visceral: 'الدهون الحشوية (مستوى)',
     ib_water: 'نسبة الماء بالجسم %',
     ib_notes: 'ملاحظات (اختياري)',
-    ib_more: 'تفاصيل أكتر (اختياري)',
+    ib_more: "تفاصيل إضافية (اختياري)",
     fld_date: 'التاريخ',
     ib_save_btn: '+ حفظ القياس',
     ib_saved_msg: 'تم حفظ القياس',
     ib_history_title: 'سجل القياسات',
-    ib_empty: 'لسه مفيش قياسات مسجّلة',
+    ib_empty: "لا توجد قياسات مسجّلة بعد",
     ib_summary_title: 'ملخص التقدم',
-    ib_summary_period: 'من {from} لحد {to} ({days} يوم)',
+    ib_summary_period: "من {from} إلى {to} ({days} يوم)",
     ib_weight_label: 'الوزن',
     ib_bodyfat_label: 'نسبة الدهون',
     ib_muscle_label: 'الكتلة العضلية',
@@ -763,7 +767,7 @@ const TEXT = {
     checkin_save_btn: '+ إرسال التقرير',
     checkin_saved_msg: 'تم إرسال التقرير',
     checkin_history_title: 'سجل التقارير',
-    checkin_empty: 'لسه مفيش تقارير متابعة',
+    checkin_empty: "لا توجد تقارير متابعة بعد",
     period_daily: 'يومي',
     period_weekly: 'أسبوعي',
     period_monthly: 'شهري',
@@ -772,54 +776,54 @@ const TEXT = {
     scale_level_3: 'متوسط',
     scale_level_4: 'جيد',
     scale_level_5: 'ممتاز',
-    soreness_level_1: 'مفيش وجع',
-    soreness_level_2: 'وجع بسيط',
-    soreness_level_3: 'وجع متوسط',
-    soreness_level_4: 'وجع شديد',
-    soreness_level_5: 'وجع شديد جدًا',
+    soreness_level_1: "لا يوجد ألم",
+    soreness_level_2: "ألم بسيط",
+    soreness_level_3: "ألم متوسط",
+    soreness_level_4: "ألم شديد",
+    soreness_level_5: "ألم شديد جدًا",
     adherence_full: 'التزام كامل بالبرنامج',
     adherence_partial: 'التزام جزئي',
-    adherence_none: 'مش ملتزم',
+    adherence_none: "غير ملتزم",
     energy_label: 'مستوى الطاقة',
     sleep_label: 'جودة النوم',
-    soreness_label: 'الشد العضلي / الوجع',
+    soreness_label: "الشد العضلي / الألم",
     adherence_label: 'الالتزام بالبرنامج',
-    appt_title: 'موعد القياس / الـ InBody الجاي',
+    appt_title: "موعد القياس / InBody التالي",
     appt_note_ph: 'ملاحظة عن الموعد (اختياري)',
     appt_save_btn: 'حفظ الموعد',
     appt_clear_btn: 'إلغاء الموعد',
     appt_saved_msg: 'تم حفظ الموعد',
     appt_cleared_msg: 'تم إلغاء الموعد',
     appt_need_date: 'حدد تاريخ الموعد',
-    no_appt_set: 'مفيش موعد متحدد دلوقتي',
-    next_appt_label: 'الموعد الجاي',
+    no_appt_set: "لا يوجد موعد محدّد الآن",
+    next_appt_label: "الموعد التالي",
     welcome_samples_title_training: 'لمحة من مكتبة التمارين',
     welcome_samples_title_rehab: 'لمحة من تمارين التأهيل',
     welcome_samples_title_nutrition: 'لمحة من مكتبة الأكل',
     welcome_samples_title_medical: 'تخصصات الاستشارة الطبية',
-    welcome_program_title_training: 'شكل برنامجك هيبقى إزاي',
-    welcome_program_title_rehab: 'شكل برنامج التأهيل هيبقى إزاي',
-    welcome_program_title_nutrition: 'شكل يوم أكلك هيبقى إزاي',
-    welcome_program_title_medical: 'إزاي الاستشارة الطبية بتشتغل',
+    welcome_program_title_training: "كيف سيكون برنامجك",
+    welcome_program_title_rehab: "كيف سيكون برنامج التأهيل",
+    welcome_program_title_nutrition: "كيف سيكون يومك الغذائي",
+    welcome_program_title_medical: "كيف تتم الاستشارة الطبية",
     kcal_100g: 'سعرة/100ج',
-    welcome_medical_case_detail: 'استشارة متخصصة عن طريق الشات',
-    welcome_medical_step_1: 'تبلّغ عن الإصابة أو تسأل سؤالك من داخل التطبيق',
+    welcome_medical_case_detail: "استشارة متخصصة عبر المحادثة",
+    welcome_medical_step_1: "أبلغ عن الإصابة أو اطرح سؤالك من داخل التطبيق",
     welcome_medical_step_2: 'متخصص حقيقي في المجال يراجع حالتك',
-    welcome_medical_step_3: 'بتاخد رد وخطة متابعة واضحة',
-    welcome_medical_step_4: 'تكمّل متابعتك مع فريقك من داخل التطبيق',
-    cc_idle: 'مفيش نشاط',
-    no_specialty: 'من غير تخصص',
-    ai_on_label: 'فعّل المساعد الذكي في الشات',
-    ai_on_hint: 'بيستعمل نفس الرابط اللي فوق. قبل ما تفعّله لازم تحط GEMINI_KEY و FIREBASE_API_KEY في Script properties جوه Apps Script — الشرح في ملف الإعداد.',
-    settings_migrated: 'الإعدادات اتنقلت للمكان الجديد — المساعد الذكي والترحيب شغالين تاني',
-    settings_missing_url: 'الرابط فاضي — المساعد الذكي والرسالة الترحيبية مش هيشتغلوا من غيره',
+    welcome_medical_step_3: "تحصل على رد وخطة متابعة واضحة",
+    welcome_medical_step_4: "تواصل متابعتك مع فريقك من داخل التطبيق",
+    cc_idle: "لا يوجد نشاط",
+    no_specialty: "دون تخصص",
+    ai_on_label: "فعّل المساعد الذكي في المحادثة",
+    ai_on_hint: "يستخدم الرابط نفسه أعلاه. قبل تفعيله، أضف GEMINI_KEY و FIREBASE_API_KEY إلى Script properties داخل Apps Script. التفاصيل في ملف الإعداد.",
+    settings_migrated: "انتقلت الإعدادات إلى موضعها الجديد، وعاد المساعد الذكي والترحيب للعمل",
+    settings_missing_url: "الرابط فارغ. لن يعمل المساعد الذكي والرسالة الترحيبية دونه",
     cb_schedule: 'جدوله',
     cp_full_edit: 'عدّل كل إجاباتك ›',
-    cp_full_edit_hint: 'رياضاتك وأهدافك وجدولك وحالتك الصحية وكل اللي اتسألت عنه في الأول',
-    cp_ai_label: 'خلّي المساعد الذكي يرد عليا في الشات',
-    cp_ai_hint: 'لو قفلته، رسايلك هتوصل لفريقك بس وهما اللي هيردوا عليك. تقدر تفتحه تاني في أي وقت.',
-    cp_ai_off_saved: 'المساعد الذكي مش هيرد عليك تاني — فريقك هو اللي هيرد',
-    cp_ai_on_saved: 'المساعد الذكي رجع يرد عليك في الشات',
+    cp_full_edit_hint: "رياضاتك وأهدافك وجدولك وحالتك الصحية وجميع إجاباتك الأولية",
+    cp_ai_label: "اسمح للمساعد الذكي بالرد عليّ في المحادثة",
+    cp_ai_hint: "إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.",
+    cp_ai_off_saved: "لن يرد عليك المساعد الذكي مجددًا، وسيتولى فريقك الرد",
+    cp_ai_on_saved: "عاد المساعد الذكي للرد عليك في المحادثة",
     // ---- تأكيد الإيميل ----
     // ---- المكتبة الموسّعة ----
     cat_functional: 'وظيفي',
@@ -835,51 +839,51 @@ const TEXT = {
     level_1: 'مبتدئ',
     level_2: 'متوسط',
     level_3: 'متقدم',
-    lib_media_only: 'بصورة بس',
+    lib_media_only: "بالصور فقط",
     mm_btn: 'خريطة العضلات',
-    mm_male: 'رجل',
-    mm_female: 'ست',
-    mm_front: 'من قدام',
-    mm_back: 'من ورا',
-    mm_hint: 'دوس على عضلة تشوف تمارينها',
-    mm_primary: 'بتدرّبها أساسي',
-    mm_secondary: 'بتشتغل معاها',
+    mm_male: "ذكر",
+    mm_female: "أنثى",
+    mm_front: "الأمام",
+    mm_back: "الخلف",
+    mm_hint: "اضغط على عضلة لعرض تمارينها",
+    mm_primary: "تستهدفها أساسًا",
+    mm_secondary: "تعمل معها",
     mm_clear: 'مسح الاختيار',
-    mm_err: 'مقدرناش نفتح الخريطة دلوقتي',
+    mm_err: "تعذّر فتح الخريطة الآن",
     mm_selected: 'العضلة:',
     lib_safe_only: 'مناسب للعميل',
     lib_credits_link: 'حقوق الصور',
     quick_add: 'إضافة سريعة',
     exs_close: 'إغلاق',
-    exs_loading: 'بنحمّل التفاصيل...',
+    exs_loading: "جارٍ تحميل التفاصيل...",
     exs_animated: 'البداية والنهاية',
     exs_add: 'أضف للبرنامج',
-    exs_share_title: 'ابعت التمرين',
+    exs_share_title: "أرسل التمرين",
     exs_share_coach: 'لمدربي',
     exs_share_friend: 'لصديق',
-    exs_share_text: 'شوف التمرين ده على ADAM: ',
-    exs_share_copied: 'اللينك اتنسخ',
+    exs_share_text: "شاهد هذا التمرين على ADAM: ",
+    exs_share_copied: "نُسخ الرابط",
     welcome_lib_btn: 'مكتبة التمارين',
     exs_prescribe: 'الوصفة',
     exs_howto: 'طريقة الأداء',
-    exs_cues: 'نصايح الأداء',
+    exs_cues: "نصائح الأداء",
     exs_mistakes: 'أخطاء شائعة',
     exs_alternatives: 'بدائل',
     exs_biomech: 'البيوميكانيك',
     exs_bio_action: 'المفاصل والحركة',
     exs_bio_resist: 'المقاومة',
     exs_bio_hard: 'أصعب نقطة',
-    exs_bio_long: 'بيحمّل وهي مشدودة',
-    exs_bio_short: 'بيحمّل وهي مقبوضة',
+    exs_bio_long: "تحميل في وضع الإطالة",
+    exs_bio_short: "تحميل في وضع الانقباض",
     exs_bio_open_move: 'افتح صفحة الحركة',
     exs_bio_open_muscle: 'العضلة: {m}',
     exs_primary: 'العضلات الأساسية',
     exs_secondary: 'مساعدة',
-    exs_caution_client: 'انتبه — العميل عنده: {list}. راجع الاحتياطات قبل ما تضيفه.',
+    exs_caution_client: "انتبه، لدى العميل: {list}. راجع الاحتياطات قبل الإضافة.",
     exs_caution_general: 'احتياطات مع: {list}',
     exs_media_credit: 'مصدر الرسمة وترخيصها',
-    exs_add_to: 'هيتضاف في: {target}',
-    exs_cues_for_client: 'نصايح للعميل (سطر لكل نصيحة)',
+    exs_add_to: "سيُضاف إلى: {target}",
+    exs_cues_for_client: "نصائح للعميل (سطر لكل نصيحة)",
     ex_duration: 'المدة',
     ex_distance: 'المسافة',
     ex_zone: 'الشدة / المنطقة',
@@ -890,127 +894,127 @@ const TEXT = {
     type_distance: 'مسافة',
     type_distance_time: 'مسافة ووقت',
     credits_title: 'حقوق الصور والرسوم',
-    credits_intro: 'رسوم التمارين دي من مصادر مفتوحة ترخيصها بيسمح بالاستخدام التجاري. شرطها إننا نذكر أصحابها ونوضّح اللي غيّرناه — ودي الصفحة دي.',
+    credits_intro: "رسوم هذه التمارين من مصادر مفتوحة يتيح ترخيصها الاستخدام التجاري، بشرط ذكر أصحابها وتوضيح تعديلاتنا. وهذا ما توضّحه هذه الصفحة.",
     credits_by: 'الرسم',
     credits_license: 'الترخيص',
     credits_source: 'المصدر',
-    credits_changes: 'اللي غيّرناه',
+    credits_changes: "تعديلاتنا",
     credits_count: '{n} رسمة',
-    credits_show_list: 'اعرض القايمة كاملة',
-    verify_title: 'أكّد إيميلك',
-    verify_text: 'بعتنا رسالة على {email}. افتحها ودوس على اللينك اللي جواها، وبعدين ارجع هنا.',
-    verify_why: 'ده عشان نتأكد إن الإيميل بتاعك فعلًا — رسايل فريقك وإشعاراتك هتوصل عليه.',
-    verify_spam: 'مش لاقي الرسالة؟ بص في الـ Spam أو الرسايل غير المرغوب فيها.',
-    verify_coach_note: 'مدربك ضافك على ADAM، وبياناتك مقفولة لحد ما تأكّد إيميلك. أكّده من الرسالة وهتفتحلك على طول.',
-    verify_resent_auto: 'بعتنالك الرسالة تاني لوحدنا. بص في الـ Spam برضه.',
-    err_invalid_email: 'اكتب إيميل صحيح.',
-    verify_done_btn: 'أكّدت خلاص',
-    verify_resend_btn: 'ابعت الرسالة تاني',
-    verify_resend_wait: 'تقدر تبعت تاني بعد {n} ثانية',
-    verify_sent: 'الرسالة اتبعتت',
-    verify_not_yet: 'لسه التأكيد ما وصلناش — دوس على اللينك اللي في الرسالة الأول',
-    verify_too_many: 'اتبعت رسايل كتير ورا بعض — استنى شوية وجرّب تاني',
-    verify_checking: 'بنتأكد...',
-    verify_wrong_btn: 'الإيميل ده غلط — عايز أسجّل بإيميل تاني',
- vb_title: "أكّد إيميلك — فاضلك {n} {w}",
-    vb_text: "بعتنالك رسالة على {email}. دوس على اللينك اللي فيها. مش لاقيها؟ بص في الـ Spam أو «غير المرغوب فيه»، ولو لقيتها هناك دوس «مش سبام» عشان رسايلنا الجاية توصلك على طول.",
-    vb_done: "أكّدت خلاص",
- vb_ok: "تمام — إيميلك اتأكد",
+    credits_show_list: "اعرض القائمة كاملة",
+    verify_title: "أكّد بريدك الإلكتروني",
+    verify_text: "أرسلنا رسالة إلى {email}. افتحها واضغط على الرابط داخلها، ثم عُد إلى هنا.",
+    verify_why: "لنتأكد من أن البريد الإلكتروني لك فعلًا، إذ ستصلك عليه رسائل فريقك وإشعاراتك.",
+    verify_spam: "لم تجد الرسالة؟ راجع مجلد Spam أو الرسائل غير المرغوب فيها.",
+    verify_coach_note: "أضافك مدربك إلى ADAM، وبياناتك مغلقة حتى تؤكّد بريدك الإلكتروني. أكّده من الرسالة لتتمكن من الوصول إليها.",
+    verify_resent_auto: "أعدنا إرسال الرسالة تلقائيًا. راجع مجلد Spam أيضًا.",
+    err_invalid_email: "اكتب بريدًا إلكترونيًا صحيحًا.",
+    verify_done_btn: "أكّدت بريدي",
+    verify_resend_btn: "أعد إرسال الرسالة",
+    verify_resend_wait: "يمكنك إعادة الإرسال بعد {n} ثانية",
+    verify_sent: "أُرسلت الرسالة",
+    verify_not_yet: "لم يصلنا التأكيد بعد. اضغط على رابط الرسالة أولًا",
+    verify_too_many: "أُرسلت رسائل كثيرة متتالية. انتظر قليلًا وحاول مجددًا",
+    verify_checking: "جارٍ التحقّق...",
+    verify_wrong_btn: "هذا البريد الإلكتروني غير صحيح، أريد التسجيل ببريد آخر",
+ vb_title: "أكّد بريدك الإلكتروني، تبقّى {n} {w}",
+    vb_text: "أرسلنا رسالة إلى {email}. اضغط على الرابط داخلها. إن لم تجدها، فراجع مجلد Spam أو «غير المرغوب فيه»، وإن وجدتها هناك فحدّد أنها ليست رسالة مزعجة لتصلك رسائلنا القادمة مباشرة.",
+    vb_done: "أكّدت بريدي",
+ vb_ok: "تم تأكيد بريدك الإلكتروني",
     // ---- الإشعارات ----
     notif_title: 'الإشعارات',
-    notif_empty: 'مفيش إشعارات لسه — أول ما فريقك يبعتلك أو يعدّل برنامجك هتلاقيها هنا',
-    notif_mark_all: 'علّم الكل مقروء',
-    notif_push_title: 'إشعارات على الموبايل',
-    notif_push_hint: 'عشان توصلك حتى والبرنامج مقفول.',
+    notif_empty: "لا توجد إشعارات بعد. ستظهر هنا رسائل فريقك وتعديلات برنامجك",
+    notif_mark_all: "حدّد الكل كمقروء",
+    notif_push_title: "إشعارات على الهاتف",
+    notif_push_hint: "لتصلك حتى عندما يكون البرنامج مغلقًا.",
     notif_push_btn: 'فعّل الإشعارات',
-    notif_push_on: 'الإشعارات شغالة على الجهاز ده',
-    notif_push_denied: 'الإشعارات مقفولة من المتصفح. افتحها من إعدادات الموقع (علامة القفل جنب العنوان) وارجع دوس تاني.',
-    notif_push_ios: 'على الآيفون: دوس زرار المشاركة تحت، واختار "إضافة إلى الشاشة الرئيسية"، وافتح ADAM من الأيقونة الجديدة — وفعّل الإشعارات من هناك.',
-    notif_push_unsupported: 'المتصفح ده مش بيدعم الإشعارات — جرّب Chrome',
-    pcb_title: 'رسايل فريقك ممكن ماتوصلكش على الجهاز ده',
-    pcb_unsupported: 'المتصفح ده قديم أو مش بيدعم الإشعارات. حدّثه لآخر نسخة أو افتح ADAM من Chrome عشان توصلك تنبيهات التمرين ورسايل الكوتش.',
-    pcb_open: 'ظبط الإشعارات',
-    pcb_later: 'مش دلوقتي',
-    push_compat_ios: 'على الآيفون مش هتوصلك إشعارات من مدربك وإنت فاتح ADAM من المتصفح. ضيفه للشاشة الرئيسية وافتحه من الأيقونة.',
-    push_compat_unsupported: 'المتصفح ده مش بيستقبل إشعارات، فممكن تفوتك رسايل مدربك. جرّب تفتح ADAM من Chrome.',
-    push_compat_denied: 'الإشعارات مقفولة على الجهاز ده، فممكن تفوتك رسايل مدربك.',
-    push_compat_fix: 'ظبط الإشعارات',
-    push_compat_later: 'مش دلوقتي',
-    notif_push_failed: 'ما قدرناش نفعّل الإشعارات: {reason}',
-    notif_now: 'دلوقتي',
-    notif_min: 'من {n} دقيقة',
-    notif_hour: 'من {n} ساعة',
-    notif_day: 'من {n} يوم',
+    notif_push_on: "الإشعارات مفعّلة على هذا الجهاز",
+    notif_push_denied: "الإشعارات محظورة في المتصفح. فعّلها من إعدادات الموقع (علامة القفل بجانب العنوان)، ثم عُد واضغط مجددًا.",
+    notif_push_ios: "على الآيفون: اضغط على زر المشاركة أسفل الشاشة، واختر \"إضافة إلى الشاشة الرئيسية\"، ثم افتح ADAM من الأيقونة الجديدة وفعّل الإشعارات هناك.",
+    notif_push_unsupported: "هذا المتصفح لا يدعم الإشعارات، جرّب Chrome",
+    pcb_title: "قد لا تصلك رسائل فريقك على هذا الجهاز",
+    pcb_unsupported: "هذا المتصفح قديم أو لا يدعم الإشعارات. حدّثه إلى أحدث إصدار أو افتح ADAM من Chrome لتصلك تنبيهات التمرين ورسائل المدرب.",
+    pcb_open: "اضبط الإشعارات",
+    pcb_later: "ليس الآن",
+    push_compat_ios: "على الآيفون، لن تصلك إشعارات مدربك عند فتح ADAM من المتصفح. أضفه إلى الشاشة الرئيسية وافتحه من الأيقونة.",
+    push_compat_unsupported: "هذا المتصفح لا يستقبل الإشعارات، لذا قد تفوتك رسائل مدربك. جرّب فتح ADAM من Chrome.",
+    push_compat_denied: "الإشعارات محظورة على هذا الجهاز، لذا قد تفوتك رسائل مدربك.",
+    push_compat_fix: "اضبط الإشعارات",
+    push_compat_later: "ليس الآن",
+    notif_push_failed: "تعذّر تفعيل الإشعارات: {reason}",
+    notif_now: "الآن",
+    notif_min: "منذ {n} دقيقة",
+    notif_hour: "منذ {n} ساعة",
+    notif_day: "منذ {n} يوم",
     notif_t_chat_client: 'رسالة جديدة من فريقك',
     notif_b_chat_client: '{name}: {text}',
     notif_t_chat_team: 'رسالة من {name}',
     notif_b_chat_team: '{text}',
-    notif_t_workout: 'برنامج تمرينك اتحدّث',
-    notif_b_workout: 'فريقك عدّل برنامج التمرين — افتحه وشوف الجديد.',
-    notif_t_nutrition: 'نظامك الغذائي اتحدّث',
-    notif_b_nutrition: 'فريقك عدّل نظام الأكل بتاعك — افتحه وشوف الجديد.',
-    notif_t_rehab: 'برنامج التأهيل اتحدّث',
-    notif_b_rehab: 'فريقك عدّل برنامج التأهيل — افتحه وشوف الجديد.',
+    notif_t_workout: "حُدّث برنامج تمرينك",
+    notif_b_workout: "عدّل فريقك برنامج التمرين. افتحه للاطلاع على التحديثات.",
+    notif_t_nutrition: "حُدّث نظامك الغذائي",
+    notif_b_nutrition: "عدّل فريقك نظامك الغذائي. افتحه للاطلاع على التحديثات.",
+    notif_t_rehab: "حُدّث برنامج التأهيل",
+    notif_b_rehab: "عدّل فريقك برنامج التأهيل. افتحه للاطلاع على التحديثات.",
     notif_t_consult_request: 'طلب استشارة من {name}',
     notif_b_consult_request: '{text}',
-    notif_t_consult_reply: 'اترد على استشارتك',
-    notif_b_consult_reply: '{name} رد عليك — افتح الاستشارات وشوف الرد.',
-    notif_t_clearance_client: 'رأي الطبيب وصل',
+    notif_t_consult_reply: "ورد رد على استشارتك",
+    notif_b_consult_reply: "رد عليك {name}. افتح الاستشارات لقراءة الرد.",
+    notif_t_clearance_client: "وصل رأي الطبيب",
     notif_b_clearance_client: '{status}',
     notif_t_clearance_team: 'الطبيب رد على طلب الإذن',
     notif_b_clearance_team: '{name}: {status}',
     notif_t_injury_new: 'بلاغ إصابة من {name}',
     notif_b_injury_new: '{parts}',
-    notif_t_injury_status: 'بلاغ الإصابة اتحدّث',
-    notif_b_injury_status: 'الحالة دلوقتي: {status}',
+    notif_t_injury_status: "حُدّث بلاغ الإصابة",
+    notif_b_injury_status: "الحالة الآن: {status}",
     notif_t_booking_new: 'طلب حجز من {name}',
     notif_b_booking_new: 'يوم {date}',
-    notif_t_booking_status: 'حجزك اتحدّث',
+    notif_t_booking_status: "حُدّث حجزك",
     notif_b_booking_status: 'حجز يوم {date}: {status}',
     notif_t_team_joined: 'عميل جديد في فريقك',
     notif_b_team_joined: '{name} اختارك في فريقه.',
-    push_on_label: 'فعّل إشعارات الموبايل',
+    push_on_label: "فعّل إشعارات الهاتف",
     push_vapid_ph: 'مفتاح Web Push (من Firebase ← Cloud Messaging)',
-    push_settings_hint: 'المفتاح ده عام ومش سر — بتجيبه من إعدادات مشروع Firebase. الإرسال نفسه بيعدّي على نفس رابط Apps Script اللي فوق.',
+    push_settings_hint: "هذا المفتاح عام وليس سرّيًا، ويمكنك الحصول عليه من إعدادات مشروع Firebase. يمر الإرسال نفسه عبر رابط Apps Script أعلاه.",
     ob_sched_label: 'جدول أسبوعك',
-    ob_sched_hint: 'حدّد الرياضة ومعادها لكل يوم بتتمرن فيه، ولو بتتمرن أكتر من مرة في اليوم (جيم الصبح وسباحة بالليل مثلًا) دوس «+ حصة تانية». سيب اليوم فاضي لو مش بتتمرن فيه — ده بيخلي مدربك يعرف يظبط برنامجك حوالين مواعيدك.',
+    ob_sched_hint: "حدّد الرياضة وموعدها لكل يوم تدريب. وإذا كنت تتدرّب أكثر من مرة يوميًا (في الجيم صباحًا والسباحة ليلًا مثلًا)، فاضغط على «+ حصة أخرى». اترك أيام الراحة فارغة ليساعد ذلك مدربك على ضبط برنامجك وفق مواعيدك.",
     modality_title: 'أجهزة العلاج الطبيعي',
-    modality_hint: 'مرجع للإعدادات وموانع الاستعمال. اختار جهاز تشوف بروتوكولاته، وتقدر تضيف الجلسة لخطة العميل.',
-    modality_contra: 'موانع الاستعمال — اقراها قبل أي جلسة',
-    modality_indications: 'بيتستعمل في',
+    modality_hint: "مرجع للإعدادات وموانع الاستعمال. اختر جهازًا لعرض بروتوكولاته، ويمكنك إضافة الجلسة إلى خطة العميل.",
+    modality_contra: "موانع الاستعمال، اقرأها قبل أي جلسة",
+    modality_indications: "يُستخدم في",
     modality_protocols: 'البروتوكولات',
-    modality_add: '+ ضيفه لخطة العميل',
-    modality_added: 'اتضاف للخطة — احفظ العلاج الطبيعي عشان يتسجّل',
-    modality_already: 'البروتوكول ده موجود في الخطة بالفعل',
+    modality_add: "+ أضفه إلى خطة العميل",
+    modality_added: "أُضيف إلى الخطة، احفظ العلاج الطبيعي لتسجيله",
+    modality_already: "هذا البروتوكول موجود في الخطة بالفعل",
     modality_plan_title: 'جلسات الأجهزة في خطة العميل',
-    show_more_n: 'اعرض {n} كمان',
-    sched_rest: '— مفيش —',
-    goals_extra: 'وكمان:',
-    sched_none: 'مفيش جدول',
+    show_more_n: "اعرض {n} إضافية",
+    sched_rest: "— لا يوجد —",
+    goals_extra: "وأيضًا:",
+    sched_none: "لا يوجد جدول",
     sched_gym: 'جيم',
-    sched_add: '+ حصة تانية في نفس اليوم',
+    sched_add: "+ حصة أخرى في اليوم نفسه",
     sched_session_n: 'حصة {n}',
     session_n: 'الحصة {n}',
     session_add: '+ حصة',
-    session_add_first: '+ قسّم اليوم لأكتر من حصة',
-    session_split_btn: 'قسّم زي جدوله',
-    session_client_plan: 'جدول العميل اليوم ده: {s}',
+    session_add_first: "+ قسّم اليوم إلى أكثر من حصة",
+    session_split_btn: "قسّم وفق جدوله",
+    session_client_plan: "جدول العميل لهذا اليوم: {s}",
     session_sport_ph: 'نوع الحصة',
-    session_time: 'معاد الحصة',
+    session_time: "موعد الحصة",
     session_title_ph: 'اسم الحصة (مثلًا: سباحة — تحمّل)',
-    session_remove: 'امسح الحصة دي',
-    session_remove_confirm: 'دوس تاني عشان تمسح الحصة بتمارينها',
-    pick_session_btn: 'اتمرّن التمرين ده النهاردة',
-    pick_session_confirm: 'متأكد؟ اللي عملته في تمرين {day} النهاردة هيتلغي',
-    sess_badge_moved: 'تمرين {day} — بتعمله النهاردة',
-    chat_ai_unavailable: 'المساعد الذكي مش متاح دلوقتي — رسالتك وصلت لمدربك وهيرد عليك',
-    chat_ai_typing: 'المساعد الذكي بيكتب…',
+    session_remove: "احذف هذه الحصة",
+    session_remove_confirm: "اضغط مجددًا لحذف الحصة وتمارينها",
+    pick_session_btn: "نفّذ هذا التمرين اليوم",
+    pick_session_confirm: "هل أنت متأكد؟ سيُلغى ما سجّلته في تمرين {day} اليوم",
+    sess_badge_moved: "تمرين {day}، تنفّذه اليوم",
+    chat_ai_unavailable: "المساعد الذكي غير متاح الآن. وصلت رسالتك إلى مدربك وسيرد عليك",
+    chat_ai_typing: "المساعد الذكي يكتب…",
     nut_lib_title: 'مكتبة برامج التغذية',
-    nut_lib_hint: 'اختار برنامج قريب من حالة عميلك، طبّقه، وبعدين عدّل الكميات عليه. الأرقام اللي جنب كل برنامج محسوبة من الأكل اللي جواه فعلًا.',
+    nut_lib_hint: "اختر برنامجًا قريبًا من حالة عميلك، وطبّقه، ثم عدّل الكميات. الأرقام بجانب كل برنامج محسوبة من الطعام الموجود فيه بالفعل.",
     np_numbers: '{kcal} سعر · {protein}جم بروتين',
-    np_applied: 'اتطبّق "{name}" على الأسبوع — عدّل الكميات وبعدين احفظ',
+    np_applied: "طُبّق \"{name}\" على الأسبوع. عدّل الكميات ثم احفظ",
     pc_clients_n: '{n} عميل',
-    no_search_results: 'مفيش نتيجة للبحث ده',
+    no_search_results: "لا توجد نتائج لهذا البحث",
     adm_tab_report: 'تقرير اليوم',
     adm_tab_payment: 'بيانات الدفع',
     adm_tab_welcome: 'رسالة الترحيب',
@@ -1021,41 +1025,41 @@ const TEXT = {
     adm_tab_store: 'المتجر',
     adm_tab_orders: 'طلبات المتجر',
     adm_tab_stories: 'قصص النجاح',
-    adm_tab_leads: 'رسايل التواصل',
+    adm_tab_leads: "رسائل التواصل",
     adm_tab_apps: 'طلبات الانضمام',
     adm_tab_access: 'إدارة الوصول',
     tile_clients: 'عملائي',
     nav_home: 'الرئيسية',
-    nav_profile: 'بروفايلي',
-    nav_chat: 'الشات',
+    nav_profile: "ملفي الشخصي",
+    nav_chat: "المحادثة",
     nav_progress: 'متابعتي',
     nav_team: 'فريقي',
-    nav_injury: 'بلّغ إصابة',
+    nav_injury: "أبلغ عن إصابة",
     nav_medlib: 'المكتبة الطبية',
     nav_calc: 'الحاسبات',
     nav_sub: 'اشتراكي',
-    home_hello: 'أهلًا بيك',
+    home_hello: "أهلًا بك",
     home_hello_named: 'أهلًا {name}',
-    home_today_training: 'تمرين النهاردة',
-    home_today_food: 'أكل النهاردة',
-    home_today_water: 'المية',
-    home_water_add: 'زوّد كوباية مية',
+    home_today_training: "تمرين اليوم",
+    home_today_food: "طعام اليوم",
+    home_today_water: "الماء",
+    home_water_add: "أضف كوب ماء",
     home_today_rehab: 'التأهيل',
     home_open_rehab: 'افتح برنامجك',
-    home_rest_day: 'راحة النهاردة',
+    home_rest_day: "راحة اليوم",
     home_sets_of: '{done} من {total} مجموعة',
     home_minutes: 'حوالي {n} دقيقة',
     home_kcal_of: '{done} من {total} سعر',
     home_kcal_only: '{n} سعر',
     home_water_of: '{done} من {total} كوب',
     tab_store: 'المتجر',
-    store_empty: 'لسه مفيش منتجات في المتجر',
-    store_empty_client: 'المتجر لسه بيتجهز ومفيش منتجات دلوقتي. لو بتدور على حاجة معينة ابعتلنا وهنشوف نقدر نوفرها.',
-    classes_empty_help: 'الكلاسات لسه بتتجهز. لو عاوز كلاس أو رياضة معينة ابعتلنا وهنشوف نقدر نوفرها.',
-    req_cta: 'قولنا بتدور على إيه',
+    store_empty: "لا توجد منتجات في المتجر بعد",
+    store_empty_client: "المتجر قيد الإعداد ولا توجد منتجات الآن. إذا كنت تبحث عن منتج معيّن، فراسلنا لنرى إن كان بإمكاننا توفيره.",
+    classes_empty_help: "الحصص الجماعية قيد الإعداد. إذا كنت تريد حصة أو رياضة معيّنة، فراسلنا لنرى إن كان بإمكاننا توفيرها.",
+    req_cta: "أخبرنا عمّا تبحث عنه",
     req_subject_store: 'طلب من المتجر - ADAM',
-    req_subject_classes: 'طلب كلاس - ADAM',
-    store_cart_title: 'عربيتك',
+    req_subject_classes: "طلب حصة جماعية - ADAM",
+    store_cart_title: "سلتك",
     store_checkout_btn: 'إتمام الطلب',
     store_submit_order_btn: 'تأكيد الطلب',
     store_address_ph: 'عنوان التوصيل أو ملاحظة (اختياري)',
@@ -1071,32 +1075,32 @@ const TEXT = {
     cat_clothing: 'ملابس رياضية',
     cat_equipment: 'أدوات رياضية',
     cat_supplements: 'مكملات غذائية',
-    store_add_to_cart: 'أضف للعربية',
-    store_no_orders: 'لسه معملتش أي طلب',
-    store_no_orders_admin: 'لسه مفيش طلبات',
+    store_add_to_cart: "أضف إلى السلة",
+    store_no_orders: "لم تقدّم أي طلب بعد",
+    store_no_orders_admin: "لا توجد طلبات بعد",
     store_order_status_submitted: 'قيد المراجعة',
-    store_order_status_confirmed: 'اتأكد',
-    store_order_status_delivered: 'اتسلم',
-    store_order_status_cancelled: 'اتلغى',
+    store_order_status_confirmed: "تم التأكيد",
+    store_order_status_delivered: "تم التسليم",
+    store_order_status_cancelled: "أُلغي",
     store_confirm_order_btn: 'تأكيد الطلب',
-    store_deliver_order_btn: 'حدّده كـ"اتسلم"',
+    store_deliver_order_btn: "حدّده على أنه \"تم التسليم\"",
     store_cancel_order_btn: 'إلغاء الطلب',
-    store_order_saved_msg: 'تم إرسال طلبك، وهيتراجع قريب',
-    store_cart_empty: 'العربية فاضية',
+    store_order_saved_msg: "أُرسل طلبك، وسيُراجع قريبًا",
+    store_cart_empty: "السلة فارغة",
     store_total_label: 'الإجمالي',
-    need_cart_items: 'ضيف منتج واحد على الأقل للعربية',
+    need_cart_items: "أضف منتجًا واحدًا على الأقل إلى السلة",
     currency_egp: 'جنيه',
     product_saved: 'تم حفظ المنتج',
     need_product_fields: 'اكتب اسم المنتج والسعر على الأقل',
-    log_actual_btn: 'سجّل اللي عملته فعلًا',
+    log_actual_btn: "سجّل ما أنجزته فعلًا",
     hide_actual_btn: 'اخفِ',
-    actual_label: 'اللي عملته',
+    actual_label: "ما أنجزته",
     day_volume: 'المخطط',
     actual_volume_label: 'الفعلي',
     week_volume: 'إجمالي حمل الأسبوع',
-    tap_to_edit: 'دوس على التمرين للتعديل',
-    matching_images: 'بيدوّر على صور التمارين...',
-    images_matched: 'لقيت صور لـ {n} تمرين من القالب',
+    tap_to_edit: "اضغط على التمرين لتعديله",
+    matching_images: "جارٍ البحث عن صور التمارين...",
+    images_matched: "عُثر على صور لـ {n} تمرين من القالب",
     tab_nutrition: 'تغذية',
     daily_targets: 'الأهداف اليومية',
     t_kcal: 'سعرات',
@@ -1106,43 +1110,43 @@ const TEXT = {
     add_to_meal: 'إضافة إلى وجبة',
     open_food_library: 'مكتبة الأغذية',
     save_nutrition: 'حفظ برنامج التغذية',
-    saved_nutrition: 'اتحفظ برنامج التغذية',
+    saved_nutrition: "حُفظ برنامج التغذية",
     food_library: 'مكتبة الأغذية',
     search_food: 'ابحث عن صنف...',
     add_custom_food: 'إضافة صنف جديد',
     food_name: 'اسم الصنف',
     per_100: 'القيم لكل 100 جرام',
     save_food: '+ حفظ الصنف',
-    food_saved: 'اتحفظ الصنف',
+    food_saved: "حُفظ الصنف",
     need_food_name: 'اكتب اسم الصنف والسعرات',
-    meal_breakfast: 'الفطار',
-    meal_lunch: 'الغدا',
-    meal_dinner: 'العشا',
-    meal_snack: 'سناك',
-    no_meals: 'مفيش أكل لليوم ده',
-    no_nutrition: 'مفيش برنامج تغذية مسنود ليك',
+    meal_breakfast: "الفطور",
+    meal_lunch: "الغداء",
+    meal_dinner: "العشاء",
+    meal_snack: "وجبة خفيفة",
+    no_meals: "لا يوجد طعام لهذا اليوم",
+    no_nutrition: "لا يوجد برنامج تغذية مسند إليك",
     grams: 'جم',
-    my_food: 'بتاعي',
+    my_food: "الخاص بي",
     all_foods: 'كل الأصناف',
     all_supps: 'كل المكملات',
-    hero2_badge: 'مجاني دلوقتي — سجّل بإيميلك وابدأ',
-    team_strip_title: 'فريق كامل وراك',
+    hero2_badge: "مجاني الآن، سجّل ببريدك الإلكتروني وابدأ",
+    team_strip_title: "فريق كامل يدعمك",
     orbit_rating_line: '{avg} من {n} تقييم',
     faq_badge: 'سؤال شائع',
     deck_prev: 'السابق',
     deck_next: 'التالي',
-    deck_tap_hint: 'دوس على الكارت تقرا الإجابة · اسحب تشوف التاني',
-    deck_swipe_hint: 'اسحب يمين أو شمال',
-    team_strip_hint: 'دوس على أي تخصص تشوف شغله',
-    coach_does: 'بيكتب برنامجك ويعدّله كل أسبوع',
+    deck_tap_hint: "اضغط على البطاقة لقراءة الإجابة، واسحب لعرض التالية",
+    deck_swipe_hint: "اسحب يمينًا أو يسارًا",
+    team_strip_hint: "اضغط على أي تخصص للاطلاع على خدماته",
+    coach_does: "يكتب برنامجك ويعدّله أسبوعيًا",
     medical_case_physio: 'ألم ومدى حركة',
     medical_case_ortho: 'كسور وأربطة وخشونة',
-    medical_case_sports_medicine: 'إصابات الملعب والرجوع للّعب',
+    medical_case_sports_medicine: "إصابات الملعب والعودة للّعب",
     medical_case_psychologist: 'ضغط المنافسة والثقة',
-    rehab_does: 'بيرجّعك تلعب بعد الإصابة بأمان',
-    nutrition_does: 'بيحسب أكلك على وزنك وهدفك',
-    doctor_does: 'بيراجع حالتك ويطمّنك',
-    psych_does: 'بيشتغل على تركيزك وثقتك',
+    rehab_does: "يساعدك على العودة للّعب بأمان بعد الإصابة",
+    nutrition_does: "يحسب احتياجاتك الغذائية وفق وزنك وهدفك",
+    doctor_does: "يراجع حالتك ويطمئنك",
+    psych_does: "يعمل على تركيزك وثقتك",
     role_coach: 'مدرب',
     role_rehab: 'تأهيل',
     role_nutrition: 'تغذية',
@@ -1150,99 +1154,99 @@ const TEXT = {
     role_psych: 'نفسي',
     hero2_title: 'برنامجك. من متخصص حقيقي.',
     hero2_sub: 'تمرين · تأهيل · تغذية · استشارة طبية',
-    hero2_demo_btn: 'شوف برنامج نموذجي',
-    hero2_trust_1: 'متخصصين حقيقيين',
+    hero2_demo_btn: "شاهد برنامجًا نموذجيًا",
+    hero2_trust_1: "متخصصون حقيقيون",
     hero2_trust_2: 'بياناتك خاصة',
     hero2_trust_3: 'محتوى من فريق متخصصين',
     stat_exercises: 'تمرين بالصور',
     stat_templates: 'قالب جاهز',
     stat_supps: 'مكمل مشروح',
     stat_specialists: 'متخصص',
-    how_it_works_note: '3 خطوات وخلاص',
+    how_it_works_note: "3 خطوات فقط",
     lead_reveal_btn: 'اكتب رسالتك',
     pa_reveal_btn: 'قدّم طلب انضمام',
     role_progress: 'متابعة',
     hero_slide5_title: 'جلسة نفسي رياضي',
     hero_slide5_sub: 'قبل المباراة بيومين',
-    hero_slide5_rows: 'تمرين تنفّس — 5 دقايق|تصوّر ذهني للأداء|روتين ثابت قبل الماتش|نوم 8 ساعات',
-    hero_slide5_foot: 'شغل على التركيز والثقة',
-    hero_slide6_title: 'تقدمك الشهر ده',
+    hero_slide5_rows: "تمرين تنفّس، 5 دقائق|تصوّر ذهني للأداء|روتين ثابت قبل المباراة|نوم 8 ساعات",
+    hero_slide5_foot: "العمل على التركيز والثقة",
+    hero_slide6_title: "تقدّمك هذا الشهر",
     hero_slide6_sub: 'قياسات ووزن وأداء',
     hero_slide6_rows: 'الوزن — 82 78.4 كجم|الدهون — 22% 18%|بنش برس — 60 72.5 كجم|التزامك بالبرنامج 85%',
-    hero_slide6_foot: 'كل رقم اتسجّل بإيدك واتراجع مع مدربك',
+    hero_slide6_foot: "كل رقم سجّلته بنفسك وراجعه مدربك",
     hero_slide4_title: 'استشارة مع متخصص',
     hero_slide4_sub: 'د. — طبيب طب رياضي',
-    hero_slide4_rows: 'بلّغت عن ألم في الركبة|اتراجعت حالتك في ساعتين|وصلك رد وخطة تعديل|تمرين السكوات اتوقف مؤقتًا',
-    hero_slide4_foot: 'اترد عليك من غير ما تستنى ميعاد',
-    hero_slide1_title: 'برنامج النهاردة',
+    hero_slide4_rows: "أبلغت عن ألم في الركبة|رُوجعت حالتك خلال ساعتين|وصلك رد وخطة تعديل|أُوقف تمرين السكوات مؤقتًا",
+    hero_slide4_foot: "تلقيت ردًا دون انتظار موعد",
+    hero_slide1_title: "برنامج اليوم",
     hero_slide1_sub: 'الجزء العلوي — دفع',
     hero_slide1_rows: 'إحماء عام — 8 د|بنش برس بار — 4×8|ضغط كتف — 3×10|تفتيح دمبل — 3×12|ترايسبس حبل — 3×15',
-    hero_slide1_foot: '3 من 5 تمارين خلصت',
+    hero_slide1_foot: "أُكملت 3 من 5 تمارين",
     hero_slide2_title: 'تأهيل الكتف',
     hero_slide2_sub: 'المرحلة 2 — استعادة المدى والقوة',
     hero_slide2_rows: 'بندول الذراع — 3×10|دوران خارجي بمطاط — 3×12|رفع أمامي خفيف — 3×12|شد لوح الكتف — 3×10',
     hero_slide2_foot: 'متابَع مع أخصائي تأهيل',
     hero_slide3_title: 'خطة اليوم الغذائية',
     hero_slide3_sub: '2,400 سعر — 165 جم بروتين',
-    hero_slide3_rows: 'فطار — شوفان وبيض|سناك — زبادي يوناني|غدا — فراخ وأرز وسلطة|عشا — سمك وخضار',
+    hero_slide3_rows: "الفطور، شوفان وبيض|وجبة خفيفة، زبادي يوناني|الغداء، دجاج وأرز وسلطة|العشاء، سمك وخضار",
     hero_slide3_foot: 'محسوبة على وزنك وهدفك',
-    phone_required: 'اكتب رقم موبايلك — ده الرقم اللي هنتواصل بيه معاك',
-    phone_too_short: 'الرقم ناقص — رقم {code} لازم يكون {count} أرقام. مثال: {example}',
-    phone_too_long: 'الرقم زايد — رقم {code} لازم يكون {count} أرقام. مثال: {example}',
-    phone_bad_start: 'الرقم ده مش شكله صح لـ {code} — راجع أول الرقم. مثال: {example}',
-    bad_email: 'الإيميل ده مش مظبوط — راجعه',
-    lead_phone_ph: 'رقم موبايلك',
-    lead_email_ph: 'إيميلك (عشان نفتحلك حساب)',
-    lead_interest_ph: 'محتاج إيه؟ (اختياري)',
-    lead_interest_label: 'محتاج',
+    phone_required: "اكتب رقم هاتفك، فهو الرقم الذي سنتواصل معك من خلاله",
+    phone_too_short: "الرقم ناقص، يجب أن يتكوّن رقم {code} من {count} أرقام. مثال: {example}",
+    phone_too_long: "الرقم زائد، يجب أن يتكوّن رقم {code} من {count} أرقام. مثال: {example}",
+    phone_bad_start: "صيغة هذا الرقم غير صحيحة لـ {code}. راجع بدايته. مثال: {example}",
+    bad_email: "هذا البريد الإلكتروني غير صحيح، راجعه",
+    lead_phone_ph: "رقم هاتفك",
+    lead_email_ph: "بريدك الإلكتروني (لإنشاء حسابك)",
+    lead_interest_ph: "ما احتياجك؟ (اختياري)",
+    lead_interest_label: "أحتاج إلى",
     lead_new: 'جديد',
     daily_report_title: 'تقرير آخر ٢٤ ساعة',
     daily_report_refresh: 'حدّث التقرير',
     daily_report_week: 'تقرير الأسبوع',
     daily_report_day: 'تقرير اليوم',
-    report_new_clients: 'عملاء جداد',
-    report_new_leads: 'رسايل تواصل',
+    report_new_clients: "عملاء جدد",
+    report_new_leads: "رسائل تواصل",
     report_new_injuries: 'بلاغات إصابة',
     report_new_consults: 'طلبات استشارة',
     report_new_orders: 'طلبات متجر',
     report_total_clients: 'إجمالي العملاء',
-    report_alert_injuries: '{n} بلاغ إصابة لسه محدش رد عليه',
-    report_alert_leads: '{n} رسالة تواصل جديدة مستنية رد',
-    report_alert_consults: '{n} طلب استشارة مستني رد',
-    report_alert_payments: '{n} دفعة مستنية مراجعتك',
+    report_alert_injuries: "{n} بلاغ إصابة لم يُردّ عليه بعد",
+    report_alert_leads: "{n} رسالة تواصل جديدة بانتظار الرد",
+    report_alert_consults: "{n} طلب استشارة بانتظار الرد",
+    report_alert_payments: "{n} دفعة بانتظار مراجعتك",
     report_alert_orders: '{n} طلب متجر جديد',
-    report_all_clear: 'مفيش حاجة مستنية منك — كل حاجة تمام',
+    report_all_clear: "لا توجد مهام بانتظارك، كل شيء مكتمل",
     report_generated_at: '{range} — آخر تحديث {time}',
     report_range_day: 'آخر ٢٤ ساعة',
     report_range_week: 'آخر ٧ أيام',
     lead_accept_btn: 'اقبله كعميل',
-    lead_accepted_btn: 'اتقبل كعميل',
-    lead_needs_email: 'محتاج إيميل عشان تقدر تفتحله حساب',
-    lead_already_client: 'الشخص ده عميل عندك بالفعل',
-    lead_accepted_msg: 'اتعملّه حساب — يسجّل بإيميل {email} ويلاقي نفسه عميل على طول',
+    lead_accepted_btn: "قُبل كعميل",
+    lead_needs_email: "يلزم بريد إلكتروني لإنشاء حساب له",
+    lead_already_client: "هذا الشخص عميل لديك بالفعل",
+    lead_accepted_msg: "أُنشئ له حساب. يمكنه الدخول ببريد {email} ليصل إلى حسابه كعميل مباشرة",
     supp_library: 'مكتبة المكملات والفيتامينات',
     supp_search_ph: 'ابحث عن مكمل أو فيتامين...',
-    supp_disclaimer: 'المكتبة دي مرجع تعليمي مش وصفة طبية. أي عميل عنده حالة مرضية أو بياخد دوا أو حامل — لازم يرجع لطبيب أو أخصائي تغذية إكلينيكي قبل أي مكمل.',
+    supp_disclaimer: "هذه المكتبة مرجع تعليمي وليست وصفة طبية. من لديه حالة مرضية أو يتناول دواءً، وكذلك الحوامل، يجب عليهم مراجعة طبيب أو أخصائي تغذية إكلينيكي قبل تناول أي مكمل.",
     supp_dose: 'الجرعة',
     supp_when: 'التوقيت',
-    supp_use: 'بيستخدم ليه',
-    supp_add_to_plan: '+ ضيفه لخطة العميل',
+    supp_use: "دواعي الاستخدام",
+    supp_add_to_plan: "+ أضفه إلى خطة العميل",
     supp_already_added: 'موجود في الخطة',
-    supp_added: 'اتضاف "{name}" لخطة المكملات — متنساش تحفظ البرنامج',
+    supp_added: "أُضيف \"{name}\" إلى خطة المكملات. لا تنسَ حفظ البرنامج",
     supp_note_ph: 'ملاحظة للعميل (اختياري)',
     supp_plan_title: 'المكملات والفيتامينات',
-    supp_plan_empty: 'مفيش مكملات في الخطة — افتح المكتبة واختار اللي محتاجه',
-    supp_client_note: 'دي المكملات اللي مدربك حددهالك. لو بتاخد أي دوا أو عندك حالة مرضية، اسأل دكتورك الأول.',
+    supp_plan_empty: "لا توجد مكملات في الخطة. افتح المكتبة واختر ما تحتاج إليه",
+    supp_client_note: "هذه هي المكملات التي حدّدها مدربك. إذا كنت تتناول أي دواء أو لديك حالة مرضية، فاستشر طبيبك أولًا.",
     open_supp_library: 'مكتبة المكملات',
-    remove: 'شيل',
+    remove: "احذف",
     food_count: '{n} صنف',
     tab_activity: 'نشاطي',
     client_sport: 'رياضة العميل',
     use_sport_template: 'قالب تحضير بدني',
-    sport_template_note: 'القالب بيتحمّل على اليوم المفتوح ويضيف لتماريته — راجعه وعدّله حسب اللاعب ومرحلة موسمه.',
+    sport_template_note: "يُحمّل القالب على اليوم المفتوح ويُضاف إلى تمارينه. راجعه وعدّله وفق اللاعب ومرحلة موسمه.",
     pick_sport: '— اختر الرياضة —',
     pick_sport_template: '— اختر قالب —',
-    sport_template_loaded: 'اتحمّل القالب على {day}',
+    sport_template_loaded: "حُمّل القالب على {day}",
     ring_move_label: 'إنجاز تمرين اليوم',
     ring_exercise_label: 'أيام نشطة (٧ أيام)',
     ring_stand_label: 'نشاط إضافي (٧ أيام)',
@@ -1250,24 +1254,24 @@ const TEXT = {
     save_activity: '+ تسجيل النشاط',
     activity_history: 'سجل النشاط',
     act_notes: 'ملاحظات (اختياري)',
-    activity_saved: 'اتسجّل النشاط',
-    no_activity_yet: 'مفيش نشاط مسجّل لسه',
-    need_activity: 'اختار رياضة وكمّل بيانة واحدة على الأقل',
-    confirm_delete_activity: 'تمسح النشاط ده؟',
+    activity_saved: "سُجّل النشاط",
+    no_activity_yet: "لا يوجد نشاط مسجّل بعد",
+    need_activity: "اختر رياضة وأكمل بيانًا واحدًا على الأقل",
+    confirm_delete_activity: "هل تريد حذف هذا النشاط؟",
     recent_activity: 'آخر نشاط: {text}',
-    tab_classes: 'الكلاس',
-    open_classes: 'الكلاسات',
-    classes_title: 'الكلاسات',
-    back_classes: '‹ رجوع للكلاسات',
-    add_class: 'إضافة كلاس',
-    class_name: 'اسم الكلاس',
-    class_time: 'الميعاد (مثلاً 6:00 م)',
-    save_class: '+ حفظ الكلاس',
-    class_saved: 'اتحفظ الكلاس',
-    need_class_name: 'اكتب اسم الكلاس',
-    no_classes: 'مفيش كلاسات لسه — ضيف كلاس تحت',
-    open_providers: 'المتخصصين',
-    open_my_profile_btn: 'بروفايلي',
+    tab_classes: "الحصة الجماعية",
+    open_classes: "الحصص الجماعية",
+    classes_title: "الحصص الجماعية",
+    back_classes: 'رجوع إلى الحصص الجماعية',
+    add_class: "إضافة حصة جماعية",
+    class_name: "اسم الحصة",
+    class_time: "الموعد (مثلًا 6:00 م)",
+    save_class: "+ حفظ الحصة",
+    class_saved: "حُفظت الحصة",
+    need_class_name: "اكتب اسم الحصة",
+    no_classes: "لا توجد حصص جماعية بعد، أضف حصة أدناه",
+    open_providers: "المتخصصون",
+    open_my_profile_btn: "ملفي الشخصي",
     my_bookings_title: 'حجوزاتي',
     open_bookings_btn: 'حجوزاتي',
     book_session_btn: 'احجز جلسة',
@@ -1275,40 +1279,40 @@ const TEXT = {
     booking_date_ph: 'التاريخ',
     booking_note_ph: 'ملاحظة (اختياري)',
     submit_booking_btn: 'إرسال طلب الحجز',
-    booking_requested: 'اتبعت طلب الحجز',
-    no_bookings: 'مفيش حجوزات لسه',
-    need_booking_fields: 'اختار نوع الجلسة والتاريخ',
-    providers_title: 'المتخصصين',
+    booking_requested: "أُرسل طلب الحجز",
+    no_bookings: "لا توجد حجوزات بعد",
+    need_booking_fields: "اختر نوع الجلسة والتاريخ",
+    providers_title: "المتخصصون",
     add_provider: 'إضافة متخصص',
     provider_name: 'اسم المتخصص',
-    provider_email: 'إيميله',
+    provider_email: "بريده الإلكتروني",
     save_provider: '+ حفظ المتخصص',
-    provider_saved: 'اتحفظ المتخصص',
-    need_provider_fields: 'اكتب الاسم والإيميل واختار التخصص',
-    no_providers: 'مفيش متخصصين لسه — ضيف واحد تحت',
+    provider_saved: "حُفظ المتخصص",
+    need_provider_fields: "اكتب الاسم والبريد الإلكتروني واختر التخصص",
+    no_providers: "لا يوجد متخصصون بعد، أضف متخصصًا أدناه",
     pick_specialty: '— اختر التخصص —',
-    provider_home_soon: 'شاشتك الخاصة قيد التجهيز — قريب هنضيف هنا كل حاجة تخص تخصصك.',
-    show_signup: 'مستخدم جديد؟ اعمل حساب',
+    provider_home_soon: "شاشتك الخاصة قيد الإعداد. سنضيف قريبًا ما يخص تخصصك هنا.",
+    show_signup: "مستخدم جديد؟ أنشئ حسابًا",
     signup_title: 'حساب جديد',
     signup_btn: 'إنشاء الحساب',
-    confirm_password: 'أكّد الباسورد',
-    back_to_login: 'عندك حساب؟ سجّل دخول',
-    need_signup_fields: 'اكتب إيميل وباسورد',
-    passwords_mismatch: 'الباسورد مش متطابق',
-    weak_password: 'الباسورد لازم يبقى 6 حروف على الأقل',
-    email_in_use: 'الإيميل ده متسجل بحساب قبل كده',
-    creating_account: 'جاري إنشاء الحساب...',
-    ob_lead: 'دقيقتين بس، وفريقك هيبني برنامجك عليها',
+    confirm_password: "أكّد كلمة السر",
+    back_to_login: "لديك حساب؟ سجّل الدخول",
+    need_signup_fields: "اكتب بريدًا إلكترونيًا وكلمة سر",
+    passwords_mismatch: "كلمتا السر غير متطابقتين",
+    weak_password: "يجب أن تتكوّن كلمة السر من 6 أحرف على الأقل",
+    email_in_use: "هذا البريد الإلكتروني مرتبط بحساب سابق",
+    creating_account: "جارٍ إنشاء الحساب...",
+    ob_lead: "دقيقتان فقط، ليبني فريقك برنامجك بناءً على إجاباتك",
     ob_body_label: 'نوع جسمك',
-    ob_body_hint: 'اختار الأقرب لشكلك — ده بيغيّر طريقة بناء برنامجك وسعراتك',
+    ob_body_hint: "اختر الأقرب إلى شكل جسمك. يؤثر هذا في إعداد برنامجك وسعراتك",
     body_ecto: 'نحيف',
-    body_ecto_note: 'بتخس بسرعة وبتتعب في زيادة الوزن',
+    body_ecto_note: "تفقد الوزن بسرعة وتواجه صعوبة في زيادته",
     body_meso: 'رياضي',
-    body_meso_note: 'بتبني عضل وبتخس بسهولة نسبيًا',
+    body_meso_note: "تبني العضلات وتفقد الدهون بسهولة نسبيًا",
     body_endo: 'ممتلئ',
-    body_endo_note: 'بتزيد بسهولة وبتحتاج مجهود في التنشيف',
-    ob_progress_note: 'خلّصت {done} من {total}',
-    ob_progress_done: 'كل البيانات تمام — تقدر تكمّل',
+    body_endo_note: "يزداد وزنك بسهولة وتحتاج إلى جهد لخفض الدهون",
+    ob_progress_note: "أكملت {done} من {total}",
+    ob_progress_done: "جميع البيانات مكتملة، يمكنك المتابعة",
     onboarding_title: 'بيانات بسيطة عنك',
     choose_photo: 'اختر صورتك (اختياري)',
     ob_name_ph: 'اسمك',
@@ -1325,86 +1329,86 @@ const TEXT = {
     pick_gender: '— اختر النوع —',
     gender_male: 'ذكر',
     gender_female: 'أنثى',
-    manual_number_hint: 'تقدر كمان تكتب الرقم يدويًا جوّه الصندوق',
+    manual_number_hint: "يمكنك أيضًا كتابة الرقم يدويًا داخل الحقل",
     ob_activity_label: 'مستوى نشاطك',
     ob_sport_label: 'رياضتك أو هدفك الأساسي',
     next_btn: 'التالي',
-    need_onboarding_fields: 'اكتب اسمك ونوعك وتاريخ ميلادك ووزنك وطولك واختار نشاطك وهدفك',
+    need_onboarding_fields: "اكتب اسمك ونوعك وتاريخ ميلادك ووزنك وطولك، واختر نشاطك وهدفك",
     pick_activity: '— اختر مستوى النشاط —',
     pick_sport_group: '— اختر نوع الرياضة —',
     pick_sport: '— اختر رياضتك —',
-    act_sedentary: 'قليل الحركة (شغل مكتبي)',
+    act_sedentary: "قليل الحركة (عمل مكتبي)",
     act_light: 'نشاط خفيف',
     act_moderate: 'نشاط متوسط',
     act_active: 'نشيط',
     act_very_active: 'نشيط جدًا / رياضي',
-    team_title: 'اختار فريقك',
-    team_hint: 'دوس على أي متخصص تحب تشتغل معاه — تقدر تغيّر اختيارك في أي وقت بعدين',
+    team_title: "اختر فريقك",
+    team_hint: "اضغط على المتخصص الذي ترغب في المتابعة معه. يمكنك تغيير اختيارك لاحقًا في أي وقت",
     team_save: 'حفظ والدخول',
     team_save_edit: 'حفظ التغييرات',
-    team_coach_change_confirm: 'إنت غيّرت الكوتش. لو كملت، الكوتش الحالي هيتشال من فريقك وكوتش جديد هيتربط بيك. تكمّل؟',
-    team_skip: 'أكمل من غير ما أختار دلوقتي',
-    no_providers_yet: 'لسه مفيش متخصصين متسجلين — تقدر تختار بعدين',
-    no_reviews_yet: 'لسه مفيش تقييمات',
+    team_coach_change_confirm: "غيّرت المدرب. إذا تابعت، فسيُحذف المدرب الحالي من فريقك ويُربط بك مدرب جديد. هل تريد المتابعة؟",
+    team_skip: "أتابع دون اختيار الآن",
+    no_providers_yet: "لا يوجد متخصصون مسجّلون بعد. يمكنك الاختيار لاحقًا",
+    no_reviews_yet: "لا توجد تقييمات بعد",
     view_team_btn: 'فريقك — قيّم المتخصصين',
     team_view_title: 'فريقك',
-    team_view_hint: 'قيّم أي متخصص بتشتغل معاه',
-    no_team_yet: 'لسه ما اخترتش فريق — اختار من صفحة الانضمام',
+    team_view_hint: "قيّم أي متخصص تتابع معه",
+    no_team_yet: "لم تختر فريقًا بعد. اختر من صفحة الانضمام",
     rate_provider_label: 'تقييمك',
-    need_rating: 'اختار عدد النجوم الأول',
+    need_rating: "اختر عدد النجوم أولًا",
     review_comment_ph: 'اكتب رأيك (اختياري)',
     save_review_btn: 'احفظ تقييمك',
     review_saved: 'تم حفظ تقييمك، شكرًا!',
-    trainee_count_label: '{n} متدرب بيتابع معاه',
+    trainee_count_label: "يتابع معه {n} متدرب",
     written_reviews_title: 'آراء العملاء',
-    no_written_reviews: 'لسه محدش كتب رأيه',
-    chat_with_provider_btn: 'تواصل معاه',
+    no_written_reviews: "لم يكتب أحد رأيه بعد",
+    chat_with_provider_btn: "تواصل معه",
     client_label: 'عميل',
-    back_to_client: '‹ رجوع',
+    back_to_client: 'رجوع',
     reviews_received_title: 'تقييمات العملاء',
-    no_reviews_received: 'لسه محدش قيّمك',
+    no_reviews_received: "لم يقيّمك أحد بعد",
     provider_name_label: 'اسمك',
     provider_name_ph: 'اسمك الكامل',
     platform_owner_label: 'صاحب المنصة',
-    your_specialties_label: 'تخصصاتك (تقدر تختار أكتر من واحد)',
-    need_one_specialty: 'اختار تخصص واحد على الأقل',
-    specialty_locked_hint: 'التخصص ده مقفول على حسابك ومايتشالش — تقدر تزوّد عليه أي تخصص تاني',
-    need_one_approved_specialty: 'لازم تفضل بتخصص واحد معتمد على الأقل — مش هينفع تشيلهم كلهم',
-    specialty_pending_note: 'مستني موافقة إدارة المنصة على: {list}',
-    specialty_sent_for_review: 'اتحفظ — {list} اتبعت لإدارة المنصة للموافقة، وهيشتغل أول ما يتوافق عليه',
-    pending_specialties_title: 'تخصصات مستنية موافقتك',
+    your_specialties_label: "تخصصاتك (يمكنك اختيار أكثر من تخصص)",
+    need_one_specialty: "اختر تخصصًا واحدًا على الأقل",
+    specialty_locked_hint: "هذا التخصص مثبت لحسابك ولا يمكن حذفه. يمكنك إضافة أي تخصص آخر",
+    need_one_approved_specialty: "يجب الاحتفاظ بتخصص معتمد واحد على الأقل. لا يمكنك حذفها جميعًا",
+    specialty_pending_note: "بانتظار موافقة إدارة المنصة على: {list}",
+    specialty_sent_for_review: "تم الحفظ، وأُرسلت {list} إلى إدارة المنصة للموافقة. ستُفعّل بمجرد الموافقة عليها",
+    pending_specialties_title: "تخصصات بانتظار موافقتك",
     approve_btn: 'وافق',
     reject_btn: 'ارفض',
-    specialty_approved_msg: 'اتوافق على "{spec}" لـ {name} — القسم بتاعه اتفتحله',
-    specialty_rejected_msg: 'اترفض "{spec}" لـ {name}',
+    specialty_approved_msg: "تمت الموافقة على \"{spec}\" لـ {name} وأُتيح له قسمه",
+    specialty_rejected_msg: "رُفض \"{spec}\" لـ {name}",
     lib_access_title: 'المكتبات المتاحة له',
-    lib_access_mine_label: 'المكتبات المتاحة ليك',
+    lib_access_mine_label: "المكتبات المتاحة لك",
     lib_access_exercises: 'التمارين',
     lib_access_food: 'التغذية',
     lib_access_supplements: 'المكملات',
     lib_access_rehab: 'قوالب التأهيل',
     lib_access_medical: 'المكتبة الطبية',
-    lib_opened_msg: 'اتفتحت مكتبة {lib} لـ {name}',
-    lib_closed_msg: 'اتقفلت مكتبة {lib} على {name}',
-    lib_locked_msg: 'المكتبة دي مقفولة على حسابك — كلّم إدارة المنصة',
-    lib_locked_hint: 'مقفولة — كلّم إدارة المنصة',
-    pending_specs_badge: 'طلبات تخصص مستنية',
-    specialties_hint: 'خد كورس جديد؟ علّم عليه هنا وهيظهر في بروفايلك وللعملاء وهم بيختاروا فريقهم',
-    open_client_profile_btn: 'بروفايلك ›',
-    client_profile_title: 'بروفايلك',
-    client_profile_hint: 'عدّل بياناتك في أي وقت — فريقك هيشوف آخر تحديث تلقائيًا',
+    lib_opened_msg: "أُتيحت مكتبة {lib} لـ {name}",
+    lib_closed_msg: "حُجبت مكتبة {lib} عن {name}",
+    lib_locked_msg: "هذه المكتبة غير متاحة لحسابك. تواصل مع إدارة المنصة",
+    lib_locked_hint: "غير متاحة، تواصل مع إدارة المنصة",
+    pending_specs_badge: "طلبات تخصص معلّقة",
+    specialties_hint: "حصلت على دورة جديدة؟ أضفها هنا لتظهر في ملفك وللعملاء عند اختيار فريقهم",
+    open_client_profile_btn: "ملفك الشخصي ›",
+    client_profile_title: "ملفك الشخصي",
+    client_profile_hint: "عدّل بياناتك في أي وقت. سيطّلع فريقك تلقائيًا على أحدث بياناتك",
     client_name_field_label: 'اسمك',
     save_profile_btn: 'احفظ التعديلات',
-    need_client_profile_fields: 'اكتب اسمك ووزنك وطولك الأول',
+    need_client_profile_fields: "اكتب اسمك ووزنك وطولك أولًا",
     provider_bio_label: 'نبذة عنك',
-    provider_bio_ph: 'اكتب نبذة قصيرة عن خبرتك وأسلوبك في الشغل...',
+    provider_bio_ph: "اكتب نبذة قصيرة عن خبرتك وأسلوبك في العمل...",
     provider_bio_en_label: 'النبذة بالإنجليزي (اختياري)',
     provider_bio_en_ph: 'Short bio in English — shown to clients who use the English interface',
     provider_certs_label: 'شهاداتك وإنجازاتك',
-    provider_certs_ph: 'مثال: بكالوريوس تربية رياضية، كورس تأهيل إصابات، بطل مصر سابقًا...',
-    save_profile: 'حفظ البروفايل',
-    profile_saved: 'اتحفظ البروفايل',
-    ob_phone_ph: 'رقم موبايلك',
+    provider_certs_ph: "مثال: بكالوريوس تربية رياضية، دورة تأهيل إصابات، بطل مصر سابقًا...",
+    save_profile: "حفظ الملف الشخصي",
+    profile_saved: "حُفظ الملف الشخصي",
+    ob_phone_ph: "رقم هاتفك",
     ob_goal_label: 'هدفك الأساسي',
     pick_goal: '— اختر هدفك —',
     goal_lose_weight: 'خسارة وزن',
@@ -1412,86 +1416,86 @@ const TEXT = {
     goal_general_fitness: 'لياقة عامة وصحة',
     goal_performance: 'تحسين أداء رياضي',
     goal_rehab_recovery: 'تعافي من إصابة',
-    ob_focus_label: 'عايز تشتغل على إيه؟ (اختر كل اللي يهمك)',
+    ob_focus_label: "ما المجالات التي تريد التركيز عليها؟ (اختر كل ما يهمك)",
     focus_training: 'تمرين',
     focus_nutrition: 'تغذية',
     focus_rehab: 'تأهيل',
     focus_medical: 'استشارة طبية',
     ob_schedule_title: 'جدولك اليومي',
-    ob_schedule_hint: 'علشان نظبط برنامجك على مواعيدك الحقيقية',
-    ob_work_nature_label: 'طبيعة شغلك ايه؟',
-    pick_work_nature: '— اختر طبيعة شغلك —',
-    work_nature_desk: 'شغل مكتبي',
-    work_nature_physical: 'شغل بدني/حركي',
-    work_nature_shift: 'ورديات (يتغير صبح/ليل)',
+    ob_schedule_hint: "لضبط برنامجك وفق مواعيدك الفعلية",
+    ob_work_nature_label: "ما طبيعة عملك؟",
+    pick_work_nature: "— اختر طبيعة عملك —",
+    work_nature_desk: "عمل مكتبي",
+    work_nature_physical: "عمل بدني أو حركي",
+    work_nature_shift: "ورديات (تتغيّر صباحًا وليلًا)",
     work_nature_student: 'طالب',
-    work_nature_other: 'حاجة تانية',
-    ob_training_days_label: 'تحب تتمرن كام يوم في الأسبوع؟',
+    work_nature_other: "شيء آخر",
+    ob_training_days_label: "كم يومًا ترغب في التمرين أسبوعيًا؟",
     pick_training_days: '— اختر عدد الأيام —',
     training_days_count: '{n} أيام',
     training_days_one: 'يوم واحد',
-    training_days_two: 'يومين',
+    training_days_two: "يومان",
     ob_sleep_label: 'مواعيد نومك',
-    ob_sleep_hint: 'لو شغلك ورديات ومواعيدك بتتغير، حط المواعيد الغالبة عليك دلوقتي',
-    ob_sleep_time_label: 'بتنام الساعة كام',
-    ob_wake_time_label: 'بتصحى الساعة كام',
-    ob_sleep_hours_label: 'بتنام كام ساعة في اليوم كله؟',
-    ob_sleep_hours_hint: 'المجموع، مش نومة واحدة — لو بتنام بالليل وبتاخد قيلولة، اجمعهم',
-    ob_sleep_blocks_label: 'بتنامهم على كام مرة؟',
+    ob_sleep_hint: "إذا كنت تعمل بنظام الورديات وتتغيّر مواعيدك، فأدخل المواعيد الأكثر شيوعًا لديك الآن",
+    ob_sleep_time_label: "متى تنام؟",
+    ob_wake_time_label: "متى تستيقظ؟",
+    ob_sleep_hours_label: "كم ساعة تنام في اليوم كاملًا؟",
+    ob_sleep_hours_hint: "المجموع وليس فترة نوم واحدة. إذا كنت تنام ليلًا وتأخذ قيلولة، فاجمع المدتين",
+    ob_sleep_blocks_label: "على كم فترة توزّع نومك؟",
     sleep_h_lt5: 'أقل من ٥ ساعات',
-    sleep_h_5_6: 'من ٥ لـ ٦',
-    sleep_h_6_7: 'من ٦ لـ ٧',
-    sleep_h_7_8: 'من ٧ لـ ٨',
-    sleep_h_8_9: 'من ٨ لـ ٩',
-    sleep_h_gt9: 'أكتر من ٩',
-    sleep_b_1: 'مرة واحدة بالليل',
-    sleep_b_2: 'مرتين — بالليل وقيلولة',
-    sleep_b_3plus: 'تلاتة أو أكتر على مدار اليوم',
+    sleep_h_5_6: "من ٥ إلى ٦",
+    sleep_h_6_7: "من ٦ إلى ٧",
+    sleep_h_7_8: "من ٧ إلى ٨",
+    sleep_h_8_9: "من ٨ إلى ٩",
+    sleep_h_gt9: "أكثر من ٩",
+    sleep_b_1: "مرة واحدة ليلًا",
+    sleep_b_2: "مرتان، ليلًا وقيلولة",
+    sleep_b_3plus: "ثلاث فترات أو أكثر خلال اليوم",
     cb_sleep_amount: 'ساعات نومه',
-    ob_sleep_quality_label: 'نومك شكله إيه؟',
-    cb_days: 'بيتمرن',
-    cb_meals: 'بياكل',
+    ob_sleep_quality_label: "ما نمط نومك؟",
+    cb_days: "يتدرّب",
+    cb_meals: "يتناول الطعام",
     cb_sleep: 'نومه',
     pick_sleep_quality: '— اختر شكل نومك —',
-    ob_sleep_quality_hint: 'ده بيغيّر حجم البرنامج فعلًا — النوم المتقطع معناه استشفاء أقل',
+    ob_sleep_quality_hint: "يؤثر هذا في حجم البرنامج فعلًا، فالنوم المتقطّع يعني استشفاءً أقل",
     sleep_q_solid: 'نومي متواصل',
-    sleep_q_broken: 'بصحى في النص',
+    sleep_q_broken: "أستيقظ أثناء النوم",
     sleep_q_short: 'ساعات قليلة',
-    sleep_q_shifts: 'ورديات — مواعيدي بتتغير',
-    ob_meals_per_day_label: 'حابب تاكل كام وجبة في اليوم؟',
+    sleep_q_shifts: "ورديات، مواعيدي متغيّرة",
+    ob_meals_per_day_label: "كم وجبة ترغب في تناولها يوميًا؟",
     pick_meals_per_day: '— اختر عدد الوجبات —',
     meals_per_day_count: '{n} وجبات',
     meals_per_day_one: 'وجبة واحدة',
-    meals_per_day_two: 'وجبتين',
-    ob_meal_times_label: 'مواعيد أكلك',
+    meals_per_day_two: "وجبتان",
+    ob_meal_times_label: "مواعيد طعامك",
     ob_first_meal_label: 'أول وجبة',
     ob_last_meal_label: 'آخر وجبة',
-    ob_pain_question: 'عندك أي ألم أو مشكلة صحية بتمنعك من التمرين دلوقتي؟',
-    ob_pain_note_ph: 'احكيلنا باختصار...',
-    report_injury_btn: 'عندك ألم أو إصابة؟ بلّغ عنها',
+    ob_pain_question: "هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين الآن؟",
+    ob_pain_note_ph: "أخبرنا باختصار...",
+    report_injury_btn: "لديك ألم أو إصابة؟ أبلغ عنها",
     injury_title: 'بلّغ عن إصابة أو ألم',
-    injury_hint: 'دوس على مكان الألم في الرسمة (تقدر تختار أكتر من مكان)',
-    body_front: 'من قدام',
-    body_back: 'من ورا',
-    injury_desc_label: 'اشرح اللي حاسس بيه',
-    injury_desc_ph: 'إمتى بدأ الألم، بيزيد إمتى، وأي حاجة تانية تحب تقولها...',
+    injury_hint: "اضغط على موضع الألم في الرسم (يمكنك اختيار أكثر من موضع)",
+    body_front: "الأمام",
+    body_back: "الخلف",
+    injury_desc_label: "اشرح ما تشعر به",
+    injury_desc_ph: "متى بدأ الألم، ومتى يزداد، وأي تفاصيل أخرى تود إضافتها...",
     choose_scan: 'ارفع أشعة أو صورة (اختياري)',
     injury_submit: 'إرسال البلاغ',
     injury_history: 'بلاغاتك السابقة',
-    injury_saved: 'اتبعت البلاغ — هيوصل لفريقك يراجعه',
-    need_injury_parts: 'اختار مكان الألم على الرسمة على الأقل',
-    no_injury_reports: 'لسه معملتش أي بلاغ',
+    injury_saved: "أُرسل البلاغ، وسيصل إلى فريقك لمراجعته",
+    need_injury_parts: "اختر موضعًا واحدًا للألم على الرسم على الأقل",
+    no_injury_reports: "لم تقدّم أي بلاغ بعد",
     status_requested: 'بانتظار المراجعة',
     status_confirmed: 'تحت المتابعة',
-    status_done: 'اتراجع',
-    no_client_injuries: 'العميل ده لسه معملش أي بلاغ إصابة',
+    status_done: "تمت المراجعة",
+    no_client_injuries: "لم يقدّم هذا العميل أي بلاغ إصابة بعد",
     view_scan_btn: 'عرض الصورة',
-    status_update_saved: 'اتحدثت الحالة',
+    status_update_saved: "حُدّثت الحالة",
     reported_on: 'بتاريخ',
     open_medlib_btn: 'المكتبة الطبية',
     med_library_title: 'المكتبة الطبية',
-    med_library_hint: 'معلومات من فريقك الطبي — للتثقيف ومش بديل عن الطبيب',
-    red_flags_title: 'علامات خطر — لازم توقف وتروح لدكتور فورًا',
+    med_library_hint: "معلومات من فريقك الطبي للتثقيف، وليست بديلًا عن الطبيب",
+    red_flags_title: "علامات خطر تستدعي التوقّف ومراجعة الطبيب فورًا",
     all_categories: 'الكل',
     add_med_article: 'إضافة مقال جديد',
     med_title_ph: 'عنوان المقال',
@@ -1500,37 +1504,37 @@ const TEXT = {
     save_draft_btn: 'حفظ كمسودة',
     submit_review_btn: 'إرسال للمراجعة',
     med_articles_title: 'المقالات',
-    no_med_articles: 'لسه مفيش مقالات في القسم ده',
-    need_med_fields: 'اختار القسم واكتب العنوان والمحتوى',
-    med_saved: 'اتحفظ',
+    no_med_articles: "لا توجد مقالات في هذا القسم بعد",
+    need_med_fields: "اختر القسم واكتب العنوان والمحتوى",
+    med_saved: "تم الحفظ",
     seed_medlib_btn: 'تحميل محتوى مبدئي للمكتبة الطبية',
     team_link: 'فريق الذكاء الاصطناعي',
     wr_strava_title: 'ربط Strava',
-    wr_strava_hint: 'لو ساعتك بتزامن مع Strava (Garmin وCOROS وPolar وSuunto وApple وSamsung وHuawei كلهم بيعملوا كده)، اربطه مرة واحدة وتمارينك هتوصل لوحدها.',
+    wr_strava_hint: "إذا كانت ساعتك تزامن مع Strava (تدعم ذلك Garmin وCOROS وPolar وSuunto وApple وSamsung وHuawei)، فاربطه مرة واحدة لتصل تمارينك تلقائيًا.",
     wr_strava_connect: 'اربط Strava',
-    wr_strava_sync: 'زامن دلوقتي',
+    wr_strava_sync: "زامن الآن",
     wr_strava_disconnect: 'افصل Strava',
- wr_strava_connected: 'Strava مربوط',
+ wr_strava_connected: "Strava مرتبط",
     wr_strava_synced: 'وصل {n} تمرين جديد من Strava',
-    wr_strava_none: 'مفيش تمارين جديدة على Strava',
+    wr_strava_none: "لا توجد تمارين جديدة على Strava",
     wr_strava_failed: 'Strava: ',
     wr_powered: 'Powered by Strava',
     pgtab_watch: 'الساعة',
     wr_title: 'تمارين الساعة',
     wr_upload: 'ارفع ملف تمرين من ساعتك (GPX أو TCX أو FIT)',
-    wr_help_title: 'أجيب الملف إزاي؟',
- wr_help: 'Garmin Connect: افتح التمرين ← الإعدادات ← Export Original (FIT) أو Export to TCX.\nStrava: افتح التمرين ← … ← Export GPX أو Export Original.\nCOROS / Polar / Suunto: من التطبيق أو الموقع ← Export ← FIT أو GPX.\nApple Watch: تطبيق زي HealthFit أو RunGap بيصدّر التمرين FIT أو GPX.\nSamsung / Huawei: صدّر لـ Strava الأول، وبعدين نزّل الملف من Strava.',
-    wr_saved: 'اتسجل التمرين: {sport} — {dur}',
-    wr_dup: 'التمرين ده متسجل قبل كده',
-    wr_bad: 'الملف ده مش مفهوم — ارفع GPX أو TCX أو FIT',
-    wr_empty: 'لسه مفيش تمارين من الساعة.',
-    wr_counted: 'واتحسب يوم تمرين في التزامك',
+    wr_help_title: "كيف أحصل على الملف؟",
+ wr_help: "Garmin Connect: افتح التمرين ← الإعدادات ← Export Original (FIT) أو Export to TCX.\nStrava: افتح التمرين ← … ← Export GPX أو Export Original.\nCOROS / Polar / Suunto: من التطبيق أو الموقع ← Export ← FIT أو GPX.\nApple Watch: استخدم تطبيقًا مثل HealthFit أو RunGap لتصدير التمرين بصيغة FIT أو GPX.\nSamsung / Huawei: صدّر إلى Strava أولًا، ثم نزّل الملف من Strava.",
+    wr_saved: "سُجّل التمرين: {sport}، {dur}",
+    wr_dup: "هذا التمرين مسجّل من قبل",
+    wr_bad: "تعذّر التعرّف على الملف. ارفع ملف GPX أو TCX أو FIT",
+    wr_empty: "لا توجد تمارين من الساعة بعد.",
+    wr_counted: "واحتُسب يوم تمرين ضمن التزامك",
     wr_ble_title: 'نبض مباشر',
-    wr_ble_hint: 'وصّل حزام صدر أو ساعة بتبث النبض بالبلوتوث (Garmin/Polar/Coros/Wahoo — من إعدادات الساعة: Broadcast Heart Rate). بيشتغل على أندرويد والكمبيوتر، مش على الآيفون.',
-    wr_ble_connect: 'وصّل النبض',
-    wr_ble_stop: 'وقّف واحفظ',
-    wr_ble_unsupported: 'المتصفح ده مابيدعمش البلوتوث — جرّب Chrome على أندرويد أو الكمبيوتر.',
-    wr_ble_failed: 'مااتوصلش: ',
+    wr_ble_hint: "صِل حزام صدر أو ساعة تبث النبض بالبلوتوث (Garmin/Polar/Coros/Wahoo، من إعدادات الساعة: Broadcast Heart Rate). يعمل على أندرويد والكمبيوتر، وليس على الآيفون.",
+    wr_ble_connect: "صِل حساس النبض",
+    wr_ble_stop: "أوقف واحفظ",
+    wr_ble_unsupported: "هذا المتصفح لا يدعم البلوتوث. جرّب Chrome على أندرويد أو الكمبيوتر.",
+    wr_ble_failed: "تعذّر الاتصال: ",
     wr_ble_live: '{bpm} نبضة/دقيقة · {zone} · {time}',
     wr_ble_session: 'تمرين بحساس النبض',
     wr_zone: 'منطقة {n}',
@@ -1540,135 +1544,135 @@ const TEXT = {
     wr_max_hr: 'أقصى {v}',
     wr_kcal: '{v} سعر',
     wr_zones: 'وقت المناطق',
-    story_teaser_kicker: "ليه اسمه ADAM؟",
+    story_teaser_kicker: "لماذا سُمّي ADAM؟",
     story_teaser_title: "آدم أول الخلق… وأول الحكاية",
-    story_teaser_text: "رحلة معاك من قبل ما تتولد لحد آخر العمر — وفريق كامل جنبك في كل مرحلة.",
-    story_card_open: "دوس وشوف الحكاية كاملة",
+    story_teaser_text: "رحلة معك من قبل ولادتك وحتى آخر العمر، وفريق كامل إلى جانبك في كل مرحلة.",
+    story_card_open: "اضغط واقرأ القصة كاملة",
     story_cta: "ابدأ حكايتك",
- story_cta_in: "يلا نكمّل حكايتك",
+ story_cta_in: "لنكمل قصتك",
     story_intro_label: "حكاية الاسم",
-    story_intro_title: "ليه ADAM؟",
-    story_intro_text: "آدم أول الخلق… وأول الحكاية. ADAM مش مجرد اسم — دي رحلة معاك من قبل ما تتولد لحد آخر العمر، وإحنا جنبك في كل مرحلة.",
-    story_womb_label: "قبل ما تيجي الدنيا",
-    story_womb_title: "الحكاية بتبدأ في بطن أمك",
-    story_womb_text: "أمك بتتمرن معانا وهي حامل بأمان، بأكل محسوب ومتابعة طبية أسبوع بأسبوع — عشان إنت وهي تكونوا بخير.",
-    story_born_label: "أهلًا بيك في الدنيا",
+    story_intro_title: "لماذا ADAM؟",
+    story_intro_text: "آدم أول الخلق وأول الحكاية. ADAM ليس مجرد اسم، بل رحلة معك من قبل ولادتك وحتى آخر العمر، ونحن إلى جانبك في كل مرحلة.",
+    story_womb_label: "قبل ولادتك",
+    story_womb_title: "تبدأ الحكاية في رحم أمك",
+    story_womb_text: "تتدرّب أمك معنا أثناء الحمل بأمان، مع تغذية محسوبة ومتابعة طبية أسبوعية لتكونا بخير.",
+    story_born_label: "أهلًا بك في الحياة",
     story_born_title: "أول نفَس",
-    story_born_text: "بعد الولادة بنرجّع لأمك لياقتها خطوة خطوة: تغذية للرضاعة، وعلاج طبيعي للضهر وعضلات الحوض… وإنت بتكبر قدّام عينينا.",
+    story_born_text: "بعد الولادة، نساعد أمك على استعادة لياقتها تدريجيًا، مع تغذية للرضاعة وعلاج طبيعي للظهر وعضلات الحوض، وأنت تكبر أمام أعيننا.",
     story_child_label: "طفولة",
-    story_child_title: "بيجري وبيلعب",
-    story_child_text: "حركة ولعب على قد سنّه، أكل صحي للمدرسة، وعادات حلوة بتتبني من بدري.",
+    story_child_title: "يجري ويلعب",
+    story_child_text: "حركة ولعب يناسبان سنّه، وطعام صحي للمدرسة، وعادات جيدة تُبنى مبكرًا.",
     story_strong_label: "شباب",
-    story_strong_title: "بيبقى قوي",
-    story_strong_text: "كورة، جري، سباحة، جيم… مدرب لكل رياضة، تحضير بدني، وأكل على قد مجهوده.",
-    story_fall_label: "ولما يقع",
-    story_fall_title: "بيقع… ويقوم أقوى",
-    story_fall_text: "إصابة؟ دكتور يشخّص، علاج طبيعي يهدّي الألم، وتأهيل يرجّعه الملعب أقوى من الأول.",
-    story_work_label: "شغل وحياة",
-    story_work_title: "الشغل واخد وقته كله",
-    story_work_text: "تمرين في ٢٠ دقيقة، أكل يمشي مع يومه، وكشف واستشارة من غير ما يسيب مكتبه.",
-    story_family_label: "بيت وعيلة",
-    story_family_title: "بيبني بيته",
-    story_family_text: "تمرين للاتنين، أكل للعيلة كلها، واستشارة وقت ما يحتاجوا… والحكاية بتبدأ من جديد مع أول طفل.",
-    story_old_label: "العمر بيكبر",
-    story_old_title: "واللياقة ليها كل سن",
-    story_old_text: "حركة آمنة للمفاصل، متابعة للضغط والسكر، وأدويته مظبوطة مع دكتوره وصيدليّه.",
-    story_mind_label: "وفي وقت الزعل",
-    story_mind_title: "مش لوحدك",
-    story_mind_text: "لما تحس إنك مش قادر تتمرن ولا تكمّل، الطبيب النفسي معاك يسمعك ويرجّعلك نفسك.",
+    story_strong_title: "يصبح قويًا",
+    story_strong_text: "كرة قدم وجري وسباحة وجيم. مدرب لكل رياضة، وإعداد بدني، وطعام يناسب مجهوده.",
+    story_fall_label: "وعندما يسقط",
+    story_fall_title: "يسقط وينهض أقوى",
+    story_fall_text: "إصابة؟ طبيب يشخّص، وعلاج طبيعي يخفّف الألم، وتأهيل يعيده إلى الملعب أقوى من قبل.",
+    story_work_label: "عمل وحياة",
+    story_work_title: "يستغرق العمل وقته كله",
+    story_work_text: "تمرين في ٢٠ دقيقة، وطعام يناسب يومه، وكشف واستشارة دون مغادرة مكتبه.",
+    story_family_label: "بيت وأسرة",
+    story_family_title: "يبني أسرته",
+    story_family_text: "تمرين لكليكما، وطعام للأسرة كلها، واستشارة عند الحاجة، وتبدأ الحكاية من جديد مع أول طفل.",
+    story_old_label: "يتقدّم العمر",
+    story_old_title: "اللياقة لكل سن",
+    story_old_text: "حركة آمنة للمفاصل، ومتابعة للضغط والسكر، وضبط الأدوية مع طبيبه وصيدليه.",
+    story_mind_label: "وفي أوقات الحزن",
+    story_mind_title: "لست وحدك",
+    story_mind_text: "عندما تشعر أنك لا تستطيع التمرين أو الاستمرار، يكون الطبيب النفسي معك ليستمع إليك ويساعدك على استعادة توازنك.",
     story_end_label: "ADAM",
-    story_end_title: "معاك طول العمر",
-    story_end_text: "من أول نفَس لآخر العمر… تمرين، تغذية، علاج، ودعم نفسي في مكان واحد. ابدأ حكايتك النهارده.",
+    story_end_title: "معك طوال العمر",
+    story_end_text: "من أول نفَس وحتى آخر العمر، تمرين وتغذية وعلاج ودعم نفسي في مكان واحد. ابدأ حكايتك اليوم.",
  tour_replay: "جولة سريعة في البرنامج",
-    feedback_btn: 'ابعت رأيك في ADAM',
-    tour_start: "يلا نبدأ",
+    feedback_btn: "أرسل رأيك في ADAM",
+    tour_start: "لنبدأ",
     tour_next: "التالي",
     tour_back: "رجوع",
  tour_finish: "تمام",
     tour_skip: "تخطّي",
  tour_c_hi_e: "",
-    tour_c_hi_t: "أهلًا بيك في ADAM",
-    tour_c_hi_b: "جولة سريعة ٣٠ ثانية تعرف فيها كل حاجة. تقدر تتخطاها في أي وقت.",
+    tour_c_hi_t: "أهلًا بك في ADAM",
+    tour_c_hi_b: "جولة سريعة في ٣٠ ثانية للتعرّف على البرنامج. يمكنك تخطيها في أي وقت.",
  tour_c_rings_e: "",
     tour_c_rings_t: "حلقاتك اليومية",
-    tour_c_rings_b: "كل يوم قفّل ٣ حلقات: تمرين وأكل ومية. كل يوم بتقفلهم بيزود سلسلتك ونقطك ومستواك.",
+    tour_c_rings_b: "أكمل يوميًا ٣ حلقات: التمرين والطعام والماء. كل يوم تكملها يزيد سلسلتك ونقاطك ومستواك.",
  tour_c_train_e: "",
     tour_c_train_t: "تمرينك",
-    tour_c_train_b: "برنامجك يوم بيوم. افتح التمرين، اتفرّج على الفيديو، وعلّم اللي خلّصته.",
+    tour_c_train_b: "برنامجك يومًا بيوم. افتح التمرين، وشاهد الفيديو، وحدّد ما أنجزته.",
  tour_c_food_e: "",
-    tour_c_food_t: "أكلك",
-    tour_c_food_b: "خطة أكلك من الأخصائي، وبتسجّل فيها وجباتك وكوبايات المية.",
+    tour_c_food_t: "طعامك",
+    tour_c_food_b: "خطتك الغذائية من الأخصائي، وتسجّل فيها وجباتك وأكواب الماء.",
  tour_c_friends_e: "",
-    tour_c_friends_t: "صحابك",
-    tour_c_friends_b: "ضيف صحابك بكود، شجّعوا بعض، ونزّل ستوري بإنجازك.",
+    tour_c_friends_t: "أصدقاؤك",
+    tour_c_friends_b: "أضف أصدقاءك برمز، وشجّعوا بعضكم، وانشر قصة بإنجازك.",
  tour_c_chal_e: "",
-    tour_c_chal_t: "المسابقات والنقط",
-    tour_c_chal_b: "ادخل مسابقات الأسبوع، واجمع نقط تبدّلها بجوايز.",
+    tour_c_chal_t: "المسابقات والنقاط",
+    tour_c_chal_b: "شارك في مسابقات الأسبوع، واجمع نقاطًا تستبدلها بجوائز.",
  tour_c_tiles_e: "",
-    tour_c_tiles_t: "كل حاجة تانية هنا",
+    tour_c_tiles_t: "كل ما تبقّى هنا",
     tour_c_tiles_b: "فريقك، المحادثة مع مدربك، تقدّمك والإنبودي، الاستشارة، والإبلاغ عن إصابة.",
  tour_c_bell_e: "",
     tour_c_bell_t: "الإشعارات",
-    tour_c_bell_b: "أي تعديل في برنامجك أو رسالة من فريقك بتوصلك هنا.",
+    tour_c_bell_b: "يصلك هنا أي تعديل في برنامجك أو رسالة من فريقك.",
  tour_c_done_e: "",
-    tour_c_done_t: "إنت جاهز!",
-    tour_c_done_b: "ابدأ بتمرين النهارده. ولو احتجت الجولة تاني هتلاقيها تحت في الرئيسية.",
+    tour_c_done_t: "أنت جاهز!",
+    tour_c_done_b: "ابدأ بتمرين اليوم. وإذا احتجت إلى الجولة مجددًا فستجدها أسفل الرئيسية.",
  tour_p_hi_e: "",
     tour_p_hi_t: "أهلًا يا كابتن",
-    tour_p_hi_b: "جولة سريعة في لوحة شغلك — أقل من دقيقة.",
+    tour_p_hi_b: "جولة سريعة في لوحة عملك، تستغرق أقل من دقيقة.",
  tour_p_tiles_e: "",
     tour_p_tiles_t: "لوحتك",
-    tour_p_tiles_b: "من هنا توصل لكل حاجة: عملائك، الالتزام، المحادثات، والحجوزات.",
+    tour_p_tiles_b: "من هنا تصل إلى كل شيء: عملائك والالتزام والمحادثات والحجوزات.",
  tour_p_profile_e: "",
-    tour_p_profile_t: "بروفايلك",
-    tour_p_profile_b: "حط صورتك وشهاداتك ومكان شغلك على الخريطة — العملاء بيختاروا باللي بيشوفوه.",
+    tour_p_profile_t: "ملفك الشخصي",
+    tour_p_profile_b: "أضف صورتك وشهاداتك ومكان عملك على الخريطة. يختار العملاء بناءً على ما يرونه.",
  tour_p_search_e: "",
-    tour_p_search_t: "دوّر على عميل",
-    tour_p_search_b: "اكتب اسمه وافتح برنامجه على طول.",
+    tour_p_search_t: "ابحث عن عميل",
+    tour_p_search_b: "اكتب اسمه وافتح برنامجه مباشرة.",
  tour_p_list_e: "",
-    tour_p_list_t: "عملائك",
-    tour_p_list_b: "دوس على أي عميل تفتح برنامجه. العلامة الحمرا معناها إن عنده حاجة مستنياك.",
+    tour_p_list_t: "عملاؤك",
+    tour_p_list_b: "اضغط على أي عميل لفتح برنامجه. تعني العلامة الحمراء أن هناك ما ينتظر مراجعتك.",
  tour_p_bell_e: "",
     tour_p_bell_t: "الإشعارات",
-    tour_p_bell_b: "إصابة جديدة، رسالة، أو تحليل إنبودي — كله بيوصلك هنا.",
+    tour_p_bell_b: "إصابة جديدة، أو رسالة، أو تحليل إنبودي، ستصلك جميعها هنا.",
  tour_p_done_e: "",
-    tour_p_done_t: "يلا نشتغل",
-    tour_p_done_b: "الجولة موجودة تحت اللوحة لو احتجتها تاني.",
+    tour_p_done_t: "لنبدأ العمل",
+    tour_p_done_b: "الجولة متاحة أسفل اللوحة إن احتجت إليها مجددًا.",
  tour_g_tabs_e: "",
     tour_g_tabs_t: "تبويبات البرنامج",
-    tour_g_tabs_b: "كل تخصص ليه تبويب: تمرين، تأهيل، علاج طبيعي، تغذية... وبيظهرلك اللي يخص تخصصك.",
+    tour_g_tabs_b: "لكل تخصص تبويب: تمرين وتأهيل وعلاج طبيعي وتغذية، ويظهر لك ما يخص تخصصك.",
  tour_g_health_e: "",
     tour_g_health_t: "حالته الصحية",
-    tour_g_health_b: "اقرا دي الأول: الأمراض والاحتياطات وإذن الطبيب قبل ما تكتب أي حاجة.",
+    tour_g_health_b: "اقرأ هذا أولًا: الأمراض والاحتياطات وإذن الطبيب قبل كتابة أي شيء.",
  tour_g_advisor_e: "",
     tour_g_advisor_t: "المستشار",
-    tour_g_advisor_b: "اسأله يقترحلك برنامج أو يراجع اللي كتبته — والقرار في الآخر ليك.",
+    tour_g_advisor_b: "اطلب منه اقتراح برنامج أو مراجعة ما كتبته، ويبقى القرار النهائي لك.",
  tour_g_injuries_e: "",
     tour_g_injuries_t: "الإصابات",
-    tour_g_injuries_b: "لو عميلك بلّغ عن إصابة هتلاقيها هنا بعلامة حمرا.",
+    tour_g_injuries_b: "إذا أبلغ عميلك عن إصابة، فستجدها هنا بعلامة حمراء.",
     tab_physio: "علاج طبيعي",
-    notif_t_physio: "العلاج الطبيعي اتحدّث",
-    notif_b_physio: "أخصائي العلاج الطبيعي حدّث خطتك — افتحها وشوف الجديد.",
-    ph_ro_note: "إنت شايف العلاج الطبيعي للمتابعة بس — التعديل لأخصائي العلاج الطبيعي أو الطبيب.",
+    notif_t_physio: "حُدّث العلاج الطبيعي",
+    notif_b_physio: "حدّث أخصائي العلاج الطبيعي خطتك. افتحها للاطلاع على التحديثات.",
+    ph_ro_note: "تطّلع على العلاج الطبيعي للمتابعة فقط. التعديل لأخصائي العلاج الطبيعي أو الطبيب.",
     ph_plan_title: "خطة العلاج",
     ph_diagnosis: "التشخيص الوظيفي",
-    ph_diagnosis_ph: "مثلًا: التهاب وتر فوق الشوكة — كتف يمين",
-    ph_goals: "أهداف العلاج (يقراها العميل)",
-    ph_goals_ph: "مثلًا: يرفع دراعه فوق راسه من غير ألم خلال ٤ أسابيع",
+    ph_diagnosis_ph: "مثلًا: التهاب وتر فوق الشوكة في الكتف الأيمن",
+    ph_goals: "أهداف العلاج (يقرؤها العميل)",
+    ph_goals_ph: "مثلًا: رفع ذراعه فوق رأسه دون ألم خلال ٤ أسابيع",
     ph_total: "عدد الجلسات",
     ph_per_week: "جلسات في الأسبوع",
     ph_session_of: "الجلسة {n} من {total}",
-    ph_sessions_done: "{n} جلسة لحد دلوقتي",
-    ph_left_weeks: "فاضل {n} جلسة — حوالي {w} أسبوع",
- ph_plan_done: "الخطة خلصت",
+    ph_sessions_done: "{n} جلسة حتى الآن",
+    ph_left_weeks: "تبقّى {n} جلسة، نحو {w} أسبوع",
+ ph_plan_done: "انتهت الخطة",
     ph_assess_title: "التقييم",
     ph_assess_start: "+ ابدأ التقييم",
     ph_reassess: "+ إعادة تقييم (تقييم جديد)",
-    ph_assess_empty: "لسه مفيش تقييم — ابدأ بتقييم أول جلسة.",
+    ph_assess_empty: "لا يوجد تقييم بعد. ابدأ بتقييم الجلسة الأولى.",
     ph_date: "التاريخ",
     ph_area: "مكان الألم",
-    ph_area_ph: "مثلًا: الكتف اليمين من قدام",
-    ph_pain_now: "الألم دلوقتي",
+    ph_area_ph: "مثلًا: مقدمة الكتف الأيمن",
+    ph_pain_now: "الألم الآن",
     ph_pain_worst: "أسوأ ألم",
     ph_rom_title: "مدى الحركة (ROM)",
     ph_rom_pick: "— الحركة —",
@@ -1685,19 +1689,19 @@ const TEXT = {
     ph_neg: "− سلبي",
     ph_test_add: "+ اختبار",
     ph_functional: "التقييم الوظيفي",
-    ph_functional_ph: "إيه اللي مش قادر يعمله؟ السلم، الجري، رفع الدراع، النوم على الجنب...",
-    ph_assess_history: "التقييمات اللي فاتت",
+    ph_functional_ph: "ما الذي لا يستطيع فعله؟ صعود الدرج، الجري، رفع الذراع، النوم على الجانب...",
+    ph_assess_history: "التقييمات السابقة",
     ph_pain_short: "ألم {n}/10",
     ph_pain_change: "الألم: {a} ← {b}",
     ph_side_none: "الناحية",
     ph_side_r: "يمين",
-    ph_side_l: "شمال",
+    ph_side_l: "يسار",
     ph_sessions_title: "سجل الجلسات",
     ph_session_add: "+ سجّل جلسة",
-    ph_sessions_empty: "لسه مفيش جلسات متسجّلة.",
+    ph_sessions_empty: "لا توجد جلسات مسجّلة بعد.",
     ph_session_n: "جلسة {n}",
     ph_pain_ba: "ألم {a} ← {b}",
-    ph_devices_used: "الأجهزة اللي اشتغلت",
+    ph_devices_used: "الأجهزة المستخدمة",
     ph_manual_title: "العلاج اليدوي",
     ph_manual_massage: "تدليك علاجي",
     ph_manual_mobilization: "تحريك مفاصل",
@@ -1713,421 +1717,421 @@ const TEXT = {
     ph_session_notes_ph: "ملاحظات الجلسة (اختياري)",
     ph_session_save: "سجّل الجلسة",
     ph_cancel: "إلغاء",
-    ph_home_title: "تمارين للبيت",
-    ph_home_hint: "تمارين بسيطة يعملها العميل بين الجلسات — بتظهر عنده في تبويب العلاج الطبيعي.",
-    ph_home_name_ph: "اسم التمرين (اكتب أو اختار من المكتبة)",
+    ph_home_title: "تمارين منزلية",
+    ph_home_hint: "تمارين بسيطة ينفّذها العميل بين الجلسات، وتظهر لديه في تبويب العلاج الطبيعي.",
+    ph_home_name_ph: "اسم التمرين (اكتب أو اختر من المكتبة)",
     ph_hold_ph: "ثبات (ث)",
     ph_times_ph: "مرات/يوم",
     ph_home_note_ph: "ملاحظة للعميل (اختياري)",
-    ph_home_empty: "لسه مفيش تمارين للبيت.",
-    ph_home_need_name: "اكتب اسم التمرين الأول",
+    ph_home_empty: "لا توجد تمارين منزلية بعد.",
+    ph_home_need_name: "اكتب اسم التمرين أولًا",
     ph_hold_n: "ثبات {n} ث",
     ph_times_n: "{n} مرات في اليوم",
-    ph_home_count: "{n} تمرين للبيت",
+    ph_home_count: "{n} تمرين منزلي",
     ph_save: "حفظ العلاج الطبيعي",
- ph_saved: "العلاج الطبيعي اتحفظ",
+ ph_saved: "حُفظ العلاج الطبيعي",
     ph_open: "افتح خطتك",
     ph_client_title: "العلاج الطبيعي",
-    ph_client_empty_title: "لسه مفيش خطة علاج طبيعي",
-    ph_client_empty: "لما أخصائي العلاج الطبيعي يكتبلك خطة هتلاقيها هنا.",
+    ph_client_empty_title: "لا توجد خطة علاج طبيعي بعد",
+    ph_client_empty: "ستظهر هنا خطة العلاج الطبيعي عندما يكتبها الأخصائي.",
     ph_last_session: "آخر جلسة: {d}",
     ph_pain_trend: "ألمك بعد الجلسات (من ١٠)",
- ph_pain_better: "ألمك نزل من {a} لـ {b} — كمّل",
-    ph_pain_same: "ألمك كان {a} ودلوقتي {b} — قول لأخصائيك لو في حاجة مضايقاك",
-    pw_map: "مكان الشغل على الخريطة",
-    pw_map_ph: "الزق لينك جوجل ماب هنا",
- pw_locate: "حدد مكاني دلوقتي",
-    pw_map_clear: "شيل المكان",
-    pw_map_hint: "الزق لينك جوجل ماب لمكان الشغل، أو دوس «حدد مكاني» وإنت في الجيم/العيادة. حط مكان الشغل مش البيت — المكان بيظهر للعملاء.",
- pw_map_ok: "تمام المكان متحدد — العملاء هيشوفوا «افتح على الخريطة» والمسافة. متنساش تحفظ.",
-    pw_map_short: "اللينك اتحفظ، بس اللينك المختصر مابيحددش المسافة. عشان العملاء القريبين يلاقوك، دوس «حدد مكاني» وإنت في مكان الشغل.",
-    pw_map_bad: "ده مش لينك خريطة — الزق لينك من جوجل ماب (أو اكتب الإحداثيات).",
-    pw_locating: "بنحدد المكان...",
-    pw_locate_fail: "مقدرناش نحدد المكان — اسمح للموقع يعرف مكانك من إعدادات المتصفح، أو الزق لينك جوجل ماب.",
+ ph_pain_better: "انخفض ألمك من {a} إلى {b}، استمر",
+    ph_pain_same: "كان ألمك {a} وأصبح الآن {b}. أخبر أخصائيك إذا كان هناك ما يزعجك",
+    pw_map: "مكان العمل على الخريطة",
+    pw_map_ph: "الصق رابط جوجل ماب هنا",
+ pw_locate: "حدّد موقعي الآن",
+    pw_map_clear: "احذف الموقع",
+    pw_map_hint: "الصق رابط جوجل ماب لمكان العمل، أو اضغط على «حدّد موقعي» وأنت في الجيم أو العيادة. حدّد مكان العمل لا المنزل، فالموقع يظهر للعملاء.",
+ pw_map_ok: "تم تحديد الموقع. سيرى العملاء خيار «افتح على الخريطة» والمسافة. لا تنسَ الحفظ.",
+    pw_map_short: "حُفظ الرابط، لكن الرابط المختصر لا يحدّد المسافة. ليجدك العملاء القريبون، اضغط على «حدّد موقعي» وأنت في مكان العمل.",
+    pw_map_bad: "هذا ليس رابط خريطة. الصق رابطًا من جوجل ماب (أو اكتب الإحداثيات).",
+    pw_locating: "جارٍ تحديد الموقع...",
+    pw_locate_fail: "تعذّر تحديد الموقع. اسمح للموقع بالوصول إلى موقعك من إعدادات المتصفح، أو الصق رابط جوجل ماب.",
     pw_open_map: "افتح على الخريطة",
- near_btn: "رتّب بالأقرب ليا",
+ near_btn: "رتّب حسب الأقرب إليّ",
  near_btn_off: "الترتيب العادي",
-    near_on: "مرتّبين بالأقرب ليك — مكانك مابيتحفظش.",
-    near_none: "لسه ولا متخصص حاطط مكانه على الخريطة.",
-    near_fail: "مقدرناش نعرف مكانك — اسمح للموقع يعرف مكانك من إعدادات المتصفح.",
+    near_on: "مرتّبون حسب الأقرب إليك، ولا يُحفظ موقعك.",
+    near_none: "لم يحدّد أي متخصص موقعه على الخريطة بعد.",
+    near_fail: "تعذّرت معرفة موقعك. اسمح للموقع بالوصول إليه من إعدادات المتصفح.",
     near_km: "{n} كم",
     near_away: "على بُعد {d} منك",
- ib_ai_btn: "صوّر ورقة الإنبودي — الأرقام هتتملى لوحدها",
-    ib_ai_hint: "بعد الحفظ فريق الإنبودي بيحلّل القياس ويبعته لأخصائي التغذية ومدربك",
-    ib_ai_reading: "بنقرا الأرقام من الصورة…",
-    ib_ai_not_sheet: "الصورة دي مش باينة ورقة إنبودي — صوّر الورقة كلها في نور كويس",
- ib_ai_done: "اتقرت — راجع الأرقام ودوس حفظ",
-    ib_ai_failed: "مقدرناش نقرا الصورة — اكتب الأرقام بإيدك أو جرّب صورة أوضح.",
-    ib_ai_analyzing: "فريق الإنبودي بيحلّل القياس…",
-    ib_ai_retry: "حلّل تاني",
- ib_ai_analyze_btn: "حلّل القياس ده",
-    ib_ai_failed_analyze: "التحليل ماتمش — جرّب تاني بعد شوية",
+ ib_ai_btn: "صوّر ورقة الإنبودي لتُملأ الأرقام تلقائيًا",
+    ib_ai_hint: "بعد الحفظ، يحلّل فريق الإنبودي القياس ويرسله إلى أخصائي التغذية ومدربك",
+    ib_ai_reading: "جارٍ قراءة الأرقام من الصورة…",
+    ib_ai_not_sheet: "لا تبدو الصورة ورقة إنبودي. صوّر الورقة كاملة في إضاءة جيدة",
+ ib_ai_done: "تمت القراءة، راجع الأرقام واضغط على حفظ",
+    ib_ai_failed: "تعذّرت قراءة الصورة. اكتب الأرقام يدويًا أو جرّب صورة أوضح.",
+    ib_ai_analyzing: "يحلّل فريق الإنبودي القياس…",
+    ib_ai_retry: "أعد التحليل",
+ ib_ai_analyze_btn: "حلّل هذا القياس",
+    ib_ai_failed_analyze: "لم يكتمل التحليل. حاول مجددًا بعد قليل",
     ib_ai_title: "تحليل القياس",
-    ib_ai_changes: "إيه اللي اتغير",
-    ib_ai_flags: "خلي بالك من",
+    ib_ai_changes: "ما الذي تغيّر؟",
+    ib_ai_flags: "انتبه إلى",
     ib_ai_sugg: "اقتراحات لأخصائي التغذية",
-    ib_ai_next: "القياس الجاي: {w}",
-    ib_ai_note: "ده تحليل مبدئي — أخصائي التغذية ومدربك هما اللي بيقرروا أي تعديل.",
+    ib_ai_next: "القياس التالي: {w}",
+    ib_ai_note: "هذا تحليل مبدئي. أخصائي التغذية ومدربك هما من يقرّران أي تعديل.",
     ib_x_bmr: "الحرق الأساسي",
     ib_x_fatmass: "كتلة الدهون",
     ib_x_bmi: "مؤشر الكتلة",
-    ib_x_score: "سكور الإنبودي",
+    ib_x_score: "درجة الإنبودي",
     ib_x_whr: "نسبة الوسط للأرداف",
-    ib_x_water_l: "مية الجسم",
+    ib_x_water_l: "ماء الجسم",
     ib_x_protein: "البروتين",
     ib_x_mineral: "المعادن",
-    ob_food_likes_label: "أكلات بتحبها ونفسك تكون في نظامك",
-    ob_food_dislikes_label: "أكلات مابتحبهاش أو مابتاكلهاش",
-    ob_food_hint: "اكتب اسم الأكلة واختار من القايمة، أو اكتبها زي ما هي ودوس «ضيف»",
-    fp_ph: "مثلًا: فول، رز بلبن، سمك…",
-    fp_add: "ضيف",
-    fp_box_title: "ذوق العميل في الأكل",
-    fp_likes_short: "بيحب",
-    fp_dislikes_short: "مابيحبش",
-    fp_tag_like: "بيحبها",
-    fp_tag_dislike: "مابيحبهاش",
+    ob_food_likes_label: "أطعمة تحبها وترغب في تضمينها في نظامك",
+    ob_food_dislikes_label: "أطعمة لا تحبها أو لا تتناولها",
+    ob_food_hint: "اكتب اسم الطعام واختر من القائمة، أو اكتبه كما هو واضغط على «أضف»",
+    fp_ph: "مثلًا: فول، أرز بالحليب، سمك…",
+    fp_add: "أضف",
+    fp_box_title: "تفضيلات العميل الغذائية",
+    fp_likes_short: "يحب",
+    fp_dislikes_short: "لا يحب",
+    fp_tag_like: "يحبها",
+    fp_tag_dislike: "لا يحبها",
  notif_t_ib_analysis: "تحليل إنبودي جديد",
     notif_b_ib_analysis: "{name}: {h}",
     chal_sheet_title: "المسابقات",
-    pts_sheet_title: "متجر النقط",
+    pts_sheet_title: "متجر النقاط",
     chal_btn: "المسابقات",
     chal_btn_n: "المسابقات ({n})",
-    pts_btn: "نقطي: {n}",
-    chal_live: "شغالة دلوقتي",
-    chal_upcoming: "جاية قريب",
-    chal_recent: "خلصت",
- chal_none: "مفيش مسابقات شغالة دلوقتي — أول ما تنزل مسابقة جديدة هيوصلك إشعار",
-    chal_ended: "خلصت",
-    chal_starts: "بتبدأ يوم {d}",
-    chal_left: "فاضل {n} {w}",
+    pts_btn: "نقاطي: {n}",
+    chal_live: "جارية الآن",
+    chal_upcoming: "قادمة قريبًا",
+    chal_recent: "انتهت",
+ chal_none: "لا توجد مسابقات جارية الآن. سيصلك إشعار عند طرح مسابقة جديدة",
+    chal_ended: "انتهت",
+    chal_starts: "تبدأ يوم {d}",
+    chal_left: "تبقّى {n} {w}",
     chal_target: "الهدف: {n} {unit}",
     chal_target_sport: "الهدف: {n} مرة {sport}",
-    chal_progress: "إنت عند {v} من {n} {unit}",
- chal_done_me: "خلّصت الهدف ({v}) — كمّل عشان الترتيب",
+    chal_progress: "وصلت إلى {v} من {n} {unit}",
+ chal_done_me: "أكملت الهدف ({v})، استمر لتحسين ترتيبك",
     chal_my_team: "فريقك: {t}",
-    chal_pick_team: "اختار فريقك",
+    chal_pick_team: "اختر فريقك",
     chal_join: "اشترك",
- chal_joined: "اشتركت في «{t}» — يلا بينا",
+ chal_joined: "اشتركت في «{t}»، لنبدأ",
     chal_board: "الترتيب",
-    chal_board_failed: "مقدرناش نجيب الترتيب دلوقتي — جرّب تاني",
-    chal_board_empty: "لسه محدش اشترك — كن الأول!",
+    chal_board_failed: "تعذّر عرض الترتيب الآن. حاول مجددًا",
+    chal_board_empty: "لم يشترك أحد بعد، كن الأول!",
     chal_my_rank: "ترتيبك {r} من {n}",
     chal_team_avg: "متوسط {v}",
-    chal_note: "الترتيب بيتحسب من حلقاتك في البرنامج نفسه، وبيظهر فيه اسمك الأول بس. الجوايز بيأكدها فريق ADAM بعد ما المسابقة تخلص.",
+    chal_note: "يُحتسب الترتيب من حلقاتك داخل البرنامج، ويظهر فيه اسمك الأول فقط. يؤكّد فريق ADAM الجوائز بعد انتهاء المسابقة.",
  chal_team_a: "الصقور",
  chal_team_b: "النمور",
     chal_unit_stars: "نجمة",
     chal_unit_train_days: "يوم تمرين",
-    chal_unit_active_days: "يوم متحسب",
-    chal_unit_water_days: "يوم ماية",
-    chal_unit_food_days: "يوم أكل",
+    chal_unit_active_days: "يوم محتسب",
+    chal_unit_water_days: "يوم ماء",
+    chal_unit_food_days: "يوم طعام",
     chal_unit_km: "كم",
     chal_unit_xp: "نقطة",
     chal_unit_sport: "مرة",
  chal_metric_stars: "النجوم",
  chal_metric_train_days: "أيام التمرين",
- chal_metric_active_days: "الأيام المتحسبة",
- chal_metric_water_days: "أيام الماية",
- chal_metric_food_days: "أيام الأكل",
+ chal_metric_active_days: "الأيام المحتسبة",
+ chal_metric_water_days: "أيام الماء",
+ chal_metric_food_days: "أيام الطعام",
  chal_metric_km: "الكيلومترات",
- chal_metric_xp: "النقط",
+ chal_metric_xp: "النقاط",
  chal_metric_sport: "مرات رياضة معيّنة",
     chal_tpl_stars_week: "أسبوع النجوم",
-    chal_tpld_stars_week: "اجمع ٥ نجوم الأسبوع ده — كل نجمة يعني قفّلت كل حلقاتك في يوم.",
+    chal_tpld_stars_week: "اجمع ٥ نجوم هذا الأسبوع. كل نجمة تعني إكمال جميع حلقاتك في يوم واحد.",
     chal_tpl_perfect_week: "الأسبوع الكامل",
-    chal_tpld_perfect_week: "٧ نجوم في ٧ أيام. الأصعب — والجايزة على قده.",
-    chal_tpl_water_week: "تحدي الماية",
-    chal_tpld_water_week: "قفّل حلقة الماية كل يوم لمدة أسبوع.",
+    chal_tpld_perfect_week: "٧ نجوم في ٧ أيام. الأصعب، والجائزة تناسبه.",
+    chal_tpl_water_week: "تحدي الماء",
+    chal_tpld_water_week: "أكمل حلقة الماء يوميًا لمدة أسبوع.",
     chal_tpl_train_week: "ولا يوم يفوت",
-    chal_tpld_train_week: "٤ أيام تمرين على الأقل الأسبوع ده.",
-    chal_tpl_food_week: "أكل نضيف",
-    chal_tpld_food_week: "قفّل حلقة الأكل ٦ أيام من ٧.",
-    chal_tpl_xp_race: "سباق النقط",
-    chal_tpld_xp_race: "مين يجمع أكتر نقط في أسبوع؟ كل حلقة بتفرق.",
-    chal_tpl_km_week: "١٠ كم الأسبوع ده",
-    chal_tpld_km_week: "جري أو مشي أو عجلة — سجّلها من الساعة أو من «نشاطي».",
+    chal_tpld_train_week: "٤ أيام تمرين على الأقل هذا الأسبوع.",
+    chal_tpl_food_week: "طعام صحي",
+    chal_tpld_food_week: "أكمل حلقة الطعام ٦ أيام من ٧.",
+    chal_tpl_xp_race: "سباق النقاط",
+    chal_tpld_xp_race: "من يجمع أكبر عدد من النقاط في أسبوع؟ كل حلقة تصنع فرقًا.",
+    chal_tpl_km_week: "١٠ كم هذا الأسبوع",
+    chal_tpld_km_week: "جري أو مشي أو دراجة، سجّلها من الساعة أو من «نشاطي».",
     chal_tpl_km_month: "٥٠ كم في الشهر",
-    chal_tpld_km_month: "خمسين كيلو في ٣٠ يوم — خطوة خطوة.",
+    chal_tpld_km_month: "خمسون كيلو في ٣٠ يوم، خطوة بخطوة.",
     chal_tpl_fire_month: "شهر النار",
-    chal_tpld_fire_month: "٢٥ يوم متحسب في السلسلة من ٣٠.",
+    chal_tpld_fire_month: "٢٥ يومًا محتسبًا في السلسلة من ٣٠.",
     chal_tpl_teams_week: "الصقور ضد النمور",
-    chal_tpld_teams_week: "اختار فريقك — الفريق اللي متوسط نجومه أعلى يكسب.",
+    chal_tpld_teams_week: "اختر فريقك. يفوز الفريق الأعلى في متوسط النجوم.",
     chal_tpl_sport_month: "تحدي رياضتك",
     chal_tpld_sport_month: "٨ مرات من رياضتك في الشهر — سجّلها في «نشاطي».",
     chal_tpl_ramadan: "تحدي رمضان",
-    chal_tpld_ramadan: "خلّي رمضان شهر التزام: ٢٥ يوم متحسب — والتمرين بعد الفطار.",
+    chal_tpld_ramadan: "اجعل رمضان شهر التزام: ٢٥ يومًا محتسبًا، والتمرين بعد الإفطار.",
     chal_tpl_summer: "تحدي الصيف",
-    chal_tpld_summer: "١٦ يوم تمرين في شهر — ومع تنبيه الحر اختار الوقت الصح.",
+    chal_tpld_summer: "١٦ يوم تمرين في شهر. اختر الوقت المناسب مع تنبيه الحرارة.",
     chal_tpl_fresh_start: "بداية جديدة",
-    chal_tpld_fresh_start: "٢٠ نجمة في ٣٠ يوم — لأي حد عايز يبدأ صح.",
-    pts_balance: "رصيد نقطك",
+    chal_tpld_fresh_start: "٢٠ نجمة في ٣٠ يوم، لكل من يريد بداية سليمة.",
+    pts_balance: "رصيد نقاطك",
     pts_balance_note: "كسبت {all} · صرفت {spent}",
-    pts_rewards: "الجوايز",
- pts_no_rewards: "الجوايز لسه بتتجهز — نقطك محفوظة لحد ما تنزل",
+    pts_rewards: "الجوائز",
+ pts_no_rewards: "الجوائز قيد الإعداد، ونقاطك محفوظة حتى إتاحتها",
     pts_cost: "{n} نقطة",
-    pts_out: "خلصت",
+    pts_out: "انتهت",
     pts_get: "اطلبها",
-    pts_need: "فاضلك {n}",
+    pts_need: "تبقّى لك {n}",
     pts_confirm: "تطلب «{t}» بـ{n} نقطة؟",
- pts_requested: "الطلب وصل لفريق ADAM",
+ pts_requested: "وصل الطلب إلى فريق ADAM",
     pts_my_requests: "طلباتك",
-    pts_st_pending: "مستني الموافقة",
- pts_st_approved: "اتوافق عليه",
-    pts_st_rejected: "اترفض — النقط رجعتلك",
-    pts_how: "النقط بتيجي من حلقاتك كل يوم، والنجوم، وصناديق المفاجآت، والمسابقات، ولما تدعي صاحب يشترك.",
+    pts_st_pending: "بانتظار الموافقة",
+ pts_st_approved: "تمت الموافقة عليه",
+    pts_st_rejected: "رُفض، وأُعيدت النقاط إليك",
+    pts_how: "تحصل على النقاط من حلقاتك اليومية والنجوم وصناديق المفاجآت والمسابقات ودعوة صديق للاشتراك.",
     chal_admin_title: "المسابقات",
     adm_tab_chal: "المسابقات",
-    chal_admin_hint: "اختار مسابقة جاهزة أو فكرة من موظف المسابقات، عدّلها لو حبيت، وانشرها. العملاء بيشتركوا بدوسة والترتيب بيتحسب لوحده.",
-    chal_admin_templates: "مسابقات جاهزة (دوس عشان تملى الفورم)",
+    chal_admin_hint: "اختر مسابقة جاهزة أو فكرة من موظف المسابقات، وعدّلها إن رغبت ثم انشرها. يشترك العملاء بضغطة واحدة ويُحتسب الترتيب تلقائيًا.",
+    chal_admin_templates: "مسابقات جاهزة (اضغط لملء النموذج)",
  chal_admin_ideas: "أفكار موظف المسابقات",
-    chal_admin_ideas_btn: "هات أفكار الأسبوع",
-    chal_admin_ideas_more: "هات أفكار جديدة",
-    chal_admin_ideas_wait: "الموظف بيفكّر...",
-    chal_admin_ideas_none: "مفيش أفكار دلوقتي — جرّب تاني بعد شوية",
+    chal_admin_ideas_btn: "اعرض أفكار الأسبوع",
+    chal_admin_ideas_more: "اعرض أفكارًا جديدة",
+    chal_admin_ideas_wait: "الموظف يفكّر...",
+    chal_admin_ideas_none: "لا توجد أفكار الآن. حاول مجددًا بعد قليل",
     chal_admin_list: "المسابقات ({n})",
-    chal_admin_finish: "أنهيها وكرّم",
-    chal_admin_finishing: "بنحسب الترتيب ونكرّم...",
-    chal_admin_finished: "خلصت — {n} فايزين و{f} خلّصوا الهدف خدوا نقطهم",
-    chal_admin_del_q: "تمسح المسابقة دي؟",
- chal_admin_created: "المسابقة اتنشرت",
+    chal_admin_finish: "أنهها وكافئ الفائزين",
+    chal_admin_finishing: "جارٍ احتساب الترتيب وتوزيع المكافآت...",
+    chal_admin_finished: "انتهت. {n} فائزين و{f} أتمّوا الهدف وحصلوا على نقاطهم",
+    chal_admin_del_q: "هل تريد حذف هذه المسابقة؟",
+ chal_admin_created: "نُشرت المسابقة",
     chal_admin_need_title: "اكتب اسم المسابقة",
-    chal_admin_need_sport: "اختار الرياضة",
-    chal_st_live: "شغالة",
-    chal_st_soon: "جاية",
-    chal_st_over: "خلص وقتها — دوس أنهيها",
-    chal_st_ended: "خلصت",
+    chal_admin_need_sport: "اختر الرياضة",
+    chal_st_live: "جارية",
+    chal_st_soon: "قادمة",
+    chal_st_over: "انتهى وقتها، اضغط لإنهائها",
+    chal_st_ended: "انتهت",
     chal_f_emoji: "إيموجي",
     chal_f_title_ar: "اسم المسابقة (عربي)",
     chal_f_title_en: "اسم المسابقة (English)",
     chal_f_desc_ar: "الوصف (عربي)",
     chal_f_desc_en: "الوصف (English)",
-    chal_f_metric: "بتتحسب بإيه",
+    chal_f_metric: "معيار الاحتساب",
     chal_f_target: "الهدف (رقم)",
-    chal_f_start: "بتبدأ يوم",
+    chal_f_start: "تبدأ يوم",
     chal_f_days: "المدة بالأيام",
     chal_f_sport: "الرياضة",
  chal_f_teams: "فرق (اختياري) — افصل بفاصلة: الصقور، النمور",
-    chal_f_prize_ar: "الجايزة (عربي) — زي: أسبوع مجاني للأول",
-    chal_f_prize_en: "الجايزة (English)",
-    chal_f_bonus: "نقط لكل اللي يخلّص الهدف",
+    chal_f_prize_ar: "الجائزة (عربي)، مثلًا: أسبوع مجاني للأول",
+    chal_f_prize_en: "الجائزة (English)",
+    chal_f_bonus: "نقاط لكل من يكمل الهدف",
     chal_f_create: "انشر المسابقة",
-    rewards_admin_title: "الجوايز والنقط",
-    adm_tab_rewards: "الجوايز",
-    rewards_admin_hint: "العملاء بيبدّلوا نقطهم بجوايز — إنت اللي بتوافق. وتقدر تدّي نقط هدية وتكافئ اللي دعوا صحابهم.",
-    rw_admin_pending: "طلبات جوايز مستنياك ({n})",
-    rw_admin_bal: "نقطه {xp} · صرف قبل كده {spent}",
-    rw_admin_list: "الجوايز ({n})",
-    rw_admin_seed: "ضيف جوايز مقترحة (تعدّلها بعدين)",
+    rewards_admin_title: "الجوائز والنقاط",
+    adm_tab_rewards: "الجوائز",
+    rewards_admin_hint: "يستبدل العملاء نقاطهم بجوائز بعد موافقتك. ويمكنك إهداء النقاط ومكافأة من دعوا أصدقاءهم.",
+    rw_admin_pending: "طلبات جوائز بانتظارك ({n})",
+    rw_admin_bal: "نقاطه {xp}، أنفق سابقًا {spent}",
+    rw_admin_list: "الجوائز ({n})",
+    rw_admin_seed: "أضف جوائز مقترحة (يمكنك تعديلها لاحقًا)",
     rw_admin_hidden: "مخفية",
     rw_admin_hide: "إخفاء",
     rw_admin_show: "إظهار",
-    rw_admin_cost: "النقط",
-    rw_admin_name_ph: "اسم الجايزة",
+    rw_admin_cost: "النقاط",
+    rw_admin_name_ph: "اسم الجائزة",
     rw_admin_name_en_ph: "Reward name (English)",
-    rw_admin_add: "ضيف جايزة",
-    rw_admin_need: "كمّل البيانات",
-    rw_admin_gift: "نقط هدية لعميل",
-    rw_admin_gift_xp: "عدد النقط",
-    rw_admin_gift_why: "السبب (بيظهر له)",
-    rw_admin_gift_btn: "ابعت النقط",
- rw_admin_gift_done: "النقط وصلت",
+    rw_admin_add: "أضف جائزة",
+    rw_admin_need: "أكمل البيانات",
+    rw_admin_gift: "نقاط هدية لعميل",
+    rw_admin_gift_xp: "عدد النقاط",
+    rw_admin_gift_why: "السبب (يظهر له)",
+    rw_admin_gift_btn: "أرسل النقاط",
+ rw_admin_gift_done: "وصلت النقاط",
     rw_admin_invites: "الدعوات ({n})",
-    rw_admin_invites_hint: "عملاء جم من لينك صاحبهم. أول ما الجديد يشترك فعلًا، كافئ الاتنين (٢٠٠ نقطة لكل واحد) — وتقدر تدّيهم أسبوع مجاني من «التحكم في الوصول».",
-    rw_admin_reward_both: "كافئ الاتنين",
-    rw_admin_rewarded: "اتكافئوا",
-    rw_invite_reason: "دعوة صاحب",
+    rw_admin_invites_hint: "عملاء انضموا من رابط صديقهم. عندما يشترك العميل الجديد فعليًا، كافئ كليهما (٢٠٠ نقطة لكل واحد). ويمكنك منحهما أسبوعًا مجانيًا من «التحكم في الوصول».",
+    rw_admin_reward_both: "كافئ كليهما",
+    rw_admin_rewarded: "تمت مكافأتهما",
+    rw_invite_reason: "دعوة صديق",
  notif_t_chal_win: "المركز {r} في «{t}»",
-    notif_b_chal_win: "مبروك! الجايزة: {p}",
- notif_t_chal_done: "خلّصت «{t}»",
-    notif_b_chal_done: "كسبت +{x} نقطة — شوف متجر النقط",
- notif_t_redeem_req: "طلب جايزة",
-    notif_b_redeem_req: "{name} عايز «{t}»",
- notif_t_redeem_ok: "جايزتك اتوافق عليها",
-    notif_b_redeem_ok: "«{t}» — فريق ADAM هيتواصل معاك",
-    notif_t_redeem_no: "طلب الجايزة ماتمش",
-    notif_b_redeem_no: "«{t}» — النقط رجعت لرصيدك",
- notif_t_bonus_gift: "نقط هدية",
+    notif_b_chal_win: "مبروك! الجائزة: {p}",
+ notif_t_chal_done: "أكملت «{t}»",
+    notif_b_chal_done: "كسبت +{x} نقطة. اطّلع على متجر النقاط",
+ notif_t_redeem_req: "طلب جائزة",
+    notif_b_redeem_req: "يريد {name} «{t}»",
+ notif_t_redeem_ok: "تمت الموافقة على جائزتك",
+    notif_b_redeem_ok: "«{t}»، سيتواصل معك فريق ADAM",
+    notif_t_redeem_no: "لم يكتمل طلب الجائزة",
+    notif_b_redeem_no: "«{t}»، أُعيدت النقاط إلى رصيدك",
+ notif_t_bonus_gift: "نقاط هدية",
     notif_b_bonus_gift: "+{n} نقطة من فريق ADAM",
  notif_t_invite_reward: "مكافأة الدعوة",
-    notif_b_invite_reward: "+{n} نقطة ليك ولصاحبك",
-    soc_sheet_title: "صحابي",
-    soc_story_title: "ستوري جديدة",
-    soc_tab_friends: "صحابي",
+    notif_b_invite_reward: "+{n} نقطة لك ولصديقك",
+    soc_sheet_title: "أصدقائي",
+    soc_story_title: "قصة جديدة",
+    soc_tab_friends: "أصدقائي",
     soc_tab_rank: "الترتيب",
-    soc_tab_add: "ضيف صاحب",
-    soc_add_story: "ستوري",
-    soc_my_story: "ستوريك",
-    soc_friends_n: "صحابي ({n})",
-    soc_you: "إنت",
-    soc_ago_min: "من {n} دقيقة",
-    soc_ago_h: "من {n} ساعة",
+    soc_tab_add: "أضف صديقًا",
+    soc_add_story: "قصة",
+    soc_my_story: "قصتك",
+    soc_friends_n: "أصدقائي ({n})",
+    soc_you: "أنت",
+    soc_ago_min: "منذ {n} دقيقة",
+    soc_ago_h: "منذ {n} ساعة",
     soc_accept: "قبول",
-    soc_decline: "لأ",
+    soc_decline: "لا",
     soc_cancel: "إلغاء",
     soc_incoming: "طلبات صداقة جديدة",
-    soc_my_friends: "صحابك ({n})",
- soc_empty: "لسه ماعندكش صحاب هنا. ضيف صحابك اللي بيتمرنوا معاك وتشجعوا بعض كل يوم",
-    soc_no_pub: "لسه مافتحش البرنامج من ساعة ما بقيتوا صحاب",
+    soc_my_friends: "أصدقاؤك ({n})",
+ soc_empty: "ليس لديك أصدقاء هنا بعد. أضف أصدقاءك الذين يتدرّبون معك لتشجّعوا بعضكم يوميًا",
+    soc_no_pub: "لم يفتح البرنامج منذ بدء صداقتكما",
     soc_options: "اختيارات",
-    soc_remove: "شيله من صحابي",
-    soc_remove_confirm: "متأكد؟ مش هتشوفوا نجوم وستوري بعض تاني",
+    soc_remove: "احذفه من أصدقائي",
+    soc_remove_confirm: "هل أنت متأكد؟ لن تريا نجوم وقصص بعضكما بعد ذلك",
     soc_report: "بلّغ",
-    soc_report_ask: "إيه المشكلة؟ البلاغ بيوصل لإدارة ADAM بس",
-    soc_reason_bother: "مضايقني / بيعاكس",
-    soc_reason_photo: "صورة مش مناسبة",
-    soc_reason_fake: "حساب مش حقيقي",
-    soc_reason_other: "حاجة تانية",
-    soc_reported: "البلاغ وصل للإدارة — شكرًا إنك قلت",
-    soc_cheer_strong: "كمّل يا بطل",
+    soc_report_ask: "ما المشكلة؟ يصل البلاغ إلى إدارة ADAM فقط",
+    soc_reason_bother: "مضايقة أو تحرّش",
+    soc_reason_photo: "صورة غير مناسبة",
+    soc_reason_fake: "حساب غير حقيقي",
+    soc_reason_other: "شيء آخر",
+    soc_reported: "وصل البلاغ إلى الإدارة. شكرًا لإبلاغنا",
+    soc_cheer_strong: "استمر يا بطل",
     soc_cheer_fire: "نار",
     soc_cheer_clap: "برافو",
     soc_cheer_star: "نجم",
-    soc_cheer_heart: "فخور بيك",
-    soc_cheer_toast: "{name} بيشجعك: {e}",
-    soc_cheered_today: "شجعوك النهارده:",
-    soc_waiting: "مستنيين",
-    soc_st_pending: "مستني يقبل",
-    soc_st_review: "مستني موافقة ADAM",
-    soc_rank_title: "ترتيب صحابك الأسبوع ده",
- soc_rank_hint: "بالنجوم من السبت — ولو اتعادلوا بالسلسلة",
-    soc_rank_empty: "ضيف صحابك عشان تتنافسوا مع بعض",
-    soc_my_code: "كودك — ابعته لصاحبك",
-    soc_send_wa: "ابعته على واتساب",
-    soc_copy: "انسخ اللينك",
- soc_copied: "اتنسخ",
- soc_invite_text: "تعالى نتمرن مع بعض على ADAM كودي: {code}",
-    soc_add_title: "عندك كود صاحبك؟",
+    soc_cheer_heart: "فخور بك",
+    soc_cheer_toast: "يشجّعك {name}: {e}",
+    soc_cheered_today: "شجّعوك اليوم:",
+    soc_waiting: "بانتظار الرد",
+    soc_st_pending: "بانتظار القبول",
+    soc_st_review: "بانتظار موافقة ADAM",
+    soc_rank_title: "ترتيب أصدقائك هذا الأسبوع",
+ soc_rank_hint: "حسب النجوم منذ السبت، ثم السلسلة عند التعادل",
+    soc_rank_empty: "أضف أصدقاءك للتنافس معًا",
+    soc_my_code: "رمزك، أرسله إلى صديقك",
+    soc_send_wa: "أرسله عبر واتساب",
+    soc_copy: "انسخ الرابط",
+ soc_copied: "تم النسخ",
+ soc_invite_text: "لنتدرّب معًا على ADAM. رمزي: {code}",
+    soc_add_title: "هل لديك رمز صديقك؟",
     soc_code_ph: "اكتب الكود هنا",
-    soc_add_btn: "ابعت طلب صداقة",
-    soc_code_bad: "الكود ده مش صح — اتأكد منه",
- soc_code_self: "ده كودك إنت",
-    soc_too_many: "وصلت لأقصى عدد صحاب",
-    soc_already: "إنتوا صحاب أو في طلب بينكم بالفعل",
-    soc_sending: "بنبعت...",
- soc_sent: "الطلب اتبعت لـ{name}",
-    soc_wait_review: "تمام — مستني موافقة إدارة ADAM وبعدها تبقوا صحاب",
- soc_safe_note: "صحابك بس بيشوفوا نجومك والستوري بتاعتك. مفيش شات بين العملاء — تشجيع بس. وأي حاجة مضايقاك دوس «بلّغ».",
- soc_safe_note_review: "كل طلب صداقة بيعدّي على إدارة ADAM الأول. صحابك بس بيشوفوا نجومك والستوري بتاعتك، ومفيش شات بين العملاء — تشجيع بس.",
-    soc_story_no_friends: "الستوري بتظهر لصحابك بس — ضيف صحابك الأول",
-    soc_pick_photo: "اختار صورة (جيم، تراك، أكلك…)",
-    soc_pick_tag: "ضيف إنجاز على الصورة",
- soc_tag_streak: "{n} يوم ورا بعض",
- soc_tag_star: "نجمة النهارده",
- soc_tag_trained: "خلّصت تمرين النهارده",
- soc_tag_water: "قفلت الماية",
+    soc_add_btn: "أرسل طلب صداقة",
+    soc_code_bad: "هذا الرمز غير صحيح، تحقّق منه",
+ soc_code_self: "هذا رمزك أنت",
+    soc_too_many: "وصلت إلى الحد الأقصى للأصدقاء",
+    soc_already: "أنتما صديقان أو يوجد طلب بينكما بالفعل",
+    soc_sending: "جارٍ الإرسال...",
+ soc_sent: "أُرسل الطلب إلى {name}",
+    soc_wait_review: "بانتظار موافقة إدارة ADAM لإتمام الصداقة",
+ soc_safe_note: "يرى أصدقاؤك فقط نجومك وقصصك. لا توجد محادثات بين العملاء، بل تشجيع فقط. اضغط على «بلّغ» إن أزعجك أي شيء.",
+ soc_safe_note_review: "تراجع إدارة ADAM كل طلب صداقة أولًا. يرى أصدقاؤك فقط نجومك وقصصك، ولا توجد محادثات بين العملاء، بل تشجيع فقط.",
+    soc_story_no_friends: "تظهر القصة لأصدقائك فقط. أضف أصدقاءك أولًا",
+    soc_pick_photo: "اختر صورة (جيم أو مضمار أو طعامك…)",
+    soc_pick_tag: "أضف إنجازًا إلى الصورة",
+ soc_tag_streak: "{n} يوم متتالٍ",
+ soc_tag_star: "نجمة اليوم",
+ soc_tag_trained: "أتممت تمرين اليوم",
+ soc_tag_water: "أكملت حلقة الماء",
  soc_tag_gym: "في الجيم",
- soc_tag_track: "في التراك",
- soc_tag_home: "تمرين في البيت",
+ soc_tag_track: "في المضمار",
+ soc_tag_home: "تمرين في المنزل",
  soc_tag_meal: "أكل صحي",
-    soc_caption_ph: "اكتب كلمتين (اختياري)",
-    soc_audience: "مين يشوفها؟",
-    soc_post: "انشر الستوري (٢٤ ساعة)",
-    soc_posting: "بننشر...",
- soc_posted: "الستوري اتنشرت",
-    soc_pick_someone: "اختار صاحب واحد على الأقل",
-    soc_to_team: "فريقي (المدرب والمتخصصين)",
+    soc_caption_ph: "اكتب تعليقًا قصيرًا (اختياري)",
+    soc_audience: "من يمكنه رؤيتها؟",
+    soc_post: "انشر القصة (٢٤ ساعة)",
+    soc_posting: "جارٍ النشر...",
+ soc_posted: "نُشرت القصة",
+    soc_pick_someone: "اختر صديقًا واحدًا على الأقل",
+    soc_to_team: "فريقي (المدرب والمتخصصون)",
     soc_to_clients: "كل عملائي ({n})",
-    soc_story_team_hint: "لسه مالكش صحاب هنا — الستوري هتظهر لفريقك. ضيف صحابك عشان يشوفوها هما كمان.",
-    soc_no_clients_yet: "لسه مفيش عملاء يشوفوا الستوري.",
-    soc_pick_clients: "اختار العملاء اللي يشوفوها",
-    soc_photo_loading: "بنجهّز الصورة…",
-    soc_photo_fail: "الصورة دي مش راضية تفتح (غالبًا صيغة HEIC من الآيفون). جرّب صورة تانية أو خد سكرين شوت منها.",
-    soc_reply_chat: "ردّ في الشات",
-    soc_caption_ph_coach: "كلمة لعملاءك (نصيحة، تحدي النهارده، خبر…)",
+    soc_story_team_hint: "ليس لديك أصدقاء هنا بعد، لذا ستظهر القصة لفريقك. أضف أصدقاءك ليروها أيضًا.",
+    soc_no_clients_yet: "لا يوجد عملاء لعرض القصة لهم بعد.",
+    soc_pick_clients: "اختر العملاء الذين يمكنهم رؤيتها",
+    soc_photo_loading: "جارٍ تجهيز الصورة…",
+    soc_photo_fail: "تعذّر فتح هذه الصورة (قد تكون بصيغة HEIC من الآيفون). جرّب صورة أخرى أو التقط لقطة شاشة منها.",
+    soc_reply_chat: "رد في المحادثة",
+    soc_caption_ph_coach: "رسالة لعملائك (نصيحة، تحدي اليوم، خبر…)",
     soc_story_for: "ظاهرة لـ{n} شخص",
-    soc_delete_story: "امسح",
-    social_admin_title: "الصحاب والستوري",
-    adm_tab_social: "الصحاب",
-    social_admin_hint: "الصحاب بين العملاء بيضيفوا بعض بكود. هنا بتوافق على الطلبات، وبتشوف البلاغات والستوري وتمسح أي حاجة.",
-    soc_admin_approval: "طلبات الصداقة تستنى موافقتي الأول",
-    soc_admin_saved: "اتحفظ",
-    soc_admin_review: "طلبات مستنية موافقتك ({n})",
-    soc_admin_none: "مفيش حاجة",
+    soc_delete_story: "احذف",
+    social_admin_title: "الأصدقاء والقصص",
+    adm_tab_social: "الأصدقاء",
+    social_admin_hint: "يضيف العملاء بعضهم كأصدقاء باستخدام رمز. يمكنك هنا الموافقة على الطلبات ومراجعة البلاغات والقصص وحذف أي منها.",
+    soc_admin_approval: "تنتظر طلبات الصداقة موافقتي أولًا",
+    soc_admin_saved: "تم الحفظ",
+    soc_admin_review: "طلبات بانتظار موافقتك ({n})",
+    soc_admin_none: "لا يوجد شيء",
     soc_admin_ok: "موافق",
     soc_admin_no: "رفض",
     soc_admin_reports: "البلاغات ({n})",
-    soc_admin_on_story: "على ستوري",
-    soc_admin_cut: "افصلهم وامسح",
-    soc_admin_dismiss: "مفيش مشكلة",
-    soc_admin_stories: "ستوري شغالة ({n}) · صداقات ({f})",
+    soc_admin_on_story: "على قصة",
+    soc_admin_cut: "ألغِ الصداقة واحذف",
+    soc_admin_dismiss: "لا توجد مشكلة",
+    soc_admin_stories: "قصص نشطة ({n}) · صداقات ({f})",
  notif_t_friend_req: "طلب صداقة",
-    notif_b_friend_req: "{name} عايز يبقى صاحبك على ADAM",
- notif_t_friend_ok: "بقيتوا صحاب",
-    notif_b_friend_ok: "{name} قبل طلبك — شجعوا بعض",
- notif_t_friend_ok_admin: "بقيتوا صحاب",
-    notif_b_friend_ok_admin: "طلب الصداقة اتوافق عليه — افتح صحابك",
-    notif_t_friend_review: "طلب صداقة مستني موافقتك",
+    notif_b_friend_req: "يريد {name} إضافتك صديقًا على ADAM",
+ notif_t_friend_ok: "أصبحتما صديقين",
+    notif_b_friend_ok: "قبل {name} طلبك، شجّعوا بعضكم",
+ notif_t_friend_ok_admin: "أصبحتما صديقين",
+    notif_b_friend_ok_admin: "تمت الموافقة على طلب الصداقة. افتح أصدقاءك",
+    notif_t_friend_review: "طلب صداقة بانتظار موافقتك",
     notif_b_friend_review: "{a} و{b}",
     notif_t_soc_report: "بلاغ جديد",
-    notif_b_soc_report: "عميل بلّغ عن حاجة — افتح «الصحاب» في لوحة التحكم",
-    notif_t_cheer: "{name} بيشجعك: {e}",
-    notif_b_cheer: "افتح ADAM وقفّل حلقاتك النهارده",
-    notif_t_story_react: "{name} عجبته الستوري بتاعتك",
- notif_b_story_react: "كمّل كده",
-    google_btn: "كمّل بحساب جوجل",
-    google_hint: "أسرع طريقة — من غير باسورد ومن غير رسالة تأكيد",
-    or_email: "أو بالإيميل والباسورد",
-    google_inapp: "إنت فاتح الموقع من جوه إنستجرام أو فيسبوك، وجوجل مابتسمحش بالدخول من هنا. دوس على ⋮ فوق واختار «افتح في المتصفح» (Chrome أو Safari) وجرّب تاني.",
-    google_not_enabled: "الدخول بجوجل لسه مش متفعّل — استخدم الإيميل والباسورد دلوقتي.",
-    google_bad_domain: "الدخول بجوجل مش متاح من الرابط ده — افتح الموقع من الرابط الأساسي.",
-    google_failed: "مقدرناش ندخلك بجوجل — جرّب تاني أو استخدم الإيميل والباسورد.",
+    notif_b_soc_report: "أبلغ عميل عن مشكلة. افتح «الأصدقاء» في لوحة التحكم",
+    notif_t_cheer: "يشجّعك {name}: {e}",
+    notif_b_cheer: "افتح ADAM وأكمل حلقاتك اليوم",
+    notif_t_story_react: "أُعجب {name} بقصتك",
+ notif_b_story_react: "استمر",
+    google_btn: "تابع بحساب جوجل",
+    google_hint: "الطريقة الأسرع، دون كلمة سر أو رسالة تأكيد",
+    or_email: "أو بالبريد الإلكتروني وكلمة السر",
+    google_inapp: "تفتح الموقع من داخل إنستجرام أو فيسبوك، ولا تسمح جوجل بتسجيل الدخول هنا. اضغط على ⋮ أعلى الشاشة، واختر «افتح في المتصفح» (Chrome أو Safari)، ثم حاول مجددًا.",
+    google_not_enabled: "تسجيل الدخول بجوجل غير مفعّل بعد. استخدم البريد الإلكتروني وكلمة السر الآن.",
+    google_bad_domain: "تسجيل الدخول بجوجل غير متاح من هذا الرابط. افتح الموقع من رابطه الأساسي.",
+    google_failed: "تعذّر تسجيل دخولك بجوجل. حاول مجددًا أو استخدم البريد الإلكتروني وكلمة السر.",
     eng_ring_t: "تمرين",
-    eng_ring_f: "أكل",
-    eng_ring_w: "ماية",
+    eng_ring_f: "طعام",
+    eng_ring_w: "ماء",
     eng_rn_t: "التمرين",
-    eng_rn_f: "الأكل",
-    eng_rn_w: "الماية",
+    eng_rn_f: "الطعام",
+    eng_rn_w: "الماء",
     eng_and: " و",
  eng_rest: "راحة",
     eng_days_unit: "يوم",
-    eng_stars_week: "{n}/7 الأسبوع ده",
+    eng_stars_week: "{n}/7 هذا الأسبوع",
     eng_xp: "{n} نقطة",
-    eng_next: "فاضل {n} نقطة لـ{lvl}",
+    eng_next: "تبقّى {n} نقطة للوصول إلى {lvl}",
  eng_max_level: "وصلت لأعلى مستوى",
- eng_nudge_star: "قفلت كل الحلقات — نجمة النهارده بتاعتك",
- eng_nudge_counted: "يومك اتحسب في السلسلة — فاضلك {rings} وتاخد النجمة",
- eng_nudge_need: "قفّل {rings} ويومك يتحسب في السلسلة",
- eng_shield_ready: "الدرع جاهز — لو فوّت يوم واحد السلسلة مش هتضيع",
- eng_shield_used: "الدرع حماك يوم {d} — هيرجع بعد {n} {w}",
+ eng_nudge_star: "أكملت جميع الحلقات، نجمة اليوم لك",
+ eng_nudge_counted: "احتُسب يومك في السلسلة، أكمل {rings} لتحصل على النجمة",
+ eng_nudge_need: "أكمل {rings} ليُحتسب يومك في السلسلة",
+ eng_shield_ready: "الدرع جاهز. إذا فاتك يوم واحد فلن تفقد السلسلة",
+ eng_shield_used: "حماك الدرع يوم {d}، وسيعود بعد {n} {w}",
     eng_best: "أطول سلسلة: {n} {w}",
     eng_sheet_title: "إنجازاتي",
     eng_streak_lbl: "السلسلة والنجوم",
-    eng_now: "دلوقتي",
+    eng_now: "الآن",
     eng_best_lbl: "أطول سلسلة",
     eng_stars_lbl: "نجمة",
     eng_train_lbl: "يوم تمرين",
     eng_last14: "آخر ١٤ يوم",
     eng_badges: "الشارات",
     eng_badges_count: "{a} من {b}",
-    eng_how_title: "إزاي بتكسب نقط؟",
- eng_how_body: "حلقة التمرين = ١٠ نقط · حلقة الأكل = ٥ · حلقة الماية = ٥\nقفّلت كل حلقات اليوم = نجمة و١٠ نقط زيادة\nالسلسلة بتزيد كل يوم تقفل فيه حلقتين على الأقل — ويوم الراحة في برنامجك حلقة التمرين بتتقفل لوحدها\nالدرع : يوم واحد تفوّته كل أسبوع مابيقطعش السلسلة\nكل ٧ أيام في السلسلة = صندوق مفاجآت فيه من ٢٠ لـ٦٠ نقطة\nرجعت بعد غياب وخدت نجمة؟ نقط اليوم ده ×٢\nالنقط بتطلّعك مستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
+    eng_how_title: "كيف تكسب النقاط؟",
+ eng_how_body: "حلقة التمرين = ١٠ نقاط · حلقة الطعام = ٥ · حلقة الماء = ٥\nإكمال جميع حلقات اليوم = نجمة و١٠ نقاط إضافية\nتزداد السلسلة كل يوم تكمل فيه حلقتين على الأقل، وتُكمل حلقة التمرين تلقائيًا في يوم الراحة ببرنامجك\nالدرع: تفويت يوم واحد كل أسبوع لا يقطع السلسلة\nكل ٧ أيام في السلسلة = صندوق مفاجآت يحتوي على ٢٠ إلى ٦٠ نقطة\nعدت بعد غياب وحصلت على نجمة؟ نقاط ذلك اليوم ×٢\nترفعك النقاط عبر المستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
     eng_share: "شارك",
-    eng_share_card: "شارك إنجازك ستوري",
-    eng_share_hint: "بتطلع صورة جاهزة بلوجو ADAM — ارفعها ستوري على إنستجرام أو واتساب",
- eng_share_saved: "الصورة اتنزلت — ارفعها ستوري",
+    eng_share_card: "شارك إنجازك كقصة",
+    eng_share_hint: "تحصل على صورة جاهزة بشعار ADAM. انشرها كقصة على إنستجرام أو واتساب",
+ eng_share_saved: "نُزّلت الصورة، انشرها كقصة",
  eng_ok: "تمام",
     eng_cel_star_t: "نجمة جديدة!",
- eng_cel_star_b: "قفلت كل حلقات النهارده. كده معاك {n} نجمة",
- eng_cel_comeback: "ورجعت بعد غياب — نقط النهارده ×٢",
+ eng_cel_star_b: "أكملت جميع حلقات اليوم. أصبح لديك {n} نجمة",
+ eng_cel_comeback: "عدت بعد غياب، نقاط اليوم ×٢",
     eng_cel_level_t: "مستوى جديد: {lvl}",
-    eng_cel_level_b: "وصلت {n} نقطة. كمّل كده!",
+    eng_cel_level_b: "وصلت إلى {n} نقطة. استمر!",
     eng_cel_badge_t: "شارة جديدة: {b}",
  eng_cel_chest_t: "صندوق المفاجآت",
-    eng_cel_chest_b: "{d} {w} ورا بعض — كسبت {n} نقطة زيادة",
+    eng_cel_chest_b: "{d} {w} متتالية، كسبت {n} نقطة إضافية",
     eng_cel_welcome_t: "جديد: حلقات ADAM",
-    eng_cel_welcome_b: "كل يوم قفّل حلقاتك (تمرين · أكل · ماية) واكسب نجوم ونقط وشارات. حسبنالك اللي عملته قبل كده — معاك {xp} نقطة من دلوقتي!",
- eng_cel_welcome_b0: "كل يوم قفّل حلقاتك (تمرين · أكل · ماية) واكسب نجوم ونقط وشارات. ابدأ النهارده واعمل أول نجمة",
- eng_toast_ring: "قفلت حلقة {r}",
- eng_toast_counted: "يومك اتحسب — السلسلة بقت {n}",
-    eng_recap_title: "ملخّص أسبوعك اللي فات",
+    eng_cel_welcome_b: "أكمل حلقاتك يوميًا (تمرين · طعام · ماء) واكسب النجوم والنقاط والشارات. احتسبنا إنجازاتك السابقة، ولديك الآن {xp} نقطة!",
+ eng_cel_welcome_b0: "أكمل حلقاتك يوميًا (تمرين · طعام · ماء) واكسب النجوم والنقاط والشارات. ابدأ اليوم واحصل على نجمتك الأولى",
+ eng_toast_ring: "أكملت حلقة {r}",
+ eng_toast_counted: "احتُسب يومك، وأصبحت السلسلة {n}",
+    eng_recap_title: "ملخّص أسبوعك السابق",
  eng_recap_line: "{s} نجوم · {t} أيام تمرين · +{x} نقطة",
-    eng_recap_close: "قفل",
-    eng_card_join: "اتمرّن معايا على ADAM",
-    eng_card_rings: "قفّلت حلقات النهارده",
-    eng_card_streak: "{n} {w} ورا بعض",
+    eng_recap_close: "إغلاق",
+    eng_card_join: "تدرّب معي على ADAM",
+    eng_card_rings: "أكملت حلقات اليوم",
+    eng_card_streak: "{n} {w} متتالية",
     eng_card_level: "مستوى {lvl}",
     eng_card_week: "أسبوعي في ADAM",
-    eng_nudge_toggle: "فكّرني بالليل لو فاضلي حلقات",
+    eng_nudge_toggle: "ذكّرني ليلًا إن تبقّت لي حلقات",
     eng_lv_start: "بداية",
     eng_lv_bronze: "برونزي",
     eng_lv_silver: "فضي",
@@ -2136,18 +2140,18 @@ const TEXT = {
     eng_lv_diamond: "ماسي",
     eng_lv_legend: "أسطورة ADAM",
     eng_b_first_star: "أول نجمة",
-    eng_bd_first_star: "قفّلت كل حلقات يوم لأول مرة",
+    eng_bd_first_star: "أكملت جميع حلقات يوم واحد لأول مرة",
     eng_b_streak_3: "بداية النار",
     eng_bd_streak_3: "سلسلة ٣ أيام",
     eng_b_streak_7: "أسبوع نار",
     eng_bd_streak_7: "سلسلة ٧ أيام",
-    eng_b_streak_14: "أسبوعين ورا بعض",
+    eng_b_streak_14: "أسبوعان متتاليان",
     eng_bd_streak_14: "سلسلة ١٤ يوم",
     eng_b_streak_30: "شهر كامل",
     eng_bd_streak_30: "سلسلة ٣٠ يوم",
     eng_b_streak_60: "بركان",
     eng_bd_streak_60: "سلسلة ٦٠ يوم",
-    eng_b_streak_100: "المية",
+    eng_b_streak_100: "الماء",
     eng_bd_streak_100: "سلسلة ١٠٠ يوم",
     eng_b_perfect_week: "الأسبوع الكامل",
     eng_bd_perfect_week: "٧ نجوم في أسبوع واحد",
@@ -2156,383 +2160,383 @@ const TEXT = {
     eng_b_stars_100: "١٠٠ نجمة",
     eng_bd_stars_100: "جمعت ١٠٠ نجمة",
     eng_b_train_10: "١٠ تمرينات",
-    eng_bd_train_10: "اتمرّنت ١٠ أيام",
+    eng_bd_train_10: "تمرّنت ١٠ أيام",
     eng_b_train_50: "٥٠ تمرين",
-    eng_bd_train_50: "اتمرّنت ٥٠ يوم",
+    eng_bd_train_50: "تمرّنت ٥٠ يومًا",
     eng_b_train_100: "١٠٠ تمرين",
-    eng_bd_train_100: "اتمرّنت ١٠٠ يوم",
-    eng_b_food_30: "ملتزم في الأكل",
-    eng_bd_food_30: "قفّلت حلقة الأكل ٣٠ يوم",
-    eng_b_water_30: "صاحب الماية",
-    eng_bd_water_30: "قفّلت حلقة الماية ٣٠ يوم",
-    eng_b_comeback: "رجعت أقوى",
-    eng_bd_comeback: "رجعت بعد غياب وخدت نجمة",
+    eng_bd_train_100: "تمرّنت ١٠٠ يوم",
+    eng_b_food_30: "ملتزم بالطعام",
+    eng_bd_food_30: "أكملت حلقة الطعام ٣٠ يومًا",
+    eng_b_water_30: "صديق الماء",
+    eng_bd_water_30: "أكملت حلقة الماء ٣٠ يومًا",
+    eng_b_comeback: "عدت أقوى",
+    eng_bd_comeback: "عدت بعد غياب وحصلت على نجمة",
     eng_b_km_10: "أول ١٠ كم",
-    eng_bd_km_10: "١٠ كم جري أو مشي أو عجلة",
+    eng_bd_km_10: "١٠ كم جري أو مشي أو دراجة",
     eng_b_km_50: "٥٠ كم",
     eng_bd_km_50: "٥٠ كم في المجموع",
     eng_b_km_100: "١٠٠ كم",
     eng_bd_km_100: "١٠٠ كم في المجموع",
     eng_b_km_250: "٢٥٠ كم",
     eng_bd_km_250: "٢٥٠ كم في المجموع",
-    wr_sport_run: 'جري', wr_sport_ride: 'عجلة', wr_sport_swim: 'سباحة', wr_sport_walk: 'مشي', wr_sport_strength: 'حديد', wr_sport_hike: 'هايكنج', wr_sport_other: 'تمرين',
-    pw_title: 'مكان شغلك ومواعيدك (اختياري — بيزوّد ثقة العملاء فيك)',
+    wr_sport_run: 'جري', wr_sport_ride: "دراجة", wr_sport_swim: 'سباحة', wr_sport_walk: 'مشي', wr_sport_strength: 'حديد', wr_sport_hike: 'هايكنج', wr_sport_other: 'تمرين',
+    pw_title: "مكان عملك ومواعيدك (اختياري، يزيد ثقة العملاء بك)",
     pw_gov: 'المحافظة',
-    pw_gov_none: '— اختار المحافظة —',
-    pw_type: 'بتشتغل فين',
-    pw_type_none: '— اختار —',
+    pw_gov_none: "— اختر المحافظة —",
+    pw_type: "أين تعمل؟",
+    pw_type_none: "— اختر —",
     pw_type_gym: 'جيم',
     pw_type_center: 'مركز',
     pw_type_club: 'نادي',
     pw_type_clinic: 'عيادة',
     pw_type_hospital: 'مستشفى',
-    pw_type_online: 'أونلاين بس',
-    pw_type_other: 'تاني',
+    pw_type_online: "عبر الإنترنت فقط",
+    pw_type_other: "آخر",
     pw_place: 'اسم المكان',
     pw_place_ph: 'مثلًا: جولدز جيم المعادي / مستشفى ...',
     pw_days: 'أيام تواجدك',
     pw_from: 'من',
-    pw_to: 'لحد',
+    pw_to: "حتى",
     pw_line_where: '{type}{place} — {gov}',
     pw_line_when: 'موجود: {days}{hours}',
     prov_last_seen: 'آخر دخول: {when}',
-    prov_seen_today: 'النهارده',
-    prov_seen_days: 'من {n} يوم',
-    prov_seen_never: 'مادخلش لسه',
-    prov_state_active: 'شغّال',
-    prov_state_idle: 'مش نشط',
+    prov_seen_today: "اليوم",
+    prov_seen_days: "منذ {n} يوم",
+    prov_seen_never: "لم يدخل بعد",
+    prov_state_active: "يعمل",
+    prov_state_idle: "غير نشط",
     heat_optin_title: 'تنبيه الحر',
-    heat_optin_text: 'نقولك لو النهارده الجو حر شديد، ونقترحلك أحسن وقت تتمرن فيه. موقعك بيفضل على جهازك بس.',
-    heat_optin_yes: 'شغّل التنبيه',
-    heat_optin_no: 'لأ شكرًا',
-    heat_hot_title: 'النهارده حر — الإحساس بالحرارة {t}°',
-    heat_extreme_title: 'النهارده حر شديد — الإحساس بالحرارة {t}°',
-    heat_tip_easy: 'خفّف الشدة شوية، وزوّد الراحة بين المجموعات.',
-    heat_tip_water: 'اشرب مية قبل التمرين وأثناءه وبعده — ولو بتعرق كتير خد معاها شوية ملح.',
-    heat_tip_time: 'أحسن وقت تتمرن فيه: {times}.',
-    heat_tip_morning: 'قبل الساعة {h} الصبح',
-    heat_tip_evening: 'بعد الساعة {h} بالليل',
-    heat_tip_outdoor: 'تمرين النهارده برّه ({sport}) — لو تقدر خليه بدري أو اتمرن جوه في مكان متكيّف.',
-    heat_tip_extreme: 'التمرين برّه في الحر ده مش مستاهل — جوه في مكان متكيّف أحسن.',
-    heat_tip_stop: 'لو حسيت بدوخة أو صداع أو غثيان أو قشعريرة: وقّف فورًا، واقعد في مكان بارد، واشرب مية.',
-    heat_off: 'وقّف التنبيه',
-    heat_where_fallback: 'مش عارفين مكانك — بنستخدم جو القاهرة',
+    heat_optin_text: "ننبهك إذا كانت حرارة اليوم شديدة ونقترح أنسب وقت للتمرين. يظل موقعك على جهازك فقط.",
+    heat_optin_yes: "فعّل التنبيه",
+    heat_optin_no: "لا شكرًا",
+    heat_hot_title: "الجو حار اليوم، درجة الحرارة المحسوسة {t}°",
+    heat_extreme_title: "الجو شديد الحرارة اليوم، درجة الحرارة المحسوسة {t}°",
+    heat_tip_easy: "خفّف الشدة قليلًا وزِد الراحة بين المجموعات.",
+    heat_tip_water: "اشرب الماء قبل التمرين وأثناءه وبعده. وإذا كنت تتعرّق كثيرًا، فتناول معه قليلًا من الملح.",
+    heat_tip_time: "أنسب وقت لتمرينك: {times}.",
+    heat_tip_morning: "قبل الساعة {h} صباحًا",
+    heat_tip_evening: "بعد الساعة {h} ليلًا",
+    heat_tip_outdoor: "تمرين اليوم خارجي ({sport}). اجعله مبكرًا إن أمكن، أو تمرّن في مكان داخلي مكيّف.",
+    heat_tip_extreme: "لا يستحق التمرين الخارجي المجازفة في هذه الحرارة. المكان الداخلي المكيّف أفضل.",
+    heat_tip_stop: "إذا شعرت بدوخة أو صداع أو غثيان أو قشعريرة، فتوقّف فورًا واجلس في مكان بارد واشرب الماء.",
+    heat_off: "أوقف التنبيه",
+    heat_where_fallback: "تعذّرت معرفة موقعك، نستخدم طقس القاهرة",
     drv_attach: 'ارفع ملف',
-    drv_uploading: 'بيرفع {name}…',
+    drv_uploading: "جارٍ رفع {name}…",
     drv_too_big: 'الملف أكبر من ١٥ ميجا',
-    drv_bad_type: 'نوع الملف ده مش مدعوم — صور أو PDF أو صوت بس',
+    drv_bad_type: "نوع الملف غير مدعوم. الصور أو PDF أو الصوت فقط",
     drv_failed: 'الرفع فشل: ',
-    drv_open_failed: 'الملف مافتحش: ',
-    drv_loading: 'بيفتح…',
+    drv_open_failed: "تعذّر فتح الملف: ",
+    drv_loading: "جارٍ الفتح…",
     drv_voice: 'رسالة صوتية',
     drv_play: 'اسمع',
     drv_open_file: 'افتح',
-    drv_remove: 'شيل',
-    drv_not_ready: 'رفع الملفات لسه مش متفعّل على السيرفر',
+    drv_remove: "احذف",
+    drv_not_ready: "رفع الملفات غير مفعّل على الخادم بعد",
     drv_injury_files: 'ارفع أشعة أو تحاليل أو تقارير (صور أو PDF)',
     drv_consult_files: 'ملفات مع السؤال (اختياري)',
     chat_file_msg: 'ملف مرفق',
     chat_photo_msg: 'صورة',
     chat_voice_msg: 'رسالة صوتية',
     chat_attach_btn: 'ارفع صورة أو ملف',
-    chat_rec_start: 'سجّل فويس',
-    chat_rec_stop: 'وقّف وابعت',
+    chat_rec_start: "سجّل رسالة صوتية",
+    chat_rec_stop: "أوقف وأرسل",
     chat_rec_cancel: 'إلغاء',
-    chat_recording: 'بيسجّل… {t}',
-    chat_rec_denied: 'المتصفح مش سامح بالمايك — اسمحله من إعدادات المتصفح',
-    chat_rec_unsupported: 'المتصفح ده مابيسجّلش صوت',
+    chat_recording: "جارٍ التسجيل… {t}",
+    chat_rec_denied: "المتصفح لا يسمح باستخدام الميكروفون. امنح الإذن من إعداداته",
+    chat_rec_unsupported: "هذا المتصفح لا يسجّل الصوت",
     pgtab_photos: 'صور التقدم',
-    pp_title: 'ضيف صورة',
-    pp_pose_front: 'من قدّام',
-    pp_pose_side: 'من الجنب',
-    pp_pose_back: 'من ضهر',
-    pp_pose_other: 'تانية',
-    pp_pick: 'اختار صورة وارفعها',
-    pp_saved: 'الصورة اترفعت',
-    pp_empty: 'لسه مفيش صور. صوّر نفسك في نفس المكان والإضاءة كل مرة عشان المقارنة تبقى صح.',
+    pp_title: "أضف صورة",
+    pp_pose_front: "من الأمام",
+    pp_pose_side: "من الجانب",
+    pp_pose_back: "من الخلف",
+    pp_pose_other: "أخرى",
+    pp_pick: "اختر صورة وارفعها",
+    pp_saved: "رُفعت الصورة",
+    pp_empty: "لا توجد صور بعد. صوّر نفسك في المكان والإضاءة نفسيهما كل مرة لتصح المقارنة.",
     pp_compare: 'قارن بين يومين',
     pp_compare_btn: 'قارن',
     pp_history: 'الصور',
-    pp_private: 'الصور دي بيشوفها إنت وفريقك المتابع بس.',
+    pp_private: "لا يرى هذه الصور إلا أنت وفريقك المتابع.",
     adv_title: 'مستشار البرامج',
-    adv_sub: 'بيقترح برنامج من مكتبة التمارين على حسب بيانات العميل — من غير اسمه. إنت اللي بتراجع وتعدّل وتحفظ.',
+    adv_sub: "يقترح برنامجًا من مكتبة التمارين وفق بيانات العميل دون اسمه. وأنت تراجع وتعدّل وتحفظ.",
     adv_open: 'اسأل المستشار',
-    adv_close: 'اقفل',
-    adv_ph: 'اكتب طلبك… مثلًا: ٤ أيام، جيم، هدفه نزول وزن',
-    adv_send: 'ابعت',
+    adv_close: "أغلق",
+    adv_ph: "اكتب طلبك، مثلًا: ٤ أيام في الجيم بهدف خفض الوزن",
+    adv_send: "أرسل",
     adv_q_week: 'اقترح برنامج أسبوع كامل',
     adv_q_review: 'راجع البرنامج الحالي',
-    adv_q_easier: 'خليه أسهل شوية',
-    adv_thinking: 'المستشار بيفكّر… ممكن ياخد لحد دقيقة',
-    adv_apply: 'حطه في المحرر',
-    adv_applied: 'المسودة في المحرر — راجع كل يوم وعدّل، وبعدين دوس «حفظ برنامج التمرين». لحد ما تحفظ، العميل مش شايف أي حاجة.',
-    adv_undo: 'رجّع البرنامج اللي كان',
-    adv_undone: 'البرنامج رجع زي ما كان.',
-    adv_watch: 'خلي بالك',
+    adv_q_easier: "اجعله أسهل قليلًا",
+    adv_thinking: "المستشار يفكّر، قد يستغرق الأمر حتى دقيقة",
+    adv_apply: "أضفه إلى المحرر",
+    adv_applied: "المسودة في المحرر. راجع كل يوم وعدّله، ثم اضغط على «حفظ برنامج التمرين». لن يرى العميل شيئًا قبل الحفظ.",
+    adv_undo: "استعد البرنامج السابق",
+    adv_undone: "استُعيد البرنامج السابق.",
+    adv_watch: "انتبه",
     adv_rest: 'راحة',
-    adv_you: 'إنت',
-    adv_left: 'فاضل {n} رسالة النهارده',
-    adv_err: 'المستشار ما ردّش: ',
-    adv_privacy: 'اللي بيتبعت: السن والنوع والوزن والطول والأهداف والجدول والحالات الصحية والإصابات والبرنامج الحالي — من غير اسم ولا إيميل ولا تليفون ولا صورة. التمارين اللي فيها احتياطات تتعارض مع حالته مابتتبعتش أصلًا.',
-    adv_confirm: 'ده هيستبدل أيام الأسبوع اللي في المحرر بالاقتراح (الحصص الزيادة بتفضل زي ما هي). مفيش حاجة بتتحفظ للعميل غير لما تدوس حفظ. تكمل؟',
+    adv_you: "أنت",
+    adv_left: "تبقّى {n} رسالة اليوم",
+    adv_err: "لم يرد المستشار: ",
+    adv_privacy: "البيانات المُرسلة: السن والنوع والوزن والطول والأهداف والجدول والحالات الصحية والإصابات والبرنامج الحالي، دون اسم أو بريد إلكتروني أو هاتف أو صورة. ولا تُرسل أصلًا التمارين التي تتعارض احتياطاتها مع حالته.",
+    adv_confirm: "سيستبدل الاقتراح أيام الأسبوع في المحرر (وتظل الحصص الإضافية كما هي). لن يُحفظ شيء للعميل حتى تضغط على حفظ. هل تريد المتابعة؟",
     adv_items: '{n} تمرين',
-    adv_dropped: 'اتشال {n} اقتراح مش من المكتبة',
-    adv_loading_lib: 'بجهّز مكتبة التمارين…',
+    adv_dropped: "حُذف {n} اقتراح من خارج المكتبة",
+    adv_loading_lib: "جارٍ تجهيز مكتبة التمارين…",
     adv_chip: 'مستشار البرامج',
-    adv_sub_rehab: 'بيقترح مراحل تأهيل على حسب الإصابة وحالة العميل — من غير اسمه. إنت اللي بتراجع وتعدّل وتحفظ.',
-    adv_sub_nutrition: 'بيحسب الاحتياج ويقترح أيام أكل ومكملات من المكتبة — من غير اسم العميل. إنت اللي بتراجع وتعدّل وتحفظ.',
-    adv_sub_case: 'بيلخّص الحالة والإصابات والبرامج الحالية، ويطلّع نقط الخطر اللي محتاجة تبص عليها.',
+    adv_sub_rehab: "يقترح مراحل تأهيل وفق الإصابة وحالة العميل دون اسمه. وأنت تراجع وتعدّل وتحفظ.",
+    adv_sub_nutrition: "يحسب الاحتياج ويقترح أيامًا غذائية ومكملات من المكتبة دون اسم العميل. وأنت تراجع وتعدّل وتحفظ.",
+    adv_sub_case: "يلخّص الحالة والإصابات والبرامج الحالية، ويحدّد نقاط الخطر التي تحتاج إلى مراجعتك.",
     adv_q_rehab_new: 'اقترح مراحل تأهيل للإصابة',
     adv_q_rehab_review: 'راجع برنامج التأهيل الحالي',
-    adv_q_rehab_next: 'إمتى ينتقل للمرحلة الجاية؟',
-    adv_q_nut_new: 'احسب احتياجه واقترح نظام أكل',
+    adv_q_rehab_next: "متى ينتقل إلى المرحلة التالية؟",
+    adv_q_nut_new: "احسب احتياجه واقترح نظامًا غذائيًا",
     adv_q_nut_review: 'راجع النظام الحالي',
-    adv_q_nut_supp: 'محتاج مكملات؟',
+    adv_q_nut_supp: "هل يحتاج إلى مكملات؟",
     adv_q_case_sum: 'لخّص الحالة',
-    adv_q_case_flags: 'إيه نقط الخطر؟',
-    adv_q_case_conflict: 'في حاجة في البرامج تتعارض مع حالته؟',
-    adv_flags: 'نقط الخطر',
-    adv_custom: 'من برّه المكتبة — راجعه',
-    adv_add_mylib: 'ضيفه لمكتبتي',
-    adv_added_mylib: 'اتضاف لمكتبتك',
-    adv_confirm_rehab: 'ده هيستبدل مراحل التأهيل اللي في المحرر بالاقتراح (بيانات الإصابة والأجهزة بتفضل زي ما هي). مفيش حاجة بتتحفظ للعميل غير لما تدوس حفظ. تكمل؟',
-    adv_confirm_nut: 'ده هيستبدل الاحتياج وأكل الأيام اللي في الاقتراح والمكملات. مفيش حاجة بتتحفظ للعميل غير لما تدوس حفظ. تكمل؟',
+    adv_q_case_flags: "ما نقاط الخطر؟",
+    adv_q_case_conflict: "هل يوجد في البرامج ما يتعارض مع حالته؟",
+    adv_flags: "نقاط الخطر",
+    adv_custom: "من خارج المكتبة، راجعه",
+    adv_add_mylib: "أضفه إلى مكتبتي",
+    adv_added_mylib: "أُضيف إلى مكتبتك",
+    adv_confirm_rehab: "سيستبدل الاقتراح مراحل التأهيل في المحرر (وتظل بيانات الإصابة والأجهزة كما هي). لن يُحفظ شيء للعميل حتى تضغط على حفظ. هل تريد المتابعة؟",
+    adv_confirm_nut: "سيُستبدل الاحتياج وطعام الأيام الواردة في الاقتراح والمكملات. لن يُحفظ شيء للعميل حتى تضغط على حفظ. هل تريد المتابعة؟",
     adv_targets: 'الاحتياج اليومي',
     adv_supps: 'مكملات',
     adv_days_all: 'كل الأيام',
     adv_kcal_line: '{kcal} سعر · بروتين {p} · كارب {c} · دهون {f}',
-    adv_granted_msg: 'اتفتح مستشار البرامج لـ {name}',
-    adv_revoked_msg: 'اتقفل مستشار البرامج على {name}',
-    seeding_library: 'جاري التحميل...',
-    seed_done: 'اتحمل {n} مقال جديد كمسودة — محتاجين مراجعة متخصص قبل ما يشوفهم العميل',
-    seed_author_label: 'محتوى مبدئي — محتاج مراجعة متخصص',
+    adv_granted_msg: "أُتيح مستشار البرامج لـ {name}",
+    adv_revoked_msg: "حُجب مستشار البرامج عن {name}",
+    seeding_library: "جارٍ التحميل...",
+    seed_done: "حُمّل {n} مقال جديد كمسودة. تحتاج إلى مراجعة متخصص قبل عرضها للعميل",
+    seed_author_label: "محتوى مبدئي يحتاج إلى مراجعة متخصص",
     biomech_btn: 'ميكانيكا الحركة',
     ml_starter_badge: 'محتوى مبدئي',
-    class_members: 'أعضاء الكلاس',
+    class_members: "أعضاء الحصة",
     add_member: '+ إضافة عضو',
-    class_exercises_title: 'تمارين الكلاس',
-    class_exercises_hint: 'أي حد يقدر يشوفها ويعملها حتى لو مش حاضر الكلاس',
+    class_exercises_title: "تمارين الحصة",
+    class_exercises_hint: "يمكن لأي شخص الاطلاع عليها وتنفيذها حتى إن لم يحضر الحصة",
     add_from_library_btn: '+ أضف من المكتبة',
-    no_class_exercises: 'لسه مفيش تمارين متحددة للكلاس ده',
-    added_class_ex: 'اتضاف: {name}',
-    other_classes_title: 'كلاسات تانية — شوف تمارينها',
-    no_members: 'مفيش أعضاء لسه',
+    no_class_exercises: "لم تُحدّد تمارين لهذه الحصة بعد",
+    added_class_ex: "أُضيف: {name}",
+    other_classes_title: "حصص أخرى، اطّلع على تمارينها",
+    no_members: "لا يوجد أعضاء بعد",
     members_count: '{n} عضو',
-    today_board: 'لوحة النهاردة',
+    today_board: "لوحة اليوم",
     week_board: 'ترتيب الأسبوع',
-    live_on: 'تحديث لحظي شغال',
+    live_on: "التحديث اللحظي مفعّل",
     live_off: 'التحديث اللحظي متوقف',
     turn_off: 'إيقاف',
     turn_on: 'تشغيل',
     refresh: 'تحديث',
-    done_today: 'خلّص النهاردة',
-    not_yet_today: 'لسه',
+    done_today: "أكمل اليوم",
+    not_yet_today: "ليس بعد",
     days_done: '{n} يوم',
     me: 'أنا',
-    no_class_yet: 'مش مشترك في أي كلاس لسه',
-    confirm_delete_class: 'تمسح الكلاس ده؟',
-    already_member: 'العضو ده موجود بالفعل',
+    no_class_yet: "لست مشتركًا في أي حصة بعد",
+    confirm_delete_class: "هل تريد حذف هذه الحصة؟",
+    already_member: "هذا العضو موجود بالفعل",
 
     today_workout: 'تمرين اليوم',
     finish_workout: 'إنهاء التمرين',
     start_over: 'ابدأ من جديد',
-    rest_msg: 'خد راحتك النهاردة — الجسم بيبني وهو مرتاح',
+    rest_msg: "استرح اليوم، فالجسم يبني نفسه أثناء الراحة",
     rest_title: 'يوم راحة',
-    no_plan: 'مفيش برنامج لليوم ده',
+    no_plan: "لا يوجد برنامج لهذا اليوم",
     self_title: 'برنامجي الخاص',
     own_link_train: 'صمّم تمرينك بنفسك',
-    own_link_nut: 'صمّم خطة أكلك بنفسك',
-    own_hint_nut: 'مفيش خطة أكل من المختص؟ اعمل خطتك بنفسك.',
-    own_build_nut: 'ابنِ خطة أكلك بنفسك',
-    own_note: 'الأيام اللي مدربك مجهّزها بتفضل زي ما هي، وبرنامجك الخاص بيظهر في الأيام الفاضية بس. بيتحفظ لما ترجع.',
+    own_link_nut: "صمّم خطتك الغذائية بنفسك",
+    own_hint_nut: "لا توجد خطة غذائية من المختص؟ أنشئ خطتك بنفسك.",
+    own_build_nut: "ابنِ خطتك الغذائية بنفسك",
+    own_note: "تظل الأيام التي أعدّها مدربك كما هي، ويظهر برنامجك الخاص في الأيام الفارغة فقط. يُحفظ عند الرجوع.",
     own_title: 'تمريني الخاص',
     own_build: 'ابنِ تمرينك بنفسك',
     own_edit: 'عدّل تمريني',
-    own_auto: 'جهّز لي جدول تلقائي',
-    own_hint: 'مفيش برنامج من المدرب لليوم ده؟ اعمل تمرينك لنفسك.',
-    own_today: 'تمرينك النهاردة',
-    no_plan_title: 'اليوم ده لسه فاضي',
-    no_rehab_title: 'مفيش برنامج تأهيل',
-    ob_health_label: 'في حاجة في صحتك لازم فريقك يعرفها؟',
-    ob_health_hint: 'اختار اللي ينطبق عليك. ده بيغيّر برنامجك فعلًا — ومحدش هيشوفه غير فريقك المتابع معاك.',
-    ob_health_note_label: 'حاجة تانية تحب تقولها لفريقك؟',
-    ob_health_note_ph: 'مثلًا: بعمل غسيل كلوي يومين في الأسبوع',
-    ob_health_privacy: 'البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — ومش بتتباع لأي جهة.',
+    own_auto: "أعدّ لي جدولًا تلقائيًا",
+    own_hint: "لا يوجد برنامج من المدرب لهذا اليوم؟ أعدّ تمرينك بنفسك.",
+    own_today: "تمرينك اليوم",
+    no_plan_title: "هذا اليوم فارغ بعد",
+    no_rehab_title: "لا يوجد برنامج تأهيل",
+    ob_health_label: "هل يوجد أمر صحي يجب أن يعرفه فريقك؟",
+    ob_health_hint: "اختر ما ينطبق عليك. يؤثر ذلك في برنامجك فعلًا، ولا يطّلع عليه إلا فريقك المتابع.",
+    ob_health_note_label: "هل تود إخبار فريقك بأي شيء آخر؟",
+    ob_health_note_ph: "مثلًا: أخضع لغسيل كلوي يومين أسبوعيًا",
+    ob_health_privacy: "تُحفظ هذه البيانات في حسابك، ولا يطّلع عليها إلا فريقك المتابع، ولا تُباع لأي جهة.",
     ob_preg_label: 'حامل',
-    ob_preg_week_label: 'في الأسبوع كام؟',
-    ob_postpartum_label: 'ولدت من فترة قريبة',
-    preg_tri1: 'التلت الأول',
-    preg_tri2: 'التلت التاني',
-    preg_tri3: 'التلت التالت',
+    ob_preg_week_label: "في أي أسبوع؟",
+    ob_postpartum_label: "ولدت حديثًا",
+    preg_tri1: "الثلث الأول",
+    preg_tri2: "الثلث الثاني",
+    preg_tri3: "الثلث الثالث",
     preg_week_of: 'الأسبوع {n}',
     safety_open: 'اعرف علامات التوقّف ›',
-    safety_sub: 'برنامجك متظبّط على حالتك',
+    safety_sub: "برنامجك مضبوط وفق حالتك",
     safety_sheet_title: 'حالتك وبرنامجك',
-    safety_care: 'احتياطات وانت بتتمرن',
-    safety_stop: 'وقّف فورًا واتصل بدكتورك لو حصل:',
-    safety_disclaimer: 'الكلام ده إرشادات عامة للتمرين مع حالتك — مش تشخيص ولا علاج ولا بديل عن دكتورك. أي قرار في الدوا أو الجرعة أو التحاليل قرار الطبيب وحده.',
-    clearance_needed: 'محتاج إذن من دكتور قبل ما البرنامج يبدأ',
-    clearance_waiting: 'الطلب وصل للطبيب — مستني رده',
+    safety_care: "احتياطات أثناء التمرين",
+    safety_stop: "توقّف فورًا واتصل بطبيبك إذا حدث:",
+    safety_disclaimer: "هذه إرشادات عامة للتمرين مع حالتك، وليست تشخيصًا أو علاجًا أو بديلًا عن طبيبك. أي قرار يخص الدواء أو الجرعة أو التحاليل هو قرار الطبيب وحده.",
+    clearance_needed: "يلزم إذن طبي قبل بدء البرنامج",
+    clearance_waiting: "وصل الطلب إلى الطبيب، بانتظار رده",
     clearance_ok: 'الطبيب وافق على البرنامج',
-    clearance_needed_text: 'حالتك محتاجة دكتور يشوفها ويكتب إن التمرين مناسب ليك. فريقك هيتواصل معاك.',
+    clearance_needed_text: "تحتاج حالتك إلى تقييم طبيب وتأكيد مكتوب بأن التمرين مناسب لك. سيتواصل معك فريقك.",
     clearance_ok_text: 'الطبيب راجع حالتك ووافق على البرنامج.',
-    coach_health_open: 'شوف الاحتياطات وعلامات التوقّف ›',
+    coach_health_open: "اطّلع على الاحتياطات وعلامات التوقّف ›",
     request_clearance_btn: 'اطلب إذن من الطبيب',
-    clearance_needed_coach: 'الحالة دي محتاجة طبيب يراجعها ويكتب إن التمرين مناسب. اكتب البرنامج عادي، بس ماتفعّلوش قبل ما الإذن يوصل.',
-    clearance_waiting_coach: 'الطلب اتبعت للطبيب في فريق العميل — مستني رده.',
-    clearance_ok_coach: 'الطبيب راجع الحالة ووافق. راجع ملاحظاته قبل ما تكتب.',
+    clearance_needed_coach: "تحتاج هذه الحالة إلى مراجعة طبيب وتأكيد مكتوب بأن التمرين مناسب. يمكنك إعداد البرنامج، لكن لا تفعّله قبل وصول الإذن.",
+    clearance_waiting_coach: "أُرسل الطلب إلى الطبيب في فريق العميل، بانتظار رده.",
+    clearance_ok_coach: "راجع الطبيب الحالة ووافق. راجع ملاحظاته قبل إعداد البرنامج.",
     clearance_doctor_note: 'ملاحظة الطبيب',
-    clearance_sent: 'الطلب اتبعت للطبيب',
-    clearance_request_text: 'طلب إذن طبي: {name} — الحالة: {list}. محتاج رأيك: التمرين مناسب؟ وفي حاجة ممنوعة؟',
+    clearance_sent: "أُرسل الطلب إلى الطبيب",
+    clearance_request_text: "طلب إذن طبي: {name}. الحالة: {list}. نحتاج إلى رأيك: هل التمرين مناسب؟ وهل توجد أنشطة ممنوعة؟",
     adh_health_flag: 'حالة خاصة',
-    team_search_ph: 'دوّر باسم المتخصص...',
-    team_no_match: 'مفيش متخصص بالاسم ده',
+    team_search_ph: "ابحث باسم المتخصص...",
+    team_no_match: "لا يوجد متخصص بهذا الاسم",
     team_picked_count: 'اخترت {n} من فريقك',
     recommended_short: 'مرشّح',
-    provider_profile_title: 'بروفايل المتخصص',
+    provider_profile_title: "الملف الشخصي للمتخصص",
     ps_clients: 'عميل',
     ps_reviews: 'تقييم',
     ps_rating: 'المتوسط',
     ps_certs: 'شهادات وخبرات',
-    ps_pick: 'اختاره لهذا التخصص',
-    ps_remove: 'شيله من فريقي',
-    ob_source_label: 'عرفت ADAM منين؟',
-    ob_source_other_ph: 'قولنا عرفتنا منين',
+    ps_pick: "اختره لهذا التخصص",
+    ps_remove: "احذفه من فريقي",
+    ob_source_label: "كيف عرفت ADAM؟",
+    ob_source_other_ph: "أخبرنا كيف عرفت بنا",
     src_instagram: 'إنستجرام',
     src_facebook: 'فيسبوك',
     src_tiktok: 'تيك توك',
     src_whatsapp: 'واتساب',
     src_youtube: 'يوتيوب',
     src_google: 'بحث جوجل',
-    src_friend: 'صاحب قالي',
+    src_friend: "أخبرني صديق",
     src_gym: 'الجيم',
-    src_other: 'حاجة تانية',
-    heard_from_label: 'عرفنا منين',
-    ob_ref_label: 'مين رشّحلك ADAM؟',
-    ob_ref_hint: 'لو حد من المدربين أو المتخصصين دلّك علينا، اختاره — عشان ياخد حقه.',
+    src_other: "شيء آخر",
+    heard_from_label: "كيف عرفنا",
+    ob_ref_label: "من رشّح لك ADAM؟",
+    ob_ref_hint: "إذا دلّك أحد المدربين أو المتخصصين علينا، فاختره ليحصل على حقه.",
     ob_ref_picked: 'ترشيح من: {name}',
     prov_clients: 'عميل',
     prov_referrals: 'ترشيح',
     prov_rating: 'تقييم',
-    prov_open_profile: 'شوف البروفيل',
+    prov_open_profile: "اعرض الملف الشخصي",
     open_clearance_btn: 'طلبات الإذن الطبي',
     clearance_screen_title: 'طلبات الإذن الطبي',
-    clearance_screen_hint: 'أي طبيب في المنصة يقدر يرد — مش لازم يكون هو طبيب العميل. قرارك بيوصل للمدرب والعميل فورًا.',
-    clearance_none: 'مفيش طلبات إذن',
-    clearance_none_pending: 'مفيش طلبات مستنية رد',
-    clr_filter_pending: 'مستنية رد',
-    clr_filter_answered: 'اترد عليها',
+    clearance_screen_hint: "يمكن لأي طبيب في المنصة الرد، وليس بالضرورة طبيب العميل. يصل قرارك إلى المدرب والعميل فورًا.",
+    clearance_none: "لا توجد طلبات إذن",
+    clearance_none_pending: "لا توجد طلبات بانتظار الرد",
+    clr_filter_pending: "بانتظار الرد",
+    clr_filter_answered: "تم الرد عليها",
     clr_filter_all: 'الكل',
-    clr_state_pending: 'مستني رد',
+    clr_state_pending: "بانتظار الرد",
     clr_state_cleared: 'موافق',
     clr_state_restricted: 'موافق بشروط',
     clr_state_denied: 'مرفوض حاليًا',
-    clr_state_none: 'من غير قرار',
+    clr_state_none: "دون قرار",
     clr_btn_cleared: 'موافق',
     clr_btn_restricted: 'موافق بشروط',
     clr_btn_denied: 'مرفوض حاليًا',
-    clr_note_ph: 'اكتب شروطك أو سببك — ده اللي المدرب هيشتغل بيه',
-    clr_need_note: 'اكتب الشروط أو السبب الأول',
-    clr_saved: 'قرارك اتسجّل ووصل للمدرب',
+    clr_note_ph: "اكتب شروطك أو السبب، فالمدرب سيعتمد عليها",
+    clr_need_note: "اكتب الشروط أو السبب أولًا",
+    clr_saved: "سُجّل قرارك ووصل إلى المدرب",
     clr_client_note: 'ملاحظة العميل',
     clr_from: 'الطلب من',
     clr_by: 'قرار',
     clearance_restricted: 'الطبيب وافق بشروط',
-    clearance_denied: 'الطبيب مش موافق على البرنامج دلوقتي',
-    clearance_restricted_coach: 'الطبيب وافق بشروط — اشتغل في حدودها بالظبط.',
-    clearance_denied_coach: 'الطبيب مش موافق دلوقتي. ماتفعّلش برنامج قبل ما يراجع تاني.',
-    clearance_restricted_text: 'دكتورك وافق على التمرين بشروط — فريقك عارفها وهيمشي عليها.',
-    clearance_denied_text: 'دكتورك شاف إن التمرين مش مناسب دلوقتي. فريقك هيتواصل معاك.',
+    clearance_denied: "الطبيب غير موافق على البرنامج حاليًا",
+    clearance_restricted_coach: "وافق الطبيب بشروط، التزم بها تمامًا.",
+    clearance_denied_coach: "الطبيب غير موافق حاليًا. لا تفعّل أي برنامج قبل مراجعته مجددًا.",
+    clearance_restricted_text: "وافق طبيبك على التمرين بشروط، وسيعمل فريقك وفقها.",
+    clearance_denied_text: "رأى طبيبك أن التمرين غير مناسب حاليًا. سيتواصل معك فريقك.",
     ob_cycle_label: 'أتابع دورتي الشهرية مع البرنامج',
     ob_cycle_last_label: 'أول يوم في آخر دورة',
     ob_cycle_len_label: 'طول دورتك بالأيام (المتوسط ٢٨)',
     cycle_day_of: 'اليوم {n}',
-    cycle_log_btn: 'دورتي بدأت النهاردة',
-    cycle_logged: 'اتسجّلت — البرنامج هيتقرا على أساسها',
-    cycle_train_title: 'التمرين في الفترة دي',
-    cycle_flags_title: 'دي علامات لازم تشوفي دكتور عشانها:',
+    cycle_log_btn: "بدأت دورتي اليوم",
+    cycle_logged: "تم التسجيل، وسيؤخذ ذلك في الاعتبار عند مراجعة البرنامج",
+    cycle_train_title: "التمرين خلال هذه الفترة",
+    cycle_flags_title: "هذه علامات تستدعي مراجعة الطبيب:",
     open_adherence_btn: 'لوحة الالتزام',
     adherence_title: 'لوحة الالتزام',
-    adherence_hint: 'آخر ٧ أيام — مين ماشي معاك ومين محتاج تكلّمه',
+    adherence_hint: "آخر ٧ أيام، من يلتزم ومن يحتاج إلى التواصل معه",
     adh_total: 'عميل',
-    adh_attention: 'محتاج انتباه',
-    adh_ok: 'ماشي تمام',
-    adh_filter_attention: 'محتاجين انتباه',
+    adh_attention: "يحتاج إلى انتباه",
+    adh_ok: "ملتزم",
+    adh_filter_attention: "يحتاجون إلى انتباه",
     adh_filter_all: 'الكل',
-    adh_filter_active: 'ماشيين تمام',
-    adh_none_attention: 'مفيش حد محتاج انتباه النهاردة',
-    adh_none: 'مفيش عملاء في القايمة دي',
-    adh_state_silent: 'ساكت',
-    adh_state_slipping: 'فاتر',
+    adh_filter_active: "ملتزمون",
+    adh_none_attention: "لا أحد يحتاج إلى انتباه اليوم",
+    adh_none: "لا يوجد عملاء في هذه القائمة",
+    adh_state_silent: "غير متفاعل",
+    adh_state_slipping: "قليل التفاعل",
     adh_state_active: 'نشط',
-    adh_never: 'مسجّلش أي حاجة لسه',
-    report_failed_src: 'اللي فشل: ',
-    adh_state_unknown: 'مش معروف',
-    adh_unread: 'ما قدرناش نقرا بيانات العميل ده، فحالته مش معروفة (مش معناها «ساكت»).',
-    adh_failed_src: 'اللي فشل قراءته: ',
-    adh_today: 'سجّل النهاردة',
-    adh_since: 'آخر نشاط من {n} يوم',
-    adh_waiting: 'مستني رد منك',
-    adh_waiting_many: 'مستني رد على {n} طلبات',
+    adh_never: "لم يسجّل أي شيء بعد",
+    report_failed_src: "ما تعذّر: ",
+    adh_state_unknown: "غير معروف",
+    adh_unread: "تعذّرت قراءة بيانات هذا العميل، لذا فحالته غير معروفة (ولا يعني ذلك أنه «غير متفاعل»).",
+    adh_failed_src: "تعذّرت قراءة: ",
+    adh_today: "سجّل اليوم",
+    adh_since: "آخر نشاط منذ {n} يوم",
+    adh_waiting: "بانتظار ردك",
+    adh_waiting_many: "بانتظار الرد على {n} طلبات",
     adh_trained: 'تمرين',
-    adh_logged: 'سجّل أكله',
+    adh_logged: "سجّل طعامه",
     adh_water: 'مياه/يوم',
     adh_open: 'افتح برنامجه',
     water_title: 'المياه',
     water_count: '{a} من {b} أكواب',
-    picker_title: 'ضيف صنف',
-    picker_today: 'النهارده',
-    picker_recent: 'آخر اللي سجّلته',
-    picker_more: 'عرض أكتر',
+    picker_title: "أضف صنفًا",
+    picker_today: "اليوم",
+    picker_recent: "أحدث تسجيلاتك",
+    picker_more: "عرض المزيد",
     picker_of: 'من',
-    picker_search_ph: 'دوّر على صنف...',
-    picker_add: 'ضيفه',
-    no_results: 'مفيش نتيجة — جرّب اسم تاني',
-    add_food_btn: '+ ضيف صنف للوجبة دي',
+    picker_search_ph: "ابحث عن صنف...",
+    picker_add: "أضفه",
+    no_results: "لا توجد نتيجة، جرّب اسمًا آخر",
+    add_food_btn: "+ أضف صنفًا إلى هذه الوجبة",
     extra_badge: 'زيادة',
-    mark_eaten: 'علّم إنك أكلته',
+    mark_eaten: "حدّد أنك تناولته",
     by_grams: 'بالجرام',
     approx_note: 'تقريبي',
-    meal_empty: 'مفيش حاجة في الوجبة دي',
-    fuel_left: 'سعر فاضل',
-    fuel_over: 'سعر زيادة',
+    meal_empty: "لا يوجد شيء في هذه الوجبة",
+    fuel_left: "سعرات متبقية",
+    fuel_over: "سعرات زائدة",
     fuel_summary: 'أكلت {a} · الخطة {b} · الهدف {c}',
-    week_streak_note: 'خلّصت {a} من {b} أيام الأسبوع ده',
-    week_streak_empty: 'لسه مفيش أيام تمرين الأسبوع ده',
+    week_streak_note: "أكملت {a} من {b} أيام هذا الأسبوع",
+    week_streak_empty: "لا توجد أيام تمرين هذا الأسبوع بعد",
     start_session_btn: '▶ ابدأ التمرين',
-    focus_close: 'اقفل',
+    focus_close: "أغلق",
     focus_prev: '‹ السابق',
     focus_next: 'التالي ›',
-    focus_finish: 'خلّصت',
+    focus_finish: "أتممت",
     focus_of: 'تمرين {a} من {b}',
-    focus_sets_left: 'فاضل {n} مجموعة — دوس على الخرزة بعد كل مجموعة',
-    focus_sets_done: 'خلّصت كل المجموعات',
+    focus_sets_left: "تبقّى {n} مجموعة. اضغط على الخرزة بعد كل مجموعة",
+    focus_sets_done: "أتممت جميع المجموعات",
     rest_timer_title: 'راحة',
     rest_add15: '+١٥ ثانية',
     rest_skip: 'تخطّي الراحة',
     rest_voice_off: 'اكتم الصوت',
     rest_voice_on: 'شغّل الصوت',
-    rest_cue_start: 'برافو. خد راحتك، فاضل {n} مجموعات',
-    rest_cue_start_1: 'برافو. خد راحتك، فاضل مجموعة واحدة',
-    rest_cue_10: 'فاضل عشر ثواني، جهّز نفسك',
-    rest_cue_go: 'يلا، المجموعة الجاية',
-    rest_cue_ex_done: 'عاش، خلّصت التمرين ده',
-    swap_btn: 'الأداة مش متاحة؟ بدّل التمرين',
-    swap_close: 'اقفل البدائل',
-    swap_hint: 'بدائل لنفس العضلة. اختار الأداة اللي عندك:',
+    rest_cue_start: "أحسنت. استرح، تبقّى {n} مجموعات",
+    rest_cue_start_1: "أحسنت. استرح، تبقّت مجموعة واحدة",
+    rest_cue_10: "تبقّت عشر ثوانٍ، استعد",
+    rest_cue_go: "لنبدأ المجموعة التالية",
+    rest_cue_ex_done: "أحسنت، أكملت هذا التمرين",
+    swap_btn: "الأداة غير متاحة؟ استبدل التمرين",
+    swap_close: "أغلق البدائل",
+    swap_hint: "بدائل للعضلة نفسها. اختر الأداة المتاحة لديك:",
     swap_any_equip: 'أي أداة',
-    swap_none: 'مفيش بديل مناسب في المكتبة للتمرين ده. اسأل مدربك في الشات.',
-    swap_using: 'إنت بتعمل بديل النهارده بدل "{name}". المجموعات بتتسجل على التمرين الأصلي.',
-    swap_back: 'رجّع التمرين الأصلي',
+    swap_none: "لا يوجد بديل مناسب لهذا التمرين في المكتبة. اسأل مدربك في المحادثة.",
+    swap_using: "تنفّذ اليوم بديلًا عن \"{name}\". تُسجّل المجموعات على التمرين الأصلي.",
+    swap_back: "استعد التمرين الأصلي",
     after_title: 'بعد التمرين',
-    after_protein_left: 'فاضلك حوالي {n} جم بروتين النهارده. دي وجبات من خطتك لسه ما اتسجلتش:',
-    after_lead: 'دي وجبات من خطتك لسه ما اتسجلتش:',
+    after_protein_left: "تبقّى لك نحو {n} جم بروتين اليوم. هذه وجبات من خطتك لم تُسجّل بعد:",
+    after_lead: "هذه وجبات من خطتك لم تُسجّل بعد:",
     after_meal_protein: '{n} جم بروتين',
-    after_open_food: 'افتح أكلي',
+    after_open_food: "افتح طعامي",
     fab_toggle_title: 'أدوات',
-    no_meals_title: 'اليوم ده من غير وجبات',
-    no_nutrition_title: 'لسه مفيش تغذية',
-    sess_badge_today: 'النهاردة',
+    no_meals_title: "هذا اليوم بلا وجبات",
+    no_nutrition_title: "لا توجد تغذية بعد",
+    sess_badge_today: "اليوم",
     sess_stat_ex: 'تمرين',
     sess_stat_sets: 'مجموعة',
     sess_stat_min: 'دقيقة',
@@ -2541,53 +2545,53 @@ const TEXT = {
     day_plan: 'برنامج يوم {day}',
     of_exercises: '{a} من {b} تمارين',
     well_done: 'أحسنت يا بطل',
-    remaining: 'لسه باقي {n} تمارين',
+    remaining: "تبقّى {n} تمارين",
 
     days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
     days_short: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
     days_mini: ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'],
 
     welcome_hero_title: 'برنامجك الرياضي والتأهيلي والغذائي، في مكان واحد',
-    welcome_hero_sub: 'ADAM بيجمّعلك التمرين والتأهيل والتغذية والاستشارة الطبية مع فريق متخصصين، وكله متابع خطوة بخطوة',
-    welcome_feature_training_title: 'تمرين مخصص ليك',
-    welcome_feature_training_desc: 'برنامج تدريب أسبوعي مقسّم بالتفصيل، وبتسجّل فيه أداءك الفعلي أول بأول',
+    welcome_hero_sub: "يجمع لك ADAM التمرين والتأهيل والتغذية والاستشارة الطبية مع فريق متخصصين، بمتابعة خطوة بخطوة",
+    welcome_feature_training_title: "تمرين مخصص لك",
+    welcome_feature_training_desc: "برنامج تدريب أسبوعي مفصّل، تسجّل فيه أداءك الفعلي باستمرار",
     welcome_feature_rehab_title: 'تأهيل من الإصابات',
-    welcome_feature_rehab_desc: 'برنامج تأهيل بمراحل واضحة، بيتابعه معاك متخصص تأهيل أو علاج طبيعي',
+    welcome_feature_rehab_desc: "برنامج تأهيل بمراحل واضحة، يتابعه معك متخصص تأهيل أو علاج طبيعي",
     welcome_feature_nutrition_title: 'خطة تغذية متكاملة',
-    welcome_feature_nutrition_desc: 'وجباتك محسوبة على مدار أسبوعك، وبتقدر تتابعها يوم بيوم',
+    welcome_feature_nutrition_desc: "وجباتك محسوبة لأسبوعك، ويمكنك متابعتها يومًا بيوم",
     welcome_feature_medical_title: 'استشارة طبية موثوقة',
-    welcome_feature_medical_desc: 'مكتبة طبية معتمدة من متخصصين، وحجز جلسات مع دكاترة وأخصائيين',
-    welcome_pillars_title: 'كل حاجة في مكان واحد',
-    welcome_pillars_sub: 'دوس على أي جزء تشوف تفاصيله',
-    welcome_pillars_note: 'الأجزاء دي كلها مجانية، وتقدر تتابعها مع مدربينا ومتخصصينا الفعليين — مش برنامج جاهز وخلاص',
-    welcome_pillar_training_week_title: 'أسبوعك هيتقسم كده',
+    welcome_feature_medical_desc: "مكتبة طبية معتمدة من متخصصين، وحجز جلسات مع أطباء وأخصائيين",
+    welcome_pillars_title: "كل شيء في مكان واحد",
+    welcome_pillars_sub: "اضغط على أي جزء لعرض تفاصيله",
+    welcome_pillars_note: "كل هذه الأجزاء مجانية، ويمكنك متابعتها مع مدربينا ومتخصصينا الفعليين، وليس برنامجًا جاهزًا فحسب",
+    welcome_pillar_training_week_title: "تقسيم أسبوعك",
     welcome_pillar_training_line_1: 'يوم 1 — تمرين الجزء العلوي (دفع وسحب)',
     welcome_pillar_training_line_2: 'يوم 2 — تمرين الجزء السفلي (أرجل وكور)',
     welcome_pillar_training_line_3: 'يوم 3 — راحة نشطة أو كارديو خفيف',
     welcome_pillar_training_line_4: 'يوم 4 — تمرين كامل الجسم + قياس الأداء',
-    welcome_pillar_training_stat: 'متوسط 4 أيام تدريب أسبوعيًا، وكل مجموعة وتكرار متسجل ومحسوب أول بأول',
-    welcome_pillar_training_team: 'بيتابعك مدرب رياضي معتمد وبيعدّل برنامجك حسب أدائك الفعلي',
-    welcome_pillar_rehab_week_title: 'خطة تأهيلك بتتقسم على مراحل واضحة',
+    welcome_pillar_training_stat: "متوسط 4 أيام تدريب أسبوعيًا، مع تسجيل كل مجموعة وتكرار واحتسابهما باستمرار",
+    welcome_pillar_training_team: "يتابعك مدرب رياضي معتمد ويعدّل برنامجك وفق أدائك الفعلي",
+    welcome_pillar_rehab_week_title: "تُقسّم خطة تأهيلك إلى مراحل واضحة",
     welcome_pillar_rehab_line_1: 'يوم 1 — تمارين مرونة وتنشيط للمنطقة المصابة',
     welcome_pillar_rehab_line_2: 'يوم 2 — تمارين تقوية تدريجية تحت متابعة',
     welcome_pillar_rehab_line_3: 'يوم 3 — تقييم الألم والتقدّم مع المتخصص',
-    welcome_pillar_rehab_line_4: 'يوم 4 — رجوع تدريجي للحركة الطبيعية أو الرياضة',
-    welcome_pillar_rehab_stat: 'كل مرحلة بتتفتح لما تجهز للي بعدها، ومفيش قفزة تسبب إصابة تانية',
-    welcome_pillar_rehab_team: 'بيتابعك متخصص تأهيل أو علاج طبيعي وبيراجع حالتك أول بأول',
-    welcome_pillar_nutrition_week_title: 'أكلك محسوب على مدار أسبوعك بالكامل',
+    welcome_pillar_rehab_line_4: "يوم 4، عودة تدريجية للحركة الطبيعية أو الرياضة",
+    welcome_pillar_rehab_stat: "تُفتح كل مرحلة عندما تصبح جاهزًا للتالية، دون انتقال مفاجئ يسبب إصابة أخرى",
+    welcome_pillar_rehab_team: "يتابعك متخصص تأهيل أو علاج طبيعي ويراجع حالتك باستمرار",
+    welcome_pillar_nutrition_week_title: "طعامك محسوب طوال أسبوعك",
     welcome_pillar_nutrition_line_1: 'يوم البداية — حساب احتياجك اليومي من السعرات',
     welcome_pillar_nutrition_line_2: '3 إلى 5 وجبات في اليوم حسب مواعيدك ونشاطك',
     welcome_pillar_nutrition_line_3: 'متابعة يومية للسعرات والبروتين والكارب والدهون',
     welcome_pillar_nutrition_line_4: 'تعديل الخطة أسبوعيًا حسب وزنك وتقدّمك',
-    welcome_pillar_nutrition_stat: 'كل وجبة ليها سعرات وماكروز محسوبة بالظبط على احتياجك',
-    welcome_pillar_nutrition_team: 'بيتابعك أخصائي تغذية وبيعدّل خطتك حسب نتيجتك',
+    welcome_pillar_nutrition_stat: "لكل وجبة سعرات وماكروز محسوبة بدقة وفق احتياجك",
+    welcome_pillar_nutrition_team: "يتابعك أخصائي تغذية ويعدّل خطتك وفق نتيجتك",
     welcome_pillar_medical_week_title: 'دعمك الطبي متاح طول الأسبوع',
-    welcome_pillar_medical_line_1: 'مكتبة طبية مراجَعة من دكاترة ومتخصصين',
-    welcome_pillar_medical_line_2: 'تقدر تحجز جلسة استشارة مع دكتور أو أخصائي في تخصصه',
+    welcome_pillar_medical_line_1: "مكتبة طبية مراجَعة من أطباء ومتخصصين",
+    welcome_pillar_medical_line_2: "يمكنك حجز جلسة استشارة مع طبيب أو أخصائي في تخصصه",
     welcome_pillar_medical_line_3: 'تسجّل أي إصابة أو ألم وتوصل للمتخصص المناسب فورًا',
     welcome_pillar_medical_line_4: 'متابعة مستمرة لحالتك الطبية مع فريقك',
     welcome_pillar_medical_stat: 'كل استشارة ومقال في المكتبة مراجَع من متخصص فعلي',
-    welcome_pillar_medical_team: 'بيتابعك دكتور أو أخصائي حسب حالتك (تأهيل، تغذية علاجية، إصابات، أو غيرها)',
+    welcome_pillar_medical_team: "يتابعك طبيب أو أخصائي وفق حالتك (تأهيل أو تغذية علاجية أو إصابات أو غيرها)",
     welcome_samples_title: 'لمحة من مكتبة التمارين',
     welcome_sample_ex_1_name: 'سكوات بار',
     welcome_sample_ex_1_detail: '4 مجموعات × 8 تكرارات',
@@ -2597,97 +2601,97 @@ const TEXT = {
     welcome_sample_ex_3_detail: '3 مجموعات × 6 تكرارات',
     welcome_sample_ex_4_name: 'بلانك',
     welcome_sample_ex_4_detail: '3 مجموعات × 40 ثانية',
-    welcome_program_title: 'شكل برنامجك هيبقى إزاي',
+    welcome_program_title: "كيف سيكون برنامجك",
     welcome_program_day_title: 'يوم 1 — الجزء العلوي',
-    welcome_program_line_1: 'إحماء عام — 8 دقايق',
+    welcome_program_line_1: "إحماء عام، 8 دقائق",
     welcome_program_line_2: 'ضغط بنش — 4×10',
     welcome_program_line_3: 'سحب أرضي — 4×10',
     welcome_program_line_4: 'كتف دمبل — 3×12',
-    trust_item_real_team: 'فريق متخصصين حقيقي وراك، مش خوارزمية بس',
-    trust_item_private: 'بياناتك ومتابعتك خاصة بيك وبفريقك بس',
-    trust_item_medical: 'محتوى تأهيلي من فريق متخصصين — للتثقيف ومش بديل عن الطبيب',
-    trust_stat_clients: '+{n} عميل بيتابعوا برنامجهم دلوقتي',
-    how_it_works_title: 'هيبقى إزاي؟',
-    how_it_works_step1_title: 'سجّل واحكيلنا عن هدفك',
+    trust_item_real_team: "فريق متخصصين حقيقي يدعمك، وليس خوارزمية فقط",
+    trust_item_private: "بياناتك ومتابعتك خاصة بك وبفريقك فقط",
+    trust_item_medical: "محتوى تأهيلي من فريق متخصصين للتثقيف، وليس بديلًا عن الطبيب",
+    trust_stat_clients: "+{n} عميل يتابعون برنامجهم الآن",
+    how_it_works_title: "كيف سيكون؟",
+    how_it_works_step1_title: "سجّل وأخبرنا عن هدفك",
     how_it_works_step1_text: 'هدفك، رياضتك، وأي إصابة.',
-    how_it_works_step2_title: 'هيتظبطلك برنامج فعلي',
-    how_it_works_step2_text: 'متخصص حقيقي بيكتبه بإيده — مش برنامج جاهز للكل.',
+    how_it_works_step2_title: "سيُعدّ لك برنامج فعلي",
+    how_it_works_step2_text: "يكتبه متخصص حقيقي بنفسه، وليس برنامجًا جاهزًا للجميع.",
     how_it_works_step3_title: 'تابع وعدّل أسبوعيًا',
-    how_it_works_step3_text: 'بتسجّل تقدمك، وفريقك بيعدّل معاك.',
-    welcome_audience_title: 'ده مناسب لمين؟',
-    welcome_audience_1: 'راجع من إصابة ومحتاج تأهيل مضبوط',
-    welcome_audience_2: 'مبتدئ عايز يبدأ صح',
-    welcome_audience_3: 'بتستعد لموسم أو بطولة',
-    welcome_audience_4: 'عايز تغذية مع أخصائي فعلي',
+    how_it_works_step3_text: "تسجّل تقدّمك، ويعدّل فريقك البرنامج معك.",
+    welcome_audience_title: "لمن يناسب هذا؟",
+    welcome_audience_1: "تعود بعد إصابة وتحتاج إلى تأهيل مناسب",
+    welcome_audience_2: "مبتدئ يريد بداية سليمة",
+    welcome_audience_3: "تستعد لموسم أو بطولة",
+    welcome_audience_4: "تريد تغذية مع أخصائي فعلي",
     welcome_stories_title: 'قبل وبعد',
     story_before_label: 'قبل',
     story_after_label: 'بعد',
     welcome_team_title: 'فريقك المتخصص',
     welcome_faq_title: 'أسئلة شائعة',
-    welcome_lead_title: 'لسه مش متأكد؟ اتكلم مع فريقنا الأول',
-    welcome_lead_sub: 'هنرد عليك بنفسنا',
+    welcome_lead_title: "لم تتأكد بعد؟ تواصل مع فريقنا أولًا",
+    welcome_lead_sub: "سنرد عليك بأنفسنا",
     lead_name_ph: 'اسمك',
-    lead_contact_ph: 'رقم تليفونك أو إيميلك',
-    lead_message_ph: 'سؤالك أو أي حاجة عاوز تقولها (اختياري)',
-    lead_submit_btn: 'ابعت',
-    lead_submitted_msg: 'وصلت رسالتك — هيتواصل معاك فريقنا قريب',
-    need_lead_fields: 'اكتب اسمك ورقم تليفونك أو إيميلك',
-    provider_apply_title: 'مدرب أو متخصص وعايز تنضم لينا؟',
-    provider_apply_sub: 'هنراجع طلبك ونرجعلك',
+    lead_contact_ph: "رقم هاتفك أو بريدك الإلكتروني",
+    lead_message_ph: "سؤالك أو أي شيء تريد إخبارنا به (اختياري)",
+    lead_submit_btn: "أرسل",
+    lead_submitted_msg: "وصلت رسالتك، وسيتواصل معك فريقنا قريبًا",
+    need_lead_fields: "اكتب اسمك ورقم هاتفك أو بريدك الإلكتروني",
+    provider_apply_title: "هل أنت مدرب أو متخصص وتريد الانضمام إلينا؟",
+    provider_apply_sub: "سنراجع طلبك ونرد عليك",
     provider_apply_name_ph: 'اسمك',
-    provider_apply_email_ph: 'إيميلك',
-    provider_apply_contact_ph: 'رقم تليفونك (اختياري)',
+    provider_apply_email_ph: "بريدك الإلكتروني",
+    provider_apply_contact_ph: "رقم هاتفك (اختياري)",
     provider_apply_message_ph: 'خبرتك أو شهاداتك (اختياري)',
-    provider_apply_submitted_msg: 'وصل طلبك — هنراجعه ونرجعلك بالرد قريب',
-    need_provider_apply_fields: 'اكتب اسمك وإيميلك واختر تخصصك',
+    provider_apply_submitted_msg: "وصل طلبك، وسنراجعه ونرد عليك قريبًا",
+    need_provider_apply_fields: "اكتب اسمك وبريدك الإلكتروني واختر تخصصك",
     admin_provider_apps_title: 'طلبات انضمام مدربين ومتخصصين',
-    admin_provider_apps_hint: 'راجع بيانات كل طلب، ولو موافق دوس "قبول" وهيتضاف كمتخصص تلقائي بنفس الإيميل والتخصص اللي كتبهم',
-    provider_apps_empty: 'مفيش طلبات انضمام لسه',
+    admin_provider_apps_hint: "راجع بيانات كل طلب. وإذا وافقت فاضغط على \"قبول\"، وسيُضاف تلقائيًا كمتخصص بالبريد الإلكتروني والتخصص اللذين أدخلهما",
+    provider_apps_empty: "لا توجد طلبات انضمام بعد",
     provider_app_status_pending: 'قيد المراجعة',
-    provider_app_status_approved: 'اتوافق عليه',
-    provider_app_status_rejected: 'اترفض',
+    provider_app_status_approved: "تمت الموافقة عليه",
+    provider_app_status_rejected: "رُفض",
     provider_app_approve_btn: 'قبول',
     provider_app_reject_btn: 'رفض',
-    provider_app_approved_msg: 'تمام، اتضاف كمتخصص جديد',
-    faq_q1: 'فيه مدرب حقيقي وراه ولا الموضوع كله برنامج آلي؟',
-    faq_a1: 'فيه فريق حقيقي — مدرب أو متخصص بيشوف حالتك بنفسه ويبني ويعدّل برنامجك. المنصة بتنظّم المتابعة، مش بتحل محل الفريق.',
-    faq_q2: 'ينفع أستخدمه لو عندي إصابة حالية؟',
-    faq_a2: 'أيوه، من أهداف المنصة إنها تدعم حالات التأهيل من الإصابات. تقدر تسجّل إصابتك وتتابع مع متخصص تأهيل مناسب لحالتك.',
-    faq_q3: 'إزاي بادفع؟',
-    faq_a3: 'الموقع مجاني دلوقتي. لما نفعّل الاشتراكات هنعلن الأسعار والمدة قبل أي دفع، وساعتها بتختار خطة وتدفع بفودافون كاش أو إنستاباي أو تحويل بنكي، وفريقك بيأكد الاشتراك بعد استلام الدفع.',
-    faq_q4: 'ينفع ألغي الاشتراك في أي وقت؟',
-    faq_a4: 'أيوه، مفيش التزام طويل. تقدر تلغي في أي وقت، والاشتراك بيكمل لحد آخر فترة دفعت عنها ومفيش استرداد عن الفترة الجارية. لو حصل خطأ في الدفع بنرجّع المبلغ كامل.',
-    faq_q5: 'بياناتي وتقييماتي الطبية آمنة؟',
-    faq_a5: 'بياناتك وأي تقييم أو تقرير طبي بتضيفه بيبقى متاح ليك وللمتخصصين المتابعين حالتك، ولفريق إدارة ADAM لأغراض الدعم والإدارة بس. ومش بيظهر لأي مستخدم تاني.',
-    welcome_cta_title: 'جاهز تبدأ؟',
-    welcome_cta_note: 'مجاني دلوقتي — سجّل بإيميلك وابدأ',
+    provider_app_approved_msg: "أُضيف كمتخصص جديد",
+    faq_q1: "هل يتابعني مدرب حقيقي أم يعتمد كل شيء على برنامج آلي؟",
+    faq_a1: "يوجد فريق حقيقي من المدربين والمتخصصين يراجع حالتك بنفسه ويُعدّ برنامجك ويعدّله. المنصة تنظّم المتابعة ولا تحل محل الفريق.",
+    faq_q2: "هل يمكنني استخدامه مع إصابة حالية؟",
+    faq_a2: "نعم، من أهداف المنصة دعم التأهيل من الإصابات. يمكنك تسجيل إصابتك والمتابعة مع متخصص تأهيل مناسب لحالتك.",
+    faq_q3: "كيف أدفع؟",
+    faq_a3: "الموقع مجاني حاليًا. عند تفعيل الاشتراكات، سنعلن الأسعار والمدة قبل أي دفع. ويمكنك حينها اختيار خطة والدفع بفودافون كاش أو إنستاباي أو تحويل بنكي، ويؤكّد فريقك الاشتراك بعد استلام الدفع.",
+    faq_q4: "هل يمكنني إلغاء الاشتراك في أي وقت؟",
+    faq_a4: "نعم، لا يوجد التزام طويل. يمكنك الإلغاء في أي وقت، ويستمر الاشتراك حتى نهاية الفترة المدفوعة دون استرداد عن الفترة الجارية. وإذا حدث خطأ في الدفع، فنرد المبلغ كاملًا.",
+    faq_q5: "هل بياناتي وتقييماتي الطبية آمنة؟",
+    faq_a5: "تتاح بياناتك وأي تقييم أو تقرير طبي تضيفه لك وللمتخصصين المتابعين لحالتك، ولفريق إدارة ADAM لأغراض الدعم والإدارة فقط. ولا تظهر لأي مستخدم آخر.",
+    welcome_cta_title: "هل أنت جاهز للبدء؟",
+    welcome_cta_note: "مجاني الآن، سجّل ببريدك الإلكتروني وابدأ",
     place_apply_title: 'عندك متجر أو جيم أو نادي؟',
-    place_apply_sub: 'تسجيل الأماكن لسه بيتجهّز ومش متاح دلوقتي. لو عندك جيم أو نادي أو متجر، ابعتلنا بياناتك على الإيميل ونرد عليك لما يفتح.',
-    place_apply_btn: 'ابعتلنا على الإيميل',
+    place_apply_sub: "تسجيل الأماكن قيد الإعداد وغير متاح الآن. إذا كان لديك جيم أو نادٍ أو متجر، فأرسل بياناتك إلى بريدنا الإلكتروني لنرد عليك عند إتاحته.",
+    place_apply_btn: "راسلنا عبر البريد الإلكتروني",
     welcome_start_btn: 'ابدأ مجانًا',
-    welcome_guest_btn: 'جرّب من غير حساب',
-    welcome_guest_note: 'اتفرّج وجرّب وبياناتك على جهازك — الإيميل بعدين لو حبيت',
+    welcome_guest_btn: "جرّب دون حساب",
+    welcome_guest_note: "شاهد وجرّب، وستظل بياناتك على جهازك. يمكنك إضافة البريد الإلكتروني لاحقًا إن رغبت",
     welcome_login_hint: 'عندك حساب بالفعل؟',
-    welcome_login_link: 'سجّل دخول',
-    back_to_welcome: '‹ الرئيسية',
+    welcome_login_link: "سجّل الدخول",
+    back_to_welcome: 'الرئيسية',
 
     trial_banner_text: 'باقي {n} يوم من تجربتك المجانية',
     trial_ended_title: 'انتهت فترة تجربتك المجانية',
-    trial_ended_message: 'جربت ADAM لمدة 30 يوم كاملة. تواصل مع فريقك أو مدربك عشان تكمل.',
+    trial_ended_message: "جرّبت ADAM لمدة 30 يوم كاملة. تواصل مع فريقك أو مدربك للمتابعة.",
 
     recommended_badge: 'موصى به',
     active_now_badge: 'نشط مؤخرًا',
     change_team_btn: 'غيّر فريقك',
-    team_edit_title: 'اختار فريقك',
-    open_chat_btn: 'الشات',
+    team_edit_title: "اختر فريقك",
+    open_chat_btn: "المحادثة",
     open_chat_inbox_btn: 'المحادثات',
-    chat_title: 'الشات',
-    chat_ai_note: 'هيردّ عليك المساعد الذكي فورًا، ولو محتاج تفاصيل أكتر مدربك هيدخل يرد عليك بنفسه',
+    chat_title: "المحادثة",
+    chat_ai_note: "سيرد عليك المساعد الذكي فورًا، وإذا احتجت إلى تفاصيل إضافية فسيرد مدربك بنفسه",
     chat_input_ph: 'اكتب رسالتك...',
     chat_send_btn: 'إرسال',
     chat_inbox_title: 'المحادثات',
-    chat_inbox_empty: 'مفيش محادثات لسه',
-    chat_empty_note: 'ابعت أول رسالة وابدأ المحادثة',
+    chat_inbox_empty: "لا توجد محادثات بعد",
+    chat_empty_note: "أرسل رسالتك الأولى وابدأ المحادثة",
     chat_sender_coach: 'مدربك',
     chat_sender_ai: 'المساعد الذكي',
     chat_thread_with: 'المحادثة مع {name}',
@@ -2697,36 +2701,36 @@ const TEXT = {
     client_print_btn: 'طباعة / تصدير البرنامج',
     plan_for_squad: 'فريق: {name}',
     plan_for_client: 'العميل: {name}',
-    plan_new_hint: 'لسه مفيش مخطط — اختار قالب جاهز أو ابدأ تكتب بنفسك.',
-    plan_leave_unsaved: 'فيه تعديلات ماتحفظتش. تخرج من غير حفظ؟',
-    plan_readonly: 'المخطط ده للقراية بس — التعديل للمدرب الرئيسي. لو عندك تعديل ابعته كاقتراح من تبويب النقاش.',
+    plan_new_hint: "لا يوجد مخطط بعد. اختر قالبًا جاهزًا أو ابدأ الكتابة بنفسك.",
+    plan_leave_unsaved: "توجد تعديلات غير محفوظة. هل تريد الخروج دون حفظ؟",
+    plan_readonly: "هذا المخطط للقراءة فقط، والتعديل للمدرب الرئيسي. إذا كان لديك تعديل، فأرسله كاقتراح من تبويب النقاش.",
     plan_templates_btn: 'قوالب جاهزة',
     plan_save: 'احفظ المخطط',
-    plan_saved: 'المخطط اتحفظ',
-    plan_unsaved: 'فيه تعديلات ماتحفظتش',
-    plan_all_saved: 'كله محفوظ',
+    plan_saved: "حُفظ المخطط",
+    plan_unsaved: "توجد تعديلات غير محفوظة",
+    plan_all_saved: "جميع التعديلات محفوظة",
     plan_season: 'الموسم',
     plan_f_title: 'اسم المخطط',
     plan_f_start: 'بداية الموسم',
     plan_f_goal: 'الهدف',
     plan_goal_ph: 'مثلًا: كسر ١٠.٥ ث في ١٠٠م في بطولة الجمهورية',
-    plan_f_components: 'العناصر اللي بنشتغل عليها',
+    plan_f_components: "العناصر التي نعمل عليها",
     plan_add_comp: '+ عنصر',
-    plan_remove: 'شيل',
+    plan_remove: "احذف",
     plan_chart: 'شدة الحمل على مدار الموسم',
     plan_now_line: 'أسبوع {w} من {n} · {period} · {block}',
-    plan_today: 'النهارده',
-    plan_rest_today: 'النهارده راحة',
-    plan_starts_in: 'الموسم بيبدأ بعد {n} يوم',
-    plan_over: 'الموسم خلص',
+    plan_today: "اليوم",
+    plan_rest_today: "اليوم راحة",
+    plan_starts_in: "يبدأ الموسم بعد {n} يوم",
+    plan_over: "انتهى الموسم",
     plan_add_period: '+ فترة جديدة',
     plan_sessions_bank: 'بنك التمرينات ({n})',
     plan_used_n: 'مستخدمة {n} مرة',
     plan_items_word: 'تمرين',
     plan_edit: 'عدّل',
-    plan_view: 'شوف',
+    plan_view: "اعرض",
     plan_new_session: '+ تمرينة جديدة',
-    plan_client_tip: 'بعد ما تخلص الأسبوع، دوس «انقل الأسبوع لبرنامج العميل» عشان يظهر له في التمرين بتاعه بالتفصيل.',
+    plan_client_tip: "بعد إكمال الأسبوع، اضغط على «انقل الأسبوع لبرنامج العميل» ليظهر له بالتفصيل ضمن تمرينه.",
     plan_period_n: 'الفترة {n}',
     plan_weeks_n: '{n} أسبوع',
     plan_f_period_type: 'نوع الفترة',
@@ -2734,35 +2738,35 @@ const TEXT = {
     plan_f_block_name: 'اسم البلوك (الشهر)',
     plan_add_week: '+ أسبوع',
     plan_add_block: '+ بلوك',
-    plan_del_period: 'امسح الفترة',
-    plan_del_confirm: 'متأكد إنك عايز تمسح؟',
+    plan_del_period: "احذف الفترة",
+    plan_del_confirm: "هل أنت متأكد أنك تريد الحذف؟",
     plan_week_n: 'أسبوع {n}',
     plan_f_week_type: 'نوع الأسبوع',
     plan_f_load: 'الحمل',
     plan_rest_short: 'راحة',
     plan_f_week_note: 'ملاحظة الأسبوع',
-    plan_week_note_ph: 'مثلًا: اختبار ٣٠م طاير يوم الخميس',
+    plan_week_note_ph: "مثلًا: اختبار ٣٠م بسرعة طائرة يوم الخميس",
     plan_push_week: 'انقل الأسبوع لبرنامج العميل',
     plan_dup_week: 'كرّر الأسبوع',
-    plan_del_week: 'امسح الأسبوع',
-    plan_pick_session: 'اختار تمرينة اليوم ده',
+    plan_del_week: "احذف الأسبوع",
+    plan_pick_session: "اختر تمرين هذا اليوم",
     plan_rest_day: 'راحة',
     plan_min: 'د',
-    plan_edit_this: 'عدّل التمرينة دي',
-    plan_shared_confirm: 'التمرينة دي مستخدمة في {n} أيام. دوس «موافق» لو التعديل يسري على كل الأيام، أو «إلغاء» عشان تعمل نسخة لليوم ده بس.',
-    plan_session: 'تمرينة',
-    plan_f_session_title: 'اسم التمرينة',
+    plan_edit_this: "عدّل هذا التمرين",
+    plan_shared_confirm: "هذا التمرين مستخدم في {n} أيام. اضغط على «موافق» لتطبيق التعديل على جميع الأيام، أو «إلغاء» لإنشاء نسخة لهذا اليوم فقط.",
+    plan_session: "تمرين",
+    plan_f_session_title: "اسم التمرين",
     plan_f_duration: 'المدة (دقيقة)',
-    plan_f_session_goal: 'هدف التمرينة',
+    plan_f_session_goal: "هدف التمرين",
     plan_f_rpe: 'الشدة المتوقعة (RPE)',
     plan_items_n: 'التمارين ({n})',
     plan_add_from_lib: '+ من المكتبة',
-    plan_del_session: 'امسح التمرينة',
-    plan_unnamed: 'تمرين من غير اسم',
+    plan_del_session: "احذف التمرين",
+    plan_unnamed: "تمرين بلا اسم",
     plan_purpose: 'الغرض',
     plan_f_kind: 'النوع',
     plan_f_name: 'اسم التمرين',
-    plan_f_name_override: 'اسم تاني (اختياري)',
+    plan_f_name_override: "اسم آخر (اختياري)",
     plan_f_sets: 'مجموعات',
     plan_f_reps: 'تكرارات',
     plan_f_distance: 'المسافة',
@@ -2776,64 +2780,64 @@ const TEXT = {
     plan_f_format: 'شكل الـ WOD',
     plan_f_component: 'العنصر',
     plan_f_purpose: 'الغرض من التمرين',
-    plan_purpose_ph: 'ليه التمرين ده؟ مثلًا: تطوير مرحلة التسارع أول ٣٠م',
+    plan_purpose_ph: "ما هدف هذا التمرين؟ مثلًا: تطوير مرحلة التسارع في أول ٣٠م",
     plan_f_note: 'ملاحظة للاعب',
-    plan_note_ph: 'مثلًا: خليك مايل لقدام أول ١٠ خطوات',
-    plan_up: 'لفوق',
-    plan_down: 'لتحت',
+    plan_note_ph: "مثلًا: حافظ على الميل إلى الأمام في أول ١٠ خطوات",
+    plan_up: "إلى أعلى",
+    plan_down: "إلى أسفل",
     plan_dup: 'كرّر',
     plan_templates_title: 'قوالب مواسم جاهزة',
-    plan_tpl_search: 'دوّر على قالب…',
-    plan_tpl_none: 'مفيش قوالب للرياضة دي لسه',
+    plan_tpl_search: "ابحث عن قالب…",
+    plan_tpl_none: "لا توجد قوالب لهذه الرياضة بعد",
     plan_lv_beginner: 'مبتدئ',
     plan_lv_intermediate: 'متوسط',
     plan_lv_advanced: 'متقدم',
     plan_per_week: '{n} تمرينات في الأسبوع',
-    plan_use_tpl: 'استخدم القالب ده',
-    plan_replace_confirm: 'القالب هيحل مكان المخطط الحالي. متأكد؟',
-    plan_tpl_applied: 'القالب اتطبّق — عدّل اللي عايزه ودوس «احفظ المخطط».',
-    plan_push_confirm: 'هننقل أسبوع {n} لبرنامج العميل مكان الأيام الحالية. تكمل؟',
-    plan_pushed: 'أسبوع {n} اتنقل لبرنامج العميل',
+    plan_use_tpl: "استخدم هذا القالب",
+    plan_replace_confirm: "سيحل القالب محل المخطط الحالي. هل أنت متأكد؟",
+    plan_tpl_applied: "طُبّق القالب. عدّل ما تريد واضغط على «احفظ المخطط».",
+    plan_push_confirm: "سننقل أسبوع {n} إلى برنامج العميل بدلًا من الأيام الحالية. هل تريد المتابعة؟",
+    plan_pushed: "نُقل أسبوع {n} إلى برنامج العميل",
     plan_week_goal: 'هدف المرحلة',
-    plan_today_details: 'تفاصيل تمرينة النهارده',
+    plan_today_details: "تفاصيل تمرين اليوم",
     plan_target: 'المستهدف',
     plan_sets_word: 'مجموعات',
     plan_of_1rm: 'من أقصى وزن',
     plan_of_vmax: 'من أقصى سرعة',
-    plan_of_best: 'من أحسن زمن',
+    plan_of_best: "من أفضل زمن",
     plan_open_detailed: 'افتح المخطط الموسمي التفصيلي',
-    plan_create_detailed: 'اعمل مخطط موسمي تفصيلي (فترات وأسابيع وتمارين)',
-    plan_squad_uses_plan: 'الفريق ماشي على المخطط الموسمي — جلسة كل يوم بتيجي منه تلقائي.',
+    plan_create_detailed: "أنشئ مخططًا موسميًا مفصّلًا (فترات وأسابيع وتمارين)",
+    plan_squad_uses_plan: "يتبع الفريق المخطط الموسمي، وتُحدّد جلسة كل يوم منه تلقائيًا.",
     cl_f_all: 'الكل',
-    cl_f_injury: 'عندهم إصابة',
-    cl_f_new: 'جداد',
-    cl_more: 'اعرض {n} كمان (فاضل {left})',
+    cl_f_injury: "لديهم إصابة",
+    cl_f_new: "جدد",
+    cl_more: "اعرض {n} إضافية (المتبقّي {left})",
     cl_count: 'ظاهر {shown} من {total}',
-    chat_team_sub: 'كل فريقك + المساعد الذكي',
-    chat_team_sub_coach: 'جروب الفريق مع العميل',
+    chat_team_sub: "فريقك بالكامل والمساعد الذكي",
+    chat_team_sub_coach: "محادثة الفريق مع العميل",
     chat_team_of: 'فريق {name}',
     chat_private: 'محادثة خاصة',
     chat_say_hi: 'ابدأ المحادثة',
-    chat_you: 'انت',
-    chat_today: 'النهارده',
-    chat_yesterday: 'امبارح',
-    chat_sticker_msg: 'استيكر',
-    chat_emoji_btn: 'إيموجي واستيكرات',
-    chat_stickers_tab: 'استيكرات ADAM',
+    chat_you: "أنت",
+    chat_today: "اليوم",
+    chat_yesterday: "أمس",
+    chat_sticker_msg: "ملصق",
+    chat_emoji_btn: "رموز تعبيرية وملصقات",
+    chat_stickers_tab: "ملصقات ADAM",
     chat_new_btn: 'محادثة جديدة',
-    chat_pick_client: 'اختار العميل اللي عايز تكلّمه',
-    chat_search_ph: 'دوّر على محادثة',
-    coach_chat_btn: 'كلّمه',
+    chat_pick_client: "اختر العميل الذي تريد محادثته",
+    chat_search_ph: "ابحث عن محادثة",
+    coach_chat_btn: "تواصل معه",
     open_subscription_btn: 'الاشتراك',
     open_provider_subscription_btn: 'اشتراكي',
     provider_subscription_title: 'اشتراكك كمتخصص',
-    provider_sub_banner_text: 'اشتراكك كمتخصص لسه مش مفعّل — البرنامج هيفضل شغال عادي، بس يفضل تفعّله عشان تدعم استمرارية المنصة',
-    provider_sub_banner_btn: 'اشترك دلوقتي',
-    provider_no_plans: 'لسه مفيش خطط اشتراك متاحة لتخصصك — تواصل مع صاحب المنصة',
+    provider_sub_banner_text: "اشتراكك كمتخصص غير مفعّل بعد. سيستمر البرنامج في العمل، لكن يُفضّل تفعيله لدعم استمرارية المنصة",
+    provider_sub_banner_btn: "اشترك الآن",
+    provider_no_plans: "لا توجد خطط اشتراك متاحة لتخصصك بعد. تواصل مع صاحب المنصة",
     subscription_title: 'اشتراكك',
     subscription_status_trial: 'تجربة مجانية — باقي {n} يوم',
-    subscription_status_active: 'اشتراك فعّال لغاية {date}',
-    subscription_status_none: 'مفيش اشتراك فعّال حاليًا',
+    subscription_status_active: "اشتراك فعّال حتى {date}",
+    subscription_status_none: "لا يوجد اشتراك فعّال حاليًا",
     subscription_status_blocked: 'الوصول متوقف حاليًا',
     plans_title: 'خطط الاشتراك',
     plan_price_label: '{price} جنيه',
@@ -2846,7 +2850,7 @@ const TEXT = {
     plan_duration_suffix_3: '/ كل 3 شهور',
     plan_duration_suffix_6: '/ كل 6 شهور',
     plan_duration_suffix_12: '/ سنويًا',
-    choose_plan_btn: 'اشترك في الخطة دي',
+    choose_plan_btn: "اشترك في هذه الخطة",
     payment_method_label: 'طريقة الدفع',
     payment_method_vodafone: 'فودافون كاش',
     payment_method_instapay: 'إنستاباي',
@@ -2854,58 +2858,58 @@ const TEXT = {
     payment_reference_ph: 'رقم العملية / المرجع',
     payment_note_ph: 'أي ملاحظة (اختياري)',
     submit_payment_btn: 'أرسل تأكيد الدفع',
-    payment_submitted_msg: 'تم إرسال طلبك — هيتراجع ويتفعّل الاشتراك قريب',
-    need_payment_fields: 'اختار خطة وطريقة الدفع واكتب رقم العملية',
-    pending_payment_note: 'طلب دفعك قيد المراجعة — هيتفعّل الاشتراك بمجرد التأكيد',
-    payment_rejected_note: 'للأسف طلب الدفع اتراجع — تقدر تبعت تاني برقم عملية صحيح',
-    payment_settings_note: 'حوّل قيمة الخطة على أي وسيلة من دول، وابعت رقم العملية تحت',
-    no_payment_settings: 'وسائل الدفع لسه مش متجهزة — تواصل مع فريقك',
+    payment_submitted_msg: "أُرسل طلبك، وسيُراجع ويُفعّل الاشتراك قريبًا",
+    need_payment_fields: "اختر خطة وطريقة دفع واكتب رقم العملية",
+    pending_payment_note: "طلب دفعك قيد المراجعة. سيُفعّل الاشتراك بمجرد التأكيد",
+    payment_rejected_note: "رُفض طلب الدفع. يمكنك إعادة الإرسال برقم عملية صحيح",
+    payment_settings_note: "حوّل قيمة الخطة بإحدى هذه الوسائل، وأرسل رقم العملية أدناه",
+    no_payment_settings: "وسائل الدفع غير جاهزة بعد. تواصل مع فريقك",
     access_blocked_title: 'تم إيقاف الوصول مؤقتًا',
     access_blocked_message: 'تواصل مع الإدارة لمعرفة التفاصيل',
-    provider_blocked_message: 'تم إيقاف حسابك مؤقتًا من الإدارة — تواصل معانا لمعرفة التفاصيل',
+    provider_blocked_message: "أوقفت الإدارة حسابك مؤقتًا. تواصل معنا لمعرفة التفاصيل",
     open_admin_btn: 'لوحة التحكم',
     admin_panel_title: 'لوحة التحكم',
     admin_access_title: 'إدارة الوصول',
-    admin_access_hint: 'دوّر بإيميل أي عميل أو متخصص عشان تمدّله أو توقف وصوله',
-    admin_access_email_ph: 'الإيميل',
+    admin_access_hint: "ابحث ببريد أي عميل أو متخصص لتمديد وصوله أو إيقافه",
+    admin_access_email_ph: "البريد الإلكتروني",
     admin_access_lookup_btn: 'ابحث',
-    admin_access_not_found: 'مفيش حساب بالإيميل ده',
+    admin_access_not_found: "لا يوجد حساب بهذا البريد الإلكتروني",
     admin_access_found_client: 'عميل',
     admin_access_found_provider: 'متخصص',
-    admin_access_extend_label: 'امنح وصول لغاية تاريخ',
+    admin_access_extend_label: "امنح وصولًا حتى تاريخ",
     admin_access_extend_btn: 'تمديد',
     admin_access_block_btn: 'إيقاف الوصول',
     admin_access_unblock_btn: 'إلغاء الإيقاف',
     admin_access_clear_btn: 'إلغاء أي تمديد يدوي',
-    admin_access_current_none: 'مفيش تمديد أو إيقاف يدوي حاليًا',
-    admin_access_current_until: 'وصول ممدود لغاية {date}',
+    admin_access_current_none: "لا يوجد تمديد أو إيقاف يدوي حاليًا",
+    admin_access_current_until: "وصول ممدّد حتى {date}",
     admin_access_current_blocked: 'الوصول متوقف يدويًا',
     admin_provider_plans_title: 'خطط اشتراك المتخصصين',
-    admin_provider_plans_hint: 'اختار تخصص معيّن أو "كل التخصصات" — لو المتخصص عنده أكتر من خطة متاحة له، هيشوفهم كلهم ويختار',
+    admin_provider_plans_hint: "اختر تخصصًا معيّنًا أو \"كل التخصصات\". إذا توفرت للمتخصص أكثر من خطة، فستظهر له جميعها ليختار",
     admin_add_provider_plan_btn: 'إضافة خطة جديدة',
-    admin_payments_hint: 'طلبات العملاء والمتخصصين مع بعض',
+    admin_payments_hint: "طلبات العملاء والمتخصصين معًا",
     provider_plan_specialty_all: 'كل التخصصات',
-    provider_plan_saved: 'اتحفظت الخطة',
-    confirm_delete_provider_plan: 'تحذف خطة الاشتراك دي؟',
-    need_provider_plan_fields: 'اختار تخصص واكتب اسم وسعر الخطة على الأقل',
+    provider_plan_saved: "حُفظت الخطة",
+    confirm_delete_provider_plan: "هل تريد حذف خطة الاشتراك هذه؟",
+    need_provider_plan_fields: "اختر تخصصًا واكتب اسم الخطة وسعرها على الأقل",
     admin_leads_title: 'رسائل تواصل من الصفحة الرئيسية',
-    admin_leads_hint: 'زوار عاوزين يتكلموا مع الفريق قبل ما يسجّلوا — رد عليهم بتليفون أو واتساب',
-    leads_empty: 'مفيش رسائل تواصل لسه',
-    lead_contacted_label: 'اتم التواصل معاه',
+    admin_leads_hint: "زوار يريدون التواصل مع الفريق قبل التسجيل. رد عليهم بالهاتف أو واتساب",
+    leads_empty: "لا توجد رسائل تواصل بعد",
+    lead_contacted_label: "تم التواصل معه",
     stories_admin_title: 'قصص نجاح (قبل وبعد)',
-    stories_admin_hint: 'بتتعرض في الصفحة الرئيسية — تضيف بس صور عميل وافق كتابيًا على النشر، وتقدر تخفيها في أي وقت',
+    stories_admin_hint: "تُعرض في الصفحة الرئيسية. أضف صور عميل وافق كتابيًا على النشر فقط، ويمكنك إخفاؤها في أي وقت",
     story_before_image: 'صورة قبل',
     story_after_image: 'صورة بعد',
-    story_caption_ph: 'وصف مختصر (اختياري) — زي "3 شهور تدريب"',
-    story_consent_label: 'العميل وافق كتابيًا إن الصور دي تتنشر في الصفحة الرئيسية',
+    story_caption_ph: "وصف مختصر (اختياري)، مثلًا: \"3 شهور تدريب\"",
+    story_consent_label: "وافق العميل كتابيًا على نشر هذه الصور في الصفحة الرئيسية",
     admin_add_story_btn: 'إضافة القصة',
-    story_saved: 'اتحفظت القصة',
-    need_story_fields: 'ضيف صورة قبل وصورة بعد، وأكّد إن العميل وافق على النشر',
-    stories_empty: 'لسه معملتش أي قصة نجاح',
+    story_saved: "حُفظت القصة",
+    need_story_fields: "أضف صورتي قبل وبعد، وأكّد موافقة العميل على النشر",
+    stories_empty: "لم تضف أي قصة نجاح بعد",
     public_stats_title: 'إحصائية الصفحة الرئيسية',
-    public_stats_hint: 'شريط الثقة في الصفحة الرئيسية بيعرض عدد العملاء الحقيقي — دوس تحديث لما يتغيّر',
+    public_stats_hint: "يعرض شريط الثقة في الصفحة الرئيسية العدد الحقيقي للعملاء. اضغط على تحديث عند تغيّره",
     refresh_public_stats_btn: 'تحديث الإحصائية',
-    public_stats_updated: 'اتحدّثت الإحصائية',
+    public_stats_updated: "حُدّثت الإحصائية",
     admin_plans_title: 'إدارة الأسعار والعروض',
     admin_add_plan_btn: 'إضافة خطة جديدة',
     plan_name_ph: 'اسم الخطة (عربي)',
@@ -2917,7 +2921,7 @@ const TEXT = {
     plan_offer_price_ph: 'سعر العرض (اختياري)',
     save_plan_btn: 'حفظ الخطة',
     delete_plan_btn: 'حذف الخطة',
-    confirm_delete_plan: 'تحذف الخطة دي؟',
+    confirm_delete_plan: "هل تريد حذف هذه الخطة؟",
     plan_active_label: 'ظاهرة للعملاء',
     payment_settings_title: 'بيانات استلام الدفع',
     vodafone_number_ph: 'رقم فودافون كاش',
@@ -2925,20 +2929,20 @@ const TEXT = {
     bank_details_ph: 'تفاصيل الحساب البنكي (اختياري)',
     save_settings_btn: 'حفظ البيانات',
     admin_payments_title: 'طلبات الدفع الجديدة',
-    no_pending_payments: 'مفيش طلبات دفع جديدة',
+    no_pending_payments: "لا توجد طلبات دفع جديدة",
     approve_payment_btn: 'تأكيد وتفعيل',
     reject_payment_btn: 'رفض',
-    payment_approved_msg: 'اتفعّل الاشتراك',
-    payment_rejected_admin_msg: 'اترفض الطلب',
-    client_already_exists: 'العميل ده متسجل قبل كده — دوّر عليه في القايمة',
-    client_not_assigned: 'العميل ده مش متابع معاك — لازم تكون مدربه أو في فريقه عشان تفتح ملفه',
+    payment_approved_msg: "فُعّل الاشتراك",
+    payment_rejected_admin_msg: "رُفض الطلب",
+    client_already_exists: "هذا العميل مسجّل من قبل. ابحث عنه في القائمة",
+    client_not_assigned: "هذا العميل لا يتابع معك. يجب أن تكون مدربه أو ضمن فريقه لفتح ملفه",
     hub_title: 'مكتبة الرياضة',
     hub_sub: 'الاختبارات بمعاييرها، الأدوات، القوانين والمقاسات، والجمل والخطط — لكل الرياضات',
     hub_tab_tests: 'الاختبارات',
     hub_tab_equip: 'الأدوات',
     hub_tab_rules: 'القوانين والمقاسات',
     hub_tab_tactics: 'الجمل والخطط',
-    hub_tab_approvals: 'مستني موافقتك',
+    hub_tab_approvals: "بانتظار موافقتك",
     hub_add_tests: '+ اختبار جديد',
     hub_add_equip: '+ أداة جديدة',
     hub_add_rules: '+ قوانين رياضة',
@@ -2950,114 +2954,114 @@ const TEXT = {
     hub_kind_plan: 'قالب مخطط',
     hub_all_cats: 'كل الأنواع',
     hub_all_sports: 'كل الرياضات',
-    hub_search_ph: 'دوّر بالاسم…',
+    hub_search_ph: "ابحث بالاسم…",
     hub_count: '{n} عنصر',
-    hub_none: 'مفيش نتايج — جرّب تغيّر الفلتر',
-    hub_more: 'اعرض {n} كمان',
+    hub_none: "لا توجد نتائج. جرّب تغيير الفلتر",
+    hub_more: "اعرض {n} إضافية",
     hub_has_norms: 'بالمعايير',
     hub_sections_n: '{n} أقسام',
     hub_st_mine: 'إضافتك',
     hub_st_added: 'مضاف',
-    hub_st_pending: 'مستني الموافقة',
-    hub_st_rejected: 'اترفض',
+    hub_st_pending: "بانتظار الموافقة",
+    hub_st_rejected: "رُفض",
     hub_added_by: 'أضافه: {name}',
-    hub_measures: 'بيقيس إيه',
-    hub_population: 'مناسب لمين',
+    hub_measures: "ما الذي يقيسه؟",
+    hub_population: "لمن يناسب؟",
     hub_protocol: 'طريقة الأداء',
     hub_equipment: 'الأدوات المطلوبة',
     hub_unit: 'الوحدة',
-    hub_better: 'الأحسن',
-    hub_better_higher: 'الرقم الأعلى أحسن',
-    hub_better_lower: 'الرقم الأقل أحسن',
+    hub_better: "الأفضل",
+    hub_better_higher: "الرقم الأعلى أفضل",
+    hub_better_lower: "الرقم الأقل أفضل",
     hub_norms: 'المعايير (المسطرة)',
-    hub_no_norms: 'مفيش معايير عالمية منشورة للاختبار ده — قارن اللاعب بنفسه وبزمايله (شوف الملاحظات).',
+    hub_no_norms: "لا توجد معايير عالمية منشورة لهذا الاختبار. قارن اللاعب بنفسه وبزملائه (راجع الملاحظات).",
     hub_notes: 'ملاحظات وحسابات',
     hub_source: 'المصدر',
-    hub_use: 'بتتستخدم في إيه',
+    hub_use: "فيم تُستخدم؟",
     hub_specs: 'المواصفات والمقاسات',
     hub_safety: 'الأمان',
     hub_desc: 'الفكرة',
-    hub_when: 'امتى تستخدمها',
+    hub_when: "متى تستخدمها؟",
     hub_steps: 'الخطوات',
-    hub_cues: 'نقط تدريبية',
+    hub_cues: "نقاط تدريبية",
     hub_record: 'سجّل نتيجة لعميل',
-    hub_pick_client: 'اختار العميل',
+    hub_pick_client: "اختر العميل",
     hub_client: 'العميل',
     hub_value: 'النتيجة ({unit})',
     hub_value_ph: 'الرقم بـ {unit}',
     hub_sex: 'النوع',
-    hub_sex_pick: 'اختار',
+    hub_sex_pick: "اختر",
     hub_sex_m: 'ذكر',
     hub_sex_f: 'أنثى',
     hub_sex_any: 'الكل',
     hub_age: 'السن',
     hub_age_ph: 'بالسنين',
     hub_date: 'التاريخ',
-    hub_rec_note_ph: 'ملاحظة (اختياري) — مثلا: الأرضية، الجو، المحاولة التانية',
+    hub_rec_note_ph: "ملاحظة (اختياري)، مثلًا: الأرضية، الطقس، المحاولة الثانية",
     hub_rating: 'التقدير',
-    hub_no_group: 'مفيش جدول معايير مناسب للنوع والسن دول',
+    hub_no_group: "لا يوجد جدول معايير مناسب لهذا النوع والسن",
     hub_rec_save: 'احفظ النتيجة',
-    hub_rec_need: 'اختار العميل واكتب النتيجة',
-    hub_rec_saved: 'النتيجة اتحفظت ووصلت للعميل',
-    hub_history: 'القياسات اللي فاتت',
+    hub_rec_need: "اختر العميل واكتب النتيجة",
+    hub_rec_saved: "حُفظت النتيجة ووصلت إلى العميل",
+    hub_history: "القياسات السابقة",
     hub_approve: 'موافقة ونشر',
     hub_reject: 'رفض',
     hub_delete: 'مسح',
-    hub_delete_confirm: 'متأكد إنك عاوز تمسح ده؟',
-    hub_approved_msg: 'اتنشر لكل المدربين',
-    hub_rejected_msg: 'اترفض واتبلّغ صاحبه',
-    hub_no_pending: 'مفيش حاجة مستنية موافقتك',
+    hub_delete_confirm: "هل أنت متأكد أنك تريد حذف هذا؟",
+    hub_approved_msg: "نُشر لجميع المدربين",
+    hub_rejected_msg: "رُفض وأُبلغ صاحبه",
+    hub_no_pending: "لا يوجد ما ينتظر موافقتك",
     hub_sessions: 'التمرينات',
-    hub_sessions_n: '{n} تمرينة',
+    hub_sessions_n: "{n} تمرين",
     hub_items_n: '{n} تمرين',
-    hub_add_note: 'إضافتك هتظهر ليك على طول، ولباقي المدربين بعد موافقة صاحب المنصة.',
-    hub_add_owner_note: 'إنت صاحب المنصة — الإضافة هتتنشر لكل المدربين على طول.',
+    hub_add_note: "تظهر إضافتك لك مباشرة، ولباقي المدربين بعد موافقة صاحب المنصة.",
+    hub_add_owner_note: "أنت صاحب المنصة، ستُنشر الإضافة لكل المدربين مباشرة.",
     hub_f_name_ar: 'الاسم بالعربي',
     hub_f_name_en: 'الاسم بالإنجليزي (اختياري)',
     hub_f_sport: 'الرياضة',
     hub_f_cat: 'النوع',
     hub_f_kind: 'النوع',
     hub_f_level: 'المستوى',
-    hub_protocol_ph: 'كل خطوة في سطر أو بالشكل ده: 1) ... 2) ...',
-    hub_lines_ph: 'كل حاجة في سطر',
+    hub_protocol_ph: "اكتب كل خطوة في سطر أو بهذا الشكل: 1) ... 2) ...",
+    hub_lines_ph: "كل بند في سطر",
     hub_source_ph: 'مثلا: ACSM 2021 أو اسم البحث',
-    hub_norms_hint: 'ضيف جدول لكل فئة (رجال/سيدات/سن). اكتب من (يشمل) وإلى (ميشملش) — سيب اللي مالوش لزمة فاضي.',
+    hub_norms_hint: "أضف جدولًا لكل فئة (رجال أو سيدات أو سن). اكتب الحد الأدنى شاملًا والأعلى غير شامل، واترك الحقول غير اللازمة فارغة.",
     hub_add_norm: '+ جدول معايير',
     hub_norm_group_ph: 'اسم الفئة — مثلا: رجال ٢٠-٢٩',
     hub_age_from: 'من سن',
-    hub_age_to: 'لسن',
+    hub_age_to: "إلى سن",
     hub_min: 'من',
     hub_max: 'إلى',
     hub_norm_default: 'المعايير',
-    hub_rules_hint: 'اكتب كل معلومة في سطر بالشكل ده —  البند: القيمة  (مثلا: طول الملعب: 105 م)',
+    hub_rules_hint: "اكتب كل معلومة في سطر بهذا الشكل، البند: القيمة (مثلًا: طول الملعب: 105 م)",
     hub_rule_ph: 'البند: القيمة',
     hub_publish: 'انشر',
-    hub_send_review: 'ابعت للموافقة',
-    hub_published: 'اتنشر لكل المدربين',
-    hub_sent: 'اتبعت لصاحب المنصة يوافق عليه',
-    hub_need_sport: 'اختار الرياضة',
+    hub_send_review: "أرسل للموافقة",
+    hub_published: "نُشر لجميع المدربين",
+    hub_sent: "أُرسل إلى صاحب المنصة للموافقة",
+    hub_need_sport: "اختر الرياضة",
     hub_need_content: 'اكتب سطر واحد على الأقل',
     hub_need_name: 'اكتب الاسم',
     hub_need_protocol: 'اكتب طريقة الأداء',
     hub_need_steps: 'اكتب الخطوات',
     plan_save_as_tpl: 'احفظ كقالب',
-    plan_tpl_empty: 'المخطط لسه فاضي — ضيف أسابيع وتمرينات الأول',
+    plan_tpl_empty: "المخطط فارغ بعد. أضف أسابيع وتمارين أولًا",
     plan_tpl_name_q: 'اسم القالب:',
     pgtab_tests: 'الاختبارات',
-    pt_title: 'نتايج الاختبارات',
-    pt_hint: 'كل اختبار اتعمل والتقدير بتاعه حسب المعايير العالمية لسنك ونوعك',
-    pt_empty: 'لسه مفيش اختبارات متسجلة',
-    pt_first: 'أول قياس — القياس الجاي هيبيّن التطور',
+    pt_title: "نتائج الاختبارات",
+    pt_hint: "كل اختبار أجريته وتقديره وفق المعايير العالمية لسنّك ونوعك",
+    pt_empty: "لا توجد اختبارات مسجّلة بعد",
+    pt_first: "القياس الأول، سيبيّن القياس التالي التطور",
     notif_t_brand_help: 'طلب مساعدة في التصميم',
     notif_b_brand_help: '{name}: {text}',
-    notif_t_lib_pending: 'إضافة مستنية موافقتك',
+    notif_t_lib_pending: "إضافة بانتظار موافقتك",
     notif_b_lib_pending: '{name} أضاف «{item}» لمكتبة الرياضة.',
-    notif_t_lib_approved: 'إضافتك اتنشرت',
-    notif_b_lib_approved: '«{name}» بقى متاح لكل المدربين.',
-    notif_t_lib_rejected: 'إضافتك اترفضت',
-    notif_b_lib_rejected: '«{name}» مااتنشرش — كلم صاحب المنصة لو محتاج تفاصيل.',
+    notif_t_lib_approved: "نُشرت إضافتك",
+    notif_b_lib_approved: "أصبح «{name}» متاحًا لجميع المدربين.",
+    notif_t_lib_rejected: "رُفضت إضافتك",
+    notif_b_lib_rejected: "لم يُنشر «{name}». تواصل مع صاحب المنصة إذا احتجت إلى تفاصيل.",
     notif_t_test_result: 'نتيجة اختبار جديدة',
-    notif_b_test_result: 'مدربك سجّل نتيجتك في {name} — شوف تقديرك.'
+    notif_b_test_result: "سجّل مدربك نتيجتك في {name}. اطّلع على تقديرك."
   },
 
   en: {
@@ -3156,7 +3160,7 @@ const TEXT = {
     tpl_group_group: '{group} templates',
     tpl_group_types: 'Training types & drills',
     tpl_group_general: 'General fitness',
-    back_simple: '‹ Back',
+    back_simple: 'Back',
     sq_title: 'Training squads',
     sq_intro: 'A squad trains together on the same program: a season with phases, a session each day, and every player logs what they did while the whole squad sees each other live.',
     sq_new: 'New squad',
@@ -3365,8 +3369,8 @@ const TEXT = {
     no_activity: 'No activity today',
     done_count: 'Completed {n} exercises today',
 
-    back_clients: '‹ Back to clients',
-    back_program: '‹ Back to program',
+    back_clients: 'Back to clients',
+    back_program: 'Back to program',
     program_of: "{name}'s program",
     day_title: 'Day name (Chest & Triceps)',
     rest_day: 'Rest day',
@@ -4200,7 +4204,7 @@ const TEXT = {
     tab_classes: 'Class',
     open_classes: 'Classes',
     classes_title: 'Classes',
-    back_classes: '‹ Back to classes',
+    back_classes: 'Back to classes',
     add_class: 'Add a class',
     class_name: 'Class name',
     class_time: 'Time (e.g. 6:00 PM)',
@@ -4302,7 +4306,7 @@ const TEXT = {
     no_written_reviews: 'No one has written a review yet',
     chat_with_provider_btn: 'Message them',
     client_label: 'Client',
-    back_to_client: '‹ Back',
+    back_to_client: 'Back',
     reviews_received_title: 'Client reviews',
     no_reviews_received: 'No one has reviewed you yet',
     provider_name_label: 'Your name',
@@ -5611,7 +5615,7 @@ const TEXT = {
     welcome_guest_note: 'Browse and try it, your data stays on your device — add an email later if you like',
     welcome_login_hint: 'Already have an account?',
     welcome_login_link: 'Log in',
-    back_to_welcome: '‹ Home',
+    back_to_welcome: 'Home',
 
     trial_banner_text: '{n} days left in your free trial',
     trial_ended_title: 'Your free trial has ended',
@@ -6090,9 +6094,9 @@ function fill(key, values) {
  * setStatusMessage(el, text, type) بيمسح العنصر ويحط أيقونة (لو فيه)
  * وبعدها نص عادي. type: 'success' أو 'warning' أو null (نص بدون أيقونة).
  */
-const STATUS_ICON_SUCCESS = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9"></polyline></svg>';
-const STATUS_ICON_WARNING = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21.5 20h-19L12 3.5z"></path><line x1="12" y1="9.5" x2="12" y2="13.5"></line><circle cx="12" cy="16.8" r="0.6" fill="currentColor" stroke="none"></circle></svg>';
-const DELETE_ICON_SVG = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+const STATUS_ICON_SUCCESS = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['check'] + '</svg>';
+const STATUS_ICON_WARNING = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['muscle-focus'] + '</svg>';
+const DELETE_ICON_SVG = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['remove-image'] + '</svg>';
 
 function setStatusMessage(el, text, type) {
   el.innerHTML = '';
@@ -6220,18 +6224,18 @@ const SECTION_ICONS = {
 
 // أيقونات SVG بديلة (لاستخدامها في عناصر الصفحة، مش جوه <option>)
 const SECTION_ICON_SVG_PATHS = {
-  warmup: '<path d="M12 3c-1 3-4 4-4 8a4 4 0 0 0 8 0c0-1.5-.7-2.5-1.5-3.5.3 1.5-.5 2.5-1.5 2.5-1.2 0-1.5-1-1-2C13 6 13 4.5 12 3z"></path>',
-  main: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>',
-  cardio: '<path d="M3 12h3.5l2-6 3 12 2-9 1.5 3H21"></path>',
-  mobility: '<path d="M4 12a8 8 0 0 1 8-8c2.5 0 4.7 1.2 6 3"></path><path d="M20 12a8 8 0 0 1-8 8c-2.5 0-4.7-1.2-6-3"></path><path d="M18 4v3h-3"></path><path d="M6 20v-3h3"></path>',
-  flexibility: '<circle cx="12" cy="5" r="2"></circle><path d="M12 7v6"></path><path d="M12 9l-5-2"></path><path d="M12 9l5-2"></path><path d="M12 13l-3 6"></path><path d="M12 13l3 6"></path>'
+  warmup: ADAM_ICONS['flame'],
+  main: ADAM_ICONS['training-block-header-main-section'],
+  cardio: ADAM_ICONS['pulse'],
+  mobility: ADAM_ICONS['sleep-shifts'],
+  flexibility: ADAM_ICONS['flexibility-block-header']
 };
 
 const MEAL_ICON_SVG_PATHS = {
-  breakfast: '<circle cx="12" cy="15" r="4"></circle><line x1="12" y1="3" x2="12" y2="6"></line><line x1="4" y1="15" x2="2" y2="15"></line><line x1="22" y1="15" x2="20" y2="15"></line><line x1="5.5" y1="8.5" x2="7" y2="10"></line><line x1="18.5" y1="8.5" x2="17" y2="10"></line><line x1="3" y1="20" x2="21" y2="20"></line>',
-  lunch: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle>',
-  dinner: '<path d="M18 13a7 7 0 1 1-7-9 6 6 0 0 0 7 9z"></path>',
-  snack: '<path d="M6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"></path><path d="M6 8l-1-3h14l-1 3"></path><line x1="12" y1="11" x2="12" y2="17"></line>'
+  breakfast: ADAM_ICONS['sunrise'],
+  lunch: ADAM_ICONS['plate'],
+  dinner: ADAM_ICONS['dinner-meal'],
+  snack: ADAM_ICONS['cup']
 };
 
 function sectionIconSvg(key) {
@@ -6271,7 +6275,14 @@ const BODY_PARTS = {
 };
 
 function bodyPartName(key) {
-  return (BODY_PARTS[key] && BODY_PARTS[key][lang]) || key || '';
+  const known = BODY_PARTS[key] && BODY_PARTS[key][lang];
+  if (known) return known;
+  /* Regions that come from the shared muscle map are not in BODY_PARTS.
+     The map form publishes their labels on window.INJURY_REGION_LABELS. */
+  const regions = (typeof window !== 'undefined' && window.INJURY_REGION_LABELS) || {};
+  const region = regions[key];
+  if (region) return (lang === 'en' ? (region.en || region.ar) : (region.ar || region.en)) || key || '';
+  return key || '';
 }
 
 /* شكل التمرين الموحّد — أي حقل ناقص بيتملي فاضي */
@@ -6489,17 +6500,17 @@ function sportGroupName(key) {
  * Apple Fitness (كل نوع نشاط له أيقونة ولون خاص بيه)
  */
 const SPORT_GROUP_STYLE = {
-  none:      { color: '#8e8e93', path: '<circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"></path>' },
-  endurance: { color: '#ff9f0a', path: '<path d="M3 12h3.5l2-6 3 12 2-9 1.5 3H21"></path>' },
-  team:      { color: '#0a84ff', path: '<circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M15.5 14c2.5.3 4.5 2.3 4.5 6"></path>' },
-  racket:    { color: '#ffd60a', path: '<circle cx="9.5" cy="9.5" r="5.5"></circle><line x1="13.5" y1="13.5" x2="19.5" y2="19.5"></line>' },
-  combat:    { color: '#ff453a', path: '<circle cx="12" cy="12" r="8"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line>' },
-  strength:  { color: '#ff375f', path: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>' },
-  athletics: { color: '#30d158', path: '<circle cx="12" cy="15" r="4.5"></circle><path d="M9.5 11 7 4h3l2 6"></path><path d="M14.5 11 17 4h-3l-2 6"></path>' },
-  water:     { color: '#64d2ff', path: '<path d="M3 15c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path><path d="M3 10c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path>' },
-  gymnastic: { color: '#bf5af2', path: '<circle cx="12" cy="5" r="2"></circle><path d="M12 7v6"></path><path d="M12 9l-5-2"></path><path d="M12 9l5-2"></path><path d="M12 13l-3 6"></path><path d="M12 13l3 6"></path>' },
-  winter:    { color: '#5e5ce6', path: '<line x1="12" y1="3" x2="12" y2="21"></line><line x1="4.5" y1="7.5" x2="19.5" y2="16.5"></line><line x1="19.5" y1="7.5" x2="4.5" y2="16.5"></line>' },
-  other:     { color: '#a2845e', path: '<path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"></path>' }
+  none:      { color: '#8e8e93', path: ADAM_ICONS['profile-nav'] },
+  endurance: { color: '#ff9f0a', path: ADAM_ICONS['pulse'] },
+  team:      { color: '#0a84ff', path: ADAM_ICONS['clients'] },
+  racket:    { color: '#ffd60a', path: ADAM_ICONS['sport-racket'] },
+  combat:    { color: '#ff453a', path: ADAM_ICONS['sport-combat'] },
+  strength:  { color: '#ff375f', path: ADAM_ICONS['training-block-header-main-section'] },
+  athletics: { color: '#30d158', path: ADAM_ICONS['add-activity'] },
+  water:     { color: '#64d2ff', path: ADAM_ICONS['sport-water'] },
+  gymnastic: { color: '#bf5af2', path: ADAM_ICONS['flexibility-block-header'] },
+  winter:    { color: '#5e5ce6', path: ADAM_ICONS['sport-winter'] },
+  other:     { color: '#a2845e', path: ADAM_ICONS['sport-other'] }
 };
 
 function sportGroupStyle(group) {
@@ -6539,7 +6550,7 @@ function metricFieldUnit(key) {
 }
 
 /* بيملا أي <select> بكل الرياضات، مجمّعة حسب النوع */
-function fillSportSelect(select, includeEmpty) {
+function fillSportSelectBase(select, includeEmpty) {
   const keep = select.value;
   select.innerHTML = '';
 
@@ -7408,6 +7419,7 @@ function showScreen(screen) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; personalFlagSet(''); paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen);
@@ -8473,7 +8485,7 @@ async function loadAdherence() {
     adhRows = rows;
     message.textContent = '';
     if (adhReadFailures) {
-      setStatusMessage(message, t('adh_partial') + ' ' + t('adh_failed_src') + Object.keys(adhFailedSrc).map(function (k) { const m = { progress: ['التمرين', 'training'], foodlog: ['الأكل', 'food log'], checkins: ['المتابعة اليومية', 'check-ins'], health: ['الملف الصحي', 'health file'] }[k]; return m ? m[lang === 'ar' ? 0 : 1] : k; }).join(lang === 'ar' ? '، ' : ', '), 'warning');
+      setStatusMessage(message, t('adh_partial') + ' ' + t('adh_failed_src') + Object.keys(adhFailedSrc).map(function (k) { const m = { progress: ['التمرين', 'training'], foodlog: ["الطعام", 'food log'], checkins: ['المتابعة اليومية', 'check-ins'], health: ['الملف الصحي', 'health file'] }[k]; return m ? m[lang === 'ar' ? 0 : 1] : k; }).join(lang === 'ar' ? '، ' : ', '), 'warning');
       appendRetryButton(message, loadAdherence);
     }
     renderAdherence();
@@ -8939,7 +8951,7 @@ async function showClientRow(email, name, sport, injuryCount, photo) {
   chatBtn.className = 'cc-chat';
   chatBtn.title = fill('chat_thread_with', { name: name || email });
   chatBtn.setAttribute('aria-label', chatBtn.title);
-  chatBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-4 3.5v-3.5H4z"></path><line x1="8" y1="9.5" x2="16" y2="9.5"></line><line x1="8" y1="12.5" x2="13" y2="12.5"></line></svg>';
+  chatBtn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ADAM_ICONS['chat'] + '</svg>';
   chatBtn.appendChild(document.createTextNode(t('coach_chat_btn')));
   chatBtn.addEventListener('click', function (event) {
     event.stopPropagation();
@@ -9191,9 +9203,9 @@ function exerciseRow(exercise) {
   return left;
 }
 
-const EX_TAG_ICON_REST = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>';
-const EX_TAG_ICON_LOAD = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect></svg>';
-const EX_TAG_ICON_TEMPO = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10"></path><path d="M7 20.5h10"></path><path d="M8 3.5c0 4.3 3 5.3 4 7 1-1.7 4-2.7 4-7"></path><path d="M8 20.5c0-4.3 3-5.3 4-7 1 1.7 4 2.7 4 7"></path></svg>';
+const EX_TAG_ICON_REST = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['rest-between-sets'] + '</svg>';
+const EX_TAG_ICON_LOAD = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['training-block-header-main-section'] + '</svg>';
+const EX_TAG_ICON_TEMPO = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['tempo-tag'] + '</svg>';
 
 /* شرايط التفاصيل: تكرار، راحة، حمل، شدة، تيمبو */
 function exerciseTags(exercise) {
@@ -11751,6 +11763,7 @@ function rebuildLibraryFilters() {
   });
 
   renderEquipStrip(equipment);
+  renderMuscleStrip(muscles);
 
   if (levelSel) {
     levelSel.innerHTML = '';
@@ -11783,13 +11796,13 @@ function rebuildLibraryFilters() {
 
 const CATEGORY_ICON_PATHS = {
   '': '<rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect>',
-  'strength': '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>',
-  'stretching': '<circle cx="12" cy="4.5" r="2"></circle><line x1="12" y1="6.5" x2="12" y2="13"></line><line x1="12" y1="8.5" x2="6" y2="6"></line><line x1="12" y1="8.5" x2="18" y2="6"></line><line x1="12" y1="13" x2="7" y2="20"></line><line x1="12" y1="13" x2="17" y2="20"></line>',
-  'cardio': '<circle cx="15" cy="4.5" r="2"></circle><line x1="14" y1="6.5" x2="10" y2="11"></line><line x1="10" y1="11" x2="13" y2="14"></line><line x1="13" y1="14" x2="11" y2="20"></line><line x1="10" y1="11" x2="5" y2="9"></line><line x1="13" y1="14" x2="18" y2="16"></line><line x1="14" y1="6.5" x2="18" y2="8"></line>',
-  'plyometrics': '<path d="M13 2 5 13h6l-1 9 9-12h-6z"></path>',
-  'powerlifting': '<path d="M5 15c0-4.5 2.5-8 6-8 2 0 3.5 1.5 3.5 3.5 0 1.2-.5 2.2-1.3 2.9 2.5.3 4.3 2.3 4.3 5.1 0 1.4-.5 2.5-1.5 2.5H8c-1.7 0-3-1.3-3-3v-3z"></path>',
-  'strongman': '<path d="M4.5 16.5 6 11l4-2.5 4.5 1L18 6l3 5-2 8.5H5z"></path>',
-  'olympic weightlifting': '<line x1="4" y1="12" x2="20" y2="12"></line><rect x="2" y="8" width="3" height="8" rx="1"></rect><rect x="19" y="8" width="3" height="8" rx="1"></rect><rect x="5.5" y="9.5" width="2.5" height="5" rx="0.8"></rect><rect x="16" y="9.5" width="2.5" height="5" rx="0.8"></rect>'
+  'strength': ADAM_ICONS['training-block-header-main-section'],
+  'stretching': ADAM_ICONS['yoga'],
+  'cardio': ADAM_ICONS['run'],
+  'plyometrics': ADAM_ICONS['plyometrics-category'],
+  'powerlifting': ADAM_ICONS['powerlifting-category'],
+  'strongman': ADAM_ICONS['strongman-category'],
+  'olympic weightlifting': ADAM_ICONS['training-block-header-main-section']
 };
 
 const CATEGORY_ICON_DEFAULT = '<circle cx="12" cy="12" r="8"></circle>';
@@ -11800,6 +11813,59 @@ function categoryIconSvg(key) {
 }
 
 /* شريط أدوات بالصور فوق الفلاتر: بيضيف على القايمة مش بيشيلها. الأدوات اللي ليها صورة بس */
+/* صور العضلات (من خريطة العضلات بتاعت ADAM — muscle-map/chips) */
+const MUSCLE_CHIP_IMGS = ['chest', 'shoulders', 'biceps', 'forearms', 'neck', 'abdominals', 'quadriceps', 'adductors', 'abductors', 'triceps', 'traps', 'lats', 'middle-back', 'lower-back', 'glutes', 'hamstrings', 'calves'];
+
+function renderMuscleStrip(muscles) {
+  let strip = document.getElementById('lib-mu-strip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'lib-mu-strip';
+    strip.className = 'photo-strip';
+    const filters = libMuscle.closest('.filters');
+    if (!filters || !filters.parentNode) return;
+    const eq = document.getElementById('lib-eq-strip');
+    filters.parentNode.insertBefore(strip, eq || filters);
+    libMuscle.addEventListener('change', function () { syncMuscleStrip(); });
+  }
+  strip.innerHTML = '';
+  const withImg = muscles.filter(function (k) { return MUSCLE_CHIP_IMGS.indexOf(String(k).replace(/ /g, '-')) !== -1; });
+  if (!withImg.length) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+  withImg.sort(function (a, b) { return MUSCLE_CHIP_IMGS.indexOf(String(a).replace(/ /g, '-')) - MUSCLE_CHIP_IMGS.indexOf(String(b).replace(/ /g, '-')); });
+  withImg.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-muscle', key);
+    b.className = 'ps-item' + (libMuscle.value === key ? ' on' : '');
+    const img = document.createElement('img');
+    img.src = 'muscle-map/chips/' + String(key).replace(/ /g, '-') + '.jpg';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.className = 'ps-img ps-muscle';
+    b.appendChild(img);
+    const sp = document.createElement('span');
+    sp.textContent = muscleName(key);
+    b.appendChild(sp);
+    b.addEventListener('click', function () {
+      libMuscle.value = (libMuscle.value === key) ? '' : key;
+      resetLibPage();
+      renderLibrary();
+      syncMuscleStrip();
+    });
+    strip.appendChild(b);
+  });
+}
+
+function syncMuscleStrip() {
+  const strip = document.getElementById('lib-mu-strip');
+  if (!strip) return;
+  Array.prototype.forEach.call(strip.children, function (c) {
+    c.classList.toggle('on', c.getAttribute('data-muscle') === libMuscle.value);
+  });
+}
+
 function renderEquipStrip(equipment) {
   let strip = document.getElementById('lib-eq-strip');
   if (!strip) {
@@ -11977,12 +12043,12 @@ function renderLibrary() {
       image.alt = '';
       image.loading = 'lazy';
       shot.appendChild(image);
-      if (!libPhoto && exercise._media) shot.classList.add('drawn');
+      if (!libPhoto && exercise._media && !exercise._gif) shot.classList.add('drawn');
       if (!libPhoto && exercise._frames === 2) {
         const badge = document.createElement('span');
         badge.className = 'anim-badge';
         badge.title = t('exs_animated');
-        badge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>';
+        badge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['animated-exercise-badge'] + '</svg>';
         shot.appendChild(badge);
       }
       if (libraryContext !== 'class') {
@@ -11990,7 +12056,7 @@ function renderLibrary() {
         editBadge.type = 'button';
         editBadge.className = 'photo-edit-badge';
         editBadge.title = t('change_photo');
-        editBadge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>';
+        editBadge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['image'] + '</svg>';
         editBadge.addEventListener('click', function (event) {
           event.stopPropagation();
           pickLibraryImage(libImageKey);
@@ -12040,7 +12106,7 @@ function renderLibrary() {
     quick.className = 'ex-quick-add';
     quick.title = t('quick_add');
     quick.setAttribute('aria-label', t('quick_add'));
-    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">' + ADAM_ICONS['quick-add'] + '</svg>';
     quick.addEventListener('click', function (event) {
       event.stopPropagation();
       quickAddLibExercise(exercise);
@@ -12510,7 +12576,10 @@ function ensureClientBackBars() {
       bar.addEventListener('click', function () { if (viaNav) navBack(function () { setClientMode('home'); }); else setClientMode('home'); });
       panel.insertBefore(bar, panel.firstChild);
     }
-    bar.textContent = '\u2039 ' + t('back_generic');
+    bar.classList.add('back-icon-btn');
+    bar.setAttribute('data-t-title', 'back_generic');
+    bar.innerHTML = '<svg data-icon="back-chevron" class="ui-icon back-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';
+    if (window.adamFillIcons) window.adamFillIcons(bar);
   });
 }
 ensureClientBackBars();
@@ -12579,96 +12648,97 @@ ctabConsult.addEventListener('click', function () {
 /* أيقونات مرسومة — مش إيموچي كيبورد. كل واحدة جواها مسارها بس،
    والـsvg نفسه بيتبني في iconSvg() */
 const UI_ICONS = {
-  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#22c55e)"/>',
-  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#22c55e)"/>',
-  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
-  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,#22c55e)"/>',
-  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#22c55e)"/>',
-  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
-  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,#22c55e)"/>',
-  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#22c55e)"/>',
-  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,#22c55e)"/>',
-  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,#22c55e)"/>',
-  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#22c55e)"/>',
-  water:     '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
-  clients:   '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
-  shield:    '<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z"/><polyline points="9 12 11 14 15 9.5"/>',
-  gear:      '<circle cx="12" cy="12" r="3"/><path d="M19 12c0 .4 0 .8-.1 1.2l2 1.6-2 3.4-2.3-.9c-.6.5-1.3.9-2 1.2L14 21h-4l-.6-2.5c-.7-.3-1.4-.7-2-1.2l-2.3.9-2-3.4 2-1.6C5 12.8 5 12.4 5 12s0-.8.1-1.2l-2-1.6 2-3.4 2.3.9c.6-.5 1.3-.9 2-1.2L10 3h4l.6 2.5c.7.3 1.4.7 2 1.2l2.3-.9 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/>',
-  mail:      '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/>',
-  chart:     '<path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="11" rx="1"/><rect x="15.5" y="14" width="3.5" height="4" rx="1"/>',
-  price:     '<path d="M20.5 12.6 12.4 20.7a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.8-1.8l6-.5a2 2 0 0 1 1.6.6l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="8.4" cy="8.4" r="1.5"/>',
-  box:       '<path d="M3.5 7.5 12 3.6l8.5 3.9v9L12 20.4 3.5 16.4z"/><path d="M3.5 7.5 12 11.4l8.5-3.9"/><line x1="12" y1="11.4" x2="12" y2="20.4"/>',
-  star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
-  lock:      '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.4" r="1.4"/>',
+  home:      ADAM_ICONS['home-nav'],
+  training:  ADAM_ICONS['training-nav'],
+  nutrition: ADAM_ICONS['nutrition-nav'],
+  rehab:     ADAM_ICONS['rehab-nav'],
+  store:     ADAM_ICONS['store-nav'],
+  profile:   ADAM_ICONS['profile-nav'],
+  consult:   ADAM_ICONS['consult-nav'],
+  activity:  ADAM_ICONS['activity-nav'],
+  classes:   ADAM_ICONS['clients'],
+  chat:      ADAM_ICONS['chat'],
+  injury:    ADAM_ICONS['injury'],
+  team:      ADAM_ICONS['team'],
+  medlib:    ADAM_ICONS['medical-library'],
+  card:      ADAM_ICONS['payment-card'],
+  calc:      ADAM_ICONS['calculator'],
+  progress:  ADAM_ICONS['progress'],
+  water:     ADAM_ICONS['water'],
+  clients:   ADAM_ICONS['clients'],
+  shield:    ADAM_ICONS['shield-safety'],
+  gear:      ADAM_ICONS['settings-gear'],
+  mail:      ADAM_ICONS['mail'],
+  chart:     ADAM_ICONS['chart'],
+  price:     ADAM_ICONS['price-tag'],
+  box:       ADAM_ICONS['package-orders'],
+  star:      ADAM_ICONS['star'],
+  lock:      ADAM_ICONS['lock'],
   /* شعارات السوشيال بشكلها المعروف — مرسومة، مش إيموچي كيبورد */
-  instagram: '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/>',
-  facebook:  '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.25-1.5 1.5-1.5h1.6V4.3c-.3 0-1.25-.13-2.35-.13-2.32 0-3.9 1.42-3.9 4.02v2.2H7.8v3h2.65V21"/>',
-  tiktok:    '<path d="M14.2 3.2v10.9a3.4 3.4 0 1 1-3.4-3.4c.34 0 .67.05.98.15"/><path d="M14.2 3.2c.35 2.4 2.1 4.1 4.6 4.35"/>',
-  whatsapp:  '<path d="M3.6 20.4 5 16.5a7.7 7.7 0 1 1 2.9 2.85z"/><path d="M9.1 9c.3 1.4 1 2.6 2 3.6s2.2 1.7 3.6 2"/><path d="M9.1 9c-.2-.5-.6-.9-1.1-.8-.6.1-1.2.7-1.3 1.4"/><path d="M14.7 14.6c.5.2.9.6.8 1.1-.1.6-.7 1.2-1.4 1.3"/>',
-  youtube:   '<rect x="2.6" y="5.4" width="18.8" height="13.2" rx="4"/><path d="M10.4 9.3 15.4 12l-5 2.7z"/>',
-  search:    '<circle cx="10.8" cy="10.8" r="6.4"/><line x1="15.6" y1="15.6" x2="20.5" y2="20.5"/>',
-  friend:    '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
-  sparkle:   '<path d="M12 3.4 13.7 9l5.6 1.7-5.6 1.7L12 18l-1.7-5.6L4.7 10.7 10.3 9z"/><path d="M18.4 3.2 19 5l1.8.6-1.8.6-.6 1.8-.6-1.8L16 5.6 17.8 5z"/>',
+  instagram: ADAM_ICONS['instagram'],
+  facebook:  ADAM_ICONS['facebook'],
+  tiktok:    ADAM_ICONS['tiktok'],
+  whatsapp:  ADAM_ICONS['whatsapp'],
+  youtube:   ADAM_ICONS['youtube'],
+  google:    ADAM_ICONS['google'],
+  search:    ADAM_ICONS['search'],
+  friend:    ADAM_ICONS['clients'],
+  sparkle:   ADAM_ICONS['sparkle-advisor'],
   /* حالات النوم */
-  sleep_solid:  '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>',
-  sleep_broken: '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/><line x1="3.2" y1="20.8" x2="20.8" y2="3.2" stroke-width="2.2"/>',
-  sleep_short:  '<circle cx="12" cy="13" r="7.8"/><path d="M12 9v4.2l2.8 1.7"/><path d="M9.2 2.6h5.6"/>',
-  sleep_shifts: '<path d="M4.2 11.4a7.8 7.8 0 0 1 13.2-4.6l2.4 2.2"/><path d="M19.8 12.6a7.8 7.8 0 0 1-13.2 4.6L4.2 15"/><path d="M20 5.2v4h-4"/><path d="M4 18.8v-4h4"/>',
+  sleep_solid:  ADAM_ICONS['sleep-solid-night'],
+  sleep_broken: ADAM_ICONS['sleep-broken'],
+  sleep_short:  ADAM_ICONS['sleep-short'],
+  sleep_shifts: ADAM_ICONS['sleep-shifts'],
   /* ===== الحالات الصحية: أيقونات طبية مرسومة بدل الإيموچي ===== */
-  drop:      '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
-  glucose:   '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/><path d="M9.4 13.4h5.2"/><path d="M12 10.8v5.2"/>',
-  pulse:     '<path d="M3 12.2h3.6l2-5.4 3.2 10.8 2.2-7 1.6 3.4H21"/>',
-  heart:     '<path d="M12 20.5s-7.5-4.6-7.5-9.7A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8c0 5.1-7.5 9.7-7.5 9.7z"/>',
-  lungs:     '<path d="M12 3.5v9"/><path d="M12 9.5c-1.2-1-2.6-1.4-3.8-.5C6.6 10.1 5 13 5 16.2c0 2.5 1 4.3 2.7 4.3 1.6 0 2.6-1 3.1-2.6"/><path d="M12 9.5c1.2-1 2.6-1.4 3.8-.5C17.4 10.1 19 13 19 16.2c0 2.5-1 4.3-2.7 4.3-1.6 0-2.6-1-3.1-2.6"/>',
-  ovary:     '<circle cx="8.6" cy="14.2" r="4.4"/><circle cx="8.6" cy="14.2" r="1.5"/><path d="M11.6 11 19 3.6"/><path d="M15.4 3.6H19v3.6"/>',
-  thyroid:   '<path d="M7.6 8.2c-1 3.2.4 6.6 2.6 7.8 1.2.6 2.4.6 3.6 0 2.2-1.2 3.6-4.6 2.6-7.8"/><path d="M6.4 6.4h11.2"/><path d="M12 16.6v4"/>',
-  kidney:    '<path d="M9.6 3.8c2.6 0 4.4 2.2 4.4 5.2 0 2.4-1.2 3.4-1.2 5.4 0 2.4 1.8 3.2 1.8 5"/><path d="M9.6 3.8C6.4 3.8 4 7 4 11.4S6.4 20 9.6 20c1.8 0 3.2-1 4-2.6"/>',
-  liver:     '<path d="M4 8.4c3.4-2.6 9-3.4 13.4-2.2 2 .6 2.8 2 2.4 4-.6 3.2-3 6.8-6.4 8.4-2.6 1.2-5 .4-6.8-1.6C4.6 14.8 3.6 11.4 4 8.4z"/><path d="M9.4 6.6c.6 3.4 1.6 6.6 3.4 9.4"/>',
-  spine:     '<path d="M12 3v18"/><path d="M8.8 5.4h6.4"/><path d="M8.8 9.2h6.4"/><path d="M8.8 13h6.4"/><path d="M8.8 16.8h6.4"/>',
-  joint:     '<circle cx="7.4" cy="7.4" r="3"/><circle cx="16.6" cy="16.6" r="3"/><path d="M9.5 9.5l5 5"/>',
-  bone:      '<path d="M6.4 17.6 17 7"/><circle cx="4.9" cy="19.1" r="2.1"/><circle cx="7.4" cy="20" r="2.1"/><circle cx="19.1" cy="4.9" r="2.1"/><circle cx="16.6" cy="4" r="2.1"/>',
-  stomach:   '<path d="M8.6 3.6v5.2c0 2 1.2 3 2.8 3.4 3 .8 5.2 2.4 5.2 5 0 2.6-2.2 4.4-5 4.4-2.6 0-4.6-1.4-5.2-3.6"/><path d="M6.6 3.6h4"/>',
-  toe:       '<path d="M6 20.4c-1-2.4-1.4-5-1.4-7.4C4.6 8 7.6 4 12 4s7.4 4 7.4 9c0 2.4-.4 5-1.4 7.4z"/><circle cx="16.4" cy="8.6" r="1.6"/>',
-  bolt:      '<path d="M13.4 2.6 5.6 13.4h5.2l-1.2 8 7.8-10.8h-5.2z"/>',
-  pregnant:  '<circle cx="11.4" cy="4.4" r="2.4"/><path d="M11.4 8c-1.8 0-3 1.4-3 3.4V21"/><path d="M11.4 10.4c2.6 0 4.6 1.8 4.6 4.2s-2 4.2-4.6 4.2"/>',
-  baby:      '<path d="M7.4 9.6h9.2c0 4.6-2 8.4-4.6 8.4S7.4 14.2 7.4 9.6z"/><path d="M12 9.6V6.4a2.6 2.6 0 0 1 2.6-2.6"/><path d="M9 21h6"/>',
-  seedling:  '<path d="M12 20.4v-7"/><path d="M12 13.4c0-3-2.2-5.4-5.2-5.4 0 3 2.2 5.4 5.2 5.4z"/><path d="M12 13.4c0-3.4 2.4-6 5.6-6 0 3.4-2.4 6-5.6 6z"/>',
-  star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
-  moon:      '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>',
-  warning:   '<path d="M12 3.6 21.4 20H2.6L12 3.6z"/><line x1="12" y1="9.6" x2="12" y2="14.2"/><line x1="12" y1="16.8" x2="12" y2="16.82"/>',
-  pill:      '<rect x="3.2" y="9" width="17.6" height="6" rx="3" transform="rotate(-38 12 12)"/><line x1="12" y1="8" x2="12" y2="16" transform="rotate(-38 12 12)"/>',
-  check:     '<polyline points="4.5 12.6 9.6 17.4 19.5 6.8"/>',
-  trash:     '<path d="M4.6 6.6h14.8"/><path d="M9.2 6.6V4.8h5.6v1.8"/><path d="M6.4 6.6 7.3 20h9.4l.9-13.4"/><line x1="10.2" y1="10" x2="10.5" y2="16.8"/><line x1="13.8" y1="10" x2="13.5" y2="16.8"/>',
-  save:      '<path d="M5 4.5h11L19.5 8v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5z"/><path d="M8 4.5v5h7v-5"/><rect x="8" y="13" width="8" height="6.5"/>',
-  gift:      '<rect x="3.4" y="8.4" width="17.2" height="4.2" rx="1"/><path d="M5 12.6V20h14v-7.4"/><line x1="12" y1="8.4" x2="12" y2="20"/><path d="M12 8.4C10.8 5.6 9.4 4 7.8 4a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 8.4C13.2 5.6 14.6 4 16.2 4a2.2 2.2 0 0 1 0 4.4z"/>',
-  graduate:  '<path d="M2.6 8.8 12 4.6l9.4 4.2L12 13z"/><path d="M6.6 10.6v4.6c0 1.6 2.4 2.8 5.4 2.8s5.4-1.2 5.4-2.8v-4.6"/><line x1="21.4" y1="8.8" x2="21.4" y2="14"/>',
-  refresh:   '<path d="M4.2 11.4a7.8 7.8 0 0 1 13.2-4.6l2.4 2.2"/><path d="M19.8 12.6a7.8 7.8 0 0 1-13.2 4.6L4.2 15"/><path d="M20 5.2v4h-4"/><path d="M4 18.8v-4h4"/>',
-  down:      '<line x1="12" y1="4.5" x2="12" y2="18"/><polyline points="6.5 12.5 12 18.5 17.5 12.5"/>',
+  drop:      ADAM_ICONS['water'],
+  glucose:   ADAM_ICONS['glucose'],
+  pulse:     ADAM_ICONS['pulse'],
+  heart:     ADAM_ICONS['heart'],
+  lungs:     ADAM_ICONS['lungs'],
+  ovary:     ADAM_ICONS['ovary'],
+  thyroid:   ADAM_ICONS['thyroid'],
+  kidney:    ADAM_ICONS['kidney'],
+  liver:     ADAM_ICONS['liver'],
+  spine:     ADAM_ICONS['spine'],
+  joint:     ADAM_ICONS['joint'],
+  bone:      ADAM_ICONS['bone'],
+  stomach:   ADAM_ICONS['stomach'],
+  toe:       ADAM_ICONS['toe'],
+  bolt:      ADAM_ICONS['energy-bolt'],
+  pregnant:  ADAM_ICONS['pregnant'],
+  baby:      ADAM_ICONS['baby'],
+  seedling:  ADAM_ICONS['seedling-growth'],
+  star:      ADAM_ICONS['star'],
+  moon:      ADAM_ICONS['sleep-solid-night'],
+  warning:   ADAM_ICONS['warning'],
+  pill:      ADAM_ICONS['pill-supplements'],
+  check:     ADAM_ICONS['check'],
+  trash:     ADAM_ICONS['delete'],
+  save:      ADAM_ICONS['save'],
+  gift:      ADAM_ICONS['gift'],
+  graduate:  ADAM_ICONS['graduate-education'],
+  refresh:   ADAM_ICONS['sleep-shifts'],
+  down:      ADAM_ICONS['arrow-down'],
   /* ===== الوجبات وأقسام التمرين وتصنيفات الأكل ===== */
-  sunrise:   '<circle cx="12" cy="14.6" r="3.6"/><path d="M12 6.6V3.4"/><path d="M5.6 8.2 3.9 6.5"/><path d="M18.4 8.2l1.7-1.7"/><path d="M2.6 18.8h18.8"/>',
-  plate:     '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.4"/>',
-  cup:       '<path d="M6.4 6.4h11.2l-1 13.2H7.4z"/><path d="M6.4 10.4h11.2"/>',
-  flame:     '<path d="M12 21c3.6 0 6.2-2.4 6.2-5.8 0-4.2-4-5.6-3.4-10.2-2.2.9-4.4 3-4.4 5.6 0 1.4-.9 2.2-1.8 1.4-.6-.5-.9-1.4-.9-2.2-1.2 1.4-2 3.3-2 5.4C5.7 18.6 8.4 21 12 21z"/>',
-  run:       '<circle cx="14.6" cy="4.8" r="2.1"/><path d="M8 21l2.8-5.2-2.4-2.8.9-4.6 3.9-1.4 3 2.7 3.2.9"/><path d="M10.8 15.8 15 17l1.6 4"/><path d="M8.6 9.6 5 10.8"/>',
-  yoga:      '<circle cx="12" cy="4.6" r="2.1"/><path d="M12 8v5"/><path d="M4.6 10.4 12 13l7.4-2.6"/><path d="M12 13 8 20"/><path d="M12 13l4 7"/>',
-  meat:      '<path d="M8.8 4.2c3.6 0 6.6 2.8 6.6 6.4 0 2.6-1.6 4.2-1.6 6.2 0 1.6 1 2.4 1 3.6"/><path d="M8.8 4.2C5.4 4.2 3 7.2 3 11.2s2.4 7.2 5.8 7.2c1.8 0 3.2-1 4-2.4"/>',
-  bowl:      '<path d="M3.4 11.4h17.2c0 4.6-3.8 8.2-8.6 8.2S3.4 16 3.4 11.4z"/><path d="M8.4 8.4c0-1.6 1.6-2 1.6-3.4M12 8.4c0-1.6 1.6-2 1.6-3.4M15.6 8.4c0-1.6 1.6-2 1.6-3.4"/>',
-  milk:      '<path d="M9 3h6v3.4l2 3.4V21H7V9.8l2-3.4z"/><path d="M7 12.6h10"/>',
-  apple:     '<path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"/><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"/>',
-  salad:     '<path d="M3.6 12.6h16.8c0 4.2-3.8 7.4-8.4 7.4S3.6 16.8 3.6 12.6z"/><circle cx="9" cy="8.6" r="2.4"/><circle cx="14.4" cy="9.4" r="2"/>',
-  nut:       '<path d="M12 3.6c4 0 7 3.4 7 7.6S16 20 12 20s-7-4.6-7-8.8 3-7.6 7-7.6z"/><path d="M12 5.6v13"/><path d="M8.4 9.2c1.6 1.2 2.6 2.6 3.6 4.4M15.6 9.2c-1.6 1.2-2.6 2.6-3.6 4.4"/>',
-  target:    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.2"/>',
-  trophy:    '<path d="M7.6 4h8.8v4.6c0 2.6-2 4.6-4.4 4.6S7.6 11.2 7.6 8.6z"/><path d="M7.6 5.4H4.8v1.4c0 1.8 1.2 3 2.8 3.2M16.4 5.4h2.8v1.4c0 1.8-1.2 3-2.8 3.2"/><path d="M12 13.2V17"/><path d="M8.4 20h7.2"/>',
-  phone:     '<path d="M6.2 3.6h3l1.6 4-2 1.6a12.4 12.4 0 0 0 6 6l1.6-2 4 1.6v3a2 2 0 0 1-2.2 2C10.6 19.4 4.6 13.4 4.2 5.8a2 2 0 0 1 2-2.2z"/>',
-  close:     '<line x1="6.2" y1="6.2" x2="17.8" y2="17.8"/><line x1="17.8" y1="6.2" x2="6.2" y2="17.8"/>',
-  ban:       '<circle cx="12" cy="12" r="8.4"/><line x1="6.1" y1="17.9" x2="17.9" y2="6.1"/>',
-  doctor_kit: '<path d="M8 3v5.4a4 4 0 0 0 8 0V3"/><path d="M6.2 3h2.4M15.4 3h2.4"/><path d="M12 12.4v2.3a4.3 4.3 0 0 0 8.6 0v-1"/><circle cx="20.6" cy="9.6" r="2.2"/>',
-  brain:      '<path d="M9 4.5c-2 0-3.5 1.5-3.5 3.3 0 .6.2 1.1.4 1.6-1 .5-1.7 1.6-1.7 2.8 0 1 .5 1.9 1.3 2.4-.2.4-.3.9-.3 1.4 0 2 1.7 3.5 3.7 3.3"/><path d="M9 4.5c0-1.3 1.1-2.5 2.5-2.5S14 3.2 14 4.5"/><path d="M15 4.5c2 0 3.5 1.5 3.5 3.3 0 .6-.2 1.1-.4 1.6 1 .5 1.7 1.6 1.7 2.8 0 1-.5 1.9-1.3 2.4.2.4.3.9.3 1.4 0 2-1.7 3.5-3.7 3.3"/><line x1="12" y1="4.5" x2="12" y2="19.5"/>'
+  sunrise:   ADAM_ICONS['sunrise'],
+  plate:     ADAM_ICONS['plate'],
+  cup:       ADAM_ICONS['cup'],
+  flame:     ADAM_ICONS['flame'],
+  run:       ADAM_ICONS['run'],
+  yoga:      ADAM_ICONS['yoga'],
+  meat:      ADAM_ICONS['meat-protein'],
+  bowl:      ADAM_ICONS['bowl'],
+  milk:      ADAM_ICONS['milk'],
+  apple:     ADAM_ICONS['nutrition-nav'],
+  salad:     ADAM_ICONS['salad'],
+  nut:       ADAM_ICONS['nut'],
+  target:    ADAM_ICONS['target'],
+  trophy:    ADAM_ICONS['trophy'],
+  phone:     ADAM_ICONS['phone'],
+  close:     ADAM_ICONS['remove-image'],
+  ban:       ADAM_ICONS['ban-not-allowed'],
+  doctor_kit: ADAM_ICONS['doctor-kit'],
+  brain:      ADAM_ICONS['brain']
 };
 
 /* ---------- معاينة كمدرب (للمالك): واجهة المدرب العادي بدون صلاحيات الإدارة ---------- */
@@ -13684,7 +13754,7 @@ function sqTemplateSelect(sq, value, planLabel) {
   const cd = value && sq && sq.season && sq.season.custom && sq.season.custom[value];
   if (cd) {
     const co = document.createElement('option');
-    co.value = value; co.textContent = '✎ ' + (templateTitle(cd) || sqL('يوم من عندي', 'My own day'));
+    co.value = value; co.textContent = '✎ ' + (templateTitle(cd) || sqL("يوم من إعدادي", 'My own day'));
     sel.appendChild(co);
   }
   sqTemplateChoices(sq).forEach(function (sec) {
@@ -14012,7 +14082,7 @@ function renderSquadAttendance(pane) {
   top.appendChild(dl);
   const allBtn = document.createElement('button');
   allBtn.type = 'button'; allBtn.className = 'secondary';
-  allBtn.textContent = sqL('علّم الكل حضر', 'Mark all present');
+  allBtn.textContent = sqL("حدّد حضور الجميع", 'Mark all present');
   top.appendChild(allBtn);
   pane.appendChild(top);
 
@@ -14055,7 +14125,7 @@ function renderSquadAttendance(pane) {
     };
     const rating = num(sqL('التقييم (من 10)', 'Rating (of 10)'), ex.coachRating, '0.5');
     rating.inp.min = '0'; rating.inp.max = '10';
-    const mins = num(sqL('دقايق', 'Minutes'), ex.minutes);
+    const mins = num(sqL("دقائق", 'Minutes'), ex.minutes);
     const kcal = num(sqL('حرق (سعر)', 'Burn (kcal)'), ex.kcal);
     const hr = num(sqL('نبض', 'HR'), ex.hr);
     const rpe = num('RPE', ex.rpe);
@@ -14063,7 +14133,7 @@ function renderSquadAttendance(pane) {
     grid.className = 'sq-att-grid';
     grid.append(rating.l, rpe.l, mins.l, kcal.l, hr.l);
     const note = document.createElement('textarea');
-    note.rows = 2; note.placeholder = sqL('ملاحظة المدرب عن اللاعب في الوحدة دي', 'Coach note for this session'); note.value = ex.coachNote || '';
+    note.rows = 2; note.placeholder = sqL("ملاحظة المدرب عن اللاعب في هذه الوحدة", 'Coach note for this session'); note.value = ex.coachNote || '';
     const pn = document.createElement('p');
     pn.className = 'hint-text';
     if (ex.playerNote) pn.textContent = sqL('ملاحظة اللاعب: ', 'Player note: ') + ex.playerNote; else pn.style.display = 'none';
@@ -14072,7 +14142,7 @@ function renderSquadAttendance(pane) {
     const msg = document.createElement('span');
     msg.className = 'sq-att-msg';
     const doSave = async function () {
-      if (!state.att) { msg.textContent = sqL('اختار حضر أو غاب', 'Pick present or absent'); return false; }
+      if (!state.att) { msg.textContent = sqL("اختر حاضرًا أو غائبًا", 'Pick present or absent'); return false; }
       const r = Math.min(10, Math.max(0, Number(rating.inp.value) || 0));
       const rpeN = Math.min(10, Math.max(0, Number(rpe.inp.value) || 0));
       const minN = Math.min(600, Math.max(0, Number(mins.inp.value) || 0));
@@ -14090,7 +14160,7 @@ function renderSquadAttendance(pane) {
         await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + email), row, { merge: true });
         const merged = Object.assign({}, ex, row);
         squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === date); }).concat([merged]);
-        msg.textContent = sqL('اتحفظ ✓', 'Saved ✓');
+        msg.textContent = sqL("تم الحفظ ✓", 'Saved ✓');
         return true;
       } catch (error) { msg.textContent = errText(error); return false; }
     };
@@ -14100,7 +14170,7 @@ function renderSquadAttendance(pane) {
     ci.className = 'hint-text';
     if (ex.startedAt) {
       const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
-      ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(' وخلّص ', ' and finished ') + hm(ex.finishedAt) : sqL(' ولسه ما خلّصش', ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
+      ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(" وأكمل ", ' and finished ') + hm(ex.finishedAt) : sqL(" ولم يُكمل بعد", ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
     } else ci.style.display = 'none';
     card.append(nm, sub, ci, seg, reasonSel, grid, note, pn, save, msg);
     paint();
@@ -14109,7 +14179,7 @@ function renderSquadAttendance(pane) {
   allBtn.addEventListener('click', function () { rowsApi.forEach(function (r) { if (!r.state.att) { r.state.att = 'present'; r.paint(); } }); });
   const hint = document.createElement('p');
   hint.className = 'hint-text';
-  hint.textContent = sqL('التقييم والنبض والحرق بتتسجل هنا للاعب، واللاعب كمان يقدر يسجّل بنفسه من تبويب النهارده. كل ده بيدخل في التقارير والترتيب.', 'Rating, HR and burn are logged here; players can also log their own from Today. All feeds reports and rankings.');
+  hint.textContent = sqL("يُسجّل التقييم والنبض والحرق للاعب هنا، ويمكنه أيضًا التسجيل بنفسه من تبويب اليوم. تدخل جميعها في التقارير والترتيب.", 'Rating, HR and burn are logged here; players can also log their own from Today. All feeds reports and rankings.');
   pane.appendChild(hint);
 }
 
@@ -14240,7 +14310,7 @@ function sqBuildReportDoc() {
       if (hrl.length > 1) b.push({ t: 'chart', kind: 'line', title: ar ? 'منحنى النبض' : 'Heart-rate curve', labels: hrl.map(function (l) { return String(l.date).slice(5); }), series: [{ name: ar ? 'النبض' : 'HR', color: '#2a6fdb', values: hrl.map(function (l) { return Number(l.hr); }) }] });
     }
     b.push({ t: 'table', title: ar ? 'كل وحدة تدريبية' : 'Every session',
-      head: [ar ? 'التاريخ' : 'Date', ar ? 'الحالة' : 'Status', ar ? 'السبب' : 'Reason', ar ? 'إنجاز %' : 'Done %', 'RPE', ar ? 'دقايق' : 'Min', ar ? 'حرق' : 'kcal', ar ? 'نبض' : 'HR', ar ? 'الحمل' : 'Load', ar ? 'التقييم' : 'Rating'],
+      head: [ar ? 'التاريخ' : 'Date', ar ? 'الحالة' : 'Status', ar ? 'السبب' : 'Reason', ar ? 'إنجاز %' : 'Done %', 'RPE', ar ? "دقائق" : 'Min', ar ? 'حرق' : 'kcal', ar ? 'نبض' : 'HR', ar ? 'الحمل' : 'Load', ar ? 'التقييم' : 'Rating'],
       rows: x.logs.map(function (l) { const st = sqLogStatus(l); return [l.date, sqRepStatusName(st), st === 'absent' ? sqAbsenceName(l.absenceReason) : '', (!l.coachOnly && Number(l.total) > 0) ? Math.round((Number(l.doneCount) || 0) / Number(l.total) * 100) : '', l.rpe || '', l.minutes || '', l.kcal || '', l.hr || '', l.load || '', Number(l.coachRating) > 0 ? l.coachRating : '']; }),
       colors: x.logs.map(function (l) { return sqLogStatus(l) === 'absent' ? ['', '#fdd', '#fdd', '', '', '', '', '', '', ''] : []; }) });
     const pnotes = x.logs.filter(function (l) { return l.coachNote || l.playerNote; });
@@ -14258,7 +14328,7 @@ function sqBuildReportDoc() {
       tcols.push(['', '', '', '', '', '', '', lv.color + '55']);
       if (list.length > 1) b.push({ t: 'chart', kind: 'line', title: (ar ? 'تطور: ' : 'Progress: ') + sqTestName(tt) + (tt.unit ? ' (' + tt.unit + ')' : ''), labels: list.map(function (q) { return String(q.date).slice(5); }), series: [{ name: sqTestName(tt), color: '#0b6b5c', values: list.map(function (q) { return q.v; }) }] });
     });
-    if (trows.length) b.push({ t: 'table', title: ar ? 'نتايج الاختبارات' : 'Test results', head: [ar ? 'الاختبار' : 'Test', ar ? 'الوحدة' : 'Unit', ar ? 'الأول' : 'First', ar ? 'الأخير' : 'Latest', ar ? 'الأفضل' : 'Best', ar ? 'التغيّر' : 'Change', ar ? 'المرات' : 'Times', ar ? 'المستوى' : 'Level'], rows: trows, colors: tcols });
+    if (trows.length) b.push({ t: 'table', title: ar ? "نتائج الاختبارات" : 'Test results', head: [ar ? 'الاختبار' : 'Test', ar ? 'الوحدة' : 'Unit', ar ? 'الأول' : 'First', ar ? 'الأخير' : 'Latest', ar ? 'الأفضل' : 'Best', ar ? 'التغيّر' : 'Change', ar ? 'المرات' : 'Times', ar ? 'المستوى' : 'Level'], rows: trows, colors: tcols });
   } else {
     b.push({ t: 'h', level: 2, text: ar ? 'ملخص اللاعبين' : 'Players summary' });
     /* جدولين بدل جدول واحد 12 عمود: الحضور / الأداء */
@@ -14272,7 +14342,7 @@ function sqBuildReportDoc() {
         rows: g[1].sorted.map(function (x) { return [g[1].rank[x.email], nameOf(x.email), x[g[2]], x.attended + ' / ' + x.absent]; }),
         colors: g[1].sorted.map(function (x) { const k = g[1].rank[x.email]; return [k === 1 ? '#ffe9a8' : (k === 2 ? '#e6e9ee' : (k === 3 ? '#f0d3b8' : '')), '', '', '']; }) });
     });
-    b.push({ t: 'p', text: ar ? 'طريقة الحساب: درجة الأداء = متوسط تقييم المدرب × 10 (ولو مفيش تقييم فنسبة إنجاز التمارين). الدرجة العامة = 40% حضور + 60% أداء.' : 'Method: performance = average coach rating × 10 (completion % if unrated). Overall = 40% attendance + 60% performance.' });
+    b.push({ t: 'p', text: ar ? "طريقة الحساب: درجة الأداء = متوسط تقييم المدرب × 10 (أو نسبة إنجاز التمارين عند عدم وجود تقييم). الدرجة العامة = 40% حضور + 60% أداء." : 'Method: performance = average coach rating × 10 (completion % if unrated). Overall = 40% attendance + 60% performance.' });
     const notes = [];
     data.rows.forEach(function (x) { x.logs.forEach(function (l) { if (l.coachNote || l.playerNote) notes.push([l.date, nameOf(x.email), l.coachNote || '', l.playerNote || '']); }); });
     if (notes.length) b.push({ t: 'table', title: ar ? 'الملاحظات' : 'Notes', head: [ar ? 'التاريخ' : 'Date', ar ? 'اللاعب' : 'Player', ar ? 'المدرب' : 'Coach', ar ? 'اللاعب' : 'Player'], rows: notes.sort(function (a, c) { return String(c[0]).localeCompare(String(a[0])); }) });
@@ -14299,13 +14369,13 @@ function renderSquadReports(pane) {
   if (squadRepScope === 'group') {
     const opts = sqGroups(sq).map(function (g) { return [g.id, g.name]; });
     if (!squadRepTarget && opts.length) squadRepTarget = opts[0][0];
-    box.appendChild(opts.length ? mk(sqL('المجموعة', 'Group'), opts, squadRepTarget, function (v) { squadRepTarget = v; renderSquad(); }) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('مفيش مجموعات لسه.', 'No groups yet.') }));
+    box.appendChild(opts.length ? mk(sqL('المجموعة', 'Group'), opts, squadRepTarget, function (v) { squadRepTarget = v; renderSquad(); }) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL("لا توجد مجموعات بعد.", 'No groups yet.') }));
   } else if (squadRepScope === 'player') {
     const opts = (sq.members || []).map(function (e) { return [e, nameOf(e)]; });
     if (!squadRepTarget && opts.length) squadRepTarget = opts[0][0];
     box.appendChild(mk(sqL('اللاعب', 'Player'), opts, squadRepTarget, function (v) { squadRepTarget = v; renderSquad(); }));
   }
-  box.appendChild(mk(sqL('الفترة', 'Period'), [[0, sqL('من بداية الموسم', 'Since season start')], [7, sqL('آخر 7 أيام', 'Last 7 days')], [28, sqL('آخر 28 يوم', 'Last 28 days')], [90, sqL('آخر 3 شهور', 'Last 3 months')], [-1, sqL('من تاريخ لتاريخ', 'Custom range')]], squadRepDays, function (v) { squadRepDays = Number(v); renderSquad(); }));
+  box.appendChild(mk(sqL('الفترة', 'Period'), [[0, sqL('من بداية الموسم', 'Since season start')], [7, sqL('آخر 7 أيام', 'Last 7 days')], [28, sqL('آخر 28 يوم', 'Last 28 days')], [90, sqL('آخر 3 شهور', 'Last 3 months')], [-1, sqL("من تاريخ إلى تاريخ", 'Custom range')]], squadRepDays, function (v) { squadRepDays = Number(v); renderSquad(); }));
   if (squadRepDays === -1) {
     const g = document.createElement('div'); g.className = 'plan-grid2';
     [[sqL('من', 'From'), 'squadRepFrom'], [sqL('إلى', 'To'), 'squadRepTo']].forEach(function (f) {
@@ -14443,7 +14513,7 @@ function renderSquadTests(pane) {
   head.appendChild(h);
   if (!tests.length) {
     const p = document.createElement('p'); p.className = 'hint-text';
-    p.textContent = canEdit ? sqL('لسه مفيش اختبارات. ضيف اختبار جاهز أو اعمل واحد بمسطرتك.', 'No tests yet. Add a ready-made test or build your own ruler.') : sqL('لسه مفيش اختبارات.', 'No tests yet.');
+    p.textContent = canEdit ? sqL("لا توجد اختبارات بعد. أضف اختبارًا جاهزًا أو أنشئ اختبارًا بمعاييرك.", 'No tests yet. Add a ready-made test or build your own ruler.') : sqL("لا توجد اختبارات بعد.", 'No tests yet.');
     head.appendChild(p);
   } else {
     const sel = document.createElement('select');
@@ -14462,10 +14532,10 @@ function renderSquadTests(pane) {
     bh.textContent = sqL('ترتيب ', 'Ranking · ') + sqTestName(cur);
     board.appendChild(bh);
     const rl = document.createElement('p'); rl.className = 'hint-text';
-    rl.textContent = sqL('المسطرة: من ', 'Ruler: from ') + cur.min + sqL(' إلى ', ' to ') + cur.max + ' ' + cur.unit + ' — ' + (cur.better === 'low' ? sqL('الأقل أحسن', 'lower is better') : sqL('الأعلى أحسن', 'higher is better'));
+    rl.textContent = sqL('المسطرة: من ', 'Ruler: from ') + cur.min + sqL(' إلى ', ' to ') + cur.max + ' ' + cur.unit + ' — ' + (cur.better === 'low' ? sqL("الأقل أفضل", 'lower is better') : sqL("الأعلى أفضل", 'higher is better'));
     board.appendChild(rl);
     const rows = sqTestBoard(cur);
-    if (!rows.length) { const p = document.createElement('p'); p.className = 'hint-text'; p.textContent = sqL('لسه مفيش نتايج.', 'No results yet.'); board.appendChild(p); }
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'hint-text'; p.textContent = sqL("لا توجد نتائج بعد.", 'No results yet.'); board.appendChild(p); }
     rows.forEach(function (r) {
       const row = document.createElement('div');
       row.className = 'sq-test-row' + (r.email === sqMe() ? ' me' : '');
@@ -14490,7 +14560,7 @@ function renderSquadTests(pane) {
   if (cur) {
     const rec = document.createElement('div');
     rec.className = 'sq-comp';
-    const rh = document.createElement('h3'); rh.textContent = sqL('سجّل نتايج ', 'Record results · ') + sqTestName(cur); rec.appendChild(rh);
+    const rh = document.createElement('h3'); rh.textContent = sqL("سجّل نتائج ", 'Record results · ') + sqTestName(cur); rec.appendChild(rh);
     const dl = document.createElement('label'); dl.className = 'plan-field'; dl.textContent = sqL('تاريخ الاختبار', 'Test date');
     const di = document.createElement('input'); di.type = 'date'; di.max = todayStamp; di.value = squadTestDate || todayStamp;
     di.addEventListener('change', function () { squadTestDate = di.value || todayStamp; renderSquad(); });
@@ -14507,7 +14577,7 @@ function renderSquadTests(pane) {
       inputs[e] = inp;
       row.append(sp, inp); rec.appendChild(row);
     });
-    const save = document.createElement('button'); save.type = 'button'; save.textContent = sqL('حفظ النتايج', 'Save results');
+    const save = document.createElement('button'); save.type = 'button'; save.textContent = sqL("حفظ النتائج", 'Save results');
     const msg = document.createElement('span'); msg.className = 'sq-att-msg';
     save.addEventListener('click', async function () {
       let n = 0;
@@ -14524,7 +14594,7 @@ function renderSquadTests(pane) {
           n++;
         } catch (error) { msg.textContent = errText(error); return; }
       }
-      msg.textContent = sqL('اتحفظ ' + n + ' نتيجة ✓', n + ' saved ✓');
+      msg.textContent = sqL("حُفظ " + n + ' نتيجة ✓', n + ' saved ✓');
       renderSquad();
     });
     rec.append(save, msg);
@@ -14546,22 +14616,22 @@ function renderSquadTests(pane) {
   });
   mg.appendChild(tsel);
   const cust = document.createElement('details'); cust.className = 'sq-group-card';
-  const cs = document.createElement('summary'); cs.textContent = sqL('+ اختبار بمسطرتي', '+ Custom test with my own ruler'); cust.appendChild(cs);
+  const cs = document.createElement('summary'); cs.textContent = sqL("+ اختبار بمعاييري", '+ Custom test with my own ruler'); cust.appendChild(cs);
   const f = {};
-  [['name', sqL('اسم الاختبار', 'Test name'), 'text'], ['unit', sqL('الوحدة (ث، سم، كجم، عدّة...)', 'Unit (s, cm, kg, reps...)'), 'text'], ['min', sqL('أضعف قيمة على المسطرة', 'Weakest value on the ruler'), 'number'], ['max', sqL('أقوى قيمة على المسطرة', 'Best value on the ruler'), 'number']].forEach(function (d) {
+  [['name', sqL('اسم الاختبار', 'Test name'), 'text'], ['unit', sqL('الوحدة (ث، سم، كجم، عدّة...)', 'Unit (s, cm, kg, reps...)'), 'text'], ['min', sqL("أضعف قيمة على المقياس", 'Weakest value on the ruler'), 'number'], ['max', sqL("أقوى قيمة على المقياس", 'Best value on the ruler'), 'number']].forEach(function (d) {
     const l = document.createElement('label'); l.className = 'plan-field'; l.textContent = d[1];
     const i = document.createElement('input'); i.type = d[2]; if (d[2] === 'number') { i.step = 'any'; i.inputMode = 'decimal'; }
     f[d[0]] = i; l.appendChild(i); cust.appendChild(l);
   });
-  const bl = document.createElement('label'); bl.className = 'plan-field'; bl.textContent = sqL('الأحسن', 'Better is');
+  const bl = document.createElement('label'); bl.className = 'plan-field'; bl.textContent = sqL("الأفضل", 'Better is');
   const bsel = document.createElement('select');
-  [['high', sqL('الأعلى أحسن (عدّات، مسافة، وزن)', 'Higher is better')], ['low', sqL('الأقل أحسن (زمن العدو)', 'Lower is better (time)')]].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; bsel.appendChild(op); });
+  [['high', sqL("الأعلى أفضل (تكرارات أو مسافة أو وزن)", 'Higher is better')], ['low', sqL("الأقل أفضل (زمن العدو)", 'Lower is better (time)')]].forEach(function (o) { const op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; bsel.appendChild(op); });
   bl.appendChild(bsel); cust.appendChild(bl);
   const addc = document.createElement('button'); addc.type = 'button'; addc.textContent = sqL('أضف الاختبار', 'Add test');
   const cm = document.createElement('span'); cm.className = 'sq-att-msg';
   addc.addEventListener('click', async function () {
     const nm = f.name.value.trim(), mn = Number(f.min.value), mx = Number(f.max.value);
-    if (!nm || f.min.value === '' || f.max.value === '' || !isFinite(mn) || !isFinite(mx) || mx === mn) { cm.textContent = sqL('اكتب الاسم وقيمتين مختلفتين للمسطرة', 'Enter a name and two different ruler values'); return; }
+    if (!nm || f.min.value === '' || f.max.value === '' || !isFinite(mn) || !isFinite(mx) || mx === mn) { cm.textContent = sqL("اكتب الاسم وقيمتين مختلفتين للمقياس", 'Enter a name and two different ruler values'); return; }
     const lo = Math.min(mn, mx), hi = Math.max(mn, mx);
     const nt = { id: 't' + Math.random().toString(36).slice(2, 7), name: nm, unit: f.unit.value.trim() || '', better: bsel.value, min: lo, max: hi };
     if (await sqSaveTestsData(tests.concat([nt]))) { squadTestId = nt.id; renderSquad(); }
@@ -14571,9 +14641,9 @@ function renderSquadTests(pane) {
   tests.forEach(function (x) {
     const row = document.createElement('div'); row.className = 'sq-test-manage';
     const sp = document.createElement('span'); sp.textContent = sqTestName(x) + ' · ' + x.min + '–' + x.max + ' ' + x.unit;
-    const del = document.createElement('button'); del.type = 'button'; del.className = 'link sq-del'; del.textContent = sqL('امسح', 'Delete');
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'link sq-del'; del.textContent = sqL("احذف", 'Delete');
     del.addEventListener('click', async function () {
-      if (!window.confirm(sqL('تمسح الاختبار ده؟ النتايج المسجلة هتفضل في سجلات اللاعبين لكن مش هتظهر.', 'Delete this test? Recorded results stay in logs but are hidden.'))) return;
+      if (!window.confirm(sqL("هل تريد حذف هذا الاختبار؟ ستبقى النتائج المسجّلة في سجلات اللاعبين، لكنها لن تظهر.", 'Delete this test? Recorded results stay in logs but are hidden.'))) return;
       if (await sqSaveTestsData(tests.filter(function (y) { return y.id !== x.id; }))) renderSquad();
     });
     row.append(sp, del); mg.appendChild(row);
@@ -14589,8 +14659,8 @@ function renderSquadTests(pane) {
       b.addEventListener('click', function () { if (window.ADAM_PRINT) window.ADAM_PRINT.open(sqBuildTestsDoc(kind)); });
       pr.appendChild(b);
     };
-    mkb(sqL('ورقة تسجيل فاضية + مسطرة (للميدان)', 'Blank score sheet + ruler (for the field)'), 'blank', true);
-    mkb(sqL('النتايج والترتيب وإجمالي النتايج', 'Results, rankings & totals'), 'results', false);
+    mkb(sqL("ورقة تسجيل فارغة ومعيار تقييم (للميدان)", 'Blank score sheet + ruler (for the field)'), 'blank', true);
+    mkb(sqL("النتائج والترتيب وإجمالي النتائج", 'Results, rankings & totals'), 'results', false);
     pane.appendChild(pr);
   }
 }
@@ -14603,8 +14673,8 @@ function sqBuildTestsDoc(kind) {
   const members = (sq.members || []).slice();
   const doc = { title: sq.name + ' — ' + (kind === 'blank' ? sqL('ورقة تسجيل الاختبارات', 'Test score sheet') : sqL('نتائج الاختبارات', 'Test results')), lang: lang, filename: sq.name + '_tests_' + kind, blocks: [] };
   const b = doc.blocks;
-  b.push({ t: 'h', level: 2, text: sqL('المسطرة', 'Rulers') });
-  b.push({ t: 'table', head: [ar ? 'الاختبار' : 'Test', ar ? 'الوحدة' : 'Unit', ar ? 'الأحسن' : 'Better'].concat(SQ_TEST_LEVELS.map(function (l) { return l[lang]; })),
+  b.push({ t: 'h', level: 2, text: sqL("المقياس", 'Rulers') });
+  b.push({ t: 'table', head: [ar ? 'الاختبار' : 'Test', ar ? 'الوحدة' : 'Unit', ar ? "الأفضل" : 'Better'].concat(SQ_TEST_LEVELS.map(function (l) { return l[lang]; })),
     rows: tests.map(function (x) {
       const r = function (n) { return Math.round(n * 100) / 100; };
       const cut = function (i) { const k = x.better === 'low' ? 4 - i : i; return r(x.min + (x.max - x.min) * k / 5) + ' – ' + r(x.min + (x.max - x.min) * (k + 1) / 5); };
@@ -14628,9 +14698,9 @@ function sqBuildTestsDoc(kind) {
       colors: rows.map(function (r) { return ['', '', '', sqTestLevel(x, r.best).color + '66', '', '', '']; }) });
   });
   const tot = members.map(function (e) { return { e: e, score: tests.length ? Math.round(totals[e].sum / tests.length) : 0, n: totals[e].n }; }).sort(function (a, c) { return c.score - a.score; });
-  b.push({ t: 'h', level: 2, text: sqL('إجمالي النتايج', 'Overall results') });
+  b.push({ t: 'h', level: 2, text: sqL("إجمالي النتائج", 'Overall results') });
   b.push({ t: 'table', head: ['#', ar ? 'اللاعب' : 'Player', ar ? 'الدرجة (من 100)' : 'Score (of 100)', ar ? 'عدد الاختبارات' : 'Tests done'], rows: tot.map(function (x, i) { return [i + 1, nameOf(x.e), x.score, x.n + ' / ' + tests.length]; }) });
-  b.push({ t: 'p', text: ar ? 'الدرجة = متوسط موضع أفضل نتيجة للاعب على مسطرة كل اختبار (0 = أضعف المسطرة، 100 = أقواها)، والاختبار اللي ماتعملش بيتحسب صفر.' : 'Score = average position of the player\'s best result on each test ruler (0 = weakest end, 100 = best end) A missed test counts as 0.' });
+  b.push({ t: 'p', text: ar ? "الدرجة = متوسط موضع أفضل نتيجة للاعب على مقياس كل اختبار (0 = أضعف المقياس، 100 = أقواه)، ويُحتسب الاختبار الذي لم يُجرَ بصفر." : 'Score = average position of the player\'s best result on each test ruler (0 = weakest end, 100 = best end) A missed test counts as 0.' });
   return doc;
 }
 
@@ -14722,7 +14792,7 @@ function renderSquadGroups(pane) {
   if (!groups.length) {
     const none = document.createElement('p');
     none.className = 'hint-text';
-    none.textContent = canEdit ? sqL('لسه مفيش مجموعات. اعمل مجموعة من تحت وحط لها قائد.', 'No groups yet. Create one below and set a leader.') : sqL('لسه مفيش مجموعات.', 'No groups yet.');
+    none.textContent = canEdit ? sqL("لا توجد مجموعات بعد. أنشئ مجموعة أدناه وحدّد قائدها.", 'No groups yet. Create one below and set a leader.') : sqL("لا توجد مجموعات بعد.", 'No groups yet.');
     comp.appendChild(none);
   } else {
     const rows = groups.map(function (g) {
@@ -14761,7 +14831,7 @@ function renderSquadGroups(pane) {
     });
     const note = document.createElement('p');
     note.className = 'hint-text';
-    note.textContent = sqL('الترتيب بالمتوسط لكل لاعب في المجموعة، فالمجموعة الأكبر مش بتكسب بس لأنها أكبر.', 'Ranking uses the per-player average so larger groups are not favoured.');
+    note.textContent = sqL("يعتمد الترتيب على متوسط كل لاعب في المجموعة، فلا تفوز المجموعة الأكبر لمجرد حجمها.", 'Ranking uses the per-player average so larger groups are not favoured.');
     comp.appendChild(note);
   }
   pane.appendChild(comp);
@@ -14823,7 +14893,7 @@ function renderSquadGroups(pane) {
     ren.addEventListener('change', function () { if (ren.value.trim()) save({ name: ren.value.trim() }); });
     card.appendChild(ren);
     const lsel = document.createElement('select');
-    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = sqL('— اختار القائد —', '— Pick a leader —'); lsel.appendChild(o0);
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = sqL("— اختر القائد —", '— Pick a leader —'); lsel.appendChild(o0);
     (g.members || []).forEach(function (e) { const o = document.createElement('option'); o.value = e; o.textContent = nameOf(e); lsel.appendChild(o); });
     lsel.value = g.leader || '';
     lsel.addEventListener('change', function () { save({ leader: lsel.value }); });
@@ -14834,7 +14904,7 @@ function renderSquadGroups(pane) {
     card.appendChild(llab);
     const pickT = document.createElement('div');
     pickT.className = 'plan-sub';
-    pickT.textContent = sqL('اللاعبين', 'Players');
+    pickT.textContent = sqL("اللاعبون", 'Players');
     card.appendChild(pickT);
     (sq.members || []).forEach(function (e) {
       const other = sqGroupOf(sq, e);
@@ -14856,9 +14926,9 @@ function renderSquadGroups(pane) {
     });
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'link sq-del';
-    del.textContent = sqL('امسح المجموعة', 'Delete group');
+    del.textContent = sqL("احذف المجموعة", 'Delete group');
     del.addEventListener('click', async function () {
-      if (!window.confirm(sqL('تمسح المجموعة دي؟ اللاعبين مش هيتمسحوا.', 'Delete this group? Players are kept.'))) return;
+      if (!window.confirm(sqL("هل تريد حذف هذه المجموعة؟ لن يُحذف اللاعبون.", 'Delete this group? Players are kept.'))) return;
       const list = groups.filter(function (x) { return x.id !== g.id; });
       if (await sqSaveGroupsData({ groups: list })) renderSquad();
     });
@@ -14871,10 +14941,10 @@ function renderSquadGroups(pane) {
   const vb = document.createElement('div');
   vb.className = 'sq-comp';
   const vh = document.createElement('h3');
-  vh.textContent = sqL('مين يشوف البرنامج؟', 'Who can see the program?');
+  vh.textContent = sqL("من يمكنه رؤية البرنامج؟", 'Who can see the program?');
   vb.appendChild(vh);
   const vis = sq.visibility || { mode: 'all', emails: [] };
-  [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL('قادة المجموعات بس', 'Group leaders only')], ['selected', sqL('لاعبين أحددهم', 'Selected players')]].forEach(function (m) {
+  [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL("قادة المجموعات فقط", 'Group leaders only')], ['selected', sqL("لاعبون أحدّدهم", 'Selected players')]].forEach(function (m) {
     const lab = document.createElement('label');
     lab.className = 'sq-pick-row';
     const r = document.createElement('input');
@@ -14902,7 +14972,7 @@ function renderSquadGroups(pane) {
   }
   const vn = document.createElement('p');
   vn.className = 'hint-text';
-  vn.textContent = sqL('الخطة الموسمية بتتقفل فعلاً عن اللي مش مسموح لهم (من قواعد قاعدة البيانات). جلسة النهارده بتتخفي من شاشتهم في التطبيق.', 'The season plan is truly locked for others (database rules). Today\'s session is hidden in the app screen.');
+  vn.textContent = sqL("تُحجب الخطة الموسمية فعليًا عمن لا يُسمح لهم بالوصول إليها (عبر قواعد قاعدة البيانات). وتُخفى جلسة اليوم من شاشتهم في التطبيق.", 'The season plan is truly locked for others (database rules). Today\'s session is hidden in the app screen.');
   vb.appendChild(vn);
   pane.appendChild(vb);
 }
@@ -14936,7 +15006,7 @@ function renderSquadToday(pane) {
   if (!sqIsCoach() && !sqCanSeeProgram(sq, sqMe())) {
     const lock = document.createElement('p');
     lock.className = 'hint-text';
-    lock.textContent = sqL('المدرب لسه ما فعّلش البرنامج ليك. هيظهر أول ما يسمحلك.', 'The coach has not shared the program with you yet.');
+    lock.textContent = sqL("لم يُفعّل المدرب البرنامج لك بعد. سيظهر بمجرد السماح لك.", 'The coach has not shared the program with you yet.');
     pane.appendChild(lock);
     return;
   }
@@ -14954,7 +15024,7 @@ function renderSquadToday(pane) {
   const head = document.createElement('div');
   head.className = 'sq-today-head';
   const title = document.createElement('strong');
-  title.textContent = planSess ? (pv(planSess.title) || t('plan_session')) : (todaySess.length > 1 ? sqL('النهارده ' + todaySess.length + ' جلسات', todaySess.length + ' sessions today') : (tpl ? templateTitle(tpl) : t('sq_rest_day')));
+  title.textContent = planSess ? (pv(planSess.title) || t('plan_session')) : (todaySess.length > 1 ? sqL("اليوم " + todaySess.length + ' جلسات', todaySess.length + ' sessions today') : (tpl ? templateTitle(tpl) : t('sq_rest_day')));
   head.appendChild(title);
   if (usePlan) {
     const e = planLoc.entry;
@@ -14989,7 +15059,7 @@ function renderSquadToday(pane) {
   if (todaySess.length > 1 && sqIsCoach()) {
     const mh = document.createElement('p');
     mh.className = 'hint-text';
-    mh.textContent = sqL('النهارده فيه ' + todaySess.length + ' جلسات. التبديل تحت بيحل محل اليوم كله (جلسة واحدة).', 'Today has ' + todaySess.length + ' sessions. Changing below replaces the whole day (one session).');
+    mh.textContent = sqL("يتضمن اليوم " + todaySess.length + " جلسات. يستبدل الخيار أدناه اليوم كله بجلسة واحدة.", 'Today has ' + todaySess.length + ' sessions. Changing below replaces the whole day (one session).');
     pane.appendChild(mh);
   }
   if (sqIsCoach() && !sqCanEdit(sq)) {
@@ -15025,7 +15095,7 @@ function renderSquadToday(pane) {
         delete overrides[todayStamp];
         await setDoc(doc(db, 'squads', sq.id), { overrides: { [todayStamp]: deleteField() } }, { merge: true });
       } else {
-        if (hasPlanToday && !window.confirm(lang === 'ar' ? 'ده هيبدّل جلسة النهارده بس (من غير ما يغيّر خطة الموسم). تكمّل؟' : 'This replaces only today\'s session (the season plan stays unchanged). Continue?')) { sel.value = usePlan ? '__plan' : (tplId || ''); return; }
+        if (hasPlanToday && !window.confirm(lang === 'ar' ? "سيُستبدل محتوى جلسة اليوم فقط دون تغيير خطة الموسم. هل تريد المتابعة؟" : 'This replaces only today\'s session (the season plan stays unchanged). Continue?')) { sel.value = usePlan ? '__plan' : (tplId || ''); return; }
         overrides[todayStamp] = sel.value;
         await setDoc(doc(db, 'squads', sq.id), { overrides: overrides }, { merge: true });
       }
@@ -15089,7 +15159,7 @@ function sqSeeBtn(it) {
   if (!it || !it.libId) return null;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'sq-see';
-  b.textContent = sqL('▶ شوف التمرين', '▶ See exercise');
+  b.textContent = sqL("▶ شاهد التمرين", '▶ See exercise');
   b.addEventListener('click', function (e) { e.stopPropagation(); sqSeeExercise(it.libId); });
   return b;
 }
@@ -15154,9 +15224,9 @@ function sqMyLogForm(items) {
   sqPaintRun = function () {
     const lg = squadMyLog;
     if (!lg) return;
-    if (!lg.startedAt) { runBtn.textContent = sqL('▶ بدأت التمرين', '▶ Start workout'); runBtn.className = 'sq-run-btn start'; runInfo.textContent = sqL('دوس لما تبدأ عشان يتسجل حضورك ووقتك', 'Tap when you start so your attendance and time are logged'); }
-    else if (!lg.finishedAt) { runBtn.textContent = sqL('■ خلّصت التمرين', '■ Finish workout'); runBtn.className = 'sq-run-btn stop'; runInfo.textContent = sqL('بدأت ', 'Started ') + hmOf(lg.startedAt) + sqL(' — حضورك مسجّل وفي انتظار تأكيد المدرب', ' — attendance logged, awaiting coach confirmation'); }
-    else { runBtn.textContent = sqL('↺ رجّع التمرين شغّال', '↺ Reopen'); runBtn.className = 'sq-run-btn done'; const mins = Math.max(1, Math.round((new Date(lg.finishedAt) - new Date(lg.startedAt)) / 60000)); runInfo.textContent = sqL('من ', 'From ') + hmOf(lg.startedAt) + sqL(' إلى ', ' to ') + hmOf(lg.finishedAt) + ' · ' + mins + sqL(' دقيقة', ' min'); }
+    if (!lg.startedAt) { runBtn.textContent = sqL('▶ بدأت التمرين', '▶ Start workout'); runBtn.className = 'sq-run-btn start'; runInfo.textContent = sqL("اضغط عند البدء لتسجيل حضورك ووقتك", 'Tap when you start so your attendance and time are logged'); }
+    else if (!lg.finishedAt) { runBtn.textContent = sqL("■ أتممت التمرين", '■ Finish workout'); runBtn.className = 'sq-run-btn stop'; runInfo.textContent = sqL('بدأت ', 'Started ') + hmOf(lg.startedAt) + sqL(' — حضورك مسجّل وفي انتظار تأكيد المدرب', ' — attendance logged, awaiting coach confirmation'); }
+    else { runBtn.textContent = sqL("↺ استأنف التمرين", '↺ Reopen'); runBtn.className = 'sq-run-btn done'; const mins = Math.max(1, Math.round((new Date(lg.finishedAt) - new Date(lg.startedAt)) / 60000)); runInfo.textContent = sqL('من ', 'From ') + hmOf(lg.startedAt) + sqL(' إلى ', ' to ') + hmOf(lg.finishedAt) + ' · ' + mins + sqL(' دقيقة', ' min'); }
   };
   runBtn.addEventListener('click', function () {
     const lg = squadMyLog;
@@ -15257,7 +15327,7 @@ function sqMyLogForm(items) {
   hint.textContent = t('sq_rpe_hint');
   const pnote = document.createElement('textarea');
   pnote.rows = 2; pnote.maxLength = 500;
-  pnote.placeholder = sqL('ملاحظتك عن الوحدة دي (إحساسك، ألم، تعب...)', 'Your note on this session (how it felt, pain, fatigue...)');
+  pnote.placeholder = sqL("ملاحظتك عن هذه الوحدة (شعورك، ألم، تعب...)", 'Your note on this session (how it felt, pain, fatigue...)');
   pnote.value = squadMyLog.playerNote || '';
   pnote.addEventListener('input', function () { squadMyLog.playerNote = pnote.value.slice(0, 500); sqQueueSave(); });
   box.append(sess, hint, pnote);
@@ -15366,7 +15436,7 @@ function sqSlotMeta(ph, d, slot, lead, onRemove) {
   if (slot > 1 && lead && onRemove) {
     const x = document.createElement('button');
     x.type = 'button'; x.className = 'link sq-del';
-    x.textContent = sqL('✕ شيل الجلسة', '✕ Remove session');
+    x.textContent = sqL("✕ احذف الجلسة", '✕ Remove session');
     x.addEventListener('click', onRemove);
     box.appendChild(x);
   }
@@ -15385,11 +15455,11 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
   const row = document.createElement('div');
   row.className = 'sq-day-row';
   const lab = document.createElement('span');
-  lab.textContent = slot === 1 ? dayName : '↳ ' + sqL('جلسة ' + (slot === 2 ? 'تانية' : 'تالتة'), slot === 2 ? 'Session 2' : 'Session 3');
+  lab.textContent = slot === 1 ? dayName : '↳ ' + sqL('جلسة ' + (slot === 2 ? "أخرى" : "ثالثة"), slot === 2 ? 'Session 2' : 'Session 3');
   const sel = sqTemplateSelect({ sport: sq.sport, season: season }, plan[d] || '');
   if (lead) {
     const co = document.createElement('option');
-    co.value = '__custom'; co.textContent = sqL('✎ يوم من عندي…', '✎ My own day…');
+    co.value = '__custom'; co.textContent = sqL("✎ يوم من إعدادي…", '✎ My own day…');
     sel.insertBefore(co, sel.children[1] || null);
   }
   row.append(lab, sel);
@@ -15408,7 +15478,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     return i;
   };
   const paintView = function () {
-    view.textContent = (open ? '▲ ' : '▶ ') + sqL('شوف التمارين', 'See exercises');
+    view.textContent = (open ? '▲ ' : '▶ ') + sqL("اعرض التمارين", 'See exercises');
     view.style.display = plan[d] ? '' : 'none';
   };
   const paintPanel = function () {
@@ -15419,7 +15489,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     if (!tpl) { return; }
     const items = sqTemplateItems(tpl);
     if (!isCustom() || !lead) {
-      panel.appendChild(items.length ? sqItemsPreview(items) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('مفيش تمارين في اليوم ده.', 'No exercises in this day.') }));
+      panel.appendChild(items.length ? sqItemsPreview(items) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL("لا توجد تمارين في هذا اليوم.", 'No exercises in this day.') }));
     }
     if (slot === 1 && ph.notes[d] && (!lead)) {
       panel.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: '📝 ' + ph.notes[d] }));
@@ -15428,7 +15498,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     if (!isCustom()) {
       const ed = document.createElement('button');
       ed.type = 'button'; ed.className = 'secondary sq-day-edit';
-      ed.textContent = sqL('✎ عدّل اليوم ده (نسخة ليك، الأصلي ما يتغيّرش)', '✎ Edit this day (your own copy)');
+      ed.textContent = sqL("✎ عدّل هذا اليوم (نسخة لك، دون تغيير الأصل)", '✎ Edit this day (your own copy)');
       ed.addEventListener('click', function () {
         const id = newId();
         const secs = {};
@@ -15446,7 +15516,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
       c.sections = c.sections || {};
       panel.appendChild(inp('text', templateTitle(c), sqL('اسم اليوم (مثلاً: قوة رجلين)', 'Day name (e.g. Leg strength)'), function (v) {
         c.ar = v; c.en = v;
-        const o = sel.querySelector('option[value="' + plan[d] + '"]'); if (o) o.textContent = '✎ ' + (v || sqL('يوم من عندي', 'My own day'));
+        const o = sel.querySelector('option[value="' + plan[d] + '"]'); if (o) o.textContent = '✎ ' + (v || sqL("يوم من إعدادي", 'My own day'));
       }, 'sq-day-title'));
       panel.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('كل تمرين: الاسم، وتحته المجموعات · التكرار · الراحة', 'Each exercise: name, then sets · reps · rest') }));
       SECTION_KEYS.forEach(function (sk) {
@@ -15483,7 +15553,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     const nsel = sqTemplateSelect({ sport: sq.sport, season: season }, plan[d] || '');
     if (lead) {
       const co = document.createElement('option');
-      co.value = '__custom'; co.textContent = sqL('✎ يوم من عندي…', '✎ My own day…');
+      co.value = '__custom'; co.textContent = sqL("✎ يوم من إعدادي…", '✎ My own day…');
       nsel.insertBefore(co, nsel.children[1] || null);
     }
     nsel.addEventListener('change', onSel);
@@ -15534,7 +15604,7 @@ function sqSeasonDayBlock(sq, season, ph, d, dayName, lead, key, extraOpen, redr
     if (next) {
       const add = document.createElement('button');
       add.type = 'button'; add.className = 'link sq-add-slot';
-      add.textContent = next === 2 ? sqL('+ جلسة تانية في اليوم ده', '+ Second session this day') : sqL('+ جلسة تالتة', '+ Third session');
+      add.textContent = next === 2 ? sqL("+ جلسة أخرى في هذا اليوم", '+ Second session this day') : sqL("+ جلسة ثالثة", '+ Third session');
       add.addEventListener('click', function () { extraOpen[key + '-' + d + '-' + next] = true; redraw(); });
       block.appendChild(add);
     }
@@ -15997,8 +16067,8 @@ function renderSquadStaff(pane) {
       tg.type = 'button';
       tg.className = 'sq-perm' + (can ? ' on' : '');
       tg.setAttribute('aria-pressed', can ? 'true' : 'false');
-      tg.title = lang === 'ar' ? 'يسمح له يضيف أو يغيّر تمارين في الخطة' : 'Allow adding / changing exercises in the plan';
-      tg.textContent = (can ? '✎ ' : '🔒 ') + (lang === 'ar' ? (can ? 'مسموح له يعدّل' : 'مش مسموح له يعدّل') : (can ? 'Can edit' : 'View only'));
+      tg.title = lang === 'ar' ? "يُسمح له بإضافة تمارين إلى الخطة أو تغييرها" : 'Allow adding / changing exercises in the plan';
+      tg.textContent = (can ? '✎ ' : '🔒 ') + (lang === 'ar' ? (can ? "يُسمح له بالتعديل" : "لا يُسمح له بالتعديل") : (can ? 'Can edit' : 'View only'));
       tg.addEventListener('click', async function () {
         const list = (sq.staffEditors || []).filter(function (e) { return e !== m.email; });
         if (!can) list.push(m.email);
@@ -16632,7 +16702,7 @@ function applyPreviewDemo() {
         demoExercise('ex_dumbbell_shoulder_press', 'ضغط كتف دمبل', 'Dumbbell shoulder press', 3, '10'),
         demoExercise('ex_triceps_pushdown', 'ضغط ترايسبس كابل', 'Triceps pushdown', 3, '12')
       ],
-      cardio: [demoExercise('ex_treadmill_running', 'جري على المشاية', 'Treadmill run', 1, '10 min')],
+      cardio: [demoExercise('ex_treadmill_running', "جري على جهاز المشي", 'Treadmill run', 1, '10 min')],
       flexibility: [demoExercise('ex_shoulder_stretch', 'إطالة الكتف', 'Shoulder stretch', 2, '30s', '20')]
     } });
     const pull = normalizeDay({ title: lang === 'en' ? 'Pull' : 'سحب', sections: {
@@ -16642,7 +16712,7 @@ function applyPreviewDemo() {
         demoExercise('ex_dumbbell_curl', 'باي دمبل', 'Dumbbell curl', 3, '12')
       ]
     } });
-    const legs = normalizeDay({ title: lang === 'en' ? 'Legs' : 'رجل', sections: {
+    const legs = normalizeDay({ title: lang === 'en' ? 'Legs' : "ذكر", sections: {
       main: [
         demoExercise('ex_barbell_back_squat', 'سكوات خلفي بار', 'Back squat', 4, '8', '120'),
         demoExercise('ex_leg_press', 'ضغط أرجل', 'Leg press', 3, '12'),
@@ -16663,7 +16733,7 @@ function applyPreviewDemo() {
       return {
         meals: {
           breakfast: [f('', 'بيض', 'Eggs', 150, 143, 12.6, 0.7, 9.5), f('', 'خبز بلدي', 'Baladi bread', 80, 270, 9, 55, 1.5)],
-          lunch: [f('', 'صدور فراخ مشوية', 'Grilled chicken breast', 200, 165, 31, 0, 3.6), f('', 'أرز', 'Rice', 200, 130, 2.7, 28, 0.3)],
+          lunch: [f('', "صدور دجاج مشوية", 'Grilled chicken breast', 200, 165, 31, 0, 3.6), f('', 'أرز', 'Rice', 200, 130, 2.7, 28, 0.3)],
           dinner: [f('', 'زبادي', 'Yogurt', 200, 61, 3.5, 4.7, 3.3), f('', 'تونة', 'Tuna', 100, 116, 26, 0, 1)],
           snack: [f('', 'موز', 'Banana', 120, 89, 1.1, 23, 0.3)]
         }
@@ -17221,7 +17291,7 @@ function renderWeekStreak() {
     const mark = document.createElement('span');
     mark.className = 'ws-mark';
     if (hasPlan && isDone) {
-      mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>';
+      mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['check'] + '</svg>';
     }
     dot.appendChild(mark);
 
@@ -17282,9 +17352,9 @@ function renderBeads(box, total, doneCount, onChange, big) {
 
 /* إحصائيات الجلسة: عدد التمارين، المجموعات، الوقت المتوقع */
 const SESS_STAT_ICONS = {
-  ex:   '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect></svg>',
-  sets: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>',
-  time: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>'
+  ex:   ADAM_ICONS['training-block-header-main-section'],
+  sets: ADAM_ICONS['sets-session-stats'],
+  time: ADAM_ICONS['rest-between-sets']
 };
 
 function renderSessStats(day) {
@@ -17441,7 +17511,7 @@ async function openSelfBuilder(mode) {
   currentClientSport = clientSport || '';
   coachTitle.textContent = t('self_title');
   const bb = document.getElementById('back-btn');
-  if (bb) { bb.setAttribute('data-t', 'back_generic'); bb.textContent = '‹ ' + t('back_generic'); }
+  if (bb) { bb.setAttribute('data-t-title', 'back_generic'); bb.classList.add('back-icon-btn'); bb.innerHTML = '<svg data-icon="back-chevron" class="ui-icon back-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>'; if (window.adamFillIcons) window.adamFillIcons(bb); }
   coachWeek = normalizeWeek(selfWeekData);
   coachNutrition = normalizeNutrition(selfNutData);
   coachRehab = emptyRehab();
@@ -17613,7 +17683,7 @@ function clientExerciseCard(exercise, sectionKey, order) {
 
   const check = document.createElement('span');
   check.className = 'exc-check';
-  check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>';
+  check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['check'] + '</svg>';
   row.appendChild(check);
 
   return row;
@@ -18124,7 +18194,7 @@ fxWire();
    بيجمع اللي العميل سجّله فعلًا في التطبيق
    ============================================================ */
 const DS_SLEEP = {
-  ar: { sleep: ['أقل من 5 ساعات', '5 إلى 6 ساعات', '7 إلى 8 ساعات', 'أكتر من 8 ساعات'], q: ['سيئ', 'متقطّع', 'كويس', 'عميق ومريح'] },
+  ar: { sleep: ['أقل من 5 ساعات', '5 إلى 6 ساعات', '7 إلى 8 ساعات', "أكثر من 8 ساعات"], q: ['سيئ', 'متقطّع', "جيد", 'عميق ومريح'] },
   en: { sleep: ['Under 5 h', '5 to 6 h', '7 to 8 h', 'Over 8 h'], q: ['Poor', 'Broken', 'Good', 'Deep and restful'] }
 };
 
@@ -18520,8 +18590,8 @@ function buildRestBox(box) {
     mute.title = mute.getAttribute('aria-label');
     mute.classList.toggle('is-off', off);
     mute.innerHTML = off
-      ? '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>'
-      : '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+      ? '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['menu'] + '</svg>'
+      : '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['mute'] + '</svg>';
   };
   paintMute();
   mute.addEventListener('click', function () { setVoiceOff(!voiceOff()); paintMute(); });
@@ -18975,7 +19045,7 @@ function showClientDay() {
           logBtn.className = 'log-actual-btn';
           const logBtnIcon = document.createElement('span');
           logBtnIcon.className = 'inline-icon';
-          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"></path><line x1="14" y1="7" x2="17" y2="10"></line></svg>';
+          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['log-entry'] + '</svg>';
           const logBtnLabel = document.createElement('span');
           logBtnLabel.textContent = t('log_actual_btn');
           logBtn.appendChild(logBtnIcon);
@@ -19097,7 +19167,7 @@ function showClientRehab() {
     clientRehabTitle.textContent = '';
     clientRehabAbout.classList.add('hidden');
     clientRehabPhases.innerHTML = '';
-    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL('لسه مفيش برنامج تأهيل ليك. لو عندك إصابة أو ألم، بلّغ فريقك وهيجهّزوا لك برنامج يناسب حالتك.', 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'firstaid');
+    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL("لا يوجد برنامج تأهيل لك بعد. إذا كانت لديك إصابة أو ألم، فأبلغ فريقك ليُعدّ لك برنامجًا مناسبًا لحالتك.", 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'firstaid');
     const injBtn = document.createElement('button');
     injBtn.type = 'button'; injBtn.className = 'state-action';
     injBtn.textContent = sqL('🩹 بلّغ عن إصابة', '🩹 Report an injury');
@@ -19211,7 +19281,7 @@ function showClientRehab() {
           logBtn.className = 'log-actual-btn';
           const logBtnIcon = document.createElement('span');
           logBtnIcon.className = 'inline-icon';
-          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"></path><line x1="14" y1="7" x2="17" y2="10"></line></svg>';
+          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['log-entry'] + '</svg>';
           const logBtnLabel = document.createElement('span');
           logBtnLabel.textContent = t('log_actual_btn');
           logBtn.appendChild(logBtnIcon);
@@ -19573,7 +19643,7 @@ function fillMealPicker() {
 
 /* ---------- كارت تفاصيل الصنف ---------- */
 const FD_TX = {
-  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: 'الحصص البيتية', prep: 'طريقة التحضير', when: 'أنسب وقت للأكل', note: 'الأرقام دي تقريبية وبتختلف حسب الطريقة والمكوّنات. استشر أخصائي التغذية لخطة دقيقة.', g: 'جم', mg: 'ملجم', kc: 'سعر', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: 'بدل {g} جم من الصنف ده، تقدر تاكل كمية من واحد من دول فيها نفس {m} تقريبًا. دوس على أي بديل عشان تشوف تفاصيله.', swapNone: 'مفيش بديل قريب في نفس التصنيف.', swapCal: 'السعرات' },
+  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: "الحصص المنزلية", prep: 'طريقة التحضير', when: "أنسب وقت للطعام", note: "هذه الأرقام تقريبية وتختلف باختلاف الطريقة والمكوّنات. استشر أخصائي التغذية للحصول على خطة دقيقة.", g: 'جم', mg: 'ملجم', kc: 'سعر', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: "بدلًا من {g} جم من هذا الصنف، يمكنك تناول كمية من أحد هذه البدائل توفر نحو المقدار نفسه من {m}. اضغط على أي بديل لعرض تفاصيله.", swapNone: "لا يوجد بديل قريب في التصنيف نفسه.", swapCal: 'السعرات' },
   en: { close: 'Back', per100: 'per 100 g', kcal: 'Calories', protein: 'Protein', carbs: 'Carbs', fat: 'Fat', fiber: 'Fibre', sugar: 'Sugar', sodium: 'Sodium', gi: 'Glycemic index', vit: 'Key vitamins and minerals', serv: 'Household servings', prep: 'Preparation', when: 'Best time to eat', note: 'These numbers are approximate and vary with method and ingredients. Ask your nutrition specialist for an exact plan.', g: 'g', mg: 'mg', kc: 'kcal', unk: '—', swap: 'Same-macro swaps', swapHint: 'Instead of {g} g of this food, you can eat one of these amounts with about the same {m}. Tap a swap to see its details.', swapNone: 'No close swap in the same category.', swapCal: 'calories' }
 };
 
@@ -19874,7 +19944,7 @@ function renderNutProgramLibrary() {
   const bar = document.createElement('div');
   bar.className = 'nutprog-filter';
   bar.style.cssText = 'grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap';
-  [['all', 'الكل', 'All'], ['eg', 'أكل مصري', 'Egyptian'], ['intl', 'أنظمة عالمية', 'International']].forEach(function (o) {
+  [['all', 'الكل', 'All'], ['eg', "طعام مصري", 'Egyptian'], ['intl', 'أنظمة عالمية', 'International']].forEach(function (o) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip' + (nutLibOrigin === o[0] ? ' on active' : '');
@@ -19910,7 +19980,7 @@ function renderNutProgramLibrary() {
 
     cell.addEventListener('click', function () {
       const hasFood = coachNutrition.week.some(function (d) { return d && d.meals && MEAL_KEYS.some(function (k) { return Array.isArray(d.meals[k]) && d.meals[k].length; }); });
-      if (hasFood && !window.confirm(document.documentElement.lang === 'en' ? 'This replaces the current week. Continue?' : 'ده هيستبدل الأسبوع الحالي. تكمل؟')) return;
+      if (hasFood && !window.confirm(document.documentElement.lang === 'en' ? 'This replaces the current week. Continue?' : "سيُستبدل الأسبوع الحالي. هل تريد المتابعة؟")) return;
       applyNutritionProgram(program);
       showNutrition();
       setStatusMessage(
@@ -21129,7 +21199,7 @@ function loggedFoodRow(item, opts) {
     const check = document.createElement('button');
     check.type = 'button';
     check.className = 'log-check' + (opts.eaten ? ' on' : '');
-    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12.5 9.5 18 20 6.5"></polyline></svg>';
+    check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['check'] + '</svg>';
     check.setAttribute('aria-label', t('mark_eaten'));
     check.addEventListener('click', opts.onToggle);
     li.appendChild(check);
@@ -21139,7 +21209,7 @@ function loggedFoodRow(item, opts) {
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'log-remove';
-    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['remove-image'] + '</svg>';
     del.setAttribute('aria-label', t('remove'));
     del.addEventListener('click', opts.onRemove);
     li.appendChild(del);
@@ -22409,7 +22479,7 @@ function refreshAll() {
   if (!clearanceScreen.classList.contains('hidden') && clearanceRows.length) renderClearanceList();
   if (!providersScreen.classList.contains('hidden')) { fillSpecialtySelect(); loadProviders(); }
   if (!providerHomeScreen.classList.contains('hidden') && currentProviderData) showProviderHome(currentProviderData);
-  try { ensureOwnLinks(); document.querySelectorAll('.cp-back-link').forEach(function (b) { b.textContent = '\u2039 ' + t('back_generic'); }); } catch (e) {}
+  try { ensureOwnLinks(); document.querySelectorAll('.cp-back-link').forEach(function (b) { b.setAttribute('data-t-title', 'back_generic'); if (!b.querySelector('svg[data-icon]')) b.innerHTML = '<svg data-icon="back-chevron" class="ui-icon back-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>'; if (window.adamFillIcons) window.adamFillIcons(b); }); } catch (e) {}
   if (!onboardingScreen.classList.contains('hidden')) { fillGenderSelect(); fillDobSelects(); fillActivitySelect(); fillSportSelect(obSport, true); fillGoalSelect(); renderGenderRows(); renderActivityTiles(); renderSportGroupDial(); renderSportRows(); renderGoalTiles(); renderFocusChips(); fillWorkNatureSelect(); renderWorkNatureRows(); fillTrainingDaysSelect(); renderTrainingDaysRows(); renderScheduleRows(); renderChosenSports(); renderSourceRow(); fillSleepQualitySelect(); fillSleepExtraSelects(); applyOnboardingMode(); fillMealsPerDaySelect(); renderMealsPerDayRows(); }
   if (!teamScreen.classList.contains('hidden')) loadTeamPicker(selectedTeam, true);
   if (!injuryScreen.classList.contains('hidden')) { refreshHotspots(); loadInjuryHistory(); }
@@ -23225,7 +23295,7 @@ const REPS_UNITS_EN = {
   'ثانية': 's', 'ثواني': 's', 'ثوانٍ': 's', 'ث': 's',
   'دقيقة': 'min', 'دقائق': 'min', 'د': 'min',
   'متر': 'm', 'خطوة': 'steps', 'جهة': 'each side',
-  'رجل': 'leg', 'مرة': 'times', 'لكل': 'per', 'كاملة': 'full',
+  "ذكر": 'leg', 'مرة': 'times', 'لكل': 'per', 'كاملة': 'full',
   'تكرار': 'reps', 'تكرارات': 'reps', 'مجموعات': 'sets', 'جانب': 'side', 'كل جانب': 'each side',
   'دقايق': 'min', 'ساعة': 'h', 'مرات': 'times', 'اتجاه': 'direction', 'كل اتجاه': 'each direction',
   'يوميًا': 'daily', 'يوميا': 'daily', 'أسبوعيًا': 'weekly', 'وحدة': 'IU', 'وحدة دولية': 'IU'
@@ -23353,9 +23423,9 @@ function wpIcon(innerPaths) {
   return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + innerPaths + '</svg>';
 }
 
-const WP_TRAINING_ICON = '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>';
-const WP_REHAB_ICON = '<rect x="3" y="9" width="18" height="6" rx="3"></rect><line x1="10" y1="9" x2="10" y2="15"></line><line x1="14" y1="9" x2="14" y2="15"></line>';
-const WP_NUTRITION_ICON = '<path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"></path><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"></path>';
+const WP_TRAINING_ICON = ADAM_ICONS['training-block-header-main-section'];
+const WP_REHAB_ICON = ADAM_ICONS['tab-rehab'];
+const WP_NUTRITION_ICON = ADAM_ICONS['tab-nutrition'];
 
 function welcomeSampleItems(pillarKey) {
   if (pillarKey === 'rehab') {
@@ -24660,7 +24730,7 @@ document.getElementById('signup-btn').addEventListener('click', async function (
 
 /* ============================ بيانات العميل الأولى ============================ */
 
-const CHECK_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"></polyline></svg>';
+const CHECK_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['check'] + '</svg>';
 
 function renderChoiceRows(container, keys, iconMap, labelFn, currentValue, onPick) {
   if (!container) return;
@@ -24746,8 +24816,8 @@ function renderChoiceDial(ringId, centerId, keys, iconMap, labelFn, currentValue
 const GENDER_KEYS = ['male', 'female'];
 
 const GENDER_ICONS = {
-  male: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="6"></circle><line x1="14.5" y1="9.5" x2="20" y2="4"></line><polyline points="14 4 20 4 20 10"></polyline></svg>',
-  female: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"></circle><line x1="12" y1="15" x2="12" y2="21"></line><line x1="9" y1="18" x2="15" y2="18"></line></svg>'
+  male: ADAM_ICONS['male'],
+  female: ADAM_ICONS['female']
 };
 
 function genderName(key) {
@@ -24790,11 +24860,11 @@ function fillGenderSelect() {
 const WORK_NATURE_KEYS = ['desk', 'physical', 'shift', 'student', 'other'];
 
 const WORK_NATURE_ICONS = {
-  desk: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M8 7V5.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V7"></path><line x1="3" y1="13" x2="21" y2="13"></line></svg>',
-  physical: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4"></path><path d="M13 7l-7.5 7.5a1.8 1.8 0 0 0 0 2.5v0a1.8 1.8 0 0 0 2.5 0L15.5 9.5"></path><path d="M16.5 4.5l3 3"></path><line x1="4" y1="20" x2="7" y2="17"></line></svg>',
-  shift: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.5 2"></path></svg>',
-  student: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5L12 4l9.5 4.5L12 13z"></path><path d="M6 10.5v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5"></path></svg>',
-  other: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="18.5" cy="12" r="1.4"></circle></svg>'
+  desk: ADAM_ICONS['briefcase'],
+  physical: ADAM_ICONS['work-nature-physical'],
+  shift: ADAM_ICONS['rest-between-sets'],
+  student: ADAM_ICONS['graduate-education'],
+  other: ADAM_ICONS['ellipsis']
 };
 
 function workNatureName(key) {
@@ -25059,11 +25129,11 @@ function calcAge(day, month, year) {
 const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 
 const ACTIVITY_ICONS = {
-  sedentary: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"></path><rect x="3" y="11" width="18" height="6" rx="2"></rect><line x1="5" y1="17" x2="5" y2="20"></line><line x1="19" y1="17" x2="19" y2="20"></line></svg>',
-  light: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="4.5" r="1.8"></circle><path d="M12 7 L9.5 12.5 L12.5 14.5 L11 20"></path><path d="M12.5 14.5 L16 17.5"></path><path d="M9.5 12.5 L6 14.5"></path></svg>',
-  moderate: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="1.8"></circle><path d="M13 7 L8 10 L11 13 L9 20"></path><path d="M11 13 L16 15 L18 12"></path><path d="M8 10 L4 12"></path></svg>',
-  active: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.2" y="9.5" width="3" height="5" rx="1"></rect><rect x="19.8" y="9.5" width="3" height="5" rx="1"></rect><rect x="4.5" y="7.5" width="2.5" height="9" rx="1"></rect><rect x="17" y="7.5" width="2.5" height="9" rx="1"></rect><line x1="7" y1="12" x2="17" y2="12"></line></svg>',
-  very_active: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.2 3-2.6 4.2-2.6 7.8a2.8 2.8 0 0 0 5.6 0c0-.9-.6-1.7-.6-2.6 1.8 1 2.8 2.8 2.8 4.6a4.8 4.8 0 0 1-9.6 0c0-3.8 2.8-5.8 4.4-9.8z"></path></svg>'
+  sedentary: ADAM_ICONS['bed'],
+  light: ADAM_ICONS['walk'],
+  moderate: ADAM_ICONS['run-2'],
+  active: ADAM_ICONS['training-block-header-main-section'],
+  very_active: ADAM_ICONS['flame']
 };
 
 function activityName(key) {
@@ -25099,11 +25169,11 @@ function fillActivitySelect() {
 const GOAL_KEYS = ['lose_weight', 'build_muscle', 'general_fitness', 'performance', 'rehab_recovery'];
 
 const GOAL_ICONS = {
-  lose_weight: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6 6 4-4 8 8"></path><path d="M15 16h6v-6"></path></svg>',
-  build_muscle: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-3 1.5-5 4-6"></path><path d="M8 10c0-2.5 2-4.5 4.5-4.5S17 7.5 17 10c0 1-.3 1.9-.9 2.6"></path><circle cx="17.5" cy="13" r="2.3"></circle></svg>',
-  general_fitness: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.3C1.4 8.4 2.7 5 6 4.6c2-.3 3.6.8 4.3 2.2.7-1.4 2.3-2.5 4.3-2.2 3.3.4 4.6 3.8 3 7.1C19 15.6 12 20 12 20z"></path></svg>',
-  performance: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"></path><path d="M5 5H3.2v1.8a3.8 3.8 0 0 0 3.8 3.8"></path><path d="M19 5h1.8v1.8A3.8 3.8 0 0 1 17 10.6"></path><line x1="12" y1="13" x2="12" y2="17"></line><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="17" x2="12" y2="20"></line></svg>',
-  rehab_recovery: '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
+  lose_weight: ADAM_ICONS['goal-lose-weight'],
+  build_muscle: ADAM_ICONS['arm'],
+  general_fitness: ADAM_ICONS['heart'],
+  performance: ADAM_ICONS['trophy'],
+  rehab_recovery: ADAM_ICONS['goal-rehab-recovery']
 };
 
 function goalName(key) {
@@ -25358,8 +25428,90 @@ function toggleInList(list, key) {
 }
 
 
+/* ---------- اختيار الرياضة بالصور (القائمة العادية مبتقدرش تعرض صور) ---------- */
+function fillSportSelect(select, includeEmpty) {
+  fillSportSelectBase(select, includeEmpty);
+  enhanceSportSelect(select);
+}
+
+function sportPhotoUrl(id) {
+  const sp = SPORTS.filter(function (s) { return s.id === id; })[0];
+  return adamImgUrl('sp', id) || (sp && SPORT_GROUP_IMG[sp.group] ? 'adam-images/ad-' + SPORT_GROUP_IMG[sp.group] + '.jpg' : null);
+}
+
+function openSportPhotoPicker(select) {
+  const overlay = document.createElement('div');
+  overlay.className = 'sp-pick-overlay';
+  const panel = document.createElement('div');
+  panel.className = 'sp-pick-panel';
+  function close() { overlay.remove(); }
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'sp-pick-close';
+  closeBtn.textContent = '\u00d7';
+  closeBtn.addEventListener('click', close);
+  panel.appendChild(closeBtn);
+  Object.keys(SPORT_GROUPS).forEach(function (group) {
+    const inGroup = SPORTS.filter(function (s) { return s.group === group; });
+    if (!inGroup.length) return;
+    const h = document.createElement('h4');
+    h.textContent = sportGroupName(group);
+    panel.appendChild(h);
+    const grid = document.createElement('div');
+    grid.className = 'sp-pick-grid';
+    inGroup.forEach(function (sport) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sg-tile' + (select.value === sport.id ? ' on' : '');
+      const url = sportPhotoUrl(sport.id);
+      if (url) {
+        const img = document.createElement('img');
+        img.src = url; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        b.appendChild(img);
+      }
+      const sp = document.createElement('span');
+      sp.textContent = sport[lang];
+      b.appendChild(sp);
+      b.addEventListener('click', function () {
+        select.value = sport.id;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        close();
+      });
+      grid.appendChild(b);
+    });
+    panel.appendChild(grid);
+  });
+  overlay.appendChild(panel);
+  document.body.appendChild(overlay);
+}
+
+function enhanceSportSelect(select) {
+  if (!select || select.classList.contains('visually-hidden-select')) return;
+  let btn = select._spBtn;
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sp-pick-btn';
+    select._spBtn = btn;
+    select.insertAdjacentElement('afterend', btn);
+    btn.addEventListener('click', function () { openSportPhotoPicker(select); });
+    select.addEventListener('change', function () { enhanceSportSelect(select); });
+  }
+  btn.innerHTML = '';
+  const url = select.value ? sportPhotoUrl(select.value) : null;
+  if (url) {
+    const img = document.createElement('img');
+    img.src = url; img.alt = '';
+    btn.appendChild(img);
+  }
+  const label = document.createElement('span');
+  label.textContent = lang === 'ar' ? 'اختار بالصور' : 'Pick with photos';
+  btn.appendChild(label);
+}
+
 /* ---------- صور ADAM (رياضات / أدوات / تصنيفات / أقسام) ---------- */
-const ADAM_IMG_KEYS = {"sp":["archery","badminton","baseball","beach_volley","bjj","bodybuilding","bowling","calisthenics","cheerleading","climbing","cricket","crossfit","dance","diving","equestrian","fencing","freediving","futsal","golf","handball","high_jump","hockey","hurdles","hyrox","ice_skating","javelin","judo","karate","kickboxing","kids_sports","kitesurf","kungfu","long_jump","marathon","middle_dist","mma","muaythai","padel","para_sports","parkour","pilates","powerlifting","rugby","shooting","shot_put","skating","skiing","snooker","sprint","squash","strongman","surfing","table_tennis","taekwondo","trail_running","triathlon","walking","water_polo","weightlifting","wrestling","wushu","yoga"],"cat":["agility","athletic","conditioning","core","crossfit","functional","mobility","plyometrics","rehab","speed","strength","tactical","testing","track","warmup"],"eq":["balanceboard","battlerope","bodyonly","box","ladder","miniband","sandbag","suspension","wall"],"sec":["cardio","flexibility","main","mobility","warmup"],"mv":["bench","curl"]};
+const ADAM_IMG_KEYS = {"sp":["archery","badminton","baseball","beach_volley","bjj","bodybuilding","bowling","calisthenics","cheerleading","climbing","cricket","crossfit","dance","diving","equestrian","fencing","freediving","futsal","golf","handball","high_jump","hockey","hurdles","hyrox","ice_skating","javelin","judo","karate","kickboxing","kids_sports","kitesurf","kungfu","long_jump","marathon","middle_dist","mma","muaythai","padel","para_sports","parkour","pilates","powerlifting","rugby","shooting","shot_put","skating","skiing","snooker","sprint","squash","strongman","surfing","table_tennis","taekwondo","trail_running","triathlon","walking","water_polo","weightlifting","wrestling","wushu","yoga"],"cat":["agility","athletic","conditioning","core","crossfit","functional","mobility","plyometrics","rehab","speed","strength","tactical","testing","track","warmup"],"eq":["assaultbike","balanceboard","bands","barbell","battlerope","bench","bike","bodyonly","bosu","box","cable","cones","discs","dumbbell","exerciseball","ezcurlbar","foamroll","hurdles","jumprope","kettlebells","ladder","landmine","machine","medicineball","miniband","parachute","plate","pullupbar","rings","rower","sandbag","skierg","sled","smithmachine","step","suspension","treadmill","wall","wallball","weightvest"],"sec":["cardio","flexibility","main","mobility","warmup"],"mv":["bench","curl"]};
 /* بيرجّع رابط الصورة لو موجودة، وإلا null (من غير صورة مكسورة) */
 function adamImgUrl(kind, key) {
   const list = ADAM_IMG_KEYS[kind];
@@ -26830,7 +26982,7 @@ const SOURCE_ICONS = {
   tiktok:    'tiktok',
   whatsapp:  'whatsapp',
   youtube:   'youtube',
-  google:    'search',
+  google:    'google',
   friend:    'friend',
   gym:       'training',
   other:     'sparkle'
@@ -26976,8 +27128,8 @@ function renderCoachBasics() {
   const goalTxt = goalKeys.map(function (g) { const nm = goalName(g); return nm && nm !== 'goal_' + g ? nm : g; }).join(' · ');
   if (who.filter(Boolean).length || body.length) bits.push({ icon: 'sparkle', label: en0 ? 'Client' : 'العميل', value: who.filter(Boolean).concat(body).join(' · ') });
   if (goalTxt) bits.push({ icon: 'sparkle', label: en0 ? 'Goal' : 'الهدف', value: String(goalTxt).slice(0, 80) });
-  if (data.phone) bits.push({ icon: 'sparkle', label: en0 ? 'Phone' : 'رقم التليفون', value: String(data.phone).slice(0, 24) });
-  if (data.painFlag && data.painNote) bits.push({ icon: 'sparkle', label: en0 ? 'Pain / injury note' : 'ملاحظة وجع أو إصابة', value: String(data.painNote).slice(0, 160), warn: true });
+  if (data.phone) bits.push({ icon: 'sparkle', label: en0 ? 'Phone' : "رقم الهاتف", value: String(data.phone).slice(0, 24) });
+  if (data.painFlag && data.painNote) bits.push({ icon: 'sparkle', label: en0 ? 'Pain / injury note' : "ملاحظة ألم أو إصابة", value: String(data.painNote).slice(0, 160), warn: true });
   if (data.trainingDaysPref) {
     bits.push({ icon: 'classes', label: t('cb_days'), value: trainingDaysName(String(data.trainingDaysPref)) });
   }
@@ -27375,7 +27527,7 @@ function healthPayloadFromForm() {
 let allProviderReviews = [];
 
 function starIconSvg(filled) {
-  return '<svg class="ui-icon star-icon" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"></path></svg>';
+  return '<svg class="ui-icon star-icon" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">' + ADAM_ICONS['star'] + '</svg>';
 }
 
 async function fetchAllProviderReviews() {
@@ -28250,7 +28402,7 @@ async function runAiQueue() {
  */
 function aiFailed(reason, build) {
   try {
-    console.warn('[ADAM] AI reply failed:', reason, build ? ('| script build: ' + build) : '| script build: (قديم — مفيش build)');
+    console.warn('[ADAM] AI reply failed:', reason, build ? ('| script build: ' + build) : "| script build: (قديم، لا يوجد build)");
   } catch (e) { /* تجاهل */ }
   const box = document.getElementById('chat-message');
   if (box) setStatusMessage(box, t('chat_ai_unavailable'), '');
@@ -28485,7 +28637,7 @@ function chatPanelPaint() {
     b.addEventListener('click', function () { chatPanelTab = key; chatPanelPaint(); });
     tabs.appendChild(b);
   };
-  addTab('stickers', '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6.5z"></path><path d="M20 12.5 12.5 20v-5.5a2 2 0 0 1 2-2z"></path><path d="M8.5 13.5c1 1 2.2 1.5 3.5 1.5"></path><line x1="9" y1="9" x2="9" y2="9.1"></line><line x1="15" y1="9" x2="15" y2="9.1"></line></svg>', t('chat_stickers_tab'), true);
+  addTab('stickers', '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ADAM_ICONS['provider-reviews'] + '</svg>', t('chat_stickers_tab'), true);
   EMOJI_GROUPS.forEach(function (g) { addTab(g.key, g.icon, g.icon, false); });
 
   if (chatPanelTab === 'stickers') {
@@ -29169,7 +29321,7 @@ async function collectionDocs(name, run) {
   }
 }
 let reportRunId = 0;
-const REPORT_SRC_NAMES = { clients: ['العملاء', 'clients'], leads: ['رسايل التواصل', 'contact messages'], injuryReports: ['البلاغات', 'injury reports'], consultRequests: ['طلبات الاستشارة', 'consult requests'], storeOrders: ['طلبات المتجر', 'store orders'], providers: ['المتخصصين', 'providers'] };
+const REPORT_SRC_NAMES = { clients: ['العملاء', 'clients'], leads: ["رسائل التواصل", 'contact messages'], injuryReports: ['البلاغات', 'injury reports'], consultRequests: ['طلبات الاستشارة', 'consult requests'], storeOrders: ['طلبات المتجر', 'store orders'], providers: ["المتخصصون", 'providers'] };
 
 function reportTile(value, label, danger) {
   const tile = document.createElement('div');
@@ -30182,7 +30334,7 @@ async function renderRoleManageBox(email) {
   const state = document.createElement('p');
   state.className = 'ex-meta';
   const roleTxt = isProv
-    ? (ar ? 'متخصص/مدرب' : 'Provider/coach') + (isClient ? (ar ? ' (وعنده بيانات عميل محفوظة)' : ' (client data kept)') : '')
+    ? (ar ? 'متخصص/مدرب' : 'Provider/coach') + (isClient ? (ar ? " (ولديه بيانات عميل محفوظة)" : ' (client data kept)') : '')
     : (ar ? 'عميل' : 'Client');
   state.textContent = (ar ? 'الدور الحالي: ' : 'Current role: ') + roleTxt;
   box.appendChild(state);
@@ -30193,7 +30345,7 @@ async function renderRoleManageBox(email) {
   if (email === COACH_EMAIL.toLowerCase() || email === currentProviderEmail) {
     const p = document.createElement('p');
     p.className = 'hint-text';
-    p.textContent = ar ? 'ده حسابك (أو حساب صاحب المنصة) — محمي، مينفعش يتحوّل أو يتمسح من هنا.' : 'Protected account.';
+    p.textContent = ar ? "هذا حسابك (أو حساب صاحب المنصة). إنه محمي ولا يمكن تحويله أو حذفه من هنا." : 'Protected account.';
     box.appendChild(p);
     return;
   }
@@ -30208,17 +30360,17 @@ async function renderRoleManageBox(email) {
   if (!isProv) {
     const lbl = document.createElement('label');
     lbl.className = 'field-label';
-    lbl.textContent = ar ? 'حوّله لمتخصص — اختار التخصص:' : 'Make provider — pick specialties:';
+    lbl.textContent = ar ? "حوّله إلى متخصص، اختر التخصص:" : 'Make provider — pick specialties:';
     box.appendChild(lbl);
     const specBox = document.createElement('div');
     specBox.className = 'specialty-multi';
     box.appendChild(specBox);
     fillSpecialtyCheckboxes(specBox, ['coach']);
-    const up = mkBtn(ar ? 'حوّله لمدرب/متخصص' : 'Promote to provider');
+    const up = mkBtn(ar ? "حوّله إلى مدرب أو متخصص" : 'Promote to provider');
     box.appendChild(up);
     up.addEventListener('click', async function () {
       const specs = readSpecialtyCheckboxes(specBox);
-      if (!specs.length) { msg.textContent = ar ? 'اختار تخصص واحد على الأقل' : 'Pick at least one specialty'; return; }
+      if (!specs.length) { msg.textContent = ar ? "اختر تخصصًا واحدًا على الأقل" : 'Pick at least one specialty'; return; }
       msg.textContent = t('saving');
       try {
         await setDoc(doc(db, 'providers', email), {
@@ -30230,7 +30382,7 @@ async function renderRoleManageBox(email) {
       } catch (error) { msg.textContent = errText(error); }
     });
   } else {
-    const down = mkBtn(ar ? 'رجّعه عميل' : 'Make client again');
+    const down = mkBtn(ar ? "أعده عميلًا" : 'Make client again');
     box.appendChild(down);
     down.addEventListener('click', async function () {
       msg.textContent = t('saving');
@@ -30249,7 +30401,7 @@ async function renderRoleManageBox(email) {
 
   const delWrap = document.createElement('div');
   delWrap.style.marginTop = '12px';
-  const delBtn = mkBtn(ar ? 'امسح الحساب نهائياً' : 'Delete account permanently', 'delete');
+  const delBtn = mkBtn(ar ? "احذف الحساب نهائيًا" : 'Delete account permanently', 'delete');
   delWrap.appendChild(delBtn);
   box.appendChild(delWrap);
   delBtn.addEventListener('click', function () {
@@ -30257,7 +30409,7 @@ async function renderRoleManageBox(email) {
     const warn = document.createElement('p');
     warn.className = 'hint-text';
     warn.textContent = ar
-      ? 'هيتمسح مستند الحساب وخططه وتمارينه والشات والمتابعة، ومش بيرجع. حساب الدخول نفسه (Firebase) لازم تمسحه إنت من لوحة Firebase. اكتب الإيميل ده بالظبط للتأكيد: ' + email
+      ? "سيُحذف مستند الحساب وخططه وتمارينه ومحادثاته ومتابعته دون إمكانية التراجع. يجب أن تحذف حساب الدخول نفسه (Firebase) من لوحة Firebase. اكتب هذا البريد الإلكتروني تمامًا للتأكيد: " + email
       : 'This deletes the account document, plans, workouts, chat and check-ins. It cannot be undone. Type the email to confirm: ' + email;
     const inp = document.createElement('input');
     inp.type = 'email'; inp.placeholder = email; inp.autocomplete = 'off';
@@ -30271,8 +30423,8 @@ async function renderRoleManageBox(email) {
         const failed = await adminWipeAccount(email);
         accessResultBox.innerHTML = ''; accessResultBox.classList.add('hidden');
         accessMessage.textContent = failed
-          ? (ar ? 'اتمسح الحساب، بس ' + failed + ' عنصر (زي سجل الأكل والنشاط) محتاج مسح يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
-          : (ar ? 'اتمسح الحساب وبياناته.' : 'Account deleted.');
+          ? (ar ? "حُذف الحساب، لكن " + failed + " عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase." : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
+          : (ar ? "حُذف الحساب وبياناته." : 'Account deleted.');
       } catch (error) { msg.textContent = errText(error); }
     });
     delWrap.append(warn, inp, go);
@@ -31266,22 +31418,7 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   injuryMessage.textContent = t('saving');
   try {
-    const id = 'injury_' + Date.now();
-    let staff = await injuryStaffFor(clientEmail);
-    if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
-    await setDoc(doc(db, 'injuryReports', id), {
-      clientEmail: clientEmail,
-      clientName: clientName,
-      staff: staff,
-      squadId: injurySquadCtx ? injurySquadCtx.id : '',
-      squadName: injurySquadCtx ? injurySquadCtx.name : '',
-      bodyParts: selectedInjuryParts.slice(),
-      description: injuryDesc.value.trim(),
-      scan: injuryScanImage,
-      files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
-      status: 'requested',
-      createdAt: new Date().toISOString()
-    });
+    await writeInjuryReport(selectedInjuryParts, injuryDesc.value.trim(), null);
     setStatusMessage(injuryMessage, t('injury_saved'), 'success');
     const reportedParts = selectedInjuryParts.slice();
     notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
@@ -31312,6 +31449,125 @@ document.getElementById('report-injury-btn').addEventListener('click', function 
   resetInjuryForm();
   loadInjuryHistory();
 });
+
+/* ---------------------------- Injury body map ---------------------------- */
+/* The tappable map form lives in injury-map/ and reads the shared muscle-map
+   assets. It takes over the map area of the injury screen; the scan upload,
+   the attachment picker, the report history and the squad routing above stay
+   as they are. The old map markup stays in the page, hidden, so the listeners
+   already bound to it keep working. */
+var injuryMapInstance = null;
+var injuryMapPending = null;
+var injuryMapModule = null;
+var injuryMapLang = '';
+
+function injuryMapSex() {
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  return (g === 'female' || g === 'f') ? 'female' : 'male';
+}
+
+function injuryMapHost() {
+  let host = document.getElementById('injury-map-root');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'injury-map-root';
+    injuryScreen.insertBefore(host, injuryScreen.firstChild);
+  }
+  return host;
+}
+
+function injuryMapHideLegacy() {
+  ['.body-maps', '#injury-parts-chips', '#injury-desc', '#injury-submit-btn', '#injury-back-btn', 'h2[data-t="injury_title"]', 'p.or', 'label[data-t="injury_desc_label"]'].forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      node.hidden = true;
+      node.style.display = 'none';
+    });
+  });
+}
+
+function injuryMapBack() {
+  const backToSquad = !!injurySquadCtx;
+  injurySquadCtx = null;
+  showScreen(backToSquad ? sqScreen() : clientScreen);
+}
+
+function notifyInjuryReport(parts) {
+  notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
+    target: 'client', about: clientEmail, aboutName: clientName || '',
+    params: function () {
+      /* U+060C is the Arabic comma, kept escaped so this file holds no new Arabic literal */
+      return { name: clientName || clientEmail, parts: parts.map(bodyPartName).join(lang === 'ar' ? '\u060C ' : ', ') };
+    }
+  });
+}
+
+async function writeInjuryReport(parts, description, extra) {
+  const id = 'injury_' + Date.now();
+  let staff = await injuryStaffFor(clientEmail);
+  if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
+  await setDoc(doc(db, 'injuryReports', id), Object.assign({
+    clientEmail: clientEmail,
+    clientName: clientName,
+    staff: staff,
+    squadId: injurySquadCtx ? injurySquadCtx.id : '',
+    squadName: injurySquadCtx ? injurySquadCtx.name : '',
+    bodyParts: parts.slice(),
+    description: description,
+    scan: injuryScanImage,
+    files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
+    status: 'requested',
+    createdAt: new Date().toISOString()
+  }, extra || {}));
+  return parts.slice();
+}
+
+async function injuryMapSubmit(report) {
+  const parts = ((report && report.bodyParts) || []).slice();
+  const description = [report.summary, report.note].filter(Boolean).join('\n');
+  await writeInjuryReport(parts, description, {
+    injuryMap: {
+      regions: report.regions || [],
+      place: report.place || '',
+      placeLabel: report.placeLabel || {},
+      answers: report.answers || {},
+      summary: report.summary || '',
+      note: report.note || '',
+      clinicalDecision: null
+    }
+  });
+  notifyInjuryReport(parts);
+  resetInjuryForm();
+  if (injuryFilesPicker) injuryFilesPicker.reset();
+  loadInjuryHistory();
+}
+
+async function injuryMapLoad() {
+  let mod = injuryMapModule;
+  if (!mod) {
+    try { mod = await import('./injury-map/injury-map.js'); }
+    catch (error) { return; }   /* the old form stays usable if the folder is missing */
+    injuryMapModule = mod;
+  }
+  injuryMapHideLegacy();
+  injuryMapLang = lang;
+  injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
+    lang: lang,
+    sex: injuryMapSex(),
+    onBack: injuryMapBack,
+    onSubmit: injuryMapSubmit
+  });
+}
+
+async function injuryMapAttach() {
+  if (injuryMapInstance && injuryMapLang !== lang) {
+    injuryMapInstance.close();
+    injuryMapInstance = null;
+  }
+  if (injuryMapInstance) { injuryMapInstance.open(); return; }
+  if (injuryMapPending) return injuryMapPending;
+  injuryMapPending = injuryMapLoad();
+  try { await injuryMapPending; } finally { injuryMapPending = null; }
+}
 
 document.getElementById('injury-back-btn').addEventListener('click', function () {
   const backToSquad = !!injurySquadCtx;
@@ -31793,7 +32049,7 @@ async function loadTeamView() {
         bookBtn.className = 'book-session-btn';
         const bookBtnIcon = document.createElement('span');
         bookBtnIcon.className = 'inline-icon';
-        bookBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"></line><line x1="8" y1="3" x2="8" y2="6.5"></line><line x1="16" y1="3" x2="16" y2="6.5"></line></svg>';
+        bookBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ADAM_ICONS['date-of-birth'] + '</svg>';
         const bookBtnLabel = document.createElement('span');
         bookBtnLabel.textContent = t('book_session_btn');
         bookBtn.appendChild(bookBtnIcon);
@@ -34880,18 +35136,18 @@ var MUSCLE_TO_SUB = {
 };
 
 var SUBCATS = {
-  strength: { chest: ['صدر', 'Chest'], back: ['ضهر', 'Back'], shoulders: ['كتف', 'Shoulders'], biceps: ['باي', 'Biceps'], triceps: ['تراي', 'Triceps'], quads: ['فخذ أمامي', 'Quads'], hamstrings: ['خلفية', 'Hamstrings'], glutes: ['مؤخرة', 'Glutes'], calves: ['سمانة', 'Calves'], forearms: ['ساعد', 'Forearms'], neck: ['رقبة', 'Neck'] },
+  strength: { chest: ['صدر', 'Chest'], back: ["ظهر", 'Back'], shoulders: ['كتف', 'Shoulders'], biceps: ['باي', 'Biceps'], triceps: ['تراي', 'Triceps'], quads: ['فخذ أمامي', 'Quads'], hamstrings: ['خلفية', 'Hamstrings'], glutes: ['مؤخرة', 'Glutes'], calves: ['سمانة', 'Calves'], forearms: ['ساعد', 'Forearms'], neck: ['رقبة', 'Neck'] },
   functional: { push: ['دفع', 'Push'], pull: ['سحب', 'Pull'], squat: ['سكوات', 'Squat'], hinge: ['هينج', 'Hinge'], lunge: ['لانج', 'Lunge'], carry: ['حمل ومشي', 'Carry'], rotation: ['لف', 'Rotation'] },
-  conditioning: { running: ['جري', 'Running'], rowing: ['تجديف', 'Rowing'], skierg: ['SkiErg', 'SkiErg'], bike: ['عجلة', 'Bike'], sled: ['سلِد', 'Sled'], carries: ['حمل', 'Carries'], ropes: ['حبال', 'Ropes'], jump_rope: ['نط الحبل', 'Jump rope'], circuit: ['دواير', 'Circuits'], swim: ['سباحة', 'Swim'], walk: ['مشي', 'Walk'], crossfit: ['كروس فيت', 'CrossFit'], hyrox: ['هايروكس', 'HYROX'] },
-  mobility: { neck: ['رقبة', 'Neck'], thoracic: ['ضهر علوي', 'Thoracic'], shoulder: ['كتف', 'Shoulder'], hip: ['حوض', 'Hip'], ankle: ['كاحل', 'Ankle'], spine: ['عمود فقري', 'Spine'], stretching: ['إطالة', 'Stretching'] },
+  conditioning: { running: ['جري', 'Running'], rowing: ['تجديف', 'Rowing'], skierg: ['SkiErg', 'SkiErg'], bike: ["دراجة", 'Bike'], sled: ['سلِد', 'Sled'], carries: ['حمل', 'Carries'], ropes: ['حبال', 'Ropes'], jump_rope: ['نط الحبل', 'Jump rope'], circuit: ['دواير', 'Circuits'], swim: ['سباحة', 'Swim'], walk: ['مشي', 'Walk'], crossfit: ['كروس فيت', 'CrossFit'], hyrox: ['هايروكس', 'HYROX'] },
+  mobility: { neck: ['رقبة', 'Neck'], thoracic: ["أعلى الظهر", 'Thoracic'], shoulder: ['كتف', 'Shoulder'], hip: ['حوض', 'Hip'], ankle: ['كاحل', 'Ankle'], spine: ['عمود فقري', 'Spine'], stretching: ['إطالة', 'Stretching'] },
   warmup: { general: ['عام', 'General'], activation: ['تنشيط', 'Activation'], dynamic: ['ديناميكي', 'Dynamic'] },
-  core: { anti_extension: ['ضد الانحناء لورا', 'Anti-extension'], anti_rotation: ['ضد اللف', 'Anti-rotation'], anti_lateral: ['ضد الميل', 'Anti-lateral'], flexion: ['ثني', 'Flexion'], rotation: ['لف', 'Rotation'], stability: ['ثبات', 'Stability'] },
+  core: { anti_extension: ["مقاومة الانحناء للخلف", 'Anti-extension'], anti_rotation: ['ضد اللف', 'Anti-rotation'], anti_lateral: ['ضد الميل', 'Anti-lateral'], flexion: ['ثني', 'Flexion'], rotation: ['لف', 'Rotation'], stability: ['ثبات', 'Stability'] },
   plyometrics: { jumps: ['نط', 'Jumps'], bounds: ['وثبات', 'Bounds'], hops: ['حجلات', 'Hops'], throws: ['رمي', 'Throws'], upper_body: ['جزء علوي', 'Upper body'] },
   speed: { acceleration: ['تسارع', 'Acceleration'], max_speed: ['سرعة قصوى', 'Max speed'], change_of_direction: ['تغيير اتجاه', 'Change of direction'], ladder: ['سلم رشاقة', 'Ladder'], reaction: ['رد فعل', 'Reaction'] },
   tactical: { load_carriage: ['حمل وزن', 'Load carriage'], obstacle: ['موانع', 'Obstacles'], drag: ['سحب', 'Drags'], crawl: ['زحف', 'Crawls'], test_prep: ['تجهيز اختبارات', 'Test prep'] },
   athletic: { power: ['قدرة', 'Power'], olympic: ['أولمبي', 'Olympic'], contrast: ['تباين', 'Contrast'], sport_specific: ['خاص بالرياضة', 'Sport-specific'] },
   testing: { strength: ['قوة', 'Strength'], endurance: ['تحمّل', 'Endurance'], speed: ['سرعة', 'Speed'], power: ['قدرة', 'Power'], mobility: ['مرونة', 'Mobility'], balance: ['اتزان', 'Balance'], body_composition: ['تكوين الجسم', 'Body composition'] },
-  rehab: { shoulder: ['كتف', 'Shoulder'], elbow: ['كوع', 'Elbow'], wrist: ['رسغ', 'Wrist'], neck: ['رقبة', 'Neck'], spine: ['ضهر', 'Spine'], hip: ['حوض', 'Hip'], knee: ['ركبة', 'Knee'], ankle: ['كاحل', 'Ankle'], achilles: ['أخيلس', 'Achilles'], foot: ['قدم', 'Foot'], balance: ['اتزان', 'Balance'], general: ['عام', 'General'] }
+  rehab: { shoulder: ['كتف', 'Shoulder'], elbow: ['كوع', 'Elbow'], wrist: ['رسغ', 'Wrist'], neck: ['رقبة', 'Neck'], spine: ["ظهر", 'Spine'], hip: ['حوض', 'Hip'], knee: ['ركبة', 'Knee'], ankle: ['كاحل', 'Ankle'], achilles: ['أخيلس', 'Achilles'], foot: ['قدم', 'Foot'], balance: ['اتزان', 'Balance'], general: ['عام', 'General'] }
 };
 
 var REHAB_PART_TO_SUB = { shoulder: 'shoulder', neck: 'neck', back: 'spine', lower_back: 'spine', elbow: 'elbow', wrist: 'wrist', hip: 'hip', knee: 'knee', ankle: 'ankle', foot: 'foot', other: 'general' };
@@ -34902,8 +35158,8 @@ addMissingKeys(EQUIPMENT, {
   'bench': { ar: 'بنش', en: 'Bench' }, 'pullup bar': { ar: 'عقلة', en: 'Pull-up bar' },
   'smith machine': { ar: 'سميث', en: 'Smith machine' }, 'box': { ar: 'بوكس', en: 'Box' },
   'sled': { ar: 'سلِد', en: 'Sled' }, 'rower': { ar: 'جهاز تجديف', en: 'Rower' },
-  'bike': { ar: 'عجلة', en: 'Bike' }, 'skierg': { ar: 'SkiErg', en: 'SkiErg' },
-  'treadmill': { ar: 'مشاية', en: 'Treadmill' }, 'jump rope': { ar: 'حبل نط', en: 'Jump rope' },
+  'bike': { ar: "دراجة", en: 'Bike' }, 'skierg': { ar: 'SkiErg', en: 'SkiErg' },
+  'treadmill': { ar: "جهاز المشي", en: 'Treadmill' }, 'jump rope': { ar: 'حبل نط', en: 'Jump rope' },
   'battle rope': { ar: 'حبال باتل', en: 'Battle rope' }, 'sandbag': { ar: 'ساند باج', en: 'Sandbag' },
   'suspension': { ar: 'TRX', en: 'Suspension trainer' }, 'plate': { ar: 'طارة', en: 'Plate' },
   'mini band': { ar: 'أستك صغير', en: 'Mini band' }, 'cones': { ar: 'أقماع', en: 'Cones' },
@@ -34925,7 +35181,7 @@ Object.assign(CATEGORY_KEYS, {
 Object.assign(CATEGORY_ICON_PATHS, {
   functional: '<circle cx="12" cy="4.5" r="2"></circle><path d="M6 21l3-7 3 2 3-2 3 7"></path><path d="M7 10l5-2 5 2"></path>',
   conditioning: '<path d="M3 12h4l2-5 4 10 2-5h6"></path>',
-  mobility: '<circle cx="12" cy="4.5" r="2"></circle><line x1="12" y1="6.5" x2="12" y2="13"></line><line x1="12" y1="8.5" x2="6" y2="6"></line><line x1="12" y1="8.5" x2="18" y2="6"></line><line x1="12" y1="13" x2="7" y2="20"></line><line x1="12" y1="13" x2="17" y2="20"></line>',
+  mobility: ADAM_ICONS['yoga'],
   warmup: '<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.7 1.2 2.7 2.3 3C11 8 11.2 5.3 12 3z"></path>',
   core: '<rect x="7" y="4" width="10" height="16" rx="3"></rect><line x1="12" y1="4" x2="12" y2="20"></line><line x1="7" y1="10" x2="17" y2="10"></line><line x1="7" y1="15" x2="17" y2="15"></line>',
   speed: '<path d="M4 16h7"></path><path d="M2 12h7"></path><path d="M5 8h6"></path><path d="M13 6l7 6-7 6"></path>',
@@ -34965,8 +35221,8 @@ var LIB_SYNONYMS = [
   ['ديدلفت', 'رفعه ميته', 'ديد لفت', 'deadlift'], ['عقله', 'pull up', 'pullup', 'chin up', 'شد لفوق'],
   ['ضغط', 'بوش اب', 'push up', 'pushup'], ['بطن', 'كرانش', 'crunch', 'abs', 'core'],
   ['كتف', 'shoulder', 'دلتا', 'ديلت'], ['باي', 'بايسبس', 'biceps', 'curl', 'كيرل'],
-  ['تراي', 'ترايسبس', 'triceps'], ['رجل', 'legs', 'فخد', 'quad'], ['سمانه', 'calf', 'calves'],
-  ['مؤخره', 'الويه', 'glute', 'hip thrust', 'هيب ثرست'], ['ضهر', 'ظهر', 'back', 'row'],
+  ['تراي', 'ترايسبس', 'triceps'], ['رجل', 'legs', "فخذ", 'quad'], ['سمانه', 'calf', 'calves'],
+  ['مؤخره', 'الويه', 'glute', 'hip thrust', 'هيب ثرست'], ["ظهر", 'ظهر', 'back', 'row'],
   ['بلانك', 'plank'], ['جري', 'run', 'running', 'sprint'], ['تجديف', 'rowing', 'rower'],
   ['عجله', 'دراجه', 'bike', 'cycling'], ['اطاله', 'stretch', 'استرتش'], ['احماء', 'warm up', 'warmup'],
   ['ركبه', 'knee'], ['كاحل', 'ankle'], ['رقبه', 'neck'], ['اخيلس', 'achilles'], ['حوض', 'hip'],
@@ -34988,6 +35244,11 @@ function libQueryTokens(term) {
 function libMediaUrl(ex) {
   if (!ex) return '';
   if (ex._media !== undefined) return ex._media;
+  // صورة ADAM الحقيقية (GIF) بتتقدّم على الرسمة البيضا — بتتربط بالاسم الإنجليزي
+  const gifEn = (ex.name && typeof ex.name === 'object') ? ex.name.en : ex.name;
+  const gifPath = GIF_MAP[normaliseName(gifEn)];
+  if (gifPath) { ex._gif = true; ex._frames = 0; ex._media = gifPath; return gifPath; }
+  if (ADAM_MEDIA[ex.id]) { ex._gif = true; ex._adam = true; ex._frames = 0; ex._media = 'media-adam/' + ADAM_MEDIA[ex.id]; return ex._media; }
   let path = ex.m || '';
   if (!path && extraLocalMedia[ex.id]) path = extraLocalMedia[ex.id][0];
   ex._frames = ex.f || (extraLocalMedia[ex.id] ? extraLocalMedia[ex.id][1] : 0);
@@ -34997,6 +35258,8 @@ function libMediaUrl(ex) {
 
 function prepLibEntry(ex) {
   if (!ex || ex._prepped) return ex;
+  // المستوى من library/exercise-levels.js — بس للتمرين اللي لسه مالوش مستوى
+  if (!ex.level && EXERCISE_LEVELS[ex.id]) ex.level = EXERCISE_LEVELS[ex.id];
   const cat = ex.category || '';
   let group = LIB_GROUP_ORDER.indexOf(cat) !== -1 ? cat : (LEGACY_GROUP[cat] || cat || 'strength');
   const primary = ex.primaryMuscles || [];
@@ -35418,7 +35681,7 @@ async function openExerciseSheet(ex) {
     body.appendChild(row);
   }
 
-  if (ex.src === 'ek' || ex.src === 'wg' || (libMediaUrl(ex) && !ex.src)) {
+  if (!ex._adam && (ex.src === 'ek' || ex.src === 'wg' || (libMediaUrl(ex) && !ex.src))) {
     const credit = el('button', 'link exs-credit', t('exs_media_credit'));
     credit.type = 'button';
     credit.addEventListener('click', openMediaCredits);
@@ -35651,7 +35914,7 @@ function openAnatomyViewer() {
           setClientMode('consult');
           runModeLoader('consult');
           if (typeof d.topic === 'string' && clientConsultText && !clientConsultText.value) {
-            clientConsultText.value = (document.documentElement.lang === 'en' ? 'I would like help with: ' : 'محتاج مساعدة بخصوص: ') + d.topic.slice(0, 80);
+            clientConsultText.value = (document.documentElement.lang === 'en' ? 'I would like help with: ' : "أحتاج إلى مساعدة بخصوص: ") + d.topic.slice(0, 80);
           }
         }
       } catch (err) {}
@@ -37021,7 +37284,7 @@ const EG_GOVS = [
   ['ismailia', 'الإسماعيلية', 'Ismailia'], ['suez', 'السويس', 'Suez'], ['fayoum', 'الفيوم', 'Fayoum'], ['benisuef', 'بني سويف', 'Beni Suef'],
   ['minya', 'المنيا', 'Minya'], ['assiut', 'أسيوط', 'Assiut'], ['sohag', 'سوهاج', 'Sohag'], ['qena', 'قنا', 'Qena'], ['luxor', 'الأقصر', 'Luxor'],
   ['aswan', 'أسوان', 'Aswan'], ['redsea', 'البحر الأحمر', 'Red Sea'], ['newvalley', 'الوادي الجديد', 'New Valley'], ['matrouh', 'مطروح', 'Matrouh'],
-  ['northsinai', 'شمال سيناء', 'North Sinai'], ['southsinai', 'جنوب سيناء', 'South Sinai'], ['abroad', 'برّه مصر', 'Outside Egypt']
+  ['northsinai', 'شمال سيناء', 'North Sinai'], ['southsinai', 'جنوب سيناء', 'South Sinai'], ['abroad', "خارج مصر", 'Outside Egypt']
 ];
 const PW_TYPES = ['gym', 'center', 'club', 'clinic', 'hospital', 'online', 'other'];
 
@@ -40111,8 +40374,8 @@ const REWARD_SEEDS = [
   { emoji: 'calendar', cost: 600,  ar: 'أسبوع اشتراك مجاني',            en: 'A free subscription week' },
   { emoji: 'tag', cost: 900,  ar: 'خصم ٢٠٪ على التجديد',            en: '20% off your renewal' },
   { emoji: 'bowl', cost: 1200, ar: 'استشارة تغذية مجانية',           en: 'A free nutrition consultation' },
-  { emoji: 'target', cost: 1500, ar: 'جلسة تقييم مع الكوتش',           en: 'An assessment session with the coach' },
-  { emoji: 'bottle', cost: 1000, ar: 'زجاجة ماية ADAM',                en: 'An ADAM water bottle' },
+  { emoji: 'target', cost: 1500, ar: "جلسة تقييم مع المدرب",           en: 'An assessment session with the coach' },
+  { emoji: 'bottle', cost: 1000, ar: "زجاجة ماء ADAM",                en: 'An ADAM water bottle' },
   { emoji: 'shirt', cost: 2000, ar: 'تي شيرت ADAM',                   en: 'An ADAM T-shirt' },
   { emoji: 'star', cost: 2500, ar: 'بطل الشهر على صفحة ADAM',        en: 'Champion of the month on ADAM\'s page' }
 ];
@@ -41363,7 +41626,7 @@ function renderNutFoodPrefs() {
      — التقييم الإكلينيكي نفسه للفريق بس.
    ============================================================ */
 
-UI_ICONS.physio = '<path d="M9 12V5.5a1.3 1.3 0 0 1 2.6 0V11"/><path d="M11.6 11V4.8a1.3 1.3 0 0 1 2.6 0V11"/><path d="M14.2 11V6a1.3 1.3 0 0 1 2.6 0v7.5"/><path d="M16.8 12.5V8.3a1.3 1.3 0 0 1 2.6 0V15c0 3.9-2.4 6.5-6 6.5-2.5 0-4-1-5.4-3l-2.7-4.3c-.5-.8-.2-1.7.5-2.1.7-.4 1.6-.2 2.1.5L9 15"/>';
+UI_ICONS.physio = ADAM_ICONS['physio'];
 
 /* المدى الطبيعي التقريبي (AAOS) — مرجع للمقارنة بس */
 const PH_ROM = [
@@ -41374,8 +41637,8 @@ const PH_ROM = [
   ['hip_flex', 'الحوض — ثني', 'Hip flexion', 120], ['hip_ext', 'الحوض — مد', 'Hip extension', 30],
   ['hip_abd', 'الحوض — تبعيد', 'Hip abduction', 45], ['hip_ir', 'الحوض — دوران داخلي', 'Hip internal rotation', 45],
   ['hip_er', 'الحوض — دوران خارجي', 'Hip external rotation', 45], ['kn_flex', 'الركبة — ثني', 'Knee flexion', 135],
-  ['kn_ext', 'الركبة — نقص المد (°)', 'Knee extension lag (°)', 0], ['an_df', 'الكاحل — ثني لفوق', 'Ankle dorsiflexion', 20],
-  ['an_pf', 'الكاحل — ثني لتحت', 'Ankle plantarflexion', 50], ['cx_flex', 'الرقبة — ثني', 'Cervical flexion', 50],
+  ['kn_ext', 'الركبة — نقص المد (°)', 'Knee extension lag (°)', 0], ['an_df', "الكاحل، ثني إلى أعلى", 'Ankle dorsiflexion', 20],
+  ['an_pf', "الكاحل، ثني إلى أسفل", 'Ankle plantarflexion', 50], ['cx_flex', 'الرقبة — ثني', 'Cervical flexion', 50],
   ['cx_ext', 'الرقبة — مد', 'Cervical extension', 60], ['cx_rot', 'الرقبة — لفّ', 'Cervical rotation', 80],
   ['lx_flex', 'أسفل الظهر — ثني', 'Lumbar flexion', 60], ['lx_ext', 'أسفل الظهر — مد', 'Lumbar extension', 25]
 ];
@@ -43553,10 +43816,10 @@ function renderPlan() {
     wsl.appendChild(wsel);
     season.appendChild(wsl);
   } else {
-    season.appendChild(planEl('p', 'hint-text', arW ? 'الأسبوع في الفرق بيبدأ يوم السبت.' : 'Team weeks start on Saturday.'));
+    season.appendChild(planEl('p', 'hint-text', arW ? "يبدأ أسبوع الفرق يوم السبت." : 'Team weeks start on Saturday.'));
   }
   if (planCtx.lead && planAlignedCheck(plan)) {
-    const fix = planEl('button', 'secondary', arW ? 'ظبّط بداية الموسم على يوم ' + days()[(planWeekStartDay() + 1) % 7] : 'Align season start to the week start');
+    const fix = planEl('button', 'secondary', arW ? "اضبط بداية الموسم على يوم " + days()[(planWeekStartDay() + 1) % 7] : 'Align season start to the week start');
     fix.type = 'button';
     fix.addEventListener('click', function () { planAlignStart(plan); planTouch(); renderPlan(); });
     season.appendChild(fix);
@@ -43665,7 +43928,7 @@ function planSessionBlocks(key, heading) {
   ] });
   const kindName = function (it) { const k = planDef(PLAN_ITEM_KINDS, it.kind); return k ? k[lang] : (it.kind || ''); };
   const gKeys = Object.keys(s.groups || {});
-  if (gKeys.length) out.push({ t: 'table', title: ar ? 'المجموعات (سوبر سيت / دواير / محطات)' : 'Groups (supersets / circuits / stations)', head: [ar ? 'المجموعة' : 'Group', ar ? 'التفاصيل' : 'Details'], rows: gKeys.map(function (L) { return [L, planGroupSummary(s, L)]; }) });
+  if (gKeys.length) out.push({ t: 'table', title: ar ? "مجموعات التمارين (مزدوجة / دوائر / محطات)" : 'Groups (supersets / circuits / stations)', head: [ar ? 'المجموعة' : 'Group', ar ? 'التفاصيل' : 'Details'], rows: gKeys.map(function (L) { return [L, planGroupSummary(s, L)]; }) });
   const items = s.items || [];
   if (!items.length) return out;
   /* كل خانة في عمود لوحدها: مجموعات / تكرار / مسافة أو مدة / زمن مستهدف / حمل-شدة / إيقاع / راحة / هدف / ملاحظة */
@@ -43675,7 +43938,7 @@ function planSessionBlocks(key, heading) {
     { h: ar ? 'المجموعة' : 'Group', f: function (it) { return planGroupLabel(s, it); } },
     { h: ar ? 'القسم' : 'Type', f: function (it) { return kindName(it); } },
     { h: ar ? 'التمرين' : 'Exercise', f: function (it) { return planItemName(it); } },
-    { h: ar ? 'الأسيتات' : 'Sets', f: function (it) { return it.kind === 'wod' ? '' : (it.sets || ''); } },
+    { h: ar ? "المجموعات" : 'Sets', f: function (it) { return it.kind === 'wod' ? '' : (it.sets || ''); } },
     { h: ar ? 'التكرار' : 'Reps', f: function (it) {
       if (it.kind === 'wod' && it.format) { const fm = planDef(PLAN_WOD_FORMATS, it.format); return (fm ? fm[lang] : it.format) + (it.reps ? ' · ' + it.reps : ''); }
       return it.reps || ''; } },
@@ -43692,7 +43955,7 @@ function planSessionBlocks(key, heading) {
       const rt = it.restType ? planDef(PLAN_REST_TYPES, it.restType) : null;
       const b = [];
       if (it.rest) b.push(it.rest + (rt ? ' ' + rt[lang] : ''));
-      if (it.setRest) b.push((ar ? 'بين الأسيتات ' : 'between sets ') + it.setRest);
+      if (it.setRest) b.push((ar ? "بين المجموعات " : 'between sets ') + it.setRest);
       return b.join(' · '); } },
     { h: ar ? 'الهدف' : 'Purpose', f: function (it) { return pv(it.purpose); } },
     { h: ar ? 'ملاحظة' : 'Note', f: function (it) { return pv(it.note); } }
@@ -43707,9 +43970,9 @@ function planSessionBlocks(key, heading) {
   if (sets.some(function (n) { return n > 0; })) {
     const usedKinds = {}, legend = [];
     items.forEach(function (it) { if (!usedKinds[it.kind]) { usedKinds[it.kind] = 1; legend.push({ name: kindName(it), color: KIND_COLORS[it.kind] || '#0b6b5c' }); } });
-    out.push({ t: 'chart', kind: 'bars', title: ar ? 'حجم الوحدة — عدد الأسيتات لكل تمرين (رقم التمرين تحت العمود)' : 'Session volume — sets per exercise (exercise # under each bar)', legend: legend,
+    out.push({ t: 'chart', kind: 'bars', title: ar ? "حجم الوحدة، عدد المجموعات لكل تمرين (رقم التمرين أسفل العمود)" : 'Session volume — sets per exercise (exercise # under each bar)', legend: legend,
       labels: items.map(function (it, i) { return i + 1; }),
-      series: [{ name: ar ? 'أسيتات' : 'Sets', color: '#0b6b5c', colors: items.map(function (it) { return KIND_COLORS[it.kind] || '#0b6b5c'; }), values: sets }] });
+      series: [{ name: ar ? "مجموعات" : 'Sets', color: '#0b6b5c', colors: items.map(function (it) { return KIND_COLORS[it.kind] || '#0b6b5c'; }), values: sets }] });
   }
   out.push({ t: 'table', head: pick(cols.map(function (c) { return c.h; })), rows: rows.map(pick),
     colors: items.map(function (it) { return pick(cols.map(function (c, ci) { return ci === 2 ? (KIND_COLORS[it.kind] || '') + '33' : ''; })); }) });
@@ -43800,7 +44063,7 @@ function planBuildPrintDoc(scope, wIdx, sKey) {
 
 function openPlanPrint() {
   if (!planCurrent) return;
-  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'محرك الطباعة لسه ما اتحمّلش، جرّب تاني.' : 'Print engine not loaded yet.'); return; }
+  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? "لم يُحمّل محرك الطباعة بعد. حاول مجددًا." : 'Print engine not loaded yet.'); return; }
   const ar = lang === 'ar';
   const flat = planWeeksFlat(planCurrent);
   const body = planSheetOpen(ar ? 'طباعة وتصدير' : 'Print & export');
@@ -43812,7 +44075,7 @@ function openPlanPrint() {
     return s;
   };
   const group = planEl('div', 'plan-grid2');
-  const ls = planEl('label', 'plan-field', ar ? 'إيه اللي يتطبع؟' : 'What to print');
+  const ls = planEl('label', 'plan-field', ar ? "ما الذي تريد طباعته؟" : 'What to print');
   const wSel = mkSel(flat.map(function (e) { return [String(e.n), fill('plan_week_n', { n: e.n + 1 })]; }), function () {});
   const keys = Object.keys(planCurrent.sessions);
   const sSel = mkSel(keys.map(function (k) { return [k, pv(planCurrent.sessions[k].title) || k]; }), function () {});
@@ -44106,11 +44369,11 @@ function openPlanDay(w, d, n) {
       /* الجلسة مستخدمة في أيام تانية؟ نسأل بوضوح: اليوم ده بس ولا كل الأيام */
       if (planUsage(key) > 1) {
         const ar = lang === 'ar';
-        const box = planSheetOpen(ar ? 'تعدّل إيه؟' : 'What to change?');
+        const box = planSheetOpen(ar ? "ما الذي تريد تعديله؟" : 'What to change?');
         box.appendChild(planEl('p', 'hint-text', ar
-          ? 'الجلسة دي مستخدمة في ' + planUsage(key) + ' أيام. تحب التعديل يمشي على أنهي؟'
+          ? "تُستخدم هذه الجلسة في " + planUsage(key) + " أيام. على أيها تريد تطبيق التعديل؟"
           : 'This session is used on ' + planUsage(key) + ' days. Where should the change apply?'));
-        const only = planEl('button', '', ar ? 'اليوم ده بس (نسخة لوحدها)' : 'This day only (own copy)');
+        const only = planEl('button', '', ar ? "هذا اليوم فقط (نسخة مستقلة)" : 'This day only (own copy)');
         only.type = 'button';
         only.addEventListener('click', function () {
           const k2 = planNewSessionKey();
@@ -44119,7 +44382,7 @@ function openPlanDay(w, d, n) {
           planTouch();
           openPlanSession(k2, null);
         });
-        const all = planEl('button', 'secondary', ar ? 'كل الأيام اللي فيها الجلسة دي' : 'Every day that uses it');
+        const all = planEl('button', 'secondary', ar ? "جميع الأيام التي تتضمن هذه الجلسة" : 'Every day that uses it');
         all.type = 'button';
         all.addEventListener('click', function () { openPlanSession(key, null); });
         box.append(only, all);
@@ -44174,7 +44437,7 @@ function openPlanSession(key, focusIdx) {
       b.addEventListener('click', function () { planPickKind(s, key, k); });
       adds.appendChild(b);
     });
-    const blank = planEl('button', 'link', lang === 'ar' ? '+ تمرين فاضي (أكتبه بنفسي)' : '+ Blank item (type my own)');
+    const blank = planEl('button', 'link', lang === 'ar' ? "+ تمرين فارغ (أكتبه بنفسي)" : '+ Blank item (type my own)');
     blank.type = 'button';
     blank.addEventListener('click', function () { planAddBlank(s, key, 'strength'); });
     adds.appendChild(blank);
@@ -44196,10 +44459,10 @@ function openPlanSession(key, focusIdx) {
 /* ---------- مجموعات التمارين جوه الجلسة: سوبر سيت / دايرة / محطات ----------
    session.groups = { A: { type, rounds, rest, work, transition } }  و item.grp = 'A' */
 const PLAN_GROUP_TYPES = [
-  { id: 'superset', ar: 'سوبر سيت', en: 'Superset' },
-  { id: 'triset', ar: 'ترايسيت (3 تمارين)', en: 'Tri-set' },
-  { id: 'giant', ar: 'جاينت سيت', en: 'Giant set' },
-  { id: 'circuit', ar: 'دايرة (سيركت)', en: 'Circuit' },
+  { id: 'superset', ar: "مجموعة مزدوجة", en: 'Superset' },
+  { id: 'triset', ar: "مجموعة ثلاثية (3 تمارين)", en: 'Tri-set' },
+  { id: 'giant', ar: "مجموعة عملاقة", en: 'Giant set' },
+  { id: 'circuit', ar: "دائرة (سيركت)", en: 'Circuit' },
   { id: 'stations', ar: 'محطات', en: 'Stations' }
 ];
 const PLAN_GROUP_LETTERS = 'ABCDEFGHIJKLMNOP'.split('');
@@ -44216,10 +44479,10 @@ function planGroupSummary(s, letter) {
   if (!g) return '';
   const ar = lang === 'ar';
   const parts = [planGroupType(g)[lang]];
-  if (g.rounds) parts.push(g.rounds + (ar ? ' لفّات' : ' rounds'));
-  if (g.work) parts.push((ar ? 'شغل ' : 'work ') + g.work);
+  if (g.rounds) parts.push(g.rounds + (ar ? " جولات" : ' rounds'));
+  if (g.work) parts.push((ar ? "عمل " : 'work ') + g.work);
   if (g.transition) parts.push((ar ? 'انتقال ' : 'move ') + g.transition);
-  if (g.rest) parts.push((ar ? 'راحة بين اللفّات ' : 'rest ') + g.rest);
+  if (g.rest) parts.push((ar ? "راحة بين الجولات " : 'rest ') + g.rest);
   return letter + ' · ' + parts.join(' · ');
 }
 /* بعد أي تغيير: عناصر المجموعة الواحدة تتجمّع ورا بعض (بترتيب أول ظهور) */
@@ -44243,8 +44506,8 @@ function planGroupsEditor(s, key) {
   const ar = lang === 'ar';
   const box = planEl('div', 'plan-groups');
   const letters = Object.keys(s.groups || {});
-  box.appendChild(planEl('h3', 'plan-h', ar ? 'سوبر سيت ودواير ومحطات' : 'Supersets, circuits & stations'));
-  if (!letters.length) box.appendChild(planEl('p', 'hint-text', ar ? 'لتجميع تمارين في سوبر سيت أو دايرة أو محطات، افتح التمرين واختار "المجموعة" منه.' : 'To group exercises into a superset, circuit or stations, open an exercise and pick its group.'));
+  box.appendChild(planEl('h3', 'plan-h', ar ? "مجموعات مزدوجة ودوائر ومحطات" : 'Supersets, circuits & stations'));
+  if (!letters.length) box.appendChild(planEl('p', 'hint-text', ar ? "لتجميع التمارين في مجموعة مزدوجة أو دائرة أو محطات، افتح التمرين واختر \"المجموعة\"." : 'To group exercises into a superset, circuit or stations, open an exercise and pick its group.'));
   letters.forEach(function (L) {
     const g = s.groups[L];
     const card = planEl('div', 'plan-group');
@@ -44253,13 +44516,13 @@ function planGroupsEditor(s, key) {
       const grid = planEl('div', 'plan-grid3');
       const tl = planEl('label', 'plan-field', ar ? 'النوع' : 'Type');
       tl.appendChild(planSelect(PLAN_GROUP_TYPES, g.type, function (v) { g.type = v; openPlanSession(key, null); }));
-      const rl = planEl('label', 'plan-field', ar ? 'عدد اللفّات' : 'Rounds');
+      const rl = planEl('label', 'plan-field', ar ? "عدد الجولات" : 'Rounds');
       rl.appendChild(planInput(g.rounds, function (v) { g.rounds = Number(v) || ''; }, { type: 'number' }));
-      const rs = planEl('label', 'plan-field', ar ? 'راحة بين اللفّات' : 'Rest between rounds');
+      const rs = planEl('label', 'plan-field', ar ? "راحة بين الجولات" : 'Rest between rounds');
       rs.appendChild(planInput(g.rest, function (v) { g.rest = v; }, { ph: '90s' }));
       grid.append(tl, rl, rs);
       if (g.type === 'circuit' || g.type === 'stations') {
-        const wl = planEl('label', 'plan-field', ar ? 'زمن الشغل في المحطة' : 'Work time per station');
+        const wl = planEl('label', 'plan-field', ar ? "مدة العمل في المحطة" : 'Work time per station');
         wl.appendChild(planInput(g.work, function (v) { g.work = v; }, { ph: '40s' }));
         const tr = planEl('label', 'plan-field', ar ? 'زمن الانتقال' : 'Transition');
         tr.appendChild(planInput(g.transition, function (v) { g.transition = v; }, { ph: '20s' }));
@@ -44307,21 +44570,21 @@ function planItemCard(s, it, i, key, open) {
   if (it.libId && media) {
     const big = document.createElement('img');
     big.src = media; big.alt = ''; big.className = 'plan-item-big'; big.style.display = 'none';
-    const see = planEl('button', 'secondary', arL ? 'شوف التمرين' : 'View exercise');
+    const see = planEl('button', 'secondary', arL ? "شاهد التمرين" : 'View exercise');
     see.type = 'button';
-    see.addEventListener('click', function () { const on = big.style.display === 'none'; big.style.display = on ? '' : 'none'; see.textContent = on ? (arL ? 'اخفي التمرين' : 'Hide') : (arL ? 'شوف التمرين' : 'View exercise'); });
+    see.addEventListener('click', function () { const on = big.style.display === 'none'; big.style.display = on ? '' : 'none'; see.textContent = on ? (arL ? "أخفِ التمرين" : 'Hide') : (arL ? "شاهد التمرين" : 'View exercise'); });
     qa.appendChild(see);
     ed.appendChild(big);
   }
-  const repBtn = planEl('button', 'secondary', arL ? 'استبدل بتمرين تاني' : 'Replace exercise');
+  const repBtn = planEl('button', 'secondary', arL ? "استبدل بتمرين آخر" : 'Replace exercise');
   repBtn.type = 'button';
   repBtn.addEventListener('click', function () { planReplaceIdx = i; planPendingKind = ''; planOpenLibrary(key); });
   qa.append(repBtn);
   ed.insertBefore(qa, ed.firstChild);
   const gsel = document.createElement('select');
-  const g0 = document.createElement('option'); g0.value = ''; g0.textContent = arL ? 'من غير مجموعة' : 'No group'; gsel.appendChild(g0);
+  const g0 = document.createElement('option'); g0.value = ''; g0.textContent = arL ? "دون مجموعة" : 'No group'; gsel.appendChild(g0);
   Object.keys(s.groups || {}).forEach(function (L) { const o = document.createElement('option'); o.value = L; o.textContent = planGroupSummary(s, L); gsel.appendChild(o); });
-  const gn = document.createElement('option'); gn.value = '__new'; gn.textContent = arL ? '+ مجموعة جديدة (سوبر سيت / دايرة / محطات)' : '+ New group (superset / circuit / stations)'; gsel.appendChild(gn);
+  const gn = document.createElement('option'); gn.value = '__new'; gn.textContent = arL ? "+ مجموعة جديدة (مزدوجة / دائرة / محطات)" : '+ New group (superset / circuit / stations)'; gsel.appendChild(gn);
   gsel.value = it.grp || '';
   gsel.addEventListener('change', function () {
     if (gsel.value === '__new') {
@@ -44461,7 +44724,7 @@ function planOpenPresets(s, key, k) {
   const list = PLAN_KIND_PRESETS[k.id];
   const body = planSheetOpen(k[lang]);
   const ar = lang === 'ar';
-  body.appendChild(planEl('p', 'hint-text', ar ? 'اختار تمرين جاهز يتضاف على طول، وتقدر تعدّل أرقامه بعدها.' : 'Pick a ready item; it is added right away and you can edit the numbers after.'));
+  body.appendChild(planEl('p', 'hint-text', ar ? "اختر تمرينًا جاهزًا لإضافته مباشرة، ويمكنك تعديل أرقامه لاحقًا." : 'Pick a ready item; it is added right away and you can edit the numbers after.'));
   list.forEach(function (pr) {
     const row = planEl('button', 'secondary plan-preset', '');
     row.type = 'button';
@@ -44479,11 +44742,11 @@ function planOpenPresets(s, key, k) {
     });
     body.appendChild(row);
   });
-  const lib = planEl('button', 'link', ar ? 'أو اختار من مكتبة التمارين' : 'Or pick from the exercise library');
+  const lib = planEl('button', 'link', ar ? "أو اختر من مكتبة التمارين" : 'Or pick from the exercise library');
   lib.type = 'button';
   lib.addEventListener('click', function () { planReplaceIdx = -1; planPendingKind = k.id; planOpenLibrary(key, k.id === 'run' ? 'speed' : (k.id === 'timed' ? 'conditioning' : '')); });
   body.appendChild(lib);
-  const blank = planEl('button', 'link', ar ? 'أو تمرين فاضي أكتبه بنفسي' : 'Or a blank item');
+  const blank = planEl('button', 'link', ar ? "أو تمرين فارغ أكتبه بنفسي" : 'Or a blank item');
   blank.type = 'button';
   blank.addEventListener('click', function () { planSheetClose(); planAddBlank(s, key, k.id); });
   body.appendChild(blank);
@@ -44725,7 +44988,7 @@ function cpExTable(list, title) {
   if (!list || !list.length) return null;
   return {
     t: 'table', title: title || '',
-    head: ['#', ar ? 'التمرين' : 'Exercise', ar ? 'الأسيت × التكرار' : 'Sets × Reps', ar ? 'الراحة' : 'Rest', ar ? 'الحمل' : 'Load', 'RPE', ar ? 'ملاحظات' : 'Notes'],
+    head: ['#', ar ? 'التمرين' : 'Exercise', ar ? "المجموعة × التكرار" : 'Sets × Reps', ar ? 'الراحة' : 'Rest', ar ? 'الحمل' : 'Load', 'RPE', ar ? 'ملاحظات' : 'Notes'],
     rows: list.map(function (ex, i) {
       return [i + 1, exerciseDisplayName(ex), cpExLine(ex), ex.rest ? localiseReps(String(ex.rest)) : '', ex.load ? localiseReps(String(ex.load)) : '', ex.rpe || '', cpExNotes(ex)];
     })
@@ -44817,7 +45080,7 @@ function cpNutritionBlocks(dayIdx) {
     const day = n.week[i];
     const tot = dayTotals(day);
     out.push({ t: 'h', level: 2, text: dn[i] });
-    if (!nutritionDayCount(day)) { out.push({ t: 'p', text: ar ? 'مفيش وجبات متسجلة' : 'No meals planned' }); return; }
+    if (!nutritionDayCount(day)) { out.push({ t: 'p', text: ar ? "لا توجد وجبات مسجّلة" : 'No meals planned' }); return; }
     const rows = [];
     MEAL_KEYS.forEach(function (k) {
       (day.meals[k] || []).forEach(function (it, j) {
@@ -44870,7 +45133,7 @@ function cpPhysioBlocks() {
       }) });
   }
   if (p.homeEx.length) {
-    out.push({ t: 'h', level: 2, text: ar ? 'تمارين البيت' : 'Home exercises' });
+    out.push({ t: 'h', level: 2, text: ar ? "تمارين منزلية" : 'Home exercises' });
     out.push({ t: 'table', head: [ar ? 'التمرين' : 'Exercise', ar ? 'المجموعات' : 'Sets', ar ? 'التكرار' : 'Reps', ar ? 'ثبات (ث)' : 'Hold (s)', ar ? 'مرات يوميًا' : 'Times/day', ar ? 'ملاحظة' : 'Note'],
       rows: p.homeEx.map(function (x) { return [x.name, x.sets || '', x.reps, x.hold || '', x.times || '', x.note]; }) });
   }
@@ -44903,18 +45166,18 @@ function cpHasData(kind) {
 
 function openClientPrint() {
   if (!currentClient) return;
-  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'محرك الطباعة لسه ما اتحمّلش، جرّب تاني.' : 'Print engine not loaded yet.'); return; }
+  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? "لم يُحمّل محرك الطباعة بعد. حاول مجددًا." : 'Print engine not loaded yet.'); return; }
   try { saveCurrentDay(); } catch (e) { /* مفيش يوم مفتوح */ }
   const ar = lang === 'ar';
   const body = planSheetOpen(ar ? 'طباعة وتصدير البرنامج' : 'Print & export program');
   const kinds = [['training', ar ? 'التدريب' : 'Training'], ['rehab', ar ? 'التأهيل' : 'Rehab'], ['nutrition', ar ? 'التغذية' : 'Nutrition'], ['physio', ar ? 'العلاج الطبيعي' : 'Physiotherapy']];
   let kind = 'training';
   const kSel = document.createElement('select');
-  kinds.forEach(function (k) { const o = document.createElement('option'); o.value = k[0]; o.textContent = k[1] + (cpHasData(k[0]) ? '' : (ar ? ' (فاضي)' : ' (empty)')); kSel.appendChild(o); });
+  kinds.forEach(function (k) { const o = document.createElement('option'); o.value = k[0]; o.textContent = k[1] + (cpHasData(k[0]) ? '' : (ar ? " (فارغ)" : ' (empty)')); kSel.appendChild(o); });
   const dSel = document.createElement('select');
   const oAll = document.createElement('option'); oAll.value = 'all'; oAll.textContent = ar ? 'الأسبوع كله' : 'Whole week'; dSel.appendChild(oAll);
   days().forEach(function (d, i) { const o = document.createElement('option'); o.value = String(i); o.textContent = d; dSel.appendChild(o); });
-  const kL = planEl('label', 'plan-field', ar ? 'إيه اللي يتطبع؟' : 'What to print'); kL.appendChild(kSel);
+  const kL = planEl('label', 'plan-field', ar ? "ما الذي تريد طباعته؟" : 'What to print'); kL.appendChild(kSel);
   const dL = planEl('label', 'plan-field', ar ? 'اليوم' : 'Day'); dL.appendChild(dSel);
   const sync = function () { kind = kSel.value; dL.style.display = (kind === 'training' || kind === 'nutrition') ? '' : 'none'; };
   kSel.addEventListener('change', sync);
@@ -44922,7 +45185,7 @@ function openClientPrint() {
   const go = planEl('button', '', ar ? 'معاينة وطباعة' : 'Preview & print');
   go.type = 'button';
   go.addEventListener('click', function () {
-    if (!cpHasData(kind)) { if (!confirm(ar ? 'القسم ده فاضي. تكمّل؟' : 'This section is empty. Continue?')) return; }
+    if (!cpHasData(kind)) { if (!confirm(ar ? "هذا القسم فارغ. هل تريد المتابعة؟" : 'This section is empty. Continue?')) return; }
     planSheetClose();
     window.ADAM_PRINT.open(cpBuildDoc(kind, dSel.value));
   });
@@ -44941,7 +45204,7 @@ const DIR_KINDS = [
   ['store', 'محل / متجر', 'Store'], ['club', 'نادي', 'Club'], ['gym', 'جيم', 'Gym']
 ];
 const DIR_CRED_TYPES = [['certificate', 'شهادة', 'Certificate'], ['license', 'ترخيص مزاولة', 'Practice license'], ['syndicate', 'نقابة', 'Syndicate']];
-const DIR_STATE = { pending: ['في انتظار المراجعة', 'Pending review'], approved: ['اتوافق عليه', 'Approved'], rejected: ['اترفض', 'Rejected'] };
+const DIR_STATE = { pending: ['في انتظار المراجعة', 'Pending review'], approved: ["تمت الموافقة عليه", 'Approved'], rejected: ["رُفض", 'Rejected'] };
 
 function dirClip(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
 
@@ -44971,7 +45234,7 @@ async function openDirectoryRequest() {
   if (!me) return;
   const body = planSheetOpen(ar ? 'طلب إدراج صفحتي في الدليل' : 'Request a directory listing');
   const intro = planEl('p', 'hint-text', ar
-    ? 'الإدراج اختياري. بعد ما تبعت الطلب الإدارة بتراجعه وبتوافق أو ترفض. مفيش حاجة بتظهر للزوار إلا بعد الموافقة، ومفيش إيميلك ولا بيانات عملائك بتظهر أبدًا.'
+    ? "الإدراج اختياري. بعد إرسال الطلب، تراجعه الإدارة وتوافق عليه أو ترفضه. لا يظهر شيء للزوار قبل الموافقة، ولا يظهر بريدك الإلكتروني أو بيانات عملائك مطلقًا."
     : 'Listing is optional. After you send it, the admin reviews it. Nothing is shown to visitors until approved, and your email / client data is never shown.');
   body.appendChild(intro);
   const f = { action: 'add', kind: currentProviderSpecialty === 'coach' || !currentProviderSpecialty ? 'coach' : 'specialist', nameAr: '', nameEn: '', headAr: '', headEn: '', descAr: '', descEn: '', city: '', areaAr: '', areaEn: '', modes: ['inperson'], langs: [lang], specialties: (currentProviderSpecialties || []).slice(), services: '', phone: '', whatsapp: '', showContact: false, credentials: [], ownerEmail: me };
@@ -45017,7 +45280,7 @@ async function openDirectoryRequest() {
     });
     wrap.appendChild(row); body.appendChild(wrap);
   };
-  checks(ar ? 'طريقة الخدمة' : 'Service mode', [['inperson', 'حضوري', 'In person'], ['online', 'أونلاين', 'Online']], 'modes');
+  checks(ar ? 'طريقة الخدمة' : 'Service mode', [['inperson', 'حضوري', 'In person'], ['online', "عبر الإنترنت", 'Online']], 'modes');
   checks(ar ? 'اللغات' : 'Languages', [['ar', 'عربي', 'Arabic'], ['en', 'إنجليزي', 'English']], 'langs');
 
   /* التليفون: اختياري وبموافقة صاحب الصفحة */
@@ -45026,8 +45289,8 @@ async function openDirectoryRequest() {
   const showL = document.createElement('label');
   const showCb = document.createElement('input');
   showCb.type = 'checkbox';
-  showL.append(showCb, document.createTextNode(' ' + (ar ? 'أوافق أعرض الأرقام دي للزوار' : 'I agree to show these numbers to visitors')));
-  const ph = document.createElement('input'); ph.type = 'tel'; ph.placeholder = ar ? 'تليفون' : 'Phone'; ph.setAttribute('dir', 'ltr');
+  showL.append(showCb, document.createTextNode(' ' + (ar ? "أوافق على عرض هذه الأرقام للزوار" : 'I agree to show these numbers to visitors')));
+  const ph = document.createElement('input'); ph.type = 'tel'; ph.placeholder = ar ? "هاتف" : 'Phone'; ph.setAttribute('dir', 'ltr');
   const wa = document.createElement('input'); wa.type = 'tel'; wa.placeholder = 'WhatsApp'; wa.setAttribute('dir', 'ltr');
   ph.addEventListener('input', function () { f.phone = ph.value; });
   wa.addEventListener('input', function () { f.whatsapp = wa.value; });
@@ -45039,7 +45302,7 @@ async function openDirectoryRequest() {
   /* المستندات: شهادة / ترخيص / نقابة — كل مستند ليه اختيار "يظهر للزوار" */
   const credBox = planEl('div', 'dir-box');
   credBox.appendChild(planEl('strong', '', ar ? 'المستندات (اختياري)' : 'Credentials (optional)'));
-  credBox.appendChild(planEl('p', 'hint-text', ar ? 'حدد أي مستند يظهر للزوار. علامة "تمت المراجعة" بتضيفها الإدارة بعد ما تتأكد.' : 'Choose which credentials visitors can see. The "reviewed" badge is added by the admin after checking.'));
+  credBox.appendChild(planEl('p', 'hint-text', ar ? "حدّد المستندات التي تظهر للزوار. تضيف الإدارة علامة \"تمت المراجعة\" بعد التحقّق." : 'Choose which credentials visitors can see. The "reviewed" badge is added by the admin after checking.'));
   const credList = planEl('div', 'dir-creds');
   const paintCreds = function () {
     credList.innerHTML = '';
@@ -45052,7 +45315,7 @@ async function openDirectoryRequest() {
       const is = document.createElement('input'); is.placeholder = ar ? 'الجهة المانحة' : 'Issuer'; is.value = c.issuer; is.addEventListener('input', function () { c.issuer = is.value; });
       const shL = document.createElement('label'); const sh = document.createElement('input'); sh.type = 'checkbox'; sh.checked = !!c.show; sh.addEventListener('change', function () { c.show = sh.checked; });
       shL.append(sh, document.createTextNode(' ' + (ar ? 'يظهر للزوار' : 'Show to visitors')));
-      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'link'; rm.textContent = ar ? 'شيله' : 'Remove';
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'link'; rm.textContent = ar ? "احذفه" : 'Remove';
       rm.addEventListener('click', function () { f.credentials.splice(i, 1); paintCreds(); });
       row.append(ty, ti, is, shL, rm);
       credList.appendChild(row);
@@ -45066,16 +45329,16 @@ async function openDirectoryRequest() {
 
   const msg = planEl('p', 'message', '');
   const send = document.createElement('button');
-  send.type = 'button'; send.textContent = ar ? 'ابعت الطلب' : 'Send request';
+  send.type = 'button'; send.textContent = ar ? "أرسل الطلب" : 'Send request';
   send.addEventListener('click', async function () {
-    if (f.action !== 'remove' && !(f.nameAr || f.nameEn)) { msg.textContent = ar ? 'اكتب الاسم الأول.' : 'Enter a name first.'; return; }
+    if (f.action !== 'remove' && !(f.nameAr || f.nameEn)) { msg.textContent = ar ? "اكتب الاسم أولًا." : 'Enter a name first.'; return; }
     send.disabled = true;
     try {
       await addDoc(collection(db, 'directoryRequests'), dirBuildRequest(f));
-      msg.textContent = ar ? 'اتبعت الطلب. هتظهر حالته تحت لما الإدارة تراجعه.' : 'Request sent. Its status will show below once reviewed.';
+      msg.textContent = ar ? "أُرسل الطلب. ستظهر حالته أدناه عندما تراجعه الإدارة." : 'Request sent. Its status will show below once reviewed.';
       loadMine();
     } catch (error) {
-      msg.textContent = (ar ? 'ما اتبعتش: ' : 'Not sent: ') + error.message + (/permission/i.test(error.message) ? (ar ? ' — غالبًا قواعد الدليل لسه ما اتنشرتش.' : ' — the directory rules are probably not published yet.') : '');
+      msg.textContent = (ar ? "تعذّر الإرسال: " : 'Not sent: ') + error.message + (/permission/i.test(error.message) ? (ar ? "، قد تكون قواعد الدليل غير منشورة بعد." : ' — the directory rules are probably not published yet.') : '');
     }
     send.disabled = false;
   });
@@ -45140,7 +45403,7 @@ async function openDirectoryMigration(host) {
   host.innerHTML = '';
   const msg = planEl('p', 'message', '');
   host.appendChild(planEl('p', 'hint-text', ar
-    ? 'هينتقل الاسم والتخصصات فقط. مفيش إيميل ولا تليفون ولا مستندات. الصفحات بتتعمل مخفية، وتقدر تنشرها واحدة واحدة أو كلها.'
+    ? "سيُنقل الاسم والتخصصات فقط دون بريد إلكتروني أو هاتف أو مستندات. تُنشأ الصفحات مخفية، ويمكنك نشرها منفردة أو جميعها."
     : 'Only name and specialties are copied — no email, phone or credentials. Pages are created hidden; you can publish them one by one or all.'));
   let rows = [];
   try {
@@ -45160,7 +45423,7 @@ async function openDirectoryMigration(host) {
   const go = document.createElement('button');
   go.type = 'button'; go.textContent = ar ? 'انقل المحدد (' + rows.length + ')' : 'Migrate selected (' + rows.length + ')';
   go.addEventListener('click', async function () {
-    if (!confirm(ar ? 'هيتكتب في مجموعة directory (صفحات مخفية). تكمّل؟' : 'This writes hidden pages to the directory collection. Continue?')) return;
+    if (!confirm(ar ? "ستُحفظ في مجموعة directory (صفحات مخفية). هل تريد المتابعة؟" : 'This writes hidden pages to the directory collection. Continue?')) return;
     go.disabled = true;
     let made = 0, skipped = 0;
     try {
@@ -45175,8 +45438,8 @@ async function openDirectoryMigration(host) {
         await setDoc(ref, { kind: specs.length === 1 && specs[0] === 'coach' ? 'coach' : 'specialist', name: { ar: p.name, en: p.name }, headline: {}, desc: {}, places: [], modes: [], langs: [], specialties: specs, services: [], credentials: [], status: 'hidden', verify: '', migrated: true, updatedAt: new Date().toISOString() });
         made++;
       }
-      msg.textContent = ar ? ('تم: ' + made + ' صفحة جديدة، وتخطّيت ' + skipped + ' موجودة قبل كده.') : ('Done: ' + made + ' created, ' + skipped + ' skipped.');
-    } catch (e) { msg.textContent = (ar ? 'وقف: ' : 'Stopped: ') + e.message; }
+      msg.textContent = ar ? ('تم: ' + made + ' صفحة جديدة، وتخطّيت ' + skipped + " موجودة سابقًا.") : ('Done: ' + made + ' created, ' + skipped + ' skipped.');
+    } catch (e) { msg.textContent = (ar ? "توقّف: " : 'Stopped: ') + e.message; }
     go.disabled = false;
   });
   host.append(list, go, msg);
@@ -45189,13 +45452,13 @@ async function openDirectoryManage(host) {
   let docs = [];
   try { const snap = await getDocs(collection(db, 'directory')); docs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
   catch (e) { host.appendChild(planEl('p', 'message', e.message)); return; }
-  if (!docs.length) host.appendChild(planEl('p', 'hint-text', ar ? 'مفيش صفحات في الدليل لسه.' : 'No directory pages yet.'));
+  if (!docs.length) host.appendChild(planEl('p', 'hint-text', ar ? "لا توجد صفحات في الدليل بعد." : 'No directory pages yet.'));
   const hiddenDocs = docs.filter(function (d) { return d.status !== 'live'; });
   if (hiddenDocs.length > 1) {
     const all = document.createElement('button'); all.type = 'button';
     all.textContent = (ar ? 'انشر كل الصفحات المخفية (' : 'Publish all hidden pages (') + hiddenDocs.length + ')';
     all.addEventListener('click', async function () {
-      if (!window.confirm(ar ? 'هتنشر ' + hiddenDocs.length + ' صفحة للعامة في "استكشف". متأكد؟' : 'Publish ' + hiddenDocs.length + ' pages publicly in Explore?')) return;
+      if (!window.confirm(ar ? "ستُنشر " + hiddenDocs.length + " صفحة للزوار في \"استكشف\". هل أنت متأكد؟" : 'Publish ' + hiddenDocs.length + ' pages publicly in Explore?')) return;
       all.disabled = true;
       try {
         for (let i = 0; i < hiddenDocs.length; i++) await setDoc(doc(db, 'directory', hiddenDocs[i].id), { status: 'live', updatedAt: new Date().toISOString() }, { merge: true });
@@ -45240,9 +45503,9 @@ async function openDirectoryAdmin() {
     try {
       const snap = await getDocs(collection(db, 'directoryRequests'));
       reqs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
-    } catch (e) { msg.textContent = (ar ? 'ما قدرتش أقرأ الطلبات: ' : 'Cannot read requests: ') + e.message; return; }
+    } catch (e) { msg.textContent = (ar ? "تعذّرت قراءة الطلبات: " : 'Cannot read requests: ') + e.message; return; }
     reqs.sort(function (a, b) { return (a.state === 'pending' ? 0 : 1) - (b.state === 'pending' ? 0 : 1) || String(b.createdAt).localeCompare(String(a.createdAt)); });
-    if (!reqs.length) list.appendChild(planEl('p', 'hint-text', ar ? 'مفيش طلبات.' : 'No requests.'));
+    if (!reqs.length) list.appendChild(planEl('p', 'hint-text', ar ? "لا توجد طلبات." : 'No requests.'));
     reqs.forEach(function (r) {
       const card = planEl('div', 'dir-adm-card');
       card.appendChild(planEl('strong', '', nameOf(r) + ' · ' + r.kind + ' · ' + r.action));
@@ -45256,11 +45519,11 @@ async function openDirectoryAdmin() {
         const cb = document.createElement('input'); cb.type = 'checkbox';
         cb.addEventListener('change', function () { verified[i] = cb.checked; });
         const cr = DIR_CRED_TYPES.filter(function (x) { return x[0] === c.type; })[0];
-        row.append(cb, document.createTextNode(' ' + (cr ? cr[ar ? 1 : 2] : c.type) + ': ' + c.title + (c.issuer ? ' (' + c.issuer + ')' : '') + ' — ' + (c.show ? (ar ? 'هيظهر للزوار' : 'will be public') : (ar ? 'مخفي (اختيار صاحبه)' : 'hidden (owner choice)')) + (ar ? ' · تمت مراجعته' : ' · reviewed')));
+        row.append(cb, document.createTextNode(' ' + (cr ? cr[ar ? 1 : 2] : c.type) + ': ' + c.title + (c.issuer ? ' (' + c.issuer + ')' : '') + ' — ' + (c.show ? (ar ? "سيظهر للزوار" : 'will be public') : (ar ? 'مخفي (اختيار صاحبه)' : 'hidden (owner choice)')) + (ar ? ' · تمت مراجعته' : ' · reviewed')));
         card.appendChild(row);
       });
       if (r.state === 'pending') {
-        const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = ar ? 'وافق ونشر' : 'Approve & publish';
+        const ok = document.createElement('button'); ok.type = 'button'; ok.textContent = ar ? "وافق وانشر" : 'Approve & publish';
         const no = document.createElement('button'); no.type = 'button'; no.className = 'secondary'; no.textContent = ar ? 'ارفض' : 'Reject';
         ok.addEventListener('click', async function () {
           ok.disabled = no.disabled = true;
@@ -45270,7 +45533,7 @@ async function openDirectoryAdmin() {
               const prev = await getDocs(query(collection(db, 'directoryRequests'), where('ownerEmail', '==', r.ownerEmail), where('state', '==', 'approved')));
               const p = prev.docs.map(function (d) { return d.data(); }).filter(function (x) { return x.dirId; }).sort(function (a, b) { return String(b.decidedAt).localeCompare(String(a.decidedAt)); })[0];
               dirId = p ? p.dirId : null;
-              if (!dirId) throw new Error(ar ? 'مفيش صفحة منشورة سابقة للعميل ده' : 'No earlier published listing for this owner');
+              if (!dirId) throw new Error(ar ? "لا توجد صفحة منشورة سابقة لهذا العميل" : 'No earlier published listing for this owner');
             }
             if (r.action === 'remove') {
               await setDoc(doc(db, 'directory', dirId), { status: 'hidden', updatedAt: new Date().toISOString() }, { merge: true });
@@ -45283,7 +45546,7 @@ async function openDirectoryAdmin() {
             await setDoc(doc(db, 'directoryRequests', r.id), { state: 'approved', dirId: dirId, decidedAt: new Date().toISOString() }, { merge: true });
             msg.textContent = ar ? 'تمت الموافقة.' : 'Approved.';
             load();
-          } catch (e) { msg.textContent = (ar ? 'ما تمّتش: ' : 'Failed: ') + e.message; ok.disabled = no.disabled = false; }
+          } catch (e) { msg.textContent = (ar ? "لم تكتمل العملية: " : 'Failed: ') + e.message; ok.disabled = no.disabled = false; }
         });
         no.addEventListener('click', async function () {
           try { await setDoc(doc(db, 'directoryRequests', r.id), { state: 'rejected', decidedAt: new Date().toISOString() }, { merge: true }); load(); }
@@ -46583,7 +46846,7 @@ async function adamRemBuild(email) {
       trainTimes[idx] = true;
       const lead = REM_LEAD_TRAIN;
       add({ k: 'train', d: [remDow(idx)], t: remHHMM(remMins(sess.time) - lead), lead: lead,
-        ar: 'تمرينك ' + (lead ? 'بعد ' + lead + ' دقيقة' : 'دلوقتي') + ' (' + remPretty(sess.time) + ')',
+        ar: 'تمرينك ' + (lead ? 'بعد ' + lead + ' دقيقة' : "الآن") + ' (' + remPretty(sess.time) + ')',
         en: 'Your workout starts ' + (lead ? 'in ' + lead + ' minutes' : 'now') + ' (' + remPretty(sess.time) + ')' });
     });
   });
@@ -46598,7 +46861,7 @@ async function adamRemBuild(email) {
   /* وجبات: الأيام اللي فيها أكل في الخطة، موزّعة بين أول وآخر وجبة */
   const first = remMins(clientRecord && clientRecord.firstMealTime) !== null ? clientRecord.firstMealTime : REM_DEFAULTS.firstMeal;
   const last = remMins(clientRecord && clientRecord.lastMealTime) !== null ? clientRecord.lastMealTime : REM_DEFAULTS.lastMeal;
-  const names = { breakfast: ['الفطار', 'Breakfast'], lunch: ['الغدا', 'Lunch'], dinner: ['العشا', 'Dinner'], snack: ['سناك', 'Snack'] };
+  const names = { breakfast: ["الفطور", 'Breakfast'], lunch: ["الغداء", 'Lunch'], dinner: ["العشاء", 'Dinner'], snack: ["وجبة خفيفة", 'Snack'] };
   const order = ['breakfast', 'snack', 'lunch', 'dinner'];
   ((clientNutrition && clientNutrition.week) || []).forEach(function (day, idx) {
     const keys = order.filter(function (key) { return day && day.meals && Array.isArray(day.meals[key]) && day.meals[key].length; });
@@ -46607,13 +46870,13 @@ async function adamRemBuild(email) {
     keys.forEach(function (key, i) {
       const at = keys.length === 1 ? a : Math.round(a + (b - a) * i / (keys.length - 1));
       add({ k: 'meal', d: [remDow(idx)], t: remHHMM(at), lead: 0,
-        ar: 'ميعاد ' + names[key][0], en: 'Time for ' + names[key][1].toLowerCase() });
+        ar: "موعد " + names[key][0], en: 'Time for ' + names[key][1].toLowerCase() });
     });
   });
 
   /* تأهيل: يوميًا لو عنده برنامج تأهيل (الجلسة بتتعمل جوه البرنامج من غير وقت محدد) */
   if (typeof rehabHasContent === 'function' && rehabHasContent(clientRehab)) {
-    add({ k: 'rehab', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.rehab, lead: 0, ar: 'جلسة التأهيل بتاعتك النهاردة', en: 'Your rehab session for today' });
+    add({ k: 'rehab', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.rehab, lead: 0, ar: "جلسة تأهيلك اليوم", en: 'Your rehab session for today' });
   }
 
   /* حجوزات اتأكدت/مطلوبة وتاريخها لسه جاي: قبلها بيوم بالليل وصباح اليوم نفسه */
@@ -46625,8 +46888,8 @@ async function adamRemBuild(email) {
       const d = new Date(b.date + 'T12:00:00');
       if (isNaN(d.getTime())) return;
       const prev = new Date(d.getTime() - 86400000).toISOString().slice(0, 10);
-      add({ k: 'booking', date: prev, t: REM_DEFAULTS.bookingEve, lead: 0, ar: 'عندك ميعاد بكرة مع المتخصص', en: 'You have an appointment tomorrow' });
-      add({ k: 'booking', date: String(b.date), t: REM_DEFAULTS.bookingMorning, lead: 0, ar: 'عندك ميعاد النهاردة مع المتخصص', en: 'You have an appointment today' });
+      add({ k: 'booking', date: prev, t: REM_DEFAULTS.bookingEve, lead: 0, ar: "لديك موعد غدًا مع المتخصص", en: 'You have an appointment tomorrow' });
+      add({ k: 'booking', date: String(b.date), t: REM_DEFAULTS.bookingMorning, lead: 0, ar: "لديك موعد اليوم مع المتخصص", en: 'You have an appointment today' });
     });
   } catch (e) { /* من غير حجوزات */ }
 
@@ -46634,7 +46897,7 @@ async function adamRemBuild(email) {
   try {
     const cd = await getDoc(doc(db, 'checkins', email));
     const pj = cd.exists() && cd.data().plus ? cd.data().plus.journey : null;
-    if (pj && pj.id) add({ k: 'journey', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.journey, lead: 0, ar: 'خطوة النهاردة في رحلتك', en: "Today's step in your journey" });
+    if (pj && pj.id) add({ k: 'journey', d: [0, 1, 2, 3, 4, 5, 6], t: REM_DEFAULTS.journey, lead: 0, ar: "خطوة اليوم في رحلتك", en: "Today's step in your journey" });
   } catch (e) { /* من غير رحلة */ }
 
   return items.slice(0, 120);
