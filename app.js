@@ -7686,6 +7686,18 @@ document.getElementById('login-btn').addEventListener('click', async function ()
   }
 });
 
+/* جسر الدخول للتصميم الجديد: شاشات v6 بتشتغل في ملف لوحده ومش بتستورد Firebase،
+   فبتنادي الدوال دي من هنا. من غير الجسر شاشة الدخول الجديدة بتفضل ماكيت. */
+window.__adamAuthBridge = {
+  signIn: function (email, pw) { return signInWithEmailAndPassword(auth, email, pw); },
+  signUp: function (email, pw) { return createUserWithEmailAndPassword(auth, email, pw); },
+  reset: function (email) {
+    try { auth.languageCode = lang; } catch (e) { /* تجاهل */ }
+    return sendPasswordResetEmail(auth, email);
+  },
+  google: function () { return googleSignIn(loginMessage); }
+};
+
 /*
  * نسيت كلمة السر: فايربيز هي اللي بتبعت رابط تغيير الباسورد.
  * الرسالة واحدة سواء الإيميل مسجّل ولا لأ، عشان محدش يقدر يكتشف مين

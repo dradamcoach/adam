@@ -626,7 +626,7 @@
     root.querySelectorAll('[data-c-auth]').forEach(function (b) {
       b.addEventListener('click', function () {
         if (typeof S.onSubmit === 'function') S.onSubmit(b.dataset.cAuth, { team: teamList() });
-        else setMsg(root, L('الشاشة جاهزة، والربط لم يُوصَل بعد.', 'Ready — wiring not connected here.'));
+        else setMsg(root, L('مش متاح دلوقتي. كلّم فريقنا ونظبطه معاك.', 'Not available yet — message our team and we will sort it with you.'));
       });
     });
   }
@@ -795,7 +795,7 @@
       b.addEventListener('click', function () {
         var act = b.dataset.cAuth;
         if (typeof S.onSubmit === 'function') S.onSubmit(act, { planId: S.form.planId, method: S.form.payMethod, ref: S.form.ref });
-        else setMsg(root, L('الشاشة جاهزة — الربط بالدفع غير موصول هنا.', 'Ready — payment wiring is not connected here.'));
+        else setMsg(root, L('الدفع الإلكتروني مش متاح دلوقتي. كلّم فريقنا ونظبطه معاك.', 'Online payment is not available yet — message our team and we will sort it with you.'));
       });
     });
   }
@@ -968,7 +968,7 @@
       b.addEventListener('click', function () {
         var act = b.dataset.cAuth;
         if (typeof S.onSubmit === 'function') S.onSubmit(act, { cart: cart(), total: cartTotal(), method: S.form.payMethod, ref: S.form.ref, place: { kind: S.form.placeKind, name: S.form.placeName, city: S.form.placeCity, address: S.form.placeAddr, phone: S.form.placePhone } });
-        else setMsg(root, L('الشاشة جاهزة — الربط بالمتجر غير موصول هنا.', 'Ready — store wiring is not connected here.'));
+        else setMsg(root, L('الطلب أونلاين مش متاح دلوقتي. كلّم فريقنا ونظبطه معاك.', 'Ordering online is not available yet — message our team and we will sort it with you.'));
       });
     });
   }
@@ -1267,7 +1267,7 @@
           return;
         }
         /* من غير ربط بالتطبيق: تنقّل بس عشان الشاشات تتفرج عليها */
-        setMsg(root, L('الشاشة جاهزة — الربط بالحساب غير موصول هنا.', 'Screen ready — account wiring is not connected here.'));
+        setMsg(root, L('تعذّر إتمام العملية، أعد المحاولة.', 'Could not complete that, please try again.'));
       });
     });
   }
@@ -1391,6 +1391,44 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', registerIntoV6);
   else setTimeout(registerIntoV6, 0);
   window.addEventListener('load', registerIntoV6);
+
+  /* لو التطبيق ماوصّلش onSubmit، شاشات الدخول بتبقى ماكيت وبتقول
+     «الربط غير موصول». الجسر ده بيخليها تدخل فعلاً على Firebase. */
+  if (typeof S.onSubmit !== 'function') {
+    S.onSubmit = function (act, d) {
+      var b = window.__adamAuthBridge;
+      var out = function (m) { return { message: m }; };
+      if (!b) return Promise.resolve(out(L('جارٍ الاتصال بالسيرفر… جرّب بعد لحظة.', 'Connecting… try again in a moment.')));
+      d = d || {};
+      if (act === 'login') {
+        if (!d.email || !d.pw) return Promise.resolve(out(L('اكتب الإيميل وكلمة المرور.', 'Enter your email and password.')));
+        return b.signIn(d.email, d.pw).then(function () { return null; }, function () {
+          return out(L('الإيميل أو كلمة المرور غير صحيحة.', 'Wrong email or password.'));
+        });
+      }
+      if (act === 'signup') {
+        if (!d.email || !d.pw) return Promise.resolve(out(L('اكتب الإيميل وكلمة المرور.', 'Enter your email and password.')));
+        if (d.pw2 != null && d.pw2 !== d.pw) return Promise.resolve(out(L('كلمتا المرور غير متطابقتين.', 'The passwords do not match.')));
+        return b.signUp(d.email, d.pw).then(function () { return null; }, function (e) {
+          return out((e && e.code === 'auth/email-already-in-use')
+            ? L('الإيميل ده مسجّل بالفعل، سجّل الدخول.', 'That email already has an account — sign in.')
+            : L('تعذّر إنشاء الحساب، جرّب تاني.', 'Could not create the account, try again.'));
+        });
+      }
+      if (act === 'forgot') {
+        if (!d.email) return Promise.resolve(out(L('اكتب إيميلك الأول.', 'Enter your email first.')));
+        return b.reset(d.email).then(function () {
+          return out(L('بعتنالك رابط تغيير كلمة المرور على إيميلك.', 'We sent a password reset link to your email.'));
+        }, function () { return out(L('تعذّر الإرسال، جرّب تاني.', 'Could not send it, try again.')); });
+      }
+      if (act === 'google') {
+        return Promise.resolve(b.google()).then(function () { return null; }, function () {
+          return out(L('تعذّر الدخول بجوجل، جرّب بالإيميل.', 'Google sign-in failed — use email.'));
+        });
+      }
+      return Promise.resolve(out(L('مش متاح هنا.', 'Not available here.')));
+    };
+  }
 
   window.AdamV6Client = {
     mount: function (el, o) {
