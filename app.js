@@ -7926,6 +7926,14 @@ function showLoadError() {
   if (b) { b.disabled = false; b.textContent = t('load_error_retry'); }
 }
 var routeSeq = 0;
+var READ_RETRY_CODES = { 'unavailable': 1, 'deadline-exceeded': 1, 'read-timeout': 1, 'internal': 1 };
+function readWithRetry(make, tries) {
+  return make().catch(function (err) {
+    var code = (err && err.code) || (err && err.message) || '';
+    if (tries <= 1 || !READ_RETRY_CODES[code]) throw err;
+    return new Promise(function (resolve) { setTimeout(resolve, 5000); }).then(function () { return readWithRetry(make, tries - 1); });
+  });
+}
 function withReadTimeout(p, ms) {
   return new Promise(function (resolve, reject) {
     const timer = setTimeout(function () { reject(new Error('read-timeout')); }, ms);
@@ -7966,13 +7974,13 @@ async function routeUser(user) {
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = withReadTimeout(getDoc(doc(db, 'clients', email)), 15000).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 15000); }, 3).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
   let providerReadFailed = false;
   let providerReadError = null;
   try {
-    providerDoc = await withReadTimeout(getDoc(doc(db, 'providers', email)), 15000);
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 15000); }, 3);
   } catch (error) {
     providerDoc = null;
     providerReadFailed = true;
