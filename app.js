@@ -8213,6 +8213,9 @@ async function loadClients() {
   clearanceBtn.classList.toggle('hidden', !canClearMedical());
   if (canClearMedical()) loadClearanceRequests().catch(function () {});
   openAdminPanelBtn.classList.toggle('hidden', !isFullAdminAccount());
+  /* لينك فريق الذكاء الاصطناعي (team.html) — شغل داخلي، لصاحب الحساب الكامل بس */
+  var teamLinkEl = document.getElementById('team-link');
+  if (teamLinkEl) teamLinkEl.hidden = !isFullAdminAccount();
   /* فرق التمرين للمدربين والإدارة */
   /* الفرق لكل المتخصصين: المدرب بيعمل فرق، والباقي بيشوفوا الفرق اللي هما في جهازها الفني */
   document.getElementById('open-squads-btn').classList.remove('hidden');
@@ -8857,6 +8860,7 @@ const COACH_TILES = [
   { key: 'myprofile', icon: 'profile',   labelKey: 'open_my_profile_btn',       btn: 'open-my-profile-btn' },
   { key: 'mysub',     icon: 'card',      labelKey: 'open_provider_subscription_btn', btn: 'open-provider-subscription-btn' },
   { key: 'admin',     icon: 'gear',      labelKey: 'open_admin_btn',            btn: 'open-admin-panel-btn', badge: 'admin-leads-badge' },
+  { key: 'aiteam',    icon: 'team',      labelKey: 'team_link',                action: 'openAiTeam', adminOnly: true },
   { key: 'brand',     icon: 'profile',   labelKey: 'tile_brand',                action: 'openBrand' },
   { key: 'dirreq',    icon: 'medlib',    labelKey: 'tile_dirreq',               action: 'openDirReq' },
   { key: 'diradm',    icon: 'gear',      labelKey: 'tile_diradm',               adminOnly: true, action: 'openDirAdm' },
@@ -8907,6 +8911,7 @@ function renderCoachTiles() {
       if (tile.action === 'openDirAdm') { openDirectoryAdmin(); return; }
       if (tile.action === 'openDirReq') { openDirectoryRequest(); return; }
       if (tile.action === 'openBrandAdmin') { brandCall('openAdminList', currentProviderEmail); return; }
+      if (tile.action === 'openAiTeam') { window.location.href = 'team.html'; return; }
       const target = document.getElementById(tile.scroll);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -29323,6 +29328,8 @@ const accessResultBox = document.getElementById('access-result-box');
 const accessMessage = document.getElementById('access-message');
 
 document.getElementById('open-admin-panel-btn').addEventListener('click', function () {
+  var tl = document.getElementById('team-link');
+  if (tl) tl.hidden = !isFullAdminAccount();
   showScreen(adminPanelScreen);
   renderAdminTabs();
   loadAdminPanel();
@@ -47426,6 +47433,36 @@ mmInit();
    جسر v6: الدوال المشتركة اللي adam-v6-data.js بيستخدمها
    (مفاتيح العضلات والأدوات، سجل الجلسات، مؤقت الجلسة)
    ============================================================ */
+/* ============================================================
+   جسر التنقّل لـv6: بيفتح الشاشات القديمة اللي لسه مش مبنية جوه v6،
+   ويرجّع للشاشة العميل عشان v6 ترجع. كل مدخل بينادي نفس مسار التطبيق.
+   ============================================================ */
+window.__adamNav = {
+  client: function () { showScreen(clientScreen); },
+  go: {
+    chat: function () { var b = document.getElementById('open-chat-btn'); if (b) b.click(); },
+    calc: function () { var b = document.getElementById('open-calc-btn'); if (b) b.click(); },
+    subscription: function () { var b = document.getElementById('open-subscription-btn'); if (b) b.click(); },
+    medlib: function () { var b = document.getElementById('open-medlib-btn'); if (b) b.click(); },
+    team: function () { var b = document.getElementById('view-team-btn'); if (b) b.click(); },
+    injury: function () { var b = document.getElementById('report-injury-btn'); if (b) b.click(); },
+    profile: function () { var b = document.getElementById('open-client-profile-btn'); if (b) b.click(); },
+    progress: function () { var b = document.getElementById('open-progress-btn'); if (b) b.click(); },
+    classes: function () { var b = document.getElementById('ctab-classes'); if (b) b.click(); },
+    store: function () { var b = document.getElementById('ctab-store'); if (b) b.click(); },
+    rehab: function () { var b = document.getElementById('ctab-rehab'); if (b) b.click(); },
+    physio: function () { var b = document.getElementById('ctab-physio'); if (b) b.click(); },
+    consult: function () { var b = document.getElementById('ctab-consult'); if (b) b.click(); },
+    activity: function () { var b = document.getElementById('ctab-activity'); if (b) b.click(); },
+    mylib: function () { openMyLib(); },
+    complaints: function () { openComplaintsScreen(); },
+    notif: function () { openNotifScreen(); },
+    teamchat: function () { openChatTeam(chatMe(), null, null); },
+    bookings: function () { showScreen(bookingsScreen); },
+    signout: function () { var b = document.getElementById('logout-btn'); if (b) b.click(); }
+  }
+};
+
 window.AdamProgress = {
   muscleKey: muscleKey,
   normalizeMuscleList: normalizeMuscleList,

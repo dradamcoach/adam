@@ -193,9 +193,9 @@
     name: 'آدم',
     greet: 'صباح الخير',
     avatar: 'assets/v6/adam-avatar.jpg',
-    /* الحلقات: التمرين (سيتات) · الوجبات · المياه */
+    /* الحلقات: التمرين (مجموعات) · الوجبات · المياه */
     rings: [
-      { key: 'train', ar: 'سيتات', en: 'Sets', icon: 'dumbbell', done: 0, total: 0, color: '#33e07c' },
+      { key: 'train', ar: 'مجموعات', en: 'Sets', icon: 'dumbbell', done: 0, total: 0, color: '#33e07c' },
       { key: 'food', ar: 'وجبات', en: 'Meals', icon: 'heart', done: 0, total: 0, color: '#ffb03a' },
       { key: 'water', ar: 'مياه', en: 'Water', icon: 'droplet', done: 0, total: 0, color: '#4aa8ff' }
     ],
@@ -357,26 +357,17 @@
   }
 
   /* ---------------- شاشة اليوم ---------------- */
-  function donut() {
-    var r = state.rings;
-    var cx = 60, radii = [50, 38.5, 27], w = 10;
-    var rings = radii.map(function (rad, i) {
-      var it = r[i] || { done: 0, total: 1, color: '#33e07c' };
-      var C = 2 * Math.PI * rad;
-      var p = pct(it.done, it.total);
-      var len = Math.max(0.02, (p / 100) * C * 0.985);
-      return '<circle cx="' + cx + '" cy="' + cx + '" r="' + rad + '" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="' + w + '"/>' +
-        '<circle cx="' + cx + '" cy="' + cx + '" r="' + rad + '" fill="none" stroke="' + it.color + '" stroke-width="' + w + '"' +
-        ' stroke-linecap="round" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '"' +
-        ' style="filter:drop-shadow(0 0 6px ' + it.color + '66)"/>';
-    }).join('');
-    /* نسبة اليوم = متوسط نسب الحلقات اللي عندها هدف.
-       مابنحسبش مجموع/مجموع لأن الوحدات مختلفة (سيتات · وجبات · أكواب) والوزن بيبقى غلط. */
-    var parts = [], sum = 0;
-    r.forEach(function (it) { if ((it.total || 0) > 0) { parts.push(pct(it.done, it.total)); sum += pct(it.done, it.total); } });
-    var dayPct = parts.length ? Math.round(sum / parts.length) : 0;
-    return '<div class="v6-donut"><svg viewBox="0 0 120 120">' + rings + '</svg>' +
-      '<div class="v6-dn"><b>' + dayPct + '%</b><i>' + L('إنجاز اليوم', 'Day progress') + '</i></div></div>';
+  /* أشرطة لكل بند لوحده — مفيش نسبة واحدة بتجمع وحدات مختلفة */
+  function ringsBars() {
+    return '<ul class="v6-bars">' + (state.rings || []).map(function (it) {
+      var tot = Math.max(0, Number(it.total) || 0), dn = Math.min(tot, Math.max(0, Number(it.done) || 0));
+      var p = pct(dn, tot);
+      return '<li class="v6-bar" style="--c:' + it.color + '">' +
+        '<span class="v6-bar-ic">' + ico(it.icon) + '</span>' +
+        '<span class="v6-bar-t">' + L(it.ar, it.en) + '</span>' +
+        '<span class="v6-bar-v">' + (tot ? dn + ' / ' + tot : '—') + '</span>' +
+        '<span class="v6-bar-tr"><i style="width:' + p.toFixed(1) + '%"></i></span></li>';
+    }).join('') + '</ul>';
   }
 
   /* جمع عربي بسيط: ١ · ٢ · ٣-١٠ · ١١+ */
@@ -387,7 +378,7 @@
     if (n >= 3 && n <= 10) return n + ' ' + few;
     return n + ' ' + many;
   }
-  function arSets(n) { return L(arCount(n, 'سيت واحد', 'سيتين', 'سيتات', 'سيت'), arCount(n, '1 set', '2 sets', 'sets', 'sets')); }
+  function arSets(n) { return L(arCount(n, 'مجموعة واحدة', 'مجموعتين', 'مجموعات', 'مجموعة'), arCount(n, '1 set', '2 sets', 'sets', 'sets')); }
   function arExercises(n) { return L(arCount(n, 'تمرين واحد', 'تمرينين', 'تمارين', 'تمرين'), arCount(n, '1 exercise', '2 exercises', 'exercises', 'exercises')); }
   function arWorkouts(n) { return L(arCount(n, 'تمرين واحد', 'تمرينين', 'تمارين', 'تمرين'), arCount(n, '1 workout', '2 workouts', 'workouts', 'workouts')); }
   function arDays(n) { return L(arCount(n, 'يوم واحد', 'يومين', 'أيام', 'يوم'), arCount(n, '1 day', '2 days', 'days', 'days')); }
@@ -396,7 +387,7 @@
   function ringLeft(key, n) {
     if (key === 'food') return arMeals(n);
     if (key === 'water') return arCups(n);
-    return arSets(n); /* حلقة التمرين بتعدّ سيتات */
+    return arSets(n); /* حلقة التمرين بتعدّ مجموعات */
   }
   function arMembers(n) { return L(arCount(n, 'عضو واحد', 'عضوين', 'أعضاء', 'عضو'), arCount(n, '1 member', '2 members', 'members', 'members')); }
 
@@ -469,7 +460,7 @@
     if (hasRings) {
       out += '<section class="v6-card v6-rings">' +
         '<div class="v6-card-h"><b>' + L('اليوم', 'Today') + '</b></div>' +
-        '<div class="v6-rings-body">' + donut() + '<ul class="v6-goals">' + goals + '</ul></div></section>';
+        '<div class="v6-rings-body">' + ringsBars() + '</div></section>';
     }
     if (hasWater) {
       out += '<section class="v6-card"><div class="v6-card-h"><b>' + ico('droplet') + ' ' + L('مياه', 'Water') + '</b>' +
@@ -490,6 +481,12 @@
         (wImg ? '<img class="v6-thumb" src="' + wImg + '" alt="">' : '') +
         '<div class="v6-tt"><b>' + t.title + '</b><small>' + L(t.minutes + ' د · ' + arExercises(t.count), t.minutes + ' min · ' + arExercises(t.count)) + '</small></div></section>';
     }
+    /* مداخل سريعة للشاشات اللي لسه في التطبيق القديم — الشات والحجوزات أول حاجة */
+    out += '<section class="v6-quick">' +
+      '<button type="button" class="v6-quick-b" data-old="chat">' + ico('users') + '<span>' + L('الشات', 'Chat') + '</span></button>' +
+      '<button type="button" class="v6-quick-b" data-old="notif">' + ico('clock') + '<span>' + L('الإشعارات', 'Notifications') + '</span></button>' +
+      '<button type="button" class="v6-quick-b" data-old="more">' + ico('tools') + '<span>' + L('المزيد', 'More') + '</span></button>' +
+      '</section>';
     return out;
   }
 
@@ -626,6 +623,17 @@
     var n = parseInt(String(v || '').replace(/[^0-9]/g, ''), 10);
     return n > 0 ? n : 0;
   }
+  /* وحدة الوزن تتبع الأداة، مش نص ثابت: بار = البار + الأثقال، دمبل = للدمبل الواحد،
+     ماكينة/كابل = «الوزن» بس من غير أي إضافة. لو الأداة مش معروفة مانخمّنش. */
+  function unitNote(eq, name) {
+    var e = String(eq || '').toLowerCase();
+    var n = String(name || '');
+    var bar = /barbell|olympic|ez[- ]?bar|\bbar\b|smith/.test(e) || (!e && /بار|باربل/.test(n));
+    var dum = /dumbbell|dumbell/.test(e) || (!e && /دمبل/.test(n));
+    if (bar) return L('البار + الأثقال', 'bar + plates');
+    if (dum) return L('للدمبل الواحد', 'per dumbbell');
+    return '';
+  }
   function ensureSession() {
     var s = state.session;
     if (!s || !Array.isArray(s.sets) || !s.sets.length) return null;
@@ -638,6 +646,7 @@
     var photo = it ? (it.photo || '') : exPhoto(key);
     var gif = it ? (it.img || '') : '';
     s.muscle = it ? (it.muscle || muscleLabel(key)) : (MUSCLE_PHOTOS[raw] ? muscleLabel(raw) : '');
+    s.eqNote = unitNote((it && it.eq) || s.eq || '', s.name);
     var isSvg = /\.svg($|\?)/i.test(gif);
     var demo = [];
     if (gif && !isSvg) demo.push({ img: gif, ar: L('التمرين', 'Exercise'), ex: 1 });
@@ -647,7 +656,7 @@
     s.demoNone = demo.length === 0;
     s.idx = Number(s.idx) || 0;
     s.total = Number(s.total) || 0;
-    /* حجم الشغل المخطّط = مجموع (الوزن × التكرار) لكل سيت — مش مجموع الأوزان */
+    /* حجم الشغل المخطّط = مجموع (الوزن × التكرار) لكل مجموعة — مش مجموع الأوزان */
     s.planVolume = s.sets.reduce(function (sum, x) {
       return sum + ((Number(x.kg) || 0) * (Number(x.reps) || 0));
     }, 0);
@@ -674,7 +683,7 @@
         '<p class="v6-hint">' + (isW
           ? L('اختار عضلاتك وأدواتك، وأول ما يوصلك برنامج من المدرب هتلاقي تمرين النهاردة هنا.',
               'Pick your muscles and equipment. Once your coach sends a plan, today\'s workout shows up here.')
-          : L('أول ما تخلص تمرين، هتلاقي هنا وقته وحمله وسيتاته.', 'Finish a workout and its time, load and sets show up here.')) + '</p>' +
+          : L('أول ما تخلص تمرين، هتلاقي هنا وقته وحمله ومجموعاته.', 'Finish a workout and its time, load and sets show up here.')) + '</p>' +
         '<button type="button" class="v6-btn block" data-go="' + (isW ? 'muscle' : 'home') + '">' +
           (isW ? L('اختار عضلاتك', 'Pick your muscles') : L('رجوع للرئيسية', 'Back to home')) + ico('chevR') + '</button>' +
       '</section></div>';
@@ -693,7 +702,7 @@
       var kg = i === s.cur ? s.weight : x.kg;
       var rp = i === s.cur ? s.reps : x.reps;
       return '<button type="button" class="v6-setchip ' + cls + '" data-set="' + i + '">' +
-        '<b dir="ltr">' + kg + '×' + rp + '</b><span>' + L('السيت ' + (i + 1), 'Set ' + (i + 1)) + '</span></button>';
+        '<b dir="ltr">' + kg + '×' + rp + '</b><span>' + L('المجموعة ' + (i + 1), 'Set ' + (i + 1)) + '</span></button>';
     }).join('');
     var rest = s.restOpts.map(function (r) {
       return '<button type="button" class="' + (r === s.rest ? 'on' : '') + '" data-rest="' + r + '">' +
@@ -716,22 +725,22 @@
       '<div class="v6-setchips">' + chips + '</div>' +
       (s.lastTime ? '<p class="v6-hint v6-last">' + L('آخر مرة: ', 'Last time: ') + lastTimeText(s.lastTime) + '</p>' : '') +
       (state.painOpen ? painSheet() : '') +
-      stepper('w', s.weight, L('كجم', 'kg'), L('الوزن', 'Weight'), L('للدمبل الواحد', 'per dumbbell'), 'dumbbell') +
+      stepper('w', s.weight, L('كجم', 'kg'), L('الوزن', 'Weight'), s.eqNote || '', 'dumbbell') +
       stepper('r', s.reps, L('مرة', 'reps'), L('التكرار', 'Reps'), '', 'refresh') +
       '<div class="v6-rest"><div class="v6-rest-l">' + ico('clock') + L('الراحة', 'Rest') + '</div>' +
         '<div class="v6-rest-o">' + rest + '</div></div>' +
-      '<div class="v6-log"><h4>' + L('السيتات اللي خلصتها', 'Sets done') +
+      '<div class="v6-log"><h4>' + L('المجموعات اللي خلصتها', 'Sets done') +
         '<em>' + L('من ' + arSets(s.sets.length), 'of ' + arSets(s.sets.length)) + '</em></h4>' +
         (s.cur > 0 ? '<ul>' + s.sets.slice(0, s.cur).map(function (x, i) {
-          return '<li><b>' + L('السيت ' + (i + 1), 'Set ' + (i + 1)) + '</b>' +
+          return '<li><b>' + L('المجموعة ' + (i + 1), 'Set ' + (i + 1)) + '</b>' +
             '<span class="v6-log-k" dir="ltr">' + x.kg + ' ' + L('كجم', 'kg') + ' × ' + x.reps + ' ' + L('مرة', 'reps') + '</span>' +
             ico('check') + '</li>';
         }).join('') + '</ul>'
-        : '<p>' + L('لسه مفيش سيت مسجل. اضغط تم السيت بعد أول سيت.', 'No sets logged yet.') + '</p>') +
+        : '<p>' + L('لسه مفيش مجموعة مسجلة. اضغط «تم المجموعة» بعد أول مجموعة.', 'No sets logged yet.') + '</p>') +
       '</div>' +
       '</div>' +
       '<div class="v6-cta"><div class="v6-cta-row">' +
-        '<button type="button" class="v6-btn-next" data-setdone="1">' + L('تم السيت', 'Set done') + ico('check') + '</button>' +
+        '<button type="button" class="v6-btn-next" data-setdone="1">' + L('تم المجموعة', 'Set done') + ico('check') + '</button>' +
         '<button type="button" class="v6-btn-pain" data-pain="1">' + L('ألم؟', 'Pain?') + ico('warn') + '</button>' +
       '</div></div>';
   }
@@ -747,7 +756,7 @@
     }).join('');
     var chips = s.sets.map(function (x, i) {
       return '<button type="button" class="v6-setchip done" data-set="' + i + '">' +
-        '<b dir="ltr">' + x.kg + '×' + x.reps + '</b><span>' + L('السيت ' + (i + 1), 'Set ' + (i + 1)) + '</span></button>';
+        '<b dir="ltr">' + x.kg + '×' + x.reps + '</b><span>' + L('المجموعة ' + (i + 1), 'Set ' + (i + 1)) + '</span></button>';
     }).join('');
     var last = s.idx && s.total && s.idx >= s.total;
     return '<div class="v6-cmp-body">' +
@@ -761,7 +770,7 @@
       '<div class="v6-wstats3">' +
         '<div><span>' + L('الوقت', 'Time') + '</span><b>' + (c.elapsed || c.duration || s.elapsed || '—') + '</b></div>' +
         '<div><span>' + L('حجم الشغل (كجم)', 'Work volume (kg)') + '</span><b>' + (Number(c.loadKg) || s.planVolume || 0) + '</b></div>' +
-        '<div><span>' + L('السيتات', 'Sets') + '</span><b>' + Number(c.sets) + '</b></div>' +
+        '<div><span>' + L('المجموعات', 'Sets') + '</span><b>' + Number(c.sets) + '</b></div>' +
       '</div>' +
       '<div class="v6-setchips">' + chips + '</div>' +
       (c.pain ? '<div class="v6-warn">' + ico('warn') + '<span>' + painText(c.pain) + '</span></div>' : '') +
@@ -806,7 +815,7 @@
     }
     if (p.muscles && p.muscles.length) {
       var rows = p.muscles.map(function (m) {
-        return '<div class="v6-prow"><div class="v6-prow-h"><span>' + m.ar + '</span><b>' + m.v + '%</b></div>' +
+        return '<div class="v6-prow"><div class="v6-prow-h"><span>' + m.ar + '</span><b dir="ltr" style="unicode-bidi:isolate">' + m.v + '\u066A</b></div>' +
           '<div class="v6-track"><i style="width:' + m.v + '%"></i></div></div>';
       }).join('');
       out += '<section class="v6-card"><div class="v6-card-h"><b>' + L('توزيع العضلات', 'Muscle split') + '</b></div>' +
@@ -974,14 +983,27 @@
       return '<div><span>' + L(x.ar, x.en) + '</span><b>' + x.v + '</b></div>';
     }).join('');
     var rows = [
-      ['بياناتي', 'My details'],
-      ['هدفي وخطتي', 'My goal and plan'],
-      ['الإشعارات', 'Notifications'],
-      ['الخصوصية', 'Privacy'],
-      ['اللغة', 'Language'],
-      ['تسجيل خروج', 'Sign out']
+      ['بياناتي', 'My details', 'profile'],
+      ['هدفي وخطتي', 'My goal and plan', 'profile'],
+      ['الشات', 'Chat', 'chat'],
+      ['الاشتراك', 'Subscription', 'subscription'],
+      ['المكتبة الطبية', 'Medical library', 'medlib'],
+      ['الحصص', 'Classes', 'classes'],
+      ['التأهيل', 'Rehab', 'rehab'],
+      ['العلاج الطبيعي', 'Physio', 'physio'],
+      ['الاستشارة', 'Consultation', 'consult'],
+      ['النشاط', 'Activity', 'activity'],
+      ['المتجر', 'Store', 'store'],
+      ['مكتبتي', 'My library', 'mylib'],
+      ['الحاسبات', 'Calculators', 'calc'],
+      ['الشكاوى', 'Complaints', 'complaints'],
+      ['الإشعارات', 'Notifications', 'notif'],
+      ['الإصابات', 'Injuries', 'injury'],
+      ['الفريق', 'Team', 'team'],
+      ['اللغة', 'Language', 'lang'],
+      ['تسجيل خروج', 'Sign out', 'signout']
     ].map(function (r) {
-      return '<button type="button" class="v6-row">' +
+      return '<button type="button" class="v6-row" data-old="' + r[2] + '">' +
         '<span class="v6-rt"><b>' + L(r[0], r[1]) + '</b></span>' +
         '<span class="v6-rv">' + ico('chevR') + '</span></button>';
     }).join('');
@@ -994,7 +1016,7 @@
         '<small>' + L(p.goal || 'عدّل بياناتك وهدفك', p.goalEn || 'Set your goal') + '</small></div></div>' +
         '<div class="v6-wstats3" style="margin-top:14px">' + stats + '</div></section>' +
       '<div class="v6-sec"><h2>' + L('الإعدادات', 'Settings') + '</h2></div>' +
-      '<div class="v6-list">' + rows + '</div>';
+      '<div class="v6-list v6-settings">' + rows + '</div>';
   }
 
 
@@ -1140,6 +1162,7 @@
     host.className = 'v6-app' + (hasCta ? ' has-cta' : '');
     host.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
     host.innerHTML = statusBar() + '<div class="v6-body">' + body + '</div>' + navBar();
+    if (state.lang === 'ar') arabicDigits(host);
     wire();
     placeGlow(host);
     window.requestAnimationFrame(function () { placeGlow(host); });
@@ -1182,6 +1205,15 @@
       sp.textContent = t.getAttribute('data-letter') || '·';
       if (t.parentNode) t.parentNode.replaceChild(sp, t);
     }, true);
+    /* مداخل الشاشات القديمة: اللغة بتتقلب جوه v6، والباقي بيفتح شاشة التطبيق */
+    q('[data-old]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.dataset.old;
+        if (k === 'lang') { state.lang = (state.lang === 'en') ? 'ar' : 'en'; render(); return; }
+        if (k === 'more') { state.screen = 'profile'; state.nav = ''; render(); return; }
+        if (window.__adamV6Old) window.__adamV6Old(k);
+      });
+    });
     q('[data-go]').forEach(function (b) {
       b.addEventListener('click', function () {
         state.screen = b.dataset.go; state.nav = b.dataset.nav || ''; render();
@@ -1309,6 +1341,9 @@
     q('[data-nav]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.dataset.nav;
+        /* «فريقي» في التطبيق القديم = محادثة الفريق والمساعد الذكي، مش لوحة نقاط.
+           بنفتح المحادثة نفسها بدل ما نعرض لوحة v6. */
+        if (id === 'team' && window.__adamV6Old) { window.__adamV6Old('teamchat'); return; }
         if (typeof opts.onNav === 'function' && opts.onNav(id) === false) return;
         state.nav = id;
         state.screen = NAV_SCREEN[id] || 'home';
@@ -1316,6 +1351,18 @@
         if (typeof opts.onScreen === 'function') opts.onScreen(state.screen);
       });
     });
+  }
+
+  /* أرقام عربية-هندية في كل الشاشات لما اللغة عربي — نظام أرقام واحد */
+  var AR_D = ['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
+  function arabicDigits(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var t = n.nodeValue;
+      if (!/[0-9]/.test(t)) continue;
+      n.nodeValue = t.replace(/[0-9]/g, function (d) { return AR_D[+d]; });
+    }
   }
 
   /* ---------------- الواجهة العامة ---------------- */

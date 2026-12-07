@@ -9543,7 +9543,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_light_romanian_deadlift",
-  "ar": "ديدليفت رومانى خفيف",
+  "ar": "ديدليفت روماني خفيف",
   "en": "Light Romanian deadlift",
   "cat": "rehab",
   "sub": "hip",
@@ -9952,7 +9952,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_partial_range_romanian_deadlift",
-  "ar": "ديدليفت رومانى في مدى جزئي",
+  "ar": "ديدليفت روماني في مدى جزئي",
   "en": "Partial-range Romanian deadlift",
   "cat": "rehab",
   "sub": "hip",
@@ -10914,7 +10914,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_single_leg_rdl",
-  "ar": "ديدليفت رومانى على رجل",
+  "ar": "ديدليفت روماني على رجل",
   "en": "Single-leg RDL",
   "cat": "rehab",
   "sub": "hip",

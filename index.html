@@ -25,6 +25,7 @@
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
   <link rel="modulepreload" href="firebase-config.js">
+  <link rel="stylesheet" href="adam-v6.css">
   <!-- ملف التطبيق: من غيره الآيفون مش بيسمح بإشعارات خالص -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -2708,6 +2709,154 @@
   <script src="adam-home.js"></script>
   <script src="adam-v6.js"></script>
   <script src="adam-v6-data.js"></script>
+  <!-- ربط v6: بيتركّب في مكان شاشة العميل لما تفتح، على نفس بياناتها. مفيش طبقة تجربة ولا زرار رجوع. -->
+  <div id="adam-v6-mount" hidden></div>
+  <script>
+  (function () {
+    var host = document.getElementById('adam-v6-mount');
+    var mounted = false, pending = false, failed = false, pendingPain = null, watchdog = 0, dataTimer = 0;
+    function fmt(sec) { var n = Math.max(0, Math.round(Number(sec) || 0)), m = Math.floor(n / 60), s = n % 60; return m + ':' + String(s).padStart(2, '0'); }
+    function saveSession() {
+      if (!window.AdamV6Data || !window.AdamV6) return Promise.resolve(null);
+      var st = window.AdamV6.state || {}, s = st.session;
+      if (!s || !s.sets || !s.sets.length) return Promise.resolve(null);
+      return window.AdamV6Data.finishSession({ title: (st.workout && st.workout.title) || s.name || '', setsByExercise: [{ lib: s.libId || '', key: s.slot || '', name: s.name || '', sets: s.sets }], pain: pendingPain }).then(function (entry) {
+        if (!entry) return null;
+        pendingPain = null;
+        window.AdamV6.setData({ complete: { duration: fmt(entry.dur), loadKg: entry.vol, sets: entry.sets, pain: entry.pain, note: entry.note || '' } });
+        return entry;
+      }).catch(function () { return null; });
+    }
+    function hooks() {
+      return {
+        onPick: function (k, l) { if (window.AdamV6Data) window.AdamV6Data.pick(k, l).catch(function () {}); },
+        onWater: function (n) { if (window.AdamV6Data) window.AdamV6Data.water(n).catch(function () {}); },
+        onDays: function (n) { if (window.AdamV6Data) window.AdamV6Data.pick('days', n).catch(function () {}); },
+        onSetDone: function (session, i) { if (!window.AdamV6Data || !session) return; var r = session.sets[i] || {}; window.AdamV6Data.setActual(session.slot, i, r.kg, r.reps).catch(function () {}); },
+        onPain: function (p) { pendingPain = p; },
+        onScreen: function (screen) { if (!window.AdamV6Data) return; if (screen === 'workout') window.AdamV6Data.startSession(); if (screen === 'complete') saveSession(); }
+      };
+    }
+    /* شبكة الأمان: أي فشل في الطبقة الجديدة بيرجّع شاشة العميل القديمة، مرة واحدة.
+       الشاشة القديمة بتتخفي بعد نجاح الرندر بس — كلاس v6-on بيتحط في آخر mount. */
+    function fallback(why) {
+      if (failed) return;
+      failed = true;
+      if (watchdog) { clearTimeout(watchdog); watchdog = 0; }
+      if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
+      mounted = false;
+      try { host.innerHTML = ''; } catch (e) {}
+      try { host.className = ''; } catch (e) {}
+      host.hidden = true;
+      /* بنشيل الحاوية من الصفحة نفسها: عدّادات المكتبة بتوصل متأخر وبتعيد الرندر،
+         فمحتوى كان بيرجع يتكتب في حاوية مخفية بعد ما شبكة الأمان اشتغلت. */
+      try { if (host.parentNode) host.parentNode.removeChild(host); } catch (e) {}
+      document.body.classList.remove('v6-on');
+      var c = document.getElementById('client-screen');
+      if (c && document.body.classList.contains('on-client')) c.classList.remove('hidden');
+      try { console.warn('[adam-v6] رجعنا للشاشة القديمة: ' + why); } catch (e) {}
+    }
+    /* الشبكة شغالة طول الجلسة، مش وقت المونت بس */
+    window.addEventListener('error', function (ev) {
+      if (!document.body.classList.contains('v6-on')) return;
+      if (!ev || !ev.message) return;   /* أخطاء تحميل صورة أو ملف مش أعطال كود */
+      fallback('error');
+    });
+    window.addEventListener('unhandledrejection', function () {
+      if (!document.body.classList.contains('v6-on')) return;
+      fallback('unhandledrejection');
+    });
+    function mount(data) {
+      if (failed) return;
+      if (!window.AdamV6 || typeof window.AdamV6.mount !== 'function' || !host) { fallback('api'); return; }
+      var opts = { screen: 'home', nav: 'today', status: false, data: Object.assign({ lang: (document.documentElement.lang || 'ar') === 'en' ? 'en' : 'ar' }, data || {}) };
+      var h = hooks(); Object.keys(h).forEach(function (k) { opts[k] = h[k]; });
+      if (watchdog) clearTimeout(watchdog);
+      watchdog = setTimeout(function () { watchdog = 0; if (!mounted) fallback('timeout'); }, 2000);
+      host.hidden = false;
+      try {
+        window.AdamV6.mount(host, opts);
+        if (!host.querySelector('.v6-body')) throw new Error('رندر فاضي');
+      } catch (e) { fallback('mount'); return; }
+      document.body.classList.add('v6-on');
+      mounted = true;
+      if (watchdog) { clearTimeout(watchdog); watchdog = 0; }
+    }
+    function open() {
+      if (failed || mounted) return;
+      /* مفيش جسر بيانات: نرسم باللي عندنا على طول */
+      if (!window.AdamV6Data || typeof window.AdamV6Data.load !== 'function') { mount(null); return; }
+      /* لو البيانات مارجعتش في ٨ ثواني، العميل يشوف شاشته القديمة بدل شاشة فاضية */
+      if (dataTimer) clearTimeout(dataTimer);
+      dataTimer = setTimeout(function () { dataTimer = 0; if (!failed) fallback('data-timeout'); }, 8000);
+      window.AdamV6Data.load().then(function (d) {
+        if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
+        if (failed) return;
+        /* null = مفيش استجابة من الجسر، مش عميل جديد — عميل جديد بيرجع كائن فاضي */
+        if (d === null || d === undefined) { fallback('data'); return; }
+        mount(d);
+      }).catch(function () {
+        if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
+        if (!failed) fallback('data');
+      });
+    }
+    /* ---------- مداخل الشاشات القديمة + الرجوع للتصميم الجديد ---------- */
+    var backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.id = 'adam-v6-back';
+    backBtn.textContent = 'التصميم الجديد';
+    backBtn.hidden = true;
+    document.body.appendChild(backBtn);
+    function hideBack() { if (backBtn) backBtn.hidden = true; }
+    backBtn.addEventListener('click', function () {
+      hideBack();
+      /* مداخل زي الحصص والمتجر بتفتح تاب جوه شاشة العميل من غير ما تغيّر الشاشة،
+         فمفيش تغيّر على كلاس body يستدعي check() — بنرجّع الطبقة هنا مباشرة. */
+      if (mounted && !failed) {
+        host.hidden = false;
+        document.body.classList.add('v6-on');
+        return;
+      }
+      if (window.__adamNav && typeof window.__adamNav.client === 'function') window.__adamNav.client();
+    });
+    /* بنشيل طبقة v6 وبنفتح شاشة التطبيق القديمة بنفس مسار التطبيق */
+    window.__adamV6Old = function (key) {
+      var nav = window.__adamNav;
+      if (!nav || !nav.go || typeof nav.go[key] !== 'function') {
+        try { console.warn('[adam-v6] مفيش مسار للشاشة: ' + key); } catch (e) {}
+        return false;
+      }
+      document.body.classList.remove('v6-on');
+      host.hidden = true;
+      try { nav.go[key](); } catch (e) { try { console.warn('[adam-v6] فتح الشاشة فشل: ' + key); } catch (e2) {} return false; }
+      if (mounted && !failed) backBtn.hidden = false;
+      return true;
+    };
+
+    /* بيتفاعل مع تغيّر الحالة بس — مش مع كل تغيير على كلاس body،
+       لأن body بيتغيّر كتير وبالتالي كان بيرجع لنفسه في حلقة. */
+    var lastOn = null;
+    function check() {
+      var on = document.body.classList.contains('on-client');
+      if (on === lastOn) return;
+      lastOn = on;
+      if (on) {
+        if (mounted) { host.hidden = false; document.body.classList.add('v6-on'); }
+        else if (!pending && !failed) {
+          pending = true;
+          setTimeout(function () {
+            pending = false;
+            if (!mounted && !failed && document.body.classList.contains('on-client')) open();
+          }, 0);
+        }
+      } else if (mounted) { host.hidden = true; document.body.classList.remove('v6-on'); }
+      /* زرار الرجوع يختفي أول ما نرجع للتصميم الجديد أو نوصل شاشة دخول */
+      if (on || document.body.classList.contains('on-welcome')) hideBack();
+    }
+    new MutationObserver(check).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+  })();
+  </script>
   <!-- ساتر البداية: بيغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيله بعد أول توجيه. -->
   <div id="boot-splash" role="status" aria-label="جاري التحميل">

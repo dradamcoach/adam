@@ -4,24 +4,18 @@ export const ADAM_MEDIA = {
 "ad_ab_crunch_machine": "CORE-0802.webp",
 "ad_ab_roller": "CORE-0803.webp",
 "ad_alternate_heel_touchers": "CORE-0807.webp",
-"ad_alternating_cable_shoulder_press": "SHOULDER-0652.webp",
 "ad_alternating_floor_press": "CHEST-0042.webp",
-"ad_alternating_hang_clean": "LEGS-0318.webp",
 "ad_alternating_kettlebell_press": "SHOULDER-0709.webp",
 "ad_alternating_kettlebell_row": "BACK-0153.webp",
-"ad_alternating_renegade_row": "NEW-1604.webp",
 "ad_anti_gravity_press": "SHOULDER-0682.webp",
 "ad_around_the_worlds": "CHEST-0043.webp",
 "ad_back_flyes_with_bands": "SHOULDER-0785.webp",
-"ad_ball_leg_curl": "LEGS-0363.webp",
-"ad_band_good_morning": "LEGS-0365.webp",
 "ad_band_skull_crusher": "TRICEPS-0631.webp",
 "ad_barbell_full_squat": "LEGS-0260.webp",
 "ad_barbell_guillotine_bench_press": "CHEST-0029.webp",
 "ad_barbell_hip_thrust": "LEGS-0264.webp",
 "ad_barbell_incline_shoulder_raise": "SHOULDER-0684.webp",
 "ad_barbell_rollout_from_bench": "CORE-0813.webp",
-"ad_barbell_shrug_behind_the_back": "NEW-1600.webp",
 "ad_barbell_side_bend": "CORE-0814.webp",
 "ad_barbell_side_split_squat": "LEGS-0270.webp",
 "ad_barbell_squat": "LEGS-0272.webp",
@@ -29,20 +23,17 @@ export const ADAM_MEDIA = {
 "ad_battling_ropes": "SHOULDER-0790.webp",
 "ad_bench_press_with_chains": "TRICEPS-0571.webp",
 "ad_bent_over_low_pulley_side_lateral": "SHOULDER-0653.webp",
-"ad_bent_over_one_arm_long_bar_row": "NEW-1601.webp",
 "ad_bent_over_two_arm_long_bar_row": "BACK-0135.webp",
 "ad_bent_over_two_dumbbell_row_with_palms_in": "BACK-0156.webp",
 "ad_bent_press": "CORE-0818.webp",
 "ad_body_tricep_press": "TRICEPS-0633.webp",
 "ad_bodyweight_flyes": "CHEST-0032.webp",
 "ad_bodyweight_mid_row": "BACK-0170.webp",
-"ad_bodyweight_walking_lunge": "LEGS-0379.webp",
 "ad_bosu_ball_cable_crunch_with_side_bends": "CORE-0822.webp",
 "ad_bottoms_up": "CORE-0823.webp",
 "ad_box_squat_with_bands": "LEGS-0277.webp",
 "ad_box_squat_with_chains": "LEGS-0278.webp",
 "ad_bradford_rocky_presses": "SHOULDER-0689.webp",
-"ad_butt_lift_bridge": "LEGS-0380.webp",
 "ad_butt_ups": "CORE-0824.webp",
 "ad_cable_deadlifts": "LEGS-0204.webp",
 "ad_cable_iron_cross": "CHEST-0005.webp",
@@ -70,40 +61,29 @@ export const ADAM_MEDIA = {
 "ad_deadlift_with_chains": "BACK-0137.webp",
 "ad_decline_reverse_crunch": "CORE-0841.webp",
 "ad_decline_smith_press": "CHEST-0006.webp",
-"ad_double_kettlebell_alternating_hang_clean": "LEGS-0321.webp",
 "ad_double_kettlebell_jerk": "SHOULDER-0715.webp",
 "ad_double_kettlebell_push_press": "SHOULDER-0716.webp",
 "ad_double_kettlebell_snatch": "SHOULDER-0717.webp",
 "ad_double_kettlebell_windmill": "CORE-0843.webp",
-"ad_downward_facing_balance": "LEGS-0387.webp",
 "ad_dumbbell_bench_press_with_neutral_grip": "CHEST-0047.webp",
-"ad_dumbbell_clean": "LEGS-0323.webp",
 "ad_dumbbell_floor_press": "TRICEPS-0602.webp",
 "ad_dumbbell_incline_row": "BACK-0159.webp",
 "ad_dumbbell_incline_shoulder_raise": "SHOULDER-0720.webp",
-"ad_dumbbell_middle_back_shrug": "NEW-1609.webp",
 "ad_dumbbell_scaption": "SHOULDER-0728.webp",
 "ad_elevated_back_lunge": "LEGS-0279.webp",
-"ad_elevated_cable_rows": "NEW-1614.webp",
 "ad_external_rotation": "SHOULDER-0732.webp",
 "ad_external_rotation_with_cable": "SHOULDER-0662.webp",
 "ad_flat_bench_leg_pull_in": "CORE-0848.webp",
-"ad_floor_glute_ham_raise": "LEGS-0389.webp",
 "ad_floor_press": "TRICEPS-0580.webp",
 "ad_front_incline_dumbbell_raise": "SHOULDER-0734.webp",
 "ad_front_squat_clean_grip": "NEW-1646.webp",
-"ad_front_squats_with_two_kettlebells": "LEGS-0341.webp",
 "ad_front_two_dumbbell_raise": "SHOULDER-0736.webp",
 "ad_full_range_of_motion_lat_pulldown": "BACK-0108.webp",
 "ad_glute_ham_raise": "LEGS-0212.webp",
-"ad_glute_kickback": "LEGS-0396.webp",
 "ad_good_morning_off_pins": "LEGS-0283.webp",
 "ad_gorilla_chin_crunch": "CORE-0851.webp",
 "ad_hanging_bar_good_morning": "LEGS-0284.webp",
 "ad_hanging_pike": "CORE-0855.webp",
-"ad_hip_flexion_with_band": "LEGS-0400.webp",
-"ad_hip_lift_with_band": "LEGS-0401.webp",
-"ad_hyperextensions_without_a_bench": "NEW-1627.webp",
 "ad_incline_bench_pull": "BACK-0139.webp",
 "ad_incline_cable_press": "NEW-1648.webp",
 "ad_incline_push_up_close_grip": "TRICEPS-0641.webp",
@@ -115,15 +95,11 @@ export const ADAM_MEDIA = {
 "ad_isometric_wipers": "CHEST-0082.webp",
 "ad_janda_sit_up": "CORE-0859.webp",
 "ad_kettlebell_arnold_press": "SHOULDER-0739.webp",
-"ad_kettlebell_dead_clean": "LEGS-0344.webp",
 "ad_kettlebell_figure_8": "CORE-0860.webp",
 "ad_kettlebell_halo": "SHOULDER-0740.webp",
 "ad_kettlebell_halo_with_overhead_extension": "SHOULDER-0741.webp",
-"ad_kettlebell_hang_clean": "LEGS-0345.webp",
-"ad_kettlebell_one_legged_deadlift": "LEGS-0346.webp",
 "ad_kettlebell_overhead_triceps_extension": "TRICEPS-0609.webp",
 "ad_kettlebell_pirate_ships": "SHOULDER-0742.webp",
-"ad_kettlebell_pistol_squat": "LEGS-0347.webp",
 "ad_kettlebell_seated_press": "SHOULDER-0743.webp",
 "ad_kettlebell_sumo_high_pull": "BACK-0160.webp",
 "ad_kettlebell_thruster": "SHOULDER-0745.webp",
@@ -136,22 +112,16 @@ export const ADAM_MEDIA = {
 "ad_lateral_raise_with_bands": "SHOULDER-0793.webp",
 "ad_leg_over_floor_press": "CHEST-0057.webp",
 "ad_leverage_deadlift": "LEGS-0217.webp",
-"ad_leverage_high_row": "NEW-1616.webp",
 "ad_leverage_iso_row": "BACK-0112.webp",
 "ad_leverage_shoulder_press": "SHOULDER-0665.webp",
 "ad_leverage_shrug": "BACK-0113.webp",
-"ad_lunge_pass_through": "LEGS-0350.webp",
 "ad_lunge_sprint": "LEGS-0218.webp",
 "ad_lying_cambered_barbell_row": "BACK-0140.webp",
 "ad_lying_one_arm_lateral_raise": "SHOULDER-0749.webp",
-"ad_lying_t_bar_row": "NEW-1617.webp",
 "ad_lying_windshield_wiper": "CORE-0874.webp",
-"ad_mixed_grip_chin_up": "NEW-1628.webp",
-"ad_natural_glute_ham_raise": "LEGS-0405.webp",
 "ad_oblique_crunches": "CORE-0875.webp",
 "ad_one_arm_high_pulley_cable_side_bends": "CORE-0877.webp",
 "ad_one_arm_incline_lateral_raise": "SHOULDER-0751.webp",
-"ad_one_arm_kettlebell_clean": "LEGS-0351.webp",
 "ad_one_arm_kettlebell_clean_and_jerk": "SHOULDER-0752.webp",
 "ad_one_arm_kettlebell_floor_press": "CHEST-0060.webp",
 "ad_one_arm_kettlebell_jerk": "SHOULDER-0753.webp",
@@ -164,24 +134,17 @@ export const ADAM_MEDIA = {
 "ad_one_arm_kettlebell_split_snatch": "SHOULDER-0759.webp",
 "ad_one_arm_long_bar_row": "BACK-0142.webp",
 "ad_one_arm_medicine_ball_slam": "CORE-0878.webp",
-"ad_one_arm_open_palm_kettlebell_clean": "LEGS-0353.webp",
-"ad_open_palm_kettlebell_clean": "LEGS-0355.webp",
 "ad_otis_up": "CORE-0879.webp",
 "ad_pallof_press_with_rotation": "CORE-0883.webp",
-"ad_physioball_hip_bridge": "LEGS-0407.webp",
 "ad_pin_presses": "TRICEPS-0590.webp",
-"ad_platform_hamstring_slides": "LEGS-0408.webp",
-"ad_plie_dumbbell_squat": "LEGS-0356.webp",
 "ad_plyo_kettlebell_pushups": "CHEST-0061.webp",
 "ad_power_partials": "SHOULDER-0761.webp",
 "ad_press_sit_up": "CORE-0888.webp",
-"ad_prone_manual_hamstring": "LEGS-0410.webp",
 "ad_pull_through": "LEGS-0228.webp",
 "ad_push_up_to_side_plank": "CHEST-0086.webp",
 "ad_rack_pull_with_bands": "BACK-0145.webp",
 "ad_reverse_band_bench_press": "TRICEPS-0591.webp",
 "ad_reverse_band_deadlift": "BACK-0146.webp",
-"ad_reverse_band_sumo_deadlift": "LEGS-0297.webp",
 "ad_reverse_flyes": "SHOULDER-0764.webp",
 "ad_reverse_flyes_with_external_rotation": "SHOULDER-0765.webp",
 "ad_reverse_machine_flyes": "SHOULDER-0669.webp",
@@ -199,7 +162,6 @@ export const ADAM_MEDIA = {
 "ad_single_arm_cable_press": "NEW-1661.webp",
 "ad_single_arm_push_up": "CHEST-0091.webp",
 "ad_single_dumbbell_raise": "SHOULDER-0772.webp",
-"ad_single_leg_high_box_squat": "LEGS-0418.webp",
 "ad_single_leg_leg_extension": "LEGS-0233.webp",
 "ad_sit_up": "CORE-0903.webp",
 "ad_sled_overhead_backward_walk": "SHOULDER-0797.webp",
@@ -214,29 +176,17 @@ export const ADAM_MEDIA = {
 "ad_smith_machine_pistol_squat": "LEGS-0241.webp",
 "ad_smith_machine_stiff_legged_deadlift": "LEGS-0247.webp",
 "ad_smith_single_leg_split_squat": "LEGS-0248.webp",
-"ad_snatch_pull": "LEGS-0302.webp",
 "ad_speed_band_overhead_triceps": "TRICEPS-0648.webp",
-"ad_speed_box_squat": "LEGS-0303.webp",
 "ad_spell_caster": "CORE-0905.webp",
 "ad_spider_crawl": "CORE-0906.webp",
-"ad_squat_jerk": "LEGS-0305.webp",
-"ad_squat_with_chains": "LEGS-0306.webp",
-"ad_squat_with_plate_movers": "LEGS-0307.webp",
 "ad_standing_alternating_dumbbell_press": "SHOULDER-0777.webp",
 "ad_standing_cable_lift": "CORE-0914.webp",
 "ad_standing_military_press": "SHOULDER-0704.webp",
 "ad_standing_rope_crunch": "CORE-0916.webp",
-"ad_step_up_with_knee_raise": "LEGS-0424.webp",
 "ad_stiff_leg_barbell_good_morning": "BACK-0150.webp",
-"ad_stiff_legged_barbell_deadlift": "LEGS-0309.webp",
-"ad_stiff_legged_dumbbell_deadlift": "LEGS-0360.webp",
-"ad_straight_bar_bench_mid_rows": "NEW-1603.webp",
 "ad_straight_raises_on_incline_bench": "SHOULDER-0705.webp",
-"ad_sumo_deadlift_with_chains": "LEGS-0312.webp",
 "ad_suspended_push_up": "CHEST-0093.webp",
 "ad_suspended_reverse_crunch": "CORE-0922.webp",
-"ad_suspended_row": "NEW-1634.webp",
-"ad_suspended_split_squat": "LEGS-0425.webp",
 "ad_svend_press": "CHEST-0094.webp",
 "ad_t_bar_row_with_handle": "BACK-0152.webp",
 "ad_triceps_overhead_extension_with_rope": "TRICEPS-0564.webp",
@@ -246,13 +196,10 @@ export const ADAM_MEDIA = {
 "ad_two_arm_kettlebell_row": "BACK-0165.webp",
 "ad_v_bar_pulldown": "BACK-0128.webp",
 "ad_v_bar_pullup": "BACK-0198.webp",
-"ad_weighted_jump_squat": "LEGS-0314.webp",
 "ad_weighted_sit_ups_with_bands": "CORE-0932.webp",
-"ad_weighted_squat": "LEGS-0427.webp",
 "ad_wide_grip_pulldown_behind_the_neck": "BACK-0130.webp",
 "ad_wide_grip_rear_pull_up": "BACK-0201.webp",
 "ad_wrist_roller": "BICEPS-0542.webp",
-"dr_kb_swing": "LEGS-0349.webp",
 "dr_trk_a_skip": "CARDIO-0936.webp",
 "dr_trk_b_skip": "CARDIO-0941.webp",
 "dr_trk_butt_kicks": "CARDIO-0957.webp",
@@ -284,30 +231,22 @@ export const ADAM_MEDIA = {
 "ek_standing_triceps_extension_with_towel": "TRICEPS-0649.webp",
 "ek_triceps_pushdown_with_v_bar_and_cable": "TRICEPS-0567.webp",
 "ex_arnold_press": "SHOULDER-0710.webp",
-"ex_band_external_rotation": "SHOULDER-0786.webp",
 "ex_barbell_bench_press": "CHEST-0026.webp",
 "ex_barbell_curl": "BICEPS-0448.webp",
 "ex_burpees": "CARDIO-0956.webp",
 "ex_cable_crossover": "CHEST-0003.webp",
 "ex_crunch": "CORE-0838.webp",
 "ex_dumbbell_bench_press": "CHEST-0046.webp",
-"ex_dumbbell_shoulder_press": "SHOULDER-0729.webp",
-"ex_face_pull": "SHOULDER-0663.webp",
 "ex_hip_thrust": "LEGS-0285.webp",
 "ex_incline_barbell_bench_press": "CHEST-0035.webp",
 "ex_incline_dumbbell_press": "CHEST-0056.webp",
-"ex_kettlebell_swing": "LEGS-0349.webp",
 "ex_leg_curl": "LEGS-0214.webp",
 "ex_mountain_climbers": "CARDIO-0989.webp",
-"ex_nordic_hamstring_curl": "LEGS-0406.webp",
 "ex_pushup": "CHEST-0087.webp",
-"ex_romanian_deadlift": "LEGS-0300.webp",
 "ex_rowing_machine": "CARDIO-0998.webp",
 "ex_seated_shoulder_press_machine": "SHOULDER-0668.webp",
-"ex_single_leg_rdl": "LEGS-0358.webp",
 "ex_stair_climber": "CARDIO-1021.webp",
 "ex_stationary_cycling": "CARDIO-1024.webp",
-"ex_sumo_deadlift": "LEGS-0310.webp",
 "ex_treadmill_running": "CARDIO-1040.webp",
 "wg_captains_chair_knee_raise": "CORE-0832.webp",
 "wg_decline_push_up": "CHEST-0074.webp",
@@ -318,4 +257,90 @@ export const ADAM_MEDIA = {
 "wg_wall_push_up": "CHEST-0096.webp",
 "wg_weighted_push_up": "CHEST-0097.webp",
 "wg_wide_push_up": "CHEST-0098.webp"
+  ,"ex_rocking_standing_calf_raise": "ex_rocking_standing_calf_raise.webp"
+  ,"ex_standing_towel_triceps_extension": "ex_standing_towel_triceps_extension.webp"
+  ,"ex_sled_overhead_triceps_extension": "ex_sled_overhead_triceps_extension.webp"
+  ,"ex_dumbbell_one_arm_triceps_extension": "ex_dumbbell_one_arm_triceps_extension.webp"
+  ,"ex_one_arm_floor_press": "ex_one_arm_floor_press.webp"
+  ,"ex_board_press": "ex_board_press.webp"
+  ,"ex_low_cable_triceps_extension": "ex_low_cable_triceps_extension.webp"
+  ,"ex_cable_one_arm_tricep_extension": "ex_cable_one_arm_tricep_extension.webp"
+  ,"ex_deficit_push_up": "ex_deficit_push_up.webp"
+  ,"ex_car_drivers": "ex_car_drivers.webp"
+  ,"ex_weighted_ball_hyperextension": "ex_weighted_ball_hyperextension.webp"
+  ,"ex_rocky_pull_ups_pulldowns": "ex_rocky_pull_ups_pulldowns.webp"
+  ,"ex_one_arm_chin_up": "ex_one_arm_chin_up.webp"
+  ,"ex_muscle_up": "ex_muscle_up.webp"
+  ,"ex_london_bridges": "ex_london_bridges.webp"
+  ,"ex_kipping_muscle_up": "ex_kipping_muscle_up.webp"
+  ,"ex_band_assisted_pull_up": "ex_band_assisted_pull_up.webp"
+  ,"ex_smith_machine_bent_over_row": "ex_smith_machine_bent_over_row.webp"
+  ,"ex_calf_machine_shoulder_shrug": "ex_calf_machine_shoulder_shrug.webp"
+  ,"ex_deficit_deadlift": "ex_deficit_deadlift.webp"
+  ,"ex_reverse_band_box_squat": "ex_reverse_band_box_squat.webp"
+  ,"ex_reverse_band_power_squat": "ex_reverse_band_power_squat.webp"
+  ,"ad_air_bike_calorie_sprints": "ad_air_bike_calorie_sprints.webp"
+  ,"ad_amrap_conditioning_circuit": "ad_amrap_conditioning_circuit.webp"
+  ,"ad_bike_cadence_drills": "ad_bike_cadence_drills.webp"
+  ,"ad_bodyweight_emom_circuit": "ad_bodyweight_emom_circuit.webp"
+  ,"ad_brisk_walk": "ad_brisk_walk.webp"
+  ,"wg_cycling": "wg_cycling.webp"
+  ,"ad_easy_freestyle_swim": "ad_easy_freestyle_swim.webp"
+  ,"ad_freestyle_kick_sets": "ad_freestyle_kick_sets.webp"
+  ,"ek_air_bike": "ek_air_bike.webp"
+  ,"ek_bent_knee_hip_raise": "ek_bent_knee_hip_raise.webp"
+  ,"wg_heel_tap": "wg_heel_tap.webp"
+  ,"wg_superman_hold": "wg_superman_hold.webp"
+  ,"ad_turkish_get_up": "ad_turkish_get_up.webp"
+  ,"ad_ankle_alphabet": "ad_ankle_alphabet.webp"
+  ,"ad_banded_ankle_eversion": "ad_banded_ankle_eversion.webp"
+  ,"ad_banded_terminal_knee_extension": "ad_banded_terminal_knee_extension.webp"
+  ,"ad_bent_knee_soleus_raise": "ad_bent_knee_soleus_raise.webp"
+  ,"ad_cervical_rotation_isometric": "ad_cervical_rotation_isometric.webp"
+  ,"ad_deep_neck_flexor_head_lift": "ad_deep_neck_flexor_head_lift.webp"
+  ,"ad_eccentric_heel_drop": "ad_eccentric_heel_drop.webp"
+  ,"ad_eccentric_wrist_extension": "ad_eccentric_wrist_extension.webp"
+  ,"ad_flexible_bar_eccentric_wrist_twist": "ad_flexible_bar_eccentric_wrist_twist.webp"
+  ,"ad_grip_squeeze": "ad_grip_squeeze.webp"
+  ,"ad_heel_raise_progression": "ad_heel_raise_progression.webp"
+  ,"ad_heel_to_toe_walk": "ad_heel_to_toe_walk.webp"
+  ,"ad_hip_hinge_dowel_drill": "ad_hip_hinge_dowel_drill.webp"
+  ,"ad_isometric_bridge_hold": "ad_isometric_bridge_hold.webp"
+  ,"ad_isometric_heel_raise_hold": "ad_isometric_heel_raise_hold.webp"
+  ,"ad_isometric_shoulder_external_rotation": "ad_isometric_shoulder_external_rotation.webp"
+  ,"ad_isometric_shoulder_internal_rotation": "ad_isometric_shoulder_internal_rotation.webp"
+  ,"ad_isometric_wrist_extension": "ad_isometric_wrist_extension.webp"
+  ,"ad_mcgill_curl_up": "ad_mcgill_curl_up.webp"
+  ,"ad_pendulum_exercise": "ad_pendulum_exercise.webp"
+  ,"ad_plantar_fascia_stretch": "ad_plantar_fascia_stretch.webp"
+  ,"ad_quad_set": "ad_quad_set.webp"
+  ,"ad_reverse_clamshell": "ad_reverse_clamshell.webp"
+  ,"ad_scapular_setting": "ad_scapular_setting.webp"
+  ,"ad_serratus_wall_slide": "ad_serratus_wall_slide.webp"
+  ,"ad_short_arc_quad": "ad_short_arc_quad.webp"
+  ,"ad_side_lying_external_rotation": "ad_side_lying_external_rotation.webp"
+  ,"ad_single_knee_to_chest_stretch": "ad_single_knee_to_chest_stretch.webp"
+  ,"ad_single_leg_balance_progression": "ad_single_leg_balance_progression.webp"
+  ,"ad_single_leg_clock_reach": "ad_single_leg_clock_reach.webp"
+  ,"ad_spanish_squat": "ad_spanish_squat.webp"
+  ,"ad_standing_hip_hike": "ad_standing_hip_hike.webp"
+  ,"ad_supine_pelvic_tilt": "ad_supine_pelvic_tilt.webp"
+  ,"ad_tandem_stance_hold": "ad_tandem_stance_hold.webp"
+  ,"ad_tendon_gliding_exercise": "ad_tendon_gliding_exercise.webp"
+  ,"ad_towel_scrunch": "ad_towel_scrunch.webp"
+  ,"ad_wall_slide_squat": "ad_wall_slide_squat.webp"
+  ,"ad_wrist_active_range_of_motion": "ad_wrist_active_range_of_motion.webp"
+  ,"ek_back_flys_with_exercise_band": "ek_back_flys_with_exercise_band.webp"
+  ,"wg_chair_dip": "wg_chair_dip.webp"
+  ,"ek_push_up_with_feet_elevated": "ek_push_up_with_feet_elevated.webp"
+  ,"ek_static_neck_flexion_and_extension": "ek_static_neck_flexion_and_extension.webp"
+  ,"ek_static_neck_side_flexion": "ek_static_neck_side_flexion.webp"
+  ,"ek_single_arm_supinated_triceps_extension_with_dumbbell": "ek_single_arm_supinated_triceps_extension_with_dumbbell.webp"
+  ,"wg_overhead_press": "wg_overhead_press.webp"
+  ,"ek_tricep_dips_using_body_weight": "ek_tricep_dips_using_body_weight.webp"
+  ,"ek_lying_rear_lateral_raise": "ek_lying_rear_lateral_raise.webp"
+  ,"ek_seated_two_arm_triceps_extension_with_dumbbell": "ek_seated_two_arm_triceps_extension_with_dumbbell.webp"
+  ,"ek_bent_over_lateral_cable_raises": "ek_bent_over_lateral_cable_raises.webp"
+  ,"ek_smith_machine_incline_bench_press": "ek_smith_machine_incline_bench_press.webp"
+  ,"ek_standing_one_arm_triceps_extension_with_dumbbell": "ek_standing_one_arm_triceps_extension_with_dumbbell.webp"
 };

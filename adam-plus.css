@@ -14,6 +14,15 @@ body.ap-lock { overflow: hidden; }
 .ap-tabs::-webkit-scrollbar { display: none; }
 .ap-tabs button { flex: none; background: transparent; border: 1px solid rgba(255,255,255,.1); color: #8b97a3; border-radius: 20px; padding: 8px 15px; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .ap-tabs button.on { color: #3ef0b0; border-color: rgba(62,240,176,.45); background: rgba(62,240,176,.09); }
+
+/* تابات ADAM+ : على الشاشات الكبيرة تلتف بدل ما تتقطع، وعلى الموبايل سكرول بتلاشي عند الحرف */
+@media (min-width:900px) { .ap-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; } }
+@media (max-width:899px) {
+  .ap-tabs { padding-inline-end: 26px; scroll-padding-inline: 12px;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 26px);
+    mask-image: linear-gradient(to left, transparent 0, #000 26px); }
+}
+
 .ap-body { flex: 1; overflow-y: auto; padding: 14px 14px 90px; -webkit-overflow-scrolling: touch; }
 .ap-load, .ap-empty { text-align: center; color: #8b97a3; padding: 30px 10px; font-size: 14px; }
 .ap-empty.small { padding: 14px 6px; font-size: 13px; }
