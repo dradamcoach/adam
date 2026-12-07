@@ -7,6 +7,7 @@
   <meta name="description" content="ADAM — منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين. ابدأ مجانًا أو جرّب من غير حساب.">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preload" href="fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/cairo-arabic-700-normal.woff2" crossorigin>
   <link rel="stylesheet" href="fonts/cairo.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="glass.css">
@@ -25,7 +26,29 @@
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
   <link rel="modulepreload" href="firebase-config.js">
-  <link rel="stylesheet" href="adam-v6.css">
+  <link rel="stylesheet" href="adam.css">
+  <link rel="stylesheet" href="adam-admin-v6.css">
+  <link rel="stylesheet" href="adam-v6-health.css">
+  <link rel="stylesheet" href="adam-v6-agent-screens.css">
+  <link rel="stylesheet" href="adam-v6-book.css">
+  <link rel="stylesheet" href="adam-v6-screens.css">
+  <link rel="stylesheet" href="adam-plan.css">
+  <link rel="stylesheet" href="adam-v6-home.css">
+  <link rel="stylesheet" href="adam-coach.css">
+  <link rel="stylesheet" href="adam-v6-client.css">
+  <link rel="stylesheet" href="adam-v6-coach-program.css">
+  <link rel="stylesheet" href="adam-v6-social.css">
+  <link rel="stylesheet" href="adam-v6-plus.css">
+  <link rel="stylesheet" href="/adam-plus-tabs.css">
+  <style>
+  /* v6 بقى التطبيق لكل مسجّل: كل شاشات التطبيق القديم بتتخفي وهو شغّال،
+     وترجع لوحدها لو v6 وقع (شبكة الأمان بتشيل كلاس v6-on). */
+  /* شريط تابات لوحة الإدارة بيسحب أفقيًا من غير بار سكرول ظاهر */
+  .adm-rail{scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
+  .adm-rail::-webkit-scrollbar{display:none}
+  body.v6-on .card[id$="-screen"],
+  body.v6-on #client-fab-row{display:none!important}
+  </style>
   <!-- ملف التطبيق: من غيره الآيفون مش بيسمح بإشعارات خالص -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -34,6 +57,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ADAM">
+<style id="adam-v6-img-rules">
+/* صورة بطل التمرين: 3/2 بعرض الشاشة، وplaceholder بنفس المقاس بالظبط */
+.v6-app .v6-hero-wrap{margin:0 -16px}
+.v6-app .v6-hero{position:relative;display:block;margin:0;aspect-ratio:3/2;overflow:hidden;background:#0b1f1b}
+.v6-app .v6-hero img{display:block;width:100%;height:100%;object-fit:cover}
+.v6-app .v6-hero-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+  background:rgba(255,255,255,.04);border-block:1px solid rgba(140,180,200,.16)}
+.v6-app .v6-hero-ph svg{width:36px;height:36px;opacity:.55}
+.v6-app .v6-hero .v6-mu{position:absolute;top:10px;right:10px}
+.v6-app .v6-hero .v6-exname{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 12px;
+  font-size:15px;font-weight:800;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
+/* رسمة SVG في صورة البطل: contain مش cover — الرسمة مربعة والكادر 3/2، فالـcover بيقص الراس والرجلين */
+.v6-app .v6-hero img.ex-svg{object-fit:contain}
+/* صندوق الصورة لازم خلفية غامقة صلبة — شرط قاعدة ex-svg (screen بيدوب في الخلفية) */
+.v6-app .v6-thumb{background:#0b1f1b}
+/* في صورة البطل الكبيرة القص 1.4 بيقطع الراس — 1.2 بيشيل الشريط ويسيبه */
+/* القص 1.4× لازم يفضل جوه الصندوق */
+.v6-app .v6-row,.v6-app .v6-today{overflow:hidden}
+/* placeholder لصفوف مكتبتي في الشاشة القديمة */
+.lib-thumb-ph{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(140,180,200,.16);font-size:15px;font-weight:800;
+  color:rgba(255,255,255,.6);flex:0 0 auto}
+</style>
 </head>
 <body>
   <button id="lang-btn" class="lang-toggle">EN</button>
@@ -52,13 +98,13 @@
            موجات للنفسي... بتتغيّر مع الشاشة والمحطة -->
       <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
 
-      <span class="hero2-badge"><svg class="ui-icon badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="8.4" width="17.2" height="4.2" rx="1"></rect><path d="M5 12.6V20h14v-7.4"></path><line x1="12" y1="8.4" x2="12" y2="20"></line><path d="M12 8.4C10.8 5.6 9.4 4 7.8 4a2.2 2.2 0 0 0 0 4.4z"></path><path d="M12 8.4C13.2 5.6 14.6 4 16.2 4a2.2 2.2 0 0 1 0 4.4z"></path></svg><span data-t="hero2_badge">مجاني دلوقتي — سجّل بإيميلك وابدأ</span></span>
+      <span class="hero2-badge"><svg class="ui-icon badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.4" y="8.4" width="17.2" height="4.2" rx="1"></rect><path d="M5 12.6V20h14v-7.4"></path><line x1="12" y1="8.4" x2="12" y2="20"></line><path d="M12 8.4C10.8 5.6 9.4 4 7.8 4a2.2 2.2 0 0 0 0 4.4z"></path><path d="M12 8.4C13.2 5.6 14.6 4 16.2 4a2.2 2.2 0 0 1 0 4.4z"></path></svg><span data-t="hero2_badge">مجاني الآن — سجّل ببريدك وابدأ</span></span>
 
       <h2 class="hero2-title" data-t="hero2_title">برنامجك. من متخصص حقيقي.</h2>
       <p class="hero2-sub" data-t="hero2_sub">تمرين · تأهيل · تغذية · استشارة طبية</p>
 
       <!-- شريط عريض بعرض الشاشة بيوصّل أجزاء البرنامج ببعض، وفيه نقطة
-           بتتحرك على المسار — بيقول "ده كله حاجة واحدة متوصّلة" من
+           بتتحرك على المسار — بيقول "هذا كله نظام واحد مترابط" من
            غير أي كلام -->
       <div class="hero-band" id="hero-band"></div>
 
@@ -87,7 +133,7 @@
 
       <div class="hero2-cta">
         <button type="button" id="hero2-start-btn" data-t="welcome_start_btn">ابدأ مجانًا</button>
-        <button type="button" id="hero2-demo-btn" class="secondary" data-t="hero2_demo_btn">شوف برنامج نموذجي ↓</button>
+        <button type="button" id="hero2-demo-btn" class="secondary" data-t="hero2_demo_btn">اطّلع على برنامج نموذجي ↓</button>
         <button type="button" id="hero2-lib-btn" class="secondary" data-t="welcome_lib_btn">مكتبة التمارين</button>
       </div>
 
@@ -126,33 +172,33 @@
       <div class="orbit-dots" id="orbit-dots"></div>
 
       <!-- صفحات فوق بعض: كل تخصص وصفحته، بتتقلب لما تدوس على تخصص
-           في الكاروسيل. دي بقت مكان "كل حاجة في مكان واحد" و"لمحة من
+           في الكاروسيل. دي بقت مكان "كل شيء في مكان واحد" و"لمحة من
            المكتبة" و"شكل البرنامج" التلاتة مع بعض -->
       <div class="specpages" id="specpages"></div>
     </div>
 
-    <h3 class="welcome-section-title" data-t="how_it_works_title">هيبقى إزاي؟</h3>
+    <h3 class="welcome-section-title" data-t="how_it_works_title">كيف يعمل؟</h3>
     <div class="steps-note" data-t="how_it_works_note">3 خطوات وخلاص</div>
     <div class="welcome-steps journey">
       <div class="welcome-step">
         <span class="step-art-wrap"><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="7" fill="#0e1729" stroke="#22c55e" stroke-width="2.2"/><circle cx="32" cy="24" r="7" fill="#22c55e"/><path d="M20 44c0-6 5.5-9 12-9s12 3 12 9z" fill="#22c55e" opacity=".7"/><rect x="20" y="50" width="24" height="3" rx="1.5" fill="#22c55e" opacity=".35"/></svg><span class="welcome-step-num">1</span></span>
         <div class="welcome-step-title" data-t="how_it_works_step1_title">سجّل واحكيلنا عن هدفك</div>
-        <div class="welcome-step-text" data-t="how_it_works_step1_text">هدفك، رياضتك، أي إصابة حالية أو سابقة، وأي حاجة محتاجها فريقك يعرفها</div>
+        <div class="welcome-step-text" data-t="how_it_works_step1_text">هدفك، رياضتك، أي إصابة حالية أو سابقة، وأي أمر يحتاج فريقك معرفته</div>
       </div>
       <div class="welcome-step">
         <span class="step-art-wrap"><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="36" height="44" rx="6" fill="#0e1729" stroke="#22c55e" stroke-width="2.2"/><rect x="17" y="20" width="22" height="3.4" rx="1.7" fill="#22c55e"/><rect x="17" y="29" width="16" height="3.4" rx="1.7" fill="#22c55e" opacity=".5"/><rect x="17" y="38" width="20" height="3.4" rx="1.7" fill="#22c55e" opacity=".5"/><path d="M42 40l12-12 6 6-12 12-7 1z" fill="#22c55e"/></svg><span class="welcome-step-num">2</span></span>
         <div class="welcome-step-title" data-t="how_it_works_step2_title">هيتظبطلك برنامج فعلي</div>
-        <div class="welcome-step-text" data-t="how_it_works_step2_text">مدرب أو متخصص حقيقي بيراجع حالتك ويبني برنامجك بنفسه، مش برنامج جاهز للكل</div>
+        <div class="welcome-step-text" data-t="how_it_works_step2_text">مدرب أو متخصص حقيقي يراجع حالتك ويبني برنامجك بنفسه، وليس برنامجًا جاهزًا للجميع</div>
       </div>
       <div class="welcome-step">
         <span class="step-art-wrap"><svg class="step-art" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="7" fill="#0e1729" stroke="#22c55e" stroke-width="2.2"/><path d="M16 42l10-9 8 6 14-15" fill="none" stroke="#22c55e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="24" r="4" fill="#22c55e"/><rect x="16" y="46" width="32" height="2.6" rx="1.3" fill="#22c55e" opacity=".3"/></svg><span class="welcome-step-num">3</span></span>
         <div class="welcome-step-title" data-t="how_it_works_step3_title">تابع وعدّل أسبوعيًا</div>
-        <div class="welcome-step-text" data-t="how_it_works_step3_text">تسجّل تقدمك أول بأول، وفريقك يعدّل البرنامج معاك حسب اللي بتحسّه</div>
+        <div class="welcome-step-text" data-t="how_it_works_step3_text">تسجّل تقدمك أولًا بأول، ويعدّل فريقك البرنامج معك حسب ما تشعر به</div>
       </div>
     </div>
 
     <div class="welcome-audience-section">
-      <h3 class="welcome-section-title" data-t="welcome_audience_title">مين البرنامج ده مناسبله؟</h3>
+      <h3 class="welcome-section-title" data-t="welcome_audience_title">لمن يناسب هذا البرنامج؟</h3>
       <div class="deck" id="audience-deck"></div>
       <div class="deck-nav" id="audience-nav"></div>
       <p class="deck-hint" data-t="deck_swipe_hint">اسحب يمين أو شمال</p>
@@ -172,11 +218,11 @@
       <h3 class="welcome-section-title" data-t="welcome_faq_title">أسئلة شائعة</h3>
       <div class="deck notif-stack" id="welcome-faq-list"></div>
       <div class="deck-nav" id="faq-nav"></div>
-      <p class="deck-hint" data-t="deck_tap_hint">دوس على الكارت تقرا الإجابة · اسحب تشوف التاني</p>
+      <p class="deck-hint" data-t="deck_tap_hint">اضغط على البطاقة لقراءة الإجابة · اسحب لرؤية التالية</p>
     </div>
 
     <div class="welcome-lead-section">
-      <h3 class="welcome-section-title" data-t="welcome_lead_title">لسه مش متأكد؟ اتكلم مع فريقنا الأول</h3>
+      <h3 class="welcome-section-title" data-t="welcome_lead_title">ما زلت غير متأكد؟ تحدّث مع فريقنا أولًا</h3>
       <p class="welcome-lead-sub" data-t="welcome_lead_sub">اكتب بياناتك وهيتواصل معاك حد من الفريق يجاوبك على أي سؤال</p>
       <button type="button" class="secondary reveal-btn icon-btn" id="lead-reveal-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="m3.6 7 8.4 6 8.4-6"></path></svg><span data-t="lead_reveal_btn">اكتب رسالتك</span></button>
       <div id="welcome-lead-form" class="hidden">
@@ -190,14 +236,14 @@
         <select id="lead-interest"></select>
         <textarea id="lead-message" rows="2" data-t-ph="lead_message_ph"></textarea>
         <p class="hint-text signup-consent"><span data-t="lead_consent_pre">بإرسال رسالتك أنت موافق على استخدام بياناتك للرد عليك حسب</span> <a href="privacy.html" target="_blank" rel="noopener" data-t="legal_privacy">الخصوصية</a></p>
-        <button type="button" id="lead-submit-btn" data-t="lead_submit_btn">ابعت</button>
+        <button type="button" id="lead-submit-btn" data-t="lead_submit_btn">أرسل</button>
         <p class="message" id="lead-message-status"></p>
       </div>
     </div>
 
     <div class="welcome-provider-apply-section">
       <h3 class="welcome-section-title" data-t="provider_apply_title">مدرب أو متخصص وعايز تنضم لينا؟</h3>
-      <p class="welcome-lead-sub" data-t="provider_apply_sub">ابعتلنا بياناتك وهنراجعها ونرجعلك بالرد</p>
+      <p class="welcome-lead-sub" data-t="provider_apply_sub">أرسل لنا بياناتك وسنراجعها ونرد عليك</p>
       <button type="button" class="secondary reveal-btn icon-btn" id="pa-reveal-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 8.8 12 4.6l9.4 4.2L12 13z"></path><path d="M6.6 10.6v4.6c0 1.6 2.4 2.8 5.4 2.8s5.4-1.2 5.4-2.8v-4.6"></path><line x1="21.4" y1="8.8" x2="21.4" y2="14"></line></svg><span data-t="pa_reveal_btn">قدّم طلب انضمام</span></button>
       <div id="welcome-provider-apply-form" class="hidden">
         <input id="pa-name" data-t-ph="provider_apply_name_ph">
@@ -206,20 +252,20 @@
         <label class="field-label" data-t="your_specialties_label">تخصصاتك (تقدر تختار أكتر من واحد)</label>
         <div class="specialty-multi" id="pa-specialty-multi"></div>
         <textarea id="pa-message" rows="2" data-t-ph="provider_apply_message_ph"></textarea>
-        <button type="button" id="provider-apply-submit-btn" data-t="lead_submit_btn">ابعت</button>
+        <button type="button" id="provider-apply-submit-btn" data-t="lead_submit_btn">أرسل</button>
         <p class="message" id="provider-apply-status"></p>
       </div>
     </div>
 
     <div class="welcome-provider-apply-section" id="place-apply-section">
       <h3 class="welcome-section-title" id="place-apply-title" data-t="place_apply_title">عندك متجر أو جيم أو نادي؟</h3>
-      <p class="welcome-lead-sub" id="place-apply-sub" data-t="place_apply_sub">تسجيل الأماكن لسه بيتجهّز ومش متاح دلوقتي. لو عندك جيم أو نادي أو متجر، ابعتلنا بياناتك على الإيميل ونرد عليك لما يفتح.</p>
-      <a class="secondary reveal-btn" id="place-mail-btn" data-t="place_apply_btn" href="mailto:support@adamxfit.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%85%D9%83%D8%A7%D9%86%20-%20ADAM" style="display:block;text-align:center;text-decoration:none;min-height:44px;line-height:44px">ابعتلنا على الإيميل</a>
+      <p class="welcome-lead-sub" id="place-apply-sub" data-t="place_apply_sub">تسجيل الأماكن قيد التجهيز وغير متاح الآن. إذا كان لديك صالة أو نادٍ أو متجر، فأرسل بياناتك على البريد وسنرد عليك عند فتح التسجيل.</p>
+      <a class="secondary reveal-btn" id="place-mail-btn" data-t="place_apply_btn" href="mailto:support@adamxfit.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%85%D9%83%D8%A7%D9%86%20-%20ADAM" style="display:block;text-align:center;text-decoration:none;min-height:44px;line-height:44px">أرسللنا على الإيميل</a>
     </div>
 
     <div class="welcome-cta">
       <h3 class="welcome-section-title" data-t="welcome_cta_title">جاهز تبدأ؟</h3>
-      <p class="welcome-cta-note" data-t="welcome_cta_note">مجاني دلوقتي — سجّل بإيميلك وابدأ</p>
+      <p class="welcome-cta-note" data-t="welcome_cta_note">مجاني الآن — سجّل ببريدك وابدأ</p>
       <button type="button" id="welcome-start-btn" data-t="welcome_start_btn">ابدأ مجانًا</button>
       <button type="button" id="welcome-guest-btn" class="welcome-guest-btn" data-t="welcome_guest_btn">جرّب من غير حساب</button>
       <button type="button" id="welcome-lib-btn" class="welcome-guest-btn" data-t="welcome_lib_btn">مكتبة التمارين</button>
@@ -270,7 +316,7 @@
   <div class="card hidden" id="trial-ended-screen">
     <div class="trial-ended-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10"></path><path d="M7 20.5h10"></path><path d="M8 3.5c0 4.5 3 5.5 4 7.5 1-2 4-3 4-7.5"></path><path d="M8 20.5c0-4.5 3-5.5 4-7.5 1 2 4 3 4 7.5"></path></svg></div>
     <h2 id="trial-ended-title-text">انتهت فترة تجربتك المجانية</h2>
-    <p id="trial-ended-message-text">جربت ADAM لمدة 30 يوم كاملة. تواصل مع فريقك أو مدربك عشان تكمل.</p>
+    <p id="trial-ended-message-text">جرّبت ADAM لمدة 30 يومًا كاملة. تواصل مع فريقك أو مدربك للمتابعة.</p>
     <div id="trial-ended-plans"></div>
   </div>
 
@@ -294,7 +340,7 @@
   <div class="card hidden" id="squads-screen">
     <button type="button" id="squads-back-btn" class="link" data-t="back_clients">‹ رجوع لقائمة العملاء</button>
     <h2 data-t="sq_title">فرق التمرين</h2>
-    <p class="hint-text" data-t="sq_intro">فريق بيتمرن سوا بنفس البرنامج: موسم بمراحله، جلسة كل يوم، وكل لاعب بيسجّل اللي عمله والفريق كله شايف بعض لايف.</p>
+    <p class="hint-text" data-t="sq_intro">فريق يتدرّب على البرنامج نفسه: موسم بمراحله، جلسة كل يوم، وكل لاعب يسجّل ما أنجزه والفريق كله يرى بعضه مباشرة.</p>
     <div id="squads-list"></div>
     <details class="sq-new" id="sq-new-box">
       <summary data-t="sq_new">فريق جديد</summary>
@@ -344,7 +390,7 @@
       <button type="button" id="chat-new-btn" class="wa-new-btn hidden"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-4 3.5v-3.5H4z"></path><line x1="12" y1="8" x2="12" y2="13.5"></line><line x1="9.25" y1="10.75" x2="14.75" y2="10.75"></line></svg><span data-t="chat_new_btn">محادثة جديدة</span></button>
     </div>
     <input id="chat-inbox-search" class="wa-search" data-t-ph="chat_search_ph">
-    <p class="or hidden" id="chat-inbox-empty" data-t="chat_inbox_empty">مفيش محادثات لسه</p>
+    <p class="or hidden" id="chat-inbox-empty" data-t="chat_inbox_empty">لا توجد محادثات بعد</p>
     <div id="chat-inbox-list" class="wa-list"></div>
   </div>
 
@@ -360,7 +406,7 @@
       <button type="button" id="chat-more-btn" class="wa-icon-btn" data-t-title="chat_more_btn" aria-label="menu"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     </div>
     <p class="wa-ai-note" data-t="chat_ai_note">هيردّ عليك المساعد الذكي فورًا، ولو محتاج تفاصيل أكتر مدربك هيدخل يرد عليك بنفسه</p>
-    <p class="hint-text hidden" id="chat-blocked-note" data-t="chat_blocked_note">حظرت المحادثة دي. رسائل الطرف التاني مخفية.</p>
+    <p class="hint-text hidden" id="chat-blocked-note" data-t="chat_blocked_note">حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.</p>
     <div class="chat-messages wa-body" id="chat-messages-list"></div>
     <div class="chat-typing hidden" id="chat-typing">
       <span></span><span></span><span></span>
@@ -391,7 +437,7 @@
     <div class="home-tiles" id="admin-tabs"></div>
 
     <div class="adm-section hidden" data-sec="daily_report_title">
-    <h3 class="welcome-section-title"><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><rect x="5" y="11" width="3.5" height="7" rx="1"></rect><rect x="10.25" y="7" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="14" width="3.5" height="4" rx="1"></rect></svg><span data-t="daily_report_title">تقرير آخر ٢٤ ساعة</span></h3>
+    <h3 class="welcome-section-title"><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><rect x="5" y="11" width="3.5" height="7" rx="1"></rect><rect x="10.25" y="7" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="14" width="3.5" height="4" rx="1"></rect></svg><span data-t="daily_report_title">تقرير آخر 24 ساعة</span></h3>
     <p class="hint-text" id="daily-report-time"></p>
     <div class="report-grid" id="daily-report-grid"></div>
     <div id="daily-report-alerts"></div>
@@ -427,7 +473,7 @@
       <input type="checkbox" id="settings-ai-on">
       <span data-t="ai_on_label">فعّل المساعد الذكي في الشات</span>
     </label>
-    <p class="hint-text" data-t="ai_on_hint">بيستعمل نفس الرابط اللي فوق. قبل ما تفعّله لازم تحط GEMINI_KEY و FIREBASE_API_KEY في Script properties جوه Apps Script — الشرح في ملف الإعداد.</p>
+    <p class="hint-text" data-t="ai_on_hint">يستخدم الرابط نفسه أعلاه. قبل تفعيله يجب وضع GEMINI_KEY و FIREBASE_API_KEY في Script properties داخل Apps Script — الشرح في ملف الإعداد.</p>
     <label class="switch-row">
       <input type="checkbox" id="settings-push-on">
       <span data-t="push_on_label">فعّل إشعارات الموبايل</span>
@@ -441,7 +487,7 @@
 
     <div class="adm-section hidden" data-sec="public_stats_title">
     <h3 class="welcome-section-title" data-t="public_stats_title">إحصائية الصفحة الرئيسية</h3>
-    <p class="hint-text" data-t="public_stats_hint">شريط الثقة في الصفحة الرئيسية بيعرض عدد العملاء الحقيقي — دوس تحديث لما يتغيّر</p>
+    <p class="hint-text" data-t="public_stats_hint">شريط الثقة في الصفحة الرئيسية يعرض عدد العملاء الحقيقي — اضغط تحديث عند تغيّره</p>
     <button type="button" id="refresh-public-stats-btn" class="secondary" data-t="refresh_public_stats_btn">تحديث الإحصائية</button>
     <p class="message" id="public-stats-message"></p>
 
@@ -467,7 +513,7 @@
 
     <div class="adm-section hidden" data-sec="admin_provider_plans_title">
     <h3 class="welcome-section-title" data-t="admin_provider_plans_title">خطط اشتراك المتخصصين</h3>
-    <p class="hint-text" data-t="admin_provider_plans_hint">اختار تخصص معيّن أو "كل التخصصات" — لو المتخصص عنده أكتر من خطة متاحة له، هيشوفهم كلهم ويختار</p>
+    <p class="hint-text" data-t="admin_provider_plans_hint">اختر تخصصًا معيّنًا أو "كل التخصصات" — إذا كان لدى المتخصص أكثر من خطة متاحة، سيراها كلها ويختار</p>
     <div id="admin-provider-plans-list"></div>
     <div class="add-box">
       <select id="new-provider-plan-specialty"></select>
@@ -549,7 +595,7 @@
 
     <div class="adm-section hidden" data-sec="chal_admin_title">
     <h3 class="welcome-section-title" data-t="chal_admin_title">المسابقات</h3>
-    <p class="hint-text" data-t="chal_admin_hint">اختار مسابقة جاهزة أو فكرة من موظف المسابقات، عدّلها لو حبيت، وانشرها.</p>
+    <p class="hint-text" data-t="chal_admin_hint">اختر مسابقة جاهزة أو فكرة من موظف المسابقات، وعدّلها إن أردت، ثم انشرها.</p>
     <div id="chal-admin-body"></div>
     <div class="add-box chal-form" id="chal-admin-form">
       <div class="row">
@@ -569,7 +615,7 @@
       <input id="ch-teams" data-t-ph="chal_f_teams">
       <input id="ch-prize-ar" data-t-ph="chal_f_prize_ar">
       <input id="ch-prize-en" data-t-ph="chal_f_prize_en">
-      <label class="chal-lbl"><span data-t="chal_f_bonus">نقط لكل اللي يخلّص الهدف</span><input id="ch-bonus" type="number" inputmode="numeric" value="100"></label>
+      <label class="chal-lbl"><span data-t="chal_f_bonus">نقاط لكل من ينجز الهدف</span><input id="ch-bonus" type="number" inputmode="numeric" value="100"></label>
       <button type="button" id="ch-create-btn" class="secondary" data-t="chal_f_create">انشر المسابقة</button>
     </div>
     <p class="message" id="chal-admin-message"></p>
@@ -577,13 +623,13 @@
 
     <div class="adm-section hidden" data-sec="rewards_admin_title">
     <h3 class="welcome-section-title" data-t="rewards_admin_title">الجوايز والنقط</h3>
-    <p class="hint-text" data-t="rewards_admin_hint">العملاء بيبدّلوا نقطهم بجوايز — إنت اللي بتوافق.</p>
+    <p class="hint-text" data-t="rewards_admin_hint">يستبدل العملاء نقاطهم بجوائز — وأنت من يوافق.</p>
     <div id="rewards-admin-body"></div>
     </div>
 
     <div class="adm-section hidden" data-sec="social_admin_title">
     <h3 class="welcome-section-title" data-t="social_admin_title">الصحاب والستوري</h3>
-    <p class="hint-text" data-t="social_admin_hint">الصحاب بين العملاء بيضيفوا بعض بكود. هنا بتوافق على الطلبات، وبتشوف البلاغات والستوري وتمسح أي حاجة.</p>
+    <p class="hint-text" data-t="social_admin_hint">يضيف العملاء بعضهم بكود. هنا توافق على الطلبات، وترى البلاغات والقصص وتحذف أي شيء.</p>
     <div id="social-admin-body"></div>
     </div>
 
@@ -634,10 +680,10 @@
 
     <div class="adm-section hidden" data-sec="admin_provider_apps_title">
     <h3 class="welcome-section-title" data-t="admin_provider_apps_title">طلبات انضمام مدربين ومتخصصين</h3>
-    <p class="hint-text" data-t="admin_provider_apps_hint">راجع بيانات كل طلب، ولو موافق دوس "قبول" وهيتضاف كمتخصص تلقائي بنفس الإيميل والتخصص اللي كتبهم</p>
+    <p class="hint-text" data-t="admin_provider_apps_hint">راجع بيانات كل طلب، وإذا وافقت اضغط "قبول" وسيُضاف كمتخصص تلقائيًا بنفس البريد والتخصص المكتوب</p>
     <div id="admin-provider-apps-list"></div>
     <h3 class="welcome-section-title" id="admin-place-apps-title" style="margin-top:18px">طلبات تسجيل الأماكن (جيم / نادي / متجر)</h3>
-    <p class="hint-text" id="admin-place-apps-hint">راجع الطلب، ولو موافق دوس "قبول" وهيتسجل المكان وجاهز يظهر في استكشف.</p>
+    <p class="hint-text" id="admin-place-apps-hint">راجع الطلب، وإذا وافقت اضغط "قبول" وسيُسجّل المكان ويظهر في استكشف.</p>
     <div id="admin-place-apps-list"></div>
 
     </div>
@@ -719,14 +765,14 @@
     </div>
 
     <label class="field-label" data-t="ob_body_label">نوع جسمك</label>
-    <p class="hint-text" data-t="ob_body_hint">اختار الأقرب لشكلك — ده بيغيّر طريقة بناء برنامجك وسعراتك</p>
+    <p class="hint-text" data-t="ob_body_hint">اختر الأقرب لحالتك — هذا يغيّر طريقة بناء برنامجك وسعراتك</p>
     <select id="ob-body" class="visually-hidden-select"></select>
     <div class="body-types" id="ob-body-types"></div>
 
     <!-- ====== الحالة الصحية: العميل اللي جاي مش رياضي بالضرورة ====== -->
     <div class="health-block" id="ob-health-block">
-      <label class="field-label" data-t="ob_health_label">في حاجة في صحتك لازم فريقك يعرفها؟</label>
-      <p class="hint-text" data-t="ob_health_hint">اختار اللي ينطبق عليك. ده بيغيّر برنامجك فعلًا — ومحدش هيشوفه غير فريقك المتابع معاك.</p>
+      <label class="field-label" data-t="ob_health_label">هل هناك أمر صحي يحتاج فريقك معرفته؟</label>
+      <p class="hint-text" data-t="ob_health_hint">اختر ما ينطبق عليك. هذا يغيّر برنامجك فعلاً — ولن يراه غير فريقك المتابع معك.</p>
 
       <div class="health-chips" id="ob-health-chips"></div>
 
@@ -757,16 +803,16 @@
         <div class="cycle-fields hidden" id="ob-cycle-fields">
           <label class="field-label" data-t="ob_cycle_last_label">أول يوم في آخر دورة</label>
           <input id="ob-cycle-last" type="date">
-          <label class="field-label" data-t="ob_cycle_len_label">طول دورتك بالأيام (المتوسط ٢٨)</label>
+          <label class="field-label" data-t="ob_cycle_len_label">طول دورتك بالأيام (المتوسط 28)</label>
           <input id="ob-cycle-len" type="number" inputmode="numeric" min="21" max="40" placeholder="28">
           <div class="cycle-now hidden" id="ob-cycle-now"></div>
         </div>
       </div>
 
-      <label class="field-label" data-t="ob_health_note_label">حاجة تانية تحب تقولها لفريقك؟</label>
+      <label class="field-label" data-t="ob_health_note_label">هل هناك أمر آخر تود قوله لفريقك؟</label>
       <textarea id="ob-health-note" rows="2" data-t-ph="ob_health_note_ph"></textarea>
 
-      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — مش بتتباع ولا بتروح لأي جهة تانية.</span></p>
+      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">تُحفظ هذه البيانات في حسابك، ويراها فريقك المتابع فقط — لا تُباع ولا تُشارك مع أي جهة أخرى.</span></p>
     </div>
 
     <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
@@ -813,7 +859,7 @@
     </div>
     <div class="chosen-row hidden" id="ob-chosen-goals"></div>
 
-    <label class="field-label" data-t="ob_focus_label">عايز تشتغل على إيه؟ (اختر كل اللي يهمك)</label>
+    <label class="field-label" data-t="ob_focus_label">ما الذي تريد العمل عليه؟ (اختر كل ما يهمك)</label>
     <div class="chips" id="ob-focus-chips"></div>
 
     <h3 class="welcome-section-title" data-t="ob_schedule_title">جدولك اليومي</h3>
@@ -830,12 +876,12 @@
     <!-- جدول الأسبوع: أنهي رياضة في أنهي يوم وإمتى -->
     <div class="sched-block hidden" id="ob-sched-block">
       <label class="field-label" data-t="ob_sched_label">جدول أسبوعك</label>
-      <p class="hint-text" data-t="ob_sched_hint">حدّد الرياضة ومعادها لكل يوم بتتمرن فيه. سيب اليوم فاضي لو مش بتتمرن فيه — ده بيخلي مدربك يعرف يظبط برنامجك حوالين مواعيدك.</p>
+      <p class="hint-text" data-t="ob_sched_hint">حدّد الرياضة وموعدها لكل يوم تتدرّب فيه. اترك اليوم فارغًا إن لم تكن تتدرّب فيه — هذا يساعد مدربك على ضبط برنامجك حول مواعيدك.</p>
       <div class="sched-rows" id="ob-sched-rows"></div>
     </div>
 
     <label class="field-label" data-t="ob_sleep_label">مواعيد نومك</label>
-    <p class="or" data-t="ob_sleep_hint">لو شغلك ورديات ومواعيدك بتتغير، حط المواعيد الغالبة عليك دلوقتي</p>
+    <p class="or" data-t="ob_sleep_hint">إذا كان عملك بنظام الورديات ومواعيدك متغيّرة، أدخل المواعيد الغالبة عليك الآن</p>
     <div class="row">
       <div class="field-block">
         <label class="field-label" data-t="ob_sleep_time_label">بتنام الساعة كام</label>
@@ -853,7 +899,7 @@
     <div class="choice-list" id="ob-sleep-quality-rows"></div>
 
     <label class="field-label" data-t="ob_sleep_hours_label">بتنام كام ساعة في اليوم كله؟</label>
-    <p class="hint-text" data-t="ob_sleep_hours_hint">المجموع، مش نومة واحدة — لو بتنام بالليل وبتاخد قيلولة، اجمعهم</p>
+    <p class="hint-text" data-t="ob_sleep_hours_hint">المجموع، وليس نومة واحدة — إن كنت تنام ليلًا وتأخذ قيلولة، اجمعها</p>
     <select id="ob-sleep-hours" class="visually-hidden-select"></select>
     <div class="choice-list" id="ob-sleep-hours-rows"></div>
 
@@ -883,7 +929,7 @@
     <div class="food-pref" id="ob-food-dislikes"></div>
 
     <label class="rest">
-      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">عندك أي ألم أو مشكلة صحية بتمنعك من التمرين دلوقتي؟</span>
+      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التدريب الآن؟</span>
     </label>
     <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
 
@@ -892,9 +938,9 @@
     </label>
 
     <div class="hidden" id="ob-health-choice" role="group" style="margin:10px 0;padding:12px;border:1px solid #3ef0b0;border-radius:12px">
-      <p class="hint-text" id="ob-health-choice-text">لقينا ملف صحي محفوظ مختلف عن اللي كتبته.</p>
+      <p class="hint-text" id="ob-health-choice-text">وجدنا ملفًا صحيًا محفوظًا يختلف عمّا كتبته.</p>
       <button type="button" class="secondary" id="ob-health-use-saved" data-t="health_use_saved">استخدم المحفوظ</button>
-      <button type="button" class="secondary" id="ob-health-keep-typed" data-t="health_keep_typed">خلّي اللي كتبته</button>
+      <button type="button" class="secondary" id="ob-health-keep-typed" data-t="health_keep_typed">أبقِ ما كتبته</button>
     </div>
     <button id="ob-next-btn" data-t="next_btn">التالي</button>
     <p class="message" id="onboarding-message"></p>
@@ -902,26 +948,26 @@
 
   <div class="card hidden" id="team-screen">
     <button type="button" id="team-back-btn" class="link hidden" data-t="back_to_client">‹ رجوع</button>
-    <h2 data-t="team_title">اختار فريقك</h2>
-    <p class="or" data-t="team_hint">دوس على أي متخصص تحب تشتغل معاه — تقدر تغيّر اختيارك في أي وقت بعدين</p>
+    <h2 data-t="team_title">اختر فريقك</h2>
+    <p class="or" data-t="team_hint">اضغط على أي متخصص تود العمل معه — يمكنك تغيير اختيارك في أي وقت لاحقًا</p>
 
     <input id="team-search" type="search" data-t-ph="team_search_ph">
     <div class="team-near-row"><button type="button" class="secondary btn-ic" id="team-near-btn"><span class="glyph-slot" data-glyph="pin"></span><span data-t="near_btn">رتّب بالأقرب ليا</span></button><span class="hint-text" id="team-near-msg"></span></div>
-    <p class="team-empty hidden" id="team-empty" data-t="team_no_match">مفيش متخصص بالاسم ده</p>
+    <p class="team-empty hidden" id="team-empty" data-t="team_no_match">لا يوجد متخصص بهذا الاسم</p>
 
     <div id="team-list"></div>
 
     <div class="team-picked hidden" id="team-picked"></div>
 
     <button id="team-save-btn" data-t="team_save">حفظ والدخول</button>
-    <button type="button" id="team-skip-btn" class="link" data-t="team_skip">أكمل من غير ما أختار دلوقتي</button>
+    <button type="button" id="team-skip-btn" class="link" data-t="team_skip">أكمل دون اختيار الآن</button>
     <p class="message" id="team-message"></p>
   </div>
 
   <div class="card hidden" id="injury-screen">
     <button id="injury-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
     <h2 data-t="injury_title">بلّغ عن إصابة أو ألم</h2>
-    <p class="or" data-t="injury_hint">دوس على مكان الألم في الرسمة (تقدر تختار أكتر من مكان)</p>
+    <p class="or" data-t="injury_hint">اضغط على موضع الألم في الرسمة (يمكنك اختيار أكثر من موضع)</p>
 
     <div class="body-maps">
       <div class="body-map">
@@ -1021,7 +1067,7 @@
 
     <div class="chips" id="injury-parts-chips"></div>
 
-    <label class="field-label" data-t="injury_desc_label">اشرح اللي حاسس بيه</label>
+    <label class="field-label" data-t="injury_desc_label">اشرح ما تشعر به</label>
     <textarea id="injury-desc" rows="4" data-t-ph="injury_desc_ph"></textarea>
 
     <label class="file-pick" id="injury-scan-label">
@@ -1132,14 +1178,14 @@
         <input type="checkbox" id="cp-ai-on">
         <span data-t="cp_ai_label">خلّي المساعد الذكي يرد عليا في الشات</span>
       </label>
-      <p class="hint-text" data-t="cp_ai_hint">لو قفلته، رسايلك هتوصل لفريقك بس وهما اللي هيردوا عليك. تقدر تفتحه تاني في أي وقت.</p>
+      <p class="hint-text" data-t="cp_ai_hint">إن أغلقتها، ستصل رسائلك إلى فريقك فقط وهم من يردّون عليك. يمكنك إعادة فتحها في أي وقت.</p>
     </div>
 
     <button type="button" id="cp-save-btn" data-t="save_profile_btn">احفظ التعديلات</button>
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
     <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">عندك شكوى؟ قولنا ›</button>
-    <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل اللي اتسألت عنه في الأول</p>
+    <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>
 
@@ -1190,8 +1236,8 @@
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
   <div class="card hidden" id="load-error-screen">
     <h2 data-t="load_error_title">مقدرناش نحمّل حسابك</h2>
-    <p class="hint-text" data-t="load_error_text">ما قدرناش نقرا بيانات حسابك دلوقتي. جرّب تاني، ولو المشكلة فضلت كلّم الدعم.</p>
-    <button type="button" id="load-error-retry" data-t="load_error_retry">جرّب تاني</button>
+    <p class="hint-text" data-t="load_error_text">تعذّر قراءة بيانات حسابك الآن. حاول مرة أخرى، وإن استمرت المشكلة فتواصل مع الدعم.</p>
+    <button type="button" id="load-error-retry" data-t="load_error_retry">حاول مرة أخرى</button>
   </div>
 
   <div class="card hidden" id="verify-screen">
@@ -1201,10 +1247,10 @@
     <h2 data-t="verify_title">أكّد إيميلك</h2>
     <p class="verify-text" id="verify-text"></p>
     <p class="hint-text" data-t="verify_why">ده عشان نتأكد إن الإيميل بتاعك فعلًا</p>
-    <p class="hint-text" data-t="verify_spam">مش لاقي الرسالة؟ بص في الـ Spam</p>
+    <p class="hint-text" data-t="verify_spam">لا تجد الرسالة؟ تحقّق من مجلد Spam</p>
     <p class="hint-text hidden" id="verify-coach-note" data-t="verify_coach_note">مدربك ضافك على ADAM، وبياناتك مقفولة لحد ما تأكّد إيميلك. أكّده من الرسالة وهتفتحلك على طول.</p>
-    <button type="button" id="verify-done-btn" data-t="verify_done_btn">أكّدت خلاص</button>
-    <button type="button" id="verify-resend-btn" class="secondary" data-t="verify_resend_btn">ابعت الرسالة تاني</button>
+    <button type="button" id="verify-done-btn" data-t="verify_done_btn">تم التأكيد</button>
+    <button type="button" id="verify-resend-btn" class="secondary" data-t="verify_resend_btn">أرسل الرسالة مرة أخرى</button>
     <p class="message" id="verify-message"></p>
     <button type="button" id="verify-wrong-btn" class="link" data-t="verify_wrong_btn">الإيميل ده غلط</button>
   </div>
@@ -1220,7 +1266,7 @@
     </div>
     <button type="button" id="notif-mark-all" class="link hidden" data-t="notif_mark_all">علّم الكل مقروء</button>
     <div id="notif-list" class="notif-list"></div>
-    <p class="hint-text hidden" id="notif-empty" data-t="notif_empty">مفيش إشعارات لسه</p>
+    <p class="hint-text hidden" id="notif-empty" data-t="notif_empty">لا توجد إشعارات بعد</p>
   </div>
 
   <!-- ============ شكاويي (العميل) ============ -->
@@ -1232,7 +1278,7 @@
     <!-- تأكيد الاستلام: بيظهر بس بعد ما الشكوى تتحفظ فعلًا -->
     <div class="hint-banner hidden" id="cmp-ack" role="status">
       <strong data-t="complaints_ack_title">وصلت شكوتك</strong>
-      <span data-t="complaints_ack_body">استلمنا شكوتك وهي مع فريق ADAM دلوقتي. هنراجعها وهنرد عليك هنا في «شكاويي» — مش محتاج تعمل حاجة تانية.</span>
+      <span data-t="complaints_ack_body">استلمنا شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي» — لا حاجة إلى أي إجراء آخر.</span>
     </div>
 
     <h3 class="welcome-section-title" data-t="complaints_new_title">شكوى جديدة</h3>
@@ -1242,7 +1288,7 @@
       <button type="button" class="tab active" data-type="coach" data-t="complaints_type_coach">المدرب</button>
       <button type="button" class="tab" data-type="workout" data-t="complaints_type_workout">التمرين</button>
       <button type="button" class="tab" data-type="payment" data-t="complaints_type_payment">الدفع</button>
-      <button type="button" class="tab" data-type="other" data-t="complaints_type_other">حاجة تانية</button>
+      <button type="button" class="tab" data-type="other" data-t="complaints_type_other">أمر آخر</button>
     </div>
 
     <div class="hidden" id="cmp-about-box">
@@ -1261,7 +1307,7 @@
     <label class="field-label" data-t="complaints_text_label">اكتب شكوتك</label>
     <textarea id="cmp-text" rows="5" maxlength="2000" data-t-ph="complaints_text_ph"></textarea>
 
-    <button type="button" id="cmp-send-btn" data-t="complaints_send_btn">ابعت الشكوى</button>
+    <button type="button" id="cmp-send-btn" data-t="complaints_send_btn">أرسل الشكوى</button>
     <p class="message" id="cmp-form-msg"></p>
 
     <h3 class="welcome-section-title" data-t="complaints_list_title">شكاويي</h3>
@@ -1272,7 +1318,7 @@
     <h2 data-t="my_clients">عملائي</h2>
     <div class="hint-banner hidden" id="provider-sub-banner">
       <span id="provider-sub-banner-text"></span>
-      <button type="button" id="provider-sub-banner-btn" class="link" data-t="provider_sub_banner_btn">اشترك دلوقتي</button>
+      <button type="button" id="provider-sub-banner-btn" class="link" data-t="provider_sub_banner_btn">اشترك الآن</button>
     </div>
     <!-- الزراير السبعة بقت مربعات فوق. سايبينها في الصفحة ومخفية
          عشان كل الربط والعدّادات والإظهار حسب الصلاحية يفضل شغال،
@@ -1319,7 +1365,7 @@
   <div class="card hidden" id="clearance-screen">
     <button id="clearance-back-btn" class="link" data-t="back_clients">‹ رجوع لقائمة العملاء</button>
     <h2 data-t="clearance_screen_title">طلبات الإذن الطبي</h2>
-    <p class="or" data-t="clearance_screen_hint">أي طبيب في المنصة يقدر يرد — مش لازم يكون هو طبيب العميل. قرارك بيوصل للمدرب والعميل فورًا.</p>
+    <p class="or" data-t="clearance_screen_hint">أي طبيب في المنصة يمكنه الرد — وليس بالضرورة طبيب العميل. قرارك يصل إلى المدرب والعميل فورًا.</p>
 
     <div class="adh-filters" id="clr-filters"></div>
     <ul class="adh-list" id="clearance-list"></ul>
@@ -1330,7 +1376,7 @@
   <div class="card hidden" id="adherence-screen">
     <button id="adherence-back-btn" class="link" data-t="back_clients">‹ رجوع لقائمة العملاء</button>
     <h2 data-t="adherence_title">لوحة الالتزام</h2>
-    <p class="or" data-t="adherence_hint">آخر ٧ أيام — مين ماشي معاك ومين محتاج تكلّمه</p>
+    <p class="or" data-t="adherence_hint">آخر 7 أيام — مين ماشي معاك ومين محتاج تكلّمه</p>
 
     <div class="adh-summary" id="adh-summary"></div>
     <div class="adh-filters" id="adh-filters"></div>
@@ -1352,7 +1398,7 @@
       <input id="pv-name" data-t-ph="provider_name">
       <input id="pv-email" type="email" data-t-ph="provider_email">
       <div class="specialty-multi" id="pv-specialty-multi"></div>
-      <p class="hint-text" data-t="pv_specialty_coach_hint">اختيار "كوتش" بيدّي صلاحيات مدرب كاملة (يشوف ويدير العملاء المربوطين بيه كمدرب)، وأي تخصص تاني بيشوف بس العملاء اللي متضافين لفريقه — تقدر تختار أكتر من تخصص لنفس المتخصص</p>
+      <p class="hint-text" data-t="pv_specialty_coach_hint">اختيار "كوتش" يمنح صلاحيات مدرب كاملة (يرى ويدير العملاء المرتبطين به كمدرب)، وأي تخصص آخر يرى فقط العملاء المضافين إلى فريقه — يمكنك اختيار أكثر من تخصص للمتخصص نفسه</p>
       <button id="pv-add-btn" class="secondary" data-t="save_provider">+ حفظ المتخصص</button>
     </div>
 
@@ -1371,7 +1417,7 @@
     <div id="ph-specialty-box">
       <label class="field-label" data-t="your_specialties_label">تخصصاتك (تقدر تختار أكتر من واحد)</label>
       <div class="specialty-multi" id="ph-specialty-multi"></div>
-      <p class="hint-text" data-t="specialties_hint">خد كورس جديد؟ علّم عليه هنا وهيظهر في بروفايلك وللعملاء وهم بيختاروا فريقهم</p>
+      <p class="hint-text" data-t="specialties_hint">هل أكملت كورسًا جديدًا؟ علّم عليه هنا وسيظهر في ملفك وللعملاء عند اختيار فريقهم</p>
       <p class="pending-note hidden" id="ph-pending-note"></p>
       <div class="lib-access-box hidden" id="ph-lib-access-box">
         <label class="field-label" data-t="lib_access_mine_label">المكتبات المتاحة ليك</label>
@@ -1410,10 +1456,10 @@
       <label class="field-label" data-t="pw_map">مكان الشغل على الخريطة</label>
       <input id="pw-map" type="url" maxlength="400" inputmode="url" data-t-ph="pw_map_ph">
       <div class="pw-map-row">
-        <button type="button" class="secondary btn-ic" id="pw-locate-btn"><span class="glyph-slot" data-glyph="pin"></span><span data-t="pw_locate">حدد مكاني دلوقتي</span></button>
+        <button type="button" class="secondary btn-ic" id="pw-locate-btn"><span class="glyph-slot" data-glyph="pin"></span><span data-t="pw_locate">حدّد موقعي الآن</span></button>
         <button type="button" class="link hidden" id="pw-map-clear" data-t="pw_map_clear">شيل المكان</button>
       </div>
-      <p class="hint-text" id="pw-map-status" data-t="pw_map_hint">الزق لينك جوجل ماب لمكان الشغل، أو دوس «حدد مكاني» وإنت في الجيم/العيادة. حط مكان الشغل مش البيت — المكان بيظهر للعملاء.</p>
+      <p class="hint-text" id="pw-map-status" data-t="pw_map_hint">الصق رابط خرائط جوجل لموقع العمل، أو اضغط «حدّد موقعي» وأنت في الصالة/العيادة. أدخل موقع العمل لا المنزل — الموقع يظهر للعملاء.</p>
       <label class="field-label" data-t="pw_days">أيام تواجدك</label>
       <div class="pw-days" id="pw-days"></div>
       <div class="row">
@@ -1468,7 +1514,7 @@
 
     <div class="add-box" id="class-exercises-box">
       <h3 data-t="class_exercises_title">تمارين الكلاس</h3>
-      <p class="or" data-t="class_exercises_hint">أي حد يقدر يشوفها ويعملها حتى لو مش حاضر الكلاس</p>
+      <p class="or" data-t="class_exercises_hint">يمكن لأي شخص رؤيتها وأدائها حتى لو لم يكن حاضرًا في الحصة</p>
       <button type="button" id="class-add-exercise-btn" class="secondary" data-t="add_from_library_btn">+ أضف من المكتبة</button>
       <ul id="class-exercises-list"></ul>
     </div>
@@ -1506,7 +1552,7 @@
         <p class="message" id="ch-gate-message"></p>
       </div>
       <div class="ch-note hidden" id="ch-note"></div>
-      <button type="button" class="ch-open" id="ch-open-btn" data-t="coach_health_open">شوف الاحتياطات وعلامات التوقّف ›</button>
+      <button type="button" class="ch-open" id="ch-open-btn" data-t="coach_health_open">اطّلع على الاحتياطات وعلامات التوقف ›</button>
     </div>
 
     <!-- ====== ظروف العميل: أيامه ووجباته ونومه في سطر واحد ====== -->
@@ -1529,7 +1575,7 @@
           <span class="advisor-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"></path></svg></span>
           <div>
             <strong data-t="adv_title">مستشار البرامج</strong>
-            <p class="hint-text" id="advisor-sub">بيقترح برنامج من مكتبة التمارين على حسب بيانات العميل — من غير اسمه. إنت اللي بتراجع وتعدّل وتحفظ.</p>
+            <p class="hint-text" id="advisor-sub">يقترح برنامجًا من مكتبة التمارين حسب بيانات العميل — دون اسمه. وأنت من يراجع ويعدّل ويحفظ.</p>
           </div>
         </div>
         <button type="button" class="secondary" id="advisor-open-btn" data-t="adv_open">اسأل المستشار</button>
@@ -1538,11 +1584,11 @@
           <div class="advisor-log" id="advisor-log"></div>
           <div class="advisor-send">
             <textarea id="advisor-input" rows="2" data-t-ph="adv_ph"></textarea>
-            <button type="button" id="advisor-send-btn" data-t="adv_send">ابعت</button>
+            <button type="button" id="advisor-send-btn" data-t="adv_send">أرسل</button>
           </div>
           <p class="message" id="advisor-msg"></p>
           <div class="row">
-            <button type="button" class="secondary hidden" id="advisor-undo-btn" data-t="adv_undo">رجّع البرنامج اللي كان</button>
+            <button type="button" class="secondary hidden" id="advisor-undo-btn" data-t="adv_undo">أعِد البرنامج السابق</button>
             <button type="button" class="secondary" id="advisor-close-btn" data-t="adv_close">اقفل</button>
           </div>
           <p class="hint-text" data-t="adv_privacy"></p>
@@ -1712,7 +1758,7 @@
       <!-- أجهزة العلاج الطبيعي: جوه تبويب العلاج الطبيعي -->
       <div class="add-box hidden" id="modality-box">
         <h3 data-t="modality_title">أجهزة العلاج الطبيعي</h3>
-        <p class="hint-text" data-t="modality_hint">مرجع للإعدادات وموانع الاستعمال. اختار جهاز تشوف بروتوكولاته، وتقدر تضيف الجلسة لخطة العميل.</p>
+        <p class="hint-text" data-t="modality_hint">مرجع للإعدادات وموانع الاستعمال. اختر جهازًا لرؤية بروتوكولاته، ويمكنك إضافة الجلسة إلى خطة العميل.</p>
         <div class="mod-chips" id="modality-chips"></div>
         <div id="modality-detail"></div>
         <div id="modality-plan"></div>
@@ -1753,7 +1799,7 @@
       <!-- مكتبة برامج التغذية: تطبّق برنامج كامل على الأسبوع بدوسة -->
       <div class="add-box" id="nut-lib-box">
         <h3 data-t="nut_lib_title">مكتبة برامج التغذية</h3>
-        <p class="hint-text" data-t="nut_lib_hint">اختار برنامج قريب من حالة عميلك، طبّقه، وبعدين عدّل الكميات عليه. الأرقام اللي جنب كل برنامج محسوبة من الأكل اللي جواه فعلًا.</p>
+        <p class="hint-text" data-t="nut_lib_hint">اختر برنامجًا قريبًا من حالة عميلك، وطبّقه، ثم عدّل الكميات عليه. الأرقام بجانب كل برنامج محسوبة من الطعام الذي يحتويه فعلاً.</p>
         <div class="nutprog-grid" id="nut-lib-grid"></div>
         <p class="message" id="nut-lib-message"></p>
       </div>
@@ -1792,7 +1838,7 @@
       <div class="add-box">
         <h3><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="9" width="17.6" height="6" rx="3" transform="rotate(-38 12 12)"></rect><line x1="12" y1="8" x2="12" y2="16" transform="rotate(-38 12 12)"></line></svg><span data-t="supp_plan_title">المكملات والفيتامينات</span></h3>
         <ul class="supp-plan-list" id="supp-plan-list"></ul>
-        <p class="message" id="supp-plan-empty" data-t="supp_plan_empty">مفيش مكملات في الخطة — افتح المكتبة واختار اللي محتاجه</p>
+        <p class="message" id="supp-plan-empty" data-t="supp_plan_empty">لا توجد مكملات في الخطة — افتح المكتبة واختر ما تحتاجه</p>
         <button id="open-supplements-btn" class="secondary icon-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"></rect><line x1="9" y1="9" x2="15" y2="15"></line></svg><span data-t="open_supp_library">مكتبة المكملات</span></button>
       </div>
 
@@ -1849,7 +1895,7 @@
   <div class="card hidden" id="supplements-screen">
     <button id="supp-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
     <h2 data-t="supp_library">مكتبة المكملات والفيتامينات</h2>
-    <p class="supp-disclaimer"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 21.4 20H2.6L12 3.6z"></path><line x1="12" y1="9.6" x2="12" y2="14.2"></line><line x1="12" y1="16.8" x2="12" y2="16.82"></line></svg><span data-t="supp_disclaimer">المكتبة دي مرجع تعليمي مش وصفة طبية. أي عميل عنده حالة مرضية أو بياخد دوا أو حامل — لازم يرجع لطبيب أو أخصائي تغذية إكلينيكي قبل أي مكمل.</span></p>
+    <p class="supp-disclaimer"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 21.4 20H2.6L12 3.6z"></path><line x1="12" y1="9.6" x2="12" y2="14.2"></line><line x1="12" y1="16.8" x2="12" y2="16.82"></line></svg><span data-t="supp_disclaimer">هذه المكتبة مرجع تعليمي وليست وصفة طبية. أي عميل لديه حالة مرضية أو يتناول دواءً أو حامل — عليه مراجعة طبيب أو أخصائي تغذية إكلينيكي قبل أي مكمل.</span></p>
     <input id="supp-search" data-t-ph="supp_search_ph">
     <div class="chips" id="supp-chips"></div>
     <p class="message" id="supp-message"></p>
@@ -1892,7 +1938,7 @@
   <div class="card hidden" id="mylib-screen">
     <button id="mylib-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
     <h2 data-t="mylib_title">مكتبتي الخاصة</h2>
-    <p class="or" data-t="mylib_hint">التمارين اللي بتضيفها هنا بتفضل محفوظة ليك</p>
+    <p class="or" data-t="mylib_hint">التمارين التي تضيفها هنا تبقى محفوظة لك</p>
 
     <ul id="mylib-list"></ul>
 
@@ -1965,7 +2011,7 @@
       <p class="message" id="cyc-message"></p>
     </div>
 
-    <!-- تأكيد الإيميل من غير ما نقفل عليه — ٣ أيام سماح -->
+    <!-- تأكيد الإيميل من غير ما نقفل عليه — 3 أيام سماح -->
     <div class="verify-banner hidden" id="verify-banner" role="status"></div>
     <!-- كاشف توافق الإشعارات: بيظهر بس لو الجهاز ده مش هيستقبل إشعارات -->
     <div class="hint-banner push-compat-banner hidden" id="push-compat-banner" role="status"></div>
@@ -2017,7 +2063,7 @@
       <div class="home-tiles" id="home-tiles"></div>
       <div class="home-extra-links">
         <button type="button" class="link tour-replay" id="tour-replay-client"><span class="glyph-slot" data-glyph="compass"></span><span data-t="tour_replay">جولة سريعة في البرنامج</span></button>
-        <a class="feedback-link" id="feedback-link" href="https://forms.gle/WBHT9jmdH14nnj756" target="_blank" rel="noopener"><span class="glyph-slot" data-glyph="mail"></span><span data-t="feedback_btn">ابعت رأيك في ADAM</span></a>
+        <a class="feedback-link" id="feedback-link" href="https://forms.gle/WBHT9jmdH14nnj756" target="_blank" rel="noopener"><span class="glyph-slot" data-glyph="mail"></span><span data-t="feedback_btn">أرسل رأيك في ADAM</span></a>
       </div>
     </div>
 
@@ -2096,7 +2142,7 @@
       <div class="add-box hidden" id="cnut-supp-box">
         <h3><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="9" width="17.6" height="6" rx="3" transform="rotate(-38 12 12)"></rect><line x1="12" y1="8" x2="12" y2="16" transform="rotate(-38 12 12)"></line></svg><span data-t="supp_plan_title">المكملات والفيتامينات</span></h3>
         <ul class="supp-plan-list" id="cnut-supp-list"></ul>
-        <p class="supp-disclaimer" data-t="supp_client_note">دي المكملات اللي مدربك حددهالك. لو بتاخد أي دوا أو عندك حالة مرضية، اسأل دكتورك الأول.</p>
+        <p class="supp-disclaimer" data-t="supp_client_note">هذه المكملات التي حدّدها لك مدربك. إن كنت تتناول أي دواء أو لديك حالة مرضية، فاسأل طبيبك أولًا.</p>
       </div>
     </div>
 
@@ -2134,7 +2180,7 @@
     <!-- ============ استشارة: العميل يطلب ويقرا رد فريقه ============ -->
     <div id="client-consult" class="hidden">
       <h3 data-t="client_consult_ask_title">اطلب استشارة</h3>
-      <p class="or" data-t="client_consult_ask_hint">اختار المتخصص واكتب سؤالك أو شكوتك — هيوصله ويرد عليك هنا</p>
+      <p class="or" data-t="client_consult_ask_hint">اختر المتخصص واكتب سؤالك أو شكواك — ستصل إليه وسيرد عليك هنا</p>
       <select id="client-consult-provider"></select>
       <textarea id="client-consult-text" rows="4" data-t-ph="client_consult_text_ph"></textarea>
       <div id="client-consult-files"></div>
@@ -2152,7 +2198,7 @@
       <div class="row" id="store-cat-filter">
         <select id="store-category-filter"></select>
       </div>
-      <p class="empty hidden" id="store-empty-msg" data-t="store_empty">لسه مفيش منتجات في المتجر</p>
+      <p class="empty hidden" id="store-empty-msg" data-t="store_empty">لا توجد منتجات في المتجر بعد</p>
       <div class="grid" id="store-grid"></div>
 
       <div class="add-box hidden" id="store-cart-box">
@@ -2309,7 +2355,7 @@
     <div id="progress-tests" class="hidden">
       <div class="add-box">
         <h3 data-t="pt_title">نتايج الاختبارات</h3>
-        <p class="hint-text" data-t="pt_hint">كل اختبار اتعمل والتقدير بتاعه حسب المعايير العالمية لسنك ونوعك</p>
+        <p class="hint-text" data-t="pt_hint">كل اختبار أُجري وتقديره وفق المعايير العالمية لعمرك ونوعك</p>
         <div id="pt-list"></div>
       </div>
     </div>
@@ -2332,7 +2378,7 @@
           <div class="hidden" id="wr-strava-on">
             <p class="wr-strava-ok"><span class="glyph-slot" data-glyph="check"></span><span data-t="wr_strava_connected">Strava مربوط</span></p>
             <div class="row">
-              <button type="button" class="secondary" id="wr-strava-sync" data-t="wr_strava_sync">زامن دلوقتي</button>
+              <button type="button" class="secondary" id="wr-strava-sync" data-t="wr_strava_sync">زامن الآن</button>
               <button type="button" class="secondary" id="wr-strava-off" data-t="wr_strava_disconnect">افصل Strava</button>
             </div>
           </div>
@@ -2358,7 +2404,7 @@
           <select id="pp-pose"></select>
         </div>
         <label class="file-pick">
-          <span data-t="pp_pick">اختار صورة وارفعها</span>
+          <span data-t="pp_pick">اختر صورة وارفعها</span>
           <input type="file" id="pp-file" accept="image/*" multiple>
         </label>
         <p class="message" id="pp-message"></p>
@@ -2507,7 +2553,7 @@
         <button type="button" class="picker-close" id="safety-close" data-t-title="focus_close"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div class="safety-body" id="safety-body"></div>
-      <p class="safety-disclaimer" data-t="safety_disclaimer">الكلام ده إرشادات عامة للتمرين مع حالتك — مش تشخيص ولا علاج ولا بديل عن دكتورك. أي قرار في الدوا أو الجرعة أو التحاليل قرار الطبيب وحده.</p>
+      <p class="safety-disclaimer" data-t="safety_disclaimer">هذا الكلام إرشادات عامة للتمرين مع حالتك — ليس تشخيصًا ولا علاجًا ولا بديلًا عن طبيبك. أي قرار في الدواء أو الجرعة أو التحاليل قرار الطبيب وحده.</p>
     </div>
   </div>
 
@@ -2529,7 +2575,7 @@
       <p class="eng-cel-body" id="eng-cel-body"></p>
       <div class="eng-cel-actions">
         <button type="button" class="eng-share-btn hidden" id="eng-cel-share" data-t="eng_share_card">شارك إنجازك ستوري</button>
-        <button type="button" class="eng-cel-ok" id="eng-cel-ok" data-t="eng_ok">تمام</button>
+        <button type="button" class="eng-cel-ok" id="eng-cel-ok" data-t="eng_ok">حسنًا</button>
       </div>
     </div>
   </div>
@@ -2672,7 +2718,7 @@
         <a class="fx-open hidden" id="fx-open" target="_blank" rel="noopener noreferrer" data-t="fx_open_ext">افتح في التطبيق</a>
       </div>
 
-      <button type="button" class="focus-log-toggle" id="focus-log-toggle" data-t="log_actual_btn">سجّل اللي عملته فعلًا</button>
+      <button type="button" class="focus-log-toggle" id="focus-log-toggle" data-t="log_actual_btn">سجّل ما فعلته فعليًا</button>
       <div class="per-set-box hidden" id="focus-log-box"></div>
     </div>
 
@@ -2707,8 +2753,37 @@
   <script src="adam-v5.js"></script>
   <script src="adam-print.js"></script>
   <script src="adam-home.js"></script>
-  <script src="adam-v6.js"></script>
-  <script src="adam-v6-data.js"></script>
+  <script src="adam.js"></script>
+  <script src="name-overrides.js"></script>
+  <script src="adam-screens.js"></script>
+  <script src="adam-v6-book.js"></script>
+  <script src="adam-data.js"></script>
+  <script src="adam-v6-plus.js"></script>
+  <script src="adam-v6-coach-program.js"></script>
+  <script src="adam-v6-client.js"></script>
+  <script src="adam-v6-clients.js"></script>
+  <script src="adam-admin-v6.js"></script>
+  <script src="adam-v6-health.js"></script>
+  <script type="module" src="adam-coach.js"></script>
+  <script type="module" src="adam-v6-social.js"></script>
+  <script src="adam-plan.js"></script>
+  <script src="adam-v6-home.js"></script>
+  <script src="adam-router.js"></script>
+  <script src="/adam-plus-tabs.js" defer></script>
+  <!-- مين اللي داخل: بنقرا حالة تسجيل الدخول من نفس نسخة Firebase -->
+  <script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import { firebaseConfig } from './firebase-config.js';
+  try {
+    var app = initializeApp(firebaseConfig);
+    onAuthStateChanged(getAuth(app), function (u) {
+      window.__ADAM_SIGNED_IN = !!u;
+      window.__ADAM_USER_EMAIL = (u && u.email) || '';
+      try { window.dispatchEvent(new CustomEvent('adam:auth', { detail: { signedIn: !!u } })); } catch (e2) {}
+    });
+  } catch (e) { window.__ADAM_SIGNED_IN = false; }
+  </script>
   <!-- ربط v6: بيتركّب في مكان شاشة العميل لما تفتح، على نفس بياناتها. مفيش طبقة تجربة ولا زرار رجوع. -->
   <div id="adam-v6-mount" hidden></div>
   <script>
@@ -2742,6 +2817,23 @@
     function fallback(why) {
       if (failed) return;
       failed = true;
+      /* العطل يبان: سبب حقيقي في الكونسول + بانر صغير للمستخدم.
+         الرجوع للشاشة القديمة بيفضل زي ما هو — بس مش في صمت. */
+      try {
+        console.error('[adam-v6] رجعنا للشاشة القديمة — السبب: ' + why);
+        var bn = document.getElementById('adam-v6-fail');
+        if (!bn) {
+          bn = document.createElement('div');
+          bn.id = 'adam-v6-fail';
+          bn.setAttribute('role', 'status');
+          bn.style.cssText = 'position:fixed;z-index:9999;inset-inline:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:9px 12px;border-radius:12px;background:#3a1d22;border:1px solid #7b2f38;color:#ffd9dd;font:600 11.5px/1.5 inherit;font-family:inherit;text-align:start;';
+          bn.textContent = (document.documentElement.lang === 'en')
+            ? 'The new screens did not load (' + why + '). Showing the old screen.'
+            : 'الشاشات الجديدة ماتحمّلتش (' + why + '). بنعرض الشاشة القديمة.';
+          document.body.appendChild(bn);
+          setTimeout(function () { if (bn && bn.parentNode) bn.parentNode.removeChild(bn); }, 12000);
+        }
+      } catch (e0) {}
       if (watchdog) { clearTimeout(watchdog); watchdog = 0; }
       if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
       mounted = false;
@@ -2757,13 +2849,23 @@
       try { console.warn('[adam-v6] رجعنا للشاشة القديمة: ' + why); } catch (e) {}
     }
     /* الشبكة شغالة طول الجلسة، مش وقت المونت بس */
+    /* بتمسك أعطال v6 بس. أي خطأ من سكريبت تاني (شبكة، Firebase، امتداد)
+       مكانش لازم يرجّع الشكل القديم في نص الجلسة. */
+    function v6Src(x) {
+      return !!x && /adam-v6|adam-plus/.test(String(x));
+    }
     window.addEventListener('error', function (ev) {
       if (!document.body.classList.contains('v6-on')) return;
       if (!ev || !ev.message) return;   /* أخطاء تحميل صورة أو ملف مش أعطال كود */
+      if (/ResizeObserver loop/i.test(ev.message)) return;
+      if (!v6Src(ev.filename) && !v6Src(ev.message)) return;
       fallback('error');
     });
-    window.addEventListener('unhandledrejection', function () {
+    window.addEventListener('unhandledrejection', function (ev) {
       if (!document.body.classList.contains('v6-on')) return;
+      var r = ev && ev.reason;
+      var st = (r && (r.stack || r.message)) || '';
+      if (!v6Src(st)) return;
       fallback('unhandledrejection');
     });
     function mount(data) {
@@ -2777,6 +2879,10 @@
       try {
         window.AdamV6.mount(host, opts);
         if (!host.querySelector('.v6-body')) throw new Error('رندر فاضي');
+        /* طبقة الرئيسية بترسم شاشتها فوق هيكل v6 من غير ما تمسح الـhooks */
+        if (window.AdamV6Router && typeof window.AdamV6Router.mountHome === 'function') {
+          try { window.AdamV6Router.mountHome(host, { screen: 'home-layer', data: opts.data, freeze: true }); } catch (eH) {}
+        }
       } catch (e) { fallback('mount'); return; }
       document.body.classList.add('v6-on');
       mounted = true;
@@ -2784,9 +2890,12 @@
     }
     function open() {
       if (failed || mounted) return;
+      /* شاشة ضيف (ترحيب/دخول/تسجيل/تأكيد/تجربة/فشل تحميل): مفيش يوزر ومفيش
+         بيانات، فبنرسم بالكائن الفاضي بدل ما نستنى جسر البيانات ونرجع للقديم. */
+      if (window.__ADAM_V6_GUEST === true) { mount({}); return; }
       /* مفيش جسر بيانات: نرسم باللي عندنا على طول */
       if (!window.AdamV6Data || typeof window.AdamV6Data.load !== 'function') { mount(null); return; }
-      /* لو البيانات مارجعتش في ٨ ثواني، العميل يشوف شاشته القديمة بدل شاشة فاضية */
+      /* لو البيانات مارجعتش في 8 ثواني، العميل يشوف شاشته القديمة بدل شاشة فاضية */
       if (dataTimer) clearTimeout(dataTimer);
       dataTimer = setTimeout(function () { dataTimer = 0; if (!failed) fallback('data-timeout'); }, 8000);
       window.AdamV6Data.load().then(function (d) {
@@ -2821,9 +2930,18 @@
     });
     /* بنشيل طبقة v6 وبنفتح شاشة التطبيق القديمة بنفس مسار التطبيق */
     window.__adamV6Old = function (key) {
+      /* أي شاشة قديمة ليها مقابل v6 بتفتح الجديدة — مدخل واحد لكل المداخل */
+      if (window.__adamV6ForOld && window.__adamV6ForOld(key)) {
+        if (mounted && !failed) {
+          host.hidden = false;
+          document.body.classList.add('v6-on');
+          backBtn.hidden = false;
+        }
+        return true;
+      }
       var nav = window.__adamNav;
       if (!nav || !nav.go || typeof nav.go[key] !== 'function') {
-        try { console.warn('[adam-v6] مفيش مسار للشاشة: ' + key); } catch (e) {}
+        try { console.warn('[adam-v6] لا يوجد مسار للشاشة: ' + key); } catch (e) {}
         return false;
       }
       document.body.classList.remove('v6-on');
@@ -2835,9 +2953,19 @@
 
     /* بيتفاعل مع تغيّر الحالة بس — مش مع كل تغيير على كلاس body،
        لأن body بيتغيّر كتير وبالتالي كان بيرجع لنفسه في حلقة. */
+    /* v6 هو التطبيق لكل واحد داخل — عميل أو مدرب أو أونر.
+       المانع الوحيد: مفيش يوزر مسجّل. */
+    function signedIn() {
+      if (window.__ADAM_SIGNED_IN === true) return true;
+      /* التطبيق القديم قرّر إن الشاشة دي ليها مقابل في v6 (ترحيب/دخول/تسجيل/
+         تأكيد/تجربة/فشل تحميل) — v6 بيتفتح وياخدها. */
+      if (window.__ADAM_V6_FORCE === true) return true;
+      /* احتياط: التطبيق فتح شاشة العميل قبل ما حالة الدخول توصل */
+      return document.body.classList.contains('on-client');
+    }
     var lastOn = null;
     function check() {
-      var on = document.body.classList.contains('on-client');
+      var on = signedIn();
       if (on === lastOn) return;
       lastOn = on;
       if (on) {
@@ -2846,14 +2974,50 @@
           pending = true;
           setTimeout(function () {
             pending = false;
-            if (!mounted && !failed && document.body.classList.contains('on-client')) open();
+            if (!mounted && !failed && signedIn()) open();
           }, 0);
         }
       } else if (mounted) { host.hidden = true; document.body.classList.remove('v6-on'); }
       /* زرار الرجوع يختفي أول ما نرجع للتصميم الجديد أو نوصل شاشة دخول */
       if (on || document.body.classList.contains('on-welcome')) hideBack();
     }
+    /* ترجمة قرارات التطبيق القديم لشاشات v6. مش بيفتح غير لما الشاشة
+       تكون مسجّلة فعلاً، ولو حصل أي خطأ التطبيق القديم بيفضل شغّال زي ما هو. */
+    var GUEST = { 'c-welcome': 1, 'c-login': 1, 'c-signup': 1, 'c-verify': 1, 'c-trial': 1, 'c-form': 1, 'c-loadfail': 1 };
+    var V6_FOR = {
+      'welcome-screen': 'c-welcome', 'login-screen': 'c-login', 'signup-screen': 'c-signup',
+      'onboarding-screen': 'c-form', 'trial-ended-screen': 'c-trial',
+      'verify-screen': 'c-verify', 'load-error-screen': 'c-loadfail'
+    };
+    var wantV6 = '', v6Try = 0, v6Timer = 0;
+    function tryV6() {
+      if (!wantV6 || failed) { if (v6Timer) { clearInterval(v6Timer); v6Timer = 0; } return; }
+      var reg = window.ADAMV6_SCREENS;
+      /* الملفات بتسجّل شاشاتها على load، والتطبيق بيقرر شاشته الأولى قبل كده */
+      if (!reg || !reg[wantV6] || !window.AdamV6Router) {
+        if (++v6Try > 60) { clearInterval(v6Timer); v6Timer = 0; }
+        return;
+      }
+      if (!mounted && !pending) {
+        pending = true;
+        setTimeout(function () { pending = false; if (!mounted && !failed) open(); }, 0);
+        return;
+      }
+      if (mounted && window.AdamV6Router.open(wantV6)) { clearInterval(v6Timer); v6Timer = 0; v6Try = 0; }
+    }
+    window.__adamV6For = function (id) {
+      if (id === 'client-screen') { wantV6 = ''; window.__ADAM_V6_GUEST = false; return; }
+      var k = V6_FOR[id];
+      if (!k || failed) return;
+      wantV6 = k;
+      window.__ADAM_V6_FORCE = true;
+      window.__ADAM_V6_GUEST = !!GUEST[k];
+      if (!v6Timer) v6Timer = setInterval(tryV6, 120);
+      tryV6();
+    };
+
     new MutationObserver(check).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('adam:auth', check);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
   })();
   </script>
@@ -2865,7 +3029,7 @@
   </div>
   <noscript><style>#boot-splash{display:none}</style></noscript>
   <script>
-    /* أمان: لو جافاسكريبت التطبيق اتأخر لأي سبب، الساتر بيختفي لوحده بعد ١٢ ثانية */
+    /* أمان: لو جافاسكريبت التطبيق اتأخر لأي سبب، الساتر بيختفي لوحده بعد 12 ثانية */
     setTimeout(function () {
       var s = document.getElementById('boot-splash');
       if (s && !s.classList.contains('done')) { s.classList.add('done'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 450); }
