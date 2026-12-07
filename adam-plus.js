@@ -1768,7 +1768,7 @@ function viewShare(body) {
   if (!S.link) h += '<div class="ap-actions"><button type="button" class="ap-btn" id="sh-make">' + esc(L('اعمل اللينك', 'Create the link')) + '</button></div>';
   else {
     h += '<label class="ap-q"><b>' + esc(L('اللينك (ابعته على واتساب)', 'Link (send it on WhatsApp)')) + '</b><input type="text" id="sh-link" readonly value="' + esc(S.link) + '"></label>';
-    h += '<p class="ap-p">' + esc(L('بيبدأ الساعة ', 'Starts at ') + new Date(S.t0).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + '</p>';
+    h += '<p class="ap-p">' + esc(L('بيبدأ الساعة ', 'Starts at ') + new Date(S.t0).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' })) + '</p>';
     h += '<div class="ap-actions"><button type="button" class="ap-btn" id="sh-share">' + esc(L('شارك', 'Share')) + '</button><button type="button" class="ap-btn ghost" id="sh-copy">' + esc(L('انسخ', 'Copy')) + '</button><button type="button" class="ap-btn ghost" id="sh-join">' + esc(L('ابدأ العد معاهم', 'Count down with them')) + '</button></div>';
   }
   h += '</div><div class="ap-note">' + esc(L('يجب أن يفتح الجميع الرابط قبل وقت البداية، وساعة الهاتف مضبوطة تلقائيًا. من يفتحه متأخرًا ينضم من الموضع الذي وصل إليه الفريق.', 'Everyone should open the link before the start time, with their phone clock set automatically. Late joiners jump in where the group is.')) + '</div>';
@@ -1795,7 +1795,7 @@ function viewJoin(body) {
     const b = $('#jn-go', body); if (b) { b.style.display = st === 'over' ? 'none' : ''; b.textContent = st === 'wait' ? L('جهّز نفسك وانتظر', 'Get ready and wait') : L('انضم الآن', 'Join now'); }
     return st;
   };
-  body.innerHTML = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-card ap-win" style="text-align:center"><b style="font-size:18px">' + esc(J.title || L('تمرين جماعي', 'Group workout')) + '</b><p class="ap-p">' + esc(L('المدة الكلية ', 'Total ') + fmtT(total) + ' · ' + L('يبدأ ', 'starts ') + new Date(J.t0).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + '</p><div id="ap-jbox"></div><div class="ap-actions"><button type="button" class="ap-btn" id="jn-go"></button><button type="button" class="ap-btn ghost" id="jn-solo">' + esc(L('ابدأ لوحدي من الأول', 'Start alone from the beginning')) + '</button></div></div>';
+  body.innerHTML = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-card ap-win" style="text-align:center"><b style="font-size:18px">' + esc(J.title || L('تمرين جماعي', 'Group workout')) + '</b><p class="ap-p">' + esc(L('المدة الكلية ', 'Total ') + fmtT(total) + ' · ' + L('يبدأ ', 'starts ') + new Date(J.t0).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' })) + '</p><div id="ap-jbox"></div><div class="ap-actions"><button type="button" class="ap-btn" id="jn-go"></button><button type="button" class="ap-btn ghost" id="jn-solo">' + esc(L('ابدأ لوحدي من الأول', 'Start alone from the beginning')) + '</button></div></div>';
   let armed = false;
   const go2 = (seek) => { clearInterval(viewJoin._t); const steps = J.steps; sub.join = null; startSteps(steps, J.title, { big: true, seek: seek }); };
   paint();

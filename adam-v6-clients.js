@@ -180,13 +180,16 @@
   /* بلاغات الإصابة والاستشارات وطلبات الإخلاء اللي لسه بانتظار رد المدرب */
   function loadCounts(c) {
     var jobs = [
-      ['injuries', 'inj'], ['consults', 'con'], ['clearance', 'clr']
+      ['injuryReports', 'inj', ''], ['consultRequests', 'con', 'consult'], ['consultRequests', 'clr', 'clearance']
     ].map(function (j) {
       return c.F.getDocs(c.F.collection(c.db, j[0])).then(function (snap) {
         var out = {};
         snap.docs.forEach(function (d) {
           var v = d.data() || {};
           if ((v.status || 'pending') === 'answered') return;
+          var k = String(v.kind || '');
+          if (j[2] === 'clearance') { if (k !== 'clearance') return; }
+          else if (j[2] === 'consult') { if (k === 'clearance') return; }
           var em = String(v.clientEmail || '').toLowerCase();
           if (em) out[em] = (out[em] || 0) + 1;
         });

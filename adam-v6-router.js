@@ -531,7 +531,7 @@
     'injury':'injury', 'med-library':'medlib', 'rehab':'rehab', 'physio':'physio',
     'calc':'calculators', 'calculators':'calculators',
     'food':'c-food-lib', 'clients':'clients',
-    'progress':'progress2', 'adherence':'adherence', 'activity':'adherence',
+    'progress':'progress2', 'adherence':'adherence',
     'supplements':'supplements', 'clearance':'clearance'
   };
 

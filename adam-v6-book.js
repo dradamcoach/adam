@@ -1329,7 +1329,7 @@
       back: 'home'
     });
     if (d.flash) out += flash(d.flash, d.flashErr);
-    out += '<div class="bk-clh"><img src="assets/v6/book/s-consult_visit.jpg" alt="">' +
+    out += '<div class="bk-clh"><img src="assets/v6/book/s-consult_visit.jpg" alt="" onerror="this.parentNode.removeChild(this)">' +
       '<span class="bk-clh-n">' + L('كشف واستشارة', 'Consultation visit') + '</span></div>';
     var bits = [];
     if (d.providerName) bits.push('<b>' + esc(d.providerName) + '</b>');
