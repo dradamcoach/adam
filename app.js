@@ -287,10 +287,10 @@ const TEXT = {
     sq_load_kg: 'الوزن كجم',
     sq_mark_done: "أكملته",
     sq_f_minutes: "الدقائق",
-    sq_f_rpe: 'المجهود ١-١٠',
+    sq_f_rpe: 'المجهود 1-10',
     sq_f_hr: 'متوسط النبض',
     sq_f_kcal: 'الحرق (سعر)',
-    sq_rpe_hint: "المجهود: ١ سهل جدًا و١٠ أقصى مجهود. أدخل النبض والحرق من ساعتك إن توفرت (اختياري).",
+    sq_rpe_hint: "المجهود: 1 سهل جدًا و10 أقصى مجهود. أدخل النبض والحرق من ساعتك إن توفرت (اختياري).",
     sq_board: "الفريق الآن",
     sq_board_sum: "بدأ {a} من {n} اليوم",
     sq_not_started: "لم يبدأ بعد",
@@ -305,12 +305,12 @@ const TEXT = {
     sq_add_phase: "أضف مرحلة",
     sq_save_season: 'احفظ الموسم',
     sq_saved: "تم الحفظ، وسيظهر البرنامج الجديد للاعبين.",
-    sq_acwr_hint: "الحمل = المجهود × الدقائق. ACWR = حمل آخر ٧ أيام ÷ المتوسط الأسبوعي في آخر ٤ أسابيع. أعلى من ١٫٥ = زيادة مفاجئة وخطر إصابة، وأقل من ٠٫٨ = انخفاض الحمل.",
-    sq_p_sessions: '{n} جلسة في ٤ أسابيع',
-    sq_p_acute: 'حمل ٧ أيام {n}',
+    sq_acwr_hint: "النسبة = حمل آخر 7 أيام ÷ متوسط الأسبوع في آخر 4 أسابيع. الحمل = المجهود × الدقائق.",
+    sq_p_sessions: '{n} جلسة في 4 أسابيع',
+    sq_p_acute: 'حمل 7 أيام {n}',
     sq_p_chronic: 'متوسط أسبوعي {n}',
     sq_p_nodata: "لا توجد بيانات كافية بعد",
-    sq_flag_ok: 'تمام',
+    sq_flag_ok: 'حسنًا',
     sq_flag_high: 'حمل عالي',
     sq_flag_low: "حمل منخفض",
     sq_remove_member: "احذفه من الفريق",
@@ -318,11 +318,11 @@ const TEXT = {
     sq_add_btn: "أضف",
     sq_s_sessions: "جلسة هذا الموسم",
     sq_s_reps: 'عدّة',
-    sq_s_load7: 'حمل ٧ أيام',
+    sq_s_load7: 'حمل 7 أيام',
     sq_me_flag_ok: "حملك التدريبي متوازن، استمر.",
     sq_me_flag_high: "زاد حملك التدريبي فجأة هذا الأسبوع. نم جيدًا، واشرب الماء، وأخبر مدربك إذا شعرت بتعب أو ألم.",
     sq_me_flag_low: "حملك أقل من المعتاد. إذا كان هناك سبب (إصابة أو ظروف)، فأخبر مدربك.",
-    sq_weekly_load: 'حملك في آخر ٦ أسابيع',
+    sq_weekly_load: 'حملك في آخر 6 أسابيع',
     sq_this_week: "هذا",
     sq_weeks_ago: '-{n}',
     sq_home_kicker: 'فريقي · {name}',
@@ -397,13 +397,13 @@ const TEXT = {
     pl_saved: "تم الحفظ، وسيظهر زر الأغاني للعميل أعلى تمرينه.",
     pl_removed: "حُذفت القائمة.",
     f4_title: "أسبوعك الأول معنا",
-    f4_day: 'يوم {n} من ٧',
+    f4_day: 'يوم {n} من 7',
     f4_s1: "تعرّف على برنامجك",
     f4_b1: "افتح برنامج اليوم واطّلع على التمارين، دون تنفيذ أي منها بعد.",
     f4_s2: 'أول تمرين',
-    f4_b2: "نفّذ تمرينك الأول اليوم، ولو لمدة ١٠ دقائق فقط. البداية هي أهم خطوة.",
+    f4_b2: "نفّذ تمرينك الأول اليوم، ولو لمدة 10 دقائق فقط. البداية هي أهم خطوة.",
     f4_s3: "أرسل فيديو الأداء إلى مدربك",
-    f4_b3: "صوّر نفسك لمدة ١٠–١٥ ثانية أثناء أداء تمرين أساسي من برنامجك، وأرسله إلى مدربك في المحادثة لمراجعة الأداء وضبط الأوزان.",
+    f4_b3: "صوّر نفسك لمدة 10–15 ثانية أثناء أداء تمرين أساسي من برنامجك، وأرسله إلى مدربك في المحادثة لمراجعة الأداء وضبط الأوزان.",
     f4_s4: "سجّل طعامك أو ماءك",
     f4_b4: "سجّل وجبة واحدة أو أكواب الماء اليوم ليساعدك فريقك.",
     f4_s5: "التمرين الثاني",
@@ -702,7 +702,7 @@ const TEXT = {
     calc_km: 'كم',
     calc_mi: 'ميل',
     calc_need_numbers: "أدخل أرقامًا صحيحة",
-    calc_hr_range: "يجب أن يكون السن بين ٥ و١٠٠، ونبض الراحة بين ٢٠ و٢٠٠ وأقل من أقصى نبض.",
+    calc_hr_range: "يجب أن يكون السن بين 5 و100، ونبض الراحة بين 20 و200 وأقل من أقصى نبض.",
     calc_unit_bad: 'اكتب رقم صفر أو أكبر.',
     act_level_sedentary: "قليل الحركة (عمل مكتبي)",
     act_level_light: 'نشاط خفيف (1-3 أيام/أسبوع)',
@@ -1109,7 +1109,7 @@ const TEXT = {
     pgtab_sessions: 'جلسات التمرين',
     sess_title: 'سجل الجلسات',
     sess_hint: 'كل جلسة تمرين اتحفظت بالتاريخ والمدة والحمل والسيتات. أي ألم سجله العميل بيظهر هنا، وتقدر تكتب ملاحظتك لكل جلسة.',
-    sess_empty: 'لسه مفيش جلسات محفوظة. أول ما العميل يخلص تمرين من التطبيق أو من شاشات ADAM+ الجديدة هتظهر هنا.',
+    sess_empty: 'لا توجد جلسات محفوظة بعد. ستظهر هنا عند إكمال العميل أول تمرين من التطبيق أو من شاشات ADAM+ الجديدة.',
     sess_duration: 'المدة',
     sess_volume: 'الحمل',
     sess_sets: 'سيت',
@@ -1117,7 +1117,7 @@ const TEXT = {
     sess_note_ph: 'ملاحظتك على الجلسة (بتظهر للعميل)',
     sess_note_save: 'حفظ الملاحظة',
     sess_note_saved: 'الملاحظة اتحفظت',
-    sess_no_sets: 'مفيش سيتات مسجلة',
+    sess_no_sets: 'لا توجد مجموعات مسجّلة',
     sess_last: 'آخر مرة',
     t_protein: 'بروتين',
     t_carbs: 'كارب',
@@ -1215,7 +1215,7 @@ const TEXT = {
     lead_interest_ph: "ما احتياجك؟ (اختياري)",
     lead_interest_label: "أحتاج إلى",
     lead_new: 'جديد',
-    daily_report_title: 'تقرير آخر ٢٤ ساعة',
+    daily_report_title: 'تقرير آخر 24 ساعة',
     daily_report_refresh: 'حدّث التقرير',
     daily_report_week: 'تقرير الأسبوع',
     daily_report_day: 'تقرير اليوم',
@@ -1232,8 +1232,8 @@ const TEXT = {
     report_alert_orders: '{n} طلب متجر جديد',
     report_all_clear: "لا توجد مهام بانتظارك، كل شيء مكتمل",
     report_generated_at: '{range} — آخر تحديث {time}',
-    report_range_day: 'آخر ٢٤ ساعة',
-    report_range_week: 'آخر ٧ أيام',
+    report_range_day: 'آخر 24 ساعة',
+    report_range_week: 'آخر 7 أيام',
     lead_accept_btn: 'اقبله كعميل',
     lead_accepted_btn: "قُبل كعميل",
     lead_needs_email: "يلزم بريد إلكتروني لإنشاء حساب له",
@@ -1263,8 +1263,8 @@ const TEXT = {
     pick_sport_template: '— اختر قالب —',
     sport_template_loaded: "حُمّل القالب على {day}",
     ring_move_label: 'إنجاز تمرين اليوم',
-    ring_exercise_label: 'أيام نشطة (٧ أيام)',
-    ring_stand_label: 'نشاط إضافي (٧ أيام)',
+    ring_exercise_label: 'أيام نشطة (7 أيام)',
+    ring_stand_label: 'نشاط إضافي (7 أيام)',
     log_activity: 'سجّل نشاطك',
     save_activity: '+ تسجيل النشاط',
     activity_history: 'سجل النشاط',
@@ -1457,12 +1457,12 @@ const TEXT = {
     ob_sleep_hours_label: "كم ساعة تنام في اليوم كاملًا؟",
     ob_sleep_hours_hint: "المجموع وليس فترة نوم واحدة. إذا كنت تنام ليلًا وتأخذ قيلولة، فاجمع المدتين",
     ob_sleep_blocks_label: "على كم فترة توزّع نومك؟",
-    sleep_h_lt5: 'أقل من ٥ ساعات',
-    sleep_h_5_6: "من ٥ إلى ٦",
-    sleep_h_6_7: "من ٦ إلى ٧",
-    sleep_h_7_8: "من ٧ إلى ٨",
-    sleep_h_8_9: "من ٨ إلى ٩",
-    sleep_h_gt9: "أكثر من ٩",
+    sleep_h_lt5: 'أقل من 5 ساعات',
+    sleep_h_5_6: "من 5 إلى 6",
+    sleep_h_6_7: "من 6 إلى 7",
+    sleep_h_7_8: "من 7 إلى 8",
+    sleep_h_8_9: "من 8 إلى 9",
+    sleep_h_gt9: "أكثر من 9",
     sleep_b_1: "مرة واحدة ليلًا",
     sleep_b_2: "مرتان، ليلًا وقيلولة",
     sleep_b_3plus: "ثلاث فترات أو أكثر خلال اليوم",
@@ -1585,7 +1585,7 @@ const TEXT = {
     story_fall_text: "إصابة؟ طبيب يشخّص، وعلاج طبيعي يخفّف الألم، وتأهيل يعيده إلى الملعب أقوى من قبل.",
     story_work_label: "عمل وحياة",
     story_work_title: "يستغرق العمل وقته كله",
-    story_work_text: "تمرين في ٢٠ دقيقة، وطعام يناسب يومه، وكشف واستشارة دون مغادرة مكتبه.",
+    story_work_text: "تمرين في 20 دقيقة، وطعام يناسب يومه، وكشف واستشارة دون مغادرة مكتبه.",
     story_family_label: "بيت وأسرة",
     story_family_title: "يبني أسرته",
     story_family_text: "تمرين لكليكما، وطعام للأسرة كلها، واستشارة عند الحاجة، وتبدأ الحكاية من جديد مع أول طفل.",
@@ -1603,14 +1603,14 @@ const TEXT = {
     tour_start: "لنبدأ",
     tour_next: "التالي",
     tour_back: "رجوع",
- tour_finish: "تمام",
+ tour_finish: "حسنًا",
     tour_skip: "تخطّي",
  tour_c_hi_e: "",
     tour_c_hi_t: "أهلًا بك في ADAM",
-    tour_c_hi_b: "جولة سريعة في ٣٠ ثانية للتعرّف على البرنامج. يمكنك تخطيها في أي وقت.",
+    tour_c_hi_b: "جولة سريعة في 30 ثانية للتعرّف على البرنامج. يمكنك تخطيها في أي وقت.",
  tour_c_rings_e: "",
     tour_c_rings_t: "حلقاتك اليومية",
-    tour_c_rings_b: "أكمل يوميًا ٣ حلقات: التمرين والطعام والماء. كل يوم تكملها يزيد سلسلتك ونقاطك ومستواك.",
+    tour_c_rings_b: "أكمل يوميًا 3 حلقات: التمرين والطعام والماء. كل يوم تكملها يزيد سلسلتك ونقاطك ومستواك.",
  tour_c_train_e: "",
     tour_c_train_t: "تمرينك",
     tour_c_train_b: "برنامجك يومًا بيوم. افتح التمرين، وشاهد الفيديو، وحدّد ما أنجزته.",
@@ -1673,7 +1673,7 @@ const TEXT = {
     ph_diagnosis: "التشخيص الوظيفي",
     ph_diagnosis_ph: "مثلًا: التهاب وتر فوق الشوكة في الكتف الأيمن",
     ph_goals: "أهداف العلاج (يقرؤها العميل)",
-    ph_goals_ph: "مثلًا: رفع ذراعه فوق رأسه دون ألم خلال ٤ أسابيع",
+    ph_goals_ph: "مثلًا: رفع ذراعه فوق رأسه دون ألم خلال 4 أسابيع",
     ph_total: "عدد الجلسات",
     ph_per_week: "جلسات في الأسبوع",
     ph_session_of: "الجلسة {n} من {total}",
@@ -1693,7 +1693,7 @@ const TEXT = {
     ph_rom_pick: "— الحركة —",
     ph_rom_add: "+ مدى حركة",
     ph_of_normal: "الطبيعي {n}°",
-    ph_mmt_title: "قوة العضلات (MMT من ٥)",
+    ph_mmt_title: "قوة العضلات (MMT من 5)",
     ph_muscle_ph: "العضلة أو المجموعة",
     ph_grade: "الدرجة",
     ph_mmt_add: "+ قوة عضلة",
@@ -1750,7 +1750,7 @@ const TEXT = {
     ph_client_empty_title: "لا توجد خطة علاج طبيعي بعد",
     ph_client_empty: "ستظهر هنا خطة العلاج الطبيعي عندما يكتبها الأخصائي.",
     ph_last_session: "آخر جلسة: {d}",
-    ph_pain_trend: "ألمك بعد الجلسات (من ١٠)",
+    ph_pain_trend: "ألمك بعد الجلسات (من 10)",
  ph_pain_better: "انخفض ألمك من {a} إلى {b}، استمر",
     ph_pain_same: "كان ألمك {a} وأصبح الآن {b}. أخبر أخصائيك إذا كان هناك ما يزعجك",
     pw_map: "مكان العمل على الخريطة",
@@ -1852,33 +1852,33 @@ const TEXT = {
  chal_metric_xp: "النقاط",
  chal_metric_sport: "مرات رياضة معيّنة",
     chal_tpl_stars_week: "أسبوع النجوم",
-    chal_tpld_stars_week: "اجمع ٥ نجوم هذا الأسبوع. كل نجمة تعني إكمال جميع حلقاتك في يوم واحد.",
+    chal_tpld_stars_week: "اجمع 5 نجوم هذا الأسبوع. كل نجمة تعني إكمال جميع حلقاتك في يوم واحد.",
     chal_tpl_perfect_week: "الأسبوع الكامل",
-    chal_tpld_perfect_week: "٧ نجوم في ٧ أيام. الأصعب، والجائزة تناسبه.",
+    chal_tpld_perfect_week: "7 نجوم في 7 أيام. الأصعب، والجائزة تناسبه.",
     chal_tpl_water_week: "تحدي الماء",
     chal_tpld_water_week: "أكمل حلقة الماء يوميًا لمدة أسبوع.",
     chal_tpl_train_week: "ولا يوم يفوت",
-    chal_tpld_train_week: "٤ أيام تمرين على الأقل هذا الأسبوع.",
+    chal_tpld_train_week: "4 أيام تمرين على الأقل هذا الأسبوع.",
     chal_tpl_food_week: "طعام صحي",
-    chal_tpld_food_week: "أكمل حلقة الطعام ٦ أيام من ٧.",
+    chal_tpld_food_week: "أكمل حلقة الطعام 6 أيام من 7.",
     chal_tpl_xp_race: "سباق النقاط",
     chal_tpld_xp_race: "من يجمع أكبر عدد من النقاط في أسبوع؟ كل حلقة تصنع فرقًا.",
-    chal_tpl_km_week: "١٠ كم هذا الأسبوع",
+    chal_tpl_km_week: "10 كم هذا الأسبوع",
     chal_tpld_km_week: "جري أو مشي أو دراجة، سجّلها من الساعة أو من «نشاطي».",
-    chal_tpl_km_month: "٥٠ كم في الشهر",
-    chal_tpld_km_month: "خمسون كيلو في ٣٠ يوم، خطوة بخطوة.",
+    chal_tpl_km_month: "50 كم في الشهر",
+    chal_tpld_km_month: "خمسون كيلو في 30 يوم، خطوة بخطوة.",
     chal_tpl_fire_month: "شهر النار",
-    chal_tpld_fire_month: "٢٥ يومًا محتسبًا في السلسلة من ٣٠.",
+    chal_tpld_fire_month: "25 يومًا محتسبًا في السلسلة من 30.",
     chal_tpl_teams_week: "الصقور ضد النمور",
     chal_tpld_teams_week: "اختر فريقك. يفوز الفريق الأعلى في متوسط النجوم.",
     chal_tpl_sport_month: "تحدي رياضتك",
-    chal_tpld_sport_month: "٨ مرات من رياضتك في الشهر — سجّلها في «نشاطي».",
+    chal_tpld_sport_month: "8 مرات من رياضتك في الشهر — سجّلها في «نشاطي».",
     chal_tpl_ramadan: "تحدي رمضان",
-    chal_tpld_ramadan: "اجعل رمضان شهر التزام: ٢٥ يومًا محتسبًا، والتمرين بعد الإفطار.",
+    chal_tpld_ramadan: "اجعل رمضان شهر التزام: 25 يومًا محتسبًا، والتمرين بعد الإفطار.",
     chal_tpl_summer: "تحدي الصيف",
-    chal_tpld_summer: "١٦ يوم تمرين في شهر. اختر الوقت المناسب مع تنبيه الحرارة.",
+    chal_tpld_summer: "16 يوم تمرين في شهر. اختر الوقت المناسب مع تنبيه الحرارة.",
     chal_tpl_fresh_start: "بداية جديدة",
-    chal_tpld_fresh_start: "٢٠ نجمة في ٣٠ يوم، لكل من يريد بداية سليمة.",
+    chal_tpld_fresh_start: "20 نجمة في 30 يوم، لكل من يريد بداية سليمة.",
     pts_balance: "رصيد نقاطك",
     pts_balance_note: "كسبت {all} · صرفت {spent}",
     pts_rewards: "الجوائز",
@@ -1951,7 +1951,7 @@ const TEXT = {
     rw_admin_gift_btn: "أرسل النقاط",
  rw_admin_gift_done: "وصلت النقاط",
     rw_admin_invites: "الدعوات ({n})",
-    rw_admin_invites_hint: "عملاء انضموا من رابط صديقهم. عندما يشترك العميل الجديد فعليًا، كافئ كليهما (٢٠٠ نقطة لكل واحد). ويمكنك منحهما أسبوعًا مجانيًا من «التحكم في الوصول».",
+    rw_admin_invites_hint: "عملاء انضموا من رابط صديقهم. عندما يشترك العميل الجديد فعليًا، كافئ كليهما (200 نقطة لكل واحد). ويمكنك منحهما أسبوعًا مجانيًا من «التحكم في الوصول».",
     rw_admin_reward_both: "كافئ كليهما",
     rw_admin_rewarded: "تمت مكافأتهما",
     rw_invite_reason: "دعوة صديق",
@@ -2040,7 +2040,7 @@ const TEXT = {
  soc_tag_meal: "أكل صحي",
     soc_caption_ph: "اكتب تعليقًا قصيرًا (اختياري)",
     soc_audience: "من يمكنه رؤيتها؟",
-    soc_post: "انشر القصة (٢٤ ساعة)",
+    soc_post: "انشر القصة (24 ساعة)",
     soc_posting: "جارٍ النشر...",
  soc_posted: "نُشرت القصة",
     soc_pick_someone: "اختر صديقًا واحدًا على الأقل",
@@ -2115,19 +2115,19 @@ const TEXT = {
     eng_best_lbl: "أطول سلسلة",
     eng_stars_lbl: "نجمة",
     eng_train_lbl: "يوم تمرين",
-    eng_last14: "آخر ١٤ يوم",
+    eng_last14: "آخر 14 يوم",
     eng_badges: "الشارات",
     eng_badges_count: "{a} من {b}",
     eng_how_title: "كيف تكسب النقاط؟",
- eng_how_body: "حلقة التمرين = ١٠ نقاط · حلقة الطعام = ٥ · حلقة الماء = ٥\nإكمال جميع حلقات اليوم = نجمة و١٠ نقاط إضافية\nتزداد السلسلة كل يوم تكمل فيه حلقتين على الأقل، وتُكمل حلقة التمرين تلقائيًا في يوم الراحة ببرنامجك\nالدرع: تفويت يوم واحد كل أسبوع لا يقطع السلسلة\nكل ٧ أيام في السلسلة = صندوق مفاجآت يحتوي على ٢٠ إلى ٦٠ نقطة\nعدت بعد غياب وحصلت على نجمة؟ نقاط ذلك اليوم ×٢\nترفعك النقاط عبر المستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
+ eng_how_body: "حلقة التمرين = 10 نقاط · حلقة الطعام = 5 · حلقة الماء = 5\nإكمال جميع حلقات اليوم = نجمة و10 نقاط إضافية\nتزداد السلسلة كل يوم تكمل فيه حلقتين على الأقل، وتُكمل حلقة التمرين تلقائيًا في يوم الراحة ببرنامجك\nالدرع: تفويت يوم واحد كل أسبوع لا يقطع السلسلة\nكل 7 أيام في السلسلة = صندوق مفاجآت يحتوي على 20 إلى 60 نقطة\nعدت بعد غياب وحصلت على نجمة؟ نقاط ذلك اليوم ×2\nترفعك النقاط عبر المستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
     eng_share: "شارك",
     eng_share_card: "شارك إنجازك كقصة",
     eng_share_hint: "تحصل على صورة جاهزة بشعار ADAM. انشرها كقصة على إنستجرام أو واتساب",
  eng_share_saved: "نُزّلت الصورة، انشرها كقصة",
- eng_ok: "تمام",
+ eng_ok: "حسنًا",
     eng_cel_star_t: "نجمة جديدة!",
  eng_cel_star_b: "أكملت جميع حلقات اليوم. أصبح لديك {n} نجمة",
- eng_cel_comeback: "عدت بعد غياب، نقاط اليوم ×٢",
+ eng_cel_comeback: "عدت بعد غياب، نقاط اليوم ×2",
     eng_cel_level_t: "مستوى جديد: {lvl}",
     eng_cel_level_b: "وصلت إلى {n} نقطة. استمر!",
     eng_cel_badge_t: "شارة جديدة: {b}",
@@ -2157,43 +2157,43 @@ const TEXT = {
     eng_b_first_star: "أول نجمة",
     eng_bd_first_star: "أكملت جميع حلقات يوم واحد لأول مرة",
     eng_b_streak_3: "بداية النار",
-    eng_bd_streak_3: "سلسلة ٣ أيام",
+    eng_bd_streak_3: "سلسلة 3 أيام",
     eng_b_streak_7: "أسبوع نار",
-    eng_bd_streak_7: "سلسلة ٧ أيام",
+    eng_bd_streak_7: "سلسلة 7 أيام",
     eng_b_streak_14: "أسبوعان متتاليان",
-    eng_bd_streak_14: "سلسلة ١٤ يوم",
+    eng_bd_streak_14: "سلسلة 14 يوم",
     eng_b_streak_30: "شهر كامل",
-    eng_bd_streak_30: "سلسلة ٣٠ يوم",
+    eng_bd_streak_30: "سلسلة 30 يوم",
     eng_b_streak_60: "بركان",
-    eng_bd_streak_60: "سلسلة ٦٠ يوم",
+    eng_bd_streak_60: "سلسلة 60 يوم",
     eng_b_streak_100: "الماء",
-    eng_bd_streak_100: "سلسلة ١٠٠ يوم",
+    eng_bd_streak_100: "سلسلة 100 يوم",
     eng_b_perfect_week: "الأسبوع الكامل",
-    eng_bd_perfect_week: "٧ نجوم في أسبوع واحد",
-    eng_b_stars_25: "٢٥ نجمة",
-    eng_bd_stars_25: "جمعت ٢٥ نجمة",
-    eng_b_stars_100: "١٠٠ نجمة",
-    eng_bd_stars_100: "جمعت ١٠٠ نجمة",
-    eng_b_train_10: "١٠ تمرينات",
-    eng_bd_train_10: "تمرّنت ١٠ أيام",
-    eng_b_train_50: "٥٠ تمرين",
-    eng_bd_train_50: "تمرّنت ٥٠ يومًا",
-    eng_b_train_100: "١٠٠ تمرين",
-    eng_bd_train_100: "تمرّنت ١٠٠ يوم",
+    eng_bd_perfect_week: "7 نجوم في أسبوع واحد",
+    eng_b_stars_25: "25 نجمة",
+    eng_bd_stars_25: "جمعت 25 نجمة",
+    eng_b_stars_100: "100 نجمة",
+    eng_bd_stars_100: "جمعت 100 نجمة",
+    eng_b_train_10: "10 تمرينات",
+    eng_bd_train_10: "تمرّنت 10 أيام",
+    eng_b_train_50: "50 تمرين",
+    eng_bd_train_50: "تمرّنت 50 يومًا",
+    eng_b_train_100: "100 تمرين",
+    eng_bd_train_100: "تمرّنت 100 يوم",
     eng_b_food_30: "ملتزم بالطعام",
-    eng_bd_food_30: "أكملت حلقة الطعام ٣٠ يومًا",
+    eng_bd_food_30: "أكملت حلقة الطعام 30 يومًا",
     eng_b_water_30: "صديق الماء",
-    eng_bd_water_30: "أكملت حلقة الماء ٣٠ يومًا",
+    eng_bd_water_30: "أكملت حلقة الماء 30 يومًا",
     eng_b_comeback: "عدت أقوى",
     eng_bd_comeback: "عدت بعد غياب وحصلت على نجمة",
-    eng_b_km_10: "أول ١٠ كم",
-    eng_bd_km_10: "١٠ كم جري أو مشي أو دراجة",
-    eng_b_km_50: "٥٠ كم",
-    eng_bd_km_50: "٥٠ كم في المجموع",
-    eng_b_km_100: "١٠٠ كم",
-    eng_bd_km_100: "١٠٠ كم في المجموع",
-    eng_b_km_250: "٢٥٠ كم",
-    eng_bd_km_250: "٢٥٠ كم في المجموع",
+    eng_b_km_10: "أول 10 كم",
+    eng_bd_km_10: "10 كم جري أو مشي أو دراجة",
+    eng_b_km_50: "50 كم",
+    eng_bd_km_50: "50 كم في المجموع",
+    eng_b_km_100: "100 كم",
+    eng_bd_km_100: "100 كم في المجموع",
+    eng_b_km_250: "250 كم",
+    eng_bd_km_250: "250 كم في المجموع",
     wr_sport_run: 'جري', wr_sport_ride: "دراجة", wr_sport_swim: 'سباحة', wr_sport_walk: 'مشي', wr_sport_strength: 'حديد', wr_sport_hike: 'هايكنج', wr_sport_other: 'تمرين',
     pw_title: "مكان عملك ومواعيدك (اختياري، يزيد ثقة العملاء بك)",
     pw_gov: 'المحافظة',
@@ -2238,7 +2238,7 @@ const TEXT = {
     heat_where_fallback: "تعذّرت معرفة موقعك، نستخدم طقس القاهرة",
     drv_attach: 'ارفع ملف',
     drv_uploading: "جارٍ رفع {name}…",
-    drv_too_big: 'الملف أكبر من ١٥ ميجا',
+    drv_too_big: 'الملف أكبر من 15 ميجا',
     drv_bad_type: "نوع الملف غير مدعوم. الصور أو PDF أو الصوت فقط",
     drv_failed: 'الرفع فشل: ',
     drv_open_failed: "تعذّر فتح الملف: ",
@@ -2277,7 +2277,7 @@ const TEXT = {
     adv_sub: "يقترح برنامجًا من مكتبة التمارين وفق بيانات العميل دون اسمه. وأنت تراجع وتعدّل وتحفظ.",
     adv_open: 'اسأل المستشار',
     adv_close: "أغلق",
-    adv_ph: "اكتب طلبك، مثلًا: ٤ أيام في الجيم بهدف خفض الوزن",
+    adv_ph: "اكتب طلبك، مثلًا: 4 أيام في الجيم بهدف خفض الوزن",
     adv_send: "أرسل",
     adv_q_week: 'اقترح برنامج أسبوع كامل',
     adv_q_review: 'راجع البرنامج الحالي',
@@ -2464,7 +2464,7 @@ const TEXT = {
     clearance_denied_text: "رأى طبيبك أن التمرين غير مناسب حاليًا. سيتواصل معك فريقك.",
     ob_cycle_label: 'أتابع دورتي الشهرية مع البرنامج',
     ob_cycle_last_label: 'أول يوم في آخر دورة',
-    ob_cycle_len_label: 'طول دورتك بالأيام (المتوسط ٢٨)',
+    ob_cycle_len_label: 'طول دورتك بالأيام (المتوسط 28)',
     cycle_day_of: 'اليوم {n}',
     cycle_log_btn: "بدأت دورتي اليوم",
     cycle_logged: "تم التسجيل، وسيؤخذ ذلك في الاعتبار عند مراجعة البرنامج",
@@ -2472,7 +2472,7 @@ const TEXT = {
     cycle_flags_title: "هذه علامات تستدعي مراجعة الطبيب:",
     open_adherence_btn: 'لوحة الالتزام',
     adherence_title: 'لوحة الالتزام',
-    adherence_hint: "آخر ٧ أيام، من يلتزم ومن يحتاج إلى التواصل معه",
+    adherence_hint: "آخر 7 أيام، من يلتزم ومن يحتاج إلى التواصل معه",
     adh_total: 'عميل',
     adh_attention: "يحتاج إلى انتباه",
     adh_ok: "ملتزم",
@@ -2527,7 +2527,7 @@ const TEXT = {
     focus_sets_left: "تبقّى {n} مجموعة. اضغط على الخرزة بعد كل مجموعة",
     focus_sets_done: "أتممت جميع المجموعات",
     rest_timer_title: 'راحة',
-    rest_add15: '+١٥ ثانية',
+    rest_add15: '+15 ثانية',
     rest_skip: 'تخطّي الراحة',
     rest_voice_off: 'اكتم الصوت',
     rest_voice_on: 'شغّل الصوت',
@@ -2728,7 +2728,7 @@ const TEXT = {
     plan_f_title: 'اسم المخطط',
     plan_f_start: 'بداية الموسم',
     plan_f_goal: 'الهدف',
-    plan_goal_ph: 'مثلًا: كسر ١٠.٥ ث في ١٠٠م في بطولة الجمهورية',
+    plan_goal_ph: 'مثلًا: كسر 10.5 ث في 100م في بطولة الجمهورية',
     plan_f_components: "العناصر التي نعمل عليها",
     plan_add_comp: '+ عنصر',
     plan_remove: "احذف",
@@ -2760,7 +2760,7 @@ const TEXT = {
     plan_f_load: 'الحمل',
     plan_rest_short: 'راحة',
     plan_f_week_note: 'ملاحظة الأسبوع',
-    plan_week_note_ph: "مثلًا: اختبار ٣٠م بسرعة طائرة يوم الخميس",
+    plan_week_note_ph: "مثلًا: اختبار 30م بسرعة طائرة يوم الخميس",
     plan_push_week: 'انقل الأسبوع لبرنامج العميل',
     plan_dup_week: 'كرّر الأسبوع',
     plan_del_week: "احذف الأسبوع",
@@ -2795,9 +2795,9 @@ const TEXT = {
     plan_f_format: 'شكل الـ WOD',
     plan_f_component: 'العنصر',
     plan_f_purpose: 'الغرض من التمرين',
-    plan_purpose_ph: "ما هدف هذا التمرين؟ مثلًا: تطوير مرحلة التسارع في أول ٣٠م",
+    plan_purpose_ph: "ما هدف هذا التمرين؟ مثلًا: تطوير مرحلة التسارع في أول 30م",
     plan_f_note: 'ملاحظة للاعب',
-    plan_note_ph: "مثلًا: حافظ على الميل إلى الأمام في أول ١٠ خطوات",
+    plan_note_ph: "مثلًا: حافظ على الميل إلى الأمام في أول 10 خطوات",
     plan_up: "إلى أعلى",
     plan_down: "إلى أسفل",
     plan_dup: 'كرّر',
@@ -3042,7 +3042,7 @@ const TEXT = {
     hub_source_ph: 'مثلا: ACSM 2021 أو اسم البحث',
     hub_norms_hint: "أضف جدولًا لكل فئة (رجال أو سيدات أو سن). اكتب الحد الأدنى شاملًا والأعلى غير شامل، واترك الحقول غير اللازمة فارغة.",
     hub_add_norm: '+ جدول معايير',
-    hub_norm_group_ph: 'اسم الفئة — مثلا: رجال ٢٠-٢٩',
+    hub_norm_group_ph: 'اسم الفئة — مثلا: رجال 20-29',
     hub_age_from: 'من سن',
     hub_age_to: "إلى سن",
     hub_min: 'من',
@@ -3262,7 +3262,7 @@ const TEXT = {
     sq_add_phase: 'Add phase',
     sq_save_season: 'Save season',
     sq_saved: 'Saved — players will see the new program.',
-    sq_acwr_hint: 'Load = effort × minutes. ACWR = last 7 days load ÷ average week over the last 4 weeks. Above 1.5 = sudden spike and injury risk; below 0.8 = load dropping.',
+    sq_acwr_hint: 'Ratio = last seven days load ÷ average week over the last four weeks. Load = effort × minutes.',
     sq_p_sessions: '{n} sessions in 4 weeks',
     sq_p_acute: '7-day load {n}',
     sq_p_chronic: 'weekly avg {n}',
@@ -7432,7 +7432,7 @@ function navAfterRestore(el) {
 
 /* شاشة البداية: ساتر ثابت بيبقى ظاهر لحد ما أول توجيه بعد معرفة حالة الدخول يخلص،
    عشان المسجّل ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه.
-   لو حالة الدخول اتأخرت لأي سبب، سكريبت الأمان في index.html بيشيلها بعد ٩ ثواني */
+   لو حالة الدخول اتأخرت لأي سبب، سكريبت الأمان في index.html بيشيلها بعد 9 ثواني */
 function hideBootSplash() {
   const splash = document.getElementById('boot-splash');
   if (!splash || splash.classList.contains('done')) return;
@@ -7448,6 +7448,9 @@ function showScreen(screen) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  /* بوابة v6: لو الشاشة القديمة دي ليها مقابل في التطبيق الجديد،
+     v6 بيفتح مقابلها. الحارس ده مابيقررش هو — بيترجم قرار التطبيق نفسه. */
+  try { if (window.__adamV6For && screen) window.__adamV6For(screen.id || ''); } catch (e) {}
   if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; personalFlagSet(''); paintPreviewBar(); }
   paintNotifBell(screen);
@@ -7563,7 +7566,7 @@ function sessionKeyPrefix(index) {
   return index > 0 ? ('s' + (index + 1) + '|') : '';
 }
 
-/* اسم الحصة اللي بيظهر: العنوان، ولو فاضي نوعها، ولو فاضي "الحصة ٢" */
+/* اسم الحصة اللي بيظهر: العنوان، ولو فاضي نوعها، ولو فاضي "الحصة 2" */
 function sessionLabel(session, index) {
   return (session && (tr(session.title) || (session.sport ? sportName(session.sport) : ''))) || fill('session_n', { n: index + 1 });
 }
@@ -8095,7 +8098,7 @@ const openAdminPanelBtn = document.getElementById('open-admin-panel-btn');
  */
 /*
  * العملاء بقوا كتير: بدل ما القايمة كلها تتعرض والمدرب يفضل ينزل لحد
- * آخر الصفحة، بنعرض ١٢ بس وتحتهم «اعرض كمان». وفوقهم فلاتر سريعة
+ * آخر الصفحة، بنعرض 12 بس وتحتهم «اعرض كمان». وفوقهم فلاتر سريعة
  * (الكل · عندهم إصابة · جداد · حسب الرياضة). البحث بيدوّر في كل
  * العملاء مش في اللي ظاهرين بس
  */
@@ -8327,7 +8330,7 @@ const ADH_SILENT_DAYS = 3;   /* ساكت أكتر من كده = محتاج تك�
 let adhRows = [];
 let adhFilter = 'attention';
 
-/* تواريخ آخر ٧ أيام (النهاردة آخرهم) */
+/* تواريخ آخر 7 أيام (النهاردة آخرهم) */
 function lastDates(count) {
   const out = [];
   const base = new Date();
@@ -8351,7 +8354,7 @@ function daysAgo(stamp) {
 }
 
 /*
- * حساب التزام عميل واحد على آخر ٧ أيام.
+ * حساب التزام عميل واحد على آخر 7 أيام.
  * بنعتمد على اللي العميل سجّله فعلًا — مش على اللي المدرب كتبه —
  * عشان الرقم يبقى واقع مش نية
  */
@@ -8460,7 +8463,7 @@ async function loadAdherence() {
 
     /* بيانات كل عميل (progress + foodlog + health + checkins) بتتجاب
        بالتوازي على دفعات — قبل كده كل عميل كان بيستنى اللي قبله
-       (٤ قراءات متتالية لكل عميل = ~٢٠٠ قراءة ورا بعض = ~٤٠ ثانية) */
+       (4 قراءات متتالية لكل عميل = ~200 قراءة ورا بعض = ~40 ثانية) */
     async function adhBuildRow(clientDoc) {
       const email = clientDoc.id;
       let rowFailed = false;
@@ -8740,7 +8743,7 @@ document.getElementById('adherence-back-btn').addEventListener('click', function
 
 
 /* ============================================================
-   لوحة التحكم: قسم واحد في الشاشة بدل ١٣ فوق بعض
+   لوحة التحكم: قسم واحد في الشاشة بدل 13 فوق بعض
    كانت صفحة واحدة طولها متر — التقرير والأسعار والمتجر والقصص
    والرسايل وكل حاجة تحت بعض. دلوقتي مربعات فوق، وكل مربع بيفتح
    قسمه لوحده. نفس المحتوى، بس الشاشة بتقول حاجة واحدة في المرة
@@ -9738,7 +9741,7 @@ function consultNoteDocId(clientEmail, providerEmail) {
 function consultDateText(iso) {
   if (!iso) return '';
   try {
-    return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB');
+    return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
   } catch (error) {
     return '';
   }
@@ -10108,7 +10111,7 @@ function scheduleSessionText(row) {
 }
 
 /*
- * شريط الحصص فوق عنوان اليوم: الحصة ١ · الحصة ٢ · + حصة
+ * شريط الحصص فوق عنوان اليوم: الحصة 1 · الحصة 2 · + حصة
  * ولو العميل كاتب في جدوله إنه بيتمرن أكتر من مرة اليوم ده، بنوريله
  * ده وزرار يقسّم اليوم زيه في دوسة واحدة
  */
@@ -10999,7 +11002,7 @@ const sportTemplatePick = document.getElementById('sport-template-pick');
 /*
  * القوالب الجاهزة متقسّمة: رياضة العميل نفسها (مراحل الموسم) ← مجموعتها
  * ← أنواع التدريب والدريلز ← لياقة عامة. قوالب الرياضات التانية مابتظهرش
- * هنا عشان القايمة ماتبقاش ٣٠٠ اختيار.
+ * هنا عشان القايمة ماتبقاش 300 اختيار.
  */
 const TPL_PHASE_ORDER = { off: 0, pre: 1, in: 2, prevent: 3 };
 function templateSectionsForSport(sportId) {
@@ -11721,7 +11724,7 @@ function loadLibrary() {
   ensureLibraryImagesLoaded().then(function () {
     if (!libraryScreen.classList.contains('hidden')) renderLibrary();
   });
-  // الفهرس الموسّع (+٧٠٠ تمرين بالعربي ورسومهم) — أول ما يوصل نعيد الرسم
+  // الفهرس الموسّع (+700 تمرين بالعربي ورسومهم) — أول ما يوصل نعيد الرسم
   ensureExtraLibrary().then(function () {
     if (!libraryScreen.classList.contains('hidden')) {
       rebuildLibraryFilters();
@@ -11993,9 +11996,9 @@ function renderSubChips() {
 }
 
 /*
- * المكتبة كانت بتعرض ٦٠ وبس، وتكتب "٦٠ من ١٨٠" من غير أي طريقة
+ * المكتبة كانت بتعرض 60 وبس، وتكتب "60 من 180" من غير أي طريقة
  * توصل للباقي — يعني تلتين المكتبة كانوا مدفونين. دلوقتي فيه زرار
- * بيزوّد ٦٠ كمان، والعداد بيرجع من الأول مع أي فلتر أو بحث جديد
+ * بيزوّد 60 كمان، والعداد بيرجع من الأول مع أي فلتر أو بحث جديد
  */
 const LIB_PAGE = 60;
 let libShown = LIB_PAGE;
@@ -12365,6 +12368,28 @@ async function loadMyLib() {
   }
 }
 
+/* صورة التمرين في «مكتبتي»: resolver واحد للتطبيق كله، وبعده imageUrl القديم.
+   أي .svg مرفوض (بيطلع مستطيل أبيض)، ومفيش صورة → placeholder بنفس المقاس. */
+function myLibImgSrc(ex) {
+  try {
+    if (window.ADAM_EX_IMG) {
+      const r = window.ADAM_EX_IMG(ex);
+      if (r && r.ok && r.src) return { src: r.src, svg: !!r.svg, crop: !!r.crop };
+    }
+  } catch (e) {}
+  const u = ex && ex.imageUrl;
+  return (u && !/\.svg($|\?)/i.test(u)) ? { src: u, svg: false } : null;
+}
+
+function myLibPlaceholder(ex) {
+  const ph = document.createElement('span');
+  ph.className = 'lib-thumb lib-thumb-ph';
+  ph.setAttribute('aria-hidden', 'true');
+  const n = String((ex && (ex.ar || ex.name)) || '').trim();
+  ph.textContent = n ? n.charAt(0) : '·';
+  return ph;
+}
+
 function renderMyLib() {
   myLibList.innerHTML = '';
 
@@ -12382,19 +12407,22 @@ function renderMyLib() {
     const left = document.createElement('div');
     left.className = 'lib-item';
 
-    if (exercise.imageUrl) {
+    const thumbSrc = myLibImgSrc(exercise);
+    if (thumbSrc) {
       const thumb = document.createElement('img');
-      thumb.className = 'lib-thumb';
-      thumb.src = exercise.imageUrl;
+      thumb.className = 'lib-thumb' + (thumbSrc.svg ? ' ex-svg' : (thumbSrc.crop ? ' ex-crop' : ''));
+      thumb.src = thumbSrc.src;
       thumb.alt = '';
       thumb.addEventListener('error', function () {
-        thumb.remove();
+        thumb.replaceWith(myLibPlaceholder(exercise));
       });
       thumb.addEventListener('click', function (event) {
         event.stopPropagation();
         openPreview(exercise);
       });
       left.appendChild(thumb);
+    } else {
+      left.appendChild(myLibPlaceholder(exercise));
     }
 
     const info = document.createElement('div');
@@ -13598,15 +13626,15 @@ function renderClientHome() {
 
 
 /* ============================================================
-   فرق التمرين — فريق بيتمرن سوا (١٠ ولا ١٠٠ لاعب)
+   فرق التمرين — فريق بيتمرن سوا (10 ولا 100 لاعب)
    ------------------------------------------------------------
    squads/{id}: { name, sport, coachEmail, members[], memberNames{},
      season: { start, phases: [{ key, weeks, plan: [templateId × 7 أيام] }] },
      overrides: { 'YYYY-MM-DD': templateId } }
    squads/{id}/logs/{date}__{email}: اللي كل لاعب عمله في جلسة اليوم
-   (التمارين اللي خلصها، العدات والوزن، المجهود ١-١٠، الدقايق، النبض والحرق
+   (التمارين اللي خلصها، العدات والوزن، المجهود 1-10، الدقايق، النبض والحرق
    لو معاه ساعة). الحمل = المجهود × الدقايق (sRPE)، ونسبة الحمل الحاد للمزمن
-   (٧ أيام ÷ متوسط ٤ أسابيع) بتنبّه لو لاعب حمله زاد فجأة — ده بالظبط
+   (7 أيام ÷ متوسط 4 أسابيع) بتنبّه لو لاعب حمله زاد فجأة — ده بالظبط
    اللي بيقلل إصابات الإجهاد الزايد.
    كل لاعب بيفضل له برنامجه الشخصي كمان — الفريق حاجة زيادة مش بديل.
    ============================================================ */
@@ -13828,6 +13856,157 @@ function sqLoadStats(logs, email, stamp) {
   return { acute: Math.round(acute), chronic: Math.round(chronic), acwr: acwr, flag: flag, sessions28: sessions28 };
 }
 
+/* ---------- حمل الفريق: شاشة الصورة الواحدة ---------- */
+function sqLoadHeroMount(pane, sq, logs) {
+  try {
+    const ACCENT = '#22c55e'; // توكن البراند الوحيد — التغيير هنا وبس
+    const ar = function (n, d) {
+      try { return Number(n).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: d === undefined ? 0 : d }); }
+      catch (e) { return String(n); }
+    };
+    /* الإشارة قبل الرقم: عنصر معزول باتجاه لاتيني، وإلا الإشارة تقف يمين الرقم */
+    const iso = function (el, txt) {
+      el.textContent = '';
+      const sp = document.createElement('span');
+      sp.setAttribute('dir', 'ltr');
+      sp.style.cssText = 'unicode-bidi:isolate';
+      sp.textContent = txt;
+      el.appendChild(sp);
+    };
+    const today = todayStamp;
+    const members = (sq && sq.members) || [];
+    const names = (sq && sq.memberNames) || {};
+
+    /* نفس مقياس صفوف اللاعبين: حمل آخر 7 أيام ÷ متوسط الأسبوع في آخر 4 أسابيع */
+    const rows = members.map(function (email) {
+      const st = sqLoadStats(logs || [], email, today);
+      const mine = (logs || []).filter(function (l) { return l && l.email === email && l.date <= today; });
+      const sessions7 = mine.filter(function (l) {
+        const d = sqDaysBetween(l.date, today);
+        return d >= 0 && d <= 6 && (Number(l.load) || 0) > 0;
+      }).length;
+      return { email: email, name: names[email] || email, acute: st.acute, chronic: st.chronic, acwr: st.acwr, sessions7: sessions7 };
+    });
+
+    const withData = rows.filter(function (r) { return r.acwr !== null; });
+    const high = withData.filter(function (r) { return r.acwr > 1.5; })
+      .sort(function (a, b) { return b.acwr - a.acwr; })[0] || null;
+    const low = withData.filter(function (r) { return r.acwr < 0.8; })
+      .sort(function (a, b) { return a.acwr - b.acwr; })[0] || null;
+    const outside = high || low;
+    const up = !!high;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'sq-load-hero';
+    wrap.style.cssText = 'margin:-14px -18px 16px;background:#060b17;position:relative;overflow:hidden;border-radius:0 0 22px 22px';
+
+    const art = document.createElement('div');
+    art.style.cssText = 'position:relative;height:34vh;min-height:210px;max-height:300px;overflow:hidden';
+    const img = document.createElement('img');
+    img.src = 'adam-load-hero.png';
+    img.alt = '';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block';
+    img.addEventListener('error', function () { img.style.display = 'none'; art.style.height = '150px'; art.style.background = '#060b17'; });
+    const fade = document.createElement('div');
+    fade.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(to top,#060b17 8%,rgba(6,11,23,.9) 42%,rgba(6,11,23,0))';
+    art.appendChild(img); art.appendChild(fade);
+    wrap.appendChild(art);
+
+    const num = document.createElement('div');
+    num.style.cssText = 'margin-top:-34px;text-align:center;position:relative;z-index:2;font-size:64px;font-weight:800;color:#f2f6fb;letter-spacing:-.02em;font-variant-numeric:tabular-nums';
+
+    const line = document.createElement('div');
+    line.style.cssText = 'text-align:center;padding:0 22px;margin-top:10px;font-size:16px;color:#f2f6fb';
+
+    const sub = document.createElement('div');
+    sub.style.cssText = 'text-align:center;padding:0 22px;margin-top:8px;font-size:13px;color:#63748d';
+
+    if (!outside) {
+      num.style.display = 'none';
+      if (!withData.length) {
+        line.textContent = lang === 'ar'
+          ? 'لا توجد بيانات حمل كافية بعد. تحتاج أربعة أسابيع مسجّلة لكل لاعب قبل أن تظهر النسبة.'
+          : 'Not enough load data yet. Four logged weeks per player are needed before a ratio appears.';
+        sub.textContent = lang === 'ar' ? 'سجّل الحصص من صفحة اللاعبين.' : 'Log sessions from the players page.';
+      } else {
+        line.textContent = lang === 'ar' ? 'لا أحد خارج النطاق هذا الأسبوع.' : 'Nobody is outside the range this week.';
+        sub.textContent = lang === 'ar' ? 'كل اللاعبين داخل النطاق الآمن من متوسطهم.' : 'Everyone is inside the safe range of his average.';
+      }
+    } else {
+      const pct = Math.round(Math.abs(outside.acwr - 1) * 100);
+      num.textContent = ar(pct) + '%';
+      line.innerHTML = '';
+      const strong = document.createElement('span');
+      strong.style.cssText = 'color:#fbbf24;font-weight:800';
+      strong.textContent = up ? (lang === 'ar' ? 'زائد' : 'Above') : (lang === 'ar' ? 'ناقص' : 'Below');
+      line.appendChild(strong);
+      line.appendChild(document.createTextNode(lang === 'ar' ? ' عن متوسطه' : ' his average'));
+    }
+
+    wrap.appendChild(num); wrap.appendChild(line);
+    if (!outside) wrap.appendChild(sub);
+
+    if (outside) {
+      const id = document.createElement('div');
+      id.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;direction:rtl';
+      const av = document.createElement('div');
+      av.style.cssText = 'width:30px;height:30px;border-radius:50%;background:rgba(34,197,94,.13);color:' + ACCENT + ';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800';
+      av.textContent = String(outside.name || '?').trim().charAt(0);
+      const nm = document.createElement('div');
+      nm.style.cssText = 'font-size:13.5px;font-weight:700;color:#f2f6fb';
+      nm.textContent = outside.name;
+      const cnt = document.createElement('div');
+      cnt.style.cssText = 'font-size:13px;color:#63748d';
+      const cntTxt = lang === 'ar'
+        ? (outside.sessions7 === 0 ? 'لا حصص في آخر 7 أيام'
+          : outside.sessions7 === 1 ? 'حصة واحدة في آخر 7 أيام'
+            : outside.sessions7 === 2 ? 'حصتان في آخر 7 أيام'
+              : ar(outside.sessions7) + ' حصص في آخر 7 أيام')
+        : (outside.sessions7 + ' sessions in the last 7 days');
+      cnt.textContent = '· ' + cntTxt;
+      id.appendChild(av); id.appendChild(nm); id.appendChild(cnt);
+      wrap.appendChild(id);
+
+      const trio = document.createElement('div');
+      trio.style.cssText = 'display:flex;justify-content:space-between;margin-top:16px;padding:0 22px;direction:rtl;text-align:center';
+      const diffN = Math.round(outside.acute - outside.chronic);
+      const cellData = [
+        [ar(outside.acute), lang === 'ar' ? 'الحمل' : 'Load', '#f2f6fb'],
+        [ar(outside.chronic), lang === 'ar' ? 'المتوسط' : 'Average', '#f2f6fb'],
+        [(diffN >= 0 ? '+' : '\u2212') + ar(Math.abs(diffN)), lang === 'ar' ? 'الفرق' : 'Difference', '#fbbf24', true]
+      ];
+      cellData.forEach(function (c) {
+        const cell = document.createElement('div');
+        cell.style.cssText = 'flex:1';
+        const v = document.createElement('div');
+        v.style.cssText = 'font-size:17px;font-weight:800;color:' + c[2] + ';font-variant-numeric:tabular-nums';
+        if (c[3]) iso(v, c[0]); else v.textContent = c[0];
+        const k = document.createElement('div');
+        k.style.cssText = 'font-size:13px;color:#63748d;margin-top:4px';
+        k.textContent = c[1];
+        cell.appendChild(v); cell.appendChild(k);
+        trio.appendChild(cell);
+      });
+      wrap.appendChild(trio);
+
+      sub.textContent = lang === 'ar' ? 'ليس إصابة. مؤشر للمتابعة.' : 'Not an injury. A signal to watch.';
+      wrap.appendChild(sub);
+    }
+
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.style.cssText = 'display:block;width:100%;background:none;border:0;color:#63748d;font:inherit;font-size:13px;text-align:right;padding:18px 22px 14px;cursor:pointer';
+    all.textContent = lang === 'ar' ? 'كل اللاعبين' : 'All players';
+    all.addEventListener('click', function () {
+      const target = pane.querySelector('.sq-players');
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    wrap.appendChild(all);
+
+    pane.insertBefore(wrap, pane.firstChild);
+  } catch (e) { console.warn('load hero:', e); }
+}
+
 function sqWeeklyLoads(logs, email, weeks) {
   const out = [];
   for (let w = weeks - 1; w >= 0; w--) {
@@ -13952,7 +14131,7 @@ document.getElementById('sq-create-btn').addEventListener('click', async functio
     const tpl = SPORT_TEMPLATES.filter(function (x) { return x.sport === sport && x.phase === phase; })[0];
     return tpl ? tpl.id : '';
   };
-  /* خطة مبدئية من قوالب الرياضة: ٣ أيام تمرين في الأسبوع، والمدرب يعدّل */
+  /* خطة مبدئية من قوالب الرياضة: 3 أيام تمرين في الأسبوع، والمدرب يعدّل */
   const planFor = function (phase) {
     const main = guess(phase), prevent = guess('prevent') || main;
     return [main, '', prevent, '', main, '', ''];
@@ -14207,7 +14386,7 @@ function renderSquadAttendance(pane) {
     const ci = document.createElement('p');
     ci.className = 'hint-text';
     if (ex.startedAt) {
-      const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+      const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
       ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(" وأكمل ", ' and finished ') + hm(ex.finishedAt) : sqL(" ولم يُكمل بعد", ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
     } else ci.style.display = 'none';
     card.append(nm, sub, ci, seg, reasonSel, grid, note, pn, save, msg);
@@ -15258,7 +15437,7 @@ function sqMyLogForm(items) {
   const runBtn = document.createElement('button');
   runBtn.type = 'button';
   const runInfo = document.createElement('span');
-  const hmOf = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  const hmOf = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
   sqPaintRun = function () {
     const lg = squadMyLog;
     if (!lg) return;
@@ -15762,6 +15941,7 @@ function renderSquadPlayers(pane) {
   intro.className = 'hint-text';
   intro.textContent = t('sq_acwr_hint');
   pane.appendChild(intro);
+  sqLoadHeroMount(pane, sq, squadLogs);
   const table = document.createElement('div');
   table.className = 'sq-players';
   (sq.members || []).forEach(function (email) {
@@ -15773,11 +15953,15 @@ function renderSquadPlayers(pane) {
     name.textContent = (sq.memberNames || {})[email] || email;
     const meta = document.createElement('div');
     meta.className = 'sq-player-meta';
+    const numTxt = function (v, d) {
+      try { return Number(v).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: d === undefined ? 0 : d }); }
+      catch (e) { return String(v); }
+    };
     meta.textContent = [
-      fill('sq_p_sessions', { n: st.sessions28 }),
-      fill('sq_p_acute', { n: st.acute }),
-      fill('sq_p_chronic', { n: st.chronic }),
-      st.acwr === null ? t('sq_p_nodata') : 'ACWR ' + st.acwr.toFixed(2)
+      fill('sq_p_sessions', { n: numTxt(st.sessions28) }),
+      fill('sq_p_acute', { n: numTxt(st.acute) }),
+      fill('sq_p_chronic', { n: numTxt(st.chronic) }),
+      st.acwr === null ? t('sq_p_nodata') : (lang === 'ar' ? 'النسبة ' : 'Ratio ') + numTxt(st.acwr, 2)
     ].join(' · ');
     const flag = document.createElement('span');
     flag.className = 'sq-flag';
@@ -16342,7 +16526,7 @@ document.getElementById('coach-playlist-save').addEventListener('click', async f
 /* ---------- أول أسبوع: خطوة صغيرة كل يوم للعميل الجديد ----------
    الكارت بيظهر في الرئيسية من يوم التسجيل لحد اليوم السابع بس.
    التمرين الأول والتاني بيتعلّموا لوحدهم من سجل التمرين، والباقي بيتعلّم لما يدوس.
-   يوم ٣ = "ابعت فيديو التكنيك لمدربك" (المتابعة بإشراف مباشر) — بيروح على الشات
+   يوم 3 = "ابعت فيديو التكنيك لمدربك" (المتابعة بإشراف مباشر) — بيروح على الشات
    الموجود، فمفيش رفع فيديو جديد ولا Storage. */
 const FIRST4_STEPS = [
   { icon: 'calendar', go: 'training' },
@@ -16395,7 +16579,7 @@ function renderFirst4() {
   titles.className = 'f4-titles';
   const kicker = document.createElement('div');
   kicker.className = 'f4-kicker';
-  kicker.textContent = t('f4_title') + ' · ' + fill('f4_day', { n: lang === 'ar' ? '١٢٣٤٥٦٧'.charAt(day - 1) : day });
+  kicker.textContent = t('f4_title') + ' · ' + fill('f4_day', { n: lang === 'ar' ? '1234567'.charAt(day - 1) : day });
   const title = document.createElement('strong');
   title.textContent = t('f4_s' + day);
   titles.append(kicker, title);
@@ -16430,7 +16614,7 @@ function renderFirst4() {
    بيظهر بس لو الجهاز ده مش هيستقبل إشعارات: آيفون فاتح من المتصفح
    (مش من الشاشة الرئيسية)، أو متصفح مش داعم، أو الإشعارات مقفولة.
    مش بيظهر خالص لو الإدارة لسه ما فعّلتش الإشعارات. "مش دلوقتي" بيخفيه
-   ١٤ يوم على الجهاز ده. مفيش مكتبة خارجية — بنفحص خصائص المتصفح نفسها. */
+   14 يوم على الجهاز ده. مفيش مكتبة خارجية — بنفحص خصائص المتصفح نفسها. */
 const PUSH_COMPAT_SNOOZE_DAYS = 14;
 
 function pushCompatSnoozeKey() {
@@ -17093,21 +17277,21 @@ function updateProgress() {
   }
 
   const volume = dayVolume(clientWeek[clientDay]);
-  let volumeText = volume > 0 ? (t('day_volume') + ': ' + Math.round(volume).toLocaleString() + ' ' + (lang === 'ar' ? 'كجم' : 'kg')) : '';
+  let volumeText = volume > 0 ? (t('day_volume') + ': ' + Math.round(volume).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg')) : '';
 
   if (clientDay === todayIndex) {
     const actualTotal = daySessions(clientWeek[clientDay]).reduce(function (sum, session, index) {
       return sum + actualDayVolume(session, sessionKeyPrefix(index));
     }, 0);
     if (actualTotal > 0) {
-      volumeText += (volumeText ? ' — ' : '') + t('actual_volume_label') + ': ' + Math.round(actualTotal).toLocaleString() + ' ' + (lang === 'ar' ? 'كجم' : 'kg');
+      volumeText += (volumeText ? ' — ' : '') + t('actual_volume_label') + ': ' + Math.round(actualTotal).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg');
     }
   }
   dayVolumeEl.textContent = volumeText;
 
   const totalWeek = weekVolume(clientWeek);
   weekVolumeEl.textContent = totalWeek > 0
-    ? (t('week_volume') + ': ' + Math.round(totalWeek).toLocaleString() + ' ' + (lang === 'ar' ? 'كجم' : 'kg'))
+    ? (t('week_volume') + ': ' + Math.round(totalWeek).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg'))
     : '';
 
   const total = totalToday();
@@ -17260,8 +17444,8 @@ function daySetCount(day) {
 }
 
 /*
- * تقدير زمن الجلسة بالدقايق: كل مجموعة ≈ ٤٥ ثانية شغل + الراحة المكتوبة
- * (أو ٦٠ ثانية لو مش مكتوبة). تقدير تقريبي للعميل مش رقم محاسبي
+ * تقدير زمن الجلسة بالدقايق: كل مجموعة ≈ 45 ثانية شغل + الراحة المكتوبة
+ * (أو 60 ثانية لو مش مكتوبة). تقدير تقريبي للعميل مش رقم محاسبي
  */
 function dayMinutes(day) {
   let seconds = 0;
@@ -18117,7 +18301,7 @@ function fxFmt(sec) {
 /* "60" "90s" "1:30" "2 min" "دقيقتين" -> ثواني (الافتراضي 60) */
 function fxRestSeconds(exercise) {
   const raw = String((exercise && exercise.rest) || '').toLowerCase();
-  let m = raw.match(/(\d+)\s*[:٫.]\s*(\d{1,2})/);
+  let m = raw.match(/(\d+)\s*[:..]\s*(\d{1,2})/);
   if (m) return Number(m[1]) * 60 + Number(m[2]);
   m = raw.match(/(\d+(?:\.\d+)?)/);
   if (m) {
@@ -18581,7 +18765,7 @@ document.getElementById('start-session-btn').addEventListener('click', function 
    اقتراح أكلة بعد التمرين
    ------------------------------------------------------------
    - مؤقت الراحة بيبدأ لوحده لما العميل يعلّم مجموعة (ولسه فاضل مجموعات)،
-     مدته من خانة "الراحة" اللي المدرب كتبها (٦٠ ثانية لو فاضية).
+     مدته من خانة "الراحة" اللي المدرب كتبها (60 ثانية لو فاضية).
      الصوت من المتصفح نفسه (speechSynthesis) — مجاني ومن غير ملفات.
      لو مفيش صوت عربي على الموبايل بنكتفي بصفارة واهتزاز. فيه زرار كتم.
    - البديل للعرض بس: التسجيل بيفضل على التمرين الأصلي عشان سجل المدرب
@@ -18592,9 +18776,17 @@ document.getElementById('start-session-btn').addEventListener('click', function 
 const REST_DEFAULT_SEC = 60;
 let restTimer = null;   /* { total, left, interval, said10 } */
 
+/* الأرقام العربية-الهندية/الفارسية في مدخلات المستخدم → لاتينية قبل التحليل.
+   مفيش أي حرف رقم عربي-هندي مكتوب في الملف؛ النطاق بيتبني من أكواد الحروف. */
+const AR_INDIC_RE = new RegExp('[' + String.fromCharCode(0x0660) + '-' + String.fromCharCode(0x0669) +
+  String.fromCharCode(0x06F0) + '-' + String.fromCharCode(0x06F9) + ']', 'g');
+function arIndicToLatin(ch) {
+  const c = ch.charCodeAt(0);
+  return String(c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+}
 function parseRestSeconds(text) {
   if (!text) return 0;
-  const s = String(text).replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }).toLowerCase();
+  const s = String(text).replace(AR_INDIC_RE, arIndicToLatin).toLowerCase();
   const clock = s.match(/(\d+)\s*:\s*(\d{1,2})/);
   if (clock) return Number(clock[1]) * 60 + Number(clock[2]);
   const num = s.match(/(\d+(?:\.\d+)?)/);
@@ -19725,7 +19917,7 @@ const tgKcal = document.getElementById('tg-kcal');
 const tgProtein = document.getElementById('tg-protein');
 const tgCarbs = document.getElementById('tg-carbs');
 const tgFat = document.getElementById('tg-fat');
-/* هدف المياه لكل عميل — فاضي معناها الافتراضي ٨ أكواب (نفس السلوك القديم) */
+/* هدف المياه لكل عميل — فاضي معناها الافتراضي 8 أكواب (نفس السلوك القديم) */
 const tgWater = document.getElementById('tg-water');
 
 function readTargets() {
@@ -20673,7 +20865,7 @@ function renderFuelCard(box, totals, targets, planned) {
 
   const wrap = document.createElement('div');
   wrap.className = 'fuel-arc-wrap';
-  /* قوس مفتوح من تحت (٢٧٠ درجة) عشان يبان مختلف عن دواير الأيام */
+  /* قوس مفتوح من تحت (270 درجة) عشان يبان مختلف عن دواير الأيام */
   wrap.innerHTML =
     '<svg class="fuel-arc" viewBox="0 0 120 120" aria-hidden="true">' +
       '<circle class="fa-bg" cx="60" cy="60" r="52"></circle>' +
@@ -20688,7 +20880,7 @@ function renderFuelCard(box, totals, targets, planned) {
 
   /*
    * لما العميل بيسجّل: الرقم الكبير = الباقي ليه النهاردة (زي أشهر
-   * تطبيقات التغذية)، لأن "فاضلك ٧٦٠ سعر" قرار، و"أكلت ١٨٤٠" مجرد خبر
+   * تطبيقات التغذية)، لأن "فاضلك 760 سعر" قرار، و"أكلت 1840" مجرد خبر
    */
   const logging = planned !== undefined && planned !== null;
   const left = kcalTarget ? (kcalTarget - kcal) : 0;
@@ -20696,10 +20888,10 @@ function renderFuelCard(box, totals, targets, planned) {
   const value = document.createElement('div');
   value.className = 'fuel-kcal';
   if (logging && kcalTarget) {
-    value.textContent = Math.abs(Math.round(left)).toLocaleString();
+    value.textContent = Math.abs(Math.round(left)).toLocaleString('en-US');
     value.classList.toggle('over', left < 0);
   } else {
-    value.textContent = kcal.toLocaleString();
+    value.textContent = kcal.toLocaleString('en-US');
   }
   center.appendChild(value);
 
@@ -20708,7 +20900,7 @@ function renderFuelCard(box, totals, targets, planned) {
   if (logging && kcalTarget) {
     unit.textContent = left < 0 ? t('fuel_over') : t('fuel_left');
   } else {
-    unit.textContent = kcalTarget ? (t('fuel_of') + ' ' + kcalTarget.toLocaleString() + ' ' + t('t_kcal')) : t('t_kcal');
+    unit.textContent = kcalTarget ? (t('fuel_of') + ' ' + kcalTarget.toLocaleString('en-US') + ' ' + t('t_kcal')) : t('t_kcal');
   }
   center.appendChild(unit);
 
@@ -20716,9 +20908,9 @@ function renderFuelCard(box, totals, targets, planned) {
     const line = document.createElement('div');
     line.className = 'fuel-line';
     line.textContent = fill('fuel_summary', {
-      a: kcal.toLocaleString(),
-      b: Math.round(planned.kcal).toLocaleString(),
-      c: kcalTarget.toLocaleString()
+      a: kcal.toLocaleString('en-US'),
+      b: Math.round(planned.kcal).toLocaleString('en-US'),
+      c: kcalTarget.toLocaleString('en-US')
     });
     center.appendChild(line);
   }
@@ -20893,7 +21085,7 @@ let pickerShown = LIB_PAGE;
 let pickerFood = null;
 
 /*
- * المقادير البيتية — العميل بيفكّر بـ"كوبين رز" مش بـ"٣١٦ جرام"،
+ * المقادير البيتية — العميل بيفكّر بـ"كوبين رز" مش بـ"316 جرام"،
  * ومفيش عميل عنده ميزان مطبخ. بنعرضله وحداته وهو يختار العدد،
  * وإحنا بنحوّل للجرام في الخلفية
  */
@@ -21248,7 +21440,7 @@ document.getElementById('pa-add').addEventListener('click', function () {
 
 /*
  * النص اللي بيتعرض للكمية: لو العميل سجّلها بمقدار بيتي بنعرضه
- * بلغته ("كوبين · ٣١٦جم")، وإلا بنعرض الجرام زي ما هو
+ * بلغته ("كوبين · 316جم")، وإلا بنعرض الجرام زي ما هو
  */
 function portionText(item) {
   const grams = Math.round(Number(item.grams) || 0);
@@ -21258,7 +21450,7 @@ function portionText(item) {
 
   /*
    * وجبات الخطة المدرب بيكتبها بالجرام، والعميل مش عنده ميزان —
-   * فبنترجمهاله لأقرب مقدار بيتي: "≈ ١.٢٥ كوب · ٢٠٠جم"
+   * فبنترجمهاله لأقرب مقدار بيتي: "≈ 1.25 كوب · 200جم"
    */
   const source = (item && item.foodId) ? foodById(item.foodId) : null;
   const servings = foodServings(source);
@@ -24102,12 +24294,12 @@ fillLeadInterestSelect();
 
 /* ============ الصفحة الرئيسية: الواجهة الجديدة ============ */
 /*
- * الصفحة كانت ٤.٨ شاشة موبايل و٥٣٠ كلمة — الزائر كان بيقرا مجهود قبل
+ * الصفحة كانت 4.8 شاشة موبايل و530 كلمة — الزائر كان بيقرا مجهود قبل
  * ما يشوف حاجة. دلوقتي أول شاشة فيها موبايل بيعرض شكل البرنامج
  * الحقيقي وهو بيتحرك، والفورمات الطويلة اتخبّت ورا زراير.
  */
 
-/* شاشة الموبايل اللي في الهيرو — بتلف على ٣ أمثلة حقيقية من التطبيق */
+/* شاشة الموبايل اللي في الهيرو — بتلف على 3 أمثلة حقيقية من التطبيق */
 const HERO_SLIDES = [
   {
     icon: 'training', key: 'training', pillar: 'training', color: '#22c55e', tagKey: 'role_coach',
@@ -24418,7 +24610,7 @@ if (document.getElementById('hero2-demo-btn')) {
   });
 }
 
-/* الفورمات الطويلة بتتفتح بالضغط بس — كانت بتاخد ١٣٠٠ بكسل من الصفحة */
+/* الفورمات الطويلة بتتفتح بالضغط بس — كانت بتاخد 1300 بكسل من الصفحة */
 function wireReveal(buttonId, formId) {
   const button = document.getElementById(buttonId);
   const form = document.getElementById(formId);
@@ -25044,8 +25236,8 @@ const SLEEP_QUALITY_ICONS = {
 };
 
 /*
- * عدد ساعات النوم وعدد مرّاته. مهم إن الاتنين منفصلين: ٧ ساعات
- * على مرة واحدة غير ٧ ساعات على تلات مرات — الاستشفاء مختلف،
+ * عدد ساعات النوم وعدد مرّاته. مهم إن الاتنين منفصلين: 7 ساعات
+ * على مرة واحدة غير 7 ساعات على تلات مرات — الاستشفاء مختلف،
  * والناس اللي بتشتغل ورديات أو بتاخد قيلولة بعد الضهر كتير
  */
 const SLEEP_HOURS_KEYS = ['lt5', '5_6', '6_7', '7_8', '8_9', 'gt9'];
@@ -25426,7 +25618,7 @@ function renderSportRows() {
 /* ============================================================
    جدول الأسبوع: أنهي رياضة في أنهي يوم وإمتى
    المدرب مش بيكتب برنامج في الفراغ — لو عارف إن العميل عنده كورة
-   الأحد ٦ مساءً، مش هيحطله رجل تقيلة السبت. الجدول ده هو اللي
+   الأحد 6 مساءً، مش هيحطله رجل تقيلة السبت. الجدول ده هو اللي
    بيخلي البرنامج يمشي مع حياة العميل مش العكس
    ============================================================ */
 
@@ -25621,7 +25813,7 @@ function enhanceSportSelect(select) {
     btn.appendChild(img);
   }
   const label = document.createElement('span');
-  label.textContent = lang === 'ar' ? 'اختار بالصور' : 'Pick with photos';
+  label.textContent = lang === 'ar' ? 'اختر بالصور' : 'Pick with photos';
   btn.appendChild(label);
 }
 
@@ -25814,16 +26006,10 @@ const PHONE_RULES = {
 
 const PHONE_RULE_DEFAULT = { min: 7, max: 13, starts: [], example: '' };
 
-// بنشيل أي مسافات أو شرط أو أقواس، وبنحوّل الأرقام العربية (٠١٢) لإنجليزية
+// بنشيل أي مسافات أو شرط أو أقواس، وبنحوّل الأرقام العربية (012) لإنجليزية
 function normalisePhoneDigits(raw) {
-  const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
   return String(raw || '')
-    .split('')
-    .map(function (ch) {
-      const arabicIndex = arabicDigits.indexOf(ch);
-      return arabicIndex !== -1 ? String(arabicIndex) : ch;
-    })
-    .join('')
+    .replace(AR_INDIC_RE, arIndicToLatin)
     .replace(/[^0-9]/g, '');
 }
 
@@ -26557,7 +26743,7 @@ async function loadHealthFor(email) {
 /* ============================================================
    أيقونات الحالات الصحية
    كانت إيموچي كيبورد: شكلها بيختلف من تليفون لتليفون، وبتبان
-   لعبة جنب كلام زي "سكري نوع ٢". بقت أيقونات خط زي باقي الموقع
+   لعبة جنب كلام زي "سكري نوع 2". بقت أيقونات خط زي باقي الموقع
    ============================================================ */
 const HEALTH_ICON_KEYS = {
   diabetes_t1: 'glucose', diabetes_t2: 'glucose', hypertension: 'pulse',
@@ -26688,7 +26874,7 @@ function wireHealthStep() {
    في الأداء بيتفسّر غلط على إنه كسل — وده ظلم وشغل مش علمي
    ============================================================ */
 
-/* اليوم الحالي في الدورة (١ = أول يوم نزول) */
+/* اليوم الحالي في الدورة (1 = أول يوم نزول) */
 function cycleDayOf(cycle) {
   if (!cycle || !cycle.track || !cycle.lastPeriod) return 0;
   const gone = daysAgo(cycle.lastPeriod);
@@ -26704,7 +26890,7 @@ function cyclePhaseOf(day) {
     const range = CYCLE_PHASES[key].days;
     if (day >= range[0] && day <= range[1]) return key;
   }
-  /* دورة أطول من ٢٨: الأيام الزيادة بتفضل ما قبل الدورة */
+  /* دورة أطول من 28: الأيام الزيادة بتفضل ما قبل الدورة */
   return 'luteal';
 }
 
@@ -27201,7 +27387,7 @@ let coachHealth = null;
  */
 let coachBasicsData = null;
 
-/* جدول العميل الأسبوعي في سطر واحد: السبت كورة ٦:٣٠م · الاتنين سباحة */
+/* جدول العميل الأسبوعي في سطر واحد: السبت كورة 6:30م · الاتنين سباحة */
 function scheduleLine(data) {
   const rows = (data && Array.isArray(data.sportSchedule)) ? data.sportSchedule : [];
   if (!rows.length) return '';
@@ -27215,7 +27401,7 @@ function scheduleLine(data) {
   return out.join('  ·  ');
 }
 
-/* 18:30 → ٦:٣٠ م */
+/* 18:30 → 6:30 م */
 function prettyTime(value) {
   const parts = String(value || '').split(':');
   if (parts.length < 2) return value || '';
@@ -27304,7 +27490,7 @@ function renderCoachBasics() {
 
   /*
    * الجدول على عرض السطر كله — المدرب لازم يشوف إن العميل عنده
-   * كورة الأحد ٦ مساءً قبل ما يحطله رجل تقيلة السبت
+   * كورة الأحد 6 مساءً قبل ما يحطله رجل تقيلة السبت
    */
   if (sched) {
     const row = document.createElement('div');
@@ -28092,7 +28278,7 @@ async function chatPhotoOf(email, isProvider) {
 /* ---------- الوقت والتاريخ ---------- */
 
 function chatLocale() {
-  return lang === 'ar' ? 'ar-EG' : 'en-GB';
+  return lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
 }
 
 function chatTime(iso) {
@@ -29396,7 +29582,7 @@ document.getElementById('admin-panel-back-btn').addEventListener('click', functi
 
 /* ==================== التقرير اليومي ==================== */
 /*
- * ملخّص سريع لكل اللي حصل في الموقع في آخر ٢٤ ساعة (أو آخر أسبوع):
+ * ملخّص سريع لكل اللي حصل في الموقع في آخر 24 ساعة (أو آخر أسبوع):
  * عملاء جداد، رسايل تواصل، بلاغات إصابة، طلبات استشارة، طلبات متجر،
  * ومدفوعات مستنية. وتحته تنبيهات بالحاجات اللي محتاجة تدخّل منك —
  * زي بلاغ إصابة لسه محدش رد عليه أو اشتراك قرّب يخلص.
@@ -29537,7 +29723,7 @@ async function loadDailyReport() {
   }
 
   timeNote.textContent = fill('report_generated_at', {
-    time: new Date().toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB'),
+    time: new Date().toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'),
     range: dailyReportDays === 1 ? t('report_range_day') : t('report_range_week')
   });
 }
@@ -31749,7 +31935,7 @@ async function loadCoachInjuryReports() {
         const when = document.createElement('div');
         when.className = 'ex-meta';
         try {
-          when.textContent = t('reported_on') + ' ' + new Date(report.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB');
+          when.textContent = t('reported_on') + ' ' + new Date(report.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
         } catch (error) {
           when.textContent = '';
         }
@@ -32722,7 +32908,7 @@ const CI_ADHERENCE = [
 function sessionStatText(row) {
   const parts = [];
   if (row.dur) parts.push(t('sess_duration') + ': ' + formatClock(row.dur));
-  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString() + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
+  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
   parts.push((Number(row.sets) || 0) + ' ' + t('sess_sets'));
   return parts.join(' · ');
 }
@@ -32899,8 +33085,8 @@ async function loadProgressData() {
 
 /*
  * صور الإنبودي بقت في مستند لوحدها لكل قياس: inbody/{email}/scans/{id}
- * قبل كده الصورة كانت جوه المستند الأم، وقياس واحد بصورته حوالي ١٠٠KB،
- * فالعميل بعد ٩-١٠ قياسات كان المستند هيتملى (حد Firestore ١MB) والحفظ يقف.
+ * قبل كده الصورة كانت جوه المستند الأم، وقياس واحد بصورته حوالي 100KB،
+ * فالعميل بعد 9-10 قياسات كان المستند هيتملى (حد Firestore 1MB) والحفظ يقف.
  * دلوقتي المستند الأم فيه الأرقام بس + hasImage، والصورة بتتحمل وقت العرض.
  * القياسات القديمة بتتنقل لوحدها أول ما حد يحفظ (من غير ما حاجة تتمسح)،
  * ولو كتابة الصورة فشلت لأي سبب بتفضل جوه القياس زي الأول.
@@ -34456,7 +34642,7 @@ function verifyPending(user, clientData) {
 
 /*
  * العميل الجديد بيدخل على طول من غير ما يستنى الرسالة (كانت بتروح
- * الـ Spam ويتوه). عنده ٣ أيام يأكد وفي شريط صغير بيفكّره. بعد الـ٣
+ * الـ Spam ويتوه). عنده 3 أيام يأكد وفي شريط صغير بيفكّره. بعد الـ3
  * أيام بس بتظهر شاشة التأكيد — عشان الحسابات بإيميلات وهمية ماتفضلش
  */
 var VERIFY_GRACE_DAYS = 3;
@@ -34620,7 +34806,7 @@ function showVerifyScreen(user, reason) {
   // لو الشاشة ظهرت عشان القواعد رفضت القراءة (مدرب ضاف العميل مثلًا) بنشرح السبب بدل خطأ صلاحيات
   const note = document.getElementById('verify-coach-note');
   if (note) note.classList.toggle('hidden', reason !== 'denied');
-  // لو لسه واقف على الشاشة بعد ٣ دقايق: نعيد الإرسال لوحدنا مرة (الرسالة ساعات بتروح Spam)
+  // لو لسه واقف على الشاشة بعد 3 دقايق: نعيد الإرسال لوحدنا مرة (الرسالة ساعات بتروح Spam)
   clearTimeout(verifyAutoTimer);
   verifyAutoTimer = setTimeout(function () {
     const scr = document.getElementById('verify-screen');
@@ -34817,7 +35003,7 @@ function notifyProgramChange(type, target) {
 }
 
 /*
- * الشات: إشعار واحد كل ٣ دقايق للمحادثة الواحدة — لو بعت عشر
+ * الشات: إشعار واحد كل 3 دقايق للمحادثة الواحدة — لو بعت عشر
  * رسايل ورا بعض مش هنرن على موبايل حد عشر مرات
  */
 function notifyChat(text) {
@@ -34931,7 +35117,7 @@ function stopNotifListener() {
   paintNotifBell();
 }
 
-/* المقروء اللي عدّى عليه ٤٥ يوم بيتمسح — مرة واحدة في الجلسة */
+/* المقروء اللي عدّى عليه 45 يوم بيتمسح — مرة واحدة في الجلسة */
 function cleanOldNotifs() {
   if (notifCleaned) return;
   notifCleaned = true;
@@ -35236,7 +35422,7 @@ async function savePushToken(token) {
     const snap = await getDoc(doc(db, 'pushTokens', me));
     if (snap.exists()) tokens = snap.data().tokens || [];
   } catch (error) { tokens = []; }
-  // آخر ٥ أجهزة بس — الموبايل والكمبيوتر والتابلت وخلاص
+  // آخر 5 أجهزة بس — الموبايل والكمبيوتر والتابلت وخلاص
   tokens = tokens.filter(function (item) { return item !== token; });
   tokens.push(token);
   tokens = tokens.slice(-5);
@@ -35314,11 +35500,11 @@ document.getElementById('lang-btn').addEventListener('click', function () {
 /* ============================================================
    مكتبة التمارين الموسّعة
    ------------------------------------------------------------
-   المكتبة بقت ٣ طبقات فوق بعض:
-     ١) exercise-library.js + drills-library.js (زي ما هم)
-     ٢) library/exercises-index.js — +٧٠٠ تمرين جديد بحقول كاملة
+   المكتبة بقت 3 طبقات فوق بعض:
+     1) exercise-library.js + drills-library.js (زي ما هم)
+     2) library/exercises-index.js — +700 تمرين جديد بحقول كاملة
         (قسم فرعي، مستوى، نوع الوصفة، احتياطات) ورسوم مرخّصة
-     ٣) تمارين قوالب التأهيل نفسها بقت تظهر في البحث
+     3) تمارين قوالب التأهيل نفسها بقت تظهر في البحث
    الفهرس بيتحمّل أول ما المدرب يفتح المكتبة بس — العميل اللي بيفتح
    برنامجه مش بينزّله خالص. والتفاصيل (الخطوات والنصايح) ملف لوحده
    بيتحمّل أول ما تمرين يتفتح
@@ -36212,7 +36398,7 @@ function buildTrDict() {
   };
   [REHAB_TEMPLATES, SUPPLEMENT_LIBRARY, MODALITIES, MODALITY_PROTOCOLS, SPORT_TEMPLATES, NUTRITION_PROGRAMS, MED_LIBRARY_SEED, EXERCISE_LIBRARY, FOOD_LIBRARY, (typeof extraLib !== 'undefined' && extraLib) || []]
     .forEach(function (lib) { walk(lib, 0); });
-  // مراحل التأهيل: "اسم التمرين — ٣ × ١٠" وغيره بيتكتب من الحقول دي بالظبط
+  // مراحل التأهيل: "اسم التمرين — 3 × 10" وغيره بيتكتب من الحقول دي بالظبط
   Object.keys(MODALITY_VALUES_EN).forEach(function (ar) { add(ar, MODALITY_VALUES_EN[ar]); });
   trDict = d;
 }
@@ -36960,7 +37146,7 @@ function blobToBase64(blob) {
   });
 }
 
-/* صورة كبيرة أوي بتتصغّر لـ ٢٥٦٠ بكسل بجودة عالية — غير كده بتترفع زي ما هي */
+/* صورة كبيرة أوي بتتصغّر لـ 2560 بكسل بجودة عالية — غير كده بتترفع زي ما هي */
 async function drivePrepare(file) {
   const mime = String(file.type || '').toLowerCase();
   if (/^image\/(jpeg|png|webp)$/.test(mime) && file.size > 6 * 1024 * 1024) {
@@ -37233,7 +37419,7 @@ async function voiceStart() {
     const sec = Math.floor((Date.now() - voiceRec.started) / 1000);
     chatMessage.className = 'message';
     chatMessage.textContent = fill('chat_recording', { t: Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') });
-    if (sec >= 180) voiceStop(false);   /* ٣ دقايق بالكتير */
+    if (sec >= 180) voiceStop(false);   /* 3 دقايق بالكتير */
   }, 500);
 }
 
@@ -37353,10 +37539,10 @@ function renderProgressPhotos() {
 /* ============================================================
    تنبيه الحر — من فكرة موظف التطوير (Runna بتعمل كده)
    ------------------------------------------------------------
-   لو الإحساس بالحرارة النهارده ٣٥° أو أكتر، العميل بيشوف تنبيه فيه
+   لو الإحساس بالحرارة النهارده 35° أو أكتر، العميل بيشوف تنبيه فيه
    نصايح وأحسن وقت يتمرن فيه. الجو من Open-Meteo (مجاني ومن غير مفتاح).
    • التنبيه بيشتغل بس لو العميل وافق.
-   • الموقع بيتقرّب لـ ١٠ كيلو تقريبًا وبيفضل على جهازه بس — مابيتحفظش
+   • الموقع بيتقرّب لـ 10 كيلو تقريبًا وبيفضل على جهازه بس — مابيتحفظش
      في الداتابيز ومابيوصلش لحد غير Open-Meteo عشان يجيب الجو.
    ============================================================ */
 
@@ -37407,7 +37593,7 @@ function heatOptIn() {
     };
     if (!navigator.geolocation) { done(30.04, 31.24, true); return; }
     navigator.geolocation.getCurrentPosition(function (pos) {
-      /* بنقرّب لرقم عشري واحد (~١٠ كم) — كفاية للجو ومش بيحدد مكان حد */
+      /* بنقرّب لرقم عشري واحد (~10 كم) — كفاية للجو ومش بيحدد مكان حد */
       done(Math.round(pos.coords.latitude * 10) / 10, Math.round(pos.coords.longitude * 10) / 10, false);
     }, function () { done(30.04, 31.24, true); }, { timeout: 10000, maximumAge: 6 * 3600 * 1000 });
   });
@@ -37601,7 +37787,7 @@ function providerWorkEl(provider) {
    ------------------------------------------------------------
    • ملف: GPX / TCX / FIT (أي ساعة تقريبًا بتصدّر واحد منهم).
      بنقرا الملف على جهاز العميل نفسه، وبنحفظ الملخص بس (المدة، المسافة،
-     النبض، السعرات، مناطق النبض، ٦٠ نقطة نبض للرسمة) — مش المسار.
+     النبض، السعرات، مناطق النبض، 60 نقطة نبض للرسمة) — مش المسار.
    • بلوتوث: خدمة heart_rate القياسية — حزام صدر أو ساعة بتبث النبض.
    • التمرين بيتحسب يوم تمرين في التزام العميل (progress.history).
    ============================================================ */
@@ -37654,7 +37840,7 @@ function wearSummarize(points, extra) {
   const hrs = hrPts.map(function (p) { return p.hr; });
   const avgHr = extra.avgHr || (hrs.length ? Math.round(hrs.reduce(function (a, b) { return a + b; }, 0) / hrs.length) : 0);
   const maxHr = extra.maxHr || (hrs.length ? Math.max.apply(null, hrs) : 0);
-  /* الوقت في كل منطقة (٪ من أقصى نبض متوقع) */
+  /* الوقت في كل منطقة (% من أقصى نبض متوقع) */
   const zones = [0, 0, 0, 0, 0];
   const hrMax = Math.max(wearMaxHr(), maxHr || 0);
   for (let i = 1; i < hrPts.length; i++) {
@@ -37730,7 +37916,7 @@ function wearParseTcx(text) {
 /*
  * FIT: ملف Garmin الثنائي. بنقرا الرسايل اللي محتاجينها بس:
  * session (18) = الملخص، record (20) = النبض والوقت كل ثانية.
- * التوقيت في FIT بيبدأ من ١ يناير ١٩٩٠.
+ * التوقيت في FIT بيبدأ من 1 يناير 1990.
  */
 function wearParseFit(buf) {
   const dv = new DataView(buf);
@@ -37899,7 +38085,7 @@ function renderWearables() {
     title.textContent = w.source === 'ble' ? t('wr_ble_session') : (w.name || t('wr_sport_' + wearSportKey(w.sport)));
     const when = document.createElement('span');
     when.className = 'ex-meta';
-    try { when.textContent = new Date(w.start).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { when.textContent = w.start; }
+    try { when.textContent = new Date(w.start).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { when.textContent = w.start; }
     head.append(title, when);
     card.appendChild(head);
     if (w.source === 'strava') {
@@ -38028,7 +38214,7 @@ async function wearBleStop() {
   try { await rec.char.stopNotifications(); } catch (e) { /* خلاص */ }
   try { if (rec.device.gatt.connected) rec.device.gatt.disconnect(); } catch (e) { /* خلاص */ }
   wearBleUi();
-  if (rec.samples.length < 10) return;   /* أقل من ١٠ ثواني نبض — مالوش لازمة */
+  if (rec.samples.length < 10) return;   /* أقل من 10 ثواني نبض — مالوش لازمة */
   const s = wearSummarize(rec.samples.map(function (x) { return { t: x.t, hr: x.hr }; }), { sport: 'strength', source: 'ble', distanceM: 0, start: rec.started, durationSec: (Date.now() - rec.started) / 1000 });
   const res = await wearSave(s);
   setStatusMessage(document.getElementById('wr-message'), fill('wr_saved', { sport: t('wr_ble_session'), dur: wearDurText(s.durationSec) }) + (res === 'counted' ? ' — ' + t('wr_counted') : ''), 'success');
@@ -38210,7 +38396,7 @@ function engHash(text) {
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
-/* ٣–١٠ أيام، غير كده يوم */
+/* 3–10 أيام، غير كده يوم */
 function engDaysWord(n) {
   if (lang !== 'ar') return n === 1 ? 'day' : t('eng_days_unit');
   return (n >= 3 && n <= 10) ? (lang === 'en' ? 'days' : 'أيام') : (lang === 'en' ? 'day' : 'يوم');
@@ -38778,7 +38964,7 @@ function engSection(titleText) {
 }
 
 function engWeekdayName(stamp) {
-  try { return engDate(stamp).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'long' }); }
+  try { return engDate(stamp).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'long' }); }
   catch (error) { return stamp; }
 }
 
@@ -38827,7 +39013,7 @@ function renderEngSheet() {
   stSec.appendChild(shield);
   body.appendChild(stSec);
 
-  /* آخر ١٤ يوم */
+  /* آخر 14 يوم */
   const dSec = engSection(t('eng_last14'));
   const strip = document.createElement('div');
   strip.className = 'eng-days';
@@ -39001,7 +39187,7 @@ function engConfetti(canvas) {
   })();
 }
 
-/* ---------- كارت المشاركة بلوجو ADAM (ستوري ١٠٨٠×١٩٢٠) ---------- */
+/* ---------- كارت المشاركة بلوجو ADAM (ستوري 1080×1920) ---------- */
 
 function engLoadImage(src) {
   return new Promise(function (resolve) {
@@ -39178,7 +39364,7 @@ async function engShare(kind) {
    - الإضافة بكود الصاحب بس — مفيش بحث بالأسماء ولا قايمة بكل العملاء
    - الطرفين لازم يوافقوا، وبعدين صاحب المنصة (لو الموافقة مفعّلة)
    - مفيش شات بين العملاء خالص — تشجيع جاهز بس
-   - الستوري ٢٤ ساعة، ولصحابه بس (أو صحاب هو بيختارهم)
+   - الستوري 24 ساعة، ولصحابه بس (أو صحاب هو بيختارهم)
    - زرار بلاغ في كل حتة، وصاحب المنصة يشوف ويمسح أي حاجة
    المجموعات:
    friendCodes/{code}   = { email, name }
@@ -39987,7 +40173,7 @@ function closeStoryComposer() {
   if (close) close.addEventListener('click', closeStoryComposer);
 })();
 
-/* الصورة بتتصغّر على الموبايل نفسه (٨٠٠ بكسل) — كده الستوري خفيفة وسريعة */
+/* الصورة بتتصغّر على الموبايل نفسه (800 بكسل) — كده الستوري خفيفة وسريعة */
 function socShrinkPhoto(file) {
   return new Promise(function (resolve, reject) {
     const reader = new FileReader();
@@ -40593,7 +40779,7 @@ const CHAL_TEMPLATES = [
 /* جوايز مقترحة للمتجر — صاحب المنصة بيعدّلها */
 const REWARD_SEEDS = [
   { emoji: 'calendar', cost: 600,  ar: 'أسبوع اشتراك مجاني',            en: 'A free subscription week' },
-  { emoji: 'tag', cost: 900,  ar: 'خصم ٢٠٪ على التجديد',            en: '20% off your renewal' },
+  { emoji: 'tag', cost: 900,  ar: 'خصم 20% على التجديد',            en: '20% off your renewal' },
   { emoji: 'bowl', cost: 1200, ar: 'استشارة تغذية مجانية',           en: 'A free nutrition consultation' },
   { emoji: 'target', cost: 1500, ar: "جلسة تقييم مع المدرب",           en: 'An assessment session with the coach' },
   { emoji: 'bottle', cost: 1000, ar: "زجاجة ماء ADAM",                en: 'An ADAM water bottle' },
@@ -41005,7 +41191,7 @@ function renderPtsSheet() {
     const nm = document.createElement('strong');
     nm.textContent = chalL(r.title);
     const cost = document.createElement('small');
-    /* stock = -1 يعني مفتوحة، ٠ يعني خلصت */
+    /* stock = -1 يعني مفتوحة، 0 يعني خلصت */
     const out = typeof r.stock === 'number' && r.stock === 0;
     cost.textContent = fill('pts_cost', { n: r.cost }) + (out ? ' · ' + t('pts_out') : '');
     info.append(nm, cost);
@@ -41941,7 +42127,7 @@ function phDateText(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
   if (isNaN(d)) return iso;
-  return d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' });
+  return d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' });
 }
 
 function phRomDef(key) { return PH_ROM.filter(function (r) { return r[0] === key; })[0] || null; }
@@ -42152,7 +42338,7 @@ function renderPhAssess() {
   top.appendChild(areaWrap);
   box.appendChild(top);
 
-  /* الألم من ١٠ */
+  /* الألم من 10 */
   [['painNow', 'ph_pain_now'], ['painWorst', 'ph_pain_worst']].forEach(function (pair) {
     const row = phEl('div', 'ph-pain');
     const label = phEl('label', 'field-label', t(pair[1]));
@@ -42200,7 +42386,7 @@ function renderPhAssess() {
   });
   box.appendChild(phAddLink('ph_rom_add', function () { a.rom.push({ mv: '', side: '', deg: '' }); renderPhAssess(); }));
 
-  /* القوة (MMT من ٥) */
+  /* القوة (MMT من 5) */
   box.appendChild(phEl('div', 'mod-sub', t('ph_mmt_title')));
   a.strength.forEach(function (r, i) {
     const row = phEl('div', 'ph-row');
@@ -42737,7 +42923,7 @@ function providerMapRow(provider, href) {
 
 
 /* ============================================================
-   الجولة التعريفية — «ADAM في ٣٠ ثانية»
+   الجولة التعريفية — «ADAM في 30 ثانية»
    ------------------------------------------------------------
    أول مرة العميل يفتح الرئيسية، أو المتخصص يفتح لوحته، أو يفتح
    برنامج عميل: بنسلّط ضوء على كل جزء مهم ونشرحه في سطرين.
@@ -42803,7 +42989,7 @@ function tourMaybe(name, tries) {
   if (tourState || tourSeen(name)) return;
   if (window.__QA_NO_TOUR__ && !window.__QA_FORCE_TOUR__) return;
   if (!tourContextOk(name)) return;
-  /* «سؤال اليوم» مفتوح: ما نفتحش الجولة فوقه، نستنى لحد ما يتقفل (٦ محاولات بس) */
+  /* «سؤال اليوم» مفتوح: ما نفتحش الجولة فوقه، نستنى لحد ما يتقفل (6 محاولات بس) */
   if (document.getElementById('ap-qc')) {
     if ((tries || 0) < 6) setTimeout(function () { tourMaybe(name, (tries || 0) + 1); }, 3000);
     return;
@@ -42960,7 +43146,7 @@ function tourPlace() {
    الاسم مش مجرد اسم: رحلة معاك من بطن أمك لحد آخر العمر.
    في صفحة الترحيب: كارت بحجم عادي بيلف على الفصول لوحده (المشهد
    المتحرك + اسم الفصل). اللي عايز يشوفها يدوس عليه، فالكارت نفسه
-   بيكبر لحد ما يملا الشاشة ويكمّل من نفس الفصل — ١١ فصل، كل فصل
+   بيكبر لحد ما يملا الشاشة ويكمّل من نفس الفصل — 11 فصل، كل فصل
    مشهد SVG مرسوم هنا + الفريق اللي معاك في المرحلة دي.
    مفيش إيموجي: أيقونات المراحل مرسومة بخط واحد (STORY_ICONS).
    ============================================================ */
@@ -43518,7 +43704,7 @@ function renderGlyphPick(boxId, inputId, keys) {
    كل مستوى ليه: الهدف، العناصر اللي بنشتغل عليها، وشدة الحمل.
    نفس المحرّر بيشتغل لفريق (squad) ولعميل لوحده.
    الجلسات متخزنة مرة واحدة (sessions) والأيام بتشاور عليها — كده
-   موسم كامل ٢٠ أسبوع بيفضل صغير جوه مستند واحد في الداتابيز.
+   موسم كامل 20 أسبوع بيفضل صغير جوه مستند واحد في الداتابيز.
    ============================================================ */
 
 let PLAN_TEMPLATES = null;
@@ -46889,7 +47075,7 @@ async function backfillProviderPublic(list) {
 }
 
 /* ============================================================
-   المرحلة ٢ — الهوية والاستعلامات
+   المرحلة 2 — الهوية والاستعلامات
    • users/{uid}: سجل لكل حساب (الـ UID هو الهوية الثابتة، والإيميل
      معلومة). مابيتستخدمش في الصلاحيات لسه — أساس النقل التدريجي.
    • teamEmails: نسخة "قابلة للبحث" من فريق العميل (team كان map
@@ -47251,8 +47437,8 @@ function mmCompose(bodyText, overlayText) {
 }
 
 /* الشكل الجديد: صورة حقيقية لشخصية ADAM كـ<img> تحت طبقة المناطق (overlay) في نفس الصندوق بالظبط.
- *   muscle-map/body-{male,female}-{front,back}.jpg      الجسم (٨٩٦×١٢٠٠)
- *   muscle-map/overlay-{male,female}-{front,back}.svg   المناطق data-region (٨٩٦×١٢٠٠)
+ *   muscle-map/body-{male,female}-{front,back}.jpg      الجسم (896×1200)
+ *   muscle-map/overlay-{male,female}-{front,back}.svg   المناطق data-region (896×1200)
  * لو الـJPG أو الـoverlay مش موجود أو فشل تحميله، الوضع ده بيرجع للرسم القديم {key}.svg (لكل وضع لوحده) من غير ما الشاشة تقع. */
 function mmComposePhoto(key, overlayText) {
   const doc = new DOMParser().parseFromString(overlayText, 'image/svg+xml');
@@ -47460,6 +47646,39 @@ window.__adamNav = {
     teamchat: function () { openChatTeam(chatMe(), null, null); },
     bookings: function () { showScreen(bookingsScreen); },
     signout: function () { var b = document.getElementById('logout-btn'); if (b) b.click(); }
+  }
+};
+
+/* ============================================================
+   جسر الحجز لشاشات v6: ADAM_BOOK.onConsultBooked(booking)
+   نفس مسار الحجز القديم بالظبط: مستند في bookings + إشعار للمدرب
+   بنوع booking_new، فالاستشارة بتوصل زي أي حجز تاني.
+   ============================================================ */
+window.ADAM_BOOK = {
+  onConsultBooked: async function (booking) {
+    var b = booking || {};
+    var prov = String(b.providerEmail || b.provider || '').trim().toLowerCase();
+    if (!prov) throw new Error('لا يوجد متخصص محدد للحجز');
+    var mail = String(b.clientEmail || clientEmail || '').trim();
+    var name = String(b.clientName || clientName || '').trim();
+    var when = String(b.date || b.when || '').trim();
+    var id = 'booking_' + Date.now();
+    await setDoc(doc(db, 'bookings', id), {
+      clientEmail: mail,
+      clientName: name,
+      providerEmail: prov,
+      specialty: b.specialty || '',
+      sessionType: b.sessionType || b.type || 'استشارة',
+      date: when,
+      note: String(b.note || b.text || '').trim(),
+      status: 'requested',
+      createdAt: new Date().toISOString()
+    });
+    notify(prov, 'booking_new', {
+      target: 'bookings', about: mail, aboutName: name,
+      params: function () { return { name: name || mail, date: when }; }
+    });
+    return id;
   }
 };
 
