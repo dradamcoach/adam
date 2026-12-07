@@ -3,6 +3,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, initializeFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
+import { resolveWaterGoal, waterTargetForSave, makeSession, appendSession, lastTimeFor, trendFor, patchSession, formatClock, elapsedSeconds, muscleKey, normalizeMuscleList, normalizeEquipmentList, equipmentKey, clientPrefsFromDoc, prefsPatch, buildV6Data, recentSummary, compactSets, exerciseVolume as volumeOfSets, topWeight } from './adam-progress.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
@@ -1104,6 +1105,20 @@ const TEXT = {
     tab_nutrition: 'تغذية',
     daily_targets: 'الأهداف اليومية',
     t_kcal: 'سعرات',
+    t_water: 'مياه (أكواب)',
+    pgtab_sessions: 'جلسات التمرين',
+    sess_title: 'سجل الجلسات',
+    sess_hint: 'كل جلسة تمرين اتحفظت بالتاريخ والمدة والحمل والسيتات. أي ألم سجله العميل بيظهر هنا، وتقدر تكتب ملاحظتك لكل جلسة.',
+    sess_empty: 'لسه مفيش جلسات محفوظة. أول ما العميل يخلص تمرين من التطبيق أو من شاشات ADAM+ الجديدة هتظهر هنا.',
+    sess_duration: 'المدة',
+    sess_volume: 'الحمل',
+    sess_sets: 'سيت',
+    sess_pain: 'ألم',
+    sess_note_ph: 'ملاحظتك على الجلسة (بتظهر للعميل)',
+    sess_note_save: 'حفظ الملاحظة',
+    sess_note_saved: 'الملاحظة اتحفظت',
+    sess_no_sets: 'مفيش سيتات مسجلة',
+    sess_last: 'آخر مرة',
     t_protein: 'بروتين',
     t_carbs: 'كارب',
     t_fat: 'دهون',
@@ -4046,6 +4061,20 @@ const TEXT = {
     tab_nutrition: 'Nutrition',
     daily_targets: 'Daily targets',
     t_kcal: 'Kcal',
+    t_water: 'Water (glasses)',
+    pgtab_sessions: 'Workout sessions',
+    sess_title: 'Session log',
+    sess_hint: 'Every finished workout with its date, duration, load and sets. Any pain the client logged shows here, and you can leave a note on each session.',
+    sess_empty: 'No sessions saved yet. The first workout finished in the app or in the new ADAM+ screens will show up here.',
+    sess_duration: 'Duration',
+    sess_volume: 'Load',
+    sess_sets: 'sets',
+    sess_pain: 'Pain',
+    sess_note_ph: 'Your note on this session (the client sees it)',
+    sess_note_save: 'Save note',
+    sess_note_saved: 'Note saved',
+    sess_no_sets: 'No sets logged',
+    sess_last: 'Last time',
     t_protein: 'Protein',
     t_carbs: 'Carbs',
     t_fat: 'Fat',
@@ -12480,6 +12509,10 @@ let sessionDay = todayIndex;
 let clientSession = 0;
 let clientEmail = '';
 let clientRecord = null;
+/* عضلات وأدوات العميل اللي اختارها بنفسه (clients/{email}.focusMuscles/.equipment) */
+let clientFocusMuscles = [];
+let clientEquipment = [];
+let clientSessions = [];
 let clientSport = '';
 let selfMode = false;
 let selfWeekData = null;
@@ -16787,6 +16820,8 @@ async function loadClient(email) {
     clientName = (meDoc.exists() && meDoc.data().name) ? meDoc.data().name : '';
     // بيانات العميل الأساسية — الرئيسية والمساعد الذكي بيقروا منها
     clientRecord = meDoc.exists() ? meDoc.data() : null;
+    clientFocusMuscles = normalizeMuscleList(clientRecord && clientRecord.focusMuscles);
+    clientEquipment = normalizeEquipmentList(clientRecord && clientRecord.equipment);
     brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || COACH_EMAIL).toLowerCase());
     /* لغة العميل بتتحفظ عشان فريق الذكاء الاصطناعي يكتبله بلغته */
     if (!previewMode && clientRecord && clientRecord.lang !== lang) saveClientLang(email);
@@ -16811,6 +16846,9 @@ async function loadClient(email) {
       : [];
     progressHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().history))
       ? progressDoc.data().history : [];
+    clientSessions = (progressDoc.exists() && Array.isArray(progressDoc.data().sessions))
+      ? progressDoc.data().sessions : [];
+    sessionClockResume();
     engRehabHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().rehabHistory))
       ? progressDoc.data().rehabHistory : [];
 
@@ -17864,6 +17902,7 @@ function syncFocusToList(exKey, isDone) {
 function openFocus(startIndex) {
   const whole = clientWeek[clientDay];
   if (!whole || whole.rest) return;
+  sessionClockStart();
   focusList = buildFocusList(clientView(), clientPrefix());
   if (!focusList.length) return;
   focusIndex = Math.max(0, Math.min(focusList.length - 1, startIndex || 0));
@@ -17882,7 +17921,73 @@ function closeFocus() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* تجاهل */ }
   focusMode.classList.add('hidden');
   document.body.classList.remove('focus-open');
+  saveFocusSession();
   showClientDay();
+}
+
+/* ============================================================
+   سجل الجلسات + مؤقت الجلسة
+   ------------------------------------------------------------
+   قبل كده progress كان بيحتفظ بينهاردة بس، وبكرة البيانات بتتمسح.
+   دلوقتي كل جلسة بتتحفظ في progress/{email}.sessions كسطر مستقل فيه
+   التاريخ والمدة وكل تمرين بمجموعاته والألم، فبقى ممكن نعرف "آخر مرة"
+   وتطور الحمل. أي مستند قديم مالوش الحقل ده بيتقرا كسجل فاضي.
+   ============================================================ */
+const SESSION_CLOCK_KEY = 'adam.sessionclock:';
+let sessionClockAt = 0;
+
+function sessionClockKey() { return SESSION_CLOCK_KEY + (clientEmail || ''); }
+
+function sessionClockResume() {
+  sessionClockAt = 0;
+  try {
+    const raw = localStorage.getItem(sessionClockKey());
+    if (!raw) return;
+    const at = Number(raw) || 0;
+    if (at && dateStamp(new Date(at)) === todayStamp) sessionClockAt = at;
+  } catch (e) { /* تجاهل */ }
+}
+
+/* بداية الجلسة بتتحفظ على الجهاز، فلو الصفحة اتعملها تحديث المؤقت بيكمل */
+function sessionClockStart() {
+  sessionClockResume();
+  if (sessionClockAt) return sessionClockAt;
+  sessionClockAt = Date.now();
+  try { localStorage.setItem(sessionClockKey(), String(sessionClockAt)); } catch (e) { /* تجاهل */ }
+  return sessionClockAt;
+}
+
+function sessionClockClear() {
+  sessionClockAt = 0;
+  try { localStorage.removeItem(sessionClockKey()); } catch (e) { /* تجاهل */ }
+}
+
+function saveFocusSession() {
+  if (!clientEmail || !focusList || !focusList.length) return;
+  const rows = [];
+  focusList.forEach(function (row) {
+    const total = exerciseSetCount(row.exercise) || 1;
+    const done = setsDoneFor(setsDoneToday, row.key, total);
+    if (done <= 0) return;
+    const actual = (actualSetsToday[row.key] && actualSetsToday[row.key].length)
+      ? actualSetsToday[row.key] : defaultActualSets(row.exercise);
+    rows.push({ lib: row.exercise.libId || '', key: row.key, name: row.exercise.name || '', sets: actual.slice(0, done) });
+  });
+  if (!rows.length) return;
+  const view = clientView() || {};
+  const entry = makeSession({
+    date: todayStamp,
+    day: sessionDay,
+    session: clientSession,
+    title: view.title || '',
+    startedAt: sessionClockAt || Date.now(),
+    endedAt: Date.now(),
+    setsByExercise: rows,
+    src: 'app'
+  });
+  clientSessions = appendSession(clientSessions, entry);
+  sessionClockClear();
+  setDoc(doc(db, 'progress', clientEmail), { sessions: clientSessions }, { merge: true }).catch(function () { /* مش مشكلة */ });
 }
 
 document.getElementById('focus-close').addEventListener('click', closeFocus);
@@ -19433,6 +19538,8 @@ function normalizeNutrition(data) {
     clean.targets.protein = Number(data.targets.protein) || 0;
     clean.targets.carbs = Number(data.targets.carbs) || 0;
     clean.targets.fat = Number(data.targets.fat) || 0;
+    /* هدف المياه (أكواب) — مستندات قديمة مالهاش الحقل ده، فبتفضل 0 = الافتراضي 8 */
+    clean.targets.water = Number(data.targets.water) || 0;
   }
 
   if (Array.isArray(data.week)) {
@@ -19613,15 +19720,18 @@ const tgKcal = document.getElementById('tg-kcal');
 const tgProtein = document.getElementById('tg-protein');
 const tgCarbs = document.getElementById('tg-carbs');
 const tgFat = document.getElementById('tg-fat');
+/* هدف المياه لكل عميل — فاضي معناها الافتراضي ٨ أكواب (نفس السلوك القديم) */
+const tgWater = document.getElementById('tg-water');
 
 function readTargets() {
   coachNutrition.targets.kcal = Number(tgKcal.value) || 0;
   coachNutrition.targets.protein = Number(tgProtein.value) || 0;
   coachNutrition.targets.carbs = Number(tgCarbs.value) || 0;
   coachNutrition.targets.fat = Number(tgFat.value) || 0;
+  if (tgWater) coachNutrition.targets.water = waterTargetForSave(tgWater.value);
 }
 
-[tgKcal, tgProtein, tgCarbs, tgFat].forEach(function (input) {
+[tgKcal, tgProtein, tgCarbs, tgFat].concat(tgWater ? [tgWater] : []).forEach(function (input) {
   input.addEventListener('input', function () {
     readTargets();
     showNutrition();
@@ -19999,6 +20109,7 @@ function showNutrition() {
   tgProtein.value = coachNutrition.targets.protein || '';
   tgCarbs.value = coachNutrition.targets.carbs || '';
   tgFat.value = coachNutrition.targets.fat || '';
+  if (tgWater) tgWater.value = coachNutrition.targets.water || '';
 
   renderNutProgramLibrary();
 
@@ -20736,8 +20847,7 @@ function eatenTotals(day) {
 /* ---------- سبحة المياه ---------- */
 
 function waterGoal() {
-  const target = clientNutrition && clientNutrition.targets && clientNutrition.targets.water;
-  return Number(target) || WATER_GOAL_DEFAULT;
+  return resolveWaterGoal(clientNutrition && clientNutrition.targets);
 }
 
 function renderWaterCard() {
@@ -32526,7 +32636,8 @@ const PROGRESS_PANELS = {
   appt: document.getElementById('progress-appt'),
   photos: document.getElementById('progress-photos'),
   watch: document.getElementById('progress-watch'),
-  tests: document.getElementById('progress-tests')
+  tests: document.getElementById('progress-tests'),
+  sessions: document.getElementById('progress-sessions')
 };
 const PROGRESS_TABS = {
   inbody: document.getElementById('pgtab-inbody'),
@@ -32534,7 +32645,8 @@ const PROGRESS_TABS = {
   appt: document.getElementById('pgtab-appt'),
   photos: document.getElementById('pgtab-photos'),
   watch: document.getElementById('pgtab-watch'),
-  tests: document.getElementById('pgtab-tests')
+  tests: document.getElementById('pgtab-tests'),
+  sessions: document.getElementById('pgtab-sessions')
 };
 
 function showProgressTab(key) {
@@ -32582,6 +32694,7 @@ const apptCurrent = document.getElementById('appt-current');
 
 let inbodyEntries = [];
 let checkinEntries = [];
+let progressSessions = [];
 let progressAppointment = null;
 let ibPickedImage = '';
 
@@ -32597,6 +32710,93 @@ const CI_ADHERENCE = [
   { value: 'partial', key: 'adherence_partial' },
   { value: 'none', key: 'adherence_none' }
 ];
+
+/* ---------- سجل الجلسات في شاشة المتابعة ---------- */
+function sessionStatText(row) {
+  const parts = [];
+  if (row.dur) parts.push(t('sess_duration') + ': ' + formatClock(row.dur));
+  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString() + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
+  parts.push((Number(row.sets) || 0) + ' ' + t('sess_sets'));
+  return parts.join(' · ');
+}
+
+function sessionPainText(pain) {
+  if (!pain) return '';
+  const key = muscleKey(pain.area);
+  const name = (MUSCLES[key] && (lang === 'en' ? MUSCLES[key].en : MUSCLES[key].ar)) || pain.area || '';
+  return t('sess_pain') + ': ' + (Number(pain.level) || 0) + '/10' + (name ? ' · ' + name : '') + (pain.note ? ' · ' + pain.note : '');
+}
+
+function renderSessionsPanel() {
+  const box = document.getElementById('progress-sessions');
+  if (!box) return;
+  box.innerHTML = '';
+  const intro = document.createElement('div');
+  intro.className = 'add-box';
+  const h = document.createElement('h3');
+  h.textContent = t('sess_title');
+  const hint = document.createElement('p');
+  hint.className = 'hint-text';
+  hint.textContent = t('sess_hint');
+  intro.append(h, hint);
+  box.appendChild(intro);
+
+  if (!progressSessions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint-text';
+    empty.textContent = t('sess_empty');
+    box.appendChild(empty);
+    return;
+  }
+
+  progressSessions.slice(0, 20).forEach(function (row) {
+    const card = document.createElement('div');
+    card.className = 'add-box';
+    const title = document.createElement('h3');
+    title.textContent = row.date + (row.title ? ' — ' + row.title : '');
+    const stats = document.createElement('p');
+    stats.className = 'hint-text';
+    stats.textContent = sessionStatText(row);
+    card.append(title, stats);
+
+    if (row.pain) {
+      const pain = document.createElement('p');
+      pain.className = 'message error';
+      pain.textContent = sessionPainText(row.pain);
+      card.appendChild(pain);
+    }
+
+    const note = document.createElement('textarea');
+    note.rows = 2;
+    note.placeholder = t('sess_note_ph');
+    note.value = row.note || '';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = t('sess_note_save');
+    const msg = document.createElement('p');
+    msg.className = 'message';
+    save.addEventListener('click', async function () {
+      save.disabled = true;
+      try {
+        await saveSessionNote(row.id, note.value);
+        setStatusMessage(msg, t('sess_note_saved'), 'success');
+      } catch (error) {
+        msg.textContent = errText(error);
+      }
+      save.disabled = false;
+    });
+    card.append(note, save, msg);
+    box.appendChild(card);
+  });
+}
+
+async function saveSessionNote(id, text) {
+  const next = patchSession(progressSessions, id, { note: String(text || '').trim().slice(0, 500) });
+  await setDoc(doc(db, 'progress', progressTargetEmail), { sessions: next }, { merge: true });
+  progressSessions = next;
+  if (progressTargetEmail === clientEmail) clientSessions = next;
+}
 
 function fillSelectFromList(select, list) {
   const keep = select.value;
@@ -32678,6 +32878,13 @@ async function loadProgressData() {
     checkinEntries = [];
   }
   renderCheckinList();
+  try {
+    const sessDoc = await getDoc(doc(db, 'progress', progressTargetEmail));
+    progressSessions = (sessDoc.exists() && Array.isArray(sessDoc.data().sessions)) ? sessDoc.data().sessions : [];
+  } catch (error) {
+    progressSessions = [];
+  }
+  renderSessionsPanel();
   loadProgressPhotos();
   loadWearables();
   loadTestResults(progressTargetEmail);
@@ -35354,6 +35561,13 @@ function rebuildLibraryData() {
   libraryData = base.concat(leftovers);
   libraryData.forEach(prepLibEntry);
   mergeDupPairs();
+  /* عدد المكتبة الحقيقي بعد الدمج والفلترة — بيتقرأ من شاشات v6 بدل ما يتكتب رقم */
+  try {
+    window.ADAM_LIB = {
+      rows: libraryData.length,
+      unique: libraryData.filter(function (ex) { return !ex._dupOf; }).length
+    };
+  } catch (e) { /* مش مشكلة لو فشل */ }
 }
 
 /* الأربع تمارين المكررة: ex_ هو الأساسي، و dr_ بيشاور عليه وبيتخبّى من القايمة.
@@ -47207,3 +47421,33 @@ function mmInit() {
   });
 }
 mmInit();
+
+/* ============================================================
+   جسر v6: الدوال المشتركة اللي adam-v6-data.js بيستخدمها
+   (مفاتيح العضلات والأدوات، سجل الجلسات، مؤقت الجلسة)
+   ============================================================ */
+window.AdamProgress = {
+  muscleKey: muscleKey,
+  normalizeMuscleList: normalizeMuscleList,
+  normalizeEquipmentList: normalizeEquipmentList,
+  equipmentKey: equipmentKey,
+  resolveWaterGoal: resolveWaterGoal,
+  clientPrefsFromDoc: clientPrefsFromDoc,
+  prefsPatch: prefsPatch,
+  buildV6Data: buildV6Data,
+  makeSession: makeSession,
+  appendSession: appendSession,
+  lastTimeFor: lastTimeFor,
+  trendFor: trendFor,
+  patchSession: patchSession,
+  formatClock: formatClock,
+  elapsedSeconds: elapsedSeconds,
+  recentSummary: recentSummary,
+  compactSets: compactSets,
+  exerciseVolume: volumeOfSets,
+  topWeight: topWeight,
+  dateStamp: dateStamp,
+  get focusMuscles() { return clientFocusMuscles.slice(); },
+  get equipment() { return clientEquipment.slice(); },
+  get sessions() { return clientSessions.slice(); }
+};

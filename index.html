@@ -1764,6 +1764,7 @@
           <input id="tg-protein" type="number" data-t-ph="t_protein">
           <input id="tg-carbs" type="number" data-t-ph="t_carbs">
           <input id="tg-fat" type="number" data-t-ph="t_fat">
+          <input id="tg-water" type="number" min="1" max="30" step="1" data-t-ph="t_water">
         </div>
       </div>
 
@@ -2301,6 +2302,7 @@
       <button type="button" class="tab" id="pgtab-photos" data-t="pgtab_photos">صور التقدم</button>
       <button type="button" class="tab" id="pgtab-watch" data-t="pgtab_watch">الساعة</button>
       <button type="button" class="tab" id="pgtab-tests" data-t="pgtab_tests">الاختبارات</button>
+      <button type="button" class="tab" id="pgtab-sessions" data-t="pgtab_sessions">جلسات التمرين</button>
     </div>
 
     <div id="progress-tests" class="hidden">
@@ -2374,6 +2376,8 @@
       <p class="hint-text" id="pp-empty" data-t="pp_empty"></p>
       <div id="pp-list"></div>
     </div>
+
+    <div id="progress-sessions" class="hidden"></div>
 
     <div id="progress-inbody">
       <div class="add-box">
@@ -2702,6 +2706,8 @@
   <script src="adam-v5.js"></script>
   <script src="adam-print.js"></script>
   <script src="adam-home.js"></script>
+  <script src="adam-v6.js"></script>
+  <script src="adam-v6-data.js"></script>
   <!-- ساتر البداية: بيغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيله بعد أول توجيه. -->
   <div id="boot-splash" role="status" aria-label="جاري التحميل">
