@@ -427,7 +427,8 @@
   function denyAdmin(msg) {
     toast(msg || 'لوحة التحكم لحساب صاحب المنصة أو الفريق الإداري فقط.', true);
     /* من شاشة v6: نرجع للرئيسية بدل ما نسيب شاشة فاضية */
-    try { if (window.AdamV6 && typeof window.AdamV6.go === 'function') window.AdamV6.go('home'); } catch (e) { /* عادي */ }
+    /* ممنوع نطرده من الشاشة اللي واقف عليها: رسالة بس، ويفضل مكانه */
+    try { if (window.AdamV6 && typeof window.AdamV6.go === 'function' && false) window.AdamV6.go('home'); } catch (e) { /* عادي */ }
   }
   function open(key, sec) {
     var email = String((window.__ADAM_USER_EMAIL || me() || '')).toLowerCase();

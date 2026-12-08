@@ -291,6 +291,7 @@
      فوق وخلفية بتتغيّر مع كل خطوة. كل خطوة سؤال واحد.
      ============================================================ */
   var STEPS = [
+    { id: 'role',   t: 'نوع الحساب',        q: 'أنت…',                    h: 'نعرض لك اللي يخصك من أول مرة' },
     { id: 'name',   t: 'اسمك',            q: 'ما اسمك؟',              h: 'الاسم الذي سيراه فريقك' },
     { id: 'gender', t: 'الجنس',            q: 'أنت…',                    h: 'يؤثر في حساب البرنامج والتمارين' },
     { id: 'dob',    t: 'الميلاد',          q: 'تاريخ ميلادك',            h: 'نحسب منه العمر ومستوى البرنامج' },
@@ -324,7 +325,7 @@
   }
   function stepIndex() {
     var list = stepsFor();
-    var i = list.map(function (x) { return x.id; }).indexOf(S.form.step || 'name');
+    var i = list.map(function (x) { return x.id; }).indexOf(S.form.step || 'role');
     return i < 0 ? 0 : i;
   }
   function stepSet(dir) {
@@ -336,6 +337,18 @@
     rerender();
   }
   function rerender() { if (isV6()) v6render(); else renderLocal(); }
+  /* اتجاه الصفحة بيتبع اللغة: إنجليزي = ltr على كل طبقة v6، عربي = rtl.
+     من غير ده النص الإنجليزي بيتكتب في سكة rtl فالنقطة بتيجي في الأول. */
+  function applyDir() {
+    try {
+      var d = S.lang === 'en' ? 'ltr' : 'rtl';
+      var html = document.documentElement;
+      html.setAttribute('dir', d);
+      html.setAttribute('lang', S.lang === 'en' ? 'en' : 'ar');
+      var roots = document.querySelectorAll('#adam-v6-mount, .v6-app');
+      for (var i = 0; i < roots.length; i++) roots[i].setAttribute('dir', d);
+    } catch (e) {}
+  }
   function rerenderKeepFocus(el) {
     var id = el && el.id, pos = el ? el.selectionStart : 0;
     rerender();
@@ -353,6 +366,13 @@
 
   function stepBody(st) {
     var v = S.form;
+    if (st.id === 'role') {
+      var ROLES = [['trainee', 'متدرب', 'Trainee'], ['specialist', 'متخصص', 'Specialist'], ['company', 'شركة', 'Company']];
+      return '<div class="c-choices">' + ROLES.map(function (r) {
+        return '<button type="button" class="c-choice' + (v.role === r[0] ? ' on' : '') + '" data-c-choice="role" data-val="' + r[0] + '">' +
+          '<b>' + L(r[1], r[2]) + '</b></button>';
+      }).join('') + '</div>';
+    }
     if (st.id === 'name') {
       return '<label class="c-field"><span>' + L('الاسم', 'Name') + '</span>' +
         '<input class="c-input" id="c-f-name" placeholder="' + L('اكتب اسمك', 'Your name') + '" value="' + esc(v.name || '') + '"></label>';
@@ -1280,6 +1300,9 @@
      بيفتح شاشة الخروج القديمة. onSubmit('signout') احتياطي بس.
   */
   function doSignOut() {
+    /* علامة الخروج المقصود: الهيكل بيستعملها عشان يعرض شاشة الترحيب في v6.
+       من غير العلامة دي، أي قراءة غلط لحالة الدخول كانت بترمي المستخدم على الترحيب. */
+    try { window.__ADAM_SIGNED_OUT = true; } catch (e) {}
     var b = document.getElementById('logout-btn');
     if (b) { b.click(); return true; }
     try {
@@ -1305,15 +1328,18 @@
       }, true);
     }
     if (isV6()) {
-      root.classList.toggle('c-nonav', NO_NAV.indexOf(S.screen) !== -1);
+      var nonav = NO_NAV.indexOf(S.screen) !== -1;
+      /* شاشات الدخول والتسجيل مالهاش تاب بار: لو سبنا c-navpad عليها،
+         الـ120px بتوع التاب بار بتاكل آخر الشاشة والزرار بيتقطع. */
+      root.classList.toggle('c-nonav', nonav);
+      root.classList.toggle('c-navpad', !nonav);
       root.classList.add('c-flex');
-      root.classList.add('c-navpad');
     }
     root.querySelectorAll('[data-c-go]').forEach(function (b) {
       b.addEventListener('click', function () { go(b.dataset.cGo); });
     });
     root.querySelectorAll('[data-c-lang]').forEach(function (b) {
-      b.addEventListener('click', function () { S.lang = (S.lang === 'en') ? 'ar' : 'en'; if (isV6()) v6render(); else renderLocal(); });
+      b.addEventListener('click', function () { S.lang = (S.lang === 'en') ? 'ar' : 'en'; applyDir(); if (isV6()) v6render(); else renderLocal(); });
     });
   }
 
@@ -1476,6 +1502,7 @@
     var sc = SCREENS[id];
     hostEl.className = 'v6-app c-flex' + (NO_NAV.indexOf(id) !== -1 ? ' c-nonav' : '');
     hostEl.setAttribute('dir', S.lang === 'ar' ? 'rtl' : 'ltr');
+    applyDir();
     hostEl.innerHTML = statusBar() + '<div class="v6-body">' + sc.body() + '</div>';
     wireCommon(hostEl);
     sc.wire(hostEl);

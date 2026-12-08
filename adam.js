@@ -178,11 +178,11 @@
     { id: 'treadmill', ar: 'مشاية', img: 'assets/v6/eq/treadmill.jpg' },
     { id: 'suspension', ar: 'حبال تعليق', img: 'assets/v6/eq/suspension.jpg' },
     { id: 'hurdles', ar: 'حواجز', img: 'assets/v6/eq/hurdles.jpg' },
-    { id: 'wall-ball', ar: 'وول بول', img: 'assets/v6/eq/wall-ball.jpg' },
-    { id: 'discs', ar: 'أطباق', img: 'assets/v6/eq/discs.jpg' },
-    { id: 'rings', ar: 'حلقات', img: 'assets/v6/eq/rings.jpg' },
-    { id: 'parachute', ar: 'باراشوت', img: 'assets/v6/eq/parachute.jpg' },
-    { id: 'assault-bike', ar: 'أسولت بايك', img: 'assets/v6/eq/assault-bike.jpg' },
+    { id: 'wall-ball', ar: 'وول بول', img: 'assets/v6/eq/medicine-ball.jpg' },
+    { id: 'discs', ar: 'أطباق', img: 'assets/v6/eq/plate.jpg' },
+    { id: 'rings', ar: 'حلقات', img: '' },
+    { id: 'parachute', ar: 'باراشوت', img: '' },
+    { id: 'assault-bike', ar: 'أسولت بايك', img: 'assets/v6/eq/bike.jpg' },
     { id: 'other', ar: 'أخرى', img: 'assets/v6/eq/other.jpg' }
   ];
 
@@ -662,7 +662,7 @@
   function pickTile(t, kind, picked) {
     var on = picked.indexOf(t.id) !== -1;
     return '<button type="button" class="v6-tile' + (on ? ' on' : '') + '" data-' + (kind === 'sport' ? 'sp' : 'eq') + '="' + t.id + '" aria-pressed="' + on + '">' +
-      '<img src="' + t.img + '" alt="' + t.ar + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
+      (t.img ? '<img src="' + t.img + '" alt="' + t.ar + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '') +
       '<span class="v6-lbl">' + t.ar + '</span>' +
       '<span class="v6-chk">' + ico('check') + '</span></button>';
   }

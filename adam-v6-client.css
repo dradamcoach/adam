@@ -31,6 +31,11 @@
    الشاشة بـ120px والزرار وشروط الاستخدام بيتقصّوا. القاعدة دي أقوى في
    التخصيص فبتلغي الحشو في وضع «من غير شريط تنقّل» بس. */
 .v6-app.c-nonav .v6-body{padding-bottom:0}
+/* شبكة أمان: شاشات c-nonav مبتاخدش أي مساحة سفلية للتاب بار،
+   حتى لو كلاس c-navpad فضل عليها من رندر قديم. */
+.v6-app.c-nonav .v6-body,
+.v6-app.c-nonav.c-navpad .v6-body,
+.v6-app.c-navpad.c-nonav .v6-body{padding-bottom:0!important}
 .c-nonav.v6-app::after{display:none}
 
 /* ---------------- عناصر مشتركة ---------------- */

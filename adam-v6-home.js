@@ -982,9 +982,12 @@
       var sp = (d.specialists || [])[0];
       return { src: sp && sp.photo ? img(sp.photo) : '', alt: '' };
     }
+    /* مجلد assets/tiles مش موجود على السيرفر خالص — مفيش داعي نطلب ملفات 404.
+       بنستخدم صورة التعريف الحقيقية لو موجودة (إصابات/تأهيل/علاج طبيعي)،
+       وإلا بيرجع لأيقونة التايل زي ما هي. */
     return {
-      src: img('assets/tiles/' + (kind === 'plus' ? 'plus-' : 'client-') + t.key + '.jpg'),
-      alt: t.photo ? img(t.photo) : ''
+      src: t.photo ? img(t.photo) : '',
+      alt: ''
     };
   }
   /* فشل تحميل صورة التايل: جرّب البديل، وإلا ارجع لأيقونة التايل */

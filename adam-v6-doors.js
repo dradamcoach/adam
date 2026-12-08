@@ -37,7 +37,10 @@
     { k: 'rehab-upload', t: 'صور التأهيل', d: 'رفع صور ومتابعتها' },
     { k: 'coach-program', t: 'برنامج المدرب', d: 'اللي العميل بيشوفه من برنامج مدربه', orphan: true },
     { k: 'equipment', t: 'الأدوات', d: 'مكتبة الأدوات والتمارين المرتبطة بيها', orphan: true },
-    { k: 'coach-provider', t: 'ملف متخصص', d: 'محتاج تختار متخصص الأول', orphan: true, guard: true }
+    { k: 'coach-provider', t: 'ملف متخصص', d: 'محتاج تختار متخصص الأول', orphan: true, guard: true },
+    /* لوحة الإدارة القديمة: الإعدادات · اكاونتات المدربين · الوصول · الليدز.
+       مكانها الوحيد القديم، وكانت مخفية ورا طبقة v6. الباب ده بيفتحها تاني. */
+    { k: 'admin-panel', t: 'الإعدادات ولوحة الإدارة', d: 'الإعدادات · اكاونتات المدربين · الوصول · الليدز', legacy: 'open-admin-panel-btn', admin: true }
   ];
 
   var PROVIDERS = [
@@ -91,7 +94,13 @@
     var wrap = document.createElement('div');
     wrap.id = 'dv-sheet';
     wrap.className = 'dv-sheet';
-    var rows = DOORS.map(function (d) {
+    var adminOk = false;
+    try {
+      var st = window.AdamCoach && window.AdamCoach.state;
+      adminOk = !!(st && st.ready && (st.isAdmin || st.isCoach)) ||
+        /^dra3nany@gmail\.com$/i.test(String(window.__ADAM_USER_EMAIL || ''));
+    } catch (eA) {}
+    var rows = DOORS.filter(function (d) { return !d.admin || adminOk; }).map(function (d) {
       return '<button type="button" class="dv-row" data-dv-go="' + esc(d.k) + '">' +
         '<span class="dv-rowtext"><b>' + esc(d.t) + '</b><i>' + esc(d.d) + '</i></span>' +
         '<span class="dv-chev">' + CHEV + '</span></button>';
@@ -111,8 +120,24 @@
       var door = DOORS.filter(function (d) { return d.k === k; })[0];
       closeSheet();
       if (door && door.guard) { window.ADAMV6_PICK.provider = ''; }
+      if (door && door.legacy) { openLegacy(door.legacy); return; }
       go(k);
     });
+  }
+
+  /* فتح شاشة قديمة من غير ما v6 يمنعها: بنشيل v6-on ونظهر زرار الرجوع للتصميم الجديد. */
+  function openLegacy(btnId) {
+    try {
+      var b = document.getElementById(btnId);
+      if (!b) return false;
+      document.body.classList.remove('v6-on');
+      var host = document.getElementById('adam-v6-mount');
+      if (host) host.hidden = true;
+      var back = document.getElementById('adam-v6-back');
+      if (back) back.hidden = false;
+      b.click();
+      return true;
+    } catch (e) { return false; }
   }
 
   function closeSheet() {
@@ -204,7 +229,7 @@
     var st = document.createElement('style');
     st.id = 'dv-css';
     st.textContent = [
-      '.dv-fab{position:fixed;inset-inline-start:12px;bottom:86px;z-index:9000;display:inline-flex;align-items:center;justify-content:center;appearance:none;background:rgba(18,20,24,.9);border:1px solid rgba(60,232,132,.35);color:#8df0b6;padding:0;width:44px;height:44px;border-radius:50%;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.85}',
+      '.dv-fab{position:fixed;inset-inline-start:12px;bottom:86px;z-index:9995;display:inline-flex;align-items:center;justify-content:center;appearance:none;background:rgba(18,20,24,.9);border:1px solid rgba(60,232,132,.35);color:#8df0b6;padding:0;width:44px;height:44px;border-radius:50%;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.85}',
       '.dv-fab:hover{opacity:1}',
       '.dv-sheet{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}',
       '.dv-panel{width:100%;max-height:82vh;overflow:auto;background:#12141a;border-top-left-radius:22px;border-top-right-radius:22px;padding:16px 16px 22px;direction:rtl;box-shadow:0 -12px 40px rgba(0,0,0,.5)}',
@@ -243,6 +268,14 @@
     launcher();
     if (++tries > 40) clearInterval(t);
   }, 500);
+  /* دور المدرب بيتحدد بعد ما جسر البيانات يخلص — بنفضل نراقب بدل ما نسيبها
+     على أول 20 ثانية بس. لو الحساب مش مدرب، launcher() بترجع من غير ما تعمل حاجة. */
+  window.addEventListener('adam:auth', function () { launcher(); });
+  var late = 0;
+  var t2 = setInterval(function () {
+    launcher();
+    if (document.getElementById('dv-fab') || ++late > 240) clearInterval(t2);
+  }, 1000);
 
   window.AdamV6Doors = { open: openSheet, doors: DOORS };
 })();

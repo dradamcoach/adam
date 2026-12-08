@@ -404,8 +404,7 @@
     if (it.date) bits.push('<span>' + esc(dateText(it.date)) + '</span>');
     bits.push('<span class="bk-st" data-s="' + esc(st) + '">' + statusLabel(st) + '</span>');
     return '<article class="bk-bkb" data-s="' + esc(st) + '" data-bk="openbooking" data-id="' + esc(it.id) + '">' +
-      '<div class="bk-bkh"><img src="assets/v6/book/s-' + esc(it.sessionType || 'session') + '.jpg" alt="" loading="lazy" ' +
-        'onerror="this.parentNode.removeChild(this)">' +
+      '<div class="bk-bkh">' +
         '<span class="bk-bkh-t">' + sessionLabel(it.sessionType) + '</span></div>' +
       '<p class="bk-bkb-m">' + bits.join('<bdi class="bk-sep">·</bdi>') + '</p>' +
       (it.note ? '<p class="bk-bkb-n">' + esc(it.note) + '</p>' : '') +
@@ -501,7 +500,7 @@
     var key = classCoverKey(cls);
     var sport = String(cls.sport || '');
     var list = [];
-    if (key) list.push('assets/v6/book/c-' + key + '.jpg');
+    /* assets/v6/book فاضي على السيرفر — بنروح على صورة الرياضة أو العامة مباشرة */
     if (sport) list.push('assets/v6/sp/' + sport + '.jpg');
     list.push('assets/v6/sp/general.jpg');
     return '<span class="bk-cl-cover"><img src="' + esc(list[0]) + '" alt="" loading="lazy" ' +
@@ -1163,7 +1162,7 @@
     var list = [];
     if (o && o.cover) list.push(String(o.cover));
     var key = classCoverKey(cls), sport = String(cls.sport || cls.sportId || '');
-    if (key) list.push('assets/v6/book/c-' + key + '.jpg');
+    /* assets/v6/book فاضي على السيرفر — بنروح على صورة الرياضة أو العامة مباشرة */
     if (sport) list.push('assets/v6/sp/' + sport + '.jpg');
     return list; /* مفيش صورة للكلاس = بلوك لوني نضيف، مش صورة عامة مش بتاعت الكلاس */
   }
@@ -1329,7 +1328,7 @@
       back: 'home'
     });
     if (d.flash) out += flash(d.flash, d.flashErr);
-    out += '<div class="bk-clh"><img src="assets/v6/book/s-consult_visit.jpg" alt="" onerror="this.parentNode.removeChild(this)">' +
+    out += '<div class="bk-clh">' +
       '<span class="bk-clh-n">' + L('كشف واستشارة', 'Consultation visit') + '</span></div>';
     var bits = [];
     if (d.providerName) bits.push('<b>' + esc(d.providerName) + '</b>');
@@ -1516,9 +1515,7 @@
     if (d.flash) out += flash(d.flash, d.flashErr);
     if (d.loading) return out + skeletons(2);
 
-    /* صورة نوع الجلسة — نفس صورة الكارت */
-    out += '<div class="bk-detail-cover"><img src="assets/v6/book/s-' + esc(it.sessionType || 'session') +
-      '.jpg" alt="" onerror="this.parentNode.remove()"></div>';
+    /* مفيش صورة نوع جلسة على السيرفر — مفيش غلاف، ومفيش طلب 404 */
 
     var when = kvRow('calendar', L('التاريخ', 'Date'), it.date ? dateText(it.date) : '');
     if (it.time) when += kvRow('clock', L('الوقت', 'Time'), it.time);

@@ -1,11 +1,17 @@
-ADAM final upload batch - 2026-12-08
-54 files changed vs live (adamxfit.com @ commit e3aaa163, 11:24 EET)
+ADAM final upload batch v2 - 2026-12-08
+58 files changed vs live (adamxfit.com @ commit e3aaa163) + the 11:39 batch
 md5  path
 ---------------------------------------------
+4cd1f83f8cd8af776ec24feb2af83b51  adam-admin-v6.js
 d76e461b3de758dc3e6fe8138c7a5d62  adam-biomech.js
 270a15eee85c3bd922fddd8abbaf9d09  adam-plus-tools.js
-421acc51c7bc7347126553e7f9f97c9c  adam-v6-client.js
+e6af80dba3567cb43ab364ac4fc6ac17  adam-v6-book.js
+75bf3141a76c111ae0f97d2741515b36  adam-v6-client.css
+ca876cdc85bd8b536fbaad8d5755b0ec  adam-v6-client.js
+5a8bd1e99c4956c2a2e274e3c1c67cc0  adam-v6-doors.js
+735973c3e2025bb2d0af43b91bddc235  adam-v6-home.js
 726e454b91d2997ca21dfb9b3a2cac3a  adam-v6.js
+bc50be9e9d22f969da38fb7bc8bf695b  adam.js
 08c9d319ae961680103fea672b8c644c  assets/v6/landing/hero-athlete5.png
 74503134bd5244d889bf3e0a1e895a17  assets/v6/landing/role2-medical.png
 9c10b2f13ca18050c965b72a00da9dc9  assets/v6/landing/role2-nutrition.png
@@ -18,7 +24,7 @@ b78b26b27cd8e8f06fb0d7e184787eeb  exercises-details.js
 b438f778906d746c376498ef539032f4  exercises-index.js
 a20faf8a60b11afecd0d320e9f862794  food-library.js
 5e04f3791e315fb4723a9139e8b304e9  health-conditions.js
-0080688f66ac52d56dba92dbea0aa1d2  index.html
+d9e81b3a930186958fbaddaa5fbbeccf  index.html
 1be2aff86c80776827549895e8e16fb3  injury-map/injury-map-data.js
 61394fed536d884bf5ce3dc8df353d86  injury-map/injury-map.js
 e26a8f6cac661da2bdcec7ef44712c0a  library/biomech-muscles.js
@@ -49,7 +55,7 @@ efceafa1d4b061797d35293df37c387a  med-extra.js
 bc96c8797ae394fa06b23f680762874e  muscle-map/exercise-regions.json
 95212cbc62067915e297deb64da43362  privacy.html
 4deb05defc4c049e090f05263dc40beb  sports.js
-8981a10094ddca39c1f3c1fae139c210  strip5.css
+377cd8586b0dc36ef0274a5d05e66604  strip5.css
 c2ae23bf6104e099ad174e42d68b8629  strip5.js
 e9dd2436cae9c4d85d919674aa3e650c  supplement-library.js
 2bbd5f44da010cd5e86dbe42be22edb6  team-i18n.js
