@@ -245,8 +245,8 @@
       '<div class="c-auth-head">' +
         '<span class="c-kicker">ADAM</span>' +
         '<h1 class="c-h1">' + L('تعذّر تحميل حسابك', 'Your account did not load') + '</h1>' +
-        '<p class="c-sub">' + L('لم تصل البيانات من الخادم. السبب غالبًا الاتصال بالإنترنت. حسابك وبرنامجك كما هما، ولم يُفقد أي شيء.',
-          'The data did not arrive from the server. Usually the connection. Your account and program are untouched.') + '</p>' +
+        '<p class="c-sub">' + L('الخدمة مش متاحة من عندنا دلوقتي، ومش المشكلة في اتصالك بالإنترنت. حسابك وبرنامجك كما هما، ولم يُفقد أي شيء.',
+          'Our service is unavailable right now, and it is not your connection. Your account and program are untouched.') + '</p>' +
       '</div>' +
       '<div class="c-auth-body c-auth-mid">' +
         '<div class="c-art c-art-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.4 21 19.6H3z"/><path d="M12 9.8v4.2M12 16.6v.1"/></svg></div>' +
