@@ -73,20 +73,10 @@
   /* ================= ١) سجل التقييمات ================= */
   var PH_ROM = ['الكتف — ثني', 'الكتف — تبعيد', 'الكوع — ثني', 'الحوض — ثني', 'الركبة — ثني', 'الكاحل، ثني إلى أعلى'];
   var PH_TESTS = ['Lachman', 'McMurray', 'Neer', 'SLR', 'Thompson', 'Phalen'];
-  var A0 = [
-    { id: 'a3', date: '2026-12-05', painNow: 3, painWorst: 6, area: 'الركبة اليمين',
-      rom: [{ mv: 'الركبة — ثني', side: 'R', deg: 118 }], strength: [{ muscle: 'الكواتريسيبس', side: 'R', grade: '4' }],
-      tests: [{ name: 'McMurray', side: 'R', result: 'neg' }],
-      functional: 'بيطلع السلم عادي، لسه صعب ينزل بالرجل اليمين.' },
-    { id: 'a2', date: '2026-11-21', painNow: 5, painWorst: 8, area: 'الركبة اليمين',
-      rom: [{ mv: 'الركبة — ثني', side: 'R', deg: 102 }], strength: [{ muscle: 'الكواتريسيبس', side: 'R', grade: '3' }],
-      tests: [{ name: 'McMurray', side: 'R', result: 'pos' }],
-      functional: 'بيشتكي من ألم وقت الصعود.' },
-    { id: 'a1', date: '2026-11-07', painNow: 7, painWorst: 9, area: 'الركبة اليمين',
-      rom: [{ mv: 'الركبة — ثني', side: 'R', deg: 88 }], strength: [{ muscle: 'الكواتريسيبس', side: 'R', grade: '3' }],
-      tests: [], functional: 'تقييم أول — بعد إصابة ملعب.' }
-  ];
-  var PH = { client: 'محمد سيد', diagnosis: 'تأهيل بعد إصابة الرباط الصليبي الأمامي', goals: 'رجوع للملاعب في ٦ شهور، ألم أقل من ٢', totalSessions: 24, perWeek: 3, rows: A0.map(function (a) { return Object.assign({}, a); }), mode: 'list', draft: null, msg: '' };
+  /* تقييمات العلاج الطبيعي بتيجي من مستند rehab بتاع العميل — مفيش تقييمات مخترعة */
+  var A0 = [];
+  /* مريض/تشخيص/أهداف بيتحطوا من بيانات حقيقية — مفيش حالة تأهيل مخترعة */
+  var PH = { client: '', diagnosis: '', goals: '', totalSessions: 0, perWeek: 0, rows: [], mode: 'list', draft: null, msg: '' };
 
   function romText(a) {
     if (!a.rom || !a.rom.length) return '';
@@ -146,7 +136,7 @@
       '<div class="cx-top"><div class="cx-toprow">' +
         '<button type="button" class="cx-back" data-ph="back" aria-label="رجوع">' + CHEV + '</button>' +
         '<h1>سجل التقييمات</h1></div>' +
-        '<p>' + esc(PH.client) + ' · ' + esc(PH.diagnosis) + ' · <span class="cx-sample">بيانات تجريبية</span></p>' +
+        '<p>' + esc(PH.client) + ' · ' + esc(PH.diagnosis) + '</p>' +
       '</div>' +
       '<div class="cx-card ph-sum">' +
         '<div class="cx-row"><span>الجلسات المخططة</span><b>' + PH.totalSessions + ' جلسة · ' + PH.perWeek + ' في الأسبوع</b></div>' +
@@ -199,7 +189,7 @@
         functional: q('functional')
       };
       PH.rows.unshift(row); PH.mode = 'list';
-      PH.msg = 'اتحفظ التقييم بتاريخ ' + dText(row.date) + ' (عيّنة — مش محفوظ في قاعدة البيانات).';
+      PH.msg = 'اتحفظ التقييم بتاريخ ' + dText(row.date) + ' (معروض بس — الحفظ لسه من الشاشة القديمة).';
       repaint();
     });
   }
@@ -269,7 +259,7 @@
       '<div class="cx-top"><div class="cx-toprow">' +
         '<button type="button" class="cx-back" data-ml="back" aria-label="رجوع">' + CHEV + '</button>' +
         '<h1>مكتبة الوسائل</h1></div>' +
-        '<p>الأجهزة والبروتوكولات · <span class="cx-sample">بيانات تجريبية</span></p></div>' +
+        '<p>الأجهزة والبروتوكولات</p></div>' +
       '<div class="ml-search"><input class="cx-in" data-ml="q" value="' + esc(ML.q) + '" placeholder="دوّر على وسيلة أو بروتوكول"></div>' +
       '<div class="ml-bar"><span><b>' + mods.length + '</b> وسيلة</span><span><b>' + ML.added.length + '</b> في خطة العميل</span></div>' +
       '<ul class="ml-list">' + (list || '<li class="cx-empty">مفيش نتايج للبحث ده.</li>') + '</ul>' +
@@ -298,8 +288,8 @@
       el.addEventListener('click', function () {
         var id = el.getAttribute('data-ml-add');
         var i = ML.added.indexOf(id);
-        if (i === -1) { ML.added.push(id); ML.msg = 'اتضاف «' + modName(PROTOS.filter(function (p) { return p.id === id; })[0].modality) + '» لخطة العميل (عيّنة).'; }
-        else { ML.added.splice(i, 1); ML.msg = 'اتشال من الخطة (عيّنة).'; }
+        if (i === -1) { ML.added.push(id); ML.msg = 'اتضاف «' + modName(PROTOS.filter(function (p) { return p.id === id; })[0].modality) + '» لخطة العميل (معروض بس — مش محفوظ).'; }
+        else { ML.added.splice(i, 1); ML.msg = 'اتشال من الخطة (معروض بس — مش محفوظ).'; }
         repaint();
       });
     });
@@ -323,7 +313,7 @@
 
   /* ================= ٣) صور التأهيل ================= */
   var EXES = ['قرفصاء بوزن الجسم', 'رفع الساق مستقيمة', 'ضغط الركبة على الكرة', 'توازن على رجل واحدة', 'خطوة على صندوق'];
-  var UP = { client: 'محمد سيد', rows: [], caption: '', date: '2026-12-08', ex: '', msg: '', err: '' };
+  var UP = { client: '', rows: [], caption: '', date: '', ex: '', msg: '', err: '' };
 
   function upCard(p, i) {
     return '<li class="cx-card up-item">' +
@@ -343,7 +333,7 @@
       '<div class="cx-top"><div class="cx-toprow">' +
         '<button type="button" class="cx-back" data-up="back" aria-label="رجوع">' + CHEV + '</button>' +
         '<h1>صور التأهيل</h1></div>' +
-        '<p>' + esc(UP.client) + ' · <span class="cx-sample">بيانات تجريبية</span></p></div>' +
+        '<p>' + esc(UP.client) + '</p></div>' +
       '<div class="cx-card up-form">' +
         '<label class="up-drop" for="up-file"><span class="up-plus">+</span><span>ارفع صورة من الكاميرا أو المعرض</span>' +
           '<input id="up-file" type="file" accept="image/*" data-up="file" hidden></label>' +
@@ -398,7 +388,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-up-del]'), function (el) {
       el.addEventListener('click', function () {
         UP.rows.splice(Number(el.getAttribute('data-up-del')), 1);
-        UP.msg = 'اتشالت الصورة (عيّنة).'; repaint();
+        UP.msg = 'اتشالت الصورة (معروض بس — مش محفوظ).'; repaint();
       });
     });
   }
@@ -435,7 +425,8 @@
       { n: 'ضغط الركبة على الكرة', s: '3 × 15' }, { n: 'مشي', s: '15 دقيقة' }] },
     { k: 'fri', ar: 'الجمعة', ex: [] }
   ];
-  var WD = { open: 'sat', rows: DAYS.map(function (d) { return { k: d.k, ar: d.ar, ex: d.ex.slice() }; }), tpls: [], name: '', msg: '', err: '' };
+  var WD = { open: 'sat', /* مفيش تمارين مخترعة: الأيام بتظهر فاضية لحد ما تتغذّى من برنامج العميل */
+    rows: DAYS.map(function (d) { return { k: d.k, ar: d.ar, ex: [] }; }), tpls: [], name: '', msg: '', err: '' };
 
   function polar(cx, cy, r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
   function wedge(cx, cy, r1, r2, a0, a1) {
@@ -477,7 +468,7 @@
       '<div class="cx-top"><div class="cx-toprow">' +
         '<button type="button" class="cx-back" data-wd="back" aria-label="رجوع">' + CHEV + '</button>' +
         '<h1>قرص الأسبوع</h1></div>' +
-        '<p>توزيع التمارين على أيام الأسبوع · <span class="cx-sample">بيانات تجريبية</span></p></div>' +
+        '<p>توزيع التمارين على أيام الأسبوع</p></div>' +
       dial() +
       '<div class="cx-card wd-day">' +
         '<div class="wd-dhead"><b>' + day.ar + '</b><span class="cx-pill">' + day.ex.length + ' تمرين</span></div>' +
@@ -514,7 +505,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-wd-del]'), function (el) {
       el.addEventListener('click', function () {
         var t = WD.tpls.splice(Number(el.getAttribute('data-wd-del')), 1)[0];
-        WD.msg = 'اتحذف القالب «' + t.name + '» (عيّنة).'; repaint();
+        WD.msg = 'اتحذف القالب «' + t.name + '» (معروض بس — مش محفوظ).'; repaint();
       });
     });
   }

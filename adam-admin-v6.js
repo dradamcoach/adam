@@ -434,10 +434,21 @@
     var email = String((window.__ADAM_USER_EMAIL || me() || '')).toLowerCase();
     if (!email) { denyAdmin('سجّل الدخول الأول.'); return; }
     if (email === OWNER_EMAIL) { openNow(key, sec); return; }
-    DB.one('providers', email).then(function (p) {
-      if (p && p.isAdminTeam === true) openNow(key, sec);
-      else denyAdmin('');
-    }).catch(function () { denyAdmin('تعذّر التحقق من صلاحيتك — جرّب تاني.'); });
+    try {
+      var cs = window.AdamCoach && window.AdamCoach.state;
+      if (cs && cs.ready && (cs.isAdmin === true || cs.isCoach === true)) { openNow(key, sec); return; }
+    } catch (eC) {}
+    var tries = 0;
+    (function ask() {
+      tries++;
+      DB.one('providers', email).then(function (p) {
+        if (p && p.isAdminTeam === true) openNow(key, sec);
+        else denyAdmin('');
+      }).catch(function () {
+        if (tries < 2) { setTimeout(ask, 900); return; }
+        denyAdmin('تعذّر التحقق من صلاحيتك — جرّب تاني.');
+      });
+    })();
   }
   function openNow(key, sec) {
     build();

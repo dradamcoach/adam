@@ -4,7 +4,7 @@
    (اسم، حالة، شرائح الحالات مع أسبوع الحمل، ملاحظة العميل، مين بعت وامتى،
    فتح الاحتياطات) · لوحة القرار (ملاحظة + موافقة/بشروط/رفض، والسبب مطلوب
    لغير الموافقة) · المُجاب بيوريك مين قرر وامتى وبأي ملاحظة.
-   البيانات عيّنة معلَّمة «بيانات تجريبية» — مش قراءة من Firestore.
+   البيانات بتقرا من نفس مصدر بيانات لوحة المدرب.
 
    تعديل 2 (بناءً على مراجعة آدم):
    - زرار الرجوع بقى واحد بس، في هيدر الشاشة زي باقي شاشات v6 المدفوعة
@@ -35,18 +35,43 @@
     denied: { label: 'مرفوض', cls: 'bad' }
   };
 
-  var ROWS = [
-    { id: '1', name: 'محمد سيد', state: 'pending', conds: ['ربو', 'حمل · الأسبوع 18'],
-      note: 'حسّ بضيق نفس في تمرين المقاومة الأسبوع اللي فات.', from: 'كريم منصور', date: '2026-12-07' },
-    { id: '2', name: 'سارة عبد الله', state: 'cleared', conds: ['ضغط الدم'],
-      note: '', from: '', date: '2026-12-05',
-      decided: { by: 'د. هدى فؤاد', at: '2026-12-06', note: 'متابعة الضغط قبل كل جلسة.' } },
-    { id: '3', name: 'كريم منصور', state: 'restricted', conds: ['إصابة رباط صليبي'],
-      note: 'رجعت للجيم بعد 6 شهور.', from: 'محمد سيد', date: '2026-12-04',
-      decided: { by: 'د. هدى فؤاد', at: '2026-12-05', note: 'بدون قفز أو تغيير اتجاه 4 أسابيع.' } }
-  ];
+  /* البيانات الحقيقية: طلبات الإذن الطبي (consultRequests بنوع clearance)
+     من جسر لوحة المدرب. مفيش مرضى مخترعين هنا. */
+  function realRows() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    var st = (D && typeof D.staff === 'function') ? (D.staff() || {}) : {};
+    var list = st.clearance || [];
+    return list.map(function (r) {
+      var state = String(r.status || r.state || 'pending');
+      if (!STATES[state]) state = 'pending';
+      var conds = Array.isArray(r.conditions) ? r.conditions.slice()
+        : (r.condition ? [String(r.condition)] : []);
+      var decided = (r.decidedBy || r.decidedAt)
+        ? { by: String(r.decidedBy || ''), at: String(r.decidedAt || ''), note: String(r.decisionNote || '') }
+        : null;
+      return {
+        id: String(r.id || ''),
+        name: String(r.clientName || r.name || r.clientEmail || ''),
+        state: state,
+        conds: conds,
+        note: String(r.note || r.message || ''),
+        from: String(r.providerName || r.from || ''),
+        date: String(r.createdAt || r.date || ''),
+        decided: decided
+      };
+    });
+  }
 
-  var S = { filter: 'pending', rows: ROWS.map(function (r) { return Object.assign({}, r); }), msg: '' };
+  var S = { filter: 'pending', rows: [], msg: '', loaded: false, loading: false, failed: false };
+
+  function load() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    if (!D || typeof D.loadStaff !== 'function') { S.loaded = true; S.failed = true; return Promise.resolve(); }
+    S.loading = true;
+    return Promise.resolve(D.loadStaff()).then(function () {
+      S.rows = realRows(); S.loading = false; S.loaded = true; S.failed = false;
+    }, function () { S.rows = []; S.loading = false; S.loaded = true; S.failed = true; });
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -74,9 +99,9 @@
       ? '<div class="clr-decide">' +
           '<textarea data-clr-note="' + r.id + '" rows="2" placeholder="سبب القرار (مطلوب لغير الموافقة)"></textarea>' +
           '<div class="clr-actions">' +
-            '<button type="button" class="clr-btn ok" data-clr-set="cleared" data-clr-id="' + r.id + '">موافقة</button>' +
-            '<button type="button" class="clr-btn warn" data-clr-set="restricted" data-clr-id="' + r.id + '">بشروط</button>' +
-            '<button type="button" class="clr-btn bad" data-clr-set="denied" data-clr-id="' + r.id + '">رفض</button>' +
+            '<button type="button" class="clr-btn ok" data-clr-set="cleared" data-clr-id="' + r.id + '" disabled title="القرار لسه مش مفعّل">موافقة</button>' +
+            '<button type="button" class="clr-btn warn" data-clr-set="restricted" data-clr-id="' + r.id + '" disabled title="القرار لسه مش مفعّل">بشروط</button>' +
+            '<button type="button" class="clr-btn bad" data-clr-set="denied" data-clr-id="' + r.id + '" disabled title="القرار لسه مش مفعّل">رفض</button>' +
           '</div></div>'
       : '';
     return '<li class="clr-card' + (pending ? ' pending' : ' done ' + st.cls) + '">' +
@@ -92,7 +117,11 @@
     var chips = [['pending', 'بانتظار الرد'], ['answered', 'تم الرد'], ['all', 'الكل']].map(function (f) {
       return '<button type="button" class="clr-chip' + (S.filter === f[0] ? ' on' : '') + '" data-clr-filter="' + f[0] + '">' + f[1] + '</button>';
     }).join('');
-    var list = rows.length ? rows.map(card).join('') :
+    var list;
+    if (S.loading) list = '<li class="clr-empty">بيحمّل الطلبات…</li>';
+    else if (S.failed) list = '<li class="clr-empty">تعذّر تحميل الطلبات. جرّب تحدّث الصفحة.</li>';
+    else if (!S.rows.length) list = '<li class="clr-empty">مفيش طلبات إذن طبي لسه — أول ما عميل يطلب إذن هتلاقيه هنا.</li>';
+    else list = rows.length ? rows.map(card).join('') :
       '<li class="clr-empty">' + (S.filter === 'pending' ? 'مفيش طلبات بانتظار الرد.' : 'مفيش طلبات هنا.') + '</li>';
 
     return '<div class="v6-body clr">' +
@@ -101,9 +130,9 @@
           '<button type="button" class="clr-back" data-clr="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>طلبات الإذن الطبي</h1>' +
         '</div>' +
-        '<p>أي طبيب في المنصة يمكنه الرد · <span class="clr-sample">بيانات تجريبية</span></p>' +
+        '<p>أي طبيب في المنصة يمكنه الرد</p>' +
       '</div>' +
-      '<p class="clr-hint">قرارك يصل إلى المدرب والعميل فورًا.</p>' +
+      '<p class="clr-hint">القرار لسه مش مفعّل — الشاشة بتعرض الطلبات الحقيقية بس.</p>' +
       '<div class="clr-filters">' + chips + '</div>' +
       '<div class="clr-count"><b>' + rows.length + '</b><span>طلب</span></div>' +
       '<ul class="clr-list">' + list + '</ul>' +
@@ -138,7 +167,7 @@
           r.state = want;
           r.decided = { by: 'أنت', at: '2026-12-08', note: note };
         });
-        S.msg = 'اتسجّل القرار (عيّنة — مش محفوظ في قاعدة البيانات).';
+        S.msg = 'اتسجّل القرار (معروض بس — الحفظ لسه من الشاشة القديمة).';
         repaint();
       });
     });
@@ -195,7 +224,14 @@
   R['clearance'] = {
     nav: '', ar: 'طلبات الإذن الطبي', en: 'Medical clearance', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css(); wire(root);
+      if (S.loaded) return;
+      load().then(function () {
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view(); wire(root);
+      });
+    }
   };
   window.AdamV6Clearance = { open: function () { go('clearance'); } };
 })();

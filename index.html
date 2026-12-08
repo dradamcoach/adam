@@ -49,6 +49,18 @@
   .adm-rail::-webkit-scrollbar{display:none}
   body.v6-on .card[id$="-screen"],
   body.v6-on #client-fab-row{display:none!important}
+  /* الجذر: لوحة المدرب القديمة (#ac-app) مركّبة على z-index 9200 فوق v6 (9000)،
+     فبتاخد كل لمس وبتغطي كل شاشة جديدة. وهي شغالة، مفيش غيرها. */
+  body.v6-on #ac-app{display:none!important}
+  body.v6-on #ac-door{display:none!important}
+  /* شاشة الضيف في v6: مفيش أي زرار مدرب عايم فوقها */
+  body.v6-guest #ac-door, body.v6-guest #dv-fab, body.v6-guest #ac-open{display:none!important}
+  /* زرار الخروج القديم كان بيبان تحت طبقة v6 ومش بيتداس. الخروج في v6
+     موجود في «ملفك الشخصي» وبيدوس الزرار ده برمجيًا، فمش محتاجينه ظاهر. */
+  body.v6-on #logout-btn, body.v6-guest #logout-btn{display:none!important}
+  /* جرس الإشعارات كان تحت طبقة المدرب (#ac-app z-index 9200) فكان ظاهر
+     ومش بيتداس، وفيه إشعارات مش مقروءة. بنرفعه فوق الطبقة وهو ظاهر بس. */
+  body.ac-on .notif-bell, body.v6-on .notif-bell{z-index:9300!important;pointer-events:auto!important}
   </style>
   <!-- ملف التطبيق: من غيره الآيفون مش بيسمح بإشعارات خالص -->
   <link rel="manifest" href="manifest.webmanifest?v=20261208c">
@@ -2902,7 +2914,8 @@
       if (failed || mounted) return;
       /* شاشة ضيف (ترحيب/دخول/تسجيل/تأكيد/تجربة/فشل تحميل): مفيش يوزر ومفيش
          بيانات، فبنرسم بالكائن الفاضي بدل ما نستنى جسر البيانات ونرجع للقديم. */
-      if (window.__ADAM_V6_GUEST === true) { mount({}); return; }
+      /* ضيف بس لو مفيش حد مسجّل: حساب داخل ممنوع يشوف شاشة الضيف */
+      if (window.__ADAM_V6_GUEST === true && window.__ADAM_SIGNED_IN !== true) { mount({}); return; }
       /* مفيش جسر بيانات: نرسم باللي عندنا على طول */
       if (!window.AdamV6Data || typeof window.AdamV6Data.load !== 'function') { mount(null); return; }
       /* لو البيانات مارجعتش في 8 ثواني، العميل يشوف شاشته القديمة بدل شاشة فاضية */

@@ -1,6 +1,6 @@
 const ADAM_ICONS = window.ADAM_ICONS || {}; /* filled by adam-icons.js */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, initializeFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { resolveWaterGoal, waterTargetForSave, makeSession, appendSession, lastTimeFor, trendFor, patchSession, formatClock, elapsedSeconds, muscleKey, normalizeMuscleList, normalizeEquipmentList, equipmentKey, clientPrefsFromDoc, prefsPatch, buildV6Data, recentSummary, compactSets, exerciseVolume as volumeOfSets, topWeight } from './adam-progress.js';
@@ -6228,7 +6228,7 @@ applyLanguage();
 /* ============================ عام ============================ */
 
 const today = new Date().toDateString();
-const todayIndex = (new Date().getDay() + 1) % 7;
+const todayIndex = (new Date().getDay() + 6) % 7;
 
 /* تاريخ بصيغة YYYY-MM-DD — بنستخدمه لسجل الالتزام الأسبوعي */
 function dateStamp(date) {
@@ -7680,12 +7680,46 @@ document.getElementById('login-btn').addEventListener('click', async function ()
     await signInWithEmailAndPassword(auth, email, password);
     loginMessage.textContent = '';
   } catch (error) {
-    loginMessage.textContent = t('bad_login');
+    loginMessage.textContent = authErrText(error && error.code);
   }
 });
 
 /* جسر الدخول للتصميم الجديد: شاشات v6 بتشتغل في ملف لوحده ومش بتستورد Firebase،
    فبتنادي الدوال دي من هنا. من غير الجسر شاشة الدخول الجديدة بتفضل ماكيت. */
+/* رسالة لكل نوع فشل — بدل رسالة واحدة للحالات المختلفة (B17) */
+function authErrText(code) {
+  const ar = lang !== 'en';
+  switch (String(code || '')) {
+    case 'auth/invalid-email':
+      return ar ? 'الإيميل مش مظبوط — راجع الكتابة.' : 'That email does not look right.';
+    case 'auth/missing-password':
+      return ar ? 'اكتب كلمة المرور.' : 'Enter your password.';
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return ar ? 'كلمة المرور غلط.' : 'Wrong password.';
+    case 'auth/user-not-found':
+      return ar ? 'مفيش حساب بالإيميل ده — اعمل حساب جديد.' : 'No account with that email.';
+    case 'auth/user-disabled':
+      return ar ? 'الحساب ده موقوف — كلّم الدعم.' : 'That account is disabled.';
+    case 'auth/too-many-requests':
+      return ar ? 'محاولات كتير — استنى دقيقة وجرّب تاني.' : 'Too many tries. Wait a minute.';
+    case 'auth/network-request-failed':
+      return ar ? 'الشبكة قطعت — اتأكد من النت وجرّب تاني.' : 'Network problem — check your connection.';
+    case 'auth/operation-not-allowed':
+      return ar ? 'الدخول بالطريقة دي متقفل مؤقتًا.' : 'That sign-in method is turned off.';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return '';
+    case 'auth/account-exists-with-different-credential':
+      return ar ? 'الإيميل ده مسجّل بطريقة دخول تانية — جرّب بيها.' : 'That email uses a different sign-in method.';
+    case 'auth/in-app-browser':
+      return ar ? 'افتح الصفحة في سفاري أو كروم — جوجل وأبل مش بيقبلوا الدخول من جوه التطبيقات.' : 'Open this page in Safari or Chrome.';
+    default:
+      return ar ? 'تعذّر الدخول — جرّب تاني.' : 'Could not sign in — try again.';
+  }
+}
+window.__adamAuthText = authErrText;
+
 window.__adamAuthBridge = {
   signIn: function (email, pw) { return signInWithEmailAndPassword(auth, email, pw); },
   signUp: function (email, pw) { return createUserWithEmailAndPassword(auth, email, pw); },
@@ -7693,7 +7727,35 @@ window.__adamAuthBridge = {
     try { auth.languageCode = lang; } catch (e) { /* تجاهل */ }
     return sendPasswordResetEmail(auth, email);
   },
-  google: function () { return googleSignIn(loginMessage); }
+  google: function () { return googleSignIn(loginMessage); },
+  /* نسخة بترجّع الخطأ نفسه عشان شاشة v6 تقول سبب الفشل بدقة */
+  googleV6: function () {
+    if (inAppBrowser()) return Promise.reject({ code: 'auth/in-app-browser' });
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    try { auth.languageCode = lang; } catch (e) { /* تجاهل */ }
+    return signInWithPopup(auth, provider).catch(function (err) {
+      const code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        return signInWithRedirect(auth, provider);
+      }
+      throw err;
+    });
+  },
+  /* أبل: نفس مسار جوجل عبر OAuthProvider. محتاج مزوّد أبل مفعّل في Firebase */
+  appleV6: function () {
+    if (inAppBrowser()) return Promise.reject({ code: 'auth/in-app-browser' });
+    const provider = new OAuthProvider('apple.com');
+    try { provider.addScope('email'); provider.addScope('name'); } catch (e) { /* تجاهل */ }
+    try { auth.languageCode = lang; } catch (e) { /* تجاهل */ }
+    return signInWithPopup(auth, provider).catch(function (err) {
+      const code = (err && err.code) || '';
+      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+        return signInWithRedirect(auth, provider);
+      }
+      throw err;
+    });
+  }
 };
 
 /*
@@ -8895,6 +8957,13 @@ const COACH_TILES = [
 function renderCoachTiles() {
   const box = document.getElementById('coach-tiles');
   if (!box) return;
+  /* مربعات المدرب/الإدارة بتظهر للمدرب وصاحب المنصة بس.
+     قبل كده كانت بتترسم لأي حساب (بعض التايلز زي «عملاء المدرب» ملهاش زرار
+     بيتخفي، و«الالتزام» زراره مش عليه hidden من الأصل)، فعميل عادي كان
+     يشوف لوحة التحكم والمخطط الموسمي. */
+  const coachish = isFullCoachRole() || isFullAdminAccount();
+  box.classList.toggle('hidden', !coachish);
+  if (!coachish) { box.innerHTML = ''; return; }
   box.innerHTML = '';
   COACH_TILES.forEach(function (tile) {
     const origin = tile.btn ? document.getElementById(tile.btn) : null;
@@ -11398,6 +11467,9 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
 // المكتبة بقت محلية وثنائية اللغة (عربي/إنجليزي) من exercise-library.js —
 // من غير أي اعتماد على الإنترنت أو مصدر خارجي، فبتشتغل فورًا ومترجمة كاملة
 let libraryData = EXERCISE_LIBRARY;
+/* B15: الرقم ميتكتبش والمكتبة لسه بتتحمّل — كان بيقرا 178 في الزيارة الأولى
+   و273 بعد ما المكتبة الكبيرة توصل، لنفس الاختيار. */
+let libReady = false;
 
 const libSearch = document.getElementById('lib-search');
 const libMuscle = document.getElementById('lib-muscle');
@@ -11751,6 +11823,14 @@ function loadLibrary() {
   });
   // وبعدين نضم المكتبة الكبيرة بصورها فوقها
   ensureRemoteLibrary();
+  /* B15: أول ما المكتبتين يخلصوا، الرقم يتكتب — وقبل كده الشاشة بتقول «بيتحمّل» */
+  Promise.all([
+    ensureExtraLibrary().catch(function () {}),
+    ensureRemoteLibrary().catch(function () {})
+  ]).then(function () {
+    libReady = true;
+    if (!libraryScreen.classList.contains('hidden')) { rebuildLibraryFilters(); renderLibrary(); }
+  });
 }
 
 function rebuildLibraryFilters() {
@@ -12177,6 +12257,9 @@ function renderLibrary() {
 
   if (matches.length === 0) {
     libMessage.textContent = t('no_matches');
+  } else if (!libReady) {
+    /* لسه بنحمّل: بدل رقم بيغيّر نفسه، بنقول إنها بتتحمّل */
+    libMessage.textContent = t('loading_library');
   } else if (matches.length > shown.length) {
     libMessage.textContent = fill('showing', { a: shown.length, b: matches.length });
   } else {
@@ -13720,7 +13803,7 @@ function sqSeasonNow(sq, stamp) {
 
 function sqDayIndex(stamp) {
   const d = new Date((stamp || todayStamp) + 'T12:00:00');
-  return (d.getDay() + 1) % 7;
+  return (d.getDay() + 6) % 7;
 }
 
 /* جلسة يوم معيّن: تبديل المدرب لليوم ده، وإلا خطة المرحلة */
@@ -38407,7 +38490,7 @@ function engIsSelf() {
 
 function engDate(stamp) { return new Date(stamp + 'T12:00:00'); }
 function engShift(stamp, n) { const d = engDate(stamp); d.setDate(d.getDate() + n); return dateStamp(d); }
-function engWeekIdx(stamp) { return (engDate(stamp).getDay() + 1) % 7; }
+function engWeekIdx(stamp) { return (engDate(stamp).getDay() + 6) % 7; }
 function engBits(m) { return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1); }
 function engHash(text) {
   let h = 2166136261;
@@ -44244,7 +44327,7 @@ function renderPlan() {
     season.appendChild(planEl('p', 'hint-text', arW ? "يبدأ أسبوع الفرق يوم السبت." : 'Team weeks start on Saturday.'));
   }
   if (planCtx.lead && planAlignedCheck(plan)) {
-    const fix = planEl('button', 'secondary', arW ? "اضبط بداية الموسم على يوم " + days()[(planWeekStartDay() + 1) % 7] : 'Align season start to the week start');
+    const fix = planEl('button', 'secondary', arW ? "اضبط بداية الموسم على يوم " + days()[(planWeekStartDay() + 6) % 7] : 'Align season start to the week start');
     fix.type = 'button';
     fix.addEventListener('click', function () { planAlignStart(plan); planTouch(); renderPlan(); });
     season.appendChild(fix);
@@ -44669,7 +44752,7 @@ function renderPlanPeriods() {
   });
 }
 
-function planWeekdayIndex(date) { return (date.getDay() + 1) % 7; }
+function planWeekdayIndex(date) { return (date.getDay() + 6) % 7; }
 
 function planWeekRow(w, n, onDelete, onDup) {
   const row = planEl('div', 'plan-week' + (w.type === 'deload' ? ' deload' : ''));
@@ -47724,4 +47807,34 @@ window.AdamProgress = {
   get focusMuscles() { return clientFocusMuscles.slice(); },
   get equipment() { return clientEquipment.slice(); },
   get sessions() { return clientSessions.slice(); }
+};
+
+/* ===== جسر حفظ بروفايل العميل من ويزارد v6 =====
+   نفس المستند (clients/{email}) ونفس أسماء الحقول اللي فورم الأونبوردنج بيحفظها،
+   عشان اللي يتكتب من التصميم الجديد يقراه التطبيق القديم زي ما هو. */
+window.__adamV6SaveProfile = async function (p) {
+  try {
+    if (!p || typeof p !== 'object') return false;
+    var email = (((typeof auth !== 'undefined' && auth && auth.currentUser && auth.currentUser.email) || onboardingEmail || '') + '').toLowerCase();
+    if (!email) return false;
+    var out = {};
+    if (p.name) out.name = String(p.name).trim();
+    if (p.gender) out.gender = p.gender;
+    /* أرقام بس لو موجبة: صفر أو فاضي مايكتبش فوق قيمة متسجلة */
+    var w = Number(p.weight), h = Number(p.height);
+    if (w > 0) out.weight = w;
+    if (h > 0) out.height = h;
+    if (p.activity) out.activity = String(p.activity);
+    if (p.shape) out.bodyType = String(p.shape);
+    if (p.heardFrom) out.heardFrom = String(p.heardFrom);
+    /* الميلاد بس لو التلاتة كاملين — عشان ما نكتبش تاريخ ناقص فوق تاريخ صح */
+    var dd = Number(p.dob && p.dob.day), dm = Number(p.dob && p.dob.month), dy = Number(p.dob && p.dob.year);
+    if (dd > 0 && dm > 0 && dy > 1000) {
+      out.dob = { day: dd, month: dm, year: dy };
+      out.age = Math.max(0, new Date().getFullYear() - dy);
+    }
+    out.profileCompletedAt = new Date().toISOString();
+    await setDoc(doc(db, 'clients', email), out, { merge: true });
+    return true;
+  } catch (e) { return false; }
 };

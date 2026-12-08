@@ -4,7 +4,7 @@
    شريط التحديث اللحظي (مؤشر + إيقاف/تشغيل + تحديث) · لوحة اليوم ·
    ترتيب الأسبوع · تمارين الحصة (+ أضف من المكتبة + حذف) ·
    أعضاء الحصة (+ إضافة عضو + حذف) · سطر الرسائل.
-   البيانات عيّنة معلَّمة «بيانات تجريبية» — مش قراءة من Firestore.
+   البيانات بتقرا من نفس مصدر بيانات لوحة المدرب.
    ============================================================ */
 (function () {
   'use strict';
@@ -18,18 +18,9 @@
     live: true,
     updated: 'قبل دقيقة',
     msg: '',
-    cls: { name: 'سبينينج المسائي', sport: 'سبينينج', time: '6:00 م' },
-    members: [
-      { id: 'm1', name: 'محمد سيد', done: 3, days: 4 },
-      { id: 'm2', name: 'سارة عبد الله', done: 0, days: 3 },
-      { id: 'm3', name: 'كريم منصور', done: 5, days: 5 },
-      { id: 'm4', name: 'نور حسن', done: 1, days: 2 }
-    ],
-    exercises: [
-      { id: 'e1', name: 'Burpee', sets: '3×12' },
-      { id: 'e2', name: 'Jump squat', sets: '3×15' },
-      { id: 'e3', name: 'Mountain climber', sets: '3×20' }
-    ],
+    cls: { name: '', sport: '', time: '' },
+    members: [],
+    exercises: [],
     library: [
       { name: 'Squat', sets: '3×10' },
       { name: 'Push-up', sets: '3×12' },
@@ -37,14 +28,51 @@
       { name: 'Lunge', sets: '3×12' },
       { name: 'Kettlebell swing', sets: '3×15' }
     ],
-    clients: [
-      { id: 'c1', name: 'هدى سامي' },
-      { id: 'c2', name: 'أحمد فتحي' },
-      { id: 'c3', name: 'مي عبد الرحمن' }
-    ],
-    pick: 'c1',
-    showLib: false
+    clients: [],
+    pick: '',
+    showLib: false,
+    loaded: false,
+    failed: false
   };
+
+  /* الحصة والأعضاء والتمارين من مستند الحصة الحقيقي، والعملاء من قايمة المدرب */
+  function hydrate() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    if (!D) { S.failed = true; return; }
+    S.clients = (D.clients() || []).map(function (c) {
+      return { id: String(c.email || ''), name: String(c.name || c.email || '') };
+    });
+    if (!S.pick && S.clients.length) S.pick = S.clients[0].id;
+    var want = (window.ADAMV6_PICK && window.ADAMV6_PICK.class) || '';
+    var all = D.classes() || [];
+    var c = null;
+    for (var i = 0; i < all.length; i++) {
+      if (String(all[i].id) === String(want)) { c = all[i]; break; }
+    }
+    if (!c && all.length) c = all[0];
+    if (!c) { S.cls = { name: 'مفيش حصة مختارة', sport: '', time: '' }; return; }
+    S.cls = {
+      name: String(c.name || c.title || 'حصة'),
+      sport: String(c.sport || c.type || ''),
+      time: String(c.time || c.date || '')
+    };
+    S.members = (c.members || []).map(function (m, idx) {
+      if (typeof m === 'string') return { id: m, name: m, done: 0, days: 0 };
+      return {
+        id: String(m.email || m.id || ('m' + idx)),
+        name: String(m.name || m.email || ''),
+        done: 0, days: 0
+      };
+    });
+    S.exercises = (c.exercises || []).map(function (e, idx) {
+      if (typeof e === 'string') return { id: 'e' + idx, name: e, sets: '' };
+      return {
+        id: String(e.id || ('e' + idx)),
+        name: String(e.name || e.title || ''),
+        sets: String(e.sets || '')
+      };
+    });
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -100,7 +128,7 @@
   function lib() {
     if (!S.showLib) return '';
     var items = S.library.map(function (e) {
-      return '<button type="button" class="cd-libitem" data-cd-addlib="' + esc(e.name) + '">' +
+      return '<button type="button" class="cd-libitem" data-cd-addlib="' + esc(e.name) + '" disabled title="الإضافة لسه مش مفعّلة">' +
         '<b>' + esc(e.name) + '</b><i>' + ltr(e.sets) + '</i></button>';
     }).join('');
     return '<div class="cd-lib">' + items + '</div>';
@@ -111,14 +139,14 @@
       return '<li class="cd-ex">' +
         '<span class="cd-exname">' + esc(e.name) + '</span>' +
         '<span class="cd-exsets">' + ltr(e.sets) + '</span>' +
-        '<button type="button" class="cd-x" data-cd-delex="' + esc(e.id) + '" aria-label="احذف التمرين">' + X + '</button>' +
+        '<button type="button" class="cd-x" data-cd-delex="' + esc(e.id) + '" aria-label="احذف التمرين" disabled title="الحذف لسه مش مفعّل">' + X + '</button>' +
         '</li>';
     }).join('') : '<li class="cd-empty">لم تُحدّد تمارين لهذه الحصة بعد</li>';
 
     var mem = S.members.length ? S.members.map(function (m) {
       return '<li class="cd-member">' +
         '<span class="cd-name">' + esc(m.name) + '</span>' +
-        '<button type="button" class="cd-x" data-cd-delmem="' + esc(m.id) + '" aria-label="احذف العضو">' + X + '</button>' +
+        '<button type="button" class="cd-x" data-cd-delmem="' + esc(m.id) + '" aria-label="احذف العضو" disabled title="الحذف لسه مش مفعّل">' + X + '</button>' +
         '</li>';
     }).join('') : '<li class="cd-empty">لا يوجد أعضاء بعد</li>';
 
@@ -132,7 +160,7 @@
           '<button type="button" class="cd-back" data-cd="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>' + esc(S.cls.name) + '</h1>' +
         '</div>' +
-        '<p>' + esc(S.cls.sport) + ' · ' + esc(S.cls.time) + ' · <span class="cd-sample">بيانات تجريبية</span></p>' +
+        '<p>' + esc(S.cls.sport) + ' · ' + esc(S.cls.time) + '</p>' +
       '</div>' +
 
       '<div class="cd-live">' +
@@ -151,7 +179,7 @@
       '<div class="cd-box">' +
         '<h2>تمارين الحصة</h2>' +
         '<p class="cd-hint">يمكن لأي شخص الاطلاع عليها وتنفيذها حتى إن لم يحضر الحصة</p>' +
-        '<button type="button" class="cd-add" data-cd="lib">+ أضف من المكتبة</button>' +
+        '<button type="button" class="cd-add" data-cd="lib" disabled title="الإضافة لسه مش مفعّلة">+ أضف من المكتبة (لسه مش مفعّل)</button>' +
         lib() +
         '<ul class="cd-list">' + ex + '</ul>' +
       '</div>' +
@@ -160,7 +188,7 @@
         '<h2>أعضاء الحصة</h2>' +
         '<div class="cd-addrow">' +
           '<select class="cd-select" data-cd-pick>' + opts + '</select>' +
-          '<button type="button" class="cd-add" data-cd="addmem">+ إضافة عضو</button>' +
+          '<button type="button" class="cd-add" data-cd="addmem" disabled title="الإضافة لسه مش مفعّلة">+ إضافة عضو (لسه مش مفعّل)</button>' +
         '</div>' +
         '<ul class="cd-list">' + mem + '</ul>' +
       '</div>' +
@@ -191,7 +219,7 @@
     var r = q('[data-cd="refresh"]');
     if (r) r.addEventListener('click', function () {
       S.updated = 'دلوقتي';
-      S.msg = 'اتحدّثت اللوحات (عيّنة — مش قراءة حقيقية من قاعدة البيانات).';
+      S.msg = 'اتحدّثت اللوحات (معروض بس — الحفظ لسه من الشاشة القديمة).';
       repaint();
     });
 
@@ -204,7 +232,7 @@
         var found = S.library.filter(function (e) { return e.name === name; })[0] || { name: name, sets: '' };
         S.exercises.push({ id: 'e' + Date.now(), name: found.name, sets: found.sets });
         S.showLib = false;
-        S.msg = 'اتضاف «' + found.name + '» لتمارين الحصة (عيّنة).';
+        S.msg = 'اتضاف «' + found.name + '» لتمارين الحصة (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -213,7 +241,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cd-delex');
         S.exercises = S.exercises.filter(function (e) { return e.id !== id; });
-        S.msg = 'اتشال التمرين من الحصة (عيّنة).';
+        S.msg = 'اتشال التمرين من الحصة (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -229,7 +257,7 @@
         S.msg = 'هذا العضو موجود بالفعل'; repaint(); return;
       }
       S.members.push({ id: 'm' + Date.now(), name: c.name, done: 0, days: 0 });
-      S.msg = 'اتضاف ' + c.name + ' للحصة (عيّنة).';
+      S.msg = 'اتضاف ' + c.name + ' للحصة (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -237,7 +265,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cd-delmem');
         S.members = S.members.filter(function (m) { return m.id !== id; });
-        S.msg = 'اتشال العضو من الحصة (عيّنة).';
+        S.msg = 'اتشال العضو من الحصة (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -296,7 +324,24 @@
   R['class-detail'] = {
     nav: '', ar: 'تفاصيل الحصة', en: 'Class detail', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css();
+      var D = window.AdamCoach && window.AdamCoach.data;
+      function paint() {
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view();
+        wire(root);
+      }
+      if (S.loaded) { wire(root); return; }
+      hydrate();
+      S.loaded = true;
+      paint();
+      if (D && typeof D.loadClasses === 'function') {
+        Promise.resolve(D.loadClasses()).then(function () {
+          if (typeof D.loadClients === 'function') return D.loadClients();
+        }).then(function () { hydrate(); paint(); }, function () { S.failed = true; });
+      }
+    }
   };
   window.AdamV6ClassDetail = { open: function () { go('class-detail'); } };
 })();

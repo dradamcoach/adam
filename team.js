@@ -112,11 +112,22 @@ async function call(action, extra) {
   if (!user) throw new Error(L('مش داخل'));
   const idToken = await user.getIdToken();
   // text/plain عشان المتصفح مايعملش preflight — Apps Script مابيردّش على OPTIONS
-  const res = await fetch(scriptUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action, idToken }, extra || {}))
-  });
+  /* مهلة: من غيرها لو Apps Script علّق، الصفحة كانت تفضل على «بيحمّل…» للأبد */
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 18000) : 0;
+  let res;
+  try {
+    res = await fetch(scriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ action, idToken }, extra || {})),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+  } catch (eNet) {
+    clearTimeout(timer);
+    throw new Error(L('السيرفر ماردش — جرّب تاني بعد شوية'));
+  }
+  clearTimeout(timer);
   const data = await res.json();
   // نسخة Apps Script قديمة (قبل ملف analyst) — بتفهم الطلب غلط
   if (!data.teamApi) throw new Error(L('ملف analyst مش متضاف'));
@@ -1399,6 +1410,16 @@ $('login-btn').addEventListener('click', async () => {
 });
 
 /* ---------- البداية ---------- */
+
+/* شبكة أمان: لو أي حاجة علّقت، الصفحة ماتفضلش على «بيحمّل…» للأبد */
+setTimeout(() => {
+  try {
+    const lb = $('loading-box');
+    if (lb && !lb.classList.contains('hidden')) {
+      blocked(L('الصفحة ماردتش'), L('السيرفر ماخدش وقت محدّد. حدّث الصفحة وجرّب تاني.'));
+    }
+  } catch (e) {}
+}, 25000);
 
 onAuthStateChanged(auth, async user => {
   if (!user) { $('who').textContent = ''; show('login-box'); return; }

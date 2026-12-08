@@ -21,16 +21,37 @@
   };
   var ORDER = ['requested', 'confirmed', 'done', 'cancelled'];
 
-  var ROWS = [
-    { id: 'b1', type: 'استشارة تغذية', name: 'محمد سيد', date: 'الخميس 10 ديسمبر · 6:00 م',
-      note: 'عايز مراجعة خطة الأكل قبل رمضان.', status: 'requested' },
-    { id: 'b2', type: 'جلسة تدريب', name: 'سارة عبد الله', date: 'السبت 12 ديسمبر · 9:00 ص',
-      note: '', status: 'confirmed' },
-    { id: 'b3', type: 'تقييم حركة', name: 'كريم منصور', date: 'الأحد 6 ديسمبر · 5:30 م',
-      note: 'ألم في الركبة اليمين.', status: 'done' }
-  ];
+  /* البيانات الحقيقية: مجموعة bookings (نفس اللي شاشة الحجوزات القديمة بتقراها)
+     من جسر لوحة المدرب. مفيش أي اسم مخترع هنا. */
+  var SESSION = { nutrition: 'استشارة تغذية', training: 'جلسة تدريب', movement: 'تقييم حركة' };
 
-  var S = { filter: 'all', rows: ROWS.map(function (r) { return Object.assign({}, r); }), msg: '' };
+  function realRows() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    var list = (D && typeof D.bookings === 'function') ? (D.bookings() || []) : [];
+    return list.map(function (b) {
+      return {
+        id: String(b.id || ''),
+        type: SESSION[b.sessionType] || String(b.sessionType || 'حجز'),
+        name: String(b.clientName || b.clientEmail || ''),
+        date: String(b.date || ''),
+        note: String(b.note || ''),
+        status: STATUS[b.status] ? b.status : 'requested'
+      };
+    });
+  }
+
+  var S = { filter: 'all', rows: [], msg: '', loaded: false, loading: false, failed: false };
+
+  function load() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    if (!D || typeof D.loadBookings !== 'function') { S.loaded = true; S.failed = true; return Promise.resolve(); }
+    S.loading = true;
+    return Promise.resolve(D.loadBookings()).then(function () {
+      S.rows = realRows(); S.loading = false; S.loaded = true; S.failed = false;
+    }, function () {
+      S.rows = []; S.loading = false; S.loaded = true; S.failed = true;
+    });
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -45,7 +66,7 @@
     var st = STATUS[r.status] || STATUS.requested;
     var picks = ORDER.map(function (k) {
       return '<button type="button" class="bk-pick' + (r.status === k ? ' on ' + STATUS[k].cls : '') +
-        '" data-bk-set="' + k + '" data-bk-id="' + r.id + '">' + STATUS[k].ar + '</button>';
+        '" data-bk-set="' + k + '" data-bk-id="' + r.id + '" disabled title="التغيير لسه مش مفعّل">' + STATUS[k].ar + '</button>';
     }).join('');
     return '<li class="bk-card">' +
       '<div class="bk-head"><b>' + esc(r.type) + ' — ' + esc(r.name) + '</b>' +
@@ -61,14 +82,18 @@
     var chips = [['all', 'الكل']].concat(ORDER.map(function (k) { return [k, STATUS[k].ar]; })).map(function (f) {
       return '<button type="button" class="bk-chip' + (S.filter === f[0] ? ' on' : '') + '" data-bk-filter="' + f[0] + '">' + f[1] + '</button>';
     }).join('');
-    var list = rows.length ? rows.map(card).join('') : '<li class="bk-empty">مفيش حجوزات في التصنيف ده.</li>';
+    var list;
+    if (S.loading) list = '<li class="bk-empty">بيحمّل حجوزاتك…</li>';
+    else if (S.failed) list = '<li class="bk-empty">تعذّر تحميل الحجوزات. جرّب تحدّث الصفحة.</li>';
+    else if (!S.rows.length) list = '<li class="bk-empty">مفيش حجوزات لسه — أول ما عميل يطلب جلسة هتظهر هنا.</li>';
+    else list = rows.length ? rows.map(card).join('') : '<li class="bk-empty">مفيش حجوزات في التصنيف ده.</li>';
     return '<div class="v6-body bk">' +
       '<div class="bk-top">' +
         '<div class="bk-toprow">' +
           '<button type="button" class="bk-back" data-bk="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>الحجوزات</h1>' +
         '</div>' +
-        '<p>طلبات العملاء وحالتها · <span class="bk-sample">بيانات تجريبية</span></p>' +
+        '<p>طلبات العملاء وحالتها · تغيير الحالة لسه مش مفعّل</p>' +
       '</div>' +
       '<div class="bk-filters">' + chips + '</div>' +
       '<div class="bk-count"><b>' + rows.length + '</b><span>حجز</span></div>' +
@@ -92,7 +117,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-bk-id'), want = b.getAttribute('data-bk-set');
         S.rows.forEach(function (r) { if (r.id === id) r.status = want; });
-        S.msg = 'اتغيرت الحالة لـ«' + STATUS[want].ar + '» واتعمل إشعار للعميل (عيّنة — مش محفوظ).';
+        S.msg = 'الحالة اتغيرت لـ«' + STATUS[want].ar + '» — العرض بس، والحفظ لسه من شاشة الحجوزات القديمة.';
         repaint();
       });
     });
@@ -144,7 +169,16 @@
   R['bookings-coach'] = {
     nav: '', ar: 'الحجوزات', en: 'Bookings', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css();
+      wire(root);
+      if (S.loaded) return;
+      load().then(function () {
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view();
+        wire(root);
+      });
+    }
   };
   window.AdamV6Bookings = { open: function () { go('bookings-coach'); } };
 })();

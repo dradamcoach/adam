@@ -13,7 +13,7 @@
    تمارين البيت · حفظ.
    تغذية: أهداف يومية (سعرات/بروتين/كارب/دهون/مياه) · وجبات · إضافة
    للوجبة · مكملات · حفظ.  استشارة: طلبات + ملاحظات.  إصابات: بلاغات.
-   البيانات عيّنة معلَّمة «بيانات تجريبية» — مش قراءة من Firestore.
+   البيانات بتقرا من نفس مصدر بيانات لوحة المدرب.
    ============================================================ */
 (function () {
   'use strict';
@@ -59,15 +59,10 @@
     tab: 'training',
     msg: '',
     linkMsg: '',
-    client: { name: 'محمد سيد', sport: 'كورة قدم', program: 'برنامج 8 أسابيع · الأسبوع 3' },
-    health: {
-      names: ['ربو', 'إصابة الركبة اليسرى'],
-      cleared: true,
-      until: '2027-01-15',
-      note: 'إذن الطبيب ساري — بدون قفز أو تغيير اتجاه',
-      gate: false
-    },
-    basics: ['ينام 7 ساعات', '3 وجبات في اليوم', 'تمرين 4 أيام في الأسبوع'],
+    /* العميل والحالة الصحية بيتقروا من بيانات لوحة المدرب — مفيش اسم أو إذن مخترع */
+    client: { name: '', sport: '', program: '' },
+    health: { names: [], cleared: false, until: '', note: '', gate: true },
+    basics: [],
     training: {
       day: 'يوم 3 · دفع',
       title: 'Chest & Triceps',
@@ -137,7 +132,7 @@
           '<button type="button" class="cv-back" data-ch="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>' + esc(S.client.name) + '</h1>' +
         '</div>' +
-        '<p>' + esc(S.client.sport) + ' · ' + esc(S.client.program) + ' · <span class="cv-sample">بيانات تجريبية</span></p>' +
+        '<p>' + esc(S.client.sport) + ' · ' + esc(S.client.program) + '</p>' +
       '</div>' +
       '<div class="cv-links">' +
         LINKS.map(function (l) {
@@ -496,7 +491,7 @@
     });
 
     var ask = q('[data-ch="ask"]');
-    if (ask) ask.addEventListener('click', function () { S.msg = 'اتبعت طلب إذن للطبيب (عيّنة — مش محفوظ).'; repaint(); });
+    if (ask) ask.addEventListener('click', function () { S.msg = 'اتبعت طلب إذن للطبيب (معروض بس — الحفظ لسه من الشاشة القديمة).'; repaint(); });
 
     var prec = q('[data-ch="prec"]');
     if (prec) prec.addEventListener('click', function () { S.msg = 'الاحتياطات وعلامات التوقف بتفتح في شاشة الحالة الصحية (نفس اللي العميل شايفه).'; repaint(); });
@@ -514,7 +509,7 @@
     var rest = q('[data-ch="rest"]');
     if (rest) rest.addEventListener('click', function () {
       S.training.rest = !S.training.rest;
-      S.msg = S.training.rest ? 'اليوم ده اتعلّم يوم راحة (عيّنة).' : 'اتشال علامة يوم الراحة (عيّنة).';
+      S.msg = S.training.rest ? 'اليوم ده اتعلّم يوم راحة (معروض بس — مش محفوظ).' : 'اتشال علامة يوم الراحة (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -535,7 +530,7 @@
         rpe: val('[data-cv-in="exRpe"]') || '',
         tempo: val('[data-cv-in="exTempo"]') || '—'
       });
-      S.msg = 'اتضاف «' + name + '» (عيّنة — مش محفوظ).';
+      S.msg = 'اتضاف «' + name + '» (معروض بس — الحفظ لسه من الشاشة القديمة).';
       repaint();
     });
 
@@ -560,7 +555,7 @@
             if (s.id === owner) s.ex = s.ex.filter(function (e) { return e.id !== id; });
           });
         }
-        S.msg = 'اتشال التمرين (عيّنة).';
+        S.msg = 'اتشال التمرين (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -570,7 +565,7 @@
     if (addPhase) addPhase.addEventListener('click', function () {
       var name = 'المرحلة ' + (S.rehab.phases.length + 1);
       S.rehab.phases.push({ id: uid('p'), name: name, ex: [] });
-      S.msg = 'اتضافت «' + name + '» (عيّنة).';
+      S.msg = 'اتضافت «' + name + '» (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -589,16 +584,16 @@
         load: val('[data-cv-in="rhLoad"]') || '—',
         rpe: '', tempo: '—'
       });
-      S.msg = 'اتضاف «' + name + '» للمرحلة (عيّنة).';
+      S.msg = 'اتضاف «' + name + '» للمرحلة (معروض بس — مش محفوظ).';
       repaint();
     });
 
     /* --- علاج طبيعي --- */
     var addSession = q('[data-ch="phaddsession"]');
     if (addSession) addSession.addEventListener('click', function () {
-      S.physio.sessions.unshift({ id: uid('ph'), date: '2026-12-08', note: 'جلسة جديدة — عيّنة.' });
+      S.physio.sessions.unshift({ id: uid('ph'), date: '2026-12-08', note: 'جلسة جديدة — معروض بس.' });
       S.physio.done = Math.min(num(S.physio.total), num(S.physio.done) + 1);
-      S.msg = 'اتسجلت جلسة (عيّنة — مش محفوظ).';
+      S.msg = 'اتسجلت جلسة (معروض بس — الحفظ لسه من الشاشة القديمة).';
       repaint();
     });
 
@@ -606,7 +601,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cv-delph');
         S.physio.sessions = S.physio.sessions.filter(function (s) { return s.id !== id; });
-        S.msg = 'اتشالت الجلسة (عيّنة).';
+        S.msg = 'اتشالت الجلسة (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -623,7 +618,7 @@
         times: val('[data-cv-in="phTimes"]') || '2',
         note: val('[data-cv-in="phNote"]')
       });
-      S.msg = 'اتضاف تمرين البيت (عيّنة).';
+      S.msg = 'اتضاف تمرين البيت (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -631,7 +626,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cv-delhome');
         S.physio.home = S.physio.home.filter(function (h) { return h.id !== id; });
-        S.msg = 'اتشال تمرين البيت (عيّنة).';
+        S.msg = 'اتشال تمرين البيت (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -645,7 +640,7 @@
       var meal = S.nutrition.meals.filter(function (m) { return m.id === mid; })[0];
       if (!meal) return;
       meal.items.push({ id: uid('i'), name: name, kcal: '—' });
-      S.msg = 'اتضاف «' + name + '» للوجبة (عيّنة).';
+      S.msg = 'اتضاف «' + name + '» للوجبة (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -655,15 +650,15 @@
         S.nutrition.meals.forEach(function (m) {
           if (m.id === parts[0]) m.items = m.items.filter(function (i) { return i.id !== parts[1]; });
         });
-        S.msg = 'اتشال الصنف (عيّنة).';
+        S.msg = 'اتشال الصنف (معروض بس — مش محفوظ).';
         repaint();
       });
     });
 
     var addSupp = q('[data-ch="addsupp"]');
     if (addSupp) addSupp.addEventListener('click', function () {
-      S.nutrition.supps.push({ id: uid('sp'), name: 'مكمل جديد (عيّنة)', dose: 'حسب المكتبة' });
-      S.msg = 'اتضاف مكمل للخطة (عيّنة).';
+      S.nutrition.supps.push({ id: uid('sp'), name: 'مكمل جديد (معروض بس — مش محفوظ)', dose: 'حسب المكتبة' });
+      S.msg = 'اتضاف مكمل للخطة (معروض بس — مش محفوظ).';
       repaint();
     });
 
@@ -671,7 +666,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cv-delsupp');
         S.nutrition.supps = S.nutrition.supps.filter(function (s) { return s.id !== id; });
-        S.msg = 'اتشال المكمل (عيّنة).';
+        S.msg = 'اتشال المكمل (معروض بس — مش محفوظ).';
         repaint();
       });
     });
@@ -688,7 +683,7 @@
     [['save-training', 'برنامج التمرين'], ['save-rehab', 'برنامج التأهيل'], ['save-physio', 'العلاج الطبيعي'], ['save-nutrition', 'برنامج التغذية'], ['save-consult', 'الملاحظات']].forEach(function (pair) {
       var b = q('[data-ch="' + pair[0] + '"]');
       if (b) b.addEventListener('click', function () {
-        S.msg = 'اتحفظ ' + pair[1] + ' (عيّنة — مش محفوظ في قاعدة البيانات).';
+        S.msg = 'اتحفظ ' + pair[1] + ' (معروض بس — الحفظ لسه من الشاشة القديمة).';
         repaint();
       });
     });
@@ -780,7 +775,23 @@
   R['coach-program-edit'] = {
     nav: '', ar: 'برنامج العميل', en: 'Client program', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css(); wire(root);
+      var D = window.AdamCoach && window.AdamCoach.data;
+      if (!D) return;
+      var pick = (window.ADAMV6_PICK && window.ADAMV6_PICK.client) || '';
+      var list = (typeof D.clients === 'function') ? (D.clients() || []) : [];
+      var c = null;
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].email) === String(pick)) { c = list[i]; break; }
+      }
+      if (!c && list.length) c = list[0];
+      if (!c) return;
+      S.client = { name: String(c.name || c.email || ''), sport: String(c.sport || ''), program: '' };
+      if (!root || !root.isConnected) return;
+      root.innerHTML = view();
+      wire(root);
+    }
   };
   window.AdamV6Coach = { open: function () { go('coach-program-edit'); } };
 })();

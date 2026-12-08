@@ -4,7 +4,7 @@
    بتحل مكان providers-screen القديمة. كل حقل في القديم موجود هنا:
    رجوع لقائمة العملاء · عنوان · بحث · شبكة/لستة المتخصصين ·
    إضافة متخصص (اسم، إيميل، تخصصات متعددة، تنبيه صلاحيات «كوتش») · رسالة.
-   البيانات في النسخة دي عيّنة معلَّمة «بيانات تجريبية» — مش قراءة من Firestore.
+   البيانات في النسخة دي بتقرا من نفس مصدر بيانات لوحة المدرب.
    ============================================================ */
 (function () {
   'use strict';
@@ -16,13 +16,29 @@
     ['massage', 'مساج']
   ];
 
-  var SAMPLE = [
-    { name: 'محمد سيد', email: 'm.sayed@example.com', specs: ['coach'], active: true },
-    { name: 'د. هدى فؤاد', email: 'h.fouad@example.com', specs: ['doctor', 'nutrition'], active: true },
-    { name: 'كريم منصور', email: 'k.mansour@example.com', specs: ['physio', 'rehab'], active: false }
-  ];
+  /* المتخصصون الحقيقيون من مجموعة providers — مفيش أسماء مخترعة */
+  function realRows() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    var list = (D && typeof D.providers === 'function') ? (D.providers() || []) : [];
+    return list.map(function (p) {
+      return {
+        name: String(p.name || p.email || ''),
+        email: String(p.email || ''),
+        specs: Array.isArray(p.specialties) ? p.specialties.slice() : [],
+        active: true
+      };
+    });
+  }
 
-  var S = { q: '', picked: [], rows: SAMPLE.slice(), msg: '' };
+  var S = { q: '', picked: [], rows: [], msg: '', loaded: false, failed: false };
+
+  function load() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    if (!D || typeof D.loadProviders !== 'function') { S.loaded = true; S.failed = true; return Promise.resolve(); }
+    return Promise.resolve(D.loadProviders()).then(function () {
+      S.rows = realRows(); S.loaded = true; S.failed = false;
+    }, function () { S.rows = []; S.loaded = true; S.failed = true; });
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -61,7 +77,7 @@
       '<div class="pv-head">' +
         '<button type="button" class="pv-back" data-pv="back" aria-label="رجوع">‹</button>' +
         '<h1>المتخصصين</h1>' +
-        '<p>من يشتغل مع عملائك · <span class="pv-sample">بيانات تجريبية</span></p>' +
+        '<p>من يشتغل مع عملائك</p>' +
       '</div>' +
       '<div class="pv-search"><input type="search" data-pv="q" placeholder="ابحث بالاسم أو التخصص" value="' + esc(S.q) + '"></div>' +
       '<div class="pv-count"><b>' + rows.length + '</b><span>متخصص</span></div>' +
@@ -109,7 +125,7 @@
       if (!name || !mail) { S.msg = 'الاسم والإيميل مطلوبين.'; repaint(); return; }
       if (!S.picked.length) { S.msg = 'اختار تخصص واحد على الأقل.'; repaint(); return; }
       S.rows.unshift({ name: name, email: mail, specs: S.picked.slice(), active: false });
-      S.picked = []; S.msg = 'اتضاف ' + name + ' (عيّنة — مش محفوظ في قاعدة البيانات).';
+      S.picked = []; S.msg = 'اتضاف ' + name + ' (معروض بس — الحفظ لسه من الشاشة القديمة).';
       repaint();
     });
   }
@@ -161,7 +177,15 @@
   R['providers'] = {
     nav: '', ar: 'المتخصصين', en: 'Specialists', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css(); wire(root);
+      if (S.loaded) return;
+      load().then(function () {
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view();
+        wire(root);
+      });
+    }
   };
   window.AdamV6Providers = { open: function () { go('providers'); } };
 })();

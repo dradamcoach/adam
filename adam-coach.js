@@ -77,7 +77,7 @@ function daysAgo(stamp) {
   return Math.round((now - then) / 86400000);
 }
 /* ترتيب الأسبوع في التطبيق: الاثنين = 0 (todayIndex = (getDay()+1)%7) */
-function weekIndex() { return (new Date().getDay() + 1) % 7; }
+function weekIndex() { return (new Date().getDay() + 6) % 7; }
 function dayName(i) {
   const ar = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
   const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -209,8 +209,8 @@ const state = {
   shown: 15,
   adhFilter: 'attention',
   tab: 'training',
-  day: (new Date().getDay() + 1) % 7,
-  nutDay: (new Date().getDay() + 1) % 7,
+  day: (new Date().getDay() + 6) % 7,
+  nutDay: (new Date().getDay() + 6) % 7,
   advisor: { thread: [], busy: false, msg: '', domain: 'training' }
 };
 
@@ -219,7 +219,10 @@ const cache = {
   staff: { data: null, at: 0 },
   day: {},       /* email -> { progress, foodlog, checkins, health, at, failed } */
   program: {},   /* email -> { workouts, rehab, nutrition, physio, injuries, consults, at } */
-  providers: { data: null, at: 0 }
+  providers: { data: null, at: 0 },
+  bookings: { data: null, at: 0 },
+  classes: { data: null, at: 0 },
+  me: { data: null, at: 0 }   /* مستند providers/{email} بتاع الحساب نفسه */
 };
 
 /* ---------------- فايربيس ---------------- */
@@ -295,6 +298,68 @@ async function loadClients(force) {
   mine.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), lang()); });
   cache.clients = { data: mine, at: Date.now() };
   return mine;
+}
+
+/* مستند rehab بتاع العميل — منه سجل التقييمات وصور التأهيل */
+async function loadRehab(email) {
+  var em = String(email || '');
+  if (!em) return null;
+  var key = 'rehab:' + em;
+  if (!cache.rehab) cache.rehab = {};
+  var c = cache.rehab[key];
+  if (c && Date.now() - c.at < TTL) return c.data;
+  var d = await readDoc('rehab', em).catch(function () { return null; });
+  cache.rehab[key] = { data: d, at: Date.now() };
+  return d;
+}
+
+/* مستند المتخصص بتاع الحساب نفسه — منه حالة الاشتراك وتاريخه */
+async function loadMyProvider(force) {
+  if (!state.me) return null;
+  if (!force && cache.me.data && Date.now() - cache.me.at < TTL) return cache.me.data;
+  const d = await readDoc('providers', state.me).catch(function () { return null; });
+  cache.me = { data: d, at: Date.now() };
+  return d;
+}
+
+/* حجوزات المتخصص/المدرب — نفس مجموعة bookings اللي شاشة الحجوزات القديمة بتقراها */
+async function loadBookings(force) {
+  if (!force && cache.bookings.data && Date.now() - cache.bookings.at < TTL) return cache.bookings.data;
+  let snap;
+  try {
+    snap = await withTimeout(getDocs(state.isAdmin
+      ? collection(db, 'bookings')
+      : query(collection(db, 'bookings'), where('providerEmail', '==', state.me)), 30000);
+  } catch (e) {
+    cache.bookings = { data: [], at: Date.now(), failed: true };
+    return [];
+  }
+  const list = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
+    .filter(function (b) { return state.isAdmin || b.providerEmail === state.me; })
+    .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  cache.bookings = { data: list, at: Date.now() };
+  return list;
+}
+
+/* حصص المجموعة — نفس مجموعة classes */
+async function loadClasses(force) {
+  if (!force && cache.classes.data && Date.now() - cache.classes.at < TTL) return cache.classes.data;
+  let snap;
+  try {
+    snap = await withTimeout(getDocs(collection(db, 'classes')), 30000);
+  } catch (e) {
+    cache.classes = { data: [], at: Date.now(), failed: true };
+    return [];
+  }
+  const list = snap.docs.map(function (d) {
+    const v = d.data() || {};
+    if (!Array.isArray(v.members)) v.members = [];
+    if (!Array.isArray(v.exercises)) v.exercises = [];
+    v.id = d.id;
+    return v;
+  });
+  cache.classes = { data: list, at: Date.now() };
+  return list;
 }
 
 async function loadStaff(force) {
@@ -532,6 +597,20 @@ function hide() {
   root.hidden = true;
   document.body.classList.remove('ac-on');
   if (state.ready) returnBtn.classList.add('on');
+  /* B7: الرجوع من اللوحة كان بيسيب التطبيق القديم على شاشة الدخول والمدرب
+     داخل. لو التصميم الجديد مركّب، بنرجّعه هو بدل شاشة الدخول. */
+  try {
+    var vm = document.getElementById('adam-v6-mount');
+    var login = document.getElementById('login-screen');
+    var signedIn = window.__ADAM_SIGNED_OUT !== true &&
+      (window.__ADAM_SEEN_IN === true || !!state.me);
+    if (signedIn && vm && vm.children.length) {
+      vm.hidden = false;
+      document.body.classList.add('v6-on');
+      window.__ADAM_V6_LATCH = false;
+      if (login && !login.classList.contains('hidden')) login.classList.add('hidden');
+    }
+  } catch (eH) {}
   syncDoor();
 }
 
@@ -1048,13 +1127,17 @@ async function oldRowFor(email) {
 
 async function openOldClient(email, kind) {
   if (!email) return;
-  hide();
+  /* B8: مفيش hide() قبل ما نتأكد إن صف العميل موجود. كان بيطلّع المدرب من
+     اللوحة لشاشة الهبوط/الدخول لما الحساب مالوش صفوف في الشاشة القديمة
+     (زي حساب متخصص لسه مشتركش). المدرب يفضل مكانه ونقول له السبب. */
   const row = await oldRowFor(email);
   if (!row) {
     show(state.route, state.params);
-    toast(L('تعذّر فتح شاشة هذا العميل', 'Could not open that client screen'));
+    toast(L('العميل ده مش ظاهر في الشاشة القديمة — افتح برنامجه من «برنامج عميل».',
+            'That client is not in the old screen'));
     return;
   }
+  hide();
   if (kind === 'chat') {
     const b = row.querySelector('.cc-chat');
     if (b) b.click(); else row.click();
@@ -1902,6 +1985,8 @@ function maybeAutoOpen() {
   try { if (sessionStorage.getItem('ac.auto') === '0') { entryButton(); return; } } catch (e) { /* تجاهل */ }
   const cs = document.getElementById('clients-screen');
   if (!cs || cs.classList.contains('hidden')) return;
+  /* لو v6 شغال، مفيش فتح تلقائي للوحة القديمة من وراه */
+  if (document.body.classList.contains('v6-on')) return;
   autoOpened = true;
   show('clients');
 }
@@ -1931,7 +2016,17 @@ function syncDoor() {
     doorBtn.id = 'ac-door';
     doorBtn.type = 'button';
     doorBtn.innerHTML = ic('users') + '<span>' + esc(L('لوحة المدرب', 'Coach dashboard')) + '</span>';
-    doorBtn.addEventListener('click', function () { show('clients'); });
+    doorBtn.addEventListener('click', function () {
+      /* v6 هو اللي بيتنقّل دلوقتي: بننحيه الأول وبعدين نفتح اللوحة القديمة */
+      try {
+        document.body.classList.remove('v6-on');
+        document.body.classList.remove('v6-guest');
+        var vm = document.getElementById('adam-v6-mount');
+        if (vm) vm.hidden = true;
+        window.__ADAM_V6_LATCH = true;
+      } catch (eD) {}
+      show('clients');
+    });
     document.body.appendChild(doorBtn);
   }
   doorBtn.hidden = false;
@@ -1966,7 +2061,30 @@ if (typeof window !== 'undefined') {
     open: function (route, params) { show(route || 'clients', params); },
     close: hide,
     refresh: function () { refresh(true); },
-    state: state
+    state: state,
+    /* جسر القراءة لشاشات v6: نفس الكاش اللي اللوحة بتقراه، عشان الشاشات
+       الجديدة تعرض بيانات حقيقية بدل العيّنات المخترعة (B10). */
+    data: {
+      ready: function () { return !!(state.ready && !state.err); },
+      me: function () { return state.me; },
+      isAdmin: function () { return !!state.isAdmin; },
+      clients: function () { return (cache.clients.data || []).slice(); },
+      staff: function () { return cache.staff.data || { injuries: [], consults: [], clearance: [] }; },
+      providers: function () { return (cache.providers.data || []).slice(); },
+      bookings: function () { return (cache.bookings.data || []).slice(); },
+      classes: function () { return (cache.classes.data || []).slice(); },
+      program: function (email) { return cache.program[String(email || '')] || null; },
+      loadClients: function () { return loadClients(false); },
+      loadStaff: function () { return loadStaff(false); },
+      loadProviders: function () { return loadProviders(false); },
+      loadBookings: function () { return loadBookings(false); },
+      loadClasses: function () { return loadClasses(false); },
+      loadProgram: function (email) { return loadProgram(String(email || ''), false); },
+      myProvider: function () { return cache.me ? cache.me.data : null; },
+      rehab: function (email) { var c = cache.rehab && cache.rehab['rehab:' + String(email || '')]; return c ? c.data : null; },
+      loadRehab: function (email) { return loadRehab(email); },
+      loadMyProvider: function () { return loadMyProvider(false); }
+    }
   };
 }
 

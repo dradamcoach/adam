@@ -5,7 +5,7 @@
    ملاحظة الرفض · سطر وسائل الدفع · كروت الخطط (اسم، سعر، عرض، مميزات،
    اشترك في هذه الخطة) · فورم الدفع (طريقة + رقم العملية + ملاحظة + إرسال) ·
    سطر الرسائل.
-   البيانات عيّنة معلَّمة «بيانات تجريبية» — مش قراءة من Firestore.
+   البيانات بتقرا من نفس مصدر بيانات لوحة المدرب.
    ============================================================ */
 (function () {
   'use strict';
@@ -34,7 +34,8 @@
 
   var S = {
     status: 'none',          /* none | active | blocked */
-    until: '2027-03-01',
+    /* التاريخ الحقيقي بييجي من مستند providers/{email} — مفيش تاريخ مخترع */
+    until: '',
     pending: null,           /* null | {status:'submitted'} | {status:'rejected'} */
     open: '',                /* id الخطة المفتوح فورمها */
     method: 'vodafone_cash',
@@ -59,7 +60,7 @@
   function statusBlock() {
     var text = 'لا يوجد اشتراك فعّال حاليًا';
     var cls = 'warn';
-    if (S.status === 'active') { text = 'اشتراك فعّال حتى ' + dateAr(S.until); cls = 'ok'; }
+    if (S.status === 'active') { text = S.until ? ('اشتراك فعّال حتى ' + dateAr(S.until)) : 'اشتراك فعّال'; cls = 'ok'; }
     if (S.status === 'blocked') { text = 'الوصول متوقف حاليًا'; cls = 'bad'; }
     return '<div class="psub-status">' +
         '<span class="psub-pill ' + cls + '">' + esc(text) + '</span>' +
@@ -105,10 +106,10 @@
             '<input data-psub-in="note" value="' + esc(S.note) + '" placeholder="ملاحظة"></label>' +
           '<div class="psub-actions">' +
             '<button type="button" class="psub-btn ghost" data-ps="cancel">إلغاء</button>' +
-            '<button type="button" class="psub-btn" data-psub-submit="' + esc(p.id) + '">أرسل طلب الدفع</button>' +
+            '<button type="button" class="psub-btn" data-psub-submit="' + esc(p.id) + '" disabled title="الدفع لسه مش مفعّل">أرسل طلب الدفع (لسه مش مفعّل)</button>' +
           '</div>' +
         '</div>'
-      : '<button type="button" class="psub-btn" data-psub-choose="' + esc(p.id) + '">اشترك في هذه الخطة</button>';
+      : '<button type="button" class="psub-btn" data-psub-choose="' + esc(p.id) + '" disabled title="الاشتراك لسه مش مفعّل">اشترك في هذه الخطة (لسه مش مفعّل)</button>';
 
     return '<div class="psub-plan' + (p.offerLabel ? ' hot' : '') + '">' +
         '<div class="psub-planhead"><b>' + esc(p.name) + '</b>' + badge + '</div>' +
@@ -130,7 +131,7 @@
           '<button type="button" class="psub-back" data-ps="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>اشتراكك كمتخصص</h1>' +
         '</div>' +
-        '<p>ظهورك في الدليل واستقبال العملاء · <span class="psub-sample">بيانات تجريبية</span></p>' +
+        '<p>ظهورك في الدليل واستقبال العملاء</p>' +
       '</div>' +
       statusBlock() +
       pendingNote() +
@@ -180,7 +181,7 @@
         }
         S.pending = { status: 'submitted' };
         S.open = '';
-        S.msg = 'أُرسل طلبك، وسيُراجع ويُفعّل الاشتراك قريبًا (عيّنة — مش محفوظ).';
+        S.msg = 'أُرسل طلبك، وسيُراجع ويُفعّل الاشتراك قريبًا (معروض بس — الحفظ لسه من الشاشة القديمة).';
         repaint();
       });
     });
@@ -241,7 +242,26 @@
   R['provider-subscription'] = {
     nav: '', ar: 'اشتراكك كمتخصص', en: 'Provider subscription', cta: false,
     render: function () { css(); return view(); },
-    onMount: function (root) { css(); wire(root); }
+    onMount: function (root) {
+      css(); wire(root);
+      var D = window.AdamCoach && window.AdamCoach.data;
+      if (!D || typeof D.loadMyProvider !== 'function') return;
+      Promise.resolve(D.loadMyProvider()).then(function () {
+        var p = D.myProvider && D.myProvider();
+        if (!p) return;
+        var ao = p.accessOverride || null;
+        if (ao && ao.until) {
+          S.status = ao.blocked === true ? 'blocked' : 'active';
+          S.until = String(ao.until);
+        } else {
+          S.status = 'none';
+          S.until = '';
+        }
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view();
+        wire(root);
+      }, function () {});
+    }
   };
   window.AdamV6ProviderSub = { open: function () { go('provider-subscription'); } };
 })();

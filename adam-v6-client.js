@@ -1515,37 +1515,88 @@
 
   /* لو التطبيق ماوصّلش onSubmit، شاشات الدخول بتبقى ماكيت وبتقول
      «الربط غير موصول». الجسر ده بيخليها تدخل فعلاً على Firebase. */
+  /* لو التطبيق ماوصّلش onSubmit، شاشات الدخول بتبقى ماكيت. الجسر ده بيخليها
+     تدخل فعلاً على Firebase، وكل نوع فشل بيطلع برسالته بدل رسالة واحدة (B17). */
+  function authText(code) {
+    try { if (typeof window.__adamAuthText === 'function') return window.__adamAuthText(code); } catch (e) {}
+    return L('تعذّر الدخول — جرّب تاني.', 'Could not sign in — try again.');
+  }
+
+  /* مخرج أمان: لو جسر الدخول مش موجود خالص، ممنوع نقفل على المستخدم —
+     بنوريه زرار يفتح شاشة الدخول القديمة (هي الموصولة بـFirebase). */
+  function offerLegacyLogin() {
+    try {
+      if (document.getElementById('c-legacy-login')) return;
+      var host = document.querySelector('.c-screen.c-auth') || document.querySelector('.c-screen');
+      if (!host) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'c-legacy-login';
+      b.className = 'c-btn c-btn-plain';
+      b.textContent = L('افتح شاشة الدخول القديمة', 'Open the old sign-in screen');
+      b.addEventListener('click', function () {
+        try {
+          document.body.classList.remove('v6-on');
+          document.body.classList.remove('v6-guest');
+          window.__ADAM_V6_LATCH = true;
+          var m = document.getElementById('adam-v6-mount');
+          if (m) m.hidden = true;
+          var back = document.getElementById('adam-v6-back');
+          if (back) back.hidden = false;
+        } catch (e) {}
+      });
+      host.appendChild(b);
+    } catch (e) {}
+  }
+
   if (typeof S.onSubmit !== 'function') {
     S.onSubmit = function (act, d) {
       var b = window.__adamAuthBridge;
       var out = function (m) { return { message: m }; };
-      if (!b) return Promise.resolve(out(L('جارٍ الاتصال بالسيرفر… جرّب بعد لحظة.', 'Connecting… try again in a moment.')));
+      if (!b) {
+        offerLegacyLogin();
+        return Promise.resolve(out(L('جارٍ الاتصال بالسيرفر… جرّب بعد لحظة.', 'Connecting… try again in a moment.')));
+      }
       d = d || {};
+      var fail = function (e) { return out(authText(e && e.code)); };
       if (act === 'login') {
         if (!d.email || !d.pw) return Promise.resolve(out(L('اكتب الإيميل وكلمة المرور.', 'Enter your email and password.')));
-        return b.signIn(d.email, d.pw).then(function () { return null; }, function () {
-          return out(L('الإيميل أو كلمة المرور غير صحيحة.', 'Wrong email or password.'));
-        });
+        return b.signIn(d.email, d.pw).then(function () { return null; }, fail);
       }
       if (act === 'signup') {
         if (!d.email || !d.pw) return Promise.resolve(out(L('اكتب الإيميل وكلمة المرور.', 'Enter your email and password.')));
         if (d.pw2 != null && d.pw2 !== d.pw) return Promise.resolve(out(L('كلمتا المرور غير متطابقتين.', 'The passwords do not match.')));
         return b.signUp(d.email, d.pw).then(function () { return null; }, function (e) {
-          return out((e && e.code === 'auth/email-already-in-use')
-            ? L('الإيميل ده مسجّل بالفعل، سجّل الدخول.', 'That email already has an account — sign in.')
-            : L('تعذّر إنشاء الحساب، جرّب تاني.', 'Could not create the account, try again.'));
+          var code = (e && e.code) || '';
+          if (code === 'auth/email-already-in-use') {
+            return out(L('الإيميل ده مسجّل بالفعل، سجّل الدخول.', 'That email already has an account — sign in.'));
+          }
+          if (code === 'auth/weak-password') {
+            return out(L('كلمة المرور ضعيفة — ٦ حروف على الأقل.', 'That password is too weak — at least 6 characters.'));
+          }
+          return out(authText(code));
         });
       }
       if (act === 'forgot') {
         if (!d.email) return Promise.resolve(out(L('اكتب إيميلك الأول.', 'Enter your email first.')));
         return b.reset(d.email).then(function () {
           return out(L('بعتنالك رابط تغيير كلمة المرور على إيميلك.', 'We sent a password reset link to your email.'));
-        }, function () { return out(L('تعذّر الإرسال، جرّب تاني.', 'Could not send it, try again.')); });
+        }, function (e) {
+          var code = (e && e.code) || '';
+          if (code === 'auth/too-many-requests') return out(L('طلبات كتير — استنى دقيقة وجرّب تاني.', 'Too many tries — wait a minute.'));
+          if (code === 'auth/invalid-email') return out(L('الإيميل مش مظبوط — راجع الكتابة.', 'That email does not look right.'));
+          return out(L('تعذّر الإرسال، جرّب تاني.', 'Could not send it, try again.'));
+        });
       }
       if (act === 'google') {
-        return Promise.resolve(b.google()).then(function () { return null; }, function () {
-          return out(L('تعذّر الدخول بجوجل، جرّب بالإيميل.', 'Google sign-in failed — use email.'));
-        });
+        var g = b.googleV6 || b.google;
+        return Promise.resolve().then(function () { return g.call(b); }).then(function () { return null; }, fail);
+      }
+      if (act === 'apple') {
+        if (!b.appleV6) {
+          return Promise.resolve(out(L('الدخول بأبل مش متاح هنا — استخدم جوجل أو الإيميل.', 'Apple sign-in is not available here — use Google or email.')));
+        }
+        return Promise.resolve().then(function () { return b.appleV6(); }).then(function () { return null; }, fail);
       }
       return Promise.resolve(out(L('مش متاح هنا.', 'Not available here.')));
     };

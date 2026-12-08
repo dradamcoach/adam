@@ -1574,3 +1574,39 @@
   };
 
 })();
+
+/* ===== حرس ضد السبينر الأبدي =====
+   «جارٍ تحميل بياناتك…» كان ممكن يقعد للأبد لو وعد التحميل ماوصلش
+   (حساب بلا برنامج/بلا بيانات). بعد 8 ثواني بنستبدله بحالة فاضية حقيقية
+   فيها زرار إعادة محاولة، مش سبينر. */
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__vhLoadWatch) return;
+  window.__vhLoadWatch = true;
+  function sweep() {
+    try {
+      var els = document.querySelectorAll('.v6-card.vh-load');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        /* اتأخر؟ بنكتب الحالة الفاضية جوه نفس العنصر (مش بنستبدله)، عشان لو
+           البيانات وصلت متأخر وموديول الصحة كتب فيها، الكتابة بتغلب فورًا. */
+        if (el.querySelector('.vh-spin')) {
+          if (!el.__since) el.__since = Date.now();
+          if (Date.now() - el.__since >= 8000 && !el.__slow) {
+            el.__slow = true;
+            var en = document.documentElement.lang === 'en';
+            el.innerHTML = '<div class="v6-card-h"><b>' + (en ? 'Nothing yet' : 'لسه مفيش بيانات') + '</b></div>' +
+              '<p class="v6-hint">' + (en
+                ? 'Nothing to show yet. Once you have a program or measurements, they appear here.'
+                : 'لسه مفيش بيانات كفاية نعرضها. لو عندك برنامج أو قياسات، هتظهر هنا أول ما تتسجل.') + '</p>';
+          }
+        } else {
+          /* البيانات وصلت (أو الشاشة اترسمت من جديد): بنصفّر الحرس */
+          el.__since = 0; el.__slow = false;
+        }
+      }
+    } catch (e) {}
+  }
+  setInterval(sweep, 2000);
+  try { setTimeout(sweep, 9000); } catch (e) {}
+})();

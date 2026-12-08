@@ -225,6 +225,14 @@
     }
   }, true);
 
+  /* زرار «جرّب تاني» بتاع الباب اللي فشل */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-dv-retry]');
+    if (b) { var k = b.getAttribute('data-dv-retry'); if (go(k)) afterDoor(k); return; }
+    var l = e.target.closest && e.target.closest('[data-dv-relegacy]');
+    if (l) { var p = document.getElementById('open-admin-panel-btn'); if (p) { p.click(); afterLegacy(); } }
+  }, true);
+
   /* ---------------- ستايل ---------------- */
   function css() {
     var old = document.getElementById('dv-css');
@@ -261,6 +269,9 @@
       '.dv-pick{display:flex;align-items:center;gap:10px;appearance:none;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:inherit;font:inherit;padding:13px;border-radius:14px;cursor:pointer;text-align:start}',
       '.dv-pick b{font-size:13.5px;flex:0 0 auto}',
       '.dv-pick i{font-style:normal;font-size:11px;opacity:.5;flex:1 1 auto;text-align:end}',
+      '.dv-retry{margin:24px 18px;padding:16px;border:1px dashed rgba(255,255,255,.22);border-radius:14px;text-align:center;direction:rtl}',
+      '.dv-retry p{margin:0 0 12px;font-size:12px;line-height:1.8;opacity:.7}',
+      '.dv-retry-btn{appearance:none;background:rgba(60,232,132,.12);border:1px solid rgba(60,232,132,.4);color:#8df0b6;font:inherit;font-size:12.5px;padding:10px 18px;border-radius:999px;cursor:pointer}',
       '.dv-all{display:block;width:calc(100% - 36px);margin:14px 18px 0;appearance:none;background:none;border:1px dashed rgba(255,255,255,.2);color:inherit;font:inherit;font-size:12px;padding:11px;border-radius:13px;cursor:pointer}'
     ].join('');
     (document.head || document.documentElement).appendChild(st);
@@ -272,8 +283,17 @@
   var tries = 0;
   var t = setInterval(function () {
     launcher();
+    guardProvider();
     if (++tries > 40) clearInterval(t);
   }, 500);
+  /* دور المدرب بيتحدد بعد ما جسر البيانات يخلص — بنفضل نراقب بدل ما نسيبها
+     على أول 20 ثانية بس. لو الحساب مش مدرب، launcher() بترجع من غير ما تعمل حاجة. */
+  window.addEventListener('adam:auth', function () { launcher(); });
+  var late = 0;
+  var t2 = setInterval(function () {
+    launcher();
+    if (document.getElementById('dv-fab') || ++late > 90) clearInterval(t2);
+  }, 1000);
   /* دور المدرب بيتحدد بعد ما جسر البيانات يخلص — بنفضل نراقب بدل ما نسيبها
      على أول 20 ثانية بس. لو الحساب مش مدرب، launcher() بترجع من غير ما تعمل حاجة. */
   window.addEventListener('adam:auth', function () { launcher(); });

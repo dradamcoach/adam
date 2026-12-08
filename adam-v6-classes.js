@@ -1,17 +1,36 @@
 /* ADAM v6 — شاشة «الكلاسات» (دور المدرب). بديل classes-screen القديمة.
    الحقول كلها موجودة: رجوع · «الكلاسات» · اللستة · إضافة كلاس (اسم، رياضة، وقت) · حفظ · رسالة.
    الأرقام لاتينية زي باقي التطبيق، والرجوع سهم واحد في هيدر الشاشة.
-   البيانات عيّنة معلَّمة «بيانات تجريبية». */
+   البيانات بتقرا من نفس مصدر بيانات لوحة المدرب. */
 (function () {
   'use strict';
   var R = window.ADAMV6_SCREENS || (window.ADAMV6_SCREENS = {});
   var CHEV = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5 16.5 12l-7 7"/></svg>';
   var SPORTS = ['كمال أجسام', 'كروس فيت', 'تاباتا', 'سايكلنج', 'موبيليتي'];
-  var ROWS = [
-    { id: 'c1', name: 'صباح السايكلنج', sport: 'سايكلنج', time: '7:00 ص · 45 دقيقة', members: 12 },
-    { id: 'c2', name: 'تاباتا المبتدئين', sport: 'تاباتا', time: '6:30 م · 30 دقيقة', members: 8 }
-  ];
-  var S = { rows: ROWS.map(function (r) { return Object.assign({}, r); }), msg: '', name: '', sport: SPORTS[0], time: '' };
+  /* البيانات الحقيقية: مجموعة classes (نفس اللي شاشة الكلاسات القديمة بتقراها) */
+  function realRows() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    var list = (D && typeof D.classes === 'function') ? (D.classes() || []) : [];
+    return list.map(function (c) {
+      return {
+        id: String(c.id || ''),
+        name: String(c.name || c.title || 'حصة'),
+        sport: String(c.sport || c.type || ''),
+        time: String(c.time || c.date || ''),
+        members: Array.isArray(c.members) ? c.members.length : (Number(c.members) || 0)
+      };
+    });
+  }
+  var S = { rows: [], msg: '', name: '', sport: SPORTS[0], time: '', loaded: false, loading: false, failed: false };
+
+  function load() {
+    var D = window.AdamCoach && window.AdamCoach.data;
+    if (!D || typeof D.loadClasses !== 'function') { S.loaded = true; S.failed = true; return Promise.resolve(); }
+    S.loading = true;
+    return Promise.resolve(D.loadClasses()).then(function () {
+      S.rows = realRows(); S.loading = false; S.loaded = true; S.failed = false;
+    }, function () { S.rows = []; S.loading = false; S.loaded = true; S.failed = true; });
+  }
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
@@ -19,12 +38,16 @@
     });
   }
   function view() {
-    var list = S.rows.length ? S.rows.map(function (r) {
+    var list;
+    if (S.loading) list = '<li class="cs-empty">بيحمّل حصصك…</li>';
+    else if (S.failed) list = '<li class="cs-empty">تعذّر تحميل الحصص. جرّب تحدّث الصفحة.</li>';
+    else if (!S.rows.length) list = '<li class="cs-empty">مفيش حصص لسه — أول حصة تعملها هتظهر هنا.</li>';
+    else list = S.rows.map(function (r) {
       return '<li class="cs-card"><div class="cs-head"><b>' + esc(r.name) + '</b><span class="cs-tag">' + esc(r.sport) + '</span></div>' +
         '<p class="cs-time">' + esc(r.time) + '</p>' +
         '<p class="cs-meta">' + r.members + ' عضو</p>' +
         '<button type="button" class="cs-open" data-cs-open="' + r.id + '">افتح الحصة</button></li>';
-    }).join('') : '<li class="cs-empty">مفيش كلاسات بعد.</li>';
+    }).join('');
     var opts = SPORTS.map(function (s) { return '<option' + (s === S.sport ? ' selected' : '') + '>' + s + '</option>'; }).join('');
     return '<div class="v6-body cs">' +
       '<div class="cs-top">' +
@@ -32,7 +55,7 @@
           '<button type="button" class="cs-back" data-cs="back" aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>الكلاسات</h1>' +
         '</div>' +
-        '<p>حصصك ومين فيها · <span class="cs-sample">بيانات تجريبية</span></p>' +
+        '<p>حصصك ومين فيها · الإضافة لسه مش مفعّلة</p>' +
       '</div>' +
       '<div class="cs-count"><b>' + S.rows.length + '</b><span>كلاس</span></div>' +
       '<ul class="cs-list">' + list + '</ul>' +
@@ -40,7 +63,7 @@
         '<input type="text" data-cs="name" placeholder="اسم الكلاس" value="' + esc(S.name) + '">' +
         '<div class="cs-row"><select data-cs="sport">' + opts + '</select>' +
         '<input type="text" data-cs="time" placeholder="الوقت (7:00 ص · 45 دقيقة)" value="' + esc(S.time) + '"></div>' +
-        '<button type="button" class="cs-save" data-cs="save">حفظ الكلاس</button>' +
+        '<button type="button" class="cs-save" data-cs="save" disabled title="الحفظ لسه مش مفعّل">حفظ الكلاس (لسه مش مفعّل)</button>' +
         '<p class="cs-msg">' + esc(S.msg) + '</p></div></div>';
   }
   function go(k) {
@@ -52,7 +75,11 @@
     var back = root.querySelector('[data-cs="back"]');
     if (back) back.addEventListener('click', function () { go('clients'); });
     Array.prototype.forEach.call(root.querySelectorAll('[data-cs-open]'), function (b) {
-      b.addEventListener('click', function () { S.msg = 'بتفتح لوحة الحصة (اليوم، ترتيب الأسبوع، الأعضاء، البث).'; repaint(); });
+      b.addEventListener('click', function () {
+        window.ADAMV6_PICK = window.ADAMV6_PICK || {};
+        window.ADAMV6_PICK.class = b.getAttribute('data-cs-open');
+        go('class-detail');
+      });
     });
     var nm = root.querySelector('[data-cs="name"]'), tm = root.querySelector('[data-cs="time"]'), sp = root.querySelector('[data-cs="sport"]');
     if (nm) nm.addEventListener('input', function () { S.name = nm.value; });
@@ -62,7 +89,7 @@
     if (save) save.addEventListener('click', function () {
       if (!S.name.trim() || !S.time.trim()) { S.msg = 'الاسم والوقت مطلوبين.'; repaint(); return; }
       S.rows.unshift({ id: 'n' + S.rows.length, name: S.name.trim(), sport: S.sport, time: S.time.trim(), members: 0 });
-      S.msg = 'اتضاف الكلاس (عيّنة — مش محفوظ).'; S.name = ''; S.time = '';
+      S.msg = 'الكلاس ظاهر في اللستة — الحفظ الفعلي لسه من شاشة الكلاسات القديمة.'; S.name = ''; S.time = '';
       repaint();
     });
   }
@@ -99,6 +126,14 @@
     (document.head || document.documentElement).appendChild(st);
   }
   R['classes-coach'] = { nav: '', ar: 'الكلاسات', en: 'Classes', cta: false,
-    render: function () { css(); return view(); }, onMount: function (root) { css(); wire(root); } };
+    render: function () { css(); return view(); },
+    onMount: function (root) {
+      css(); wire(root);
+      if (S.loaded) return;
+      load().then(function () {
+        if (!root || !root.isConnected) return;
+        root.innerHTML = view(); wire(root);
+      });
+    } };
   window.AdamV6Classes = { open: function () { go('classes-coach'); } };
 })();
