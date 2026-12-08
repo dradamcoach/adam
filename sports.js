@@ -482,7 +482,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات الجماعية — داخل الموسم (محافظة)',
     en: 'Team sports — In-season (maintenance)',
     note: {
-      ar: 'جرعة قصيرة مرة أو مرتين في الأسبوع تحافظ على القوة من غير تعب يأثّر على المباريات. سيبله ٤٨ ساعة قبل الماتش.',
+      ar: 'جرعة قصيرة مرة أو مرتين في الأسبوع تحافظ على القوة من غير تعب يأثّر على المباريات. سيبله 48 ساعة قبل الماتش.',
       en: 'A short once- or twice-weekly dose that holds strength without fatigue that hurts match day. Leave 48 hours before a game.'
     },
     sections: {
@@ -689,10 +689,10 @@ export const SPORT_TEMPLATES = [
   {
     id: 'tpl_beginner_full',
     group: 'none',
-    ar: 'مبتدئ — جسم كامل (أول ٦ أسابيع)',
+    ar: 'مبتدئ — جسم كامل (أول 6 أسابيع)',
     en: 'Beginner — Full body (first 6 weeks)',
     note: {
-      ar: 'للمبتدئ خالص: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، ٣ أيام في الأسبوع، التركيز على الأداء الصح مش الوزن.',
+      ar: 'للمبتدئ خالص: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، 3 أيام في الأسبوع، التركيز على الأداء الصح مش الوزن.',
       en: 'For a true beginner: basic movements, light loads, moderate reps, three days a week — focus on form, not load.'
     },
     sections: {
@@ -709,7 +709,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تنشيف — دائرة كاملة (Circuit)',
     en: 'Fat loss — Full-body circuit',
     note: {
-      ar: 'دايرة من ٥ تمارين ورا بعض براحة قصيرة، ٣–٤ لفّات. الهدف صرف طاقة أعلى مع الحفاظ على العضلة.',
+      ar: 'دايرة من 5 تمارين ورا بعض براحة قصيرة، 3–4 لفّات. الهدف صرف طاقة أعلى مع الحفاظ على العضلة.',
       en: 'Five exercises back to back with short rest, 3–4 rounds. The aim is higher energy expenditure while holding on to muscle.'
     },
     sections: {
@@ -726,7 +726,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم علوي/سفلي — اليوم العلوي',
     en: 'Upper/Lower split — Upper day',
     note: {
-      ar: 'نص التقسيم العلوي: دفع وسحب متوازن. استعمله مع اليوم السفلي ٤ أيام في الأسبوع.',
+      ar: 'نص التقسيم العلوي: دفع وسحب متوازن. استعمله مع اليوم السفلي 4 أيام في الأسبوع.',
       en: 'The upper half of the split: balanced pushing and pulling. Pair it with the lower day for a four-day week.'
     },
     sections: {
@@ -760,7 +760,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم دفع/سحب/رجل — يوم الدفع',
     en: 'Push / Pull / Legs — Push day',
     note: {
-      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة اللي بيتمرن ٥–٦ أيام.',
+      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة اللي بيتمرن 5–6 أيام.',
       en: 'Chest, shoulders and triceps. Suits an intermediate training five or six days a week.'
     },
     sections: {
@@ -859,7 +859,7 @@ export const SPORT_TEMPLATES = [
   {
     id: 'tpl_health_40plus',
     group: 'none',
-    ar: 'صحة عامة — ٤٠ سنة وأكتر',
+    ar: 'صحة عامة — 40 سنة وأكتر',
     en: 'General health — 40 and over',
     note: {
       ar: 'تقوية بأحمال متحكم فيها وشغل توازن وكثافة عظام، من غير حركات عالية الخطورة على المفصل.',

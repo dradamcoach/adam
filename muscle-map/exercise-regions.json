@@ -1693,7 +1693,7 @@
  {
   "id": "dr_hyrox_ski",
   "name_en": "HYROX 1: SkiErg 1000m",
-  "name_ar": "هايروكس ١: سكي إرج ١٠٠٠م",
+  "name_ar": "هايروكس 1: سكي إرج 1000م",
   "source": "drill",
   "primary": [
    "lats",
@@ -1709,7 +1709,7 @@
  {
   "id": "dr_hyrox_sled_push",
   "name_en": "HYROX 2: Sled Push 50m",
-  "name_ar": "هايروكس ٢: دفع السليد ٥٠م",
+  "name_ar": "هايروكس 2: دفع السليد 50م",
   "source": "drill",
   "primary": [
    "quads",
@@ -1725,7 +1725,7 @@
  {
   "id": "dr_hyrox_sled_pull",
   "name_en": "HYROX 3: Sled Pull 50m",
-  "name_ar": "هايروكس ٣: سحب السليد ٥٠م",
+  "name_ar": "هايروكس 3: سحب السليد 50م",
   "source": "drill",
   "primary": [
    "lats",
@@ -1741,7 +1741,7 @@
  {
   "id": "dr_hyrox_burpee_bj",
   "name_en": "HYROX 4: Burpee Broad Jump 80m",
-  "name_ar": "هايروكس ٤: بيربي بقفزة طويلة ٨٠م",
+  "name_ar": "هايروكس 4: بيربي بقفزة طويلة 80م",
   "source": "drill",
   "primary": [
    "quads",
@@ -1758,7 +1758,7 @@
  {
   "id": "dr_hyrox_row",
   "name_en": "HYROX 5: Row 1000m",
-  "name_ar": "هايروكس ٥: روينج ١٠٠٠م",
+  "name_ar": "هايروكس 5: روينج 1000م",
   "source": "drill",
   "primary": [
    "lats",
@@ -1774,7 +1774,7 @@
  {
   "id": "dr_hyrox_farmers",
   "name_en": "HYROX 6: Farmers Carry 200m",
-  "name_ar": "هايروكس ٦: حمل الفلاح ٢٠٠م",
+  "name_ar": "هايروكس 6: حمل الفلاح 200م",
   "source": "drill",
   "primary": [
    "forearms",
@@ -1790,7 +1790,7 @@
  {
   "id": "dr_hyrox_lunges",
   "name_en": "HYROX 7: Sandbag Lunges 100m",
-  "name_ar": "هايروكس ٧: لانجز بشنطة رمل ١٠٠م",
+  "name_ar": "هايروكس 7: لانجز بشنطة رمل 100م",
   "source": "drill",
   "primary": [
    "quads",
@@ -1806,7 +1806,7 @@
  {
   "id": "dr_hyrox_wallballs",
   "name_en": "HYROX 8: 100 Wall Balls",
-  "name_ar": "هايروكس ٨: ١٠٠ وول بول",
+  "name_ar": "هايروكس 8: 100 وول بول",
   "source": "drill",
   "primary": [
    "quads"
@@ -1827,7 +1827,7 @@
  {
   "id": "dr_hyrox_run",
   "name_en": "HYROX: 1km run between stations",
-  "name_ar": "هايروكس: جري ١ كم بين المحطات",
+  "name_ar": "هايروكس: جري 1 كم بين المحطات",
   "source": "drill",
   "primary": [
    "quads",
@@ -1843,7 +1843,7 @@
  {
   "id": "dr_cone_5_10_5",
   "name_en": "5-10-5 Pro Agility (cones)",
-  "name_ar": "دريل ٥-١٠-٥ (أقماع)",
+  "name_ar": "دريل 5-10-5 (أقماع)",
   "source": "drill",
   "primary": [
    "quads",
@@ -1876,7 +1876,7 @@
  {
   "id": "dr_cone_box",
   "name_en": "Box Drill (4 cones)",
-  "name_ar": "دريل المربع (٤ أقماع)",
+  "name_ar": "دريل المربع (4 أقماع)",
   "source": "drill",
   "primary": [
    "quads"
@@ -2039,7 +2039,7 @@
  {
   "id": "dr_sprint_accel",
   "name_en": "20m Acceleration Sprints",
-  "name_ar": "انطلاقات تسارع ٢٠م",
+  "name_ar": "انطلاقات تسارع 20م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2092,7 +2092,7 @@
  {
   "id": "dr_rower_intervals",
   "name_en": "Rower 500m Intervals",
-  "name_ar": "فترات روينج ٥٠٠م",
+  "name_ar": "فترات روينج 500م",
   "source": "drill",
   "primary": [
    "lats",
@@ -2129,7 +2129,7 @@
  {
   "id": "dr_tabata",
   "name_en": "Tabata (20/10 × 8)",
-  "name_ar": "تاباتا (٢٠/١٠ × ٨)",
+  "name_ar": "تاباتا (20/10 × 8)",
   "source": "drill",
   "primary": [
    "quads"
@@ -2415,7 +2415,7 @@
  {
   "id": "dr_trk_flying_30",
   "name_en": "Flying 30m Sprint",
-  "name_ar": "جري ٣٠م بسرعة مطلقة (Fly 30)",
+  "name_ar": "جري 30م بسرعة مطلقة (Fly 30)",
   "source": "drill",
   "primary": [
    "hamstrings",
@@ -2463,7 +2463,7 @@
  {
   "id": "dr_trk_sprint_30",
   "name_en": "30m Sprint",
-  "name_ar": "عدو ٣٠م",
+  "name_ar": "عدو 30م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2479,7 +2479,7 @@
  {
   "id": "dr_trk_sprint_60",
   "name_en": "60m Sprint",
-  "name_ar": "عدو ٦٠م",
+  "name_ar": "عدو 60م",
   "source": "drill",
   "primary": [
    "hamstrings",
@@ -2495,7 +2495,7 @@
  {
   "id": "dr_trk_rep_150",
   "name_en": "150m Repeats",
-  "name_ar": "تكرارات ١٥٠م",
+  "name_ar": "تكرارات 150م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2511,7 +2511,7 @@
  {
   "id": "dr_trk_rep_200",
   "name_en": "200m Repeats",
-  "name_ar": "تكرارات ٢٠٠م",
+  "name_ar": "تكرارات 200م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2527,7 +2527,7 @@
  {
   "id": "dr_trk_rep_300",
   "name_en": "300m Repeats",
-  "name_ar": "تكرارات ٣٠٠م",
+  "name_ar": "تكرارات 300م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2543,7 +2543,7 @@
  {
   "id": "dr_trk_rep_400",
   "name_en": "400m Repeats",
-  "name_ar": "تكرارات ٤٠٠م",
+  "name_ar": "تكرارات 400م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2559,7 +2559,7 @@
  {
   "id": "dr_trk_rep_800",
   "name_en": "800m Repeats",
-  "name_ar": "تكرارات ٨٠٠م",
+  "name_ar": "تكرارات 800م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2575,7 +2575,7 @@
  {
   "id": "dr_trk_rep_1000",
   "name_en": "1000m Repeats",
-  "name_ar": "تكرارات ١٠٠٠م",
+  "name_ar": "تكرارات 1000م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2591,7 +2591,7 @@
  {
   "id": "dr_trk_tempo_100",
   "name_en": "100m Tempo Runs",
-  "name_ar": "تيمبو ١٠٠م",
+  "name_ar": "تيمبو 100م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2607,7 +2607,7 @@
  {
   "id": "dr_trk_tempo_200",
   "name_en": "200m Tempo Runs",
-  "name_ar": "تيمبو ٢٠٠م",
+  "name_ar": "تيمبو 200م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2704,7 +2704,7 @@
  {
   "id": "dr_trk_hurdle_3step",
   "name_en": "3-Step Hurdle Rhythm",
-  "name_ar": "٣ خطوات بين الحواجز",
+  "name_ar": "3 خطوات بين الحواجز",
   "source": "drill",
   "primary": [
    "quads",
@@ -25480,7 +25480,7 @@
  {
   "id": "ad_180_degree_cut",
   "name_en": "180-Degree Cut",
-  "name_ar": "لفة ١٨٠ درجة",
+  "name_ar": "لفة 180 درجة",
   "source": "adam",
   "primary": [
    "quads",
@@ -25496,7 +25496,7 @@
  {
   "id": "ad_45_degree_cut",
   "name_en": "45-Degree Cut",
-  "name_ar": "تغيير اتجاه ٤٥ درجة",
+  "name_ar": "تغيير اتجاه 45 درجة",
   "source": "adam",
   "primary": [
    "quads",

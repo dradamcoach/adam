@@ -114,7 +114,7 @@ export const MODALITIES = [
     en: 'Cryotherapy & compression',
     what: { ar: 'تبريد وضغط بيقلّلوا التورّم والألم في المرحلة الحادة.', en: 'Cold and compression to cut swelling and pain in the acute phase.' },
     indications: {
-      ar: ['إصابة حادة أول ٤٨ ساعة', 'تورّم بعد الجراحة', 'ألم بعد جلسة تقيلة'],
+      ar: ['إصابة حادة أول 48 ساعة', 'تورّم بعد الجراحة', 'ألم بعد جلسة تقيلة'],
       en: ['Acute injury in the first 48 hours', 'Post-surgical swelling', 'Soreness after a heavy session']
     },
     contraindications: {
@@ -333,7 +333,7 @@ export const MODALITY_PROTOCOLS = [
     en: 'Lumbar traction',
     note: { ar: 'بيبدأ بنسبة قليلة من وزن الجسم وبيزيد لو العَرَض بيتحسّن.', en: 'Start at a low share of body weight and build if symptoms improve.' },
     settings: [
-      { ar: 'الشد', en: 'Force', value: '25 – 50٪ من وزن الجسم' },
+      { ar: 'الشد', en: 'Force', value: '25 – 50% من وزن الجسم' },
       { ar: 'النمط', en: 'Mode', value: 'متقطع' },
       { ar: 'المدة', en: 'Duration', value: '15 – 20 دقيقة' },
     ],
@@ -359,7 +359,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'cryo',
     ar: 'إصابة حادة',
     en: 'Acute injury',
-    note: { ar: 'أول ٤٨ ساعة، مع رفع الطرف.', en: 'First 48 hours, with elevation.' },
+    note: { ar: 'أول 48 ساعة، مع رفع الطرف.', en: 'First 48 hours, with elevation.' },
     settings: [
       { ar: 'المدة', en: 'Duration', value: '15 – 20 دقيقة' },
       { ar: 'التكرار', en: 'Frequency', value: 'كل ساعتين' },

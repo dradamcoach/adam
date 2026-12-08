@@ -3,7 +3,7 @@
 export const UNIFIED_EXERCISES = [
  {
   "id": "dr_sprint_accel",
-  "ar": "انطلاقات تسارع ٢٠م",
+  "ar": "انطلاقات تسارع 20م",
   "en": "20m Acceleration Sprints",
   "cat": "agility",
   "sub": "",
@@ -26,7 +26,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_cone_5_10_5",
-  "ar": "دريل ٥-١٠-٥ (أقماع)",
+  "ar": "دريل 5-10-5 (أقماع)",
   "en": "5-10-5 Pro Agility (cones)",
   "cat": "agility",
   "sub": "",
@@ -93,7 +93,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_cone_box",
-  "ar": "دريل المربع (٤ أقماع)",
+  "ar": "دريل المربع (4 أقماع)",
   "en": "Box Drill (4 cones)",
   "cat": "agility",
   "sub": "",
@@ -2444,7 +2444,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_rower_intervals",
-  "ar": "فترات روينج ٥٠٠م",
+  "ar": "فترات روينج 500م",
   "en": "Rower 500m Intervals",
   "cat": "conditioning",
   "sub": "",
@@ -2870,7 +2870,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_tabata",
-  "ar": "تاباتا (٢٠/١٠ × ٨)",
+  "ar": "تاباتا (20/10 × 8)",
   "en": "Tabata (20/10 × 8)",
   "cat": "conditioning",
   "sub": "",
@@ -5723,7 +5723,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_ski",
-  "ar": "هايروكس ١: سكي إرج ١٠٠٠م",
+  "ar": "هايروكس 1: سكي إرج 1000م",
   "en": "HYROX 1: SkiErg 1000m",
   "cat": "hyrox",
   "sub": "",
@@ -5746,7 +5746,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_sled_push",
-  "ar": "هايروكس ٢: دفع السليد ٥٠م",
+  "ar": "هايروكس 2: دفع السليد 50م",
   "en": "HYROX 2: Sled Push 50m",
   "cat": "hyrox",
   "sub": "",
@@ -5769,7 +5769,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_sled_pull",
-  "ar": "هايروكس ٣: سحب السليد ٥٠م",
+  "ar": "هايروكس 3: سحب السليد 50م",
   "en": "HYROX 3: Sled Pull 50m",
   "cat": "hyrox",
   "sub": "",
@@ -5792,7 +5792,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_burpee_bj",
-  "ar": "هايروكس ٤: بيربي بقفزة طويلة ٨٠م",
+  "ar": "هايروكس 4: بيربي بقفزة طويلة 80م",
   "en": "HYROX 4: Burpee Broad Jump 80m",
   "cat": "hyrox",
   "sub": "",
@@ -5815,7 +5815,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_row",
-  "ar": "هايروكس ٥: روينج ١٠٠٠م",
+  "ar": "هايروكس 5: روينج 1000م",
   "en": "HYROX 5: Row 1000m",
   "cat": "hyrox",
   "sub": "",
@@ -5838,7 +5838,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_farmers",
-  "ar": "هايروكس ٦: حمل الفلاح ٢٠٠م",
+  "ar": "هايروكس 6: حمل الفلاح 200م",
   "en": "HYROX 6: Farmers Carry 200m",
   "cat": "hyrox",
   "sub": "",
@@ -5861,7 +5861,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_lunges",
-  "ar": "هايروكس ٧: لانجز بشنطة رمل ١٠٠م",
+  "ar": "هايروكس 7: لانجز بشنطة رمل 100م",
   "en": "HYROX 7: Sandbag Lunges 100m",
   "cat": "hyrox",
   "sub": "",
@@ -5884,7 +5884,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_wallballs",
-  "ar": "هايروكس ٨: ١٠٠ وول بول",
+  "ar": "هايروكس 8: 100 وول بول",
   "en": "HYROX 8: 100 Wall Balls",
   "cat": "hyrox",
   "sub": "",
@@ -5907,7 +5907,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_run",
-  "ar": "هايروكس: جري ١ كم بين المحطات",
+  "ar": "هايروكس: جري 1 كم بين المحطات",
   "en": "HYROX: 1km run between stations",
   "cat": "hyrox",
   "sub": "",
@@ -11852,7 +11852,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_180_degree_cut",
-  "ar": "لفة ١٨٠ درجة",
+  "ar": "لفة 180 درجة",
   "en": "180-Degree Cut",
   "cat": "speed",
   "sub": "change_of_direction",
@@ -11875,7 +11875,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_45_degree_cut",
-  "ar": "تغيير اتجاه ٤٥ درجة",
+  "ar": "تغيير اتجاه 45 درجة",
   "en": "45-Degree Cut",
   "cat": "speed",
   "sub": "change_of_direction",
@@ -27043,7 +27043,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_1000",
-  "ar": "تكرارات ١٠٠٠م",
+  "ar": "تكرارات 1000م",
   "en": "1000m Repeats",
   "cat": "track",
   "sub": "",
@@ -27066,7 +27066,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_tempo_100",
-  "ar": "تيمبو ١٠٠م",
+  "ar": "تيمبو 100م",
   "en": "100m Tempo Runs",
   "cat": "track",
   "sub": "",
@@ -27089,7 +27089,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_150",
-  "ar": "تكرارات ١٥٠م",
+  "ar": "تكرارات 150م",
   "en": "150m Repeats",
   "cat": "track",
   "sub": "",
@@ -27112,7 +27112,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_200",
-  "ar": "تكرارات ٢٠٠م",
+  "ar": "تكرارات 200م",
   "en": "200m Repeats",
   "cat": "track",
   "sub": "",
@@ -27135,7 +27135,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_tempo_200",
-  "ar": "تيمبو ٢٠٠م",
+  "ar": "تيمبو 200م",
   "en": "200m Tempo Runs",
   "cat": "track",
   "sub": "",
@@ -27158,7 +27158,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_hurdle_3step",
-  "ar": "٣ خطوات بين الحواجز",
+  "ar": "3 خطوات بين الحواجز",
   "en": "3-Step Hurdle Rhythm",
   "cat": "track",
   "sub": "",
@@ -27181,7 +27181,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_300",
-  "ar": "تكرارات ٣٠٠م",
+  "ar": "تكرارات 300م",
   "en": "300m Repeats",
   "cat": "track",
   "sub": "",
@@ -27204,7 +27204,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_sprint_30",
-  "ar": "عدو ٣٠م",
+  "ar": "عدو 30م",
   "en": "30m Sprint",
   "cat": "track",
   "sub": "",
@@ -27227,7 +27227,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_400",
-  "ar": "تكرارات ٤٠٠م",
+  "ar": "تكرارات 400م",
   "en": "400m Repeats",
   "cat": "track",
   "sub": "",
@@ -27250,7 +27250,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_sprint_60",
-  "ar": "عدو ٦٠م",
+  "ar": "عدو 60م",
   "en": "60m Sprint",
   "cat": "track",
   "sub": "",
@@ -27273,7 +27273,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_800",
-  "ar": "تكرارات ٨٠٠م",
+  "ar": "تكرارات 800م",
   "en": "800m Repeats",
   "cat": "track",
   "sub": "",
@@ -27457,7 +27457,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_flying_30",
-  "ar": "جري ٣٠م بسرعة مطلقة (Fly 30)",
+  "ar": "جري 30م بسرعة مطلقة (Fly 30)",
   "en": "Flying 30m Sprint",
   "cat": "track",
   "sub": "",

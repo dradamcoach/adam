@@ -286,7 +286,7 @@ export const FOOD_LIBRARY = [
   /* مشروبات */
   { id: 'tea_sugar',        icon: '🍵', cat: 'drink', ar: 'شاي بسكرتين',          en: 'Tea with 2 sugars',       c: 13,  p: 0,   cb: 3.3, f: 0 },
   { id: 'coffee_milk',      icon: '☕', cat: 'drink', ar: 'قهوة بلبن',            en: 'Coffee with milk',        c: 25,  p: 1.2, cb: 2.5, f: 1 },
-  { id: 'nescafe',          icon: '☕', cat: 'drink', ar: 'نسكافيه ٣×١',          en: 'Instant coffee 3-in-1',   c: 430, p: 4,   cb: 75,  f: 13 },
+  { id: 'nescafe',          icon: '☕', cat: 'drink', ar: 'نسكافيه 3×1',          en: 'Instant coffee 3-in-1',   c: 430, p: 4,   cb: 75,  f: 13 },
   { id: 'mango_juice',      icon: '🥤', cat: 'drink', ar: 'عصير مانجا',           en: 'Mango juice',             c: 54,  p: 0.3, cb: 13,  f: 0.2 },
   { id: 'sugarcane_juice',  icon: '🥤', cat: 'drink', ar: 'عصير قصب',             en: 'Sugarcane juice',         c: 70,  p: 0.2, cb: 18,  f: 0 },
   { id: 'soft_drink_diet',  icon: '🥤', cat: 'drink', ar: 'مشروب غازي دايت',      en: 'Diet soft drink',         c: 1,   p: 0,   cb: 0.2, f: 0 },

@@ -26,7 +26,7 @@ export const HEALTH_SCOPES = {
 export const HEALTH_CONDITIONS = {
   diabetes_t1: {
     icon: '🩸', scope: 'both', clearance: true,
-    ar: 'سكري نوع ١', en: 'Type 1 diabetes',
+    ar: 'سكري نوع 1', en: 'Type 1 diabetes',
     care: {
       ar: [
         'قياس السكر قبل التمرين وبعده — والمدرب يعرف الأرقام',
@@ -51,7 +51,7 @@ export const HEALTH_CONDITIONS = {
 
   diabetes_t2: {
     icon: '🩸', scope: 'both', clearance: true,
-    ar: 'سكري نوع ٢', en: 'Type 2 diabetes',
+    ar: 'سكري نوع 2', en: 'Type 2 diabetes',
     care: {
       ar: [
         'المشي بعد الأكل من أنفع الحاجات — ابدأ من هنا',
@@ -262,7 +262,7 @@ export const HEALTH_CONDITIONS = {
         'التسخين الطويل بيفرق جدًا',
         'المدى اللي من غير ألم هو المدى المسموح',
         'المية والدراجة أرحم من الجري في البداية',
-        'ألم بيفضل أكتر من ٢٤ ساعة بعد الحصة = الحمل كان كتير'
+        'ألم بيفضل أكتر من 24 ساعة بعد الحصة = الحمل كان كتير'
       ],
       en: [
         'A long warm-up makes a real difference',

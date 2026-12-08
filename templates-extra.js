@@ -77,7 +77,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'متوسط — جسم كامل',
     en: 'Intermediate — Full body',
     note: {
-      ar: 'لمتدرب عنده سنة تمرين تقريبًا وبيتمرن ٣ أيام في الأسبوع. زوّد الأوزان أسبوعيًا مع الحفاظ على RPE من ٧ لـ ٨.',
+      ar: 'لمتدرب عنده سنة تمرين تقريبًا وبيتمرن 3 أيام في الأسبوع. زوّد الأوزان أسبوعيًا مع الحفاظ على RPE من 7 لـ 8.',
       en: 'For a trainee with about a year of training on three days a week. Add load weekly while keeping effort around RPE 7-8.'
     },
     sections: {
@@ -177,7 +177,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'دفع/سحب/رجل متقدم — يوم الدفع',
     en: 'Advanced PPL — Push day',
     note: {
-      ar: 'لمتدرب متقدم: بنش تقيل في الأول وبعدين حجم للصدر والكتف والترايسبس. اشتغل بموجات أسبوعية وخفّف كل ٤ لـ ٦ أسابيع.',
+      ar: 'لمتدرب متقدم: بنش تقيل في الأول وبعدين حجم للصدر والكتف والترايسبس. اشتغل بموجات أسبوعية وخفّف كل 4 لـ 6 أسابيع.',
       en: 'For advanced lifters: heavy bench first, then volume for chest, shoulders and triceps. Run weekly waves and deload every 4-6 weeks.'
     },
     sections: {
@@ -242,7 +242,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'دفع/سحب/رجل متقدم — يوم الرجل',
     en: 'Advanced PPL — Legs day',
     note: {
-      ar: 'سكوات تقيل وبعده حجم للأفخاذ والخلفية والسمانة. زوّد وزن السكوات ٢٫٥ كجم لما تكمل كل المجموعات عند RPE 8 أو أقل.',
+      ar: 'سكوات تقيل وبعده حجم للأفخاذ والخلفية والسمانة. زوّد وزن السكوات 2.5 كجم لما تكمل كل المجموعات عند RPE 8 أو أقل.',
       en: 'Heavy squats followed by volume for quads, hamstrings and calves. Add 2.5 kg to the squat once all sets land at RPE 8 or below.'
     },
     sections: {
@@ -379,7 +379,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'قوة — نظام 5×5',
     en: 'Strength — 5x5 style',
     note: {
-      ar: 'نظام قوة كلاسيكي للمتدرب اللي بيبدأ يرفع تقيل، ٣ أيام في الأسبوع. زوّد ٢٫٥ كجم كل حصة طالما كملت الخمس مجموعات.',
+      ar: 'نظام قوة كلاسيكي للمتدرب اللي بيبدأ يرفع تقيل، 3 أيام في الأسبوع. زوّد 2.5 كجم كل حصة طالما كملت الخمس مجموعات.',
       en: 'A classic strength format for lifters starting to train heavy, three days a week. Add 2.5 kg each session as long as all five sets are completed.'
     },
     sections: {
@@ -478,7 +478,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'هايروكس — محاكاة سباق',
     en: 'HYROX — Race simulation',
     note: {
-      ar: 'صيغة مختصرة للسباق: ١ كم جري قبل كل محطة من الست محطات. اعملها كل ٣ لـ ٤ أسابيع قبل السباق وسجّل الزمن الكلي عشان تقارن.',
+      ar: 'صيغة مختصرة للسباق: 1 كم جري قبل كل محطة من الست محطات. اعملها كل 3 لـ 4 أسابيع قبل السباق وسجّل الزمن الكلي عشان تقارن.',
       en: 'A shortened race format: a 1 km run before each of the six stations. Run it every 3-4 weeks before the race and log the total time to compare.'
     },
     sections: {
@@ -544,7 +544,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'دائرة عسكرية',
     en: 'Military circuit',
     note: {
-      ar: 'دائرة بوزن الجسم وحمل وسحب بأسلوب التدريب العسكري، ٤ جولات. ارتاح بس بعد آخر تمرين في الجولة، وزوّد جولة لما تخلص الأربعة بسهولة.',
+      ar: 'دائرة بوزن الجسم وحمل وسحب بأسلوب التدريب العسكري، 4 جولات. ارتاح بس بعد آخر تمرين في الجولة، وزوّد جولة لما تخلص الأربعة بسهولة.',
       en: 'A military-style circuit of bodyweight work, carries and drags, four rounds. Rest only after the last exercise of each round, and add a round when four feel comfortable.'
     },
     sections: {
@@ -577,7 +577,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'تكييف أيضي (Metcon)',
     en: 'Metabolic conditioning (Metcon)',
     note: {
-      ar: 'حصة قصيرة وشديدة لرفع اللياقة القلبية وحرق السعرات، ٥ جولات بدون راحة بين التمارين. قلّل الراحة بين الجولات مع الوقت.',
+      ar: 'حصة قصيرة وشديدة لرفع اللياقة القلبية وحرق السعرات، 5 جولات بدون راحة بين التمارين. قلّل الراحة بين الجولات مع الوقت.',
       en: 'A short, hard session to build conditioning and burn calories: five rounds with no rest between exercises. Shorten the rest between rounds over time.'
     },
     sections: {
@@ -643,7 +643,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'أسبوع تخفيف (Deload)',
     en: 'Deload day',
     note: {
-      ar: 'نفس الحركات الأساسية بنص الحجم ووزن أخف، كل ٤ لـ ٨ أسابيع أو لما الأداء يقف. الهدف تعافي وأداء نظيف، مش إرهاق.',
+      ar: 'نفس الحركات الأساسية بنص الحجم ووزن أخف، كل 4 لـ 8 أسابيع أو لما الأداء يقف. الهدف تعافي وأداء نظيف، مش إرهاق.',
       en: 'The main lifts at half the volume and lighter loads, every 4-8 weeks or when performance stalls. The goal is recovery and crisp technique, not fatigue.'
     },
     sections: {
@@ -707,7 +707,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرياضات الجماعية — قدرة انفجارية بالتباين',
     en: 'Team sports — Contrast power day',
     note: {
-      ar: 'رفعة تقيلة يليها قفز فورًا لتحويل القوة لسرعة على الملعب، للاعب عنده قاعدة قوة كويسة. بعيد عن يوم الماتش بـ ٤٨ ساعة على الأقل.',
+      ar: 'رفعة تقيلة يليها قفز فورًا لتحويل القوة لسرعة على الملعب، للاعب عنده قاعدة قوة كويسة. بعيد عن يوم الماتش بـ 48 ساعة على الأقل.',
       en: 'A heavy lift paired immediately with a jump to turn strength into on-field speed, for players with a solid strength base. Keep it at least 48 hours from match day.'
     },
     sections: {
@@ -904,7 +904,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'العدو — تسارع وسرعة قصوى',
     en: 'Sprinting — Acceleration & max velocity',
     note: {
-      ar: 'حصة سرعة لعدّائي ١٠٠ و٢٠٠م: تسارع بالزلاجة وبعدين جري الحواجز الصغيرة والسرعة الطائرة. راحة كاملة، ووقّف لما السرعة تقل.',
+      ar: 'حصة سرعة لعدّائي 100 و200م: تسارع بالزلاجة وبعدين جري الحواجز الصغيرة والسرعة الطائرة. راحة كاملة، ووقّف لما السرعة تقل.',
       en: 'A speed session for 100 m and 200 m sprinters: resisted acceleration, then wicket runs and flying sprints. Take full recovery and stop when speed drops.'
     },
     sections: {
@@ -967,7 +967,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'السباحة — صحة الكتف والجذع',
     en: 'Swimming — Shoulder health & core',
     note: {
-      ar: 'وقاية من كتف السبّاح بتقوية لوح الكتف والدوران الخارجي مع جذع ثابت. خليه ٢ لـ ٣ مرات في الأسبوع بأوزان خفيفة وتحكم كامل.',
+      ar: 'وقاية من كتف السبّاح بتقوية لوح الكتف والدوران الخارجي مع جذع ثابت. خليه 2 لـ 3 مرات في الأسبوع بأوزان خفيفة وتحكم كامل.',
       en: 'Swimmer\'s-shoulder prevention through scapular and external-rotation strength with a stable trunk. Do it 2-3 times a week with light loads and full control.'
     },
     sections: {

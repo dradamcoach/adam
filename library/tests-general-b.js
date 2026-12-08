@@ -283,7 +283,7 @@ const P_BALANCE = [
     equipment: eq('stopwatch'),
     unit: 's', better: 'higher',
     norms: [
-      NL('الجميع ٥١-٧٥ سنة — فحص (عيون مفتوحة، ١٠ ثواني)', 'All 51-75 — screen (eyes open, 10 s)', 'any', [51, 75], [{ r: 'average', min: 10 }, { r: 'poor', max: 10 }])
+      NL('الجميع 51-75 سنة — فحص (عيون مفتوحة، 10 ثواني)', 'All 51-75 — screen (eyes open, 10 s)', 'any', [51, 75], [{ r: 'average', min: 10 }, { r: 'poor', max: 10 }])
     ],
     source: 'Springer BA et al. (2007) J Geriatr Phys Ther 30:8-15 (age norms); Araujo CG et al. (2022) Br J Sports Med 56:975-980; Vellas BJ et al. (1997) J Am Geriatr Soc 45:735-738',
     notes: t('في دراسة Araujo (2022) اللي مقدروش يقفوا 10 ثواني على رجل واحدة (51-75 سنة) كان عندهم خطر وفاة من كل الأسباب أعلى بحوالي 1.8 مرة. في كبار السن، عدم القدرة على الوقوف 5 ثواني على رجل ارتبط بالسقوط المؤذي (Vellas 1997). الزمن بيقل بوضوح بعد سن 50، والعيون المقفولة بتقلل الزمن جدًا في كل الأعمار؛ جداول Springer بالسن مفيدة للمقارنة التفصيلية.', 'In Araujo (2022), people aged 51-75 who could not stand 10 s on one leg had about 1.8 times higher all-cause mortality risk. In older adults, inability to stand 5 s on one leg was linked to injurious falls (Vellas 1997). Times fall clearly after 50 and eyes-closed times are much shorter at every age; Springer\'s age tables are useful for detailed comparison.')
@@ -328,7 +328,7 @@ const P_BALANCE = [
     equipment: eq('stopwatch'),
     unit: 'level', better: 'higher',
     norms: [
-      NL('كبار السن ٦٥ سنة فأكثر — فحص السقوط', 'Older adults 65+ — fall screen', 'any', [65, 99], [{ r: 'average', min: 3 }, { r: 'poor', max: 3 }])
+      NL('كبار السن 65 سنة فأكثر — فحص السقوط', 'Older adults 65+ — fall screen', 'any', [65, 99], [{ r: 'average', min: 3 }, { r: 'poor', max: 3 }])
     ],
     source: 'CDC STEADI (Stopping Elderly Accidents, Deaths & Injuries) — The 4-Stage Balance Test',
     notes: t('حسب CDC: اللي مايقدرش يثبت في وضع التتابع الكامل (المرحلة 3) 10 ثواني عنده خطر سقوط أعلى ومحتاج برنامج توازن وتقييم أشمل. استخدمه مع اختبار TUG والقيام من الكرسي 30 ثانية.', 'Per CDC: anyone who cannot hold the full tandem stance (stage 3) for 10 s is at increased fall risk and needs balance training and a fuller assessment. Use it with the TUG and the 30-s chair stand.')

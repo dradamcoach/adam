@@ -84,7 +84,7 @@ export const PLAN_ITEM_KINDS = [
 /* الشدة محسوبة على إيه */
 export const PLAN_BASES = [
   { id: '1rm', ar: '% من أقصى وزن (1RM)', en: '% of 1RM', unit: '%' },
-  { id: 'rpe', ar: 'المجهود RPE (١-١٠)', en: 'RPE (1-10)', unit: '' },
+  { id: 'rpe', ar: 'المجهود RPE (1-10)', en: 'RPE (1-10)', unit: '' },
   { id: 'rir', ar: 'عدات متبقية RIR', en: 'Reps in reserve (RIR)', unit: '' },
   { id: 'vmax', ar: '% من أقصى سرعة', en: '% of max speed', unit: '%' },
   { id: 'best', ar: '% من أحسن زمن', en: '% of best time', unit: '%' },

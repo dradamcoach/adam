@@ -219,9 +219,9 @@
 
     /* ---- شاشة تقدّمي (فاضية لحد ما تتوصل ببيانات adam-progress.js) ---- */
     progress: {
-      sub: 'آخر ٤ أسابيع', subEn: 'Last 4 weeks',
+      sub: 'آخر 4 أسابيع', subEn: 'Last 4 weeks',
       range: 'month',
-      ranges: [{ id: 'week', ar: 'أسبوع', en: 'Week' }, { id: 'month', ar: 'شهر', en: 'Month' }, { id: 'quarter', ar: '٣ شهور', en: '3 months' }],
+      ranges: [{ id: 'week', ar: 'أسبوع', en: 'Week' }, { id: 'month', ar: 'شهر', en: 'Month' }, { id: 'quarter', ar: '3 شهور', en: '3 months' }],
       kpis: [],
       chart: null,
       muscles: [],
@@ -259,7 +259,7 @@
     },
 
     recipes: {
-      sub: '٦٧ وصفة', subEn: '67 recipes',
+      sub: '67 وصفة', subEn: '67 recipes',
       filters: [{ id: 'all', ar: 'الكل', en: 'All' }, { id: 'breakfast', ar: 'فطار', en: 'Breakfast' }, { id: 'lunch', ar: 'غدا', en: 'Lunch' }, { id: 'dinner', ar: 'عشا', en: 'Dinner' }, { id: 'snack', ar: 'سناك', en: 'Snack' }],
       active: 'all',
       items: [
@@ -301,10 +301,10 @@
     },
 
     stretch: {
-      sub: 'روتين ٥ دقايق', subEn: '5-minute routine',
+      sub: 'روتين 5 دقايق', subEn: '5-minute routine',
       seg: [{ id: 'after', ar: 'بعد التمرين', en: 'After' }, { id: 'before', ar: 'قبل التمرين', en: 'Before' }],
       active: 'after',
-      hero: { title: 'روتين بعد التمرين', titleEn: 'After-workout routine', line: '٧ حركات · ٥ دقايق · من غير أدوات', lineEn: '7 moves · 5 min · no equipment', min: 5 },
+      hero: { title: 'روتين بعد التمرين', titleEn: 'After-workout routine', line: '7 حركات · 5 دقايق · من غير أدوات', lineEn: '7 moves · 5 min · no equipment', min: 5 },
       items: [
         { ar: 'إطالة الرقبة', en: 'Neck stretch', sec: 30, side: false },
         { ar: 'إطالة الكتف', en: 'Shoulder stretch', sec: 45, side: true },
@@ -1406,7 +1406,7 @@
       if (dm) ld = dm[3] + '/' + dm[2];
       var pv = Object.assign({}, DEFAULTS.progress, {
         kpis: [
-          { ar: 'التمارين', en: 'Workouts', v: String(rs.sessions), u: 'آخر ٧ أيام', uen: 'last 7 days', d: '' },
+          { ar: 'التمارين', en: 'Workouts', v: String(rs.sessions), u: 'آخر 7 أيام', uen: 'last 7 days', d: '' },
           { ar: 'آخر حجم', en: 'Last volume', v: rs.lastVolume ? String(Math.round(rs.lastVolume)) : '—', u: 'كجم', uen: 'kg', d: '' },
           { ar: 'آخر تمرين', en: 'Last session', v: ld || '—', u: '', uen: '', d: '' }
         ],

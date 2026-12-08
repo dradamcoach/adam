@@ -256,7 +256,7 @@ export function mountInjuryMap(root, opts) {
   function stepPain() {
     const digits = lang === 'en'
       ? ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
-      : ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠'];
+      : ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
     let h = '<div class="inj-step">' +
       '<div class="inj-qwrap">' + ctxChip() +
       '<h3 class="inj-q">' + T('q_pain') + '</h3>' +
@@ -288,7 +288,7 @@ export function mountInjuryMap(root, opts) {
     parts.push(fill(T('summary_lead'), { place: (state.place ? [state.place] : state.regions).map(L).join(lang === 'en' ? ', ' : '، ') }));
     parts.push(T('onset_' + (state.onset || 'days')));
     parts.push(T('mech_' + (state.mechanism || 'unknown')));
-    if (state.pain !== null) parts.push((lang === 'en' ? 'Pain ' : 'الألم ') + state.pain + (lang === 'en' ? '/10' : ' من ١٠'));
+    if (state.pain !== null) parts.push((lang === 'en' ? 'Pain ' : 'الألم ') + state.pain + (lang === 'en' ? '/10' : ' من 10'));
     const symptoms = state.flags.filter(f => f !== 'flag_none').map(f => T(f));
     if (symptoms.length) parts.push(symptoms.join(lang === 'en' ? ', ' : '، '));
     return parts.join(lang === 'en' ? '. ' : '، ') + '.';

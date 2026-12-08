@@ -80,7 +80,7 @@ export const SUPPLEMENT_LIBRARY = [
     dose: { ar: '3–5 جم يوميًا (مش لازم مرحلة تحميل)', en: '3–5 g daily (no loading phase needed)' },
     when: { ar: 'أي وقت في اليوم، المهم الانتظام', en: 'Any time of day — consistency is what matters' },
     use: { ar: 'أكتر مكمل مدروس في الرياضة: بيزوّد القوة والقدرة على التكرارات وحجم العضلة', en: 'The most researched sports supplement: more strength, more reps, more muscle size' },
-    care: { ar: 'بيزوّد الماء جوه العضلة فالميزان بيعلى ١–٢ كيلو في الأول — ده مش دهون. اشرب مياه كفاية.', en: 'It pulls water into muscle so the scale rises 1–2 kg early on — that is not fat. Drink enough water.' }
+    care: { ar: 'بيزوّد الماء جوه العضلة فالميزان بيعلى 1–2 كيلو في الأول — ده مش دهون. اشرب مياه كفاية.', en: 'It pulls water into muscle so the scale rises 1–2 kg early on — that is not fat. Drink enough water.' }
   },
   {
     id: 'sup_caffeine', cat: 'performance', icon: '☕', grade: 'strong',
@@ -363,7 +363,7 @@ export const SUPPLEMENT_LIBRARY = [
     dose: { ar: '30–60 جم كارب في الساعة', en: '30–60 g carbs per hour' },
     when: { ar: 'أثناء المجهود اللي بيعدّي 60–90 دقيقة', en: 'During efforts longer than 60–90 minutes' },
     use: { ar: 'بيحافظ على الأداء في التحمّل الطويل', en: 'Maintains performance in long endurance work' },
-    care: { ar: 'مالوش لازمة في تمرين ٤٥ دقيقة في الجيم — سعرات زيادة وبس.', en: 'Pointless in a 45-minute gym session — just extra calories.' }
+    care: { ar: 'مالوش لازمة في تمرين 45 دقيقة في الجيم — سعرات زيادة وبس.', en: 'Pointless in a 45-minute gym session — just extra calories.' }
   },
   {
     id: 'sup_ors', cat: 'hydration', icon: '💧', grade: 'strong',

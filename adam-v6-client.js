@@ -88,22 +88,63 @@
   /* الصورة هي الشاشة: شخصية ADAM كاملة العرض وبتذوب في الأرضية،
      رقم واحد كبير (30 يومًا مجانًا)، سطر واحد، وزرار ليموني واحد. */
   function bodyWelcome() {
-    return '<div class="c-screen c-land">' +
-      '<div class="c-land-hero">' +
-        '<img class="c-land-img" src="' + ASSET + 'assets/v6/sp/calisthenics.jpg" alt="" draggable="false">' +
-        '<div class="c-land-veil"></div>' +
-        '<div class="c-land-top">' +
-          '<span class="c-land-brand">ADAM</span>' +
-          '<button type="button" class="c-land-lang" data-c-lang="1">' + (S.lang === 'ar' ? 'EN' : 'ع') + '</button>' +
+    /* الشكل المعتمد: صورة ADAM كبيرة، شريط الأدوار الخمسة بخط العصب النابض،
+       المسار الرباعي (هدفك/برنامجك/متابعتك/نتيجتك)، وزرارين جنب بعض.
+       كل حاجة HTML ثابت — الأنيميشن في strip5.js ولو وقع الشكل بيفضل كامل. */
+    var D390 = 'M353.00,11.00L351,11.69L349,12.36L347,12.97L345,13.49L343,13.92L341,14.25L339,14.45L337,14.55L335,14.54L333,14.44L331,14.28L329,14.07L327,13.84L325,13.61L323,13.39L321,13.21L319,13.07L317,12.98L315,12.92L313,12.90L311,12.90L309,12.90L307,12.88L305,12.83L303,12.71L301,12.52L299,12.26L297,11.90L295,11.46L293,10.95L291,10.37L289,9.76L287,9.14L285,8.53L283,7.96L281,7.47L279,7.07L277,6.78L275,6.61L273,6.57L271,6.67L269,6.88L267,7.19L265,7.58L263,8.03L261,8.51L259,9.00L257,9.46L255,9.89L253,10.27L251,10.58L249,10.82L247,11.01L245,11.14L243,11.24L241,11.32L239,11.40L237,11.50L235,11.64L233,11.82L231,12.06L229,12.36L227,12.72L225,13.11L223,13.53L221,13.96L219,14.36L217,14.72L215,15.01L213,15.20L211,15.29L209,15.25L207,15.09L205,14.80L203,14.40L201,13.90L199,13.31L197,12.68L195,12.03L193,11.38L191,10.76L189,10.20L187,9.71L185,9.31L183,9.01L181,8.80L179,8.67L177,8.62L175,8.62L173,8.66L171,8.71L169,8.76L167,8.79L165,8.78L163,8.73L161,8.64L159,8.51L157,8.35L155,8.19L153,8.03L151,7.90L149,7.83L147,7.83L145,7.92L143,8.11L141,8.41L139,8.82L137,9.32L135,9.91L133,10.56L131,11.24L129,11.93L127,12.60L125,13.22L123,13.77L121,14.21L119,14.55L117,14.77L115,14.87L113,14.85L111,14.74L109,14.55L107,14.29L105,14.00L103,13.69L101,13.40L99,13.13L97,12.90L95,12.72L93,12.59L91,12.50L89,12.44L87,12.40L85,12.36L83,12.29L81,12.19L79,12.03L77,11.80L75,11.49L73,11.11L71,10.65L69,10.13L67,9.57L65,8.99L63,8.41L61,7.87L59,7.39L57,7.00L55,6.71L53,6.55L51,6.51L49,6.60L47,6.82L45,7.15L43,7.57L41,8.06L39,8.59L37,9.13';
+    var roles = [
+      ['role2-training.png', L('تدريب', 'Training')],
+      ['role2-rehab-B.png', L('تأهيل', 'Rehab')],
+      ['role2-nutrition.png', L('تغذية', 'Nutrition')],
+      ['role2-medical.png', L('استشارة طبية', 'Medical consult')],
+      ['role2-psych.png', L('تأهيل نفسي', 'Mental rehab')]
+    ];
+    var tiles = '', labels = '', i;
+    for (i = 0; i < roles.length; i++) {
+      tiles += '<div class="land5-tile">' +
+        '<img src="' + ASSET + 'assets/v6/landing/' + roles[i][0] + '" alt="" draggable="false">' +
+        '<span class="ring"></span></div>';
+      labels += '<div class="land5-lb">' + roles[i][1] + '</div>';
+    }
+    var steps = [
+      [L('هدفك', 'Your goal'), 1],
+      [L('برنامجك', 'Your program'), 1],
+      [L('متابعتك', 'Your follow-up'), 0],
+      [L('نتيجتك', 'Your result'), 0]
+    ];
+    var band = '';
+    for (i = 0; i < steps.length; i++) {
+      band += '<div class="bn' + (steps[i][1] ? ' on' : '') + '"><i></i>' + steps[i][0] + '</div>';
+    }
+    return '<div class="land5">' +
+      '<div class="land5-hero">' +
+        '<img class="land5-photo" src="' + ASSET + 'assets/v6/landing/hero-athlete5.png" alt="" draggable="false">' +
+        '<div class="land5-veil"></div>' +
+        '<div class="land5-top">' +
+          '<span class="land5-brand">ADAM</span>' +
+          '<button type="button" class="land5-lang" data-c-lang="1">' + (S.lang === 'ar' ? 'EN' : 'ع') + '</button>' +
         '</div>' +
-        '<div class="c-land-copy">' +
-          '<p class="c-land-line">' + L('برنامجك من متخصص حقيقي — تدريب وتغذية وتأهيل في مكان واحد.',
-            'Your program from a real specialist — training, nutrition and rehab in one place.') + '</p>' +
-        '</div>' +
+        '<h1 class="land5-h1">' + L('برنامجك.<br><span>من متخصص حقيقي.</span>',
+          'Your program.<br><span>From a real specialist.</span>') + '</h1>' +
       '</div>' +
-      '<div class="c-land-foot">' +
-        '<button type="button" class="c-btn c-btn-lime" data-c-go="c-signup">' + L('ابدأ مجانًا', 'Start free') + '</button>' +
-        '<button type="button" class="c-btn c-btn-plain" data-c-go="c-login">' + L('لديّ حساب بالفعل', 'I already have an account') + '</button>' +
+      '<div class="land5-strip">' +
+        '<div class="land5-tiles">' + tiles + '</div>' +
+        '<div class="land5-fibband">' +
+          '<svg class="land5-fib" viewBox="0 0 390 22" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+            '<path class="land5-fib-base" fill="none" stroke="rgba(60,232,132,.30)" stroke-width="1.1" stroke-linecap="round" d="' + D390 + '"/>' +
+            '<g class="land5-fib-br"></g>' +
+            '<path class="land5-fib-halo" fill="none" stroke="rgba(110,255,170,.45)" stroke-width="5" stroke-linecap="round" d="' + D390 + '" style="opacity:0"/>' +
+            '<path class="land5-fib-pulse" fill="none" stroke="#e6fff0" stroke-width="1.8" stroke-linecap="round" d="' + D390 + '" style="opacity:0"/>' +
+          '</svg>' +
+        '</div>' +
+        '<div class="land5-labels">' + labels + '</div>' +
+      '</div>' +
+      '<div class="land5-bandwrap"><div class="band">' + band + '</div></div>' +
+      '<div class="land5-cta">' +
+        '<div class="land5-btnrow">' +
+          '<button type="button" class="land5-btn" data-c-go="c-signup">' + L('ابدأ مجانًا', 'Start free') + '</button>' +
+          '<button type="button" class="land5-btn ghost" data-c-go="c-login">' + L('لديّ حساب بالفعل', 'I already have an account') + '</button>' +
+        '</div>' +
       '</div>' +
     '</div>';
   }

@@ -284,7 +284,7 @@ var BIOFIG = (function () {
     return svg(260, 214,
       line([x0, y0], [x1, y0], 'bf-axis') + line([x0, y0], [x0, 28], 'bf-axis') + ticks +
       '<path class="bf-curve" d="' + d + '"/>' + line([px, top], [px, y0], 'bf-guide') + dot([px, top], 4, 'bf-peak') +
-      text([px, top - 8], L2(lang, 'أصعب نقطة (٩٠°)', 'Hardest point (90°)'), 'bf-t bf-small') +
+      text([px, top - 8], L2(lang, 'أصعب نقطة (90°)', 'Hardest point (90°)'), 'bf-t bf-small') +
       text([(x0 + x1) / 2, y0 + 34], L2(lang, 'زاوية الكوع في البايسبس بالدمبل', 'Elbow angle in a dumbbell curl'), 'bf-t bf-small') +
       '<text class="bf-t bf-small" transform="translate(24 ' + ((y0 + 28) / 2) + ') rotate(-90)" text-anchor="middle">' + L2(lang, 'الصعوبة', 'Difficulty') + '</text>',
       L2(lang, 'منحنى القوة', 'Strength curve'));
@@ -387,7 +387,7 @@ var BIOFIG = (function () {
       text([px, top], L2(lang, 'نقطة الالتصاق', 'Sticking point'), 'bf-t bf-small') +
       text([x0 + 26, top + 22], L2(lang, 'قدرة المفصل', 'Joint capacity'), 'bf-t bf-small', 'start') +
       text([x1 - 6, y0 - 24], L2(lang, 'حمل الدمبل', 'Dumbbell demand'), 'bf-t bf-arm-t', 'end') +
-      text([(x0 + x1) / 2, y0 + 18], L2(lang, 'زاوية المفصل (٠° ← ١٥٠°)', 'Joint angle (0° → 150°)'), 'bf-t bf-small') + yLab(lang, 'العزم', 'Torque', y0),
+      text([(x0 + x1) / 2, y0 + 18], L2(lang, 'زاوية المفصل (0° ← 150°)', 'Joint angle (0° → 150°)'), 'bf-t bf-small') + yLab(lang, 'العزم', 'Torque', y0),
       L2(lang, 'العزم والزاوية', 'Torque-angle'));
   };
 
@@ -459,12 +459,12 @@ var BIOFIG = (function () {
     o += line(P0, end(c.na, c.ml), 'bf-limb') + dot(P0, 4.5, 'bf-joint-big');
     return svg(260, 214, o + text([130, 206], c.title, 'bf-t'), c.title);
   }
-  F.j_knee = function (lang) { return jointFig(lang, { p: [130, 86], fa: 180, fl: 50, na: 0, ml: 62, poses: [[-60, '60°'], [-135, L2(lang, 'ثني ١٣٥°', 'Flexion 135°')]], title: L2(lang, 'الركبة: مفصل مفصلي (مفصلة)', 'Knee: a hinge joint') }); };
-  F.j_hip = function (lang) { return jointFig(lang, { p: [110, 104], fa: 180, fl: 56, na: 0, ml: 62, head: true, poses: [[120, L2(lang, 'ثني ١٢٠°', 'Flexion 120°')], [-20, L2(lang, 'فرد ٢٠°', 'Ext. 20°')]], title: L2(lang, 'الحوض: مفصل كروي (كل الاتجاهات)', 'Hip: ball-and-socket') }); };
-  F.j_back = function (lang) { return jointFig(lang, { p: [112, 126], fa: 0, fl: 56, fcls: 'bf-limb', na: 180, ml: 62, poses: [[120, L2(lang, 'ثني ٦٠°', 'Flexion 60°')], [205, L2(lang, 'فرد ٢٥°', 'Ext. 25°')]], title: L2(lang, 'الضهر: حركة موزعة على فقرات', 'Back: motion shared across vertebrae') }); };
-  F.j_shoulder = function (lang) { return jointFig(lang, { p: [100, 104], fa: 0, fl: 72, na: 0, ml: 58, poses: [[90, '90°'], [175, L2(lang, 'رفع ١٨٠°', 'Elevation 180°')], [-50, L2(lang, 'ورا ٥٠°', 'Ext. 50°')]], title: L2(lang, 'الكتف: أكتر مفصل حركة وأقل ثبات', 'Shoulder: most mobile, least stable') }); };
-  F.j_ankle = function (lang) { return jointFig(lang, { p: [100, 84], fa: 180, fl: 60, na: 90, ml: 46, poses: [[110, L2(lang, 'ثني ظهري ٢٠°', 'Dorsiflexion 20°')], [40, L2(lang, 'ثني أخمصي ٥٠°', 'Plantarflexion 50°')]], title: L2(lang, 'الكاحل: مدى بسيط ودوره كبير', 'Ankle: small range, big job') }); };
-  F.j_elbow = function (lang) { return jointFig(lang, { p: [100, 78], fa: 0, fl: 60, na: 0, ml: 54, poses: [[90, '90°'], [145, L2(lang, 'ثني ١٤٥°', 'Flexion 145°')]], title: L2(lang, 'الكوع: مفصلة بحركة واحدة', 'Elbow: a one-plane hinge') }); };
+  F.j_knee = function (lang) { return jointFig(lang, { p: [130, 86], fa: 180, fl: 50, na: 0, ml: 62, poses: [[-60, '60°'], [-135, L2(lang, 'ثني 135°', 'Flexion 135°')]], title: L2(lang, 'الركبة: مفصل مفصلي (مفصلة)', 'Knee: a hinge joint') }); };
+  F.j_hip = function (lang) { return jointFig(lang, { p: [110, 104], fa: 180, fl: 56, na: 0, ml: 62, head: true, poses: [[120, L2(lang, 'ثني 120°', 'Flexion 120°')], [-20, L2(lang, 'فرد 20°', 'Ext. 20°')]], title: L2(lang, 'الحوض: مفصل كروي (كل الاتجاهات)', 'Hip: ball-and-socket') }); };
+  F.j_back = function (lang) { return jointFig(lang, { p: [112, 126], fa: 0, fl: 56, fcls: 'bf-limb', na: 180, ml: 62, poses: [[120, L2(lang, 'ثني 60°', 'Flexion 60°')], [205, L2(lang, 'فرد 25°', 'Ext. 25°')]], title: L2(lang, 'الضهر: حركة موزعة على فقرات', 'Back: motion shared across vertebrae') }); };
+  F.j_shoulder = function (lang) { return jointFig(lang, { p: [100, 104], fa: 0, fl: 72, na: 0, ml: 58, poses: [[90, '90°'], [175, L2(lang, 'رفع 180°', 'Elevation 180°')], [-50, L2(lang, 'ورا 50°', 'Ext. 50°')]], title: L2(lang, 'الكتف: أكتر مفصل حركة وأقل ثبات', 'Shoulder: most mobile, least stable') }); };
+  F.j_ankle = function (lang) { return jointFig(lang, { p: [100, 84], fa: 180, fl: 60, na: 90, ml: 46, poses: [[110, L2(lang, 'ثني ظهري 20°', 'Dorsiflexion 20°')], [40, L2(lang, 'ثني أخمصي 50°', 'Plantarflexion 50°')]], title: L2(lang, 'الكاحل: مدى بسيط ودوره كبير', 'Ankle: small range, big job') }); };
+  F.j_elbow = function (lang) { return jointFig(lang, { p: [100, 78], fa: 0, fl: 60, na: 0, ml: 54, poses: [[90, '90°'], [145, L2(lang, 'ثني 145°', 'Flexion 145°')]], title: L2(lang, 'الكوع: مفصلة بحركة واحدة', 'Elbow: a one-plane hinge') }); };
 
   return {
     draw: function (id, lang) { return F[id] ? F[id](lang || 'ar') : ''; },
