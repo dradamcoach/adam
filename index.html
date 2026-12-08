@@ -2929,6 +2929,7 @@
     function hideBack() { if (backBtn) backBtn.hidden = true; }
     backBtn.addEventListener('click', function () {
       hideBack();
+      window.__ADAM_V6_LATCH = false;
       /* مداخل زي الحصص والمتجر بتفتح تاب جوه شاشة العميل من غير ما تغيّر الشاشة،
          فمفيش تغيّر على كلاس body يستدعي check() — بنرجّع الطبقة هنا مباشرة. */
       if (mounted && !failed) {
@@ -2940,6 +2941,15 @@
     });
     /* بنشيل طبقة v6 وبنفتح شاشة التطبيق القديمة بنفس مسار التطبيق */
     window.__adamV6Old = function (key) {
+      if (window.__ADAM_V6_LATCH === true) {
+        var nv = window.__adamNav;
+        if (nv && nv.go && typeof nv.go[key] === 'function') {
+          document.body.classList.remove('v6-on');
+          if (mounted && !failed) { host.hidden = true; backBtn.hidden = false; }
+          try { nv.go[key](); } catch (eL) {}
+          return true;
+        }
+      }
       /* أي شاشة قديمة ليها مقابل v6 بتفتح الجديدة — مدخل واحد لكل المداخل */
       if (window.__adamV6ForOld && window.__adamV6ForOld(key)) {
         if (mounted && !failed) {
@@ -3048,9 +3058,18 @@
         setTimeout(function () { pending = false; if (!mounted && !failed) open(); }, 0);
         return;
       }
-      if (mounted && window.AdamV6Router.open(wantV6)) { clearInterval(v6Timer); v6Timer = 0; v6Try = 0; }
+      if (mounted) {
+        /* سقف للمحاولات: من غير السقف ده كان ممكن يفضل يعيد الرندر كل 120ms
+           (شاشات تظهر وتختفي). بعد 3 ثواني بنسيب الشاشة اللي هو عليها. */
+        if (++v6Try > 25) { clearInterval(v6Timer); v6Timer = 0; v6Try = 0; return; }
+        if (window.AdamV6Router.open(wantV6)) { clearInterval(v6Timer); v6Timer = 0; v6Try = 0; }
+      }
     }
     window.__adamV6For = function (id) {
+      /* قفل مؤقت: المستخدم فتح شاشة قديمة بنفسه (باني البرنامج/لوحة التحكم).
+         مبنخدش الشاشة منه لحد ما يدوس «التصميم الجديد». ده اللي كان بيعمل
+         رجوع ورجوع (شاشات تظهر وتختفي). */
+      if (window.__ADAM_V6_LATCH === true) return;
       if (id === 'client-screen') { wantV6 = ''; window.__ADAM_V6_GUEST = false; return; }
       var k = V6_FOR[id];
       if (!k || failed) return;

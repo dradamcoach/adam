@@ -40,6 +40,7 @@
     { k: 'coach-provider', t: 'ملف متخصص', d: 'محتاج تختار متخصص الأول', orphan: true, guard: true },
     /* لوحة الإدارة القديمة: الإعدادات · اكاونتات المدربين · الوصول · الليدز.
        مكانها الوحيد القديم، وكانت مخفية ورا طبقة v6. الباب ده بيفتحها تاني. */
+    { k: 'ai-team', t: 'الموظفين (فريق الذكاء الاصطناعي)', d: 'موظف التطوير · المسابقات · التصميم', href: 'team.html', admin: true },
     { k: 'admin-panel', t: 'الإعدادات ولوحة الإدارة', d: 'الإعدادات · اكاونتات المدربين · الوصول · الليدز', legacy: 'open-admin-panel-btn', admin: true }
   ];
 
@@ -120,6 +121,7 @@
       var door = DOORS.filter(function (d) { return d.k === k; })[0];
       closeSheet();
       if (door && door.guard) { window.ADAMV6_PICK.provider = ''; }
+      if (door && door.href) { try { window.location.href = door.href; } catch (eH) {} return; }
       if (door && door.legacy) { openLegacy(door.legacy); return; }
       go(k);
     });
@@ -130,6 +132,7 @@
     try {
       var b = document.getElementById(btnId);
       if (!b) return false;
+      window.__ADAM_V6_LATCH = true;   /* متخدش الشاشة منه لحد ما يدوس «التصميم الجديد» */
       document.body.classList.remove('v6-on');
       var host = document.getElementById('adam-v6-mount');
       if (host) host.hidden = true;
@@ -231,6 +234,9 @@
     st.textContent = [
       '.dv-fab{position:fixed;inset-inline-start:12px;bottom:86px;z-index:9995;display:inline-flex;align-items:center;justify-content:center;appearance:none;background:rgba(18,20,24,.9);border:1px solid rgba(60,232,132,.35);color:#8df0b6;padding:0;width:44px;height:44px;border-radius:50%;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:.85}',
       '.dv-fab:hover{opacity:1}',
+      /* الزرار بتاعنا يظهر بس على واجهة v6. على أي شاشة قديمة (باني البرنامج،
+         لوحة التحكم، شاشة العميل) بيختفي، عشان مفيش حاجة غريبة تطلع فوق شغله. */
+      'body:not(.v6-on) .dv-fab{display:none!important}',
       '.dv-sheet{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}',
       '.dv-panel{width:100%;max-height:82vh;overflow:auto;background:#12141a;border-top-left-radius:22px;border-top-right-radius:22px;padding:16px 16px 22px;direction:rtl;box-shadow:0 -12px 40px rgba(0,0,0,.5)}',
       '.dv-head{display:flex;align-items:center;justify-content:space-between;gap:10px}',
@@ -274,7 +280,7 @@
   var late = 0;
   var t2 = setInterval(function () {
     launcher();
-    if (document.getElementById('dv-fab') || ++late > 240) clearInterval(t2);
+    if (document.getElementById('dv-fab') || ++late > 90) clearInterval(t2);
   }, 1000);
 
   window.AdamV6Doors = { open: openSheet, doors: DOORS };

@@ -8,7 +8,7 @@ d76e461b3de758dc3e6fe8138c7a5d62  adam-biomech.js
 e6af80dba3567cb43ab364ac4fc6ac17  adam-v6-book.js
 75bf3141a76c111ae0f97d2741515b36  adam-v6-client.css
 ca876cdc85bd8b536fbaad8d5755b0ec  adam-v6-client.js
-5a8bd1e99c4956c2a2e274e3c1c67cc0  adam-v6-doors.js
+60a15f6446ce11ea66da265974ea6de3  adam-v6-doors.js
 735973c3e2025bb2d0af43b91bddc235  adam-v6-home.js
 726e454b91d2997ca21dfb9b3a2cac3a  adam-v6.js
 bc50be9e9d22f969da38fb7bc8bf695b  adam.js
@@ -24,7 +24,7 @@ b78b26b27cd8e8f06fb0d7e184787eeb  exercises-details.js
 b438f778906d746c376498ef539032f4  exercises-index.js
 a20faf8a60b11afecd0d320e9f862794  food-library.js
 5e04f3791e315fb4723a9139e8b304e9  health-conditions.js
-d9e81b3a930186958fbaddaa5fbbeccf  index.html
+b94fd5a5b3075b416c40652dac763532  index.html
 1be2aff86c80776827549895e8e16fb3  injury-map/injury-map-data.js
 61394fed536d884bf5ce3dc8df353d86  injury-map/injury-map.js
 e26a8f6cac661da2bdcec7ef44712c0a  library/biomech-muscles.js
