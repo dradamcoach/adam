@@ -10552,7 +10552,7 @@ function updateTemplatePhotoPreview() {
     templatePhotoBox.classList.remove('hidden');
   } else {
     templatePhotoBox.classList.add('hidden');
-    templatePhotoPreview.src = '';
+    templatePhotoPreview.removeAttribute('src');
   }
 }
 
