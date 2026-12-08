@@ -77,7 +77,7 @@ function daysAgo(stamp) {
   return Math.round((now - then) / 86400000);
 }
 /* ترتيب الأسبوع في التطبيق: الاثنين = 0 (todayIndex = (getDay()+1)%7) */
-function weekIndex() { return (new Date().getDay() + 6) % 7; }
+function weekIndex() { return (new Date().getDay() + 1) % 7; }
 function dayName(i) {
   const ar = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
   const en = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -209,8 +209,8 @@ const state = {
   shown: 15,
   adhFilter: 'attention',
   tab: 'training',
-  day: (new Date().getDay() + 6) % 7,
-  nutDay: (new Date().getDay() + 6) % 7,
+  day: (new Date().getDay() + 1) % 7,
+  nutDay: (new Date().getDay() + 1) % 7,
   advisor: { thread: [], busy: false, msg: '', domain: 'training' }
 };
 

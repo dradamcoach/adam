@@ -6228,7 +6228,7 @@ applyLanguage();
 /* ============================ عام ============================ */
 
 const today = new Date().toDateString();
-const todayIndex = (new Date().getDay() + 6) % 7;
+const todayIndex = (new Date().getDay() + 1) % 7;
 
 /* تاريخ بصيغة YYYY-MM-DD — بنستخدمه لسجل الالتزام الأسبوعي */
 function dateStamp(date) {
@@ -13803,7 +13803,7 @@ function sqSeasonNow(sq, stamp) {
 
 function sqDayIndex(stamp) {
   const d = new Date((stamp || todayStamp) + 'T12:00:00');
-  return (d.getDay() + 6) % 7;
+  return (d.getDay() + 1) % 7;
 }
 
 /* جلسة يوم معيّن: تبديل المدرب لليوم ده، وإلا خطة المرحلة */
@@ -38490,7 +38490,7 @@ function engIsSelf() {
 
 function engDate(stamp) { return new Date(stamp + 'T12:00:00'); }
 function engShift(stamp, n) { const d = engDate(stamp); d.setDate(d.getDate() + n); return dateStamp(d); }
-function engWeekIdx(stamp) { return (engDate(stamp).getDay() + 6) % 7; }
+function engWeekIdx(stamp) { return (engDate(stamp).getDay() + 1) % 7; }
 function engBits(m) { return (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1); }
 function engHash(text) {
   let h = 2166136261;
@@ -44752,7 +44752,7 @@ function renderPlanPeriods() {
   });
 }
 
-function planWeekdayIndex(date) { return (date.getDay() + 6) % 7; }
+function planWeekdayIndex(date) { return (date.getDay() + 1) % 7; }
 
 function planWeekRow(w, n, onDelete, onDup) {
   const row = planEl('div', 'plan-week' + (w.type === 'deload' ? ' deload' : ''));
