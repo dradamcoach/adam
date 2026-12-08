@@ -692,6 +692,7 @@
     { key: 'sub', ar: 'الاشتراك', en: 'Subscription', icon: 'card', old: 'open-subscription-btn' }
   ];
   var PLUS_TILES = [
+    { key: 'search', ar: 'البحث الشامل', en: 'Search everything', icon: 'search' },
     { key: 'journeys', ar: 'الرحلات', en: 'Journeys', icon: 'compass' },
     { key: 'events', ar: 'الطلعات', en: 'Events', icon: 'flag' },
     { key: 'today', ar: 'سؤال اليوم', en: 'Daily check-in', icon: 'target' },
@@ -1605,6 +1606,8 @@
   }
   function openTile(key, kind) {
     if (kind === 'plus') {
+      /* باب البحث الشامل: الشاشة مسجّلة في الريجستري باسم plus-search */
+      if (key === 'search') { goScreen('plus-search'); return; }
       if (key === 'daysum') { goScreen('commit'); return; }
       if (key === 'mytrain') { if (clickId('ctab-training')) { window.scrollTo(0, 0); return; } }
       openPlus(key);
