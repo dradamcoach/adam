@@ -64,6 +64,12 @@
   /* الجذر: لوحة المدرب القديمة (#ac-app) مركّبة على z-index 9200 فوق v6 (9000)،
      فبتاخد كل لمس وبتغطي كل شاشة جديدة. وهي شغالة، مفيش غيرها. */
   body.v6-on #ac-app{display:none!important}
+  /* 2026-12-08: التصميم القديم هو الافتراضي في كل مكان. كلاس v6-want بيتحط
+     من الجسر لما ?v6=1 بس، وبيمنع أي ملف تاني — مدرب، ADAM+، سوشيال،
+     حجوزات، متجر، باني البرنامج — إنه يفتح طبقة v6 لوحده. */
+  body:not(.v6-want) #adam-v6-mount{display:none!important}
+  body:not(.v6-want) #ac-app{display:block!important}
+  body:not(.v6-want) #dv-fab,body:not(.v6-want) #dv-sheet,body:not(.v6-want) #adam-v6-back{display:none!important}
   body.v6-on #ac-door{display:none!important}
   /* شاشة الضيف في v6: مفيش أي زرار مدرب عايم فوقها */
   body.v6-guest #ac-door, body.v6-guest #dv-fab, body.v6-guest #ac-open{display:none!important}
@@ -2967,6 +2973,7 @@
     /* 2026-12-08: الموقع كله على التصميم القديم لحد ما نعرف مشاكل الجديد.
        التصميم الجديد بيشتغل بـ ?v6=1 بس، وكل حاجة تانية زي ما هي. */
     var WANT_V6 = /[?&]v6=1(&|$)/.test(location.search);
+    if (WANT_V6) { try { document.body.classList.add('v6-want'); } catch (eW) {} }
     function open() {
       if (!WANT_V6) return;
       if (failed || mounted) return;
