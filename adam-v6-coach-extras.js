@@ -189,7 +189,7 @@
         functional: q('functional')
       };
       PH.rows.unshift(row); PH.mode = 'list';
-      PH.msg = 'اتحفظ التقييم بتاريخ ' + dText(row.date) + ' (معروض بس — الحفظ لسه من الشاشة القديمة).';
+      PH.msg = 'مش متحفظ: التقييم بتاريخ ' + dText(row.date) + ' معروض للمعاينة بس — الحفظ لسه في الشاشة القديمة.';
       repaint();
     });
   }
@@ -288,8 +288,8 @@
       el.addEventListener('click', function () {
         var id = el.getAttribute('data-ml-add');
         var i = ML.added.indexOf(id);
-        if (i === -1) { ML.added.push(id); ML.msg = 'اتضاف «' + modName(PROTOS.filter(function (p) { return p.id === id; })[0].modality) + '» لخطة العميل (معروض بس — مش محفوظ).'; }
-        else { ML.added.splice(i, 1); ML.msg = 'اتشال من الخطة (معروض بس — مش محفوظ).'; }
+        if (i === -1) { ML.added.push(id); ML.msg = 'مش متحفظ: «' + modName(PROTOS.filter(function (p) { return p.id === id; })[0].modality) + '» معروض في خطة العميل للمعاينة بس.'; }
+        else { ML.added.splice(i, 1); ML.msg = 'مش متحفظ: الشيل من الخطة معروض للمعاينة بس.'; }
         repaint();
       });
     });
@@ -388,7 +388,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-up-del]'), function (el) {
       el.addEventListener('click', function () {
         UP.rows.splice(Number(el.getAttribute('data-up-del')), 1);
-        UP.msg = 'اتشالت الصورة (معروض بس — مش محفوظ).'; repaint();
+        UP.msg = 'مش متحفظ: مسح الصورة معروض للمعاينة بس.'; repaint();
       });
     });
   }
@@ -505,7 +505,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-wd-del]'), function (el) {
       el.addEventListener('click', function () {
         var t = WD.tpls.splice(Number(el.getAttribute('data-wd-del')), 1)[0];
-        WD.msg = 'اتحذف القالب «' + t.name + '» (معروض بس — مش محفوظ).'; repaint();
+        WD.msg = 'مش متحفظ: حذف القالب «' + t.name + '» معروض للمعاينة بس.'; repaint();
       });
     });
   }
