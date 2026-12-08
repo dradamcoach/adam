@@ -637,5 +637,236 @@
     '.cx-date .cx-dchev{opacity:.45;display:inline-flex;transform:rotate(90deg)}'
   ].join('');
 
-  window.AdamV6CoachExtras = { keys: ['physio-history', 'modality-library', 'rehab-upload', 'week-dial'] };
+  /* ================= B10: توصيل شاشات المدرب ببيانات حقيقية =================
+     كل اللي تحت ده إضافة — مفيش سطر من الشاشات اللي فوق اتغيّر.
+     القراءة من نفس الجسر اللي adam-coach.js بيعرضه: window.AdamCoach.data.
+     مفيش عميل مخترع: يا عميل حقيقي مختار، يا شاشة اختيار من العملاء الحقيقيين،
+     يا حالة فاضية بتقول الحقيقة.
+  */
+  var CX = { sel: '', q: '', state: {}, err: {} };
+  var CX_CSS = [
+    '.cx-list{list-style:none;margin:0;padding:0 18px 14px}',
+    '.cx-list li{margin-bottom:8px}',
+    '.cx-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 15px}',
+    '.cx-pick b{font-size:13.5px;font-weight:700}',
+    '.cx-pick:active{background:rgba(255,255,255,.08)}'
+  ].join('');
+
+  function cxD() { return (window.AdamCoach && window.AdamCoach.data) || null; }
+
+  function cxClients() {
+    var d = cxD();
+    if (!d || typeof d.clients !== 'function') return [];
+    try { return d.clients() || []; } catch (e) { return []; }
+  }
+
+  function cxName(email) {
+    var list = cxClients(), em = String(email || '');
+    for (var i = 0; i < list.length; i++) if (String(list[i].email || '') === em) return list[i].name || em;
+    return em;
+  }
+
+  function cxFromParams() {
+    try {
+      var p = (window.AdamCoach && window.AdamCoach.state && window.AdamCoach.state.params) || {};
+      return String(p.email || p.client || p.clientEmail || '');
+    } catch (e) { return ''; }
+  }
+
+  function cxHead(title, sub) {
+    return '<div class="cx-top"><div class="cx-toprow">' +
+      '<button type="button" class="cx-back" data-cx="back" aria-label="رجوع">' + CHEV + '</button>' +
+      '<h1>' + esc(title) + '</h1></div>' +
+      (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
+  }
+
+  function cxPicker(title, note) {
+    var all = cxClients();
+    var q = CX.q.trim().toLowerCase();
+    var list = all.filter(function (c) {
+      if (!q) return true;
+      return (String(c.name || '') + ' ' + String(c.email || '') + ' ' + String(c.sport || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    var rows = list.map(function (c) {
+      return '<li><button type="button" class="cx-pick" data-cx-pick="' + esc(c.email || '') + '">' +
+        '<b>' + esc(c.name || c.email || '') + '</b>' +
+        '<span class="cx-pill">' + esc(c.sport || '') + '</span></button></li>';
+    }).join('');
+    var empty = all.length ? 'مفيش عميل بالاسم ده.' : 'مفيش عملاء عندك لسه.';
+    return '<div class="v6-body cx">' + cxHead(title, note || 'اختار عميل عشان تشوف بياناته الحقيقية') +
+      '<div class="ml-search"><input class="cx-in" data-cx="q" value="' + esc(CX.q) + '" placeholder="دوّر على عميل بالاسم أو الإيميل"></div>' +
+      '<ul class="cx-list">' + (rows || '<li class="cx-empty">' + esc(empty) + '</li>') + '</ul></div>';
+  }
+
+  function cxRepaint(root, key) {
+    var sc = R[key];
+    if (!sc) return;
+    root.innerHTML = sc.render();
+    if (sc.onMount) sc.onMount(root);
+  }
+
+  function cxWirePicker(root, key) {
+    var b = root.querySelector('[data-cx="back"]');
+    if (b) b.addEventListener('click', function () { go('coach-clients'); });
+    var q = root.querySelector('[data-cx="q"]');
+    if (q) q.addEventListener('input', function () {
+      CX.q = q.value;
+      var pos = q.selectionStart;
+      cxRepaint(root, key);
+      var nq = root.querySelector('[data-cx="q"]');
+      if (nq) { nq.focus(); try { nq.setSelectionRange(pos, pos); } catch (e) {} }
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-cx-pick]'), function (el) {
+      el.addEventListener('click', function () {
+        CX.sel = el.getAttribute('data-cx-pick');
+        CX.q = '';
+        CX.state[key] = 'loading';
+        CX.err[key] = '';
+        cxRepaint(root, key);
+      });
+    });
+  }
+
+  /* بيلفّ الشاشة: بيختار عميل، بيحمّل بياناته، وبعدين بيسلّم الشاشة الأصلية
+     ترسم بنفسها — نفس التصميم، بيانات حقيقية. */
+  function cxWrap(sc, key, load) {
+    if (!sc || sc.__cxConnected) return;
+    if (!sc.ar) sc.ar = 'باني البرنامج';
+    var oRender = sc.render, oMount = sc.onMount;
+    sc.render = function () {
+      if (!CX.sel) { css('cx-b10-css', [CX_CSS]); return cxPicker(sc.ar || '', CX.err[key] || ''); }
+      if (CX.state[key] === 'ready') return oRender.apply(this, arguments);
+      css('cx-b10-css', [CX_CSS]);
+      return '<div class="v6-body cx">' + cxHead(sc.ar || '', cxName(CX.sel)) +
+        '<p class="cx-empty">' + esc(CX.err[key] || ('بيتحمّل بيانات ' + cxName(CX.sel) + '…')) + '</p></div>';
+    };
+    sc.onMount = function (root) {
+      if (CX.state[key] === 'ready') { oMount.call(this, root); return; }
+      if (CX.state[key] === 'error' || CX.state[key] === 'loading') return;
+      if (!CX.sel) {
+        var pe = cxFromParams(), list = cxClients(), ok = false;
+        for (var i = 0; i < list.length; i++) if (pe && String(list[i].email || '') === pe) ok = true;
+        if (ok) { CX.sel = pe; CX.state[key] = 'loading'; cxRepaint(root, key); return; }
+        cxWirePicker(root, key);
+        return;
+      }
+      CX.state[key] = 'loading';
+      Promise.resolve().then(load).then(function () {
+        CX.state[key] = 'ready';
+        if (document.contains(root)) cxRepaint(root, key);
+      }, function (e) {
+        CX.state[key] = 'error';
+        CX.err[key] = (e && e.message === 'no-bridge')
+          ? 'قراءة بيانات المدرب مش متاحة دلوقتي — افتح لوحة المدرب وجرّب تاني.'
+          : 'تعذّر تحميل بيانات العميل — جرّب تاني.';
+        if (document.contains(root)) cxRepaint(root, key);
+      });
+    };
+    sc.__cxConnected = true;
+  }
+
+  function cxConnect(key, load) { cxWrap(R[key], key, load); }
+
+  function cxLoadPhysio() {
+    var d = cxD(), em = CX.sel;
+    if (!d || typeof d.loadProgram !== 'function') return Promise.reject(new Error('no-bridge'));
+    return Promise.resolve(d.loadProgram(em)).then(function (prog) {
+      var p = (prog && prog.physio) || {};
+      PH.client = cxName(em);
+      PH.diagnosis = p.diagnosis || '';
+      PH.goals = p.goals || '';
+      PH.totalSessions = Number(p.totalSessions || 0);
+      PH.perWeek = Number(p.perWeek || 0);
+      PH.rows = (Array.isArray(p.assessments) ? p.assessments.slice() : []).sort(function (a, b) {
+        return String((b && b.date) || '').localeCompare(String((a && a.date) || ''));
+      });
+      PH.mode = 'list';
+      PH.msg = '';
+    });
+  }
+
+  function cxLoadModality() {
+    return import('./library/modalities-extra.js').then(function (mod) {
+      var extra = (mod && mod.MODALITIES_EXTRA) || [];
+      var have = {};
+      MODS.forEach(function (m) { have[m.id] = true; });
+      var added = 0;
+      extra.forEach(function (m) {
+        if (!m || !m.id || have[m.id]) return;
+        have[m.id] = true;
+        MODS.push({ id: m.id, ar: m.ar || m.en || m.id, en: m.en || m.id, cat: 'مرجع إضافي' });
+        added++;
+      });
+      ML.msg = added
+        ? ('اتضاف ' + added + ' وسيلة من مكتبة التطبيق المرجعية.')
+        : 'المكتبة المرجعية متحمّلة — مفيش وسائل زيادة.';
+    });
+  }
+
+  cxConnect('physio-history', cxLoadPhysio);
+
+  /* قرص الأسبوع: نفس برنامج العميل المحفوظ (workouts.week) — اليوم والمجموعات
+     من بياناته هو، والأيام اللي مشغولة بتظهر بعددها الحقيقي. */
+  function cxLoadWeek() {
+    var d = cxD(), em = CX.sel;
+    if (!d || typeof d.loadProgram !== 'function') return Promise.reject(new Error('no-bridge'));
+    return Promise.resolve(d.loadProgram(em)).then(function (prog) {
+      var week = (prog && prog.workouts && Array.isArray(prog.workouts.week)) ? prog.workouts.week : null;
+      var ORDER = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+      var SEC = ['warmup', 'main', 'cardio', 'mobility', 'flexibility'];
+      WD.rows = DAYS.map(function (dd) {
+        var i = ORDER.indexOf(dd.k);
+        var day = (week && i >= 0) ? week[i] : null;
+        var ex = [];
+        if (day && !day.rest && day.sections) {
+          SEC.forEach(function (k) {
+            (Array.isArray(day.sections[k]) ? day.sections[k] : []).forEach(function (x) {
+              var nm = (x && x.name && typeof x.name === 'object') ? (x.name.ar || x.name.en) : ((x && x.name) || '');
+              var bits = [];
+              if (x && x.sets) bits.push(x.sets);
+              if (x && x.reps) bits.push('× ' + x.reps);
+              else if (x && x.time) bits.push(x.time);
+              ex.push({ n: String(nm || 'تمرين'), s: bits.join(' ') });
+            });
+          });
+        }
+        return { k: dd.k, ar: dd.ar, ex: ex };
+      });
+      WD.tpls = [];
+      WD.name = '';
+      WD.err = '';
+      WD.msg = week ? '' : 'مفيش برنامج محفوظ — الأسبوع فاضي';
+      try { WD.open = ORDER[new Date().getDay()] || WD.open; } catch (e) {}
+    });
+  }
+
+  cxConnect('week-dial', cxLoadWeek);
+
+  /* مكتبة الوسائل: مرجع، مالوش عميل — بنزوّد وسائل المكتبة المرجعية بتاعة التطبيق */
+  (function () {
+    var sc = R['modality-library'];
+    if (!sc || sc.__cxConnected) return;
+    var oMount = sc.onMount;
+    sc.onMount = function (root) {
+      oMount.call(this, root);
+      if (CX.state.ml === 'ready' || CX.state.ml === 'loading') return;
+      CX.state.ml = 'loading';
+      cxLoadModality().then(function () {
+        CX.state.ml = 'ready';
+        if (document.contains(root)) cxRepaint(root, 'modality-library');
+      }, function () {
+        CX.state.ml = 'error';
+        ML.msg = 'مكتبة الوسائل مش متاحة دلوقتي.';
+        if (document.contains(root)) cxRepaint(root, 'modality-library');
+      });
+    };
+    sc.__cxConnected = true;
+  })();
+
+  window.AdamV6CoachExtras = {
+    keys: ['physio-history', 'modality-library', 'rehab-upload', 'week-dial'],
+    /* عشان باني البرنامج (موديول تاني) يستخدم نفس منتقي العملاء ونفس التحميل */
+    wrap: cxWrap,
+    selected: function () { return CX.sel; }
+  };
 })();

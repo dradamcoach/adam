@@ -581,4 +581,53 @@
     coreMap: function () { return CORE; }
   };
   try { console.log('[adam-v6] وصلت ' + KEYS.length + ' شاشة: ' + KEYS.join(', ')); } catch (e) {}
+
+  /* ================= B10: باني البرنامج بياخد عميل حقيقي =================
+     إضافة في الراوتر: شاشات الموديول بتتسجّل هنا، فبنلفّها بمنتقي العملاء
+     ونحمّل برنامج العميل الحقيقي قبل ما الموديول يرسم. مفيش سطر من الموديول
+     نفسه اتغيّر. */
+  (function () {
+    var X = window.AdamV6CoachExtras, CP = window.ADAM_COACH;
+    if (!X || !X.wrap || !CP || !CP.state) return;
+    var SEC_AR = [['warmup', 'تسخين'], ['main', 'أساسي'], ['cardio', 'كارديو'], ['mobility', 'حركة'], ['flexibility', 'مرونة']];
+    function loadBuilder() {
+      var d = (window.AdamCoach && window.AdamCoach.data) || null;
+      var em = X.selected();
+      if (!d || typeof d.loadProgram !== 'function') return Promise.reject(new Error('no-bridge'));
+      var list = (typeof d.clients === 'function') ? (d.clients() || []) : [];
+      var c = null;
+      for (var i = 0; i < list.length; i++) if (String(list[i].email || '') === String(em)) c = list[i];
+      return Promise.resolve(d.loadProgram(em)).then(function (prog) {
+        var week = (prog && prog.workouts && Array.isArray(prog.workouts.week)) ? prog.workouts.week : null;
+        var S = CP.state;
+        S.player = S.player || {};
+        S.player.id = em;
+        S.player.name = (c && c.name) ? String(c.name) : em;
+        S.player.pos = (c && c.sport) ? String(c.sport) : '';
+        S.player.img = (c && typeof c.photo === 'string' && /^(data:image\/|https:\/\/)/.test(c.photo)) ? c.photo : '';
+        S.player.stats = [];
+        var rows = [];
+        if (week) {
+          SEC_AR.forEach(function (sk) {
+            var n = 0;
+            week.forEach(function (day) {
+              if (day && day.sections && Array.isArray(day.sections[sk[0]])) n += day.sections[sk[0]].length;
+            });
+            if (n) rows.push({ k: sk[1], v: n + ' تمرين' });
+          });
+        }
+        S.player.rows = rows;
+      });
+    }
+    var names = ['coachPlayer', 'coachBuild', 'coachPick', 'coachSave', 'coachWeek'];
+    function connectBuilder() {
+      names.forEach(function (n) {
+        var sc = window.ADAMV6_SCREENS && window.ADAMV6_SCREENS[n];
+        if (sc) X.wrap(sc, 'builder', loadBuilder);
+      });
+    }
+    connectBuilder();
+    /* الشاشات بتتسجّل في wireCoachProgram — ولو اتأخّرت لحد load بنعيد المحاولة */
+    window.addEventListener('load', connectBuilder);
+  })();
 })();

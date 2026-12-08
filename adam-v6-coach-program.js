@@ -51,7 +51,7 @@
         '<div class="co-shot"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '"></div>' +
         '<div class="co-name">' + esc(p.name) + '</div>' +
         '<div class="co-line">' + esc(p.pos) + '</div>' +
-        '<div class="co-week">الأسبوع ' + ar(p.week) + ' في برنامج من ' + ar(p.of) + ' أسابيع</div>' +
+        ((p.week && p.of) ? '<div class="co-week">الأسبوع ' + ar(p.week) + ' في برنامج من ' + ar(p.of) + ' أسابيع</div>' : '') +
         '<div class="co-stats">' + stats + '</div>' +
         '<div class="co-rows">' + rows + '</div>' +
         '<button type="button" class="co-cta" data-coach="build:' + esc(p.id) + '">ابنِ برنامجه</button>' +

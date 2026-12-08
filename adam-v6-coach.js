@@ -794,4 +794,164 @@
     }
   };
   window.AdamV6Coach = { open: function () { go('coach-program-edit'); } };
+
+  /* ================= B10: برنامج العميل — بيانات حقيقية =================
+     إضافة: مفيش سطر من الشاشة اتغيّر. الشاشة هي اللي بترسم، وإحنا بنملّي
+     حالتها من مستندات العميل الحقيقية قبل الرسم. أي حاجة ملهاش مصدر بتتفرّغ
+     بدل ما تفضل عيّنة مخترعة.
+  */
+  (function () {
+    var X = window.AdamV6CoachExtras, sc = R['coach-program-edit'];
+    if (!X || !X.wrap || !sc) return;
+    var SEC_AR = { warmup: 'إحماء', main: 'أساسي', cardio: 'كارديو', mobility: 'حركة', flexibility: 'مرونة' };
+    function nameOf(x) {
+      if (!x) return '';
+      if (x.name && typeof x.name === 'object') return String(x.name.ar || x.name.en || '');
+      return String(x.name || x.en || '');
+    }
+    function fillTraining(week) {
+      var idx = 0;
+      try { idx = new Date().getDay(); } catch (e) { idx = 0; }
+      var day = (week && week[idx]) || null;
+      var sections = [];
+      if (day && !day.rest && day.sections) {
+        Object.keys(SEC_AR).forEach(function (k) {
+          var arr = Array.isArray(day.sections[k]) ? day.sections[k] : [];
+          if (!arr.length) return;
+          sections.push({
+            id: 's_' + k, name: SEC_AR[k],
+            ex: arr.map(function (x, i) {
+              return {
+                id: 'x_' + k + '_' + i,
+                name: nameOf(x),
+                sets: (x && x.sets != null) ? String(x.sets) : '',
+                reps: (x && x.reps != null) ? String(x.reps) : ((x && x.time != null) ? String(x.time) : ''),
+                rest: (x && x.rest != null) ? String(x.rest) : '',
+                load: (x && x.load != null) ? String(x.load) : '',
+                rpe: (x && x.rpe != null) ? String(x.rpe) : '',
+                tempo: (x && x.tempo != null) ? String(x.tempo) : ''
+              };
+            })
+          });
+        });
+      }
+      S.training.day = day ? String(day.title || '') : '';
+      S.training.title = day ? String(day.title || '') : '';
+      S.training.rest = !!(day && day.rest);
+      S.training.playlist = '';
+      S.training.sections = sections;
+    }
+    function fillPhysio(p) {
+      p = p || {};
+      S.physio.diagnosis = String(p.diagnosis || '');
+      S.physio.goals = String(p.goals || '');
+      S.physio.total = Number(p.totalSessions || 0);
+      S.physio.perWeek = Number(p.perWeek || 0);
+      S.physio.done = Array.isArray(p.sessions) ? p.sessions.length : 0;
+      S.physio.sessions = (Array.isArray(p.sessions) ? p.sessions : []).map(function (x, i) {
+        return { id: 'ph' + i, date: String((x && x.date) || ''), note: String((x && (x.note || x.notes)) || '') };
+      });
+      S.physio.home = (Array.isArray(p.homeEx) ? p.homeEx : []).map(function (x, i) {
+        return {
+          id: 'h' + i, name: nameOf(x),
+          sets: String((x && x.sets) || ''), reps: String((x && x.reps) || ''),
+          hold: String((x && x.hold) || ''), times: String((x && x.times) || ''),
+          note: String((x && x.note) || '')
+        };
+      });
+    }
+    /* التأهيل: نفس مستند rehab اللي الشاشة القديمة بتقراه
+       ({injury, bodyPart, about, currentPhase, phases:[{name, goal, criteria, exercises}]}) */
+    function fillRehab(r) {
+      r = r || {};
+      var phases = Array.isArray(r.phases) ? r.phases : [];
+      S.rehab = {
+        injury: String(r.injury || ''),
+        about: String(r.about || ''),
+        phase: (typeof r.currentPhase === 'number') ? ('المرحلة ' + (r.currentPhase + 1)) : '',
+        phases: phases.map(function (ph, i) {
+          ph = ph || {};
+          return {
+            id: 'p' + i,
+            name: String(ph.name || ('المرحلة ' + (i + 1))),
+            ex: (Array.isArray(ph.exercises) ? ph.exercises : []).map(function (x, j) {
+              return {
+                id: 'r' + i + '_' + j, name: nameOf(x),
+                sets: (x && x.sets != null) ? String(x.sets) : '',
+                reps: (x && x.reps != null) ? String(x.reps) : '',
+                rest: (x && x.rest != null) ? String(x.rest) : '',
+                load: (x && x.load != null) ? String(x.load) : '',
+                rpe: (x && x.rpe != null) ? String(x.rpe) : '',
+                tempo: (x && x.tempo != null) ? String(x.tempo) : ''
+              };
+            })
+          };
+        })
+      };
+    }
+
+    /* التغذية: نفس مستند nutrition ({targets, week:[7×{meals:{breakfast,lunch,dinner,snack}}], supplements}) */
+    var MEALS = [['breakfast', 'الفطار'], ['lunch', 'الغدا'], ['dinner', 'العشا'], ['snack', 'سناك']];
+    function fillNutr(n) {
+      n = n || {};
+      var t = n.targets || {};
+      var week = Array.isArray(n.week) ? n.week : [];
+      var idx = 0;
+      try { idx = new Date().getDay(); } catch (e) { idx = 0; }
+      var day = (week.length === 7 && week[idx]) ? week[idx] : (week[0] || null);
+      var meals = [];
+      MEALS.forEach(function (m, mi) {
+        var list = (day && day.meals && Array.isArray(day.meals[m[0]])) ? day.meals[m[0]] : [];
+        if (!list.length) return;
+        meals.push({
+          id: 'm' + mi, name: m[1],
+          items: list.map(function (it, ii) {
+            it = it || {};
+            var kcal = (it.kcal != null) ? it.kcal
+              : ((it.c100 != null && it.grams != null) ? Math.round((Number(it.c100) * Number(it.grams)) / 100) : '');
+            return {
+              id: 'i' + mi + '_' + ii,
+              name: String(it.name || it.foodId || ''),
+              kcal: (kcal === '' || kcal == null) ? '' : String(kcal)
+            };
+          })
+        });
+      });
+      S.nutrition = {
+        targets: {
+          kcal: (t.kcal != null ? String(t.kcal) : ''),
+          protein: (t.protein != null ? String(t.protein) : ''),
+          carbs: (t.carbs != null ? String(t.carbs) : ''),
+          fat: (t.fat != null ? String(t.fat) : ''),
+          water: (t.water != null ? String(t.water) : '')
+        },
+        meals: meals,
+        supps: (Array.isArray(n.supplements) ? n.supplements : []).map(function (x, i) {
+          x = x || {};
+          return { id: 'sp' + i, name: String(x.name || x.supId || ''), dose: String(x.dose || '') };
+        })
+      };
+    }
+
+    X.wrap(sc, 'coach-program', function () {
+      var d = (window.AdamCoach && window.AdamCoach.data) || null;
+      var em = X.selected();
+      if (!d || typeof d.loadProgram !== 'function') return Promise.reject(new Error('no-bridge'));
+      return Promise.resolve(d.loadProgram(em)).then(function (prog) {
+        var week = (prog && prog.workouts && Array.isArray(prog.workouts.week)) ? prog.workouts.week : null;
+        try { window.ADAMV6_PICK = Object.assign({}, window.ADAMV6_PICK || {}, { client: em }); } catch (e) {}
+        fillTraining(week);
+        fillPhysio(prog && prog.physio);
+        fillRehab(prog && prog.rehab);
+        fillNutr(prog && prog.nutrition);
+        /* الإصابات والاستشارات: الشاشة القديمة بتقرا مستندات injuryReports
+           وconsultRequests من غير خريطة حقول، فمفيش شكل مؤكد أبنيه عليه —
+           بنفرّغهم بدل ما نعرض أسماء مخترعة. */
+        S.injuries = [];
+        S.consult = { notes: '', requests: [] };
+        S.basics = [];
+        S.health = { names: [], cleared: false, until: '', note: '', gate: true };
+      });
+    });
+  })();
 })();
