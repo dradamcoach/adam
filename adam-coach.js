@@ -340,7 +340,7 @@ async function loadBookings(force) {
   try {
     snap = await withTimeout(getDocs(state.isAdmin
       ? collection(db, 'bookings')
-      : query(collection(db, 'bookings'), where('providerEmail', '==', state.me)), 30000);
+      : query(collection(db, 'bookings'), where('providerEmail', '==', state.me)), 30000));
   } catch (e) {
     cache.bookings = { data: [], at: Date.now(), failed: true };
     return [];
