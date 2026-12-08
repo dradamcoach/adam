@@ -460,6 +460,7 @@
       '.adm-rail-list{display:none}',
       '.adm-nav{display:flex;align-items:center;gap:9px;position:relative;padding:11px 13px;border:1px solid var(--line2);border-radius:var(--r2);background:rgba(255,255,255,.05)}',
       '.adm-nav .adm-ico{width:18px;height:18px;color:var(--green);flex:0 0 auto}',
+      '.adm-nav .adm-navlbl{flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.2px}',
       '.adm-nav select{appearance:none;-webkit-appearance:none;width:100%;background:transparent;border:0;color:var(--txt);font:inherit;font-weight:700;font-size:15px;padding-inline-end:16px;outline:none}',
       '.adm-nav select option{background:#08131c;color:#eef7f4}',
       '.adm-nav::after{content:"";position:absolute;inset-inline-start:18px;top:50%;margin-top:-2px;border:5px solid transparent;border-top-color:var(--mut);pointer-events:none}',
@@ -467,9 +468,9 @@
       '.adm-chips.is-sel{display:block}',
       '.adm-pick{width:100%;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:14px;padding:10px 12px;border-radius:var(--r3);direction:rtl}',
       '.adm-pick option{background:#08131c;color:#eef7f4}',
-      '.adm-chips-more{display:block;margin:8px auto 0;font-size:13px;color:var(--green);padding:6px 14px;border:1px solid rgba(51,224,124,.3);border-radius:999px;background:rgba(51,224,124,.08)}',
+      '.adm-chips-more{display:block;margin:8px auto 0;font-size:13px;color:var(--green);padding:6px 14px;border:1px solid rgba(60,232,132,.3);border-radius:999px;background:rgba(60,232,132,.08)}',
       '.adm-toast-undo{display:flex;align-items:center;gap:10px;pointer-events:auto}',
-      '.adm-toast-undo .adm-undo{background:rgba(51,224,124,.18);border:1px solid rgba(51,224,124,.45);color:#d8ffe8;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}',
+      '.adm-toast-undo .adm-undo{background:rgba(60,232,132,.18);border:1px solid rgba(60,232,132,.45);color:#d8ffe8;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}',
       '.adm-warnbox{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border:1px solid rgba(255,176,58,.45);background:rgba(255,176,58,.10);border-radius:var(--r2);padding:12px 14px;margin:0 0 12px}',
       '.adm-warnbox b{color:#ffd79a}',
       '.adm-warnbox p{margin:0;font-size:13px;color:#e8d8bd}'
@@ -556,15 +557,15 @@
     var nav = el('div', 'adm-nav');
     var nic = el('span', 'adm-ico');
     html(nic, ico((cur && cur.icon) || 'list'));
-    var sel = el('select', '');
-    ADM_SECTIONS.forEach(function (s) {
+    /* التسمية الثابتة بتقول إن دي قائمة تنقّل، مش عنوان القسم اللي تحتها */
+    var sel = el('select', '');    ADM_SECTIONS.forEach(function (s) {
       var o = el('option', '', s.label);
       o.value = s.key;
       if (s.key === curSection) o.selected = true;
       sel.appendChild(o);
     });
     sel.addEventListener('change', function () { showSection(sel.value); });
-    nav.append(nic, sel);
+    nav.append(nic, el('small', 'adm-navlbl', 'الأقسام'), sel);
     railEl.appendChild(nav);
 
     var list = el('div', 'adm-rail-list');
@@ -717,7 +718,8 @@
       var c = el('div', 'adm-kpi ' + (k.kind || ''));
       c.appendChild(el('small', '', k.label));
       c.appendChild(el('b', '', k.value));
-      if (k.note) c.appendChild(el('i', '', k.note));
+      /* خانة الملاحظة موجودة في كل كارت حتى لو فاضية، عشان الأرقام تقف على سطر واحد */
+      c.appendChild(el('i', '', k.note || ''));
       g.appendChild(c);
     });
     return g;
@@ -753,22 +755,30 @@
     clear(main);
     var rangeBtn = btn(reportDays === 1 ? 'تقرير الأسبوع' : 'تقرير اليوم', 'sm', function () { reportDays = reportDays === 1 ? 7 : 1; secReport(main); });
     var refreshBtn = btn('حدّث', 'sm', function () { secReport(main); }, 'refresh');
-    var sec = secHead(main, 'تقرير اليوم', (reportDays === 1 ? 'آخر 24 ساعة' : 'آخر 7 أيام') + ' — الجديد وما يحتاج تدخلاً', [rangeBtn, refreshBtn]);
+    /* اسم القسم بقى في قائمة التنقّل فوق، فالعنوان هنا بيقول المدى بدل ما يكرره */
+    var sec = secHead(main, reportDays === 1 ? 'آخر 24 ساعة' : 'آخر 7 أيام', 'الجديد وما يحتاج تدخلاً', [rangeBtn, refreshBtn]);
 
     var since = new Date(Date.now() - reportDays * 86400000).toISOString();
     var d = await readAll(['clients', 'leads', 'injuryReports', 'consultRequests', 'storeOrders', 'providers']);
     var failed = Object.keys(d).filter(function (k) { return d[k] === null; });
     var bad = function (k) { return d[k] === null; };
-    var val = function (n, src, unit) { return src.some(bad) ? '—' : (num(n) + (unit ? ' ' + unit : '')); };
+    /* الجمع العربي: ١ مفرد، ٢ مثنى، ٣-١٠ جمع، ١١+ مفرد منصوب */
+    var pl = function (n, f) {
+      if (n === 2) return f[1];
+      if (n >= 3 && n <= 10) return num(n) + ' ' + f[2];
+      if (n >= 11) return num(n) + ' ' + f[3];
+      return num(n) + ' ' + f[0];
+    };
+    var val = function (n, src, f) { return src.some(bad) ? '—' : pl(n, f); };
     var clients = d.clients || [], leads = d.leads || [], injuries = d.injuryReports || [], consults = d.consultRequests || [], orders = d.storeOrders || [], providers = d.providers || [];
 
     sec.appendChild(kpis([
-      { label: 'عملاء جدد', value: val(clients.filter(function (c) { return joinedIso(c) >= since; }).length, ['clients'], 'عميل') },
-      { label: 'رسائل تواصل جديدة', value: val(newerThan(leads, since), ['leads'], 'رسالة') },
-      { label: 'بلاغات إصابة جديدة', value: val(newerThan(injuries, since), ['injuryReports'], 'بلاغ') },
-      { label: 'طلبات استشارة جديدة', value: val(newerThan(consults, since), ['consultRequests'], 'طلب') },
-      { label: 'طلبات متجر جديدة', value: val(newerThan(orders, since), ['storeOrders'], 'طلب') },
-      { label: 'إجمالي العملاء', value: val(clients.length, ['clients'], 'عميل'), note: 'على المنصة' }
+      { label: 'عملاء جدد', value: val(clients.filter(function (c) { return joinedIso(c) >= since; }).length, ['clients'], ['عميل', 'عميلان', 'عملاء', 'عميلًا']) },
+      { label: 'رسائل تواصل جديدة', value: val(newerThan(leads, since), ['leads'], ['رسالة', 'رسالتان', 'رسائل', 'رسالة']) },
+      { label: 'بلاغات إصابة جديدة', value: val(newerThan(injuries, since), ['injuryReports'], ['بلاغ', 'بلاغان', 'بلاغات', 'بلاغًا']) },
+      { label: 'طلبات استشارة جديدة', value: val(newerThan(consults, since), ['consultRequests'], ['طلب', 'طلبان', 'طلبات', 'طلبًا']) },
+      { label: 'طلبات متجر جديدة', value: val(newerThan(orders, since), ['storeOrders'], ['طلب', 'طلبان', 'طلبات', 'طلبًا']) },
+      { label: 'إجمالي العملاء', value: val(clients.length, ['clients'], ['عميل', 'عميلان', 'عملاء', 'عميلًا']), note: 'على المنصة' }
     ]));
 
     var alerts = [];
@@ -777,11 +787,13 @@
     var newLeads = leads.filter(function (l) { return !l.contacted && !l.accepted; }).length;
     var pendPay = clients.concat(providers).filter(function (x) { return x.pendingPayment && x.pendingPayment.status === 'submitted'; }).length;
     var newOrders = orders.filter(function (o) { return (o.status || 'new') === 'new'; }).length;
-    if (pendPay) alerts.push({ n: pendPay, text: 'طلب دفع بانتظار موافقتك', sec: 'payments' });
-    if (newLeads) alerts.push({ n: newLeads, text: 'رسالة تواصل لم يُتابَع الرد عليها', sec: 'leads' });
-    if (newOrders) alerts.push({ n: newOrders, text: 'طلب متجر لم يُؤكَّد بعد', sec: 'orders' });
-    if (pendInj) alerts.push({ n: pendInj, text: 'بلاغ إصابة بانتظار المراجعة', sec: '' });
-    if (pendCons) alerts.push({ n: pendCons, text: 'طلب استشارة ينتظر رداً', sec: 'consults' });
+    /* نفس قاعدة الجمع بتاعة الكروت: ٢ مثنى، ٣-١٠ جمع، والباقي مفرد */
+    var alertText = function (n, one, two, few) { return n === 2 ? two : (n >= 3 && n <= 10 ? few : one); };
+    if (pendPay) alerts.push({ n: pendPay, text: alertText(pendPay, 'طلب دفع بانتظار موافقتك', 'طلبا دفع بانتظار موافقتك', 'طلبات دفع بانتظار موافقتك'), sec: 'payments' });
+    if (newLeads) alerts.push({ n: newLeads, text: alertText(newLeads, 'رسالة تواصل لم يُتابَع الرد عليها', 'رسالتا تواصل لم يُتابَع الرد عليهما', 'رسائل تواصل لم يُتابَع الرد عليها'), sec: 'leads' });
+    if (newOrders) alerts.push({ n: newOrders, text: alertText(newOrders, 'طلب متجر لم يُؤكَّد بعد', 'طلبا متجر لم يُؤكَّدا بعد', 'طلبات متجر لم تُؤكَّد بعد'), sec: 'orders' });
+    if (pendInj) alerts.push({ n: pendInj, text: alertText(pendInj, 'بلاغ إصابة بانتظار المراجعة', 'بلاغا إصابة بانتظار المراجعة', 'بلاغات إصابة بانتظار المراجعة'), sec: '' });
+    if (pendCons) alerts.push({ n: pendCons, text: alertText(pendCons, 'طلب استشارة ينتظر رداً', 'طلبا استشارة ينتظران رداً', 'طلبات استشارة تنتظر رداً'), sec: 'consults' });
 
     var card = el('div', 'adm-card');
     var ch = el('div', 'adm-card-h'); ch.appendChild(el('b', '', 'يحتاج تدخلاً')); card.appendChild(ch);
@@ -2879,7 +2891,7 @@
     box.appendChild(d);
     try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* عادي */ }
   }
-  SCREENS.sports = { title: 'مكتبة الرياضة', sub: 'اختبارات وأدوات وقوانين وخطط', render: screenSports };
+  SCREENS.sports = { title: 'مكتبة الرياضة · إدارة', sub: 'اختبارات وأدوات وقوانين وخطط', render: screenSports };
 
   /* ---------- 103) مركز المهام — tasks في Firestore ---------- */
   var TASK_ROLES = [['client', 'عميل'], ['coach', 'مدرب'], ['specialist', 'متخصص'], ['admin', 'إدارة المنصة'], ['partner', 'شريك (متجر / جيم / عيادة)']];

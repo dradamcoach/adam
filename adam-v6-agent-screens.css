@@ -207,13 +207,13 @@ textarea.v6-in {resize:vertical;min-height:64px}
 .ag-head { display: flex; align-items: flex-start; gap: 10px; padding: 6px 2px 4px; }
 .ag-head small { display: block; font-size: 13px; color: #8fa8b6; margin-bottom: 4px; }
 .ag-head h1 { margin: 0; font-size: 21px; font-weight: 700; color: #eaf6f1; line-height: 1.3; }
-.ag-back { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; border: 1px solid rgba(255,255,255,.12);
+.ag-back { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 0; border: 0; background: none;
   background: rgba(255,255,255,.04); color: #cfe3dc; display: flex; align-items: center; justify-content: center; }
 .ag-back .v6-ico { width: 15px; height: 15px; stroke-width: 2.4; }
 .ag-lead { margin: 6px 2px 14px; font-size: 13.5px; line-height: 1.6; color: #8fa8b6; }
 
-.ag-hero { margin: 4px -16px 0; }
-.ag-hero img { width: 100%; height: auto; max-height: 150px; object-fit: cover; object-position: 50% 40%; display: block;
+.ag-hero { margin: 4px -16px 0; overflow: hidden; }
+.ag-hero img { width: 100%; height: 200px; max-height: none; object-fit: cover; object-position: 50% 8%; display: block;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 8%, #000 82%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 8%, #000 82%, transparent 100%); }
 
@@ -285,6 +285,7 @@ textarea.v6-in {resize:vertical;min-height:64px}
 .ag-sec span { font-size: 13px; color: #8fa8b6; }
 .ag-sec em { font-style: normal; font-size: 13px; color: #5f7a8a; }
 .ag-lines { display: flex; flex-direction: column; }
+.ag-lines .ag-line { min-height: 0; padding: 11px 0; }
 .ag-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
   background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.06); padding: 12px 0;
   text-align: right; color: inherit; font-family: inherit; }
@@ -310,23 +311,23 @@ textarea.v6-in {resize:vertical;min-height:64px}
 .ag-ranges { display: flex; gap: 8px; margin: 0 0 14px; }
 .ag-range { background: none; border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
   padding: 7px 14px; font-family: inherit; font-size: 14px; color: #9fb6c2; }
-.ag-range.on { border-color: rgba(60,232,132,.55); color: #3ce884; }
+.ag-range.on { border-color: rgba(60,232,132,.55); color: #06251a; background: #3ce884; font-weight: 700; }
 .ag-delta { margin: -6px 0 12px; font-size: 13px; color: #3ce884; }
 .ag-kvs { display: flex; border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07); }
 .ag-kv { flex: 1; padding: 11px 0; text-align: center; }
 .ag-kv + .ag-kv { border-right: 1px solid rgba(255,255,255,.07); }
 .ag-kv span { display: block; font-size: 13px; color: #8fa8b6; margin-bottom: 3px; }
-.ag-kv b { font-size: 16px; font-weight: 700; color: #eaf5f1; }
+.ag-kv b { font-size: 16px; font-weight: 700; color: #eaf5f1; white-space: nowrap; }
 .ag-kv b i { font-style: normal; font-size: 13px; font-weight: 400; color: #8fa8b6; margin-right: 2px; }
-.ag-chart { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding: 6px 0 0; }
-.ag-bcol { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
-.ag-bcol i { display: block; width: 100%; max-width: 34px; border-radius: 5px 5px 0 0; background: rgba(60,232,132,.18); }
+.ag-chart { display: flex; align-items: flex-end; gap: 10px; height: 132px; padding: 6px 0 0; }
+.ag-bcol { position: relative; flex: 1; height: 100%; }
+.ag-bcol i { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; width: 100%; max-width: 34px; border-radius: 5px 5px 0 0; background: rgba(60,232,132,.18); }
 .ag-bcol.now i { background: #3ce884; }
 .ag-bcol.off i { background: rgba(255,255,255,.07); }
-.ag-bcol b { font-size: 13px; font-weight: 400; color: #7e97a6; margin-top: 6px; }
+.ag-bcol b { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13px; font-weight: 400; color: #7e97a6; margin: 0; }
 .ag-mrows { display: flex; flex-direction: column; gap: 10px; }
 .ag-mrow { display: flex; align-items: center; gap: 10px; }
-.ag-mrow span { width: 46px; font-size: 13px; color: #cfe3dc; }
+.ag-mrow span { width: 84px; font-size: 12.5px; color: #cfe3dc; white-space: nowrap; }
 .ag-mtrack { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
 .ag-mtrack i { display: block; height: 100%; border-radius: 999px; background: #3ce884; }
 .ag-mrow b { width: 38px; text-align: left; font-size: 13px; font-weight: 500; color: #8fa8b6; }
@@ -476,3 +477,31 @@ textarea.v6-in {resize:vertical;min-height:64px}
 .vh-kv span { flex: 1; color: #bcd4cd; }
 .vh-src { display: flex; gap: 8px; margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: #8fada6; }
 .vh-src .v6-ico { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; }
+
+.ag-lines .ag-line{min-height:0;padding:10px 0}
+
+/* حالة الالتزام الفاضية: المحتوى يتوزّع على المساحة المتاحة بدل فراغ كبير تحت الزرار */
+.v6-body:has(> .ag-fill){display:flex;flex-direction:column}
+.ag-fill{flex:1 1 auto;display:flex;flex-direction:column;padding-bottom:10px}
+.ag-fill .ag-empty{margin-block:auto}
+
+/* النسبة: الرقم قبل علامة %، مش العكس */
+.ag-line-v,.ag-big b{direction:ltr;unicode-bidi:isolate}
+/* علامة % ملزوقة في الرقم */
+.ag-line-v .ag-pct,.ag-big b .ag-pct{margin-inline-start:0}
+
+/* شرائح فلتر الالتزام: سطر واحد بيسحب أفقيًا بدل ما تلتف */
+.ag-ranges.ag-scroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}
+.ag-ranges.ag-scroll::-webkit-scrollbar{display:none}
+.ag-ranges.ag-scroll .ag-range{flex:0 0 auto;white-space:nowrap}
+
+/* النتيجة بتاخد لون السبب: متعثر كهرماني، ساكت أحمر */
+.ag-line-v.warn{color:#ffb03a}
+.ag-line-v.bad{color:#ff7a6a}
+.ag-line-v.warn .ag-pct,.ag-line-v.bad .ag-pct{color:inherit;opacity:.7}
+
+/* مساحة أسفل القائمة: نفس مقدار قائمة المكتبة، عشان آخر صف يعدّي فوق البار */
+.ag-navspace{height:120px}
+/* علامة % في صفوف الالتزام بنفس مقاس علامة الهيدر، عشان الشكل يبقى واحد */
+.ag-line-v .ag-pct{font-size:15px}
+.ag-line-v .ag-pct{margin-inline-start:-2px}

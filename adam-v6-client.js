@@ -97,8 +97,6 @@
           '<button type="button" class="c-land-lang" data-c-lang="1">' + (S.lang === 'ar' ? 'EN' : 'ع') + '</button>' +
         '</div>' +
         '<div class="c-land-copy">' +
-          '<span class="c-kicker">' + L('منصة التدريب والتأهيل', 'Training · Rehab · Nutrition') + '</span>' +
-          '<div class="c-land-num"><b>' + L('شهر', 'A month') + '</b><i>' + L('مجانًا', 'free') + '</i></div>' +
           '<p class="c-land-line">' + L('برنامجك من متخصص حقيقي — تدريب وتغذية وتأهيل في مكان واحد.',
             'Your program from a real specialist — training, nutrition and rehab in one place.') + '</p>' +
         '</div>' +
@@ -128,7 +126,7 @@
         '<label class="c-field"><span>' + L('البريد الإلكتروني', 'Email') + '</span>' +
           '<input class="c-input" id="c-login-email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="name@email.com" value="' + esc(S.auth.email) + '"></label>' +
         '<label class="c-field"><span>' + L('كلمة المرور', 'Password') + '</span>' +
-          '<input class="c-input" id="c-login-pw" type="password" autocomplete="current-password" placeholder="••••••••"></label>' +
+          '<input class="c-input" id="c-login-pw" type="password" autocomplete="current-password" placeholder="' + L('كلمة المرور', 'Password') + '"></label>' +
         '<button type="button" class="c-btn c-btn-plain" style="justify-content:flex-start;padding:0 4px" data-c-auth="forgot">' + L('هل نسيت كلمة المرور؟', 'Forgot password?') + '</button>' +
         '<p class="c-msg" id="c-login-msg">' + esc(S.msg) + '</p>' +
       '</div>' +
@@ -145,7 +143,7 @@
     return '<div class="c-screen c-auth">' +
       '<div class="c-auth-head">' +
         '<button type="button" class="c-back" data-c-go="c-welcome" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button>' +
-        '<span class="c-kicker">' + L('ثلاثون يومًا مجانًا', 'Thirty days free') + '</span>' +
+        '<span class="c-kicker">ADAM</span>' +
         '<h1 class="c-h1">' + L('أنشئ حسابك', 'Create your account') + '</h1>' +
         '<p class="c-sub">' + L('دقيقة واحدة، ثم أسئلة قصيرة عنك حتى يكون برنامجك دقيقًا.', 'One minute, then a few short questions so your program fits you.') + '</p>' +
       '</div>' +
@@ -161,7 +159,7 @@
           '<label class="c-field"><span>' + L('كلمة المرور', 'Password') + '</span>' +
             '<input class="c-input" id="c-signup-pw" type="password" autocomplete="new-password" placeholder="' + L('8 حروف على الأقل', 'at least 8 characters') + '"></label>' +
           '<label class="c-field"><span>' + L('تأكيد كلمة المرور', 'Confirm password') + '</span>' +
-            '<input class="c-input" id="c-signup-pw2" type="password" autocomplete="new-password" placeholder="••••••••"></label>' +
+            '<input class="c-input" id="c-signup-pw2" type="password" autocomplete="new-password" placeholder="' + L('أعد كتابة كلمة المرور', 'Type the password again') + '"></label>' +
         '</div>' +
         '<p class="c-msg" id="c-signup-msg">' + esc(S.msg) + '</p>' +
         '<button type="button" class="c-btn c-btn-lime" data-c-auth="signup" style="margin-top:6px">' + L('إنشاء الحساب', 'Create account') + '</button>' +
@@ -179,13 +177,13 @@
 
   /* ---------------- 4 · تأكيد الإيميل ---------------- */
   function bodyVerify() {
-    var mail = S.auth.email || L('بريدك الإلكتروني', 'your email');
+    var mail = S.auth.email || S.form.email || L('بريدك الإلكتروني', 'your email');
     return '<div class="c-screen c-auth">' +
       '<div class="c-auth-head">' +
         '<span class="c-kicker">ADAM</span>' +
         '<h1 class="c-h1">' + L('أكّد بريدك الإلكتروني', 'Confirm your email') + '</h1>' +
         '<p class="c-sub">' + L('أرسلنا رسالة إلى', 'We sent a message to') + ' <b class="c-strong" dir="ltr">' + esc(mail) + '</b> — ' +
-          L('افتحها واضغط على الرابط، ثم عُد لإكمال التسجيل.', 'open it, tap the link, and come back to continue.') + '</p>' +
+          L('افتحها واضغط على الرابط، ثم ارجع لإكمال التسجيل.', 'open it, tap the link, and come back to continue.') + '</p>' +
       '</div>' +
       '<div class="c-auth-body c-auth-mid">' +
         '<div class="c-art">' + icoMail() + '</div>' +
@@ -474,13 +472,15 @@
     return [];
   }
   function initials(name) {
-    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return '·';
-    if (parts.length === 1) return parts[0].slice(0, 1);
-    return (parts[0][0] || '') + (parts[1][0] || '');
+    var s = String(name || '').trim();
+    if (!s) return '';
+    return s.slice(0, 1);
   }
   function avatar(p, cls) {
-    return '<span class="c-avatar ' + (cls || '') + '">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : esc(initials(p.name))) + '</span>';
+    var ini = initials(p.name);
+    var inner = p.photo ? '<img src="' + esc(p.photo) + '" alt="">'
+      : (ini ? esc(ini) : '<svg class="c-avatar-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4S18.3 16.4 19.5 20"/></svg>');
+    return '<span class="c-avatar ' + (cls || '') + '">' + inner + '</span>';
   }
   function groupName(id) {
     var g = GROUPS.filter(function (x) { return x.id === id; })[0];
@@ -546,6 +546,7 @@
     var team = teamList();
     return '<div class="c-screen c-page">' +
       '<div class="c-page-head">' +
+        '<button type="button" class="c-back c-back-sm" data-c-go="c-profile" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button>' +
         '<span class="c-kicker">' + L('فريقك', 'Your team') + '</span>' +
         '<h1 class="c-h1">' + L('متخصصينك', 'Your specialists') + '</h1>' +
       '</div>' +
@@ -566,6 +567,10 @@
   function bodyProvider() {
     var p = S.form.provider || (teamList()[0] || { name: L('متخصص', 'Specialist'), role: 'coach' });
     var services = Array.isArray(p.services) && p.services.length ? p.services : [L('متابعة أسبوعية', 'Weekly follow-up'), L('برنامج مخصص', 'Custom program')];
+    var provStats = [];
+    if (p.sessions) provStats.push([String(p.sessions), L('جلسة مع عملاء', 'sessions')]);
+    if (p.reviews) provStats.push([String(p.reviews), L('تقييم من عملاء', 'reviews')]);
+    if (p.years) provStats.push([String(p.years), L('سنة خبرة', 'years')]);
     return '<div class="c-screen c-page">' +
       '<div class="c-page-head">' +
         '<button type="button" class="c-back c-back-sm" data-c-go="c-specialists" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button>' +
@@ -577,10 +582,15 @@
         '</div>' +
         '<p class="c-para">' + esc(p.about || L('يتابع برنامجك أسبوعًا بأسبوع ويعدّله حسب ما تشعر به.', 'Follows your program week by week and adjusts it to how you feel.')) + '</p>' +
         '<div class="c-chips">' + services.map(function (x) { return '<span class="c-chip">' + esc(x) + '</span>'; }).join('') + '</div>' +
+        (p.nextSlot ? '<div class="c-prov-next"><span>' + L('أقرب موعد متاح', 'Next available') + '</span><b>' + esc(p.nextSlot) + '</b></div>' : '') +
+        (provStats.length ? '<div class="c-prov-stats">' + provStats.map(function (x) {
+          return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>';
+        }).join('') + '</div>' : '') +
+        (p.quote && p.quote.text ? '<p class="c-prov-quote">' + esc(p.quote.text) + (p.quote.who ? '<i>' + esc(p.quote.who) + '</i>' : '') + '</p>' : '') +
       '</div>' +
       '<div class="c-page-foot">' +
         '<button type="button" class="c-btn c-btn-lime" data-c-auth="book">' + L('احجز جلسة', 'Book a session') + '</button>' +
-        '<button type="button" class="c-btn c-btn-line" data-c-auth="chat">' + L('تواصل معه', 'Message') + '</button>' +
+        '<button type="button" class="c-btn c-btn-line" data-c-auth="chat">' + L(p.gender === 'f' ? 'تواصل معها' : 'تواصل معه', 'Message') + '</button>' +
       '</div>' +
     '</div>';
   }
@@ -689,6 +699,15 @@
   }
 
   /* 65 · بروفايلك */
+  /* شاشة الملف الشخصي بتتوصل بالضغط على الأفاتار مش من الشريط — فلها رجوع للرئيسية */
+  function wireProfile(root) {
+    wireTeam(root);
+    var b = root.querySelector('[data-c-home]');
+    if (b) b.addEventListener('click', function () {
+      if (window.AdamV6 && typeof window.AdamV6.go === 'function') window.AdamV6.go('home', 'today');
+    });
+  }
+
   function bodyProfile() {
     var u = me();
     var rows = [
@@ -697,6 +716,7 @@
       { id: 'c-subscription', ar: 'اشتراكك', en: 'Your subscription', sub: L('الباقات والدفع', 'Plans and payment') }
     ];
     return '<div class="c-screen c-page">' +
+      '<div class="c-bar"><button type="button" class="c-back c-back-sm" data-c-home="1" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button></div>' +
       '<div class="c-page-head"><span class="c-kicker">' + L('حسابي', 'Account') + '</span>' +
         '<h1 class="c-h1">' + L('ملفك الشخصي', 'Your profile') + '</h1></div>' +
       '<div class="c-page-body">' +
@@ -716,11 +736,20 @@
     '</div>';
   }
 
+  /* جمع الشهور بالعربي: 1 شهر · 2 شهرين · 3-10 شهور · 11+ شهر */
+  function monthsLabel(n) {
+    var m = Number(n) || 0;
+    if (!m) return '';
+    if (m === 1) return 'شهر';
+    if (m === 2) return 'شهرين';
+    if (m <= 10) return ar(m) + ' شهور';
+    return ar(m) + ' شهر';
+  }
   function planCard(p, sel) {
     var val = p.offer != null ? p.offer : p.price;
     var old = p.offer != null ? '<s>' + price(p.price) + '</s>' : '';
     return '<button type="button" class="c-plan' + (sel ? ' on' : '') + '" data-c-plan="' + esc(p.id) + '">' +
-      '<span class="c-plan-t"><b>' + esc(p.name) + '</b><i>' + esc(p.months ? L(ar(p.months) + ' شهر', p.months + ' months') : '') + '</i></span>' +
+      '<span class="c-plan-t"><b>' + esc(p.name) + '</b><i>' + esc(monthsLabel(p.months)) + '</i></span>' +
       '<span class="c-plan-p">' + old + '<b>' + price(val) + '</b>' + cur() + '</span>' +
     '</button>';
   }
@@ -748,6 +777,7 @@
       : L('لا يوجد اشتراك مفعّل', 'No active subscription'));
     return '<div class="c-screen c-page">' +
       '<div class="c-page-head">' +
+        '<button type="button" class="c-back c-back-sm" data-c-go="c-profile" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button>' +
         '<h1 class="c-h1">' + L('اشتراكك', 'Your subscription') + '</h1>' +
         '<p class="c-sub">' + status + '</p></div>' +
       '<div class="c-page-body">' +
@@ -821,7 +851,10 @@
     return out;
   }
   function cartTotal() { return cartLines().reduce(function (t, l) { return t + Number(l.p.price) * l.q; }, 0); }
-  function price(n) { return arDigits((Math.round((Number(n) || 0) * 100) / 100).toFixed(2)); }
+  function price(n) {
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return arDigits(v % 1 === 0 ? String(v) : v.toFixed(2));
+  }
   function cur() { return '<span class="cur">' + L('ج.م', 'EGP') + '</span>'; }
   function money(n) { return price(n) + ' ' + cur(); }
 
@@ -889,6 +922,18 @@
     '</div>';
   }
 
+  /* تاريخ مقروء بالعربي: «الجمعة 28 نوفمبر» — أرقام لاتينية */
+  var AR_MONTHS_C = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var AR_DAYS_C = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function dateLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+    if (isNaN(d.getTime())) return String(iso || '');
+    var sameYear = Number(m[1]) === new Date().getFullYear();
+    if (S.lang === 'en') return Number(m[3]) + ' ' + AR_MONTHS_C[Number(m[2]) - 1] + (sameYear ? '' : ' ' + m[1]);
+    return AR_DAYS_C[d.getDay()] + ' ' + Number(m[3]) + ' ' + AR_MONTHS_C[Number(m[2]) - 1] + (sameYear ? '' : ' ' + m[1]);
+  }
   function bodyOrders() {
     var list = Array.isArray(S.form.orders) ? S.form.orders : [];
     var ST = {
@@ -900,13 +945,15 @@
     };
     return '<div class="c-screen c-page c-navpad">' +
       '<div class="c-page-head">' +
+        '<button type="button" class="c-back c-back-sm" data-c-go="c-store" aria-label="' + L('رجوع', 'Back') + '">' + icoBack() + '</button>' +
         '<h1 class="c-h1">' + L('طلباتك', 'Your orders') + '</h1>' +
-        '<p class="c-sub">' + L(ar(list.length) + ' طلبات — آخرهم ' + (list[0] && list[0].date ? list[0].date : '—'), list.length + ' orders') + '</p></div>' +
+        (list.length ? '<p class="c-sub">' + L(ar(list.length) + ' طلبات — آخرهم ' + dateLabel(list[0].date || ''), list.length + ' orders — latest ' + dateLabel(list[0].date || '')) + '</p>' : '') +
+      '</div>' +
       '<div class="c-page-body">' +
         (list.length ? '<ul class="c-orders">' + list.map(function (o) {
           var st = ST[o.status] || ST.submitted;
           return '<li class="c-order"><span class="c-order-t"><b>' + esc(o.title || L('طلب', 'Order')) + '</b>' +
-            '<i>' + esc(o.date || '') + ' — ' + money(o.total) + '</i></span>' +
+            '<i>' + esc(dateLabel(o.date || '')) + ' — ' + money(o.total) + '</i></span>' +
             '<span class="c-badge c-badge-' + esc(o.status) + '">' + L(st[0], st[1]) + '</span></li>';
         }).join('') + '</ul>'
           : '<p class="c-empty">' + L('لا توجد طلبات بعد.', 'No orders yet.') + '</p>') +
@@ -1286,7 +1333,7 @@
     'c-specialists': { body: bodySpecialists, wire: function () {} },
     'c-provider': { body: bodyProvider, wire: function () {} },
     'c-explore': { body: bodyExplore, wire: wireExplore },
-    'c-profile': { body: bodyProfile, wire: wireTeam },
+    'c-profile': { body: bodyProfile, wire: wireProfile },
     'c-subscription': { body: bodySubscription, wire: wireSub },
     'c-provider-sub': { body: bodyProviderSub, wire: wireSub },
     'c-store': { body: bodyStore, wire: wireStore },
@@ -1317,11 +1364,17 @@
      الشاشات بتتسجل عليه تلقائيًا. لو مش موجودة، الدالة بترجع false
      والشاشات تفضل متاحة على window.ADAM_V6_EXT.
   */
+  /* تاب الشريط لكل شاشة عميل — بس الشاشات اللي جوّه تاب فعلًا (قرار المالك 8 ديسمبر) */
+  var SCREEN_NAV = {
+    'c-specialists': 'team', 'c-team': 'team', 'c-team-spec': 'team',
+    'c-provider': 'team', 'c-provider-sub': 'team'
+  };
   function registerIntoV6() {
     var reg = window.ADAMV6_SCREENS;
     if (!reg || typeof reg !== 'object') return false;
     Object.keys(SCREENS).forEach(function (id) {
       reg[id] = {
+        nav: SCREEN_NAV[id] || '',
         render: function (ctx) {
           var data = (ctx && ctx.data) || {}, state = (ctx && ctx.state) || {};
           if (state) { v6state = state; S.lang = state.lang || S.lang; }

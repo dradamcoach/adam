@@ -14,7 +14,7 @@
   transition:border-color .15s,background .15s;
 }
 .p6-in::placeholder{color:var(--v6-mut2)}
-.p6-in:focus{border-color:rgba(51,224,124,.45);background:rgba(51,224,124,.06)}
+.p6-in:focus{border-color:rgba(60,232,132,.45);background:rgba(60,232,132,.06)}
 .p6-in:disabled{opacity:.6}
 .p6-ta{resize:vertical;min-height:52px;line-height:1.6}
 .p6-sel{
@@ -33,7 +33,7 @@
   font-size:12.5px;font-weight:600;color:#a9c0cb;background:rgba(255,255,255,.045);
   border:1px solid var(--v6-line2);
 }
-.p6-chip.on{background:rgba(51,224,124,.16);color:#d6f7e6;border-color:rgba(51,224,124,.45)}
+.p6-chip.on{background:rgba(60,232,132,.16);color:#d6f7e6;border-color:rgba(60,232,132,.45)}
 .p6-chip i{display:inline-flex}
 .p6-chip i .v6-ico{width:11px;height:11px;stroke-width:2.6;opacity:.8}
 .p6-dist{margin:6px 0 8px}
@@ -103,7 +103,7 @@
 /* ---------- الأسبوع ---------- */
 .p6-week{background:rgba(255,255,255,.03);border:1px solid var(--v6-line2);border-radius:14px;padding:10px;margin:8px 0}
 .p6-week.is-deload{background:rgba(147,165,189,.09)}
-.p6-week.is-flash{box-shadow:0 0 0 2px rgba(51,224,124,.55);transition:box-shadow .3s}
+.p6-week.is-flash{box-shadow:0 0 0 2px rgba(60,232,132,.55);transition:box-shadow .3s}
 .p6-week-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .p6-week-h b{font-size:13.5px;font-weight:700}
 .p6-dates{font-size:11.5px;color:var(--v6-mut);direction:ltr;margin-inline-start:auto;letter-spacing:.2px}
@@ -134,9 +134,9 @@
   font-size:8.5px;color:var(--v6-mut);max-width:100%;padding:0 2px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.p6-day.has{background:rgba(51,224,124,.14);border-color:rgba(51,224,124,.40)}
+.p6-day.has{background:rgba(60,232,132,.14);border-color:rgba(60,232,132,.40)}
 .p6-day.has span{color:#bfeed6}
-.p6-day.today{box-shadow:inset 0 0 0 1.5px rgba(51,224,124,.75)}
+.p6-day.today{box-shadow:inset 0 0 0 1.5px rgba(60,232,132,.75)}
 .p6-week-meta{margin:8px 0 0;font-size:11.5px;color:var(--v6-mut2)}
 .p6-more{
   display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:8px;padding:8px;
@@ -165,7 +165,7 @@
 .p6-item > summary::-webkit-details-marker{display:none}
 .p6-item-sum{display:flex;gap:10px;padding:10px;cursor:pointer;align-items:flex-start}
 .p6-thumb{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:0 0 auto;border:1px solid var(--v6-line2);background:#08131c}
-.p6-thumb-ph{display:flex;align-items:center;justify-content:center;color:#5bf0a0;font-weight:700;font-size:16px;background:rgba(51,224,124,.10)}
+.p6-thumb-ph{display:flex;align-items:center;justify-content:center;color:#5bf0a0;font-weight:700;font-size:16px;background:rgba(60,232,132,.10)}
 .p6-item-t{flex:1;min-width:0}
 .p6-item-t b{display:block;font-size:14px;font-weight:700;line-height:1.55}
 .p6-item-t small{display:block;font-size:11.5px;color:var(--v6-mut);line-height:1.55;margin-top:2px}
@@ -174,7 +174,7 @@
   font-style:normal;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px;
   background:rgba(255,255,255,.06);border:1px solid var(--v6-line2);color:#b9cdd6;
 }
-.p6-tags i.comp{background:rgba(51,224,124,.12);border-color:rgba(51,224,124,.30);color:#a9ecc6}
+.p6-tags i.comp{background:rgba(60,232,132,.12);border-color:rgba(60,232,132,.30);color:#a9ecc6}
 .p6-tags i.grp{background:rgba(74,168,255,.14);border-color:rgba(74,168,255,.32);color:#b6dcff}
 .p6-item-purpose{display:block;font-size:11px;color:var(--v6-mut2);margin-top:4px;line-height:1.5}
 .p6-item-b{padding:0 10px 12px;border-top:1px solid rgba(255,255,255,.06)}
@@ -286,7 +286,7 @@
 .p6-hero2.is-static:active{transform:none}
 
 .p6-shot{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin:0 0 10px;
-  border-radius:22px;border:1.5px solid rgba(51,224,124,.34);text-align:start;color:inherit;font:inherit;
+  border-radius:22px;border:1.5px solid rgba(60,232,132,.34);text-align:start;color:inherit;font:inherit;
   background:linear-gradient(120deg,rgba(21,74,56,.95),rgba(9,26,22,.95))}
 .p6-shot .p6-shot-art{flex:0 0 auto;width:62px;height:62px;display:block}
 .p6-shot .p6-shot-art svg{width:100%;height:100%}
@@ -308,7 +308,7 @@
 .p6-shotk .p6-sk-art{display:block;width:54px;height:54px}
 .p6-shotk .p6-sk-art svg{width:100%;height:100%}
 .p6-shotk b{font-size:13.5px;font-weight:700}
-.p6-shotk.on{border-color:rgba(51,224,124,.75);background:rgba(32,176,104,.18)}
+.p6-shotk.on{border-color:rgba(60,232,132,.75);background:rgba(32,176,104,.18)}
 .p6-sheet-n{margin:0 0 12px;font-size:12.5px;line-height:1.55;color:var(--v6-mut);text-align:center}
 .p6-sheet .v6-btn[disabled]{opacity:.5}
 
@@ -346,14 +346,14 @@
 .p6-h2-meta{margin:0 0 12px;font-size:12.5px;line-height:1.6;color:var(--v6-mut)}
 .p6-h2-sub{margin:6px 0 14px;font-size:13px;line-height:1.65;color:var(--v6-mut)}
 .p6-h2-today{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:14px;
-  background:rgba(51,224,124,.08);font-size:13px;color:#cfe9dd}
+  background:rgba(60,232,132,.08);font-size:13px;color:#cfe9dd}
 .p6-h2-today .v6-ico{width:18px;height:18px;flex:0 0 auto;color:#5bf0a0}
 .p6-menu{padding:5px 6px}
 .p6-mrow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;background:none;border:0;
   border-radius:14px;text-align:start;color:inherit;font-family:inherit;cursor:pointer}
 .p6-mrow+.p6-mrow{border-top:1px solid rgba(255,255,255,.06)}
 .p6-mrow:active{background:rgba(255,255,255,.05)}
-.p6-mrow-i{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:12px;background:rgba(51,224,124,.12)}
+.p6-mrow-i{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border-radius:12px;background:rgba(60,232,132,.12)}
 .p6-mrow-i .v6-ico{width:19px;height:19px;color:#5bf0a0}
 .p6-mrow-t{min-width:0;flex:1}
 .p6-mrow-t b{display:block;font-size:15px;font-weight:700;color:#eafff4}
@@ -496,3 +496,29 @@
 .p6-chipwrap::before,.p6-chipwrap::after{content:'';position:absolute;top:0;bottom:0;pointer-events:none;z-index:3}
 .p6-chipwrap::before{left:0;width:60px;background:linear-gradient(to right,#060b17 0,#060b17 18px,rgba(6,11,23,0) 100%)}
 .p6-chipwrap::after{right:0;width:20px;background:linear-gradient(to left,#060b17 0%,rgba(6,11,23,0) 100%)}
+
+/* اسم الجلسة في شريط الأسبوع: سطرين بخط أصغر بدل القصّ بـ«…» */
+.p6-days .p6-day span{
+  font-size:9px;line-height:1.25;white-space:normal;text-overflow:clip;
+  display:block;overflow:visible;max-width:100%;word-break:break-word;
+}
+/* بداية الموسم كنص — مفيش حقل تاريخ أصلي */
+.p6-in-ro{display:flex;align-items:center;min-height:46px;padding:0 14px;box-sizing:border-box}
+/* قايمة جلسات الأسبوع */
+.p6-slist .p6-srow{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+.p6-slist .p6-srow:first-of-type{border-top:0}
+.p6-sd{flex:0 0 64px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-size:11px;color:var(--v6-mut)}
+.p6-sd b{font-size:11.5px;font-weight:700;color:#dfeee8}
+.p6-st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.p6-st b{font-size:13.5px;font-weight:600;color:#eaf6f1}
+.p6-st small{font-size:11.5px;color:var(--v6-mut)}
+.p6-srow.is-rest .p6-st b{color:var(--v6-mut);font-weight:400}
+.p6-sgo{flex:0 0 auto;background:none;border:0;padding:4px;color:var(--v6-mut);cursor:pointer}
+
+/* اسم المخطط: عرض الكارت كله وبيلفّ على كام سطر — مفيش قطع في نص كلمة */
+.p6-in-ro.p6-val{align-items:flex-start;height:auto;min-height:46px;padding:11px 14px;
+  line-height:1.55;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+.p6-ta{resize:none}
+
+/* آخر شاشة الموسم: المسافة تحت آخر كارت = ارتفاع الشريط + 24px بس، مش ضعفها */
+.p6-endpad.p6-endpad-sm{height:54px}

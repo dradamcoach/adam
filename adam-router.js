@@ -163,6 +163,21 @@
     }, true);
   }
 
+  /* هل الشاشة اترسمت فعلًا جوه الحاوية اللي في الصفحة؟ */
+  function homePainted(key) {
+    if (!host || !host.isConnected) return false;
+    var b = host.querySelector('.v6-body');
+    return !!(b && b.getAttribute('data-vh-screen') === key);
+  }
+  /* الحالة تقول الحقيقة: نفس علامة الرسم اللي الموديولات بتستخدمها */
+  function markHome(key) {
+    var b = host && host.querySelector('.v6-body');
+    if (b) b.setAttribute('data-xscreen', key);
+    /* «الرئيسية» نفسها حالتها تفضل home — الشاشات التانية بس هي اللي كانت
+       بتسيب state.screen على home وهي مش عليه */
+    if (API.state) API.state.screen = (key === 'home-layer') ? 'home' : key;
+  }
+
   function open(key) {
     refresh();
     var sc = S[key];
@@ -177,7 +192,19 @@
       homeName = key;
       setHomeGuard(true);
       origGo.call(API, baseOf(navKey), navKey);
-      try { H.go(key); return true; } catch (e) { /* نكمّل بمسارنا */ }
+      try { H.go(key); } catch (e) { /* نكمّل بمسارنا */ }
+      /* النجاح الكاذب: H.go بترسم في current.root بتاعها، ولو الحاوية اتفصلت
+         من الصفحة (شبكة الأمان بتشيلها) بترجع من غير ما ترسم حاجة — وإحنا
+         كنا بنرجّع true والعميل بيشوف الرئيسية. بنتأكد من الرسم نفسه. */
+      if (homePainted(key)) { markHome(key); return true; }
+      /* حاوية موجودة في الصفحة بس الطبقة مش مركّبة عليها: نركّبها ونعيد مرة */
+      try {
+        if (host && host.isConnected && typeof H.mount === 'function') {
+          H.mount(host, { screen: key, mounted: true, freeze: true });
+          if (homePainted(key)) { markHome(key); return true; }
+        }
+      } catch (e2) { /* تجاهل */ }
+      return false;
     }
     origGo.call(API, baseOf(navKey), navKey);
     return paint(key);
@@ -236,7 +263,13 @@
     closeModuleLayers();
     refresh();
     if (screen && ALIAS[screen]) screen = ALIAS[screen];
-    if (S[screen]) { setHomeGuard(homeOwns(screen)); open(screen); return API; }
+    if (S[screen]) {
+      setHomeGuard(homeOwns(screen));
+      /* open() بترجّع false لما مفيش حاجة اترسمت — بنقول للمستخدم بدل ما
+         نسيبه على الرئيسية وهو فاكر إن دوسه اشتغل */
+      if (open(screen) === false) return notice(screen);
+      return API;
+    }
     if (screen && !INTERNAL[screen]) {
       /* شاشة مش موجودة في أي سجل: تحذير في الكونسول، والتطبيق يفضل شغّال
          على الرئيسية بدل ما يفضل شاشة فاضية */

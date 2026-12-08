@@ -172,7 +172,7 @@ function daysLeft(end) {
 /* ---------------- الصور الرمزية ---------------- */
 function initials(name) {
   var parts = String(name || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return '؟';
+  if (!parts.length) return '';
   if (/[\u0600-\u06FF]/.test(parts[0].charAt(0))) return parts[0].charAt(0);
   return (parts[0].charAt(0) + (parts[1] ? parts[1].charAt(0) : '')).toUpperCase();
 }
@@ -183,6 +183,8 @@ function hue(text) {
 }
 function avatar(name, photo, cls) {
   if (photo) return '<span class="vs-av ' + (cls || '') + '"><img src="' + esc(photo) + '" alt=""></span>';
+  /* مفيش اسم = أيقونة محايدة بلون البراند، مش حرف «؟» على دايرة حمرا */
+  if (!initials(name)) return '<span class="vs-av vs-av-ph ' + (cls || '') + '" aria-hidden="true">' + ico('users') + '</span>';
   var c = hue(name);
   return '<span class="vs-av ' + (cls || '') + '" style="background:linear-gradient(150deg,hsl(' + c + ' 38% 26%),#101f28)">' +
     esc(initials(name)) + '</span>';
@@ -710,6 +712,22 @@ function heroBig(n, unit) {
   /* قاعدة آدم: أرقام عربية-هندية، أقصى حجم 30 بكسل، والوحدة جنبها على نفس السطر */
   return num(v) + ' <em>' + unit + '</em>';
 }
+/* عدد + وحدة: 1 و3+ رقم + كلمة، والمثنى كلمة لوحدها («فريقان»، «شكويان») زي قاعدة آدم */
+function heroNum(n, one, two, few, many) {
+  n = Number(n) || 0;
+  if (n === 2) return '<em>' + two + '</em>';
+  if (n >= 3 && n <= 10) return num(n) + ' <em>' + few + '</em>';
+  if (n >= 11) return num(n) + ' <em>' + many + '</em>';
+  return num(n) + ' <em>' + one + '</em>';
+}
+function playerWord(n) {
+  n = Number(n) || 0;
+  if (n === 1) return L('لاعب واحد', '1 player');
+  if (n === 2) return L('لاعبان', '2 players');
+  if (n <= 10) return L(num(n) + ' لاعبين', num(n) + ' players');
+  return L(num(n) + ' لاعبًا', num(n) + ' players');
+}
+function fmtNum(n) { return String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function dayWord(n) {
   n = Number(n) || 0;
   if (EN()) return n === 1 ? 'day' : 'days';
@@ -769,7 +787,7 @@ function viewTeamHub() {
     '<b>' + L('كل ما يدور حولك', 'Everyone around you') + '</b></div>' +
     '<div class="vs-top-a"><button type="button" class="vs-icbtn" data-act="open:soc-notif" aria-label="' + L('الإشعارات', 'Notifications') + '">' + ico('bell') +
     (S.notifUnread ? '<i class="vs-dot" aria-hidden="true"></i>' : '') + '</button></div></div>' +
-    hero('team', L('نظرة سريعة', 'At a glance'), heroBig(unread, heroWord(unread, L('محادثة', 'chat'), L('محادثات', 'chats'), L('محادثة', 'chats'))), line);
+    hero('team', L('نظرة سريعة', 'At a glance'), heroBig(unread, heroWord(unread, L('محادثة', 'chat'), L('محادثات', 'chats'), L('محادثة', 'chats'))), line, 'char-top');
   out += '<div class="vs-rows">';
   out += row(ico('chat'), L('الشات', 'Chat'),
     (S.threads || []).length ? L(numPlural((S.threads || []).length, 'محادثة', 'محادثتان', 'محادثات', 'محادثة', true),
@@ -784,7 +802,7 @@ function viewTeamHub() {
       num((S.live || []).length) + ' live') : L('لا يوجد تحدٍّ جارٍ', 'No live challenge'),
     'open:soc-challenges', '');
   out += row(ico('gift'), L('متجر النقاط', 'Points store'),
-    L(num(balance()) + ' نقطة', num(balance()) + ' pts'), 'open:soc-points', '');
+    L(fmtNum(balance()) + ' نقطة', fmtNum(balance()) + ' pts'), 'open:soc-points', '');
   out += row(ico('team'), L('فرق التمرين', 'Training teams'),
     (S.squads || []).length ? L(numPlural((S.squads || []).length, 'فريق', 'فريقان', 'فرق', 'فريق', true),
       num((S.squads || []).length) + ' teams') : L('لست في فريق', 'Not in a team'),
@@ -882,7 +900,7 @@ function bubble(m) {
 }
 function msgsHtml() {
   var list = S.msgs || [];
-  if (!list.length) return '<p class="vs-empty">' + L('لا توجد رسائل بعد. اكتب أول رسالة.', 'No messages yet. Write the first one.') + '</p>';
+  if (!list.length) return '<p class="vs-empty" style="margin:auto 0">' + L('لا توجد رسائل بعد. اكتب أول رسالة.', 'No messages yet. Write the first one.') + '</p>';
   var out = '', lastDay = '', prevWho = '';
   list.forEach(function (m) {
     var d = dayOf(m.createdAt);
@@ -1376,12 +1394,16 @@ async function loadComplaintsScreen() {
 }
 function viewComplaints() {
   var out = '<div class="vs-wrap">' + topBar(L('شكاواي', 'My complaints'), L('تصل إلى الإدارة مباشرة', 'Goes straight to the team'), '') +
-    hero('complaints', L('شكاواي', 'My complaints'), heroBig((S.complaints || []).length, heroWord((S.complaints || []).length, L('شكوى', 'filed'), L('شكاوى', 'filed'), L('شكوى', 'filed'))),
+    hero('complaints', L('شكاواي', 'My complaints'), heroNum((S.complaints || []).length, L('شكوى', 'filed'), L('شكويان', 'two filed'), L('شكاوى', 'filed'), L('شكوى', 'filed')),
       L('سُجّلت ووصلت إلى الإدارة', 'filed and sent to the team'));
   out += '<p class="vs-lbl">' + L('نوع الشكوى', 'Type') + '</p><div class="vs-chips">' +
     CMP_TYPES.map(function (t) {
       return '<button type="button" class="vs-chip' + (S.cmpType === t.k ? ' on' : '') + '" data-act="cmp:' + t.k + '">' + L(t.ar, t.en) + '</button>';
     }).join('') + '</div>';
+  out += '<p class="vs-lbl">' + L('تحتاج رد أسرع؟', 'Need a faster reply?') + '</p><div class="vs-chips">' +
+    '<button type="button" class="vs-chip' + (S.cmpMedical ? ' on' : '') + '" data-act="cmp-med">' +
+    L('شكوى طبية — رد سريع', 'Medical — fast reply') + '</button></div>';
+
   if (S.cmpType === 'coach' && (S.team || []).length) {
     out += '<p class="vs-lbl">' + L('عن مَن', 'About') + '</p><select class="vs-field" id="vs-cmp-about">' +
       '<option value="">' + L('بدون تحديد', 'Not specified') + '</option>' +
@@ -1389,8 +1411,6 @@ function viewComplaints() {
   }
   out += '<p class="vs-lbl">' + L('اكتب الشكوى', 'Write it') + '</p>' +
     '<textarea class="vs-field" id="vs-cmp-text" maxlength="1200" placeholder="' + L('اذكر ما حدث بالتفصيل…', 'What happened, in detail…') + '"></textarea>' +
-    '<div class="vs-actions" style="margin-top:10px"><button type="button" class="vs-chip' + (S.cmpMedical ? ' on' : '') + '" data-act="cmp-med">' +
-    L('شكوى طبية — رد سريع', 'Medical — fast reply') + '</button></div>' +
     '<div class="vs-actions"><button type="button" class="vs-btn" data-act="cmp-send">' + L('أرسل', 'Send') + '</button></div>' +
     '<p class="vs-msg" id="vs-cmp-msg"></p>';
   out += '<p class="vs-lbl">' + L('ما أرسلته', 'What you sent') + '</p>';
@@ -1446,8 +1466,8 @@ function viewConsult() {
 async function loadSquadsScreen() { S.squads = await loadSquads(); }
 function viewSquads() {
   var out = '<div class="vs-wrap">' + topBar(L('فرق التمرين', 'Training teams'), L('فريق يتدرّب معًا على البرنامج نفسه', 'One team, one program'), '') +
-    hero('squads', L('فرق التمرين', 'Training teams'), heroBig((S.squads || []).length,
-      heroWord((S.squads || []).length, L('فريق', 'team'), L('فرق', 'teams'), L('فريق', 'teams'))),
+    hero('squads', L('فرق التمرين', 'Training teams'), heroNum((S.squads || []).length,
+      L('فريق', 'team'), L('فريقان', 'two teams'), L('فرق', 'teams'), L('فريق', 'teams')),
       L('فريق أنت من أعضائه', 'teams you are in'));
   if (!(S.squads || []).length) {
     out += emptyState(L('أنت لست في فريق بعد. المدرب هو من يضيفك إلى الفريق.',
@@ -1455,14 +1475,28 @@ function viewSquads() {
   } else {
     out += '<div class="vs-rows">' + S.squads.map(function (sq) {
       var n = Array.isArray(sq.members) ? sq.members.length : 0;
-      return '<button type="button" class="vs-row" data-act="squad:' + esc(sq.id) + '">' +
+      var att = sq.attendance || 0;
+      var bits = [playerWord(n)];
+      if (sq.leader) bits.push(L('يقودها ' + sq.leader, 'Led by ' + sq.leader));
+      if (att) bits.push(L('حضور ' + num(att) + ' من ' + num(n), num(att) + ' of ' + num(n) + ' showed'));
+      var next = sq.next ? '<i class="vs-sq-next">' + L('التمرين الجاي ' + sq.next, 'Next ' + sq.next) + '</i>' : '';
+      return '<button type="button" class="vs-row vs-row-sq" data-act="squad:' + esc(sq.id) + '">' +
         '<span class="vs-av ic">' + ico('team') + '</span>' +
-        '<span class="vs-rt wrap2"><b>' + esc(sq.name || '') + '</b><small>' + L(num(n) + ' لاعب', num(n) + ' players') +
-        (sq.coachEmail ? ' · ' + L('مدرب الفريق', 'team coach') : '') + '</small></span>' +
+        '<span class="vs-rt"><b>' + esc(sq.name || '') + '</b><small>' + esc(bits.join(' · ')) + '</small>' + next + '</span>' +
         '<span class="vs-rv">' + ico('chevR') + '</span></button>';
     }).join('') + '</div>';
-    out += '<p class="vs-msg">' + L('تفاصيل الفريق والحضور ولوحة الصدارة في شاشة الفريق الكاملة.',
-      'Full team details, attendance and the board are in the team screen.') + '</p>';
+    var ranked = (S.squads || []).slice().sort(function (a, b) { return (b.attendance || 0) - (a.attendance || 0); });
+    out += '<div class="vs-sq-board"><p class="vs-lbl">' + L('ترتيب الحضور', 'Attendance board') + '</p>' +
+      ranked.map(function (sq, i) {
+        var m = Array.isArray(sq.members) ? sq.members.length : 0;
+        var att = sq.attendance || 0;
+        var pct = m ? Math.round(att * 100 / m) : 0;
+        return '<div class="vs-sq-line' + (i === 0 && pct ? ' top' : '') + '">' +
+          '<span class="vs-sq-rank">' + num(i + 1) + '</span>' +
+          '<span class="vs-sq-t"><b>' + esc(sq.name || '') + '</b>' +
+          '<span class="vs-sq-bar"><i style="width:' + pct + '%"></i></span></span>' +
+          '<span class="vs-sq-pct">' + num(pct) + '%</span></div>';
+      }).join('') + '</div>';
   }
   return out + '</div>';
 }
@@ -1624,10 +1658,18 @@ function paint() {
     '<div class="vs-actions"><button type="button" class="vs-btn ghost" data-act="back">' + L('رجوع', 'Back') + '</button></div></div></div>';
   else if (S.error) body = '<p class="vs-msg err" style="padding:14px 0">' + esc(S.error) + '</p>' + body;
   if (S.threadMenu && S.screen === 'soc-thread') body += threadMenu();
+  if (S.loadErr) body = errBar() + body;
   if (ROUTE.inRouter && ROUTE.root) { ROUTE.root.innerHTML = body; afterPaint(); return; }
   var h = showHost();
   h.innerHTML = '<div class="v6-body vs-body">' + body + '</div>';
   afterPaint();
+}
+/* شريط علوي ثابت: حتى لو التحميل فشل، الشاشة لازم تفضل شاشة فيها رجوع */
+function errBar() {
+  return '<header class="vs-ph">' +
+    '<button type="button" class="vs-back" data-act="back" aria-label="' + L('رجوع', 'Back') + '">' + ico('back') + '</button>' +
+    '<span class="vs-ph-ic">' + ico('chat') + '</span>' +
+    '<div class="vs-ph-t"><b>' + L('فريقي والمجتمع', 'Team & community') + '</b></div></header>';
 }
 function threadMenu() {
   var blocked = isBlocked(S.thread || {});
@@ -1637,6 +1679,8 @@ function threadMenu() {
     '<button type="button" class="vs-btn ghost" data-act="thread-menu">' + L('إغلاق', 'Close') + '</button></div>';
 }
 function afterPaint() {
+  var nv = document.querySelector('.vs-nav');
+  if (nv) document.documentElement.style.setProperty('--vs-navh', nv.offsetHeight + 'px');
   var box = document.getElementById('vs-msgs');
   if (box) box.scrollTop = box.scrollHeight;
   var file = document.getElementById('vs-file');

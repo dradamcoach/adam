@@ -40,7 +40,7 @@
 .vs-rows{display:flex;flex-direction:column;margin:6px 0 0}
 .vs-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.055);width:100%;text-align:start}
 .vs-row:last-child{border-bottom:0}
-.vs-row.on{background:linear-gradient(90deg,rgba(51,224,124,.10),rgba(51,224,124,0));border-radius:14px;padding-inline:10px;margin-inline:-10px}
+.vs-row.on{background:linear-gradient(90deg,rgba(60,232,132,.10),rgba(60,232,132,0));border-radius:14px;padding-inline:10px;margin-inline:-10px}
 .vs-av{width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
   font-size:17px;font-weight:700;color:#eafaf3;background:linear-gradient(150deg,#1f5a4a,#10222c);
   border:1px solid rgba(120,255,205,.18);overflow:hidden}
@@ -64,11 +64,11 @@
 .vs-chips::-webkit-scrollbar{display:none}
 .vs-chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--v6-mut);
   border:1px solid var(--v6-line2);background:rgba(255,255,255,.035)}
-.vs-chip.on{color:#04211a;background:linear-gradient(180deg,#3ce884,#1fbb63);border-color:transparent;font-weight:700}
+.vs-chip.on{color:#04211a;background:var(--v6-green);border-color:transparent;font-weight:700}
 
 /* ---------- الأزرار ---------- */
 .vs-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:15px;
-  font-size:15px;font-weight:700;color:#04211a;background:linear-gradient(180deg,#3ce884,#1fbb63);
+  font-size:15px;font-weight:700;color:#04211a;background:var(--v6-green);
   box-shadow:0 10px 24px rgba(35,200,115,.22)}
 .vs-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vs-btn.ghost{background:rgba(255,255,255,.06);color:var(--v6-txt);border:1px solid var(--v6-line2);box-shadow:none}
@@ -80,7 +80,7 @@
 .vs-field{width:100%;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.05);
   border:1px solid var(--v6-line2);color:var(--v6-txt);font-size:14.5px;font-family:inherit}
 .vs-field::placeholder{color:var(--v6-mut2)}
-textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
+textarea.vs-field{min-height:96px;resize:none;line-height:1.6}
 .vs-lbl{display:block;font-size:13px;color:var(--v6-mut);margin:14px 2px 7px}
 .vs-msg{font-size:13px;color:var(--v6-mut);margin:10px 2px;min-height:18px}
 .vs-msg.ok{color:var(--v6-green)}
@@ -95,7 +95,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 .vs-thread{display:flex;flex-direction:column;gap:3px;padding:10px 0 6px}
 .vs-day{display:flex;justify-content:center;margin:14px 0 10px}
 .vs-day span{font-size:13px;color:var(--v6-mut);background:rgba(255,255,255,.06);padding:4px 12px;border-radius:999px}
-.vs-bub{max-width:82%;padding:9px 12px 7px;border-radius:16px;font-size:14.5px;line-height:1.5;position:relative;
+.vs-bub{max-width:82%;padding:10px 13px 8px;border-radius:16px;font-size:15px;line-height:1.62;position:relative;
   background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.06);align-self:flex-start;border-start-start-radius:6px}
 .vs-bub.mine{align-self:flex-end;background:linear-gradient(160deg,#1d6b4d,#16543d);border-color:rgba(60,232,132,.22);
   border-start-start-radius:16px;border-end-end-radius:6px}
@@ -113,7 +113,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
   background:linear-gradient(180deg,rgba(6,14,20,0),rgba(6,14,20,.9) 40%);margin-top:auto}
 .vs-composer .vs-field{padding:12px 14px;border-radius:22px}
 .vs-send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(180deg,#3ce884,#1fbb63);color:#04211a}
+  background:var(--v6-green);color:#04211a}
 .vs-send svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- الستوري ---------- */
@@ -151,7 +151,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 
 /* ---------- التقدم ---------- */
 .vs-track{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
-.vs-track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3ce884,#1fbb63)}
+.vs-track i{display:block;height:100%;border-radius:4px;background:var(--v6-green)}
 .vs-track i.hit{background:linear-gradient(90deg,#ffe08a,#f0b429)}
 .vs-kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--v6-mut);margin-top:6px}
 
@@ -178,7 +178,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 .vs-nav-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vs-nav-item b{font-size:10.5px;font-weight:600}
 .vs-nav-item.on{color:var(--v6-green)}
-.vs-nav-item.on svg{filter:drop-shadow(0 0 8px rgba(51,224,124,.55))}
+.vs-nav-item.on svg{filter:drop-shadow(0 0 8px rgba(60,232,132,.55))}
 
 /* ---------- لوحة الإجراءات السريعة ---------- */
 .vs-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 8px}
@@ -275,7 +275,8 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
   background:linear-gradient(180deg,rgba(8,19,28,0),rgba(8,19,28,.97) 40%)}
 
 /* 4) شرائح الشكوى كانت بتتقص من الجناب */
-.vs-chips{flex-wrap:wrap;overflow:visible;padding-bottom:10px}
+.vs-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:10px}
+.vs-chips>*{flex:0 0 auto;white-space:nowrap}
 
 /* 5) بادج الرسايل الجديدة كان ملزوق في الحد */
 .vs-row{padding-inline-end:6px}
@@ -284,8 +285,8 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 /* 6) هيدر مضغوط 56 بكسل بدل الهيرو 272 */
 .vs-ph{display:flex;align-items:center;gap:10px;padding:6px 2px 8px;min-height:56px}
 .vs-ph-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(150deg,rgba(51,224,124,.18),rgba(51,224,124,.04));
-  border:1px solid rgba(51,224,124,.22)}
+  background:linear-gradient(150deg,rgba(60,232,132,.18),rgba(60,232,132,.04));
+  border:1px solid rgba(60,232,132,.22)}
 .vs-ph-ic svg{width:18px;height:18px;stroke:var(--v6-green);fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round}
 .vs-ph-t{flex:1;min-width:0}
@@ -318,7 +319,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 .v6-app .vs-hero-shade{position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(8,19,28,.42) 0%,rgba(8,19,28,.05) 34%,rgba(8,19,28,.55) 68%,var(--v6-bg2) 100%)}
 .v6-app .vs-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.055);width:100%;text-align:start}
-.v6-app .vs-row.on{background:linear-gradient(90deg,rgba(51,224,124,.10),rgba(51,224,124,0));border-radius:14px;padding-inline:10px;margin-inline:-10px}
+.v6-app .vs-row.on{background:linear-gradient(90deg,rgba(60,232,132,.10),rgba(60,232,132,0));border-radius:14px;padding-inline:10px;margin-inline:-10px}
 .v6-app .vs-av{width:46px;height:46px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
   font-size:17px;font-weight:700;color:#eafaf3;background:linear-gradient(150deg,#1f5a4a,#10222c);
   border:1px solid rgba(120,255,205,.18);overflow:hidden}
@@ -329,9 +330,9 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 .v6-app .vs-badge.top{background:linear-gradient(180deg,#ffe08a,#f0b429)}
 .v6-app .vs-chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--v6-mut);
   border:1px solid var(--v6-line2);background:rgba(255,255,255,.035)}
-.v6-app .vs-chip.on{color:#04211a;background:linear-gradient(180deg,#3ce884,#1fbb63);border-color:transparent;font-weight:700}
+.v6-app .vs-chip.on{color:#04211a;background:var(--v6-green);border-color:transparent;font-weight:700}
 .v6-app .vs-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:15px;
-  font-size:15px;font-weight:700;color:#04211a;background:linear-gradient(180deg,#3ce884,#1fbb63);
+  font-size:15px;font-weight:700;color:#04211a;background:var(--v6-green);
   box-shadow:0 10px 24px rgba(35,200,115,.22)}
 .v6-app .vs-btn.ghost{background:rgba(255,255,255,.06);color:var(--v6-txt);border:1px solid var(--v6-line2);box-shadow:none}
 .v6-app .vs-btn.sm{width:auto;padding:9px 14px;font-size:13px;border-radius:12px}
@@ -348,7 +349,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 .v6-app .vs-composer{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;padding:10px 0 4px;
   background:linear-gradient(180deg,rgba(6,14,20,0),rgba(6,14,20,.9) 40%);margin-top:auto}
 .v6-app .vs-send{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(180deg,#3ce884,#1fbb63);color:#04211a}
+  background:var(--v6-green);color:#04211a}
 .v6-app .vs-viewer{position:absolute;inset:0;z-index:40;background:#04090d;display:flex;flex-direction:column}
 .v6-app .vs-vclose{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
 .v6-app .vs-track{height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
@@ -365,8 +366,8 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
   background-size:200% 100%;animation:vs-shimmer 1.3s infinite}
 .v6-app .vs-wrap{padding-bottom:0;min-height:calc(100dvh - 6px);flex:1 1 auto;box-sizing:border-box}
 .v6-app .vs-ph-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(150deg,rgba(51,224,124,.18),rgba(51,224,124,.04));
-  border:1px solid rgba(51,224,124,.22)}
+  background:linear-gradient(150deg,rgba(60,232,132,.18),rgba(60,232,132,.04));
+  border:1px solid rgba(60,232,132,.22)}
 .v6-app .vs-stat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:2px 2px 10px;
   border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:8px}
 
@@ -379,7 +380,7 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .v6-app .vs-thread{flex:1 1 auto;min-height:0;overflow-y:auto}
 .v6-app .vs-composer{position:sticky;bottom:0;z-index:20}
-.v6-app .vs-chips{flex-wrap:wrap;overflow:visible}
+.v6-app .vs-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
 .v6-app .vs-msg:empty{display:none}
 
 /* مسار الراوتر: مفيش .vs-body ولا نافبار بتاعي — النافبار بتاع v6 تحت */
@@ -423,3 +424,45 @@ textarea.vs-field{min-height:96px;resize:vertical;line-height:1.55}
 /* سطر الأرقام: مساحة كافية للتنوين تحت الحروف (جارٍ · تحدٍّ) */
 .v6-app .vs-stat span{font-size:13px;line-height:1.85;padding-bottom:2px}
 .v6-app .vs-row small{font-size:13.5px;line-height:1.85;padding-bottom:3px}
+
+.vs-av.vs-av-ph{background:rgba(60,232,132,.12);color:#3ce884;display:flex;align-items:center;justify-content:center}
+.vs-av.vs-av-ph .v6-ico{width:52%;height:52%}
+
+/* الهيرو: الصورة خلفية تحت النص — نقص من فوق عند الراس بدل ما نقطعها في نص الجسم */
+.vs-hero img{ height:170px; max-height:none; object-fit:cover; object-position:50% 6%; }
+
+/* بادج غير المقروء: يبقى inline جوه الاسم، مش بلوك بعرض السطر */
+.v6-app .vs-rt b .vs-unread{display:inline-grid;vertical-align:middle;margin-inline-start:7px}
+
+/* آخر رسالة في الشات تفضل فوق الكومبوزر مش تحته */
+.v6-app .vs-thread{padding-bottom:72px}
+
+/* الهيرو بصورة الشخصية: الرأس كامل مش مقصوص من التاج */
+.vs-hero.char-top img{object-position:50% 12%}
+/* شاشة المحادثة: الكومبوزر يقف على النافبار مش على مسافة منه */
+.vs-wrap:has(.vs-thread){padding-bottom:0}
+.vs-wrap:has(.vs-thread) .vs-top{position:sticky;top:0;z-index:45;
+  background:linear-gradient(180deg,rgba(6,11,23,.98) 60%,rgba(6,11,23,.86));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vs-wrap:has(.vs-thread) .vs-thread{padding-bottom:92px}
+.vs-wrap:has(.vs-thread) .vs-composer{position:fixed;left:0;right:0;bottom:var(--vs-navh,78px);max-width:430px;margin:0 auto;
+  z-index:59;padding:10px 16px 10px;box-sizing:border-box}
+.vs-wrap:has(.vs-thread) #vs-thread-msg{margin:4px 16px 0}
+
+/* صف الفريق: الحضور والتمرين الجاي واللي بيقود */
+.vs-row-sq .vs-rt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vs-row-sq .vs-sq-next{font-size:11.5px;font-style:normal;font-weight:600;color:var(--v6-green)}
+
+/* شريط الشرائح: قصّة ناعمة على الحرف بدل قطع حاد في حرف الشاشة */
+.vs-chips{-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%)}
+/* لوحة حضور الفرق أسفل شاشة الفرق */
+.vs-sq-board{margin-top:20px;border-top:1px solid rgba(255,255,255,.07);padding-top:8px}
+.vs-sq-line{display:flex;align-items:center;gap:12px;padding:11px 2px}
+.vs-sq-rank{width:20px;text-align:center;font-size:13px;font-weight:800;color:var(--v6-mut)}
+.vs-sq-line.top .vs-sq-rank{color:var(--v6-green)}
+.vs-sq-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.vs-sq-t b{font-size:14px;font-weight:700}
+.vs-sq-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.vs-sq-bar i{display:block;height:100%;border-radius:3px;background:var(--v6-green)}
+.vs-sq-pct{font-size:12.5px;font-weight:700;color:var(--v6-mut);min-width:34px;text-align:end}

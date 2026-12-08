@@ -238,6 +238,115 @@
     return true;
   }
 
+  /* ---------------- لوحة الالتزام (المدرب) ----------------
+     نفس حساب الطبقة القديمة بالحرف (adam-coach.js/adherenceFor):
+       score = (أيام التمرين + أيام تسجيل الطعام) / (عدد الأيام × 2) × 100
+       ساكت = آخر نشاط أقدم من 3 أيام · متعثر = أقل من 50 · وإلا منتظم */
+  var ADH_DAYS = 7, ADH_SILENT = 3;
+  var adhCache = { at: 0, rows: [] };
+
+  function adhDates(n) {
+    var out = [], now = new Date();
+    for (var i = n - 1; i >= 0; i--) {
+      var d = new Date(now.getTime() - i * 86400000);
+      out.push(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2));
+    }
+    return out;
+  }
+
+  function adhDaysAgo(stamp) {
+    if (!stamp) return null;
+    var t = new Date(String(stamp) + 'T00:00:00');
+    if (isNaN(t.getTime())) return null;
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    return Math.round((now.getTime() - t.getTime()) / 86400000);
+  }
+
+  function adhRow(email, c, pr, fl, ck, dates) {
+    var history = (pr && Array.isArray(pr.history)) ? pr.history : [];
+    var days = (fl && fl.days) ? fl.days : {};
+    var trained = 0, logged = 0, waterSum = 0, waterDays = 0, last = null;
+    dates.forEach(function (st) {
+      var didTrain = history.indexOf(st) !== -1;
+      var e = days[st];
+      var didLog = !!(e && ((e.eaten && e.eaten.length) || (e.extra && e.extra.length)));
+      var didWater = !!(e && Number(e.water) > 0);
+      if (didTrain) trained += 1;
+      if (didLog) logged += 1;
+      if (didWater) { waterSum += Number(e.water) || 0; waterDays += 1; }
+      if (didTrain || didLog || didWater) last = st;
+    });
+    var silence = last ? adhDaysAgo(last) : null;
+    var score = Math.round(((trained + logged) / (dates.length * 2)) * 100);
+    var state = 'active';
+    if (silence === null || silence > ADH_SILENT) state = 'silent';
+    else if (score < 50) state = 'slipping';
+
+    /* آخر تمرين من سجل الجلسات — بيستخدمه الكارت لو موجود */
+    var lastEx = null;
+    var sess = pr && pr.sessions;
+    if (Array.isArray(sess) && sess.length) {
+      var s = sess[sess.length - 1] || {};
+      /* شكل الجلسة الحقيقي (makeSession في adam-progress.js): entry.ex = [{lib, k, n, s}]
+         مفيش فيه eq ولا imgPath — فبنسيبه فاضي، والشاشة بتحط صورة «أدوات أخرى» بدل ما تخمّن. */
+      var items = s.ex || s.items || [];
+      if (items.length) {
+        var it = items[0] || {};
+        lastEx = { ar: it.n || it.ar || it.name || '', eq: '', imgPath: '' };
+      }
+    }
+    var waiting = !!(ck && ck.plus && ck.plus.waiting);
+    return {
+      email: email,
+      name: c.name || c.fullName || '',
+      photo: c.photo || c.photoURL || '',
+      sport: c.sport || '',
+      trainedDays: trained,
+      loggedDays: logged,
+      waterMl: waterDays ? Math.round(waterSum / waterDays) : 0,
+      silence: silence,
+      waiting: waiting,
+      unread: Number(c.unread) || 0,
+      health: Array.isArray(c.health) ? c.health : [],
+      score: score,
+      state: state,
+      last: lastEx
+    };
+  }
+
+  async function loadAdherence(force) {
+    if (!force && adhCache.at && (Date.now() - adhCache.at) < 120000) return adhCache.rows;
+    var x = await ctx();
+    if (!x.user) return [];
+    var me = String(x.user.email || '').toLowerCase();
+    if (!me) return [];
+    var F = x.F, db = x.db, dates = adhDates(ADH_DAYS);
+    var snap;
+    try {
+      snap = await F.getDocs(F.query(F.collection(db, 'clients'), F.where('coachEmail', '==', me)));
+    } catch (e) { return []; }
+    var rows = [];
+    for (var i = 0; i < snap.docs.length; i++) {
+      var d = snap.docs[i], c = d.data() || {}, email = d.id;
+      var pr = null, fl = null, ck = null;
+      try { var s1 = await F.getDoc(F.doc(db, 'progress', email)); pr = s1.exists() ? s1.data() : null; } catch (e1) {}
+      try { var s2 = await F.getDoc(F.doc(db, 'foodlog', email)); fl = s2.exists() ? s2.data() : null; } catch (e2) {}
+      try { var s3 = await F.getDoc(F.doc(db, 'checkins', email)); ck = s3.exists() ? s3.data() : null; } catch (e3) {}
+      if (!pr && !fl) { rows.push(adhRow(email, c, pr, fl, ck, dates)); rows[rows.length - 1].state = 'unknown'; }
+      else rows.push(adhRow(email, c, pr, fl, ck, dates));
+    }
+    var rank = { silent: 0, slipping: 1, unknown: 2, active: 3 };
+    rows.sort(function (a, b) {
+      var r = (rank[a.state] || 3) - (rank[b.state] || 3);
+      if (r) return r;
+      var s = (b.silence || 0) - (a.silence || 0);
+      if (s) return s;
+      return (a.score || 0) - (b.score || 0);
+    });
+    adhCache = { at: Date.now(), rows: rows };
+    return rows;
+  }
+
   window.AdamV6Data = {
     load: load,
     pick: pick,
@@ -248,6 +357,8 @@
     finishSession: finishSession,
     patchLatest: patchLatest,
     setActual: setActual,
+    loadAdherence: loadAdherence,
+    email: function () { return cache.email || ''; },
     get docs() { return cache.docs; }
   };
 })();

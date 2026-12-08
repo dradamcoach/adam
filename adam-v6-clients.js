@@ -128,6 +128,15 @@
       '.v6c-kv b{color:var(--v6-txt,#f2f6fb);font-weight:700;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
       '.v6c-kv span{flex:0 0 auto}'
     ].join('\n');
+    el.textContent += '\n#v6c-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}' +
+      '\n#v6c-chips::-webkit-scrollbar{display:none}' +
+      '\n#v6c-chips{-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%)}' +
+      '\n#v6c-chips>*{flex:0 0 auto;white-space:nowrap}' +
+      '\n#v6c-list .v6c-bd{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;' +
+      'background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#cfd9e6;font-size:11.5px;font-weight:700;flex:0 0 auto}' +
+      '\n#v6c-list .v6c-bd .v6-ico{width:12px;height:12px}' +
+      '\n#v6c-list .v6c-bd b{font-size:11.5px;font-weight:800}' +
+      '\n#v6c-list .v6c-bd.inj{background:rgba(255,122,106,.15);border-color:rgba(255,122,106,.45);color:#ff9c8f}';
     document.head.appendChild(el);
   }
 
@@ -141,6 +150,13 @@
   }
 
   async function load(force) {
+    /* معاينة بس: الهارنس بيحط داتا تجريبية هنا. شيلها وترجع لـFirestore زي الأصل. */
+    if (window.__ADAM_CLIENTS_MOCK) {
+      var M = window.__ADAM_CLIENTS_MOCK;
+      C.list = M.list || []; C.counts = M.counts || {}; C.act = M.act || {};
+      C.at = Date.now(); C.loading = false; C.error = null; paint();
+      return;
+    }
     if (C.loading) return;
     if (!force && C.list && Date.now() - C.at < TTL) return;
     C.loading = true; C.error = null; paint();
@@ -302,11 +318,13 @@
   function rowHtml(r) {
     var name = r.c.name;
     var initial = String(name).trim().charAt(0) || '؟';
-    var meta = [sportLabel(r.c.sport), r.a ? r.a.text : 'جارٍ قراءة النشاط'].filter(Boolean).join(' · ');
-    var badge = r.p.total
-      ? '<span class="v6-badge' + (r.p.injury ? '' : '') + '" title="' + esc(r.p.injury ? 'بلاغ إصابة بانتظار الرد' : 'طلب بانتظار الرد') + '">' +
-        (r.p.total > 9 ? '9+' : r.p.total) + '</span>'
-      : '';
+    var meta = [sportLabel(r.c.sport), r.a ? r.a.text : 'لا نشاط مسجّل'].filter(Boolean).join(' · ');
+    var badge = '';
+    if (r.p.total) {
+      badge = '<span class="v6-badge v6c-bd' + (r.p.injury ? ' inj' : '') + '" title="' +
+        esc(r.p.injury ? 'بلاغ إصابة بانتظار الرد' : 'طلب بانتظار الرد') + '">' +
+        (r.p.injury ? warnIco() : msgIco()) + '<b>' + (r.p.total > 9 ? '9+' : r.p.total) + '</b></span>';
+    }
     var row = '<button type="button" class="v6-row' + (S.open === r.c.email ? ' on' : '') + '" data-v6c-row="' + esc(r.c.email) + '">' +
       '<span class="v6-av">' + esc(initial) + '</span>' +
       '<span class="v6-rt"><b>' + esc(name) + '</b><small>' + esc(meta) + '</small></span>' +
@@ -330,7 +348,7 @@
       return '<div class="v6-empty"><b>جارٍ تحميل العملاء…</b><p>بنقرا قائمة عملائك من حسابك.</p></div>';
     }
     var warn = C.error
-      ? '<div class="v6-warn">' + warnIco() + '<span>تعذّرت قراءة قائمة العملاء. اتأكد من الاتصال وجرّب تاني.</span>' +
+      ? '<div class="v6-warn">' + warnIco() + '<span>تعذّرت قراءة قائمة العملاء. تأكد من الاتصال وجرّب مرة أخرى.</span>' +
         '<button type="button" class="v6-btn" data-v6c="reload">إعادة المحاولة</button></div>'
       : '';
     var all = rows();
@@ -352,6 +370,11 @@
       '<circle cx="17" cy="9.2" r="2.6"></circle><path d="M16 14.2c2.3.2 4 1.8 4.5 4.3"></path></svg>';
   }
 
+  function msgIco() {
+    return '<svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M20 15.5a2 2 0 0 1-2 2H8l-4 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"></path></svg>';
+  }
+
   function warnIco() {
     return '<svg class="v6-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
       '<path d="M12 4l8.5 15h-17z"></path><path d="M12 9.5v4"></path><path d="M12 16.4v.1"></path></svg>';
@@ -362,11 +385,9 @@
 
   function render(ctx) {
     ctxRef = ctx;
-    var tag = C.list ? cnt(C.list.length, 'عميل واحد', 'عميلان', 'عملاء', 'عميل') : 'جارٍ التحميل';
     return '<div class="v6-head"><div class="v6-hl"><small>لوحة المدرب</small><h1>عملائي</h1></div>' +
-      '<span class="v6-tag" id="v6c-tag" style="font-size:11.5px;color:var(--v6-mut,#93a5bd);' +
-      'border:1px solid var(--v6-line2,rgba(140,180,200,.18));border-radius:999px;padding:4px 10px">' + esc(tag) + '</span>' +
-      '<button type="button" class="v6-back" data-v6c="reload" aria-label="تحديث القائمة">' + svgRefresh() + '</button>' +
+      '<span class="v6-count" id="v6c-tag">' + (C.list ? cnt(C.list.length, 'عميل واحد', 'عميلان', 'عملاء', 'عميل') : '') + '</span>' +
+      '<button type="button" class="v6-refresh" data-v6c="reload" aria-label="تحديث القائمة">' + svgRefresh() + '</button>' +
       '</div>' +
       '<div id="v6c-kpis">' + kpis() + '</div>' +
       '<div class="v6-search">' + svgSearch() +
@@ -384,7 +405,7 @@
     var l = rootEl.querySelector('#v6c-list');
     if (l) l.innerHTML = listHtml();
     var tg = rootEl.querySelector('#v6c-tag');
-    if (tg && C.list) tg.textContent = cnt(C.list.length, 'عميل واحد', 'عميلان', 'عملاء', 'عميل');
+    if (tg) tg.textContent = C.list ? cnt(C.list.length, 'عميل واحد', 'عميلان', 'عملاء', 'عميل') : '';
     latin(rootEl);
   }
 

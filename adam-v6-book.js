@@ -202,16 +202,16 @@
     var mins = Math.max(0, Math.floor((Date.now() - t) / 60000));
     if (mins < 1) return L('الآن', 'now');
     if (mins < 60) {
-      return L('منذ ' + arCount(mins, 'دقيقة واحدة', 'دقيقتين', 'دقائق', 'دقيقة'),
+      return L('منذ ' + arCount(mins, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة'),
         arCount(mins, '1 minute ago', '2 minutes ago', 'minutes ago', 'minutes ago'));
     }
     var h = Math.floor(mins / 60);
     if (h < 24) {
-      return L('منذ ' + arCount(h, 'ساعة واحدة', 'ساعتين', 'ساعات', 'ساعة'),
+      return L('منذ ' + arCount(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'),
         arCount(h, '1 hour ago', '2 hours ago', 'hours ago', 'hours ago'));
     }
     var d = Math.floor(h / 24);
-    return L('منذ ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'),
+    return L('منذ ' + arCount(d, 'يوم', 'يومين', 'أيام', 'يوم'),
       arCount(d, '1 day ago', '2 days ago', 'days ago', 'days ago'));
   }
   function statusLabel(k) {
@@ -1165,8 +1165,7 @@
     var key = classCoverKey(cls), sport = String(cls.sport || cls.sportId || '');
     if (key) list.push('assets/v6/book/c-' + key + '.jpg');
     if (sport) list.push('assets/v6/sp/' + sport + '.jpg');
-    list.push('assets/v6/sp/general.jpg');
-    return list;
+    return list; /* مفيش صورة للكلاس = بلوك لوني نضيف، مش صورة عامة مش بتاعت الكلاس */
   }
   /* غلاف بملء العرض، الصورة كاملة من غير قص، والاسم فوقها */
   function classHeroImg(cls) {
@@ -1178,8 +1177,9 @@
   function cdHero(d, o, sub) {
     var list = coverCandidates(d, o);
     return '<div class="bk-cd-hero">' + cdTop(d) +
-      '<img src="' + esc(list[0]) + '" alt="" data-cv="' + esc(list.join('|')) +
-      '" data-ci="0" onerror="bkCoverErr(this)">' +
+      (list.length
+        ? '<img src="' + esc(list[0]) + '" alt="" data-cv="' + esc(list.join('|')) + '" data-ci="0" onerror="bkCoverErr(this)">'
+        : '<div class="bk-cd-noimg" aria-hidden="true"></div>') +
       '<div class="bk-cd-hero-t">' +
         (sub ? '<small>' + esc(sub) + '</small>' : '') +
         '<h1>' + esc(d.name || L('تفاصيل الكلاس', 'Class details')) + '</h1>' +
@@ -1819,7 +1819,7 @@
     hint: function () { return L('لتصلك حتى عندما يكون البرنامج مغلقًا.', 'So they reach you even when the app is closed.'); },
     on: function () { return L('الإشعارات مفعّلة على هذا الجهاز', 'Notifications are on for this device'); },
     denied: function () {
-      return L('الإشعارات محظورة في المتصفح. فعّلها من إعدادات الموقع (علامة القفل بجانب العنوان)، ثم عُد واضغط مجددًا.',
+      return L('الإشعارات محظورة في المتصفح. فعّلها من إعدادات الموقع (علامة القفل بجانب العنوان)، ثم ارجع واضغط مجددًا.',
         'Notifications are blocked in the browser. Allow them from the site settings (the lock next to the address), then come back and tap again.');
     },
     ios: function () {

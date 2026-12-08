@@ -625,7 +625,7 @@
 
   function screenSoon(what) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + L('خطوة', 'Step') + '</small><h1>' + what + '</h1></div>' +
-      '<button type="button" class="v6-back" data-back="1">' + ico('chev') + '</button></div>' +
+      '<button type="button" class="v6-back" data-back="1">' + ico('chevR') + '</button></div>' +
       steps(what === L('الرياضة', 'Sport') ? 'sport' : 'tools') +
       '<div class="v6-soon"><b>' + L('هذه الشاشة في الدور القادم', 'This screen is next in line') + '</b>' +
       '<span>' + L('بنبنيها بنفس الشكل بعد ما تشوف العضلة والرئيسية.', 'We build it in the same style once you have seen the home and muscle screens.') + '</span></div>';
@@ -2252,7 +2252,11 @@
   function initials(name) {
     var parts = String(name || '').trim().split(/[\s.\-_]+/).filter(Boolean);
     if (!parts.length) return '·';
-    return (parts[0].charAt(0) + (parts[1] ? '\u2009' + parts[1].charAt(0) : '')).toUpperCase();
+    /* الحرفين من نفس الأبجدية: عربي + لاتيني في دايرة واحدة بيطلع «عA» */
+    var ar = /[\u0600-\u06FF]/.test(parts[0].charAt(0));
+    var same = parts.filter(function (p) { return /[\u0600-\u06FF]/.test(p.charAt(0)) === ar; });
+    if (!same.length) same = parts;
+    return (same[0].charAt(0) + (same[1] ? '\u2009' + same[1].charAt(0) : '')).toUpperCase();
   }
 
   function loadCoaches() {
@@ -3230,6 +3234,10 @@
           var img = e.target;
           if (!img || img.tagName !== 'IMG' || img.dataset.phDone) return;
           img.dataset.phDone = '1';
+          /* الصورة ممكن تكون اتحمّلت بعد الخطأ (الـonerror بيصلّح الـsrc)، فبنستنى
+             دورة واحدة ونشوف naturalWidth قبل ما نستبدلها — ما نضيّعش صورة سليمة. */
+          setTimeout(function () {
+          if (img.naturalWidth > 0) { img.dataset.phDone = ''; return; }
           var label = (img.getAttribute('alt') || '').trim().charAt(0) || '·';
           var r = img.getBoundingClientRect ? img.getBoundingClientRect() : { width: 0, height: 0 };
           var w = Math.round(r.width || 0), h = Math.round(r.height || 0);
@@ -3242,13 +3250,14 @@
           ph.setAttribute('aria-hidden', 'true');
           if (w < 120) { ph.style.width = w + 'px'; ph.style.height = (h || w) + 'px'; ph.style.minHeight = '0'; }
           ph.style.maxWidth = '100%';
-          ph.textContent = label;
+          ph.textContent = (w >= 120 ? '' : label); /* الكبيرة: مساحة فاضية بدل نقطة غريبة */
           /* بنخفي الصورة وبنحط البديل جنبها بدل ما نشيلها من الـDOM —
              كود تاني ممكن يكون ماسك نفس العنصر ويقع لو اتشال */
           if (img.parentNode) {
             img.style.display = 'none';
             img.parentNode.insertBefore(ph, img.nextSibling);
           }
+          }, 60);
         }, true);
       }
       loadCounts();

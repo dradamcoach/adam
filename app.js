@@ -123,7 +123,6 @@ const EXERCISE_IMAGE_MAX_SIDE = 360;
 
 const TEXT = {
   ar: {
-    tagline: 'منصة التدريب والتأهيل والتغذية',
     anat3d_title: 'التشريح ثلاثي الأبعاد',
     anat3d_close: 'إغلاق',
     biomech_title: 'مكتبة البيوميكانيك',
@@ -3080,7 +3079,6 @@ const TEXT = {
   },
 
   en: {
-    tagline: 'Training, Rehab & Nutrition Platform',
     anat3d_title: '3D Anatomy',
     anat3d_close: 'Close',
     biomech_title: 'Biomechanics library',

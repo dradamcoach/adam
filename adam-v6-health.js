@@ -96,7 +96,8 @@
     stop: '<circle cx="12" cy="12" r="8.4"/><path d="M8 12h8"/>',
     search: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/>',
     flag: '<path d="M6 4v16"/><path d="M6 5.6h11l-1.8 3.4L17 12.4H6"/>',
-    target: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3"/>'
+    target: '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3"/>',
+    gear: '<path d="M4 9v6M2.5 9v6M20 9v6M21.5 9v6"/><path d="M7 7v10M17 7v10"/><path d="M7 12h10"/>'
   };
   function ico(n, cls) {
     return '<svg class="v6-ico ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>';
@@ -122,7 +123,7 @@
   }
   function errorCard(err) {
     return '<section class="v6-card vh-warn"><div class="v6-card-h"><b>' + ico('warn') + ' ' + L('تعذّر تحميل البيانات', 'Could not load your data') + '</b></div>' +
-      '<p class="v6-hint">' + esc((err && err.message) || L('أعد المحاولة بعد لحظة.', 'Try again in a moment.')) + '</p>' +
+      '<p class="v6-hint">' + L('تعذّر الاتصال بالخادم. بياناتك محفوظة كما هي، وأعد المحاولة بعد لحظة.', 'Could not reach the server. Your data is safe; try again in a moment.') + '</p>' +
       '<button type="button" class="v6-btn sm" data-vh-act="retry">' + L('أعد المحاولة', 'Try again') + '</button></section>';
   }
   function disclaim(text) {
@@ -377,6 +378,21 @@
       var items = activeItems(h, HC);
       var cyc = cycleActive(h);
       var out = '';
+
+      /* علامات التوقّف العامة — بتظهر لكل عميل حتى اللي من غير حالات مسجّلة.
+         النص حرفي من شاشة «الأمان والصحة» القديمة، مش معاد صياغته. */
+      out += '<section class="v6-card vh-stopcard"><div class="v6-card-h"><b>' + ico('warn') + ' ' +
+        L('علامات التوقّف', 'Stop signs') + '</b></div><div class="vh-list">' +
+        [
+          L('ألم في الصدر أو ضيق نفس', 'Chest pain or shortness of breath'),
+          L('دوخة أو إغماء', 'Dizziness or fainting'),
+          L('ألم مفصل حاد لا يزول', 'Sharp joint pain that does not settle'),
+          L('تنميل أو ضعف في طرف', 'Numbness or weakness in a limb')
+        ].map(function (x) {
+          return '<div class="vh-row"><span class="vh-av s34" style="background:rgba(255,107,107,.16);color:#ffb3b3">' + ico('warn') + '</span><span class="vh-rt"><b style="white-space:normal">' + esc(x) + '</b></span></div>';
+        }).join('') + '</div><p class="vh-note">' +
+        L('إذا حدث أي من ذلك: أوقف التمرين وتواصل مع فريقك أو الطبيب.', 'If any of these happen: stop training and contact your team or doctor.') +
+        '</p></section>';
 
       if (needsClearance(h, HC)) {
         var cs = clearanceStatus(h);
@@ -682,7 +698,7 @@
   }
 
   S['medlib'] = {
-    nav: 'food', ar: 'المكتبة الطبية', en: 'Medical library',
+    nav: 'today', ar: 'المكتبة الطبية', en: 'Medical library',
     render: function (ctx) { if (ctx) CTX = ctx;
       return head(L('المكتبة الطبية', 'Medical library'), L('من فريقك الطبي', 'From your medical team')) +
         '<div class="vh" data-vh-body="medlib">' + loadingCard() + '</div>';
@@ -1088,7 +1104,7 @@
        sports.js                                    → أسماء الرياضات
        supplement-library.js + supplements-extra.js → المكملات
      ============================================================ */
-  var hub = { d: null, loading: null, kind: 'all', q: '', id: '' };
+  var hub = { d: null, loading: null, kind: 'all', cat: '', q: '', id: '' };
   var supp = { d: null, loading: null, cat: '', q: '', id: '' };
 
   function tr(v) { return !v ? '' : (isAr() ? (v.ar || v.en || '') : (v.en || v.ar || '')); }
@@ -1125,17 +1141,26 @@
       import('./library/hub-defs.js'),
       import('./library/tactics.js'), import('./library/tactics-b.js'),
       import('./library/sport-rules.js'), import('./library/sport-rules-b.js'), import('./library/sport-rules-c.js'),
-      import('./sports.js')
+      import('./sports.js'),
+      import('./library/tests-general.js'), import('./library/tests-sport.js'),
+      import('./library/equipment.js')
     ]).then(function (r) {
       var defs = r[0] || {};
       var kinds = {}, secs = {}, sports = {};
+      var testCats = {}, equipCats = {}, ratings = {};
       (defs.TACTIC_KINDS || []).forEach(function (k) { kinds[k.id] = k; });
       (defs.RULE_SECTIONS || []).forEach(function (k) { secs[k.id] = k; });
+      (defs.TEST_CATEGORIES || []).forEach(function (c) { testCats[c.id] = c; });
+      (defs.EQUIP_CATEGORIES || []).forEach(function (c) { equipCats[c.id] = c; });
+      (defs.TEST_RATINGS || []).forEach(function (c) { ratings[c.id] = c; });
       ((r[6] && r[6].SPORTS) || []).forEach(function (s) { sports[s.id] = s; });
       hub.d = {
         kinds: kinds, secs: secs, sports: sports,
+        testCats: testCats, equipCats: equipCats, ratings: ratings,
         tactics: [].concat((r[1] && r[1].SPORT_TACTICS) || [], (r[2] && r[2].SPORT_TACTICS_B) || []),
-        rules: [].concat((r[3] && r[3].SPORT_RULES) || [], (r[4] && r[4].SPORT_RULES_B) || [], (r[5] && r[5].SPORT_RULES_C) || [])
+        rules: [].concat((r[3] && r[3].SPORT_RULES) || [], (r[4] && r[4].SPORT_RULES_B) || [], (r[5] && r[5].SPORT_RULES_C) || []),
+        tests: [].concat((r[7] && r[7].SPORT_TESTS_GENERAL) || [], (r[8] && r[8].SPORT_TESTS_SPORT) || []),
+        equipment: (r[9] && r[9].SPORT_EQUIPMENT) || []
       };
       hub.loading = null;
       return hub.d;
@@ -1146,26 +1171,61 @@
   function hubSportName(d, id) { var s = d.sports[id]; return s ? (tr(s) || id) : (id || ''); }
   function hubKindName(d, id) { var k = d.kinds[id]; return k ? tr(k) : (id || ''); }
 
+  function hubSportTag(d, list) {
+    var arr = list || [];
+    if (!arr.length || arr[0] === 'all') return L('كل الرياضات', 'All sports');
+    return hubSportName(d, arr[0]);
+  }
+
   function hubRows(d) {
     var q = hub.q.trim().toLowerCase();
     var rows = [];
-    if (hub.kind !== 'rules') {
-      d.tactics.forEach(function (t) {
+    var k = hub.kind;
+    function on(kk) { return k === 'all' || k === kk; }
+    if (on('tactics')) {
+      (d.tactics || []).forEach(function (t) {
         rows.push({
-          id: t.id, name: tr(t.name), ic: 'target',
+          id: t.id, name: tr(t.name), ic: 'target', k: 'tactics',
           meta: [hubSportName(d, t.sport), hubKindName(d, t.kind), lvlWord(t.level)].filter(Boolean).join(' · ')
         });
       });
     }
-    if (hub.kind !== 'tactics') {
-      d.rules.forEach(function (r) {
+    if (on('rules')) {
+      (d.rules || []).forEach(function (r) {
         rows.push({
-          id: r.id, name: hubSportName(d, r.sport), ic: 'flag',
+          id: r.id, name: hubSportName(d, r.sport), ic: 'flag', k: 'rules',
           meta: L('قوانين ومقاسات', 'Rules & measurements') + ' · ' + secsLabel((r.sections || []).length)
         });
       });
     }
+    if (on('tests')) {
+      (d.tests || []).forEach(function (x) {
+        if (hub.cat && x.category !== hub.cat) return;
+        rows.push({
+          id: x.id, name: tr(x.name), ic: 'check', k: 'tests',
+          meta: [d.testCats && d.testCats[x.category] ? tr(d.testCats[x.category]) : '',
+            hubSportTag(d, x.sports)].filter(Boolean).join(' · ')
+        });
+      });
+    }
+    if (on('equip')) {
+      (d.equipment || []).forEach(function (x) {
+        if (hub.cat && x.category !== hub.cat) return;
+        rows.push({
+          id: x.id, name: tr(x.name), ic: 'gear', k: 'equip',
+          meta: [d.equipCats && d.equipCats[x.category] ? tr(d.equipCats[x.category]) : '', hubSportTag(d, x.sports)].filter(Boolean).join(' · ')
+        });
+      });
+    }
     if (q) rows = rows.filter(function (x) { return (x.name + ' ' + x.meta).toLowerCase().indexOf(q) !== -1; });
+    /* «الكل»: نخلط الأنواع والرياضات بدل سبع صفوف من نوع واحد */
+    if (k === 'all') {
+      var b = { tests: [], equip: [], rules: [], tactics: [] }, order = ['tests', 'equip', 'rules', 'tactics'];
+      rows.forEach(function (r) { (b[r.k] || []).push(r); });
+      var mix = [], go = true;
+      while (go) { go = false; order.forEach(function (kk) { if (b[kk].length) { mix.push(b[kk].shift()); go = true; } }); }
+      rows = mix;
+    }
     return rows;
   }
 
@@ -1181,7 +1241,35 @@
   }
 
   function hubCats(d) {
-    return [['all', L('الكل', 'All')], ['rules', L('القوانين والمقاسات', 'Rules')], ['tactics', L('الجمل والخطط', 'Tactics')]];
+    return [['all', L('الكل', 'All')], ['tests', L('الاختبارات', 'Tests')], ['equip', L('الأدوات', 'Equipment')],
+      ['rules', L('القوانين والمقاسات', 'Rules')], ['tactics', L('الجمل والخطط', 'Plays & tactics')]];
+  }
+
+  /* تصنيفات الاختبارات/الأدوات كتيرة (14–15)، فبتكون سطر واحد بيتسحب بالأفقي بدل ما تأخد 6 صفوف فوق القائمة. */
+  function catChips(list, active, act) {
+    return '<div class="vh-chips" style="flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px">' +
+      list.map(function (c) {
+        return '<button type="button" style="flex:0 0 auto;white-space:nowrap"' + (c[0] === active ? ' class="on"' : '') +
+          ' data-vh-act="' + (act || 'cat') + '" data-cat="' + esc0(c[0]) + '">' + esc(c[1]) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function hubCatChips(d) {
+    if (hub.kind === 'tests') {
+      var out = [['', L('كل التصنيفات', 'All categories')]];
+      Object.keys(d.testCats || {}).forEach(function (k) {
+        if ((d.tests || []).some(function (x) { return x.category === k; })) out.push([k, tr(d.testCats[k])]);
+      });
+      return out;
+    }
+    if (hub.kind === 'equip') {
+      var o = [['', L('كل التصنيفات', 'All categories')]];
+      Object.keys(d.equipCats || {}).forEach(function (k) {
+        if ((d.equipment || []).some(function (x) { return x.category === k; })) o.push([k, tr(d.equipCats[k])]);
+      });
+      return o;
+    }
+    return [];
   }
 
   async function paintHub(box, again) {
@@ -1190,11 +1278,16 @@
     try { d = await loadHub(); }
     catch (e) { box.innerHTML = errorCard(e); return; }
 
-    var total = hubRows({ kinds: d.kinds, secs: d.secs, sports: d.sports, tactics: d.tactics, rules: d.rules }).length;
+    var k0 = hub.kind, c0 = hub.cat;
+    hub.kind = 'all'; hub.cat = '';
+    var total = hubRows(d).length;
+    hub.kind = k0; hub.cat = c0;
+    var cats = hubCatChips(d);
     box.innerHTML =
-      head(L('مكتبة الرياضة', 'Sport library'), L('القوانين والجمل والخطط', 'Rules, plays & plans'), { back: 'home' }) +
+      head(L('مكتبة الرياضة', 'Sport library'), L('التمارين', 'Exercises'), { back: 'home' }) +
       libBig(total, L('في المكتبة', 'in the library')) +
-      libChips(hubCats(d), hub.kind, 'kind') +
+      catChips(hubCats(d), hub.kind, 'kind') +
+      (cats.length ? catChips(cats, hub.cat) : '') +
       libFind('q', hub.q, L('ابحث بالاسم أو الرياضة', 'Search by name or sport')) +
       '<div data-vh-list>' + hubListHtml(d) + '</div>';
 
@@ -1207,7 +1300,8 @@
       if (x) x.hidden = !hub.q;
     };
     box.__vhH.clearq = function () { hub.q = ''; again(); };
-    box.__vhH.kind = function (el) { hub.kind = el.getAttribute('data-cat') || 'all'; again(); };
+    box.__vhH.kind = function (el) { hub.kind = el.getAttribute('data-cat') || 'all'; hub.cat = ''; again(); };
+    box.__vhH.cat = function (el) { hub.cat = el.getAttribute('data-cat') || ''; again(); };
   }
 
   S['hub'] = {
@@ -1218,7 +1312,84 @@
     onMount: function (root, ctx) { if (ctx) CTX = ctx; mountBody(root, 'hub', paintHub); }
   };
 
+  function kvRow(label, value) {
+    if (!value) return '';
+    return '<div class="vh-kv"><b>' + esc(label) + '</b><span>' + esc(value) + '</span></div>';
+  }
+
+  function ltr(v) {
+    return '<span dir="ltr" style="unicode-bidi:isolate">' + esc0(v) + '</span>';
+  }
+
+  /* الخطوات المرقمة بتتقسم لقائمة حقيقية: الأقواس الملتصقة بالرقم كانت بتتقلب في العربي وتنفصل عنه. */
+  function numberedParts(t) {
+    var v = String(t || '').trim();
+    if (!/^\s*\d{1,2}\)\s/.test(v)) return [];
+    var parts = v.split(/\s*\d{1,2}\)\s*/).filter(function (x) { return x && x.trim(); });
+    return parts.length >= 2 ? parts : [];
+  }
+
+  function stepsBlock(label, text) {
+    var parts = numberedParts(text);
+    if (!parts.length) return kvRow(label, text);
+    return '<div class="v6-sec"><span>' + esc(label) + '</span></div><ol class="vh-steps">' +
+      parts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+  }
+
+  function hubTestHtml(d, x) {
+    var cat = d.testCats && d.testCats[x.category] ? tr(d.testCats[x.category]) : '';
+    var out = head(tr(x.name), cat, { back: 'hub' });
+    var tags = [];
+    if (x.unit) tags.push(esc(L('الوحدة', 'Unit')) + ' ' + ltr(x.unit));
+    if (x.better === 'lower') tags.push(esc(L('الأقل أفضل', 'Lower is better')));
+    else if (x.better === 'higher') tags.push(esc(L('الأعلى أفضل', 'Higher is better')));
+    if (tags.length) out += '<div class="vh-tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
+    out += '<div class="vh-kvs">' +
+      kvRow(L('لمن', 'For'), tr(x.population)) +
+      kvRow(L('بيقيس', 'Measures'), tr(x.measures)) +
+      kvRow(L('الأدوات', 'Equipment'), (x.equipment || []).map(tr).filter(Boolean).join(' · ')) +
+      '</div>' +
+      stepsBlock(L('الخطوات', 'Protocol'), tr(x.protocol));
+    (x.norms || []).forEach(function (n) {
+      var sub = esc(tr(n.group));
+      if (n.age) sub += ' · ' + ltr(n.age[0] + '–' + n.age[1]) + ' ' + esc(L('سنة', 'y'));
+      if (n.sex && n.sex !== 'any') sub += ' · ' + esc(n.sex === 'male' ? L('رجال', 'Men') : L('نساء', 'Women'));
+      out += '<div class="v6-sec"><span>' + sub + '</span></div><div class="vh-kvs">' +
+        (n.bands || []).map(function (b) {
+          var r = d.ratings && d.ratings[b.r];
+          var range = (b.min != null && b.max != null) ? b.min + ' – ' + b.max : (b.min != null ? '≥ ' + b.min : '< ' + b.max);
+          var dot = r ? '<i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:' + r.color + '"></i>' : '';
+          return '<div class="vh-kv"><b>' + dot + esc(r ? tr(r) : b.r) + '</b><span>' + ltr(range) + '</span></div>';
+        }).join('') + '</div>';
+    });
+    if (x.source) out += '<p class="vh-src">' + ico('book') + '<span>' + esc(x.source) + '</span></p>';
+    if (tr(x.notes)) {
+      var np = numberedParts(tr(x.notes));
+      out += '<div class="v6-sec"><span>' + esc(L('ملاحظات', 'Notes')) + '</span></div>' +
+        (np.length ? '<ol class="vh-steps">' + np.map(function (x2) { return '<li>' + esc(x2) + '</li>'; }).join('') + '</ol>'
+          : '<p class="vh-p">' + esc(tr(x.notes)) + '</p>');
+    }
+    return out;
+  }
+
+  function hubEquipHtml(d, x) {
+    var cat = d.equipCats && d.equipCats[x.category] ? tr(d.equipCats[x.category]) : '';
+    var out = head(tr(x.name), cat, { back: 'hub' });
+    var sports = (x.sports || []).map(function (s) { return s === 'all' ? L('كل الرياضات', 'All sports') : hubSportName(d, s); }).filter(Boolean);
+    if (sports.length) out += '<div class="vh-tags">' + sports.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
+    out += '<div class="vh-kvs">' +
+      kvRow(L('الاستخدام', 'Use'), tr(x.use)) +
+      kvRow(L('المقاسات والمواصفات', 'Specs'), tr(x.specs)) +
+      kvRow(L('الأمان', 'Safety'), tr(x.safety)) +
+      '</div>';
+    return out;
+  }
+
   function hubItemHtml(d, id) {
+    var tx = (d.tests || []).filter(function (x) { return x.id === id; })[0];
+    if (tx) return hubTestHtml(d, tx);
+    var eq = (d.equipment || []).filter(function (x) { return x.id === id; })[0];
+    if (eq) return hubEquipHtml(d, eq);
     var t = d.tactics.filter(function (x) { return x.id === id; })[0];
     if (t) {
       var out = head(tr(t.name), hubSportName(d, t.sport), { back: 'hub' });
@@ -1292,11 +1463,25 @@
 
   function suppRows(d) {
     var q = supp.q.trim().toLowerCase();
-    return d.items.filter(function (x) {
+    var list = d.items.filter(function (x) {
       if (supp.cat && x.cat !== supp.cat) return false;
       if (!q) return true;
       return (suppName(x) + ' ' + tr(x.use) + ' ' + suppCatName(d, x.cat)).toLowerCase().indexOf(q) !== -1;
     });
+    /* «الكل»: نخلط التصنيفات بدل ما القايمة تبان كلها بروتينات */
+    if (!supp.cat && !q) {
+      var b = {}, order = Object.keys(d.cats || {});
+      list.forEach(function (x) { (b[x.cat] = b[x.cat] || []).push(x); });
+      var mix = [], go = true;
+      while (go) { go = false; order.forEach(function (k) { if (b[k] && b[k].length) { mix.push(b[k].shift()); go = true; } }); }
+      list = mix;
+    }
+    return list;
+  }
+
+  /* أرقام لاتينية معزولة جوّه نص عربي — نفس اللي بيحصل في باقي الشاشات */
+  function isoNum(s) {
+    return String(s).replace(/[0-9]+/g, function (d) { return '<span dir="ltr" style="unicode-bidi:isolate">' + d + '</span>'; });
   }
 
   function suppListHtml(d) {
@@ -1304,9 +1489,8 @@
     if (!rows.length) return libEmpty(L('لا توجد نتيجة', 'Nothing found'), L('اختر كلمة أخرى أو تصنيفًا آخر.', 'Try another word or another category.'));
     return '<div class="v6-list">' + rows.map(function (x) {
       var g = suppGrade(d, x.grade);
-      return '<button type="button" class="v6-row" data-vh-go="suppitem" data-vh-arg="' + esc(x.id) + '">' +
-        '<span class="v6-av">' + ico('drop') + '</span>' +
-        '<span class="v6-rt"><b>' + esc(suppName(x)) + '</b><small>' + esc(suppCatName(d, x.cat) + (g ? ' · ' + g : '')) + '</small></span>' +
+      return '<button type="button" class="v6-row supp-plain" data-vh-go="suppitem" data-vh-arg="' + esc(x.id) + '">' +
+        '<span class="v6-rt"><b>' + isoNum(esc(suppName(x))) + '</b><small>' + esc(suppCatName(d, x.cat) + (g ? ' · ' + g : '')) + '</small></span>' +
         '<span class="v6-rv">' + ico('chev') + '</span></button>';
     }).join('') + '</div>';
   }
@@ -1330,7 +1514,7 @@
       head(L('المكملات والفيتامينات', 'Supplements & vitamins'), L('مكتبة تعليمية', 'Educational library'), { back: 'home' }) +
       disclaim(L(DISC_SUPP, DISC_SUPP_EN)) +
       libBig(suppRows({ cats: d.cats, grades: d.grades, items: d.items }).length, L('في المكتبة', 'in the library')) +
-      libChips(suppCats(d), supp.cat, 'cat') +
+      catChips(suppCats(d), supp.cat) +
       libFind('q', supp.q, L('ابحث عن مكمل أو فيتامين', 'Search a supplement or vitamin')) +
       '<div data-vh-list>' + suppListHtml(d) + '</div>';
 

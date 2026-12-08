@@ -641,13 +641,13 @@
   }
   function art(kind) {
     var g = '<defs><linearGradient id="vha-' + kind + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a3d"/><stop offset="1" stop-color="#0b1a20"/></linearGradient></defs>';
-    var base = '<rect x="1" y="1" width="102" height="80" rx="16" fill="url(#vha-' + kind + ')" stroke="rgba(51,224,124,.22)"/>';
+    var base = '<rect x="1" y="1" width="102" height="80" rx="16" fill="url(#vha-' + kind + ')" stroke="rgba(60,232,132,.22)"/>';
     var body = '';
-    if (kind === 'empty') body = '<path d="M30 56c0-10 9-18 22-18s22 8 22 18" stroke="#33e07c" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="9" stroke="#33e07c" stroke-width="2.6" fill="none"/><path d="M22 66h60" stroke="rgba(51,224,124,.35)" stroke-width="2.6" stroke-linecap="round"/>';
-    if (kind === 'search') body = '<circle cx="46" cy="38" r="14" stroke="#33e07c" stroke-width="2.8" fill="none"/><path d="M57 49 68 60" stroke="#33e07c" stroke-width="2.8" stroke-linecap="round"/><path d="M28 64h48" stroke="rgba(51,224,124,.3)" stroke-width="2.6" stroke-linecap="round"/>';
-    if (kind === 'friends') body = '<circle cx="42" cy="36" r="9" stroke="#33e07c" stroke-width="2.6" fill="none"/><circle cx="63" cy="40" r="7" stroke="#4aa8ff" stroke-width="2.4" fill="none"/><path d="M28 62c2-9 8-13 14-13s12 4 14 13" stroke="#33e07c" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 60c1-6 5-9 9-9s8 3 9 9" stroke="#4aa8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    if (kind === 'empty') body = '<path d="M30 56c0-10 9-18 22-18s22 8 22 18" stroke="#3ce884" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="9" stroke="#3ce884" stroke-width="2.6" fill="none"/><path d="M22 66h60" stroke="rgba(60,232,132,.35)" stroke-width="2.6" stroke-linecap="round"/>';
+    if (kind === 'search') body = '<circle cx="46" cy="38" r="14" stroke="#3ce884" stroke-width="2.8" fill="none"/><path d="M57 49 68 60" stroke="#3ce884" stroke-width="2.8" stroke-linecap="round"/><path d="M28 64h48" stroke="rgba(60,232,132,.3)" stroke-width="2.6" stroke-linecap="round"/>';
+    if (kind === 'friends') body = '<circle cx="42" cy="36" r="9" stroke="#3ce884" stroke-width="2.6" fill="none"/><circle cx="63" cy="40" r="7" stroke="#4aa8ff" stroke-width="2.4" fill="none"/><path d="M28 62c2-9 8-13 14-13s12 4 14 13" stroke="#3ce884" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 60c1-6 5-9 9-9s8 3 9 9" stroke="#4aa8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
     if (kind === 'trophy') body = '<path d="M40 26h24v12a12 12 0 0 1-24 0z" stroke="#ffb03a" stroke-width="2.6" fill="none"/><path d="M40 30h-6v4a8 8 0 0 0 6 7M64 30h6v4a8 8 0 0 1-6 7" stroke="#ffb03a" stroke-width="2.4" fill="none"/><path d="M52 50v8M44 64h16" stroke="#ffb03a" stroke-width="2.6" stroke-linecap="round"/>';
-    if (kind === 'teams') body = '<circle cx="36" cy="36" r="8" stroke="#4aa8ff" stroke-width="2.5" fill="none"/><circle cx="58" cy="34" r="8" stroke="#33e07c" stroke-width="2.5" fill="none"/><circle cx="74" cy="40" r="6" stroke="#4aa8ff" stroke-width="2.2" fill="none"/><path d="M24 62c2-8 7-12 12-12s10 4 12 12M48 60c2-7 6-10 10-10s9 3 10 10M66 58c1-5 4-7 8-7s7 2 8 7" stroke="rgba(51,224,124,.8)" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    if (kind === 'teams') body = '<circle cx="36" cy="36" r="8" stroke="#4aa8ff" stroke-width="2.5" fill="none"/><circle cx="58" cy="34" r="8" stroke="#3ce884" stroke-width="2.5" fill="none"/><circle cx="74" cy="40" r="6" stroke="#4aa8ff" stroke-width="2.2" fill="none"/><path d="M24 62c2-8 7-12 12-12s10 4 12 12M48 60c2-7 6-10 10-10s9 3 10 10M66 58c1-5 4-7 8-7s7 2 8 7" stroke="rgba(60,232,132,.8)" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
     return '<svg class="vh-empty-art" viewBox="0 0 104 82" aria-hidden="true">' + g + base + body + '</svg>';
   }
   function empty(kind, title, text, goTo, goLabel) {
@@ -1343,7 +1343,7 @@
       '<div class="vh-dots">' + steps.map(function (s) { return '<i class="' + (s.done ? 'done' : '') + (s.now ? ' now' : '') + '"></i>'; }).join('') + '</div>' +
       '<div class="vh-list">' + steps.map(function (s, i) {
         return '<button type="button" class="vh-row" data-vh-old="' + (s.icon === 'camera' || s.icon === 'mail' ? 'chat' : 'training') + '">' +
-          '<span class="vh-av s34" style="background:' + (s.done ? 'rgba(51,224,124,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (s.done ? '#8dffc4' : '#9fb6bf') + '">' +
+          '<span class="vh-av s34" style="background:' + (s.done ? 'rgba(60,232,132,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (s.done ? '#8dffc4' : '#9fb6bf') + '">' +
           (s.done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">' + IC.check + '</svg>' : num(i + 1)) + '</span>' +
           '<span class="vh-rt"><b>' + esc(lang() === 'en' ? s.en : s.ar) + '</b><small>' + L('يوم ' + num(i + 1), 'Day ' + num(i + 1)) + '</small></span>' +
           (s.now ? '<span class="vh-pill">' + L('اليوم', 'Today') + '</span>' : '') + ic('chevR', 'vh-chev') + '</button>';
@@ -1359,7 +1359,7 @@
       '<div class="vh-kpi"><b>' + (e.streak ? num(e.streak) : '<em class="vh-kpi-w">' + L('لم يبدأ', 'Not started') + '</em>') + '</b><small>' + L('سلسلة أيام', 'Day streak') + '</small></div>' +
       '<div class="vh-kpi"><b>' + (e.weekStars ? num(e.weekStars) : '<em class="vh-kpi-w">' + L('لا شيء', 'None') + '</em>') + '</b><small>' + L('نجوم الأسبوع', 'Week stars') + '</small></div></div>' +
       '<div class="vh-list">' + e.items.map(function (it) {
-        return '<div class="vh-row"><span class="vh-av s34" style="background:' + (it.done ? 'rgba(51,224,124,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (it.done ? '#8dffc4' : '#9fb6bf') + '">' +
+        return '<div class="vh-row"><span class="vh-av s34" style="background:' + (it.done ? 'rgba(60,232,132,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (it.done ? '#8dffc4' : '#9fb6bf') + '">' +
           (it.done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">' + IC.check + '</svg>' : '·') + '</span>' +
           '<span class="vh-rt"><b>' + L(it.ar, it.en) + '</b></span><span class="vh-pill">' + it.text + '</span></div>';
       }).join('') + '</div>' +
@@ -1383,7 +1383,7 @@
               : (x.future ? L('قادم', 'Upcoming') : L('فائت', 'Missed'))));
         var sub = x.done ? ((d.workout && d.workout.title) || L('تمرين مكتمل', 'Completed workout'))
           : x.plan ? ((d.workout && d.workout.title) || L('تمرين مخطّط', 'Planned workout')) : L('يوم راحة', 'Rest day');
-        return '<div class="vh-row"><span class="vh-av s34" style="background:' + (x.done ? 'rgba(51,224,124,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (x.done ? '#8dffc4' : '#9fb6bf') + '">' +
+        return '<div class="vh-row"><span class="vh-av s34" style="background:' + (x.done ? 'rgba(60,232,132,.18)' : 'rgba(255,255,255,.06)') + ';color:' + (x.done ? '#8dffc4' : '#9fb6bf') + '">' +
           (x.done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">' + IC.check + '</svg>' : esc(x.label)) + '</span>' +
           '<span class="vh-rt"><b>' + esc(L('يوم ' + x.label, x.label)) + '</b><small>' + esc(sub) + '</small></span>' +
           '<span class="vh-pill' + (x.done ? ' on' : '') + '">' + esc(state) + '</span></div>';
@@ -1457,7 +1457,7 @@
     ];
     return head(L('جولة سريعة', 'Quick tour'), L('5 خطوات في دقيقة', '5 steps in a minute')) +
       '<div class="vh-list">' + steps.map(function (s, i) {
-        return '<div class="vh-row"><span class="vh-av s34" style="background:rgba(51,224,124,.16);color:#8dffc4">' + num(i + 1) + '</span>' +
+        return '<div class="vh-row"><span class="vh-av s34" style="background:rgba(60,232,132,.16);color:#8dffc4">' + num(i + 1) + '</span>' +
           '<span class="vh-rt"><b style="white-space:normal">' + esc(s) + '</b></span></div>';
       }).join('') + '</div>' +
       '<button type="button" class="vh-more" data-vh-old="tour">' + L('ابدأ الجولة في التطبيق', 'Start the tour in the app') + ic('chevR') + '</button>';
@@ -1561,7 +1561,7 @@
   }
   /* مفاتيح ليها شاشة v6 عندنا — تُفتح داخليًا بدل أي مسار قديم */
   var V6_KEY = {
-    anatomy: 'anatomy', biomech: 'biomech', mechanics: 'mechanics', verify: 'verify', safety: 'safety',
+    anatomy: 'anatomy', biomech: 'biomech', mechanics: 'mechanics', verify: 'verify',
     library: 'library', search: 'search', specialists: 'specialists', tiles: 'tiles', friends: 'friends',
     competitions: 'competitions', teams: 'teams', course: 'course', trial: 'trial', week: 'week',
     commit: 'commit', daysum: 'commit', notif: 'notif-compat', first4: 'first4', exercise: 'exercise'
@@ -1982,7 +1982,6 @@
     ['course', '', 'جولة سريعة', 'Quick tour', screenCourse],
     ['trial', '', 'تجربتك', 'Your trial', screenTrial],
     ['verify', '', 'تأكيد الإيميل', 'Email confirmation', screenVerify],
-    ['safety', '', 'الأمان والصحة', 'Safety & health', screenSafety],
     ['notif-compat', '', 'الإشعارات', 'Notifications', screenNotifCompat],
     ['library', '', 'المكتبة', 'Library', screenLibrary],
     ['exercise', '', 'تفاصيل التمرين', 'Exercise', screenExercise]

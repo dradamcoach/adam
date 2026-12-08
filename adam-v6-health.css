@@ -139,6 +139,8 @@
 .vh-clear { position: absolute; inset-inline-end: 8px; width: 26px; height: 26px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .08); color: var(--v6-mut); }
 .vh-clear .v6-ico { width: 13px; height: 13px; }
+/* [hidden] بيخسر قدام display:flex — الإصلاح الصريح */
+.vh-clear[hidden] { display: none; }
 
 .vh-msg { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--v6-mut); text-align: center; }
 .vh-msg.ok { color: #8ff0bb; }
@@ -179,7 +181,7 @@
   --ink: var(--v6-txt);
   --muted: var(--v6-mut);
   --line: var(--v6-line2);
-  --lime: #33e07c;
+  --lime: #3ce884;
   --lime-soft: rgba(51, 224, 124, .12);
   --bad: #ff6b6b;
   font-family: inherit;
@@ -223,3 +225,9 @@
 .vh-date, .vh-chip, .vh .v6-count, .vh .v6-tag { font-variant-numeric: tabular-nums; letter-spacing: .3px; }
 /* أرقام المكوّن الداخلية (تقدّم الخطوات ومقياس الشدة) تحت 13px */
 .vh-map .inj-prog-p, .vh-map .inj-scale-ends { font-size: 13px; }
+
+.vh-chips{-webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%)}
+/* صف المكمل: النص بيحمل التصنيف، مش أيقونة ملهاش معنى */
+.vh .v6-list .v6-row.supp-plain{padding-inline-start:16px}
+.vh .v6-list .v6-row.supp-plain .v6-rt b{font-size:14.5px}

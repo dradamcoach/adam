@@ -22,6 +22,7 @@
     plus: '<path d="M12 5.2v13.6M5.2 12h13.6"/>',
     minus: '<path d="M5.2 12h13.6"/>',
     back: '<path d="M14.5 5 7.5 12l7 7"/>',
+    backR: '<path d="M9.5 5 16.5 12l-7 7"/>',
     down: '<path d="M6 9.6 12 15.6 18 9.6"/>',
     up: '<path d="M6 14.4 12 8.4 18 14.4"/>',
     check: '<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>',
@@ -578,7 +579,7 @@
 
   /* رسومات الحالات الفارغة — بنفس هوية ADAM (أخضر زجاجي، خطوط رفيعة) */
   function illus(kind) {
-    var G = '#33e07c', soft = 'rgba(51,224,124,.18)', line = 'rgba(160,200,215,.45)';
+    var G = '#3ce884', soft = 'rgba(60,232,132,.18)', line = 'rgba(160,200,215,.45)';
     var head = '<svg class="p6-illus" viewBox="0 0 220 150" fill="none" aria-hidden="true">' +
       '<defs><linearGradient id="p6g-' + kind + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + G + '" stop-opacity=".95"/><stop offset="1" stop-color="#1fbb63" stop-opacity=".55"/></linearGradient></defs>';
@@ -644,7 +645,7 @@
   function head(sub, title, pill, backAct) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + sub + '</small><h1>' + title + '</h1></div>' +
       (pill ? '<span class="v6-count">' + pill + '</span>' : '') +
-      '<button type="button" class="v6-back" data-p6-act="' + (backAct || 'home') + '" aria-label="' + L('رجوع', 'Back') + '">' + ic('back') + '</button></div>';
+      '<button type="button" class="v6-back" data-p6-act="' + (backAct || 'home') + '" aria-label="' + L('رجوع', 'Back') + '">' + ic('backR') + '</button></div>';
   }
 
   /* ============================================================
@@ -666,7 +667,7 @@
   }
 
   /* رسومات الشاشة — كلها SVG مرسوم في الكود، بنفس هوية ADAM */
-  var P6G = '#33e07c', P6SOFT = 'rgba(51,224,124,.16)', P6L = 'rgba(160,200,215,.42)';
+  var P6G = '#3ce884', P6SOFT = 'rgba(60,232,132,.16)', P6L = 'rgba(160,200,215,.42)';
 
   /* ------------------------------------------------------------
      شخصية ADAM الرسمية (من صاحب الشخصية)
@@ -1192,11 +1193,58 @@
   }
 
   /* ---------------- شاشات لوحدها ---------------- */
+  /* ملخص الموسم — يملأ الفراغ تحت الكارت بأرقام حقيقية من نفس المخطط */
+  function seasonSummary(plan) {
+    var flat = weeksFlat(plan);
+    var loc = locate(plan);
+    var rows = [];
+    if (plan.start) rows.push([L('تاريخ البداية', 'Start'), dfmt(plan.start)]);
+    if (plan.start && flat.length) rows.push([L('تاريخ النهاية', 'End'), dfmt(stamp(addDays(plan.start, flat.length * 7 - 1)))]);
+    rows.push([L('إجمالي الأسابيع', 'Total weeks'), d(flat.length)]);
+    if (loc && loc.entry) rows.push([L('الأسبوع الحالي', 'Current week'), fill(L('{n} من {m}', '{n} of {m}'), { n: d(loc.entry.n + 1), m: d(loc.total) })]);
+    var sess = Object.keys(plan.sessions || {}).length;
+    if (sess) rows.push([L('جلسات في البنك', 'Sessions in the bank'), d(sess)]);
+    if (!rows.length) return '';
+    return '<section class="v6-card p6-res"><div class="v6-card-h"><b>' + L('ملخص الموسم', 'Season summary') + '</b></div>' +
+      rows.map(function (r) {
+        return '<div class="p6-res-line"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>';
+      }).join('') + '</section>';
+  }
+
+  /* اسم مختصر للشريط: الجزء اللي قبل «—» — العنوان الكامل في قايمة الجلسات تحت */
+  function shortTitle(t) {
+    var x = String(t == null ? '' : t).trim();
+    if (!x) return '';
+    var i = x.indexOf('—');
+    if (i > 2) x = x.slice(0, i).trim();
+    return x;
+  }
+
+  /* جلسات الأسبوع السبع — تحت شريط الأيام بدل الفراغ */
+  function weekSessions(w, idx) {
+    var plan = M.plan, out = '';
+    for (var k = 0; k < 7; k++) {
+      var dt = addDays(plan.start, idx * 7 + k);
+      var key = (w.days || [])[k] || '';
+      var sess = key ? (plan.sessions || {})[key] : null;
+      var n = sess && sess.items ? sess.items.length : 0;
+      var meta = sess ? (n ? d(n) + ' ' + (n === 1 ? L('تمرين', 'exercise') : (n === 2 ? L('تمرينان', 'two exercises') : (n >= 11 ? L('تمرينًا', 'exercises') : L('تمارين', 'exercises')))) : L('جلسة', 'Session'))
+        : L('يوم راحة', 'Rest day');
+      out += '<div class="p6-srow' + (sess ? '' : ' is-rest') + '">' +
+        '<span class="p6-sd"><b>' + DAYS_MINI[weekdayIndex(dt)] + '</b>' + d(dt.getDate()) + ' ' + (M.lang === 'en' ? EN_MON : AR_MON)[dt.getMonth()] + '</span>' +
+        '<span class="p6-st"><b>' + esc(sess ? (pv(sess.title) || L('جلسة', 'Session')) : L('راحة', 'Rest')) + '</b><small>' + esc(meta) + '</small></span>' +
+        (sess ? '<button type="button" class="p6-sgo" data-p6-act="day" data-p6-n="' + idx + ':' + k + '" aria-label="' + esc(L('افتح اليوم', 'Open the day')) + '">' + ic('back') + '</button>' : '') +
+        '</div>';
+    }
+    return '<section class="v6-card p6-slist"><div class="v6-card-h"><b>' + L('جلسات الأسبوع', 'Sessions this week') + '</b></div>' + out + '</section>';
+  }
+
   function seasonView() {
     var h = head(L('المخطط الموسمي', 'Season plan'), L('الموسم', 'Season'), '', 'backToPlan');
     h += seasonCard(M.plan, !!(M.pctx && M.pctx.lead));
+    h += seasonSummary(M.plan);
     if (M.msg) h += msgHtml();
-    return h;
+    return h + '<div class="p6-endpad" style="height:16px" aria-hidden="true"></div>';
   }
 
   function weeksView() {
@@ -1216,6 +1264,7 @@
     if (!flat[idx]) { M.view = 'weeks'; return weeksView(); }
     var h = head(L('المخطط الموسمي', 'Season plan'), fill(L('أسبوع {n}', 'Week {n}'), { n: d(idx + 1) }), '', 'backToWeeks');
     h += weekCard(flat[idx].week, idx, lead);
+    h += weekSessions(flat[idx].week, idx);
     if (M.msg) h += msgHtml();
     return h;
   }
@@ -1238,12 +1287,11 @@
   }
 
   function seasonCard(plan, lead) {
-    var h = '<section class="v6-card"><div class="v6-card-h"><b>' + L('الموسم', 'Season') + '</b>' +
-      (plan.start ? '<span class="v6-tag p6-datefmt"><bdi>' + dfmt(plan.start) + '</bdi></span>' : '') + '</div>';
-    h += '<div class="p6-row2">' +
-      field(L('اسم المخطط', 'Plan name'), input('plan', 'title', plan.title, { ph: L('مثلًا: موسم الجمهورية 2027', 'e.g. National season 2027'), disabled: !lead })) +
-      field(L('بداية الموسم', 'Season start'), input('plan', 'start', plan.start, { type: 'date', disabled: !lead, rerender: true })) +
-      '</div>';
+    var h = '<section class="v6-card"><div class="v6-card-h"><b>' + L('الموسم', 'Season') + '</b></div>';
+    h += field(L('اسم المخطط', 'Plan name'), lead
+      ? area('plan', 'title', plan.title, L('مثلًا: موسم الجمهورية 2027', 'e.g. National season 2027'), 2)
+      : '<div class="p6-in p6-in-ro p6-val"><bdi>' + esc(pv(plan.title) || '—') + '</bdi></div>');
+    h += field(L('بداية الموسم', 'Season start'), '<div class="p6-in p6-in-ro"><bdi>' + esc(plan.start ? dfmt(plan.start) : '—') + '</bdi></div>');
     if (M.pctx && M.pctx.kind === 'client') {
       var days = DAYS.map(function (nm, i) { return { id: String((i + 6) % 7), ar: nm, en: DAYS_EN[i] }; });
       h += field(L('الأسبوع يبدأ يوم', 'Week starts on'), select('plan', 'weekStart', days, String(weekStartDay()), { disabled: !lead }));
@@ -1395,7 +1443,7 @@
       var isToday = stamp(dt) === TODAY;
       h += '<button type="button" class="p6-day' + (sess ? ' has' : '') + (isToday ? ' today' : '') + '" data-p6-act="day" data-p6-n="' + idx + ':' + k + '">' +
         '<i>' + DAYS_MINI[weekdayIndex(dt)] + '</i><b>' + d(dt.getDate()) + '</b>' +
-        '<span>' + esc(sess ? (pv(sess.title) || '•') : L('راحة', 'Rest')) + '</span></button>';
+        '<span>' + esc(sess ? (shortTitle(pv(sess.title)) || '•') : L('راحة', 'Rest')) + '</span></button>';
     }
     h += '</div>';
     /* تفاصيل الأسبوع */

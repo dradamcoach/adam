@@ -1,3 +1,5 @@
+/* سهم الرجوع: بيبص لليمين في RTL. سهم الصفوف (CHEV) بيفضل شمال. */
+var ADAMV6_CHEVB = '<svg class="v6-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16.5 12l-7 7"/></svg>';
 /* ============================================================
    ADAM v6 — شاشات الوكيل (ملف مستقل)
    ------------------------------------------------------------
@@ -75,7 +77,8 @@ var ADAMV6_ND = (function () {
 
   /* ---------- أدوات صغيرة ---------- */
   var IC = {
-    chevR: '<path d="M9.5 5 16.5 12l-7 7"/>',
+    chevR: '<path d="M14.5 5 7.5 12l7 7"/>',
+    chevBack: '<path d="M9.5 5 16.5 12l-7 7"/>',
     check: '<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>',
     clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -139,7 +142,7 @@ var ADAMV6_ND = (function () {
     }).join('');
 
     return '<div class="ag-head">' +
-        '<button type="button" class="ag-back" data-agback="1" aria-label="رجوع">' + ico('chevR') + '</button>' +
+        '<button type="button" class="ag-back" data-agback="1" aria-label="رجوع">' + ico('chevBack') + '</button>' +
         '<div><small>' + (s.idx && s.total ? 'التمرين ' + ADAMV6_NUM(dg(s.idx)) + ' من ' + ADAMV6_NUM(dg(s.total)) : 'تمرين اليوم') + '</small>' +
           '<h1>' + h(s.name || '') + '</h1></div>' +
       '</div>' +
@@ -259,7 +262,7 @@ var ADAMV6_ND = (function () {
   function head(sub) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + sub + '</small>' +
       '<h1>خطتك الغذائية</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
 
   function hero(src, cap) {
@@ -400,7 +403,7 @@ var ADAMV6_ND = (function () {
     var bars = c.bars.map(function (b) {
       var pc = Math.max(4, Math.round((b.v / (max || 1)) * 100));
       return '<div class="ag-bcol' + (b.now ? ' now' : '') + (b.v ? '' : ' off') + '">' +
-        '<i style="height:' + pc + '%"></i><b>' + h(b.l) + '</b></div>';
+        '<i style="height:calc(' + pc + '% - 22px)"></i><b>' + h(b.l) + '</b></div>';
     }).join('');
     return '<div class="ag-sec"><span>' + h(c.title) + '</span><em>' + h(c.unit) + '</em></div>' +
       '<div class="ag-chart">' + bars + '</div>';
@@ -525,11 +528,11 @@ var ADAMV6_ND = (function () {
 
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
   function headBack(sub, title, back) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + h(back) + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + h(back) + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
   function loading(what) {
     return '<div class="ag-empty"><b>جارٍ تحميل ' + h(what) + '</b><p>لحظة واحدة…</p></div>';
@@ -769,7 +772,7 @@ var ADAMV6_ND = (function () {
     var n = Number(c.sets) || sets.length;
     if (!n) {
       return '<div class="v6-head"><div class="v6-hl"><small>آخر جلسة</small><h1>مكتملة</h1></div>' +
-          '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>' +
+          '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>' +
         '<div class="ag-empty"><b>لا توجد جلسة مسجّلة</b>' +
           '<p>بعد إتمام أول تمرين، سيظهر هنا وقتك وحجم عملك وكل مجموعة أديتها.</p></div>' +
         '<div class="ag-quiet-row"><button type="button" class="ag-quiet" data-aggo="muscle2">ابدأ تمرين</button></div>' +
@@ -786,7 +789,7 @@ var ADAMV6_ND = (function () {
     return '<div class="v6-head"><div class="v6-hl"><small>' +
         (se.idx && se.total ? 'التمرين ' + dg(se.idx) + ' من ' + dg(se.total) : 'آخر جلسة') + '</small>' +
         '<h1>' + h(se.name || 'مكتملة') + '</h1></div>' +
-        '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>' +
+        '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>' +
       '<div class="ag-done">' + CHK + ' مكتمل</div>' +
       '<div class="ag-big"><b>' + ADAMV6_NUM(dg(vol)) + '<i>كجم</i></b>' +
         '<span>حجم العمل</span></div>' +
@@ -835,7 +838,7 @@ var ADAMV6_ND = (function () {
 
   function head(sub, title, back) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + h(back || 'home') + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + h(back || 'home') + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
 
   /* ---------------- 37 · نتايج الاختبارات ---------------- */
@@ -966,7 +969,7 @@ var ADAMV6_ND = (function () {
   var CHEV = '<svg class="v6-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>';
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
 
   /* ---------------- 38 · سجل الجلسات ---------------- */
@@ -1082,7 +1085,7 @@ var ADAMV6_ND = (function () {
   }
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
 
   /* ---------------- 35 · الصور والمقارنة ---------------- */
@@ -1202,7 +1205,7 @@ var ADAMV6_ND = (function () {
   var CHEV = '<svg class="v6-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>';
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
   var PM_AR = {
     'chest': 'صدر', 'lats': 'ظهر عريض', 'shoulders': 'كتف', 'biceps': 'ذراع أمامي', 'triceps': 'ذراع خلفي',
@@ -1495,7 +1498,7 @@ var ADAMV6_ND = (function () {
   var CHEV = '<svg class="v6-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>';
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-aggo="' + AG_BACK() + '" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
   /* دايرة الاسم: صورة لو موجودة، وحرف أول الاسم لو لأ */
   function avatar(p, name, cls) {
@@ -1631,7 +1634,7 @@ var ADAMV6_ND = (function () {
 
   function head(sub, title) {
     return '<div class="v6-head"><div class="v6-hl"><small>' + h(sub) + '</small><h1>' + h(title) + '</h1></div>' +
-      '<button type="button" class="v6-icbtn" data-adhgo="home" aria-label="رجوع">' + CHEV + '</button></div>';
+      '<button type="button" class="v6-icbtn" data-adhgo="home" aria-label="رجوع">' + ADAMV6_CHEVB + '</button></div>';
   }
   function avatar(p, name) {
     var n = String(name || '؟').trim();

@@ -140,7 +140,7 @@
   function headBack(title, sub, pill, back) {
     return '<div class="v6p-head"><div class="v6p-hl">' + (sub ? '<small>' + esc(sub) + '</small>' : '') +
       '<h1>' + esc(title) + '</h1></div>' +
-      (pill || '') + (back ? '<button type="button" class="v6-back" data-v6p-back="' + esc(back) + '">' + ico('chev') + '</button>' : '') + '</div>';
+      (pill || '') + (back ? '<button type="button" class="v6-back" data-v6p-back="' + esc(back) + '">' + ico('chevR') + '</button>' : '') + '</div>';
   }
 
   /* ============================================================
