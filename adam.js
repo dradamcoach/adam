@@ -1018,14 +1018,14 @@
     for (var i = 1; i <= f.water.total; i++) drops += '<i class="' + (i <= f.water.done ? 'on' : '') + '"></i>';
     var meals = f.meals.map(function (m) {
       if (!m.n) {
-        return '<button type="button" class="v6-empty v6-empty-row" data-meal="' + m.id + '">' +
+        return '<button type="button" class="v6-empty v6-empty-row" data-meal="' + m.id + '" disabled title="' + L('تسجيل الوجبات لسه مش مفعّل', 'Meal logging is not available yet') + '">' +
           '<span>' + ico('apple') + '<b>' + L(m.ar, m.en) + '</b></span>' +
-          '<span class="v6-add">' + L('أضف', 'Add') + '</span></button>';
+          '<span class="v6-add">' + L('قريبًا', 'Soon') + '</span></button>';
       }
-      return '<button type="button" class="v6-row" data-meal="' + m.id + '">' +
+      return '<button type="button" class="v6-row" data-meal="' + m.id + '" disabled title="' + L('تفاصيل الوجبة لسه مش مفعّلة', 'Meal details are not available yet') + '">' +
         '<span class="v6-av">' + m.n + '</span>' +
         '<span class="v6-rt"><b>' + L(m.ar, m.en) + '</b><small>' + m.items + '</small></span>' +
-        '<span class="v6-rv">' + m.kcal + '<i style="font-style:normal;font-size:13px;color:#8fa8b6">' + L(' كال', ' kcal') + '</i>' + ico('chevR') + '</span></button>';
+        '<span class="v6-rv">' + m.kcal + '<i style="font-style:normal;font-size:13px;color:#8fa8b6">' + L(' كال', ' kcal') + '</i></span></button>';
     }).join('');
     return '<div class="v6-head"><div class="v6-hl"><small>' + L(f.day, f.dayEn) + '</small>' +
         '<h1>' + L('أكلي', 'Food') + '</h1></div></div>' +
@@ -1039,10 +1039,10 @@
         '<div class="v6-waterline"><div class="v6-drops">' + drops + '</div>' +
         '<button type="button" class="v6-btn sm ghost" data-drop="1">' + L('+ كوباية', '+ Glass') + '</button></div></section>' +
       '<div class="v6-sec"><h2>' + L('وجبات النهاردة', 'Today meals') + '</h2>' +
-        '<button type="button" class="v6-btn sm">' + L('أضف صنف', 'Add food') + '</button></div>' +
+        '<button type="button" class="v6-btn sm" disabled title="' + L('إضافة صنف لسه مش مفعّلة', 'Adding food is not available yet') + '">' + L('أضف صنف (لسه مش مفعّل)', 'Add food (not yet)') + '</button></div>' +
       '<div class="v6-list">' + meals + '</div>' +
       '<div class="v6-split" style="margin-top:12px">' +
-        '<button type="button" class="v6-btn">' + ico('play') + L('صوّر الأكل', 'Photo') + '</button>' +
+        '<button type="button" class="v6-btn" disabled title="' + L('تصوير الأكل لسه مش مفعّل', 'Photo logging is not available yet') + '">' + ico('play') + L('صوّر الأكل (لسه مش مفعّل)', 'Photo (not yet)') + '</button>' +
         '<button type="button" class="v6-btn" data-go="recipes">' + ico('apple') + L('الوصفات', 'Recipes') + '</button></div>';
   }
 
@@ -1308,7 +1308,7 @@
     var items = l.items.filter(function (x) {
       return !keys || keys.indexOf(x.muscleKey) !== -1;
     }).map(function (x) {
-      return '<button type="button" class="v6-row" data-ex="1">' +
+      return '<button type="button" class="v6-row" data-ex="1" disabled title="' + L('تفاصيل التمرين لسه مش مفعّلة', 'Exercise details are not available yet') + '">' +
         (function () {
           var r = exImg(x);
           if (r.ok) return '<img class="v6-thumb' + (r.svg ? ' ex-svg' : (r.crop ? ' ex-crop' : '')) + '" loading="lazy" src="' + h(r.src) + '" alt="">';
@@ -1316,7 +1316,7 @@
           return '<span class="v6-thumb v6-thumb-ph" aria-hidden="true">' + x.letter + '</span>';
         })() +
         '<span class="v6-rt"><b>' + L(x.ar, x.en) + '</b><small>' + x.muscle + (x.eq ? ' · ' + x.eq : '') + '</small></span>' +
-        '<span class="v6-rv">' + ico('chevR') + '</span></button>';
+        '<span class="v6-rv"><span class="v6-tag v6-n13">' + L('قريبًا', 'Soon') + '</span></span></button>';
     }).join('');
     return headBack(L('المكتبة', 'Library'), arExercises(l.items.length), '') +
       '<div class="v6-search">' + ico('refresh') + '<span>' + L('دوّر على تمرين أو عضلة', 'Search exercises or muscles') + '</span></div>' +
@@ -1328,10 +1328,11 @@
   function screenRecipes() {
     var r = state.recipes;
     var items = r.items.filter(function (x) { return r.active === 'all' || x.meal === r.active; }).map(function (x) {
-      return '<button type="button" class="v6-rc" data-rc="' + x.id + '">' +
+      return '<button type="button" class="v6-rc" data-rc="' + x.id + '" disabled title="' + L('تفاصيل الوصفة لسه مش مفعّلة', 'Recipe details are not available yet') + '">' +
         '<img src="' + x.img + '" alt="">' +
         '<span class="v6-rcb"><b>' + L(x.ar, x.en) + '</b>' +
-        '<small class="v6-n13">' + ico('clock') + x.min + L(' دقيقة', ' min') + '</small></span></button>';
+        '<small class="v6-n13">' + ico('clock') + x.min + L(' دقيقة', ' min') + '</small>' +
+        '<small class="v6-n13">' + L('قريبًا', 'Soon') + '</small></span></button>';
     }).join('');
     return headBack(L('الوصفات', 'Recipes'), L(arCount(r.items.length, 'وصفة واحدة', 'وصفتين', 'وصفات', 'وصفة'), arCount(r.items.length, '1 recipe', '2 recipes', 'recipes', 'recipes')), '') +
       chips(r.filters, r.active) +
@@ -1345,19 +1346,19 @@
       return '<button type="button" data-stretch="' + x.id + '" class="' + (t.active === x.id ? 'on' : '') + '">' + L(x.ar, x.en) + '</button>';
     }).join('');
     var rows = t.items.map(function (x) {
-      return '<button type="button" class="v6-row" data-st="1">' +
+      return '<button type="button" class="v6-row" data-st="1" disabled title="' + L('تفاصيل الحركة لسه مش مفعّلة', 'Move details are not available yet') + '">' +
         '<span class="v6-av">' + ico('play') + '</span>' +
         '<span class="v6-rt"><b>' + L(x.ar, x.en) + '</b>' +
         '<small class="v6-n13">' + x.sec + L(' ثانية', ' sec') + (x.side ? L(' · لكل ناحية', ' · each side') : '') + '</small></span>' +
-        '<span class="v6-rv">' + ico('chevR') + '</span></button>';
+        '<span class="v6-rv"><span class="v6-tag v6-n13">' + L('قريبًا', 'Soon') + '</span></span></button>';
     }).join('');
     return headBack(L('إطالة', 'Stretch'), L(t.sub, t.subEn), '') +
       '<div class="v6-seg">' + seg + '</div>' +
-      '<section class="v6-card v6-hero"><div class="v6-hero-b">' +
+      '<section class="v6-card v6-hero-txt"><div class="v6-hero-b">' +
         '<div class="v6-hero-t"><b>' + L(t.hero.title, t.hero.titleEn) + '</b>' +
         '<span class="v6-tag v6-n13">' + t.hero.min + L(' دقائق', ' min') + '</span></div>' +
         '<p class="v6-n13">' + L(t.hero.line, t.hero.lineEn) + '</p>' +
-        '<button type="button" class="v6-btn block" style="margin-top:0">' + ico('play') + L('ابدأ الروتين', 'Start routine') + '</button>' +
+        '<button type="button" class="v6-btn block" style="margin-top:0" disabled title="' + L('بدء روتين الإطالة لسه مش مفعّل', 'Starting the stretch routine is not available yet') + '">' + ico('play') + L('ابدأ الروتين (لسه مش مفعّل)', 'Start routine (not yet)') + '</button>' +
       '</div></section>' +
       '<div class="v6-sec"><h2>' + L('الحركات', 'Moves') + '</h2><span class="v6-tag">' + L(t.items.length + ' حركات', t.items.length + ' moves') + '</span></div>' +
       '<div class="v6-list">' + rows + '</div>';

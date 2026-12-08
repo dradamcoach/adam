@@ -153,7 +153,7 @@
     var back = root.querySelector('[data-clr="back"]');
     if (back) back.addEventListener('click', function () { go('clients'); });
     Array.prototype.forEach.call(root.querySelectorAll('[data-clr-open]'), function (b) {
-      b.addEventListener('click', function () { S.msg = 'الاحتياطات الصحية بتفتح في الشيت الكامل (نفس اللي المدرب شايفه).'; repaint(); });
+      b.addEventListener('click', function () { S.msg = 'الاحتياطات الصحية معروضة للمعاينة بس — مش بتفتح الشيت الكامل.'; repaint(); });
     });
     Array.prototype.forEach.call(root.querySelectorAll('[data-clr-set]'), function (b) {
       b.addEventListener('click', function () {
@@ -167,7 +167,7 @@
           r.state = want;
           r.decided = { by: 'أنت', at: '2026-12-08', note: note };
         });
-        S.msg = 'اتسجّل القرار (معروض بس — الحفظ لسه من الشاشة القديمة).';
+        S.msg = 'مش متسجّل: القرار معروض للمعاينة بس — الحفظ لسه في الشاشة القديمة.';
         repaint();
       });
     });

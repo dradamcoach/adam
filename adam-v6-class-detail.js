@@ -219,7 +219,7 @@
     var r = q('[data-cd="refresh"]');
     if (r) r.addEventListener('click', function () {
       S.updated = 'دلوقتي';
-      S.msg = 'اتحدّثت اللوحات (معروض بس — الحفظ لسه من الشاشة القديمة).';
+      S.msg = 'مش متحدّث: اللوحات زي ما هي — التحديث لسه من الشاشة القديمة.';
       repaint();
     });
 
@@ -232,7 +232,7 @@
         var found = S.library.filter(function (e) { return e.name === name; })[0] || { name: name, sets: '' };
         S.exercises.push({ id: 'e' + Date.now(), name: found.name, sets: found.sets });
         S.showLib = false;
-        S.msg = 'اتضاف «' + found.name + '» لتمارين الحصة (معروض بس — مش محفوظ).';
+        S.msg = 'مش متحفظ: «' + found.name + '» معروض في تمارين الحصة للمعاينة بس.';
         repaint();
       });
     });
@@ -241,7 +241,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cd-delex');
         S.exercises = S.exercises.filter(function (e) { return e.id !== id; });
-        S.msg = 'اتشال التمرين من الحصة (معروض بس — مش محفوظ).';
+        S.msg = 'مش متحفظ: شيل التمرين معروض للمعاينة بس.';
         repaint();
       });
     });
@@ -257,7 +257,7 @@
         S.msg = 'هذا العضو موجود بالفعل'; repaint(); return;
       }
       S.members.push({ id: 'm' + Date.now(), name: c.name, done: 0, days: 0 });
-      S.msg = 'اتضاف ' + c.name + ' للحصة (معروض بس — مش محفوظ).';
+      S.msg = 'مش متحفظ: ' + c.name + ' معروض في الحصة للمعاينة بس.';
       repaint();
     });
 
@@ -265,7 +265,7 @@
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-cd-delmem');
         S.members = S.members.filter(function (m) { return m.id !== id; });
-        S.msg = 'اتشال العضو من الحصة (معروض بس — مش محفوظ).';
+        S.msg = 'مش متحفظ: شيل العضو معروض للمعاينة بس.';
         repaint();
       });
     });

@@ -484,17 +484,17 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-cv-link]'), function (b) {
       b.addEventListener('click', function () {
         var map = { calc: 'الحاسبات', progress: 'المتابعة', chat: 'المحادثة', print: 'طباعة / تصدير البرنامج', plan: 'المخطط الموسمي', daysum: 'ملخص اليوم' };
-        S.linkMsg = 'بيفتح «' + (map[b.getAttribute('data-cv-link')] || '') + '» — الرابط القديم، لسه بيتبني في التصميم الجديد.';
+        S.linkMsg = '«' + (map[b.getAttribute('data-cv-link')] || '') + '» لسه مش موصّل في التصميم الجديد — مفيش تنقّل من هنا، بيفتح من الشاشة القديمة.';
         S.msg = '';
         repaint();
       });
     });
 
     var ask = q('[data-ch="ask"]');
-    if (ask) ask.addEventListener('click', function () { S.msg = 'اتبعت طلب إذن للطبيب (معروض بس — الحفظ لسه من الشاشة القديمة).'; repaint(); });
+    if (ask) ask.addEventListener('click', function () { S.msg = 'مش متبعت: طلب إذن الطبيب معروض للمعاينة بس — الإرسال لسه من الشاشة القديمة.'; repaint(); });
 
     var prec = q('[data-ch="prec"]');
-    if (prec) prec.addEventListener('click', function () { S.msg = 'الاحتياطات وعلامات التوقف بتفتح في شاشة الحالة الصحية (نفس اللي العميل شايفه).'; repaint(); });
+    if (prec) prec.addEventListener('click', function () { S.msg = 'الاحتياطات وعلامات التوقف معروضة للمعاينة بس — مش بتفتح شاشة.'; repaint(); });
 
     Array.prototype.forEach.call(root.querySelectorAll('[data-cv-tab]'), function (b) {
       b.addEventListener('click', function () { S.tab = b.getAttribute('data-cv-tab'); S.msg = ''; S.linkMsg = ''; repaint(); });
@@ -674,7 +674,7 @@
     ['foodlib', 'supplib'].forEach(function (k) {
       var b = q('[data-ch="' + k + '"]');
       if (b) b.addEventListener('click', function () {
-        S.msg = k === 'foodlib' ? 'بتفتح مكتبة الأغذية (شاشة المكتبة).' : 'بتفتح مكتبة المكملات (شاشة المكتبة).';
+        S.msg = k === 'foodlib' ? 'مكتبة الأغذية مش بتفتح من هنا — من الشاشة القديمة.' : 'مكتبة المكملات مش بتفتح من هنا — من الشاشة القديمة.';
         repaint();
       });
     });
@@ -683,7 +683,7 @@
     [['save-training', 'برنامج التمرين'], ['save-rehab', 'برنامج التأهيل'], ['save-physio', 'العلاج الطبيعي'], ['save-nutrition', 'برنامج التغذية'], ['save-consult', 'الملاحظات']].forEach(function (pair) {
       var b = q('[data-ch="' + pair[0] + '"]');
       if (b) b.addEventListener('click', function () {
-        S.msg = 'اتحفظ ' + pair[1] + ' (معروض بس — الحفظ لسه من الشاشة القديمة).';
+        S.msg = 'مش متحفظ: ' + pair[1] + ' معروض للمعاينة بس — الحفظ لسه في الشاشة القديمة.';
         repaint();
       });
     });
