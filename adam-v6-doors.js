@@ -44,11 +44,27 @@
     { k: 'admin-panel', t: 'الإعدادات ولوحة الإدارة', d: 'الإعدادات · اكاونتات المدربين · الوصول · الليدز', legacy: 'open-admin-panel-btn', admin: true }
   ];
 
-  var PROVIDERS = [
-    { id: 'support+coach@adamxfit.com', name: 'د. هدى فؤاد', spec: 'علاج طبيعي' },
-    { id: 'support+coach@adamxfit.com', name: 'كريم منصور', spec: 'مدرب قوة' },
-    { id: 'support+coach@adamxfit.com', name: 'سارة عبد الله', spec: 'تغذية' }
-  ];
+  /* مفيش قايمة مخترعة: المتخصصين بيتقروا من بيانات اللوحة الحقيقية،
+     ولو مفيش حد مسجّل بنقول كده بدل ما نخترع أسماء. */
+  var SPEC_AR = { coach: 'مدرب', physio: 'علاج طبيعي', nutrition: 'تغذية', doctor: 'طبيب' };
+  function specLabel(specs) {
+    var arr = Array.isArray(specs) ? specs : (specs ? [specs] : []);
+    return arr.map(function (x) { return SPEC_AR[x] || String(x); }).filter(Boolean).join(' · ');
+  }
+  function providerRows() {
+    var out = [];
+    try {
+      var D = window.AdamCoach && window.AdamCoach.data;
+      var list = (D && typeof D.providers === 'function') ? (D.providers() || []) : [];
+      list.forEach(function (p) {
+        if (!p) return;
+        var id = String(p.email || p.id || '');
+        if (!id) return;
+        out.push({ id: id, name: String(p.name || id), spec: specLabel(p.specs) });
+      });
+    } catch (e) {}
+    return out;
+  }
 
   function go(k) {
     try { if (window.AdamV6Router && window.AdamV6Router.open(k)) return true; } catch (e) {}
@@ -152,20 +168,25 @@
   var origProvider = R['coach-provider'];
 
   function pickerView() {
-    var rows = PROVIDERS.map(function (p, i) {
-      return '<button type="button" class="dv-pick" data-dv-pick="' + i + '">' +
+    var list = providerRows();
+    var rows = list.map(function (p) {
+      return '<button type="button" class="dv-pick" data-dv-pick="' + esc(p.id) + '">' +
         '<b>' + esc(p.name) + '</b><i>' + esc(p.spec) + '</i>' + '<span class="dv-chev">' + CHEV + '</span></button>';
     }).join('');
+    var empty = '<p style="margin:0 18px;font-size:12.5px;line-height:1.8;opacity:.7">' +
+      'مفيش متخصصين مسجّلين لسه. أول ما حد يتسجّل هيظهر هنا.</p>';
     return '<div class="v6-body dv">' +
       '<div class="dv-head2">' +
         '<div class="dv-toprow">' +
           '<button type="button" class="dv-back" data-dv-back aria-label="رجوع">' + CHEV + '</button>' +
           '<h1>ملف متخصص</h1>' +
         '</div>' +
-        '<p>الشاشة دي بتحتاج متخصص محدد · <span class="dv-sample">بيانات تجريبية</span></p>' +
+        '<p>الشاشة دي بتحتاج متخصص محدد</p>' +
       '</div>' +
-      '<p class="dv-hint">مفيش متخصص مختار، فمش هينفع نفتح بروفايل فاضي. اختار متخصص من القايمة:</p>' +
-      '<div class="dv-picks">' + rows + '</div>' +
+      (list.length
+        ? '<p class="dv-hint">مفيش متخصص مختار، فمش هينفع نفتح بروفايل فاضي. اختار متخصص من القايمة:</p>' +
+          '<div class="dv-picks">' + rows + '</div>'
+        : empty) +
       '<button type="button" class="dv-all" data-dv-go="coach-providers">افتح قايمة المتخصصين كلها</button>' +
     '</div>';
   }
@@ -186,9 +207,10 @@
         if (all) all.addEventListener('click', function () { go('coach-providers'); });
         Array.prototype.forEach.call(root.querySelectorAll('[data-dv-pick]'), function (b) {
           b.addEventListener('click', function () {
-            var p = PROVIDERS[Number(b.getAttribute('data-dv-pick'))];
-            if (!p) return;
-            window.ADAMV6_PICK.provider = p.id;
+            var id = b.getAttribute('data-dv-pick');
+            if (!id) return;
+            window.ADAMV6_PICK = window.ADAMV6_PICK || {};
+            window.ADAMV6_PICK.provider = id;
             go('coach-provider');
           });
         });

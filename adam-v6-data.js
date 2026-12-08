@@ -28,6 +28,13 @@
   var CLOCK_PREFIX = 'adam.sessionclock:';
 
   var cache = { email: '', docs: null, loadedAt: 0, data: null };
+  /* الحصة (quota) هي المشكلة الأولى: كل فتح شاشة كان بيعيد ٦ قراءات.
+     دلوقتي: نتيجة ناجحة صالحة دقيقة، طلب واحد بس في الهوا لكل حساب،
+     وبعد فشل بنستنى ٢٠ ثانية قبل ما نجرب تاني بدل ما نضرب الحصة على الفاضي. */
+  var TTL = 60000;
+  var FAIL_TTL = 20000;
+  var inflight = null;   /* { email, p } */
+  var lastFail = null;   /* { email, at, err } */
 
   function P() {
     if (!window.AdamProgress) throw new Error('AdamProgress missing');
@@ -67,12 +74,23 @@
 
   /* ---------- القراءة ---------- */
 
-  async function load(force) {
-    var c = await ctx();
-    if (!c.user || !c.user.email) throw new Error('not signed in');
-    var email = String(c.user.email).toLowerCase();
-    var fresh = cache.docs && cache.email === email && !force && (Date.now() - cache.loadedAt < 30000);
-    if (!fresh) {
+  function build() {
+    var today = stamp();
+    cache.data = P().buildV6Data({
+      client: cache.docs.client,
+      nutrition: cache.docs.nutrition,
+      workout: cache.docs.workout,
+      progress: cache.docs.progress,
+      foodlog: cache.docs.foodlog,
+      activity: cache.docs.activity,
+      today: today,
+      todayIndex: weekdayIndex()
+    });
+    cache.data.email = cache.email;
+    return cache.data;
+  }
+
+  async function readAll(c, email) {
       var res = await Promise.all([
         readDoc(c.F, c.db, 'clients', email),
         readDoc(c.F, c.db, 'nutrition', email),
@@ -98,21 +116,49 @@
         data: null,
         errors: errors
       };
-    }
-    var today = stamp();
-    cache.data = P().buildV6Data({
-      client: cache.docs.client,
-      nutrition: cache.docs.nutrition,
-      workout: cache.docs.workout,
-      progress: cache.docs.progress,
-      foodlog: cache.docs.foodlog,
-      activity: cache.docs.activity,
-      today: today,
-      todayIndex: weekdayIndex()
-    });
-    cache.data.email = cache.email;
-    return cache.data;
+      lastFail = null;
   }
+
+  async function load(force) {
+    var c = await ctx();
+    if (!c.user || !c.user.email) throw new Error('not signed in');
+    var email = String(c.user.email).toLowerCase();
+    var fresh = cache.docs && cache.email === email && !force && (Date.now() - cache.loadedAt < TTL);
+    if (fresh) return build();
+    /* فشل قريب: منرميش ٦ قراءات تاني، بنرجّع نفس الخطأ فوراً */
+    if (!force && lastFail && lastFail.email === email && (Date.now() - lastFail.at) < FAIL_TTL) throw lastFail.err;
+    /* طلب واحد بس في الهوا لنفس الحساب: أي شاشة تانية بتستنى نفس النتيجة */
+    if (inflight && inflight.email === email) {
+      try { await inflight.p; } catch (e) { /* الخطأ بيتقرا من آخر الفشل تحت */ }
+      if (cache.docs && cache.email === email) return build();
+      throw (lastFail && lastFail.err) || new Error('data read failed');
+    }
+    var job = readAll(c, email);
+    inflight = { email: email, p: job };
+    try {
+      await job;
+    } catch (e) {
+      lastFail = { email: email, at: Date.now(), err: e || new Error('data read failed') };
+      throw lastFail.err;
+    } finally {
+      inflight = null;
+    }
+    return build();
+  }
+
+  /* حالة القراءة للشاشات: عشان تعرض رسالة صادقة بدل «جارٍ التحميل» للأبد */
+  function state() {
+    var failed = !!(lastFail && (Date.now() - lastFail.at) < FAIL_TTL);
+    return {
+      loading: !!inflight,
+      failed: failed,
+      retryInMs: failed ? Math.max(0, FAIL_TTL - (Date.now() - lastFail.at)) : 0,
+      hasData: !!(cache.docs && cache.data),
+      loadedAt: cache.loadedAt
+    };
+  }
+
+  function retry() { lastFail = null; return load(true); }
 
   /* ---------- اختيارات العميل (عضلات · رياضة · أدوات) ---------- */
 
@@ -248,6 +294,8 @@
     finishSession: finishSession,
     patchLatest: patchLatest,
     setActual: setActual,
+    state: state,
+    retry: retry,
     get docs() { return cache.docs; }
   };
 })();

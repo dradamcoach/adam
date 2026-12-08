@@ -42,11 +42,9 @@
     ref: '',
     note: '',
     msg: '',
-    methods: [
-      { k: 'vodafone_cash', t: 'فودافون كاش', detail: '010 1234 5678' },
-      { k: 'instapay', t: 'إنستاباي', detail: 'adam@instapay' },
-      { k: 'bank_transfer', t: 'تحويل بنكي', detail: 'CIB · 1002 0030 4050 6070' }
-    ],
+    /* مفيش أرقام دفع مكتوبة في الكود: بتتقرا من مستند settings/payment،
+       ولو مش متظبطة بنقول كده بدل ما نعرض حساب مش موجود. */
+    methods: [],
     plans: [
       { id: 'p1', name: 'خطة شهرية', price: 300, offer: 0, months: 1, offerLabel: '',
         features: ['ظهورك في دليل المتخصصين', 'عملاء غير محدودين', 'متابعة وتقارير أسبوعية'] },
@@ -78,7 +76,21 @@
       '<p>يمكنك إعادة الإرسال برقم عملية صحيح.</p></div>';
   }
 
+  function applyPay(pay) {
+    var out = [];
+    pay = pay || {};
+    if (pay.vodafoneNumber) out.push({ k: 'vodafone_cash', t: 'فودافون كاش', detail: String(pay.vodafoneNumber) });
+    if (pay.instapayHandle) out.push({ k: 'instapay', t: 'إنستاباي', detail: String(pay.instapayHandle) });
+    if (pay.bankAccount) out.push({ k: 'bank_transfer', t: 'تحويل بنكي', detail: String(pay.bankAccount) });
+    S.methods = out;
+    if (out.length && !out.some(function (m) { return m.k === S.method; })) S.method = out[0].k;
+  }
+
   function payInfo() {
+    if (!S.methods.length) {
+      return '<p class="psub-payinfo">وسائل الدفع لسه مش متظبطة، فمفيش أرقام حساب معروضة هنا. ' +
+        'كلّم فريق ADAM قبل أي تحويل.</p>';
+    }
     return '<p class="psub-payinfo">حوّل قيمة الخطة بإحدى هذه الوسائل، وأرسل رقم العملية أدناه — ' +
       S.methods.map(function (m) { return esc(m.t) + ': <span dir="ltr" style="unicode-bidi:isolate">' + esc(m.detail) + '</span>'; }).join(' / ') +
       '</p>';
@@ -245,6 +257,15 @@
     onMount: function (root) {
       css(); wire(root);
       var D = window.AdamCoach && window.AdamCoach.data;
+      /* وسائل الدفع الحقيقية الأول — نفس مستند settings/payment */
+      if (D && typeof D.loadPayment === 'function') {
+        Promise.resolve(D.loadPayment()).then(function () {
+          applyPay(D.payment ? D.payment() : null);
+          if (!root || !root.isConnected) return;
+          root.innerHTML = view();
+          wire(root);
+        }, function () { applyPay(null); });
+      }
       if (!D || typeof D.loadMyProvider !== 'function') return;
       Promise.resolve(D.loadMyProvider()).then(function () {
         var p = D.myProvider && D.myProvider();

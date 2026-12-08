@@ -448,8 +448,8 @@ const TEXT = {
     err_network: "لا يوجد اتصال بالإنترنت الآن. حاول مجددًا بعد قليل.",
     err_timeout: "استغرق التحميل وقتًا أطول من المعتاد ولم يكتمل. قد يكون الاتصال ضعيفًا. حاول مجددًا.",
     retry_btn: 'إعادة المحاولة',
-    load_error_title: "تعذّر تحميل حسابك",
-    load_error_text: "تعذّرت قراءة بيانات حسابك الآن. حاول مجددًا، وإذا استمرت المشكلة فتواصل مع الدعم.",
+    load_error_title: "مش قادر أجيب بياناتك دلوقتي",
+    load_error_text: "القراءة فشلت مؤقتًا — غالبًا ضغط على قاعدة البيانات. حسابك سليم ومفيش حاجة محتاجة تتصلح: جرّب تاني بعد شوية، ولو استمرت المشكلة كلّم الدعم.",
     load_error_pending: "نحاول...",
     health_recovered_keep: "تمت قراءة ملفك الصحي. إجاباتك الصحية كما كتبتها. راجعها واضغط على «{btn}» مجددًا لحفظها.",
     health_recovered_saved: "تمت قراءة ملفك الصحي واستعادة قسم الصحة المحفوظ. راجعه واضغط على «{btn}» مجددًا.",
@@ -23114,11 +23114,36 @@ function providerFromDoc(item) {
   return data;
 }
 
+/* كاش قصير للمجموعات: شاشة الفريق كانت بتقرا كل المتخصصين وكل العملاء
+   في كل فتحة. دلوقتي القراءة بتتخزن ٦٠ ثانية، وأي فتحة تانية بتستنى نفس
+   الطلب بدل ما تفتح قراءة جديدة. */
+const __colCache = new Map();
+function readColCached(name, ttlMs) {
+  const ttl = ttlMs || 60000;
+  const now = Date.now();
+  const hit = __colCache.get(name);
+  if (hit) {
+    if (hit.snap && (now - hit.at) < ttl) return Promise.resolve(hit.snap);
+    if (hit.p) return hit.p;
+  }
+  const p = getDocs(collection(db, name)).then(function (snap) {
+    __colCache.set(name, { at: Date.now(), snap: snap, p: null });
+    return snap;
+  }).catch(function (e) {
+    const prev = __colCache.get(name);
+    __colCache.set(name, { at: prev ? prev.at : 0, snap: prev ? prev.snap : null, p: null });
+    throw e;
+  });
+  __colCache.set(name, { at: hit ? hit.at : 0, snap: hit ? hit.snap : null, p: p });
+  return p;
+}
+function invalidateCol(name) { try { __colCache.delete(name); } catch (e) {} }
+
 async function loadProviders() {
   providersList.innerHTML = '';
   providersMessage.textContent = t('loading');
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
+    const snapshot = await readColCached('providers');
     providers = snapshot.docs.map(providerFromDoc);
     backfillProviderPublic(providers).catch(function () {});
 
@@ -23127,7 +23152,7 @@ async function loadProviders() {
     // "فريقك" عند العميل تقدر تعرض الرقم، مع إن قواعد الأمان مش بتسمح
     // لحساب عميل عادي إنه يقرا مجموعة العملاء كلها بنفسه
     try {
-      const clientsSnapshot = await getDocs(collection(db, 'clients'));
+      const clientsSnapshot = await readColCached('clients');
       const counts = {};
       const refs = {};
       clientsSnapshot.docs.forEach(function (clientDoc) {

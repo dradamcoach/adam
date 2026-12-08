@@ -374,7 +374,7 @@
     CP.onWeekSave = function () {
       var el = document.createElement('div');
       el.setAttribute('role', 'status');
-      el.textContent = 'حفظ الأسبوع يحتاج ربط قاعدة بيانات الفريق. البرنامج المعروض بيانات تجريبية.';
+      el.textContent = 'حفظ الأسبوع محتاج يتوصل بمخزن برنامج الفريق. اللي عدّلته في الشاشة مش محفوظ.';
       el.style.cssText = 'position:fixed;inset-inline:12px;bottom:88px;z-index:9999;' +
         'background:#12202f;color:#eaf3ff;border:1px solid #2a4a66;border-radius:12px;' +
         'padding:10px 14px;font:14px/1.6 Cairo,system-ui,sans-serif;text-align:center;' +

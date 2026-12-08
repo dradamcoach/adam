@@ -2890,6 +2890,49 @@
       if (!v6Src(st)) return;
       fallback('unhandledrejection');
     });
+    /* فشل قراءة البيانات مش عطل في التصميم: v6 بيفضل مركّب وبنقول للعميل
+       بصراحة إن القراءة فشلت ونديله زرار محاولة تانية. الرجوع للشاشات
+       القديمة بقى لمشكلة التركيب بس. */
+    var DATA_MSG = 'مش قادر أجيب بياناتك دلوقتي — جرّب تاني.';
+    function dataBanner(text) {
+      try {
+        var old = document.getElementById('adam-v6-datamsg');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var b = document.createElement('div');
+        b.id = 'adam-v6-datamsg';
+        b.setAttribute('role', 'alert');
+        b.dir = 'rtl';
+        b.style.cssText = 'position:fixed;inset-inline:12px;bottom:16px;z-index:9999;' +
+          'background:#12202f;color:#eaf3ff;border:1px solid #2a4a66;border-radius:12px;' +
+          'padding:10px 14px;font:14px/1.6 Cairo,system-ui,sans-serif;text-align:center;' +
+          'box-shadow:0 8px 24px rgba(0,0,0,.35)';
+        b.appendChild(document.createTextNode(text));
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'جرّب تاني';
+        btn.style.cssText = 'margin-inline-start:10px;padding:4px 12px;border-radius:999px;' +
+          'border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;' +
+          'font:inherit;cursor:pointer';
+        btn.addEventListener('click', function () {
+          btn.disabled = true;
+          btn.textContent = 'بنحاول...';
+          var D = window.AdamV6Data;
+          if (!D || typeof D.retry !== 'function') { location.reload(); return; }
+          D.retry().then(function (d) {
+            if (d === null || d === undefined) throw new Error('still failing');
+            if (b.parentNode) b.parentNode.removeChild(b);
+            mounted = false;
+            mount(d);
+          }).catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'جرّب تاني';
+          });
+        });
+        b.appendChild(btn);
+        document.body.appendChild(b);
+      } catch (e) { /* لو حتى الرسالة فشلت، منكسرش الصفحة */ }
+    }
+
     function mount(data) {
       if (failed) return;
       if (!window.AdamV6 || typeof window.AdamV6.mount !== 'function' || !host) { fallback('api'); return; }
@@ -2920,16 +2963,23 @@
       if (!window.AdamV6Data || typeof window.AdamV6Data.load !== 'function') { mount(null); return; }
       /* لو البيانات مارجعتش في 8 ثواني، العميل يشوف شاشته القديمة بدل شاشة فاضية */
       if (dataTimer) clearTimeout(dataTimer);
-      dataTimer = setTimeout(function () { dataTimer = 0; if (!failed) fallback('data-timeout'); }, 8000);
+      dataTimer = setTimeout(function () {
+        dataTimer = 0;
+        if (failed || mounted) return;
+        mount({});
+        dataBanner(DATA_MSG);
+      }, 8000);
       window.AdamV6Data.load().then(function (d) {
         if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
         if (failed) return;
         /* null = مفيش استجابة من الجسر، مش عميل جديد — عميل جديد بيرجع كائن فاضي */
-        if (d === null || d === undefined) { fallback('data'); return; }
+        if (d === null || d === undefined) { mount({}); dataBanner(DATA_MSG); return; }
         mount(d);
       }).catch(function () {
         if (dataTimer) { clearTimeout(dataTimer); dataTimer = 0; }
-        if (!failed) fallback('data');
+        if (failed || mounted) return;
+        mount({});
+        dataBanner(DATA_MSG);
       });
     }
     /* ---------- مداخل الشاشات القديمة + الرجوع للتصميم الجديد ---------- */

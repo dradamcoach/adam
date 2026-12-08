@@ -222,7 +222,8 @@ const cache = {
   providers: { data: null, at: 0 },
   bookings: { data: null, at: 0 },
   classes: { data: null, at: 0 },
-  me: { data: null, at: 0 }   /* مستند providers/{email} بتاع الحساب نفسه */
+  me: { data: null, at: 0 },  /* مستند providers/{email} بتاع الحساب نفسه */
+  payment: { data: null, at: 0 }   /* مستند settings/payment — نفس اللي الشاشة القديمة بتقراه */
 };
 
 /* ---------------- فايربيس ---------------- */
@@ -314,6 +315,16 @@ async function loadRehab(email) {
 }
 
 /* مستند المتخصص بتاع الحساب نفسه — منه حالة الاشتراك وتاريخه */
+/* وسائل الدفع الحقيقية (فودافون كاش / إنستاباي / تحويل بنكي) — نفس مستند
+   settings/payment اللي fetchPaymentSettings في app.js بتقراه. مفيش أرقام
+   مكتوبة في الكود. */
+async function loadPayment(force) {
+  if (!force && cache.payment.data && Date.now() - cache.payment.at < TTL) return cache.payment.data;
+  var d = await readDoc('settings', 'payment').catch(function () { return null; });
+  cache.payment = { data: d, at: Date.now() };
+  return d;
+}
+
 async function loadMyProvider(force) {
   if (!state.me) return null;
   if (!force && cache.me.data && Date.now() - cache.me.at < TTL) return cache.me.data;
@@ -2082,6 +2093,8 @@ if (typeof window !== 'undefined') {
       loadProgram: function (email) { return loadProgram(String(email || ''), false); },
       myProvider: function () { return cache.me ? cache.me.data : null; },
       rehab: function (email) { var c = cache.rehab && cache.rehab['rehab:' + String(email || '')]; return c ? c.data : null; },
+      payment: function () { return cache.payment ? cache.payment.data : null; },
+      loadPayment: function () { return loadPayment(false); },
       loadRehab: function (email) { return loadRehab(email); },
       loadMyProvider: function () { return loadMyProvider(false); }
     }
