@@ -262,6 +262,7 @@ async function boot() {
       state.ready = true;
       libs().then(function () { if (root && !root.hidden) render(); }).catch(function () {});
       maybeAutoOpen();
+      syncDoor();
       if (!rootHidden()) render();
     } catch (e) {
       /* فشل قراءة المتخصص: مش بنعرض لوحة المدرب لحد ما نتأكد من الصلاحية */
@@ -523,6 +524,7 @@ function show(route, params) {
   returnBtn.classList.remove('on');
   render();
   refresh();
+  syncDoor();
 }
 
 function hide() {
@@ -530,6 +532,7 @@ function hide() {
   root.hidden = true;
   document.body.classList.remove('ac-on');
   if (state.ready) returnBtn.classList.add('on');
+  syncDoor();
 }
 
 function navItems() {
@@ -1912,6 +1915,32 @@ function watchEntry() {
   maybeAutoOpen();
 }
 
+/* ---------------- باب لوحة المدرب جوه التصميم الجديد (v6) ----------------
+   التصميم الجديد بيغطي شاشة التطبيق القديمة بطبقة z-index 9000، فزرار
+   «لوحة المدرب» اللي جوه #clients-screen مبقى مشوفش للمدرب. الباب ده بيظهر
+   للمدرب بس فوق التصميم الجديد، وبيفتح نفس اللوحة (show('clients')).
+   لو التطبيق رجع للشكل القديم الباب بيختفي والزرار القديم شغال زي ما هو. */
+var doorBtn = null;
+function syncDoor() {
+  if (typeof document === 'undefined' || !document.body) return;
+  var need = !!(state.ready && state.isCoach && !state.err &&
+    document.body.classList.contains('v6-on') && rootHidden());
+  if (!need) { if (doorBtn) doorBtn.hidden = true; return; }
+  if (!doorBtn) {
+    doorBtn = document.createElement('button');
+    doorBtn.id = 'ac-door';
+    doorBtn.type = 'button';
+    doorBtn.innerHTML = ic('users') + '<span>' + esc(L('لوحة المدرب', 'Coach dashboard')) + '</span>';
+    doorBtn.addEventListener('click', function () { show('clients'); });
+    document.body.appendChild(doorBtn);
+  }
+  doorBtn.hidden = false;
+}
+if (typeof document !== 'undefined' && document.body) {
+  new MutationObserver(function () { syncDoor(); })
+    .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
+
 /* مسار تجريبي للمعاينة: window.__AC_DEMO__ بيتحط قبل تحميل الملف */
 function demoBoot(d) {
   state.ready = true;
@@ -1948,7 +1977,10 @@ function injectUiCss() {
   st.id = 'ac-ui-extra';
   st.textContent = '.ac-day .ac-dayn{font-size:10px;line-height:1;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.45)}'
     + '.ac-day.has .ac-dayn{color:var(--green)}'
-    + '.ac-day.rest .ac-dayn{color:var(--blue)}';
+    + '.ac-day.rest .ac-dayn{color:var(--blue)}'
+    + '#ac-door{position:fixed;inset-inline-end:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:9150;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(120,255,205,.30);border-radius:999px;background:linear-gradient(180deg,#12a05f,#0d7a49);color:#eafff5;font:700 14px/1 "Readex Pro","Cairo",system-ui,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer;direction:rtl;-webkit-tap-highlight-color:transparent}'
+    + '#ac-door[hidden]{display:none!important}'
+    + '#ac-door svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9}';
   document.head.appendChild(st);
 }
 if (typeof document !== 'undefined') injectUiCss();

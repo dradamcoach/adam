@@ -1,5 +1,6 @@
 /* ============================================================
-   ADAM v6 — شاشة «برنامج العميل» (شاشة المدرب)
+   ADAM v6 — شاشة «برنامج العميل» (شاشة المدرب) — المفتاح: coach-program-edit
+   (المفتاح القديم 'coach' محجوز لشاشة «بروفايل المتخصص» في التطبيق الحالي)
    كل حقل في القديم موجود:
    رجوع · 6 روابط سريعة (الحاسبات، المتابعة، كلّمه، طباعة/تصدير،
    المخطط الموسمي، ملخص اليوم) · كارت الحالة الصحية (أسماء + بوابة
@@ -776,10 +777,10 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-  R['coach'] = {
+  R['coach-program-edit'] = {
     nav: '', ar: 'برنامج العميل', en: 'Client program', cta: false,
     render: function () { css(); return view(); },
     onMount: function (root) { css(); wire(root); }
   };
-  window.AdamV6Coach = { open: function () { go('coach'); } };
+  window.AdamV6Coach = { open: function () { go('coach-program-edit'); } };
 })();

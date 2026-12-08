@@ -203,14 +203,22 @@
     try { var u = FB.auth && FB.auth.currentUser; return u ? await u.getIdToken() : ''; } catch (e) { return ''; }
   }
 
+  /* مهلة لكل قراءة: بدل ما الشاشة تفضل «جارٍ…» للأبد لما الاتصال يعلّق */
+  function withTimeout(p, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { var e = new Error('timeout'); e.code = 'timeout'; reject(e); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   var DB = {
     /* قراية مجموعة مع إعادة محاولة: فشل لحظي (شبكة/جلسة) مايوصلش للمستخدم كـ«—»
-       غير بعد 3 محاولات (600ms و1200ms بينهم). */
+       غير بعد محاولتين (600ms بينهم)، وكل محاولة ليها مهلة 8 ثواني. */
     all: async function (name, tries) {
       await init();
-      tries = tries || 3;
+      tries = tries || 2;
       try {
-        var snap = await FB.F.getDocs(FB.F.collection(FB.db, name));
+        var snap = await withTimeout(FB.F.getDocs(FB.F.collection(FB.db, name)), 8000);
         return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       } catch (e) {
         if (tries <= 1) throw e;
@@ -220,7 +228,7 @@
     },
     one: async function (name, id) {
       await init();
-      var d = await FB.F.getDoc(FB.F.doc(FB.db, name, id));
+      var d = await withTimeout(FB.F.getDoc(FB.F.doc(FB.db, name, id)), 8000);
       return d.exists() ? Object.assign({ id: d.id }, d.data()) : null;
     },
     upd: async function (name, id, obj) {
@@ -249,6 +257,7 @@
     if (code.indexOf('permission-denied') !== -1) return 'لا توجد صلاحية لهذه العملية — تأكد من تسجيل الدخول بحساب صاحب المنصة وتأكيد البريد الإلكتروني.';
     if (code.indexOf('unavailable') !== -1 || code.indexOf('network') !== -1) return 'لا يوجد اتصال بالخادم — أعد المحاولة.';
     if (code.indexOf('not-found') !== -1) return 'هذا العنصر غير موجود (ربما تم حذفه).';
+    if (code.indexOf('timeout') !== -1) return 'الخادم مبيردش — الاتصال بطيء أو مقطوع. جرّب تاني.';
     if (code.indexOf('failed-precondition') !== -1) return 'تتطلب العملية فهرساً أو شرطاً ناقصاً في قاعدة البيانات.';
     return msg || 'حدثت مشكلة، أعد المحاولة.';
   }
@@ -410,7 +419,26 @@
     document.documentElement.style.overflow = '';
     document.body.classList.remove('adm-on');
   }
+  /* ---------------- بوابة الصلاحية ----------------
+     شاشات الإدارة كانت بتفتح لأي حساب داخل (راوتر v6 بيسجّلها للكل)،
+     والبيانات كانت بتترفض من القواعد فبتطلع شاشات فاضية. البوابة هنا
+     بتسمح لصاحب المنصة أو عضو الفريق الإداري (isAdminTeam) بس. */
+  var OWNER_EMAIL = 'dra3nany@gmail.com'; /* نفس COACH_EMAIL في firebase-config.js */
+  function denyAdmin(msg) {
+    toast(msg || 'لوحة التحكم لحساب صاحب المنصة أو الفريق الإداري فقط.', true);
+    /* من شاشة v6: نرجع للرئيسية بدل ما نسيب شاشة فاضية */
+    try { if (window.AdamV6 && typeof window.AdamV6.go === 'function') window.AdamV6.go('home'); } catch (e) { /* عادي */ }
+  }
   function open(key, sec) {
+    var email = String((window.__ADAM_USER_EMAIL || me() || '')).toLowerCase();
+    if (!email) { denyAdmin('سجّل الدخول الأول.'); return; }
+    if (email === OWNER_EMAIL) { openNow(key, sec); return; }
+    DB.one('providers', email).then(function (p) {
+      if (p && p.isAdminTeam === true) openNow(key, sec);
+      else denyAdmin('');
+    }).catch(function () { denyAdmin('تعذّر التحقق من صلاحيتك — جرّب تاني.'); });
+  }
+  function openNow(key, sec) {
     build();
     curScreen = SCREENS[key] ? key : 'admin';
     curSection = sec || '';
@@ -3308,7 +3336,8 @@
         Object.keys(draft).forEach(function (k) { payload.team[k] = draft[k]; });
         Object.keys(team).forEach(function (k) { if (!draft[k]) payload.team[k] = noField(); });
         try {
-          await DB.set('clients', email, payload);
+          /* merge: الحفظ ده بيكتب حقول الفريق بس — من غير merge مستند العميل كله بيتمسح */
+          await DB.set('clients', email, payload, true);
           toast('حُدِّث الفريق');
           paint();
         } catch (e) { toast(errText(e), true); }

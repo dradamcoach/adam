@@ -26,6 +26,14 @@
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+  /* مهلة للقراءة: الشاشة تروح لرسالة فشل بزرار «أعد المحاولة» بدل «جارٍ…» للأبد */
+  function withTimeout(p, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { var e = new Error('timeout'); e.code = 'timeout'; reject(e); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   /* ---------------- أدوات صغيرة ---------------- */
   /* الحالة: لو الشل بعت ctx.state نستخدمه، وإلا نرجع لحالة AdamV6 العامة */
   var CTX = null;
@@ -670,7 +678,7 @@
     var email = String(c.user.email).toLowerCase();
     var isAuthor = false;
     try {
-      var pSnap = await c.F.getDoc(c.F.doc(c.db, 'providers', email));
+      var pSnap = await withTimeout(c.F.getDoc(c.F.doc(c.db, 'providers', email)), 12000);
       if (pSnap.exists()) {
         var pd = pSnap.data() || {};
         var specs = Array.isArray(pd.specialties) && pd.specialties.length ? pd.specialties : (pd.specialty ? [pd.specialty] : []);
@@ -679,8 +687,8 @@
       }
     } catch (e) { isAuthor = false; }
     var snap = isAuthor
-      ? await c.F.getDocs(c.F.collection(c.db, 'medLibrary'))
-      : await c.F.getDocs(c.F.query(c.F.collection(c.db, 'medLibrary'), c.F.where('status', '==', 'approved')));
+      ? await withTimeout(c.F.getDocs(c.F.collection(c.db, 'medLibrary')), 12000)
+      : await withTimeout(c.F.getDocs(c.F.query(c.F.collection(c.db, 'medLibrary'), c.F.where('status', '==', 'approved'))), 12000);
     med.items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
     med.author = isAuthor;
     med.at = Date.now();

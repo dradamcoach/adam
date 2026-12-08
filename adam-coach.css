@@ -12,7 +12,7 @@
   --green:#33e07c; --green2:#1cc169;
   --blue:#4aa8ff; --amber:#ffb03a; --red:#ff6b6b; --violet:#9d7bff;
   --r:20px; --r2:14px;
-  position:fixed; inset:0; z-index:80;
+  position:fixed; inset:0; z-index:9200; /* فوق طبقة v6 (9000) — من غير كده اللوحة بتترسم تحتها */
   display:flex; flex-direction:column;
   background:
     radial-gradient(120% 70% at 88% -6%, rgba(38,214,150,.26), transparent 60%),
@@ -209,7 +209,7 @@ body.ac-on{overflow:hidden}
 .ac-navbtn.on svg{stroke:var(--green)}
 
 /* زرار الرجوع للوحة المدرب وقت ما نفتح شاشة قديمة */
-#ac-return{position:fixed;inset-inline-end:14px;bottom:18px;z-index:79;display:none;align-items:center;gap:7px;
+#ac-return{position:fixed;inset-inline-end:14px;bottom:18px;z-index:9201;display:none;align-items:center;gap:7px;
   height:42px;padding:0 15px;border-radius:999px;border:1px solid rgba(51,224,124,.45);
   background:rgba(9,26,32,.94);color:#dcffec;font-size:13px;font-weight:600;
   box-shadow:0 8px 24px rgba(0,0,0,.45);font-family:"Readex Pro","Cairo",Tahoma,sans-serif;cursor:pointer}

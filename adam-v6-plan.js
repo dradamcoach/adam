@@ -17,6 +17,15 @@
 (function () {
   'use strict';
 
+  /* مهلة للقراءة: لو الخادم معلّق الشاشة تروح لرسالة فشل بزرار «أعد المحاولة»
+     بدل ما تفضل «جارٍ…» للأبد */
+  function withTimeout(p, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { var e = new Error('timeout'); e.code = 'timeout'; reject(e); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   /* ---------------- الأيقونات (نفس ستايل v6: 24×24 · stroke 1.8) ---------------- */
   var IC = {
     plus: '<path d="M12 5.2v13.6M5.2 12h13.6"/>',
@@ -3375,7 +3384,7 @@
     },
     loadMyLib: function () {
       return fb().then(function (x) {
-        return x.F.getDocs(x.F.collection(x.db, 'myExercises')).then(function (snap) {
+        return withTimeout(x.F.getDocs(x.F.collection(x.db, 'myExercises')), 12000).then(function (snap) {
           var items = snap.docs.map(function (it) { var d0 = it.data(); d0.id = it.id; return d0; });
           var me = meEmail(x);
           var admin = !!(window.ADAM_IS_ADMIN && window.ADAM_IS_ADMIN());

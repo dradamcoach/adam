@@ -2781,7 +2781,7 @@
     }
     window.AdamV6PlanData.loadMyLib().then(function (r) {
       ml.loaded = true;
-      if (r && r.error) { ml.error = r.error; return; }
+      if (r && r.error) { ml.error = r.error; paint(); return; }
       ml.items = (r && r.items) || [];
       ml.me = (r && r.me) || '';
       ml.admin = !!(r && r.admin);
