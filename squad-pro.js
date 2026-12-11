@@ -10,6 +10,7 @@
  *   squads/{id}.availability = { email: { s: 'ok'|'mod'|'out', until, at, by } }
  *   squads/{id}/logs/{date}__{email}.wellness = { sleep, energy, soreness, stress, mood, at }  (1 الأسوأ ... 5 الأفضل)
  *   injuryReports/{id}.rtp = مرحلة العودة للملعب، rtpAt، rtpBy
+ *   squads/{id}.testWindows = [{ id, date, name }]  (نوافذ الاختبارات على خط الموسم)
  */
 (function () {
   'use strict';
@@ -738,15 +739,331 @@
   }
 
   /* ============================================================
+     4) خط الموسم: المراحل والمباريات ونوافذ الاختبارات في خط واحد
+     5) مقارنة اللاعب بنفسه بين نوافذ الاختبارات
+     6) ملخص الموسم لكل لاعب
+     7) التصدير: تقرير للطباعة وملف CSV يفتح في Excel
+     ============================================================ */
+  function testWindows() {
+    return (Array.isArray(sq().testWindows) ? sq().testWindows : []).slice()
+      .filter(function (w) { return w && w.date; })
+      .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  }
+  function weekInfo() { return B().planWeekInfo ? B().planWeekInfo() : []; }
+
+  /* حدود الموسم: من بداية المخطط إلى نهايته، أو من أول بيانات إلى ثمانية أسابيع بعد اليوم */
+  function seasonRange() {
+    const t0 = today();
+    const ps = B().planStart();
+    const wi = weekInfo();
+    if (ps && wi.length) return { from: ps, to: addDays(ps, wi.length * 7 - 1), plan: true };
+    const dates = matches().map(function (m) { return m.date; })
+      .concat(testWindows().map(function (w) { return w.date; }))
+      .concat(B().logs().map(function (l) { return l.date; }).filter(Boolean));
+    let from = dates.length ? dates.reduce(function (a, b) { return a < b ? a : b; }) : addDays(t0, -56);
+    if (from > addDays(t0, -28)) from = addDays(t0, -28);
+    let to = dates.length ? dates.reduce(function (a, b) { return a > b ? a : b; }) : t0;
+    if (to < addDays(t0, 56)) to = addDays(t0, 56);
+    const back = (fromStamp(from).getDay() + 1) % 7;
+    return { from: addDays(from, -back), to: to, plan: false };
+  }
+
+  function timelineSvg() {
+    const r = seasonRange();
+    const wi = weekInfo();
+    const nW = Math.max(1, Math.ceil((diff(r.from, r.to) + 1) / 7));
+    const colW = 26, pl = 8, H = 150, top = 26;
+    const W = pl * 2 + nW * colW;
+    const svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, class: 'sqp-tl', role: 'img', 'aria-label': L('خط الموسم', 'Season timeline') });
+    const t0 = today();
+    const curW = Math.floor(diff(r.from, t0) / 7);
+    let lastPi = null;
+    for (let w = 0; w < nW; w++) {
+      const x = pl + w * colW;
+      const info = r.plan ? wi[w] : null;
+      if (info) {
+        svg.appendChild(svgEl('rect', { x: x, y: top, width: colW - 1, height: 16, fill: info.color, opacity: 0.55 }));
+        if (info.pi !== lastPi) {
+          const tx = svgEl('text', { x: x + 2, y: top - 6, class: 'ax lbl' });
+          tx.textContent = info.period;
+          svg.appendChild(tx);
+          svg.appendChild(svgEl('line', { x1: x, x2: x, y1: top - 18, y2: H - 22, class: 'sep' }));
+          lastPi = info.pi;
+        }
+        const h = info.load * 5;
+        svg.appendChild(svgEl('rect', { x: x + 6, y: 96 - h, width: colW - 13, height: h, rx: 2, class: 'pbar' }));
+      }
+      if (w === curW) svg.appendChild(svgEl('rect', { x: x, y: top - 2, width: colW - 1, height: H - top - 20, class: 'curw' }));
+      if (w % 2 === 0) { const tx = svgEl('text', { x: x + colW / 2, y: H - 6, 'text-anchor': 'middle', class: 'ax' }); tx.textContent = shortDate(addDays(r.from, w * 7)); svg.appendChild(tx); }
+    }
+    matches().forEach(function (m) {
+      const d = diff(r.from, m.date);
+      if (d < 0 || d > nW * 7) return;
+      const x = pl + Math.floor(d / 7) * colW + colW / 2;
+      const c = svgEl('circle', { cx: x, cy: 112, r: 5, class: 'mdot2' });
+      const ti = svgEl('title'); ti.textContent = shortDate(m.date) + ' ' + (m.opponent || '') + (resultText(m) ? ' · ' + resultText(m) : ''); c.appendChild(ti);
+      svg.appendChild(c);
+    });
+    testWindows().forEach(function (tw) {
+      const d = diff(r.from, tw.date);
+      if (d < 0 || d > nW * 7) return;
+      const x = pl + Math.floor(d / 7) * colW + colW / 2;
+      const p = svgEl('path', { d: 'M ' + (x - 6) + ' 134 L ' + (x + 6) + ' 134 L ' + x + ' 123 Z', class: 'tdot' });
+      const ti = svgEl('title'); ti.textContent = shortDate(tw.date) + ' ' + (tw.name || L('نافذة اختبارات', 'Test window')); p.appendChild(ti);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+
+  /* نتيجة اللاعب في نافذة: أقرب نتيجة إلى تاريخها في حدود 10 أيام */
+  function testValues(testId) {
+    const out = {};
+    B().logs().forEach(function (l) {
+      if (!l.tests || l.tests[testId] === undefined || l.tests[testId] === '' || l.tests[testId] === null) return;
+      const v = Number(l.tests[testId]);
+      if (!isFinite(v)) return;
+      (out[l.email] = out[l.email] || []).push({ date: l.date, v: v });
+    });
+    Object.keys(out).forEach(function (e) { out[e].sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }); });
+    return out;
+  }
+  function nearest(list, date) {
+    let best = null;
+    (list || []).forEach(function (x) { const d = Math.abs(diff(x.date, date)); if (d <= 10 && (!best || d < best.d)) best = { v: x.v, d: d }; });
+    return best ? best.v : null;
+  }
+  function testCompare(tt) {
+    const vals = testValues(tt.id);
+    const wins = testWindows();
+    const cols = wins.length ? wins.map(function (w) { return { label: (w.name || shortDate(w.date)), date: w.date }; }) : null;
+    const rows = members().map(function (e) {
+      const list = vals[e] || [];
+      const cells = cols ? cols.map(function (c) { return nearest(list, c.date); }) : [list.length ? list[0].v : null, list.length > 1 ? list[list.length - 1].v : null];
+      const got = cells.filter(function (v) { return v !== null; });
+      let change = null, better = null;
+      if (got.length >= 2) {
+        const a = got[0], b = got[got.length - 1];
+        change = a !== 0 ? Math.round((b - a) / Math.abs(a) * 1000) / 10 : null;
+        better = b === a ? null : (tt.better === 'low' ? b < a : b > a);
+      }
+      return { email: e, cells: cells, change: change, better: better };
+    });
+    return { cols: cols ? cols.map(function (c) { return c.label; }) : [L('أول نتيجة', 'First'), L('آخر نتيجة', 'Latest')], rows: rows };
+  }
+
+  function injuryDaysLost(r) {
+    const start = String(r.createdAt || '').slice(0, 10);
+    if (!start) return 0;
+    const end = (r.rtp === 'ready' || r.rtp === 'closed') && r.rtpAt ? String(r.rtpAt).slice(0, 10) : today();
+    return Math.max(0, diff(start, end));
+  }
+  function seasonSummary(injuries) {
+    const r = seasonRange();
+    const from = r.from, to = today() < r.to ? today() : r.to;
+    return members().map(function (e) {
+      let mp = 0, mins = 0, starts = 0;
+      matches().forEach(function (m) { if (m.date < from || m.date > to) return; const n = num((m.mins || {})[e]); if (n > 0) { mp++; mins += n; if (n >= 60) starts++; } });
+      let sessions = 0, load = 0;
+      B().logs().forEach(function (l) { if (l.email !== e || !l.date || l.date < from || l.date > to) return; if (num(l.load) > 0) { sessions++; load += num(l.load); } });
+      matches().forEach(function (m) { if (m.date >= from && m.date <= to) load += matchLoadOf(e, m); });
+      const ws = [];
+      for (let i = 0; i < 28; i++) { const w = wLog(e, addDays(today(), -i)); const sc = w ? wScore(w.wellness) : null; if (sc !== null) ws.push(sc); }
+      const inj = (injuries || []).filter(function (x) { return x.clientEmail === e; });
+      return { email: e, name: name(e), mp: mp, mins: mins, starts: starts, sessions: sessions, load: Math.round(load),
+        well: ws.length ? Math.round(ws.reduce(function (a, b) { return a + b; }, 0) / ws.length * 10) / 10 : null,
+        inj: inj.length, lost: inj.reduce(function (a, x) { return a + injuryDaysLost(x); }, 0), av: avName(avOf(e).s) };
+    });
+  }
+  const SUM_HEAD = function () { return [L('اللاعب', 'Player'), L('مباريات', 'Matches'), L('دقائق', 'Minutes'), L('أساسي (60+)', 'Starts (60+)'), L('حصص تدريب', 'Sessions'), L('مجموع الحمل', 'Total load'), L('متوسط الجاهزية (28 يومًا)', 'Readiness avg (28d)'), L('إصابات', 'Injuries'), L('أيام الغياب بالإصابة', 'Days lost'), L('الحالة الآن', 'Status now')]; };
+  function sumRow(x) { return [x.name, x.mp, x.mins, x.starts, x.sessions, x.load, x.well === null ? '—' : x.well, x.inj, x.lost, x.av]; }
+
+  /* آخر أربعة أسابيع للفريق: الحمل والجاهزية والإصابات */
+  function teamRecentWeeks(injuries) {
+    const out = [];
+    for (let k = 3; k >= 0; k--) {
+      const to = addDays(today(), -7 * k), from = addDays(to, -6);
+      const ms = members();
+      const load = ms.length ? ms.reduce(function (s, e) { return s + dailyLoads(e, from, to).reduce(function (a, b) { return a + b; }, 0); }, 0) / ms.length : 0;
+      const ws = [];
+      for (let d = from; d <= to; d = addDays(d, 1)) ms.forEach(function (e) { const w = wLog(e, d); const sc = w ? wScore(w.wellness) : null; if (sc !== null) ws.push(sc); });
+      const inj = (injuries || []).filter(function (x) { const c = String(x.createdAt || '').slice(0, 10); return c >= from && c <= to; }).length;
+      const mt = matches().filter(function (m) { return m.date >= from && m.date <= to; });
+      out.push({ label: shortDate(from) + ' - ' + shortDate(to), load: Math.round(load), well: ws.length ? Math.round(ws.reduce(function (a, b) { return a + b; }, 0) / ws.length * 10) / 10 : null, inj: inj,
+        matches: mt.map(function (m) { return (m.opponent || '—') + (resultText(m) ? ' (' + resultText(m) + ')' : ''); }).join('، ') });
+    }
+    return out;
+  }
+
+  function table(head, rows, cls) {
+    const tb = el('table', 'sqp-table' + (cls ? ' ' + cls : ''));
+    const hr = el('tr');
+    head.forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    tb.appendChild(hr);
+    rows.forEach(function (r) { const tr = el('tr'); r.forEach(function (c) { tr.appendChild(el('td', '', c === null || c === undefined ? '—' : String(c))); }); tb.appendChild(tr); });
+    return tb;
+  }
+
+  function downloadCsv(filename, sections) {
+    const esc = function (v) { const s = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const lines = [];
+    sections.forEach(function (sec, i) {
+      if (i) lines.push('');
+      lines.push(esc(sec.title));
+      lines.push(sec.head.map(esc).join(','));
+      sec.rows.forEach(function (r) { lines.push(r.map(esc).join(',')); });
+    });
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function escHtml(s) { return String(s === null || s === undefined ? '—' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function htmlTable(head, rows) {
+    return '<table><tr>' + head.map(function (h) { return '<th>' + escHtml(h) + '</th>'; }).join('') + '</tr>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + escHtml(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+  }
+  function playerLoadRows() {
+    return members().map(function (e) { const s = playerStats(e); return [name(e), s.acute, s.chronic, s.acwr === null ? '—' : round1(s.acwr), s.ewma === null ? '—' : round1(s.ewma), s.monotony === null ? '—' : round1(s.monotony), s.strain === null ? '—' : Math.round(s.strain), flagText(s.flag)]; });
+  }
+  const LOAD_HEAD = function () { return [L('اللاعب', 'Player'), L('حمل 7 أيام', '7-day load'), L('المزمن', 'Chronic'), 'ACWR', 'EWMA', L('الرتابة', 'Monotony'), L('الإجهاد', 'Strain'), L('الإشارة', 'Flag')]; };
+  const WEEK_HEAD = function () { return [L('الأسبوع', 'Week'), L('متوسط حمل اللاعب', 'Avg load per player'), L('متوسط الجاهزية من 25', 'Avg readiness /25'), L('إصابات جديدة', 'New injuries'), L('المباريات', 'Matches')]; };
+  function weekRow(w) { return [w.label, w.load, w.well === null ? '—' : w.well, w.inj, w.matches || '—']; }
+
+  function printReport(injuries) {
+    const win = window.open('', '_blank');
+    if (!win) { B().msg(L('اسمح بفتح النوافذ المنبثقة لطباعة التقرير.', 'Allow pop-ups to print the report.')); return; }
+    const dir = ar() ? 'rtl' : 'ltr';
+    const nx = nextMatch(today());
+    const html = '<!doctype html><html lang="' + (ar() ? 'ar' : 'en') + '" dir="' + dir + '"><head><meta charset="utf-8"><title>' + escHtml(sq().name) + '</title>' +
+      '<style>body{font-family:Tahoma,Arial,sans-serif;margin:24px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 6px}p{margin:2px 0;color:#444;font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccc;padding:5px 6px;text-align:start}th{background:#f1f5f2}@media print{button{display:none}}</style></head><body>' +
+      '<button onclick="print()">' + escHtml(L('طباعة أو حفظ PDF', 'Print or save as PDF')) + '</button>' +
+      '<h1>' + escHtml(L('تقرير الفريق: ', 'Team report: ') + sq().name) + '</h1>' +
+      '<p>' + escHtml(L('تاريخ التقرير: ', 'Date: ') + today() + (nx ? L(' · المباراة القادمة أمام ', ' · Next match vs ') + (nx.opponent || '—') + ' ' + nx.date : '')) + '</p>' +
+      '<h2>' + escHtml(L('آخر أربعة أسابيع', 'Last four weeks')) + '</h2>' + htmlTable(WEEK_HEAD(), teamRecentWeeks(injuries).map(weekRow)) +
+      '<h2>' + escHtml(L('حمل كل لاعب الآن', 'Player load now')) + '</h2>' + htmlTable(LOAD_HEAD(), playerLoadRows()) +
+      '<h2>' + escHtml(L('ملخص الموسم حتى اليوم', 'Season to date')) + '</h2>' + htmlTable(SUM_HEAD(), seasonSummary(injuries).map(sumRow)) +
+      '<p style="margin-top:14px">' + escHtml(L('مؤشرات الحمل إشارات للمتابعة وليست حكمًا قاطعًا. حمل المباراة = الدقائق × مجهود المباراة.', 'Load figures are prompts to check, not verdicts. Match load = minutes × match RPE.')) + '</p>' +
+      '</body></html>';
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+  function exportCsv(injuries) {
+    const weeks = teamWeeks().rows.filter(function (r) { return r.actual !== null; });
+    downloadCsv((sq().name || 'team') + '-' + today() + '.csv', [
+      { title: L('ملخص الموسم حتى اليوم', 'Season to date'), head: SUM_HEAD(), rows: seasonSummary(injuries).map(sumRow) },
+      { title: L('حمل كل لاعب الآن', 'Player load now'), head: LOAD_HEAD(), rows: playerLoadRows() },
+      { title: L('آخر أربعة أسابيع', 'Last four weeks'), head: WEEK_HEAD(), rows: teamRecentWeeks(injuries).map(weekRow) },
+      { title: L('الحمل الأسبوعي للفريق', 'Weekly team load'), head: [L('بداية الأسبوع', 'Week start'), L('المخطط من 10', 'Planned /10'), L('الفعلي لمتوسط اللاعب', 'Actual avg per player'), L('مباريات', 'Matches')], rows: weeks.map(function (r) { return [r.from, r.planned || '', Math.round(r.actual), r.matches]; }) },
+      { title: L('المباريات', 'Matches'), head: [L('التاريخ', 'Date'), L('الخصم', 'Opponent'), L('المكان', 'Venue'), L('النتيجة', 'Result'), L('مجهود المباراة', 'Match RPE')].concat(members().map(name)), rows: matches().map(function (m) { return [m.date, m.opponent || '', venueName(m.venue), resultText(m), matchRpe(m)].concat(members().map(function (e) { return num((m.mins || {})[e]) || ''; })); }) }
+    ]);
+  }
+
+  let tlTest = '';
+  function renderOverview(pane) {
+    const canEdit = B().canEdit();
+    const head = el('div', 'sqp-head');
+    head.appendChild(el('strong', '', L('خط الموسم', 'Season timeline')));
+    head.appendChild(el('p', 'hint-text', L('المراحل من المخطط الموسمي، والأعمدة حمله المخطط، والدوائر المباريات، والمثلثات نوافذ الاختبارات. الأسبوع الحالي محدد بإطار.', 'Periods from the season plan, bars are planned load, circles are matches, triangles are test windows. The current week is outlined.')));
+    pane.appendChild(head);
+    const scroll = el('div', 'sqp-tl-wrap');
+    scroll.appendChild(timelineSvg());
+    pane.appendChild(scroll);
+    if (!seasonRange().plan) pane.appendChild(el('p', 'hint-text', L('لا يوجد مخطط موسمي، فيظهر الخط بالمباريات والاختبارات فقط.', 'No season plan, so only matches and tests show.')));
+
+    /* نوافذ الاختبارات */
+    pane.appendChild(el('div', 'sqp-sub', L('نوافذ الاختبارات', 'Test windows')));
+    const wins = testWindows();
+    if (!wins.length) pane.appendChild(el('p', 'hint-text', L('حدد مواعيد الاختبارات على الموسم (بداية الإعداد ومنتصفه ونهايته ومنتصف الموسم مثلًا)، ليقارن كل لاعب بنفسه بينها.', 'Set test dates across the season (start, middle and end of pre-season, mid-season) so each player is compared with themselves.')));
+    wins.forEach(function (w) {
+      const row = el('div', 'sqp-hrow sqp-hrow-top');
+      row.appendChild(el('b', '', dayName(w.date) + ' ' + shortDate(w.date)));
+      row.appendChild(el('span', '', w.name || L('نافذة اختبارات', 'Test window')));
+      const dd = diff(today(), w.date);
+      row.appendChild(el('span', 'sqp-muted', dd > 0 ? L('بعد ', 'in ') + daysTxt(dd) : dd === 0 ? L('اليوم', 'today') : L('منذ ', '') + daysTxt(-dd) + L('', ' ago')));
+      if (canEdit) row.appendChild(btn(L('حذف', 'Delete'), 'link', async function () {
+        try { await B().saveSquad({ testWindows: (sq().testWindows || []).filter(function (x) { return x.id !== w.id; }) }); B().rerender(); } catch (e) { B().msg(L('تعذّر الحفظ: ', 'Could not save: ') + (e && e.message || '')); }
+      }));
+      pane.appendChild(row);
+    });
+    if (canEdit) {
+      const box = el('details', 'sqp-add');
+      box.appendChild(el('summary', '', L('+ إضافة نافذة اختبارات', '+ Add a test window')));
+      const g = el('div', 'sqp-grid');
+      const fD = field(g, L('التاريخ', 'Date'), 'date', today());
+      const fN = field(g, L('الاسم', 'Name'), 'text', '');
+      fN.placeholder = L('مثل: بداية الإعداد', 'e.g. Pre-season start');
+      box.appendChild(g);
+      box.appendChild(btn(L('حفظ', 'Save'), 'primary', async function () {
+        if (!fD.value) return;
+        const list = (sq().testWindows || []).slice();
+        list.push({ id: uid(), date: fD.value, name: fN.value.trim() });
+        try { await B().saveSquad({ testWindows: list }); B().rerender(); } catch (e) { B().msg(L('تعذّر الحفظ: ', 'Could not save: ') + (e && e.message || '')); }
+      }));
+      pane.appendChild(box);
+    }
+
+    /* مقارنة اللاعب بنفسه */
+    const tests = B().tests ? B().tests() : [];
+    pane.appendChild(el('div', 'sqp-sub', L('تطور كل لاعب في الاختبارات', 'Each player\'s test progress')));
+    if (!tests.length) pane.appendChild(el('p', 'hint-text', L('أضف الاختبارات ونتائجها من تبويب «الاختبارات»، ثم تظهر المقارنة هنا.', 'Add tests and results in the Tests tab; the comparison shows here.')));
+    else {
+      if (!tlTest || !tests.some(function (x) { return x.id === tlTest; })) tlTest = tests[0].id;
+      const sel = el('select');
+      tests.forEach(function (tt) { const o = el('option', '', B().testName(tt)); o.value = tt.id; sel.appendChild(o); });
+      sel.value = tlTest;
+      sel.addEventListener('change', function () { tlTest = sel.value; B().rerender(); });
+      pane.appendChild(sel);
+      const tt = tests.filter(function (x) { return x.id === tlTest; })[0];
+      const cmp = testCompare(tt);
+      const tb = el('table', 'sqp-table');
+      const hr = el('tr');
+      [L('اللاعب', 'Player')].concat(cmp.cols).concat([L('التغير', 'Change')]).forEach(function (h) { hr.appendChild(el('th', '', h)); });
+      tb.appendChild(hr);
+      cmp.rows.forEach(function (r) {
+        const tr = el('tr');
+        tr.appendChild(el('td', '', name(r.email)));
+        r.cells.forEach(function (v) { tr.appendChild(el('td', '', v === null ? '—' : String(v))); });
+        tr.appendChild(el('td', r.better === true ? 'okc' : r.better === false ? 'warn' : '', r.change === null ? '—' : (r.change > 0 ? '+' : '') + r.change + '%'));
+        tb.appendChild(tr);
+      });
+      pane.appendChild(tb);
+      pane.appendChild(el('p', 'hint-text', (tt.better === 'low' ? L('في هذا الاختبار الرقم الأقل أفضل. ', 'Lower is better in this test. ') : '') + L('الأخضر تحسن، والبرتقالي تراجع، مقارنة بأول نتيجة للاعب نفسه. تُحسب نتيجة النافذة من أقرب قياس خلال 10 أيام من موعدها.', 'Green improved, orange declined, against the player\'s own first result. A window takes the closest result within 10 days.')));
+    }
+
+    /* ملخص الموسم والتصدير */
+    pane.appendChild(el('div', 'sqp-sub', L('ملخص الموسم حتى اليوم', 'Season to date')));
+    const sumBox = el('div', 'sqp-scroll');
+    sumBox.appendChild(el('p', 'hint-text', L('جارٍ التحميل...', 'Loading...')));
+    pane.appendChild(sumBox);
+    const actions = el('div', 'sqp-actions');
+    pane.appendChild(actions);
+    const load = B().isCoach() ? B().squadInjuries().catch(function () { return []; }) : Promise.resolve([]);
+    load.then(function (injuries) {
+      sumBox.innerHTML = '';
+      sumBox.appendChild(table(SUM_HEAD(), seasonSummary(injuries).map(sumRow)));
+      pane.appendChild(el('div', 'sqp-sub', L('آخر أربعة أسابيع للفريق', 'Team, last four weeks')));
+      pane.appendChild(table(WEEK_HEAD(), teamRecentWeeks(injuries).map(weekRow)));
+      actions.appendChild(btn(L('تقرير للطباعة أو PDF', 'Printable report or PDF'), 'primary', function () { printReport(injuries); }));
+      actions.appendChild(btn(L('تنزيل ملف Excel (CSV)', 'Download Excel (CSV)'), 'secondary', function () { exportCsv(injuries); }));
+    });
+  }
+
+  /* ============================================================
      الربط مع app.js
      ============================================================ */
   const TABS = {
     matches: ['المباريات', 'Matches', renderMatches],
     load: ['الأحمال', 'Load', renderLoad],
-    health: ['الجاهزية', 'Readiness', renderHealth]
+    health: ['الجاهزية', 'Readiness', renderHealth],
+    overview: ['خط الموسم والتقارير', 'Timeline and reports', renderOverview]
   };
   window.adamSquadPro = {
-    tabs: function (role) { return role === 'player' ? [] : ['matches', 'load', 'health']; },
+    tabs: function (role) { return role === 'player' ? [] : ['matches', 'load', 'health', 'overview']; },
     has: function (key) { return !!TABS[key]; },
     label: function (key) { return TABS[key] ? TABS[key][ar() ? 0 : 1] : ''; },
     render: function (key, pane) { if (TABS[key] && B() && sq()) TABS[key][2](pane); },
@@ -815,6 +1132,17 @@
     '.sqp-table td.warn{color:#f59e0b;font-weight:700}',
     '.sqp-table td.low{color:#93c5fd;font-weight:700}',
     '.sqp-table td.okc{color:var(--brand);font-weight:700}',
+    '.sqp-tl-wrap{overflow-x:auto;margin:8px 0;padding-bottom:4px;direction:ltr}',
+    '.sqp-tl{display:block;max-width:none}',
+    '.sqp-tl .ax{fill:var(--muted);font-size:10px}',
+    '.sqp-tl .lbl{fill:var(--ink);font-size:11px;font-weight:700}',
+    '.sqp-tl .sep{stroke:rgba(255,255,255,.18)}',
+    '.sqp-tl .pbar{fill:#f59e0b;opacity:.75}',
+    '.sqp-tl .curw{fill:none;stroke:var(--brand);stroke-width:2;rx:4}',
+    '.sqp-tl .mdot2{fill:#93c5fd}',
+    '.sqp-tl .tdot{fill:#c084fc}',
+    '.sqp-scroll{overflow-x:auto}',
+    '.sqp-scroll .sqp-table{min-width:640px}',
     '.sqp-player{margin:10px 0;padding:10px;border-radius:14px;border:1px solid var(--line)}',
     '.sqp-well{margin:10px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}',
     '.sqp-well>b{display:block;margin-bottom:4px}',

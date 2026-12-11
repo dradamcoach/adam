@@ -13354,6 +13354,15 @@ window.__adamSquad = {
   memberName: function (email) { return ((squadCurrent && squadCurrent.memberNames) || {})[email] || String(email || '').split('@')[0]; },
   planWeeks: function () { return squadPlan ? planWeeksFlat(squadPlan) : []; },
   planStart: function () { return squadPlan && squadPlan.start ? squadPlan.start : ''; },
+  planWeekInfo: function () {
+    if (!squadPlan) return [];
+    return planWeeksFlat(squadPlan).map(function (e) {
+      const pt = planPeriodType(e.period.type);
+      return { n: e.n, load: Number(e.week.load) || 0, period: pv(e.period.name) || pt[lang] || '', color: pt.color || '#8aa0b8', pi: e.pi, block: pv(e.block.name) || '' };
+    });
+  },
+  tests: function () { return sqTests(squadCurrent); },
+  testName: function (tt) { return sqTestName(tt); },
   sessionTitle: function (stamp) {
     const sq = squadCurrent;
     if (!sq) return '';
