@@ -40498,7 +40498,11 @@ function tourRender() {
   const step = st.steps[st.i];
   const pop = root.querySelector('.tour-pop');
   const k = 'tour_' + step.key;
-  root.querySelector('.tour-emoji').textContent = t(k + '_e');
+  /* الإيموجي اتشال من النصوص: لو فاضي نخبّي مكانه بدل ما يظهر اسم المفتاح */
+  const tourEmo = (TEXT[lang] && TEXT[lang][k + '_e']) || '';
+  const tourEmoEl = root.querySelector('.tour-emoji');
+  tourEmoEl.textContent = tourEmo;
+  tourEmoEl.style.display = tourEmo ? '' : 'none';
   root.querySelector('.tour-title').textContent = t(k + '_t');
   root.querySelector('.tour-body').textContent = t(k + '_b');
   const dots = root.querySelector('.tour-dots');
