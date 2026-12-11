@@ -52,7 +52,7 @@ a.lnk{margin-inline-start:auto;color:var(--ac);font-size:13.5px;text-decoration:
 @media(min-width:821px){#exs{align-items:center}#exb{border-radius:18px}}
 #exx{position:sticky;top:0;float:left;font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:#0d1215;color:var(--tx);cursor:pointer;z-index:1}
 .exm{clear:both;background:#0a0d10;border-radius:14px;display:flex;justify-content:center;overflow:hidden;margin-top:6px}.exm.sv{background:#f3f5f4;padding:8px}
-.exm img{max-width:100%;max-height:300px;display:block}
+.exm img{width:100%;max-height:300px;min-height:180px;object-fit:contain;display:block}
 #exb h3{font-size:21px;margin:12px 0 0}
 #exb .exe{color:var(--mut);direction:ltr;text-align:right;font-size:13.5px}
 #exb h4{font-size:15px;margin:14px 0 4px;color:var(--ac)}
@@ -146,66 +146,37 @@ var MUSC={
  abductors:"تبعد الساق إلى الجانب وتثبت الحوض أثناء المشي."
 };
 var REG={};
-/* تمارين كل عضلة: الضغط على العضلة يعرض تمارينها، والضغط على التمرين يعرض صورته وطريقة أدائه */
-var EX=null,EXP=null,EXD=null,EXDP=null,SHOWALL={};
-var CATS={strength:0,lib:0,core:1,rehab:2,mobility:3,plyometrics:4,conditioning:5,athletic:6,speed:7,functional:8,warmup:9};
+/* تمارين كل عضلة: ملف صغير لكل عضلة (map/ex) فيه التمارين وشرحها، وصور مصغّرة ثابتة (map/th) */
+var EX={},EXL={},SHOWALL={};
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function loadEx(){
- if(EXP)return EXP;
- EXP=Promise.all([
-  fetch('../muscle-map/exercise-regions.json').then(function(r){return r.json()}),
-  import('../library/exercises-index.js?v=f5'),
-  import('../exercise-library.js'),
-  import('../library/exercise-webp.js'),
-  import('../library/media-extra.js').catch(function(){return{}})
- ]).then(function(a){
-  var rows={},lib={},W=a[3].EXERCISE_WEBP||{},LM=Object.assign({},a[4].MEDIA_EXTRA||{},a[1].LOCAL_MEDIA||{});
-  (a[1].EXERCISE_INDEX||[]).forEach(function(r){rows[r.id]=r});
-  (a[2].EXERCISE_LIBRARY||[]).forEach(function(r){lib[r.id]=r});
-  var by={};
-  a[0].forEach(function(x){
-   var r=rows[x.id],l=lib[x.id];if(!r&&!l)return;
-   var c=r?r.c:'lib';if(c==='testing'||c==='tactical'||!(c in CATS))return;
-   var img='',svg=0;
-   if(W[x.id])img='../'+W[x.id];
-   else if(r&&r.m){img='../media/'+r.m+'.svg';svg=1}
-   else if(LM[x.id]){img='../media/'+LM[x.id][0]+'.svg';svg=1}
-   var e={id:x.id,ar:(r?r.n.ar:l.name.ar)||x.name_ar||x.name_en,en:(r?r.n.en:l.name.en)||x.name_en,p:x.primary||[],s:x.secondary||[],c:c,l:r?(r.l||2):2,img:img,svg:svg,src:r?r.src:'',how:l&&l.howTo?l.howTo.ar:''};
-   e.k=(img?0:100)+CATS[c]*10+e.l;
-   x.primary.forEach(function(m){(by[m]=by[m]||[]).push(e)})});
-  Object.keys(by).forEach(function(m){by[m].sort(function(a,b){return a.k-b.k||a.ar.localeCompare(b.ar,'ar')})});
-  EX=by;return by});
- return EXP}
-function loadDet(){if(!EXDP)EXDP=import('../library/exercises-details.js?v=f5').then(function(m){EXD=m.EXERCISE_DETAILS||{};return EXD});return EXDP}
+function loadEx(m){
+ if(!EXL[m])EXL[m]=fetch('map/ex/'+encodeURIComponent(m)+'.json?v=1').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(l){EX[m]=l;return l}).catch(function(e){delete EXL[m];EX[m]=null;throw e});
+ return EXL[m]}
+function thumb(e){return e.sv?'../'+e.img:'map/th/'+e.id+'.webp'}
 function exList(m){
- if(!EX)return '<p class="exh">التمارين</p><p class="hint">جارٍ تحميل التمارين…</p>';
+ if(!(m in EX))return '<p class="exh">التمارين</p><p class="hint">جارٍ تحميل التمارين…</p>';
+ if(EX[m]===null)return '<p class="exh">التمارين</p><p class="hint">تعذّر تحميل التمارين. <button class="exmore" data-retry="'+esc(m)+'">إعادة المحاولة</button></p>';
  var l=EX[m]||[];if(!l.length)return '';
  var n=SHOWALL[m]?l.length:Math.min(8,l.length),h='<p class="exh">تمارين هذه العضلة ('+l.length+')</p><div class="exl">';
- for(var i=0;i<n;i++){var e=l[i];h+='<button data-ex="'+esc(e.id)+'" data-m="'+esc(m)+'">'+(e.img?'<img loading="lazy" alt=""'+(e.svg?' class="sv"':'')+' src="'+esc(e.img)+'">':'')+'<span>'+esc(e.ar)+'<small>'+esc(e.en)+'</small></span></button>'}
+ for(var i=0;i<n;i++){var e=l[i];h+='<button data-ex="'+esc(e.id)+'" data-m="'+esc(m)+'"><img loading="lazy" alt=""'+(e.sv?' class="sv"':'')+' src="'+esc(thumb(e))+'"><span>'+esc(e.ar)+'<small>'+esc(e.en)+'</small></span></button>'}
  h+='</div>';
  if(n<l.length)h+='<button class="exmore" data-all="'+esc(m)+'">عرض كل التمارين ('+l.length+')</button>';
  return h}
 function mName(id){return REG[id]?REG[id].label_ar:id}
 function openEx(m,id){
  var e=(EX[m]||[]).filter(function(x){return x.id===id})[0];if(!e)return;
- var b=$('exb');
- function paint(){
-  var d=EXD&&EXD[id],h='<button id="exx" type="button">إغلاق</button>';
-  if(e.img)h+='<div class="exm'+(e.svg?' sv':'')+'"><img alt="'+esc(e.ar)+'" src="'+esc(e.img)+'"></div>';
-  h+='<h3>'+esc(e.ar)+'</h3><div class="exe">'+esc(e.en)+'</div><div class="exc">';
-  e.p.forEach(function(x){h+='<span class="p">'+esc(mName(x))+'</span>'});
-  e.s.forEach(function(x){h+='<span>'+esc(mName(x))+'</span>'});
-  h+='</div>';
-  var how=d?d[0]:e.how,cues=d?d[2]:null,err=d?d[4]:null;
-  if(!d&&!e.how&&!EXD)h+='<p class="hint" style="margin-top:12px">جارٍ تحميل الشرح…</p>';
-  if(how)h+='<h4>طريقة الأداء</h4><p>'+esc(how)+'</p>';
-  function ul(t,a){if(!a||!a.length)return '';return '<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
-  h+=ul('نصائح أثناء الأداء',cues)+ul('أخطاء شائعة',err);
-  if(e.svg&&(e.src==='ek'||e.src==='wg'))h+='<p class="excr">الرسم من '+(e.src==='ek'?'Everkinetic':'Workout Guide')+'، بترخيص CC BY-SA 4.0.</p>';
-  b.innerHTML=h;
-  $('exx').onclick=closeEx}
- paint();$('exs').classList.add('on');b.scrollTop=0;
- if(!EXD)loadDet().then(function(){if($('exs').classList.contains('on'))paint()}).catch(function(){})}
+ var b=$('exb'),h='<button id="exx" type="button">إغلاق</button>';
+ h+='<div class="exm'+(e.sv?' sv':'')+'"><img alt="'+esc(e.ar)+'" src="'+esc('../'+e.img)+'"'+(e.sv?'':' style="background:url('+esc(thumb(e))+') center/contain no-repeat"')+'></div>';
+ h+='<h3>'+esc(e.ar)+'</h3><div class="exe">'+esc(e.en)+'</div><div class="exc">';
+ e.p.forEach(function(x){h+='<span class="p">'+esc(mName(x))+'</span>'});
+ e.s.forEach(function(x){h+='<span>'+esc(mName(x))+'</span>'});
+ h+='</div>';
+ if(e.how)h+='<h4>طريقة الأداء</h4><p>'+esc(e.how)+'</p>';
+ function ul(t,a){if(!a||!a.length)return '';return '<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+ h+=ul('نصائح أثناء الأداء',e.cues)+ul('أخطاء شائعة',e.err);
+ if(e.sv&&(e.src==='ek'||e.src==='wg'))h+='<p class="excr">الرسم من '+(e.src==='ek'?'Everkinetic':'Workout Guide')+'، بترخيص CC BY-SA 4.0.</p>';
+ b.innerHTML=h;$('exx').onclick=closeEx;
+ $('exs').classList.add('on');b.scrollTop=0}
 function closeEx(){$('exs').classList.remove('on')}
 document.getElementById('exs').addEventListener('click',function(e){if(e.target===this)closeEx()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEx()});
@@ -239,14 +210,14 @@ function info(){
  var h='',s=S.sel;
  if(s&&S.sys==='bones'&&BONES[s]){var b=BONES[s];h='<p id="nm">'+b[0]+'</p><div id="en">'+b[1]+'</div><p id="tx">'+b[2]+'</p>'}
  else if(s&&S.sys==='nerves'&&NERV[s]){var v=NERV[s];h='<p id="nm">'+v[0]+'</p><div id="en">'+v[1]+'</div><p id="tx">'+v[2]+'</p>'}
- else if(s&&S.sys==='muscles'&&REG[s]){var m=REG[s];h='<p id="nm">'+m.label_ar+'</p><div id="en">'+m.label_en+(m.detail_anatomical?' · '+m.detail_anatomical:'')+'</div>'+(MUSC[s]?'<p id="tx">'+MUSC[s]+'</p>':'')+exList(s);if(!EX)loadEx().then(function(){info()}).catch(function(){})}
+ else if(s&&S.sys==='muscles'&&REG[s]){var m=REG[s];h='<p id="nm">'+m.label_ar+'</p><div id="en">'+m.label_en+(m.detail_anatomical?' · '+m.detail_anatomical:'')+'</div>'+(MUSC[s]?'<p id="tx">'+MUSC[s]+'</p>':'')+exList(s);if(!(s in EX))loadEx(s).then(function(){if(S.sel===s)info()},function(){if(S.sel===s)info()})}
  else h='<p class="hint">'+(S.sys==='nerves'?'اضغط على أي عصب لتعرف اسمه وما يغذيه.':S.sys==='bones'?'اضغط على أي عظم لتعرف اسمه ومعلومة عنه.':'اضغط على أي عضلة لتعرف اسمها ووظيفتها وتمارينها.')+'</p>';
  var l=names();
  if(l.length){h+='<div class="list">';l.forEach(function(x){h+='<button data-r="'+x[0]+'"'+(x[0]===s?' class="on"':'')+'>'+x[1]+'</button>'});h+='</div>'}
  $('info').innerHTML=h}
 function pick(r){S.sel=(S.sel===r?'':r);mark();info()}
 $('stage').addEventListener('click',function(e){var t=e.target.closest('[data-region]');if(t)pick(t.getAttribute('data-region'))});
-$('info').addEventListener('click',function(e){var x=e.target.closest('button[data-ex]');if(x){openEx(x.getAttribute('data-m'),x.getAttribute('data-ex'));return}var a=e.target.closest('button[data-all]');if(a){SHOWALL[a.getAttribute('data-all')]=1;info();return}var t=e.target.closest('button[data-r]');if(t)pick(t.getAttribute('data-r'))});
+$('info').addEventListener('click',function(e){var x=e.target.closest('button[data-ex]');if(x){openEx(x.getAttribute('data-m'),x.getAttribute('data-ex'));return}var rt=e.target.closest('button[data-retry]');if(rt){delete EX[rt.getAttribute('data-retry')];info();return}var a=e.target.closest('button[data-all]');if(a){SHOWALL[a.getAttribute('data-all')]=1;info();return}var t=e.target.closest('button[data-r]');if(t)pick(t.getAttribute('data-r'))});
 function seg(id,k){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});S[k]=b.dataset[k==='sys'?'s':'v'];S.sel='';draw()})}
 seg('sys','sys');seg('view','view');
 var ob=new MutationObserver(function(){info()});ob.observe($('bon'),{childList:true});ob.observe($('mus'),{childList:true});ob.observe($('ner'),{childList:true});
