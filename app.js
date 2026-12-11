@@ -33497,9 +33497,18 @@ async function loadProviderApplicationsAdmin() {
     const card = document.createElement('div');
     card.className = 'review-card';
 
+    // طلبات الشركات (جيم / نادي / متجر) من شاشة اختيار نوع الحساب
+    // بتتحفظ هنا بنوع company_* — الموافقة عليها مابتعملش حساب متخصص
+    const companyKind = /^company_(gym|club|store)$/.test(app.specialty || '') ? app.specialty.slice(8) : '';
+    const companyLabel = companyKind ? ({
+      gym: lang === 'en' ? 'Company: gym' : 'شركة: جيم',
+      club: lang === 'en' ? 'Company: sports club' : 'شركة: نادٍ رياضي',
+      store: lang === 'en' ? 'Company: store' : 'شركة: متجر'
+    })[companyKind] : '';
+
     const name = document.createElement('div');
     name.className = 'ex-name';
-    name.textContent = app.name + ' — ' + specialtyListName(providerSpecialties(app));
+    name.textContent = app.name + ' — ' + (companyLabel || specialtyListName(providerSpecialties(app)));
     card.appendChild(name);
 
     const emailLine = document.createElement('div');
@@ -33540,6 +33549,12 @@ async function loadProviderApplicationsAdmin() {
       approveBtn.addEventListener('click', async function () {
         rowMessage.textContent = t('saving');
         try {
+          if (companyKind) {
+            await updateDoc(doc(db, 'providerApplications', app.id), { status: 'approved' });
+            setStatusMessage(rowMessage, lang === 'en' ? 'Company request approved' : 'تمت الموافقة على طلب الشركة', 'success');
+            await loadProviderApplicationsAdmin();
+            return;
+          }
           // نفس منطق إضافة متخصص يدويًا: isMedical بيتحسب من تعريف
           // التخصصات في providers.js عشان أي تخصص جديد يشتغل صح تلقائي
           const appSpecs = providerSpecialties(app);
