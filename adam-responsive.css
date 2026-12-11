@@ -15,7 +15,7 @@ img, video { max-width: 100%; }
   }
   .home-tiles,
   #adam-v2 .av2-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .clients-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .appbar { max-width: 600px; }
 }
