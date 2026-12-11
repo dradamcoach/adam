@@ -37493,15 +37493,21 @@ async function wearParseFile(file) {
 
 async function loadWearables() {
   if (!document.getElementById('wr-list')) return;
+  let wearHealth = null;
   try {
     const snap = await getDoc(doc(db, 'wearables', progressTargetEmail));
     wearSessions = snap.exists() && Array.isArray(snap.data().sessions) ? snap.data().sessions : [];
+    wearHealth = snap.exists() ? (snap.data().health || null) : null;
   } catch (error) {
     wearSessions = [];
   }
   renderWearables();
   /* البلوتوث للعميل نفسه بس — مش للمدرب وهو فاتح متابعة العميل */
   document.getElementById('wr-ble-box').classList.toggle('hidden', progressTargetEmail !== clientEmail);
+  /* ملخص صحة Apple / Health Connect (adam-health-sync.js): للمدرب، وللعميل من المتصفح */
+  if (typeof window.__adamHealthView === 'function') {
+    try { window.__adamHealthView(progressTargetEmail, wearHealth, progressTargetEmail === clientEmail); } catch (e) { /* العرض اختياري */ }
+  }
   stravaRefresh(true);
 }
 
