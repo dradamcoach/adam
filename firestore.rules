@@ -191,6 +191,28 @@ service cloud.firestore {
         );
     }
 
+    // مواعيد الجلسات المتاحة للحجز (مساج، علاج طبيعي، تأهيل، كشف):
+    // المتخصص ينشئ مواعيده ويحذفها. العميل يرى المواعيد غير المحجوزة
+    // وموعده هو فقط، ويحجز موعدًا فارغًا باسمه أو يلغي حجزه هو
+    match /slots/{slotId} {
+      allow read: if isCoach()
+        || (isSignedIn() && (resource.data.bookedBy == '' || resource.data.bookedBy == request.auth.token.email.lower()));
+      allow create: if isCoach()
+        && request.resource.data.providerEmail == request.auth.token.email.lower()
+        && request.resource.data.bookedBy == '';
+      allow delete: if isFullAdmin()
+        || (isCoach() && resource.data.providerEmail == request.auth.token.email.lower());
+      allow update: if isFullAdmin()
+        || (isCoach() && resource.data.providerEmail == request.auth.token.email.lower()
+            && request.resource.data.providerEmail == resource.data.providerEmail)
+        || (isSignedIn()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedBy', 'bookedName'])
+            && request.resource.data.bookedName is string
+            && request.resource.data.bookedName.size() <= 100
+            && ((resource.data.bookedBy == '' && request.resource.data.bookedBy == request.auth.token.email.lower())
+              || (resource.data.bookedBy == request.auth.token.email.lower() && request.resource.data.bookedBy == '')));
+    }
+
     match /injuryReports/{reportId} {
       allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
       allow create: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;

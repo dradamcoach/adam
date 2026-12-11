@@ -10292,3 +10292,40 @@ body.sheet-open { overflow: hidden; }
 .lightbox-shot { position: relative; }
 .exc-media::after { inset-inline-end: 3px; bottom: 3px; width: 16px; height: 16px; border-radius: 4px; }
 .exs-media .exs-media-hint { inset-inline-start: 10px; }
+
+/* ---------- المواعيد المتاحة للحجز (مساج وجلسات) ---------- */
+
+.slots-panel {
+  margin-bottom: 18px;
+}
+
+.slot-form {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.slot-form .field-label {
+  margin-top: 4px;
+}
+
+.slot-form .mini-btn {
+  width: fit-content;
+}
+
+.open-slots {
+  margin: 10px 0;
+}
+
+.open-slot,
+.my-session {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.my-sessions .my-session {
+  border-inline-start: 4px solid var(--brand);
+}

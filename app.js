@@ -1202,6 +1202,32 @@ const TEXT = {
     class_cancel_ok: 'أُلغي حجزك في «{name}»',
     class_cancel_failed: 'تعذّر إلغاء الحجز الآن، حاول مرة أخرى',
     class_book_preview: 'الحجز غير متاح في وضع المعاينة',
+    slots_title: 'مواعيدي المتاحة للحجز',
+    slots_hint: 'أضف مواعيد محددة بالتاريخ والساعة والمكان، ويحجزها العميل بنفسه من شاشة فريقه',
+    slot_date_label: 'التاريخ',
+    slot_time_label: 'الساعة',
+    slot_repeat_label: 'كرّر الموعد أسبوعيًا',
+    slot_repeat_once: 'مرة واحدة',
+    slot_repeat_weeks: '{n} أسابيع',
+    slot_add_btn: 'أضف الموعد',
+    slot_need_fields: 'اختر نوع الجلسة والتاريخ والساعة',
+    slot_past: 'هذا الموعد مضى، اختر تاريخًا قادمًا',
+    slot_added: 'أُضيف {n} موعد',
+    slots_empty: 'لا توجد مواعيد قادمة بعد، أضف أول موعد من الأعلى',
+    slot_booked_by: 'محجوز: {name}',
+    slot_open: 'متاح',
+    slot_delete: 'احذف',
+    slot_delete_confirm: 'هل تريد حذف هذا الموعد؟',
+    slot_minutes: '{n} دقيقة',
+    booking_requests_title: 'طلبات الحجز',
+    slots_client_title: 'مواعيد متاحة للحجز',
+    slot_book_btn: 'احجز هذا الموعد',
+    slot_booked_ok: 'تم حجز موعدك: {when}',
+    slot_book_failed: 'تعذّر الحجز، ربما حُجز هذا الموعد للتو. حدّث الصفحة واختر موعدًا آخر',
+    my_sessions_title: 'جلساتي المحجوزة',
+    slot_cancel_confirm: 'هل تريد إلغاء موعدك {when}؟',
+    slot_cancel_ok: 'أُلغي موعدك',
+    book_other_time_btn: 'اطلب موعدًا آخر',
     class_open_map: 'افتح الموقع على الخريطة',
     class_edit_btn: 'تعديل',
     class_save_changes: 'حفظ التعديلات',
@@ -4086,6 +4112,32 @@ const TEXT = {
     class_cancel_ok: 'Your booking in "{name}" was cancelled',
     class_cancel_failed: 'Could not cancel the booking, please try again',
     class_book_preview: 'Booking is not available in preview mode',
+    slots_title: 'My bookable time slots',
+    slots_hint: 'Add set times with date, hour and place, and clients book them from their team screen',
+    slot_date_label: 'Date',
+    slot_time_label: 'Time',
+    slot_repeat_label: 'Repeat weekly',
+    slot_repeat_once: 'Once',
+    slot_repeat_weeks: '{n} weeks',
+    slot_add_btn: 'Add slot',
+    slot_need_fields: 'Pick the session type, date and time',
+    slot_past: 'That time has passed, pick an upcoming date',
+    slot_added: '{n} slot(s) added',
+    slots_empty: 'No upcoming slots yet, add your first one above',
+    slot_booked_by: 'Booked: {name}',
+    slot_open: 'Open',
+    slot_delete: 'Delete',
+    slot_delete_confirm: 'Delete this slot?',
+    slot_minutes: '{n} min',
+    booking_requests_title: 'Booking requests',
+    slots_client_title: 'Available times',
+    slot_book_btn: 'Book this time',
+    slot_booked_ok: 'Your session is booked: {when}',
+    slot_book_failed: 'Could not book, this time may have just been taken. Refresh and pick another',
+    my_sessions_title: 'My booked sessions',
+    slot_cancel_confirm: 'Cancel your session on {when}?',
+    slot_cancel_ok: 'Your session was cancelled',
+    book_other_time_btn: 'Request another time',
     class_open_map: 'Open location on the map',
     class_edit_btn: 'Edit',
     class_save_changes: 'Save changes',
@@ -30658,8 +30710,17 @@ function bookingCardMarkup(booking) {
   if (booking.date) {
     const when = document.createElement('div');
     when.className = 'ex-meta';
-    when.textContent = booking.date;
+    when.textContent = booking.time ? slotWhenText(booking) : booking.date;
     item.appendChild(when);
+  }
+
+  if (booking.place || booking.mapUrl) {
+    const where = document.createElement('div');
+    where.className = 'class-info';
+    classInfoRow(where, 'pin', booking.place || '');
+    const mapLink = mapLinkEl(booking.mapUrl);
+    if (mapLink) where.appendChild(mapLink);
+    item.appendChild(where);
   }
 
   if (booking.note) {
@@ -30702,6 +30763,9 @@ async function loadProviderBookings() {
           await setDoc(doc(db, 'bookings', booking.id), { status: statusSelect.value }, { merge: true });
           booking.status = statusSelect.value;
           const bookingStatus = statusSelect.value;
+          if (bookingStatus === 'cancelled' && booking.slotId) {
+            try { await updateDoc(doc(db, 'slots', booking.slotId), { bookedBy: '', bookedName: '' }); } catch (e) {}
+          }
           notify(booking.clientEmail, 'booking_status', {
             target: 'home',
             params: function () { return { date: booking.date || '', status: bookingStatusName(bookingStatus) }; }
@@ -30722,8 +30786,406 @@ async function loadProviderBookings() {
   }
 }
 
+
+/* ============ المواعيد المتاحة للحجز (مساج، علاج طبيعي، تأهيل، كشف...) ============
+ * المتخصص يضيف مواعيد محددة: نوع الجلسة والتاريخ والساعة والمكان والموقع
+ * والسعر. العميل يرى المواعيد المتاحة لفريقه ويحجز واحدًا بنفسه، فيُقفل
+ * الموعد باسمه (bookedBy) ويُسجَّل حجز في bookings بكل التفاصيل.
+ */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function localDateStr(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+function slotDate(slot) {
+  const d = new Date(String(slot.date || '') + 'T' + String(slot.time || '00:00'));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function slotIsFuture(slot) {
+  const d = slotDate(slot);
+  return !!d && d.getTime() > Date.now();
+}
+
+function slotWhenText(slot) {
+  const d = slotDate(slot);
+  if (!d) return String(slot.date || '') + ' ' + String(slot.time || '');
+  const loc = lang === 'ar' ? 'ar-EG' : 'en-GB';
+  return d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) +
+    ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
+}
+
+function sortSlots(list) {
+  return list.sort(function (a, b) {
+    return (String(a.date) + String(a.time)).localeCompare(String(b.date) + String(b.time));
+  });
+}
+
+function mapLinkEl(url) {
+  const safe = safeMapUrl(url);
+  if (!safe) return null;
+  const link = document.createElement('a');
+  link.className = 'class-map-link';
+  link.href = safe;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.appendChild(iconSvg('pin', 'ui-icon'));
+  const span = document.createElement('span');
+  span.textContent = t('class_open_map');
+  link.appendChild(span);
+  return link;
+}
+
+function slotInfoBox(slot) {
+  const box = document.createElement('div');
+  box.className = 'class-info';
+  classInfoRow(box, 'clock', slotWhenText(slot) + (slot.minutes ? ' · ' + fill('slot_minutes', { n: slot.minutes }) : ''));
+  classInfoRow(box, 'pin', slot.place || '');
+  if (slot.providerName) classInfoRow(box, 'profile', slot.providerName);
+  const price = Number(slot.price);
+  if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
+  const link = mapLinkEl(slot.mapUrl);
+  if (link) box.appendChild(link);
+  return box;
+}
+
+function providerSessionTypeKeys() {
+  const keys = [];
+  currentProviderSpecialties.forEach(function (spec) {
+    sessionTypesForSpecialty(spec).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+  });
+  return keys.length ? keys : Object.keys(SESSION_TYPES);
+}
+
+async function fetchProviderSlots(email) {
+  const snap = await getDocs(query(collection(db, 'slots'), where('providerEmail', '==', email)));
+  return sortSlots(snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }));
+}
+
+async function fetchOpenSlotsFor(emails) {
+  const list = emails.filter(Boolean).filter(function (e, i, a) { return a.indexOf(e) === i; });
+  if (!list.length) return [];
+  const snaps = await Promise.all(list.map(function (email) {
+    return getDocs(query(collection(db, 'slots'), where('providerEmail', '==', email), where('bookedBy', '==', ''))).catch(function () { return null; });
+  }));
+  const all = [];
+  snaps.forEach(function (snap) {
+    if (!snap) return;
+    snap.docs.forEach(function (d) { all.push(Object.assign({ id: d.id }, d.data())); });
+  });
+  return sortSlots(all.filter(function (s) { return !s.bookedBy && slotIsFuture(s); }));
+}
+
+let slotsPanelBuilt = false;
+
+function buildSlotsPanel() {
+  const panel = document.getElementById('slots-panel');
+  if (!panel) return;
+  if (slotsPanelBuilt) { loadProviderSlots(); return; }
+  slotsPanelBuilt = true;
+  panel.innerHTML = '';
+
+  const title = document.createElement('h3');
+  title.textContent = t('slots_title');
+  panel.appendChild(title);
+  const hint = document.createElement('p');
+  hint.className = 'hint-text';
+  hint.textContent = t('slots_hint');
+  panel.appendChild(hint);
+
+  const form = document.createElement('div');
+  form.className = 'slot-form';
+
+  function labeled(labelKey, el) {
+    const label = document.createElement('label');
+    label.className = 'field-label';
+    label.textContent = t(labelKey);
+    form.appendChild(label);
+    form.appendChild(el);
+    return el;
+  }
+
+  const typeSelect = document.createElement('select');
+  providerSessionTypeKeys().forEach(function (key) {
+    const o = document.createElement('option');
+    o.value = key;
+    o.textContent = sessionTypeName(key) + ' (' + fill('slot_minutes', { n: SESSION_TYPES[key].minutes }) + ')';
+    typeSelect.appendChild(o);
+  });
+  labeled('session_type_label', typeSelect);
+
+  const dateInput = document.createElement('input');
+  dateInput.type = 'date';
+  dateInput.min = localDateStr(new Date());
+  labeled('slot_date_label', dateInput);
+
+  const timeInput = document.createElement('input');
+  timeInput.type = 'time';
+  timeInput.step = 900;
+  labeled('slot_time_label', timeInput);
+
+  const placeInput = document.createElement('input');
+  placeInput.placeholder = t('class_place_ph');
+  form.appendChild(placeInput);
+
+  const mapInput = document.createElement('input');
+  mapInput.placeholder = t('class_map_ph');
+  form.appendChild(mapInput);
+
+  const msg = document.createElement('p');
+  msg.className = 'message';
+
+  const locateBtn = document.createElement('button');
+  locateBtn.type = 'button';
+  locateBtn.className = 'mini-btn';
+  locateBtn.textContent = t('class_use_my_location');
+  locateBtn.addEventListener('click', function () {
+    if (!navigator.geolocation) { msg.textContent = t('class_location_failed'); return; }
+    msg.textContent = t('class_locating');
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      mapInput.value = 'https://www.google.com/maps?q=' + pos.coords.latitude.toFixed(6) + ',' + pos.coords.longitude.toFixed(6);
+      msg.textContent = '';
+    }, function () { msg.textContent = t('class_location_failed'); }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+  form.appendChild(locateBtn);
+
+  const priceInput = document.createElement('input');
+  priceInput.type = 'number';
+  priceInput.min = '0';
+  priceInput.placeholder = t('class_price_ph');
+  form.appendChild(priceInput);
+
+  const repeatSelect = document.createElement('select');
+  [1, 2, 4, 8].forEach(function (n) {
+    const o = document.createElement('option');
+    o.value = String(n);
+    o.textContent = n === 1 ? t('slot_repeat_once') : fill('slot_repeat_weeks', { n: n });
+    repeatSelect.appendChild(o);
+  });
+  labeled('slot_repeat_label', repeatSelect);
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'primary';
+  addBtn.textContent = t('slot_add_btn');
+  form.appendChild(addBtn);
+  form.appendChild(msg);
+  panel.appendChild(form);
+
+  const list = document.createElement('ul');
+  list.className = 'injury-report-list';
+  list.id = 'slots-list';
+  panel.appendChild(list);
+
+  addBtn.addEventListener('click', async function () {
+    if (!typeSelect.value || !dateInput.value || !timeInput.value) { msg.textContent = t('slot_need_fields'); return; }
+    const mapUrl = safeMapUrl(mapInput.value);
+    if (mapUrl === null) { msg.textContent = t('class_map_bad'); return; }
+    const first = new Date(dateInput.value + 'T' + timeInput.value);
+    if (isNaN(first.getTime()) || first.getTime() <= Date.now()) { msg.textContent = t('slot_past'); return; }
+    const weeks = parseInt(repeatSelect.value, 10) || 1;
+    const price = Number(priceInput.value);
+    const providerName = (currentProviderData && currentProviderData.name) || '';
+    addBtn.disabled = true;
+    msg.textContent = t('saving');
+    try {
+      for (let i = 0; i < weeks; i++) {
+        const d = new Date(first.getTime());
+        d.setDate(d.getDate() + 7 * i);
+        await addDoc(collection(db, 'slots'), {
+          providerEmail: currentProviderEmail,
+          providerName: providerName,
+          specialty: currentProviderSpecialty || '',
+          sessionType: typeSelect.value,
+          minutes: (SESSION_TYPES[typeSelect.value] && SESSION_TYPES[typeSelect.value].minutes) || 0,
+          date: localDateStr(d),
+          time: timeInput.value,
+          place: placeInput.value.trim(),
+          mapUrl: mapUrl || '',
+          price: price > 0 ? price : 0,
+          bookedBy: '',
+          bookedName: '',
+          createdAt: new Date().toISOString()
+        });
+      }
+      setStatusMessage(msg, fill('slot_added', { n: weeks }), 'success');
+      timeInput.value = '';
+      loadProviderSlots();
+    } catch (error) {
+      msg.textContent = t('problem') + error.message;
+    }
+    addBtn.disabled = false;
+  });
+
+  loadProviderSlots();
+}
+
+async function loadProviderSlots() {
+  const list = document.getElementById('slots-list');
+  if (!list || !currentProviderEmail) return;
+  list.innerHTML = '<p class="message">' + t('loading') + '</p>';
+  try {
+    const slots = (await fetchProviderSlots(currentProviderEmail)).filter(slotIsFuture);
+    list.innerHTML = '';
+    if (!slots.length) {
+      const empty = document.createElement('p');
+      empty.className = 'message';
+      empty.textContent = t('slots_empty');
+      list.appendChild(empty);
+      return;
+    }
+    slots.forEach(function (slot) {
+      const item = document.createElement('li');
+      item.className = 'booking-card slot-card' + (slot.bookedBy ? ' status-confirmed' : '');
+      const title = document.createElement('div');
+      title.className = 'client-name';
+      title.textContent = sessionTypeName(slot.sessionType);
+      item.appendChild(title);
+      item.appendChild(slotInfoBox(slot));
+      const state = document.createElement('div');
+      state.className = 'ex-meta';
+      state.textContent = slot.bookedBy ? fill('slot_booked_by', { name: slot.bookedName || slot.bookedBy }) : t('slot_open');
+      item.appendChild(state);
+      if (!slot.bookedBy) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'mini-btn';
+        del.textContent = t('slot_delete');
+        del.addEventListener('click', async function () {
+          if (!window.confirm(t('slot_delete_confirm'))) return;
+          try { await deleteDoc(doc(db, 'slots', slot.id)); item.remove(); }
+          catch (error) { window.alert(t('problem') + error.message); }
+        });
+        item.appendChild(del);
+      }
+      list.appendChild(item);
+    });
+  } catch (error) {
+    list.innerHTML = '<p class="message">' + t('problem') + error.message + '</p>';
+  }
+}
+
+async function bookSlot(slot, onDone) {
+  if (classBookingBlocked()) { onDone(t('class_book_preview'), 'error'); return; }
+  try {
+    await updateDoc(doc(db, 'slots', slot.id), { bookedBy: clientEmail, bookedName: clientName || '' });
+  } catch (error) {
+    onDone(t('slot_book_failed'), 'error');
+    return;
+  }
+  try {
+    const id = 'booking_' + Date.now();
+    await setDoc(doc(db, 'bookings', id), {
+      clientEmail: clientEmail,
+      clientName: clientName,
+      providerEmail: slot.providerEmail,
+      specialty: slot.specialty || '',
+      sessionType: slot.sessionType,
+      date: slot.date,
+      time: slot.time,
+      place: slot.place || '',
+      mapUrl: slot.mapUrl || '',
+      price: Number(slot.price) || 0,
+      slotId: slot.id,
+      status: 'confirmed',
+      createdAt: new Date().toISOString()
+    });
+    const whenText = slot.date + ' ' + slot.time;
+    notify(slot.providerEmail, 'booking_new', {
+      target: 'bookings', about: clientEmail, aboutName: clientName || '',
+      params: function () { return { name: clientName || clientEmail, date: whenText }; }
+    });
+    onDone(fill('slot_booked_ok', { when: slotWhenText(slot) }), 'success');
+  } catch (error) {
+    // الحجز ما اتسجلش، فنفك قفل الموعد عشان ما يفضلش محجوز من غير سجل
+    try { await updateDoc(doc(db, 'slots', slot.id), { bookedBy: '', bookedName: '' }); } catch (e) {}
+    onDone(t('slot_book_failed'), 'error');
+  }
+}
+
+async function cancelSlotBooking(booking, onDone) {
+  if (!window.confirm(fill('slot_cancel_confirm', { when: slotWhenText(booking) }))) return;
+  try {
+    await setDoc(doc(db, 'bookings', booking.id), { status: 'cancelled' }, { merge: true });
+    if (booking.slotId) await updateDoc(doc(db, 'slots', booking.slotId), { bookedBy: '', bookedName: '' });
+    notify(booking.providerEmail, 'booking_status', {
+      target: 'bookings',
+      params: function () { return { date: booking.date + ' ' + (booking.time || ''), status: bookingStatusName('cancelled') }; }
+    });
+    onDone(t('slot_cancel_ok'), 'success');
+  } catch (error) {
+    onDone(t('class_cancel_failed'), 'error');
+  }
+}
+
+/* جلسات العميل المحجوزة القادمة، تظهر أعلى شاشة فريقه مع زر الإلغاء */
+async function myBookedSessionsEl(onChange) {
+  const box = document.createElement('div');
+  box.className = 'review-card my-sessions';
+  let bookings = [];
+  try { bookings = await fetchClientBookings(clientEmail); } catch (e) { return null; }
+  bookings = sortSlots(bookings.filter(function (b) {
+    return b.slotId && b.status !== 'cancelled' && b.status !== 'done' && slotIsFuture(b);
+  }));
+  if (!bookings.length) return null;
+  const title = document.createElement('div');
+  title.className = 'ex-name';
+  title.textContent = t('my_sessions_title');
+  box.appendChild(title);
+  bookings.forEach(function (b) {
+    const item = document.createElement('div');
+    item.className = 'my-session';
+    const name = document.createElement('div');
+    name.className = 'client-name';
+    name.textContent = sessionTypeName(b.sessionType);
+    item.appendChild(name);
+    item.appendChild(slotInfoBox(b));
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'mini-btn class-cancel-btn';
+    cancel.textContent = t('class_cancel_booking');
+    cancel.addEventListener('click', function () { cancelSlotBooking(b, onChange); });
+    item.appendChild(cancel);
+    box.appendChild(item);
+  });
+  return box;
+}
+
+/* قائمة المواعيد المتاحة لمتخصص واحد، داخل كارته في شاشة الفريق */
+function openSlotsEl(slots, onChange) {
+  const wrap = document.createElement('div');
+  wrap.className = 'open-slots';
+  const title = document.createElement('div');
+  title.className = 'field-label';
+  title.textContent = t('slots_client_title');
+  wrap.appendChild(title);
+  slots.forEach(function (slot) {
+    const item = document.createElement('div');
+    item.className = 'open-slot';
+    const name = document.createElement('div');
+    name.className = 'client-name';
+    name.textContent = sessionTypeName(slot.sessionType);
+    item.appendChild(name);
+    item.appendChild(slotInfoBox(slot));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'primary class-book-btn';
+    btn.textContent = t('slot_book_btn');
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = t('class_booking');
+      bookSlot(slot, onChange);
+    });
+    item.appendChild(btn);
+    wrap.appendChild(item);
+  });
+  return wrap;
+}
+
 document.getElementById('open-bookings-btn').addEventListener('click', function () {
   showScreen(bookingsScreen);
+  buildSlotsPanel();
   loadProviderBookings();
 });
 
@@ -30781,7 +31243,21 @@ async function loadTeamView() {
       return getDoc(doc(db, 'providers', member.email));
     }));
 
+    /* المواعيد المتاحة لكل واحد في الفريق، وجلسات العميل المحجوزة */
+    let openSlots = [];
+    try { openSlots = await fetchOpenSlotsFor(members.map(function (m) { return m.email; })); } catch (e) { openSlots = []; }
+    const onSlotChange = function (text, tone) {
+      loadTeamView().then(function () {
+        const note = document.createElement('p');
+        note.className = 'message';
+        teamViewList.insertBefore(note, teamViewList.firstChild);
+        setStatusMessage(note, text, tone === 'error' ? 'warning' : 'success');
+      });
+    };
+    const mySessions = await myBookedSessionsEl(onSlotChange);
+
     teamViewList.innerHTML = '';
+    if (mySessions) teamViewList.appendChild(mySessions);
 
     members.forEach(function (member, index) {
       const providerSnap = providerDocs[index];
@@ -30862,6 +31338,9 @@ async function loadTeamView() {
         traineeLine.textContent = fill('trainee_count_label', { n: provider.clientsCount });
         card.appendChild(traineeLine);
       }
+
+      const memberSlots = openSlots.filter(function (slot) { return slot.providerEmail === providerEmail; });
+      if (memberSlots.length) card.appendChild(openSlotsEl(memberSlots, onSlotChange));
 
       const chatBtn = document.createElement('button');
       chatBtn.type = 'button';
@@ -30979,7 +31458,7 @@ async function loadTeamView() {
         bookBtnIcon.className = 'inline-icon';
         bookBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><line x1="3.5" y1="9.5" x2="20.5" y2="9.5"></line><line x1="8" y1="3" x2="8" y2="6.5"></line><line x1="16" y1="3" x2="16" y2="6.5"></line></svg>';
         const bookBtnLabel = document.createElement('span');
-        bookBtnLabel.textContent = t('book_session_btn');
+        bookBtnLabel.textContent = t(memberSlots.length ? 'book_other_time_btn' : 'book_session_btn');
         bookBtn.appendChild(bookBtnIcon);
         bookBtn.appendChild(bookBtnLabel);
         card.appendChild(bookBtn);
