@@ -166,3 +166,20 @@ html { color-scheme: dark; scrollbar-color: rgba(255,255,255,0.16) #060709; }
   #provider-sheet .picker-sheet { max-width: 600px; border-inline: 1px solid rgba(255,255,255,0.08); }
 }
 .ps-bio, .ps-certs p { unicode-bidi: plaintext; text-align: start; }
+
+/* ===== استكشاف ADAM: الشكل الجديد (داكن بس، الفاتح زي ما هو) ===== */
+.ax:not([data-theme=light]) {
+  --axbg: #060709; --axs1: #12171b; --axs2: #0d1215; --axs3: #182026;
+  --axline: rgba(255,255,255,.08); --axline2: rgba(255,255,255,.12);
+  --axink: #f3f5f4; --axink2: #c7cfcc; --axmuted: #8b9592;
+  --axbrandink: #04130a; --axbrandtext: #22c55e;
+}
+.ax .ax-hero h1 { font-weight: 700; letter-spacing: 0; color: var(--axink); }
+.ax .ax-search { border-radius: 24px; }
+.ax .ax-input, .ax select { border-radius: 16px; }
+.ax .ax-primary { border-radius: 16px; }
+.ax .ax-card { border-radius: 24px; }
+.ax .ax-seg, .ax .ax-lang, .ax .ax-ib { border-radius: 14px; }
+body .axe-card { background: #12171b; border-color: rgba(255,255,255,.08); color: #f3f5f4; border-radius: 20px; }
+body .axe-ic { color: #22c55e; }
+body .axe-tx small, body .axe-go { color: #8b9592; }
