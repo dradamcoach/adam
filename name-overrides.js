@@ -12,15 +12,15 @@
  */
 (function () {
   var OVERRIDES = {
-    "rt_overhead_hold": { "ar": "حمل فوق الرأس (ثابت)" },
-    "rt_overhead_carry_hold": { "ar": "حمل فوق الرأس (مشي)" },
-    "rt_partial_squat": { "ar": "سكوات جزئي (نص مدى)" },
+    "rt_overhead_hold": { "ar": "حمل فوق الرأس (ثبات)" },
+    "rt_overhead_carry_hold": { "ar": "حمل فوق الرأس (مع المشي)" },
+    "rt_partial_squat": { "ar": "سكوات جزئي (نصف المدى)" },
     "rt_mini_squat": { "ar": "سكوات جزئي (مدى صغير)" },
     "ex_single_leg_squat": { "ar": "سكوات على رجل واحدة (سينجل ليج)" },
     "dr_pistol_squat": { "ar": "سكوات على رجل واحدة (بستول)" },
-    "wg_bicycle_crunch": { "ar": "بايسكل كرانش (كوع للركبة)" },
-    "ek_air_bike": { "ar": "بايسكل كرانش (رجلين في الهواء)" },
-    "rt_stationary_bike": { "ar": "دراجة ثابتة (تأهيل ركبة)" },
+    "wg_bicycle_crunch": { "ar": "بايسكل كرانش (المرفق نحو الركبة)" },
+    "ek_air_bike": { "ar": "بايسكل كرانش (الساقان في الهواء)" },
+    "rt_stationary_bike": { "ar": "دراجة ثابتة (تأهيل الركبة)" },
     "ex_stationary_bike": { "ar": "دراجة ثابتة (كارديو)" },
     "wg_push_press": { "ar": "بوش بريس" },
     "ad_alternating_cable_shoulder_press": { "ar": "بريس كتف كابل بالتبادل" },

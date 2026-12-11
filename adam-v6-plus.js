@@ -2254,37 +2254,8 @@
     if (f) return L(f[1], f[2]);
     return L(EQ_AR[id] || id, id);
   }
-  /* مسارات مش موجودة في الريبو: الصف بيتعرض نصي من غير صورة ولا رسمة */
+  /* مسارات صور غير موجودة في المستودع (فارغة بعد رفع الصورتين الناقصتين): يُعرض الصف نصيًّا بلا صورة */
   var NOIMG = {
-    'media-adam/NEW-1609.webp': 1,
-    'media-adam/SHOULDER-0664.webp': 1,
-    'media-adam/SHOULDER-0668.webp': 1,
-    'media-adam/SHOULDER-0710.webp': 1,
-    'media-adam/SHOULDER-0714.webp': 1,
-    'media-adam/SHOULDER-0725.webp': 1,
-    'media-adam/SHOULDER-0726.webp': 1,
-    'media-adam/ex_band_assisted_pull_up.webp': 1,
-    'media-adam/ex_board_press.webp': 1,
-    'media-adam/ex_cable_one_arm_tricep_extension.webp': 1,
-    'media-adam/ex_calf_machine_shoulder_shrug.webp': 1,
-    'media-adam/ex_car_drivers.webp': 1,
-    'media-adam/ex_deficit_deadlift.webp': 1,
-    'media-adam/ex_deficit_push_up.webp': 1,
-    'media-adam/ex_dumbbell_one_arm_triceps_extension.webp': 1,
-    'media-adam/ex_kipping_muscle_up.webp': 1,
-    'media-adam/ex_london_bridges.webp': 1,
-    'media-adam/ex_low_cable_triceps_extension.webp': 1,
-    'media-adam/ex_muscle_up.webp': 1,
-    'media-adam/ex_one_arm_chin_up.webp': 1,
-    'media-adam/ex_one_arm_floor_press.webp': 1,
-    'media-adam/ex_reverse_band_box_squat.webp': 1,
-    'media-adam/ex_reverse_band_power_squat.webp': 1,
-    'media-adam/ex_rocking_standing_calf_raise.webp': 1,
-    'media-adam/ex_rocky_pull_ups_pulldowns.webp': 1,
-    'media-adam/ex_sled_overhead_triceps_extension.webp': 1,
-    'media-adam/ex_smith_machine_bent_over_row.webp': 1,
-    'media-adam/ex_standing_towel_triceps_extension.webp': 1,
-    'media-adam/ex_weighted_ball_hyperextension.webp': 1,
   };
   /* صورة التمرين: الـresolver الرسمي أولًا، ولو ok:false نعرض placeholder بنفس مقاس الصندوق */
   function exImgSrc(e) {

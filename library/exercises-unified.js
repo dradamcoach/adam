@@ -1488,7 +1488,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_stationary_bike",
-  "ar": "دراجة ثابتة",
+  "ar": "دراجة ثابتة (كارديو)",
   "en": "Bicycling, Stationary",
   "cat": "cardio",
   "sub": "",
@@ -1730,7 +1730,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_400_m_repeats",
-  "ar": "تكرارات 400 متر",
+  "ar": "تكرارات 400 متر (جري)",
   "en": "400 m Repeats",
   "cat": "conditioning",
   "sub": "running",
@@ -3095,7 +3095,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_air_bike",
-  "ar": "بايسكل كرانش",
+  "ar": "بايسكل كرانش (الساقان في الهواء)",
   "en": "Air Bike Crunch",
   "cat": "core",
   "sub": "rotation",
@@ -3353,7 +3353,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_bicycle_crunch",
-  "ar": "بايسكل كرانش",
+  "ar": "بايسكل كرانش (المرفق نحو الركبة)",
   "en": "Bicycle Crunch",
   "cat": "core",
   "sub": "rotation",
@@ -5513,7 +5513,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_pistol_squat",
-  "ar": "سكوات على رجل واحدة",
+  "ar": "سكوات على رجل واحدة (بستول)",
   "en": "Pistol Squat",
   "cat": "crossfit",
   "sub": "",
@@ -9846,7 +9846,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_mini_squat",
-  "ar": "سكوات جزئي",
+  "ar": "سكوات جزئي (مدى صغير)",
   "en": "Mini squat",
   "cat": "rehab",
   "sub": "knee",
@@ -9863,7 +9863,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_overhead_carry_hold",
-  "ar": "حمل فوق الرأس ثابت",
+  "ar": "حمل فوق الرأس (مع المشي)",
   "en": "Overhead carry / hold",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9882,7 +9882,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_overhead_hold",
-  "ar": "حمل فوق الرأس ثابت",
+  "ar": "حمل فوق الرأس (ثبات)",
   "en": "Overhead hold",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9935,7 +9935,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_partial_squat",
-  "ar": "سكوات جزئي",
+  "ar": "سكوات جزئي (نصف المدى)",
   "en": "Partial squat",
   "cat": "rehab",
   "sub": "knee",
@@ -11226,7 +11226,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_stationary_bike",
-  "ar": "دراجة ثابتة",
+  "ar": "دراجة ثابتة (تأهيل الركبة)",
   "en": "Stationary bike",
   "cat": "rehab",
   "sub": "knee",
@@ -22627,7 +22627,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_single_leg_squat",
-  "ar": "سكوات على رجل واحدة",
+  "ar": "سكوات على رجل واحدة (سينجل ليج)",
   "en": "Single Leg Squat",
   "cat": "strength",
   "sub": "",
@@ -27227,7 +27227,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_rep_400",
-  "ar": "تكرارات 400م",
+  "ar": "تكرارات 400 متر (على المضمار)",
   "en": "400m Repeats",
   "cat": "track",
   "sub": "",
@@ -28743,7 +28743,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_deficit_push_up",
-  "ar": "ضغط عادي من مستوى مرتفع",
+  "ar": "ضغط بمدى أعمق (اليدان على مرتفع)",
   "en": "Deficit Push-Up",
   "cat": "strength",
   "sub": "",

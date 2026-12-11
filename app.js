@@ -35186,7 +35186,7 @@ function rebuildLibraryData() {
 
 function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
-  extraLibPromise = import('./library/exercises-index.js?v=f8').then(function (mod) {
+  extraLibPromise = import('./library/exercises-index.js?v=f9').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
     trDict = null;
@@ -35205,7 +35205,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js?v=f8').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f9').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
