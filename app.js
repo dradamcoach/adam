@@ -851,6 +851,7 @@ const TEXT = {
     remind_miss_meals: 'موعد أول وجبة',
     remind_miss_sleep: 'موعد نومك',
     remind_saved: 'تم الحفظ، ويبدأ التطبيق من صباح الغد',
+    notif_push_denied_app: 'الإشعارات مغلقة لتطبيق ADAM. افتح إعدادات الهاتف، ثم التطبيقات، ثم ADAM، ثم الإشعارات، وفعّلها، ثم اضغط مرة أخرى.',
     notif_push_denied: 'الإشعارات مغلقة من المتصفح. افتحها من إعدادات الموقع (علامة القفل بجانب العنوان) ثم اضغط مرة أخرى.',
     notif_push_ios: 'على الآيفون: اضغط زر المشاركة بالأسفل، واختر "إضافة إلى الشاشة الرئيسية"، وافتح ADAM من الأيقونة الجديدة — ثم فعّل الإشعارات من هناك.',
     notif_push_unsupported: 'هذا المتصفح لا يدعم الإشعارات — جرّب Chrome',
@@ -3767,6 +3768,7 @@ const TEXT = {
     remind_miss_meals: 'your first meal time',
     remind_miss_sleep: 'your bedtime',
     remind_saved: 'Saved — it applies from tomorrow morning',
+    notif_push_denied_app: 'Notifications are off for the ADAM app. Open your phone Settings, then Apps, then ADAM, then Notifications, turn them on and tap again.',
     notif_push_denied: 'Notifications are blocked by the browser. Allow them in the site settings (the lock next to the address) and tap again.',
     notif_push_ios: 'On iPhone: tap the Share button, choose "Add to Home Screen", open ADAM from the new icon — and turn notifications on from there.',
     notif_push_unsupported: 'This browser does not support notifications — try Chrome',
@@ -34457,9 +34459,16 @@ function pushSupported() {
   return ('Notification' in window) && ('serviceWorker' in navigator) && ('PushManager' in window);
 }
 
+/* داخل تطبيق ADAM على الهاتف: الإشعارات تأتي من التطبيق نفسه (Firebase) وليس من المتصفح */
+function nativePush() {
+  return (window.AdamNativePush && window.AdamNativePush.available()) ? window.AdamNativePush : null;
+}
+
 function pushFlagKey() {
   return 'adam_push_' + notifMe();
 }
+
+let nativePushRefreshed = false;
 
 function pushIsOnHere() {
   try {
@@ -34487,6 +34496,22 @@ async function renderPushBox() {
   btn.classList.add('hidden');
   box.classList.remove('is-on');
 
+  const np = nativePush();
+  if (np) {
+    const perm = await np.permission();
+    let flagOn = false;
+    try { flagOn = localStorage.getItem(pushFlagKey()) === '1'; } catch (e) { /* تجاهل */ }
+    if (perm === 'granted' && flagOn) {
+      text.textContent = t('notif_push_on'); box.classList.add('is-on'); renderRemindBox();
+      /* عنوان الجهاز قد يتغير بعد تحديث التطبيق؛ نحدّثه مرة في كل فتح دون سؤال */
+      if (!nativePushRefreshed) { nativePushRefreshed = true; np.getToken().then(savePushToken).catch(function () {}); }
+      return;
+    }
+    if (perm === 'denied') { text.textContent = t('notif_push_denied_app'); btn.classList.remove('hidden'); return; }
+    text.textContent = t('notif_push_hint');
+    btn.classList.remove('hidden');
+    return;
+  }
   if (isIosDevice() && !isStandaloneApp()) { text.textContent = t('notif_push_ios'); return; }
   if (!pushSupported()) { text.textContent = t('notif_push_unsupported'); return; }
   if (pushIsOnHere()) { text.textContent = t('notif_push_on'); box.classList.add('is-on'); renderRemindBox(); return; }
@@ -34528,9 +34553,18 @@ async function enablePush() {
   if (!pushConfigured()) { renderPushBox(); return; }
   btn.disabled = true;
   try {
-    const permission = await Notification.requestPermission();
-    if (permission !== 'granted') { renderPushBox(); return; }
-    const token = await getPushToken(welcomeSettings.vapidKey);
+    const np = nativePush();
+    let token = null;
+    if (np) {
+      try { token = await np.getToken(); } catch (err) {
+        if (err && err.message === 'denied') { renderPushBox(); return; }
+        throw err;
+      }
+    } else {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') { renderPushBox(); return; }
+      token = await getPushToken(welcomeSettings.vapidKey);
+    }
     if (!token) throw new Error('no token');
     await savePushToken(token);
     try { localStorage.setItem(pushFlagKey(), '1'); } catch (e) { /* تجاهل */ }
