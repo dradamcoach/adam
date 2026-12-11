@@ -36,6 +36,7 @@ import { NUTRITION_PROGRAMS_SPORTS } from './library/programs-sports.js';
 import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
+import { EXERCISE_WEBP } from './library/exercise-webp.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
@@ -8566,7 +8567,7 @@ function openPreview(exercise) {
   lightboxImages.innerHTML = '';
 
   if (exercise.imageUrl) {
-    addShot(exercise.imageUrl, '');
+    addShot(exMediaUpgrade(exercise.imageUrl), '');
   } else if (exercise.image) {
     addShot(IMAGE_BASE + exercise.image, t('start_position'));
     if (/\/0\.jpg$/.test(exercise.image)) {
@@ -8610,7 +8611,7 @@ function openPreview(exercise) {
 
 function thumbSrc(exercise) {
   if (!exercise) return '';
-  if (exercise.imageUrl) return exercise.imageUrl;
+  if (exercise.imageUrl) return exMediaUpgrade(exercise.imageUrl);
   if (exercise.image) return IMAGE_BASE + exercise.image;
 
   /*
@@ -11523,7 +11524,7 @@ function renderLibrary() {
       image.alt = '';
       image.loading = 'lazy';
       shot.appendChild(image);
-      if (!libPhoto && exercise._media) shot.classList.add('drawn');
+      if (!libPhoto && exercise._media && !exercise._webp) shot.classList.add('drawn');
       if (!libPhoto && exercise._frames === 2) {
         const badge = document.createElement('span');
         badge.className = 'anim-badge';
@@ -11829,7 +11830,7 @@ function renderMyLib() {
     if (exercise.imageUrl) {
       const thumb = document.createElement('img');
       thumb.className = 'lib-thumb';
-      thumb.src = exercise.imageUrl;
+      thumb.src = exMediaUpgrade(exercise.imageUrl);
       thumb.alt = '';
       thumb.addEventListener('error', function () {
         thumb.remove();
@@ -22195,7 +22196,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=2').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=3').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -33510,11 +33511,19 @@ function libQueryTokens(term) {
 function libMediaUrl(ex) {
   if (!ex) return '';
   if (ex._media !== undefined) return ex._media;
+  // صورة التمرين المتحركة (WebP) أولًا لو موجودة، والرسمة للي لسه ملوش صورة
+  if (EXERCISE_WEBP[ex.id]) { ex._frames = 0; ex._webp = true; ex._media = EXERCISE_WEBP[ex.id]; return ex._media; }
   let path = ex.m || '';
   if (!path && extraLocalMedia[ex.id]) path = extraLocalMedia[ex.id][0];
   ex._frames = ex.f || (extraLocalMedia[ex.id] ? extraLocalMedia[ex.id][1] : 0);
   ex._media = path ? ('media/' + path + '.svg') : '';
   return ex._media;
+}
+
+// البرامج المحفوظة قبل كده فيها مسار الرسمة — نعرض الصورة المتحركة مكانها لو موجودة
+function exMediaUpgrade(url) {
+  const m = /^media\/(?:[^/]+\/)*([^/.]+)\.svg$/.exec(url || '');
+  return (m && EXERCISE_WEBP[m[1]]) || url;
 }
 
 function prepLibEntry(ex) {
@@ -33917,7 +33926,7 @@ async function openExerciseSheet(ex) {
     body.appendChild(row);
   }
 
-  if (ex.src === 'ek' || ex.src === 'wg' || (libMediaUrl(ex) && !ex.src)) {
+  if (ex.src === 'ek' || ex.src === 'wg' || (libMediaUrl(ex) && !ex._webp && !ex.src)) {
     const credit = el('button', 'link exs-credit', t('exs_media_credit'));
     credit.type = 'button';
     credit.addEventListener('click', openMediaCredits);

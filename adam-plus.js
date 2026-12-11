@@ -7,6 +7,7 @@
 import { JOURNEYS, GOVERNORATES, EVENT_TYPES, INJURY_AREAS, DIETS, GOALS, GOAL_KEYWORDS } from './adam-plus-data.js';
 import { SPORTS, SPORT_GROUPS, SPORT_TEMPLATES } from './sports.js';
 import { EXERCISE_LIBRARY } from './exercise-library.js';
+import { EXERCISE_WEBP } from './library/exercise-webp.js';
 import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js';
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js';
@@ -1054,7 +1055,9 @@ function viewChalDetail(body, c) {
 
 /* ================================================================ مشغّل التايمر (إطالة + 10 دقايق) */
 let playT = null, wakeLock = null, actx = null;
-function libThumb(id) { if (!id || !libEx) return ''; const e = libEx.find((x) => x.id === id); return e && e.m ? 'media/' + e.m + '.svg' : ''; }
+// صورة التمرين المتحركة (WebP) لو موجودة، وإلا الرسمة
+function exPic(e) { return !e ? '' : (EXERCISE_WEBP[e.id] || (e.m ? 'media/' + e.m + '.svg' : '')); }
+function libThumb(id) { if (!id || !libEx) return ''; return exPic(libEx.find((x) => x.id === id)); }
 function stretchSteps(rt) {
   const out = []; const hold = rt.hold || 40;
   rt.moves.forEach((k, i) => {
@@ -2316,7 +2319,7 @@ function paintEx(el) {
   });
   const n = sub.n || 30;
   $('#ap-lcount', el).textContent = list.length + L(' تمرين', ' exercises');
-  $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((e) => '<button type="button" class="ap-ex ap-exrow" data-ex="' + esc(e.id) + '">' + (e.m ? '<img class="ap-th" loading="lazy" alt="" src="media/' + esc(e.m) + '.svg">' : '<span class="ap-th"></span>') + '<span class="ap-exn"><b>' + esc(nameOf(e.name || {})) + '</b><small>' + esc((e.primaryMuscles || []).slice(0, 2).map((m) => tl(MUS, m)).join(' · ') + (e.equipment ? ' · ' + tl(EQL, e.equipment) : '')) + '</small></span><em>›</em></button>').join('') : '<div class="ap-empty small">' + esc(L('مفيش تمرين مطابق.', 'No matching exercise.')) + '</div>';
+  $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((e) => '<button type="button" class="ap-ex ap-exrow" data-ex="' + esc(e.id) + '">' + (exPic(e) ? '<img class="ap-th" loading="lazy" alt="" src="' + esc(exPic(e)) + '">' : '<span class="ap-th"></span>') + '<span class="ap-exn"><b>' + esc(nameOf(e.name || {})) + '</b><small>' + esc((e.primaryMuscles || []).slice(0, 2).map((m) => tl(MUS, m)).join(' · ') + (e.equipment ? ' · ' + tl(EQL, e.equipment) : '')) + '</small></span><em>›</em></button>').join('') : '<div class="ap-empty small">' + esc(L('مفيش تمرين مطابق.', 'No matching exercise.')) + '</div>';
   $('#ap-lmore', el).innerHTML = moreBtn(list.length, Math.min(n, list.length));
   $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));
   const mb = $('#ap-more', el); if (mb) mb.addEventListener('click', () => { sub.n = n + 30; paintEx(el); });
