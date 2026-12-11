@@ -130,7 +130,7 @@
     var rtl = (doc.lang || 'ar') === 'ar';
     var word = target === 'word';
     var out = '';
-    var dateStr = new Date().toLocaleDateString(rtl ? 'ar-EG' : 'en-GB');
+    var dateStr = new Date().toLocaleDateString(rtl ? 'ar-EG-u-nu-latn' : 'en-GB');
     out += '<div class="top"><div><b>' + esc(doc.title || '') + '</b>' + (doc.subtitle ? '<small>' + esc(doc.subtitle) + '</small>' : '') + '</div><div style="text-align:' + (rtl ? 'left' : 'right') + '"><span class="brand">ADAM</span><small>' + esc(dateStr) + '</small></div></div>';
     (doc.blocks || []).forEach(function (b) {
       if (!b) return;
@@ -443,7 +443,7 @@
       return x + '</w:tbl>' + para('', { sz: 8 });
     }
     var body = '', wide = false;
-    var dateStr = new Date().toLocaleDateString(rtl ? 'ar-EG' : 'en-GB');
+    var dateStr = new Date().toLocaleDateString(rtl ? 'ar-EG-u-nu-latn' : 'en-GB');
     body += para(doc.title || '', { b: 1, sz: 36, color: GREEN });
     if (doc.subtitle) body += para(doc.subtitle, { sz: 22, color: '667788' });
     body += para('ADAM · ' + dateStr, { b: 1, sz: 18, color: GREEN }, '<w:pBdr><w:bottom w:val="single" w:sz="18" w:space="4" w:color="' + GREEN + '"/></w:pBdr><w:spacing w:after="160"/>');

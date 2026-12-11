@@ -26,7 +26,7 @@ function readTeamLang() {
   } catch (e) { return 'ar'; }
 }
 const TEAM_LANG = readTeamLang();
-const LOCALE = TEAM_LANG === 'en' ? 'en-GB' : 'ar-EG';
+const LOCALE = TEAM_LANG === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn';
 function L(ar) {
   if (TEAM_LANG !== 'en') return ar;
   const hit = TEAM_EN[ar];

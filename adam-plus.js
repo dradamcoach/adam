@@ -328,7 +328,7 @@ const EV_COL = { marathon: '#1d5a8a', group_run: '#17614a', workout: '#6b4527', 
 function fmtDate(d) {
   if (!d) return '';
   const dt = new Date(d + 'T12:00:00');
-  try { return dt.toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return d; }
+  try { return dt.toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return d; }
 }
 function evCard(ev) {
   const col = EV_COL[ev.type] || EV_COL.other;

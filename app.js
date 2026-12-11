@@ -241,10 +241,10 @@ const TEXT = {
     sq_load_kg: 'الوزن كجم',
     sq_mark_done: 'خلصته',
     sq_f_minutes: 'الدقايق',
-    sq_f_rpe: 'المجهود ١-١٠',
+    sq_f_rpe: 'المجهود 1-10',
     sq_f_hr: 'متوسط النبض',
     sq_f_kcal: 'الحرق (سعر)',
-    sq_rpe_hint: 'المجهود: ١ سهل جدًا — ١٠ أقصى حاجة. النبض والحرق من ساعتك لو معاك (اختياري).',
+    sq_rpe_hint: 'المجهود: 1 سهل جدًا — 10 أقصى حاجة. النبض والحرق من ساعتك لو معاك (اختياري).',
     sq_board: 'الفريق دلوقتي',
     sq_board_sum: '{a} من {n} بدأوا النهارده',
     sq_not_started: 'لسه ما بدأش',
@@ -259,9 +259,9 @@ const TEXT = {
     sq_add_phase: 'ضيف مرحلة',
     sq_save_season: 'احفظ الموسم',
     sq_saved: 'اتحفظ — اللاعبين هيشوفوا البرنامج الجديد.',
-    sq_acwr_hint: 'الحمل = المجهود × الدقايق. ACWR = حمل آخر ٧ أيام ÷ متوسط الأسبوع في آخر ٤ أسابيع. فوق ١٫٥ = زيادة مفاجئة وخطر إصابة، تحت ٠٫٨ = الحمل نازل.',
-    sq_p_sessions: '{n} جلسة في ٤ أسابيع',
-    sq_p_acute: 'حمل ٧ أيام {n}',
+    sq_acwr_hint: 'الحمل = المجهود × الدقايق. ACWR = حمل آخر 7 أيام ÷ متوسط الأسبوع في آخر 4 أسابيع. فوق 1.5 = زيادة مفاجئة وخطر إصابة، تحت 0.8 = الحمل نازل.',
+    sq_p_sessions: '{n} جلسة في 4 أسابيع',
+    sq_p_acute: 'حمل 7 أيام {n}',
     sq_p_chronic: 'متوسط أسبوعي {n}',
     sq_p_nodata: 'لسه مفيش بيانات كفاية',
     sq_flag_ok: 'تمام',
@@ -272,11 +272,11 @@ const TEXT = {
     sq_add_btn: 'ضيف',
     sq_s_sessions: 'جلسة الموسم ده',
     sq_s_reps: 'عدّة',
-    sq_s_load7: 'حمل ٧ أيام',
+    sq_s_load7: 'حمل 7 أيام',
     sq_me_flag_ok: 'حملك ماشي بتوازن — كمّل كده.',
     sq_me_flag_high: 'حملك زاد فجأة الأسبوع ده — نام كويس، اشرب ميه، وقول لمدربك لو حاسس بتعب أو ألم.',
     sq_me_flag_low: 'حملك أقل من المعتاد — لو في سبب (إصابة أو ظروف) قول لمدربك.',
-    sq_weekly_load: 'حملك في آخر ٦ أسابيع',
+    sq_weekly_load: 'حملك في آخر 6 أسابيع',
     sq_this_week: 'ده',
     sq_weeks_ago: '-{n}',
     sq_home_kicker: 'فريقي · {name}',
@@ -355,9 +355,9 @@ const TEXT = {
     f4_s1: 'اتعرّف على برنامجك',
     f4_b1: 'افتح برنامج النهارده واتفرّج على التمارين — من غير ما تعمل حاجة لسه.',
     f4_s2: 'أول تمرين',
-    f4_b2: 'اعمل أول تمرين النهارده، ولو ١٠ دقايق بس. البداية هي أهم خطوة.',
+    f4_b2: 'اعمل أول تمرين النهارده، ولو 10 دقايق بس. البداية هي أهم خطوة.',
     f4_s3: 'ابعت فيديو التكنيك لمدربك',
-    f4_b3: 'صوّر نفسك ١٠–١٥ ثانية وإنت بتعمل تمرين أساسي من برنامجك، وابعته لمدربك في الشات عشان يراجع التكنيك ويظبطلك الأوزان.',
+    f4_b3: 'صوّر نفسك 10–15 ثانية وإنت بتعمل تمرين أساسي من برنامجك، وابعته لمدربك في الشات عشان يراجع التكنيك ويظبطلك الأوزان.',
     f4_s4: 'سجّل أكلك أو ميتك',
     f4_b4: 'سجّل وجبة واحدة أو كوبايات الميه النهارده — عشان فريقك يعرف يساعدك.',
     f4_s5: 'التمرين التاني',
@@ -786,7 +786,7 @@ const TEXT = {
     remind_hint: 'بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.',
     remind_train: 'التمرين: قبل ميعاد الحصة بنص ساعة',
     remind_meals: 'الأكل: في ميعاد كل وجبة',
-    remind_water: 'المية: ٣ مرات في اليوم',
+    remind_water: 'المية: 3 مرات في اليوم',
     remind_sleep: 'النوم: قبل ميعاد نومك بنص ساعة',
     remind_bookings: 'الحجوزات: يوم قبلها وصباح يومها',
     remind_rehab: 'التأهيل: مرة في اليوم لو ما خلّصتش تمارينك',
@@ -1065,7 +1065,7 @@ const TEXT = {
     lead_interest_ph: 'محتاج إيه؟ (اختياري)',
     lead_interest_label: 'محتاج',
     lead_new: 'جديد',
-    daily_report_title: 'تقرير آخر ٢٤ ساعة',
+    daily_report_title: 'تقرير آخر 24 ساعة',
     daily_report_refresh: 'حدّث التقرير',
     daily_report_week: 'تقرير الأسبوع',
     daily_report_day: 'تقرير اليوم',
@@ -1082,8 +1082,8 @@ const TEXT = {
     report_alert_orders: '{n} طلب متجر جديد',
     report_all_clear: 'مفيش حاجة مستنية منك — كل حاجة تمام',
     report_generated_at: '{range} — آخر تحديث {time}',
-    report_range_day: 'آخر ٢٤ ساعة',
-    report_range_week: 'آخر ٧ أيام',
+    report_range_day: 'آخر 24 ساعة',
+    report_range_week: 'آخر 7 أيام',
     lead_accept_btn: 'اقبله كعميل',
     lead_accepted_btn: 'اتقبل كعميل',
     lead_needs_email: 'محتاج إيميل عشان تقدر تفتحله حساب',
@@ -1113,8 +1113,8 @@ const TEXT = {
     pick_sport_template: '— اختر قالب —',
     sport_template_loaded: 'اتحمّل القالب على {day}',
     ring_move_label: 'إنجاز تمرين اليوم',
-    ring_exercise_label: 'أيام نشطة (٧ أيام)',
-    ring_stand_label: 'نشاط إضافي (٧ أيام)',
+    ring_exercise_label: 'أيام نشطة (7 أيام)',
+    ring_stand_label: 'نشاط إضافي (7 أيام)',
     log_activity: 'سجّل نشاطك',
     save_activity: '+ تسجيل النشاط',
     activity_history: 'سجل النشاط',
@@ -1309,12 +1309,12 @@ const TEXT = {
     ob_sleep_hours_label: 'بتنام كام ساعة في اليوم كله؟',
     ob_sleep_hours_hint: 'المجموع، مش نومة واحدة — لو بتنام بالليل وبتاخد قيلولة، اجمعهم',
     ob_sleep_blocks_label: 'بتنامهم على كام مرة؟',
-    sleep_h_lt5: 'أقل من ٥ ساعات',
-    sleep_h_5_6: 'من ٥ لـ ٦',
-    sleep_h_6_7: 'من ٦ لـ ٧',
-    sleep_h_7_8: 'من ٧ لـ ٨',
-    sleep_h_8_9: 'من ٨ لـ ٩',
-    sleep_h_gt9: 'أكتر من ٩',
+    sleep_h_lt5: 'أقل من 5 ساعات',
+    sleep_h_5_6: 'من 5 لـ 6',
+    sleep_h_6_7: 'من 6 لـ 7',
+    sleep_h_7_8: 'من 7 لـ 8',
+    sleep_h_8_9: 'من 8 لـ 9',
+    sleep_h_gt9: 'أكتر من 9',
     sleep_b_1: 'مرة واحدة بالليل',
     sleep_b_2: 'مرتين — بالليل وقيلولة',
     sleep_b_3plus: 'تلاتة أو أكتر على مدار اليوم',
@@ -1439,7 +1439,7 @@ const TEXT = {
     story_fall_text: "إصابة؟ دكتور يشخّص، علاج طبيعي يهدّي الألم، وتأهيل يرجّعه الملعب أقوى من الأول.",
     story_work_label: "شغل وحياة",
     story_work_title: "الشغل واخد وقته كله",
-    story_work_text: "تمرين في ٢٠ دقيقة، أكل يمشي مع يومه، وكشف واستشارة من غير ما يسيب مكتبه.",
+    story_work_text: "تمرين في 20 دقيقة، أكل يمشي مع يومه، وكشف واستشارة من غير ما يسيب مكتبه.",
     story_family_label: "بيت وعيلة",
     story_family_title: "بيبني بيته",
     story_family_text: "تمرين للاتنين، أكل للعيلة كلها، واستشارة وقت ما يحتاجوا… والحكاية بتبدأ من جديد مع أول طفل.",
@@ -1461,10 +1461,10 @@ const TEXT = {
     tour_skip: "تخطّي",
  tour_c_hi_e: "",
     tour_c_hi_t: "أهلًا بيك في ADAM",
-    tour_c_hi_b: "جولة سريعة ٣٠ ثانية تعرف فيها كل حاجة. تقدر تتخطاها في أي وقت.",
+    tour_c_hi_b: "جولة سريعة 30 ثانية تعرف فيها كل حاجة. تقدر تتخطاها في أي وقت.",
  tour_c_rings_e: "",
     tour_c_rings_t: "حلقاتك اليومية",
-    tour_c_rings_b: "كل يوم قفّل ٣ حلقات: تمرين وأكل ومية. كل يوم بتقفلهم بيزود سلسلتك ونقطك ومستواك.",
+    tour_c_rings_b: "كل يوم قفّل 3 حلقات: تمرين وأكل ومية. كل يوم بتقفلهم بيزود سلسلتك ونقطك ومستواك.",
  tour_c_train_e: "",
     tour_c_train_t: "تمرينك",
     tour_c_train_b: "برنامجك يوم بيوم. افتح التمرين، اتفرّج على الفيديو، وعلّم اللي خلّصته.",
@@ -1527,7 +1527,7 @@ const TEXT = {
     ph_diagnosis: "التشخيص الوظيفي",
     ph_diagnosis_ph: "مثلًا: التهاب وتر فوق الشوكة — كتف يمين",
     ph_goals: "أهداف العلاج (يقراها العميل)",
-    ph_goals_ph: "مثلًا: يرفع دراعه فوق راسه من غير ألم خلال ٤ أسابيع",
+    ph_goals_ph: "مثلًا: يرفع دراعه فوق راسه من غير ألم خلال 4 أسابيع",
     ph_total: "عدد الجلسات",
     ph_per_week: "جلسات في الأسبوع",
     ph_session_of: "الجلسة {n} من {total}",
@@ -1547,7 +1547,7 @@ const TEXT = {
     ph_rom_pick: "— الحركة —",
     ph_rom_add: "+ مدى حركة",
     ph_of_normal: "الطبيعي {n}°",
-    ph_mmt_title: "قوة العضلات (MMT من ٥)",
+    ph_mmt_title: "قوة العضلات (MMT من 5)",
     ph_muscle_ph: "العضلة أو المجموعة",
     ph_grade: "الدرجة",
     ph_mmt_add: "+ قوة عضلة",
@@ -1604,7 +1604,7 @@ const TEXT = {
     ph_client_empty_title: "لسه مفيش خطة علاج طبيعي",
     ph_client_empty: "لما أخصائي العلاج الطبيعي يكتبلك خطة هتلاقيها هنا.",
     ph_last_session: "آخر جلسة: {d}",
-    ph_pain_trend: "ألمك بعد الجلسات (من ١٠)",
+    ph_pain_trend: "ألمك بعد الجلسات (من 10)",
  ph_pain_better: "ألمك نزل من {a} لـ {b} — كمّل",
     ph_pain_same: "ألمك كان {a} ودلوقتي {b} — قول لأخصائيك لو في حاجة مضايقاك",
     pw_map: "مكان الشغل على الخريطة",
@@ -1706,33 +1706,33 @@ const TEXT = {
  chal_metric_xp: "النقط",
  chal_metric_sport: "مرات رياضة معيّنة",
     chal_tpl_stars_week: "أسبوع النجوم",
-    chal_tpld_stars_week: "اجمع ٥ نجوم الأسبوع ده — كل نجمة يعني قفّلت كل حلقاتك في يوم.",
+    chal_tpld_stars_week: "اجمع 5 نجوم الأسبوع ده — كل نجمة يعني قفّلت كل حلقاتك في يوم.",
     chal_tpl_perfect_week: "الأسبوع الكامل",
-    chal_tpld_perfect_week: "٧ نجوم في ٧ أيام. الأصعب — والجايزة على قده.",
+    chal_tpld_perfect_week: "7 نجوم في 7 أيام. الأصعب — والجايزة على قده.",
     chal_tpl_water_week: "تحدي الماية",
     chal_tpld_water_week: "قفّل حلقة الماية كل يوم لمدة أسبوع.",
     chal_tpl_train_week: "ولا يوم يفوت",
-    chal_tpld_train_week: "٤ أيام تمرين على الأقل الأسبوع ده.",
+    chal_tpld_train_week: "4 أيام تمرين على الأقل الأسبوع ده.",
     chal_tpl_food_week: "أكل نضيف",
-    chal_tpld_food_week: "قفّل حلقة الأكل ٦ أيام من ٧.",
+    chal_tpld_food_week: "قفّل حلقة الأكل 6 أيام من 7.",
     chal_tpl_xp_race: "سباق النقط",
     chal_tpld_xp_race: "مين يجمع أكتر نقط في أسبوع؟ كل حلقة بتفرق.",
-    chal_tpl_km_week: "١٠ كم الأسبوع ده",
+    chal_tpl_km_week: "10 كم الأسبوع ده",
     chal_tpld_km_week: "جري أو مشي أو عجلة — سجّلها من الساعة أو من «نشاطي».",
-    chal_tpl_km_month: "٥٠ كم في الشهر",
-    chal_tpld_km_month: "خمسين كيلو في ٣٠ يوم — خطوة خطوة.",
+    chal_tpl_km_month: "50 كم في الشهر",
+    chal_tpld_km_month: "خمسين كيلو في 30 يوم — خطوة خطوة.",
     chal_tpl_fire_month: "شهر النار",
-    chal_tpld_fire_month: "٢٥ يوم متحسب في السلسلة من ٣٠.",
+    chal_tpld_fire_month: "25 يوم متحسب في السلسلة من 30.",
     chal_tpl_teams_week: "الصقور ضد النمور",
     chal_tpld_teams_week: "اختار فريقك — الفريق اللي متوسط نجومه أعلى يكسب.",
     chal_tpl_sport_month: "تحدي رياضتك",
-    chal_tpld_sport_month: "٨ مرات من رياضتك في الشهر — سجّلها في «نشاطي».",
+    chal_tpld_sport_month: "8 مرات من رياضتك في الشهر — سجّلها في «نشاطي».",
     chal_tpl_ramadan: "تحدي رمضان",
-    chal_tpld_ramadan: "خلّي رمضان شهر التزام: ٢٥ يوم متحسب — والتمرين بعد الفطار.",
+    chal_tpld_ramadan: "خلّي رمضان شهر التزام: 25 يوم متحسب — والتمرين بعد الفطار.",
     chal_tpl_summer: "تحدي الصيف",
-    chal_tpld_summer: "١٦ يوم تمرين في شهر — ومع تنبيه الحر اختار الوقت الصح.",
+    chal_tpld_summer: "16 يوم تمرين في شهر — ومع تنبيه الحر اختار الوقت الصح.",
     chal_tpl_fresh_start: "بداية جديدة",
-    chal_tpld_fresh_start: "٢٠ نجمة في ٣٠ يوم — لأي حد عايز يبدأ صح.",
+    chal_tpld_fresh_start: "20 نجمة في 30 يوم — لأي حد عايز يبدأ صح.",
     pts_balance: "رصيد نقطك",
     pts_balance_note: "كسبت {all} · صرفت {spent}",
     pts_rewards: "الجوايز",
@@ -1805,7 +1805,7 @@ const TEXT = {
     rw_admin_gift_btn: "ابعت النقط",
  rw_admin_gift_done: "النقط وصلت",
     rw_admin_invites: "الدعوات ({n})",
-    rw_admin_invites_hint: "عملاء جم من لينك صاحبهم. أول ما الجديد يشترك فعلًا، كافئ الاتنين (٢٠٠ نقطة لكل واحد) — وتقدر تدّيهم أسبوع مجاني من «التحكم في الوصول».",
+    rw_admin_invites_hint: "عملاء جم من لينك صاحبهم. أول ما الجديد يشترك فعلًا، كافئ الاتنين (200 نقطة لكل واحد) — وتقدر تدّيهم أسبوع مجاني من «التحكم في الوصول».",
     rw_admin_reward_both: "كافئ الاتنين",
     rw_admin_rewarded: "اتكافئوا",
     rw_invite_reason: "دعوة صاحب",
@@ -1894,7 +1894,7 @@ const TEXT = {
  soc_tag_meal: "أكل صحي",
     soc_caption_ph: "اكتب كلمتين (اختياري)",
     soc_audience: "مين يشوفها؟",
-    soc_post: "انشر الستوري (٢٤ ساعة)",
+    soc_post: "انشر الستوري (24 ساعة)",
     soc_posting: "بننشر...",
  soc_posted: "الستوري اتنشرت",
     soc_pick_someone: "اختار صاحب واحد على الأقل",
@@ -1969,11 +1969,11 @@ const TEXT = {
     eng_best_lbl: "أطول سلسلة",
     eng_stars_lbl: "نجمة",
     eng_train_lbl: "يوم تمرين",
-    eng_last14: "آخر ١٤ يوم",
+    eng_last14: "آخر 14 يوم",
     eng_badges: "الشارات",
     eng_badges_count: "{a} من {b}",
     eng_how_title: "إزاي بتكسب نقط؟",
- eng_how_body: "حلقة التمرين = ١٠ نقط · حلقة الأكل = ٥ · حلقة الماية = ٥\nقفّلت كل حلقات اليوم = نجمة و١٠ نقط زيادة\nالسلسلة بتزيد كل يوم تقفل فيه حلقتين على الأقل — ويوم الراحة في برنامجك حلقة التمرين بتتقفل لوحدها\nالدرع : يوم واحد تفوّته كل أسبوع مابيقطعش السلسلة\nكل ٧ أيام في السلسلة = صندوق مفاجآت فيه من ٢٠ لـ٦٠ نقطة\nرجعت بعد غياب وخدت نجمة؟ نقط اليوم ده ×٢\nالنقط بتطلّعك مستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
+ eng_how_body: "حلقة التمرين = 10 نقط · حلقة الأكل = 5 · حلقة الماية = 5\nقفّلت كل حلقات اليوم = نجمة و10 نقط زيادة\nالسلسلة بتزيد كل يوم تقفل فيه حلقتين على الأقل — ويوم الراحة في برنامجك حلقة التمرين بتتقفل لوحدها\nالدرع : يوم واحد تفوّته كل أسبوع مابيقطعش السلسلة\nكل 7 أيام في السلسلة = صندوق مفاجآت فيه من 20 لـ60 نقطة\nرجعت بعد غياب وخدت نجمة؟ نقط اليوم ده ×2\nالنقط بتطلّعك مستويات: برونزي ← فضي ← ذهبي ← بلاتيني ← ماسي ← أسطورة ADAM",
     eng_share: "شارك",
     eng_share_card: "شارك إنجازك ستوري",
     eng_share_hint: "بتطلع صورة جاهزة بلوجو ADAM — ارفعها ستوري على إنستجرام أو واتساب",
@@ -1981,7 +1981,7 @@ const TEXT = {
  eng_ok: "تمام",
     eng_cel_star_t: "نجمة جديدة!",
  eng_cel_star_b: "قفلت كل حلقات النهارده. كده معاك {n} نجمة",
- eng_cel_comeback: "ورجعت بعد غياب — نقط النهارده ×٢",
+ eng_cel_comeback: "ورجعت بعد غياب — نقط النهارده ×2",
     eng_cel_level_t: "مستوى جديد: {lvl}",
     eng_cel_level_b: "وصلت {n} نقطة. كمّل كده!",
     eng_cel_badge_t: "شارة جديدة: {b}",
@@ -2011,43 +2011,43 @@ const TEXT = {
     eng_b_first_star: "أول نجمة",
     eng_bd_first_star: "قفّلت كل حلقات يوم لأول مرة",
     eng_b_streak_3: "بداية النار",
-    eng_bd_streak_3: "سلسلة ٣ أيام",
+    eng_bd_streak_3: "سلسلة 3 أيام",
     eng_b_streak_7: "أسبوع نار",
-    eng_bd_streak_7: "سلسلة ٧ أيام",
+    eng_bd_streak_7: "سلسلة 7 أيام",
     eng_b_streak_14: "أسبوعين ورا بعض",
-    eng_bd_streak_14: "سلسلة ١٤ يوم",
+    eng_bd_streak_14: "سلسلة 14 يوم",
     eng_b_streak_30: "شهر كامل",
-    eng_bd_streak_30: "سلسلة ٣٠ يوم",
+    eng_bd_streak_30: "سلسلة 30 يوم",
     eng_b_streak_60: "بركان",
-    eng_bd_streak_60: "سلسلة ٦٠ يوم",
+    eng_bd_streak_60: "سلسلة 60 يوم",
     eng_b_streak_100: "المية",
-    eng_bd_streak_100: "سلسلة ١٠٠ يوم",
+    eng_bd_streak_100: "سلسلة 100 يوم",
     eng_b_perfect_week: "الأسبوع الكامل",
-    eng_bd_perfect_week: "٧ نجوم في أسبوع واحد",
-    eng_b_stars_25: "٢٥ نجمة",
-    eng_bd_stars_25: "جمعت ٢٥ نجمة",
-    eng_b_stars_100: "١٠٠ نجمة",
-    eng_bd_stars_100: "جمعت ١٠٠ نجمة",
-    eng_b_train_10: "١٠ تمرينات",
-    eng_bd_train_10: "اتمرّنت ١٠ أيام",
-    eng_b_train_50: "٥٠ تمرين",
-    eng_bd_train_50: "اتمرّنت ٥٠ يوم",
-    eng_b_train_100: "١٠٠ تمرين",
-    eng_bd_train_100: "اتمرّنت ١٠٠ يوم",
+    eng_bd_perfect_week: "7 نجوم في أسبوع واحد",
+    eng_b_stars_25: "25 نجمة",
+    eng_bd_stars_25: "جمعت 25 نجمة",
+    eng_b_stars_100: "100 نجمة",
+    eng_bd_stars_100: "جمعت 100 نجمة",
+    eng_b_train_10: "10 تمرينات",
+    eng_bd_train_10: "اتمرّنت 10 أيام",
+    eng_b_train_50: "50 تمرين",
+    eng_bd_train_50: "اتمرّنت 50 يوم",
+    eng_b_train_100: "100 تمرين",
+    eng_bd_train_100: "اتمرّنت 100 يوم",
     eng_b_food_30: "ملتزم في الأكل",
-    eng_bd_food_30: "قفّلت حلقة الأكل ٣٠ يوم",
+    eng_bd_food_30: "قفّلت حلقة الأكل 30 يوم",
     eng_b_water_30: "صاحب الماية",
-    eng_bd_water_30: "قفّلت حلقة الماية ٣٠ يوم",
+    eng_bd_water_30: "قفّلت حلقة الماية 30 يوم",
     eng_b_comeback: "رجعت أقوى",
     eng_bd_comeback: "رجعت بعد غياب وخدت نجمة",
-    eng_b_km_10: "أول ١٠ كم",
-    eng_bd_km_10: "١٠ كم جري أو مشي أو عجلة",
-    eng_b_km_50: "٥٠ كم",
-    eng_bd_km_50: "٥٠ كم في المجموع",
-    eng_b_km_100: "١٠٠ كم",
-    eng_bd_km_100: "١٠٠ كم في المجموع",
-    eng_b_km_250: "٢٥٠ كم",
-    eng_bd_km_250: "٢٥٠ كم في المجموع",
+    eng_b_km_10: "أول 10 كم",
+    eng_bd_km_10: "10 كم جري أو مشي أو عجلة",
+    eng_b_km_50: "50 كم",
+    eng_bd_km_50: "50 كم في المجموع",
+    eng_b_km_100: "100 كم",
+    eng_bd_km_100: "100 كم في المجموع",
+    eng_b_km_250: "250 كم",
+    eng_bd_km_250: "250 كم في المجموع",
     wr_sport_run: 'جري', wr_sport_ride: 'عجلة', wr_sport_swim: 'سباحة', wr_sport_walk: 'مشي', wr_sport_strength: 'حديد', wr_sport_hike: 'هايكنج', wr_sport_other: 'تمرين',
     pw_title: 'مكان شغلك ومواعيدك (اختياري — بيزوّد ثقة العملاء فيك)',
     pw_gov: 'المحافظة',
@@ -2092,7 +2092,7 @@ const TEXT = {
     heat_where_fallback: 'مش عارفين مكانك — بنستخدم جو القاهرة',
     drv_attach: 'ارفع ملف',
     drv_uploading: 'بيرفع {name}…',
-    drv_too_big: 'الملف أكبر من ١٥ ميجا',
+    drv_too_big: 'الملف أكبر من 15 ميجا',
     drv_bad_type: 'نوع الملف ده مش مدعوم — صور أو PDF أو صوت بس',
     drv_failed: 'الرفع فشل: ',
     drv_open_failed: 'الملف مافتحش: ',
@@ -2131,7 +2131,7 @@ const TEXT = {
     adv_sub: 'بيقترح برنامج من مكتبة التمارين على حسب بيانات العميل — من غير اسمه. إنت اللي بتراجع وتعدّل وتحفظ.',
     adv_open: 'اسأل المستشار',
     adv_close: 'اقفل',
-    adv_ph: 'اكتب طلبك… مثلًا: ٤ أيام، جيم، هدفه نزول وزن',
+    adv_ph: 'اكتب طلبك… مثلًا: 4 أيام، جيم، هدفه نزول وزن',
     adv_send: 'ابعت',
     adv_q_week: 'اقترح برنامج أسبوع كامل',
     adv_q_review: 'راجع البرنامج الحالي',
@@ -2319,7 +2319,7 @@ const TEXT = {
     clearance_denied_text: 'دكتورك شاف إن التمرين مش مناسب دلوقتي. فريقك هيتواصل معاك.',
     ob_cycle_label: 'أتابع دورتي الشهرية مع البرنامج',
     ob_cycle_last_label: 'أول يوم في آخر دورة',
-    ob_cycle_len_label: 'طول دورتك بالأيام (المتوسط ٢٨)',
+    ob_cycle_len_label: 'طول دورتك بالأيام (المتوسط 28)',
     cycle_day_of: 'اليوم {n}',
     cycle_log_btn: 'دورتي بدأت النهاردة',
     cycle_logged: 'اتسجّلت — البرنامج هيتقرا على أساسها',
@@ -2327,7 +2327,7 @@ const TEXT = {
     cycle_flags_title: 'دي علامات لازم تشوفي دكتور عشانها:',
     open_adherence_btn: 'لوحة الالتزام',
     adherence_title: 'لوحة الالتزام',
-    adherence_hint: 'آخر ٧ أيام — مين ماشي معاك ومين محتاج تكلّمه',
+    adherence_hint: 'آخر 7 أيام — مين ماشي معاك ومين محتاج تكلّمه',
     adh_total: 'عميل',
     adh_attention: 'محتاج انتباه',
     adh_ok: 'ماشي تمام',
@@ -2374,7 +2374,7 @@ const TEXT = {
     focus_sets_left: 'فاضل {n} مجموعة — دوس على الخرزة بعد كل مجموعة',
     focus_sets_done: 'خلّصت كل المجموعات',
     rest_timer_title: 'راحة',
-    rest_add15: '+١٥ ثانية',
+    rest_add15: '+15 ثانية',
     rest_skip: 'تخطّي الراحة',
     rest_voice_off: 'اكتم الصوت',
     rest_voice_on: 'شغّل الصوت',
@@ -2572,7 +2572,7 @@ const TEXT = {
     plan_f_title: 'اسم المخطط',
     plan_f_start: 'بداية الموسم',
     plan_f_goal: 'الهدف',
-    plan_goal_ph: 'مثلًا: كسر ١٠.٥ ث في ١٠٠م في بطولة الجمهورية',
+    plan_goal_ph: 'مثلًا: كسر 10.5 ث في 100م في بطولة الجمهورية',
     plan_f_components: 'العناصر اللي بنشتغل عليها',
     plan_add_comp: '+ عنصر',
     plan_remove: 'شيل',
@@ -2604,7 +2604,7 @@ const TEXT = {
     plan_f_load: 'الحمل',
     plan_rest_short: 'راحة',
     plan_f_week_note: 'ملاحظة الأسبوع',
-    plan_week_note_ph: 'مثلًا: اختبار ٣٠م طاير يوم الخميس',
+    plan_week_note_ph: 'مثلًا: اختبار 30م طاير يوم الخميس',
     plan_push_week: 'انقل الأسبوع لبرنامج العميل',
     plan_dup_week: 'كرّر الأسبوع',
     plan_del_week: 'امسح الأسبوع',
@@ -2639,9 +2639,9 @@ const TEXT = {
     plan_f_format: 'شكل الـ WOD',
     plan_f_component: 'العنصر',
     plan_f_purpose: 'الغرض من التمرين',
-    plan_purpose_ph: 'ليه التمرين ده؟ مثلًا: تطوير مرحلة التسارع أول ٣٠م',
+    plan_purpose_ph: 'ليه التمرين ده؟ مثلًا: تطوير مرحلة التسارع أول 30م',
     plan_f_note: 'ملاحظة للاعب',
-    plan_note_ph: 'مثلًا: خليك مايل لقدام أول ١٠ خطوات',
+    plan_note_ph: 'مثلًا: خليك مايل لقدام أول 10 خطوات',
     plan_up: 'لفوق',
     plan_down: 'لتحت',
     plan_dup: 'كرّر',
@@ -2886,7 +2886,7 @@ const TEXT = {
     hub_source_ph: 'مثلا: ACSM 2021 أو اسم البحث',
     hub_norms_hint: 'ضيف جدول لكل فئة (رجال/سيدات/سن). اكتب من (يشمل) وإلى (ميشملش) — سيب اللي مالوش لزمة فاضي.',
     hub_add_norm: '+ جدول معايير',
-    hub_norm_group_ph: 'اسم الفئة — مثلا: رجال ٢٠-٢٩',
+    hub_norm_group_ph: 'اسم الفئة — مثلا: رجال 20-29',
     hub_age_from: 'من سن',
     hub_age_to: 'لسن',
     hub_min: 'من',
@@ -9233,7 +9233,7 @@ function consultNoteDocId(clientEmail, providerEmail) {
 function consultDateText(iso) {
   if (!iso) return '';
   try {
-    return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB');
+    return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
   } catch (error) {
     return '';
   }
@@ -13237,7 +13237,7 @@ function renderSquadAttendance(pane) {
     const ci = document.createElement('p');
     ci.className = 'hint-text';
     if (ex.startedAt) {
-      const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+      const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
       ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(' وخلّص ', ' and finished ') + hm(ex.finishedAt) : sqL(' ولسه ما خلّصش', ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
     } else ci.style.display = 'none';
     card.append(nm, sub, ci, seg, reasonSel, grid, note, pn, save, msg);
@@ -14288,7 +14288,7 @@ function sqMyLogForm(items) {
   const runBtn = document.createElement('button');
   runBtn.type = 'button';
   const runInfo = document.createElement('span');
-  const hmOf = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  const hmOf = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
   sqPaintRun = function () {
     const lg = squadMyLog;
     if (!lg) return;
@@ -26729,7 +26729,7 @@ async function chatPhotoOf(email, isProvider) {
 /* ---------- الوقت والتاريخ ---------- */
 
 function chatLocale() {
-  return lang === 'ar' ? 'ar-EG' : 'en-GB';
+  return lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
 }
 
 function chatTime(iso) {
@@ -28010,7 +28010,7 @@ async function loadDailyReport() {
   }
 
   timeNote.textContent = fill('report_generated_at', {
-    time: new Date().toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB'),
+    time: new Date().toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'),
     range: dailyReportDays === 1 ? t('report_range_day') : t('report_range_week')
   });
 }
@@ -30044,7 +30044,7 @@ async function loadCoachInjuryReports() {
         const when = document.createElement('div');
         when.className = 'ex-meta';
         try {
-          when.textContent = t('reported_on') + ' ' + new Date(report.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB');
+          when.textContent = t('reported_on') + ' ' + new Date(report.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
         } catch (error) {
           when.textContent = '';
         }
@@ -35984,7 +35984,7 @@ function renderWearables() {
     title.textContent = w.source === 'ble' ? t('wr_ble_session') : (w.name || t('wr_sport_' + wearSportKey(w.sport)));
     const when = document.createElement('span');
     when.className = 'ex-meta';
-    try { when.textContent = new Date(w.start).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { when.textContent = w.start; }
+    try { when.textContent = new Date(w.start).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { when.textContent = w.start; }
     head.append(title, when);
     card.appendChild(head);
     if (w.source === 'strava') {
@@ -36865,7 +36865,7 @@ function engSection(titleText) {
 }
 
 function engWeekdayName(stamp) {
-  try { return engDate(stamp).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'long' }); }
+  try { return engDate(stamp).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { weekday: 'long' }); }
   catch (error) { return stamp; }
 }
 
@@ -38680,7 +38680,7 @@ const CHAL_TEMPLATES = [
 /* جوايز مقترحة للمتجر — صاحب المنصة بيعدّلها */
 const REWARD_SEEDS = [
   { emoji: 'calendar', cost: 600,  ar: 'أسبوع اشتراك مجاني',            en: 'A free subscription week' },
-  { emoji: 'tag', cost: 900,  ar: 'خصم ٢٠٪ على التجديد',            en: '20% off your renewal' },
+  { emoji: 'tag', cost: 900,  ar: 'خصم 20% على التجديد',            en: '20% off your renewal' },
   { emoji: 'bowl', cost: 1200, ar: 'استشارة تغذية مجانية',           en: 'A free nutrition consultation' },
   { emoji: 'target', cost: 1500, ar: 'جلسة تقييم مع الكوتش',           en: 'An assessment session with the coach' },
   { emoji: 'bottle', cost: 1000, ar: 'زجاجة ماية ADAM',                en: 'An ADAM water bottle' },
@@ -40027,7 +40027,7 @@ function phDateText(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
   if (isNaN(d)) return iso;
-  return d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' });
+  return d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' });
 }
 
 function phRomDef(key) { return PH_ROM.filter(function (r) { return r[0] === key; })[0] || null; }

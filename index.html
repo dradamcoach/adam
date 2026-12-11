@@ -23,7 +23,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=37">
+  <link rel="modulepreload" href="app.js?v=38">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -424,7 +424,7 @@
     <div class="home-tiles" id="admin-tabs"></div>
 
     <div class="adm-section hidden" data-sec="daily_report_title">
-    <h3 class="welcome-section-title"><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><rect x="5" y="11" width="3.5" height="7" rx="1"></rect><rect x="10.25" y="7" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="14" width="3.5" height="4" rx="1"></rect></svg><span data-t="daily_report_title">تقرير آخر ٢٤ ساعة</span></h3>
+    <h3 class="welcome-section-title"><svg class="ui-icon title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><rect x="5" y="11" width="3.5" height="7" rx="1"></rect><rect x="10.25" y="7" width="3.5" height="11" rx="1"></rect><rect x="15.5" y="14" width="3.5" height="4" rx="1"></rect></svg><span data-t="daily_report_title">تقرير آخر 24 ساعة</span></h3>
     <p class="hint-text" id="daily-report-time"></p>
     <div class="report-grid" id="daily-report-grid"></div>
     <div id="daily-report-alerts"></div>
@@ -767,7 +767,7 @@
         <div class="cycle-fields hidden" id="ob-cycle-fields">
           <label class="field-label" data-t="ob_cycle_last_label">أول يوم في آخر دورة</label>
           <input id="ob-cycle-last" type="date">
-          <label class="field-label" data-t="ob_cycle_len_label">طول دورتك بالأيام (المتوسط ٢٨)</label>
+          <label class="field-label" data-t="ob_cycle_len_label">طول دورتك بالأيام (المتوسط 28)</label>
           <input id="ob-cycle-len" type="number" inputmode="numeric" min="21" max="40" placeholder="28">
           <div class="cycle-now hidden" id="ob-cycle-now"></div>
         </div>
@@ -1200,7 +1200,7 @@
         <p class="hint-text" data-t="remind_hint">بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.</p>
         <label class="notif-remind-row"><input type="checkbox" data-remind="train"><span data-t="remind_train">التمرين: قبل ميعاد الحصة بنص ساعة</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="meals"><span data-t="remind_meals">الأكل: في ميعاد كل وجبة</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">المية: ٣ مرات في اليوم</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">المية: 3 مرات في اليوم</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="sleep"><span data-t="remind_sleep">النوم: قبل ميعاد نومك بنص ساعة</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="bookings"><span data-t="remind_bookings">الحجوزات: يوم قبلها وصباح يومها</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="rehab"><span data-t="remind_rehab">التأهيل: مرة في اليوم لو ما خلّصتش تمارينك</span></label>
@@ -1275,7 +1275,7 @@
   <div class="card hidden" id="adherence-screen">
     <button id="adherence-back-btn" class="link" data-t="back_clients">‹ رجوع لقائمة العملاء</button>
     <h2 data-t="adherence_title">لوحة الالتزام</h2>
-    <p class="or" data-t="adherence_hint">آخر ٧ أيام — مين ماشي معاك ومين محتاج تكلّمه</p>
+    <p class="or" data-t="adherence_hint">آخر 7 أيام — مين ماشي معاك ومين محتاج تكلّمه</p>
 
     <div class="adh-summary" id="adh-summary"></div>
     <div class="adh-filters" id="adh-filters"></div>
@@ -2622,7 +2622,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=37"></script>
+  <script type="module" src="app.js?v=38"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>
