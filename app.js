@@ -1187,7 +1187,7 @@ const TEXT = {
     no_providers_yet: 'لسه مفيش متخصصين متسجلين — تقدر تختار بعدين',
     no_reviews_yet: 'لسه مفيش تقييمات',
     view_team_btn: 'فريقك — قيّم المتخصصين',
-    team_view_title: 'فريقك',
+    team_view_title: 'متخصصينك',
     team_view_hint: 'قيّم أي متخصص بتشتغل معاه',
     no_team_yet: 'لسه ما اخترتش فريق — اختار من صفحة الانضمام',
     rate_provider_label: 'تقييمك',
@@ -3965,7 +3965,7 @@ const TEXT = {
     no_providers_yet: 'No providers registered yet — you can choose later',
     no_reviews_yet: 'No reviews yet',
     view_team_btn: 'Your team — rate your specialists',
-    team_view_title: 'Your team',
+    team_view_title: 'Your specialists',
     team_view_hint: 'Rate any specialist you work with',
     no_team_yet: 'You haven\'t chosen a team yet — pick one from onboarding',
     rate_provider_label: 'Your rating',
@@ -25976,11 +25976,13 @@ function ratingStatsFor(providerEmail) {
   return { avg: sum / list.length, count: list.length };
 }
 
-function starsDisplayMarkup(avg, count) {
+function starsDisplayMarkup(avg, count, starsOnly) {
   let stars = '';
   for (let i = 1; i <= 5; i++) {
     stars += starIconSvg(i <= Math.round(avg));
   }
+  /* تقييم عميل واحد: النجوم بس، من غير «لسه مفيش تقييمات» جنبها */
+  if (starsOnly) return '<span class="stars-row">' + stars + '</span>';
   const label = count > 0 ? (avg.toFixed(1) + ' (' + count + ')') : t('no_reviews_yet');
   return '<span class="stars-row">' + stars + '</span><span>' + label + '</span>';
 }
@@ -29960,37 +29962,56 @@ async function loadTeamView() {
       const provider = providerSnap.exists() ? providerSnap.data() : { specialty: 'coach' };
 
       const card = document.createElement('div');
-      card.className = 'review-card';
+      card.className = 'review-card team-card';
 
+      /* راس الكارت: الصورة (أو أول حرف من الاسم) وجنبها الاسم والتخصص */
+      const head = document.createElement('div');
+      head.className = 'team-head';
+      const shownName = provider.name || (isOwnerCoach ? t('platform_owner_label') : '');
       if (provider.photo) {
         const photo = document.createElement('img');
         photo.src = provider.photo;
         photo.alt = '';
         photo.className = 'team-member-photo';
-        card.appendChild(photo);
+        head.appendChild(photo);
+      } else {
+        const initial = document.createElement('span');
+        initial.className = 'team-avatar';
+        initial.setAttribute('aria-hidden', 'true');
+        initial.textContent = (String(shownName).trim().charAt(0) || '?').toUpperCase();
+        head.appendChild(initial);
       }
+      const headText = document.createElement('div');
+      headText.className = 'team-head-text';
 
       const name = document.createElement('div');
       name.className = 'ex-name';
-      setSpecialtyLabel(name, specialty, provider.name || (isOwnerCoach ? t('platform_owner_label') : ''));
-      card.appendChild(name);
+      setSpecialtyLabel(name, specialty, shownName);
+      headText.appendChild(name);
 
       const meta = document.createElement('div');
       meta.className = 'ex-meta';
       meta.textContent = specialtyName(specialty, lang);
-      card.appendChild(meta);
+      headText.appendChild(meta);
+      head.appendChild(headText);
+      card.appendChild(head);
 
       if (providerBioText(provider)) {
         const bio = document.createElement('p');
-        bio.className = 'or';
+        bio.className = 'or team-bio';
         bio.textContent = providerBioText(provider);
         card.appendChild(bio);
       }
 
       if (provider.certifications) {
-        const certs = document.createElement('p');
-        certs.className = 'or';
-        certs.textContent = provider.certifications;
+        /* الشهادات كخانات صغيرة بدل سطر طويل (بتتفصل بـ | أو سطر جديد) */
+        const certs = document.createElement('div');
+        certs.className = 'team-certs';
+        String(provider.certifications).split(/\s*[|\n•·]\s*/).filter(Boolean).forEach(function (c) {
+          const chip = document.createElement('span');
+          chip.textContent = c;
+          certs.appendChild(chip);
+        });
         card.appendChild(certs);
       }
       const workTeam = providerWorkEl(provider);
@@ -30011,7 +30032,7 @@ async function loadTeamView() {
 
       const chatBtn = document.createElement('button');
       chatBtn.type = 'button';
-      chatBtn.className = 'secondary';
+      chatBtn.className = 'primary team-chat';
       chatBtn.textContent = t('chat_with_provider_btn');
       chatBtn.addEventListener('click', function () {
         openChatDm(clientEmail, providerEmail, teamViewScreen, {
@@ -30049,7 +30070,7 @@ async function loadTeamView() {
 
           const reviewStars = document.createElement('span');
           reviewStars.className = 'stars-display small';
-          reviewStars.innerHTML = starsDisplayMarkup(Number(review.rating) || 0, 0);
+          reviewStars.innerHTML = starsDisplayMarkup(Number(review.rating) || 0, 0, true);
           reviewHead.appendChild(reviewStars);
 
           reviewItem.appendChild(reviewHead);
