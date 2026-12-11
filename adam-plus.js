@@ -10,9 +10,9 @@ import { EXERCISE_LIBRARY } from './exercise-library.js';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
 import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js';
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
-import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js';
+import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=2';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
-import { RECIPES_EXTRA } from './adam-plus-recipes2.js';
+import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=2';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { createTests } from './adam-plus-tests.js';
@@ -21,8 +21,8 @@ import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA);
-import { foodArt } from './food-art.js';
-import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js';
+import { foodArt } from './food-art.js?v=2';
+import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=2';
 
 const FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 const FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
