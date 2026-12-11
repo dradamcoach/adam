@@ -24,7 +24,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=40">
+  <link rel="modulepreload" href="app.js?v=41">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -650,6 +650,27 @@
     <p class="hint-text" id="admin-place-apps-hint">راجع الطلب، ولو موافق دوس "قبول" وهيتسجل المكان وجاهز يظهر في استكشف.</p>
     <div id="admin-place-apps-list"></div>
 
+    </div>
+
+    <div class="adm-section hidden" data-sec="tips_admin_title">
+    <h3 class="welcome-section-title" data-t="tips_admin_title">مكتبة المعلومات</h3>
+    <p class="hint-text" data-t="tips_admin_hint">كل يوم معلومة من هنا بتظهر للعملاء في الرئيسية وبتوصلهم إشعار. المخفية مابتظهرش.</p>
+    <div class="add-box tips-form">
+      <select id="tips-cat"></select>
+      <textarea id="tips-ar" rows="3" data-t-ph="tips_ar_ph" placeholder="المعلومة بالعربي"></textarea>
+      <textarea id="tips-en" rows="3" dir="ltr" data-t-ph="tips_en_ph" placeholder="The tip in English (optional)"></textarea>
+      <div class="row">
+        <button type="button" id="tips-save-btn" data-t="tips_add">ضيف المعلومة</button>
+        <button type="button" id="tips-cancel-btn" class="secondary hidden" data-t="tips_cancel">إلغاء</button>
+      </div>
+      <p class="message" id="tips-message"></p>
+    </div>
+    <div class="tips-filter row">
+      <select id="tips-filter"></select>
+      <input id="tips-search" type="search" data-t-ph="tips_search_ph" placeholder="دوّر في المعلومات">
+    </div>
+    <p class="hint-text" id="tips-count"></p>
+    <ul class="tips-list" id="tips-list"></ul>
     </div>
 
     <div class="adm-section hidden" data-sec="admin_access_title">
@@ -2629,7 +2650,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=40"></script>
+  <script type="module" src="app.js?v=41"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>

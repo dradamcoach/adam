@@ -784,6 +784,33 @@ const TEXT = {
     notif_push_on: 'الإشعارات شغالة على الجهاز ده',
     remind_title: 'تذكيراتي',
     tip_title: 'معلومة اليوم',
+    tips_admin_title: 'مكتبة المعلومات',
+    adm_tab_tips: 'المعلومات',
+    tips_admin_hint: 'كل يوم معلومة من هنا بتظهر للعملاء في الرئيسية وبتوصلهم إشعار. المخفية مابتظهرش.',
+    tips_ar_ph: 'المعلومة بالعربي',
+    tips_en_ph: 'The tip in English (optional)',
+    tips_search_ph: 'دوّر في المعلومات',
+    tips_add: 'ضيف المعلومة',
+    tips_save_edit: 'احفظ التعديل',
+    tips_cancel: 'إلغاء',
+    tips_edit: 'تعديل',
+    tips_hide: 'إخفاء',
+    tips_show: 'إظهار',
+    tips_delete: 'مسح',
+    tips_confirm_delete: 'تمسح المعلومة دي خالص؟',
+    tips_need_ar: 'اكتب المعلومة بالعربي الأول',
+    tips_saved: 'اتحفظ',
+    tips_count: '{n} معلومة — {h} مخفية',
+    tips_hidden_badge: 'مخفية',
+    tips_today_badge: 'معلومة النهارده',
+    tips_cat_all: 'كل الأنواع',
+    tips_cat_train: 'التمرين',
+    tips_cat_food: 'الأكل',
+    tips_cat_water: 'المية',
+    tips_cat_sleep: 'النوم',
+    tips_cat_rehab: 'التأهيل والإصابات',
+    tips_cat_mind: 'النفسية والالتزام',
+    tips_cat_life: 'الحياة اليومية',
     tip_more: 'معلومة كمان',
     tip_extra: 'معلومة كمان',
     remind_hint: 'بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.',
@@ -3596,6 +3623,33 @@ const TEXT = {
     notif_push_on: 'Notifications are on for this device',
     remind_title: 'My reminders',
     tip_title: 'Tip of the day',
+    tips_admin_title: 'Tips library',
+    adm_tab_tips: 'Tips',
+    tips_admin_hint: 'Each day one tip from here shows on clients’ home screen and reaches them as a notification. Hidden tips don’t show.',
+    tips_ar_ph: 'The tip in Arabic',
+    tips_en_ph: 'The tip in English (optional)',
+    tips_search_ph: 'Search tips',
+    tips_add: 'Add tip',
+    tips_save_edit: 'Save changes',
+    tips_cancel: 'Cancel',
+    tips_edit: 'Edit',
+    tips_hide: 'Hide',
+    tips_show: 'Show',
+    tips_delete: 'Delete',
+    tips_confirm_delete: 'Delete this tip for good?',
+    tips_need_ar: 'Write the tip in Arabic first',
+    tips_saved: 'Saved',
+    tips_count: '{n} tips — {h} hidden',
+    tips_hidden_badge: 'Hidden',
+    tips_today_badge: 'Today’s tip',
+    tips_cat_all: 'All kinds',
+    tips_cat_train: 'Training',
+    tips_cat_food: 'Food',
+    tips_cat_water: 'Water',
+    tips_cat_sleep: 'Sleep',
+    tips_cat_rehab: 'Rehab and injuries',
+    tips_cat_mind: 'Mindset and habits',
+    tips_cat_life: 'Daily life',
     tip_more: 'Another tip',
     tip_extra: 'One more tip',
     remind_hint: 'They follow the times in “My profile”, and nothing comes while you sleep.',
@@ -8269,7 +8323,8 @@ const ADMIN_SECTION_ICONS = {
   rewards_admin_title:       'gift',
   admin_leads_title:         'chat',
   admin_provider_apps_title: 'clients',
-  admin_access_title:        'lock'
+  admin_access_title:        'lock',
+  tips_admin_title:          'sparkle'
 };
 
 let adminSection = 'daily_report_title';
@@ -8280,6 +8335,7 @@ function adminSections() {
 
 function showAdminSection(key) {
   adminSection = key;
+  if (key === 'tips_admin_title') loadTipsAdmin();
   adminSections().forEach(function (box) {
     box.classList.toggle('hidden', box.getAttribute('data-sec') !== key);
   });
@@ -8345,7 +8401,8 @@ const ADMIN_TAB_SHORT = {
   rewards_admin_title:       'adm_tab_rewards',
   admin_leads_title:         'adm_tab_leads',
   admin_provider_apps_title: 'adm_tab_apps',
-  admin_access_title:        'adm_tab_access'
+  admin_access_title:        'adm_tab_access',
+  tips_admin_title:          'adm_tab_tips'
 };
 
 function adminTabLabel(key) {
@@ -33373,13 +33430,166 @@ function tipIndexFor(stamp, count) {
   return ((n % count) + count) % count;
 }
 
+function visibleTips(list) {
+  return (Array.isArray(list) ? list : []).filter(function (x) { return x && x.ar && !x.off; });
+}
+
 async function loadTips() {
   if (tipsLib) return tipsLib;
+  /* المكتبة اللي صاحب المنصة بيعدّلها من «مكتبة المعلومات» — ولو لسه فاضية: tips.json */
+  try {
+    const snap = await getDoc(doc(db, 'settings', 'tips'));
+    const list = snap.exists() ? visibleTips(snap.data().tips) : [];
+    if (list.length) { tipsLib = list; return tipsLib; }
+  } catch (e) { /* نكمّل بالملف */ }
   const res = await fetch('tips.json?v=2', { cache: 'no-cache' });
   const body = await res.json();
-  tipsLib = (body && Array.isArray(body.tips)) ? body.tips.filter(function (x) { return x && x.ar; }) : [];
+  tipsLib = visibleTips(body && body.tips);
   return tipsLib;
 }
+
+/* ---------- لوحة صاحب المنصة: مكتبة المعلومات ---------- */
+
+const TIP_CATS = ['train', 'food', 'water', 'sleep', 'rehab', 'mind', 'life'];
+let tipsAdminList = null;
+let tipsAdminEdit = -1;
+
+async function loadTipsAdmin() {
+  if (!isFullAdminAccount()) return;
+  fillTipsCatSelects();
+  const msg = document.getElementById('tips-message');
+  if (tipsAdminList === null) {
+    msg.textContent = t('loading');
+    try {
+      const snap = await getDoc(doc(db, 'settings', 'tips'));
+      const saved = snap.exists() && Array.isArray(snap.data().tips) ? snap.data().tips : [];
+      if (saved.length) tipsAdminList = saved.map(function (x) { return Object.assign({}, x); });
+      else {
+        const res = await fetch('tips.json?v=2', { cache: 'no-cache' });
+        const body = await res.json();
+        tipsAdminList = (body.tips || []).map(function (x) { return Object.assign({}, x); });
+      }
+      msg.textContent = '';
+    } catch (error) {
+      msg.textContent = t('problem') + error.message;
+      return;
+    }
+  }
+  renderTipsAdmin();
+}
+
+function fillTipsCatSelects() {
+  const cat = document.getElementById('tips-cat');
+  const filter = document.getElementById('tips-filter');
+  const keepCat = cat.value, keepFilter = filter.value;
+  cat.innerHTML = ''; filter.innerHTML = '';
+  const all = document.createElement('option'); all.value = ''; all.textContent = t('tips_cat_all'); filter.appendChild(all);
+  TIP_CATS.forEach(function (c) {
+    [cat, filter].forEach(function (sel) {
+      const o = document.createElement('option'); o.value = c; o.textContent = t('tips_cat_' + c); sel.appendChild(o);
+    });
+  });
+  if (keepCat) cat.value = keepCat;
+  filter.value = keepFilter || '';
+}
+
+function renderTipsAdmin() {
+  const list = document.getElementById('tips-list');
+  if (!list || !tipsAdminList) return;
+  const filter = document.getElementById('tips-filter').value;
+  const search = document.getElementById('tips-search').value.trim().toLowerCase();
+  const visible = visibleTips(tipsAdminList);
+  const todayTip = visible.length ? visible[tipIndexFor(todayStamp, visible.length)] : null;
+  const hidden = tipsAdminList.filter(function (x) { return x && x.off; }).length;
+  document.getElementById('tips-count').textContent = notifFill('tips_count', { n: tipsAdminList.length, h: hidden });
+  list.innerHTML = '';
+  tipsAdminList.forEach(function (tip, index) {
+    if (filter && tip.c !== filter) return;
+    if (search && (String(tip.ar) + ' ' + String(tip.en || '')).toLowerCase().indexOf(search) === -1) return;
+    const li = document.createElement('li');
+    li.className = 'tips-item' + (tip.off ? ' off' : '');
+    const head = document.createElement('div');
+    head.className = 'tips-item-head';
+    const chip = document.createElement('span');
+    chip.className = 'tips-chip';
+    chip.textContent = t('tips_cat_' + (TIP_CATS.indexOf(tip.c) === -1 ? 'life' : tip.c));
+    head.appendChild(chip);
+    if (tip.off) { const b = document.createElement('span'); b.className = 'tips-chip muted'; b.textContent = t('tips_hidden_badge'); head.appendChild(b); }
+    if (tip === todayTip) { const b = document.createElement('span'); b.className = 'tips-chip today'; b.textContent = t('tips_today_badge'); head.appendChild(b); }
+    li.appendChild(head);
+    const ar = document.createElement('p'); ar.className = 'tips-ar'; ar.textContent = tip.ar; li.appendChild(ar);
+    if (tip.en) { const en = document.createElement('p'); en.className = 'tips-en'; en.dir = 'ltr'; en.textContent = tip.en; li.appendChild(en); }
+    const actions = document.createElement('div');
+    actions.className = 'tips-actions';
+    [['tips_edit', function () { startTipEdit(index); }],
+     [tip.off ? 'tips_show' : 'tips_hide', function () { tipsAdminList[index].off = !tip.off; if (!tipsAdminList[index].off) delete tipsAdminList[index].off; saveTipsAdmin(); }],
+     ['tips_delete', function () { if (!confirm(t('tips_confirm_delete'))) return; tipsAdminList.splice(index, 1); if (tipsAdminEdit === index) resetTipForm(); saveTipsAdmin(); }]
+    ].forEach(function (a) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'link'; btn.textContent = t(a[0]);
+      btn.addEventListener('click', a[1]);
+      actions.appendChild(btn);
+    });
+    li.appendChild(actions);
+    list.appendChild(li);
+  });
+}
+
+function startTipEdit(index) {
+  const tip = tipsAdminList[index];
+  tipsAdminEdit = index;
+  document.getElementById('tips-cat').value = TIP_CATS.indexOf(tip.c) === -1 ? 'life' : tip.c;
+  document.getElementById('tips-ar').value = tip.ar || '';
+  document.getElementById('tips-en').value = tip.en || '';
+  document.getElementById('tips-save-btn').textContent = t('tips_save_edit');
+  document.getElementById('tips-cancel-btn').classList.remove('hidden');
+  document.getElementById('tips-ar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetTipForm() {
+  tipsAdminEdit = -1;
+  document.getElementById('tips-ar').value = '';
+  document.getElementById('tips-en').value = '';
+  document.getElementById('tips-save-btn').textContent = t('tips_add');
+  document.getElementById('tips-cancel-btn').classList.add('hidden');
+}
+
+async function saveTipsAdmin() {
+  const msg = document.getElementById('tips-message');
+  msg.textContent = t('saving');
+  try {
+    const clean = tipsAdminList.map(function (x) {
+      const o = { c: TIP_CATS.indexOf(x.c) === -1 ? 'life' : x.c, ar: String(x.ar || '').trim(), en: String(x.en || '').trim() };
+      if (x.off) o.off = true;
+      return o;
+    }).filter(function (x) { return x.ar; });
+    await setDoc(doc(db, 'settings', 'tips'), { tips: clean, updatedAt: new Date().toISOString(), updatedBy: currentProviderEmail || '' });
+    tipsAdminList = clean;
+    tipsLib = null;
+    setStatusMessage(msg, t('tips_saved'), 'success');
+  } catch (error) {
+    msg.textContent = t('problem') + error.message;
+  }
+  renderTipsAdmin();
+}
+
+document.getElementById('tips-save-btn').addEventListener('click', function () {
+  if (!tipsAdminList) return;
+  const ar = document.getElementById('tips-ar').value.trim();
+  const en = document.getElementById('tips-en').value.trim();
+  const c = document.getElementById('tips-cat').value || 'life';
+  if (!ar) { document.getElementById('tips-message').textContent = t('tips_need_ar'); return; }
+  if (tipsAdminEdit >= 0 && tipsAdminList[tipsAdminEdit]) {
+    tipsAdminList[tipsAdminEdit] = Object.assign({}, tipsAdminList[tipsAdminEdit], { c: c, ar: ar, en: en });
+  } else {
+    tipsAdminList.unshift({ c: c, ar: ar, en: en });
+  }
+  resetTipForm();
+  saveTipsAdmin();
+});
+document.getElementById('tips-cancel-btn').addEventListener('click', resetTipForm);
+document.getElementById('tips-filter').addEventListener('change', renderTipsAdmin);
+document.getElementById('tips-search').addEventListener('input', renderTipsAdmin);
 
 function showTip(index, extra) {
   const tip = tipsLib[index];

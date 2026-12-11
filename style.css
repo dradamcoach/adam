@@ -9263,6 +9263,20 @@ body.on-client {
 .notif-push-box.is-on { border-style: solid; border-color: rgba(34, 197, 94, 0.45); }
 .notif-push-title { font-weight: 700; font-size: 14px; }
 .notif-push-box .hint-text { margin: 4px 0 8px; }
+/* مكتبة المعلومات (لوحة التحكم) */
+.tips-form textarea { width: 100%; margin: 6px 0; background-color: var(--surface); }
+.tips-filter { margin: 12px 0 4px; gap: 8px; }
+.tips-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.tips-item { background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.tips-item.off { opacity: .55; }
+.tips-item-head { display: flex; flex-wrap: wrap; gap: 6px; }
+.tips-chip { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
+.tips-chip.today { color: #22c55e; border-color: rgba(34, 197, 94, .5); }
+.tips-ar { margin: 6px 0 2px; font-size: 14px; line-height: 1.7; }
+.tips-en { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.tips-actions { display: flex; gap: 14px; margin-top: 4px; }
+.tips-actions .link { font-size: 13px; padding: 2px 0; }
+
 /* معلومة اليوم */
 .tip-card { background: var(--field); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; margin: 0 0 12px; }
 .tip-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
