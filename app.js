@@ -9627,6 +9627,7 @@ function showCoachDay() {
 
     const head = document.createElement('div');
     head.className = 'section-head';
+    { const sp = adamImgEl('sec', key, 'sec-photo'); if (sp) head.appendChild(sp); }
 
     const title = document.createElement('div');
     title.className = 'section-name';
@@ -17888,6 +17889,7 @@ function showClientDay() {
 
       const head = document.createElement('div');
       head.className = 'section-head';
+      { const sp = adamImgEl('sec', key, 'sec-photo'); if (sp) head.appendChild(sp); }
 
       const title = document.createElement('div');
       title.className = 'section-name';

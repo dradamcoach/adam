@@ -1956,7 +1956,10 @@ function rTotals(r) {
   rIng(r).forEach((it) => { const n = foodNutr(it.id, it.g); t.kcal += n.kcal; t.p += n.p; t.c += n.c; t.f += n.f; t.g += it.g; });
   const s = r.serv || 1; return { kcal: t.kcal / s, p: t.p / s, c: t.c / s, f: t.f / s, g: t.g / s };
 }
-function rArt(r) { try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; } }
+/* صور الوصفات الحقيقية (media-recipes)، والباقي يفضل برسمة أول مكوّن */
+const RECIPE_PHOTOS = new Set(['r_af_chicken_breast','r_af_eggplant','r_af_falafel','r_af_fish','r_af_kofta','r_af_nuggets','r_af_shrimp','r_af_sweetpotato','r_af_veg','r_af_wedges','r_af_wings','r_avocado_toast','r_chicken_brown_rice','r_chicken_kofta_oven','r_chicken_potato_tray','r_chicken_shawarma_wrap','r_cottage_veg','r_dr_green_avocado','r_dt_orange','r_fish_veg','r_foul_light','r_greek_bowl','r_hummus_plate','r_koshari_light','r_lentil_stew','r_molokhia_chicken','r_oat_pancakes','r_oats_banana','r_okra_meat','r_shakshouka_light','r_spinach_eggah','r_sweet_potato_tuna','r_tuna_pasta','r_veg_chicken_soup']);
+function rPhoto(r) { return r && RECIPE_PHOTOS.has(r.id) ? 'media-recipes/' + r.id + '.jpg' : ''; }
+function rArt(r) { const ph = rPhoto(r); if (ph) return '<img class="ap-rphoto" src="' + ph + '" alt="" loading="lazy">'; try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; } }
 function viewRecipes(body) {
   if (sub.openRc) return viewRecipeDetail(body, R_BY_ID[sub.openRc]);
   const meal = sub.rmeal || 'all';
@@ -1991,7 +1994,7 @@ function viewRecipeDetail(body, r) {
   if (!r) { sub.openRc = ''; return viewRecipes(body); }
   const sel = sub.srv || r.serv; const k = sel / r.serv; const t = rTotals(r);
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero ap-rhero"><span class="ap-fart big">' + rArt(r) + '</span><h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطار', 'Breakfast'], lunch: ['غدا', 'Lunch'], dinner: ['عشا', 'Dinner'], snack: ['سناك', 'Snack'], drink: ['مشروبات', 'Drinks'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
+  h += '<div class="ap-hero ap-rhero' + (rPhoto(r) ? ' has-photo' : '') + '">' + (rPhoto(r) ? '<img class="ap-rcover" src="' + rPhoto(r) + '" alt="">' : '<span class="ap-fart big">' + rArt(r) + '</span>') + '<h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطار', 'Breakfast'], lunch: ['غدا', 'Lunch'], dinner: ['عشا', 'Dinner'], snack: ['سناك', 'Snack'], drink: ['مشروبات', 'Drinks'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
   h += '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div><small class="mu">' + esc(L('للحصة الواحدة', 'Per serving')) + '</small></div>';
   h += '<div class="ap-row"><b>' + esc(L('عدد الحصص', 'Servings')) + '</b><span class="ap-step2"><button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div>';
   h += '<div class="ap-sec"><b>' + esc(L('المكونات', 'Ingredients')) + '</b></div><div class="ap-card">';
