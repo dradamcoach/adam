@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -1192,6 +1192,15 @@ const TEXT = {
     class_price_label: '{price} جنيه',
     class_booked_ratio: '{n} من {cap} محجوز',
     class_full: 'مكتمل العدد',
+    class_book_btn: 'احجز مكانك',
+    class_booking: 'جارٍ الحجز...',
+    class_booked_ok: 'تم حجز مكانك في «{name}»',
+    class_book_failed: 'تعذّر الحجز الآن، حاول مرة أخرى',
+    class_cancel_booking: 'إلغاء الحجز',
+    class_cancel_confirm: 'هل تريد إلغاء حجزك في «{name}»؟',
+    class_cancel_ok: 'أُلغي حجزك في «{name}»',
+    class_cancel_failed: 'تعذّر إلغاء الحجز الآن، حاول مرة أخرى',
+    class_book_preview: 'الحجز غير متاح في وضع المعاينة',
     class_open_map: 'افتح الموقع على الخريطة',
     class_edit_btn: 'تعديل',
     class_save_changes: 'حفظ التعديلات',
@@ -4067,6 +4076,15 @@ const TEXT = {
     class_price_label: '{price} EGP',
     class_booked_ratio: '{n} of {cap} booked',
     class_full: 'Full',
+    class_book_btn: 'Book a spot',
+    class_booking: 'Booking...',
+    class_booked_ok: 'Your spot in "{name}" is booked',
+    class_book_failed: 'Booking failed, please try again',
+    class_cancel_booking: 'Cancel booking',
+    class_cancel_confirm: 'Cancel your booking in "{name}"?',
+    class_cancel_ok: 'Your booking in "{name}" was cancelled',
+    class_cancel_failed: 'Could not cancel the booking, please try again',
+    class_book_preview: 'Booking is not available in preview mode',
     class_open_map: 'Open location on the map',
     class_edit_btn: 'Edit',
     class_save_changes: 'Save changes',
@@ -21525,9 +21543,60 @@ document.getElementById('live-refresh').addEventListener('click', function () {
 
 let myClasses = [];
 
-async function showClientClasses() {
+/* حجز العميل لمكانه في الكلاس أو إلغاء حجزه: بيضيف/يشيل بريده هو بس من قائمة
+   الأعضاء، وقواعد Firestore بتتأكد إنه ما غيّرش غير كده وإن العدد ما عداش الأماكن */
+function classBookingBlocked() {
+  return previewMode && !personalMode;
+}
+
+async function bookClassSpot(cls, btn) {
+  if (classBookingBlocked()) { showClientClasses(t('class_book_preview')); return; }
+  btn.disabled = true;
+  btn.textContent = t('class_booking');
+  try {
+    await updateDoc(doc(db, 'classes', cls.id), { members: arrayUnion(clientEmail) });
+    showClientClasses(fill('class_booked_ok', { name: cls.name || '' }));
+  } catch (error) {
+    showClientClasses(t('class_book_failed'));
+  }
+}
+
+async function cancelClassSpot(cls, btn) {
+  if (classBookingBlocked()) { showClientClasses(t('class_book_preview')); return; }
+  if (!window.confirm(fill('class_cancel_confirm', { name: cls.name || '' }))) return;
+  btn.disabled = true;
+  try {
+    await updateDoc(doc(db, 'classes', cls.id), { members: arrayRemove(clientEmail) });
+    showClientClasses(fill('class_cancel_ok', { name: cls.name || '' }));
+  } catch (error) {
+    showClientClasses(t('class_cancel_failed'));
+  }
+}
+
+function classBookButton(cls) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'class-book-btn';
+  const cap = classCapacity(cls);
+  if (cap && cls.members.length >= cap) {
+    btn.disabled = true;
+    btn.textContent = t('class_full');
+  } else {
+    btn.textContent = t('class_book_btn');
+    btn.addEventListener('click', function () { bookClassSpot(cls, btn); });
+  }
+  return btn;
+}
+
+async function showClientClasses(notice) {
   const box = document.getElementById('client-class-body');
   box.innerHTML = '';
+  if (notice) {
+    const note = document.createElement('p');
+    note.className = 'message class-book-msg';
+    note.textContent = notice;
+    box.appendChild(note);
+  }
 
   let allClasses = [];
   try {
@@ -21569,6 +21638,13 @@ async function showClientClasses() {
         box.appendChild(sub);
       }
       box.appendChild(classInfoBox(cls));
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'mini-btn class-cancel-btn';
+      cancelBtn.textContent = t('class_cancel_booking');
+      cancelBtn.addEventListener('click', function () { cancelClassSpot(cls, cancelBtn); });
+      box.appendChild(cancelBtn);
 
       currentClass = cls;
       progressCache = await loadProgressFor(cls.members);
@@ -21636,6 +21712,7 @@ async function showClientClasses() {
 
       head.appendChild(classInfoBox(cls));
       wrapper.appendChild(head);
+      wrapper.appendChild(classBookButton(cls));
 
       if (cls.exercises.length) {
         const exToggle = document.createElement('button');

@@ -174,6 +174,21 @@ service cloud.firestore {
     match /classes/{classId} {
       allow read:  if isSignedIn();
       allow write: if isCoach();
+      // العميل يحجز مكانه أو يلغي حجزه بنفسه: يغيّر قائمة الأعضاء فقط،
+      // بإضافة بريده هو أو حذفه، والحجز لا يتجاوز عدد الأماكن إن وُجد
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && (
+          (
+            !(request.auth.token.email.lower() in resource.data.get('members', []))
+            && request.resource.data.members.size() == resource.data.get('members', []).size() + 1
+            && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().union([request.auth.token.email.lower()].toSet())
+            && (resource.data.get('capacity', 0) == 0 || request.resource.data.members.size() <= resource.data.get('capacity', 0))
+          ) || (
+            (request.auth.token.email.lower() in resource.data.get('members', []))
+            && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().difference([request.auth.token.email.lower()].toSet())
+          )
+        );
     }
 
     match /injuryReports/{reportId} {

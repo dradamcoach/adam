@@ -2841,6 +2841,25 @@ body > p {
   margin-top: 8px;
 }
 
+.class-book-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.class-book-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.class-cancel-btn {
+  margin: 4px 0 10px;
+}
+
+.class-book-msg {
+  margin-bottom: 10px;
+}
+
 #class-detail-info {
   margin: 4px 0 12px;
 }
