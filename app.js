@@ -11073,6 +11073,9 @@ function rebuildLibraryFilters() {
     libEquip.appendChild(option);
   });
 
+  renderEquipStrip(equipment);
+  renderMuscleStrip(muscles);
+
   if (levelSel) {
     levelSel.innerHTML = '';
     [['', t('lib_all_levels')], ['1', t('level_1')], ['2', t('level_2')], ['3', t('level_3')]].forEach(function (o) {
@@ -11115,6 +11118,115 @@ const CATEGORY_ICON_PATHS = {
 
 const CATEGORY_ICON_DEFAULT = '<circle cx="12" cy="12" r="8"></circle>';
 
+/* ---------- صور ADAM (رياضات / أدوات / تصنيفات / أقسام) ---------- */
+const ADAM_IMG_KEYS = {"sp":["archery","badminton","baseball","beach_volley","bjj","bodybuilding","bowling","calisthenics","cheerleading","climbing","cricket","crossfit","dance","diving","equestrian","fencing","freediving","futsal","golf","handball","high_jump","hockey","hurdles","hyrox","ice_skating","javelin","judo","karate","kickboxing","kids_sports","kitesurf","kungfu","long_jump","marathon","middle_dist","mma","muaythai","padel","para_sports","parkour","pilates","powerlifting","rugby","shooting","shot_put","skating","skiing","snooker","sprint","squash","strongman","surfing","table_tennis","taekwondo","trail_running","triathlon","walking","water_polo","weightlifting","wrestling","wushu","yoga"],"cat":["agility","athletic","conditioning","core","crossfit","functional","mobility","plyometrics","rehab","speed","strength","tactical","testing","track","warmup"],"eq":["assaultbike","balanceboard","bands","barbell","battlerope","bench","bike","bodyonly","bosu","box","cable","cones","discs","dumbbell","exerciseball","ezcurlbar","foamroll","hurdles","jumprope","kettlebells","ladder","landmine","machine","medicineball","miniband","parachute","plate","pullupbar","rings","rower","sandbag","skierg","sled","smithmachine","step","suspension","treadmill","wall","wallball","weightvest"],"sec":["cardio","flexibility","main","mobility","warmup"],"mv":["bench","curl"]};
+/* بيرجّع رابط الصورة لو موجودة، وإلا null (من غير صورة مكسورة) */
+function adamImgUrl(kind, key) {
+  const list = ADAM_IMG_KEYS[kind];
+  const k = String(key || '').toLowerCase().replace(/[\s-]+/g, '');
+  const hit = list && list.find(function (x) { return x.replace(/_/g, '') === k.replace(/_/g, ''); });
+  return hit ? 'adam-images/ad-' + kind + '-' + hit + '.jpg' : null;
+}
+function adamImgEl(kind, key, cls) {
+  const url = adamImgUrl(kind, key);
+  if (!url) return null;
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.className = cls || 'adam-photo';
+  return img;
+}
+
+
+/* شريط أدوات بالصور فوق الفلاتر: بيضيف على القايمة مش بيشيلها. الأدوات اللي ليها صورة بس */
+/* صور العضلات (من خريطة العضلات بتاعت ADAM — muscle-map/chips) */
+const MUSCLE_CHIP_IMGS = ['chest', 'shoulders', 'biceps', 'forearms', 'neck', 'abdominals', 'quadriceps', 'adductors', 'abductors', 'triceps', 'traps', 'lats', 'middle-back', 'lower-back', 'glutes', 'hamstrings', 'calves'];
+
+function renderMuscleStrip(muscles) {
+  let strip = document.getElementById('lib-mu-strip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'lib-mu-strip';
+    strip.className = 'photo-strip';
+    const filters = libMuscle.closest('.filters');
+    if (!filters || !filters.parentNode) return;
+    const eq = document.getElementById('lib-eq-strip');
+    filters.parentNode.insertBefore(strip, eq || filters);
+    libMuscle.addEventListener('change', function () { syncMuscleStrip(); });
+  }
+  strip.innerHTML = '';
+  const withImg = muscles.filter(function (k) { return MUSCLE_CHIP_IMGS.indexOf(String(k).replace(/ /g, '-')) !== -1; });
+  if (!withImg.length) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+  withImg.sort(function (a, b) { return MUSCLE_CHIP_IMGS.indexOf(String(a).replace(/ /g, '-')) - MUSCLE_CHIP_IMGS.indexOf(String(b).replace(/ /g, '-')); });
+  withImg.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-muscle', key);
+    b.className = 'ps-item' + (libMuscle.value === key ? ' on' : '');
+    const img = document.createElement('img');
+    img.src = 'muscle-map/chips/' + String(key).replace(/ /g, '-') + '.jpg';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.className = 'ps-img ps-muscle';
+    b.appendChild(img);
+    const sp = document.createElement('span');
+    sp.textContent = muscleName(key);
+    b.appendChild(sp);
+    b.addEventListener('click', function () {
+      libMuscle.value = (libMuscle.value === key) ? '' : key;
+      resetLibPage();
+      renderLibrary();
+      syncMuscleStrip();
+    });
+    strip.appendChild(b);
+  });
+}
+
+function syncMuscleStrip() {
+  const strip = document.getElementById('lib-mu-strip');
+  if (!strip) return;
+  Array.prototype.forEach.call(strip.children, function (c) {
+    c.classList.toggle('on', c.getAttribute('data-muscle') === libMuscle.value);
+  });
+}
+
+function renderEquipStrip(equipment) {
+  let strip = document.getElementById('lib-eq-strip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'lib-eq-strip';
+    strip.className = 'photo-strip';
+    const filters = libEquip.closest('.filters');
+    if (!filters || !filters.parentNode) return;
+    filters.parentNode.insertBefore(strip, filters);
+  }
+  strip.innerHTML = '';
+  const withImg = equipment.filter(function (k) { return adamImgUrl('eq', k); });
+  if (!withImg.length) { strip.classList.add('hidden'); return; }
+  strip.classList.remove('hidden');
+  withImg.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ps-item' + (libEquip.value === key ? ' on' : '');
+    b.appendChild(adamImgEl('eq', key, 'ps-img'));
+    const sp = document.createElement('span');
+    sp.textContent = equipName(key);
+    b.appendChild(sp);
+    b.addEventListener('click', function () {
+      libEquip.value = (libEquip.value === key) ? '' : key;
+      resetLibPage();
+      renderLibrary();
+      Array.prototype.forEach.call(strip.children, function (c) { c.classList.remove('on'); });
+      if (libEquip.value === key) b.classList.add('on');
+    });
+    strip.appendChild(b);
+  });
+}
+
 function categoryIconSvg(key) {
   const inner = CATEGORY_ICON_PATHS[key] || CATEGORY_ICON_DEFAULT;
   return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
@@ -11132,7 +11244,8 @@ function renderCategoryChips(categories) {
 
     const icon = document.createElement('span');
     icon.className = 'inline-icon';
-    icon.innerHTML = categoryIconSvg(key);
+    const catPhoto = key ? adamImgEl('cat', key, 'chip-photo') : null;
+    if (catPhoto) icon.appendChild(catPhoto); else icon.innerHTML = categoryIconSvg(key);
     chip.appendChild(icon);
 
     const label = document.createElement('span');
@@ -11359,7 +11472,7 @@ function renderMoreBtn(id, afterEl, total, shownCount, onMore) {
 
 libSearch.addEventListener('input', function () { resetLibPage(); renderLibrary(); });
 libMuscle.addEventListener('change', function () { resetLibPage(); renderLibrary(); });
-libEquip.addEventListener('change', function () { resetLibPage(); renderLibrary(); });
+libEquip.addEventListener('change', function () { resetLibPage(); renderLibrary(); const st = document.getElementById('lib-eq-strip'); if (st) Array.prototype.forEach.call(st.children, function (c) { c.classList.remove('on'); }); });
 
 /* ============================ ضغط الصور ============================ */
 

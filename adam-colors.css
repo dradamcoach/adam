@@ -213,3 +213,16 @@ body .axe-tx small, body .axe-go { color: #8b9592; }
 .card#clients-screen li.client-cell .client-status { color:#22c55e; }
 .card#clients-screen li.client-cell .client-status.none { color:#8b9592; }
 #clients-screen #clients-admin-box input, #clients-screen #clients-admin-box select { background:#0d1215; border-color:rgba(255,255,255,0.10); border-radius:16px; }
+
+/* صور العضلات والأدوات والتصنيفات في مكتبة التمارين (التصميم الجديد) */
+.chip-photo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; display: block; }
+.chip .inline-icon:has(.chip-photo) { width: 22px; height: 22px; }
+.photo-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; margin: 6px 0; scrollbar-width: none; }
+.photo-strip.hidden { display: none; }
+.photo-strip::-webkit-scrollbar { display: none; }
+.card .photo-strip .ps-item { flex: 0 0 84px; width: 84px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; margin: 0; min-height: 0; background: transparent !important; box-shadow: none !important; border: 0 !important; color: #e8eef5 !important; font-family: inherit; cursor: pointer; }
+.photo-strip .ps-img { width: 76px; height: 76px; border-radius: 16px; object-fit: cover; display: block; background: #12171b; border: 2px solid rgba(255,255,255,.08); }
+.photo-strip .ps-img.ps-muscle { object-position: center 30%; }
+.photo-strip .ps-item.on .ps-img { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+.card .photo-strip .ps-item span { font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; color: #8b9592; }
+.card .photo-strip .ps-item.on span { color: #22c55e; }
