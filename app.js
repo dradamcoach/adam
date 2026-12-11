@@ -6988,7 +6988,7 @@ function showScreen(screen) {
   screen.classList.remove('hidden');
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
-  logoutButton.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen);
+  logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
