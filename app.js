@@ -800,7 +800,7 @@ const TEXT = {
     tips_confirm_delete: 'هل تريد حذف هذه المعلومة نهائيًا؟',
     tips_need_ar: 'اكتب المعلومة باللغة العربية أولًا',
     tips_saved: 'تم الحفظ',
-    tips_count: '{n} معلومة — {h} مخفية',
+    tips_count: '{n} معلومة، منها {h} مخفية و{r} تحتاج مراجعة طبية',
     tips_hidden_badge: 'مخفية',
     tips_today_badge: 'معلومة اليوم',
     tips_cat_all: 'كل الأنواع',
@@ -811,6 +811,22 @@ const TEXT = {
     tips_cat_rehab: 'التأهيل والإصابات',
     tips_cat_mind: 'الحالة النفسية والالتزام',
     tips_cat_life: 'الحياة اليومية',
+    tips_cat_know: 'هل تعلم',
+    tips_filter_review: 'تحتاج مراجعة طبية',
+    tips_filter_hidden: 'المخفية',
+    tips_filter_season: 'المواسم والمناسبات',
+    tips_filter_sport: 'خاصة برياضة',
+    tips_review_badge: 'تحتاج مراجعة طبية',
+    tips_approve: 'اعتماد',
+    tips_day_train: 'يوم التمرين',
+    tips_day_rest: 'يوم الراحة',
+    tips_occ_ramadan: 'رمضان',
+    tips_occ_eid: 'العيد',
+    tips_occ_summer: 'الصيف',
+    tips_occ_winter: 'الشتاء',
+    tips_occ_newyear: 'بداية العام',
+    tips_occ_exams: 'الامتحانات',
+    tips_more_results: 'و{n} معلومة أخرى، استخدم البحث أو التصنيف لتصل إليها.',
     tip_more: 'معلومة أخرى',
     tip_extra: 'معلومة إضافية',
     remind_hint: 'تصلك في المواعيد المسجلة في «ملفي»، ولا يصلك شيء أثناء نومك.',
@@ -3639,7 +3655,7 @@ const TEXT = {
     tips_confirm_delete: 'Delete this tip for good?',
     tips_need_ar: 'Write the tip in Arabic first',
     tips_saved: 'Saved',
-    tips_count: '{n} tips — {h} hidden',
+    tips_count: '{n} tips: {h} hidden, {r} need medical review',
     tips_hidden_badge: 'Hidden',
     tips_today_badge: 'Today’s tip',
     tips_cat_all: 'All kinds',
@@ -3650,6 +3666,22 @@ const TEXT = {
     tips_cat_rehab: 'Rehab and injuries',
     tips_cat_mind: 'Mindset and habits',
     tips_cat_life: 'Daily life',
+    tips_cat_know: 'Did you know',
+    tips_filter_review: 'Needs medical review',
+    tips_filter_hidden: 'Hidden',
+    tips_filter_season: 'Seasons and occasions',
+    tips_filter_sport: 'Sport-specific',
+    tips_review_badge: 'Needs medical review',
+    tips_approve: 'Approve',
+    tips_day_train: 'Training day',
+    tips_day_rest: 'Rest day',
+    tips_occ_ramadan: 'Ramadan',
+    tips_occ_eid: 'Eid',
+    tips_occ_summer: 'Summer',
+    tips_occ_winter: 'Winter',
+    tips_occ_newyear: 'New year',
+    tips_occ_exams: 'Exams',
+    tips_more_results: 'and {n} more. Use search or a filter to reach them.',
     tip_more: 'Another tip',
     tip_extra: 'One more tip',
     remind_hint: 'They follow the times in “My profile”, and nothing comes while you sleep.',
@@ -33421,56 +33453,169 @@ const REMIND_KINDS = ['train', 'meals', 'water', 'sleep', 'bookings', 'rehab', '
    وزرار «معلومة كمان» بيجيب معلومة تانية عشوائية.
    ============================================================ */
 
-let tipsLib = null;
-let tipShown = -1;
+let tipsLib = null;        /* المكتبة كاملة بعد تعديلات لوحة التحكم */
+let tipShown = null;
 
-function tipIndexFor(stamp, count) {
-  const d = new Date(String(stamp) + 'T12:00:00Z');
-  const n = isNaN(d) ? 0 : Math.floor(d.getTime() / 86400000);
-  return ((n % count) + count) % count;
+/* المكتبة الفعلية = ملف tips.json + تعديلات «مكتبة المعلومات» (settings/tips) */
+function tipsMerge(base, ov) {
+  ov = ov || {};
+  var removed = Array.isArray(ov.removed) ? ov.removed : [];
+  var edits = ov.edits || {};
+  var out = [];
+  function take(t) {
+    if (!t || !t.id || removed.indexOf(t.id) !== -1) return;
+    out.push(Object.assign({}, t, edits[t.id] || {}));
+  }
+  (base || []).forEach(take);
+  (Array.isArray(ov.added) ? ov.added : []).forEach(take);
+  return out;
 }
 
-function visibleTips(list) {
-  return (Array.isArray(list) ? list : []).filter(function (x) { return x && x.ar && !x.off; });
+/* اختيار «معلومة اليوم» لكل عميل — نفس الدالة بالحرف في app.js وفي reminders.gs
+   علشان الإشعار والكارت يعرضوا نفس المعلومة. */
+var TIP_SPORT_GROUP = { gym: 'strength', running: 'endurance', trail_running: 'endurance', marathon: 'endurance', cycling: 'endurance', triathlon: 'endurance', rowing: 'endurance', walking: 'endurance', swimming: 'water', water_polo: 'water', diving: 'water', surfing: 'water', kitesurf: 'water', freediving: 'water', football: 'team', basketball: 'team', handball: 'team', volleyball: 'team', rugby: 'team', baseball: 'team', hockey: 'team', futsal: 'team', beach_volley: 'team', cricket: 'team', tennis: 'racket', table_tennis: 'racket', squash: 'racket', badminton: 'racket', padel: 'racket', boxing: 'combat', kickboxing: 'combat', mma: 'combat', judo: 'combat', karate: 'combat', taekwondo: 'combat', wrestling: 'combat', fencing: 'combat', kungfu: 'combat', muaythai: 'combat', bjj: 'combat', wushu: 'combat', bodybuilding: 'strength', powerlifting: 'strength', weightlifting: 'strength', crossfit: 'strength', hyrox: 'strength', strongman: 'strength', calisthenics: 'strength', sprint: 'athletics', middle_dist: 'athletics', long_jump: 'athletics', high_jump: 'athletics', shot_put: 'athletics', javelin: 'athletics', hurdles: 'athletics', gymnastics: 'gymnastic', yoga: 'gymnastic', pilates: 'gymnastic', dance: 'gymnastic', cheerleading: 'gymnastic', skiing: 'winter', ice_skating: 'winter' };
+
+function tipHash(s) {
+  var h = 2166136261;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+function tipClientInfo(c, dayIndex) {
+  c = c || {};
+  var rows = Array.isArray(c.sportSchedule) ? c.sportSchedule : [];
+  var sports = [];
+  (Array.isArray(c.sports) ? c.sports : (c.sport ? [c.sport] : [])).concat(rows.map(function (r) { return r && r.sport; }))
+    .forEach(function (k) { if (k && sports.indexOf(k) === -1) sports.push(k); });
+  var groups = sports.map(function (k) { return TIP_SPORT_GROUP[k]; }).filter(Boolean);
+  var goals = Array.isArray(c.goals) && c.goals.length ? c.goals.slice() : (c.goal ? [c.goal] : []);
+  var trainToday = rows.length ? rows.some(function (r) { return r && Number(r.day) === dayIndex; }) : null;
+  return { sports: sports, groups: groups, goals: goals, trainToday: trainToday };
+}
+
+function tipInSeason(t, stamp) {
+  if (!t.from || !t.to) return true;
+  if (t.from.length === 5) {
+    var md = stamp.slice(5);
+    return t.from <= t.to ? (md >= t.from && md <= t.to) : (md >= t.from || md <= t.to);
+  }
+  return stamp >= t.from && stamp <= t.to;
+}
+
+function tipFits(t, info) {
+  if (t.s && t.s.length && !t.s.some(function (k) {
+    return k.indexOf('g:') === 0 ? info.groups.indexOf(k.slice(2)) !== -1 : info.sports.indexOf(k) !== -1;
+  })) return false;
+  if (t.g && t.g.length && !t.g.some(function (k) { return info.goals.indexOf(k) !== -1; })) return false;
+  if (t.day) {
+    if (info.trainToday === null) return false;
+    if ((t.day === 'train') !== info.trainToday) return false;
+  }
+  return true;
+}
+
+function tipShowable(t) { return !!(t && t.ar && !t.off && !t.rv); }
+
+/* ترتيب ثابت لكل عميل: إضافة معلومة جديدة مابتلخبطش ترتيب الباقي */
+function tipOrder(list, seed) {
+  return list.slice().sort(function (a, b) { return tipHash(seed + '|' + a.ar) - tipHash(seed + '|' + b.ar); });
+}
+
+function tipCandidates(tips, info, stamp) {
+  var pool = (tips || []).filter(tipShowable);
+  return {
+    season: pool.filter(function (t) { return t.from && tipInSeason(t, stamp) && tipFits(t, info); }),
+    mine: pool.filter(function (t) { return !t.from && (t.s || t.g || t.day) && tipFits(t, info); }),
+    general: pool.filter(function (t) { return !t.from && !t.s && !t.g && !t.day; })
+  };
+}
+
+/* المعلومة دي: كل يومين في موسم (رمضان، الصيف…) معلومة الموسم، وباقي الأيام
+   يومين من كل 3 معلومة على مقاس رياضته وهدفه ويوم تمرينه، واليوم التالت معلومة عامة. */
+function tipPick(tips, client, stamp, dayIndex, email) {
+  var info = tipClientInfo(client, dayIndex);
+  var day = Math.floor(Date.parse(stamp + 'T12:00:00Z') / 86400000);
+  var seed = String(email || '').toLowerCase();
+  var c = tipCandidates(tips, info, stamp);
+  if (c.season.length && day % 2 === 0) return tipOrder(c.season, seed)[Math.floor(day / 2) % c.season.length];
+  if (c.mine.length && day % 3 !== 0) return tipOrder(c.mine, seed)[day % c.mine.length];
+  if (c.general.length) return tipOrder(c.general, seed)[day % c.general.length];
+  var any = c.mine.length ? c.mine : c.season;
+  return any.length ? any[day % any.length] : null;
+}
+
+async function loadTipsBase() {
+  const res = await fetch('tips.json?v=4', { cache: 'no-cache' });
+  const body = await res.json();
+  return (body && Array.isArray(body.tips)) ? body.tips : [];
+}
+
+async function loadTipsOverlay() {
+  try {
+    const snap = await getDoc(doc(db, 'settings', 'tips'));
+    return snap.exists() ? (snap.data() || {}) : {};
+  } catch (e) { return {}; }
 }
 
 async function loadTips() {
   if (tipsLib) return tipsLib;
-  /* المكتبة اللي صاحب المنصة بيعدّلها من «مكتبة المعلومات» — ولو لسه فاضية: tips.json */
-  try {
-    const snap = await getDoc(doc(db, 'settings', 'tips'));
-    const list = snap.exists() ? visibleTips(snap.data().tips) : [];
-    if (list.length) { tipsLib = list; return tipsLib; }
-  } catch (e) { /* نكمّل بالملف */ }
-  const res = await fetch('tips.json?v=3', { cache: 'no-cache' });
-  const body = await res.json();
-  tipsLib = visibleTips(body && body.tips);
+  const both = await Promise.all([loadTipsBase(), loadTipsOverlay()]);
+  tipsLib = tipsMerge(both[0], both[1]);
   return tipsLib;
 }
 
+function showTip(tip, extra) {
+  if (!tip) return;
+  tipShown = tip;
+  document.getElementById('tip-text').textContent = (lang === 'en' && tip.en) ? tip.en : tip.ar;
+  document.getElementById('tip-title').textContent = t(extra ? 'tip_extra' : 'tip_title');
+}
+
+async function renderTipCard() {
+  const card = document.getElementById('tip-card');
+  if (!card) return;
+  if (!clientEmail || currentProviderEmail) { card.classList.add('hidden'); return; }
+  try { await loadTips(); } catch (e) { tipsLib = []; }
+  const today = tipPick(tipsLib, clientRecord, todayStamp, todayIndex, clientEmail);
+  if (!today) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  showTip(tipShown || today, !!tipShown && tipShown !== today);
+}
+
+document.getElementById('tip-more').addEventListener('click', function () {
+  if (!tipsLib) return;
+  /* معلومة إضافية: الأولوية لما يناسبه (رياضته وهدفه والموسم)، وبعدها العامة */
+  const c = tipCandidates(tipsLib, tipClientInfo(clientRecord, todayIndex), todayStamp);
+  let pool = c.season.concat(c.mine);
+  if (pool.length < 5 || Math.random() < 0.4) pool = pool.concat(c.general);
+  pool = pool.filter(function (x) { return x !== tipShown; });
+  if (!pool.length) return;
+  showTip(pool[Math.floor(Math.random() * pool.length)], true);
+});
+
 /* ---------- لوحة صاحب المنصة: مكتبة المعلومات ---------- */
 
-const TIP_CATS = ['train', 'food', 'water', 'sleep', 'rehab', 'mind', 'life'];
-let tipsAdminList = null;
-let tipsAdminEdit = -1;
+const TIP_CATS = ['train', 'food', 'water', 'sleep', 'rehab', 'mind', 'life', 'know'];
+let tipsBase = null;       /* ملف tips.json */
+let tipsOv = null;         /* التعديلات: { edits, added, removed } */
+let tipsAdminEdit = null;  /* id المعلومة اللي بتتعدّل */
+
+function tipsAdminList() { return tipsMerge(tipsBase, tipsOv); }
 
 async function loadTipsAdmin() {
   if (!isFullAdminAccount()) return;
   fillTipsCatSelects();
   const msg = document.getElementById('tips-message');
-  if (tipsAdminList === null) {
+  if (tipsBase === null) {
     msg.textContent = t('loading');
     try {
+      tipsBase = await loadTipsBase();
       const snap = await getDoc(doc(db, 'settings', 'tips'));
-      const saved = snap.exists() && Array.isArray(snap.data().tips) ? snap.data().tips : [];
-      if (saved.length) tipsAdminList = saved.map(function (x) { return Object.assign({}, x); });
-      else {
-        const res = await fetch('tips.json?v=3', { cache: 'no-cache' });
-        const body = await res.json();
-        tipsAdminList = (body.tips || []).map(function (x) { return Object.assign({}, x); });
-      }
+      const data = snap.exists() ? (snap.data() || {}) : {};
+      tipsOv = { edits: data.edits || {}, added: Array.isArray(data.added) ? data.added : [], removed: Array.isArray(data.removed) ? data.removed : [] };
       msg.textContent = '';
     } catch (error) {
+      tipsBase = null;
       msg.textContent = t('problem') + error.message;
       return;
     }
@@ -33483,7 +33628,9 @@ function fillTipsCatSelects() {
   const filter = document.getElementById('tips-filter');
   const keepCat = cat.value, keepFilter = filter.value;
   cat.innerHTML = ''; filter.innerHTML = '';
-  const all = document.createElement('option'); all.value = ''; all.textContent = t('tips_cat_all'); filter.appendChild(all);
+  [['', 'tips_cat_all'], ['review', 'tips_filter_review'], ['hidden', 'tips_filter_hidden'], ['season', 'tips_filter_season'], ['sport', 'tips_filter_sport']].forEach(function (x) {
+    const o = document.createElement('option'); o.value = x[0]; o.textContent = t(x[1]); filter.appendChild(o);
+  });
   TIP_CATS.forEach(function (c) {
     [cat, filter].forEach(function (sel) {
       const o = document.createElement('option'); o.value = c; o.textContent = t('tips_cat_' + c); sel.appendChild(o);
@@ -33493,38 +33640,62 @@ function fillTipsCatSelects() {
   filter.value = keepFilter || '';
 }
 
+function tipChip(list, text, cls) {
+  const b = document.createElement('span');
+  b.className = 'tips-chip' + (cls ? ' ' + cls : '');
+  b.textContent = text;
+  list.appendChild(b);
+}
+
+function tipMatchesFilter(tip, filter) {
+  if (!filter) return true;
+  if (filter === 'review') return !!tip.rv;
+  if (filter === 'hidden') return !!tip.off;
+  if (filter === 'season') return !!tip.from;
+  if (filter === 'sport') return !!(tip.s && tip.s.length);
+  return tip.c === filter;
+}
+
 function renderTipsAdmin() {
   const list = document.getElementById('tips-list');
-  if (!list || !tipsAdminList) return;
+  if (!list || !tipsBase) return;
+  const all = tipsAdminList();
   const filter = document.getElementById('tips-filter').value;
   const search = document.getElementById('tips-search').value.trim().toLowerCase();
-  const visible = visibleTips(tipsAdminList);
-  const todayTip = visible.length ? visible[tipIndexFor(todayStamp, visible.length)] : null;
-  const hidden = tipsAdminList.filter(function (x) { return x && x.off; }).length;
-  document.getElementById('tips-count').textContent = notifFill('tips_count', { n: tipsAdminList.length, h: hidden });
+  document.getElementById('tips-count').textContent = notifFill('tips_count', {
+    n: all.length,
+    h: all.filter(function (x) { return x.off; }).length,
+    r: all.filter(function (x) { return x.rv; }).length
+  });
   list.innerHTML = '';
-  tipsAdminList.forEach(function (tip, index) {
-    if (filter && tip.c !== filter) return;
+  let shown = 0;
+  all.forEach(function (tip) {
+    if (!tipMatchesFilter(tip, filter)) return;
     if (search && (String(tip.ar) + ' ' + String(tip.en || '')).toLowerCase().indexOf(search) === -1) return;
+    if (++shown > 150) return;
     const li = document.createElement('li');
-    li.className = 'tips-item' + (tip.off ? ' off' : '');
+    li.className = 'tips-item' + (tip.off ? ' off' : '') + (tip.rv ? ' review' : '');
     const head = document.createElement('div');
     head.className = 'tips-item-head';
-    const chip = document.createElement('span');
-    chip.className = 'tips-chip';
-    chip.textContent = t('tips_cat_' + (TIP_CATS.indexOf(tip.c) === -1 ? 'life' : tip.c));
-    head.appendChild(chip);
-    if (tip.off) { const b = document.createElement('span'); b.className = 'tips-chip muted'; b.textContent = t('tips_hidden_badge'); head.appendChild(b); }
-    if (tip === todayTip) { const b = document.createElement('span'); b.className = 'tips-chip today'; b.textContent = t('tips_today_badge'); head.appendChild(b); }
+    tipChip(head, t('tips_cat_' + (TIP_CATS.indexOf(tip.c) === -1 ? 'life' : tip.c)));
+    if (tip.rv) tipChip(head, t('tips_review_badge'), 'warn');
+    if (tip.off) tipChip(head, t('tips_hidden_badge'), 'muted');
+    (tip.s || []).forEach(function (k) {
+      tipChip(head, k.indexOf('g:') === 0 ? sportGroupName(k.slice(2)) : sportName(k));
+    });
+    (tip.g || []).forEach(function (k) { tipChip(head, t('goal_' + k)); });
+    if (tip.day) tipChip(head, t(tip.day === 'train' ? 'tips_day_train' : 'tips_day_rest'));
+    if (tip.from) tipChip(head, (tip.occ ? t('tips_occ_' + tip.occ) + ' ' : '') + tip.from + ' ← ' + tip.to, 'season');
     li.appendChild(head);
     const ar = document.createElement('p'); ar.className = 'tips-ar'; ar.textContent = tip.ar; li.appendChild(ar);
     if (tip.en) { const en = document.createElement('p'); en.className = 'tips-en'; en.dir = 'ltr'; en.textContent = tip.en; li.appendChild(en); }
     const actions = document.createElement('div');
     actions.className = 'tips-actions';
-    [['tips_edit', function () { startTipEdit(index); }],
-     [tip.off ? 'tips_show' : 'tips_hide', function () { tipsAdminList[index].off = !tip.off; if (!tipsAdminList[index].off) delete tipsAdminList[index].off; saveTipsAdmin(); }],
-     ['tips_delete', function () { if (!confirm(t('tips_confirm_delete'))) return; tipsAdminList.splice(index, 1); if (tipsAdminEdit === index) resetTipForm(); saveTipsAdmin(); }]
-    ].forEach(function (a) {
+    const btns = [['tips_edit', function () { startTipEdit(tip); }]];
+    if (tip.rv) btns.push(['tips_approve', function () { setTipField(tip.id, { rv: false }); }]);
+    btns.push([tip.off ? 'tips_show' : 'tips_hide', function () { setTipField(tip.id, { off: !tip.off }); }]);
+    btns.push(['tips_delete', function () { if (confirm(t('tips_confirm_delete'))) removeTip(tip.id); }]);
+    btns.forEach(function (a) {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'link'; btn.textContent = t(a[0]);
       btn.addEventListener('click', a[1]);
@@ -33533,11 +33704,32 @@ function renderTipsAdmin() {
     li.appendChild(actions);
     list.appendChild(li);
   });
+  if (shown > 150) {
+    const more = document.createElement('li');
+    more.className = 'hint-text';
+    more.textContent = notifFill('tips_more_results', { n: shown - 150 });
+    list.appendChild(more);
+  }
 }
 
-function startTipEdit(index) {
-  const tip = tipsAdminList[index];
-  tipsAdminEdit = index;
+function setTipField(id, fields) {
+  const added = tipsOv.added.find(function (x) { return x.id === id; });
+  if (added) Object.assign(added, fields);
+  else tipsOv.edits[id] = Object.assign({}, tipsOv.edits[id] || {}, fields);
+  saveTipsAdmin();
+}
+
+function removeTip(id) {
+  const before = tipsOv.added.length;
+  tipsOv.added = tipsOv.added.filter(function (x) { return x.id !== id; });
+  if (tipsOv.added.length === before && tipsOv.removed.indexOf(id) === -1) tipsOv.removed.push(id);
+  delete tipsOv.edits[id];
+  if (tipsAdminEdit === id) resetTipForm();
+  saveTipsAdmin();
+}
+
+function startTipEdit(tip) {
+  tipsAdminEdit = tip.id;
   document.getElementById('tips-cat').value = TIP_CATS.indexOf(tip.c) === -1 ? 'life' : tip.c;
   document.getElementById('tips-ar').value = tip.ar || '';
   document.getElementById('tips-en').value = tip.en || '';
@@ -33547,7 +33739,7 @@ function startTipEdit(index) {
 }
 
 function resetTipForm() {
-  tipsAdminEdit = -1;
+  tipsAdminEdit = null;
   document.getElementById('tips-ar').value = '';
   document.getElementById('tips-en').value = '';
   document.getElementById('tips-save-btn').textContent = t('tips_add');
@@ -33558,13 +33750,13 @@ async function saveTipsAdmin() {
   const msg = document.getElementById('tips-message');
   msg.textContent = t('saving');
   try {
-    const clean = tipsAdminList.map(function (x) {
-      const o = { c: TIP_CATS.indexOf(x.c) === -1 ? 'life' : x.c, ar: String(x.ar || '').trim(), en: String(x.en || '').trim() };
-      if (x.off) o.off = true;
-      return o;
-    }).filter(function (x) { return x.ar; });
-    await setDoc(doc(db, 'settings', 'tips'), { tips: clean, updatedAt: new Date().toISOString(), updatedBy: currentProviderEmail || '' });
-    tipsAdminList = clean;
+    await setDoc(doc(db, 'settings', 'tips'), {
+      edits: tipsOv.edits,
+      added: tipsOv.added,
+      removed: tipsOv.removed,
+      updatedAt: new Date().toISOString(),
+      updatedBy: currentProviderEmail || ''
+    });
     tipsLib = null;
     setStatusMessage(msg, t('tips_saved'), 'success');
   } catch (error) {
@@ -33574,47 +33766,21 @@ async function saveTipsAdmin() {
 }
 
 document.getElementById('tips-save-btn').addEventListener('click', function () {
-  if (!tipsAdminList) return;
+  if (!tipsBase) return;
   const ar = document.getElementById('tips-ar').value.trim();
   const en = document.getElementById('tips-en').value.trim();
   const c = document.getElementById('tips-cat').value || 'life';
   if (!ar) { document.getElementById('tips-message').textContent = t('tips_need_ar'); return; }
-  if (tipsAdminEdit >= 0 && tipsAdminList[tipsAdminEdit]) {
-    tipsAdminList[tipsAdminEdit] = Object.assign({}, tipsAdminList[tipsAdminEdit], { c: c, ar: ar, en: en });
-  } else {
-    tipsAdminList.unshift({ c: c, ar: ar, en: en });
+  if (tipsAdminEdit) setTipField(tipsAdminEdit, { c: c, ar: ar, en: en });
+  else {
+    tipsOv.added.unshift({ id: 'a' + Date.now(), c: c, ar: ar, en: en });
+    saveTipsAdmin();
   }
   resetTipForm();
-  saveTipsAdmin();
 });
 document.getElementById('tips-cancel-btn').addEventListener('click', resetTipForm);
 document.getElementById('tips-filter').addEventListener('change', renderTipsAdmin);
 document.getElementById('tips-search').addEventListener('input', renderTipsAdmin);
-
-function showTip(index, extra) {
-  const tip = tipsLib[index];
-  if (!tip) return;
-  tipShown = index;
-  document.getElementById('tip-text').textContent = (lang === 'en' && tip.en) ? tip.en : tip.ar;
-  document.getElementById('tip-title').textContent = t(extra ? 'tip_extra' : 'tip_title');
-}
-
-async function renderTipCard() {
-  const card = document.getElementById('tip-card');
-  if (!card) return;
-  if (!clientEmail || currentProviderEmail) { card.classList.add('hidden'); return; }
-  try { await loadTips(); } catch (e) { tipsLib = []; }
-  if (!tipsLib.length) { card.classList.add('hidden'); return; }
-  card.classList.remove('hidden');
-  showTip(tipShown >= 0 ? tipShown : tipIndexFor(todayStamp, tipsLib.length), tipShown >= 0 && tipShown !== tipIndexFor(todayStamp, tipsLib.length));
-}
-
-document.getElementById('tip-more').addEventListener('click', function () {
-  if (!tipsLib || tipsLib.length < 2) return;
-  let next = tipShown;
-  while (next === tipShown) next = Math.floor(Math.random() * tipsLib.length);
-  showTip(next, true);
-});
 
 function remindPrefs() {
   const saved = (clientRecord && clientRecord.remind) || {};

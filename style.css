@@ -9272,6 +9272,9 @@ body.on-client {
 .tips-item-head { display: flex; flex-wrap: wrap; gap: 6px; }
 .tips-chip { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
 .tips-chip.today { color: #22c55e; border-color: rgba(34, 197, 94, .5); }
+.tips-chip.warn { color: #f59e0b; border-color: rgba(245, 158, 11, .55); }
+.tips-chip.season { color: #38bdf8; border-color: rgba(56, 189, 248, .5); }
+.tips-item.review { border-color: rgba(245, 158, 11, .55); }
 .tips-ar { margin: 6px 0 2px; font-size: 14px; line-height: 1.7; }
 .tips-en { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 .tips-actions { display: flex; gap: 14px; margin-top: 4px; }
