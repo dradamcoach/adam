@@ -77,6 +77,8 @@ html[dir="ltr"] .at-back svg { transform: scaleX(-1); }
 }
 .at-input:focus { border-color: var(--brand, #22c55e); }
 html[dir="rtl"] .at-input[dir="ltr"] { text-align: right; }
+select.at-input { appearance: none; -webkit-appearance: none; cursor: pointer; resize: none; }
+select.at-input option { color: #111; }
 
 .at-done { text-align: center; padding-top: 40px; }
 .at-done-icon {
@@ -100,3 +102,17 @@ html[dir="rtl"] .at-input[dir="ltr"] { text-align: right; }
   color: var(--ink, #eef3f9); font: 600 14px 'Cairo', sans-serif;
 }
 .at-link-quiet { color: var(--muted, #8fa3bd); font-weight: 500; font-size: 13px; min-height: 36px; }
+
+/* استبيان العميل بعد التسجيل (client-intake.js) — يعيد استخدام تنسيق الشاشة أعلاه */
+.ci-q { margin-top: 18px; }
+.ci-label { margin: 0 4px 8px; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink, #eef3f9); }
+.ci-h2 { margin: 28px 0 0; font-size: 19px; font-weight: 700; color: var(--ink, #eef3f9); }
+.ci-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ci-opt {
+  min-height: 44px; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .10); background: rgba(255, 255, 255, .045);
+  color: var(--ink, #eef3f9); font: 600 14px 'Cairo', sans-serif;
+}
+.ci-opt.on { border-color: var(--brand, #22c55e); background: rgba(34, 197, 94, .10); color: var(--brand, #22c55e); }
+.ci-privacy { margin: 18px 4px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted, #8fa3bd); }
+.ci-warn { color: var(--warn, #fbbf24); }

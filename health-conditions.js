@@ -380,6 +380,67 @@ export const HEALTH_CONDITIONS = {
       ar: ['أي أعراض تسبق النوبة يعرفها هو', 'تشوّش أو فقدان انتباه مفاجئ'],
       en: ['Any aura he recognises', 'Sudden confusion or loss of attention']
     }
+  },
+
+  /*
+   * أسئلة السلامة قبل التمرين (على نمط استبيان PAR-Q+):
+   * أي إجابة بنعم تعني انتظار إذن الطبيب قبل بدء البرنامج
+   */
+  chest_pain: {
+    icon: '', scope: 'training', clearance: true,
+    ar: 'ألم في الصدر أثناء المجهود', en: 'Chest pain during activity',
+    care: {
+      ar: [
+        'لا برنامج قبل كشف طبي وإذن مكتوب',
+        'بعد الإذن: التزم بالحدود التي كتبها الطبيب، والتدرّج بطيء'
+      ],
+      en: [
+        'No program before a medical check and written clearance',
+        'After clearance: stay inside the limits the doctor set, and progress slowly'
+      ]
+    },
+    stop: {
+      ar: ['أي ألم أو ضغط في الصدر', 'ضيق نَفَس لا يتناسب مع المجهود', 'دوخة أو قرب إغماء'],
+      en: ['Any chest pain or pressure', 'Breathlessness out of proportion to effort', 'Dizziness or near-fainting']
+    }
+  },
+
+  faint_dizzy: {
+    icon: '', scope: 'training', clearance: true,
+    ar: 'إغماء أو دوخة شديدة خلال آخر 12 شهرًا', en: 'Fainting or severe dizziness in the last 12 months',
+    care: {
+      ar: [
+        'لا برنامج قبل أن يعرف الطبيب السبب ويكتب إذنه',
+        'تجنّب التمرين منفردًا والتغيير المفاجئ من النوم أو الجلوس إلى الوقوف'
+      ],
+      en: [
+        'No program until a doctor finds the cause and gives clearance',
+        'Avoid training alone and sudden changes from lying or sitting to standing'
+      ]
+    },
+    stop: {
+      ar: ['دوخة أو زغللة في العين', 'خفقان مفاجئ', 'شحوب أو عرق بارد'],
+      en: ['Dizziness or blurred vision', 'Sudden palpitations', 'Paleness or cold sweat']
+    }
+  },
+
+  supervised: {
+    icon: '', scope: 'both', clearance: true,
+    ar: 'طلب طبيب ألا أتمرن إلا تحت إشراف طبي', en: 'A doctor said to exercise only under medical supervision',
+    care: {
+      ar: [
+        'البرنامج ينتظر إذنًا مكتوبًا يحدد ما المسموح وتحت أي إشراف',
+        'لا تُضاف أي شدة أو تمرين جديد دون الرجوع إلى الطبيب'
+      ],
+      en: [
+        'The program waits for written clearance that says what is allowed and under what supervision',
+        'No new exercise or intensity without checking with the doctor'
+      ]
+    },
+    stop: {
+      ar: ['أي عرض ذكره الطبيب', 'ألم أو ضيق نَفَس غير معتاد'],
+      en: ['Any symptom the doctor named', 'Unusual pain or breathlessness']
+    }
   }
 };
 
@@ -469,7 +530,8 @@ export const POSTPARTUM = {
 export const CONDITION_ORDER = [
   'diabetes_t2', 'diabetes_t1', 'hypertension', 'heart', 'asthma',
   'thyroid', 'pcos', 'anemia', 'kidney', 'liver',
-  'disc', 'arthritis', 'osteoporosis', 'ibs', 'gout', 'epilepsy'
+  'disc', 'arthritis', 'osteoporosis', 'ibs', 'gout', 'epilepsy',
+  'chest_pain', 'faint_dizzy', 'supervised'
 ];
 
 /*

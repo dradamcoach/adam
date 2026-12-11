@@ -6,7 +6,8 @@ import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
-import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=2';
+import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
+import { intakeBits } from './client-intake.js?v=1';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -25810,6 +25811,7 @@ const HEALTH_ICON_KEYS = {
   kidney: 'kidney', liver: 'liver', disc: 'spine', arthritis: 'joint',
   osteoporosis: 'bone', anemia: 'drop', ibs: 'stomach', gout: 'toe',
   epilepsy: 'bolt', pregnancy: 'pregnant', postpartum: 'baby',
+  chest_pain: 'heart', faint_dizzy: 'bolt', supervised: 'pulse',
   period: 'drop', follicular: 'seedling', ovulation: 'star', luteal: 'moon'
 };
 
@@ -26494,6 +26496,8 @@ function renderCoachBasics() {
   if (data.mealsPerDay) {
     bits.push({ icon: 'nutrition', label: t('cb_meals'), value: mealsPerDayName(String(data.mealsPerDay)) });
   }
+  /* إجابات استبيان ما بعد التسجيل (client-intake.js) */
+  intakeBits(data, lang).forEach(function (bit) { bits.push({ icon: 'sparkle', label: bit.label, value: bit.value }); });
   if (data.heardFrom) {
     bits.push({
       icon: SOURCE_ICONS[data.heardFrom] || 'sparkle',
@@ -33519,6 +33523,7 @@ async function loadProviderApplicationsAdmin() {
     if (app.message) {
       const message = document.createElement('div');
       message.className = 'ex-meta';
+      message.style.whiteSpace = 'pre-line';
       message.textContent = app.message;
       card.appendChild(message);
     }
@@ -35896,6 +35901,9 @@ function advisorProfile() {
     focus: Array.isArray(b.focus) ? b.focus : [],
     workNature: b.workNature || undefined,
     trainingDaysPerWeek: b.trainingDaysPref || undefined,
+    trainingPlace: b.trainingPlace || undefined,
+    equipment: b.equipment ? String(b.equipment).slice(0, 160) : undefined,
+    experienceLevel: b.fitnessLevel || undefined,
     sportSchedule: Array.isArray(b.sportSchedule) ? b.sportSchedule.map(function (r) { return { day: r.day, sport: r.sport, time: r.time }; }) : [],
     mealsPerDay: b.mealsPerDay || undefined,
     firstMealTime: b.firstMealTime || undefined,

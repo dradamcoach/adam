@@ -14,6 +14,10 @@ import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10
 import { SPECIALTIES, specialtyIconSvg } from './providers.js';
 
 const SEEN_KEY = 'adam-acct-type';
+// التخصصات التي تحتاج ترخيصًا مهنيًا: رقم الترخيص مطلوب فيها
+const LICENSED = ['doctor', 'ortho', 'radiology', 'sports_medicine', 'physio', 'pharmacist', 'psychologist'];
+// منصات المتاجر الشائعة (أسماء علامات، تبقى كما هي)
+const PLATFORMS = ['Shopify', 'WooCommerce', 'Salla', 'Zid', 'Wix', 'other', 'none'];
 
 const TX = {
   ar: {
@@ -43,6 +47,34 @@ const TX = {
     f_owner: 'اسم المسؤول',
     f_address: 'المدينة والعنوان',
     f_services: 'الخدمات أو المنتجات (اختياري)',
+    det_spec_h: 'خبرتك ومؤهلاتك',
+    det_spec_s: 'تساعدنا هذه البيانات في مراجعة طلبك وتعريف العملاء بك.',
+    det_comp_h: 'تفاصيل النشاط',
+    det_comp_s: 'تساعدنا هذه البيانات في مراجعة الطلب وعرض نشاطك بشكل صحيح.',
+    f_years: 'سنوات الخبرة',
+    f_qual: 'المؤهل أو الشهادة وجهة إصدارها',
+    f_license: 'رقم الترخيص أو القيد النقابي',
+    f_license_opt: 'رقم الترخيص أو القيد النقابي (إن وُجد)',
+    f_city: 'المدينة',
+    f_mode: 'طريقة العمل',
+    mode_online: 'عن بُعد (أونلاين)', mode_inperson: 'حضوري', mode_both: 'حضوري وعن بُعد',
+    f_langs: 'لغات العمل (اختياري)',
+    f_link: 'رابط حساب مهني أو موقع (اختياري)',
+    f_price: 'السعر التقريبي للاشتراك أو الجلسة (اختياري)',
+    f_cr: 'رقم السجل التجاري',
+    f_site: 'رابط الموقع أو المتجر الإلكتروني (اختياري)',
+    f_social: 'حسابات التواصل الاجتماعي (اختياري)',
+    f_branches: 'عدد الفروع',
+    f_hours: 'مواعيد العمل',
+    f_section: 'الأقسام',
+    sec_men: 'رجال', sec_women: 'سيدات', sec_split: 'رجال وسيدات بأقسام منفصلة', sec_mixed: 'مختلط',
+    f_activities: 'الأنشطة والرياضات المتاحة',
+    f_products: 'أنواع المنتجات',
+    f_channel: 'طريقة البيع',
+    ch_online: 'أونلاين فقط', ch_shop: 'فرع فقط', ch_both: 'أونلاين وفرع',
+    f_platform: 'منصة المتجر الإلكتروني (اختياري)',
+    pf_none: 'لا يوجد متجر إلكتروني', pf_other: 'منصة أخرى',
+    choose: 'اختر',
     next: 'التالي',
     send: 'أرسل الطلب',
     sending: 'جارٍ الإرسال…',
@@ -85,6 +117,34 @@ const TX = {
     f_owner: 'Contact person',
     f_address: 'City and address',
     f_services: 'Services or products (optional)',
+    det_spec_h: 'Experience and qualifications',
+    det_spec_s: 'This helps us review your application and introduce you to clients.',
+    det_comp_h: 'Business details',
+    det_comp_s: 'This helps us review the request and show your business correctly.',
+    f_years: 'Years of experience',
+    f_qual: 'Qualification or certificate and who issued it',
+    f_license: 'Licence or registration number',
+    f_license_opt: 'Licence or registration number (if any)',
+    f_city: 'City',
+    f_mode: 'How you work',
+    mode_online: 'Online', mode_inperson: 'In person', mode_both: 'In person and online',
+    f_langs: 'Working languages (optional)',
+    f_link: 'Professional profile or website link (optional)',
+    f_price: 'Approximate price per plan or session (optional)',
+    f_cr: 'Commercial registration number',
+    f_site: 'Website or online store link (optional)',
+    f_social: 'Social media accounts (optional)',
+    f_branches: 'Number of branches',
+    f_hours: 'Opening hours',
+    f_section: 'Sections',
+    sec_men: 'Men', sec_women: 'Women', sec_split: 'Men and women, separate sections', sec_mixed: 'Mixed',
+    f_activities: 'Activities and sports offered',
+    f_products: 'Product types',
+    f_channel: 'How you sell',
+    ch_online: 'Online only', ch_shop: 'Shop only', ch_both: 'Online and shop',
+    f_platform: 'Online store platform (optional)',
+    pf_none: 'No online store', pf_other: 'Other platform',
+    choose: 'Choose',
     next: 'Next',
     send: 'Send request',
     sending: 'Sending…',
@@ -144,10 +204,11 @@ function markSeen(v) {
 }
 
 function stepInfo() {
-  // الترقيم: العميل خطوة واحدة، المتخصص والشركة 3 خطوات
-  if (st.step === 'role') return { n: 1, m: st.role && st.role !== 'client' ? 3 : 1 };
-  if (st.step === 'spec' || st.step === 'comp') return { n: 2, m: 3 };
-  return { n: 3, m: 3 };
+  // الترقيم: العميل خطوة واحدة، المتخصص والشركة 4 خطوات
+  if (st.step === 'role') return { n: 1, m: st.role && st.role !== 'client' ? 4 : 1 };
+  if (st.step === 'spec' || st.step === 'comp') return { n: 2, m: 4 };
+  if (st.step === 'form') return { n: 3, m: 4 };
+  return { n: 4, m: 4 };
 }
 
 function choice(group, val, title, desc, iconInner, on) {
@@ -161,8 +222,47 @@ function field(id, label, type, required, multiline) {
   const v = esc(st.form[id] || '');
   const input = multiline
     ? '<textarea class="at-input" id="at-' + id + '" data-at-field="' + id + '" rows="3" maxlength="600">' + v + '</textarea>'
-    : '<input class="at-input" id="at-' + id + '" data-at-field="' + id + '" type="' + type + '" value="' + v + '" maxlength="' + (type === 'email' ? 160 : 120) + '"' + (type === 'email' ? ' autocomplete="email" dir="ltr"' : '') + (type === 'tel' ? ' autocomplete="tel" dir="ltr"' : '') + '>';
+    : '<input class="at-input" id="at-' + id + '" data-at-field="' + id + '" type="' + type + '" value="' + v + '" maxlength="' + (type === 'email' ? 160 : 120) + '"' + (type === 'email' ? ' autocomplete="email" dir="ltr"' : '') + (type === 'tel' ? ' autocomplete="tel" dir="ltr"' : '') + (type === 'url' ? ' dir="ltr" inputmode="url"' : '') + (type === 'number' ? ' min="0" max="99" inputmode="numeric"' : '') + '>';
   return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + (required ? ' *' : '') + '</span>' + input + '</label>';
+}
+
+function selectField(id, label, opts, required) {
+  const cur = st.form[id] || '';
+  const o = '<option value="">' + esc(T('choose')) + '</option>' + opts.map(function (op) {
+    return '<option value="' + esc(op[0]) + '"' + (cur === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>';
+  }).join('');
+  return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + (required ? ' *' : '') + '</span>' +
+    '<select class="at-input" id="at-' + id + '" data-at-field="' + id + '">' + o + '</select></label>';
+}
+
+function licensedPick() {
+  return st.specs.some(function (k) { return LICENSED.indexOf(k) !== -1; });
+}
+
+// أسئلة الخطوة الرابعة: [المفتاح، نوع الحقل، مطلوب؟، خيارات القائمة]
+function detailQuestions() {
+  if (st.role === 'specialist') {
+    const lic = licensedPick();
+    return [
+      ['years', 'number', true],
+      ['qual', 'text', true],
+      ['license', 'text', lic],
+      ['city', 'text', true],
+      ['mode', 'select', true, ['online', 'inperson', 'both'].map(function (k) { return [k, T('mode_' + k)]; })],
+      ['langs', 'text', false],
+      ['link', 'url', false],
+      ['price', 'text', false]
+    ];
+  }
+  const common = [['cr', 'text', true], ['site', 'url', false], ['social', 'text', false]];
+  if (st.comp === 'gym') {
+    return [['branches', 'number', true], ['hours', 'text', true],
+      ['section', 'select', true, ['men', 'women', 'split', 'mixed'].map(function (k) { return [k, T('sec_' + k)]; })]].concat(common);
+  }
+  if (st.comp === 'club') return [['activities', 'text', true], ['hours', 'text', true]].concat(common);
+  return [['products', 'text', true],
+    ['channel', 'select', true, ['online', 'shop', 'both'].map(function (k) { return [k, T('ch_' + k)]; })],
+    ['platform', 'select', false, PLATFORMS.map(function (k) { return [k, k === 'other' ? T('pf_other') : k === 'none' ? T('pf_none') : k]; })]].concat(common);
 }
 
 function body() {
@@ -198,6 +298,15 @@ function body() {
       field('email', T('f_email'), 'email', true) + field('contact', T('f_contact'), 'tel', true) +
       field('address', T('f_address'), 'text', true) + field('services', T('f_services'), 'text', false, true) + '</div>';
   }
+  if (st.step === 'details') {
+    const sp = st.role === 'specialist';
+    return '<h1 class="at-h1">' + esc(T(sp ? 'det_spec_h' : 'det_comp_h')) + '</h1><p class="at-sub">' + esc(T(sp ? 'det_spec_s' : 'det_comp_s')) + '</p>' +
+      '<div class="at-fields">' + detailQuestions().map(function (q) {
+        if (q[1] === 'select') return selectField(q[0], T('f_' + q[0]), q[3], q[2]);
+        const label = q[0] === 'license' && !q[2] ? T('f_license_opt') : T('f_' + q[0]);
+        return field(q[0], label, q[1], q[2]);
+      }).join('') + '</div>';
+  }
   // done
   return '<div class="at-done"><span class="at-done-icon">' + svg('<polyline points="5 12.5 10 17.5 19 7"></polyline>') + '</span>' +
     '<h1 class="at-h1">' + esc(T('done_h')) + '</h1><p class="at-sub">' + esc(T('done_s')) + '</p></div>';
@@ -216,7 +325,7 @@ function render() {
   const done = st.step === 'done';
   let bars = '';
   for (let i = 1; i <= info.m; i++) bars += '<i class="' + (i <= info.n ? 'on' : '') + '"></i>';
-  const nextLabel = done ? T('done_btn') : (st.step === 'form' ? (st.busy ? T('sending') : T('send')) : T('next'));
+  const nextLabel = done ? T('done_btn') : (st.step === 'details' ? (st.busy ? T('sending') : T('send')) : T('next'));
   root.innerHTML =
     '<div class="at-panel" role="dialog" aria-modal="true" aria-labelledby="at-title">' +
       '<div class="at-top">' +
@@ -254,13 +363,38 @@ function clickIfExists(ids) {
   return false;
 }
 
+// بيانات التواصل (الخطوة الثالثة): ترجع true لو سليمة
+function basicOk() {
+  readForm();
+  const f = st.form;
+  const need = st.role === 'specialist' ? ['name', 'email', 'contact'] : ['place', 'owner', 'email', 'contact', 'address'];
+  if (need.some(function (k) { return !(f[k] || '').trim(); })) { st.msg = T('need_fields'); render(); return false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((f.email || '').trim())) { st.msg = T('bad_email'); render(); return false; }
+  return true;
+}
+
+// إجابات الخطوة الرابعة كسطور «السؤال: الإجابة» بالعربية دائمًا، لأن لوحة المدير بالعربية
+function detailLines() {
+  const f = st.form;
+  return detailQuestions().map(function (q) {
+    let v = (f[q[0]] || '').trim();
+    if (!v) return '';
+    if (q[1] === 'select') {
+      const op = q[3].filter(function (o) { return o[0] === v; })[0];
+      const key = { mode: 'mode_', section: 'sec_', channel: 'ch_' }[q[0]];
+      v = key ? TX.ar[key + v] : (v === 'other' ? TX.ar.pf_other : v === 'none' ? TX.ar.pf_none : (op ? op[1] : v));
+    }
+    return TX.ar['f_' + q[0]].replace(/ \((اختياري|إن وُجد)\)$/, '') + ': ' + v.slice(0, 200);
+  }).filter(Boolean);
+}
+
 async function submit() {
   readForm();
   const f = st.form;
   const email = (f.email || '').trim().toLowerCase();
-  const need = st.role === 'specialist' ? ['name', 'email', 'contact'] : ['place', 'owner', 'email', 'contact', 'address'];
-  if (need.some(function (k) { return !(f[k] || '').trim(); })) { st.msg = T('need_fields'); render(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.msg = T('bad_email'); render(); return; }
+  const missing = detailQuestions().some(function (q) { return q[2] && !(f[q[0]] || '').trim(); });
+  if (missing) { st.msg = T('need_fields'); render(); return; }
+  const extra = detailLines();
 
   let data;
   if (st.role === 'specialist') {
@@ -270,7 +404,7 @@ async function submit() {
       contact: f.contact.trim().slice(0, 200),
       specialty: st.specs[0],
       specialties: st.specs.slice(0, 12),
-      message: (f.about || '').trim().slice(0, 1500),
+      message: extra.concat((f.about || '').trim() ? ['', (f.about || '').trim()] : []).join('\n').slice(0, 1500),
       status: 'pending',
       createdAt: new Date().toISOString()
     };
@@ -279,7 +413,8 @@ async function submit() {
     // بنوع company_gym / company_club / company_store — لوحة المدير بتعرفها
     // ومابتعملش لها حساب متخصص عند الموافقة
     const kind = 'company_' + st.comp;
-    const msg = T('owner') + ': ' + f.owner.trim() + (f.services && f.services.trim() ? '\n' + f.services.trim() : '');
+    const msg = [TX.ar.owner + ': ' + f.owner.trim()].concat(extra)
+      .concat(f.services && f.services.trim() ? ['', f.services.trim()] : []).join('\n');
     data = {
       name: f.place.trim().slice(0, 120),
       email: email.slice(0, 160),
@@ -322,7 +457,7 @@ function onClick(e) {
   if (!act) return;
   const a = act.getAttribute('data-at-act');
   if (a === 'lang') {
-    if (st.step === 'form') readForm();
+    if (st.step === 'form' || st.step === 'details') readForm();
     clickIfExists(['lang-btn']);
     render();
     return;
@@ -330,7 +465,8 @@ function onClick(e) {
   if (a === 'login') { markSeen('login'); close(); clickIfExists(['hero2-login-btn', 'welcome-login-btn']); return; }
   if (a === 'browse') { markSeen('browse'); close(); return; }
   if (a === 'back') {
-    if (st.step === 'form') { readForm(); st.step = st.role === 'specialist' ? 'spec' : 'comp'; }
+    if (st.step === 'details') { readForm(); st.step = 'form'; }
+    else if (st.step === 'form') { readForm(); st.step = st.role === 'specialist' ? 'spec' : 'comp'; }
     else st.step = 'role';
     st.msg = '';
     render();
@@ -344,6 +480,9 @@ function onClick(e) {
     } else if (st.step === 'spec' || st.step === 'comp') {
       st.step = 'form';
     } else if (st.step === 'form') {
+      if (!basicOk()) return;
+      st.step = 'details';
+    } else if (st.step === 'details') {
       submit();
       return;
     } else if (st.step === 'done') {
