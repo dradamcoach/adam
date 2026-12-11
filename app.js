@@ -8,6 +8,7 @@ import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-progr
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
 import { intakeBits } from './client-intake.js?v=1';
+import { companyCategoryName, safeHttps } from './company-store.js?v=1';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -32546,8 +32547,13 @@ document.getElementById('appt-clear-btn').addEventListener('click', async functi
 const STORE_CATEGORIES = ['clothing', 'equipment', 'supplements'];
 
 function storeCategoryName(key) {
-  return t('cat_' + key) || key;
+  const text = t('cat_' + key);
+  if (text && text !== 'cat_' + key) return text;
+  return companyCategoryName(key, lang) || key || '';
 }
+
+// تصنيفات تظهر في فلتر المتجر فقط (منتجات الشركات قد تكون اشتراكًا أو غيره)
+const STORE_FILTER_CATEGORIES = STORE_CATEGORIES.concat(['membership', 'other']);
 
 function storeProductName(product) {
   return (lang === 'ar' ? product.nameAr : product.nameEn) || product.nameAr || product.nameEn || '';
@@ -32582,7 +32588,7 @@ function fillStoreCategoryFilter() {
   anyOption.value = '';
   anyOption.textContent = t('all_categories');
   storeCategoryFilter.appendChild(anyOption);
-  STORE_CATEGORIES.forEach(function (key) {
+  STORE_FILTER_CATEGORIES.forEach(function (key) {
     const option = document.createElement('option');
     option.value = key;
     option.textContent = storeCategoryName(key);
@@ -32600,6 +32606,16 @@ async function loadStoreProducts() {
   } catch (error) {
     storeProducts = [];
   }
+  // منتجات الشركات المعتمدة (company-store.js): تُعرض كرابط إلى متجر الشركة
+  try {
+    const companySnap = await getDocs(query(collection(db, 'companyProducts'), where('active', '==', true)));
+    companySnap.docs.forEach(function (item) {
+      const p = Object.assign({ id: item.id, fromCompany: true }, item.data());
+      if (safeHttps(p.url)) storeProducts.push(p);
+    });
+  } catch (error) {
+    // الصلاحية غير منشورة بعد أو لا توجد منتجات: يبقى متجر ADAM كما هو
+  }
   storeProductsLoaded = true;
 }
 
@@ -32616,13 +32632,15 @@ function renderStoreGrid() {
     const card = document.createElement('div');
     card.className = 'ex-card';
 
-    if (product.imageUrl) {
+    const imageUrl = product.fromCompany ? safeHttps(product.imageUrl) : product.imageUrl;
+    if (imageUrl) {
       const shot = document.createElement('div');
       shot.className = 'ex-shot';
       const image = document.createElement('img');
-      image.src = product.imageUrl;
+      image.src = imageUrl;
       image.alt = '';
       image.loading = 'lazy';
+      if (product.fromCompany) image.referrerPolicy = 'no-referrer';
       shot.appendChild(image);
       card.appendChild(shot);
     }
@@ -32634,6 +32652,13 @@ function renderStoreGrid() {
     name.className = 'ex-name';
     name.textContent = storeProductName(product);
     body.appendChild(name);
+
+    if (product.fromCompany && product.companyName) {
+      const seller = document.createElement('div');
+      seller.className = 'store-seller';
+      seller.textContent = (lang === 'en' ? 'Sold by: ' : 'البائع: ') + product.companyName;
+      body.appendChild(seller);
+    }
 
     const meta = document.createElement('div');
     meta.className = 'ex-meta';
@@ -32652,6 +32677,21 @@ function renderStoreGrid() {
     price.className = 'store-price';
     price.textContent = (Number(product.price) || 0) + ' ' + t('currency_egp');
     body.appendChild(price);
+
+    if (product.fromCompany) {
+      const visit = document.createElement('button');
+      visit.type = 'button';
+      visit.className = 'secondary store-add-btn';
+      visit.addEventListener('click', function () {
+        const link = safeHttps(product.url);
+        if (link) window.open(link, '_blank', 'noopener,noreferrer');
+      });
+      visit.textContent = lang === 'en' ? 'Buy from the seller\'s store' : 'اشترِ من متجر البائع';
+      body.appendChild(visit);
+      card.appendChild(body);
+      storeGrid.appendChild(card);
+      return;
+    }
 
     const addBtn = document.createElement('button');
     addBtn.type = 'button';
@@ -33555,6 +33595,15 @@ async function loadProviderApplicationsAdmin() {
         rowMessage.textContent = t('saving');
         try {
           if (companyKind) {
+            // يفعّل لوحة الشركة (company-store.js) لصاحب البريد
+            await setDoc(doc(db, 'companies', String(app.email || '').toLowerCase()), {
+              name: app.name || '',
+              kind: companyKind,
+              email: String(app.email || '').toLowerCase(),
+              contact: app.contact || '',
+              active: true,
+              approvedAt: new Date().toISOString()
+            }, { merge: true });
             await updateDoc(doc(db, 'providerApplications', app.id), { status: 'approved' });
             setStatusMessage(rowMessage, lang === 'en' ? 'Company request approved' : 'تمت الموافقة على طلب الشركة', 'success');
             await loadProviderApplicationsAdmin();
