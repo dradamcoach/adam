@@ -317,7 +317,7 @@ const P_TEAM = [
       i('التبديل', 'Substitutions', 'غير محدودة عند توقف اللعب وفي فرصة التبديل', 'Unlimited during dead-ball substitution opportunities')),
     s('scoring',
       i('النقاط', 'Points', 'رمية حرة = 1، من داخل القوس = 2، من خارج القوس = 3', 'Free throw 1, inside the arc 2, beyond the arc 3'),
-      i('باسكت 3×3', '3x3 basketball', 'ملعب 15 × 11 م، 10 دقائق أو أول فريق يوصل 21، التسجيل 1 و2 نقطة، ساعة هجوم 12 ث', '15 × 11 m court, 10 minutes or first to 21, baskets worth 1 and 2, 12-second shot clock')),
+      i('باسكت ٣×٣', '3x3 basketball', 'ملعب 15 × 11 م، 10 دقائق أو أول فريق يوصل 21، التسجيل 1 و2 نقطة، ساعة هجوم 12 ث', '15 × 11 m court, 10 minutes or first to 21, baskets worth 1 and 2, 12-second shot clock')),
     s('key_rules',
       i('ساعة الهجوم', 'Shot clock', '24 ث للتصويب، وبتتعاد 14 ث في حالات معينة (زي المتابعة الهجومية)', '24 s to shoot, reset to 14 s in certain cases (e.g., offensive rebound)'),
       i('قواعد الثواني', 'Time violations', '8 ث لعبور نص الملعب، 3 ث في المنطقة المحرمة، 5 ث للاعب مراقب عن قرب', '8 s to cross half-court, 3 s in the restricted area, 5 s when closely guarded'),

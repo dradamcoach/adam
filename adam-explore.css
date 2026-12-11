@@ -243,4 +243,3 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 [dir=rtl] .axe .ax-flip.ax-rev { transform: none; }
 
 .ax-sheet #ax-sh-t:focus, .ax-sheet:focus { outline: none; }
-a.ax-btn { text-decoration: none; }

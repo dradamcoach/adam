@@ -14,15 +14,6 @@ body.ap-lock { overflow: hidden; }
 .ap-tabs::-webkit-scrollbar { display: none; }
 .ap-tabs button { flex: none; background: transparent; border: 1px solid rgba(255,255,255,.1); color: #8b97a3; border-radius: 20px; padding: 8px 15px; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .ap-tabs button.on { color: #3ef0b0; border-color: rgba(62,240,176,.45); background: rgba(62,240,176,.09); }
-
-/* تابات ADAM+ : على الشاشات الكبيرة تلتف بدل ما تتقطع، وعلى الموبايل سكرول بتلاشي عند الحرف */
-@media (min-width:900px) { .ap-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; } }
-@media (max-width:899px) {
-  .ap-tabs { padding-inline-end: 26px; scroll-padding-inline: 12px;
-    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 26px);
-    mask-image: linear-gradient(to left, transparent 0, #000 26px); }
-}
-
 .ap-body { flex: 1; overflow-y: auto; padding: 14px 14px 90px; -webkit-overflow-scrolling: touch; }
 .ap-load, .ap-empty { text-align: center; color: #8b97a3; padding: 30px 10px; font-size: 14px; }
 .ap-empty.small { padding: 14px 6px; font-size: 13px; }
@@ -312,35 +303,4 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-hstreak { display: inline-block; margin-inline-start: 6px; font-size: 11px; color: #3ef0b0; }
 
 /* رسمات الشاشات (ADAM art) */
-.ap-art { width: min(240px, 72%); margin: 6px auto 0; --hairline-plate: #0e1520; --hairline-hi: #22c55e; --hairline-edge: #6fbf93; --hairline-mid: #3f7a5c; --hairline-lo: #2a4a3a; }
-
-/* الشريط العايم (تمرين مصغّر/أغاني) ما يغطّيش آخر الصفوف: padding بقدر ارتفاعه */
-body.ap-dock-on .ap-body { padding-bottom: calc(var(--apd-h, 0px) + 110px); }
-body.ap-dock-on.on-client { padding-bottom: calc(var(--apd-h, 0px) + 96px + env(safe-area-inset-bottom, 0px)); }
-
-/* مشغل التمرين/الإطالة على شاشات قصيرة (موبايل): نصغّر الصورة والعدّاد عشان أزرار التشغيل تفضل ظاهرة بدل ما تنزل تحت الشاشة */
-@media (max-height: 900px) {
-  .ap-player:not(.ap-xl) .ap-pimg { min-height: 84px; }
-  .ap-player:not(.ap-xl) .ap-pimg img { width: 112px; height: 84px; }
-  .ap-player:not(.ap-xl) .ap-pring { width: 120px; height: 120px; }
-  .ap-player:not(.ap-xl) .ap-pring b { font-size: 36px; }
-}
-@media (max-height: 780px) {
-  .ap-player:not(.ap-xl) .ap-pimg { display: none; }
-}
-
-/* صور الوصفات: الصورة فوق الشكل البديل، ولو فشلت بتتشال والبديل يفضل ظاهر */
-.ap-fart { position: relative; }
-.ap-fart .ap-rimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #101a1d; }
-.ap-rphoto { margin: 10px auto 12px; max-width: 560px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.06); aspect-ratio: 1 / 1; }
-.ap-rphoto img { display: block; width: 100%; height: 100%; object-fit: contain; }
-
-/* شبكة الوصفات: مربعات صورتين في الصف، الصورة تملأ المربع والاسم تحتها */
-.ap-rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
-@media (min-width: 700px) { .ap-rgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
-@media (min-width: 1100px) { .ap-rgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-@media (min-width: 1500px) { .ap-rgrid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
-.ap-rtile { display: flex; flex-direction: column; gap: 7px; align-items: stretch; background: none; border: 0; padding: 0; margin: 0; text-align: start; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ap-rtile .ap-rtimg { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: rgba(255,255,255,.06); }
-.ap-rtile .ap-rtimg svg { width: 100%; height: 100%; display: block; }
-.ap-rtile .ap-rtname { font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ap-art { width: min(240px, 72%); margin: 6px auto 0; --hairline-plate: #0e1520; --hairline-hi: #2ee07a; --hairline-edge: #6fbf93; --hairline-mid: #3f7a5c; --hairline-lo: #2a4a3a; }

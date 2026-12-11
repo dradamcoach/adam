@@ -46,7 +46,7 @@
       s_coach: 'مدرب', s_specialist: 'أخصائي', s_clinic: 'عيادة أو مركز', s_store: 'متجر', s_club: 'نادي', s_gym: 'جيم',
       filters: 'الفلاتر', f_format: 'الطريقة', f_online: 'أونلاين', f_inperson: 'حضوري', f_lang: 'اللغة', f_ar: 'بالعربي', f_en: 'English',
       f_fav: 'المفضلة', sort: 'ترتيب', sort_rel: 'الأنسب', sort_name: 'الاسم', reset: 'إعادة ضبط الفلاتر',
-      sample_chip: 'تجريبي', req_cta: 'قولنا بتدور على إيه', req_subject: 'طلب من استكشف - ADAM', soon: 'قريبًا', soon_t: 'قريبًا', soon_p: 'لسه مفيش قوائم هنا. أول ما الأندية والجيمات والمتخصصين والمدربين والمتاجر والعيادات ينضموا لـ ADAM هتظهر هنا. ده دليل منفصل عن فريقك جوه ADAM: مدربك ومتخصصينك بتختارهم من شاشة الفريق.', soon_pk: 'لسه محدش من القسم ده انضم. هيظهر هنا أول ما ينضم.', details: 'التفاصيل',
+      sample_chip: 'تجريبي', soon: 'قريبًا', soon_t: 'قريبًا', soon_p: 'لسه مفيش قوائم هنا. أول ما الأندية والجيمات والمتخصصين والمدربين والمتاجر والعيادات ينضموا لـ ADAM هتظهر هنا.', soon_pk: 'لسه محدش من القسم ده انضم. هيظهر هنا أول ما ينضم.', details: 'التفاصيل',
       fav_add: 'احفظ في المفضلة', fav_remove: 'شيل من المفضلة', cmp_add: 'قارن', cmp_remove: 'شيل من المقارنة',
       m_online: 'أونلاين', m_inperson: 'حضوري', m_both: 'حضوري وأونلاين', m_online_only: 'أونلاين فقط',
       l_ar: 'العربية', l_en: 'English', l_both: 'العربية والإنجليزية',
@@ -87,7 +87,7 @@
       s_coach: 'Coach', s_specialist: 'Specialist', s_clinic: 'Clinic or center', s_store: 'Store', s_club: 'Club', s_gym: 'Gym',
       filters: 'Filters', f_format: 'Format', f_online: 'Online', f_inperson: 'In person', f_lang: 'Language', f_ar: 'Arabic', f_en: 'English',
       f_fav: 'Favorites', sort: 'Sort', sort_rel: 'Best match', sort_name: 'Name', reset: 'Reset filters',
-      sample_chip: 'Sample', req_cta: 'Tell us what you are looking for', req_subject: 'Explore request - ADAM', soon: 'Soon', soon_t: 'Coming soon', soon_p: 'No listings yet. They will appear here as soon as clubs, gyms, specialists, coaches, stores and clinics join ADAM. This is a separate directory from your team inside ADAM: you choose your own coach and specialists from the team screen.', soon_pk: 'Nobody from this category has joined yet. They will appear here as soon as they do.', details: 'Details',
+      sample_chip: 'Sample', soon: 'Soon', soon_t: 'Coming soon', soon_p: 'No listings yet. They will appear here as soon as clubs, gyms, specialists, coaches, stores and clinics join ADAM.', soon_pk: 'Nobody from this category has joined yet. They will appear here as soon as they do.', details: 'Details',
       fav_add: 'Save to favorites', fav_remove: 'Remove from favorites', cmp_add: 'Compare', cmp_remove: 'Remove from comparison',
       m_online: 'Online', m_inperson: 'In person', m_both: 'In person and online', m_online_only: 'Online only',
       l_ar: 'Arabic', l_en: 'English', l_both: 'Arabic and English',
@@ -431,7 +431,7 @@
     if (!hasKind(S.kind)) {
       els.count.innerHTML = '';
       els.res.className = 'ax-results ax-one';
-      els.res.innerHTML = panel('info-circle', tx('soon_t'), S.kind === 'all' ? tx('soon_p') : tx('soon_pk'), '<a class="ax-btn ax-primary" href="mailto:' + (window.ADAM_SUPPORT_EMAIL || 'support@adamxfit.com') + '?subject=' + encodeURIComponent(tx('req_subject')) + '">' + esc(tx('req_cta')) + '</a>');
+      els.res.innerHTML = panel('info-circle', tx('soon_t'), S.kind === 'all' ? tx('soon_p') : tx('soon_pk'), '');
       return;
     }
     list = run();

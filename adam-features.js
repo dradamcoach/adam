@@ -2,9 +2,6 @@
  * ADAM feature flags (V5 beta). Loaded BEFORE the new modules. Set a flag to false to switch that part off without touching anything else.
  * Nothing here talks to Firebase. All the new features run on SAMPLE data until a backend is authorised, so each one is labelled "تجريبي / Beta".
  */
-/* عنوان الدعم الحقيقي (بيستخدمه زر «قولنا بتدور على إيه» في الأقسام الفاضية) */
-window.ADAM_SUPPORT_EMAIL = 'support@adamxfit.com';
-
 window.ADAM_FEATURES = {
   /* Each flag: true = on, false = hidden, 'soon' = the card stays visible but greyed out with a "قريبًا / Soon" tag. */
   home: true,         /* visitor "what you get" band + the tools hub on the home screens */

@@ -112,22 +112,11 @@ async function call(action, extra) {
   if (!user) throw new Error(L('مش داخل'));
   const idToken = await user.getIdToken();
   // text/plain عشان المتصفح مايعملش preflight — Apps Script مابيردّش على OPTIONS
-  /* مهلة: من غيرها لو Apps Script علّق، الصفحة كانت تفضل على «بيحمّل…» للأبد */
-  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 18000) : 0;
-  let res;
-  try {
-    res = await fetch(scriptUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ action, idToken }, extra || {})),
-      signal: ctrl ? ctrl.signal : undefined
-    });
-  } catch (eNet) {
-    clearTimeout(timer);
-    throw new Error(L('السيرفر ماردش — جرّب تاني بعد شوية'));
-  }
-  clearTimeout(timer);
+  const res = await fetch(scriptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, idToken }, extra || {}))
+  });
   const data = await res.json();
   // نسخة Apps Script قديمة (قبل ملف analyst) — بتفهم الطلب غلط
   if (!data.teamApi) throw new Error(L('ملف analyst مش متضاف'));
@@ -155,17 +144,17 @@ function fmtDay(stamp) {
 function renderStaff() {
   const a = state.analyst;
   const staff = [
-    { key: 'analyst', name: L('محلّل الأعمال'), job: L('كل سبت: أرقام الأسبوع قدّام اللي قبله، و5 أسطر تعمل إيه.'), chip: a.on ? ['on', L('شغّال')] : ['off', L('موقوف')] },
+    { key: 'analyst', name: L('محلّل الأعمال'), job: L('كل سبت: أرقام الأسبوع قدّام اللي قبله، و٥ أسطر تعمل إيه.'), chip: a.on ? ['on', L('شغّال')] : ['off', L('موقوف')] },
     { key: 'success', name: L('مساعد نجاح العملاء'), job: L('كل يوم: رسالة لكل عميل ساكت — ماتتبعتش غير بموافقتك.'), chip: !state.success ? ['soon', L('محتاج تحديث')] : (state.success.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
     { key: 'mail', name: L('ساعي البريد'), job: L('إيميل واحد في اليوم للعميل اللي فاتته رسايل أو تحديثات أكتر من ساعتين.'), chip: !state.mail ? ['soon', L('محتاج تحديث')] : (state.mail.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
     { key: 'advisor', name: L('مستشار البرامج'), job: L('جوه صفحة العميل: بيقترح برنامج تمرين من المكتبة، وإنت أو المتخصص تراجعوا وتحفظوا.'), chip: !state.advisor ? ['soon', L('محتاج تحديث')] : (state.advisor.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
     { key: 'sup', name: L('مدير المتابعة'), job: L('كل يوم: بريف لكل مدرب وأخصائي بحالاته ومستواه، وكل سبت ترتيبه وسط زمايله — وليك البونص.'), chip: !state.sup ? ['soon', L('محتاج تحديث')] : (state.sup.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
     { key: 'rd', name: L('موظف التطوير'), job: L('كل أحد: أفكار جديدة بمصادرها — منافسين وأبحاث وأدوات وتسويق. إنت اللي بتختار.'), chip: !state.rd ? ['soon', L('محتاج تحديث')] : (state.rd.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
     { key: 'content', name: L('صانع المحتوى'), job: L('بوستات وسكريبتات ريلز من مكتبات التمارين والأكل والمكملات.'), chip: !state.content ? ['soon', L('محتاج تحديث')] : (state.content.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: التريند في مصر + جدول 7 بوستات بميعادها وكلامها وصورتها — والصور بلوجو ADAM.'), chip: !state.socm ? ['soon', L('محتاج تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: 3 أفكار مسابقات للأسبوع الجاي — بتنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
+    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: التريند في مصر + جدول ٧ بوستات بميعادها وكلامها وصورتها — والصور بلوجو ADAM.'), chip: !state.socm ? ['soon', L('محتاج تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: ٣ أفكار مسابقات للأسبوع الجاي — بتنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
     { key: 'inbody', name: L('فريق الإنبودي'), job: L('العميل أو الأخصائي يصوّر ورقة الإنبودي: الأرقام بتتقري لوحدها، وبعد الحفظ تحليل بيوصل للعميل ولأخصائي التغذية والمدرب.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
-    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم 8 بالليل: إشعار للعميل اللي سلسلته في خطر — مرة واحدة بالكتير.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] }
+    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم ٨ بالليل: إشعار للعميل اللي سلسلته في خطر — مرة واحدة بالكتير.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] }
   ];
   $('staff').innerHTML = '';
   staff.forEach(s => {
@@ -773,7 +762,7 @@ function renderMail() {
   $('ml-toggle-btn').textContent = ml.on ? L('أوقفه') : L('شغّله تاني');
   $('ml-toggle-btn').className = ml.on ? 'danger' : '';
   $('ml-stats').innerHTML = '';
-  [[L('النهارده'), ml.today], [L('آخر 7 أيام'), ml.week], [L('وقّفوا الإيميلات'), ml.unsubscribed]].forEach(([label, n]) => {
+  [[L('النهارده'), ml.today], [L('آخر ٧ أيام'), ml.week], [L('وقّفوا الإيميلات'), ml.unsubscribed]].forEach(([label, n]) => {
     const box = document.createElement('div');
     box.className = 'ml-stat';
     box.innerHTML = '<b></b><span></span>';
@@ -1057,7 +1046,7 @@ function renderInbox() {
     $('inbox').appendChild(li);
   });
   const o = state.outputs;
-  $('outputs').textContent = o ? (L('آخر 7 أيام: ') + o.silentClientsMessaged + L(' رسالة لعملاء ساكتين (رجع ') + o.silentClientsReturned + ') · '
+  $('outputs').textContent = o ? (L('آخر ٧ أيام: ') + o.silentClientsMessaged + L(' رسالة لعملاء ساكتين (رجع ') + o.silentClientsReturned + ') · '
     + o.postsPublished + L(' بوست · ') + o.programDraftsUsed + L(' مسودة برنامج · ') + o.reminderEmailsSent + L(' إيميل تذكير')) : '';
   $('inbox-card').classList.toggle('hidden', !state.pending);
 }
@@ -1410,16 +1399,6 @@ $('login-btn').addEventListener('click', async () => {
 });
 
 /* ---------- البداية ---------- */
-
-/* شبكة أمان: لو أي حاجة علّقت، الصفحة ماتفضلش على «بيحمّل…» للأبد */
-setTimeout(() => {
-  try {
-    const lb = $('loading-box');
-    if (lb && !lb.classList.contains('hidden')) {
-      blocked(L('الصفحة ماردتش'), L('السيرفر ماخدش وقت محدّد. حدّث الصفحة وجرّب تاني.'));
-    }
-  } catch (e) {}
-}, 25000);
 
 onAuthStateChanged(auth, async user => {
   if (!user) { $('who').textContent = ''; show('login-box'); return; }

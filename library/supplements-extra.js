@@ -42,14 +42,6 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     care: { ar: 'لازم يتجرّب في التمرين الأول عشان المعدة تتعوّد — مش يوم السباق. خده مع مياه مش مع مشروب رياضي مركّز عشان مايعملش مغص. مريض السكر يحسبه مع طبيبه. بعض الأنواع فيها كافيين، فاحسبه ضمن جرعة الكافيين. للرياضي: منتج عليه اختبار طرف ثالث.', en: 'Trial it in training so the gut adapts — never first on race day. Take it with water, not a concentrated sports drink, to avoid gut cramps. People with diabetes should plan it with their doctor. Some gels contain caffeine — count it in the total caffeine dose. Tested athletes: use a third-party tested product.' }
   },
   {
-    id: 'sup_caffeine_gum', cat: 'performance', icon: '', grade: 'moderate',
-    ar: 'لبان الكافيين', en: 'Caffeinated chewing gum',
-    dose: { ar: 'القطعة غالبًا فيها 50–100 مجم كافيين (اقرا العلبة). 100–200 مجم للجرعة، حوالي 2–3 مجم لكل كيلو — ابدأ بقطعة واحدة', en: 'One piece usually holds 50–100 mg caffeine (check the pack). 100–200 mg per dose, about 2–3 mg per kg — start with one piece' },
-    when: { ar: 'امضغه 5–10 دقايق وارميه، قبل التمرين أو الماتش بـ 10–15 دقيقة', en: 'Chew for 5–10 minutes then discard, 10–15 minutes before training or a match' },
-    use: { ar: 'الكافيين بيتمص من بطانة البوق فبيشتغل أسرع من الكبسولة أو القهوة، ومش بيتقل على المعدة — مناسب قبل التمرين على طول أو بين شوطين', en: 'Caffeine is absorbed through the lining of the mouth, so it acts faster than a capsule or coffee and sits lighter on the stomach — handy right before training or between halves' },
-    care: { ar: 'نفس احتياطات الكافيين: احسبه ضمن كافيين اليوم كله (القهوة والشاي ومشروبات الطاقة) وما يعدّيش 400 مجم في اليوم للبالغ السليم. اللي عنده ضغط عالي أو اضطراب في ضربات القلب أو قلق أو أرق يسأل طبيبه الأول. ممنوع لأقل من 18 سنة، والحامل والمرضعة يرجعوا لطبيبهم. ماياخدهوش قبل النوم بـ 8 ساعات. مش منتشر في مصر وغالبًا مستورد، فاتأكد من المصدر والجرعة المكتوبة. للرياضي: منتج عليه اختبار طرف ثالث.', en: 'Same precautions as caffeine: count it within the whole day\'s caffeine (coffee, tea, energy drinks) and stay under 400 mg a day for a healthy adult. Anyone with high blood pressure, heart-rhythm problems, anxiety or insomnia should ask their doctor first. Not for under-18s; pregnant or breastfeeding women should ask their doctor. Avoid within 8 hours of bed. It is uncommon in Egypt and usually imported, so check the source and the labelled dose. Tested athletes: use a third-party tested product.' }
-  },
-  {
     id: 'sup_ketone_ester', cat: 'performance', icon: '', grade: 'limited',
     ar: 'كيتون إستر', en: 'Ketone esters',
     dose: { ar: 'حوالي 0.3–0.5 جم لكل كيلو (غالبًا 25 جم للجرعة)', en: 'About 0.3–0.5 g per kg (often 25 g per serving)' },

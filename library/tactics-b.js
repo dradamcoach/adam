@@ -29,38 +29,38 @@ const ALL = [];
 /* ───────────── رجبي ───────────── */
 ALL.push(
   T('rugby_scrum_8_9', 'rugby', 'set_piece', 'intermediate',
-    ['لعبة من الاسكرام (8-9)', 'Scrum play (8-9)'],
-    ['استغلال كرة الاسكرام النضيفة: رقم 8 بيشيل الكورة من ورا الاسكرام ويهاجم الجنب الضيق مع الـ9، والدفاع لسه متجمع.', 'Use clean scrum ball: the No. 8 picks from the base and attacks the short side with the 9 while the defence is still bunched.'],
+    ['لعبة من الاسكرام (٨-٩)', 'Scrum play (8-9)'],
+    ['استغلال كرة الاسكرام النضيفة: رقم ٨ بيشيل الكورة من ورا الاسكرام ويهاجم الجنب الضيق مع الـ٩، والدفاع لسه متجمع.', 'Use clean scrum ball: the No. 8 picks from the base and attacks the short side with the 9 while the defence is still bunched.'],
     ['اسكرام ثابت متقدم، وخصوصًا لما الجنب الضيق فيه مساحة وجناح واحد بس مدافع.', 'A stable, going-forward scrum, especially when the short side has space and only one defender.'],
     [
-      ['اتفقوا على الإشارة قبل الإدخال: كورة سريعة لرقم 8.', 'Agree the call before the feed: quick ball to the No. 8.'],
-      ['الهوكر يكعب الكورة لورا لحد رجلين رقم 8 والمهاجمين يثبتوا الدفعة.', 'The hooker strikes the ball back to the No. 8’s feet while the pack holds the shove.'],
-      ['رقم 8 يشيل الكورة ويجري ناحية الجنب الضيق ويثبت الفلانكر المدافع.', 'The No. 8 picks up and runs at the short side, fixing the defending flanker.'],
-      ['يمرر للـ9 أو الجناح في الفراغ، أو يكمل بنفسه لو المدافع راح للتمريرة.', 'Pass to the 9 or wing in space, or carry on if the defender drifts to the pass.'],
+      ['اتفقوا على الإشارة قبل الإدخال: كورة سريعة لرقم ٨.', 'Agree the call before the feed: quick ball to the No. 8.'],
+      ['الهوكر يكعب الكورة لورا لحد رجلين رقم ٨ والمهاجمين يثبتوا الدفعة.', 'The hooker strikes the ball back to the No. 8’s feet while the pack holds the shove.'],
+      ['رقم ٨ يشيل الكورة ويجري ناحية الجنب الضيق ويثبت الفلانكر المدافع.', 'The No. 8 picks up and runs at the short side, fixing the defending flanker.'],
+      ['يمرر للـ٩ أو الجناح في الفراغ، أو يكمل بنفسه لو المدافع راح للتمريرة.', 'Pass to the 9 or wing in space, or carry on if the defender drifts to the pass.'],
       ['الفلانكرز يفكوا بسرعة ويدعموا لتكوين راك سريع.', 'Flankers detach quickly to support and secure a fast ruck.']
     ],
-    [['رقم 8 ميشيلش الكورة غير لما تكون ثابتة عند رجله.', 'The No. 8 picks only when the ball is settled at his feet.'], ['الجنب الضيق = سرعة قرار، مش قوة بس.', 'Short side is about speed of decision, not just power.']]),
+    [['رقم ٨ ميشيلش الكورة غير لما تكون ثابتة عند رجله.', 'The No. 8 picks only when the ball is settled at his feet.'], ['الجنب الضيق = سرعة قرار، مش قوة بس.', 'Short side is about speed of decision, not just power.']]),
 
   T('rugby_lineout_maul', 'rugby', 'set_piece', 'intermediate',
     ['لاين أوت ومول دافع', 'Lineout catch and drive maul'],
     ['استلام الكورة في اللاين أوت وتكوين مول منظم يدفع لقدام، وهو من أقوى طرق التسجيل قرب خط الخصم.', 'Win the lineout and form an organised driving maul — one of the most effective scoring tools near the opponent’s line.'],
-    ['لاين أوت داخل الـ22 متر بتوع الخصم، أو بعد ركلة جزاء للخط.', 'A lineout inside the opponent’s 22, typically after a penalty kicked to touch.'],
+    ['لاين أوت داخل الـ٢٢ متر بتوع الخصم، أو بعد ركلة جزاء للخط.', 'A lineout inside the opponent’s 22, typically after a penalty kicked to touch.'],
     [
       ['الهوكر يرمي في خط مستقيم للقافز المتفق عليه (غالبًا في النص أو الخلف).', 'The hooker throws straight to the called jumper (often middle or back).'],
       ['الرافعين يرفعوا القافز وينزلوه بثبات والكورة محمية ناحية ضهره.', 'Lifters raise and return the jumper safely with the ball protected away from the defence.'],
       ['اللاعبين يتقفلوا حوالين حامل الكورة ويتنقل الكورة لآخر لاعب في المول.', 'Players bind around the catcher and the ball is transferred to the back of the maul.'],
       ['الدفع منخفض ومتزامن في اتجاه واحد، مع تغيير الزاوية لو الدفاع وقف المول.', 'Drive low and together in one direction, changing angle if the defence stalls it.'],
-      ['لما يعدوا الخط، آخر لاعب ينزل الكورة، أو الـ9 يفتح اللعب لو المول وقف.', 'Once over the line the tail player grounds; if the maul stops, the 9 releases the ball.']
+      ['لما يعدوا الخط، آخر لاعب ينزل الكورة، أو الـ٩ يفتح اللعب لو المول وقف.', 'Once over the line the tail player grounds; if the maul stops, the 9 releases the ball.']
     ],
     [['الرمية المستقيمة شرط قانوني — رمية معوجة = اسكرام للخصم.', 'A straight throw is a legal requirement — not straight gives the opponent a scrum.'], ['القانون: لو المول وقف مرتين لازم الكورة تطلع.', 'Law: if the maul stops twice, the ball must be used.']]),
 
   T('rugby_pods_1331', 'rugby', 'system', 'advanced',
-    ['نظام مجموعات 1-3-3-1', '1-3-3-1 forward pod system'],
-    ['توزيع الثمانية مهاجمين على عرض الملعب: واحد على كل خط تماس، ومجموعتين من 3 في النص، عشان الهجوم يلاقي حامل كورة ودعم في كل حتة.', 'Spread the eight forwards across the pitch — one on each edge and two pods of three in midfield — so the attack has carriers and support everywhere.'],
+    ['نظام مجموعات ١-٣-٣-١', '1-3-3-1 forward pod system'],
+    ['توزيع الثمانية مهاجمين على عرض الملعب: واحد على كل خط تماس، ومجموعتين من ٣ في النص، عشان الهجوم يلاقي حامل كورة ودعم في كل حتة.', 'Spread the eight forwards across the pitch — one on each edge and two pods of three in midfield — so the attack has carriers and support everywhere.'],
     ['في اللعب المفتوح بعد أكتر من مرحلة، لفرق عندها لياقة وتواصل كويس.', 'In open multi-phase play for fit teams with good communication.'],
     [
       ['حدد الأدوار: المهاجم الطرفي (غالبًا فلانكر أو هوكر) واقف قرب خط التماس.', 'Assign roles: an edge forward (often a flanker or hooker) near each touchline.'],
-      ['مجموعتين من 3 مهاجمين بين الـ15 متر يمين وشمال.', 'Two pods of three forwards between the 15-metre lines.'],
+      ['مجموعتين من ٣ مهاجمين بين الـ١٥ متر يمين وشمال.', 'Two pods of three forwards between the 15-metre lines.'],
       ['الباك لاين بيقف ورا المجموعات أو بينها عشان يلعب خارجها ويستغل المساحة.', 'Backs sit behind or between the pods to play out the back and exploit space.'],
       ['كل مجموعة: واحد يشيل الكورة واتنين يدعموا ويكوّنوا الراك بسرعة.', 'In each pod one carries and two clean out the ruck immediately.'],
       ['بعد كل راك، المجموعات ترجع تتوزع على نفس الشكل قبل المرحلة الجاية.', 'After each ruck the pods reset to the same shape before the next phase.']
@@ -70,9 +70,9 @@ ALL.push(
   T('rugby_pick_and_go', 'rugby', 'attack', 'beginner',
     ['بيك آند جو قرب الخط', 'Pick and go near the line'],
     ['المهاجمين بيشيلوا الكورة من الراك ويخبطوا على طول بخطوات قصيرة، عشان يكسبوا سنتيمترات لحد الخط والدفاع مش قادر يتنظم.', 'Forwards pick from the base of the ruck and drive straight in short bursts, gaining inches to the line before the defence can reorganise.'],
-    ['على بُعد 5 متر أو أقل من خط التسجيل.', 'Within about five metres of the try line.'],
+    ['على بُعد ٥ متر أو أقل من خط التسجيل.', 'Within about five metres of the try line.'],
     [
-      ['الـ9 مش بيمرر؛ المهاجم القريب يشيل الكورة مباشرة من الراك.', 'The 9 does not pass; the nearest forward picks directly from the ruck.'],
+      ['الـ٩ مش بيمرر؛ المهاجم القريب يشيل الكورة مباشرة من الراك.', 'The 9 does not pass; the nearest forward picks directly from the ruck.'],
       ['يدخل منخفض جدًا بالكتف ناحية الفراغ بين المدافعين.', 'Go in very low, shoulder first, at the gap between defenders.'],
       ['اتنين دعم يتقفلوا عليه على طول عشان يكملوا الدفع.', 'Two supporters latch on immediately to add drive.'],
       ['بعد التوقف، يمد الكورة لورا أو يمدها لخط التسجيل لو قريب.', 'When stopped, place the ball back or reach for the line if close.']
@@ -80,12 +80,12 @@ ALL.push(
     [['وطي أكتر من المدافع.', 'Be lower than the defender.'], ['مد الكورة للخط مسموح بس بعد التوقف مباشرة (دبل موفمنت ممنوع).', 'Reaching is only legal immediately on being tackled (no double movement).']]),
 
   T('rugby_2v1_overlap', 'rugby', 'attack', 'beginner',
-    ['2 ضد 1 واستغلال الزيادة العددية', '2v1 draw-and-pass overlap'],
+    ['٢ ضد ١ واستغلال الزيادة العددية', '2v1 draw-and-pass overlap'],
     ['حامل الكورة يثبت المدافع الأخير بالجري عليه، ويمرر في الوقت الصح للزميل اللي بره فيجري للخط لوحده.', 'The ball carrier fixes the last defender by running at him, then passes at the right moment so the outside man runs in clear.'],
     ['لما عندك مهاجمين أكتر من المدافعين على الطرف.', 'Whenever attackers outnumber defenders on the edge.'],
     [
       ['اجري على الكتف الداخلي للمدافع، مش ناحية خط التماس.', 'Run at the defender’s inside shoulder, not toward the touchline.'],
-      ['خلّي الزميل على بعد 3-5 متر لبره ولورا شوية عشان التمريرة تبقى لورا.', 'Keep the support player 3-5 m wide and slightly deep so the pass goes backwards.'],
+      ['خلّي الزميل على بعد ٣-٥ متر لبره ولورا شوية عشان التمريرة تبقى لورا.', 'Keep the support player 3-5 m wide and slightly deep so the pass goes backwards.'],
       ['مرر بالإيدين الاتنين لما المدافع يلتزم بيك (وزنه اتنقل عليك).', 'Pass two-handed once the defender commits his weight to you.'],
       ['الزميل ياخد الكورة وهو جاري بسرعة ويدخل على خط مستقيم.', 'The receiver takes it at pace and straightens toward the line.']
     ],
@@ -94,10 +94,10 @@ ALL.push(
   T('rugby_blitz_defence', 'rugby', 'defense', 'advanced',
     ['الدفاع الهجومي (بليتز)', 'Blitz (rush) defence'],
     ['خط الدفاع كله بيطلع بسرعة وبشكل متوازي من غير ما يستنى، عشان يقلل وقت ومساحة الهجوم ويكسب الاحتكاك قدام خط الأفضلية.', 'The whole line rushes up quickly and evenly, cutting the attack’s time and space and winning contact in front of the gain line.'],
-    ['ضد فرق بتعتمد على التمرير الواسع أو لاعب 10 بيحب الوقت.', 'Against teams relying on wide passing or a fly-half who needs time.'],
+    ['ضد فرق بتعتمد على التمرير الواسع أو لاعب ١٠ بيحب الوقت.', 'Against teams relying on wide passing or a fly-half who needs time.'],
     [
       ['الخط يتنظم بسرعة بعد الراك وكل مدافع يحدد لاعبه ("أنا معاه").', 'Reset quickly after the ruck and call your man.'],
-      ['الطلوع مع بعض على إشارة واحدة (غالبًا أول لمسة للـ9).', 'Go together on one trigger, usually the 9 touching the ball.'],
+      ['الطلوع مع بعض على إشارة واحدة (غالبًا أول لمسة للـ٩).', 'Go together on one trigger, usually the 9 touching the ball.'],
       ['المدافعين الخارجيين يقفلوا من بره لجوه عشان يحبسوا الكورة.', 'Outside defenders come in from out to in to trap the ball.'],
       ['اللي بيتدخل أول يستهدف الكورة، والتاني يحاول يسرق أو يبطّأ الراك.', 'The first tackler targets the ball; the second contests or slows the ruck.']
     ],
@@ -110,7 +110,7 @@ ALL.push(
     [
       ['المدافع الداخلي يمسك حامل الكورة أو اللاعب اللي قدامه.', 'The inside defender takes the carrier or his direct man.'],
       ['المدافعين الخارجيين يتحركوا بزاوية لبره مع التمريرة ("انزلق").', 'Outside defenders slide outward with each pass.'],
-      ['الظهير الأخير (15) يغطي من ورا ويحمي الركلات.', 'The fullback covers the back field and kicks.'],
+      ['الظهير الأخير (١٥) يغطي من ورا ويحمي الركلات.', 'The fullback covers the back field and kicks.'],
       ['الهدف: دفع الهجوم لخط التماس وعمل التدخل هناك.', 'Aim to push the attack toward touch and make the tackle there.']
     ],
     [['اتكلم باستمرار: "انزلق" و"معايا".', 'Talk constantly: "drift" and "I’ve got him".'], ['ماتسيبش الكتف الداخلي مفتوح للقطع لجوه.', 'Do not open your inside shoulder to the cut-back.']]),
@@ -128,12 +128,12 @@ ALL.push(
     [['القرار في أول ثانيتين.', 'Decide within the first two seconds.']]),
 
   T('rugby_box_kick_exit', 'rugby', 'game_plan', 'intermediate',
-    ['الخروج من منطقة الـ22 بتاعتك بالبوكس كيك', 'Exit strategy: box kick from own 22'],
-    ['خطة آمنة للخروج من منطقة الخطر: الـ9 بيركل كورة عالية فوق خط الدفاع ومطاردين بيتنافسوا عليها أو بيمسكوا المستقبل.', 'A safe exit from danger: the 9 kicks a high contestable ball over the defence while chasers compete for it or tackle the receiver.'],
-    ['تحت ضغط جوه الـ22 متر بتوعك، أو في جو فيه مطر أو ريح مع الفريق.', 'Under pressure inside your own 22, or in wet conditions or with the wind.'],
+    ['الخروج من منطقة الـ٢٢ بتاعتك بالبوكس كيك', 'Exit strategy: box kick from own 22'],
+    ['خطة آمنة للخروج من منطقة الخطر: الـ٩ بيركل كورة عالية فوق خط الدفاع ومطاردين بيتنافسوا عليها أو بيمسكوا المستقبل.', 'A safe exit from danger: the 9 kicks a high contestable ball over the defence while chasers compete for it or tackle the receiver.'],
+    ['تحت ضغط جوه الـ٢٢ متر بتوعك، أو في جو فيه مطر أو ريح مع الفريق.', 'Under pressure inside your own 22, or in wet conditions or with the wind.'],
     [
-      ['كوّنوا راك ثابت ومحمي وحد يقف كحماية للـ9 (البلوكر).', 'Build a stable, protected ruck with a guard to shield the 9.'],
-      ['الـ9 يركل الكورة عالية (زمن طيران حوالي 4-5 ثواني) ناحية خط التماس.', 'The 9 kicks high (roughly 4-5 seconds hang time) toward the touchline area.'],
+      ['كوّنوا راك ثابت ومحمي وحد يقف كحماية للـ٩ (البلوكر).', 'Build a stable, protected ruck with a guard to shield the 9.'],
+      ['الـ٩ يركل الكورة عالية (زمن طيران حوالي ٤-٥ ثواني) ناحية خط التماس.', 'The 9 kicks high (roughly 4-5 seconds hang time) toward the touchline area.'],
       ['الجناح يطارد عشان يقفز على الكورة أو يمسك المستقبل وقت نزوله.', 'The wing chases to contest in the air or tackle on landing.'],
       ['باقي الخط يطلع مع بعض عشان يمنع الهجوم المضاد.', 'The rest of the line rises together to shut down any counter.']
     ],
@@ -152,7 +152,7 @@ ALL.push(
       ['المسدد يسحب الكورة على طول العصاية ويطلقها بحركة جسم كاملة ناحية الزاوية.', 'The flicker drags the ball along the stick and releases it with full-body action toward a corner.'],
       ['لاعبين على القائمين أو قدام الحارس للتحويل أو المتابعة.', 'Players on the posts or in front of the keeper look for deflections and rebounds.']
     ],
-    [['القانون: أول تسديدة لو ضربة (هيت) لازم تعدي خط المرمى تحت ارتفاع 460 مم. الدراج فليك مسموح أعلى بشرط الأمان.', 'Law: if the first shot is a hit it must cross the goal line below 460 mm; a flick or drag may be higher if not dangerous.']]),
+    [['القانون: أول تسديدة لو ضربة (هيت) لازم تعدي خط المرمى تحت ارتفاع ٤٦٠ مم. الدراج فليك مسموح أعلى بشرط الأمان.', 'Law: if the first shot is a hit it must cross the goal line below 460 mm; a flick or drag may be higher if not dangerous.']]),
 
   T('hockey_pc_slip_deflection', 'hockey', 'set_piece', 'advanced',
     ['ركنية قصيرة: تمريرة جانبية وتحويل على القائم', 'Penalty corner: slip pass to post deflection'],
@@ -180,7 +180,7 @@ ALL.push(
     [['ماحدش يتحرك قبل ما الكورة تتلعب — تتعاد الركنية أو المدافع يطلع.', 'Do not break before the ball is played — the defender is sent to halfway.']]),
 
   T('hockey_433', 'hockey', 'system', 'beginner',
-    ['تشكيل 4-3-3', '4-3-3 formation'],
+    ['تشكيل ٤-٣-٣', '4-3-3 formation'],
     ['تشكيل متوازن: أربعة مدافعين، تلاتة وسط، تلاتة مهاجمين والحارس. عرض كويس في الهجوم وتغطية في الدفاع.', 'A balanced shape: four defenders, three midfielders, three forwards plus the keeper — good width going forward and cover at the back.'],
     ['كتشكيل أساسي لأغلب الفرق، وخصوصًا الناشئين.', 'As a default system, especially for developing teams.'],
     [
@@ -216,14 +216,14 @@ ALL.push(
   T('hockey_self_pass', 'hockey', 'attack', 'beginner',
     ['الضربة الحرة السريعة (سيلف باس)', 'Quick free hit self-pass'],
     ['اللاعب ينفذ الضربة الحرة لنفسه ويجري بالكورة فورًا قبل ما الدفاع ينظم نفسه.', 'The player takes the free hit to himself and runs with it immediately before the defence resets.'],
-    ['أي ضربة حرة في نص الملعب أو قرب منطقة الـ23 متر لما الخصم مش متنظم.', 'Any free hit in midfield or near the 23 when the opponent is disorganised.'],
+    ['أي ضربة حرة في نص الملعب أو قرب منطقة الـ٢٣ متر لما الخصم مش متنظم.', 'Any free hit in midfield or near the 23 when the opponent is disorganised.'],
     [
       ['الكورة لازم تكون ثابتة في مكان المخالفة تقريبًا.', 'The ball must be stationary at (about) the spot of the offence.'],
       ['ادفع الكورة لنفسك وانطلق في الفراغ.', 'Tap the ball to yourself and accelerate into space.'],
-      ['في الـ23 متر بتوع الخصم: الكورة لازم تتحرك 5 متر قبل ما تدخل الدائرة.', 'In the attacking 23 the ball must travel 5 m before entering the circle.'],
+      ['في الـ٢٣ متر بتوع الخصم: الكورة لازم تتحرك ٥ متر قبل ما تدخل الدائرة.', 'In the attacking 23 the ball must travel 5 m before entering the circle.'],
       ['مرر أو ادخل لما الدفاع يقرب.', 'Pass or penetrate once defenders close.']
     ],
-    [['المدافعين لازم يبعدوا 5 متر — استغل اللي لسه قريب.', 'Defenders must be 5 m away — punish those who are not.']]),
+    [['المدافعين لازم يبعدوا ٥ متر — استغل اللي لسه قريب.', 'Defenders must be 5 m away — punish those who are not.']]),
 
   T('hockey_counter_aerial', 'hockey', 'counter', 'advanced',
     ['الهجوم المضاد بالكورة الهوائية', 'Counter-attack with an aerial'],
@@ -235,13 +235,13 @@ ALL.push(
       ['ارفع الكورة بالسكوب في مسار أمان بعيد عن اللاعبين.', 'Scoop the aerial on a safe trajectory away from players.'],
       ['المستقبل يلتقط الكورة وتدخل الدائرة قبل رجوع الدفاع.', 'The receiver controls and attacks the circle before defenders recover.']
     ],
-    [['القانون: ممنوع تقرب من المستقبل أقل من 5 متر لحد ما يسيطر على الكورة.', 'Law: opponents may not approach within 5 m of the receiver until the ball is controlled.']])
+    [['القانون: ممنوع تقرب من المستقبل أقل من ٥ متر لحد ما يسيطر على الكورة.', 'Law: opponents may not approach within 5 m of the receiver until the ball is controlled.']])
 );
 
 /* ───────────── كرة قدم الصالات ───────────── */
 ALL.push(
   T('futsal_3_1', 'futsal', 'system', 'beginner',
-    ['طريقة 3-1 (المعين)', '3-1 system (diamond)'],
+    ['طريقة ٣-١ (المعين)', '3-1 system (diamond)'],
     ['تلاتة في الخلف والأجناب ولاعب محور (بيفوت) متقدم قدام؛ الشكل ده بيدي توازن وخيار تمرير عميق دايمًا.', 'Three players at the back and wings with a pivot up front; gives balance and a permanent deep passing option.'],
     ['للفرق اللي عندها لاعب محور قوي بيستلم وضهره للمرمى.', 'For teams with a strong pivot who can receive with his back to goal.'],
     [
@@ -253,7 +253,7 @@ ALL.push(
     [['المحور لازم يحمي الكورة بجسمه قبل ما يستلم.', 'The pivot shields with his body before receiving.']]),
 
   T('futsal_4_0', 'futsal', 'system', 'advanced',
-    ['طريقة 4-0 (الدوران)', '4-0 rotation system'],
+    ['طريقة ٤-٠ (الدوران)', '4-0 rotation system'],
     ['الأربعة لاعبين على خط واحد تقريبًا ومفيش محور ثابت؛ حركة دوران مستمرة وتمريرات وتسليم وتسلم عشان تفتح مساحات للاختراق.', 'All four players start roughly in line with no fixed pivot; constant rotations and pass-and-follow movements open space to penetrate.'],
     ['ضد دفاع رجل لرجل، ومع لاعبين عندهم فنيات ولياقة متشابهة.', 'Against man-to-man marking, with technically and physically similar players.'],
     [
@@ -265,11 +265,11 @@ ALL.push(
     [['كل تمريرة بعدها حركة.', 'Every pass is followed by a movement.']]),
 
   T('futsal_power_play', 'futsal', 'attack', 'advanced',
-    ['الحارس الطائر (5 ضد 4)', 'Flying goalkeeper power play (5v4)'],
-    ['الحارس (أو لاعب لابس فانلة حارس) بيطلع يشارك في الهجوم عشان تبقى 5 ضد 4 وتدور الكورة لحد ما لاعب يبقى حر.', 'The keeper (or an outfield player in a keeper’s shirt) joins the attack to create 5 v 4, circulating until a shooter is free.'],
+    ['الحارس الطائر (٥ ضد ٤)', 'Flying goalkeeper power play (5v4)'],
+    ['الحارس (أو لاعب لابس فانلة حارس) بيطلع يشارك في الهجوم عشان تبقى ٥ ضد ٤ وتدور الكورة لحد ما لاعب يبقى حر.', 'The keeper (or an outfield player in a keeper’s shirt) joins the attack to create 5 v 4, circulating until a shooter is free.'],
     ['متأخر في النتيجة في آخر دقايق، أو ضد فريق بيدافع بتكتل.', 'When trailing late in the game or against a deep block.'],
     [
-      ['اتنظموا في شكل 3-2 أو 2-2-1 برة المنطقة.', 'Set up in a 3-2 or 2-2-1 around the area.'],
+      ['اتنظموا في شكل ٣-٢ أو ٢-٢-١ برة المنطقة.', 'Set up in a 3-2 or 2-2-1 around the area.'],
       ['تمرير سريع بلمستين لتحريك الدفاع.', 'Circulate quickly with one or two touches to shift the defence.'],
       ['ابحث عن التمريرة العرضية للقائم البعيد أو التسديد من بره.', 'Look for the back-post pass or a shot from distance.'],
       ['اللاعب الخلفي يفضل قريب من نص الملعب عشان المرمى الفاضي.', 'The deepest player stays near halfway because the goal is empty.']
@@ -290,7 +290,7 @@ ALL.push(
 
   T('futsal_kick_in', 'futsal', 'set_piece', 'intermediate',
     ['لعبة ركلة التماس (كيك إن)', 'Kick-in routine'],
-    ['في الصالات التماس بيتلعب بالرجل من على الخط ولازم يتنفذ في 4 ثواني؛ لعبات محفوظة بتدي فرص تسجيل قريبة.', 'Futsal restarts from the touchline with a kick that must be taken within four seconds; rehearsed routines create close-range chances.'],
+    ['في الصالات التماس بيتلعب بالرجل من على الخط ولازم يتنفذ في ٤ ثواني؛ لعبات محفوظة بتدي فرص تسجيل قريبة.', 'Futsal restarts from the touchline with a kick that must be taken within four seconds; rehearsed routines create close-range chances.'],
     ['تماس في الثلث الهجومي.', 'Kick-ins in the attacking third.'],
     [
       ['اللاعب ينفذ والكورة ثابتة على الخط ورجله على الخط أو بره.', 'The taker places the ball on the line with his support foot on or behind it.'],
@@ -298,7 +298,7 @@ ALL.push(
       ['الزميل الحر يجري للقائم البعيد أو يستلم على حافة المنطقة.', 'The freed player runs to the back post or receives at the edge of the area.'],
       ['تسديد مباشر أو لمسة تحويل.', 'Shoot first time or deflect.']
     ],
-    [['المدافعين لازم يبعدوا 5 متر.', 'Opponents must be at least 5 m away.'], ['عد الأربع ثواني في دماغك.', 'Count the four seconds in your head.']]),
+    [['المدافعين لازم يبعدوا ٥ متر.', 'Opponents must be at least 5 m away.'], ['عد الأربع ثواني في دماغك.', 'Count the four seconds in your head.']]),
 
   T('futsal_corner', 'futsal', 'set_piece', 'intermediate',
     ['لعبة الركنية', 'Corner kick routine'],
@@ -322,11 +322,11 @@ ALL.push(
       ['لو اتعدى زميل، اللاعب الأقرب يبدّل (سويتش) ويتكلم.', 'If a teammate is beaten, the nearest player switches with a call.'],
       ['الحارس جاهز للكرات الطويلة ورا الضغط.', 'The keeper sweeps long balls played over the press.']
     ],
-    [['القانون: 4 ثواني للحارس في نص ملعبه — الضغط بيستغلها.', 'Law: the keeper has four seconds in his own half — pressing exploits it.']]),
+    [['القانون: ٤ ثواني للحارس في نص ملعبه — الضغط بيستغلها.', 'Law: the keeper has four seconds in his own half — pressing exploits it.']]),
 
   T('futsal_gk_counter', 'futsal', 'transition', 'intermediate',
     ['المرتدة من رمية الحارس', 'Counter from a goalkeeper throw'],
-    ['بعد ما الحارس يمسك الكورة، رمية سريعة ودقيقة للاعب منطلق تعمل 2 ضد 1 أو 3 ضد 2 قبل ما الخصم يرجع.', 'After a save, a quick, accurate throw to a breaking player creates 2 v 1 or 3 v 2 before the opponent recovers.'],
+    ['بعد ما الحارس يمسك الكورة، رمية سريعة ودقيقة للاعب منطلق تعمل ٢ ضد ١ أو ٣ ضد ٢ قبل ما الخصم يرجع.', 'After a save, a quick, accurate throw to a breaking player creates 2 v 1 or 3 v 2 before the opponent recovers.'],
     ['كل ما الخصم يخلص هجمة بعدد كبير.', 'Whenever the opponent finishes an attack with numbers forward.'],
     [
       ['الحارس يمسك الكورة ويرفع راسه على طول.', 'The keeper secures the ball and looks up immediately.'],
@@ -334,7 +334,7 @@ ALL.push(
       ['رمية باليد (فوق الكتف أو دحرجة) قدام اللاعب مش عليه.', 'Throw (overarm or bowled) into the runner’s path, not to his feet.'],
       ['اللاعب يهاجم المرمى وزميل يجري معاه للقائم التاني.', 'The receiver attacks the goal with a teammate running to the far post.']
     ],
-    [['الحارس عنده 4 ثواني بس — قرر بسرعة.', 'The keeper has only four seconds — decide fast.']]),
+    [['الحارس عنده ٤ ثواني بس — قرر بسرعة.', 'The keeper has only four seconds — decide fast.']]),
 
   T('futsal_pivot_play', 'futsal', 'attack', 'intermediate',
     ['اللعب على المحور (بيفوت)', 'Playing through the pivot'],
@@ -352,8 +352,8 @@ ALL.push(
 ALL.push(
   T('water_polo_arc_offence', 'water_polo', 'system', 'beginner',
     ['الهجوم المتساوي: القوس ولاعب السنتر', 'Even-strength arc offence with centre forward'],
-    ['خمسة لاعبين على قوس حوالين منطقة الـ5 متر ولاعب سنتر (هول سيت) قدام المرمى؛ الكورة بتلف على القوس لحد ما تدخل للسنتر أو يبقى في تسديدة مفتوحة.', 'Five players on an arc around the 5 m area with a centre forward (hole set) in front of goal; the ball moves around the arc until it goes into centre or an open shot appears.'],
-    ['الهجوم الأساسي في المواقف المتساوية 6 ضد 6.', 'The standard 6 v 6 half-court offence.'],
+    ['خمسة لاعبين على قوس حوالين منطقة الـ٥ متر ولاعب سنتر (هول سيت) قدام المرمى؛ الكورة بتلف على القوس لحد ما تدخل للسنتر أو يبقى في تسديدة مفتوحة.', 'Five players on an arc around the 5 m area with a centre forward (hole set) in front of goal; the ball moves around the arc until it goes into centre or an open shot appears.'],
+    ['الهجوم الأساسي في المواقف المتساوية ٦ ضد ٦.', 'The standard 6 v 6 half-court offence.'],
     [
       ['السنتر ياخد مكانه قدام المرمى ويثبت المدافع بضهره.', 'The centre forward sets in front of goal, sealing his defender.'],
       ['اللاعبين على القوس يمرروا بسرعة من الجنب للنص وبالعكس.', 'Perimeter players move the ball quickly side to side.'],
@@ -375,7 +375,7 @@ ALL.push(
 
   T('water_polo_drive', 'water_polo', 'attack', 'intermediate',
     ['الدرايف (الاختراق بالسباحة)', 'The drive'],
-    ['لاعب من القوس بيسبق مدافعه بسباحة قوية ناحية الـ2 متر عشان يستلم حر أو يكسب طرد.', 'A perimeter player out-swims his defender toward the 2 m area to receive free or draw an exclusion.'],
+    ['لاعب من القوس بيسبق مدافعه بسباحة قوية ناحية الـ٢ متر عشان يستلم حر أو يكسب طرد.', 'A perimeter player out-swims his defender toward the 2 m area to receive free or draw an exclusion.'],
     ['لما المدافع بيبص على الكورة أو بيساعد على السنتر.', 'When a defender ball-watches or helps on the centre.'],
     [
       ['اعمل حركة وهمية لبره بعدين اسبح لجوه بقوة.', 'Fake outward then sprint inward.'],
@@ -386,14 +386,14 @@ ALL.push(
     [['الدرايف بيفضي مكان لزميلك حتى لو ماستلمتش.', 'A drive clears space for others even without the ball.']]),
 
   T('water_polo_4_2_power_play', 'water_polo', 'set_piece', 'intermediate',
-    ['الزيادة العددية 6 ضد 5 (شكل 4-2)', '6 on 5 power play (4-2)'],
-    ['بعد طرد لاعب من الخصم: اتنين على خط الـ2 متر جنب القائمين وأربعة على خط الـ5 متر، والكورة بتتحرك بسرعة لحد ما لاعب يبقى حر.', 'After an exclusion: two players on the 2 m line by the posts and four on the 5 m line, moving the ball quickly until a shooter is free.'],
+    ['الزيادة العددية ٦ ضد ٥ (شكل ٤-٢)', '6 on 5 power play (4-2)'],
+    ['بعد طرد لاعب من الخصم: اتنين على خط الـ٢ متر جنب القائمين وأربعة على خط الـ٥ متر، والكورة بتتحرك بسرعة لحد ما لاعب يبقى حر.', 'After an exclusion: two players on the 2 m line by the posts and four on the 5 m line, moving the ball quickly until a shooter is free.'],
     ['أثناء وقت الطرد.', 'During the exclusion period.'],
     [
       ['اتنظموا في الشكل بسرعة من غير ما تضيعوا وقت.', 'Set up quickly without wasting time.'],
       ['تمرير سريع على الإيد الناشفة (دراي) بين الأربعة.', 'Fast dry passes among the four outside players.'],
       ['المدافع اللي بيحاول يغطي اتنين هيسيب واحد — مرر له.', 'The defender covering two will leave one — find him.'],
-      ['تسديد من الـ5 متر أو تمريرة للقائم للتحويل السريع.', 'Shoot from 5 m or pass to a post for a quick finish.']
+      ['تسديد من الـ٥ متر أو تمريرة للقائم للتحويل السريع.', 'Shoot from 5 m or pass to a post for a quick finish.']
     ],
     [['مسك الكورة كتير يدي الدفاع وقت يرجع.', 'Holding the ball lets the defence recover.']]),
 
@@ -430,19 +430,19 @@ ALL.push(
       ['اسبح بالراس مرفوعة (سباحة بولو) عشان تشوف الكورة.', 'Swim head-up (polo crawl) to track the ball.'],
       ['هاجم المرمى وزميل يسبح للجهة التانية للتمريرة.', 'Attack the goal while a teammate swims wide for the pass.']
     ],
-    [['أول 3 ضربات ذراع بتحسم السباق.', 'The first three strokes decide the race.']]),
+    [['أول ٣ ضربات ذراع بتحسم السباق.', 'The first three strokes decide the race.']]),
 
   T('water_polo_man_down', 'water_polo', 'defense', 'advanced',
-    ['الدفاع بنقص عددي (5 ضد 6)', 'Man-down defence (5 v 6)'],
+    ['الدفاع بنقص عددي (٥ ضد ٦)', 'Man-down defence (5 v 6)'],
     ['خمسة مدافعين والحارس بيغطوا القوائم ويرفعوا الإيد في خطوط التسديد، وهدفهم يعدّوا وقت الطرد من غير هدف.', 'Five defenders and the keeper cover the posts and raise hands in shooting lanes, aiming to survive the exclusion period.'],
     ['أثناء طرد لاعب من فريقك.', 'While one of your players is excluded.'],
     [
-      ['اتنين يغطوا لاعبي القائمين، والتلاتة التانيين في خط الـ5 متر.', 'Two cover the post players; three defend the 5 m line.'],
+      ['اتنين يغطوا لاعبي القائمين، والتلاتة التانيين في خط الـ٥ متر.', 'Two cover the post players; three defend the 5 m line.'],
       ['كل مدافع يغطي مساحة ناحية الكورة وإيده مرفوعة لقفل جزء من المرمى.', 'Each defender shades toward the ball with a hand up blocking part of the goal.'],
       ['الحارس يغطي الجزء المفتوح ويوجه البلوك.', 'The keeper covers the open side and directs blocks.'],
       ['اللاعب المطرود يرجع بسرعة من منطقة الإعادة ويطلب الكورة للمرتدة لو اتقطعت.', 'The excluded player re-enters quickly from the re-entry area and looks for the counter if possession is won.']
     ],
-    [['البلوك بإيد واحدة — الإيدين = ضربة جزاء لو جوه الـ5 متر.', 'Block with one hand — two hands inside 5 m risks a penalty.']])
+    [['البلوك بإيد واحدة — الإيدين = ضربة جزاء لو جوه الـ٥ متر.', 'Block with one hand — two hands inside 5 m risks a penalty.']])
 );
 
 /* ───────────── بيسبول ───────────── */
@@ -450,7 +450,7 @@ ALL.push(
   T('baseball_sac_bunt', 'baseball', 'attack', 'beginner',
     ['البانت التضحية', 'Sacrifice bunt'],
     ['الضارب يوقف الكورة بالمضرب على الأرض عشان يتقدم العداء قاعدة، حتى لو الضارب نفسه طلع آوت.', 'The batter deadens the ball on the ground to advance a runner one base, accepting that he will probably be out.'],
-    ['عداء على الأولى (أو الأولى والتانية) وأقل من 2 آوت، في مباراة متقاربة محتاج فيها نقطة واحدة.', 'Runner on first (or first and second), fewer than two outs, in a close game where one run matters.'],
+    ['عداء على الأولى (أو الأولى والتانية) وأقل من ٢ آوت، في مباراة متقاربة محتاج فيها نقطة واحدة.', 'Runner on first (or first and second), fewer than two outs, in a close game where one run matters.'],
     [
       ['الضارب يلف جسمه ناحية الرامي بدري والمضرب قدامه في مستوى أعلى منطقة الضرب.', 'Square or pivot toward the pitcher early with the bat level at the top of the zone.'],
       ['اضرب بالكورة على الجزء العلوي من المضرب وارخي الإيدين عشان تموت الكورة.', 'Catch the ball on the barrel with soft hands to deaden it.'],
@@ -485,7 +485,7 @@ ALL.push(
 
   T('baseball_squeeze', 'baseball', 'set_piece', 'advanced',
     ['السكويز بلاي', 'Squeeze play'],
-    ['عداء على التالتة وأقل من 2 آوت: الضارب يعمل بانت والعداء يجري على الهوم بلايت عشان يسجل.', 'Runner on third with fewer than two outs: the batter bunts and the runner races home to score.'],
+    ['عداء على التالتة وأقل من ٢ آوت: الضارب يعمل بانت والعداء يجري على الهوم بلايت عشان يسجل.', 'Runner on third with fewer than two outs: the batter bunts and the runner races home to score.'],
     ['محتاج نقطة واحدة في مباراة متقاربة والضارب بيعرف يعمل بانت.', 'When one run is needed in a tight game and the batter can bunt.'],
     [
       ['سويسايد سكويز: العداء ينطلق مع رمية الرامي والضارب لازم يعمل بانت مهما كانت الرمية.', 'Suicide squeeze: the runner goes on the delivery and the batter must bunt whatever the pitch.'],
@@ -496,9 +496,9 @@ ALL.push(
     [['في السويسايد، لو الضارب فوّت الكورة، العداء غالبًا بيطلع آوت.', 'On a suicide squeeze a missed bunt usually hangs the runner out.']]),
 
   T('baseball_double_play_depth', 'baseball', 'defense', 'intermediate',
-    ['تمركز الدبل بلاي (6-4-3 / 4-6-3)', 'Double-play depth (6-4-3 / 4-6-3)'],
+    ['تمركز الدبل بلاي (٦-٤-٣ / ٤-٦-٣)', 'Double-play depth (6-4-3 / 4-6-3)'],
     ['لاعبي الوسط (الشورت ستوب والسكند بيس) يقربوا خطوتين من القاعدة التانية عشان يخلصوا آوتين في لعبة واحدة من كورة أرضية.', 'The middle infielders shade toward second base to turn two outs on a ground ball.'],
-    ['عداء على الأولى وأقل من 2 آوت.', 'Runner on first with fewer than two outs.'],
+    ['عداء على الأولى وأقل من ٢ آوت.', 'Runner on first with fewer than two outs.'],
     [
       ['الشورت ستوب والسكند بيس يقربوا من القاعدة ويبعدوا شوية عن الهوم.', 'Shortstop and second baseman cheat toward second.'],
       ['اللي يستلم الكورة الأرضية يمرر بسرعة للي بيغطي التانية.', 'The fielder of the grounder feeds the player covering second.'],
@@ -514,7 +514,7 @@ ALL.push(
     [
       ['راجع توزيع ضربات الضارب (سبراي تشارت).', 'Review the hitter’s spray chart.'],
       ['حرّك المدافعين والأوتفيلدرز ناحية جهة السحب.', 'Move infielders and outfielders toward the pull side.'],
-      ['التزم بقانون الدوري: في MLB من 2023 لازم اتنين إنفيلدرز على كل جنب من القاعدة التانية وعلى التراب وقت الرمية.', 'Follow league rules: in MLB since 2023 two infielders must be on each side of second base and on the dirt at the pitch.'],
+      ['التزم بقانون الدوري: في MLB من ٢٠٢٣ لازم اتنين إنفيلدرز على كل جنب من القاعدة التانية وعلى التراب وقت الرمية.', 'Follow league rules: in MLB since 2023 two infielders must be on each side of second base and on the dirt at the pitch.'],
       ['الرامي يرمي رميات تشجع الضارب يضرب ناحية التمركز.', 'Pitch to encourage contact into the shift.']
     ]),
 
@@ -648,7 +648,7 @@ ALL.push(
     [
       ['نطّط الكورة ورا خط الإرسال واضربها عند مستوى الوسط أو أقل في المربع القطري.', 'Bounce the ball behind the service line and strike it at or below waist height into the diagonal box.'],
       ['نوّع: على الزجاج الجانبي، أو على الوسط (ناحية T)، أو على جسم المستقبل.', 'Vary the target: into the side glass, down the middle (the T), or at the receiver’s body.'],
-      ['بعد الضربة اتقدم بسرعة لحد حوالي 2-3 متر من الشبكة.', 'After contact move forward quickly to roughly 2-3 m from the net.'],
+      ['بعد الضربة اتقدم بسرعة لحد حوالي ٢-٣ متر من الشبكة.', 'After contact move forward quickly to roughly 2-3 m from the net.'],
       ['اعمل سبليت ستيب لما المستقبل يضرب وجهز فولي عميق.', 'Split-step as the receiver hits and prepare a deep volley.'],
       ['الفولي الأول للعمق أو للوسط بين الخصمين، مش للزوايا.', 'Play the first volley deep or through the middle, not to the angles.']
     ],
@@ -719,7 +719,7 @@ ALL.push(
     ['خطة مبنية على السيطرة على الشبكة، والصبر في الدفاع، واستهداف أضعف لاعب أو أضعف ضربة عند الخصم.', 'A plan built on owning the net, patience in defence, and targeting the weaker opponent or weaker shot.'],
     ['قبل الماتش وبين الأشواط.', 'Before the match and between games.'],
     [
-      ['في أول 3-4 أشواط حددوا: مين أضعف في البانديخا ومين أضعف من الزجاج.', 'In the first 3-4 games identify who is weaker at the bandeja and who is weaker off the glass.'],
+      ['في أول ٣-٤ أشواط حددوا: مين أضعف في البانديخا ومين أضعف من الزجاج.', 'In the first 3-4 games identify who is weaker at the bandeja and who is weaker off the glass.'],
       ['وجّهوا اللوبات للاعب الأضعف في الضربات فوق الراس.', 'Send lobs to the player weaker overhead.'],
       ['في الشبكة: فولي عميق للوسط والصبر لحد ما تيجي كورة عالية تتسمش.', 'At the net: deep volleys to the middle and patience until a high ball can be smashed.'],
       ['في الدفاع: متخاطروش، لوب وشيكيتا لحد ما تستعيدوا الشبكة.', 'In defence: take no risks, use lobs and chiquitas until you regain the net.'],
@@ -792,7 +792,7 @@ ALL.push(
   T('squash_match_plan', 'squash', 'game_plan', 'advanced',
     ['خطة ماتش اسكواش', 'Squash match plan'],
     ['خطة على حسب نوع الخصم: ضد اللاعب السريع (الريتريفر) العب عمق وصبر، وضد اللاعب الهجومي اقفل الملعب وطوّل الرالي.', 'A plan by opponent type: against a fast retriever play length and patience; against an attacker keep the ball tight and lengthen rallies.'],
-    ['قبل الماتش وبين الأشواط (التسجيل PAR لحد 11).', 'Before the match and between games (PAR scoring to 11).'],
+    ['قبل الماتش وبين الأشواط (التسجيل PAR لحد ١١).', 'Before the match and between games (PAR scoring to 11).'],
     [
       ['في أول شوط ركز على العمق واعرف أضعف ركن عند الخصم.', 'In the first game focus on length and find the opponent’s weakest corner.'],
       ['ضد الخصم السريع: متلعبش دروب بدري، خليه يجري من ورا لقدام بعد ما يتعب.', 'Against a fast player: avoid early drops; make him run front-to-back once tired.'],
@@ -810,7 +810,7 @@ ALL.push(
     ['في الفردي، خصوصًا ضد لاعب ضعيف في السماش أو تحت ضغط.', 'In singles, especially against a weak smasher or under pressure.'],
     [
       ['قف قريب من خط النص على بعد حوالي متر من خط الإرسال القصير.', 'Stand near the centre line about a metre behind the short service line.'],
-      ['اضرب الريشة تحت 1.15 متر من الأرض (قاعدة الارتفاع الثابت) بحركة كاملة لفوق.', 'Strike below 1.15 m from the floor (fixed-height rule) with a full upward swing.'],
+      ['اضرب الريشة تحت ١.١٥ متر من الأرض (قاعدة الارتفاع الثابت) بحركة كاملة لفوق.', 'Strike below 1.15 m from the floor (fixed-height rule) with a full upward swing.'],
       ['وجّهها عالي وعميق للخط الخلفي، في النص أو الزاوية.', 'Send it high and deep to the back line, centre or corner.'],
       ['ارجع على طول لمكان الاستعداد في نص الملعب.', 'Recover immediately to the central base position.']
     ],
@@ -866,8 +866,8 @@ ALL.push(
 
   T('badminton_match_plan', 'badminton', 'game_plan', 'advanced',
     ['خطة ماتش ريشة طائرة', 'Badminton match plan'],
-    ['خطة مبنية على السيطرة على أول 3 ضربات، ومعرفة الجهة الضعيفة للخصم، وإدارة الطاقة في جيمات لحد 21 نقطة.', 'A plan built on controlling the first three shots, finding the weak side, and managing energy over games to 21.'],
-    ['قبل الماتش وفي الاستراحة (عند 11 نقطة وبين الجيمات).', 'Before the match and at intervals (at 11 points and between games).'],
+    ['خطة مبنية على السيطرة على أول ٣ ضربات، ومعرفة الجهة الضعيفة للخصم، وإدارة الطاقة في جيمات لحد ٢١ نقطة.', 'A plan built on controlling the first three shots, finding the weak side, and managing energy over games to 21.'],
+    ['قبل الماتش وفي الاستراحة (عند ١١ نقطة وبين الجيمات).', 'Before the match and at intervals (at 11 points and between games).'],
     [
       ['اختبر الباك هاند الخلفي عند الخصم بدري — غالبًا أضعف جهة.', 'Test the rear backhand early — usually the weakest area.'],
       ['ركّز على الإرسال والرد: متدّيش الخصم كورة سهلة يهاجم بيها.', 'Focus on serve and return: give no easy ball to attack.'],
@@ -884,7 +884,7 @@ ALL.push(
     ['إرسال قصير بقطع (باك سبين) بينط مرتين على ترابيزة الخصم لو اتساب، فبيمنعه من الهجوم ويجبره على دفعة (بوش) طويلة تهاجمها انت بلوب.', 'A short backspin serve that would bounce twice on the opponent’s side, denying an attack and inviting a long push you can loop.'],
     ['أشهر نمط إرسال في كل المستويات.', 'The most common serve pattern at every level.'],
     [
-      ['ارمي الكورة لفوق 16 سم على الأقل من كف مفتوح، والكورة ظاهرة للخصم.', 'Toss the ball at least 16 cm up from an open palm, kept visible to the receiver.'],
+      ['ارمي الكورة لفوق ١٦ سم على الأقل من كف مفتوح، والكورة ظاهرة للخصم.', 'Toss the ball at least 16 cm up from an open palm, kept visible to the receiver.'],
       ['اضرب تحت الكورة بقطع، أول نطة تكون قريبة من الشبكة في ناحيتك.', 'Brush under the ball for backspin with the first bounce near the net on your side.'],
       ['خلي النطة التانية قصيرة قريبة من الشبكة عند الخصم.', 'Keep the second bounce short near the net on the receiver’s side.'],
       ['استنى الدفعة الطويلة واعمل لوب فورهاند (توب سبين) للزاوية أو للكوع.', 'Wait for the long push and play a forehand loop to a corner or the elbow.'],
@@ -941,10 +941,10 @@ ALL.push(
 
   T('table_tennis_match_plan', 'table_tennis', 'game_plan', 'advanced',
     ['خطة ماتش تنس طاولة', 'Table tennis match plan'],
-    ['خطة مبنية على أنماط الإرسال والرد، ومعرفة الجهة الأضعف، وتغيير الإيقاع في أشواط لحد 11 نقطة.', 'A plan built on serve/receive patterns, finding the weaker side, and varying rhythm in games to 11.'],
+    ['خطة مبنية على أنماط الإرسال والرد، ومعرفة الجهة الأضعف، وتغيير الإيقاع في أشواط لحد ١١ نقطة.', 'A plan built on serve/receive patterns, finding the weaker side, and varying rhythm in games to 11.'],
     ['قبل الماتش وفي الوقت المستقطع وبين الأشواط.', 'Before the match, at time-outs and between games.'],
     [
-      ['في أول شوط جرّب 3-4 أنواع إرسال وشوف أنهي واحد بيعمل مشكلة.', 'In game one try 3-4 serve types and note which cause problems.'],
+      ['في أول شوط جرّب ٣-٤ أنواع إرسال وشوف أنهي واحد بيعمل مشكلة.', 'In game one try 3-4 serve types and note which cause problems.'],
       ['كل إرسالين (التبديل) خطط لنمط الكورة التالتة.', 'Plan the third ball for each two-serve block.'],
       ['اعرف الجهة الأضعف (غالبًا الكوع أو الفورهاند الواسع) والعب عليها في النقط المهمة.', 'Find the weaker zone (often the elbow or wide forehand) and use it on key points.'],
       ['لو الخصم بيسيطر على الإيقاع، غيّر: كورة بطيئة بدوران تقيل بعد كورات سريعة.', 'If he controls the tempo, change it: slow heavy spin after fast balls.'],
@@ -955,54 +955,54 @@ ALL.push(
 /* ───────────── خطط السباقات: عدو ───────────── */
 ALL.push(
   T('sprint_100m_phases', 'sprint', 'game_plan', 'beginner',
-    ['خطة سباق 100 متر بالمراحل', '100 m race plan by phases'],
-    ['تقسيم الـ100 متر لمراحل: رد الفعل والانطلاق، التسارع، السرعة القصوى، والحفاظ على السرعة — لكل مرحلة تركيز مختلف.', 'Split the 100 m into phases — reaction and drive, acceleration, maximum velocity and speed maintenance — each with its own focus.'],
+    ['خطة سباق ١٠٠ متر بالمراحل', '100 m race plan by phases'],
+    ['تقسيم الـ١٠٠ متر لمراحل: رد الفعل والانطلاق، التسارع، السرعة القصوى، والحفاظ على السرعة — لكل مرحلة تركيز مختلف.', 'Split the 100 m into phases — reaction and drive, acceleration, maximum velocity and speed maintenance — each with its own focus.'],
     ['في التحضير للسباقات وفي تدريب التكنيك.', 'When preparing for races and in technical training.'],
     [
       ['البلوك والانطلاق: دفع قوي بالرجلين والجسم مايل لقدام، مع أول خطوات قصيرة وقوية.', 'Blocks and drive: push hard with both legs, body inclined forward, first strides short and powerful.'],
-      ['التسارع (حوالي 0-30 متر): الجسم يقوم تدريجيًا والخطوة تطول طبيعي.', 'Acceleration (about 0-30 m): rise progressively as stride length grows naturally.'],
-      ['السرعة القصوى (حوالي 30-60/70 متر): جسم مفرود، ركبة عالية، ورجل تنزل تحت مركز الجسم.', 'Max velocity (about 30-60/70 m): tall posture, high knees, foot striking under the centre of mass.'],
-      ['الحفاظ على السرعة (آخر 30 متر): ارتخاء في الوش والكتاف وحافظ على التردد، متشدش.', 'Speed maintenance (last 30 m): relax face and shoulders and hold frequency — do not strain.'],
+      ['التسارع (حوالي ٠-٣٠ متر): الجسم يقوم تدريجيًا والخطوة تطول طبيعي.', 'Acceleration (about 0-30 m): rise progressively as stride length grows naturally.'],
+      ['السرعة القصوى (حوالي ٣٠-٦٠/٧٠ متر): جسم مفرود، ركبة عالية، ورجل تنزل تحت مركز الجسم.', 'Max velocity (about 30-60/70 m): tall posture, high knees, foot striking under the centre of mass.'],
+      ['الحفاظ على السرعة (آخر ٣٠ متر): ارتخاء في الوش والكتاف وحافظ على التردد، متشدش.', 'Speed maintenance (last 30 m): relax face and shoulders and hold frequency — do not strain.'],
       ['اجري لحد بعد خط النهاية، والجذع (الصدر) هو اللي بيتحسب.', 'Run through the line; the torso is what counts.']
     ],
-    [['اللي بيكسب الـ100 هو اللي بيبطأ أقل في الآخر.', 'The 100 m is won by whoever slows down least at the end.'], ['البداية الخاطئة الأولى = استبعاد.', 'One false start means disqualification.']]),
+    [['اللي بيكسب الـ١٠٠ هو اللي بيبطأ أقل في الآخر.', 'The 100 m is won by whoever slows down least at the end.'], ['البداية الخاطئة الأولى = استبعاد.', 'One false start means disqualification.']]),
 
   T('sprint_400m_distribution', 'sprint', 'game_plan', 'intermediate',
-    ['توزيع الجهد في 400 متر', '400 m effort distribution'],
-    ['الـ400 متر مش عدو كامل من الأول للآخر: انطلاقة سريعة، وسرعة "مريحة وقوية" في الباك ستريت، وحفاظ على التكنيك في آخر 100 متر.', 'The 400 m is not an all-out sprint throughout: a fast start, a strong but relaxed back straight, and holding form over the last 100 m.'],
-    ['لعدائي الـ400 متر في كل المستويات.', 'For 400 m runners at all levels.'],
+    ['توزيع الجهد في ٤٠٠ متر', '400 m effort distribution'],
+    ['الـ٤٠٠ متر مش عدو كامل من الأول للآخر: انطلاقة سريعة، وسرعة "مريحة وقوية" في الباك ستريت، وحفاظ على التكنيك في آخر ١٠٠ متر.', 'The 400 m is not an all-out sprint throughout: a fast start, a strong but relaxed back straight, and holding form over the last 100 m.'],
+    ['لعدائي الـ٤٠٠ متر في كل المستويات.', 'For 400 m runners at all levels.'],
     [
-      ['أول 50-60 متر: انطلاقة قوية زي العدو القصير عشان توصل لسرعتك.', 'First 50-60 m: a strong sprint start to reach speed.'],
-      ['من 60 لـ200 متر: خفّف الشد وحافظ على السرعة بأقل مجهود (ريلاكس).', '60-200 m: ease the tension and hold speed with minimal effort.'],
-      ['من 200 لـ300 متر: زوّد التركيز وابدأ الضغط في المنحنى التاني.', '200-300 m: raise concentration and start pressing through the second bend.'],
-      ['آخر 100 متر: ركّز على حركة الدراعين والركبة ومتسيبش التكنيك ينهار.', 'Last 100 m: drive the arms and knees and keep form from collapsing.'],
-      ['الهدف: النص الأول أسرع من التاني بفرق معقول (غالبًا حوالي 1.5-3 ثانية حسب المستوى).', 'Aim for a first 200 faster than the second by a sensible margin (often about 1.5-3 s depending on level).']
+      ['أول ٥٠-٦٠ متر: انطلاقة قوية زي العدو القصير عشان توصل لسرعتك.', 'First 50-60 m: a strong sprint start to reach speed.'],
+      ['من ٦٠ لـ٢٠٠ متر: خفّف الشد وحافظ على السرعة بأقل مجهود (ريلاكس).', '60-200 m: ease the tension and hold speed with minimal effort.'],
+      ['من ٢٠٠ لـ٣٠٠ متر: زوّد التركيز وابدأ الضغط في المنحنى التاني.', '200-300 m: raise concentration and start pressing through the second bend.'],
+      ['آخر ١٠٠ متر: ركّز على حركة الدراعين والركبة ومتسيبش التكنيك ينهار.', 'Last 100 m: drive the arms and knees and keep form from collapsing.'],
+      ['الهدف: النص الأول أسرع من التاني بفرق معقول (غالبًا حوالي ١.٥-٣ ثانية حسب المستوى).', 'Aim for a first 200 faster than the second by a sensible margin (often about 1.5-3 s depending on level).']
     ],
-    [['اللي بيجري أول 200 بكل قوته بيقع في آخر 80 متر.', 'Going all-out in the first 200 means dying in the last 80.']]),
+    [['اللي بيجري أول ٢٠٠ بكل قوته بيقع في آخر ٨٠ متر.', 'Going all-out in the first 200 means dying in the last 80.']]),
 
   T('sprint_200m_bend', 'sprint', 'game_plan', 'intermediate',
-    ['خطة 200 متر والجري على المنحنى', '200 m plan and bend running'],
-    ['استغلال المنحنى صح في أول 100 متر، والخروج منه بسرعة عالية للمستقيم من غير ما تفقد الإيقاع.', 'Run the bend efficiently in the first 100 m and come off it at high speed into the straight without losing rhythm.'],
-    ['سباقات الـ200 متر.', '200 m races.'],
+    ['خطة ٢٠٠ متر والجري على المنحنى', '200 m plan and bend running'],
+    ['استغلال المنحنى صح في أول ١٠٠ متر، والخروج منه بسرعة عالية للمستقيم من غير ما تفقد الإيقاع.', 'Run the bend efficiently in the first 100 m and come off it at high speed into the straight without losing rhythm.'],
+    ['سباقات الـ٢٠٠ متر.', '200 m races.'],
     [
       ['حط البلوك على الحافة الخارجية للحارة ومتوجه لمماس المنحنى.', 'Set the blocks at the outside edge of the lane, aimed along the tangent of the bend.'],
       ['اجري قريب من الخط الداخلي للحارة من غير ما تدوس عليه.', 'Run close to the inside lane line without stepping on it.'],
       ['ميّل الجسم كله للداخل، والدراع اليمين يعدي قدام الجسم أكتر.', 'Lean the whole body inward; the right arm crosses slightly more.'],
       ['اخرج من المنحنى بتسارع خفيف (Slingshot) وكمّل بنفس التردد.', 'Accelerate gently off the bend (slingshot) and hold frequency.'],
-      ['آخر 50 متر: ريلاكس وحافظ على التكنيك.', 'Last 50 m: stay relaxed and hold form.']
+      ['آخر ٥٠ متر: ريلاكس وحافظ على التكنيك.', 'Last 50 m: stay relaxed and hold form.']
     ],
     [['الدوس على الخط الداخلي للحارة ممكن يسبب استبعاد.', 'Stepping on the inside lane line can lead to disqualification.']]),
 
   T('sprint_4x100_exchange', 'sprint', 'set_piece', 'advanced',
-    ['تسليم العصا في تتابع 4×100', '4x100 relay baton exchange'],
-    ['تسليم العصا وهما الاتنين في سرعة عالية جوه منطقة التسليم (30 متر)، باستخدام علامة انطلاق (Check mark) محسوبة.', 'Pass the baton with both runners at high speed inside the 30 m takeover zone, using a measured check mark.'],
+    ['تسليم العصا في تتابع ٤×١٠٠', '4x100 relay baton exchange'],
+    ['تسليم العصا وهما الاتنين في سرعة عالية جوه منطقة التسليم (٣٠ متر)، باستخدام علامة انطلاق (Check mark) محسوبة.', 'Pass the baton with both runners at high speed inside the 30 m takeover zone, using a measured check mark.'],
     ['تدريب وسباقات التتابع.', 'Relay training and races.'],
     [
       ['المستلم يحدد علامة على الأرض (عدد أقدام محسوب بالتجربة) ويقف عند بداية المنطقة.', 'The receiver places a check mark (a tested number of foot lengths) and starts at the beginning of the zone.'],
       ['لما المسلّم يوصل العلامة، المستلم ينطلق بأقصى تسارع من غير ما يبص لورا.', 'When the incoming runner hits the mark the receiver sprints away at full acceleration without looking back.'],
       ['المسلّم يقول إشارة صوتية ("هب") لما يكون على بعد مناسب.', 'The incoming runner gives a voice call ("hep") when within reach.'],
       ['المستلم يمد إيده لورا (طريقة من تحت أو من فوق) والمسلّم يحط العصا بثبات.', 'The receiver extends the hand back (upsweep or downsweep) and the incoming runner places the baton firmly.'],
-      ['التسليم لازم يخلص جوه منطقة الـ30 متر.', 'The exchange must be completed within the 30 m zone.']
+      ['التسليم لازم يخلص جوه منطقة الـ٣٠ متر.', 'The exchange must be completed within the 30 m zone.']
     ],
     [['أسرع تسليم = الاتنين بنفس السرعة لحظة التسليم.', 'The best exchange happens when both runners are at matching speed.'], ['اتفقوا على الإيدين: اللي بيستلم باليمين بعده بيستلم بالشمال.', 'Alternate hands: right-hand receivers are followed by left-hand receivers.']])
 );
@@ -1010,54 +1010,54 @@ ALL.push(
 /* ───────────── خطط السباقات: مسافات متوسطة ───────────── */
 ALL.push(
   T('middle_dist_800_tactics', 'middle_dist', 'game_plan', 'intermediate',
-    ['تكتيك سباق 800 متر', '800 m race tactics'],
-    ['الـ800 بتبدأ بحارات لأول منحنى، وبعدها المكان في المجموعة والتوقيت هما الأهم. اللفة الأولى عادة أسرع شوية من التانية.', 'The 800 m starts in lanes for the first bend, after which position and timing decide it. The first lap is usually slightly faster than the second.'],
-    ['سباقات الـ800 متر في البطولات.', '800 m championship races.'],
+    ['تكتيك سباق ٨٠٠ متر', '800 m race tactics'],
+    ['الـ٨٠٠ بتبدأ بحارات لأول منحنى، وبعدها المكان في المجموعة والتوقيت هما الأهم. اللفة الأولى عادة أسرع شوية من التانية.', 'The 800 m starts in lanes for the first bend, after which position and timing decide it. The first lap is usually slightly faster than the second.'],
+    ['سباقات الـ٨٠٠ متر في البطولات.', '800 m championship races.'],
     [
-      ['أول 100 متر في حارتك: انطلاقة سريعة من غير مبالغة.', 'First 100 m in lanes: a quick start without overdoing it.'],
+      ['أول ١٠٠ متر في حارتك: انطلاقة سريعة من غير مبالغة.', 'First 100 m in lanes: a quick start without overdoing it.'],
       ['عند خط الكسر (Break line) ادخل للحارة الأولى بزاوية تدريجية من غير ما تقطع حد.', 'At the break line move in gradually toward lane one without cutting anyone off.'],
-      ['خد مكان في الكتف الخارجي للحارة الأولى أو التانية، في أول 3-4 عدائين.', 'Sit on the outside shoulder of lane one or in lane two, within the first 3-4 runners.'],
-      ['عند الـ500-600 متر اتأكد إنك مش محبوس (Boxed in) وجاهز تتحرك.', 'At 500-600 m make sure you are not boxed in and ready to move.'],
-      ['ابدأ الهجمة في آخر 200-150 متر وحافظ عليها لحد الخط.', 'Launch your kick over the last 200-150 m and hold it to the line.']
+      ['خد مكان في الكتف الخارجي للحارة الأولى أو التانية، في أول ٣-٤ عدائين.', 'Sit on the outside shoulder of lane one or in lane two, within the first 3-4 runners.'],
+      ['عند الـ٥٠٠-٦٠٠ متر اتأكد إنك مش محبوس (Boxed in) وجاهز تتحرك.', 'At 500-600 m make sure you are not boxed in and ready to move.'],
+      ['ابدأ الهجمة في آخر ٢٠٠-١٥٠ متر وحافظ عليها لحد الخط.', 'Launch your kick over the last 200-150 m and hold it to the line.']
     ],
-    [['الجري في الحارة التانية طول السباق = مسافة زيادة.', 'Running wide in lane two the whole race adds distance.'], ['اللفة الأولى السريعة جدًا بتدفع تمنها في آخر 150 متر.', 'An overly fast first lap is paid for in the last 150 m.']]),
+    [['الجري في الحارة التانية طول السباق = مسافة زيادة.', 'Running wide in lane two the whole race adds distance.'], ['اللفة الأولى السريعة جدًا بتدفع تمنها في آخر ١٥٠ متر.', 'An overly fast first lap is paid for in the last 150 m.']]),
 
   T('middle_dist_1500_sit_kick', 'middle_dist', 'game_plan', 'advanced',
-    ['1500 متر: القعدة والهجمة الأخيرة', '1500 m: sit-and-kick'],
-    ['في السباقات التكتيكية البطيئة، العداء صاحب السرعة النهائية بيقعد في المجموعة ويحافظ على طاقته وبيهجم في آخر 300-200 متر.', 'In slow tactical races, a runner with a strong finish sits in the pack, saves energy and kicks over the last 300-200 m.'],
+    ['١٥٠٠ متر: القعدة والهجمة الأخيرة', '1500 m: sit-and-kick'],
+    ['في السباقات التكتيكية البطيئة، العداء صاحب السرعة النهائية بيقعد في المجموعة ويحافظ على طاقته وبيهجم في آخر ٣٠٠-٢٠٠ متر.', 'In slow tactical races, a runner with a strong finish sits in the pack, saves energy and kicks over the last 300-200 m.'],
     ['لما تكون أسرع في آخر السباق من منافسينك والإيقاع بطيء.', 'When your finishing speed exceeds your rivals’ and the pace is slow.'],
     [
       ['ابدأ في نص المجموعة الأول، قريب من الحارة الأولى أو الكتف الخارجي.', 'Settle in the front half of the pack near lane one or on the outside shoulder.'],
       ['ادخر طاقتك: متقودش ومتغيرش مكانك كتير.', 'Save energy: do not lead or change position too often.'],
-      ['قبل الجرس (آخر لفة) اتقدم لأول 3-4 واتأكد إن قدامك طريق مفتوح.', 'Before the bell move into the top 3-4 with a clear path ahead.'],
-      ['هاجم في آخر 300-200 متر ببناء السرعة تدريجيًا لحد المستقيم الأخير.', 'Kick over the last 300-200 m, building speed into the home straight.'],
+      ['قبل الجرس (آخر لفة) اتقدم لأول ٣-٤ واتأكد إن قدامك طريق مفتوح.', 'Before the bell move into the top 3-4 with a clear path ahead.'],
+      ['هاجم في آخر ٣٠٠-٢٠٠ متر ببناء السرعة تدريجيًا لحد المستقيم الأخير.', 'Kick over the last 300-200 m, building speed into the home straight.'],
       ['في المستقيم الأخير: ركز على الدراعين والتكنيك.', 'In the home straight: drive the arms and hold form.']
     ],
     [['الخطة دي بتفشل لو السباق سريع من أوله — جهز خطة بديلة.', 'This plan fails in a fast race from the gun — have a backup.']]),
 
   T('middle_dist_1500_front_run', 'middle_dist', 'game_plan', 'advanced',
-    ['1500 متر: القيادة من الأمام', '1500 m: front-running'],
+    ['١٥٠٠ متر: القيادة من الأمام', '1500 m: front-running'],
     ['العداء القوي في التحمل والضعيف في السرعة النهائية بيقود بإيقاع عالي وثابت عشان "يقتل" الهجمة الأخيرة عند المنافسين.', 'A runner with strong endurance but a weaker kick leads at a high, steady pace to blunt rivals’ finishing speed.'],
-    ['لما منافسينك أسرع منك في آخر 200 متر.', 'When rivals have a faster last 200 m than you.'],
+    ['لما منافسينك أسرع منك في آخر ٢٠٠ متر.', 'When rivals have a faster last 200 m than you.'],
     [
-      ['حدد سرعة اللفة المستهدفة قبل السباق (زمن الـ400 متر).', 'Set a target lap time (400 m split) before the race.'],
-      ['خد القيادة بعد أول 100-200 متر من غير انطلاقة مجنونة.', 'Take the lead after 100-200 m without a reckless start.'],
+      ['حدد سرعة اللفة المستهدفة قبل السباق (زمن الـ٤٠٠ متر).', 'Set a target lap time (400 m split) before the race.'],
+      ['خد القيادة بعد أول ١٠٠-٢٠٠ متر من غير انطلاقة مجنونة.', 'Take the lead after 100-200 m without a reckless start.'],
       ['ثبّت الإيقاع اللفة بلفة، ومتبطأش في اللفة التالتة (الأصعب ذهنيًا).', 'Hold the pace lap by lap and do not slow on the third lap (the hardest mentally).'],
-      ['زوّد السرعة تدريجيًا من 600-400 متر قبل النهاية عشان تبعد المجموعة.', 'Wind up progressively from 600-400 m out to stretch the field.'],
-      ['آخر 200: حافظ على التكنيك وماتبصش ورا.', 'Last 200: hold form and do not look back.']
+      ['زوّد السرعة تدريجيًا من ٦٠٠-٤٠٠ متر قبل النهاية عشان تبعد المجموعة.', 'Wind up progressively from 600-400 m out to stretch the field.'],
+      ['آخر ٢٠٠: حافظ على التكنيك وماتبصش ورا.', 'Last 200: hold form and do not look back.']
     ],
     [['اللفة التالتة هي اللي بتكسب أو بتخسر خطة القيادة.', 'The third lap makes or breaks a front-running plan.']]),
 
   T('middle_dist_5000_even', 'middle_dist', 'game_plan', 'intermediate',
-    ['3000 موانع و5000 متر: الإيقاع الثابت', 'Steeplechase and 5000 m: even pacing'],
+    ['٣٠٠٠ موانع و٥٠٠٠ متر: الإيقاع الثابت', 'Steeplechase and 5000 m: even pacing'],
     ['في المسافات الأطول، الإيقاع الثابت أو التصاعدي البسيط هو الأكفأ في استهلاك الطاقة، مع تكنيك اقتصادي على الموانع في الموانع.', 'Over longer track distances even or slightly negative pacing is the most economical, with efficient hurdling in the steeplechase.'],
-    ['سباقات 3000 م موانع و5000 متر للمستويات المتوسطة.', '3000 m steeplechase and 5000 m races for intermediate runners.'],
+    ['سباقات ٣٠٠٠ م موانع و٥٠٠٠ متر للمستويات المتوسطة.', '3000 m steeplechase and 5000 m races for intermediate runners.'],
     [
-      ['احسب زمن اللفة المستهدف من هدفك النهائي (مثلًا 5000 في 18 دقيقة = حوالي 86 ثانية للفة).', 'Calculate the target lap from the goal time (e.g. 5000 m in 18:00 is about 86 s per lap).'],
-      ['أول لفة: متكونش أسرع من الهدف بأكتر من 1-2 ثانية.', 'First lap: no more than 1-2 s faster than target.'],
+      ['احسب زمن اللفة المستهدف من هدفك النهائي (مثلًا ٥٠٠٠ في ١٨ دقيقة = حوالي ٨٦ ثانية للفة).', 'Calculate the target lap from the goal time (e.g. 5000 m in 18:00 is about 86 s per lap).'],
+      ['أول لفة: متكونش أسرع من الهدف بأكتر من ١-٢ ثانية.', 'First lap: no more than 1-2 s faster than target.'],
       ['في الموانع: خلي خطواتك تتظبط قبل الحاجز بدري، واستخدم القدم على حاجز الماية.', 'In the steeple: adjust stride early before each barrier and step on the water jump barrier.'],
       ['من نص السباق: ثبّت أو اقفل الفرق لو متأخر شوية.', 'From halfway: hold pace or close small gaps.'],
-      ['آخر 400-800 متر: زوّد تدريجيًا.', 'Last 400-800 m: increase progressively.']
+      ['آخر ٤٠٠-٨٠٠ متر: زوّد تدريجيًا.', 'Last 400-800 m: increase progressively.']
     ])
 );
 
@@ -1065,25 +1065,25 @@ ALL.push(
 ALL.push(
   T('marathon_even_negative', 'marathon', 'game_plan', 'intermediate',
     ['ماراثون بإيقاع ثابت أو نص تاني أسرع', 'Marathon even or negative-split plan'],
-    ['أكتر خطة آمنة للماراثون: النص الأول بنفس سرعة الهدف أو أبطأ شوية، والنص التاني ثابت أو أسرع، عشان تتجنب "الحيطة" بعد الكيلو 30.', 'The safest marathon plan: first half at or slightly slower than goal pace, second half even or faster, to avoid hitting the wall after 30 km.'],
+    ['أكتر خطة آمنة للماراثون: النص الأول بنفس سرعة الهدف أو أبطأ شوية، والنص التاني ثابت أو أسرع، عشان تتجنب "الحيطة" بعد الكيلو ٣٠.', 'The safest marathon plan: first half at or slightly slower than goal pace, second half even or faster, to avoid hitting the wall after 30 km.'],
     ['لمعظم العدائين، خصوصًا في أول ماراثون أو بهدف زمني.', 'For most runners, especially a first marathon or a time goal.'],
     [
-      ['حدد سرعة الهدف من سباق حديث (نص ماراثون أو 10 كم) ومن تمارينك الطويلة.', 'Set goal pace from a recent half marathon or 10 km and your long runs.'],
-      ['أول 5 كم: أبطأ من الهدف بـ5-10 ثواني في الكيلو — الزحمة والحماس بيخدعوك.', 'First 5 km: 5-10 s per km slower than goal — crowds and adrenaline deceive.'],
-      ['من 5 لـ30 كم: ثبّت سرعة الهدف واتبع الجهد مش الساعة بس في الطلعات.', '5-30 km: lock in goal pace, running by effort rather than the watch on hills.'],
-      ['من 30 كم: لو حاسس كويس زوّد شوية تدريجيًا؛ لو لأ، ثبّت الإيقاع.', 'From 30 km: if you feel good increase gradually; if not, hold steady.'],
-      ['آخر 2 كم: اديها كل اللي فاضل.', 'Final 2 km: empty the tank.']
+      ['حدد سرعة الهدف من سباق حديث (نص ماراثون أو ١٠ كم) ومن تمارينك الطويلة.', 'Set goal pace from a recent half marathon or 10 km and your long runs.'],
+      ['أول ٥ كم: أبطأ من الهدف بـ٥-١٠ ثواني في الكيلو — الزحمة والحماس بيخدعوك.', 'First 5 km: 5-10 s per km slower than goal — crowds and adrenaline deceive.'],
+      ['من ٥ لـ٣٠ كم: ثبّت سرعة الهدف واتبع الجهد مش الساعة بس في الطلعات.', '5-30 km: lock in goal pace, running by effort rather than the watch on hills.'],
+      ['من ٣٠ كم: لو حاسس كويس زوّد شوية تدريجيًا؛ لو لأ، ثبّت الإيقاع.', 'From 30 km: if you feel good increase gradually; if not, hold steady.'],
+      ['آخر ٢ كم: اديها كل اللي فاضل.', 'Final 2 km: empty the tank.']
     ],
     [['ثانية زيادة بدري = دقايق ضايعة في الآخر.', 'Seconds banked early become minutes lost late.']]),
 
   T('marathon_fueling_plan', 'marathon', 'game_plan', 'intermediate',
     ['خطة التغذية والسوائل أثناء الماراثون', 'Marathon fueling and hydration plan'],
-    ['خطة كربوهيدرات وسوائل متجربة قبل السباق، بتأخر نفاد الجليكوجين وبتحافظ على السرعة في آخر 10 كم.', 'A rehearsed carbohydrate and fluid plan that delays glycogen depletion and protects pace in the last 10 km.'],
+    ['خطة كربوهيدرات وسوائل متجربة قبل السباق، بتأخر نفاد الجليكوجين وبتحافظ على السرعة في آخر ١٠ كم.', 'A rehearsed carbohydrate and fluid plan that delays glycogen depletion and protects pace in the last 10 km.'],
     ['أي ماراثون، وخصوصًا لو هيستغرق أكتر من ساعتين ونص.', 'Every marathon, especially over about 2.5 hours.'],
     [
-      ['آخر 2-3 أيام قبل السباق: زوّد الكربوهيدرات (تحميل حوالي 7-10 جم/كجم يوميًا).', 'In the final 2-3 days: increase carbohydrate (loading about 7-10 g/kg per day).'],
-      ['فطار السباق قبل 3-4 ساعات: كربوهيدرات سهلة الهضم قليلة الدهون والألياف.', 'Race breakfast 3-4 hours before: easily digested carbohydrate, low in fat and fibre.'],
-      ['أثناء السباق: 30-60 جم كربوهيدرات في الساعة، وممكن لحد 90 جم لو متدرب عليها (جل كل 20-30 دقيقة تقريبًا).', 'During the race: 30-60 g carbohydrate per hour, up to 90 g if gut-trained (a gel every 20-30 min approx.).'],
+      ['آخر ٢-٣ أيام قبل السباق: زوّد الكربوهيدرات (تحميل حوالي ٧-١٠ جم/كجم يوميًا).', 'In the final 2-3 days: increase carbohydrate (loading about 7-10 g/kg per day).'],
+      ['فطار السباق قبل ٣-٤ ساعات: كربوهيدرات سهلة الهضم قليلة الدهون والألياف.', 'Race breakfast 3-4 hours before: easily digested carbohydrate, low in fat and fibre.'],
+      ['أثناء السباق: ٣٠-٦٠ جم كربوهيدرات في الساعة، وممكن لحد ٩٠ جم لو متدرب عليها (جل كل ٢٠-٣٠ دقيقة تقريبًا).', 'During the race: 30-60 g carbohydrate per hour, up to 90 g if gut-trained (a gel every 20-30 min approx.).'],
       ['اشرب حسب العطش والجو، ومتشربش ماية بزيادة عن اللي بتفقده.', 'Drink to thirst and conditions; do not drink more than you lose.'],
       ['في الحر: إلكتروليتات (صوديوم) وتبريد بالماية على الراس والرقبة.', 'In heat: add electrolytes (sodium) and cool with water on head and neck.']
     ],
@@ -1094,7 +1094,7 @@ ALL.push(
     ['في الجو الحار أو المسار الصعب لازم تعدّل سرعة الهدف وتجري بالجهد، مش تصمم على رقم الساعة.', 'In heat or on a hilly course, adjust goal pace and run by effort rather than insisting on watch numbers.'],
     ['سباقات الصيف أو المسارات فيها طلعات كتير.', 'Summer races or hilly courses.'],
     [
-      ['بص على توقع الطقس: كل ما الحرارة والرطوبة تزيد، بطّأ الهدف (مثلًا 1-3% أو أكتر في الحر الشديد).', 'Check the forecast: as heat and humidity rise, slow the goal (e.g. 1-3% or more in severe heat).'],
+      ['بص على توقع الطقس: كل ما الحرارة والرطوبة تزيد، بطّأ الهدف (مثلًا ١-٣٪ أو أكتر في الحر الشديد).', 'Check the forecast: as heat and humidity rise, slow the goal (e.g. 1-3% or more in severe heat).'],
       ['في الطلعات: حافظ على الجهد وقصّر الخطوة، متحاولش تحافظ على نفس السرعة.', 'On climbs: hold effort and shorten stride rather than holding pace.'],
       ['في النزلات: خطوة سريعة وخفيفة واستعيد الوقت من غير ما تفرمل بزيادة.', 'On descents: quick light steps; regain time without braking hard.'],
       ['استخدم معدل ضربات القلب أو الإحساس بالمجهود كمرجع أساسي.', 'Use heart rate or perceived exertion as the main guide.']
@@ -1105,27 +1105,27 @@ ALL.push(
 /* ───────────── خطط السباقات: جري ───────────── */
 ALL.push(
   T('running_5k_plan', 'running', 'game_plan', 'beginner',
-    ['خطة سباق 5 كيلو', '5 km race plan'],
-    ['الـ5 كيلو سباق سريع: بداية محكومة، إيقاع ثابت قوي في النص، وهجمة في آخر كيلو.', 'The 5 km is fast: a controlled start, a strong steady middle, and a push over the final kilometre.'],
-    ['سباقات 5 كم والباركرن واختبارات الأداء.', '5 km races, parkruns and time trials.'],
+    ['خطة سباق ٥ كيلو', '5 km race plan'],
+    ['الـ٥ كيلو سباق سريع: بداية محكومة، إيقاع ثابت قوي في النص، وهجمة في آخر كيلو.', 'The 5 km is fast: a controlled start, a strong steady middle, and a push over the final kilometre.'],
+    ['سباقات ٥ كم والباركرن واختبارات الأداء.', '5 km races, parkruns and time trials.'],
     [
-      ['إحماء 10-15 دقيقة جري خفيف مع 3-4 تسارعات قصيرة.', 'Warm up 10-15 min easy running plus 3-4 short strides.'],
-      ['الكيلو الأول: بسرعة الهدف أو أبطأ بـ2-3 ثواني — متجريش مع الزحمة.', 'Km 1: at goal pace or 2-3 s slower — do not chase the crowd.'],
-      ['الكيلو 2-3: ثبّت الإيقاع، والكيلو التالت هو الأصعب ذهنيًا.', 'Km 2-3: hold the rhythm; km 3 is the toughest mentally.'],
-      ['الكيلو 4: ابدأ زوّد شوية.', 'Km 4: begin to lift.'],
-      ['آخر 500-400 متر: سرعة نهائية.', 'Last 400-500 m: finishing sprint.']
+      ['إحماء ١٠-١٥ دقيقة جري خفيف مع ٣-٤ تسارعات قصيرة.', 'Warm up 10-15 min easy running plus 3-4 short strides.'],
+      ['الكيلو الأول: بسرعة الهدف أو أبطأ بـ٢-٣ ثواني — متجريش مع الزحمة.', 'Km 1: at goal pace or 2-3 s slower — do not chase the crowd.'],
+      ['الكيلو ٢-٣: ثبّت الإيقاع، والكيلو التالت هو الأصعب ذهنيًا.', 'Km 2-3: hold the rhythm; km 3 is the toughest mentally.'],
+      ['الكيلو ٤: ابدأ زوّد شوية.', 'Km 4: begin to lift.'],
+      ['آخر ٥٠٠-٤٠٠ متر: سرعة نهائية.', 'Last 400-500 m: finishing sprint.']
     ]),
 
   T('running_10k_half_plan', 'running', 'game_plan', 'intermediate',
-    ['خطة 10 كيلو ونص ماراثون', '10 km and half marathon plan'],
-    ['إيقاع ثابت قريب من العتبة اللاكتيكية في الـ10 كم، وأبطأ شوية في نص الماراثون، مع نص تاني ثابت أو أسرع.', 'Steady running near lactate threshold for 10 km and slightly below it for the half marathon, with an even or faster second half.'],
-    ['سباقات 10 كم و21.1 كم.', '10 km and 21.1 km races.'],
+    ['خطة ١٠ كيلو ونص ماراثون', '10 km and half marathon plan'],
+    ['إيقاع ثابت قريب من العتبة اللاكتيكية في الـ١٠ كم، وأبطأ شوية في نص الماراثون، مع نص تاني ثابت أو أسرع.', 'Steady running near lactate threshold for 10 km and slightly below it for the half marathon, with an even or faster second half.'],
+    ['سباقات ١٠ كم و٢١.١ كم.', '10 km and 21.1 km races.'],
     [
-      ['حدد السرعة من اختبار أو سباق حديث (مثلًا من زمن 5 كم).', 'Set pace from a recent test or race (e.g. a 5 km time).'],
-      ['أول 2-3 كم: أبطأ من الهدف شوية لحد ما تدخل في الإيقاع.', 'First 2-3 km: slightly slower than goal until you settle.'],
+      ['حدد السرعة من اختبار أو سباق حديث (مثلًا من زمن ٥ كم).', 'Set pace from a recent test or race (e.g. a 5 km time).'],
+      ['أول ٢-٣ كم: أبطأ من الهدف شوية لحد ما تدخل في الإيقاع.', 'First 2-3 km: slightly slower than goal until you settle.'],
       ['النص: ثبّت الجهد واستخدم عدائين في نفس سرعتك تمشي وراهم.', 'Middle: lock the effort and tuck in with runners at your pace.'],
-      ['في نص الماراثون: كربوهيدرات بسيطة (جل) عند حوالي 8-10 كم و15 كم لو هتجري أكتر من ساعة ونص.', 'In the half: simple carbs (a gel) around 8-10 km and 15 km if running over about 90 min.'],
-      ['آخر 2-3 كم: زوّد تدريجيًا.', 'Last 2-3 km: build progressively.']
+      ['في نص الماراثون: كربوهيدرات بسيطة (جل) عند حوالي ٨-١٠ كم و١٥ كم لو هتجري أكتر من ساعة ونص.', 'In the half: simple carbs (a gel) around 8-10 km and 15 km if running over about 90 min.'],
+      ['آخر ٢-٣ كم: زوّد تدريجيًا.', 'Last 2-3 km: build progressively.']
     ]),
 
   T('running_cross_country', 'running', 'game_plan', 'intermediate',
@@ -1146,12 +1146,12 @@ ALL.push(
 ALL.push(
   T('cycling_drafting_peloton', 'cycling', 'game_plan', 'beginner',
     ['الدرافت والتمركز في البيلوتون', 'Drafting and positioning in the peloton'],
-    ['الركوب ورا دراج تاني مباشرة بيوفر جزء كبير من المجهود (ممكن 30% أو أكتر في السرعات العالية)، فالمكان الصح في المجموعة بيحافظ على طاقتك للحظات الحاسمة.', 'Riding directly behind another rider saves a large share of effort (30% or more at high speed), so good positioning in the bunch saves energy for decisive moments.'],
+    ['الركوب ورا دراج تاني مباشرة بيوفر جزء كبير من المجهود (ممكن ٣٠٪ أو أكتر في السرعات العالية)، فالمكان الصح في المجموعة بيحافظ على طاقتك للحظات الحاسمة.', 'Riding directly behind another rider saves a large share of effort (30% or more at high speed), so good positioning in the bunch saves energy for decisive moments.'],
     ['سباقات الطريق الجماعية والتدريب في مجموعات.', 'Mass-start road races and group rides.'],
     [
       ['اركب على بعد نص متر لمتر من العجلة اللي قدامك، ومتخليش عجلتك الأمامية تتداخل جنب عجلته.', 'Ride half a metre to a metre behind the wheel ahead and never overlap your front wheel beside it.'],
       ['في الريح الجانبية: اتحرك للجهة اللي ضد الريح (الإيشلون).', 'In crosswinds: shift to the sheltered side of the rider ahead (echelon).'],
-      ['خليك في أول 20-30 دراج قبل الطلعات والمنحنيات والممرات الضيقة.', 'Stay in the first 20-30 riders before climbs, corners and narrow sections.'],
+      ['خليك في أول ٢٠-٣٠ دراج قبل الطلعات والمنحنيات والممرات الضيقة.', 'Stay in the first 20-30 riders before climbs, corners and narrow sections.'],
       ['متقضيش وقت في المقدمة في الريح إلا لو ده دورك أو خطة الفريق.', 'Do not spend time on the front in the wind unless it is your turn or the team plan.'],
       ['اشرب وكل بانتظام في الأوقات الهادية.', 'Eat and drink regularly in calm periods.']
     ],
@@ -1164,20 +1164,20 @@ ALL.push(
     [
       ['اختار اللحظة: بعد مطاردة لسه خالصة، أو في طلعة، أو في الريح الجانبية.', 'Pick the moment: just after a chase ends, on a climb, or in a crosswind.'],
       ['اهجم من ورا شوية ومن الجنب عشان تاخد سرعة قبل ما حد يلحق عجلتك.', 'Attack from slightly behind and to the side to gain speed before anyone can take your wheel.'],
-      ['ادفع بقوة عالية جدًا لـ30-60 ثانية لحد ما تفتح فجوة.', 'Ride very hard for 30-60 s to open a gap.'],
-      ['لو اتكونت مجموعة: اتبادلوا القيادة بانتظام (كل واحد 10-30 ثانية).', 'If a group forms, share turns regularly (10-30 s each).'],
+      ['ادفع بقوة عالية جدًا لـ٣٠-٦٠ ثانية لحد ما تفتح فجوة.', 'Ride very hard for 30-60 s to open a gap.'],
+      ['لو اتكونت مجموعة: اتبادلوا القيادة بانتظام (كل واحد ١٠-٣٠ ثانية).', 'If a group forms, share turns regularly (10-30 s each).'],
       ['في آخر كيلومترات: اعرف مين أسرع منك في السبرنت وخطط تهرب منه.', 'In the final kilometres: know who outsprints you and plan to drop him.']
     ],
     [['الهجوم من مقدمة المجموعة سهل يتلحق.', 'Attacking from the front is easy to follow.']]),
 
   T('cycling_sprint_leadout', 'cycling', 'set_piece', 'advanced',
     ['قطار السبرنت (الليد أوت)', 'Sprint lead-out train'],
-    ['زملاء الفريق بيركبوا في خط واحد بسرعة عالية جدًا في آخر الكيلومترات، وكل واحد يسحب ويطلع لحد ما السبرنتر يطلق في آخر 200-150 متر.', 'Teammates ride in a line at very high speed in the final kilometres, each pulling then peeling off, until the sprinter launches in the last 200-150 m.'],
+    ['زملاء الفريق بيركبوا في خط واحد بسرعة عالية جدًا في آخر الكيلومترات، وكل واحد يسحب ويطلع لحد ما السبرنتر يطلق في آخر ٢٠٠-١٥٠ متر.', 'Teammates ride in a line at very high speed in the final kilometres, each pulling then peeling off, until the sprinter launches in the last 200-150 m.'],
     ['نهايات السباقات المستوية.', 'Flat race finishes.'],
     [
-      ['من حوالي 3-5 كم: الفريق يتجمع في مقدمة البيلوتون.', 'From about 3-5 km out: the team assembles at the front.'],
+      ['من حوالي ٣-٥ كم: الفريق يتجمع في مقدمة البيلوتون.', 'From about 3-5 km out: the team assembles at the front.'],
       ['كل دراج يسحب بأقصى ما عنده لمسافة محددة ويطلع على الجنب.', 'Each rider pulls flat out for a set distance then peels aside.'],
-      ['آخر لاعب قبل السبرنتر (الليد أوت مان) يوصله لحوالي 200 متر.', 'The last man delivers the sprinter to about 200 m.'],
+      ['آخر لاعب قبل السبرنتر (الليد أوت مان) يوصله لحوالي ٢٠٠ متر.', 'The last man delivers the sprinter to about 200 m.'],
       ['السبرنتر يطلق وهو قاعد على العجلة ويقف للسبرنت في التوقيت الصح.', 'The sprinter launches from the wheel and stands to sprint at the right moment.'],
       ['خلي خطك مستقيم — تغيير الخط المفاجئ ممنوع وخطير.', 'Hold your line — sudden deviations are illegal and dangerous.']
     ]),
@@ -1187,11 +1187,11 @@ ALL.push(
     ['توزيع الباور بشكل ثابت مع تعديلات بسيطة للطلعات والريح، وتجنب الانطلاق بقوة زيادة في أول دقايق.', 'Even power distribution with small adjustments for climbs and wind, avoiding an over-hard first few minutes.'],
     ['سباقات التايم ترايل الفردي ومراحل الترايثلون من غير درافت.', 'Individual time trials and non-drafting triathlon bike legs.'],
     [
-      ['حدد الباور المستهدف من الـFTP (مثلًا حوالي 95-105% في سباق 20-40 دقيقة).', 'Set target power from FTP (e.g. about 95-105% for a 20-40 min effort).'],
-      ['أول 2-3 دقايق: متعديش الهدف — الأدرينالين بيخليك تحس إنه سهل.', 'First 2-3 min: do not exceed target — adrenaline makes it feel easy.'],
-      ['في الطلعات والريح المعاكس: زوّد الباور 5-10%.', 'Uphill and into the wind: raise power 5-10%.'],
+      ['حدد الباور المستهدف من الـFTP (مثلًا حوالي ٩٥-١٠٥٪ في سباق ٢٠-٤٠ دقيقة).', 'Set target power from FTP (e.g. about 95-105% for a 20-40 min effort).'],
+      ['أول ٢-٣ دقايق: متعديش الهدف — الأدرينالين بيخليك تحس إنه سهل.', 'First 2-3 min: do not exceed target — adrenaline makes it feel easy.'],
+      ['في الطلعات والريح المعاكس: زوّد الباور ٥-١٠٪.', 'Uphill and into the wind: raise power 5-10%.'],
       ['في النزلات والريح من ورا: قلل شوية وحافظ على الوضع الإيرو.', 'Downhill and with tailwind: ease slightly and hold the aero position.'],
-      ['آخر 5 دقايق: ادي كل اللي فاضل.', 'Last 5 min: empty the tank.']
+      ['آخر ٥ دقايق: ادي كل اللي فاضل.', 'Last 5 min: empty the tank.']
     ],
     [['الوضع الإيروديناميكي بيوفر أكتر من أي حاجة تانية في السرعات العالية.', 'At high speed aero position saves more than anything else.']])
 );
@@ -1216,11 +1216,11 @@ ALL.push(
     ['تحول سريع للجري مع إدارة إحساس "رجلين الطوب" في أول كيلو.', 'A quick change to running while managing the "brick legs" feeling in the first kilometre.'],
     ['كل سباقات الترايثلون.', 'Every triathlon.'],
     [
-      ['آخر 1-2 كم في العجلة: تردد بدال أعلى وباور أقل شوية عشان تجهز رجليك.', 'Last 1-2 km on the bike: spin a higher cadence at slightly lower power to prepare the legs.'],
+      ['آخر ١-٢ كم في العجلة: تردد بدال أعلى وباور أقل شوية عشان تجهز رجليك.', 'Last 1-2 km on the bike: spin a higher cadence at slightly lower power to prepare the legs.'],
       ['انزل قبل خط النزول واجري بالعجلة لمكانك.', 'Dismount before the dismount line and run the bike to your spot.'],
       ['علّق العجلة الأول وبعدين افتح الخوذة.', 'Rack the bike first, then unfasten the helmet.'],
       ['البس جزمة الجري (بأربطة مطاطة سريعة) وخد الكاب ورقم السباق وانت ماشي.', 'Put on running shoes (elastic laces) and grab cap and race belt on the move.'],
-      ['أول 1-2 كم في الجري: خطوة قصيرة وتردد عالي وأبطأ شوية من الهدف.', 'First 1-2 km of the run: short, quick steps, slightly slower than goal.']
+      ['أول ١-٢ كم في الجري: خطوة قصيرة وتردد عالي وأبطأ شوية من الهدف.', 'First 1-2 km of the run: short, quick steps, slightly slower than goal.']
     ]),
 
   T('triathlon_race_pacing', 'triathlon', 'game_plan', 'intermediate',
@@ -1229,8 +1229,8 @@ ALL.push(
     ['سباقات سبرنت وأوليمبي ونص آيرون مان وآيرون مان.', 'Sprint, Olympic, 70.3 and full-distance races.'],
     [
       ['السباحة: ابدأ في مكان يناسب مستواك، ولاقي رجلين سباح أسرع شوية تمشي وراه (الدرافت مسموح في السباحة).', 'Swim: start where your level fits and find faster feet to draft (drafting is allowed in the swim).'],
-      ['العجلة: الجهد حسب المسافة — تقريبًا 85-95% FTP في السبرنت، 75-85% في نص آيرون مان، 65-75% في آيرون مان.', 'Bike: effort by distance — roughly 85-95% FTP sprint, 75-85% for 70.3, 65-75% for full distance.'],
-      ['التزم بمسافة الدرافت في العجلة حسب قانون السباق (مثلًا 12 متر في آيرون مان).', 'Respect the bike draft zone set by race rules (e.g. 12 m in IRONMAN).'],
+      ['العجلة: الجهد حسب المسافة — تقريبًا ٨٥-٩٥٪ FTP في السبرنت، ٧٥-٨٥٪ في نص آيرون مان، ٦٥-٧٥٪ في آيرون مان.', 'Bike: effort by distance — roughly 85-95% FTP sprint, 75-85% for 70.3, 65-75% for full distance.'],
+      ['التزم بمسافة الدرافت في العجلة حسب قانون السباق (مثلًا ١٢ متر في آيرون مان).', 'Respect the bike draft zone set by race rules (e.g. 12 m in IRONMAN).'],
       ['التغذية على العجلة أسهل من الجري — خد معظم الكربوهيدرات هناك.', 'Fuel mostly on the bike, where it is easier than on the run.'],
       ['الجري: ابدأ محكوم وزوّد في النص التاني.', 'Run: start controlled and build in the second half.']
     ],
@@ -1240,28 +1240,28 @@ ALL.push(
 /* ───────────── خطط السباقات: سباحة ───────────── */
 ALL.push(
   T('swimming_100_free_plan', 'swimming', 'game_plan', 'intermediate',
-    ['خطة سباق 100 متر حرة', '100 m freestyle race plan'],
-    ['سباق سرعة قصيرة: نص أول أسرع (غالبًا بـ1-2 ثانية عند المتقدمين)، مع استغلال البداية والدوران والانزلاق تحت الماية.', 'A short sprint: a faster first 50 (often by about 1-2 s in trained swimmers), exploiting the start, turn and underwater phases.'],
-    ['سباقات 100 م حرة (ونفس المبدأ لـ100 م باقي الطرق).', '100 m freestyle races (and in principle other 100 m events).'],
+    ['خطة سباق ١٠٠ متر حرة', '100 m freestyle race plan'],
+    ['سباق سرعة قصيرة: نص أول أسرع (غالبًا بـ١-٢ ثانية عند المتقدمين)، مع استغلال البداية والدوران والانزلاق تحت الماية.', 'A short sprint: a faster first 50 (often by about 1-2 s in trained swimmers), exploiting the start, turn and underwater phases.'],
+    ['سباقات ١٠٠ م حرة (ونفس المبدأ لـ١٠٠ م باقي الطرق).', '100 m freestyle races (and in principle other 100 m events).'],
     [
-      ['البداية: انطلاق قوي ودخول نضيف للماية، ودولفين كيك تحت الماية في حدود 15 متر.', 'Start: explosive dive, clean entry and underwater dolphin kicks within the 15 m limit.'],
-      ['أول 25 متر: سرعة عالية بتردد ضربات عالي من غير ما تفقد طول الضربة.', 'First 25 m: high speed and stroke rate without losing stroke length.'],
-      ['الـ25 التانية: حافظ على السرعة وريلاكس الكتاف.', 'Second 25: hold speed and relax the shoulders.'],
+      ['البداية: انطلاق قوي ودخول نضيف للماية، ودولفين كيك تحت الماية في حدود ١٥ متر.', 'Start: explosive dive, clean entry and underwater dolphin kicks within the 15 m limit.'],
+      ['أول ٢٥ متر: سرعة عالية بتردد ضربات عالي من غير ما تفقد طول الضربة.', 'First 25 m: high speed and stroke rate without losing stroke length.'],
+      ['الـ٢٥ التانية: حافظ على السرعة وريلاكس الكتاف.', 'Second 25: hold speed and relax the shoulders.'],
       ['الدوران: قرب من الحيطة بسرعة، دوران سريع، دفعة قوية وانزلاق.', 'Turn: attack the wall, fast flip, strong push and streamline.'],
-      ['آخر 25: ركّز على الرجلين والتكنيك، ومتتنفسش في آخر 5 متر.', 'Last 25: drive the kick, hold technique and avoid breathing in the last 5 m.']
+      ['آخر ٢٥: ركّز على الرجلين والتكنيك، ومتتنفسش في آخر ٥ متر.', 'Last 25: drive the kick, hold technique and avoid breathing in the last 5 m.']
     ],
-    [['ممنوع تقعد تحت الماية أكتر من 15 متر بعد البداية والدوران (حرة، ظهر، فراشة).', 'No more than 15 m underwater after start and turns (free, back, fly).']]),
+    [['ممنوع تقعد تحت الماية أكتر من ١٥ متر بعد البداية والدوران (حرة، ظهر، فراشة).', 'No more than 15 m underwater after start and turns (free, back, fly).']]),
 
   T('swimming_distance_even', 'swimming', 'game_plan', 'intermediate',
-    ['المسافات الطويلة (400-1500 م): إيقاع ثابت', 'Distance events (400-1500 m): even pacing'],
+    ['المسافات الطويلة (٤٠٠-١٥٠٠ م): إيقاع ثابت', 'Distance events (400-1500 m): even pacing'],
     ['في المسافات الطويلة، التقسيم الثابت أو النص التاني الأسرع شوية هو الأكفأ، مع عد اللفات ومتابعة الأزمنة.', 'In distance events even or slightly negative splits are most efficient, with lap counting and split tracking.'],
-    ['سباقات 400 و800 و1500 متر.', '400, 800 and 1500 m races.'],
+    ['سباقات ٤٠٠ و٨٠٠ و١٥٠٠ متر.', '400, 800 and 1500 m races.'],
     [
-      ['احسب زمن الـ100 متر المستهدف من الهدف النهائي.', 'Calculate target 100 m splits from the goal time.'],
-      ['أول 100: متعديش الهدف بأكتر من 1-2 ثانية (بداية الغطس بتديك ميزة طبيعية).', 'First 100: no more than 1-2 s under target (the dive gives a natural advantage).'],
+      ['احسب زمن الـ١٠٠ متر المستهدف من الهدف النهائي.', 'Calculate target 100 m splits from the goal time.'],
+      ['أول ١٠٠: متعديش الهدف بأكتر من ١-٢ ثانية (بداية الغطس بتديك ميزة طبيعية).', 'First 100: no more than 1-2 s under target (the dive gives a natural advantage).'],
       ['النص: ثبّت الإيقاع والتنفس، وخليك مركز في الدورانات.', 'Middle: lock in rhythm and breathing; stay sharp on turns.'],
-      ['آخر 200 (أو 100 في الـ400): زوّد ضربات الرجل والسرعة تدريجيًا.', 'Last 200 (or 100 in the 400): build kick and speed progressively.'],
-      ['استخدم عداد اللفات (اللوحة) في الـ800 والـ1500.', 'Use the lap counter board in the 800 and 1500.']
+      ['آخر ٢٠٠ (أو ١٠٠ في الـ٤٠٠): زوّد ضربات الرجل والسرعة تدريجيًا.', 'Last 200 (or 100 in the 400): build kick and speed progressively.'],
+      ['استخدم عداد اللفات (اللوحة) في الـ٨٠٠ والـ١٥٠٠.', 'Use the lap counter board in the 800 and 1500.']
     ]),
 
   T('swimming_open_water', 'swimming', 'game_plan', 'advanced',
@@ -1270,9 +1270,9 @@ ALL.push(
     ['سباقات المياه المفتوحة وسباحة الترايثلون.', 'Open-water races and triathlon swims.'],
     [
       ['اختار مكان البداية حسب مستواك وأقصر خط للعوامة الأولى.', 'Choose a start spot suited to your level and the shortest line to the first buoy.'],
-      ['أول 200 متر أسرع شوية عشان تطلع من الزحمة.', 'Swim the first 200 m slightly harder to clear the crowd.'],
+      ['أول ٢٠٠ متر أسرع شوية عشان تطلع من الزحمة.', 'Swim the first 200 m slightly harder to clear the crowd.'],
       ['ادخل ورا رجلين سباح أسرع شوية أو جنب وسطه (درافت).', 'Draft behind or at the hip of a slightly faster swimmer.'],
-      ['ارفع عينك قدام كل 6-10 ضربات لمتابعة العوامة (سايتينج).', 'Sight forward every 6-10 strokes to stay on line.'],
+      ['ارفع عينك قدام كل ٦-١٠ ضربات لمتابعة العوامة (سايتينج).', 'Sight forward every 6-10 strokes to stay on line.'],
       ['عند العوامات: دوران قريب وحافظ على الإيقاع.', 'At buoys: turn tight and keep rhythm.']
     ])
 );
@@ -1280,41 +1280,41 @@ ALL.push(
 /* ───────────── خطط السباقات: تجديف ───────────── */
 ALL.push(
   T('rowing_2000m_race_plan', 'rowing', 'game_plan', 'intermediate',
-    ['خطة سباق 2000 متر تجديف', '2000 m rowing race plan'],
-    ['تقسيم السباق: بداية بمعدل ضربات عالي، استقرار على إيقاع السباق، نص سباق فيه "تحركات" محسوبة، وسبرنت في آخر 500-250 متر.', 'Race structure: a high-rate start, settling to race rhythm, planned moves through the middle, and a sprint over the last 500-250 m.'],
-    ['سباقات القوارب على 2000 متر.', '2000 m boat races.'],
+    ['خطة سباق ٢٠٠٠ متر تجديف', '2000 m rowing race plan'],
+    ['تقسيم السباق: بداية بمعدل ضربات عالي، استقرار على إيقاع السباق، نص سباق فيه "تحركات" محسوبة، وسبرنت في آخر ٥٠٠-٢٥٠ متر.', 'Race structure: a high-rate start, settling to race rhythm, planned moves through the middle, and a sprint over the last 500-250 m.'],
+    ['سباقات القوارب على ٢٠٠٠ متر.', '2000 m boat races.'],
     [
-      ['البداية: سلسلة ضربات قصيرة (مثلًا ¾ – ½ – ¾ – كاملة) وبعدها 10-20 ضربة بمعدل عالي (حوالي 40-48 ضربة/دقيقة حسب القارب).', 'Start: a short sequence (e.g. 3/4, 1/2, 3/4, full) then 10-20 high-rate strokes (about 40-48 spm depending on boat).'],
-      ['الاستقرار (Stride) عند حوالي 250-500 متر: انزل لمعدل السباق (حوالي 32-38 للقوارب المتقدمة) مع الحفاظ على الطول والقوة.', 'Stride at about 250-500 m: drop to race rate (about 32-38 for trained crews) while holding length and power.'],
-      ['من 500 لـ1500 متر: إيقاع ثابت، و"باور 10" (10 ضربات قوية) في نقاط متفق عليها.', '500-1500 m: steady rhythm with agreed "power 10s" at set points.'],
-      ['من 1500 متر: ابدأ تزوّد المعدل تدريجيًا كل 250 متر.', 'From 1500 m: lift the rate progressively every 250 m.'],
-      ['آخر 250 متر: سبرنت بأعلى معدل تقدر تحافظ فيه على التكنيك.', 'Last 250 m: sprint at the highest rate you can hold with good technique.']
+      ['البداية: سلسلة ضربات قصيرة (مثلًا ¾ – ½ – ¾ – كاملة) وبعدها ١٠-٢٠ ضربة بمعدل عالي (حوالي ٤٠-٤٨ ضربة/دقيقة حسب القارب).', 'Start: a short sequence (e.g. 3/4, 1/2, 3/4, full) then 10-20 high-rate strokes (about 40-48 spm depending on boat).'],
+      ['الاستقرار (Stride) عند حوالي ٢٥٠-٥٠٠ متر: انزل لمعدل السباق (حوالي ٣٢-٣٨ للقوارب المتقدمة) مع الحفاظ على الطول والقوة.', 'Stride at about 250-500 m: drop to race rate (about 32-38 for trained crews) while holding length and power.'],
+      ['من ٥٠٠ لـ١٥٠٠ متر: إيقاع ثابت، و"باور ١٠" (١٠ ضربات قوية) في نقاط متفق عليها.', '500-1500 m: steady rhythm with agreed "power 10s" at set points.'],
+      ['من ١٥٠٠ متر: ابدأ تزوّد المعدل تدريجيًا كل ٢٥٠ متر.', 'From 1500 m: lift the rate progressively every 250 m.'],
+      ['آخر ٢٥٠ متر: سبرنت بأعلى معدل تقدر تحافظ فيه على التكنيك.', 'Last 250 m: sprint at the highest rate you can hold with good technique.']
     ],
     [['الكوكس بيدير التحركات بنداءات واضحة ومتفق عليها.', 'The cox runs the moves with clear, rehearsed calls.']]),
 
   T('rowing_erg_2k_pacing', 'rowing', 'game_plan', 'beginner',
-    ['توزيع الجهد في اختبار 2000 متر أرجوميتر', 'Ergometer 2k test pacing'],
+    ['توزيع الجهد في اختبار ٢٠٠٠ متر أرجوميتر', 'Ergometer 2k test pacing'],
     ['أشهر اختبار في التجديف: البداية الأسرع شوية بس، والنص على السبليت المستهدف، والآخر سبرنت — أهم حاجة متطلعش بسرعة زيادة.', 'Rowing’s benchmark test: only a slightly faster start, target split through the middle, then a sprint — above all, do not go out too hard.'],
     ['اختبارات الأرجوميتر والسباقات الداخلية.', 'Erg tests and indoor races.'],
     [
-      ['حدد سبليت الـ500 متر المستهدف من آخر اختبار أو من تمارين 500م/1000م.', 'Set a target 500 m split from your last test or from 500/1000 m work.'],
-      ['أول 20-30 ضربة: أسرع، وبعدها انزل للسبليت المستهدف أو أسرع بـ1-2 ثانية بحد أقصى في أول 500.', 'First 20-30 strokes fast, then settle at target or at most 1-2 s/500 m quicker for the first 500.'],
-      ['من 500 لـ1500 متر: ثبّت السبليت ومعدل ضربات حوالي 28-32.', '500-1500 m: hold the split at around 28-32 spm.'],
-      ['آخر 500: زوّد المعدل تدريجيًا، وآخر 250 سبرنت كامل.', 'Last 500: raise rate progressively and sprint flat out for the last 250.'],
-      ['الدامبر حوالي 110-130 (Drag factor) حسب المستوى.', 'Use a drag factor of about 110-130 depending on level.']
+      ['حدد سبليت الـ٥٠٠ متر المستهدف من آخر اختبار أو من تمارين ٥٠٠م/١٠٠٠م.', 'Set a target 500 m split from your last test or from 500/1000 m work.'],
+      ['أول ٢٠-٣٠ ضربة: أسرع، وبعدها انزل للسبليت المستهدف أو أسرع بـ١-٢ ثانية بحد أقصى في أول ٥٠٠.', 'First 20-30 strokes fast, then settle at target or at most 1-2 s/500 m quicker for the first 500.'],
+      ['من ٥٠٠ لـ١٥٠٠ متر: ثبّت السبليت ومعدل ضربات حوالي ٢٨-٣٢.', '500-1500 m: hold the split at around 28-32 spm.'],
+      ['آخر ٥٠٠: زوّد المعدل تدريجيًا، وآخر ٢٥٠ سبرنت كامل.', 'Last 500: raise rate progressively and sprint flat out for the last 250.'],
+      ['الدامبر حوالي ١١٠-١٣٠ (Drag factor) حسب المستوى.', 'Use a drag factor of about 110-130 depending on level.']
     ],
-    [['ثانيتين زيادة في أول 500 بيكلفوك أكتر في آخر 500.', 'Two seconds too fast in the first 500 cost more in the last 500.']]),
+    [['ثانيتين زيادة في أول ٥٠٠ بيكلفوك أكتر في آخر ٥٠٠.', 'Two seconds too fast in the first 500 cost more in the last 500.']]),
 
   T('rowing_headrace_plan', 'rowing', 'game_plan', 'intermediate',
     ['خطة السباقات الطويلة (Head race)', 'Head race plan'],
-    ['سباق ضد الساعة لمسافات أطول (4-6 كم أو أكتر)، القوارب بتبدأ ورا بعض، والإيقاع الثابت وخط السير الأقصر أهم من البداية القوية.', 'A longer time trial (4-6 km or more) with staggered starts, where steady rhythm and the shortest line matter more than a big start.'],
+    ['سباق ضد الساعة لمسافات أطول (٤-٦ كم أو أكتر)، القوارب بتبدأ ورا بعض، والإيقاع الثابت وخط السير الأقصر أهم من البداية القوية.', 'A longer time trial (4-6 km or more) with staggered starts, where steady rhythm and the shortest line matter more than a big start.'],
     ['سباقات الخريف والشتا الطويلة.', 'Autumn and winter head races.'],
     [
       ['ادخل خط البداية وانت بتجدف بسرعة كويسة (البداية متحركة).', 'Cross the start line already at good speed (rolling start).'],
-      ['ثبّت معدل أقل من سباق الـ2000 بـ2-4 ضربات.', 'Hold a rate 2-4 strokes below 2000 m race rate.'],
+      ['ثبّت معدل أقل من سباق الـ٢٠٠٠ بـ٢-٤ ضربات.', 'Hold a rate 2-4 strokes below 2000 m race rate.'],
       ['الكوكس ياخد أقصر خط في المنحنيات ويستخدم التيار.', 'The cox steers the shortest line through bends and uses the stream.'],
-      ['لو بتلحق قارب قدامك: باور 10 عشان تعديه بسرعة.', 'When overtaking: a power 10 to pass quickly.'],
-      ['آخر 500 متر: زوّد للسبرنت.', 'Last 500 m: build to a sprint.']
+      ['لو بتلحق قارب قدامك: باور ١٠ عشان تعديه بسرعة.', 'When overtaking: a power 10 to pass quickly.'],
+      ['آخر ٥٠٠ متر: زوّد للسبرنت.', 'Last 500 m: build to a sprint.']
     ])
 );
 
@@ -1322,16 +1322,16 @@ ALL.push(
 ALL.push(
   T('hyrox_run_station_pacing', 'hyrox', 'game_plan', 'intermediate',
     ['توزيع الجهد بين الجري والمحطات في هايروكس', 'HYROX run and station pacing'],
-    ['السباق 8 × (1 كم جري + محطة). الجري بيمثل حوالي نص الزمن، فالجري الثابت المحكوم مع محطات بدون وقفات طويلة هو مفتاح الزمن الكويس.', 'The race is 8 x (1 km run + station). Running is roughly half the total time, so controlled, consistent running plus stations without long pauses is the key to a good time.'],
+    ['السباق ٨ × (١ كم جري + محطة). الجري بيمثل حوالي نص الزمن، فالجري الثابت المحكوم مع محطات بدون وقفات طويلة هو مفتاح الزمن الكويس.', 'The race is 8 x (1 km run + station). Running is roughly half the total time, so controlled, consistent running plus stations without long pauses is the key to a good time.'],
     ['أي سباق هايروكس فردي.', 'Any individual HYROX race.'],
     [
-      ['اعرف الترتيب: سكي إرج 1000 م، دفع زلاجة 50 م، سحب زلاجة 50 م، بيربي برود جمب 80 م، تجديف 1000 م، فارمرز كاري 200 م، لانجز بكيس رمل 100 م، وول بول 100 عدة.', 'Know the order: SkiErg 1000 m, sled push 50 m, sled pull 50 m, burpee broad jumps 80 m, row 1000 m, farmers carry 200 m, sandbag lunges 100 m, wall balls 100 reps.'],
-      ['أول 2 كيلو جري: أبطأ من الهدف شوية — الأدرينالين بيخدعك.', 'First two runs: slightly slower than target — adrenaline deceives.'],
-      ['حافظ على كل كيلو جري في نطاق ضيق (فرق 15-20 ثانية بحد أقصى بين أسرع وأبطأ كيلو).', 'Keep every run in a narrow band (no more than about 15-20 s between fastest and slowest).'],
+      ['اعرف الترتيب: سكي إرج ١٠٠٠ م، دفع زلاجة ٥٠ م، سحب زلاجة ٥٠ م، بيربي برود جمب ٨٠ م، تجديف ١٠٠٠ م، فارمرز كاري ٢٠٠ م، لانجز بكيس رمل ١٠٠ م، وول بول ١٠٠ عدة.', 'Know the order: SkiErg 1000 m, sled push 50 m, sled pull 50 m, burpee broad jumps 80 m, row 1000 m, farmers carry 200 m, sandbag lunges 100 m, wall balls 100 reps.'],
+      ['أول ٢ كيلو جري: أبطأ من الهدف شوية — الأدرينالين بيخدعك.', 'First two runs: slightly slower than target — adrenaline deceives.'],
+      ['حافظ على كل كيلو جري في نطاق ضيق (فرق ١٥-٢٠ ثانية بحد أقصى بين أسرع وأبطأ كيلو).', 'Keep every run in a narrow band (no more than about 15-20 s between fastest and slowest).'],
       ['في المحطات التقيلة (الزلاجات واللانجز): إيقاع ثابت ووقفات قصيرة مخططة بدل الانهيار.', 'On heavy stations (sleds, lunges): steady rhythm and short planned breaks rather than blowing up.'],
-      ['بعد كل محطة: أول 200 متر جري خفيف لحد ما النبض يرجع، وبعدها ارجع لسرعة الهدف.', 'After each station: ease the first 200 m of the run until heart rate settles, then return to target pace.']
+      ['بعد كل محطة: أول ٢٠٠ متر جري خفيف لحد ما النبض يرجع، وبعدها ارجع لسرعة الهدف.', 'After each station: ease the first 200 m of the run until heart rate settles, then return to target pace.']
     ],
-    [['الوول بول في الآخر: قسّمها بدري (مثلًا مجموعات 15-20) قبل ما تتعب.', 'Split the final wall balls early (e.g. sets of 15-20) before failure forces it.'], ['اتمرن على "الجري المرهق" بعد المحطات مش الجري لوحده بس.', 'Train compromised running after stations, not just fresh running.']]),
+    [['الوول بول في الآخر: قسّمها بدري (مثلًا مجموعات ١٥-٢٠) قبل ما تتعب.', 'Split the final wall balls early (e.g. sets of 15-20) before failure forces it.'], ['اتمرن على "الجري المرهق" بعد المحطات مش الجري لوحده بس.', 'Train compromised running after stations, not just fresh running.']]),
 
   T('hyrox_roxzone_efficiency', 'hyrox', 'transition', 'beginner',
     ['كفاءة منطقة الروكس زون (التحولات)', 'Roxzone transition efficiency'],
@@ -1347,12 +1347,12 @@ ALL.push(
 
   T('hyrox_doubles_strategy', 'hyrox', 'system', 'intermediate',
     ['استراتيجية الدوبلز في هايروكس', 'HYROX doubles strategy'],
-    ['في الدوبلز الاتنين بيجروا كل الـ8 كيلو مع بعض، والشغل في المحطات بيتقسم بينهم بأي طريقة، فالتقسيم الذكي حسب نقاط القوة هو اللي بيفرق.', 'In doubles both partners run all 8 km together and split station work any way they like, so smart division by strengths makes the difference.'],
+    ['في الدوبلز الاتنين بيجروا كل الـ٨ كيلو مع بعض، والشغل في المحطات بيتقسم بينهم بأي طريقة، فالتقسيم الذكي حسب نقاط القوة هو اللي بيفرق.', 'In doubles both partners run all 8 km together and split station work any way they like, so smart division by strengths makes the difference.'],
     ['فرق الدوبلز.', 'Doubles teams.'],
     [
       ['قبل السباق: حددوا مين أقوى في الزلاجات ومين أقوى في الكارديو (سكي/تجديف).', 'Before the race: decide who is stronger on sleds and who on cardio (ski/row).'],
-      ['في محطات الكارديو: تبديل كل 250 متر أو كل دقيقة تقريبًا.', 'On cardio stations: swap about every 250 m or every minute.'],
-      ['في الوول بول واللانجز: مجموعات قصيرة متبادلة (مثلًا 10 و10).', 'On wall balls and lunges: short alternating sets (e.g. 10 and 10).'],
+      ['في محطات الكارديو: تبديل كل ٢٥٠ متر أو كل دقيقة تقريبًا.', 'On cardio stations: swap about every 250 m or every minute.'],
+      ['في الوول بول واللانجز: مجموعات قصيرة متبادلة (مثلًا ١٠ و١٠).', 'On wall balls and lunges: short alternating sets (e.g. 10 and 10).'],
       ['الجري بإيقاع أبطأ واحد في الاتنين.', 'Run at the slower partner’s pace.'],
       ['اتكلموا باستمرار عن التعب والتبديل.', 'Communicate constantly about fatigue and swaps.']
     ],
@@ -1363,38 +1363,38 @@ ALL.push(
 ALL.push(
   T('crossfit_short_for_time', 'crossfit', 'game_plan', 'intermediate',
     ['تمرين قصير "على الوقت" (زي فران)', 'Short "for time" workout (Fran-style)'],
-    ['في التمارين القصيرة (أقل من 5-7 دقايق) زي 21-15-9، التقسيم المخطط من الأول بيمنع الوصول للفشل العضلي اللي بيخليك تستريح فترات أطول.', 'In short workouts (under about 5-7 min) such as 21-15-9, planning breaks from the start avoids muscular failure that forces long rests.'],
+    ['في التمارين القصيرة (أقل من ٥-٧ دقايق) زي ٢١-١٥-٩، التقسيم المخطط من الأول بيمنع الوصول للفشل العضلي اللي بيخليك تستريح فترات أطول.', 'In short workouts (under about 5-7 min) such as 21-15-9, planning breaks from the start avoids muscular failure that forces long rests.'],
     ['تمارين قصيرة عالية الشدة.', 'Short, high-intensity workouts.'],
     [
       ['اعرف أقصى عدد تقدر تعمله من كل حركة وانت مرتاح.', 'Know your fresh max reps for each movement.'],
-      ['قسّم قبل ما تبدأ: مثلًا 21 = 11 + 10 أو 8 + 7 + 6 حسب مستواك.', 'Plan splits beforehand: e.g. 21 as 11 + 10 or 8 + 7 + 6, by level.'],
-      ['خلي الراحة بين المجموعات قصيرة جدًا (3-5 أنفاس).', 'Keep rests between sets very short (3-5 breaths).'],
+      ['قسّم قبل ما تبدأ: مثلًا ٢١ = ١١ + ١٠ أو ٨ + ٧ + ٦ حسب مستواك.', 'Plan splits beforehand: e.g. 21 as 11 + 10 or 8 + 7 + 6, by level.'],
+      ['خلي الراحة بين المجموعات قصيرة جدًا (٣-٥ أنفاس).', 'Keep rests between sets very short (3-5 breaths).'],
       ['الانتقال بين الحركات يكون سريع.', 'Make transitions between movements quick.'],
-      ['الجولة الأخيرة (9): حاول تخلصها من غير توقف.', 'The final round (9s): aim to go unbroken.']
+      ['الجولة الأخيرة (٩): حاول تخلصها من غير توقف.', 'The final round (9s): aim to go unbroken.']
     ],
     [['التوقف قبل الفشل بعدّتين أسرع من الوصول للفشل.', 'Stopping two reps short of failure is faster than hitting failure.']]),
 
   T('crossfit_amrap_pacing', 'crossfit', 'game_plan', 'intermediate',
     ['توزيع الجهد في الـAMRAP', 'AMRAP pacing'],
     ['في الـAMRAP (أكبر عدد جولات في وقت محدد) الهدف إيقاع ثابت تقدر تحافظ عليه، وأزمنة الجولات تكون متقاربة.', 'In an AMRAP (as many rounds as possible in a set time) the goal is a sustainable, even pace with consistent round times.'],
-    ['تمارين AMRAP من 10 دقايق وأكتر.', 'AMRAPs of 10 minutes or longer.'],
+    ['تمارين AMRAP من ١٠ دقايق وأكتر.', 'AMRAPs of 10 minutes or longer.'],
     [
-      ['اعمل أول جولة بحوالي 80% من أقصى سرعة وسجّل زمنها.', 'Do round one at about 80% effort and note its time.'],
-      ['حاول كل الجولات تكون في حدود ±10 ثواني من الجولة الأولى.', 'Keep every round within about ±10 s of round one.'],
+      ['اعمل أول جولة بحوالي ٨٠٪ من أقصى سرعة وسجّل زمنها.', 'Do round one at about 80% effort and note its time.'],
+      ['حاول كل الجولات تكون في حدود ±١٠ ثواني من الجولة الأولى.', 'Keep every round within about ±10 s of round one.'],
       ['قسّم الحركات الصعبة من البداية بدل ما تستنى التعب.', 'Break hard movements from the start instead of waiting for fatigue.'],
-      ['آخر 2-3 دقايق: زوّد السرعة وخلّص أي عدّات تقدر عليها.', 'Final 2-3 min: increase pace and bank every rep you can.']
+      ['آخر ٢-٣ دقايق: زوّد السرعة وخلّص أي عدّات تقدر عليها.', 'Final 2-3 min: increase pace and bank every rep you can.']
     ]),
 
   T('crossfit_long_chipper', 'crossfit', 'game_plan', 'advanced',
     ['التمرين الطويل (التشيبر)', 'Long chipper workout'],
-    ['تمارين طويلة (20 دقيقة وأكتر) فيها حركات كتير بعدّات عالية: إدارة النبض والتنفس أهم من السرعة في البداية.', 'Long workouts (20 min or more) with many high-rep movements: managing heart rate and breathing matters more than early speed.'],
+    ['تمارين طويلة (٢٠ دقيقة وأكتر) فيها حركات كتير بعدّات عالية: إدارة النبض والتنفس أهم من السرعة في البداية.', 'Long workouts (20 min or more) with many high-rep movements: managing heart rate and breathing matters more than early speed.'],
     ['تمارين زي "مورف" والتشيبرز الطويلة.', 'Workouts such as "Murph" and long chippers.'],
     [
-      ['ابدأ بجهد حوالي 70-75% — لو بتنهج جامد في أول 5 دقايق انت أسرع من اللازم.', 'Start at about 70-75% effort — if you are gasping in the first 5 min you are too fast.'],
+      ['ابدأ بجهد حوالي ٧٠-٧٥٪ — لو بتنهج جامد في أول ٥ دقايق انت أسرع من اللازم.', 'Start at about 70-75% effort — if you are gasping in the first 5 min you are too fast.'],
       ['قسّم الحركات الجمباز (عقلة، ضغط) لمجموعات صغيرة ثابتة من الأول.', 'Break gymnastics (pull-ups, push-ups) into small fixed sets from the start.'],
       ['استخدم الحركات السهلة (جري، تجديف) كفترات استشفاء نشط.', 'Use easier pieces (run, row) as active recovery.'],
-      ['اشرب ماية لو التمرين أكتر من 30 دقيقة.', 'Hydrate if the workout exceeds 30 min.'],
-      ['آخر 20% من التمرين: زوّد الإيقاع.', 'Final 20% of the workout: lift the pace.']
+      ['اشرب ماية لو التمرين أكتر من ٣٠ دقيقة.', 'Hydrate if the workout exceeds 30 min.'],
+      ['آخر ٢٠٪ من التمرين: زوّد الإيقاع.', 'Final 20% of the workout: lift the pace.']
     ]),
 
   T('crossfit_emom_strategy', 'crossfit', 'game_plan', 'beginner',
@@ -1402,9 +1402,9 @@ ALL.push(
     ['في الـEMOM (كل دقيقة على رأس الدقيقة) بتعمل عدد عدّات محدد وباقي الدقيقة راحة، فالمهم تختار عدد يخليك تلاقي راحة كافية لآخر التمرين.', 'In an EMOM (every minute on the minute) you complete set reps and rest the remainder, so choose reps that still leave enough rest at the end.'],
     ['تمارين التكنيك والقوة والكارديو بنظام EMOM.', 'Skill, strength and conditioning EMOMs.'],
     [
-      ['اختار عدد عدّات تخلّصه في حوالي 30-40 ثانية في أول دقيقة.', 'Choose reps you can finish in about 30-40 s in the first minute.'],
-      ['خلي الراحة على الأقل 15-20 ثانية في كل دقيقة.', 'Keep at least 15-20 s rest in each minute.'],
-      ['لو الراحة قلت عن 10 ثواني: قلّل العدّات عدّة أو اتنين.', 'If rest drops below 10 s, cut one or two reps.'],
+      ['اختار عدد عدّات تخلّصه في حوالي ٣٠-٤٠ ثانية في أول دقيقة.', 'Choose reps you can finish in about 30-40 s in the first minute.'],
+      ['خلي الراحة على الأقل ١٥-٢٠ ثانية في كل دقيقة.', 'Keep at least 15-20 s rest in each minute.'],
+      ['لو الراحة قلت عن ١٠ ثواني: قلّل العدّات عدّة أو اتنين.', 'If rest drops below 10 s, cut one or two reps.'],
       ['ركّز على جودة الحركة في كل عدّة.', 'Focus on movement quality on every rep.']
     ])
 );

@@ -360,7 +360,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'تحمّل النشاط بدون ألم لليوم التالي', en: 'No next-day pain after activity' },
         exercises: [
           { name: { ar: 'لانج', en: 'Lunge' }, sets: 3, reps: '12' },
-          { name: { ar: 'ديدليفت روماني على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '10' }
+          { name: { ar: 'ديدليفت رومانى على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '10' }
         ] }
     ]
   },
@@ -482,7 +482,7 @@ export const REHAB_TEMPLATES = [
         exercises: [
           { name: { ar: 'سكوات بلغاري', en: 'Bulgarian split squat' }, sets: 3, reps: '10' },
           { name: { ar: 'نزول من صندوق', en: 'Step-down' }, sets: 3, reps: '12' },
-          { name: { ar: 'ديدليفت روماني على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '10' }
+          { name: { ar: 'ديدليفت رومانى على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '10' }
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'قفز وتغيير اتجاه بمعايير موضوعية', en: 'Hopping and cutting against objective criteria' },
@@ -524,7 +524,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'أداء النورديك بتحكم', en: 'Controlled Nordic curl' },
         exercises: [
           { name: { ar: 'نورديك هامسترينج', en: 'Nordic hamstring curl' }, sets: 3, reps: '6' },
-          { name: { ar: 'ديدليفت روماني', en: 'Romanian deadlift' }, sets: 3, reps: '10' },
+          { name: { ar: 'ديدليفت رومانى', en: 'Romanian deadlift' }, sets: 3, reps: '10' },
           { name: { ar: 'إكستندر أوتار الركبة', en: 'Hamstring extender' }, sets: 3, reps: '12' }
         ] },
       { name: { ar: 'العودة للجري', en: 'Return to running' },

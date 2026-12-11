@@ -142,10 +142,7 @@ export const DEFAULT_RED_FLAGS = [
 ];
 
 export function specialtyName(key, lang) {
-  if (SPECIALTIES[key] && SPECIALTIES[key][lang]) return SPECIALTIES[key][lang];
-  // مفتاح غير معروف: منعرضش الكود الخام (sports_medicine) للمستخدم
-  const raw = String(key == null ? '' : key).replace(/_/g, ' ').trim();
-  return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '';
+  return (SPECIALTIES[key] && SPECIALTIES[key][lang]) || key;
 }
 
 export function specialtyIcon(key) {

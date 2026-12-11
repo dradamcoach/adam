@@ -71,23 +71,6 @@ function brandInk(hex) { var r = parseInt(hex.substr(1, 2), 16), g = parseInt(he
 var cache = {};
 var current = null;
 var overlay = null;
-
-/* تركيب نافذة البراند: لمس الخلفية أو Esc يقفلها، ومنع تمرير الصفحة اللي ورا، وتسمية للقارئات */
-function mountOverlay() {
-  var ov = overlay; if (!ov) return;
-  ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-  var h = ov.querySelector('h3'); if (h) { h.id = h.id || 'brand-dlg-title'; ov.setAttribute('aria-labelledby', h.id); }
-  ov.addEventListener('click', function (e) { if (e.target === ov) { ov.remove(); if (overlay === ov) overlay = null; } });
-  document.body.appendChild(ov);
-  document.body.classList.add('brand-open');
-  function onKey(e) { if (e.key === 'Escape' && ov.isConnected) { ov.remove(); if (overlay === ov) overlay = null; } }
-  document.addEventListener('keydown', onKey);
-  var mo = new MutationObserver(function () {
-    if (!ov.isConnected) { document.body.classList.remove('brand-open'); document.removeEventListener('keydown', onKey); mo.disconnect(); }
-  });
-  mo.observe(document.body, { childList: true });
-  var x = ov.querySelector('.brand-x'); if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
-}
 var loadedFonts = {};
 
 function isAr() { return (document.documentElement.lang || 'ar') === 'ar'; }
@@ -297,7 +280,7 @@ export async function openEditor(email, opts) {
 
   if (adm.disabled && !isAdmin) {
     sheet.appendChild(el('p', 'brand-note', L('ميزة البراند متوقفة على حسابك من إدارة المنصة.', 'Branding is turned off for your account by the platform.')));
-    mountOverlay(); return;
+    document.body.appendChild(overlay); return;
   }
   sheet.appendChild(el('p', 'brand-note', L('اللي تختاره هنا هو اللي العملاء بتوعك هيشوفوه لما يدخلوا التطبيق.', 'This is exactly what your clients will see when they open the app.')));
 
@@ -489,7 +472,7 @@ export async function openEditor(email, opts) {
     reset0.disabled = false;
   });
   paintPresets(); paintColor(); showLogo();
-  mountOverlay();
+  document.body.appendChild(overlay);
 }
 
 /* ---------- قايمة الحسابات (للإدارة) ---------- */
@@ -509,5 +492,5 @@ export async function openAdminList(selfEmail) {
     bt.addEventListener('click', function () { openEditor(c.email, { admin: true, self: selfEmail }); });
     r.appendChild(nm); r.appendChild(bt); sheet.appendChild(r);
   });
-  mountOverlay();
+  document.body.appendChild(overlay);
 }

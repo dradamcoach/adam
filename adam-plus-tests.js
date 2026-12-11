@@ -214,7 +214,7 @@ export function createTests(c) {
       o += '<div class="ap-card"><b>' + esc(L(t.ar, t.en)) + '</b>';
       rows.slice(0, 6).forEach((e, i) => {
         const prev = rows[i + 1]; let d = '';
-        if (prev && typeof e.v === 'number' && typeof prev.v === 'number' && e.v !== prev.v) { const better = t.hi ? e.v > prev.v : e.v < prev.v; d = ' <span style="color:' + (better ? '#22c55e' : '#f59e0b') + '">' + (better ? '▲' : '▼') + '</span>'; }
+        if (prev && typeof e.v === 'number' && typeof prev.v === 'number' && e.v !== prev.v) { const better = t.hi ? e.v > prev.v : e.v < prev.v; d = ' <span style="color:' + (better ? '#2ee07a' : '#f59e0b') + '">' + (better ? '▲' : '▼') + '</span>'; }
         o += '<div class="ap-row" style="margin-top:6px"><span class="mu">' + esc(e.d) + '</span><span>' + esc(fmt(e)) + d + (i === 0 && rate(e) ? '<br><small class="mu">' + esc(rate(e)) + '</small>' : '') + '</span><button type="button" class="ap-btn small ghost danger" data-tdel="' + esc(e.d + '|' + e.k + '|' + e.v) + '">×</button></div>';
       });
       o += '</div>';
@@ -225,7 +225,7 @@ export function createTests(c) {
   /* ---------- views ---------- */
   function live(extra) {
     return '<div class="ap-card" style="text-align:center"><div id="tt-big" style="font-size:64px;font-weight:800;line-height:1.1;margin:6px 0">…</div><div id="tt-sub" class="mu" style="min-height:22px"></div>' +
-      '<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0;overflow:hidden"><div id="tt-bar" style="height:100%;width:0;background:#22c55e"></div></div><div id="tt-mini" class="mu"></div>' + (extra || '') + '</div>';
+      '<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0;overflow:hidden"><div id="tt-bar" style="height:100%;width:0;background:#2ee07a"></div></div><div id="tt-mini" class="mu"></div>' + (extra || '') + '</div>';
   }
   const p = (txt) => '<p class="ap-p">' + esc(txt) + '</p>';
   const inp = (id, label, val, w, step) => '<label class="ap-p" style="display:block;margin:6px 0">' + esc(label) + ' <input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val === undefined ? '' : val) + '" style="width:' + (w || 100) + 'px"></label>';
@@ -263,7 +263,7 @@ export function createTests(c) {
     else if (t.type === 'dist') h += p(L('محتاج مضمار أو مكان تقيس منه المسافة. التايمر بيصفّر كل دقيقة وعند النهاية.', 'You need a track or a way to measure distance. The timer announces each minute and the end.'));
     else if (t.type === 'watch') h += '<hr style="opacity:.2"><p class="ap-p mu">' + esc(L('أو لو اتوقّت بساعة تانية، اكتب الزمن (دقيقة:ثانية أو ثواني):', 'Or if you timed it elsewhere, enter the time (mm:ss or seconds):')) + '</p><input id="tt-man" type="text" inputmode="decimal" placeholder="' + (t.u === 's' ? '12:30' : '12.5') + '" style="width:110px"> <button type="button" class="ap-btn small ghost" id="tt-mansave">' + esc(L('احفظ الزمن', 'Save time')) + '</button>';
     else if (t.type === 'val') { go = false; h += inp('tt-valman', fvUnit(t), '', 120) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-valsave">' + esc(L('احفظ', 'Save')) + '</button></div>'; }
-    else if (t.type === 'calc') { go = false; if (S.err) h += '<div class="ap-warn">' + esc(S.err) + '</div>'; h += t.inputs.map((q) => inp('tt-in-' + q[0], L(q[1], q[2]), (S.vals && S.vals[q[0]] != null) ? S.vals[q[0]] : (t.k === 'rock' && q[0] === 'a' && pr.age) ? pr.age : q[3], 100)).join('') + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-calc">' + esc(L('احسب', 'Calculate')) + '</button></div>'; }
+    else if (t.type === 'calc') { go = false; h += t.inputs.map((q) => inp('tt-in-' + q[0], L(q[1], q[2]), (t.k === 'rock' && q[0] === 'a' && pr.age) ? pr.age : q[3], 100)).join('') + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-calc">' + esc(L('احسب', 'Calculate')) + '</button></div>'; }
     if (go) h += '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-start">' + esc(L('ابدأ', 'Start')) + '</button></div>';
     return h + '</div>';
   }
@@ -287,24 +287,18 @@ export function createTests(c) {
   }
   function doCalc(t, q) {
     const g = (id) => Number((q('#tt-in-' + id) || {}).value);
-    /* رسالة الخطأ بتظهر جوه الشاشة (مش توست بس) عشان ما تتفوتش */
-    const bad = (ar, en) => { S.err = L(ar, en); c.toast(S.err); c.draw(); };
-    S.err = null; S.vals = {}; (t.inputs || []).forEach((i) => { const el = q('#tt-in-' + i[0]); if (el) S.vals[i[0]] = el.value; });
     if (t.k === 'rm1') {
-      const w = g('w'), r = g('r'); if (!(w > 0 && w <= 500) || !(r >= 1 && r <= 10)) { bad('اكتب وزن صحيح وعدد تكرارات من 1 لـ 10 (الحاسبة بتدّي تقدير ثابت بس في المدى ده).', 'Enter a valid weight and 1-10 reps (the estimate is only reliable in that range).'); return; }
+      const w = g('w'), r = g('r'); if (!(w > 0) || !(r >= 1 && r <= 10)) { c.toast(L('الوزن والتكرارات (1-10)', 'Enter weight and reps (1-10)')); return; }
       const ep = Math.round(w * (1 + r / 30) * 10) / 10, br = Math.round(w * 36 / (37 - r) * 10) / 10;
       S.res = { line: '1RM ≈ ' + ep + ' kg (Epley)', more: 'Brzycki ≈ ' + br + ' kg. ' + L('تقدير فقط، ومتجربش أقصى وزن من غير مراقب.', 'An estimate only; don\'t test a true max without a spotter.'), entry: { k: t.k, v: ep } };
     } else if (t.k === 'css') {
-      const a = g('a'), b = g('b'); if (!(a > 0 && b > 0 && a > b)) { bad('زمن الـ400 لازم يكون أكبر من زمن الـ200.', '400 m time must be longer than 200 m time.'); return; }
+      const a = g('a'), b = g('b'); if (!(a > 0 && b > 0 && a > b)) { c.toast(L('زمن الـ400 لازم يكون أكبر من الـ200', '400 m time must be longer than 200 m time')); return; }
       const sp = 200 / (a - b), pace = Math.round(100 / sp);
       S.res = { line: L('CSS ≈ ', 'CSS ≈ ') + sp.toFixed(2) + ' m/s · ' + mmss(pace) + L(' / 100 م', ' /100 m'), more: L('اسبح تمارين العتبة قريب من الإيقاع ده.', 'Swim threshold sets close to this pace.'), entry: { k: t.k, v: pace } };
     } else if (t.k === 'rock') {
       const T = g('t'), hr = g('h'), A = g('a'), W = g('w'), G = g('g') >= 1 ? 1 : 0;
-      if (!(T > 0 && hr > 0 && A > 0 && W > 0)) { bad('اكتب كل الخانات.', 'Fill in every field.'); return; }
-      /* حدود منطقية: الأرقام الخيالية (زي زمن 400 دقيقة) بتدّي نتيجة سالبة ومش لازم تتحفظ */
-      if (T < 5 || T > 40 || hr < 40 || hr > 220 || A < 10 || A > 100 || W < 25 || W > 300) { bad('راجع الأرقام: الزمن من 5 لـ 40 دقيقة، النبض من 40 لـ 220، السن من 10 لـ 100، الوزن من 25 لـ 300 كجم.', 'Check the numbers: time 5-40 min, heart rate 40-220, age 10-100, weight 25-300 kg.'); return; }
+      if (!(T > 0 && hr > 0 && A > 0 && W > 0)) { c.toast(L('اكتب كل الخانات', 'Fill in every field')); return; }
       const v = Math.round((132.853 - 0.0769 * W * 2.20462 - 0.3877 * A + 6.315 * G - 3.2649 * T - 0.1565 * hr) * 10) / 10;
-      if (!(v >= 5 && v <= 90)) { bad('النتيجة خارج المدى المنطقي، راجع الأرقام اللي دخلتها.', 'The result is outside a plausible range; check your inputs.'); return; }
       S.res = { line: 'VO2max ≈ ' + v + ' ml/kg/min', entry: { k: t.k, v: v } };
     }
     S.phase = 'result'; c.draw();
@@ -312,7 +306,7 @@ export function createTests(c) {
   function wire(body) {
     const q = (s) => body.querySelector(s);
     body.querySelectorAll('[data-tcat]').forEach((b) => b.addEventListener('click', () => { UI.cat = b.dataset.tcat; c.draw(); }));
-    body.querySelectorAll('[data-tpick]').forEach((b) => b.addEventListener('click', () => { stopAll(); S = { k: b.dataset.tpick, phase: 'ready', err: null }; c.draw(); }));
+    body.querySelectorAll('[data-tpick]').forEach((b) => b.addEventListener('click', () => { stopAll(); S = { k: b.dataset.tpick, phase: 'ready' }; c.draw(); }));
     body.querySelectorAll('[data-tdel]').forEach((b) => b.addEventListener('click', () => { const [d, k, v] = b.dataset.tdel.split('|'); const h = hist(); const i = h.findIndex((e) => e.d === d && e.k === k && String(e.v) === v); if (i >= 0) { h.splice(i, 1); c.persist(); c.draw(); } }));
     const ca = q('#tt-cadd'); if (ca) ca.addEventListener('click', () => {
       const name = ((q('#tt-cname') || {}).value || '').trim(); if (!name) { c.toast(L('اكتب اسم الاختبار', 'Enter a test name')); return; }

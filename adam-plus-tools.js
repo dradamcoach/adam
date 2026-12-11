@@ -115,9 +115,9 @@ export function createTools(c) {
       if (best) h += '<p class="ap-p mu">' + esc(L('أفضل 1RM تقديري: ', 'Best estimated 1RM: ') + r1(best) + ' kg') + '</p>';
     }
     const ws = weeklySets();
-    h += '<div class="ap-sec"><b>' + esc(L('مجموعات آخر 7 أيام لكل عضلة', 'Sets per muscle, last 7 days')) + '</b></div><div class="ap-card">';
+    h += '<div class="ap-sec"><b>' + esc(L('مجموعات آخر ٧ أيام لكل عضلة', 'Sets per muscle, last 7 days')) + '</b></div><div class="ap-card">';
     MUSCLES.forEach((m) => { const n = ws[m[0]]; const col = n === 0 ? 'rgba(255,255,255,.18)' : n < 10 ? '#f5c542' : n <= 20 ? '#3ef0b0' : '#e5484d'; h += '<div class="apt-mu"><span>' + esc(L(m[1], m[2])) + '</span><div class="apt-bar"><i style="width:' + Math.min(100, n / 20 * 100) + '%;background:' + col + '"></i></div><b>' + n + '</b></div>'; });
-    h += '<div class="ap-note">' + esc(L('أخضر = 10 لـ 20 مجموعة في الأسبوع، وده النطاق الشائع للتضخم. مش قاعدة ثابتة، المهم تتناسب مع مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
+    h += '<div class="ap-note">' + esc(L('أخضر = ١٠ لـ ٢٠ مجموعة في الأسبوع، وده النطاق الشائع للتضخم. مش قاعدة ثابتة، المهم تتناسب مع مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
     const rec = lifts().slice(0, 6);
     if (!rec.length) h = '<div class="ap-art" data-art="barbell"></div>' + h;
     if (rec.length) h += '<div class="ap-sec"><b>' + esc(L('آخر التسجيلات', 'Recent entries')) + '</b></div><div class="ap-card">' + rec.map((x, i) => '<div class="ap-food"><span>' + esc(x.ex) + ' <small class="mu">' + esc(x.d) + '</small></span><em>' + x.w + ' kg × ' + x.s + ' × ' + x.r + '</em><button type="button" class="ap-x" data-ldel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>').join('') + '</div>';
@@ -278,7 +278,7 @@ export function createTools(c) {
     css();
     if (!V.panes.length) V.panes = [{ id: 0, shapes: [] }];
     let h = back() + '<div class="ap-sec"><b>' + esc(L('تحليل الفيديو', 'Video analysis')) + '</b></div><div class="ap-note">' + esc(L('اختار فيديو من جهازك. بيتفتح هنا بس ومبيترفعش.', 'Pick a video from your device. It opens here only and is never uploaded.')) + '</div>';
-    h += '<div class="ap-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية (3 نقط)', 'Angle (3 points)')]].map((t) => '<button type="button" class="' + (V.tool === t[0] ? 'on' : '') + '" data-vt="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>';
+    h += '<div class="ap-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية (٣ نقط)', 'Angle (3 points)')]].map((t) => '<button type="button" class="' + (V.tool === t[0] ? 'on' : '') + '" data-vt="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>';
     h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على اللقطة دي بس', 'Draw on this frame only')) + '</button></div>';
     h += '<div id="apt-vpanes"></div>';
     h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/وقّف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';

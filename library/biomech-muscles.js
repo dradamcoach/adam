@@ -16,7 +16,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['مستوى اللف (التقريب الأفقي) والمستوى الأمامي الخلفي.', 'Transverse plane (horizontal adduction) and sagittal plane.'],
     long: ['لما الدراع مفتوح لجنب ونازل ورا مستوى الجسم: تحت في الفلاي أو البنش.', 'With the arm out to the side and behind the body: the bottom of a fly or bench press.'],
     bias: [
-      ['بنش مايل 30–45 درجة بيزوّد شغل الجزء العلوي (الترقوي).', 'A 30–45 degree incline increases work for the upper (clavicular) part.'],
+      ['بنش مايل ٣٠–٤٥ درجة بيزوّد شغل الجزء العلوي (الترقوي).', 'A 30–45 degree incline increases work for the upper (clavicular) part.'],
       ['الديبس والبنش المقلوب بيركّزوا على الجزء السفلي.', 'Dips and decline pressing emphasise the lower part.'],
       ['خد المدى كامل تحت بتحكّم، ده أكتر جزء بيبني العضلة.', 'Use the full range at the bottom with control; that stretched position builds the muscle well.']
     ],
@@ -41,7 +41,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['التلات مستويات حسب الجزء.', 'All three planes, depending on the part.'],
     long: ['الجانبي: الدراع نازل قدام الجسم أو وراه. الخلفي: الدراع معدّي الصدر. الأمامي: الدراع ورا الجسم.', 'Side part: arm down across or behind the body. Rear: arm across the chest. Front: arm behind the body.'],
     bias: [
-      ['الرفرفة الجانبية أريح للكتف لما الدراع قدام الجسم بحوالي 30 درجة (مستوى لوح الكتف).', 'Lateral raises are friendlier to the shoulder with the arm about 30 degrees in front of the body (scapular plane).'],
+      ['الرفرفة الجانبية أريح للكتف لما الدراع قدام الجسم بحوالي ٣٠ درجة (مستوى لوح الكتف).', 'Lateral raises are friendlier to the shoulder with the arm about 30 degrees in front of the body (scapular plane).'],
       ['الدمبل في الرفرفة بيبقى أخف تحت وأتقل فوق. الكابل بيدّي شد من أول الحركة.', 'With a dumbbell the raise is easy at the bottom and hard at the top. A cable keeps tension from the start.'],
       ['الجزء الأمامي بيشتغل كتير في البنش والضغط، فغالبًا محتاج شغل زيادة أقل من الجانبي والخلفي.', 'The front part already works hard in pressing, so it usually needs less extra work than the side and rear parts.']
     ],
@@ -175,7 +175,7 @@ export const BIOMECH_MUSCLES = [
     act: ['مش بيحرّكوا مفصل. بيعلّوا الضغط جوه البطن ويشدّوا حوالين الوسط زي الحزام، وده بيثبّت العمود الفقري تحت الحمل.', 'They do not move a joint. They raise pressure inside the abdomen and tighten around the waist like a belt, which stabilises the spine under load.'],
     plane: ['ثبات من غير حركة.', 'Stability without movement.'],
     long: ['—', '—'],
-    bias: [['نفس عميق في البطن والجنب والضهر (360 درجة) وبعدين شد قبل أي رفعة تقيلة.', 'Take a deep breath into the belly, sides and back (360 degrees), then brace before any heavy lift.']],
+    bias: [['نفس عميق في البطن والجنب والضهر (٣٦٠ درجة) وبعدين شد قبل أي رفعة تقيلة.', 'Take a deep breath into the belly, sides and back (360 degrees), then brace before any heavy lift.']],
     exL: [], exS: ['ex_dead_bug', 'ex_plank', 'ex_bird_dog']
   },
   {

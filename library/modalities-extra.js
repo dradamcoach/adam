@@ -313,8 +313,8 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     en: 'Low-load lower-limb strengthening',
     note: { ar: 'اقيس ضغط الانسداد الكامل (LOP) الأول، وافحص عوامل خطر الجلطة قبل أي جلسة. بعد الجراحة بموافقة الجرّاح بس. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Measure limb occlusion pressure (LOP) first and screen clotting risk before any session. After surgery only with surgeon approval. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
-      { ar: 'الضغط', en: 'Pressure', value: '60 – 80% من LOP' },
-      { ar: 'الحمل', en: 'Load', value: '20 – 30% من أقصى تكرار' },
+      { ar: 'الضغط', en: 'Pressure', value: '60 – 80٪ من LOP' },
+      { ar: 'الحمل', en: 'Load', value: '20 – 30٪ من أقصى تكرار' },
       { ar: 'المجموعات', en: 'Sets', value: '30 – 15 – 15 – 15 تكرار' },
       { ar: 'الراحة', en: 'Rest', value: '30 ثانية بين المجموعات' },
       { ar: 'أقصى وقت للكفّة', en: 'Max cuff time', value: '5 – 10 دقايق لكل تمرين' },
@@ -329,8 +329,8 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     en: 'Low-load upper-limb strengthening',
     note: { ar: 'ضغط أقل من الرجل، والكفّة في أعلى الدراع. وقّف فورًا لو حصل تنميل أو تغيّر لون أو ألم غير متناسب. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Lower pressure than the leg, cuff on the upper arm. Stop at once for numbness, colour change or disproportionate pain. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
-      { ar: 'الضغط', en: 'Pressure', value: '40 – 50% من LOP' },
-      { ar: 'الحمل', en: 'Load', value: '20 – 30% من أقصى تكرار' },
+      { ar: 'الضغط', en: 'Pressure', value: '40 – 50٪ من LOP' },
+      { ar: 'الحمل', en: 'Load', value: '20 – 30٪ من أقصى تكرار' },
       { ar: 'المجموعات', en: 'Sets', value: '30 – 15 – 15 – 15 تكرار' },
       { ar: 'الراحة', en: 'Rest', value: '30 ثانية بين المجموعات' },
     ],
