@@ -153,7 +153,7 @@ const TEXT = {
     client_email: 'بريده الإلكتروني',
     add_client: '+ إضافة عميل',
     quick_add_coach_btn: '+ إضافة مدرب جديد',
-    pv_specialty_coach_hint: 'اختيار "كوتش" يمنح صلاحيات مدرب كاملة (يرى جميع العملاء ويديرهم)، وأي تخصص آخر يرى فقط العملاء المضافين إلى فريقه',
+    pv_specialty_coach_hint: 'يرى كل مدرب ومتخصص العملاء التابعين له فقط: الذين هو مدربهم الأساسي، أو الذين اختاروه ضمن فريقهم',
     admin_team_badge: 'فريق إداري',
     grant_admin_team_label: 'صلاحية إدارية كاملة (مثل صاحب المنصة تمامًا)',
     loading: 'جاري التحميل...',
@@ -3064,7 +3064,7 @@ const TEXT = {
     client_email: 'Their email',
     add_client: '+ Add client',
     quick_add_coach_btn: '+ Add new coach',
-    pv_specialty_coach_hint: 'Picking "Coach" gives full coach access (sees and manages all clients); any other specialty only sees clients added to their own team',
+    pv_specialty_coach_hint: 'Each coach and specialist sees only their own clients: those they coach directly, or who picked them for their team',
     admin_team_badge: 'Admin team',
     grant_admin_team_label: 'Full admin access (exactly like the platform owner)',
     loading: 'Loading...',
@@ -8053,15 +8053,13 @@ async function loadClients() {
 /* بنفصل منطق "مين عملائي" عشان القايمة واللوحة يستخدموه الاتنين */
 function filterMyClients(docs) {
   if (isFullAdminAccount()) return docs;
-  if (isFullCoachRole()) {
-    return docs.filter(function (clientDoc) {
-      const ownerEmail = clientDoc.data().coachEmail || COACH_EMAIL.toLowerCase();
-      return ownerEmail === currentProviderEmail;
-    });
-  }
+  const me = String(currentProviderEmail || '').toLowerCase();
+  if (!me) return [];
   return docs.filter(function (clientDoc) {
-    const team = clientDoc.data().team || {};
-    return Object.keys(team).some(function (key) { return team[key] === currentProviderEmail; });
+    const data = clientDoc.data() || {};
+    if (String(data.coachEmail || '').toLowerCase() === me) return true;
+    const team = data.team || {};
+    return Object.keys(team).some(function (key) { return String(team[key] || '').toLowerCase() === me; });
   });
 }
 
@@ -13092,10 +13090,22 @@ async function sqLoadMine() {
   const me = sqMe();
   if (!me) return [];
   try {
-    const snap = sqIsCoach()
-      ? await getDocs(collection(db, 'squads'))
-      : await getDocs(query(collection(db, 'squads'), where('members', 'array-contains', me)));
-    squadsCache = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
+    /* الإدارة ترى كل الفرق، والمدرب يرى الفرق التي يقودها أو هو ضمن جهازها الفني فقط */
+    let docs;
+    if (!sqIsCoach()) {
+      docs = (await getDocs(query(collection(db, 'squads'), where('members', 'array-contains', me)))).docs;
+    } else if (isFullAdminAccount()) {
+      docs = (await getDocs(collection(db, 'squads'))).docs;
+    } else {
+      const parts = await Promise.all([
+        getDocs(query(collection(db, 'squads'), where('coachEmail', '==', me))).catch(function () { return { docs: [] }; }),
+        getDocs(query(collection(db, 'squads'), where('staffEmails', 'array-contains', me))).catch(function () { return { docs: [] }; })
+      ]);
+      const seen = {};
+      docs = [];
+      parts.forEach(function (snap) { snap.docs.forEach(function (d) { if (!seen[d.id]) { seen[d.id] = true; docs.push(d); } }); });
+    }
+    squadsCache = docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
       .filter(function (sq) { return !sqIsCoach() || isFullAdminAccount() || sq.coachEmail === me || sqStaffEmails(sq).indexOf(me) !== -1; });
   } catch (error) { squadsCache = []; }
   return squadsCache;
@@ -46358,17 +46368,24 @@ function teamListOf(team) {
   return out.sort();
 }
 
-/* عملائي أنا بس: الإدارة = الكل، المدرب = coachEmail، المتخصص = teamEmails.
-   لو المتخصص مالقاش حد (لسه الإدارة مافتحتش البرنامج بعد التحديث وتكمّل
-   teamEmails للعملاء القدام) بنرجع للطريقة القديمة مؤقتًا عشان محدش يتوه */
+/* عملائي أنا بس: الإدارة ترى الكل، وأي مدرب أو متخصص آخر يرى العملاء
+   الذين هو مدربهم الأساسي (coachEmail) أو عضو في فريقهم (teamEmails) فقط.
+   قواعد Firestore لا تسمح لغير الإدارة بقراءة قائمة العملاء كلها، لذلك
+   نجمع نتيجتي الاستعلامين ونحذف المكرر */
 async function fetchMyClientDocs() {
-  const me = currentProviderEmail;
-  if (isFullAdminAccount() || !me) return getDocs(collection(db, 'clients'));
-  if (isFullCoachRole()) return getDocs(query(collection(db, 'clients'), where('coachEmail', '==', me)));
-  const snap = await getDocs(query(collection(db, 'clients'), where('teamEmails', 'array-contains', me)));
-  if (snap.docs.length) return snap;
-  /* القواعد الجديدة مش بتسمح للمتخصص يقرا كل العملاء — يبقى مفيش عملاء ليه لسه */
-  try { return await getDocs(collection(db, 'clients')); } catch (error) { return snap; }
+  const me = String(currentProviderEmail || '').toLowerCase();
+  if (isFullAdminAccount()) return getDocs(collection(db, 'clients'));
+  if (!me) return { docs: [] };
+  const results = await Promise.all([
+    getDocs(query(collection(db, 'clients'), where('coachEmail', '==', me))).catch(function () { return { docs: [] }; }),
+    getDocs(query(collection(db, 'clients'), where('teamEmails', 'array-contains', me))).catch(function () { return { docs: [] }; })
+  ]);
+  const seen = {};
+  const docs = [];
+  results.forEach(function (snap) {
+    snap.docs.forEach(function (d) { if (!seen[d.id]) { seen[d.id] = true; docs.push(d); } });
+  });
+  return { docs: docs };
 }
 
 async function backfillTeamEmails(docs) {
