@@ -23,7 +23,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=15">
+  <link rel="modulepreload" href="app.js?v=16">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -2385,12 +2385,12 @@
     <iframe id="anat-frame" title="anatomy" style="border:0;width:100%;flex:1;min-height:0;background:#060709"></iframe>
   </div>
   <!-- مكتبة البيوميكانيك (biomech/) — نفس فكرة شاشة التشريح -->
-  <div class="hidden" id="bio-overlay" style="position:fixed;inset:0;z-index:78;background:#0b1016;flex-direction:column">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#0b1016;border-bottom:1px solid #273441">
-      <span data-t="biomech_title" style="color:#e9eef2;font-size:14px">مكتبة البيوميكانيك</span>
-      <button type="button" id="bio-close" style="background:#16202a;color:#e9eef2;border:1px solid #273441;border-radius:999px;padding:6px 14px;font-size:13px;width:auto;margin:0" data-t="anat3d_close">إغلاق</button>
+  <div class="hidden" id="bio-overlay" style="position:fixed;inset:0;z-index:78;background:#060709;flex-direction:column">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#060709;border-bottom:1px solid rgba(255,255,255,.08)">
+      <span data-t="biomech_title" style="color:#f3f5f4;font-size:16px;font-weight:700">مكتبة البيوميكانيك</span>
+      <button type="button" id="bio-close" style="background:#12171b;color:#f3f5f4;border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:6px 16px;font-size:13px;width:auto;margin:0" data-t="anat3d_close">إغلاق</button>
     </div>
-    <iframe id="bio-frame" title="biomechanics" style="border:0;width:100%;flex:1;min-height:0;background:#0b1016"></iframe>
+    <iframe id="bio-frame" title="biomechanics" style="border:0;width:100%;flex:1;min-height:0;background:#060709"></iframe>
   </div>
   <div class="ex-sheet-overlay hidden" id="ex-sheet">
     <div class="ex-sheet" role="dialog" aria-modal="true">
@@ -2608,7 +2608,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=15"></script>
+  <script type="module" src="app.js?v=16"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>

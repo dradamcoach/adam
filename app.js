@@ -33758,8 +33758,8 @@ function openBiomechViewer(target) {
   if (!ov || !fr) return;
   /* target = صفحة معينة جوه المكتبة (زي m-hamstrings أو squat) */
   const clean = (typeof target === 'string' && /^[a-z0-9_-]{1,40}$/.test(target)) ? target : '';
-  if (clean) fr.setAttribute('src', 'biomech/#' + clean);
-  else if (!fr.getAttribute('src')) fr.setAttribute('src', 'biomech/');
+  if (clean) fr.setAttribute('src', 'biomech/?v=2#' + clean);
+  else if (!fr.getAttribute('src')) fr.setAttribute('src', 'biomech/?v=2');
   ov.classList.remove('hidden');
   ov.style.display = 'flex';
   ensureExtraLibrary();
