@@ -350,7 +350,7 @@ const TEXT = {
     pl_bad: 'هذا ليس رابط قائمة أغانٍ — الصق رابطًا من Spotify أو يوتيوب أو أنغامي أو SoundCloud.',
     pl_saved: 'تم الحفظ — سيجد العميل زر الأغاني أعلى تمرينه.',
     pl_removed: 'حُذفت القائمة.',
-    f4_title: 'أول أسبوع معانا',
+    f4_title: 'أول أسبوع معنا',
     f4_day: 'يوم {n} من 7',
     f4_s1: 'تعرّف على برنامجك',
     f4_b1: 'افتح برنامج اليوم وتصفّح التمارين — دون أن تفعل شيئًا بعد.',
@@ -22312,7 +22312,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=7').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=8').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -34145,7 +34145,7 @@ function rebuildLibraryData() {
 
 function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
-  extraLibPromise = import('./library/exercises-index.js?v=f5').then(function (mod) {
+  extraLibPromise = import('./library/exercises-index.js?v=f6').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
     trDict = null;
@@ -34164,7 +34164,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js?v=f5').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f6').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
