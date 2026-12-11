@@ -10,7 +10,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'مبتدئ — جسم كامل (يوم A)',
     en: 'Beginner — Full body (Day A)',
     note: {
-      ar: 'لأول شهرين في الجيم، يتبادل مع يوم B. زوّد الوزن خطوة صغيرة عندما تكمّل كل المجموعات بأداء نظيف.',
+      ar: 'للشهرين الأوّلين في الجيم، بالتبادل مع يوم B. زِد الوزن زيادة صغيرة عندما تُكمل كل المجموعات بأداء نظيف.',
       en: 'For the first two months in the gym, alternating with Day B. Add a small amount of load once every set is completed with clean form.'
     },
     sections: {
@@ -43,7 +43,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'مبتدئ — جسم كامل (يوم B)',
     en: 'Beginner — Full body (Day B)',
     note: {
-      ar: 'اليوم الثاني لبرنامج المبتدئ، بحركات مختلفة عن يوم A لكي يغطي الجسم كله. عندما الضغط المائل يكون سهل انزل لضغط عادي.',
+      ar: 'اليوم الثاني لبرنامج المبتدئ، بحركات تختلف عن يوم A لتغطية الجسم كله. عندما يصبح الضغط المائل سهلًا، انتقل إلى الضغط العادي.',
       en: 'The second day of the beginner plan, with different movements from Day A to cover the whole body. Once incline push-ups feel easy, move to regular push-ups.'
     },
     sections: {
@@ -77,7 +77,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'متوسط — جسم كامل',
     en: 'Intermediate — Full body',
     note: {
-      ar: 'لمتدرب عنده سنة تمرين تقريبًا ويتمرن ٣ أيام في الأسبوع. زوّد الأوزان أسبوعيًا مع الحفاظ على RPE من ٧ لـ ٨.',
+      ar: 'للمتدرب الذي لديه نحو سنة من التمرين ويتمرن ٣ أيام في الأسبوع. زِد الأوزان أسبوعيًا مع الحفاظ على RPE من ٧ إلى ٨.',
       en: 'For a trainee with about a year of training on three days a week. Add load weekly while keeping effort around RPE 7-8.'
     },
     sections: {
@@ -111,7 +111,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'تضخيم علوي/سفلي — علوي A',
     en: 'Upper/Lower hypertrophy — Upper A',
     note: {
-      ar: 'يوم علوي بحجم عالي لبناء العضل، يتكرر مرتين في الأسبوع مع يوم سفلي. زوّد عدة واحدة كل أسبوع حتى آخر الرينج ثم زوّد الوزن.',
+      ar: 'يوم علوي بحجم عالٍ لبناء العضلات، يتكرر مرتين في الأسبوع مع يوم سفلي. زِد عدّة واحدة كل أسبوع حتى أعلى نطاق العدّات ثم زِد الوزن.',
       en: 'A high-volume upper day for muscle growth, run twice a week alongside a lower day. Add a rep each week to the top of the range, then increase the load.'
     },
     sections: {
@@ -144,7 +144,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'تضخيم علوي/سفلي — سفلي A',
     en: 'Upper/Lower hypertrophy — Lower A',
     note: {
-      ar: 'يوم سفلي بحجم عالي للأفخاذ والخلفية والسمانة. زوّد الوزن عندما تكمل أعلى الرينج في كل المجموعات، وخلي آخر مجموعة قريبة من الفشل.',
+      ar: 'يوم سفلي بحجم عالٍ للفخذ الأمامي والخلفي والسمانة. زِد الوزن عندما تصل إلى أعلى نطاق العدّات في كل المجموعات، واجعل آخر مجموعة قريبة من الفشل.',
       en: 'A high-volume lower day for quads, hamstrings and calves. Add load when you hit the top of the range on every set, keeping the last set close to failure.'
     },
     sections: {
@@ -174,10 +174,10 @@ export const SPORT_TEMPLATES_EXTRA = [
   {
     id: 'tpl_x_ppl_push_advanced',
     group: 'none',
-    ar: 'دفع/سحب/رجل متقدم — يوم الدفع',
+    ar: 'دفع/سحب/أرجل متقدم — يوم الدفع',
     en: 'Advanced PPL — Push day',
     note: {
-      ar: 'لمتدرب متقدم: بنش ثقيل في الأول ثم حجم للصدر والكتف والترايسبس. اشتغل بموجات أسبوعية وخفّف كل ٤ لـ ٦ أسابيع.',
+      ar: 'للمتدرب المتقدم: بنش ثقيل أولًا ثم حجم للصدر والكتف والترايسبس. تدرّب بموجات أسبوعية وخفّف الحمل كل ٤ إلى ٦ أسابيع.',
       en: 'For advanced lifters: heavy bench first, then volume for chest, shoulders and triceps. Run weekly waves and deload every 4-6 weeks.'
     },
     sections: {
@@ -206,10 +206,10 @@ export const SPORT_TEMPLATES_EXTRA = [
   {
     id: 'tpl_x_ppl_pull_advanced',
     group: 'none',
-    ar: 'دفع/سحب/رجل متقدم — يوم السحب',
+    ar: 'دفع/سحب/أرجل متقدم — يوم السحب',
     en: 'Advanced PPL — Pull day',
     note: {
-      ar: 'ديدلفت ثقيل وعقلة بوزن إضافي وبعدها حجم للظهر والبايسبس. قلّل مجموعات الديدلفت لو الظهر لسه مرهق من يوم الرجل.',
+      ar: 'ديدلفت ثقيل وعقلة بوزن إضافي ثم حجم للظهر والبايسبس. قلّل مجموعات الديدلفت إذا كان الظهر ما زال مرهقًا من يوم الأرجل.',
       en: 'Heavy deadlifts and weighted pull-ups, then back and biceps volume. Cut deadlift sets if the lower back is still fatigued from leg day.'
     },
     sections: {
@@ -239,10 +239,10 @@ export const SPORT_TEMPLATES_EXTRA = [
   {
     id: 'tpl_x_ppl_legs_advanced',
     group: 'none',
-    ar: 'دفع/سحب/رجل متقدم — يوم الرجل',
+    ar: 'دفع/سحب/أرجل متقدم — يوم الأرجل',
     en: 'Advanced PPL — Legs day',
     note: {
-      ar: 'سكوات ثقيل وبعده حجم للأفخاذ والخلفية والسمانة. زوّد وزن السكوات ٢٫٥ كجم عندما تكمل كل المجموعات عند RPE 8 أو أقل.',
+      ar: 'سكوات ثقيل ثم حجم للفخذ الأمامي والخلفي والسمانة. زِد وزن السكوات ٢٫٥ كجم عندما تُكمل كل المجموعات عند RPE 8 أو أقل.',
       en: 'Heavy squats followed by volume for quads, hamstrings and calves. Add 2.5 kg to the squat once all sets land at RPE 8 or below.'
     },
     sections: {
@@ -275,7 +275,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'في البيت — دمبل فقط',
     en: 'At home — Dumbbells only',
     note: {
-      ar: 'لو معاك جوز دمبل فقط في البيت. البنش ممكن يتعمل على الأرض لو لا يوجد بنش، وزوّد العدات قبل أن تزود الوزن.',
+      ar: 'إذا كان لديك زوج دمبل فقط في البيت. يمكن أداء البنش على الأرض إذا لم يتوفر بنش، وزِد العدّات قبل أن تزيد الوزن.',
       en: 'For training at home with just a pair of dumbbells. Press from the floor if there is no bench, and add reps before adding weight.'
     },
     sections: {
@@ -310,7 +310,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'في البيت — مبتدئ بدون أي أدوات (يوم A)',
     en: 'At home — Beginner, no equipment (Day A)',
     note: {
-      ar: 'لأي حد مالوش اشتراك جيم: كل التمارين بوزن الجسم وتتعمل في أوضة صغيرة أو على السطح. يتبادل مع يوم B، 3 أيام في الأسبوع. ابدأ بالنسخة الأسهل (ضغط على الحائط، سكوات حتى الكرسي) وصعّب عندما تكمّل كل المجموعات بأداء نظيف.',
+      ar: 'لمن ليس لديه اشتراك في الجيم: كل التمارين بوزن الجسم وتُؤدّى في غرفة صغيرة أو على السطح. بالتبادل مع يوم B، 3 أيام في الأسبوع. ابدأ بالنسخة الأسهل (ضغط على الحائط، سكوات حتى الكرسي) وزِد الصعوبة عندما تُكمل كل المجموعات بأداء نظيف.',
       en: 'For anyone without a gym membership: every exercise uses body weight and fits a small room or a rooftop. Alternate with Day B, three days a week. Start with the easiest version (wall push-up, squat to a chair) and progress once every set is done with clean form.'
     },
     sections: {
@@ -344,7 +344,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'في البيت — مبتدئ بدون أي أدوات (يوم B)',
     en: 'At home — Beginner, no equipment (Day B)',
     note: {
-      ar: 'يتبادل مع يوم A. لو الضغط على الحائط بقى سهل انزل لضغط على الركب، ولو الصعود سهل علّي السلمة. لا يوجد نط في القالب هذا لكي يناسب الشقق والمبتدئين.',
+      ar: 'بالتبادل مع يوم A. إذا أصبح الضغط على الحائط سهلًا فانتقل إلى الضغط على الركبتين، وإذا أصبح الصعود سهلًا فزِد ارتفاع الدرجة. لا يوجد قفز في هذا القالب ليناسب الشقق والمبتدئين.',
       en: 'Alternates with Day A. When wall push-ups get easy, move to knee push-ups; when step-ups get easy, use a higher step. No jumping in this template, so it suits flats and beginners.'
     },
     sections: {
@@ -380,7 +380,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سيدات — أساسيات القوة (مبتدئة، 18–45 سنة)',
     en: 'Women — Strength foundations (beginner, 18–45)',
     note: {
-      ar: 'برنامج مقاومة جسم كامل 2–3 مرات في الأسبوع. أساسيات تمرين المقاومة للسيدات نفس الرجالة: حركات أساسية وزيادة تدريجية في الحمل. ابدئي بوزن تكمّلي بيه كل العدات وفاضلك 2–3 عدات، وزوّدي الوزن خطوة صغيرة عندما تكمّلي الحد الأعلى من العدات. في أيام التعب أو ألم الدورة قلّلي الحمل أو المجموعات بدل ما توقفي. الحامل لازم موافقة الطبيب والكوتش يعدّل البرنامج.',
+      ar: 'برنامج مقاومة للجسم كامل 2–3 مرات في الأسبوع. أساسيات تمرين المقاومة للسيدات هي نفسها للرجال: حركات أساسية وزيادة تدريجية في الحمل. ابدئي بوزن تُكملين به كل العدّات ويتبقى لديكِ 2–3 عدّات، وزيدي الوزن زيادة صغيرة عندما تصلين إلى الحد الأعلى من العدّات. في أيام التعب أو ألم الدورة قلّلي الحمل أو المجموعات بدلًا من التوقف. الحامل تلزمها موافقة الطبيب، ويعدّل الكوتش البرنامج.',
       en: 'Full-body resistance training 2–3 times a week. The fundamentals of resistance training are the same for women as for men: compound movements and gradual load increases. Start with a load that leaves 2–3 reps in reserve, and add a small step once the top of the rep range is reached. On tired days or during period pain, reduce load or sets rather than stopping. Pregnancy needs a doctor\'s clearance and a coach-adjusted programme.'
     },
     sections: {
@@ -415,7 +415,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سيدات 45+ — قوة وكثافة عظام',
     en: 'Women 45+ — Strength and bone health',
     note: {
-      ar: 'لفترة ما حول انقطاع الدورة وبعدها: العضلة والعظم يقلّوا أسرع، والحمل التدريجي الثقيل نسبيًا مع حركات فيها تحميل على الرجلين أهم من التمارين الخفيفة الكتير. ابدئي بوزن متوسط وزوّدي بالتدريج على أسابيع. لو فيه هشاشة عظام متشخّصة أو كسر قبل هكذا أو ضغط/قلب غير منتظم: لازم موافقة الطبيب الأول، وبلاش ثني الظهر للأمام بوزن. الكوتش يراجع ويعدّل قبل أن يسند البرنامج.',
+      ar: 'لفترة ما حول انقطاع الدورة وما بعدها: تتراجع العضلات والعظام أسرع، والحمل التدريجي الثقيل نسبيًا مع حركات فيها تحميل على الساقين أهم من كثرة التمارين الخفيفة. ابدئي بوزن متوسط وزيدي تدريجيًا على مدى أسابيع. إذا وُجدت هشاشة عظام مشخّصة أو كسر سابق أو ضغط/قلب غير منضبط: تلزم موافقة الطبيب أولًا، وتجنّبي ثني الظهر للأمام بوزن. يراجع الكوتش البرنامج ويعدّله قبل أن يسنده.',
       en: 'For the years around and after menopause: muscle and bone decline faster, and gradually heavier loading with weight-bearing leg work matters more than lots of light exercise. Start at a moderate load and progress over weeks. With diagnosed osteoporosis, a previous fragility fracture, or uncontrolled blood pressure or heart conditions, get a doctor\'s clearance first and avoid loaded forward spinal flexion. The coach reviews and adapts before assigning.'
     },
     sections: {
@@ -452,7 +452,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سيدات — أيام ما قبل الدورة (مقاومة خفيفة + كارديو هادئ)',
     en: 'Women — Premenstrual days (light resistance + easy cardio)',
     note: {
-      ar: 'يوم بديل للعميلات في الأيام التي قبل الدورة لو فيه تعب أو تقلّب مزاج أو تقلصات، بدل ما التمرين يقف خالص. حمل متوسط لخفيف (فاضل 3–4 عدات)، وكارديو هادئ تقدري تتكلمي فيه. هذا ليس علاج: لو الأعراض شديدة لدرجة أنها بتعطّل اليوم، أو فيه نزيف غير طبيعي أو ألم شديد، لازم دكتورة نسا. الكوتش يحدد متى يتستخدم حسب كلام العميلة.',
+      ar: 'يوم بديل للعميلات في الأيام التي تسبق الدورة إذا وُجد تعب أو تقلّب في المزاج أو تقلصات، بدلًا من التوقف عن التمرين تمامًا. حمل متوسط إلى خفيف (يتبقى 3–4 عدّات)، وكارديو هادئ تستطيعين التحدث أثناءه. هذا ليس علاجًا: إذا كانت الأعراض شديدة لدرجة أنها تعطّل اليوم، أو وُجد نزيف غير طبيعي أو ألم شديد، فتلزم مراجعة طبيبة نساء. يحدد الكوتش متى يُستخدم بحسب ما تذكره العميلة.',
       en: 'A swap-in day for clients in the days before their period if there is fatigue, low mood or cramps, so training eases rather than stops. Moderate-to-light load (3–4 reps in reserve) and easy cardio at a conversational pace. This is not a treatment: if symptoms are severe enough to disrupt daily life, or there is abnormal bleeding or severe pain, refer to a gynaecologist. The coach decides when to use it based on what the client reports.'
     },
     sections: {
@@ -486,7 +486,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سفر — شريط مطاطي مقاومة فقط',
     en: 'Travel — Resistance bands only',
     note: {
-      ar: 'للسفر أو الفندق بشريط مطاطي مقاومة في الشنطة، للحفاظ على المستوى ليس لرفعه. صعّب بشريط مطاطي أتقل أو بتثبيت ثانيتين في آخر الحركة.',
+      ar: 'للسفر أو الفندق بشريط مقاومة مطاطي في الحقيبة، للحفاظ على المستوى لا لرفعه. زِد الصعوبة بشريط مطاطي أثقل أو بثبات ثانيتين في نهاية الحركة.',
       en: 'For travel or a hotel room with bands in the bag, to maintain rather than build. Progress with a heavier band or a two-second hold at the end range.'
     },
     sections: {
@@ -521,7 +521,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'كيتل بل — جسم كامل',
     en: 'Kettlebell — Full body',
     note: {
-      ar: 'يوم كامل بكيتل بل واحد أو اثنين، مناسب للجيم الصغير أو البيت. اتقن السوينج والكلين الأول، ثم كبّر الكيتل.',
+      ar: 'حصة كاملة بكيتل بل واحد أو اثنين، مناسبة للجيم الصغير أو البيت. أتقن السوينج والكلين أولًا، ثم انتقل إلى كيتل بل أثقل.',
       en: 'A full session with one or two kettlebells, suited to a small gym or home. Master the swing and clean first, then move up a bell size.'
     },
     sections: {
@@ -555,7 +555,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'قوة — نظام 5×5',
     en: 'Strength — 5x5 style',
     note: {
-      ar: 'نظام قوة كلاسيكي للمتدرب الذي يبدأ يرفع ثقيل، ٣ أيام في الأسبوع. زوّد ٢٫٥ كجم كل حصة طالما كملت الخمس مجموعات.',
+      ar: 'نظام قوة كلاسيكي للمتدرب الذي بدأ رفع الأوزان الثقيلة، ٣ أيام في الأسبوع. زِد ٢٫٥ كجم كل حصة ما دمت أكملت المجموعات الخمس.',
       en: 'A classic strength format for lifters starting to train heavy, three days a week. Add 2.5 kg each session as long as all five sets are completed.'
     },
     sections: {
@@ -586,7 +586,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'يوم تركيز على المؤخرة',
     en: 'Glute-focus day',
     note: {
-      ar: 'يوم كامل لتقوية وتكبير عضلات المؤخرة، مرة أو مرتين في الأسبوع. زوّد وزن الهيب ثرست تدريجيًا وحافظ على ثانية ثبات فوق.',
+      ar: 'يوم كامل لتقوية عضلات المؤخرة وتضخيمها، مرة أو مرتين في الأسبوع. زِد وزن الهيب ثرست تدريجيًا وحافظ على ثانية ثبات في الأعلى.',
       en: 'A full session to build glute strength and size, once or twice a week. Progress hip-thrust load gradually and keep a one-second squeeze at the top.'
     },
     sections: {
@@ -621,7 +621,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'يوم ذراع وكتف',
     en: 'Arms & shoulders day',
     note: {
-      ar: 'يوم إضافي للدراع والكتف لمتدرب تريد يركز عليهم. ابدأ بالحركات المركبة، وفي عزل الكتف والذراع اجعل آخر مجموعة قريبة من الفشل.',
+      ar: 'يوم إضافي للذراعين والكتفين للمتدرب الذي يريد التركيز عليهما. ابدأ بالحركات المركبة، وفي تمارين عزل الكتف والذراع اجعل آخر مجموعة قريبة من الفشل.',
       en: 'An extra arms and shoulders day for trainees who want to bring them up. Start with the compound press, and take the last isolation sets close to failure.'
     },
     sections: {
@@ -654,7 +654,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'هايروكس — محاكاة سباق',
     en: 'HYROX — Race simulation',
     note: {
-      ar: 'صيغة مختصرة للسباق: ١ كم جري قبل كل محطة من الست محطات. اعملها كل ٣ لـ ٤ أسابيع قبل السباق وسجّل الزمن الكلي لكي تقارن.',
+      ar: 'صيغة مختصرة للسباق: ١ كم جري قبل كل محطة من المحطات الست. أدّها كل ٣ إلى ٤ أسابيع قبل السباق وسجّل الزمن الكلي للمقارنة.',
       en: 'A shortened race format: a 1 km run before each of the six stations. Run it every 3-4 weeks before the race and log the total time to compare.'
     },
     sections: {
@@ -720,7 +720,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'دائرة عسكرية',
     en: 'Military circuit',
     note: {
-      ar: 'دائرة بوزن الجسم وحمل وسحب بأسلوب التدريب العسكري، ٤ جولات. ارتاح فقط بعد آخر تمرين في الجولة، وزوّد جولة عندما تخلص الأربعة بسهولة.',
+      ar: 'دائرة بوزن الجسم مع الحمل والسحب بأسلوب التدريب العسكري، ٤ جولات. استرح فقط بعد آخر تمرين في الجولة، وأضف جولة عندما تُنهي الجولات الأربع بسهولة.',
       en: 'A military-style circuit of bodyweight work, carries and drags, four rounds. Rest only after the last exercise of each round, and add a round when four feel comfortable.'
     },
     sections: {
@@ -785,7 +785,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'مرونة وجذع — يوم استشفاء',
     en: 'Mobility & core — Recovery day',
     note: {
-      ar: 'يوم خفيف بين أيام التمرين الثقيلة لتحسين مدى الحركة وثبات الجذع. خليه مريح ومتحكم، وزوّد مدة الثبات بدل الصعوبة.',
+      ar: 'يوم خفيف بين أيام التمرين الثقيلة لتحسين مدى الحركة وثبات الجذع. اجعله مريحًا ومتحكمًا فيه، وزِد مدة الثبات بدلًا من الصعوبة.',
       en: 'A light day between hard sessions to improve range of motion and trunk control. Keep it easy and controlled, and extend hold times rather than difficulty.'
     },
     sections: {
@@ -819,7 +819,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'أسبوع تخفيف (Deload)',
     en: 'Deload day',
     note: {
-      ar: 'نفس الحركات الأساسية بنص الحجم ووزن أخف، كل ٤ لـ ٨ أسابيع أو عندما الأداء يقف. الهدف تعافي وأداء نظيف، ليس إرهاق.',
+      ar: 'الحركات الأساسية نفسها بنصف الحجم ووزن أخف، كل ٤ إلى ٨ أسابيع أو عندما يتوقف تحسّن الأداء. الهدف التعافي والأداء النظيف، لا الإرهاق.',
       en: 'The main lifts at half the volume and lighter loads, every 4-8 weeks or when performance stalls. The goal is recovery and crisp technique, not fatigue.'
     },
     sections: {
@@ -851,7 +851,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرياضات الجماعية — يوم سرعة ورشاقة',
     en: 'Team sports — Speed & agility day',
     note: {
-      ar: 'تسارع وسرعة قصوى وتغيير اتجاه للاعبي الكرة والسلة واليد، وهم مرتاحين في أول الحصة. راحة كاملة بين التكرارات من أجل الجودة.',
+      ar: 'تسارع وسرعة قصوى وتغيير اتجاه للاعبي كرة القدم والسلة واليد، وهم مرتاحون في بداية الحصة. راحة كاملة بين التكرارات من أجل الجودة.',
       en: 'Acceleration, top speed and change of direction for football, basketball and handball players, done fresh at the start of a session. Take full rest between reps to keep quality high.'
     },
     sections: {
@@ -883,7 +883,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرياضات الجماعية — قدرة انفجارية بالتباين',
     en: 'Team sports — Contrast power day',
     note: {
-      ar: 'رفعة ثقيلة يليها قفز فورًا لتحويل القوة لسرعة على الملعب، للاعب عنده قاعدة قوة جيدة. بعيد عن يوم الماتش بـ ٤٨ ساعة على الأقل.',
+      ar: 'رفعة ثقيلة يليها قفز فورًا لتحويل القوة إلى سرعة في الملعب، للاعب الذي لديه قاعدة قوة جيدة. اجعلها بعيدة عن يوم المباراة بـ ٤٨ ساعة على الأقل.',
       en: 'A heavy lift paired immediately with a jump to turn strength into on-field speed, for players with a solid strength base. Keep it at least 48 hours from match day.'
     },
     sections: {
@@ -915,7 +915,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرياضات القتالية — لياقة الجولات',
     en: 'Combat sports — Fight-round conditioning',
     note: {
-      ar: 'تكييف بنفس زمن الجولة والراحة للملاكمة والكيك بوكسينج والـ MMA. قرّب زمن الشغل من زمن الجولة الحقيقي كلما تقرب من النزال.',
+      ar: 'تكييف بزمن الجولة والراحة نفسه للملاكمة والكيك بوكسينج والـ MMA. قرّب زمن العمل من زمن الجولة الحقيقي كلما اقترب النزال.',
       en: 'Conditioning matched to round and rest times for boxing, kickboxing and MMA. Move work periods closer to real round length as the fight gets nearer.'
     },
     sections: {
@@ -948,7 +948,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'المصارعة والجودو — قوة وقبضة',
     en: 'Grappling — Strength & grip',
     note: {
-      ar: 'قوة عامة وقبضة ورقبة للمصارعة والجودو والجوجيتسو. زوّد الحمل في الحمل والشيل تدريجيًا، وقلّل الحجم في أسبوع البطولة.',
+      ar: 'قوة عامة وقبضة ورقبة للمصارعة والجودو والجوجيتسو. زِد الحمل في تمارين الحمل والرفع تدريجيًا، وقلّل الحجم في أسبوع البطولة.',
       en: 'Full-body strength, grip and neck work for wrestling, judo and jiu-jitsu. Build carry loads gradually and cut volume in tournament week.'
     },
     sections: {
@@ -981,7 +981,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'رياضات المضرب — قوة الدوران وحماية الكتف',
     en: 'Racket sports — Rotational power & arm care',
     note: {
-      ar: 'قدرة دورانية للضربة مع حماية الكتف والكوع للتنس والبادل والاسكواش. مناسب مرة في الأسبوع طول السنة، وزوّد وزن الكرة الطبية ببطء.',
+      ar: 'قدرة دورانية للضربة مع حماية الكتف والكوع للتنس والبادل والاسكواش. مناسب مرة في الأسبوع طوال السنة، وزِد وزن الكرة الطبية ببطء.',
       en: 'Rotational power for the stroke plus shoulder and elbow care for tennis, padel and squash. Suits once a week all year; increase medicine-ball weight slowly.'
     },
     sections: {
@@ -1013,7 +1013,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الجري — يوم قوة للعدّائين',
     en: 'Running — Runner strength day',
     note: {
-      ar: 'قوة رجل واحدة وسمانة ووتر أكيليس لتحسين كفاءة الجري وتقليل الإصابات، مرتين في الأسبوع. خليه بعد جري سهل ليس قبل تمرين سرعة.',
+      ar: 'قوة الساق الواحدة والسمانة ووتر أكيليس لتحسين كفاءة الجري وتقليل الإصابات، مرتين في الأسبوع. اجعله بعد جري سهل لا قبل تمرين سرعة.',
       en: 'Single-leg, calf and Achilles strength to improve running economy and cut injury risk, twice a week. Place it after an easy run, not before a speed session.'
     },
     sections: {
@@ -1046,7 +1046,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الدراجات — يوم قوة لراكبي الدراجات',
     en: 'Cycling — Cyclist strength day',
     note: {
-      ar: 'قوة رجلين وخلفية مع شغل على الظهر والوضعية لراكبي الدراجات. أتقل في خارج الموسم، ومجموعتين فقط في الموسم للمحافظة.',
+      ar: 'قوة الساقين والسلسلة الخلفية مع تمارين للظهر والقوام لراكبي الدراجات. أوزان أثقل خارج الموسم، ومجموعتان فقط أثناء الموسم للمحافظة.',
       en: 'Leg and posterior-chain strength plus back and posture work for cyclists. Go heavier in the off-season and drop to two sets in-season to maintain.'
     },
     sections: {
@@ -1080,7 +1080,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'العدو — تسارع وسرعة قصوى',
     en: 'Sprinting — Acceleration & max velocity',
     note: {
-      ar: 'حصة سرعة لعدّائي ١٠٠ و٢٠٠م: تسارع بالزلاجة ثم جري الحواجز الصغيرة والسرعة الطائرة. راحة كاملة، ووقّف عندما السرعة تقل.',
+      ar: 'حصة سرعة لعدّائي ١٠٠ و٢٠٠م: تسارع بالزلاجة ثم جري الحواجز الصغيرة والسرعة الطائرة. راحة كاملة، وتوقّف عندما تقل السرعة.',
       en: 'A speed session for 100 m and 200 m sprinters: resisted acceleration, then wicket runs and flying sprints. Take full recovery and stop when speed drops.'
     },
     sections: {
@@ -1111,7 +1111,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرمي — قدرة لرماة الجلة والرمح',
     en: 'Throws — Power for shot put & javelin',
     note: {
-      ar: 'رفعات أولمبية ورمي كرة طبية لنقل القوة من الرجلين للدراع. تكرارات قليلة وسريعة، وقلّل الحجم قبل المنافسة.',
+      ar: 'رفعات أولمبية ورمي كرة طبية لنقل القوة من الساقين إلى الذراعين. تكرارات قليلة وسريعة، وقلّل الحجم قبل المنافسة.',
       en: 'Olympic lifts and medicine-ball throws to transfer force from legs to arm. Keep reps low and fast, and cut volume before competition.'
     },
     sections: {
@@ -1143,7 +1143,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'السباحة — صحة الكتف والجذع',
     en: 'Swimming — Shoulder health & core',
     note: {
-      ar: 'وقاية من كتف السبّاح بتقوية لوح الكتف والدوران الخارجي مع جذع ثابت. خليه ٢ لـ ٣ مرات في الأسبوع بأوزان خفيفة وتحكم كامل.',
+      ar: 'وقاية من كتف السبّاح بتقوية لوح الكتف والدوران الخارجي مع جذع ثابت. أدّه ٢ إلى ٣ مرات في الأسبوع بأوزان خفيفة وتحكم كامل.',
       en: 'Swimmer\'s-shoulder prevention through scapular and external-rotation strength with a stable trunk. Do it 2-3 times a week with light loads and full control.'
     },
     sections: {
@@ -1177,7 +1177,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سترونجمان — يوم فعاليات',
     en: 'Strongman — Event day',
     note: {
-      ar: 'تدريب فعاليات السترونجمان بأدوات الجيم: ضغط فوق الرأس، رفع جزئي، حمل وسحب. ابدأ بأوزان خفيفة للتكنيك وزوّد المسافة أو الوزن أسبوعيًا.',
+      ar: 'تدريب فعاليات السترونجمان بأدوات الجيم: ضغط فوق الرأس، رفع جزئي، حمل وسحب. ابدأ بأوزان خفيفة لإتقان التكنيك وزِد المسافة أو الوزن أسبوعيًا.',
       en: 'Strongman event training with gym equipment: overhead pressing, partial pulls, carries and drags. Start light for technique and add distance or load each week.'
     },
     sections: {
@@ -1209,7 +1209,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'التسلق — قوة الشد والقبضة',
     en: 'Climbing — Pulling & grip strength',
     note: {
-      ar: 'قوة سحب وقبضة للمتسلقين مع شغل عكسي للدفع وحماية الكوع. زوّد مدة التعليق أو الوزن الإضافي ببطء، وارتاح يوم بين الحصص.',
+      ar: 'قوة سحب وقبضة للمتسلقين مع تمارين دفع معاكسة وحماية للكوع. زِد مدة التعلّق أو الوزن الإضافي ببطء، واسترح يومًا بين الحصص.',
       en: 'Pulling and grip strength for climbers, with opposing pushing work and elbow care. Add hang time or extra load slowly, and leave a day between sessions.'
     },
     sections: {
