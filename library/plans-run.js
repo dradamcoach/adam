@@ -977,7 +977,7 @@ const T_SPEED_BEG = {
       rpe: 6, duration: 60,
       items: [
         ...sprintWU(true),
-        { kind: 'run', libId: 'ad_reaction_start_sprint', sets: 2, reps: '3', distance: '10m', intensity: '100', basis: 'vmax', rest: '90s', restType: 'walk', setRest: '3min', purpose: t('رد فعل سريع على صفارة أو تصفيق', 'Fast reaction to a whistle or clap'), component: 'reaction', note: t('غيّر وضع البداية: جلوس، نايم، ظهر للاتجاه', 'Vary start position: seated, lying, facing backwards') },
+        { kind: 'run', libId: 'ad_reaction_start_sprint', sets: 2, reps: '3', distance: '10m', intensity: '100', basis: 'vmax', rest: '90s', restType: 'walk', setRest: '3min', purpose: t('رد فعل سريع على صفارة أو تصفيق', 'Fast reaction to a whistle or clap'), component: 'reaction', note: t('غيّر وضع البداية: جلوس، مستلقيًا، ظهر للاتجاه', 'Vary start position: seated, lying, facing backwards') },
         { kind: 'run', libId: 'ad_flying_sprint', name: t('٢٠م طاير (بعد ٢٠م اقتراب)', '20m fly (after 20m run-in)'), sets: 2, reps: '3', distance: '20m', intensity: '95', basis: 'vmax', rest: '3min', restType: 'walk', setRest: '5min', purpose: t('إحساس السرعة القصوى باسترخاء', 'Feel top speed while relaxed'), component: 'max_velocity' },
         { kind: 'drill', libId: 'ad_pogo_hop', sets: 3, reps: '10', rest: '60s', purpose: t('صلابة الكاحل بشكل آمن', 'Ankle stiffness, safely'), component: 'power' },
         M('مشي + إطالات خفيفة', 'Walk + light stretching', { duration: '8min' })

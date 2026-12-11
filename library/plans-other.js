@@ -43,7 +43,7 @@ const gymWU = () => [
 ];
 const wristWU = () => wl('ad_wrist_active_range_of_motion', { sets: 1, reps: '10 each direction', note: t('على الأرض بوزن الجسم: أمام، خلف، جنب، ودوائر', 'Loaded on the floor: forward, back, sideways and circles') });
 const stretchCD = (min, ar, en) => M(ar || 'تهدئة: إطالات ثابتة للعضلات التي اشتغلت', en || 'Cool-down: static stretching for the worked muscles', { duration: (min || 8) + 'min' });
-const breathCD = (min) => M('تنفس بطيء بالبطن (٤ ثوانٍ شهيق / ٦ زفير) وأنت نايم على ظهرك', 'Slow belly breathing (4s in / 6s out) lying supine', { duration: (min || 3) + 'min' });
+const breathCD = (min) => M('تنفس بطيء بالبطن (٤ ثوانٍ شهيق / ٦ زفير) وأنت مستلقيًا على ظهرك', 'Slow belly breathing (4s in / 6s out) lying supine', { duration: (min || 3) + 'min' });
 
 export const PLAN_TEMPLATES_OTHER = [
   /* =========================================================
@@ -1272,7 +1272,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['خفض التوتر وتنشيط الجهاز الباراسمبثاوي', 'Lower stress and activate the parasympathetic system'], 'mental'),
           T(['الطفل المسنود بمخدة (بولستر)', 'Supported child\'s pose on a bolster'], { sets: 1, duration: '3min' },
             ['استرخاء الظهر والحوض', 'Relax the back and hips'], 'recovery'),
-          T('wg_butterfly_stretch', { sets: 1, duration: '3min', name: t('الفراشة وأنت نايم (مسنودة)', 'Reclined supported butterfly') },
+          T('wg_butterfly_stretch', { sets: 1, duration: '3min', name: t('الفراشة وأنت مستلقيًا (مسنودة)', 'Reclined supported butterfly') },
             ['فتح الحوض بلطف', 'Gentle hip opening'], 'mobility'),
           T('ad_supine_spinal_twist', { sets: 1, duration: '2min/side' },
             ['حركة العمود الفقري واسترخاء', 'Spinal mobility and relaxation'], 'mobility'),
@@ -1387,9 +1387,9 @@ export const PLAN_TEMPLATES_OTHER = [
         'التنفس الجانبي، الحوض المحايد، ثبات لوح الكتف، وتنشيط عضلة البطن العرضية وقاع الحوض.',
         'Lateral breathing, neutral pelvis, scapular stability, and transversus abdominis and pelvic-floor activation.',
         ['core', 'coordination', 'mobility'], 3, 45, [
-          D(['تنفس جانبي صدري (الإيدين على الضلوع)', 'Lateral thoracic breathing (hands on ribs)'], { duration: '4min' },
+          D(['تنفس جانبي صدري (اليدين على الضلوع)', 'Lateral thoracic breathing (hands on ribs)'], { duration: '4min' },
             ['نفس بيوسع الضلوع جانبيًا مع الحفاظ على شد البطن', 'Breath that widens the ribs while keeping the abdominals engaged'], 'coordination'),
-          D('ad_supine_pelvic_tilt', { sets: 2, reps: '8', name: t('إمبرنت ← محايد: إمالة الحوض وأنت نايم', 'Imprint to neutral: supine pelvic tilts') },
+          D('ad_supine_pelvic_tilt', { sets: 2, reps: '8', name: t('إمبرنت ← محايد: إمالة الحوض وأنت مستلقيًا', 'Imprint to neutral: supine pelvic tilts') },
             ['التحكم في وضع الحوض', 'Control of pelvic position'], 'core'),
           D('ad_scapular_setting', { sets: 2, reps: '8' },
             ['ثبات لوح الكتف', 'Scapular stability'], 'prevention'),
@@ -1990,14 +1990,14 @@ export const PLAN_TEMPLATES_OTHER = [
           W('إحماء: مشي سريع + حركات حوض وعمود فقري', 'Warm-up: brisk walk + hip and spine mobility', { duration: '6min' }),
           wl('ex_cat_cow', { sets: 1, reps: '8' }),
           S('ex_dead_bug', { sets: 3, reps: '8/side', intensity: '6', basis: 'rpe', tempo: '3-1-3-0', rest: '45s' },
-            ['ثبات الحوض مع حركة الأطراف (مثل الرجلين والإيدين على الحصان)', 'Pelvic control while limbs move (like legs and hands on the horse)'], 'core'),
+            ['ثبات الحوض مع حركة الأطراف (مثل الرجلين واليدين على الحصان)', 'Pelvic control while limbs move (like legs and hands on the horse)'], 'core'),
           S('wg_pallof_press', { sets: 3, reps: '10/side', intensity: '7', basis: 'rpe', tempo: '2-2-2-0', rest: '45s' },
             ['مقاومة الدوران لتماثل القعدة', 'Anti-rotation for a symmetrical seat'], 'core'),
           S('ex_side_plank', { sets: 3, reps: '30s/side', intensity: '7', basis: 'rpe', rest: '30s', note: t('زود ١٠ ث للجهة الأضعف', 'Add 10s on the weaker side') },
             ['ثبات جانبي ضد الميل على الحصان', 'Lateral stability against leaning in the saddle'], 'core'),
           D(['قعدة على كرة سويسري: رفع رجل واحدة ثم عيون مقفولة', 'Seated on a Swiss ball: single-leg lifts then eyes closed'], { sets: 3, duration: '40s', rest: '20s' },
             ['توازن القعدة وامتصاص الحركة بالحوض', 'Seat balance and absorbing motion through the pelvis'], 'balance'),
-          S(['ثبات تو بوينت (نصف سكوات على المشط، الإيدين أمام)', 'Two-point position hold (half squat on the balls of the feet, hands forward)'], { sets: 3, reps: '45s', intensity: '7', basis: 'rpe', rest: '45s', note: t('بلوك ٢: ٦٠-٩٠ ث', 'Block 2: 60-90s') },
+          S(['ثبات تو بوينت (نصف سكوات على المشط، اليدين أمام)', 'Two-point position hold (half squat on the balls of the feet, hands forward)'], { sets: 3, reps: '45s', intensity: '7', basis: 'rpe', rest: '45s', note: t('بلوك ٢: ٦٠-٩٠ ث', 'Block 2: 60-90s') },
             ['تحمل وضعية القفز والكروس كنتري', 'Endurance in the jumping and cross-country position'], 'muscular_endurance'),
           S('ad_supine_adductor_ball_squeeze', { sets: 3, reps: '10 x 5s', intensity: '7', basis: 'rpe', rest: '30s' },
             ['قوة الضامة للإشارات بالرجل وثبات الركبة', 'Adductor strength for leg aids and knee grip'], 'strength'),
@@ -2879,11 +2879,11 @@ export const PLAN_TEMPLATES_OTHER = [
             ['عبور سريع بدون ما تفقد السرعة', 'Clear obstacles without losing speed'], 'technique'),
           D(['لايزي فولت وسايد فولت على الجهتين', 'Lazy and side vaults to both sides'], { sets: 3, reps: '4/side', rest: '45s' },
             ['تنويع الحلول ومهارة الجهة الضعيفة', 'Solution variety and weak-side skill'], 'coordination'),
-          D(['كونج فولت بالتدرج: كونج على صندوق ثم كونج كامل ثم دايف كونج (بلوك ٢)', 'Kong progression: kong onto a box, full kong, then dive kong (Block 2)'], { sets: 4, reps: '4', rest: '90s', note: t('الإيدين أمام الكتف ودفعة قوية قبل أن الرجلين تعدي', 'Hands ahead of the shoulders and a strong push before the feet pass') },
+          D(['كونج فولت بالتدرج: كونج على صندوق ثم كونج كامل ثم دايف كونج (بلوك ٢)', 'Kong progression: kong onto a box, full kong, then dive kong (Block 2)'], { sets: 4, reps: '4', rest: '90s', note: t('اليدين أمام الكتف ودفعة قوية قبل أن الرجلين تعدي', 'Hands ahead of the shoulders and a strong push before the feet pass') },
             ['دفع بالإيدين ونقل السرعة فوق العائق', 'Hand push and carrying speed over the obstacle'], 'technique'),
           D('ad_wall_climb_technique', { sets: 4, reps: '3', rest: '90s', note: t('حائط ٢-٢.٥ م؛ خطوة واحدة على الحائط وسحب بالدراعين', 'Wall 2-2.5m; one step on the wall then pull with the arms') },
             ['الوصول لحافة الحائط بأقل مجهود', 'Reach the top of the wall with minimal effort'], 'technique'),
-          D(['كات ليب لحافة ثم كلايم أب', 'Cat leap to a ledge then climb-up'], { sets: 4, reps: '3', rest: '2min', note: t('الرجلين تمتص على الحائط قبل الإيدين', 'Feet absorb on the wall before the hands') },
+          D(['كات ليب لحافة ثم كلايم أب', 'Cat leap to a ledge then climb-up'], { sets: 4, reps: '3', rest: '2min', note: t('الرجلين تمتص على الحائط قبل اليدين', 'Feet absorb on the wall before the hands') },
             ['الانتقال من التعلق للوقوف فوق الحافة', 'Transition from hanging to standing on the ledge'], 'strength'),
           D(['أندر بار: العبور من تحت الحاجز', 'Underbar: passing beneath a bar'], { sets: 3, reps: '4', rest: '60s' },
             ['توافق ومرونة الحوض في المسافات الضيقة', 'Coordination and hip mobility in tight gaps'], 'coordination'),
@@ -2931,7 +2931,7 @@ export const PLAN_TEMPLATES_OTHER = [
           S('wg_dead_hang', { sets: 3, reps: '30-45s', intensity: '8', basis: 'rpe', rest: '60s' },
             ['تحمل المسك للتعلق على الحواف', 'Grip endurance for ledge hangs'], 'muscular_endurance'),
           S('ex_band_external_rotation', { sets: 2, reps: '15', intensity: '6', basis: 'rpe', rest: '30s' },
-            ['وقاية الكتف مع السحب والهبوط على الإيدين', 'Shoulder protection for pulling and hand landings'], 'prevention'),
+            ['وقاية الكتف مع السحب والهبوط على اليدين', 'Shoulder protection for pulling and hand landings'], 'prevention'),
           stretchCD(6, 'تهدئة: إطالة الصدر والظهر العريض والساعد', 'Cool-down: chest, lat and forearm stretches')
         ]),
       pk_plyo: ses('قدرة وبليومتري بلمسات محسوبة', 'Power and plyometrics with counted contacts',
@@ -2983,7 +2983,7 @@ export const PLAN_TEMPLATES_OTHER = [
           S('ad_tibialis_raise', { sets: 2, reps: '20', intensity: '6', basis: 'rpe', rest: '30s' },
             ['وقاية مقدمة الساق مع الهبوط', 'Shin protection for landings'], 'prevention'),
           S('ad_eccentric_wrist_extension', { sets: 2, reps: '12', intensity: '6', basis: 'rpe', tempo: '1-0-4-0', rest: '45s' },
-            ['وقاية الرسغ مع الفولتات والهبوط على الإيدين', 'Wrist protection for vaults and hand landings'], 'prevention'),
+            ['وقاية الرسغ مع الفولتات والهبوط على اليدين', 'Wrist protection for vaults and hand landings'], 'prevention'),
           S('ex_hollow_body_hold', { sets: 3, reps: '30s', intensity: '7', basis: 'rpe', rest: '30s' },
             ['خط جسم مشدود للكونج والتعلق', 'Tight body line for kongs and hangs'], 'core'),
           breathCD(3)

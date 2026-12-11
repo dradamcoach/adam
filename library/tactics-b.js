@@ -415,9 +415,9 @@ ALL.push(
     ['ضد سنتر قوي جدًا أو فريق تسديده البعيد ضعيف.', 'Against a dominant centre or poor outside shooting.'],
     [
       ['مدافعي الجناح والنقطة ينزلوا للخلف في شكل حرف M.', 'Wing and point defenders drop back into an M shape.'],
-      ['اللاعب الذي عنده الكرة يتضغط بإيد مرفوعة فقط.', 'Only the ball-holder is pressured, with a hand up.'],
+      ['اللاعب الذي عنده الكرة يتضغط بيد مرفوعة فقط.', 'Only the ball-holder is pressured, with a hand up.'],
       ['الحارس ينادي ويوجه البلوك.', 'The goalkeeper calls and directs blocks.'],
-      ['اصعد بسرعة على المسدد بإيد مرفوعة عندما يستلم.', 'Close out quickly with a hand up when a shooter receives.']
+      ['اصعد بسرعة على المسدد بيد مرفوعة عندما يستلم.', 'Close out quickly with a hand up when a shooter receives.']
     ]),
 
   T('water_polo_counter', 'water_polo', 'counter', 'intermediate',
@@ -442,7 +442,7 @@ ALL.push(
       ['الحارس يغطي الجزء المفتوح ويوجه البلوك.', 'The keeper covers the open side and directs blocks.'],
       ['اللاعب المطرود يرجع بسرعة من منطقة الإعادة ويطلب الكرة للمرتدة لو اتقطعت.', 'The excluded player re-enters quickly from the re-entry area and looks for the counter if possession is won.']
     ],
-    [['البلوك بإيد واحدة — الإيدين = ضربة جزاء لو داخل الـ٥ متر.', 'Block with one hand — two hands inside 5 m risks a penalty.']])
+    [['البلوك بيد واحدة — اليدين = ضربة جزاء لو داخل الـ٥ متر.', 'Block with one hand — two hands inside 5 m risks a penalty.']])
 );
 
 /* ───────────── بيسبول ───────────── */
@@ -453,7 +453,7 @@ ALL.push(
     ['عداء على الأولى (أو الأولى والتانية) وأقل من ٢ آوت، في مباراة متقاربة محتاج فيها نقطة واحدة.', 'Runner on first (or first and second), fewer than two outs, in a close game where one run matters.'],
     [
       ['الضارب يلف جسمه ناحية الرامي بدري والمضرب قدامه في مستوى أعلى منطقة الضرب.', 'Square or pivot toward the pitcher early with the bat level at the top of the zone.'],
-      ['اضرب بالكرة على الجزء العلوي من المضرب وارخي الإيدين لكي تموت الكرة.', 'Catch the ball on the barrel with soft hands to deaden it.'],
+      ['اضرب بالكرة على الجزء العلوي من المضرب وارخي اليدين لكي تموت الكرة.', 'Catch the ball on the barrel with soft hands to deaden it.'],
       ['وجّه الكرة ناحية خط القاعدة الأولى أو التالتة بعيد عن الرامي.', 'Direct it down the first- or third-base line away from the pitcher.'],
       ['العداء ينطلق بعد أن الكرة تلمس الأرض.', 'The runner breaks once the ball is on the ground.']
     ],
@@ -1004,7 +1004,7 @@ ALL.push(
       ['المستلم يمد إيده للخلف (طريقة من تحت أو من فوق) والمسلّم يحط العصا بثبات.', 'The receiver extends the hand back (upsweep or downsweep) and the incoming runner places the baton firmly.'],
       ['التسليم يجب أن يخلص داخل منطقة الـ٣٠ متر.', 'The exchange must be completed within the 30 m zone.']
     ],
-    [['أسرع تسليم = الاثنين بنفس السرعة لحظة التسليم.', 'The best exchange happens when both runners are at matching speed.'], ['اتفقوا على الإيدين: التي يستلم باليمين بعده يستلم بالشمال.', 'Alternate hands: right-hand receivers are followed by left-hand receivers.']])
+    [['أسرع تسليم = الاثنين بنفس السرعة لحظة التسليم.', 'The best exchange happens when both runners are at matching speed.'], ['اتفقوا على اليدين: التي يستلم باليمين بعده يستلم بالشمال.', 'Alternate hands: right-hand receivers are followed by left-hand receivers.']])
 );
 
 /* ───────────── خطط السباقات: مسافات متوسطة ───────────── */

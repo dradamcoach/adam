@@ -1405,7 +1405,7 @@ const wrestling = {
         dr(T('وقفة وحركة (Stance & motion) مع تغيير مستوى', 'Stance and motion with level changes'), { sets: 3, duration: '1min', rest: '30s' }, T('وقفة ثابتة وحركة سريعة', 'Solid stance and quick motion'), 'technique'),
         dr(T('خطوة الاختراق + سنجل ودابل ليج', 'Penetration step + single/double leg'), { sets: 5, reps: '8/side', rest: '45s' }, T('سرعة ودقة الشوت', 'Shot speed and precision'), 'technique'),
         dr(T('سبرول ثم الالتفاف خلف الخصم (Go-behind)', 'Sprawl to go-behind'), { sets: 4, reps: '6', rest: '45s' }, T('دفاع وتحويله لنقاط', 'Defend and convert to points'), 'technique'),
-        dr(T('صراع الإيدين (Hand fighting)', 'Hand fighting'), { sets: 4, duration: '1min', rest: '30s' }, T('السيطرة على الإيدين والوصول لزاوية الشوت', 'Control ties and create shot angles'), 'tactics'),
+        dr(T('صراع اليدين (Hand fighting)', 'Hand fighting'), { sets: 4, duration: '1min', rest: '30s' }, T('السيطرة على اليدين والوصول لزاوية الشوت', 'Control ties and create shot angles'), 'tactics'),
         dr(T('بارتير: جات رينش وليج ليس ودفاعهم', 'Par terre: gut wrench, leg lace and defence'), { sets: 4, reps: '5', rest: '45s' }, T('نقاط من الأرض', 'Scoring from par terre'), 'technique'),
         ...cdCombat()
       ]),

@@ -63,7 +63,7 @@ const cdGym = () => [mob('ad_open_book', { sets: 1, reps: '8/side' }), breathe('
 const PH = {
   nordic: (sets, reps) => st('ex_nordic_hamstring_curl', sets || 3, reps || '5', '8', 'rpe', '2min',
     T('قوة لامركزية للخلفية لتقليل إصابات شد الهامسترينج', 'Eccentric hamstring strength to reduce hamstring strain risk'), 'prevention',
-    { tempo: '4-0-X-0', note: T('نزول بطيء على قد ما تقدر، والإيدين يزقوا للرجوع', 'Lower as slowly as possible, push back up with the hands') }),
+    { tempo: '4-0-X-0', note: T('نزول بطيء على قد ما تقدر، واليدين يزقوا للرجوع', 'Lower as slowly as possible, push back up with the hands') }),
   cph: (sets, reps, short) => st(short ? 'ad_short_lever_copenhagen_plank' : 'ex_copenhagen_plank', sets || 3, reps || '20s/side', '7', 'rpe', '60s',
     T('تقوية المقربات ووقاية من إصابات الفخذ الداخلي والحوض (الجروين)', 'Adductor strength to reduce groin injury risk'), 'prevention'),
   squeeze: () => st('ad_supine_adductor_ball_squeeze', 2, '5 x 5s', '8', 'rpe', '30s',
@@ -92,7 +92,7 @@ const PH = {
 const TST = {
   cmj: () => dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' },
     T('قياس القدرة الانفجارية للرجلين ومتابعة التعب العصبي العضلي', 'Measure lower-limb power and monitor neuromuscular fatigue'), 'power',
-    { note: T('الإيدين على الوسط، سجل أفضل محاولة بالسنتيمتر', 'Hands on hips, record the best attempt in cm') }),
+    { note: T('اليدين على الوسط، سجل أفضل محاولة بالسنتيمتر', 'Hands on hips, record the best attempt in cm') }),
   sprint: (dist) => rn(dist === '20m' ? T('اختبار عدو ٢٠م (زمن ١٠م و٢٠م)', '20m sprint test (10m and 20m splits)') : 'ad_30_m_sprint_test',
     { sets: 1, reps: '3', distance: dist || '30m', rest: '3min', restType: 'walk' },
     T('قياس التسارع والسرعة بخلايا ضوئية', 'Measure acceleration and speed with timing gates'), 'acceleration',
@@ -1032,7 +1032,7 @@ const handball = {
         st('ex_barbell_bench_press', 4, '5', '80', '1rm', '2min 30s', T('قوة الدفع للالتحام والرمي', 'Pushing strength for contact and throwing'), 'max_strength'),
         st('ex_one_arm_dumbbell_row', 3, '8/side', '2', 'rir', '90s', T('توازن الكتف وقوة السحب', 'Shoulder balance and pulling strength'), 'strength'),
         st('ex_romanian_deadlift', 3, '6', '2', 'rir', '2min', T('قوة الخلفية والمؤخرة', 'Hamstring and glute strength'), 'strength', { tempo: '3-0-1-0' }),
-        st('wg_landmine_press', 3, '8/side', '2', 'rir', '90s', T('دفع فوق الرأس بإيد واحدة بأمان للكتف', 'Shoulder-friendly single-arm overhead pressing'), 'strength'),
+        st('wg_landmine_press', 3, '8/side', '2', 'rir', '90s', T('دفع فوق الرأس بيد واحدة بأمان للكتف', 'Shoulder-friendly single-arm overhead pressing'), 'strength'),
         PH.nordic(3, '5'),
         PH.cph(3, '20s/side'),
         PH.ytw(),

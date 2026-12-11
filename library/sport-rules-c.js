@@ -286,7 +286,7 @@ const P_ATHLETICS = [
       i('المحاولات', 'Trials', '3 محاولات، وأفضل 8 يأخذوا 3 زيادة (6 إجمالي)، ودقيقة لكل محاولة', '3 trials, the best 8 get 3 more (6 total), 1 minute per trial'),
       i('القياس', 'Measurement', 'من مكان وقوع سن الرمح لحافة القوس الداخلية على خط مار بمركز القوس، لأقرب 1 سم أقل', 'From where the tip lands to the inner edge of the arc along a line to its centre, to the lower 0.01 m')),
     s('key_rules',
-      i('طريقة الرمي', 'Throwing style', 'المسك بإيد واحدة من المقبض، والرمي من فوق الكتف أو أعلى الذراع، ممنوع الرمي بالتدوير أو اللف', 'Held at the grip with one hand, thrown over the shoulder or upper arm; no slinging or hurling'),
+      i('طريقة الرمي', 'Throwing style', 'المسك بيد واحدة من المقبض، والرمي من فوق الكتف أو أعلى الذراع، ممنوع الرمي بالتدوير أو اللف', 'Held at the grip with one hand, thrown over the shoulder or upper arm; no slinging or hurling'),
       i('ممنوع اللف', 'No turning', 'من بداية الرمي حتى الرمح يطير، ممنوع اللاعب يلف ضهره بالكامل ناحية قوس الرمي', 'From the start of the throw until release the athlete may not turn completely so the back faces the arc'),
       i('الرمية الصحيحة', 'Valid throw', 'سن الرمح المعدني يجب أن يلمس الأرض قبل أي جزء مجددًا، وجوه القطاع', 'The metal tip must strike the ground before any other part, inside the sector'),
       i('القوس', 'Arc', 'لمس القوس أو الأرض بعده، أو الخروج قبل وقوع الرمح = فاشلة', 'Touching the arc or the ground beyond it, or leaving before the landing, is a foul'))

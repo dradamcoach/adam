@@ -251,7 +251,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', sets: 6, reps: '1', duration: '20s', intensity: '8', basis: 'rpe', rest: '20s',
-            name: { ar: 'رجلين عمودي (الإيدين فوق)', en: 'Vertical kick (hands up)' },
+            name: { ar: 'رجلين عمودي (اليدين فوق)', en: 'Vertical kick (hands up)' },
             purpose: { ar: 'قوة الرجلين والجذع بدون ميزة الحائط', en: 'Leg and trunk power with no wall help' },
             component: 'core'
           },
@@ -1935,7 +1935,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', sets: 6, reps: '1', duration: '1min', intensity: '7', basis: 'rpe', rest: '30s',
-            name: { ar: 'إيجبيتر والإيدين خارج الماء', en: 'Eggbeater with hands out of the water' },
+            name: { ar: 'إيجبيتر واليدين خارج الماء', en: 'Eggbeater with hands out of the water' },
             purpose: { ar: 'تحمل الإيجبيتر — أساس كل المهارات', en: 'Eggbeater endurance — basis of every skill' },
             component: 'muscular_endurance',
             note: { ar: 'مع التقدم: كرة أو وزن ١-٢ كجم', en: 'Progress to holding a ball or 1-2 kg' }
@@ -2309,7 +2309,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', libId: 'wg_wall_handstand_push_up', sets: 1, reps: '1', duration: 'max', intensity: '8', basis: 'rpe', rest: '2min',
-            name: { ar: 'ثبات وقوف على الإيدين على الحائط', en: 'Wall handstand hold' },
+            name: { ar: 'ثبات وقوف على اليدين على الحائط', en: 'Wall handstand hold' },
             purpose: { ar: 'ثبات الكتف للدخول بالإيدين', en: 'Shoulder stability for hands-first entries' },
             component: 'prevention'
           },
@@ -2801,7 +2801,7 @@ export const PLAN_TEMPLATES_SWIM = [
           ...DRY_WARMUP,
           {
             kind: 'drill', libId: 'ex_pushup', sets: 4, reps: '5', rest: '60s',
-            name: { ar: 'ضغط انفجاري (الإيدين تسيب الأرض)', en: 'Explosive push-up (hands leave the floor)' },
+            name: { ar: 'ضغط انفجاري (اليدين تسيب الأرض)', en: 'Explosive push-up (hands leave the floor)' },
             purpose: { ar: 'قدرة الدفع لأول جزء من البوب أب', en: 'Push power for the first phase of the pop-up' },
             component: 'power'
           },

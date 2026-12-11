@@ -79,7 +79,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['حركة لوح الكتف في كل الاتجاهات.', 'Shoulder blade movement in every direction.'],
     long: ['العلوي: الكتف نازل والرأس مايلة للناحية الثانية. الأوسط: لوح الكتف للأمام.', 'Upper part: shoulder down and head tilted away. Middle part: shoulder blade forward.'],
     bias: [
-      ['الشراجز للجزء العلوي. الرو بكوع مفتوح والـ Face pull للأوسط. الرفع على شكل Y وأنت نايم على بطنك للسفلي.', 'Shrugs for the upper part. Wide-elbow rows and face pulls for the middle. Prone Y raises for the lower part.'],
+      ['الشراجز للجزء العلوي. الرو بكوع مفتوح والـ Face pull للأوسط. الرفع على شكل Y وأنت مستلقيًا على بطنك للسفلي.', 'Shrugs for the upper part. Wide-elbow rows and face pulls for the middle. Prone Y raises for the lower part.'],
       ['ناس كثير محتاجة السفلي والأوسط أكثر من العلوي لوضع الكتف.', 'Many people need more lower and middle trapezius work than upper for shoulder posture.']
     ],
     exL: ['wg_chest_supported_row'], exS: ['ex_shrugs', 'ex_face_pull', 'ex_band_pull_apart']
@@ -217,7 +217,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الجانبي.', 'Frontal plane.'],
     long: ['عندما الفخذ معدّي ناحية الرجل الثانية.', 'With the thigh crossed towards the other leg.'],
     bias: [
-      ['تمرين الرفع الجانبي وأنت نايم على جنبك يشغّلها جيدًا. وتمارين الرجل الواحدة بتدرّبها على شغلها الحقيقي.', 'Side-lying hip abduction works it well; single-leg exercises train its real job.'],
+      ['تمرين الرفع الجانبي وأنت مستلقيًا على جنبك يشغّلها جيدًا. وتمارين الرجل الواحدة بتدرّبها على شغلها الحقيقي.', 'Side-lying hip abduction works it well; single-leg exercises train its real job.'],
       ['ضعفها يظهر في الحوض الذي يقع لجنب والركبة التي تدخل للداخل.', 'Weakness shows as the hip dropping and the knee caving in.']
     ],
     exL: [], exS: ['wg_side_lying_hip_abduction', 'wg_banded_monster_walk', 'ek_thigh_abductor', 'ex_side_plank']
@@ -268,7 +268,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الحوض مثني والركبة مفرودة، مثل تحت في الرومانيان.', 'With the hip bent and the knee straight, as at the bottom of a Romanian deadlift.'],
     bias: [
-      ['جهاز الخلفية وأنت قاعد (الحوض مثني) يمطّها أكثر من وأنت نايم، وهذا أفضل لبناء العضلة.', 'The seated leg curl (hip bent) stretches them more than the lying curl, which is better for building muscle.'],
+      ['جهاز الخلفية وأنت قاعد (الحوض مثني) يمطّها أكثر من وأنت مستلقيًا، وهذا أفضل لبناء العضلة.', 'The seated leg curl (hip bent) stretches them more than the lying curl, which is better for building muscle.'],
       ['النوردك يقلل إصابات شد الخلفية في الرياضات التي فيها جري سريع.', 'Nordic curls reduce hamstring strain injuries in sprinting sports.']
     ],
     exL: ['ex_romanian_deadlift', 'ek_seated_leg_curl', 'ex_nordic_hamstring_curl'], exS: ['ek_lying_leg_curl_machine']

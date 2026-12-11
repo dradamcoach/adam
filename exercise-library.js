@@ -87,7 +87,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'cable',
     primaryMuscles: ['chest'],
     howTo: {
-      ar: 'قف في نصف جهاز الكابل ومقبض في كل يد فوق مستوى الكتف. اجمع الإيدين للأمام في حركة نصف دائرية حتى يتقابلوا أمام الصدر مع انحناء بسيط في المرفق.',
+      ar: 'قف في نصف جهاز الكابل ومقبض في كل يد فوق مستوى الكتف. اجمع اليدين للأمام في حركة نصف دائرية حتى يتقابلوا أمام الصدر مع انحناء بسيط في المرفق.',
       en: 'Stand centered between two cable stacks with a handle in each hand above shoulder height. Bring the hands together in a wide arc until they meet in front of the chest, keeping a slight elbow bend.'
     }
   },
@@ -155,7 +155,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_one_arm_dumbbell_row',
-    name: { ar: 'تجديف دمبل بإيد واحدة', en: 'One-Arm Dumbbell Row' },
+    name: { ar: 'تجديف دمبل بيد واحدة', en: 'One-Arm Dumbbell Row' },
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['middle back'], secondaryMuscles: ['lats', 'biceps'],
     howTo: {
@@ -851,7 +851,7 @@ export const EXERCISE_LIBRARY = [
     category: 'cardio', equipment: 'other',
     primaryMuscles: ['shoulders'], secondaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'امسك طرف كل حبل بإيد، وحرك الذراعين بالتبادل لأعلى وأسفل بسرعة عالية مع نصف سكوات ثابت وثبات في الجذع.',
+      ar: 'امسك طرف كل حبل بيد، وحرك الذراعين بالتبادل لأعلى وأسفل بسرعة عالية مع نصف سكوات ثابت وثبات في الجذع.',
       en: 'Hold one end of each rope, alternate driving your arms up and down rapidly while holding a stable quarter-squat stance with a braced core.'
     }
   },

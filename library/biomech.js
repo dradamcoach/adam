@@ -244,7 +244,7 @@ export const BIOMECH = {
         [['الكتف يتزق للأمام في الآخر', 'Shoulder rolling forward at the end'], ['ضغط على مقدمة الكتف.', 'Stresses the front of the shoulder.']]
       ],
       tweaks: [
-        ['back', ['ألم في الظهر: رو على بنش مايل، أو كابل قاعد، أو دمبل بإيد واحدة وأنت ساند.', 'Back pain: chest-supported row, seated cable row, or a supported one-arm dumbbell row.']],
+        ['back', ['ألم في الظهر: رو على بنش مايل، أو كابل قاعد، أو دمبل بيد واحدة وأنت ساند.', 'Back pain: chest-supported row, seated cable row, or a supported one-arm dumbbell row.']],
         ['shoulder', ['ألم في الكتف: مسكة محايدة ومدى مريح.', 'Shoulder pain: a neutral grip and a comfortable range.']]
       ],
       ex: ['ex_bent_over_row', 'ex_one_arm_dumbbell_row', 'ex_seated_cable_row', 'ex_face_pull']
@@ -341,7 +341,7 @@ export const BIOMECH = {
       work: [['العمود الفقري ثابت والحوض محايد، والجذع يقاوم حمل يحاول يحرّكه.', 'The spine stays still and the pelvis neutral while the trunk resists a load trying to move it.'], ['البطن المستقيمة، البطن الجانبية، العضلة العميقة (Transversus)، عضلات الظهر، والمقعدة.', 'Rectus abdominis, obliques, transversus abdominis, back extensors and glutes.']],
       hard: ['آخر الوقت أو العدات، عندما التعب يخلّي الوسط يقع أو يلف.', 'The end of the set, when fatigue lets the hips sag or twist.'],
       body: [
-        [['أربع أنواع', 'Four types'], ['ضد التقوس للخلف (بلانك، ديد بج). ضد الميل لجنب (سايد بلانك، شيل شنطة بإيد واحدة). ضد اللف (Pallof، يرد دوج). وحركات ثني ولف بكمية معقولة.', 'Anti-extension (plank, dead bug). Anti-lateral flexion (side plank, one-arm carry). Anti-rotation (Pallof press, bird dog). Plus flexion and rotation in sensible amounts.']],
+        [['أربع أنواع', 'Four types'], ['ضد التقوس للخلف (بلانك، ديد بج). ضد الميل لجنب (سايد بلانك، شيل شنطة بيد واحدة). ضد اللف (Pallof، يرد دوج). وحركات ثني ولف بكمية معقولة.', 'Anti-extension (plank, dead bug). Anti-lateral flexion (side plank, one-arm carry). Anti-rotation (Pallof press, bird dog). Plus flexion and rotation in sensible amounts.']],
         [['الشد والتنفس', 'Bracing and breathing'], ['شُدّ بطنك من كل ناحية كأن حد سيزقك. في الأوزان الثقيلة ممكن تحبس نفسك لحظة في أصعب جزء. الذي عنده ضغط عالي يسأل طبيبه الأول.', 'Brace all around as if someone is about to push you. With heavy loads you may hold your breath briefly through the hardest part. Anyone with high blood pressure should ask their doctor first.']]
       ],
       cues: [['ضلوعك للأسفل والحوض محايد.', 'Ribs down, pelvis neutral.'], ['شُدّ بطنك كأن حد سيزقك.', 'Brace as if someone is about to push you.'], ['تنفّس وأنت شادد.', 'Keep breathing while braced.'], ['الجودة قبل الوقت.', 'Quality before time.']],

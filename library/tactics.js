@@ -290,7 +290,7 @@ ALL.push(
       ['جاب يثبت الخصم.', 'Jab to freeze the opponent.'],
       ['كروس كاملة بلف الحوض.', 'Full cross with hip rotation.'],
       ['اصعد لبرة بالرجل الأمامية قليلًا ولف الرجل الخلفية لو كيك على الفخدة الخارجية.', 'Step the lead foot slightly out and swing the rear low kick into the outer thigh.'],
-      ['ارجع للوقفة والإيدين فوق.', 'Recover to stance with hands up.']
+      ['ارجع للوقفة واليدين فوق.', 'Recover to stance with hands up.']
     ],
     [['اضرب بالقصبة ليست بالقدم.', 'Strike with the shin, not the foot.'], ['اليد التي على نفس جهة الركلة تنزل خلف لتوازن، والتانية على الوجه.', 'Same-side arm swings back for balance; the other guards the face.']]),
 
@@ -339,7 +339,7 @@ ALL.push(
       ['نزّل الرجل للأمام ليس للخلف.', 'Plant the foot forward, not back.'],
       ['اضرب كروس أو ١-٢ فورًا.', 'Fire a cross or 1-2 immediately.']
     ],
-    [['الإيدين فوق وإنت تصد — الخصم ممكن يدمج لكمة.', 'Keep the hands up while checking — he may double up with a punch.']]),
+    [['اليدين فوق وإنت تصد — الخصم ممكن يدمج لكمة.', 'Keep the hands up while checking — he may double up with a punch.']]),
 
   T('kickboxing_catch_kick', 'kickboxing', 'counter', 'intermediate',
     ['مسك الركلة والرد', 'Catch the kick and counter'],
@@ -357,7 +357,7 @@ ALL.push(
     ['تمسك رقبة الخصم بالإيدين فوق بعض، تكسر وقفته وتضرب ركب للبطن والضلوع.', 'Clasp both hands behind the opponent’s head, break his posture and drive knees into the body and ribs.'],
     ['في قواعد المواي تاي (الكلينش المفتوح)، ضد خصم يدخل قريب.', 'Under Muay Thai rules (open clinch), against an opponent who comes close.'],
     [
-      ['ادخل بعد جملة وضع الإيدين خلف رأس الخصم (ليس خلف الرقبة).', 'Enter behind a combination and place both hands on the back of his head.'],
+      ['ادخل بعد جملة وضع اليدين خلف رأس الخصم (ليس خلف الرقبة).', 'Enter behind a combination and place both hands on the back of his head.'],
       ['الكوعين يضغطوا على ترقوته لكي يقفل دراعاته برة.', 'Squeeze the elbows onto his collarbones to keep his arms outside.'],
       ['اسحب راسه للأسفل وحرّكه يمين وشمال لكي يفقد توازنه.', 'Pull the head down and steer him side to side to off-balance him.'],
       ['اضرب ركبة مستقيمة أو دائرية وإنت ساحبه.', 'Throw straight or curved knees as you pull.'],
@@ -395,7 +395,7 @@ ALL.push(
       ['جاب للوش.', 'Jab to the face.'],
       ['انزل واضرب كروس للبطن.', 'Level change and cross to the body.'],
       ['اصعد وسويتش كيك أو ركلة خلفية عالية للراس.', 'Rise into a switch kick or rear high kick to the head.'],
-      ['رجّع الرجل وارفع الإيدين.', 'Retract the leg and hands up.']
+      ['رجّع الرجل وارفع اليدين.', 'Retract the leg and hands up.']
     ]),
 
   T('kickboxing_low_kick_plan', 'kickboxing', 'game_plan', 'intermediate',
@@ -441,7 +441,7 @@ ALL.push(
     [
       ['جاب - كروس للراس.', 'Jab-cross to the head.'],
       ['مع رجوع الكروس، انزل بالركب (تغيير مستوى).', 'As the cross returns, change levels with the knees.'],
-      ['خطوة اختراق (بينتريشن ستيب) والرأس على صدره والإيدين خلف الركب.', 'Penetration step with the head on his chest and hands behind the knees.'],
+      ['خطوة اختراق (بينتريشن ستيب) والرأس على صدره واليدين خلف الركب.', 'Penetration step with the head on his chest and hands behind the knees.'],
       ['اسحب الركب وادفع بالكتف ولف ناحية الجنب.', 'Pull the knees, drive with the shoulder and turn the corner.'],
       ['انزل فوقه في الجارد أو نصف الجارد وثبّت.', 'Land in his guard or half guard and establish control.']
     ],
@@ -464,7 +464,7 @@ ALL.push(
     ['تقفل يديك حول وسط الخصم، تسحب حوضه بعيد عن القفص وتشيل رجله من تحت.', 'Lock the hands around the waist, pull the hips off the fence and trip the leg out.'],
     ['في الكلينش على القفص عندما تكون عندك أندرهوك أو دبل أندر.', 'In the cage clinch when you have an underhook or double unders.'],
     [
-      ['اقفل الإيدين (جريب) تحت دراعاته حول الوسط.', 'Clasp hands around his waist under his arms.'],
+      ['اقفل اليدين (جريب) تحت دراعاته حول الوسط.', 'Clasp hands around his waist under his arms.'],
       ['اسحب وسطه ناحيتك وصدرك لازق فيه.', 'Pull his hips into you, chest to chest.'],
       ['لف رجلك خلف رجله (أوتسايد تريب) أو اضرب رجله من داخل.', 'Hook behind his leg (outside trip) or reap from inside.'],
       ['ميّل بوزنك لنفس الجهة وانزل فوقه.', 'Drive your weight in that direction and land on top.']
@@ -718,7 +718,7 @@ ALL.push(
       ['اعمل تحضير (هاند فايت أو سناب) لكي يرفع راسه.', 'Set up with hand fighting or a snap so his head comes up.'],
       ['انزل بالركب مع الظهر معتدل.', 'Change levels with the knees, back straight.'],
       ['خطوة اختراق والركبة الأمامية تنزل بين رجليه.', 'Penetration step with the lead knee dropping between his feet.'],
-      ['رأسك على جنب صدره والإيدين خلف الركب.', 'Head on the side of his chest, hands behind his knees.'],
+      ['رأسك على جنب صدره واليدين خلف الركب.', 'Head on the side of his chest, hands behind his knees.'],
       ['اصعد برجلك الخلفية للأمام ولف الزاوية (رن ذا كورنر) وانزله.', 'Step up with the trail leg, turn the corner and finish.']
     ],
     [['الرأس فوق والظهر مستقيم — ليس بتوطي.', 'Head up and back straight — do not bend over.']]),
@@ -750,7 +750,7 @@ ALL.push(
     ['ترمي رجليك للخلف وتحط حوضك ووزنك على ظهر الخصم لأن توقف النزول.', 'Throw the legs back and drop hips and weight on the opponent’s upper back to stop the shot.'],
     ['ضد أي محاولة نزول على الرجلين.', 'Against any leg attack.'],
     [
-      ['الإيدين تصد راسه أو كتافه (كروس فيس / فريم).', 'Hands frame his head or shoulders.'],
+      ['اليدين تصد راسه أو كتافه (كروس فيس / فريم).', 'Hands frame his head or shoulders.'],
       ['ارمي الرجلين للخلف وواسعة.', 'Kick the legs back and wide.'],
       ['حوضك ينزل على الأرض ووزنك عليه.', 'Drop your hips to the mat, weight on him.'],
       ['اتحكم في الرأس وروح للفرونت هيدلوك أو لف وراه.', 'Control the head and move to front headlock or go behind.']
@@ -775,7 +775,7 @@ ALL.push(
     [
       ['امسك رقبته (كولار تاي) واسحبه للأمام.', 'Take a collar tie and pull him forward.'],
       ['خطوة جانبية وانزل.', 'Step to the side and level change.'],
-      ['امسك الكاحل وادفع بإيد الرقبة للخلف.', 'Grab the ankle while pushing the head back with the collar hand.'],
+      ['امسك الكاحل وادفع بيد الرقبة للخلف.', 'Grab the ankle while pushing the head back with the collar hand.'],
       ['هو يقع على ضهره أو جنبه — اتحكم.', 'He falls to his back or side — take control.']
     ]),
 
@@ -828,7 +828,7 @@ ALL.push(
     ['تقفل يديك حول وسط الخصم من أمام، تشيله وترميه بتقوّس الظهر (سوبلكس) أو لف.', 'Lock around the opponent’s waist, lift and throw with a back arch (suplex) or turn.'],
     ['في المصارعة الرومانية عندما تكسب دبل أندرهوك.', 'In Greco-Roman when you win double underhooks.'],
     [
-      ['اكسب الأندرهوكس الاثنين وقفل الإيدين خلف ضهره.', 'Win double underhooks and lock hands behind his back.'],
+      ['اكسب الأندرهوكس الاثنين وقفل اليدين خلف ضهره.', 'Win double underhooks and lock hands behind his back.'],
       ['اسحب وسطه لوسطك (هيب تو هيب).', 'Pull his hips into yours.'],
       ['انزل بالركب تحت مركز ثقله.', 'Drop your hips below his centre of mass.'],
       ['ارفعه بالرجلين وقوّس الظهر ولف رأسك للجنب.', 'Lift with the legs, arch and turn your head to the side.'],
@@ -838,7 +838,7 @@ ALL.push(
 
   T('wrestling_hand_fight_plan', 'wrestling', 'game_plan', 'intermediate',
     ['خطة الضغط والهاند فايت', 'Hand-fighting pressure plan'],
-    ['تضغط للأمام وتكسب معركة الإيدين بحيث الخصم يتعب ويتراجع (سلبية) وتفتح النزول.', 'Walk forward and win the hand fight so the opponent tires and backs up (passivity), creating takedown openings.'],
+    ['تضغط للأمام وتكسب معركة اليدين بحيث الخصم يتعب ويتراجع (سلبية) وتفتح النزول.', 'Walk forward and win the hand fight so the opponent tires and backs up (passivity), creating takedown openings.'],
     ['ضد خصم لياقته أقل أو يحب يستنى.', 'Against a less-fit opponent or a counter wrestler.'],
     [
       ['خطوة للأمام مستمرة وسيطرة على النص.', 'Constant forward steps and control of the centre.'],

@@ -80,7 +80,7 @@ export const REHAB_TEMPLATES_EXTRA = [
             goal: { ar: 'رجوع الرفع فوق الرأس', en: 'Return to overhead lifting' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس، المسننة الأمامية', en: 'Deltoids, triceps, serratus anterior' },
             injuryBenefit: { ar: 'يدخّل الأوضاع الذي كانت مؤلمة بالتدريج', en: 'Gradually reintroduces previously painful positions' } },
-          { name: { ar: 'سحب دمبل بإيد واحدة (وان آرم رو)', en: 'One-arm dumbbell row' }, sets: 3, reps: '10',
+          { name: { ar: 'سحب دمبل بيد واحدة (وان آرم رو)', en: 'One-arm dumbbell row' }, sets: 3, reps: '10',
             goal: { ar: 'قوة السحب', en: 'Pulling strength' },
             primaryMuscles: { ar: 'العريضة الظهرية، المعينان، ذات الرأسين', en: 'Latissimus dorsi, rhomboids, biceps' },
             injuryBenefit: { ar: 'السحب فيه شغل للبايسبس بحمل مشترك مع الظهر', en: 'Pulling works the biceps while the back shares the load' } }
@@ -612,7 +612,7 @@ export const REHAB_TEMPLATES_EXTRA = [
             goal: { ar: 'دمج فرد الظهر مع رفع الذراعين', en: 'Combine thoracic extension with arm elevation' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي، الزَّنبق الأمامي', en: 'Lower trapezius, serratus anterior' },
             injuryBenefit: { ar: 'يحسّن التنسيق بين الظهر العلوي والكتف', en: 'Improves coordination between the upper back and shoulders' } },
-          { name: { ar: 'لف الظهر على الركب والإيدين', en: 'Quadruped thoracic rotation' }, sets: 2, reps: '10 لكل جهة',
+          { name: { ar: 'لف الظهر على الركب واليدين', en: 'Quadruped thoracic rotation' }, sets: 2, reps: '10 لكل جهة',
             goal: { ar: 'لف نشط بتحكم', en: 'Controlled active rotation' },
             primaryMuscles: { ar: 'المائلة البطنية، عضلات الظهر العميقة', en: 'Obliques, deep back muscles' },
             injuryBenefit: { ar: 'يثبّت المدى الجديد بتحكم عضلي', en: 'Consolidates new range with muscular control' } }
@@ -774,7 +774,7 @@ export const REHAB_TEMPLATES_EXTRA = [
         goal: { ar: 'بناء تحمّل الرقبة للشغل واليوم الكامل', en: 'Build neck endurance for work and the full day' },
         criteria: { ar: 'تحمّل يوم شغل كامل بدون صداع + تكرار الصداع أقل بـ 50% عن البداية أو أكثر', en: 'A full workday without headache + headache frequency reduced by 50% or more from baseline' },
         exercises: [
-          { name: { ar: 'ثني الرأس الخفيف وأنت نايم مع رفع الرأس', en: 'Supine head lift with chin tuck' }, sets: 3, reps: '10 × 5 ثوانٍ',
+          { name: { ar: 'ثني الرأس الخفيف وأنت مستلقيًا مع رفع الرأس', en: 'Supine head lift with chin tuck' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'زيادة تحمّل القابضات العميقة', en: 'Increase deep flexor endurance' },
             primaryMuscles: { ar: 'القابضات العميقة للرقبة، القترائية', en: 'Deep neck flexors, sternocleidomastoid' },
             injuryBenefit: { ar: 'يرفع قدرة الرقبة على الثبات لفترات طويلة', en: 'Raises the neck\'s capacity to hold positions for long periods' } },

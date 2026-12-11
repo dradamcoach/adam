@@ -148,7 +148,7 @@ const SWIM = [
     sports: ['swimming', 'triathlon'],
     measures: L('قوة وكفاءة ضربات الرجلين في السباحة', 'Kick power and efficiency in swimming'),
     protocol: L(
-      '1) إحماء. 2) بداية دفع من الحائط ماسك البورد بإيد ممدودة. 3) 100 أو 200 متر رجلين فقط أقصى جهد (حدد المسافة وثبتها). 4) سجل الزمن.',
+      '1) إحماء. 2) بداية دفع من الحائط ماسك البورد بيد ممدودة. 3) 100 أو 200 متر رجلين فقط أقصى جهد (حدد المسافة وثبتها). 4) سجل الزمن.',
       '1) Warm up. 2) Push start holding a kickboard with arms extended. 3) Kick 100 or 200 m all-out (choose one distance and keep it fixed). 4) Record time.'
     ),
     equipment: EQ(POOL, ['بورد سباحة', 'Kickboard'], WATCH),
@@ -228,7 +228,7 @@ const SWIM = [
     sports: ['water_polo'],
     measures: L('قدرة الرجلين في الماء بحركة الإيجبيتر', 'In-water leg power using the eggbeater kick'),
     protocol: L(
-      '1) اللاعب في الماء العميقة جنب حائط عليها مسطرة مدرجة. 2) يبدأ من وضع الإيجبيتر والكتفين عند سطح الماء. 3) يطلع لأقصى ارتفاع بإيد واحدة ممدودة ويلمس المسطرة. 4) خذ أفضل 3 محاولات بالسنتيمتر فوق سطح الماء.',
+      '1) اللاعب في الماء العميقة جنب حائط عليها مسطرة مدرجة. 2) يبدأ من وضع الإيجبيتر والكتفين عند سطح الماء. 3) يطلع لأقصى ارتفاع بيد واحدة ممدودة ويلمس المسطرة. 4) خذ أفضل 3 محاولات بالسنتيمتر فوق سطح الماء.',
       '1) Player in deep water next to a wall with a graduated scale. 2) Start in eggbeater position with shoulders at the surface. 3) Boost to maximum height with one arm extended, touching the scale. 4) Record best of 3 attempts in cm above the water surface.'
     ),
     equipment: EQ(['حمام عميق', 'Deep-water pool'], ['مسطرة مدرجة على الحائط أو فيديو', 'Wall-mounted scale or video']),
@@ -891,7 +891,7 @@ const TEAM = [
     sports: ['volleyball'],
     measures: L('أقصى ارتفاع وصول بالإيد بعد الاقتراب', 'Maximal one-hand reach height after an approach'),
     protocol: L(
-      '1) قيس الوصول من الوقوف (يد واحدة ممدودة). 2) اقتراب 3-4 خطوات مثل الضرب الساحق. 3) وثب ولمس أعلى ريشة في جهاز Vertec أو علامة على الحائط بإيد الضرب. 4) أفضل 3 محاولات. 5) ارتفاع الوثب = ارتفاع الوصول − الوصول من الوقوف.',
+      '1) قيس الوصول من الوقوف (يد واحدة ممدودة). 2) اقتراب 3-4 خطوات مثل الضرب الساحق. 3) وثب ولمس أعلى ريشة في جهاز Vertec أو علامة على الحائط بيد الضرب. 4) أفضل 3 محاولات. 5) ارتفاع الوثب = ارتفاع الوصول − الوصول من الوقوف.',
       '1) Measure standing one-hand reach. 2) 3-4 step spike approach. 3) Jump and touch the highest Vertec vane or wall mark with the hitting hand. 4) Best of 3 attempts. 5) Jump height = reach height - standing reach.'
     ),
     equipment: EQ(['جهاز Vertec أو حائط مدرجة', 'Vertec or graduated wall'], TAPE),
@@ -911,7 +911,7 @@ const TEAM = [
     sports: ['volleyball'],
     measures: L('أقصى ارتفاع وصول بالإيدين في حائط الصد', 'Maximal two-hand reach in a block jump'),
     protocol: L(
-      '1) الوقوف والإيدين أمام الكتف مثل وضع الصد. 2) وثبة من الثبات (مع ثني سريع) ولمس أعلى نقطة بالإيدين الاثنين. 3) أفضل 3 محاولات. 4) سجل ارتفاع الوصول والوثب الصافي.',
+      '1) الوقوف واليدين أمام الكتف مثل وضع الصد. 2) وثبة من الثبات (مع ثني سريع) ولمس أعلى نقطة بالإيدين الاثنين. 3) أفضل 3 محاولات. 4) سجل ارتفاع الوصول والوثب الصافي.',
       '1) Stand with hands in front of the shoulders in a blocking stance. 2) Countermovement jump without steps, reaching as high as possible with both hands. 3) Best of 3 attempts. 4) Record reach height and net jump.'
     ),
     equipment: EQ(['جهاز Vertec أو حائط مدرجة', 'Vertec or graduated wall'], TAPE),
@@ -1216,7 +1216,7 @@ const RACKET = [
     population: L('ناشئين 7-12 سنة (انتقاء المواهب)', 'Youth 7-12 years (talent identification)'),
     measures: L('التوافق بين العين واليد والإدراك الحركي', 'Eye-hand coordination and perceptual-motor skill'),
     protocol: L(
-      '1) اللاعب أمام ترابيزة تنس طاولة نصها مرفوع رأسي (أو حائط) على مسافة ثابتة. 2) يرمي كرة تنس طاولة بإيد ويلقطها بالإيد الثانية بعد أن تخبط في السطح، بالتبادل. 3) عدد اللقطات الصحيحة في 30 ثانية. 4) أفضل محاولة من 2.',
+      '1) اللاعب أمام ترابيزة تنس طاولة نصها مرفوع رأسي (أو حائط) على مسافة ثابتة. 2) يرمي كرة تنس طاولة بيد ويلقطها بالإيد الثانية بعد أن تخبط في السطح، بالتبادل. 3) عدد اللقطات الصحيحة في 30 ثانية. 4) أفضل محاولة من 2.',
       '1) Player faces a table tennis table with one half folded vertical (or a wall) at a fixed distance. 2) Throw a table tennis ball with one hand and catch it with the other after it rebounds, alternating hands. 3) Count correct catches in 30 s. 4) Best of 2 trials.'
     ),
     equipment: EQ(['ترابيزة تنس طاولة', 'Table tennis table'], ['كور تنس طاولة', 'Table tennis balls'], WATCH),
@@ -1264,7 +1264,7 @@ const COMBAT = [
     sports: ['judo', 'wrestling', 'mma'],
     measures: L('تحمل قبضة الجي والذراعين الثابت', 'Isometric gi-grip and arm endurance'),
     protocol: L(
-      '1) جاكيت جودو ملفوف على بار عقلة. 2) اللاعب يمسك الجي بالإيدين ويطلع حتى الذقن فوق مستوى الإيدين (الكوع مثني). 3) يثبت أطول وقت ممكن. 4) الوقت يقف عندما الذقن ينزل تحت مستوى الإيدين.',
+      '1) جاكيت جودو ملفوف على بار عقلة. 2) اللاعب يمسك الجي بالإيدين ويطلع حتى الذقن فوق مستوى اليدين (الكوع مثني). 3) يثبت أطول وقت ممكن. 4) الوقت يقف عندما الذقن ينزل تحت مستوى اليدين.',
       '1) A judo jacket wrapped over a pull-up bar. 2) Athlete grips the gi with both hands and pulls up until the chin is above the hands (elbows flexed). 3) Hold as long as possible. 4) Time stops when the chin drops below the hands.'
     ),
     equipment: EQ(['بار عقلة', 'Pull-up bar'], ['جاكيت جودو', 'Judogi jacket'], WATCH),
@@ -1284,7 +1284,7 @@ const COMBAT = [
     sports: ['judo', 'wrestling', 'mma'],
     measures: L('تحمل قبضة الجي والسحب الديناميكي', 'Dynamic gi-grip pulling endurance'),
     protocol: L(
-      '1) نفس تجهيز الاختبار الثابت. 2) اللاعب يعمل عقلة كاملة ماسك الجي (من فرد كامل حتى الذقن فوق الإيدين). 3) أقصى عدد تكرارات صحيحة بدون راحة.',
+      '1) نفس تجهيز الاختبار الثابت. 2) اللاعب يعمل عقلة كاملة ماسك الجي (من فرد كامل حتى الذقن فوق اليدين). 3) أقصى عدد تكرارات صحيحة بدون راحة.',
       '1) Same set-up as the isometric test. 2) Athlete performs full pull-ups gripping the gi (from full extension until the chin is above the hands). 3) Maximum correct repetitions without rest.'
     ),
     equipment: EQ(['بار عقلة', 'Pull-up bar'], ['جاكيت جودو', 'Judogi jacket']),
@@ -1703,7 +1703,7 @@ const OTHER = [
     sports: ['gymnastics', 'calisthenics'],
     measures: L('قوة الكتف والجذع والتحكم والمرونة الإيجابية', 'Shoulder and core strength, control and active flexibility'),
     protocol: L(
-      '1) البداية واقف أو في وضع straddle والإيدين على الأرض. 2) طلوع بالضغط (بدون قفز) لوضع الوقوف على اليدين والنزول بتحكم. 3) عدد التكرارات الصحيحة في الوقت أو العدد المحدد بالدليل.',
+      '1) البداية واقف أو في وضع straddle واليدين على الأرض. 2) طلوع بالضغط (بدون قفز) لوضع الوقوف على اليدين والنزول بتحكم. 3) عدد التكرارات الصحيحة في الوقت أو العدد المحدد بالدليل.',
       '1) Start standing or in straddle with hands on the floor. 2) Press (no jump) up to handstand and lower under control. 3) Count correct repetitions within the time or count set by the manual.'
     ),
     equipment: EQ(['مرتبة', 'Mat'], WATCH),
@@ -1723,7 +1723,7 @@ const OTHER = [
     sports: ['gymnastics', 'calisthenics'],
     measures: L('قوة وتحمل عضلات البطن ومثنيات الفخذ', 'Abdominal and hip-flexor strength-endurance'),
     protocol: L(
-      '1) تعلق على العقلة أو السلم الحائط. 2) رفع الرجلين مفرودة حتى القدمين تلمس البار أو الإيدين. 3) أقصى عدد صحيح في الوقت المحدد بالدليل.',
+      '1) تعلق على العقلة أو السلم الحائط. 2) رفع الرجلين مفرودة حتى القدمين تلمس البار أو اليدين. 3) أقصى عدد صحيح في الوقت المحدد بالدليل.',
       '1) Hang from a bar or stall bars. 2) Lift straight legs until the feet touch the bar or hands. 3) Maximum correct reps in the time set by the manual.'
     ),
     equipment: EQ(['عقلة أو سلم حائط', 'Bar or stall bars'], WATCH),
@@ -1743,7 +1743,7 @@ const OTHER = [
     sports: ['gymnastics', 'calisthenics', 'cheerleading'],
     measures: L('التوازن والتحكم في الوقوف على اليدين', 'Handstand balance and control'),
     protocol: L(
-      '1) طلوع للوقوف على اليدين على الأرض (بدون حائط). 2) الثبات بجسم مستقيم أطول وقت (بحد أقصى حسب الدليل، مثلًا 60 ثانية). 3) الوقت يقف عندما الإيدين تتحرك أو الرجلين تنزل.',
+      '1) طلوع للوقوف على اليدين على الأرض (بدون حائط). 2) الثبات بجسم مستقيم أطول وقت (بحد أقصى حسب الدليل، مثلًا 60 ثانية). 3) الوقت يقف عندما اليدين تتحرك أو الرجلين تنزل.',
       '1) Kick up to a freestanding handstand on the floor. 2) Hold with a straight body as long as possible (up to the manual limit, e.g. 60 s). 3) Time stops when the hands move or the feet come down.'
     ),
     equipment: EQ(['مرتبة', 'Mat'], WATCH),
@@ -1924,7 +1924,7 @@ const OTHER = [
     sports: ['dance', 'cheerleading', 'gymnastics'],
     measures: L('قدرة الرجلين في الوثب العمودي', 'Vertical jump leg power'),
     protocol: L(
-      '1) إحماء ووثبات خفيفة. 2) وثبة عمودية بثني سريع (CMJ) والإيدين على الوسط على بساط قياس أو تطبيق. 3) نسخة ثانية: سوتيه متكرر (sauté) لمدة 15-30 ثانية وقياس متوسط الارتفاع. 4) أفضل 3 محاولات للوثبة الواحدة.',
+      '1) إحماء ووثبات خفيفة. 2) وثبة عمودية بثني سريع (CMJ) واليدين على الوسط على بساط قياس أو تطبيق. 3) نسخة ثانية: سوتيه متكرر (sauté) لمدة 15-30 ثانية وقياس متوسط الارتفاع. 4) أفضل 3 محاولات للوثبة الواحدة.',
       '1) Warm up with light jumps. 2) Countermovement jump with hands on hips on a contact mat or app. 3) Second version: repeated sautés for 15-30 s, recording mean height. 4) Best of 3 for the single jump.'
     ),
     equipment: EQ(['بساط قياس الوثب أو تطبيق فيديو', 'Jump mat or video app']),

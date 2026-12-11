@@ -1604,7 +1604,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كاليسثينكس — تطوير (طريق المهارات)',
     en: 'Calisthenics — Progression (toward skills)',
     note: {
-      ar: 'تطوير نحو المهارات: عقلة أكثر، وضغط أحادي (آرتشر)، وإل سيت، وبايك لتجهيز الوقوف على الإيدين. انتقل للمستوى الأصعب عندما تكمّل كل المجموعات بشكل نضيف.',
+      ar: 'تطوير نحو المهارات: عقلة أكثر، وضغط أحادي (آرتشر)، وإل سيت، وبايك لتجهيز الوقوف على اليدين. انتقل للمستوى الأصعب عندما تكمّل كل المجموعات بشكل نضيف.',
       en: 'Progress toward skills: more pull-ups, archer push-ups, L-sit and pike work to prepare for handstands. Move to the harder level once every set is completed cleanly.'
     },
     sections: {
@@ -2342,7 +2342,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جمباز — قبل الموسم (قوة المهارات والقفز)',
     en: 'Gymnastics — Pre-season (skill strength & jumping)',
     note: {
-      ar: 'قوة خاصة بالمهارات: وقوف على الإيدين على الحائط، وإل سيت، وضغط فوق الرأس، وقفز انفجاري للأرضي وحصان القفز. الهبوط من القفز ناعم على مشط القدم وبركبة مثنية.',
+      ar: 'قوة خاصة بالمهارات: وقوف على اليدين على الحائط، وإل سيت، وضغط فوق الرأس، وقفز انفجاري للأرضي وحصان القفز. الهبوط من القفز ناعم على مشط القدم وبركبة مثنية.',
       en: 'Skill-specific strength: wall handstand work, L-sits, overhead pressing, and explosive jumps for floor and vault. Land softly on the balls of the feet with bent knees.'
     },
     sections: {
