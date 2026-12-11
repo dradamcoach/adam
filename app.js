@@ -1301,6 +1301,8 @@ const TEXT = {
     ob_first_meal_label: 'أول وجبة',
     ob_last_meal_label: 'آخر وجبة',
     ob_pain_question: 'عندك أي ألم أو مشكلة صحية بتمنعك من التمرين دلوقتي؟',
+    ob_health_consent: 'أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع عشان يجهّز برنامجي، ومع إدارة ADAM للدعم والتشغيل بس. وأقدر أسحب موافقتي بحذف حسابي.',
+    ob_health_consent_needed: 'لازم توافق على استخدام بياناتك الصحية عشان نكمّل.',
     ob_pain_note_ph: 'احكيلنا باختصار...',
     report_injury_btn: 'عندك ألم أو إصابة؟ بلّغ عنها',
     injury_title: 'بلّغ عن إصابة أو ألم',
@@ -4071,6 +4073,8 @@ const TEXT = {
     ob_first_meal_label: 'First meal',
     ob_last_meal_label: 'Last meal',
     ob_pain_question: 'Do you have any pain or health issue currently limiting your exercise?',
+    ob_health_consent: 'I agree that my health information (conditions, injuries, pregnancy, cycle) is stored and shared with my follow-up team to prepare my program, and with ADAM administrators for support and operations only. I can withdraw consent by deleting my account.',
+    ob_health_consent_needed: 'You need to agree to the use of your health information to continue.',
     ob_pain_note_ph: 'Tell us briefly...',
     report_injury_btn: 'In pain or injured? Report it',
     injury_title: 'Report an injury or pain',
@@ -24510,6 +24514,8 @@ function prefillOnboarding(data) {
   renderTrainingDaysRows();
   renderMealsPerDayRows();
 
+  obHealthConsentPrev = (data && data.healthConsentAt) || '';
+  document.getElementById('ob-health-consent').checked = !!obHealthConsentPrev;
   obPainFlag.checked = !!(data && data.painFlag);
   obPainNote.value = (data && data.painNote) || '';
   obPainNote.classList.toggle('hidden', !obPainFlag.checked);
@@ -24576,6 +24582,7 @@ function scrollToFirstMissing(pairs) {
   }
 }
 
+var obHealthConsentPrev = '';
 document.getElementById('ob-next-btn').addEventListener('click', async function () {
   const name = obName.value.trim();
   const gender = obGender.value;
@@ -24604,6 +24611,13 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       [activity, document.getElementById('activity-dial')],
       [goal, document.getElementById('goal-ring')]
     ]);
+    return;
+  }
+
+  const healthConsentBox = document.getElementById('ob-health-consent');
+  if (!healthConsentBox.checked) {
+    onboardingMessage.textContent = t('ob_health_consent_needed');
+    healthConsentBox.focus();
     return;
   }
 
@@ -24657,6 +24671,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
         : '',
       painFlag: obPainFlag.checked,
       painNote: obPainFlag.checked ? obPainNote.value.trim() : '',
+      healthConsentAt: obHealthConsentPrev || new Date().toISOString(),
       photo: obPickedImage
     };
     // تجربة مجانية 30 يوم — بس لحساب اتعمل لوحده من صفحة التعريف
