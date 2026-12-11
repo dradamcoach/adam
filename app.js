@@ -132,6 +132,19 @@ const TEXT = {
     logging_in: 'جاري الدخول...',
     bad_login: 'الإيميل أو الباسورد غلط',
     logout: 'تسجيل الخروج',
+    delete_account_btn: 'حذف حسابي',
+    delacc_title: 'حذف حسابك نهائيًا',
+    delacc_warn: "سيُحذف حسابك وجميع بياناتك (الخطط والمتابعة والمحادثات والتمارين وسجل الطعام والحجوزات والبلاغات). لا يمكن التراجع.",
+    delacc_type: "اكتب بريدك الإلكتروني للتأكيد:",
+    delacc_confirm: 'احذف حسابي نهائيًا',
+    delacc_cancel: 'إلغاء',
+    delacc_working: "جارٍ الحذف...",
+    delacc_relogin: "لحمايتك، يجب أن يكون تسجيل دخولك حديثًا. سجّل الخروج ثم الدخول وحاول الحذف مجددًا.",
+    delacc_provider: "هذا حساب متخصص أو مدرب. تواصل مع الإدارة لحذفه.",
+    delacc_partial: "تعذّر حذف جميع البيانات، وربما حُذف جزء منها بالفعل. حاول مجددًا أو تواصل مع الدعم.",
+    delacc_auth_failed: "حُذفت بياناتك، لكن تعذّر إغلاق حساب الدخول نفسه. حاول مجددًا أو تواصل مع الدعم.",
+    delacc_auth_relogin: "حُذفت بياناتك، لكن إغلاق حساب الدخول يتطلب تسجيل دخول جديدًا. سجّل الخروج ثم الدخول وكرر الحذف، أو تواصل مع الدعم.",
+    delacc_done: "حُذف حسابك.",
 
     my_clients: 'عملائي',
     client_name: 'اسم العميل',
@@ -2914,6 +2927,19 @@ const TEXT = {
     logging_in: 'Signing in...',
     bad_login: 'Wrong email or password',
     logout: 'Sign out',
+    delete_account_btn: 'Delete my account',
+    delacc_title: 'Delete your account permanently',
+    delacc_warn: 'Your account and all your data (plans, check-ins, chat, workouts, food log, bookings, reports) will be erased. This cannot be undone.',
+    delacc_type: 'Type your email to confirm:',
+    delacc_confirm: 'Delete my account permanently',
+    delacc_cancel: 'Cancel',
+    delacc_working: 'Deleting...',
+    delacc_relogin: 'For your security you must have signed in just now. Sign out, sign in again, then try deleting.',
+    delacc_provider: 'This is a provider/coach account. Contact the admin to delete it.',
+    delacc_partial: 'We could not erase all data, and some of it may already be gone. Try again or contact support.',
+    delacc_auth_failed: 'Your data was erased, but we could not close the sign-in account itself. Try again or contact support.',
+    delacc_auth_relogin: 'Your data was erased, but closing the sign-in account needs a fresh sign-in. Sign out, sign in again and repeat the deletion, or contact support.',
+    delacc_done: 'Your account was deleted.',
 
     my_clients: 'My Clients',
     client_name: 'Client name',
@@ -6995,6 +7021,8 @@ function showScreen(screen) {
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
+  const delAccBtn = document.getElementById('delete-account-btn');
+  if (delAccBtn) delAccBtn.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen || screen === signupScreen || screen.id === 'load-error-screen' || !(auth && auth.currentUser));
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
@@ -7303,6 +7331,105 @@ logoutButton.addEventListener('click', function () {
   stopNotifListener();
   brandCall('reset');
   signOut(auth);
+});
+
+/* ============================================================
+   حذف الحساب من العميل نفسه (شرط Apple/Google)
+   ------------------------------------------------------------
+   بنمسح بيانات العميل الأول، وبعدين حساب الدخول (Firebase Auth).
+   لو أي مسح فشل، بنوقف وحسابه يفضل شغال (مش بنمسح الدخول).
+   ============================================================ */
+const delAccountButton = document.getElementById('delete-account-btn');
+
+async function wipeOwnAccount(email) {
+  let failed = 0;
+  const kill = async function (ref) { try { await deleteDoc(ref); } catch (e) { failed++; } };
+  const killSub = async function (parent, sub) {
+    try {
+      const snap = await getDocs(collection(db, parent, email, sub));
+      for (const d of snap.docs) await kill(d.ref);
+    } catch (e) { /* مفيش مجموعة فرعية */ }
+  };
+  const killWhere = async function (col) {
+    try {
+      const snap = await getDocs(query(collection(db, col), where('clientEmail', '==', email)));
+      for (const d of snap.docs) await kill(d.ref);
+    } catch (e) { failed++; }
+  };
+  await killSub('chats', 'messages');
+  await killSub('inbody', 'scans');
+  for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
+  for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
+    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
+  }
+  // مستند العميل (clients) آخر واحد وبس لو كل اللي قبله اتمسح: لو أي مسح فشل بنسيبه
+  // موجود عشان الحساب ما يتحولش لحساب جديد من غير سجل، ونقدر نعيد المحاولة
+  if (!failed) {
+    try { const sn = await getDoc(doc(db, 'clients', email)); if (sn.exists()) await kill(doc(db, 'clients', email)); } catch (e) { failed++; }
+  }
+  return failed;
+}
+
+delAccountButton.addEventListener('click', function () {
+  const user = auth.currentUser;
+  if (!user || !user.email) return;
+  const email = user.email.toLowerCase();
+  if (document.getElementById('delacc-overlay')) return;
+
+  const ov = document.createElement('div');
+  ov.id = 'delacc-overlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box = document.createElement('div');
+  box.className = 'card';
+  box.style.cssText = 'max-width:420px;width:100%';
+  const h = document.createElement('h3'); h.textContent = t('delacc_title');
+  const warn = document.createElement('p'); warn.className = 'hint-text'; warn.textContent = t('delacc_warn');
+  const lbl = document.createElement('label'); lbl.className = 'field-label'; lbl.textContent = t('delacc_type') + ' ' + email;
+  const inp = document.createElement('input'); inp.type = 'email'; inp.autocomplete = 'off'; inp.dir = 'ltr'; inp.placeholder = email;
+  const msg = document.createElement('p'); msg.className = 'message';
+  const go = document.createElement('button'); go.type = 'button'; go.className = 'delete'; go.textContent = t('delacc_confirm'); go.disabled = true;
+  const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('delacc_cancel');
+  box.append(h, warn, lbl, inp, msg, go, cancel);
+  ov.appendChild(box);
+  document.body.appendChild(ov);
+  inp.focus();
+
+  const close = function () { ov.remove(); };
+  cancel.addEventListener('click', close);
+  inp.addEventListener('input', function () { go.disabled = inp.value.trim().toLowerCase() !== email; });
+
+  go.addEventListener('click', async function () {
+    if (inp.value.trim().toLowerCase() !== email) return;
+    if (email === COACH_EMAIL.toLowerCase() || currentProviderEmail) { msg.textContent = t('delacc_provider'); return; }
+    go.disabled = true; cancel.disabled = true; msg.textContent = t('delacc_working');
+    try {
+      // فايربيز بيرفض مسح الحساب لو الدخول قديم، فنتأكد قبل ما نمسح أي بيانات
+      const tok = await user.getIdTokenResult(true);
+      const authTime = new Date(tok.claims.auth_time ? tok.claims.auth_time * 1000 : tok.authTime).getTime();
+      if (Date.now() - authTime > 4 * 60 * 1000) { msg.textContent = t('delacc_relogin'); cancel.disabled = false; return; }
+      const failed = await wipeOwnAccount(email);
+      if (failed) { msg.textContent = t('delacc_partial'); cancel.disabled = false; return; }
+      try {
+        await user.delete();
+      } catch (authError) {
+        // البيانات اتمسحت خلاص لكن حساب الدخول لسه موجود: نقول الحقيقة
+        msg.textContent = (authError && authError.code === 'auth/requires-recent-login') ? t('delacc_auth_relogin') : t('delacc_auth_failed');
+        cancel.disabled = false;
+        return;
+      }
+      onboardingEditMode = false;
+      stopNotifListener();
+      brandCall('reset');
+      try { await signOut(auth); } catch (e) { /* خلاص اتمسح */ }
+      close();
+      location.reload();
+    } catch (error) {
+      msg.textContent = (error && error.code === 'auth/requires-recent-login') ? t('delacc_relogin') : t('delacc_partial');
+      cancel.disabled = false;
+    }
+  });
 });
 
 onAuthStateChanged(auth, routeUser);
