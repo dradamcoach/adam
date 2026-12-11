@@ -208,7 +208,7 @@
       else if (b.t === 'chart') {
         var head = [rtl ? 'البند' : 'Item'].concat((b.series || []).map(function (s) { return s.name || ''; }));
         var rows = (b.labels || []).map(function (lb, i) { return [lb].concat((b.series || []).map(function (s) { return (s.values || [])[i]; })); });
-        sheets.push({ name: (b.title || (rtl ? 'رسم' : 'Chart')), head: head, rows: rows, numeric: true, chartNote: rtl ? 'بيانات الرسم البياني — حدّد الجدول واعمل Insert > Chart' : 'Chart data — select the table and use Insert > Chart' });
+        sheets.push({ name: (b.title || (rtl ? 'رسم' : 'Chart')), head: head, rows: rows, numeric: true, chartNote: rtl ? 'بيانات الرسم البياني — حدّد الجدول ثم اختر Insert > Chart' : 'Chart data — select the table and use Insert > Chart' });
       }
     });
     var x = '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>' +

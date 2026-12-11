@@ -12436,7 +12436,7 @@ window.__adamFb = {
 let brandModP = null;
 function brandCall(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
-  if (!brandModP) brandModP = import('./adam-brand.js');
+  if (!brandModP) brandModP = import('./adam-brand.js?v=2');
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 

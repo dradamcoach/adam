@@ -342,7 +342,7 @@ export async function openEditor(email, opts) {
 
   /* 4) الاسم والصورة والترحيب */
   var nAr = txt(base.name_ar, 'اسم البرنامج', 40), nEn = txt(base.name_en, 'App name', 40);
-  var wAr = txt(base.welcome_ar, 'أهلاً بيك، جاهز نبدأ؟', 160), wEn = txt(base.welcome_en, 'Welcome, ready to start?', 160);
+  var wAr = txt(base.welcome_ar, 'أهلًا بك، هل أنت جاهز لنبدأ؟', 160), wEn = txt(base.welcome_en, 'Welcome, ready to start?', 160);
   nEn.dir = 'ltr'; wEn.dir = 'ltr';
   sec(L('الاسم والصورة', 'Name and logo'));
   sheet.appendChild(field(L('اسم البرنامج (عربي)', 'App name (Arabic)'), nAr));
@@ -351,14 +351,14 @@ export async function openEditor(email, opts) {
   var prevImg = el('img', 'brand-logo-prev'); prevImg.alt = '';
   var logoVal = validLogo(base.logo) ? base.logo : '';
   function showLogo() { if (logoVal) { prevImg.src = logoVal; prevImg.style.display = ''; } else { prevImg.removeAttribute('src'); prevImg.style.display = 'none'; } paintPrev(); }
-  var pick = el('button', 'brand-btn', L('اختار صورة / لوجو', 'Choose photo / logo')); pick.type = 'button';
+  var pick = el('button', 'brand-btn', L('اختر صورة / شعارًا', 'Choose photo / logo')); pick.type = 'button';
   var file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.style.display = 'none';
   pick.addEventListener('click', function () { file.click(); });
   file.addEventListener('change', async function () {
     if (!file.files || !file.files[0]) return;
-    try { logoVal = await shrink(file.files[0]); showLogo(); } catch (e) { msg.textContent = L('الصورة مش مقروءة، جرب غيرها', 'Could not read that image'); }
+    try { logoVal = await shrink(file.files[0]); showLogo(); } catch (e) { msg.textContent = L('تعذّرت قراءة الصورة، جرّب صورة أخرى', 'Could not read that image'); }
   });
-  var rm = el('button', 'brand-btn ghost', L('شيل الصورة', 'Remove')); rm.type = 'button';
+  var rm = el('button', 'brand-btn ghost', L('احذف الصورة', 'Remove')); rm.type = 'button';
   rm.addEventListener('click', function () { logoVal = ''; showLogo(); });
   logoWrap.appendChild(prevImg); logoWrap.appendChild(pick); logoWrap.appendChild(rm); logoWrap.appendChild(file);
   sheet.appendChild(logoWrap);
@@ -397,7 +397,7 @@ export async function openEditor(email, opts) {
   help.appendChild(shuffle);
   var aiBox = el('div', 'brand-ai');
   var aiLog = el('div', 'brand-ai-log');
-  var aiIn = el('textarea'); aiIn.rows = 2; aiIn.placeholder = L('وصف مختصر: رياضتك، جمهورك، الإحساس اللي عاوزه...', 'Describe your sport, audience and the feel you want...');
+  var aiIn = el('textarea'); aiIn.rows = 2; aiIn.placeholder = L('وصف مختصر: رياضتك، جمهورك، الإحساس الذي تريده...', 'Describe your sport, audience and the feel you want...');
   var aiGo = el('button', 'brand-btn primary', L('اسأل موظف التصميم الذكي', 'Ask the AI design assistant')); aiGo.type = 'button';
   var aiHist = [];
   function aiSay(who, text, sug) {
@@ -419,19 +419,19 @@ export async function openEditor(email, opts) {
       aiHist.push({ from: 'ai', text: d.reply || '' });
       aiSay('ai', d.reply || '', d.suggestion ? spec(d.suggestion) : null);
     } catch (e) {
-      aiHist.pop(); aiSay('sys', L('موظف التصميم الذكي لسه مش متفعل. ابعت طلبك للإدارة تحت وهنساعدك.', 'The AI design assistant is not enabled yet. Send your request to the team below.'));
+      aiHist.pop(); aiSay('sys', L('موظف التصميم الذكي غير مفعّل بعد. أرسل طلبك إلى الإدارة بالأسفل وسنساعدك.', 'The AI design assistant is not enabled yet. Send your request to the team below.'));
     }
     aiGo.disabled = false;
   });
   aiBox.appendChild(aiLog); aiBox.appendChild(aiIn); aiBox.appendChild(aiGo); help.appendChild(aiBox);
 
-  var askIn = el('textarea'); askIn.rows = 2; askIn.placeholder = L('اكتب للإدارة: عاوز مساعدة في التصميم، فكرة، لوجو...', 'Write to the team: design help, an idea, a logo...');
-  var askGo = el('button', 'brand-btn', L('ابعت للإدارة', 'Send to the team')); askGo.type = 'button';
+  var askIn = el('textarea'); askIn.rows = 2; askIn.placeholder = L('اكتب للإدارة: أريد مساعدة في التصميم، فكرة، شعار...', 'Write to the team: design help, an idea, a logo...');
+  var askGo = el('button', 'brand-btn', L('أرسل إلى الإدارة', 'Send to the team')); askGo.type = 'button';
   askGo.addEventListener('click', async function () {
     var q = clean(askIn.value, 400); if (!q || !fb() || !fb().askTeam) return;
     askGo.disabled = true;
     try { await fb().askTeam(q, clean(nAr.value || nEn.value, 40)); askIn.value = ''; msg.textContent = L('اتبعت. هيرد عليك حد من الفريق', 'Sent. Someone from the team will reply'); }
-    catch (e) { msg.textContent = L('معرفناش نبعت، جرب تاني', 'Could not send, try again'); }
+    catch (e) { msg.textContent = L('تعذّر الإرسال، حاول مرة أخرى', 'Could not send, try again'); }
     askGo.disabled = false;
   });
   help.appendChild(askIn); help.appendChild(askGo);
@@ -443,7 +443,7 @@ export async function openEditor(email, opts) {
     admBox.appendChild(el('div', 'brand-lbl', L('صلاحيات الإدارة', 'Platform controls')));
     var chk = function (label, val) { var w = el('label', 'brand-chk'); var c = el('input'); c.type = 'checkbox'; c.checked = !!val; w.appendChild(c); w.appendChild(el('span', '', label)); admBox.appendChild(w); return c; };
     dis = chk(L('أوقف البراند عن المدرب ده', 'Turn off branding for this account'), adm.disabled);
-    hide = chk(L('شيل "مدعوم بـ ADAM"', 'Hide "Powered by ADAM"'), adm.hidePowered);
+    hide = chk(L('أخفِ "مدعوم بـ ADAM"', 'Hide "Powered by ADAM"'), adm.hidePowered);
     sheet.appendChild(admBox);
   }
 
@@ -463,12 +463,12 @@ export async function openEditor(email, opts) {
       forget(email);
       msg.textContent = L('تم الحفظ', 'Saved');
       if (!isAdmin || email === String(opts.self || '').toLowerCase()) await apply(email, { welcome: false });
-    } catch (e) { msg.textContent = L('معرفناش نحفظ، جرب تاني', 'Could not save, try again'); }
+    } catch (e) { msg.textContent = L('تعذّر الحفظ، حاول مرة أخرى', 'Could not save, try again'); }
     save.disabled = false;
   });
   reset0.addEventListener('click', async function () {
     reset0.disabled = true;
-    try { await fb().setBrand(email, null, null); forget(email); if (!isAdmin) reset(); msg.textContent = L('اترجع لـ ADAM', 'Reset to ADAM'); } catch (e) { msg.textContent = L('معرفناش نرجّع', 'Could not reset'); }
+    try { await fb().setBrand(email, null, null); forget(email); if (!isAdmin) reset(); msg.textContent = L('أُعيد إلى ADAM', 'Reset to ADAM'); } catch (e) { msg.textContent = L('معرفناش نرجّع', 'Could not reset'); }
     reset0.disabled = false;
   });
   paintPresets(); paintColor(); showLogo();

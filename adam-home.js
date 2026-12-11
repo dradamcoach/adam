@@ -10,11 +10,11 @@
   var FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
   var FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
   var T = {
-    ar: { plus: 'اكتشف', team: 'متخصصينك', all: 'تواصل', chat: 'تواصل', disc: 'اكتشف جسمك', sub: 'تشريح 3D', bt: 'إزاي جسمك بيتحرك', bp: 'البيوميكانيك ببساطة: ليه التمرين بيصعب، والتكنيك الصح، والأخطاء اللي بتوجع.', bo: 'افتح المكتبة ←', t: 'العضلات والعظام والأربطة', p: 'اضغط على أي عضلة تشوف أصلها ومدخلها وتمارينها.', open: 'افتح التشريح ←', 'coach': 'مدرب', 'other': 'متخصص', fb: 'ابعتلنا ملاحظاتك' },
+    ar: { plus: 'اكتشف', team: 'متخصصوك', all: 'تواصل', chat: 'تواصل', disc: 'اكتشف جسمك', sub: 'تشريح 3D', bt: 'كيف يتحرك جسمك', bp: 'البيوميكانيك ببساطة: لماذا يصعب التمرين، والأداء الصحيح، والأخطاء التي تسبب الألم.', bo: 'افتح المكتبة ←', t: 'العضلات والعظام والأربطة', p: 'اضغط على أي عضلة لترى منشأها ومُدغمها وتمارينها.', open: 'افتح التشريح ←', 'coach': 'مدرب', 'other': 'متخصص', fb: 'أرسل لنا ملاحظاتك' },
     en: { plus: 'Discover', team: 'Your specialists', all: 'Contact', chat: 'Contact', disc: 'Explore your body', sub: '3D anatomy', bt: 'How your body moves', bp: 'Biomechanics made simple: why exercises get hard, good technique, and the mistakes that hurt.', bo: 'Open the library →', t: 'Muscles, bones and ligaments', p: 'Tap any muscle to see its origin, insertion and exercises.', open: 'Open anatomy →', 'coach': 'Coach', 'other': 'Specialist', fb: 'Send us feedback' }
   };
   var RL = {
-    ar: { train: 'التمرين', nutri: 'التغذية', water: 'المية' },
+    ar: { train: 'التمرين', nutri: 'التغذية', water: 'الماء' },
     en: { train: 'Training', nutri: 'Nutrition', water: 'Water' }
   };
   var GROUPS = [
@@ -218,7 +218,7 @@
 
     var sp = el('button', 'av2-search'); sp.type = 'button'; sp.setAttribute('data-adam-open', 'search');
     sp.setAttribute('aria-label', l === 'en' ? 'Search' : 'بحث');
-    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + ICONS.search + '</svg><span>' + (l === 'en' ? 'Search exercises, food, joints, articles...' : 'ابحث في كل حاجة: تمرين، أكلة، مفصل، مقال...') + '</span>';
+    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' + ICONS.search + '</svg><span>' + (l === 'en' ? 'Search exercises, food, joints, articles...' : 'ابحث في كل شيء: تمرين، أكلة، مفصل، مقال...') + '</span>';
     r.appendChild(sp);
     r.appendChild(ringsCard());
 
@@ -248,7 +248,7 @@
     function paintMore() {
       moreBox.classList.toggle('open', state.moreOpen);
       moreBtn.setAttribute('aria-expanded', state.moreOpen ? 'true' : 'false');
-      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'اقفل') : (l === 'en' ? 'All tools (' + rest.length + ')' : 'كل الأدوات (' + rest.length + ')')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'أغلق') : (l === 'en' ? 'All tools (' + rest.length + ')' : 'كل الأدوات (' + rest.length + ')')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     }
     moreBtn.addEventListener('click', function () { state.moreOpen = !state.moreOpen; paintMore(); });
     paintMore();

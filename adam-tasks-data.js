@@ -52,21 +52,21 @@
   /* due: day offset from today (null = no date). opt: optional task (never blocks anything). */
   var SEEDS = {
     client: [
-      { k: 'checkin', t: T('سجّل متابعة النهارده (الوزن والنوم والطاقة)', 'Log today’s check-in (weight, sleep, energy)'), cat: 'training', pri: 'normal', due: 0, a: T('تم', 'Done') },
+      { k: 'checkin', t: T('سجّل متابعة اليوم (الوزن والنوم والطاقة)', 'Log today’s check-in (weight, sleep, energy)'), cat: 'training', pri: 'normal', due: 0, a: T('تم', 'Done') },
       { k: 'reply',   t: T('ردّ على رسالة المدرب بخصوص جلسة السبت', 'Reply to your coach about Saturday’s session'), cat: 'training', pri: 'normal', due: -1, a: T('تم الرد', 'Replied') },
-      { k: 'injury',  t: T('كمّل استبيان الإصابة', 'Finish the injury questionnaire'), cat: 'rehab', pri: 'high', due: 2, a: T('تم', 'Done'), n: T('بيساعد المتخصص يجهّز خطتك. ممكن تكمّله على أكتر من مرة.', 'It helps your specialist prepare your plan. You can finish it in more than one go.') },
-      { k: 'plan',    t: T('راجع خطة التغذية بتاعة الأسبوع', 'Review this week’s nutrition plan'), cat: 'nutrition', pri: 'normal', due: 1, a: T('تم', 'Done') },
-      { k: 'inbody',  t: T('ابعت نتيجة InBody لمدربك', 'Send your InBody result to your coach'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — لما يكون عندك قياس حديث.', 'Optional — when you have a recent measurement.') },
+      { k: 'injury',  t: T('أكمل استبيان الإصابة', 'Finish the injury questionnaire'), cat: 'rehab', pri: 'high', due: 2, a: T('تم', 'Done'), n: T('يساعد المتخصص على تجهيز خطتك. ويمكنك إكماله على أكثر من مرة.', 'It helps your specialist prepare your plan. You can finish it in more than one go.') },
+      { k: 'plan',    t: T('راجع خطة التغذية لهذا الأسبوع', 'Review this week’s nutrition plan'), cat: 'nutrition', pri: 'normal', due: 1, a: T('تم', 'Done') },
+      { k: 'inbody',  t: T('أرسل نتيجة InBody لمدربك', 'Send your InBody result to your coach'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — عندما يكون لديك قياس حديث.', 'Optional — when you have a recent measurement.') },
       { k: 'goals',   t: T('حدّث أهدافك للشهر', 'Update your goals for the month'), cat: 'profile', pri: 'low', due: 7, a: T('تم', 'Done') }
     ],
     coach: [
       { k: 'missed',  t: T('تابع 3 عملاء فاتتهم جلستين أو أكتر', 'Follow up with 3 clients who missed 2+ sessions'), cat: 'clients', pri: 'high', due: -1, a: T('تمت المتابعة', 'Followed up') },
-      { k: 'adjust',  t: T('عدّل برنامج كريم بعد الأسبوع اللي فاته', 'Adjust Karim’s program after the missed week'), cat: 'programs', pri: 'normal', due: 0, a: T('تم التعديل', 'Adjusted') },
+      { k: 'adjust',  t: T('عدّل برنامج كريم بعد الأسبوع الماضي', 'Adjust Karim’s program after the missed week'), cat: 'programs', pri: 'normal', due: 0, a: T('تم التعديل', 'Adjusted') },
       { k: 'swap',    t: T('طلب تبديل تمرين من نور', 'Exercise-swap request from Nour'), cat: 'programs', pri: 'normal', due: 0, a: T('قرّر', 'Decide'),
         dec: [D('approve', 'وافق على التبديل', 'Approve the swap'), D('decline', 'ارفض مع ملاحظة', 'Decline with a note', true)] },
       { k: 'adh',     t: T('راجع التزام الفريق الأسبوع ده', 'Review the squad’s adherence this week'), cat: 'clients', pri: 'normal', due: 1, a: T('تمت المراجعة', 'Reviewed') },
-      { k: 'page',    t: T('ابعت صفحتك للمراجعة قبل النشر', 'Submit your page for review before publishing'), cat: 'profile', pri: 'normal', due: 3, a: T('تم', 'Done'), n: T('الشهادات اختيارية دلوقتي — ممكن تضيفها بعدين.', 'Certificates are optional for now — you can add them later.') },
-      { k: 'drills',  t: T('ضيف 5 تمارين لمكتبة الدريلات بتاعتك', 'Add 5 exercises to your drills library'), cat: 'programs', pri: 'low', due: null, opt: true, a: T('تم', 'Done') },
+      { k: 'page',    t: T('أرسل صفحتك للمراجعة قبل النشر', 'Submit your page for review before publishing'), cat: 'profile', pri: 'normal', due: 3, a: T('تم', 'Done'), n: T('الشهادات اختيارية حاليًا — يمكنك إضافتها لاحقًا.', 'Certificates are optional for now — you can add them later.') },
+      { k: 'drills',  t: T('أضف 5 تمارين إلى مكتبة التدريبات الخاصة بك', 'Add 5 exercises to your drills library'), cat: 'programs', pri: 'low', due: null, opt: true, a: T('تم', 'Done') },
       { k: 'tpl',     t: T('جهّز قالب خطة الشهر الجاي', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }
     ],
     specialist: [
@@ -75,27 +75,27 @@
       { k: 'answer',  t: T('ردّ على 3 استشارات مفتوحة', 'Answer 3 open consultation messages'), cat: 'consults', pri: 'high', due: -1, a: T('تم الرد', 'Answered') },
       { k: 'phase',   t: T('حدّث مرحلة التأهيل لعميلين', 'Update the rehab phase for 2 clients'), cat: 'cases', pri: 'normal', due: 1, a: T('تم التحديث', 'Updated') },
       { k: 'article', t: T('راجع مسودة مقال: تقوية الركبة', 'Review a draft article: knee strengthening'), cat: 'review', pri: 'normal', due: 2, a: T('قرّر', 'Decide'),
-        dec: [D('approve', 'موافق', 'Approve'), D('changes', 'محتاج تعديلات', 'Request changes', true, 'waiting')] },
-      { k: 'clinical', t: T('كمّل ملفك المهني', 'Complete your professional profile'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — الشهادات بتتضاف لما تحب.', 'Optional — add certificates whenever you like.') }
+        dec: [D('approve', 'موافق', 'Approve'), D('changes', 'يحتاج إلى تعديلات', 'Request changes', true, 'waiting')] },
+      { k: 'clinical', t: T('كمّل ملفك المهني', 'Complete your professional profile'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — تُضاف الشهادات متى شئت.', 'Optional — add certificates whenever you like.') }
     ],
     admin: [
       { k: 'app1',    t: T('راجع طلب انضمام: مركز دلتا للتأهيل', 'Review application: Delta Rehab Center'), cat: 'review', pri: 'high', due: 0, a: T('قرّر', 'Decide'),
         dec: [D('approve', 'اعتمد الطلب', 'Approve'), D('changes', 'اطلب تعديلات', 'Request changes', true, 'waiting'), D('reject', 'ارفض', 'Reject', true)] },
       { k: 'app2',    t: T('راجع طلب انضمام: جيم أيرون هاوس (الوثائق اختيارية)', 'Review application: Iron House gym (documents optional)'), cat: 'review', pri: 'normal', due: 1, a: T('قرّر', 'Decide'),
-        n: T('الجيمات والمتاجر والعيادات: الوثائق اختيارية دلوقتي. بدونها الصفحة تظهر "تمت مراجعة الصفحة" من غير علامة فحص.', 'Gyms, stores and clinics: documents are optional for now. Without them the page shows “page reviewed” with no checked label.'),
+        n: T('الصالات الرياضية والمتاجر والعيادات: الوثائق اختيارية حاليًا. وبدونها تظهر الصفحة بعبارة "تمت مراجعة الصفحة" دون علامة فحص.', 'Gyms, stores and clinics: documents are optional for now. Without them the page shows “page reviewed” with no checked label.'),
         dec: [D('approve', 'اعتمد الطلب', 'Approve'), D('changes', 'اطلب تعديلات', 'Request changes', true, 'waiting'), D('reject', 'ارفض', 'Reject', true)] },
       { k: 'mod',     t: T('راجع محتوى مُبلَّغ عنه (2)', 'Moderate reported content (2 items)'), cat: 'review', pri: 'normal', due: 0, a: T('قرّر', 'Decide'),
-        dec: [D('keep', 'خلّيه', 'Keep it'), D('remove', 'احذفه مع سبب', 'Remove with a reason', true)] },
-      { k: 'mail',    t: T('رسائل التفعيل بتروح Spam: اضبط نطاق الإرسال (SPF و DKIM) من إعدادات Firebase', 'Verification emails land in spam: set up the sending domain (SPF and DKIM) in the Firebase console'), cat: 'support', pri: 'high', due: null, a: T('تم', 'Done'),
-        n: T('هيحتاج منك تضيف سجلات DNS للدومين. ده تغيير في الإعدادات الحية، فمش بيتعمل من البرنامج.', 'You will add DNS records for the domain. This is a live-settings change, so it is not done from the app.') },
+        dec: [D('keep', 'أبقِه', 'Keep it'), D('remove', 'احذفه مع سبب', 'Remove with a reason', true)] },
+      { k: 'mail',    t: T('رسائل التفعيل تذهب إلى Spam: اضبط نطاق الإرسال (SPF و DKIM) من إعدادات Firebase', 'Verification emails land in spam: set up the sending domain (SPF and DKIM) in the Firebase console'), cat: 'support', pri: 'high', due: null, a: T('تم', 'Done'),
+        n: T('سيتطلب ذلك إضافة سجلات DNS للنطاق. وهذا تغيير في الإعدادات الحية، فلا يُجرى من البرنامج.', 'You will add DNS records for the domain. This is a live-settings change, so it is not done from the app.') },
       { k: 'stores',  t: T('اعتمد 3 متاجر جديدة', 'Approve 3 new store pages'), cat: 'review', pri: 'low', due: 3, a: T('تم', 'Done') }
     ],
     partner: [
       { k: 'draft',   t: T('كمّل مسودة صفحتك (الاسم والصور والخدمات)', 'Finish your page draft (name, photos, services)'), cat: 'profile', pri: 'high', due: 2, a: T('تم', 'Done') },
-      { k: 'first',   t: T('ضيف أول منتج أو خدمة', 'Add your first product or service'), cat: 'shop', pri: 'normal', due: 3, a: T('تم', 'Done') },
+      { k: 'first',   t: T('أضف أول منتج أو خدمة', 'Add your first product or service'), cat: 'shop', pri: 'normal', due: 3, a: T('تم', 'Done') },
       { k: 'enq',     t: T('ردّ على استفسارين جداد', 'Answer 2 new enquiries'), cat: 'support', pri: 'normal', due: 0, a: T('تم الرد', 'Answered') },
-      { k: 'docs',    t: T('ضيف الترخيص أو الوثائق (اختياري)', 'Add your licence or documents (optional)'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'),
-        n: T('اختياري دلوقتي. ضيفها لما تحب — بتفتح علامة "تم فحص الوثائق" على صفحتك، وصفحتك بتظهر عادي من غيرها.', 'Optional for now. Add them whenever you like — they unlock a “documents checked” label on your page, and your page appears normally without them.') },
+      { k: 'docs',    t: T('أضف الترخيص أو الوثائق (اختياري)', 'Add your licence or documents (optional)'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'),
+        n: T('اختياري حاليًا. أضفها متى شئت — فهي تفتح علامة "تم فحص الوثائق" على صفحتك، وتظهر صفحتك كالمعتاد بدونها.', 'Optional for now. Add them whenever you like — they unlock a “documents checked” label on your page, and your page appears normally without them.') },
       { k: 'hours',   t: T('حدّث مواعيد العمل أو الكلاسات', 'Update opening hours or class schedule'), cat: 'schedule', pri: 'low', due: 5, a: T('تم', 'Done') }
     ]
   };
