@@ -22786,7 +22786,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=12').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=13').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -35049,7 +35049,7 @@ function rebuildLibraryData() {
 
 function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
-  extraLibPromise = import('./library/exercises-index.js?v=f7').then(function (mod) {
+  extraLibPromise = import('./library/exercises-index.js?v=f8').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
     trDict = null;

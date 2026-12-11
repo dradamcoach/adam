@@ -2265,7 +2265,7 @@ let libEx = null, libMedia = {}, libPromise = null, tplAll = SPORT_TEMPLATES.sli
 function loadLib() {
   if (libEx) return Promise.resolve();
   if (libPromise) return libPromise;
-  libPromise = import('./library/exercises-index.js?v=f7').then((m) => {
+  libPromise = import('./library/exercises-index.js?v=f8').then((m) => {
     libMedia = m.LOCAL_MEDIA || {};
     const seen = {}, out = [];
     (m.EXERCISE_INDEX || []).forEach((r) => { seen[r.id] = 1; out.push({ id: r.id, name: r.n, category: r.c, primaryMuscles: r.pm || [], equipment: r.e, m: r.m || (libMedia[r.id] ? libMedia[r.id][0] : '') }); });
