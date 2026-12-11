@@ -19775,6 +19775,9 @@ function renderFoodChips() {
 let foodShown = LIB_PAGE;
 function resetFoodPage() { foodShown = LIB_PAGE; }
 
+// أسماء الأكل صارت بالفصحى: من يكتب «فراخ» أو «لحمة» أو «عيش» يجد «دجاج» و«لحم» و«خبز»
+function foodTermFusha(t) { return t.replace(/فراخ/g, 'دجاج').replace(/لحم[ةه]/g, 'لحم').replace(/عيش/g, 'خبز'); }
+
 function renderFoodList() {
   const term = foodSearch.value.trim().toLowerCase();
 
@@ -19782,6 +19785,7 @@ function renderFoodList() {
     if (activeFoodCat && food.cat !== activeFoodCat) return false;
     if (!term) return true;
     return String(food.ar || '').toLowerCase().indexOf(term) !== -1
+        || String(food.ar || '').indexOf(foodTermFusha(term)) !== -1
         || String(food.en || '').toLowerCase().indexOf(term) !== -1;
   });
 
@@ -20242,6 +20246,7 @@ function renderPickerList() {
     if (pickerCat && food.cat !== pickerCat) return false;
     if (!term) return true;
     return String(food.ar || '').toLowerCase().indexOf(term) !== -1
+        || String(food.ar || '').indexOf(foodTermFusha(term)) !== -1
         || String(food.en || '').toLowerCase().indexOf(term) !== -1;
   });
 
@@ -22851,7 +22856,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=14').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=15').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);

@@ -4,7 +4,7 @@
  * كل القيم لكل 100 جرام (أو 100 مل للسوائل).
  *
  * ⚠️ ملاحظة مهنية:
- * - الأصناف المفردة (فراخ، رز، بيض...) قيمها قياسية ومنشورة.
+ * - الأصناف المفردة (دجاج، رز، بيض...) قيمها قياسية ومنشورة.
  * - الأكلات المركبة (كشري، ملوخية، فول...) بتختلف كتير حسب طريقة
  *   التحضير والزيت المستخدم — فاعتبرها تقديرات وعدّلها حسب وصفتك.
  * - أي صنف تقدر تعدّله من داخل التطبيق، والتعديل بيتحفظ ليك.
@@ -27,11 +27,11 @@ export const FOOD_CATEGORIES = {
 export const FOOD_LIBRARY = [
 
   /* ---------------- بروتين ---------------- */
-  { id: 'chicken_breast',   icon: '🍗', cat: 'protein', ar: 'صدور فراخ (مسلوق/مشوي)', en: 'Chicken breast, cooked', c: 165, p: 31,   cb: 0,    f: 3.6 },
-  { id: 'chicken_thigh',    icon: '🍗', cat: 'protein', ar: 'ورك فراخ بدون جلد',       en: 'Chicken thigh, skinless', c: 209, p: 26,   cb: 0,    f: 10.9 },
+  { id: 'chicken_breast',   icon: '🍗', cat: 'protein', ar: 'صدور دجاج (مسلوق/مشوي)', en: 'Chicken breast, cooked', c: 165, p: 31,   cb: 0,    f: 3.6 },
+  { id: 'chicken_thigh',    icon: '🍗', cat: 'protein', ar: 'ورك دجاج بدون جلد',       en: 'Chicken thigh, skinless', c: 209, p: 26,   cb: 0,    f: 10.9 },
   { id: 'chicken_whole',    icon: '🐔', cat: 'protein', ar: 'فرخة كاملة بالجلد',       en: 'Whole chicken with skin', c: 239, p: 27,   cb: 0,    f: 14 },
-  { id: 'beef_lean',        icon: '🥩', cat: 'protein', ar: 'لحمة بقري قليلة الدهن',   en: 'Lean beef, cooked',       c: 250, p: 26,   cb: 0,    f: 15 },
-  { id: 'beef_mince',       icon: '🥩', cat: 'protein', ar: 'لحمة مفرومة',             en: 'Minced beef',             c: 254, p: 26,   cb: 0,    f: 16 },
+  { id: 'beef_lean',        icon: '🥩', cat: 'protein', ar: 'لحم بقري قليل الدهن',     en: 'Lean beef, cooked',       c: 187, p: 29.5, cb: 0,    f: 6.7 },
+  { id: 'beef_mince',       icon: '🥩', cat: 'protein', ar: 'لحم مفروم',             en: 'Minced beef',             c: 254, p: 26,   cb: 0,    f: 16 },
   { id: 'veal',             icon: '🥩', cat: 'protein', ar: 'بتلو',                    en: 'Veal',                    c: 172, p: 31,   cb: 0,    f: 4.6 },
   { id: 'liver_beef',       icon: '🥩', cat: 'protein', ar: 'كبدة بقري',               en: 'Beef liver',              c: 175, p: 27,   cb: 5,    f: 4.7 },
   { id: 'fish_tilapia',     icon: '🐟', cat: 'protein', ar: 'سمك بلطي',                en: 'Tilapia',                 c: 129, p: 26,   cb: 0,    f: 2.7 },
@@ -46,9 +46,9 @@ export const FOOD_LIBRARY = [
   { id: 'rice_white',       icon: '🍚', cat: 'carb', ar: 'رز أبيض مطبوخ',        en: 'White rice, cooked',    c: 130, p: 2.7, cb: 28,   f: 0.3 },
   { id: 'rice_brown',       icon: '🍚', cat: 'carb', ar: 'رز بني مطبوخ',         en: 'Brown rice, cooked',    c: 123, p: 2.7, cb: 26,   f: 1 },
   { id: 'pasta_cooked',     icon: '🍝', cat: 'carb', ar: 'مكرونة مسلوقة',        en: 'Pasta, cooked',         c: 158, p: 5.8, cb: 31,   f: 0.9 },
-  { id: 'bread_baladi',     icon: '🥖', cat: 'carb', ar: 'عيش بلدي',             en: 'Baladi bread',          c: 246, p: 8.5, cb: 50,   f: 1.5 },
-  { id: 'bread_fino',       icon: '🥖', cat: 'carb', ar: 'عيش فينو',             en: 'White bread roll',      c: 265, p: 9,   cb: 49,   f: 3.2 },
-  { id: 'bread_brown',      icon: '🍞', cat: 'carb', ar: 'عيش سن/أسمر',          en: 'Brown bread',           c: 247, p: 13,  cb: 41,   f: 3.4 },
+  { id: 'bread_baladi',     icon: '🥖', cat: 'carb', ar: 'خبز بلدي',             en: 'Baladi bread',          c: 246, p: 8.5, cb: 50,   f: 1.5 },
+  { id: 'bread_fino',       icon: '🥖', cat: 'carb', ar: 'خبز فينو',             en: 'White bread roll',      c: 265, p: 9,   cb: 49,   f: 3.2 },
+  { id: 'bread_brown',      icon: '🍞', cat: 'carb', ar: 'خبز سن/أسمر',          en: 'Brown bread',           c: 247, p: 13,  cb: 41,   f: 3.4 },
   { id: 'oats',             icon: '🥣', cat: 'carb', ar: 'شوفان (جاف)',          en: 'Oats, dry',             c: 389, p: 17,  cb: 66,   f: 7 },
   { id: 'potato',           icon: '🥔', cat: 'carb', ar: 'بطاطس مسلوقة',         en: 'Potato, boiled',        c: 87,  p: 2,   cb: 20,   f: 0.1 },
   { id: 'sweet_potato',     icon: '🍠', cat: 'carb', ar: 'بطاطا',                en: 'Sweet potato',          c: 86,  p: 1.6, cb: 20,   f: 0.1 },
@@ -65,7 +65,7 @@ export const FOOD_LIBRARY = [
   { id: 'yogurt_plain',     icon: '🥣', cat: 'dairy', ar: 'زبادي عادي',          en: 'Plain yogurt',          c: 61,  p: 3.5,  cb: 4.7, f: 3.3 },
   { id: 'yogurt_greek',     icon: '🥣', cat: 'dairy', ar: 'زبادي يوناني خالي الدسم', en: 'Greek yogurt, nonfat',          c: 59,  p: 10,   cb: 3.6, f: 0.4 },
   { id: 'cheese_white',     icon: '🧀', cat: 'dairy', ar: 'جبنة بيضاء',          en: 'White cheese',          c: 264, p: 14,   cb: 4,   f: 21 },
-  { id: 'cheese_qarish',    icon: '🧀', cat: 'dairy', ar: 'جبنة قريش',           en: 'Qarish cheese',         c: 98,  p: 11,   cb: 3.4, f: 4.3 },
+  { id: 'cheese_qarish',    icon: '🧀', cat: 'dairy', ar: 'جبنة قريش',           en: 'Qarish cheese',         c: 127, p: 20,   cb: 3,   f: 3.9 },
   { id: 'cheese_roumy',     icon: '🧀', cat: 'dairy', ar: 'جبنة رومي',           en: 'Roumy cheese',          c: 393, p: 25,   cb: 1.3, f: 32 },
   { id: 'cottage_cheese',   icon: '🧀', cat: 'dairy', ar: 'جبنة كوتاج',          en: 'Cottage cheese',        c: 98,  p: 11,   cb: 3.4, f: 4.3 },
   { id: 'labneh',           icon: '🥣', cat: 'dairy', ar: 'لبنة',                en: 'Labneh',                c: 174, p: 7.7,  cb: 5,   f: 14 },
@@ -118,7 +118,7 @@ export const FOOD_LIBRARY = [
   { id: 'mahshi',           icon: '🥬', cat: 'dish', ar: 'محشي كرنب/ورق عنب',   en: 'Stuffed vine leaves',     c: 155, p: 3,   cb: 22,  f: 6 },
   { id: 'bechamel',         icon: '🍝', cat: 'dish', ar: 'مكرونة بشاميل',       en: 'Bechamel pasta',          c: 200, p: 8,   cb: 21,  f: 9.5 },
   { id: 'roz_meammar',      icon: '🍚', cat: 'dish', ar: 'رز معمر',             en: 'Roz meammar',             c: 210, p: 5,   cb: 26,  f: 9.5 },
-  { id: 'shawarma_chicken', icon: '🌯', cat: 'dish', ar: 'شاورما فراخ',         en: 'Chicken shawarma',        c: 190, p: 17,  cb: 6,   f: 11 },
+  { id: 'shawarma_chicken', icon: '🌯', cat: 'dish', ar: 'شاورما دجاج',         en: 'Chicken shawarma',        c: 190, p: 17,  cb: 6,   f: 11 },
   { id: 'kofta',            icon: '🍢', cat: 'dish', ar: 'كفتة مشوية',          en: 'Grilled kofta',           c: 240, p: 19,  cb: 3,   f: 17 },
   { id: 'hawawshi',         icon: '🥙', cat: 'dish', ar: 'حواوشي',              en: 'Hawawshi',                c: 270, p: 14,  cb: 26,  f: 12 },
   { id: 'besara',           icon: '🍲', cat: 'dish', ar: 'بصارة',               en: 'Bessara',                 c: 130, p: 6,   cb: 16,  f: 4.5 },
@@ -184,10 +184,10 @@ export const FOOD_LIBRARY = [
   /* ---------------- إضافات: أكل مصري وبيتي أكتر ---------------- */
 
   /* بروتين */
-  { id: 'chicken_pane',     icon: '🍗', cat: 'protein', ar: 'بانيه فراخ (مقلي)',     en: 'Breaded chicken, fried',  c: 290, p: 20,  cb: 14,  f: 17 },
-  { id: 'chicken_liver',    icon: '🍗', cat: 'protein', ar: 'كبدة فراخ',             en: 'Chicken liver',           c: 167, p: 24,  cb: 1,   f: 6.5 },
-  { id: 'beef_fatty',       icon: '🥩', cat: 'protein', ar: 'لحمة بقري كثير الدهن',  en: 'Fatty beef',              c: 332, p: 22,  cb: 0,   f: 27 },
-  { id: 'lamb_mince',       icon: '🥩', cat: 'protein', ar: 'لحمة ضاني مفرومة',      en: 'Minced lamb',             c: 282, p: 25,  cb: 0,   f: 20 },
+  { id: 'chicken_pane',     icon: '🍗', cat: 'protein', ar: 'بانيه دجاج (مقلي)',     en: 'Breaded chicken, fried',  c: 290, p: 20,  cb: 14,  f: 17 },
+  { id: 'chicken_liver',    icon: '🍗', cat: 'protein', ar: 'كبدة دجاج',             en: 'Chicken liver',           c: 167, p: 24,  cb: 1,   f: 6.5 },
+  { id: 'beef_fatty',       icon: '🥩', cat: 'protein', ar: 'لحم بقري كثير الدهن',  en: 'Fatty beef',              c: 332, p: 22,  cb: 0,   f: 27 },
+  { id: 'lamb_mince',       icon: '🥩', cat: 'protein', ar: 'لحم ضاني مفروم',      en: 'Minced lamb',             c: 282, p: 25,  cb: 0,   f: 20 },
   { id: 'sausage_beef',     icon: '🌭', cat: 'protein', ar: 'سجق بقري',              en: 'Beef sausage',            c: 300, p: 15,  cb: 4,   f: 25 },
   { id: 'luncheon',         icon: '🥓', cat: 'protein', ar: 'لانشون',                en: 'Luncheon meat',           c: 250, p: 12,  cb: 5,   f: 20 },
   { id: 'basterma',         icon: '🥓', cat: 'protein', ar: 'بسطرمة',                en: 'Basterma',                c: 240, p: 33,  cb: 2,   f: 11 },
@@ -198,7 +198,7 @@ export const FOOD_LIBRARY = [
   { id: 'egg_fried',        icon: '🍳', cat: 'protein', ar: 'بيض مقلي بسمنة',        en: 'Fried egg',               c: 196, p: 13,  cb: 1,   f: 15 },
 
   /* نشويات */
-  { id: 'bread_shami',      icon: '🫓', cat: 'carb', ar: 'عيش شامي',              en: 'Shami bread',             c: 275, p: 9,   cb: 55,  f: 1.5 },
+  { id: 'bread_shami',      icon: '🫓', cat: 'carb', ar: 'خبز شامي',              en: 'Shami bread',             c: 275, p: 9,   cb: 55,  f: 1.5 },
   { id: 'bread_toast',      icon: '🍞', cat: 'carb', ar: 'توست أبيض',             en: 'White toast',             c: 265, p: 8,   cb: 49,  f: 3.5 },
   { id: 'macaroni_red',     icon: '🍝', cat: 'carb', ar: 'مكرونة بصلصة حمراء',     en: 'Pasta with red sauce',    c: 135, p: 4.5, cb: 23,  f: 3 },
   { id: 'rice_koshari',     icon: '🍚', cat: 'carb', ar: 'رز بالشعرية',           en: 'Rice with vermicelli',    c: 180, p: 3.5, cb: 32,  f: 4 },
@@ -253,17 +253,17 @@ export const FOOD_LIBRARY = [
   { id: 'foul_plain',       icon: '🫘', cat: 'dish', ar: 'فول سادة (دون زيت)', en: 'Plain foul',             c: 110, p: 7.6, cb: 19,  f: 0.5 },
   { id: 'foul_iskandarani', icon: '🫘', cat: 'dish', ar: 'فول إسكندراني',         en: 'Foul Iskandarani',        c: 175, p: 7,   cb: 20,  f: 8 },
   { id: 'koshari_plain',    icon: '🍛', cat: 'dish', ar: 'كشري دون تقلية',     en: 'Koshari, no fried onion', c: 140, p: 5,   cb: 28,  f: 1.5 },
-  { id: 'macarona_forn',    icon: '🍝', cat: 'dish', ar: 'مكرونة فرن باللحمة',    en: 'Baked pasta with meat',   c: 215, p: 10,  cb: 22,  f: 10 },
+  { id: 'macarona_forn',    icon: '🍝', cat: 'dish', ar: 'مكرونة فرن باللحم',    en: 'Baked pasta with meat',   c: 215, p: 10,  cb: 22,  f: 10 },
   { id: 'kabab',            icon: '🍢', cat: 'dish', ar: 'كباب مشوي',             en: 'Grilled kebab',           c: 250, p: 21,  cb: 2,   f: 18 },
   { id: 'chicken_grilled_dish', icon: '🍗', cat: 'dish', ar: 'ربع فرخة مشوية',   en: 'Grilled quarter chicken', c: 195, p: 25,  cb: 1,   f: 10 },
   { id: 'chicken_pane_dish',icon: '🍗', cat: 'dish', ar: 'بانيه بالبطاطس',        en: 'Breaded chicken & fries', c: 285, p: 15,  cb: 26,  f: 14 },
-  { id: 'shawarma_meat',    icon: '🌯', cat: 'dish', ar: 'شاورما لحمة',           en: 'Beef shawarma',           c: 230, p: 17,  cb: 7,   f: 15 },
+  { id: 'shawarma_meat',    icon: '🌯', cat: 'dish', ar: 'شاورما لحم',           en: 'Beef shawarma',           c: 230, p: 17,  cb: 7,   f: 15 },
   { id: 'liver_alex',       icon: '🥙', cat: 'dish', ar: 'كبدة إسكندراني',        en: 'Alexandrian liver',       c: 210, p: 22,  cb: 5,   f: 11 },
   { id: 'sogo2',            icon: '🌭', cat: 'dish', ar: 'سجق بالصلصة',           en: 'Sausage in sauce',        c: 275, p: 14,  cb: 6,   f: 22 },
   { id: 'torly',            icon: '🍲', cat: 'dish', ar: 'طورلي خضار',            en: 'Vegetable torly',         c: 95,  p: 2.5, cb: 11,  f: 5 },
-  { id: 'bamya_lahma',      icon: '🍲', cat: 'dish', ar: 'بامية باللحمة',         en: 'Okra with meat',          c: 120, p: 8,   cb: 8,   f: 6 },
+  { id: 'bamya_lahma',      icon: '🍲', cat: 'dish', ar: 'بامية باللحم',         en: 'Okra with meat',          c: 120, p: 8,   cb: 8,   f: 6 },
   { id: 'moussaka',         icon: '🍆', cat: 'dish', ar: 'مسقعة',                 en: 'Egyptian moussaka',       c: 145, p: 3,   cb: 11,  f: 10 },
-  { id: 'shorbet_firakh',   icon: '🍲', cat: 'dish', ar: 'شوربة فراخ',            en: 'Chicken soup',            c: 45,  p: 3.5, cb: 4,   f: 1.5 },
+  { id: 'shorbet_firakh',   icon: '🍲', cat: 'dish', ar: 'شوربة دجاج',            en: 'Chicken soup',            c: 45,  p: 3.5, cb: 4,   f: 1.5 },
   { id: 'salata_tahina',    icon: '🥗', cat: 'dish', ar: 'سلطة طحينة',            en: 'Tahina salad',            c: 180, p: 5,   cb: 7,   f: 15 },
   { id: 'salata_zabadi',    icon: '🥗', cat: 'dish', ar: 'سلطة زبادي',            en: 'Yogurt salad',            c: 55,  p: 3,   cb: 5,   f: 2.5 },
   { id: 'mesa2aa_batates',  icon: '🥔', cat: 'dish', ar: 'بطاطس بالصلصة',         en: 'Potato in tomato sauce',  c: 110, p: 2.5, cb: 17,  f: 4 },
