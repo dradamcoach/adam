@@ -13303,6 +13303,12 @@ function renderSquad() {
   tabs.innerHTML = '';
   const role = sqRole(sq);
   const list = role === 'player' ? ['today', 'groups', 'tests', 'me'] : (role === 'lead' ? ['today', 'season', 'players', 'attendance', 'groups', 'tests', 'reports', 'talk', 'staff'] : ['today', 'season', 'players', 'attendance', 'groups', 'tests', 'reports', 'talk']);
+  /* تبويبات إضافية من squad-pro.js (المباريات والأحمال والجاهزية) بعد تبويب الموسم */
+  if (window.adamSquadPro) {
+    const extra = window.adamSquadPro.tabs(role) || [];
+    const at = list.indexOf('season');
+    if (extra.length) list.splice(at === -1 ? 1 : at + 1, 0, ...extra);
+  }
   if (list.indexOf(squadTab) === -1) squadTab = 'today';
   const pendingN = role === 'lead' ? squadTalk.filter(function (x) { return x.kind === 'suggest' && x.status === 'pending'; }).length : 0;
   list.forEach(function (key) {
@@ -13310,7 +13316,7 @@ function renderSquad() {
     b.type = 'button';
     b.className = 'sq-tab' + (squadTab === key ? ' on' : '');
     b.setAttribute('data-tab', key);
-    b.textContent = t('sq_tab_' + key);
+    b.textContent = (window.adamSquadPro && window.adamSquadPro.has(key)) ? window.adamSquadPro.label(key) : t('sq_tab_' + key);
     if (key === 'talk' && pendingN) {
       const badge = document.createElement('span');
       badge.className = 'sq-badge';
@@ -13331,8 +13337,59 @@ function renderSquad() {
   else if (squadTab === 'tests') renderSquadTests(pane);
   else if (squadTab === 'talk') renderSquadTalk(pane);
   else if (squadTab === 'staff') renderSquadStaff(pane);
+  else if (window.adamSquadPro && window.adamSquadPro.has(squadTab)) window.adamSquadPro.render(squadTab, pane);
   else renderSquadMe(pane);
 }
+
+/* جسر لملف squad-pro.js: يقرأ حالة الفريق الحالي ويحفظ بنفس المسارات المستخدمة هنا */
+window.__adamSquad = {
+  current: function () { return squadCurrent; },
+  logs: function () { return squadLogs || []; },
+  me: function () { return sqMe(); },
+  isCoach: function () { return sqIsCoach(); },
+  canEdit: function () { return !!squadCurrent && sqCanEdit(squadCurrent); },
+  role: function () { return squadCurrent ? sqRole(squadCurrent) : 'player'; },
+  lang: function () { return lang; },
+  today: function () { return todayStamp; },
+  memberName: function (email) { return ((squadCurrent && squadCurrent.memberNames) || {})[email] || String(email || '').split('@')[0]; },
+  planWeeks: function () { return squadPlan ? planWeeksFlat(squadPlan) : []; },
+  planStart: function () { return squadPlan && squadPlan.start ? squadPlan.start : ''; },
+  sessionTitle: function (stamp) {
+    const sq = squadCurrent;
+    if (!sq) return '';
+    if (squadPlan && (sq.overrides || {})[stamp] === undefined) {
+      const loc = planLocate(squadPlan, stamp);
+      if (loc && loc.entry) return loc.session ? (pv(loc.session.title) || t('plan_session')) : t('sq_rest_day');
+    }
+    const ss = sqSessionsFor(sq, stamp) || [];
+    const names = ss.map(function (x) { return x.tpl ? templateTitle(x.tpl) : ''; }).filter(Boolean);
+    return names.length ? names.join(' + ') : t('sq_rest_day');
+  },
+  saveSquad: async function (patch) {
+    const sq = squadCurrent;
+    await setDoc(doc(db, 'squads', sq.id), patch, { merge: true });
+    Object.assign(sq, patch);
+  },
+  saveLog: async function (date, email, patch) {
+    const sq = squadCurrent;
+    const data = Object.assign({ date: date, email: email }, patch);
+    await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + email), data, { merge: true });
+    const ex = squadLogs.filter(function (l) { return l.date === date && l.email === email; })[0];
+    if (ex) Object.assign(ex, patch); else squadLogs.push(data);
+  },
+  squadInjuries: async function () {
+    const sq = squadCurrent;
+    const snap = await fetchStaffInjuryReports();
+    const members = sq.members || [];
+    return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data() || {}); })
+      .filter(function (r) { return r.squadId === sq.id || members.indexOf(r.clientEmail) !== -1; })
+      .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+  },
+  updateInjury: async function (id, patch) { await setDoc(doc(db, 'injuryReports', id), patch, { merge: true }); },
+  partName: function (k) { return bodyPartName(k); },
+  rerender: function () { if (squadCurrent) renderSquad(); },
+  msg: function (text) { const m = document.getElementById('squad-msg'); if (m) m.textContent = text; else if (text) console.warn(text); }
+};
 
 
 
@@ -14415,6 +14472,7 @@ function renderSquadToday(pane) {
   }
 
   const items = planSess ? planSessionItems(planSess) : (todaySess.length > 1 ? sqSessionsItems(todaySess) : (tpl ? sqTemplateItems(tpl) : []));
+  if (window.adamSquadPro) window.adamSquadPro.todayExtra(pane);
   if (!sqIsCoach() && items.length) pane.appendChild(sqMyLogForm(items));
   if (!sqIsCoach()) {
     const injB = document.createElement('button');
@@ -14520,6 +14578,10 @@ function sqMyLogForm(items) {
   if (!Array.isArray(squadMyLog.items) || squadMyLog.items.length !== items.length) {
     squadMyLog.items = items.map(function () { return { done: false, reps: '', load: '' }; });
   }
+  /* سجل فيه استبيان الجاهزية فقط: نكمل حقوله الأساسية */
+  if (!squadMyLog.total) squadMyLog.total = items.length;
+  if (squadMyLog.doneCount === undefined) squadMyLog.doneCount = 0;
+  if (!squadMyLog.name) squadMyLog.name = clientName || me;
   const box = document.createElement('div');
   box.className = 'sq-log';
   const runBar = document.createElement('div');
@@ -14719,6 +14781,7 @@ function renderSquadBoard() {
       ].filter(Boolean).join(' · ');
     }
     row.append(name, bar, meta);
+    if (window.adamSquadPro && sqIsCoach()) { const chip = window.adamSquadPro.boardChip(r.email); if (chip) name.appendChild(chip); }
     board.appendChild(row);
   });
 }
