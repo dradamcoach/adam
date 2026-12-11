@@ -400,3 +400,14 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 #adam-v2 .av2-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 #adam-v2 .av2-more { display: none; }
 #adam-v2 .av2-more.open { display: block; }
+
+/* ===== رئيسية العميل: الشكل الجديد (شكل بس) ===== */
+#client-home > .home-hello { font-size: 24px; font-weight: 800; margin: 4px 0 14px; text-shadow: 0 0 30px rgba(34,197,94,.18); }
+/* كل حلقة ليها لونها حتى وهي فاضية بدل الرمادي */
+#adam-v2 .av2-rg:nth-child(1) .av2-rgw .t { stroke: rgba(39,227,161,.16); }
+#adam-v2 .av2-rg:nth-child(2) .av2-rgw .t { stroke: rgba(74,168,255,.16); }
+#adam-v2 .av2-rg:nth-child(3) .av2-rgw .t { stroke: rgba(255,159,67,.16); }
+#adam-v2 .av2-rings { background: #0d1215; border-color: rgba(255,255,255,.07); }
+/* كارت المية لوحده في آخر صف بياخد العرض كله بدل فراغ جنبه */
+#client-home .home-cards > .home-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#client-home .card button.home-card, .card #client-home button.home-card { background: #12171b; border-color: rgba(255,255,255,.08); }
