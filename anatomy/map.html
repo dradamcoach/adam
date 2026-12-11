@@ -42,7 +42,7 @@ a.lnk{margin-inline-start:auto;color:var(--ac);font-size:13.5px;text-decoration:
 .exh{margin:16px 0 8px;font-size:15px;font-weight:700;color:var(--tx)}
 .exl{display:flex;flex-direction:column;gap:6px}
 .exl button{display:flex;align-items:center;gap:10px;font:inherit;font-size:14px;text-align:start;padding:6px;border-radius:12px;border:1px solid var(--bd);background:#0d1215;color:var(--tx);cursor:pointer}
-.exl button img{width:46px;height:46px;flex:none;border-radius:9px;background:#f3f5f4;object-fit:contain}
+.exl button img{width:46px;height:46px;flex:none;border-radius:9px;background:#0a0d10;object-fit:cover}.exl button img.sv{background:#f3f5f4;object-fit:contain}
 .exl button span{flex:1;min-width:0}
 .exl button small{display:block;color:var(--mut);font-size:12px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exmore{font:inherit;font-size:13.5px;margin-top:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--ac);background:none;color:var(--ac);cursor:pointer}
@@ -51,7 +51,7 @@ a.lnk{margin-inline-start:auto;color:var(--ac);font-size:13.5px;text-decoration:
 #exb{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:18px 18px 0 0;padding:14px 16px 22px}
 @media(min-width:821px){#exs{align-items:center}#exb{border-radius:18px}}
 #exx{position:sticky;top:0;float:left;font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:#0d1215;color:var(--tx);cursor:pointer;z-index:1}
-.exm{clear:both;background:#f3f5f4;border-radius:14px;display:flex;justify-content:center;padding:8px;margin-top:6px}
+.exm{clear:both;background:#0a0d10;border-radius:14px;display:flex;justify-content:center;overflow:hidden;margin-top:6px}.exm.sv{background:#f3f5f4;padding:8px}
 .exm img{max-width:100%;max-height:300px;display:block}
 #exb h3{font-size:21px;margin:12px 0 0}
 #exb .exe{color:var(--mut);direction:ltr;text-align:right;font-size:13.5px}
@@ -181,7 +181,7 @@ function exList(m){
  if(!EX)return '<p class="exh">التمارين</p><p class="hint">جارٍ تحميل التمارين…</p>';
  var l=EX[m]||[];if(!l.length)return '';
  var n=SHOWALL[m]?l.length:Math.min(8,l.length),h='<p class="exh">تمارين هذه العضلة ('+l.length+')</p><div class="exl">';
- for(var i=0;i<n;i++){var e=l[i];h+='<button data-ex="'+esc(e.id)+'" data-m="'+esc(m)+'">'+(e.img?'<img loading="lazy" alt="" src="'+esc(e.img)+'">':'')+'<span>'+esc(e.ar)+'<small>'+esc(e.en)+'</small></span></button>'}
+ for(var i=0;i<n;i++){var e=l[i];h+='<button data-ex="'+esc(e.id)+'" data-m="'+esc(m)+'">'+(e.img?'<img loading="lazy" alt=""'+(e.svg?' class="sv"':'')+' src="'+esc(e.img)+'">':'')+'<span>'+esc(e.ar)+'<small>'+esc(e.en)+'</small></span></button>'}
  h+='</div>';
  if(n<l.length)h+='<button class="exmore" data-all="'+esc(m)+'">عرض كل التمارين ('+l.length+')</button>';
  return h}
@@ -191,7 +191,7 @@ function openEx(m,id){
  var b=$('exb');
  function paint(){
   var d=EXD&&EXD[id],h='<button id="exx" type="button">إغلاق</button>';
-  if(e.img)h+='<div class="exm"><img alt="'+esc(e.ar)+'" src="'+esc(e.img)+'"></div>';
+  if(e.img)h+='<div class="exm'+(e.svg?' sv':'')+'"><img alt="'+esc(e.ar)+'" src="'+esc(e.img)+'"></div>';
   h+='<h3>'+esc(e.ar)+'</h3><div class="exe">'+esc(e.en)+'</div><div class="exc">';
   e.p.forEach(function(x){h+='<span class="p">'+esc(mName(x))+'</span>'});
   e.s.forEach(function(x){h+='<span>'+esc(mName(x))+'</span>'});
