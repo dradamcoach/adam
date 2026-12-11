@@ -1,5 +1,8 @@
 /* صور تمارين ADAM (WebP) للتمارين اللي مالهاش صورة في library/gif-map.js. id التمرين → اسم الملف داخل media-adam/ (الاسم = كود ADAM). */
 export const ADAM_MEDIA = {
+"ex_pullup": "ex_pullup.webp",
+"ek_reverse_grip_triceps_pushdown": "ek_reverse_grip_triceps_pushdown.webp",
+"ad_400_m_repeats": "ad_400_m_repeats.webp",
 "ad_3_4_sit_up": "CORE-0801.webp",
 "ad_ab_crunch_machine": "CORE-0802.webp",
 "ad_ab_roller": "CORE-0803.webp",

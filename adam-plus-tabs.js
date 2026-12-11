@@ -2264,19 +2264,7 @@
   }
   /* مسارات مش موجودة في الريبو: الصف بيتعرض نصي من غير صورة ولا رسمة */
   var NOIMG = {
-    'media-adam/NEW-1600.webp': 1,
-    'media-adam/NEW-1601.webp': 1,
-    'media-adam/NEW-1603.webp': 1,
-    'media-adam/NEW-1604.webp': 1,
     'media-adam/NEW-1609.webp': 1,
-    'media-adam/NEW-1614.webp': 1,
-    'media-adam/NEW-1616.webp': 1,
-    'media-adam/NEW-1617.webp': 1,
-    'media-adam/NEW-1627.webp': 1,
-    'media-adam/NEW-1628.webp': 1,
-    'media-adam/NEW-1634.webp': 1,
-    'media-adam/NEW-1663.webp': 1,
-    'media-adam/SHOULDER-0652.webp': 1,
     'media-adam/SHOULDER-0668.webp': 1,
   };
   /* صورة التمرين: الـresolver الرسمي أولًا، ولو ok:false نعرض placeholder بنفس مقاس الصندوق */

@@ -1745,8 +1745,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "index",
-  "img": "svg",
-  "imgPath": "media/ex7/ad_400_m_repeats.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ad_400_m_repeats.webp",
   "ids": [
    "ad_400_m_repeats"
   ]
@@ -21335,8 +21335,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_pullup.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_pullup.webp",
   "ids": [
    "ex_pullup"
   ]
@@ -21781,8 +21781,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "cable",
   "level": 1,
   "src": "index",
-  "img": "svg",
-  "imgPath": "media/ex2/ek_reverse_grip_triceps_pushdown.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ek_reverse_grip_triceps_pushdown.webp",
   "ids": [
    "ek_reverse_grip_triceps_pushdown"
   ]

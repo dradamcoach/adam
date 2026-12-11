@@ -57,19 +57,7 @@
   /* 41 ملف WebP متحرك لم يُرفع بعد على الموقع (دفعة ديسمبر) — نُبقيها على الصورة الثابتة
      لحد ما الملفات تتنشر، عشان ما نطلبش ملفات 404. */
   var ANIM_MISSING = {
-    'media-adam/NEW-1600.webp': 1,
-    'media-adam/NEW-1601.webp': 1,
-    'media-adam/NEW-1603.webp': 1,
-    'media-adam/NEW-1604.webp': 1,
     'media-adam/NEW-1609.webp': 1,
-    'media-adam/NEW-1614.webp': 1,
-    'media-adam/NEW-1616.webp': 1,
-    'media-adam/NEW-1617.webp': 1,
-    'media-adam/NEW-1627.webp': 1,
-    'media-adam/NEW-1628.webp': 1,
-    'media-adam/NEW-1634.webp': 1,
-    'media-adam/NEW-1663.webp': 1,
-    'media-adam/SHOULDER-0652.webp': 1,
     'media-adam/SHOULDER-0664.webp': 1,
     'media-adam/SHOULDER-0668.webp': 1,
     'media-adam/SHOULDER-0710.webp': 1,
@@ -1815,7 +1803,7 @@
      المكتبة — شاشة محتوى على الاتجاه الجديد:
      أرضية واحدة، رقم بطل واحد، صور حقيقية كاملة من غير قص.
      ============================================================ */
-  var IMG_DEAD = {'media-adam/NEW-1600.webp':1,'media-adam/NEW-1601.webp':1,'media-adam/NEW-1603.webp':1,'media-adam/NEW-1604.webp':1,'media-adam/NEW-1609.webp':1,'media-adam/NEW-1614.webp':1,'media-adam/NEW-1616.webp':1,'media-adam/NEW-1617.webp':1,'media-adam/NEW-1627.webp':1,'media-adam/NEW-1628.webp':1,'media-adam/NEW-1634.webp':1,'media-adam/NEW-1663.webp':1,'media-adam/SHOULDER-0652.webp':1,'media-adam/SHOULDER-0664.webp':1,'media-adam/SHOULDER-0668.webp':1,'media-adam/SHOULDER-0710.webp':1,'media-adam/SHOULDER-0714.webp':1,'media-adam/SHOULDER-0725.webp':1,'media-adam/SHOULDER-0726.webp':1,'media-adam/ex_band_assisted_pull_up.webp':1,'media-adam/ex_board_press.webp':1,'media-adam/ex_cable_one_arm_tricep_extension.webp':1,'media-adam/ex_calf_machine_shoulder_shrug.webp':1,'media-adam/ex_car_drivers.webp':1,'media-adam/ex_deficit_deadlift.webp':1,'media-adam/ex_deficit_push_up.webp':1,'media-adam/ex_dumbbell_one_arm_triceps_extension.webp':1,'media-adam/ex_kipping_muscle_up.webp':1,'media-adam/ex_london_bridges.webp':1,'media-adam/ex_low_cable_triceps_extension.webp':1,'media-adam/ex_muscle_up.webp':1,'media-adam/ex_one_arm_chin_up.webp':1,'media-adam/ex_one_arm_floor_press.webp':1,'media-adam/ex_reverse_band_box_squat.webp':1,'media-adam/ex_reverse_band_power_squat.webp':1,'media-adam/ex_rocking_standing_calf_raise.webp':1,'media-adam/ex_rocky_pull_ups_pulldowns.webp':1,'media-adam/ex_sled_overhead_triceps_extension.webp':1,'media-adam/ex_smith_machine_bent_over_row.webp':1,'media-adam/ex_standing_towel_triceps_extension.webp':1,'media-adam/ex_weighted_ball_hyperextension.webp':1};
+  var IMG_DEAD = {'media-adam/NEW-1609.webp':1,'media-adam/SHOULDER-0664.webp':1,'media-adam/SHOULDER-0668.webp':1,'media-adam/SHOULDER-0710.webp':1,'media-adam/SHOULDER-0714.webp':1,'media-adam/SHOULDER-0725.webp':1,'media-adam/SHOULDER-0726.webp':1,'media-adam/ex_band_assisted_pull_up.webp':1,'media-adam/ex_board_press.webp':1,'media-adam/ex_cable_one_arm_tricep_extension.webp':1,'media-adam/ex_calf_machine_shoulder_shrug.webp':1,'media-adam/ex_car_drivers.webp':1,'media-adam/ex_deficit_deadlift.webp':1,'media-adam/ex_deficit_push_up.webp':1,'media-adam/ex_dumbbell_one_arm_triceps_extension.webp':1,'media-adam/ex_kipping_muscle_up.webp':1,'media-adam/ex_london_bridges.webp':1,'media-adam/ex_low_cable_triceps_extension.webp':1,'media-adam/ex_muscle_up.webp':1,'media-adam/ex_one_arm_chin_up.webp':1,'media-adam/ex_one_arm_floor_press.webp':1,'media-adam/ex_reverse_band_box_squat.webp':1,'media-adam/ex_reverse_band_power_squat.webp':1,'media-adam/ex_rocking_standing_calf_raise.webp':1,'media-adam/ex_rocky_pull_ups_pulldowns.webp':1,'media-adam/ex_sled_overhead_triceps_extension.webp':1,'media-adam/ex_smith_machine_bent_over_row.webp':1,'media-adam/ex_standing_towel_triceps_extension.webp':1,'media-adam/ex_weighted_ball_hyperextension.webp':1};
   var LIB = { items: null, loading: false, f: 'all', shown: 48 };
   var LIB_GROUPS = [
     ['all', 'الكل', []],
