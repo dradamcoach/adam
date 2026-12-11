@@ -23,7 +23,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'تخسيس معتدل — 60 كيلو',
     en: 'Moderate fat loss — 60 kg',
     goal: 'lose_weight',
-    desc: { ar: 'عجز معتدل في السعرات مع بروتين حوالي 2 جم لكل كيلو بحيث العضل يظل. نزول نصف كيلو تقريباً في الأسبوع. أكل بيت مصري عادي.', en: 'Moderate calorie deficit with about 2 g/kg protein to keep muscle. Roughly 0.5 kg loss per week. Everyday Egyptian home food.' },
+    desc: { ar: 'عجز معتدل في السعرات مع بروتين نحو 2 جم لكل كيلو للحفاظ على العضل. نزول نحو نصف كيلو في الأسبوع. أكل بيت مصري معتاد.', en: 'Moderate calorie deficit with about 2 g/kg protein to keep muscle. Roughly 0.5 kg loss per week. Everyday Egyptian home food.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1457, protein: 125, carbs: 174, fat: 30 },
     days: [
@@ -52,7 +52,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'تخسيس معتدل — 85 كيلو',
     en: 'Moderate fat loss — 85 kg',
     goal: 'lose_weight',
-    desc: { ar: 'نفس فكرة التخسيس المعتدل لوزن أكبر: عجز معقول وبروتين عالي في كل وجبة، ونشويات أكثر حول التمرين. الهدف نصف كيلو لكيلو في الأسبوع.', en: 'Moderate fat loss for a heavier client: sensible deficit, high protein at every meal, more carbs around training. Aim for 0.5–1 kg per week.' },
+    desc: { ar: 'نفس فكرة التخسيس المعتدل لوزن أكبر: عجز معقول وبروتين عالٍ في كل وجبة، ونشويات أكثر حول التمرين. الهدف من نصف كيلو إلى كيلو في الأسبوع.', en: 'Moderate fat loss for a heavier client: sensible deficit, high protein at every meal, more carbs around training. Aim for 0.5–1 kg per week.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2093, protein: 180, carbs: 245, fat: 45 },
     days: [
@@ -78,10 +78,10 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'lean_gain_60kg',
-    ar: 'زيادة عضل نضيفة — 60 كيلو',
+    ar: 'زيادة عضلية نظيفة — 60 كيلو',
     en: 'Lean gain — 60 kg',
     goal: 'muscle_gain',
-    desc: { ar: 'فايض بسيط في السعرات بحيث الزيادة تكون عضل ليس دهون: ربع لنص كيلو في الشهر. نشويات جيدة للتمرين وبروتين متوزع على 4 وجبات.', en: 'Small calorie surplus so the gain is mostly muscle: about 0.25–0.5 kg per month. Good carbs for training and protein spread over 4 meals.' },
+    desc: { ar: 'فائض بسيط في السعرات لتكون الزيادة عضلًا لا دهونًا: من ربع إلى نصف كيلو في الشهر. نشويات جيدة للتمرين وبروتين موزّع على 4 وجبات.', en: 'Small calorie surplus so the gain is mostly muscle: about 0.25–0.5 kg per month. Good carbs for training and protein spread over 4 meals.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2373, protein: 149, carbs: 274, fat: 78 },
     days: [
@@ -107,10 +107,10 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'lean_gain_85kg',
-    ar: 'زيادة عضل نضيفة — 85 كيلو',
+    ar: 'زيادة عضلية نظيفة — 85 كيلو',
     en: 'Lean gain — 85 kg',
     goal: 'muscle_gain',
-    desc: { ar: 'فايض محسوب لوزن أكبر: بروتين حوالي 2 جم لكل كيلو ونشويات عالية للتمرين الثقيل. لو الوسط يزيد بسرعة قلّل النشويات قليلًا.', en: 'Measured surplus for a heavier lifter: about 2 g/kg protein and high carbs for heavy training. If the waist grows fast, trim the carbs a little.' },
+    desc: { ar: 'فائض محسوب لوزن أكبر: بروتين نحو 2 جم لكل كيلو ونشويات عالية للتمرين الثقيل. إن زاد محيط الخصر بسرعة، فقلّل النشويات قليلًا.', en: 'Measured surplus for a heavier lifter: about 2 g/kg protein and high carbs for heavy training. If the waist grows fast, trim the carbs a little.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3165, protein: 211, carbs: 360, fat: 100 },
     days: [
@@ -139,7 +139,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'تثبيت وزن — 60 كيلو',
     en: 'Maintenance — 60 kg',
     goal: 'fitness',
-    desc: { ar: 'سعرات قد الاحتياج بحيث الوزن يثبت، مع بروتين جيدًا وأكل متنوع: فول وطعمية ومحشي وسمك. مرن ومناسب كأسلوب حياة.', en: 'Calories at maintenance so weight holds, with solid protein and varied food: foul, taameya, fish and home stews. Flexible enough to live with.' },
+    desc: { ar: 'سعرات بقدر الاحتياج ليثبت الوزن، مع بروتين جيد وأكل متنوع: فول وطعمية ومحشي وسمك. مرن ومناسب كأسلوب حياة.', en: 'Calories at maintenance so weight holds, with solid protein and varied food: foul, taameya, fish and home stews. Flexible enough to live with.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1911, protein: 110, carbs: 225, fat: 66 },
     days: [
@@ -197,7 +197,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'إعادة تشكيل الجسم — 60 كيلو',
     en: 'Body recomposition — 60 kg',
     goal: 'fitness',
-    desc: { ar: 'سعرات قريبة من التثبيت أو أقل قليلًا، وبروتين عالي جداً مع تمرين مقاومة منتظم: الدهون تنزل والعضل يزيد ببطء. الميزان ممكن لا يتحرك — تابع المقاسات والصور.', en: 'Calories at or slightly below maintenance with very high protein and regular resistance training: fat drops while muscle builds slowly. The scale may not move — track measurements and photos.' },
+    desc: { ar: 'سعرات قريبة من التثبيت أو أقل قليلًا، وبروتين عالٍ جدًا مع تمرين مقاومة منتظم: تنزل الدهون ويزيد العضل ببطء. قد لا يتحرك الميزان، فتابع المقاسات والصور.', en: 'Calories at or slightly below maintenance with very high protein and regular resistance training: fat drops while muscle builds slowly. The scale may not move — track measurements and photos.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1789, protein: 146, carbs: 216, fat: 40 },
     days: [
@@ -226,7 +226,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'إعادة تشكيل الجسم — 85 كيلو',
     en: 'Body recomposition — 85 kg',
     goal: 'fitness',
-    desc: { ar: 'إعادة تشكيل لوزن أكبر: بروتين عالي جداً في كل وجبة ونشويات متوسطة أغلبها قبل وبعد التمرين. مناسب للي راجع للتمرين أو عنده دهون زيادة بسيطة.', en: 'Recomposition for a heavier client: very high protein every meal, moderate carbs mostly around training. Suits returning lifters or those with a little extra fat.' },
+    desc: { ar: 'إعادة تشكيل لوزن أكبر: بروتين عالٍ جدًا في كل وجبة ونشويات متوسطة أغلبها قبل التمرين وبعده. مناسب للعائد إلى التمرين أو لمن لديه دهون زائدة بسيطة.', en: 'Recomposition for a heavier client: very high protein every meal, moderate carbs mostly around training. Suits returning lifters or those with a little extra fat.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2359, protein: 203, carbs: 271, fat: 54 },
     days: [
@@ -258,7 +258,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'يوم تمرين تحمّل — نشويات عالية',
     en: 'Endurance training day — high carb',
     goal: 'performance',
-    desc: { ar: 'ليوم فيه تمرين طويل (جري، عجل، سباحة) لرياضي حوالي 65 كيلو: نشويات 7–8 جم لكل كيلو. السناك = أثناء وبعد التمرين (بلح وموز ومشروب رياضي). يوم التمرين الخفيف قلّل الرز والمكرونة.', en: 'For a long-session day (running, cycling, swimming), ~65 kg athlete: about 7–8 g/kg carbs. Snack = during and after the session (dates, banana, sports drink). On easy days cut the rice and pasta.' },
+    desc: { ar: 'ليوم فيه تمرين طويل (جري، دراجات، سباحة) لرياضي وزنه نحو 65 كيلو: نشويات 7–8 جم لكل كيلو. الوجبة الخفيفة = أثناء التمرين وبعده (تمر وموز ومشروب رياضي). في يوم التمرين الخفيف قلّل الأرز والمكرونة.', en: 'For a long-session day (running, cycling, swimming), ~65 kg athlete: about 7–8 g/kg carbs. Snack = during and after the session (dates, banana, sports drink). On easy days cut the rice and pasta.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3026, protein: 143, carbs: 514, fat: 48 },
     days: [
@@ -284,10 +284,10 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'team_match_day',
-    ar: 'يوم الماتش — رياضة جماعية',
+    ar: 'يوم المباراة — رياضة جماعية',
     en: 'Match day — team sport',
     goal: 'performance',
-    desc: { ar: 'لكورة ويد وسلة، لاعب حوالي 70 كيلو. الغدا = وجبة ما قبل الماتش (قبله بـ 3–4 ساعات): نشويات عالية وقليلة الدهون والألياف. السناك = قبل الماتش بساعة وبين الشوطين. العشا = استشفاء بعد الماتش (بروتين ونشويات ولبن بالشوكولاتة). دون أكل جديد يوم الماتش.', en: 'Football, handball, basketball; ~70 kg player. Lunch = pre-match meal 3–4 h before: high carb, low fat and fibre. Snack = ~1 h before and at half-time. Dinner = post-match recovery (protein, carbs, chocolate milk). Nothing new on match day.' },
+    desc: { ar: 'لكرة القدم واليد والسلة، للاعب وزنه نحو 70 كيلو. الغداء = وجبة ما قبل المباراة (قبلها بـ 3–4 ساعات): نشويات عالية مع دهون وألياف قليلة. الوجبة الخفيفة = قبل المباراة بساعة وبين الشوطين. العشاء = استشفاء بعد المباراة (بروتين ونشويات ولبن بالشوكولاتة). لا أكل جديد يوم المباراة.', en: 'Football, handball, basketball; ~70 kg player. Lunch = pre-match meal 3–4 h before: high carb, low fat and fibre. Snack = ~1 h before and at half-time. Dinner = post-match recovery (protein, carbs, chocolate milk). Nothing new on match day.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2741, protein: 159, carbs: 418, fat: 49 },
     days: [
@@ -307,10 +307,10 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'team_pre_match_day',
-    ar: 'اليوم الذي قبل الماتش',
+    ar: 'اليوم السابق للمباراة',
     en: 'Day before a match',
     goal: 'performance',
-    desc: { ar: 'تعبئة جليكوجين معتدلة قبل الماتش بيوم، لاعب حوالي 70 كيلو: نشويات عالية من أكل متعوّد عليه، دهون قليلة، وألياف أقل في العشا بحيث المعدة تكون خفيفة. اشرب مية جيدًا طول اليوم.', en: 'Moderate glycogen top-up the day before, ~70 kg player: high carbs from familiar food, low fat, lighter fibre at dinner so the stomach stays settled. Drink water well all day.' },
+    desc: { ar: 'تعبئة معتدلة للجليكوجين قبل المباراة بيوم، للاعب وزنه نحو 70 كيلو: نشويات عالية من أكل اعتاده، ودهون قليلة، وألياف أقل في العشاء لتكون المعدة خفيفة. اشرب ماءً كافيًا طوال اليوم.', en: 'Moderate glycogen top-up the day before, ~70 kg player: high carbs from familiar food, low fat, lighter fibre at dinner so the stomach stays settled. Drink water well all day.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2982, protein: 160, carbs: 487, fat: 45 },
     days: [
@@ -330,10 +330,10 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'athlete_recovery_day',
-    ar: 'يوم الاستشفاء (بعد ماتش أو حمل عالي)',
+    ar: 'يوم الاستشفاء (بعد مباراة أو حمل تدريبي عالٍ)',
     en: 'Recovery day (after a match or hard block)',
     goal: 'performance',
-    desc: { ar: 'يوم راحة بعد مجهود عالي: بروتين عالي متوزع على اليوم لإصلاح العضل، نشويات متوسطة لتعويض المخزون، وسمك وفواكه وخضار ملونة ومكسرات. مية كثير.', en: 'Rest day after hard effort: high protein spread through the day for muscle repair, moderate carbs to refill stores, plus fish, colourful fruit and veg, and nuts. Plenty of water.' },
+    desc: { ar: 'يوم راحة بعد مجهود عالٍ: بروتين عالٍ موزّع على اليوم لإصلاح العضل، ونشويات متوسطة لتعويض المخزون، وسمك وفواكه وخضار ملونة ومكسرات. ماء بكثرة.', en: 'Rest day after hard effort: high protein spread through the day for muscle repair, moderate carbs to refill stores, plus fish, colourful fruit and veg, and nuts. Plenty of water.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2077, protein: 150, carbs: 236, fat: 62 },
     days: [
@@ -362,7 +362,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'رياضي قوة وانفجارية',
     en: 'Strength & power athlete',
     goal: 'performance',
-    desc: { ar: 'لرفع الأثقال والقوة البدنية والعدو القصير والرمي، رياضي حوالي 85 كيلو: بروتين أكثر من 2 جم لكل كيلو، ونشويات كفاية للتمرين الثقيل، ووجبة بروتين ونشويات بعد التمرين.', en: 'Weightlifting, powerlifting, sprints and throws; ~85 kg athlete: over 2 g/kg protein, enough carbs for heavy sessions, and a protein-plus-carb meal after training.' },
+    desc: { ar: 'لرفع الأثقال والقوة البدنية والعدو القصير والرمي، لرياضي وزنه نحو 85 كيلو: بروتين أكثر من 2 جم لكل كيلو، ونشويات كافية للتمرين الثقيل، ووجبة بروتين ونشويات بعد التمرين.', en: 'Weightlifting, powerlifting, sprints and throws; ~85 kg athlete: over 2 g/kg protein, enough carbs for heavy sessions, and a protein-plus-carb meal after training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3233, protein: 218, carbs: 381, fat: 94 },
     days: [
@@ -391,7 +391,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'رياضات قتالية — معسكر وضبط وزن',
     en: 'Combat sports — camp weight management',
     goal: 'performance',
-    desc: { ar: 'لمصارعة وجودو وملاكمة وكاراتيه، لاعب حوالي 70 كيلو: نزول تدريجي نصف لكيلو في الأسبوع على مدار المعسكر، بروتين عالي ونشويات حول التمرين. ممنوع التجفيف والساونا والتجويع وحبوب الماء قبل الميزان — لو الفرق كبير كلّم المدرب والدكتور.', en: 'Wrestling, judo, boxing, karate; ~70 kg athlete: gradual 0.5–1 kg per week across camp, high protein, carbs around training. No dehydration, sauna cuts, starving or water pills before weigh-in — if the gap is large, talk to the coach and doctor.' },
+    desc: { ar: 'للمصارعة والجودو والملاكمة والكاراتيه، للاعب وزنه نحو 70 كيلو: نزول تدريجي من نصف كيلو إلى كيلو في الأسبوع على مدار المعسكر، وبروتين عالٍ ونشويات حول التمرين. يُمنع التجفيف والساونا والتجويع وحبوب إدرار الماء قبل الوزن، وإن كان الفرق كبيرًا فتواصل مع المدرب والطبيب.', en: 'Wrestling, judo, boxing, karate; ~70 kg athlete: gradual 0.5–1 kg per week across camp, high protein, carbs around training. No dehydration, sauna cuts, starving or water pills before weigh-in — if the gap is large, talk to the coach and doctor.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2193, protein: 179, carbs: 295, fat: 36 },
     days: [
@@ -420,7 +420,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'ناشئ رياضي (13–17 سنة)',
     en: 'Young athlete (13–17)',
     goal: 'performance',
-    desc: { ar: 'للنمو والتمرين مع بعض: سعرات كفاية دون رجيم، ألبان 3 مرات في اليوم للعضم، بروتين من الأكل العادي، ونشويات للطاقة. دون أي مكملات ولا مشروبات طاقة. أي تخسيس للناشئ يجب أن يكون بمتابعة دكتور.', en: 'Growth plus training: enough energy with no dieting, dairy three times a day for bones, protein from normal food, carbs for energy. No supplements or energy drinks. Any weight loss for a young athlete needs a doctor involved.' },
+    desc: { ar: 'للنمو والتمرين معًا: سعرات كافية دون حمية، وألبان 3 مرات يوميًا للعظام، وبروتين من الأكل المعتاد، ونشويات للطاقة. دون أي مكملات أو مشروبات طاقة. أي تخسيس للناشئ يكون بمتابعة طبيب.', en: 'Growth plus training: enough energy with no dieting, dairy three times a day for bones, protein from normal food, carbs for energy. No supplements or energy drinks. Any weight loss for a young athlete needs a doctor involved.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2511, protein: 128, carbs: 317, fat: 84 },
     days: [
@@ -452,7 +452,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'يوم تمرين — جيم',
     en: 'Gym client — training day',
     goal: 'fitness',
-    desc: { ar: 'ليوم فيه تمرين حديد، عميل حوالي 75 كيلو: نشويات أكثر حول التمرين وبروتين في كل وجبة. السناك قبل أو بعد التمرين حسب ميعاده. يتبدّل مع "يوم راحة — جيم".', en: 'For a lifting day, ~75 kg client: more carbs around training and protein at every meal. Take the snack before or after training. Alternate with "Gym client — rest day".' },
+    desc: { ar: 'ليوم فيه تمرين أثقال، لعميل وزنه نحو 75 كيلو: نشويات أكثر حول التمرين وبروتين في كل وجبة. الوجبة الخفيفة قبل التمرين أو بعده حسب موعده. يتبادل مع "يوم راحة — جيم".', en: 'For a lifting day, ~75 kg client: more carbs around training and protein at every meal. Take the snack before or after training. Alternate with "Gym client — rest day".' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2419, protein: 170, carbs: 284, fat: 68 },
     days: [
@@ -481,7 +481,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'يوم راحة — جيم',
     en: 'Gym client — rest day',
     goal: 'fitness',
-    desc: { ar: 'نفس العميل في يوم لا يوجد فيه تمرين: البروتين مثل ما هو من أجل الاستشفاء، والنشويات أقل (رز وعيش أقل) وخضار أكثر. يتبدّل مع "يوم تمرين — جيم".', en: 'Same client on a non-training day: protein stays the same for recovery, carbs come down (less rice and bread) and vegetables go up. Alternate with "Gym client — training day".' },
+    desc: { ar: 'للعميل نفسه في يوم بلا تمرين: البروتين كما هو للاستشفاء، والنشويات أقل (أرز وخبز أقل) والخضار أكثر. يتبادل مع "يوم تمرين — جيم".', en: 'Same client on a non-training day: protein stays the same for recovery, carbs come down (less rice and bread) and vegetables go up. Alternate with "Gym client — training day".' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1892, protein: 142, carbs: 189, fat: 65 },
     days: [
@@ -504,11 +504,11 @@ export const NUTRITION_PROGRAMS_SPORTS = [
 
   {
     id: 'diabetes_t2_friendly',
-    ar: 'مناسب للسكر من النوع الثاني',
+    ar: 'مناسب لمرضى السكري من النوع الثاني',
     en: 'Type 2 diabetes friendly',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم دكتور العميل أو أخصائي التغذية العلاجية يراجعه الأول، خصوصاً مع الأنسولين أو الأقراص. نشويات بطيئة (عيش سن وبرغل وفريك وبقول وشوفان) متوزعة بالتساوي تقريباً على الوجبات، بروتين وخضار في كل وجبة، ولا يوجد عصاير ولا سكر مضاف.', en: 'Must be reviewed first by the client\'s doctor or a clinical dietitian, especially with insulin or tablets. Low-GI carbs (wholemeal bread, bulgur, freekeh, legumes, oats) spread fairly evenly across meals, protein and vegetables at each meal, no juice or added sugar.' },
+    desc: { ar: 'يجب أن يراجعه طبيب العميل أو أخصائي التغذية العلاجية أولًا، خاصة مع الإنسولين أو الأقراص. نشويات بطيئة (خبز أسمر وبرغل وفريك وبقوليات وشوفان) موزّعة بالتساوي تقريبًا على الوجبات، وبروتين وخضار في كل وجبة، دون عصائر أو سكر مضاف.', en: 'Must be reviewed first by the client\'s doctor or a clinical dietitian, especially with insulin or tablets. Low-GI carbs (wholemeal bread, bulgur, freekeh, legumes, oats) spread fairly evenly across meals, protein and vegetables at each meal, no juice or added sugar.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1454, protein: 124, carbs: 160, fat: 38 },
     days: [
@@ -534,11 +534,11 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'dash_lower_sodium',
-    ar: 'ضغط عالي — ملح أقل (DASH)',
+    ar: 'ضغط مرتفع — ملح أقل (DASH)',
     en: 'Hypertension — DASH-style, lower sodium',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم الدكتور أو أخصائي التغذية العلاجية يراجعه الأول، خصوصاً مع أدوية الضغط أو الكلى. أسلوب DASH: خضار وفاكهة كثير، ألبان قليلة الدسم، بقول ومكسرات غير مملحة وحبوب كاملة. الطبخ بملح قليل، ومن غير مخلل ولا جبنة قديمة ولا فسيخ ولا لانشون ولا شوربة مكعبات.', en: 'Must be reviewed first by a doctor or clinical dietitian, especially with blood-pressure or kidney medication. DASH style: lots of vegetables and fruit, low-fat dairy, legumes, unsalted nuts and whole grains. Cook with little salt; no pickles, aged cheese, feseekh, luncheon or stock cubes.' },
+    desc: { ar: 'يجب أن يراجعه الطبيب أو أخصائي التغذية العلاجية أولًا، خاصة مع أدوية الضغط أو الكلى. أسلوب DASH: خضار وفاكهة بكثرة، وألبان قليلة الدسم، وبقوليات ومكسرات غير مملحة وحبوب كاملة. الطبخ بملح قليل، ودون مخللات أو جبن قديم أو فسيخ أو لانشون أو مكعبات المرق.', en: 'Must be reviewed first by a doctor or clinical dietitian, especially with blood-pressure or kidney medication. DASH style: lots of vegetables and fruit, low-fat dairy, legumes, unsalted nuts and whole grains. Cook with little salt; no pickles, aged cheese, feseekh, luncheon or stock cubes.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1871, protein: 126, carbs: 239, fat: 51 },
     days: [
@@ -564,11 +564,11 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'fatty_liver_weight_loss',
-    ar: 'دهون على الكبد — تخسيس',
+    ar: 'الكبد الدهني — تخسيس',
     en: 'Fatty liver (MAFLD) — weight loss',
     goal: 'lose_weight',
     medicalReview: true,
-    desc: { ar: 'لازم دكتور الكبد أو أخصائي التغذية العلاجية يراجعه الأول. نزول وزن تدريجي (7–10% من الوزن على شهور) بأكل على الطريقة المتوسطية: سمك وزيت زيتون بكمية محسوبة وخضار وحبوب كاملة. دون عصاير ولا مياه غازية ولا حلويات ولا مقليات.', en: 'Must be reviewed first by the liver doctor or a clinical dietitian. Gradual weight loss (7–10% of body weight over months) with Mediterranean-style food: fish, measured olive oil, vegetables and whole grains. No juice, soft drinks, sweets or fried food.' },
+    desc: { ar: 'يجب أن يراجعه طبيب الكبد أو أخصائي التغذية العلاجية أولًا. نزول تدريجي في الوزن (7–10% من الوزن على مدى شهور) بأكل على النمط المتوسطي: سمك وزيت زيتون بكمية محسوبة وخضار وحبوب كاملة. دون عصائر أو مشروبات غازية أو حلويات أو مقليات.', en: 'Must be reviewed first by the liver doctor or a clinical dietitian. Gradual weight loss (7–10% of body weight over months) with Mediterranean-style food: fish, measured olive oil, vegetables and whole grains. No juice, soft drinks, sweets or fried food.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1403, protein: 111, carbs: 165, fat: 37 },
     days: [
@@ -598,7 +598,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     en: 'PCOS friendly',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم الدكتورة أو أخصائي التغذية العلاجية يراجعوه الأول، خصوصاً مع أدوية مثل الميتفورمين. نشويات بطيئة بكمية معتدلة متوزعة على اليوم، بروتين في كل وجبة يطوّل الشبع، ودهون صحية من المكسرات والأفوكادو والسمك. مفيد مع تمرين مقاومة منتظم.', en: 'Must be reviewed first by her doctor or a clinical dietitian, especially with medication such as metformin. Moderate low-GI carbs spread through the day, protein at every meal for fullness, healthy fats from nuts, avocado and fish. Works best with regular resistance training.' },
+    desc: { ar: 'يجب أن تراجعه الطبيبة أو أخصائي التغذية العلاجية أولًا، خاصة مع أدوية مثل الميتفورمين. نشويات بطيئة بكمية معتدلة موزّعة على اليوم، وبروتين في كل وجبة يطيل الشبع، ودهون صحية من المكسرات والأفوكادو والسمك. يفيد مع تمرين مقاومة منتظم.', en: 'Must be reviewed first by her doctor or a clinical dietitian, especially with medication such as metformin. Moderate low-GI carbs spread through the day, protein at every meal for fullness, healthy fats from nuts, avocado and fish. Works best with regular resistance training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1462, protein: 117, carbs: 146, fat: 48 },
     days: [
@@ -624,11 +624,11 @@ export const NUTRITION_PROGRAMS_SPORTS = [
   },
   {
     id: 'pregnancy_2nd_3rd_trimester',
-    ar: 'حمل — التلت الثاني والتالت',
+    ar: 'الحمل — الثلث الثاني والثالث',
     en: 'Pregnancy — 2nd & 3rd trimester',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم دكتورة النسا أو أخصائي التغذية العلاجية يراجعوه الأول — هما الذي يحددوا السعرات والمكملات. أكل مطبوخ جيدًا: بيض مستوي خالص، لحمة وفراخ مستوية، ألبان مبسترة فقط (دون جبنة فلاحي خام ولا ليس)، وسمك قليل الزئبق. دون فسيخ ولا رنجة ولا كبدة ولا تونة كثير، وكافيين قليل. اغسلي الخضار جيدًا.', en: 'Must be reviewed first by her doctor (obstetrician) or a clinical dietitian, who set calories and supplements. Well-cooked food: fully set eggs, well-done meat and chicken, pasteurised dairy only (no raw village cheese or mish), low-mercury fish. No feseekh, smoked herring or liver, limited tuna, little caffeine. Wash vegetables well.' },
+    desc: { ar: 'يجب أن تراجعه طبيبة النساء أو أخصائي التغذية العلاجية أولًا، فهما من يحددان السعرات والمكملات. أكل مطبوخ جيدًا: بيض ناضج تمامًا، ولحوم ودجاج مطهوة جيدًا، وألبان مبسترة فقط (دون جبن فلاحي غير مبستر ولا مِش)، وسمك قليل الزئبق. دون فسيخ أو رنجة أو كبدة أو كميات كبيرة من التونة، وكافيين قليل. اغسلي الخضار جيدًا.', en: 'Must be reviewed first by her doctor (obstetrician) or a clinical dietitian, who set calories and supplements. Well-cooked food: fully set eggs, well-done meat and chicken, pasteurised dairy only (no raw village cheese or mish), low-mercury fish. No feseekh, smoked herring or liver, limited tuna, little caffeine. Wash vegetables well.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2126, protein: 120, carbs: 260, fat: 70 },
     days: [
@@ -658,7 +658,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     en: 'Older adult — protein focused',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم الدكتور أو أخصائي التغذية العلاجية يراجعه الأول، خصوصاً مع أمراض الكلى أو أدوية كثير. بروتين 25–30 جم تقريباً في كل وجبة رئيسية بحيث العضل لا يضعف مع السن، أكل طري وسهل المضغ، ألبان للكالسيوم، وشوربة وسوائل كفاية. أفضل مع تمرين مقاومة خفيف.', en: 'Must be reviewed first by a doctor or clinical dietitian, especially with kidney disease or many medications. About 25–30 g protein per main meal to slow age-related muscle loss, soft easy-to-chew food, dairy for calcium, soups and enough fluids. Best combined with light resistance training.' },
+    desc: { ar: 'يجب أن يراجعه الطبيب أو أخصائي التغذية العلاجية أولًا، خاصة مع أمراض الكلى أو تعدد الأدوية. بروتين 25–30 جم تقريبًا في كل وجبة رئيسية حتى لا تضعف العضلات مع التقدم في السن، وأكل طري وسهل المضغ، وألبان للكالسيوم، وشوربة وسوائل كافية. الأفضل مع تمرين مقاومة خفيف.', en: 'Must be reviewed first by a doctor or clinical dietitian, especially with kidney disease or many medications. About 25–30 g protein per main meal to slow age-related muscle loss, soft easy-to-chew food, dairy for calcium, soups and enough fluids. Best combined with light resistance training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1630, protein: 116, carbs: 194, fat: 44 },
     days: [
@@ -688,7 +688,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     en: 'Vegetarian — dairy, eggs & legumes',
     goal: 'fitness',
     medicalReview: true,
-    desc: { ar: 'لازم أخصائي التغذية أو الدكتور يراجعه الأول، خصوصاً للحديد وفيتامين B12. نباتي بالبيض والألبان وبروتين أعلى للي يتمرن: عدس وحمص وفول وترمس وفاصوليا مع زبادي يوناني وجبنة قريش في كل يوم. البقول مع شيء فيها فيتامين C (سلطة، برتقان) بحيث الحديد يتمتص أفضل.', en: 'Must be reviewed first by a dietitian or doctor, especially for iron and vitamin B12. Lacto-ovo vegetarian with higher protein for active clients: lentils, chickpeas, foul, lupini and beans plus Greek yogurt and qarish cheese daily. Pair legumes with vitamin C (salad, orange) for better iron absorption.' },
+    desc: { ar: 'يجب أن يراجعه أخصائي التغذية أو الطبيب أولًا، خاصة للحديد وفيتامين B12. نباتي بالبيض والألبان وبروتين أعلى لمن يتمرن: عدس وحمص وفول وترمس وفاصوليا مع زبادي يوناني وجبن قريش كل يوم. تناول البقوليات مع مصدر لفيتامين C (سلطة، برتقال) ليُمتص الحديد أفضل.', en: 'Must be reviewed first by a dietitian or doctor, especially for iron and vitamin B12. Lacto-ovo vegetarian with higher protein for active clients: lentils, chickpeas, foul, lupini and beans plus Greek yogurt and qarish cheese daily. Pair legumes with vitamin C (salad, orange) for better iron absorption.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2091, protein: 128, carbs: 276, fat: 57 },
     days: [

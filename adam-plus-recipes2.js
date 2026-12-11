@@ -70,7 +70,7 @@ export const RECIPES_EXTRA = [
     ['زعتر', 'ملح', 'ثوم مفروم'], ['Thyme', 'Salt', 'Minced garlic'],
     ['قطّع الباذنجان شرائح سميكة ورشّ عليه الملح واتركه 10 دقائق، ثم جفّفه.', 'ادهنه بالزيت والزعتر والثوم.', 'اطبخه على 190°م لمدة 12-15 دقيقة واقلبه في المنتصف.', 'قدّمه مع الطماطم المقطعة.'],
     ['Cut the eggplant into thick slices, salt it for 10 minutes and pat dry.', 'Brush with oil, thyme and garlic.', 'Cook at 190°C for 12-15 minutes, turning halfway.', 'Serve with sliced tomato.']),
-  R('r_af_falafel', 'lunch', ['airfry', 'veg', 'budget', 'protein'], 30, 2,
+  R('r_af_falafel', 'lunch', ['airfry', 'veg', 'budget'], 30, 2,
     'فلافل (طعمية) إيرفراير', 'Air fryer falafel',
     [['chickpeas', 150], ['parsley', 20], ['coriander_leaves', 15], ['onion', 30], ['garlic', 5], ['olive_oil', 5]],
     ['كمون', 'ملح', 'بيكنج باودر ربع ملعقة صغيرة'], ['Cumin', 'Salt', '¼ tsp baking powder'],

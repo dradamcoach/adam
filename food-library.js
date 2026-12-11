@@ -63,7 +63,7 @@ export const FOOD_LIBRARY = [
   { id: 'milk_full',        icon: '🥛', cat: 'dairy', ar: 'لبن كامل الدسم',      en: 'Whole milk',            c: 61,  p: 3.2,  cb: 4.8, f: 3.3 },
   { id: 'milk_skim',        icon: '🥛', cat: 'dairy', ar: 'لبن خالي الدسم',      en: 'Skim milk',             c: 34,  p: 3.4,  cb: 5,   f: 0.1 },
   { id: 'yogurt_plain',     icon: '🥣', cat: 'dairy', ar: 'زبادي عادي',          en: 'Plain yogurt',          c: 61,  p: 3.5,  cb: 4.7, f: 3.3 },
-  { id: 'yogurt_greek',     icon: '🥣', cat: 'dairy', ar: 'زبادي يوناني',        en: 'Greek yogurt',          c: 59,  p: 10,   cb: 3.6, f: 0.4 },
+  { id: 'yogurt_greek',     icon: '🥣', cat: 'dairy', ar: 'زبادي يوناني خالي الدسم', en: 'Greek yogurt, nonfat',          c: 59,  p: 10,   cb: 3.6, f: 0.4 },
   { id: 'cheese_white',     icon: '🧀', cat: 'dairy', ar: 'جبنة بيضاء',          en: 'White cheese',          c: 264, p: 14,   cb: 4,   f: 21 },
   { id: 'cheese_qarish',    icon: '🧀', cat: 'dairy', ar: 'جبنة قريش',           en: 'Qarish cheese',         c: 98,  p: 11,   cb: 3.4, f: 4.3 },
   { id: 'cheese_roumy',     icon: '🧀', cat: 'dairy', ar: 'جبنة رومي',           en: 'Roumy cheese',          c: 393, p: 25,   cb: 1.3, f: 32 },
@@ -200,14 +200,14 @@ export const FOOD_LIBRARY = [
   /* نشويات */
   { id: 'bread_shami',      icon: '🫓', cat: 'carb', ar: 'عيش شامي',              en: 'Shami bread',             c: 275, p: 9,   cb: 55,  f: 1.5 },
   { id: 'bread_toast',      icon: '🍞', cat: 'carb', ar: 'توست أبيض',             en: 'White toast',             c: 265, p: 8,   cb: 49,  f: 3.5 },
-  { id: 'macaroni_red',     icon: '🍝', cat: 'carb', ar: 'مكرونة بصلصة حمرا',     en: 'Pasta with red sauce',    c: 135, p: 4.5, cb: 23,  f: 3 },
+  { id: 'macaroni_red',     icon: '🍝', cat: 'carb', ar: 'مكرونة بصلصة حمراء',     en: 'Pasta with red sauce',    c: 135, p: 4.5, cb: 23,  f: 3 },
   { id: 'rice_koshari',     icon: '🍚', cat: 'carb', ar: 'رز بالشعرية',           en: 'Rice with vermicelli',    c: 180, p: 3.5, cb: 32,  f: 4 },
   { id: 'fries',            icon: '🍟', cat: 'carb', ar: 'بطاطس محمرة',           en: 'French fries',            c: 312, p: 3.4, cb: 41,  f: 15 },
   { id: 'cornflakes',       icon: '🥣', cat: 'carb', ar: 'كورن فليكس',            en: 'Cornflakes',              c: 357, p: 7,   cb: 84,  f: 0.4 },
   { id: 'popcorn',          icon: '🍿', cat: 'carb', ar: 'فشار (بدون زبدة)',      en: 'Popcorn, plain',          c: 387, p: 13,  cb: 78,  f: 4.5 },
   { id: 'taro',             icon: '🥔', cat: 'carb', ar: 'قلقاس',                 en: 'Taro',                    c: 112, p: 1.5, cb: 26,  f: 0.2 },
   { id: 'yam_colocasia',    icon: '🍠', cat: 'carb', ar: 'بطاطا مشوية',           en: 'Baked sweet potato',      c: 90,  p: 2,   cb: 21,  f: 0.2 },
-  { id: 'bulgur',           icon: '🌾', cat: 'carb', ar: 'برغل',                  en: 'Bulgur',                  c: 83,  p: 3,   cb: 19,  f: 0.2 },
+  { id: 'bulgur',           icon: '🌾', cat: 'carb', ar: 'برغل مطبوخ',            en: 'Bulgur, cooked',                  c: 83,  p: 3,   cb: 19,  f: 0.2 },
 
   /* ألبان */
   { id: 'yogurt_fruit',     icon: '🍦', cat: 'dairy', ar: 'زبادي بالفواكه',       en: 'Fruit yogurt',            c: 95,  p: 3.5, cb: 15,  f: 2 },

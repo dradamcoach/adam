@@ -17,7 +17,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'تخسيس هادئ',
     en: 'Gentle cut',
     goal: 'lose_weight',
-    desc: { ar: 'نزول تدريجي مع بروتين عالي بحيث العضل لا يروح. أكل مصري عادي، لا يوجد شيء غريبة.', en: 'Gradual loss with high protein so muscle is protected. Everyday Egyptian food.' },
+    desc: { ar: 'نزول تدريجي في الوزن مع بروتين عالٍ يحافظ على العضلات. أكل مصري معتاد دون أصناف غريبة.', en: 'Gradual loss with high protein so muscle is protected. Everyday Egyptian food.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1721, protein: 134, carbs: 210, fat: 39 },
     days: [
@@ -46,7 +46,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'تخسيس أسرع',
     en: 'Faster cut',
     goal: 'lose_weight',
-    desc: { ar: 'سعرات أقل وبروتين أعلى. مناسب لفترة قصيرة تحت متابعة، ليست أسلوب حياة.', en: 'Fewer calories, more protein. For a short supervised phase, not a lifestyle.' },
+    desc: { ar: 'سعرات أقل وبروتين أعلى. مناسب لفترة قصيرة تحت المتابعة، وليس نظامًا دائمًا.', en: 'Fewer calories, more protein. For a short supervised phase, not a lifestyle.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1497, protein: 190, carbs: 119, fat: 30 },
     days: [
@@ -69,7 +69,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'تثبيت',
     en: 'Maintenance',
     goal: 'fitness',
-    desc: { ar: 'توازن يحافظ على وزنك ويديك طاقة للتمرين. هذا الذي بنرجعله بعد أي دايت.', en: 'Balanced: holds your weight and fuels training. Where you land after any diet.' },
+    desc: { ar: 'نظام متوازن يحافظ على وزنك ويمنحك طاقة للتمرين، وهو ما نعود إليه بعد أي حمية.', en: 'Balanced: holds your weight and fuels training. Where you land after any diet.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2187, protein: 123, carbs: 245, fat: 83 },
     days: [
@@ -98,7 +98,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'تضخيم',
     en: 'Bulk',
     goal: 'muscle_gain',
-    desc: { ar: 'زيادة محسوبة بحيث العضل يكبر دون دهون كثير. أكل كثير فقط ليس عشوائي.', en: 'A measured surplus so muscle grows without much fat. More food, still structured.' },
+    desc: { ar: 'زيادة محسوبة في السعرات لبناء العضل دون دهون كثيرة. أكل أكثر، لكن بنظام.', en: 'A measured surplus so muscle grows without much fat. More food, still structured.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3001, protein: 201, carbs: 284, fat: 120 },
     days: [
@@ -124,10 +124,10 @@ export const NUTRITION_PROGRAMS = [
   },
   {
     id: 'fasting_2meals',
-    ar: 'صيام متقطع — وجبتين',
+    ar: 'صيام متقطع — وجبتان',
     en: 'Intermittent fasting — 2 meals',
     goal: 'lose_weight',
-    desc: { ar: 'نافذة أكل ضيقة: وجبتين كبار بدل تلاتة. البروتين موزّع عليهم الاثنين.', en: 'A tight eating window: two bigger meals instead of three, protein split across both.' },
+    desc: { ar: 'نافذة أكل قصيرة: وجبتان كبيرتان بدل ثلاث، والبروتين موزّع عليهما.', en: 'A tight eating window: two bigger meals instead of three, protein split across both.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1780, protein: 167, carbs: 148, fat: 55 },
     days: [
@@ -150,7 +150,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'نباتي',
     en: 'Vegetarian',
     goal: 'fitness',
-    desc: { ar: 'بروتين من البقول والألبان والبيض. للي ليس ياكل لحوم، والبروتين فيه مظبوط لا ناقص.', en: 'Protein from legumes, dairy and eggs. For non-meat eaters, with the protein actually covered.' },
+    desc: { ar: 'بروتين من البقوليات والألبان والبيض، لمن لا يأكل اللحوم، مع تغطية احتياجه من البروتين كاملًا.', en: 'Protein from legumes, dairy and eggs. For non-meat eaters, with the protein actually covered.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2007, protein: 116, carbs: 274, fat: 55 },
     days: [
@@ -170,10 +170,10 @@ export const NUTRITION_PROGRAMS = [
   },
   {
     id: 'ramadan',
-    ar: 'رمضان — فطار وسحور',
+    ar: 'رمضان — إفطار وسحور',
     en: 'Ramadan — iftar and suhoor',
     goal: 'fitness',
-    desc: { ar: 'الفطار خفيف الأول ثم الأساسي، والسحور بطيء الهضم لكي تقضي النهار. الترتيب مقصود.', en: 'A light opener then the main iftar, and a slow-digesting suhoor to carry the day.' },
+    desc: { ar: 'إفطار خفيف أولًا ثم الوجبة الأساسية، وسحور بطيء الهضم يعينك على النهار. الترتيب مقصود.', en: 'A light opener then the main iftar, and a slow-digesting suhoor to carry the day.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2228, protein: 126, carbs: 249, fat: 83 },
     days: [
@@ -193,10 +193,10 @@ export const NUTRITION_PROGRAMS = [
   },
   {
     id: 'athlete',
-    ar: 'رياضي — بروتين عالي',
+    ar: 'رياضي — بروتين عالٍ',
     en: 'Athlete — high protein',
     goal: 'performance',
-    desc: { ar: 'كربوهيدرات حول التمرين وبروتين عالي طول اليوم. للي يتمرن أربع أيام فأكتر.', en: 'Carbs around training and high protein all day. For four-plus sessions a week.' },
+    desc: { ar: 'كربوهيدرات حول التمرين وبروتين عالٍ طوال اليوم، لمن يتمرن أربعة أيام أو أكثر في الأسبوع.', en: 'Carbs around training and high protein all day. For four-plus sessions a week.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2566, protein: 205, carbs: 266, fat: 74 },
     days: [
@@ -219,7 +219,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'ميزانية محدودة',
     en: 'On a budget',
     goal: 'fitness',
-    desc: { ar: 'بروتين رخيص: فول وبيض وعدس وفراخ. نفس الشغل العلمي بأقل تكلفة ممكنة.', en: 'Cheap protein: beans, eggs, lentils, chicken. Same science, lowest cost.' },
+    desc: { ar: 'بروتين اقتصادي: فول وبيض وعدس ودجاج. نفس الأساس العلمي بأقل تكلفة ممكنة.', en: 'Cheap protein: beans, eggs, lentils, chicken. Same science, lowest cost.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2002, protein: 121, carbs: 279, fat: 45 },
     days: [

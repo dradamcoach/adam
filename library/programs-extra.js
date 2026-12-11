@@ -14,7 +14,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'رمضان — إفطار وسحور (أسبوع كامل)',
     en: 'Ramadan — iftar & suhoor (full week)',
     goal: 'fitness',
-    desc: { ar: 'في البرنامج هذا: الفطار = فتح الصيام (بلح ومية وشوربة)، الغدا = الإفطار الأساسي، العشا = السحور، والسناك = ما بين الإفطار والسحور. السحور بطيء الهضم لكي تقضي النهار، والحلو بكمية محسوبة.', en: 'Meal keys here mean: breakfast = breaking the fast (dates, water, soup), lunch = main iftar, dinner = suhoor, snack = between iftar and suhoor. Slow-digesting suhoor, sweets in measured portions.' },
+    desc: { ar: 'في هذا البرنامج: الفطور = كسر الصيام (تمر وماء وشوربة)، والغداء = الإفطار الأساسي، والعشاء = السحور، والوجبة الخفيفة = ما بين الإفطار والسحور. السحور بطيء الهضم ليعينك على النهار، والحلويات بكمية محسوبة.', en: 'Meal keys here mean: breakfast = breaking the fast (dates, water, soup), lunch = main iftar, dinner = suhoor, snack = between iftar and suhoor. Slow-digesting suhoor, sweets in measured portions.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2250, protein: 119, carbs: 293, fat: 70 },
     days: [
@@ -67,7 +67,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'نباتي على الطريقة المصرية',
     en: 'Egyptian vegetarian',
     goal: 'fitness',
-    desc: { ar: 'نباتي بالبيض والألبان: محشي وبامية بالزيت وفول وطعمية وعدس وترمس. البروتين جاي من البقول والبيض والجبنة القريش والزبادي، ومتوزع على اليوم كله.', en: 'Lacto-ovo vegetarian the Egyptian way: mahshi, okra, foul, taameya, lentils and lupini. Protein from legumes, eggs, qarish cheese and yogurt, spread across the day.' },
+    desc: { ar: 'نباتي بالبيض والألبان: محشي وبامية بالزيت وفول وطعمية وعدس وترمس. البروتين من البقوليات والبيض والجبن القريش والزبادي، وموزّع على اليوم كله.', en: 'Lacto-ovo vegetarian the Egyptian way: mahshi, okra, foul, taameya, lentils and lupini. Protein from legumes, eggs, qarish cheese and yogurt, spread across the day.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2001, protein: 101, carbs: 266, fat: 62 },
     days: [
@@ -117,10 +117,10 @@ export const NUTRITION_PROGRAMS_EXTRA = [
   },
   {
     id: 'budget_high_protein',
-    ar: 'بروتين عالي بميزانية قليلة',
+    ar: 'بروتين عالٍ بميزانية محدودة',
     en: 'Budget high protein',
     goal: 'fitness',
-    desc: { ar: 'بروتين عالي من أرخص المصادر: بيض وجبنة قريش وفول وعدس وترمس وكبدة فراخ وفرخة كاملة وسردين. مناسب للي يتمرن وميزانيته محدودة.', en: 'High protein from the cheapest sources: eggs, qarish cheese, foul, lentils, lupini, chicken liver, whole chicken and sardines. For trainees on a tight budget.' },
+    desc: { ar: 'بروتين عالٍ من أرخص المصادر: بيض وجبن قريش وفول وعدس وترمس وكبدة دجاج ودجاجة كاملة وسردين. مناسب لمن يتمرن وميزانيته محدودة.', en: 'High protein from the cheapest sources: eggs, qarish cheese, foul, lentils, lupini, chicken liver, whole chicken and sardines. For trainees on a tight budget.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2300, protein: 170, carbs: 264, fat: 63 },
     days: [
@@ -173,7 +173,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'تضخيم نظيف',
     en: 'Lean bulk',
     goal: 'muscle_gain',
-    desc: { ar: 'زيادة بسيطة فوق احتياجك لكي تبني عضل بأقل دهون ممكنة. بروتين عالي في كل وجبة، والنشويات أكثر حول التمرين.', en: 'A small surplus to build muscle with minimal fat gain. High protein at every meal, more carbs around training.' },
+    desc: { ar: 'زيادة بسيطة فوق احتياجك لبناء العضل بأقل دهون ممكنة. بروتين عالٍ في كل وجبة، ونشويات أكثر حول التمرين.', en: 'A small surplus to build muscle with minimal fat gain. High protein at every meal, more carbs around training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2858, protein: 204, carbs: 317, fat: 86 },
     days: [
@@ -223,10 +223,10 @@ export const NUTRITION_PROGRAMS_EXTRA = [
   },
   {
     id: 'endurance_athlete',
-    ar: 'رياضي تحمّل (جري وعجل وسباحة)',
+    ar: 'رياضي تحمّل (جري ودراجات وسباحة)',
     en: 'Endurance athlete',
     goal: 'performance',
-    desc: { ar: 'نشويات عالية لأن مخزون الجليكوجين في التمرينات الطويلة، وبروتين كفاية للاستشفاء. السناك يتاخد قبل أو بعد التمرين حسب ميعاده.', en: 'High carbohydrate to keep glycogen topped up for long sessions, with enough protein for recovery. Time the snack before or after training.' },
+    desc: { ar: 'نشويات عالية لملء مخزون الجليكوجين في التمارين الطويلة، وبروتين كافٍ للاستشفاء. تؤخذ الوجبة الخفيفة قبل التمرين أو بعده حسب موعده.', en: 'High carbohydrate to keep glycogen topped up for long sessions, with enough protein for recovery. Time the snack before or after training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3002, protein: 172, carbs: 433, fat: 66 },
     days: [
@@ -279,7 +279,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'موظف مكتب — 3 وجبات',
     en: 'Office worker — 3 meals',
     goal: 'lose_weight',
-    desc: { ar: 'تلات وجبات فقط دون سناكات، مناسبة لليوم المكتبي: فطار سريع، غدا ينفع يتاخد في علبة للشغل، وعشا خفيف. عجز بسيط وبروتين جيدًا لكي تنزل بهدوء وإنت قاعد أغلب اليوم.', en: 'Three meals, no snacks, built for a desk day: a quick breakfast, a lunch that packs for work and a light dinner. A modest deficit with solid protein for steady loss while mostly seated.' },
+    desc: { ar: 'ثلاث وجبات فقط دون وجبات خفيفة، مناسبة ليوم العمل المكتبي: فطور سريع، وغداء يمكن حمله في علبة إلى العمل، وعشاء خفيف. عجز بسيط في السعرات وبروتين جيد لنزول هادئ مع الجلوس أغلب اليوم.', en: 'Three meals, no snacks, built for a desk day: a quick breakfast, a lunch that packs for work and a light dinner. A modest deficit with solid protein for steady loss while mostly seated.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1748, protein: 122, carbs: 198, fat: 52 },
     days: [
@@ -329,10 +329,10 @@ export const NUTRITION_PROGRAMS_EXTRA = [
   },
   {
     id: 'student_budget',
-    ar: 'طالب — أكل رخيص وسهل',
+    ar: 'طالب — أكل اقتصادي وسهل',
     en: 'Student — cheap & easy',
     goal: 'fitness',
-    desc: { ar: 'أكل الطلبة الحقيقي: فول وطعمية وكشري ومكرونة وبيض وعدس، بكميات محسوبة. لا يوجد طبخ معقد، وأغلبه يتلاقي في أي مكان جنب الجامعة.', en: 'Real student food: foul, taameya, koshari, pasta, eggs and lentils in measured amounts. No complicated cooking, and most of it is sold near any campus.' },
+    desc: { ar: 'أكل الطلبة الحقيقي: فول وطعمية وكشري ومكرونة وبيض وعدس، بكميات محسوبة. لا طبخ معقّد، وأغلبه متوفر في أي مكان قرب الجامعة.', en: 'Real student food: foul, taameya, koshari, pasta, eggs and lentils in measured amounts. No complicated cooking, and most of it is sold near any campus.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2292, protein: 113, carbs: 320, fat: 66 },
     days: [
@@ -385,7 +385,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'أكل صحي بطيء الامتصاص (نمط منخفض السكر)',
     en: 'Low-GI style healthy eating',
     goal: 'fitness',
-    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقول وخضار كثير وبروتين في كل وجبة وسكر قليل، بحيث الشبع يطول والطاقة تظل ثابتة. هذا ليس نظام علاجي للسكر — لو عندك سكر أو أي حالة صحية، اسأل دكتورك أو أخصائي التغذية قبل أن تغيّر أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
+    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقوليات وخضار كثيرة وبروتين في كل وجبة وسكر قليل، ليدوم الشبع وتبقى الطاقة ثابتة. هذا ليس نظامًا علاجيًا للسكري — إن كان لديك سكري أو أي حالة صحية، فاسأل طبيبك أو أخصائي التغذية قبل تغيير أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1805, protein: 133, carbs: 191, fat: 60 },
     days: [
@@ -438,7 +438,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'أكل متوازن للحامل (إرشادات عامة)',
     en: 'Pregnancy-friendly (general guidance)',
     goal: 'fitness',
-    desc: { ar: 'إرشادات عامة ليست خطة طبية: أكل مطبوخ جيدًا، ألبان كثير للكالسيوم، لحمة وبقول وخضار ورقية للحديد، وسمك قليل الزئبق. دون فسيخ ولا كبدة ولا بيض نصف سوا، وكافيين قليل. يجب أن تمشي على كلام دكتورك — هو الذي يحدد السعرات والمكملات حسب مرحلة الحمل.', en: 'General guidance, not a medical plan: well-cooked food, plenty of dairy for calcium, meat, legumes and leafy greens for iron, low-mercury fish. No feseekh, liver or runny eggs, little caffeine. Always follow your doctor, who sets calories and supplements for your stage of pregnancy.' },
+    desc: { ar: 'إرشادات عامة وليست خطة طبية: أكل مطبوخ جيدًا، وألبان كثيرة للكالسيوم، ولحوم وبقوليات وخضار ورقية للحديد، وسمك قليل الزئبق. دون فسيخ ولا كبدة ولا بيض غير مكتمل النضج، وكافيين قليل. اتبعي تعليمات طبيبك، فهو من يحدد السعرات والمكملات حسب مرحلة الحمل.', en: 'General guidance, not a medical plan: well-cooked food, plenty of dairy for calcium, meat, legumes and leafy greens for iron, low-mercury fish. No feseekh, liver or runny eggs, little caffeine. Always follow your doctor, who sets calories and supplements for your stage of pregnancy.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2196, protein: 143, carbs: 263, fat: 66 },
     days: [
@@ -491,7 +491,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'كبار السن — تثبيت وصحة',
     en: 'Senior maintenance',
     goal: 'fitness',
-    desc: { ar: 'أكل طري وسهل الهضم، بروتين في كل وجبة بحيث العضل لا يضعف مع السن، وألبان للكالسيوم وخضار وشوربة للألياف والسوائل. لو فيه أمراض مزمنة أو أدوية، اسأل الدكتور قبل أي تغيير.', en: 'Soft, easy-to-digest food with protein at every meal to protect muscle with age, dairy for calcium, and vegetables and soups for fibre and fluids. With chronic conditions or medications, check with the doctor first.' },
+    desc: { ar: 'أكل طري وسهل الهضم، وبروتين في كل وجبة حتى لا تضعف العضلات مع التقدم في السن، وألبان للكالسيوم، وخضار وشوربة للألياف والسوائل. إن وُجدت أمراض مزمنة أو أدوية، فاسأل الطبيب قبل أي تغيير.', en: 'Soft, easy-to-digest food with protein at every meal to protect muscle with age, dairy for calcium, and vegetables and soups for fibre and fluids. With chronic conditions or medications, check with the doctor first.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1797, protein: 115, carbs: 220, fat: 52 },
     days: [

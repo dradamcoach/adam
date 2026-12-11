@@ -10,9 +10,9 @@ import { EXERCISE_LIBRARY } from './exercise-library.js';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
 import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js';
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
-import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=2';
+import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=3';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
-import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=2';
+import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=3';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { createTests } from './adam-plus-tests.js';
@@ -50,9 +50,9 @@ const SHORT_AR = ['سبت', 'حد', 'اثنين', 'ثلاث', 'أربع', 'خم�
 const dayIdx = (d) => (d.getDay() + 1) % 7; /* السبت = 0 */
 
 async function loadExtras() {
-  try { const m = await import('./library/food-extra.js?v=f5'); (m.FOOD_LIBRARY_EXTRA || []).forEach((f) => { if (!FOOD_BY_ID[f.id]) { FOOD_BY_ID[f.id] = f; foodsAll.push(f); } }); } catch (e) { /* عادي */ }
-  try { const m = await import('./library/programs-extra.js?v=f5'); (m.NUTRITION_PROGRAMS_EXTRA || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
-  try { const m = await import('./library/programs-sports.js?v=f5'); (m.NUTRITION_PROGRAMS_SPORTS || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
+  try { const m = await import('./library/food-extra.js?v=f6'); (m.FOOD_LIBRARY_EXTRA || []).forEach((f) => { if (!FOOD_BY_ID[f.id]) { FOOD_BY_ID[f.id] = f; foodsAll.push(f); } }); } catch (e) { /* عادي */ }
+  try { const m = await import('./library/programs-extra.js?v=f6'); (m.NUTRITION_PROGRAMS_EXTRA || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
+  try { const m = await import('./library/programs-sports.js?v=f6'); (m.NUTRITION_PROGRAMS_SPORTS || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
 }
 
 /* ---------------------------------------------------------------- فايربيس */
@@ -759,7 +759,7 @@ function planNutri(el) {
   });
 }
 function readNums(el, d) { const g = (id, k) => { const e = $(id, el); return e ? Number(e.value) || d[k] : d[k]; }; return { age: g('#n-age', 'age'), weight: g('#n-w', 'weight'), height: g('#n-h', 'height') }; }
-const MEAL_NAME = { breakfast: ['فطار', 'Breakfast'], lunch: ['غدا', 'Lunch'], dinner: ['عشا', 'Dinner'], snack: ['سناك', 'Snack'] };
+const MEAL_NAME = { breakfast: ['فطور', 'Breakfast'], lunch: ['غداء', 'Lunch'], dinner: ['عشاء', 'Dinner'], snack: ['وجبة خفيفة', 'Snack'] };
 const r5 = (g) => Math.max(5, Math.round(g / 5) * 5);
 function showNutri(el) {
   const n = plus.nutri; const pr = programsAll.find((p) => p.id === n.prog);
@@ -1954,7 +1954,7 @@ function viewSearch(body) {
 
 /* ================================================================ الوصفات */
 const R_BY_ID = {}; ALL_RECIPES.forEach((r) => { R_BY_ID[r.id] = r; });
-const R_MEALS = [['all', 'الكل', 'All'], ['breakfast', 'فطار', 'Breakfast'], ['lunch', 'غدا', 'Lunch'], ['dinner', 'عشا', 'Dinner'], ['snack', 'سناك', 'Snack'], ['drink', 'مشروبات', 'Drinks'], ['fav', 'المفضلة', 'Favorites'], ['cart', 'المشتريات', 'Shopping']];
+const R_MEALS = [['all', 'الكل', 'All'], ['breakfast', 'فطور', 'Breakfast'], ['lunch', 'غداء', 'Lunch'], ['dinner', 'عشاء', 'Dinner'], ['snack', 'وجبة خفيفة', 'Snack'], ['drink', 'مشروبات', 'Drinks'], ['fav', 'المفضلة', 'Favorites'], ['cart', 'المشتريات', 'Shopping']];
 const R_TAGS = [['protein', 'بروتين عالي', 'High protein'], ['lowcarb', 'قليل كارب', 'Low carb'], ['veg', 'نباتي', 'Vegetarian'], ['budget', 'اقتصادي', 'Budget'], ['quick', 'سريع', 'Quick'], ['airfry', 'إيرفراير', 'Air fryer'], ['detox', 'ديتوكس', 'Detox']];
 const rIng = (r) => { const sw = (plus.rswap && plus.rswap[r.id]) || {}; return r.ing.map((it, i) => (sw[i] ? { id: sw[i].id, g: sw[i].g, swapped: true } : { id: it[0], g: it[1] })); };
 function rTotals(r) {
