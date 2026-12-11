@@ -352,7 +352,7 @@ const TEXT = {
     pl_removed: 'حُذفت القائمة.',
     f4_title: 'أول أسبوع معانا',
     f4_day: 'يوم {n} من 7',
-    f4_s1: 'اتعرّف على برنامجك',
+    f4_s1: 'تعرّف على برنامجك',
     f4_b1: 'افتح برنامج اليوم وتصفّح التمارين — دون أن تفعل شيئًا بعد.',
     f4_s2: 'أول تمرين',
     f4_b2: 'أدِّ أول تمرين اليوم، ولو 10 دقائق فقط. البداية هي أهم خطوة.',
@@ -13305,7 +13305,7 @@ function renderSquadAttendance(pane) {
     const msg = document.createElement('span');
     msg.className = 'sq-att-msg';
     const doSave = async function () {
-      if (!state.att) { msg.textContent = sqL('اختار حضر أو غاب', 'Pick present or absent'); return false; }
+      if (!state.att) { msg.textContent = sqL('اختر: حضر أو غاب', 'Pick present or absent'); return false; }
       const r = Math.min(10, Math.max(0, Number(rating.inp.value) || 0));
       const rpeN = Math.min(10, Math.max(0, Number(rpe.inp.value) || 0));
       const minN = Math.min(600, Math.max(0, Number(mins.inp.value) || 0));
@@ -13333,7 +13333,7 @@ function renderSquadAttendance(pane) {
     ci.className = 'hint-text';
     if (ex.startedAt) {
       const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
-      ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(' وخلّص ', ' and finished ') + hm(ex.finishedAt) : sqL(' ولسه ما خلّصش', ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
+      ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(' وأنهى ', ' and finished ') + hm(ex.finishedAt) : sqL(' ولم ينتهِ بعد', ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
     } else ci.style.display = 'none';
     card.append(nm, sub, ci, seg, reasonSel, grid, note, pn, save, msg);
     paint();
@@ -13342,7 +13342,7 @@ function renderSquadAttendance(pane) {
   allBtn.addEventListener('click', function () { rowsApi.forEach(function (r) { if (!r.state.att) { r.state.att = 'present'; r.paint(); } }); });
   const hint = document.createElement('p');
   hint.className = 'hint-text';
-  hint.textContent = sqL('التقييم والنبض والحرق بتتسجل هنا للاعب، واللاعب كمان يقدر يسجّل بنفسه من تبويب النهارده. كل ده بيدخل في التقارير والترتيب.', 'Rating, HR and burn are logged here; players can also log their own from Today. All feeds reports and rankings.');
+  hint.textContent = sqL('يُسجَّل هنا التقييم والنبض والحرق للاعب، ويمكن للاعب أيضًا التسجيل بنفسه من تبويب اليوم. كل ذلك يدخل في التقارير والترتيب.', 'Rating, HR and burn are logged here; players can also log their own from Today. All feeds reports and rankings.');
   pane.appendChild(hint);
 }
 
@@ -13505,7 +13505,7 @@ function sqBuildReportDoc() {
         rows: g[1].sorted.map(function (x) { return [g[1].rank[x.email], nameOf(x.email), x[g[2]], x.attended + ' / ' + x.absent]; }),
         colors: g[1].sorted.map(function (x) { const k = g[1].rank[x.email]; return [k === 1 ? '#ffe9a8' : (k === 2 ? '#e6e9ee' : (k === 3 ? '#f0d3b8' : '')), '', '', '']; }) });
     });
-    b.push({ t: 'p', text: ar ? 'طريقة الحساب: درجة الأداء = متوسط تقييم المدرب × 10 (ولو مفيش تقييم فنسبة إنجاز التمارين). الدرجة العامة = 40% حضور + 60% أداء.' : 'Method: performance = average coach rating × 10 (completion % if unrated). Overall = 40% attendance + 60% performance.' });
+    b.push({ t: 'p', text: ar ? 'طريقة الحساب: درجة الأداء = متوسط تقييم المدرب × 10 (وإن لم يوجد تقييم فنسبة إنجاز التمارين). الدرجة العامة = 40% حضور + 60% أداء.' : 'Method: performance = average coach rating × 10 (completion % if unrated). Overall = 40% attendance + 60% performance.' });
     const notes = [];
     data.rows.forEach(function (x) { x.logs.forEach(function (l) { if (l.coachNote || l.playerNote) notes.push([l.date, nameOf(x.email), l.coachNote || '', l.playerNote || '']); }); });
     if (notes.length) b.push({ t: 'table', title: ar ? 'الملاحظات' : 'Notes', head: [ar ? 'التاريخ' : 'Date', ar ? 'اللاعب' : 'Player', ar ? 'المدرب' : 'Coach', ar ? 'اللاعب' : 'Player'], rows: notes.sort(function (a, c) { return String(c[0]).localeCompare(String(a[0])); }) });
@@ -13532,7 +13532,7 @@ function renderSquadReports(pane) {
   if (squadRepScope === 'group') {
     const opts = sqGroups(sq).map(function (g) { return [g.id, g.name]; });
     if (!squadRepTarget && opts.length) squadRepTarget = opts[0][0];
-    box.appendChild(opts.length ? mk(sqL('المجموعة', 'Group'), opts, squadRepTarget, function (v) { squadRepTarget = v; renderSquad(); }) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('مفيش مجموعات لسه.', 'No groups yet.') }));
+    box.appendChild(opts.length ? mk(sqL('المجموعة', 'Group'), opts, squadRepTarget, function (v) { squadRepTarget = v; renderSquad(); }) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('لا توجد مجموعات بعد.', 'No groups yet.') }));
   } else if (squadRepScope === 'player') {
     const opts = (sq.members || []).map(function (e) { return [e, nameOf(e)]; });
     if (!squadRepTarget && opts.length) squadRepTarget = opts[0][0];
@@ -13676,7 +13676,7 @@ function renderSquadTests(pane) {
   head.appendChild(h);
   if (!tests.length) {
     const p = document.createElement('p'); p.className = 'hint-text';
-    p.textContent = canEdit ? sqL('لسه مفيش اختبارات. ضيف اختبار جاهز أو اعمل واحد بمسطرتك.', 'No tests yet. Add a ready-made test or build your own ruler.') : sqL('لسه مفيش اختبارات.', 'No tests yet.');
+    p.textContent = canEdit ? sqL('لا توجد اختبارات بعد. أضف اختبارًا جاهزًا أو أنشئ اختبارًا بمقياسك.', 'No tests yet. Add a ready-made test or build your own ruler.') : sqL('لا توجد اختبارات بعد.', 'No tests yet.');
     head.appendChild(p);
   } else {
     const sel = document.createElement('select');
@@ -13698,7 +13698,7 @@ function renderSquadTests(pane) {
     rl.textContent = sqL('المسطرة: من ', 'Ruler: from ') + cur.min + sqL(' إلى ', ' to ') + cur.max + ' ' + cur.unit + ' — ' + (cur.better === 'low' ? sqL('الأقل أحسن', 'lower is better') : sqL('الأعلى أحسن', 'higher is better'));
     board.appendChild(rl);
     const rows = sqTestBoard(cur);
-    if (!rows.length) { const p = document.createElement('p'); p.className = 'hint-text'; p.textContent = sqL('لسه مفيش نتايج.', 'No results yet.'); board.appendChild(p); }
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'hint-text'; p.textContent = sqL('لا توجد نتائج بعد.', 'No results yet.'); board.appendChild(p); }
     rows.forEach(function (r) {
       const row = document.createElement('div');
       row.className = 'sq-test-row' + (r.email === sqMe() ? ' me' : '');
@@ -13806,7 +13806,7 @@ function renderSquadTests(pane) {
     const sp = document.createElement('span'); sp.textContent = sqTestName(x) + ' · ' + x.min + '–' + x.max + ' ' + x.unit;
     const del = document.createElement('button'); del.type = 'button'; del.className = 'link sq-del'; del.textContent = sqL('امسح', 'Delete');
     del.addEventListener('click', async function () {
-      if (!window.confirm(sqL('تمسح الاختبار ده؟ النتايج المسجلة هتفضل في سجلات اللاعبين لكن مش هتظهر.', 'Delete this test? Recorded results stay in logs but are hidden.'))) return;
+      if (!window.confirm(sqL('هل تحذف هذا الاختبار؟ ستبقى النتائج المسجلة في سجلات اللاعبين لكنها لن تظهر.', 'Delete this test? Recorded results stay in logs but are hidden.'))) return;
       if (await sqSaveTestsData(tests.filter(function (y) { return y.id !== x.id; }))) renderSquad();
     });
     row.append(sp, del); mg.appendChild(row);
@@ -13863,7 +13863,7 @@ function sqBuildTestsDoc(kind) {
   const tot = members.map(function (e) { return { e: e, score: tests.length ? Math.round(totals[e].sum / tests.length) : 0, n: totals[e].n }; }).sort(function (a, c) { return c.score - a.score; });
   b.push({ t: 'h', level: 2, text: sqL('إجمالي النتايج', 'Overall results') });
   b.push({ t: 'table', head: ['#', ar ? 'اللاعب' : 'Player', ar ? 'الدرجة (من 100)' : 'Score (of 100)', ar ? 'عدد الاختبارات' : 'Tests done'], rows: tot.map(function (x, i) { return [i + 1, nameOf(x.e), x.score, x.n + ' / ' + tests.length]; }) });
-  b.push({ t: 'p', text: ar ? 'الدرجة = متوسط موضع أفضل نتيجة للاعب على مسطرة كل اختبار (0 = أضعف المسطرة، 100 = أقواها)، والاختبار اللي ماتعملش بيتحسب صفر.' : 'Score = average position of the player\'s best result on each test ruler (0 = weakest end, 100 = best end) A missed test counts as 0.' });
+  b.push({ t: 'p', text: ar ? 'الدرجة = متوسط موضع أفضل نتيجة للاعب على مقياس كل اختبار (0 = أضعف المقياس، 100 = أقواه)، والاختبار الذي لم يُجرَ يُحسب صفرًا.' : 'Score = average position of the player\'s best result on each test ruler (0 = weakest end, 100 = best end) A missed test counts as 0.' });
   return doc;
 }
 
@@ -13955,7 +13955,7 @@ function renderSquadGroups(pane) {
   if (!groups.length) {
     const none = document.createElement('p');
     none.className = 'hint-text';
-    none.textContent = canEdit ? sqL('لسه مفيش مجموعات. اعمل مجموعة من تحت وحط لها قائد.', 'No groups yet. Create one below and set a leader.') : sqL('لسه مفيش مجموعات.', 'No groups yet.');
+    none.textContent = canEdit ? sqL('لا توجد مجموعات بعد. أنشئ مجموعة من الأسفل وحدّد لها قائدًا.', 'No groups yet. Create one below and set a leader.') : sqL('لا توجد مجموعات بعد.', 'No groups yet.');
     comp.appendChild(none);
   } else {
     const rows = groups.map(function (g) {
@@ -13994,7 +13994,7 @@ function renderSquadGroups(pane) {
     });
     const note = document.createElement('p');
     note.className = 'hint-text';
-    note.textContent = sqL('الترتيب بالمتوسط لكل لاعب في المجموعة، فالمجموعة الأكبر مش بتكسب بس لأنها أكبر.', 'Ranking uses the per-player average so larger groups are not favoured.');
+    note.textContent = sqL('الترتيب بالمتوسط لكل لاعب في المجموعة، فلا تفوز المجموعة الأكبر لمجرد أنها أكبر.', 'Ranking uses the per-player average so larger groups are not favoured.');
     comp.appendChild(note);
   }
   pane.appendChild(comp);
@@ -14056,7 +14056,7 @@ function renderSquadGroups(pane) {
     ren.addEventListener('change', function () { if (ren.value.trim()) save({ name: ren.value.trim() }); });
     card.appendChild(ren);
     const lsel = document.createElement('select');
-    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = sqL('— اختار القائد —', '— Pick a leader —'); lsel.appendChild(o0);
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = sqL('— اختر القائد —', '— Pick a leader —'); lsel.appendChild(o0);
     (g.members || []).forEach(function (e) { const o = document.createElement('option'); o.value = e; o.textContent = nameOf(e); lsel.appendChild(o); });
     lsel.value = g.leader || '';
     lsel.addEventListener('change', function () { save({ leader: lsel.value }); });
@@ -14091,7 +14091,7 @@ function renderSquadGroups(pane) {
     del.type = 'button'; del.className = 'link sq-del';
     del.textContent = sqL('امسح المجموعة', 'Delete group');
     del.addEventListener('click', async function () {
-      if (!window.confirm(sqL('تمسح المجموعة دي؟ اللاعبين مش هيتمسحوا.', 'Delete this group? Players are kept.'))) return;
+      if (!window.confirm(sqL('هل تحذف هذه المجموعة؟ لن يُحذف اللاعبون.', 'Delete this group? Players are kept.'))) return;
       const list = groups.filter(function (x) { return x.id !== g.id; });
       if (await sqSaveGroupsData({ groups: list })) renderSquad();
     });
@@ -14104,7 +14104,7 @@ function renderSquadGroups(pane) {
   const vb = document.createElement('div');
   vb.className = 'sq-comp';
   const vh = document.createElement('h3');
-  vh.textContent = sqL('مين يشوف البرنامج؟', 'Who can see the program?');
+  vh.textContent = sqL('من يرى البرنامج؟', 'Who can see the program?');
   vb.appendChild(vh);
   const vis = sq.visibility || { mode: 'all', emails: [] };
   [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL('قادة المجموعات بس', 'Group leaders only')], ['selected', sqL('لاعبين أحددهم', 'Selected players')]].forEach(function (m) {
@@ -14135,7 +14135,7 @@ function renderSquadGroups(pane) {
   }
   const vn = document.createElement('p');
   vn.className = 'hint-text';
-  vn.textContent = sqL('الخطة الموسمية بتتقفل فعلاً عن اللي مش مسموح لهم (من قواعد قاعدة البيانات). جلسة النهارده بتتخفي من شاشتهم في التطبيق.', 'The season plan is truly locked for others (database rules). Today\'s session is hidden in the app screen.');
+  vn.textContent = sqL('الخطة الموسمية تُغلق فعلًا عمّن ليس مسموحًا لهم (من قواعد قاعدة البيانات). وتُخفى جلسة اليوم من شاشتهم في التطبيق.', 'The season plan is truly locked for others (database rules). Today\'s session is hidden in the app screen.');
   vb.appendChild(vn);
   pane.appendChild(vb);
 }
@@ -14169,7 +14169,7 @@ function renderSquadToday(pane) {
   if (!sqIsCoach() && !sqCanSeeProgram(sq, sqMe())) {
     const lock = document.createElement('p');
     lock.className = 'hint-text';
-    lock.textContent = sqL('المدرب لسه ما فعّلش البرنامج ليك. هيظهر أول ما يسمحلك.', 'The coach has not shared the program with you yet.');
+    lock.textContent = sqL('لم يفعّل المدرب البرنامج لك بعد. سيظهر بمجرد أن يسمح لك.', 'The coach has not shared the program with you yet.');
     pane.appendChild(lock);
     return;
   }
@@ -14187,7 +14187,7 @@ function renderSquadToday(pane) {
   const head = document.createElement('div');
   head.className = 'sq-today-head';
   const title = document.createElement('strong');
-  title.textContent = planSess ? (pv(planSess.title) || t('plan_session')) : (todaySess.length > 1 ? sqL('النهارده ' + todaySess.length + ' جلسات', todaySess.length + ' sessions today') : (tpl ? templateTitle(tpl) : t('sq_rest_day')));
+  title.textContent = planSess ? (pv(planSess.title) || t('plan_session')) : (todaySess.length > 1 ? sqL('اليوم ' + todaySess.length + ' جلسات', todaySess.length + ' sessions today') : (tpl ? templateTitle(tpl) : t('sq_rest_day')));
   head.appendChild(title);
   if (usePlan) {
     const e = planLoc.entry;
@@ -14222,7 +14222,7 @@ function renderSquadToday(pane) {
   if (todaySess.length > 1 && sqIsCoach()) {
     const mh = document.createElement('p');
     mh.className = 'hint-text';
-    mh.textContent = sqL('النهارده فيه ' + todaySess.length + ' جلسات. التبديل تحت بيحل محل اليوم كله (جلسة واحدة).', 'Today has ' + todaySess.length + ' sessions. Changing below replaces the whole day (one session).');
+    mh.textContent = sqL('اليوم فيه ' + todaySess.length + ' جلسات. التبديل بالأسفل يحل محل اليوم كله (جلسة واحدة).', 'Today has ' + todaySess.length + ' sessions. Changing below replaces the whole day (one session).');
     pane.appendChild(mh);
   }
   if (sqIsCoach() && !sqCanEdit(sq)) {
@@ -14258,7 +14258,7 @@ function renderSquadToday(pane) {
         delete overrides[todayStamp];
         await setDoc(doc(db, 'squads', sq.id), { overrides: { [todayStamp]: deleteField() } }, { merge: true });
       } else {
-        if (hasPlanToday && !window.confirm(lang === 'ar' ? 'ده هيبدّل جلسة النهارده بس (من غير ما يغيّر خطة الموسم). تكمّل؟' : 'This replaces only today\'s session (the season plan stays unchanged). Continue?')) { sel.value = usePlan ? '__plan' : (tplId || ''); return; }
+        if (hasPlanToday && !window.confirm(lang === 'ar' ? 'سيبدّل هذا جلسة اليوم فقط (دون تغيير خطة الموسم). هل تكمل؟' : 'This replaces only today\'s session (the season plan stays unchanged). Continue?')) { sel.value = usePlan ? '__plan' : (tplId || ''); return; }
         overrides[todayStamp] = sel.value;
         await setDoc(doc(db, 'squads', sq.id), { overrides: overrides }, { merge: true });
       }
@@ -14322,7 +14322,7 @@ function sqSeeBtn(it) {
   if (!it || !it.libId) return null;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'sq-see';
-  b.textContent = sqL('▶ شوف التمرين', '▶ See exercise');
+  b.textContent = sqL('▶ اعرض التمرين', '▶ See exercise');
   b.addEventListener('click', function (e) { e.stopPropagation(); sqSeeExercise(it.libId); });
   return b;
 }
@@ -14387,7 +14387,7 @@ function sqMyLogForm(items) {
   sqPaintRun = function () {
     const lg = squadMyLog;
     if (!lg) return;
-    if (!lg.startedAt) { runBtn.textContent = sqL('▶ بدأت التمرين', '▶ Start workout'); runBtn.className = 'sq-run-btn start'; runInfo.textContent = sqL('دوس لما تبدأ عشان يتسجل حضورك ووقتك', 'Tap when you start so your attendance and time are logged'); }
+    if (!lg.startedAt) { runBtn.textContent = sqL('▶ بدأت التمرين', '▶ Start workout'); runBtn.className = 'sq-run-btn start'; runInfo.textContent = sqL('اضغط عند البدء ليُسجَّل حضورك ووقتك', 'Tap when you start so your attendance and time are logged'); }
     else if (!lg.finishedAt) { runBtn.textContent = sqL('■ خلّصت التمرين', '■ Finish workout'); runBtn.className = 'sq-run-btn stop'; runInfo.textContent = sqL('بدأت ', 'Started ') + hmOf(lg.startedAt) + sqL(' — حضورك مسجّل وفي انتظار تأكيد المدرب', ' — attendance logged, awaiting coach confirmation'); }
     else { runBtn.textContent = sqL('↺ رجّع التمرين شغّال', '↺ Reopen'); runBtn.className = 'sq-run-btn done'; const mins = Math.max(1, Math.round((new Date(lg.finishedAt) - new Date(lg.startedAt)) / 60000)); runInfo.textContent = sqL('من ', 'From ') + hmOf(lg.startedAt) + sqL(' إلى ', ' to ') + hmOf(lg.finishedAt) + ' · ' + mins + sqL(' دقيقة', ' min'); }
   };
@@ -14490,7 +14490,7 @@ function sqMyLogForm(items) {
   hint.textContent = t('sq_rpe_hint');
   const pnote = document.createElement('textarea');
   pnote.rows = 2; pnote.maxLength = 500;
-  pnote.placeholder = sqL('ملاحظتك عن الوحدة دي (إحساسك، ألم، تعب...)', 'Your note on this session (how it felt, pain, fatigue...)');
+  pnote.placeholder = sqL('ملاحظتك عن هذه الوحدة (إحساسك، ألم، تعب...)', 'Your note on this session (how it felt, pain, fatigue...)');
   pnote.value = squadMyLog.playerNote || '';
   pnote.addEventListener('input', function () { squadMyLog.playerNote = pnote.value.slice(0, 500); sqQueueSave(); });
   box.append(sess, hint, pnote);
@@ -14599,7 +14599,7 @@ function sqSlotMeta(ph, d, slot, lead, onRemove) {
   if (slot > 1 && lead && onRemove) {
     const x = document.createElement('button');
     x.type = 'button'; x.className = 'link sq-del';
-    x.textContent = sqL('✕ شيل الجلسة', '✕ Remove session');
+    x.textContent = sqL('✕ احذف الجلسة', '✕ Remove session');
     x.addEventListener('click', onRemove);
     box.appendChild(x);
   }
@@ -14618,7 +14618,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
   const row = document.createElement('div');
   row.className = 'sq-day-row';
   const lab = document.createElement('span');
-  lab.textContent = slot === 1 ? dayName : '↳ ' + sqL('جلسة ' + (slot === 2 ? 'تانية' : 'تالتة'), slot === 2 ? 'Session 2' : 'Session 3');
+  lab.textContent = slot === 1 ? dayName : '↳ ' + sqL('جلسة ' + (slot === 2 ? 'ثانية' : 'ثالثة'), slot === 2 ? 'Session 2' : 'Session 3');
   const sel = sqTemplateSelect({ sport: sq.sport, season: season }, plan[d] || '');
   if (lead) {
     const co = document.createElement('option');
@@ -14641,7 +14641,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     return i;
   };
   const paintView = function () {
-    view.textContent = (open ? '▲ ' : '▶ ') + sqL('شوف التمارين', 'See exercises');
+    view.textContent = (open ? '▲ ' : '▶ ') + sqL('اعرض التمارين', 'See exercises');
     view.style.display = plan[d] ? '' : 'none';
   };
   const paintPanel = function () {
@@ -14652,7 +14652,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     if (!tpl) { return; }
     const items = sqTemplateItems(tpl);
     if (!isCustom() || !lead) {
-      panel.appendChild(items.length ? sqItemsPreview(items) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('مفيش تمارين في اليوم ده.', 'No exercises in this day.') }));
+      panel.appendChild(items.length ? sqItemsPreview(items) : Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('لا توجد تمارين في هذا اليوم.', 'No exercises in this day.') }));
     }
     if (slot === 1 && ph.notes[d] && (!lead)) {
       panel.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: '📝 ' + ph.notes[d] }));
@@ -14661,7 +14661,7 @@ function sqSeasonDay(sq, season, ph, d, dayName, lead, slot, showMeta, onRemove)
     if (!isCustom()) {
       const ed = document.createElement('button');
       ed.type = 'button'; ed.className = 'secondary sq-day-edit';
-      ed.textContent = sqL('✎ عدّل اليوم ده (نسخة ليك، الأصلي ما يتغيّرش)', '✎ Edit this day (your own copy)');
+      ed.textContent = sqL('✎ عدّل هذا اليوم (نسخة لك، والأصل لا يتغيّر)', '✎ Edit this day (your own copy)');
       ed.addEventListener('click', function () {
         const id = newId();
         const secs = {};
@@ -14767,7 +14767,7 @@ function sqSeasonDayBlock(sq, season, ph, d, dayName, lead, key, extraOpen, redr
     if (next) {
       const add = document.createElement('button');
       add.type = 'button'; add.className = 'link sq-add-slot';
-      add.textContent = next === 2 ? sqL('+ جلسة تانية في اليوم ده', '+ Second session this day') : sqL('+ جلسة تالتة', '+ Third session');
+      add.textContent = next === 2 ? sqL('+ جلسة ثانية في هذا اليوم', '+ Second session this day') : sqL('+ جلسة تالتة', '+ Third session');
       add.addEventListener('click', function () { extraOpen[key + '-' + d + '-' + next] = true; redraw(); });
       block.appendChild(add);
     }
@@ -15230,8 +15230,8 @@ function renderSquadStaff(pane) {
       tg.type = 'button';
       tg.className = 'sq-perm' + (can ? ' on' : '');
       tg.setAttribute('aria-pressed', can ? 'true' : 'false');
-      tg.title = lang === 'ar' ? 'يسمح له يضيف أو يغيّر تمارين في الخطة' : 'Allow adding / changing exercises in the plan';
-      tg.textContent = (can ? '✎ ' : '🔒 ') + (lang === 'ar' ? (can ? 'مسموح له يعدّل' : 'مش مسموح له يعدّل') : (can ? 'Can edit' : 'View only'));
+      tg.title = lang === 'ar' ? 'يُسمح له بإضافة تمارين في الخطة أو تغييرها' : 'Allow adding / changing exercises in the plan';
+      tg.textContent = (can ? '✎ ' : '🔒 ') + (lang === 'ar' ? (can ? 'مسموح له يعدّل' : 'غير مسموح له بالتعديل') : (can ? 'Can edit' : 'View only'));
       tg.addEventListener('click', async function () {
         const list = (sq.staffEditors || []).filter(function (e) { return e !== m.email; });
         if (!can) list.push(m.email);
@@ -15467,7 +15467,7 @@ document.getElementById('coach-playlist-save').addEventListener('click', async f
 /* ---------- أول أسبوع: خطوة صغيرة كل يوم للعميل الجديد ----------
    الكارت بيظهر في الرئيسية من يوم التسجيل لحد اليوم السابع بس.
    التمرين الأول والتاني بيتعلّموا لوحدهم من سجل التمرين، والباقي بيتعلّم لما يدوس.
-   يوم ٣ = "ابعت فيديو التكنيك لمدربك" (المتابعة بإشراف مباشر) — بيروح على الشات
+   يوم ٣ = "أرسل فيديو الأداء الفني لمدربك" (المتابعة بإشراف مباشر) — بيروح على الشات
    الموجود، فمفيش رفع فيديو جديد ولا Storage. */
 const FIRST4_STEPS = [
   { icon: 'calendar', go: 'training' },
@@ -17372,7 +17372,7 @@ fxWire();
    بيجمع اللي العميل سجّله فعلًا في التطبيق
    ============================================================ */
 const DS_SLEEP = {
-  ar: { sleep: ['أقل من 5 ساعات', '5 إلى 6 ساعات', '7 إلى 8 ساعات', 'أكتر من 8 ساعات'], q: ['سيئ', 'متقطّع', 'كويس', 'عميق ومريح'] },
+  ar: { sleep: ['أقل من 5 ساعات', '5 إلى 6 ساعات', '7 إلى 8 ساعات', 'أكثر من 8 ساعات'], q: ['سيئ', 'متقطّع', 'جيد', 'عميق ومريح'] },
   en: { sleep: ['Under 5 h', '5 to 6 h', '7 to 8 h', 'Over 8 h'], q: ['Poor', 'Broken', 'Good', 'Deep and restful'] }
 };
 
@@ -18043,7 +18043,7 @@ if (fabToggle && fabRow) {
 }
 
 /*
- * زرار "اتمرّن ده النهاردة": بيظهر على أي يوم مش هو الجلسة الحالية
+ * زرار "تمرّن على هذا اليوم": بيظهر على أي يوم مش هو الجلسة الحالية
  * وفيه تمارين. الدوس عليه بيخلّي اليوم ده هو تمرين النهاردة.
  * ولو كان بدأ جلسة تانية وخلّص فيها حاجة، بنقوله إن اللي عمله
  * هيتلغي — مش بنلغيه من ورا ضهره
@@ -18084,8 +18084,8 @@ function renderPickSessionBtn(day, isActive) {
 function showClientDay() {
   const wholeDay = clientWeek[clientDay];
   /*
-   * isToday بقت معناها "ده التمرين اللي بيعمله النهاردة" مش
-   * "ده يوم النهاردة في التقويم" — عشان يقدر يعمل أي يوم في أي يوم
+   * isToday بقت معناها "هذا التمرين الذي يؤديه اليوم" مش
+   * "هذا يوم اليوم في التقويم" — عشان يقدر يعمل أي يوم في أي يوم
    */
   const isToday = clientDay === sessionDay;
   if (clientSession < 0) clientSession = firstOpenSession(wholeDay, isToday);
@@ -18345,7 +18345,7 @@ function showClientRehab() {
     clientRehabTitle.textContent = '';
     clientRehabAbout.classList.add('hidden');
     clientRehabPhases.innerHTML = '';
-    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL('لسه مفيش برنامج تأهيل ليك. لو عندك إصابة أو ألم، بلّغ فريقك وهيجهّزوا لك برنامج يناسب حالتك.', 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'firstaid');
+    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL('لا يوجد برنامج تأهيل لك بعد. إن كانت لديك إصابة أو ألم، فأبلغ فريقك وسيجهّزون لك برنامجًا يناسب حالتك.', 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'firstaid');
     const injBtn = document.createElement('button');
     injBtn.type = 'button'; injBtn.className = 'state-action';
     injBtn.textContent = sqL('🩹 بلّغ عن إصابة', '🩹 Report an injury');
@@ -18821,7 +18821,7 @@ function fillMealPicker() {
 
 /* ---------- كارت تفاصيل الصنف ---------- */
 const FD_TX = {
-  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: 'الحصص البيتية', prep: 'طريقة التحضير', when: 'أنسب وقت للأكل', note: 'الأرقام دي تقريبية وبتختلف حسب الطريقة والمكوّنات. استشر أخصائي التغذية لخطة دقيقة.', g: 'جم', mg: 'ملجم', kc: 'سعر', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: 'بدل {g} جم من الصنف ده، تقدر تاكل كمية من واحد من دول فيها نفس {m} تقريبًا. دوس على أي بديل عشان تشوف تفاصيله.', swapNone: 'مفيش بديل قريب في نفس التصنيف.', swapCal: 'السعرات' },
+  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: 'الحصص البيتية', prep: 'طريقة التحضير', when: 'أنسب وقت للأكل', note: 'هذه الأرقام تقريبية وتختلف حسب الطريقة والمكوّنات. استشر أخصائي التغذية لخطة دقيقة.', g: 'جم', mg: 'ملجم', kc: 'سعر', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: 'بدلًا من {g} جم من هذا الصنف، يمكنك تناول كمية من أحد هذه الأصناف فيها {m} نفسه تقريبًا. اضغط على أي بديل لترى تفاصيله.', swapNone: 'لا يوجد بديل قريب في التصنيف نفسه.', swapCal: 'السعرات' },
   en: { close: 'Back', per100: 'per 100 g', kcal: 'Calories', protein: 'Protein', carbs: 'Carbs', fat: 'Fat', fiber: 'Fibre', sugar: 'Sugar', sodium: 'Sodium', gi: 'Glycemic index', vit: 'Key vitamins and minerals', serv: 'Household servings', prep: 'Preparation', when: 'Best time to eat', note: 'These numbers are approximate and vary with method and ingredients. Ask your nutrition specialist for an exact plan.', g: 'g', mg: 'mg', kc: 'kcal', unk: '—', swap: 'Same-macro swaps', swapHint: 'Instead of {g} g of this food, you can eat one of these amounts with about the same {m}. Tap a swap to see its details.', swapNone: 'No close swap in the same category.', swapCal: 'calories' }
 };
 
@@ -19158,7 +19158,7 @@ function renderNutProgramLibrary() {
 
     cell.addEventListener('click', function () {
       const hasFood = coachNutrition.week.some(function (d) { return d && d.meals && MEAL_KEYS.some(function (k) { return Array.isArray(d.meals[k]) && d.meals[k].length; }); });
-      if (hasFood && !window.confirm(document.documentElement.lang === 'en' ? 'This replaces the current week. Continue?' : 'ده هيستبدل الأسبوع الحالي. تكمل؟')) return;
+      if (hasFood && !window.confirm(document.documentElement.lang === 'en' ? 'This replaces the current week. Continue?' : 'سيستبدل هذا الأسبوع الحالي. هل تكمل؟')) return;
       applyNutritionProgram(program);
       showNutrition();
       setStatusMessage(
@@ -23084,7 +23084,7 @@ const BAND_NODES = [
   /*
    * كانت ركبة بدعامة، وفي الحجم الصغير كانت بتطلع شبه البرطمان.
    * بقت كتف: نص جسم وعليه حلقة منوّرة على الكتف — الحلقة هي اللي
-   * بتقول "المفصل ده هو الموضوع"، وبتتقري من نص نظرة
+   * بتقول "هذا المفصل هو محور الموضوع"، وبتتقري من نص نظرة
    */
   { key: 'rehab',     pillar: 'rehab',     color: '#f97316', labelKey: 'role_rehab',
     art: '<circle cx="8.6" cy="4.8" r="3.3"/>'
@@ -28957,7 +28957,7 @@ async function renderRoleManageBox(email) {
   const state = document.createElement('p');
   state.className = 'ex-meta';
   const roleTxt = isProv
-    ? (ar ? 'متخصص/مدرب' : 'Provider/coach') + (isClient ? (ar ? ' (وعنده بيانات عميل محفوظة)' : ' (client data kept)') : '')
+    ? (ar ? 'متخصص/مدرب' : 'Provider/coach') + (isClient ? (ar ? ' (ولديه بيانات عميل محفوظة)' : ' (client data kept)') : '')
     : (ar ? 'عميل' : 'Client');
   state.textContent = (ar ? 'الدور الحالي: ' : 'Current role: ') + roleTxt;
   box.appendChild(state);
@@ -28968,7 +28968,7 @@ async function renderRoleManageBox(email) {
   if (email === COACH_EMAIL.toLowerCase() || email === currentProviderEmail) {
     const p = document.createElement('p');
     p.className = 'hint-text';
-    p.textContent = ar ? 'ده حسابك (أو حساب صاحب المنصة) — محمي، مينفعش يتحوّل أو يتمسح من هنا.' : 'Protected account.';
+    p.textContent = ar ? 'هذا حسابك (أو حساب صاحب المنصة)، وهو محمي ولا يمكن تحويله أو حذفه من هنا.' : 'Protected account.';
     box.appendChild(p);
     return;
   }
@@ -28983,7 +28983,7 @@ async function renderRoleManageBox(email) {
   if (!isProv) {
     const lbl = document.createElement('label');
     lbl.className = 'field-label';
-    lbl.textContent = ar ? 'حوّله لمتخصص — اختار التخصص:' : 'Make provider — pick specialties:';
+    lbl.textContent = ar ? 'حوّله إلى متخصص، اختر التخصص:' : 'Make provider — pick specialties:';
     box.appendChild(lbl);
     const specBox = document.createElement('div');
     specBox.className = 'specialty-multi';
@@ -28993,7 +28993,7 @@ async function renderRoleManageBox(email) {
     box.appendChild(up);
     up.addEventListener('click', async function () {
       const specs = readSpecialtyCheckboxes(specBox);
-      if (!specs.length) { msg.textContent = ar ? 'اختار تخصص واحد على الأقل' : 'Pick at least one specialty'; return; }
+      if (!specs.length) { msg.textContent = ar ? 'اختر تخصصًا واحدًا على الأقل' : 'Pick at least one specialty'; return; }
       msg.textContent = t('saving');
       try {
         await setDoc(doc(db, 'providers', email), {
@@ -29032,7 +29032,7 @@ async function renderRoleManageBox(email) {
     const warn = document.createElement('p');
     warn.className = 'hint-text';
     warn.textContent = ar
-      ? 'هيتمسح مستند الحساب وخططه وتمارينه والشات والمتابعة، ومش بيرجع. حساب الدخول نفسه (Firebase) لازم تمسحه إنت من لوحة Firebase. اكتب الإيميل ده بالظبط للتأكيد: ' + email
+      ? 'سيُحذف مستند الحساب وخططه وتمارينه والمحادثة والمتابعة، ولا يمكن استرجاعها. أما حساب الدخول نفسه (Firebase) فيجب أن تحذفه أنت من لوحة Firebase. اكتب هذا البريد الإلكتروني كما هو للتأكيد: ' + email
       : 'This deletes the account document, plans, workouts, chat and check-ins. It cannot be undone. Type the email to confirm: ' + email;
     const inp = document.createElement('input');
     inp.type = 'email'; inp.placeholder = email; inp.autocomplete = 'off';
@@ -29046,7 +29046,7 @@ async function renderRoleManageBox(email) {
         const failed = await adminWipeAccount(email);
         accessResultBox.innerHTML = ''; accessResultBox.classList.add('hidden');
         accessMessage.textContent = failed
-          ? (ar ? 'اتمسح الحساب، بس ' + failed + ' عنصر (زي سجل الأكل والنشاط) محتاج مسح يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
+          ? (ar ? 'اتمسح الحساب، بس ' + failed + ' عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
           : (ar ? 'اتمسح الحساب وبياناته.' : 'Account deleted.');
       } catch (error) { msg.textContent = t('problem') + error.message; }
     });
@@ -42552,7 +42552,7 @@ function renderPlan() {
     wsl.appendChild(wsel);
     season.appendChild(wsl);
   } else {
-    season.appendChild(planEl('p', 'hint-text', arW ? 'الأسبوع في الفرق بيبدأ يوم السبت.' : 'Team weeks start on Saturday.'));
+    season.appendChild(planEl('p', 'hint-text', arW ? 'يبدأ الأسبوع في الفرق يوم السبت.' : 'Team weeks start on Saturday.'));
   }
   if (planCtx.lead && planAlignedCheck(plan)) {
     const fix = planEl('button', 'secondary', arW ? 'ظبّط بداية الموسم على يوم ' + days()[(planWeekStartDay() + 1) % 7] : 'Align season start to the week start');
@@ -42799,7 +42799,7 @@ function planBuildPrintDoc(scope, wIdx, sKey) {
 
 function openPlanPrint() {
   if (!planCurrent) return;
-  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'محرك الطباعة لسه ما اتحمّلش، جرّب تاني.' : 'Print engine not loaded yet.'); return; }
+  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'لم يُحمَّل محرك الطباعة بعد، حاول مرة أخرى.' : 'Print engine not loaded yet.'); return; }
   const ar = lang === 'ar';
   const flat = planWeeksFlat(planCurrent);
   const body = planSheetOpen(ar ? 'طباعة وتصدير' : 'Print & export');
@@ -42811,7 +42811,7 @@ function openPlanPrint() {
     return s;
   };
   const group = planEl('div', 'plan-grid2');
-  const ls = planEl('label', 'plan-field', ar ? 'إيه اللي يتطبع؟' : 'What to print');
+  const ls = planEl('label', 'plan-field', ar ? 'ماذا تريد أن تطبع؟' : 'What to print');
   const wSel = mkSel(flat.map(function (e) { return [String(e.n), fill('plan_week_n', { n: e.n + 1 })]; }), function () {});
   const keys = Object.keys(planCurrent.sessions);
   const sSel = mkSel(keys.map(function (k) { return [k, pv(planCurrent.sessions[k].title) || k]; }), function () {});
@@ -43105,11 +43105,11 @@ function openPlanDay(w, d, n) {
       /* الجلسة مستخدمة في أيام تانية؟ نسأل بوضوح: اليوم ده بس ولا كل الأيام */
       if (planUsage(key) > 1) {
         const ar = lang === 'ar';
-        const box = planSheetOpen(ar ? 'تعدّل إيه؟' : 'What to change?');
+        const box = planSheetOpen(ar ? 'ماذا تعدّل؟' : 'What to change?');
         box.appendChild(planEl('p', 'hint-text', ar
-          ? 'الجلسة دي مستخدمة في ' + planUsage(key) + ' أيام. تحب التعديل يمشي على أنهي؟'
+          ? 'هذه الجلسة مستخدمة في ' + planUsage(key) + ' أيام. على أيّها تريد تطبيق التعديل؟'
           : 'This session is used on ' + planUsage(key) + ' days. Where should the change apply?'));
-        const only = planEl('button', '', ar ? 'اليوم ده بس (نسخة لوحدها)' : 'This day only (own copy)');
+        const only = planEl('button', '', ar ? 'هذا اليوم فقط (نسخة مستقلة)' : 'This day only (own copy)');
         only.type = 'button';
         only.addEventListener('click', function () {
           const k2 = planNewSessionKey();
@@ -43118,7 +43118,7 @@ function openPlanDay(w, d, n) {
           planTouch();
           openPlanSession(k2, null);
         });
-        const all = planEl('button', 'secondary', ar ? 'كل الأيام اللي فيها الجلسة دي' : 'Every day that uses it');
+        const all = planEl('button', 'secondary', ar ? 'كل الأيام التي فيها هذه الجلسة' : 'Every day that uses it');
         all.type = 'button';
         all.addEventListener('click', function () { openPlanSession(key, null); });
         box.append(only, all);
@@ -43218,7 +43218,7 @@ function planGroupSummary(s, letter) {
   if (g.rounds) parts.push(g.rounds + (ar ? ' لفّات' : ' rounds'));
   if (g.work) parts.push((ar ? 'شغل ' : 'work ') + g.work);
   if (g.transition) parts.push((ar ? 'انتقال ' : 'move ') + g.transition);
-  if (g.rest) parts.push((ar ? 'راحة بين اللفّات ' : 'rest ') + g.rest);
+  if (g.rest) parts.push((ar ? 'راحة بين الجولات ' : 'rest ') + g.rest);
   return letter + ' · ' + parts.join(' · ');
 }
 /* بعد أي تغيير: عناصر المجموعة الواحدة تتجمّع ورا بعض (بترتيب أول ظهور) */
@@ -43243,7 +43243,7 @@ function planGroupsEditor(s, key) {
   const box = planEl('div', 'plan-groups');
   const letters = Object.keys(s.groups || {});
   box.appendChild(planEl('h3', 'plan-h', ar ? 'سوبر سيت ودواير ومحطات' : 'Supersets, circuits & stations'));
-  if (!letters.length) box.appendChild(planEl('p', 'hint-text', ar ? 'لتجميع تمارين في سوبر سيت أو دايرة أو محطات، افتح التمرين واختار "المجموعة" منه.' : 'To group exercises into a superset, circuit or stations, open an exercise and pick its group.'));
+  if (!letters.length) box.appendChild(planEl('p', 'hint-text', ar ? 'لتجميع تمارين في سوبر سيت أو دائرة أو محطات، افتح التمرين واختر "المجموعة" منه.' : 'To group exercises into a superset, circuit or stations, open an exercise and pick its group.'));
   letters.forEach(function (L) {
     const g = s.groups[L];
     const card = planEl('div', 'plan-group');
@@ -43254,7 +43254,7 @@ function planGroupsEditor(s, key) {
       tl.appendChild(planSelect(PLAN_GROUP_TYPES, g.type, function (v) { g.type = v; openPlanSession(key, null); }));
       const rl = planEl('label', 'plan-field', ar ? 'عدد اللفّات' : 'Rounds');
       rl.appendChild(planInput(g.rounds, function (v) { g.rounds = Number(v) || ''; }, { type: 'number' }));
-      const rs = planEl('label', 'plan-field', ar ? 'راحة بين اللفّات' : 'Rest between rounds');
+      const rs = planEl('label', 'plan-field', ar ? 'راحة بين الجولات' : 'Rest between rounds');
       rs.appendChild(planInput(g.rest, function (v) { g.rest = v; }, { ph: '90s' }));
       grid.append(tl, rl, rs);
       if (g.type === 'circuit' || g.type === 'stations') {
@@ -43306,19 +43306,19 @@ function planItemCard(s, it, i, key, open) {
   if (it.libId && media) {
     const big = document.createElement('img');
     big.src = media; big.alt = ''; big.className = 'plan-item-big'; big.style.display = 'none';
-    const see = planEl('button', 'secondary', arL ? 'شوف التمرين' : 'View exercise');
+    const see = planEl('button', 'secondary', arL ? 'اعرض التمرين' : 'View exercise');
     see.type = 'button';
-    see.addEventListener('click', function () { const on = big.style.display === 'none'; big.style.display = on ? '' : 'none'; see.textContent = on ? (arL ? 'اخفي التمرين' : 'Hide') : (arL ? 'شوف التمرين' : 'View exercise'); });
+    see.addEventListener('click', function () { const on = big.style.display === 'none'; big.style.display = on ? '' : 'none'; see.textContent = on ? (arL ? 'اخفي التمرين' : 'Hide') : (arL ? 'اعرض التمرين' : 'View exercise'); });
     qa.appendChild(see);
     ed.appendChild(big);
   }
-  const repBtn = planEl('button', 'secondary', arL ? 'استبدل بتمرين تاني' : 'Replace exercise');
+  const repBtn = planEl('button', 'secondary', arL ? 'استبدل بتمرين آخر' : 'Replace exercise');
   repBtn.type = 'button';
   repBtn.addEventListener('click', function () { planReplaceIdx = i; planPendingKind = ''; planOpenLibrary(key); });
   qa.append(repBtn);
   ed.insertBefore(qa, ed.firstChild);
   const gsel = document.createElement('select');
-  const g0 = document.createElement('option'); g0.value = ''; g0.textContent = arL ? 'من غير مجموعة' : 'No group'; gsel.appendChild(g0);
+  const g0 = document.createElement('option'); g0.value = ''; g0.textContent = arL ? 'دون مجموعة' : 'No group'; gsel.appendChild(g0);
   Object.keys(s.groups || {}).forEach(function (L) { const o = document.createElement('option'); o.value = L; o.textContent = planGroupSummary(s, L); gsel.appendChild(o); });
   const gn = document.createElement('option'); gn.value = '__new'; gn.textContent = arL ? '+ مجموعة جديدة (سوبر سيت / دايرة / محطات)' : '+ New group (superset / circuit / stations)'; gsel.appendChild(gn);
   gsel.value = it.grp || '';
@@ -43460,7 +43460,7 @@ function planOpenPresets(s, key, k) {
   const list = PLAN_KIND_PRESETS[k.id];
   const body = planSheetOpen(k[lang]);
   const ar = lang === 'ar';
-  body.appendChild(planEl('p', 'hint-text', ar ? 'اختار تمرين جاهز يتضاف على طول، وتقدر تعدّل أرقامه بعدها.' : 'Pick a ready item; it is added right away and you can edit the numbers after.'));
+  body.appendChild(planEl('p', 'hint-text', ar ? 'اختر تمرينًا جاهزًا يُضاف مباشرة، ويمكنك تعديل أرقامه بعد ذلك.' : 'Pick a ready item; it is added right away and you can edit the numbers after.'));
   list.forEach(function (pr) {
     const row = planEl('button', 'secondary plan-preset', '');
     row.type = 'button';
@@ -43478,7 +43478,7 @@ function planOpenPresets(s, key, k) {
     });
     body.appendChild(row);
   });
-  const lib = planEl('button', 'link', ar ? 'أو اختار من مكتبة التمارين' : 'Or pick from the exercise library');
+  const lib = planEl('button', 'link', ar ? 'أو اختر من مكتبة التمارين' : 'Or pick from the exercise library');
   lib.type = 'button';
   lib.addEventListener('click', function () { planReplaceIdx = -1; planPendingKind = k.id; planOpenLibrary(key, k.id === 'run' ? 'speed' : (k.id === 'timed' ? 'conditioning' : '')); });
   body.appendChild(lib);
@@ -43816,7 +43816,7 @@ function cpNutritionBlocks(dayIdx) {
     const day = n.week[i];
     const tot = dayTotals(day);
     out.push({ t: 'h', level: 2, text: dn[i] });
-    if (!nutritionDayCount(day)) { out.push({ t: 'p', text: ar ? 'مفيش وجبات متسجلة' : 'No meals planned' }); return; }
+    if (!nutritionDayCount(day)) { out.push({ t: 'p', text: ar ? 'لا توجد وجبات مسجلة' : 'No meals planned' }); return; }
     const rows = [];
     MEAL_KEYS.forEach(function (k) {
       (day.meals[k] || []).forEach(function (it, j) {
@@ -43902,7 +43902,7 @@ function cpHasData(kind) {
 
 function openClientPrint() {
   if (!currentClient) return;
-  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'محرك الطباعة لسه ما اتحمّلش، جرّب تاني.' : 'Print engine not loaded yet.'); return; }
+  if (!window.ADAM_PRINT) { alert(lang === 'ar' ? 'لم يُحمَّل محرك الطباعة بعد، حاول مرة أخرى.' : 'Print engine not loaded yet.'); return; }
   try { saveCurrentDay(); } catch (e) { /* مفيش يوم مفتوح */ }
   const ar = lang === 'ar';
   const body = planSheetOpen(ar ? 'طباعة وتصدير البرنامج' : 'Print & export program');
@@ -43913,7 +43913,7 @@ function openClientPrint() {
   const dSel = document.createElement('select');
   const oAll = document.createElement('option'); oAll.value = 'all'; oAll.textContent = ar ? 'الأسبوع كله' : 'Whole week'; dSel.appendChild(oAll);
   days().forEach(function (d, i) { const o = document.createElement('option'); o.value = String(i); o.textContent = d; dSel.appendChild(o); });
-  const kL = planEl('label', 'plan-field', ar ? 'إيه اللي يتطبع؟' : 'What to print'); kL.appendChild(kSel);
+  const kL = planEl('label', 'plan-field', ar ? 'ماذا تريد أن تطبع؟' : 'What to print'); kL.appendChild(kSel);
   const dL = planEl('label', 'plan-field', ar ? 'اليوم' : 'Day'); dL.appendChild(dSel);
   const sync = function () { kind = kSel.value; dL.style.display = (kind === 'training' || kind === 'nutrition') ? '' : 'none'; };
   kSel.addEventListener('change', sync);
@@ -43921,7 +43921,7 @@ function openClientPrint() {
   const go = planEl('button', '', ar ? 'معاينة وطباعة' : 'Preview & print');
   go.type = 'button';
   go.addEventListener('click', function () {
-    if (!cpHasData(kind)) { if (!confirm(ar ? 'القسم ده فاضي. تكمّل؟' : 'This section is empty. Continue?')) return; }
+    if (!cpHasData(kind)) { if (!confirm(ar ? 'هذا القسم فارغ. هل تكمل؟' : 'This section is empty. Continue?')) return; }
     planSheetClose();
     window.ADAM_PRINT.open(cpBuildDoc(kind, dSel.value));
   });
@@ -44038,7 +44038,7 @@ async function openDirectoryRequest() {
   /* المستندات: شهادة / ترخيص / نقابة — كل مستند ليه اختيار "يظهر للزوار" */
   const credBox = planEl('div', 'dir-box');
   credBox.appendChild(planEl('strong', '', ar ? 'المستندات (اختياري)' : 'Credentials (optional)'));
-  credBox.appendChild(planEl('p', 'hint-text', ar ? 'حدد أي مستند يظهر للزوار. علامة "تمت المراجعة" بتضيفها الإدارة بعد ما تتأكد.' : 'Choose which credentials visitors can see. The "reviewed" badge is added by the admin after checking.'));
+  credBox.appendChild(planEl('p', 'hint-text', ar ? 'حدد أي مستند يظهر للزوار. علامة "تمت المراجعة" تضيفها الإدارة بعد التأكد.' : 'Choose which credentials visitors can see. The "reviewed" badge is added by the admin after checking.'));
   const credList = planEl('div', 'dir-creds');
   const paintCreds = function () {
     credList.innerHTML = '';
@@ -44051,7 +44051,7 @@ async function openDirectoryRequest() {
       const is = document.createElement('input'); is.placeholder = ar ? 'الجهة المانحة' : 'Issuer'; is.value = c.issuer; is.addEventListener('input', function () { c.issuer = is.value; });
       const shL = document.createElement('label'); const sh = document.createElement('input'); sh.type = 'checkbox'; sh.checked = !!c.show; sh.addEventListener('change', function () { c.show = sh.checked; });
       shL.append(sh, document.createTextNode(' ' + (ar ? 'يظهر للزوار' : 'Show to visitors')));
-      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'link'; rm.textContent = ar ? 'شيله' : 'Remove';
+      const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'link'; rm.textContent = ar ? 'احذفه' : 'Remove';
       rm.addEventListener('click', function () { f.credentials.splice(i, 1); paintCreds(); });
       row.append(ty, ti, is, shL, rm);
       credList.appendChild(row);
@@ -44065,16 +44065,16 @@ async function openDirectoryRequest() {
 
   const msg = planEl('p', 'message', '');
   const send = document.createElement('button');
-  send.type = 'button'; send.textContent = ar ? 'ابعت الطلب' : 'Send request';
+  send.type = 'button'; send.textContent = ar ? 'أرسل الطلب' : 'Send request';
   send.addEventListener('click', async function () {
     if (f.action !== 'remove' && !(f.nameAr || f.nameEn)) { msg.textContent = ar ? 'اكتب الاسم الأول.' : 'Enter a name first.'; return; }
     send.disabled = true;
     try {
       await addDoc(collection(db, 'directoryRequests'), dirBuildRequest(f));
-      msg.textContent = ar ? 'اتبعت الطلب. هتظهر حالته تحت لما الإدارة تراجعه.' : 'Request sent. Its status will show below once reviewed.';
+      msg.textContent = ar ? 'أُرسل الطلب. ستظهر حالته بالأسفل عندما تراجعه الإدارة.' : 'Request sent. Its status will show below once reviewed.';
       loadMine();
     } catch (error) {
-      msg.textContent = (ar ? 'ما اتبعتش: ' : 'Not sent: ') + error.message + (/permission/i.test(error.message) ? (ar ? ' — غالبًا قواعد الدليل لسه ما اتنشرتش.' : ' — the directory rules are probably not published yet.') : '');
+      msg.textContent = (ar ? 'لم يُرسل: ' : 'Not sent: ') + error.message + (/permission/i.test(error.message) ? (ar ? ' — غالبًا لم تُنشر قواعد الدليل بعد.' : ' — the directory rules are probably not published yet.') : '');
     }
     send.disabled = false;
   });
@@ -44174,7 +44174,7 @@ async function openDirectoryMigration(host) {
         await setDoc(ref, { kind: specs.length === 1 && specs[0] === 'coach' ? 'coach' : 'specialist', name: { ar: p.name, en: p.name }, headline: {}, desc: {}, places: [], modes: [], langs: [], specialties: specs, services: [], credentials: [], status: 'hidden', verify: '', migrated: true, updatedAt: new Date().toISOString() });
         made++;
       }
-      msg.textContent = ar ? ('تم: ' + made + ' صفحة جديدة، وتخطّيت ' + skipped + ' موجودة قبل كده.') : ('Done: ' + made + ' created, ' + skipped + ' skipped.');
+      msg.textContent = ar ? ('تم: ' + made + ' صفحة جديدة، وتخطّيت ' + skipped + ' موجودة من قبل.') : ('Done: ' + made + ' created, ' + skipped + ' skipped.');
     } catch (e) { msg.textContent = (ar ? 'وقف: ' : 'Stopped: ') + e.message; }
     go.disabled = false;
   });
@@ -44188,7 +44188,7 @@ async function openDirectoryManage(host) {
   let docs = [];
   try { const snap = await getDocs(collection(db, 'directory')); docs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
   catch (e) { host.appendChild(planEl('p', 'message', e.message)); return; }
-  if (!docs.length) host.appendChild(planEl('p', 'hint-text', ar ? 'مفيش صفحات في الدليل لسه.' : 'No directory pages yet.'));
+  if (!docs.length) host.appendChild(planEl('p', 'hint-text', ar ? 'لا توجد صفحات في الدليل بعد.' : 'No directory pages yet.'));
   const hiddenDocs = docs.filter(function (d) { return d.status !== 'live'; });
   if (hiddenDocs.length > 1) {
     const all = document.createElement('button'); all.type = 'button';
@@ -44241,7 +44241,7 @@ async function openDirectoryAdmin() {
       reqs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
     } catch (e) { msg.textContent = (ar ? 'ما قدرتش أقرأ الطلبات: ' : 'Cannot read requests: ') + e.message; return; }
     reqs.sort(function (a, b) { return (a.state === 'pending' ? 0 : 1) - (b.state === 'pending' ? 0 : 1) || String(b.createdAt).localeCompare(String(a.createdAt)); });
-    if (!reqs.length) list.appendChild(planEl('p', 'hint-text', ar ? 'مفيش طلبات.' : 'No requests.'));
+    if (!reqs.length) list.appendChild(planEl('p', 'hint-text', ar ? 'لا توجد طلبات.' : 'No requests.'));
     reqs.forEach(function (r) {
       const card = planEl('div', 'dir-adm-card');
       card.appendChild(planEl('strong', '', nameOf(r) + ' · ' + r.kind + ' · ' + r.action));
@@ -44269,7 +44269,7 @@ async function openDirectoryAdmin() {
               const prev = await getDocs(query(collection(db, 'directoryRequests'), where('ownerEmail', '==', r.ownerEmail), where('state', '==', 'approved')));
               const p = prev.docs.map(function (d) { return d.data(); }).filter(function (x) { return x.dirId; }).sort(function (a, b) { return String(b.decidedAt).localeCompare(String(a.decidedAt)); })[0];
               dirId = p ? p.dirId : null;
-              if (!dirId) throw new Error(ar ? 'مفيش صفحة منشورة سابقة للعميل ده' : 'No earlier published listing for this owner');
+              if (!dirId) throw new Error(ar ? 'لا توجد صفحة منشورة سابقة لهذا العميل' : 'No earlier published listing for this owner');
             }
             if (r.action === 'remove') {
               await setDoc(doc(db, 'directory', dirId), { status: 'hidden', updatedAt: new Date().toISOString() }, { merge: true });
