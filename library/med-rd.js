@@ -46,6 +46,13 @@
  *    10.1111/dom.70666), but this was not confirmed and none of its results
  *    are used. That entry relies only on established consensus, and makes no
  *    claim about the paper's findings.
+ *
+ * SOURCE ACCESS LOG (drafting session, 2026-12-11, team requests of 2026-11-29):
+ *  - 42903128 (load and muscle-fibre growth, Front Physiol): abstract read in
+ *    full via PubMed. The request claimed light = heavy for hypertrophy; the
+ *    paper does not show that, and the entry says so.
+ *  - 42866183 (heavy resistance training in concurrent programmes, PeerJ):
+ *    abstract read in full via PubMed.
  */
 
 export const MED_LIBRARY_RD = [
@@ -352,6 +359,107 @@ export const MED_LIBRARY_RD = [
       }
     ],
     reviewNote: 'Numbers (126 studies, 4,019 women, 66% postmenopausal, mean age ~51; strength SMD ~1.5 in both groups; lean mass SMD 0.27; fat mass SMD 0.30; no moderation by age/frequency/duration) are from the abstract, read via ScienceDirect. Practical bullets are general guidance (ACSM-style), not from this paper. Please check the osteoporosis and menstrual-cycle wording.'
+  },
+  /* ============ 7) أوزان خفيفة ولا تقيلة للضخامة؟ (تمارين البيت) — للمدرب ============ */
+  {
+    id: 'rd_load_hypertrophy',
+    status: 'draft',
+    audience: 'coach',
+    specialty: 'sports_medicine',
+    category: 'protocol',
+    title: 'أوزان خفيفة ولا تقيلة للضخامة العضلية؟ دليل للمدرب لبرامج البيت',
+    titleEn: 'Light or heavy loads for muscle growth? A coach guide for home programmes',
+    body: 'سؤال بيتكرر كتير: العميل اللي بيتمرن في البيت بدمبلز خفيفة أو أستيك، هيبني عضل زي اللي بيرفع تقيل في الجيم؟\n\n'
+      + 'اللي متعارف عليه من الأبحاث (تحليل تجميعي سابق، مش من الدراسة الجديدة):\n'
+      + '- لما المجموعات بتتعمل قريب من الفشل العضلي، الأوزان الخفيفة (حوالي 30% من أقصى وزن لتكرار واحد 1RM وطالع) والأوزان التقيلة بيدوا ضخامة متقاربة في العضلة ككل.\n'
+      + '- الأوزان التقيلة أحسن بوضوح لو الهدف هو أقصى قوة (زي 1RM في السكوات أو البنش).\n\n'
+      + 'الدراسة الجديدة اللي اتبعتت مع الطلب (Varovic وآخرون، Frontiers in Physiology 2026) بتبص على حاجة أدق: نمو الألياف العضلية نفسها مش العضلة ككل. جمعت 8 دراسات على 195 مشترك، ولقت اتجاه بسيط إن الألياف بتكبر أقل شوية مع الأوزان الخفيفة جدًا (20-30% من 1RM) وأكتر شوية مع الأوزان من 60 لـ 90%. لكن الفروق دي مش مؤكدة إحصائيًا، والباحثين نفسهم قالوا النتيجة مبدئية لأن عدد الدراسات قليل. يعني: الدراسة دي مش بتقول إن الخفيف زي التقيل بالظبط، ولا بتقول العكس. الرسالة الأمينة: الخفيف بيشتغل للضخامة لو اتعمل صح، والتقيل ممكن يكون ليه ميزة بسيطة على مستوى الألياف ولسه محتاجة إثبات.\n\n'
+      + 'للمدرب عمليًا في برامج البيت:\n'
+      + '- الشرط الأساسي: المجموعة توصل قريب من الفشل (يفضل للعميل من 0 لـ 3 تكرارات في الاحتياطي). 15 تكرار سهلين ووقف مش هيبنوا عضل.\n'
+      + '- التدرج بالتكرارات بدل الوزن: زوّد تكرارات، بطّأ النزول، ضيف وقفة تحت، أو استخدم تمرين على رجل واحدة أو دراع واحدة.\n'
+      + '- الأوزان الخفيفة قريب من الفشل بتتعب أكتر ومش مريحة، فوضّح للعميل إن ده طبيعي.\n'
+      + '- المبتدئ يتعلم الأداء الصح الأول، وبعدين يقرّب من الفشل بالتدريج.\n'
+      + '- لو العميل هدفه أقصى قوة أو رياضة فيها قوة قصوى، محتاج أوزان تقيلة في جزء من البرنامج.\n'
+      + '- مرضى الضغط أو القلب: بلاش الوصول للفشل مع كتم النفس، والبرنامج بإذن الطبيب.\n\n'
+      + 'المصادر: Varovic D, Larsen S, Grgic J، Front Physiol (2026) — https://pubmed.ncbi.nlm.nih.gov/42903128/ ؛ Schoenfeld BJ وآخرون، J Strength Cond Res (2017) — تحليل تجميعي عن الأوزان الخفيفة والتقيلة.',
+    bodyEn: 'A common question: can a client training at home with light dumbbells or bands build muscle like someone lifting heavy in the gym?\n\n'
+      + 'What earlier research established (an earlier meta-analysis, not the new study):\n'
+      + '- When sets are taken close to muscular failure, light loads (from about 30% of one-repetition maximum, 1RM) and heavy loads produce similar whole-muscle hypertrophy.\n'
+      + '- Heavy loads are clearly better when the goal is maximal strength (for example a squat or bench-press 1RM).\n\n'
+      + 'The new study sent with the request (Varovic et al., Frontiers in Physiology 2026) looks at something narrower: growth of the muscle fibres themselves rather than the whole muscle. It pooled 8 studies with 195 participants and found a small trend towards less fibre growth at very light loads (20-30% 1RM) and slightly more at 60-90% 1RM. None of these differences were statistically clear, and the authors call the result preliminary because so few studies exist. So this study does not say light equals heavy, nor the opposite. The honest message: light loads work for hypertrophy when done properly, and heavy loads may have a small fibre-level edge that still needs confirmation.\n\n'
+      + 'Practical points for home programmes:\n'
+      + '- The key condition: sets must end close to failure (ideally 0-3 reps in reserve). Fifteen easy reps and stopping will not build muscle.\n'
+      + '- Progress with reps instead of load: add reps, slow the lowering phase, add a pause at the bottom, or use single-leg or single-arm variations.\n'
+      + '- Light loads near failure feel harder and more uncomfortable; tell the client this is expected.\n'
+      + '- Beginners learn clean technique first, then work closer to failure gradually.\n'
+      + '- If the goal is maximal strength or a strength sport, part of the programme needs heavy loads.\n'
+      + '- Clients with high blood pressure or heart disease: avoid training to failure with breath-holding, and follow medical clearance.\n\n'
+      + 'Sources: Varovic D, Larsen S, Grgic J, Front Physiol (2026) — https://pubmed.ncbi.nlm.nih.gov/42903128/ ; Schoenfeld BJ et al., J Strength Cond Res (2017) — meta-analysis of low- versus high-load training.',
+    sources: [
+      {
+        title: 'Heavy or light: is muscle fiber growth load-specific? A systematic review and meta-regression',
+        journal: 'Frontiers in Physiology', year: 2026,
+        url: 'https://pubmed.ncbi.nlm.nih.gov/42903128/',
+        doi: '10.3389/fphys.2026.1953601',
+        read: true
+      },
+      {
+        title: 'Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis',
+        journal: 'Journal of Strength and Conditioning Research', year: 2017,
+        url: '',
+        read: false
+      }
+    ],
+    reviewNote: 'The 2026 abstract was read in full. The team request said light loads give the same hypertrophy as heavy loads; that paper does NOT show this (it is fibre-level, preliminary, all contrasts non-significant), so the text presents it neutrally. The whole-muscle claim relies on the 2017 Schoenfeld meta-analysis, cited from established knowledge and not re-read: please verify it before approving. The 0-3 reps-in-reserve range is general practice, not from either paper.'
+  },
+
+  /* ============ 8) التمرين التقيل جوه برامج الرياضيين اللي فيها تحمّل — للمدرب ============ */
+  {
+    id: 'rd_heavy_strength_concurrent_athletes',
+    status: 'draft',
+    audience: 'coach',
+    specialty: 'sports_medicine',
+    category: 'protocol',
+    title: 'التمرين التقيل (75% من 1RM وطالع) جوه برامج الرياضيين اللي فيها كارديو وتحمّل',
+    titleEn: 'Heavy resistance training (75% 1RM and above) inside athletes programmes that include endurance work',
+    body: 'المقال ده بيكمّل مقال "التدريب المتزامن (قوة + تحمّل)" الموجود في المكتبة، وبيركز على الرياضيين.\n\n'
+      + 'مراجعة منهجية حديثة (Wang وآخرون، PeerJ 2026) جمعت 12 دراسة على رياضيين نخبة، استخدموا تمارين مقاومة عالية الشدة (أوزان 75% من أقصى وزن لتكرار واحد 1RM وطالع) لمدة من 5 لـ 18 أسبوع، جوه برامجهم العادية اللي فيها تحمّل ومهارة.\n\n'
+      + 'النتايج:\n'
+      + '- تحسن واضح في القوة القصوى (زي 1RM في السكوات والبنش) وفي القدرة العضلية (القوة السريعة) في أغلب الدراسات.\n'
+      + '- تحسن في سرعة العدو والسرعة الخاصة بالرياضة. تغيير الاتجاه اتحسن برضه، بس ده من دراسة واحدة بس.\n'
+      + '- نتايج التحمّل (الوقت لحد التعب، الاقتصاد الحركي، وبعض اختبارات الوقت) كانت غالبًا في صالح إضافة التمرين التقيل، ومفيش دليل واضح إنه بيضر اللياقة الهوائية.\n'
+      + '- كل الدراسات كانت جوه برامج متزامنة، والعينات صغيرة، فدرجة الثقة في النتايج من ضعيفة لمتوسطة.\n\n'
+      + 'للمدرب عمليًا (ممارسة متعارف عليها، مش كلها من المراجعة دي):\n'
+      + '- متخافش تضيف تمرين تقيل لعدّاء أو رياضي تحمّل، بالعكس ممكن يحسّن سرعته واقتصاده الحركي.\n'
+      + '- ابدأ بأوزان أخف وأداء سليم، وطلّع للأوزان التقيلة بالتدريج على أسابيع.\n'
+      + '- مرتين في الأسبوع غالبًا كفاية، وحجم قليل (مجموعات قليلة وتكرارات قليلة) عشان ميزودش التعب.\n'
+      + '- بعّد الحصة التقيلة عن أهم حصة سرعة أو تحمّل في الأسبوع، ولو في نفس اليوم سيب ساعات بينهم قدر الإمكان.\n'
+      + '- قلّل الحجم في أسابيع المنافسات أو لو ظهرت علامات إرهاق زيادة.\n\n'
+      + 'المصدر: Wang T وآخرون، PeerJ (2026) — https://pubmed.ncbi.nlm.nih.gov/42866183/',
+    bodyEn: 'This entry complements the existing "Concurrent training (strength + endurance)" article and focuses on athletes.\n\n'
+      + 'A recent systematic review (Wang et al., PeerJ 2026) pooled 12 studies of elite athletes who used high-intensity resistance training (loads of 75% of one-repetition maximum, 1RM, or more) for 5 to 18 weeks within their usual programmes that also included endurance and skill work.\n\n'
+      + 'Findings:\n'
+      + '- Clear improvements in maximal strength (for example squat and bench-press 1RM) and in muscular power in most studies.\n'
+      + '- Improvements in sprint speed and sport-specific velocity. Change-of-direction speed also improved, but this comes from a single study.\n'
+      + '- Endurance outcomes (time to exhaustion, movement economy and some time trials) generally favoured adding heavy training, with no clear evidence of harm to aerobic capacity.\n'
+      + '- Every study used concurrent programmes and samples were small, so the certainty of the evidence is low to moderate.\n\n'
+      + 'Practical points for coaches (established practice, not all from this review):\n'
+      + '- Do not avoid heavy training for runners or endurance athletes; it may improve their speed and economy.\n'
+      + '- Start with lighter loads and sound technique, and build up to heavy loads over several weeks.\n'
+      + '- Twice a week is usually enough, with low volume (few sets, few reps) so fatigue stays manageable.\n'
+      + '- Keep the heavy session away from the most important speed or endurance session of the week; on the same day, leave as many hours between them as possible.\n'
+      + '- Reduce volume in competition weeks or when signs of excess fatigue appear.\n\n'
+      + 'Source: Wang T et al., PeerJ (2026) — https://pubmed.ncbi.nlm.nih.gov/42866183/',
+    sources: [
+      {
+        title: 'Effects of high-intensity resistance training within concurrent training programs on athletic performance in elite athletes: a systematic review',
+        journal: 'PeerJ', year: 2026,
+        url: 'https://pubmed.ncbi.nlm.nih.gov/42866183/',
+        doi: '10.7717/peerj.21807',
+        read: true
+      }
+    ],
+    reviewNote: 'The abstract was read in full. Findings are reported as the authors state them (low-to-moderate certainty, all within concurrent programmes). The practical bullet points (twice a week, low volume, spacing from key sessions) are general practice and are labelled as such; please check them against the team approach before approving.'
   }
 ];
 
