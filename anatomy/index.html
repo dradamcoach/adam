@@ -55,7 +55,7 @@ html,body{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-ser
 <div id="app">
 <header style="position:relative"><div class="chip" id="lang" style="position:absolute;top:8px;inset-inline-end:12px;padding:5px 12px;font-size:12px">EN</div><h1 id="h1">التشريح ثلاثي الأبعاد</h1><p id="hp">اسحب للدوران، وعجلة الماوس أو القرص بإصبعين للتكبير، واضغط على أي جزء لمعرفة اسمه.</p></header>
 <div id="main">
- <div id="stage"><canvas id="gl"></canvas><div id="load"><div id="lt">جاري تحميل النموذج...</div><div class="bar"><i id="lb"></i></div></div><div id="tip">اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك</div></div>
+ <div id="stage"><canvas id="gl"></canvas><div id="load"><div id="lt">جارٍ تحميل النموذج...</div><div class="bar"><i id="lb"></i></div></div><div id="tip">اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك</div></div>
  <div id="side">
   <a id="map2d" class="chip" href="map.html" style="display:block;text-align:center;text-decoration:none;border-color:var(--ac);color:var(--ac)">خريطة الجسم المرسومة (عضلات وعظام وأعصاب)</a>
   <div class="card"><h3>الأجهزة</h3><div class="chips" id="sys">
@@ -64,12 +64,12 @@ html,body{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-ser
   <div class="card"><h3>العرض</h3>
    <label>شفافية العضلات</label><input type="range" id="op" min="8" max="100" value="100">
    <label id="opbl">شفافية العظام</label><input type="range" id="opb" min="8" max="100" value="100">
-   <div class="row" style="margin-top:8px"><div class="chip" data-v="f">أمام</div><div class="chip" data-v="b">خلف</div><div class="chip" data-v="s">جنب</div></div>
+   <div class="row" style="margin-top:8px"><div class="chip" data-v="f">أمام</div><div class="chip" data-v="b">خلف</div><div class="chip" data-v="s">جانب</div></div>
    <div class="row" style="margin-top:6px"><div class="chip" id="skin">شخصية ADAM</div></div>
    <div class="row" style="margin-top:6px"><div class="chip" id="spin">دوران تلقائي</div><div class="chip" id="reset">إعادة ضبط</div></div></div>
   <div class="card" id="mscard"><h3 id="msh">ابحث عن عضلة</h3><input type="search" id="msq" autocomplete="off" placeholder="اكتب اسم العضلة… مثلًا اللاتس" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:#0f1822;color:var(--tx);font:inherit;font-size:13px"><div class="chips" id="msr" style="margin-top:8px"></div></div>
-   <div class="card" id="infocard"><h3>الجزء المحدد</h3><div id="info"><div class="hint">لسه مختارتش حاجة. اضغط على الجسم.</div></div>
-   <div class="row" style="margin-top:8px"><div class="chip" id="hide" style="display:none">إخفاء الجزء ده</div><div class="chip" id="showall" style="display:none">إظهار الكل</div></div></div>
+   <div class="card" id="infocard"><h3>الجزء المحدد</h3><div id="info"><div class="hint">لم تختر شيئًا بعد. اضغط على الجسم.</div></div>
+   <div class="row" style="margin-top:8px"><div class="chip" id="hide" style="display:none">إخفاء هذا الجزء</div><div class="chip" id="showall" style="display:none">إظهار الكل</div></div></div>
   <div class="card note">المحتوى تعليمي وليس بديلاً عن الطبيب.</div>
  </div>
 </div>
@@ -133,7 +133,7 @@ async function loadLayer(f){
  const ld=document.getElementById('load');
  if(firstDone){ld.style.display='';lb.style.width='0%'}
  let en=false;try{en=LANG==='en'}catch(_){}
- lt.textContent=(en?'Loading '+LNAME_EN[f]+'...':'جاري تحميل '+LNAME[f]+'...');
+ lt.textContent=(en?'Loading '+LNAME_EN[f]+'...':'جارٍ تحميل '+LNAME[f]+'...');
  try{
  const tot=(LAYERS[f]||[8e6])[0];
  const buf=await inflate('layers/'+f+'.bin?v=1',t=>{lb.style.width=Math.min(100,t/tot*100)+'%'});
@@ -158,7 +158,7 @@ async function loadLayer(f){
  }
   LDONE[f]=true;ld.style.display='none';
  if(!firstDone){firstDone=true;size();applyCam();loop()}
- }catch(e){lt.textContent='تعذر تحميل النموذج: '+e.message;LBUSY[f]=null}
+ }catch(e){lt.textContent='تعذّر تحميل النموذج: '+e.message;LBUSY[f]=null}
  })()}
 loadLayer('mb');
 
@@ -181,7 +181,7 @@ function pick(e){
 
 function ligDetail(d){const nm=d.n.toLowerCase().replace(/^intervertebral disc .*/,'intervertebral disc');const f=LIGINFO[d.n.toLowerCase()];const E=LANG==='en',i=E?1:0;
  const fn=f?(E?f[2]:f[1]):(/^intervertebral disc/i.test(d.n)?(E?'Cushions and spaces the vertebrae; allows spinal movement':'يمتص الصدمات ويفصل بين الفقرات ويسمح بحركة العمود الفقري'):'');
- const inj=f?(E?f[4]:f[3]):(/^intervertebral disc/i.test(d.n)?(E?'Disc bulge or herniation can press on nerve roots':'انتفاخ أو انزلاق القرص ممكن يضغط على جذور الأعصاب'):'');
+ const inj=f?(E?f[4]:f[3]):(/^intervertebral disc/i.test(d.n)?(E?'Disc bulge or herniation can press on nerve roots':'قد يضغط انتفاخ القرص أو انزلاقه على جذور الأعصاب'):'');
  const ids=f?f[5]:(/^intervertebral disc/i.test(d.n)?['low_back_radicular_conservative','low_back_nonspecific']:[]);
  if(!fn&&!inj&&!ids.length)return '';
  let h='<div style="margin-top:8px;border-top:1px solid #273441;padding-top:6px;line-height:1.7;font-size:12.5px;color:#c9d4dc;'+(E?'direction:ltr;text-align:left':'')+'">';
@@ -206,7 +206,7 @@ function select(m){
  if(sel&&sel.material.emissive){sel.material.emissive.setHex(sel.userData.em)}
  sel=m;const info=document.getElementById('info');showAtt(m?META[m.userData.i]:null);
  document.getElementById('hide').style.display=m?'':'none';
- if(!m){info.innerHTML='<div class="hint">'+(LANG==='en'?'Nothing here. Try another spot.':'مفيش جزء هنا. جرّب مكان تاني.')+'</div>';return}
+ if(!m){info.innerHTML='<div class="hint">'+(LANG==='en'?'Nothing here. Try another spot.':'لا يوجد جزء هنا. جرّب مكانًا آخر.')+'</div>';return}
  m.userData.em=m.material.emissive.getHex();m.material.emissive.setHex(0x166534);
  const d=META[m.userData.i];const E=LANG==='en';const side=d.s==='L'?(E?'Left':'اليسار'):d.s==='R'?(E?'Right':'اليمين'):'';
  if(E){const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);info.innerHTML='<p id="ar" style="direction:ltr;text-align:left">'+cap(d.n)+'</p><div id="en" style="direction:ltr;text-align:left">'+(d.a||'')+'</div><div id="meta" style="direction:ltr;text-align:left">'+(GLE[d.g]||'')+(d.p?' (approximate schematic path)':'')+(d.r&&d.g==='muscle'?' | Region: '+d.r:'')+(side?' | Side: '+side:'')+'</div>'+muscleDetail(d);return}
@@ -220,8 +220,8 @@ document.getElementById('info').addEventListener('click',e=>{
  const first=(d.ab[i]||'').split(/(?<=[.!؟])\s/)[0];
  const ph=d.ph.map(p=>p[i]).filter(Boolean);
  box.innerHTML='<div style="margin-top:8px;padding:8px;border:1px solid #6b3b35;border-radius:10px;background:#160e0e"><b>'+d.n[i]+'</b><div style="margin-top:4px">'+first+'</div>'+(ph.length?'<div style="margin-top:6px;color:#93a4b1">'+(E?'Phases: ':'المراحل: ')+ph.join(' &rarr; ')+'</div>':'')
- +(window.parent!==window?'<div data-consult="'+d.n[i].replace(/"/g,'')+'" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#2a1a17;border:1px solid #d9a441;color:#f0d9a0;cursor:pointer;text-align:center;font-size:12.5px">'+(E?'Connect with a rehab specialist or a doctor, free, to help you':'اشترك مع متخصص تأهيل أو طبيب، مجانًا، وهيساعدك')+'</div>':'')
- +'<div style="margin-top:6px;font-size:11px;color:#d9a441">'+(E?'Educational only. Rehab must be planned by a qualified clinician.':'للتعليم فقط. خطة التأهيل لازم يحددها مختص.')+'</div></div>'});
+ +(window.parent!==window?'<div data-consult="'+d.n[i].replace(/"/g,'')+'" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#2a1a17;border:1px solid #d9a441;color:#f0d9a0;cursor:pointer;text-align:center;font-size:12.5px">'+(E?'Connect with a rehab specialist or a doctor, free, to help you':'تواصل مع متخصص تأهيل أو طبيب مجانًا، وسيساعدك')+'</div>':'')
+ +'<div style="margin-top:6px;font-size:11px;color:#d9a441">'+(E?'Educational only. Rehab must be planned by a qualified clinician.':'للتعليم فقط. يجب أن يحدد خطة التأهيل مختص.')+'</div></div>'});
 document.getElementById('hide').onclick=()=>{if(sel){sel.visible=false;select(null);document.getElementById('showall').style.display=''}};
 document.getElementById('showall').onclick=()=>{meshes.forEach(m=>{if(m.userData.grp!=='att')m.visible=true});document.getElementById('showall').style.display='none'};
 // UI
@@ -247,14 +247,14 @@ const INJMAP=[["supraspinatus|infraspinatus|teres minor|subscapularis", ["should
 const GLE={bone:'Bone',cart:'Cartilage / ligament',lig:'Cartilage / ligament',muscle:'Muscle',nerve:'Nervous system',brain:'Brain',vessel:'Blood vessel'};
 let LANG='ar';
 const I18N=[['#h1','التشريح ثلاثي الأبعاد','3D Anatomy'],['#hp','اسحب للدوران، وعجلة الماوس أو القرص بإصبعين للتكبير، واضغط على أي جزء لمعرفة اسمه.','Drag to rotate, scroll or pinch to zoom, tap any part to see its name.'],
-['#lt','جاري تحميل النموذج...','Loading model...'],['#tip','اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك','Drag: rotate | Right-drag or two fingers: pan'],
+['#lt','جارٍ تحميل النموذج...','Loading model...'],['#tip','اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك','Drag: rotate | Right-drag or two fingers: pan'],
 ['[data-g=muscle]','عضلي','Muscles'],['[data-g=bone]','عظمي','Bones'],['[data-g=cart]','غضاريف وأربطة','Cartilage & ligaments'],['[data-g=nerve]','عصبي','Nerves'],['[data-g=vessel]','أوعية دموية','Blood vessels'],
 ['[data-p=mus]','عضلي فقط','Muscles only'],['[data-p=bone]','عظمي فقط','Bones only'],['[data-p=nerv]','عصبي فقط','Nerves only'],['[data-p=vasc]','أوعية فقط','Vessels only'],
-['[data-v=f]','أمام','Front'],['[data-v=b]','خلف','Back'],['[data-v=s]','جنب','Side'],['#skin','شخصية ADAM','ADAM look'],['#spin','دوران تلقائي','Auto-rotate'],['#reset','إعادة ضبط','Reset'],
-['#hide','إخفاء الجزء ده','Hide this part'],['#showall','إظهار الكل','Show all'],['label[for],#op+*','','']].filter(x=>x[1]);
+['[data-v=f]','أمام','Front'],['[data-v=b]','خلف','Back'],['[data-v=s]','جانب','Side'],['#skin','شخصية ADAM','ADAM look'],['#spin','دوران تلقائي','Auto-rotate'],['#reset','إعادة ضبط','Reset'],
+['#hide','إخفاء هذا الجزء','Hide this part'],['#showall','إظهار الكل','Show all'],['label[for],#op+*','','']].filter(x=>x[1]);
 const H3=[['العرض','Display'],['الأجهزة','Systems'],['الجزء المحدد','Selected part']];
 const NOTE=['المحتوى تعليمي وليس بديلاً عن الطبيب.','Educational content, not a substitute for a physician.'];
-const HINT=['لسه مختارتش حاجة. اضغط على الجسم.','Nothing selected yet. Tap the body.'];
+const HINT=['لم تختر شيئًا بعد. اضغط على الجسم.','Nothing selected yet. Tap the body.'];
 function setLang(l){LANG=l;const E=l==='en';document.documentElement.lang=l;document.documentElement.dir=E?'ltr':'rtl';
  I18N.forEach(x=>{const el=document.querySelector(x[0]);if(el)el.textContent=E?x[2]:x[1]});
  document.querySelectorAll('.card h3').forEach(h=>{const t=H3.find(a=>a[0]===h.textContent||a[1]===h.textContent);if(t)h.textContent=E?t[1]:t[0]});
@@ -278,11 +278,11 @@ window.bioBlock=function(nm,E){
  const chips=(ids)=>ids.filter(id=>N[id]).map(id=>'<span data-ex="'+id+'" style="padding:5px 11px;border:1px solid #3a4b5c;border-radius:999px;background:#0f1822;font-size:12px;cursor:pointer">'+N[id][i]+'</span>').join('');
  let h='<div style="margin-top:10px;border-top:1px solid #273441;padding-top:8px;line-height:1.7;font-size:12.5px;color:#c9d4dc;'+(E?'direction:ltr;text-align:left':'')+'">';
  h+='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#3ee6ab;font-size:13.5px">'+(E?'Biomechanics':'البيوميكانيك')+'</b><span style="font-size:11px;border:1px solid #3a4b5c;border-radius:999px;padding:0 8px">'+(m.two?(E?'Two-joint muscle':'عضلة مفصلين'):(E?'One-joint muscle':'عضلة مفصل واحد'))+'</span></div>';
- h+=row(E?'In training':'شغلها في التمرين',T(m.act))+row(E?'Plane':'المستوى',T(m.plane))+row(E?'Most stretched when':'بتبقى مشدودة على الآخر',T(m.long));
- if(m.bias&&m.bias.length)h+='<div style="margin-top:6px"><b style="color:#e9eef2">'+(E?'How to target it':'تركّز عليها إزاي')+':</b><ul style="margin:4px 0 0;padding-inline-start:18px">'+m.bias.map(b=>'<li>'+b[i]+'</li>').join('')+'</ul></div>';
+ h+=row(E?'In training':'عملها في التمرين',T(m.act))+row(E?'Plane':'المستوى',T(m.plane))+row(E?'Most stretched when':'تكون في أقصى إطالة عندما',T(m.long));
+ if(m.bias&&m.bias.length)h+='<div style="margin-top:6px"><b style="color:#e9eef2">'+(E?'How to target it':'كيف تركّز عليها')+':</b><ul style="margin:4px 0 0;padding-inline-start:18px">'+m.bias.map(b=>'<li>'+b[i]+'</li>').join('')+'</ul></div>';
  const cl=chips(m.exL),cs=chips(m.exS);
- if(cl)h+='<div style="margin-top:8px"><b style="color:#e9eef2">'+(E?'Loads it while stretched':'بتحمّلها وهي مشدودة')+':</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px">'+cl+'</div></div>';
- if(cs)h+='<div style="margin-top:8px"><b style="color:#e9eef2">'+(E?'Loads it while shortened':'بتحمّلها وهي مقبوضة')+':</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px">'+cs+'</div></div>';
+ if(cl)h+='<div style="margin-top:8px"><b style="color:#e9eef2">'+(E?'Loads it while stretched':'تحمّلها وهي في وضع الإطالة')+':</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px">'+cl+'</div></div>';
+ if(cs)h+='<div style="margin-top:8px"><b style="color:#e9eef2">'+(E?'Loads it while shortened':'تحمّلها وهي في وضع الانقباض')+':</b><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px">'+cs+'</div></div>';
  h+='<button type="button" data-bio="m-'+m.id+'" style="margin-top:10px;background:#123a2f;color:#3ee6ab;border:1px solid #2a6b57;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer">'+(E?'Open in the biomechanics library':'افتح في مكتبة البيوميكانيك')+'</button>';
  return h+'</div>';
 };
@@ -323,7 +323,7 @@ document.getElementById('info').addEventListener('click',e=>{const b=e.target.cl
   sel=null;curSyn=o;const E=LANG==='en';
   const d={n:o.n,a:o.a,g:'muscle',at:o.at};showAtt(d);
   const info=document.getElementById('info');
-  const note='<div style="margin-top:6px;font-size:11.5px;color:#d9a441">'+(E?'This muscle has no 3D mesh in the model yet; its attachment areas are highlighted on the bones.':'العضلة دي مالهاش مجسّم في الموديل لسه، أماكن اتصالها بالعضم متلوّنة.')+'</div>';
+  const note='<div style="margin-top:6px;font-size:11.5px;color:#d9a441">'+(E?'This muscle has no 3D mesh in the model yet; its attachment areas are highlighted on the bones.':'لا يوجد لهذه العضلة مجسّم في النموذج بعد، وأماكن اتصالها بالعظم ملوّنة.')+'</div>';
   info.innerHTML=E?'<p id="ar" style="direction:ltr;text-align:left">'+o.n.charAt(0).toUpperCase()+o.n.slice(1)+'</p><div id="en" style="direction:ltr;text-align:left">'+o.a+'</div>'+note+muscleDetail(d)
    :'<p id="ar">'+o.a+'</p><div id="en">'+o.n+'</div>'+note+muscleDetail(d);
   focusOn(o.at);
@@ -341,7 +341,7 @@ document.getElementById('info').addEventListener('click',e=>{const b=e.target.cl
   const q=norm(document.getElementById('msq').value);const E=LANG==='en';
   let res=q?L.filter(o=>o.k.indexOf(q)!==-1).sort((x,y)=>(norm(x.n+' '+x.a).indexOf(q)===-1)-(norm(y.n+' '+y.a).indexOf(q)===-1)):POP.map(n=>L.find(o=>o.n.toLowerCase()===n)).filter(Boolean);
   res=res.slice(0,14);
-  box.innerHTML=res.length?res.map((o,j)=>'<div class="chip" data-ms="'+L.indexOf(o)+'">'+(E?o.n.charAt(0).toUpperCase()+o.n.slice(1):(o.a||o.n))+'</div>').join(''):'<div class="hint">'+(E?'No muscle with this name.':'مفيش عضلة بالاسم ده.')+'</div>';
+  box.innerHTML=res.length?res.map((o,j)=>'<div class="chip" data-ms="'+L.indexOf(o)+'">'+(E?o.n.charAt(0).toUpperCase()+o.n.slice(1):(o.a||o.n))+'</div>').join(''):'<div class="hint">'+(E?'No muscle with this name.':'لا توجد عضلة بهذا الاسم.')+'</div>';
  }
  document.getElementById('msq').addEventListener('input',render);
  document.getElementById('msr').addEventListener('click',e=>{const c=e.target.closest('[data-ms]');if(!c)return;const o=build()[+c.dataset.ms];if(o)pickItem(o)});

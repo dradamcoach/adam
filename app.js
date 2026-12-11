@@ -34630,7 +34630,7 @@ function openAnatomyViewer() {
   const ov = document.getElementById('anat-overlay');
   const fr = document.getElementById('anat-frame');
   if (!ov || !fr) return;
-  if (!fr.getAttribute('src')) fr.setAttribute('src', 'anatomy/?v=2');
+  if (!fr.getAttribute('src')) fr.setAttribute('src', 'anatomy/?v=3');
   ov.classList.remove('hidden');
   ov.style.display = 'flex';
   ensureExtraLibrary();
