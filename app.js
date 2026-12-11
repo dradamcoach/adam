@@ -10460,7 +10460,28 @@ function fillSportTemplatePicker() {
   refreshMyTemplateButtons();
 }
 
+function refreshTemplatePhoto() {
+  if (!coachSport || !sportTemplatePick) return;
+  let box = document.getElementById('tpl-photo');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'tpl-photo';
+    box.className = 'tpl-photo hidden';
+    coachSport.insertAdjacentElement('afterend', box);
+  }
+  const tpl = templateById(sportTemplatePick.value);
+  const sportId = (tpl && tpl.sport) || coachSport.value;
+  const url = sportId ? sportPhotoUrl(sportId) : null;
+  box.classList.toggle('hidden', !url);
+  if (!url) { box.innerHTML = ''; return; }
+  box.innerHTML = photoTag(url, 'tpl-photo-img');
+  const cap = document.createElement('span');
+  cap.textContent = tpl ? templateTitle(tpl) : sportName(sportId);
+  box.appendChild(cap);
+}
+
 function refreshMyTemplateButtons() {
+  refreshTemplatePhoto();
   if (!deleteMyTemplateBtn) return;
   const tpl = templateById(sportTemplatePick.value);
   deleteMyTemplateBtn.classList.toggle('hidden', !isMyTemplate(tpl));
@@ -11126,6 +11147,18 @@ function adamImgUrl(kind, key) {
   const k = String(key || '').toLowerCase().replace(/[\s-]+/g, '');
   const hit = list && list.find(function (x) { return x.replace(/_/g, '') === k.replace(/_/g, ''); });
   return hit ? 'adam-images/ad-' + kind + '-' + hit + '.jpg' : null;
+}
+/* صورة لكل نوع رياضة، وللرياضات اللي ملهاش صورة بنستخدم صورة نوعها */
+const SPORT_GROUP_IMG = { none: 'cat-functional', endurance: 'sp-marathon', team: 'sp-futsal', racket: 'sp-padel', combat: 'sp-kickboxing', strength: 'sp-powerlifting', athletics: 'sp-sprint', water: 'sp-water_polo', gymnastic: 'sp-calisthenics', winter: 'sp-skiing', other: 'sp-parkour' };
+function sportGroupPhotoUrl(group) {
+  return SPORT_GROUP_IMG[group] ? 'adam-images/ad-' + SPORT_GROUP_IMG[group] + '.jpg' : null;
+}
+function sportPhotoUrl(id) {
+  const sp = SPORTS.filter(function (x) { return x.id === id; })[0];
+  return adamImgUrl('sp', id) || (sp ? sportGroupPhotoUrl(sp.group) : null);
+}
+function photoTag(url, cls) {
+  return url ? '<img class="' + cls + '" src="' + url + '" alt="" loading="lazy" onerror="this.remove()">' : '';
 }
 function adamImgEl(kind, key, cls) {
   const url = adamImgUrl(kind, key);
@@ -23990,7 +24023,7 @@ let selectedSportGroup = '';
 
 function sportGroupIconMap() {
   const map = {};
-  SPORT_GROUP_KEYS.forEach(function (key) { map[key] = sportGroupIconSvg(key); });
+  SPORT_GROUP_KEYS.forEach(function (key) { map[key] = photoTag(sportGroupPhotoUrl(key), 'dial-photo') || sportGroupIconSvg(key); });
   return map;
 }
 
@@ -24158,7 +24191,9 @@ function renderMultiRows(container, keys, iconMap, labelFn, chosen, onPick) {
     const icon = document.createElement('span');
     icon.className = 'choice-icon';
     const art = iconMap[key];
-    if (typeof art === 'string' && art.charAt(0) === '<') icon.innerHTML = art;
+    const rowPhoto = container === obSportRows ? photoTag(sportPhotoUrl(key), 'choice-photo') : '';
+    if (rowPhoto) { icon.innerHTML = rowPhoto; icon.classList.add('has-photo'); }
+    else if (typeof art === 'string' && art.charAt(0) === '<') icon.innerHTML = art;
     else if (UI_ICONS[art]) icon.appendChild(iconSvg(art, 'ui-icon'));
     else icon.textContent = art;
     row.appendChild(icon);

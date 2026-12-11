@@ -226,3 +226,17 @@ body .axe-tx small, body .axe-go { color: #8b9592; }
 .photo-strip .ps-item.on .ps-img { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
 .card .photo-strip .ps-item span { font-size: 12px; font-weight: 700; line-height: 1.2; text-align: center; color: #8b9592; }
 .card .photo-strip .ps-item.on span { color: #22c55e; }
+
+/* صور الرياضات: دائرة نوع الرياضة، صفوف الرياضات في التسجيل، وصورة القالب عند المدرب */
+#sport-group-ring .dial-day:has(.dial-photo){padding:0;border:2px solid rgba(255,255,255,.08)}
+#sport-group-ring .dial-day span:has(.dial-photo){width:100%;height:100%;padding:0}
+.card .dial-day .dial-photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#sport-group-ring .dial-day.active:has(.dial-photo){border-color:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22),0 0 24px rgba(34,197,94,.45)}
+.dial-center-icon .dial-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #22c55e}
+.choice-icon.has-photo{width:48px;height:48px;min-width:48px;background:#12171b;overflow:hidden;border:2px solid rgba(255,255,255,.08)}
+.choice-icon.has-photo .choice-photo{width:100%;height:100%;object-fit:cover;display:block}
+.choice-row.selected .choice-icon.has-photo{background:#12171b;border-color:#22c55e}
+.tpl-photo{position:relative;margin:10px 0 12px;aspect-ratio:16/7;border-radius:18px;overflow:hidden;background:#12171b;border:1px solid rgba(255,255,255,.08)}
+.tpl-photo.hidden{display:none}
+.tpl-photo .tpl-photo-img{width:100%;height:100%;object-fit:cover;display:block}
+.tpl-photo span{position:absolute;inset:auto 0 0 0;padding:28px 14px 10px;background:linear-gradient(180deg,transparent,rgba(6,7,9,.92));color:#fff;font-weight:700;font-size:14px}
