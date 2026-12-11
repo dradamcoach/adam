@@ -35816,6 +35816,8 @@ let engReady = false;
 let engFirstRun = false;
 let engStats = null;
 /* الرئيسية الجديدة بتقرا نسب النهاردة من هنا (تمرين / أكل / مياه) */
+/* عدد كوبايات المية النهاردة والهدف، لحلقة المية في الرئيسية */
+window.__adamWater = function () { try { const g = waterGoal(); const d = Math.max(0, Math.min(g, Number(logDay().water) || 0)); return { done: d, goal: g }; } catch (e) { return null; } };
 window.__adamEng = function () { try { return (engStats && engStats.today && engStats.today.frac) ? { train: engStats.today.frac[1] || 0, food: engStats.today.frac[2] || 0, water: engStats.today.frac[4] || 0, a: engStats.today.a || 0 } : null; } catch (e) { return null; } };
 let engWearDays = {};
 let engRehabHistory = [];

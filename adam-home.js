@@ -14,8 +14,8 @@
     en: { plus: 'Discover', team: 'Your specialists', all: 'Contact', chat: 'Contact', disc: 'Explore your body', sub: '3D anatomy', bt: 'How your body moves', bp: 'Biomechanics made simple: why exercises get hard, good technique, and the mistakes that hurt.', bo: 'Open the library →', t: 'Muscles, bones and ligaments', p: 'Tap any muscle to see its origin, insertion and exercises.', open: 'Open anatomy →', 'coach': 'Coach', 'other': 'Specialist', fb: 'Send us feedback' }
   };
   var RL = {
-    ar: { ready: 'الجاهزية', nutri: 'التغذية', effort: 'المجهود' },
-    en: { ready: 'Readiness', nutri: 'Nutrition', effort: 'Effort' }
+    ar: { train: 'التمرين', nutri: 'التغذية', water: 'المية' },
+    en: { train: 'Training', nutri: 'Nutrition', water: 'Water' }
   };
   var GROUPS = [
     ['coach', ['coach'], 'المدربون', 'Coaches'],
@@ -96,13 +96,16 @@
   function ringsCard() {
     var l = lang(), rl = RL[l], eng = null;
     try { eng = window.__adamEng && window.__adamEng(); } catch (e) { eng = null; }
-    var ready = state.sum.ready;
+    /* الحلقات زي التصميم الجديد: التمرين والتغذية والمية */
     var food = eng ? Math.round(eng.food * 100) : Math.min(100, Math.round(((state.sum.foodCount || 0) / 4) * 100));
     var eff = eng ? Math.round(eng.train * 100) : 0;
+    var wt = null; try { wt = window.__adamWater && window.__adamWater(); } catch (e) { wt = null; }
+    var wat = wt && wt.goal ? Math.min(100, Math.round((wt.done / wt.goal) * 100)) : (eng ? Math.round(eng.water * 100) : 0);
+    var watTxt = wt && wt.goal ? (wt.done + '/' + wt.goal) : (wat + '%');
     var items = [
-      ['ready', ready == null ? 0 : ready, ready == null ? '--' : String(ready), '#27e3a1', 'today'],
-      ['nutri', food, food + '%', '#4aa8ff', 'food'],
-      ['effort', eff, eff + '%', '#ff9f43', 'mytrain']
+      ['train', eff, eff + '%', '#27e3a1', 'mytrain'],
+      ['nutri', food, food + '%', '#ff9f43', 'food'],
+      ['water', wat, watTxt, '#4aa8ff', 'water']
     ];
     var c = el('div', 'av2-rings');
     items.forEach(function (it) {
@@ -116,6 +119,7 @@
   }
   function goTile(k) {
     if (k === 'daysum') { if (window.adamDaySummary) window.adamDaySummary(); return; }
+    if (k === 'water') { var nb = document.getElementById('ctab-nutrition'); if (nb) { nb.click(); window.scrollTo(0, 0); return; } openPlus('food'); return; }
     if (k === 'mytrain') { var tb = document.getElementById('ctab-training'); if (tb) { tb.click(); window.scrollTo(0, 0); return; } openPlus('plan'); return; }
     openPlus(k);
   }
@@ -328,7 +332,7 @@
       if (r.offsetParent !== null && !state.loaded && !state.loading) load();
       if (r.offsetParent !== null) {
         refreshSum();
-        var e = window.__adamEng && window.__adamEng(); var sig = e ? [e.train, e.food].join('/') : '';
+        var e = window.__adamEng && window.__adamEng(); var w = null; try { w = window.__adamWater && window.__adamWater(); } catch (x) { w = null; } var sig = (e ? [e.train, e.food].join('/') : '') + '|' + (w ? w.done + '/' + w.goal : '');
         if (sig !== state.sig) { state.sig = sig; render(); }
       }
     } catch (e) { /* تجاهل */ }
