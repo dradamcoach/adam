@@ -33375,7 +33375,7 @@ function tipIndexFor(stamp, count) {
 
 async function loadTips() {
   if (tipsLib) return tipsLib;
-  const res = await fetch('tips.json?v=1', { cache: 'no-cache' });
+  const res = await fetch('tips.json?v=2', { cache: 'no-cache' });
   const body = await res.json();
   tipsLib = (body && Array.isArray(body.tips)) ? body.tips.filter(function (x) { return x && x.ar; }) : [];
   return tipsLib;
