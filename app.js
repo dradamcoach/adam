@@ -8216,8 +8216,18 @@ async function loadAdherence() {
           plusInfo = { days: recent.length, last: last && last.score != null ? last.score : null, lastDate: cks.length ? cks[cks.length - 1] : '', pain: lastPain ? lastPain.level : null };
         }
       } catch (e) { plusInfo = null; }
+      /* بيانات الساعة (adam-health-sync.js): نوم أقل أو نبض راحة أعلى من المعتاد 3 أيام متتالية */
+      let watchFlags = null;
+      try {
+        if (typeof window.__adamHealthFlag === 'function') {
+          const wd = await getDoc(doc(db, 'wearables', email));
+          const wh = wd.exists() ? (wd.data() || {}).health : null;
+          if (wh) watchFlags = window.__adamHealthFlag(wh);
+        }
+      } catch (e) { watchFlags = null; }
       rows.push({
         email: email,
+        watch: watchFlags,
         name: clientDoc.data().name || email,
         sport: clientDoc.data().sport || '',
         waiting: waiting[email] || 0,
@@ -8248,7 +8258,7 @@ async function loadAdherence() {
 }
 
 function adhNeedsAttention(row) {
-  return row.stats.state !== 'active' || row.waiting > 0;
+  return row.stats.state !== 'active' || row.waiting > 0 || !!(row.watch && row.watch.length);
 }
 
 const ADH_FILTERS = ['attention', 'all', 'active'];
@@ -8370,6 +8380,13 @@ function adherenceCard(row) {
       flag.appendChild(document.createTextNode(' ' + healthName(h)));
     });
     item.appendChild(flag);
+  }
+
+  if (row.watch && row.watch.length) {
+    const wf = document.createElement('div');
+    wf.className = 'adh-health';
+    wf.textContent = (lang === 'en' ? 'Watch: ' : 'الساعة: ') + row.watch.join(' · ');
+    item.appendChild(wf);
   }
 
   const sub = document.createElement('div');
