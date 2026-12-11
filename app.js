@@ -986,6 +986,8 @@ const TEXT = {
     hero2_title: 'برنامجك. من متخصص حقيقي.',
     hero2_title_a: 'برنامجك.',
     hero2_title_b: 'من متخصص حقيقي.',
+    hero2_login_btn: 'لدي حساب بالفعل',
+    hero2_step_1: 'هدفك', hero2_step_2: 'برنامجك', hero2_step_3: 'متابعتك', hero2_step_4: 'نتيجتك',
     hero2_sub: 'تمرين · تأهيل · تغذية · استشارة طبية',
     hero2_demo_btn: 'شوف برنامج نموذجي',
     hero2_trust_1: 'متخصصين حقيقيين',
@@ -3760,6 +3762,8 @@ const TEXT = {
     hero2_title: 'Your program. From a real specialist.',
     hero2_title_a: 'Your program.',
     hero2_title_b: 'From a real specialist.',
+    hero2_login_btn: 'I already have an account',
+    hero2_step_1: 'Your goal', hero2_step_2: 'Your program', hero2_step_3: 'Your follow-up', hero2_step_4: 'Your result',
     hero2_sub: 'Training · Rehab · Nutrition · Medical advice',
     hero2_demo_btn: 'See a sample program',
     hero2_trust_1: 'Real specialists',
@@ -22898,6 +22902,14 @@ if (document.getElementById('hero2-demo-btn')) {
   document.getElementById('hero2-demo-btn').addEventListener('click', function () {
     const target = document.querySelector('.team-strip');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+/* زرار «لدي حساب بالفعل» في أول الصفحة بيفتح شاشة الدخول */
+if (document.getElementById('hero2-login-btn')) {
+  document.getElementById('hero2-login-btn').addEventListener('click', function () {
+    loginMessage.textContent = '';
+    showScreen(loginScreen);
   });
 }
 
