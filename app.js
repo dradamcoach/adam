@@ -35048,7 +35048,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js?v=f6').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f7').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
