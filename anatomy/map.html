@@ -189,7 +189,7 @@ var BIOOPEN=true;
 var REG={};
 /* تمارين كل عضلة: ملف صغير لكل عضلة (map/ex) فيه التمارين وشرحها، وصور مصغّرة ثابتة (map/th) */
 var EX={},EXL={},SHOWALL={};
-var BMP=null;function loadBm(){if(!BMP)BMP=fetch('map/ex/_bm.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){BMP=j;return j}).catch(function(){BMP=null});return BMP}
+var BMP=null;function loadBm(){if(!BMP)BMP=fetch('map/bm.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){BMP=j;return j}).catch(function(){BMP=null});return BMP}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadEx(m){
  loadBm();

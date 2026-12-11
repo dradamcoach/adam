@@ -167,5 +167,5 @@ js += '// القيمة "نمط|c" تعني تمرينًا مركّبًا (أكث
 js += 'export const BIOMECH_PATTERNS = ' + JSON.stringify(P, null, 0).replace(/\],"/g, '],\n"') + ';\n';
 js += 'export const EXERCISE_BIOMECH = ' + JSON.stringify(out).replace(/,"/g, ',\n"') + ';\n';
 fs.writeFileSync('library/exercise-biomech.js', js);
-fs.writeFileSync('anatomy/map/ex/_bm.json', JSON.stringify(P));
+fs.writeFileSync('anatomy/map/bm.json', JSON.stringify(P));
 console.log(Object.keys(out).length, 'of', L.length, JSON.stringify(cnt));
