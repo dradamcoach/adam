@@ -40,6 +40,12 @@
 #adam-v2 .av2-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 6px 13px; border-radius: 22px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); color: var(--ink); cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset; font-family: inherit; }
 #adam-v2 .av2-tile svg { width: 26px; height: 26px; color: #3ef0b0; }
 #adam-v2 .av2-tile span { font-size: 12.5px; }
+/* «كل المربعات»: مربعات ADAM+ بنفس مقاس ومسافات مربعات الرئيسية اللي فوقها،
+   عشان الاتنين يبانوا شبكة واحدة (زرار الكارت العام كان بيدّيها margin-top 10px) */
+.card #adam-v2 button.av2-tile { margin: 0; width: auto; padding: 15px 6px 12px; border-radius: 24px; }
+#adam-v2 .av2-tile svg { color: var(--brand); }
+#adam-v2 .av2-tile span { font-size: 11.5px; font-weight: 700; line-height: 1.25; text-align: center; }
+#adam-v2 .av2-more .av2-grid { margin-top: 10px; }
 
 /* الدوائر الثلاث */
 #adam-v2 .av2-rings { display: flex; gap: 6px; padding: 18px 10px 14px; border-radius: 26px; border: 1px solid rgba(255,255,255,.1); background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); box-shadow: 0 1px 0 rgba(255,255,255,.12) inset; margin-bottom: 4px; }
@@ -395,7 +401,7 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 #adam-v2 > .av2-search { margin: 6px 0 12px; }
 #adam-v2 > .av2-rings { margin-bottom: 12px; }
 
-#adam-v2 .av2-more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 10px 0 4px; padding: 13px; border-radius: 16px; border: 1px dashed rgba(255,255,255,.18); background: rgba(255,255,255,.03); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+#adam-v2 .av2-more-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 10px 0 4px; padding: 13px; border-radius: 16px; border: 1px solid rgba(255,255,255,.10); background: #12171b; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 #adam-v2 .av2-more-btn svg { width: 18px; height: 18px; transition: transform .25s ease; }
 #adam-v2 .av2-more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 #adam-v2 .av2-more { display: none; }
