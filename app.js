@@ -7445,6 +7445,11 @@ async function routeUser(user) {
     } else {
       showScreen(clientScreen);
       renderTrialBanner(clientData);
+      /* بيانات العميل اللي قريناها هنا بتتحط على طول: الاسم والتحية وكارت أول أسبوع
+         مايستنوش قراية تانية لنفس المستند (كانت أحيانًا بترجع فاضية فالتحية تبقى "أهلًا بيك") */
+      clientSeed = { email: email, data: clientData };
+      clientName = clientData.name || '';
+      clientRecord = clientData;
       loadClient(email);
     }
   }
@@ -15509,6 +15514,7 @@ async function startPersonalClient() {
 }
 
 let loadClientRetried = false;
+let clientSeed = null;
 async function loadClient(email) {
   clientEmail = email;
   progress.textContent = t('loading');
@@ -15524,10 +15530,12 @@ async function loadClient(email) {
       getDoc(doc(db, 'clients', email))
     ]);
 
-    clientSport = (meDoc.exists() && meDoc.data().sport) ? meDoc.data().sport : '';
-    clientName = (meDoc.exists() && meDoc.data().name) ? meDoc.data().name : '';
+    const meData = meDoc.exists() ? meDoc.data()
+      : ((clientSeed && clientSeed.email === email) ? clientSeed.data : null);
+    clientSport = (meData && meData.sport) ? meData.sport : '';
+    clientName = (meData && meData.name) ? meData.name : '';
     // بيانات العميل الأساسية — الرئيسية والمساعد الذكي بيقروا منها
-    clientRecord = meDoc.exists() ? meDoc.data() : null;
+    clientRecord = meData;
     brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || COACH_EMAIL).toLowerCase());
     /* لغة العميل بتتحفظ عشان فريق الذكاء الاصطناعي يكتبله بلغته */
     if (!previewMode && clientRecord && clientRecord.lang !== lang) saveClientLang(email);
