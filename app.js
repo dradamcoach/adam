@@ -22934,12 +22934,13 @@ window.addEventListener('scroll', updateStickyCta, { passive: true });
  * والمكتوب تحته اسم الدور مش اسم شخص.
  * كله SVG جوه الصفحة، يعني مفيش أي ملف بيتحمّل من النت.
  */
+/* صور شخصية ADAM لكل تخصص في قسم «فريق كامل وراك» */
 const TEAM_FIGURES = [
-  { key: 'coach',     c1: '#22c55e', c2: '#15803d', labelKey: 'role_coach',     pillar: 'training' },
-  { key: 'rehab',     c1: '#f97316', c2: '#c2410c', labelKey: 'role_rehab',     pillar: 'rehab' },
-  { key: 'nutrition', c1: '#38bdf8', c2: '#0369a1', labelKey: 'role_nutrition', pillar: 'nutrition' },
-  { key: 'doctor',    c1: '#a78bfa', c2: '#6d28d9', labelKey: 'role_doctor',    pillar: 'medical' },
-  { key: 'psych',     c1: '#f472b6', c2: '#be185d', labelKey: 'role_psych',     pillar: 'medical' }
+  { key: 'coach',     c1: '#22c55e', c2: '#15803d', labelKey: 'role_coach',     pillar: 'training', photo: 'assets/team/training.jpg' },
+  { key: 'rehab',     c1: '#f97316', c2: '#c2410c', labelKey: 'role_rehab',     pillar: 'rehab', photo: 'assets/team/rehab.jpg' },
+  { key: 'nutrition', c1: '#38bdf8', c2: '#0369a1', labelKey: 'role_nutrition', pillar: 'nutrition', photo: 'assets/team/nutrition.jpg' },
+  { key: 'doctor',    c1: '#a78bfa', c2: '#6d28d9', labelKey: 'role_doctor',    pillar: 'medical', photo: 'assets/team/medical.jpg' },
+  { key: 'psych',     c1: '#f472b6', c2: '#be185d', labelKey: 'role_psych',     pillar: 'medical', photo: 'assets/team/psych.jpg' }
 ];
 
 /*
