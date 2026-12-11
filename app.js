@@ -12117,21 +12117,8 @@ ctabConsult.addEventListener('click', function () {
   loadClientConsult();
 });
 
-/* الأقسام اللي مالهاش زرار في الشريط اللي تحت بتفتح من مربعات الرئيسية —
-   فلازم يبقى فيها «رجوع» واضح فوق بدل ما العميل يدوّر على الرئيسية */
-['client-store', 'client-consult', 'client-activity', 'client-classes', 'client-physio'].forEach(function (id) {
-  const panel = document.getElementById(id);
-  if (!panel || panel.querySelector(':scope > .nav-back')) return;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'link nav-back';
-  btn.setAttribute('data-t', 'back_simple');
-  btn.textContent = t('back_simple');
-  btn.addEventListener('click', function () {
-    navBack(function () { setClientMode('home'); });
-  });
-  panel.insertBefore(btn, panel.firstChild);
-});
+/* الأقسام اللي بتفتح من مربعات الرئيسية (المتجر، الاستشارة، نشاطي، الكلاس، العلاج الطبيعي)
+   كان فيها زرارين «رجوع» فوق بعض. كفاية «رجوع» واحد من ensureClientBackBars اللي بيرجّع للرئيسية. */
 
 
 /* ============================================================
