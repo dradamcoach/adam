@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* مؤقت للفحص: بيظهر الأخطاء بس لو الرابط فيه adamdebug */
+(function(){if(!/adamdebug/.test(location.search))return;var q=[];function show(m){q.push(String(m).slice(0,400));var b=document.body;if(!b)return;var d=document.getElementById('__dbg');if(!d){d=document.createElement('pre');d.id='__dbg';d.setAttribute('role','log');d.style.cssText='position:fixed;top:0;left:0;right:0;max-height:45vh;overflow:auto;z-index:99999;background:#400;color:#fff;font:11px monospace;white-space:pre-wrap;margin:0;padding:4px';b.appendChild(d);}d.textContent=q.join('\n');}
+addEventListener('error',function(e){show('ERR '+e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);});
+addEventListener('unhandledrejection',function(e){var r=e.reason;show('REJ '+(r&&(r.code||'')+' '+(r.message||r))+' '+(r&&r.stack?r.stack.split('\n')[1]:''));});
+['error','warn'].forEach(function(k){var o=console[k];console[k]=function(){try{show(k.toUpperCase()+' '+[].map.call(arguments,function(a){return a&&a.message?a.message:String(a);}).join(' '));}catch(x){}return o.apply(console,arguments);};});
+addEventListener('DOMContentLoaded',function(){show('debug on');});})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ADAM</title>
