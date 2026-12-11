@@ -1109,7 +1109,15 @@ function handlePush_(body) {
             tag: String(note.type || 'adam'),
             lang: L
           },
-          webpush: { headers: { Urgency: 'high', TTL: '86400' } }
+          webpush: { headers: { Urgency: 'high', TTL: '86400' } },
+          /* تطبيق ADAM على أندرويد: أولوية عالية حتى يصل والهاتف في وضع توفير الطاقة،
+             والتطبيق نفسه يعرض الإشعار (AdamMessagingService) */
+          android: { priority: 'HIGH', ttl: '86400s' },
+          /* تطبيق ADAM على الآيفون: أبل لا تعرض رسالة بيانات فقط، فنرسل نص التنبيه صراحةً */
+          apns: {
+            headers: { 'apns-priority': '10' },
+            payload: { aps: { alert: { title: String(text.t || 'ADAM'), body: String(text.b || '') }, sound: 'default' } }
+          }
         }
       })
     });
