@@ -11039,8 +11039,17 @@ async function ensureLibraryImagesLoaded() {
   }
 }
 
+// صور جاهزة لقوالب التأهيل (كروت ADAM من الدرايف) — تظهر لو المدرب مرفعش صورة بنفسه
+const REHAB_STATIC_PHOTOS = new Set(['ankle_chronic_instability','ankle_lateral_sprain','ankle_post_fracture_return','calf_strain','elbow_medial_epicondylalgia','groin_adductor_strain','hamstring_proximal_tendinopathy','hamstring_strain','hip_fai_conservative','knee_acl_postop','knee_itb_syndrome','knee_meniscus_nonop','knee_oa','knee_patellofemoral','low_back_nonspecific','low_back_radicular_conservative','neck_cervicogenic_headache_conservative','plantar_fasciitis','quad_strain','shin_splints','shoulder_ac_joint_sprain','shoulder_instability_nonop','shoulder_subacromial_pain','si_joint_dysfunction','thoracic_stiffness_posture','wrist_carpal_tunnel_conservative','wrist_de_quervain']);
+
 function libraryImageFor(key) {
-  return (libraryImagesMap[key] && libraryImagesMap[key].photo) || '';
+  const uploaded = (libraryImagesMap[key] && libraryImagesMap[key].photo) || '';
+  if (uploaded) return uploaded;
+  if (key && key.indexOf('rehab_') === 0) {
+    const rid = key.slice(6);
+    if (REHAB_STATIC_PHOTOS.has(rid)) return 'media-rehab/' + rid + '.jpg';
+  }
+  return '';
 }
 
 function pickLibraryImage(key) {
@@ -22704,7 +22713,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=9').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=10').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);

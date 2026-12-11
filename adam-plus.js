@@ -2213,10 +2213,13 @@ const REHAB_FLAGS = [
   ['unwell', 'حرارة أو تعب عام مع الألم', 'Fever or feeling generally unwell with the pain'],
   ['trauma', 'بدأ الألم بعد حادث أو سقطة قوية', 'Pain started after a significant fall or accident']
 ];
+// صورة توضيحية لمكان الألم (كروت ADAM من الدرايف)
+const REHAB_AREA_PHOTOS = new Set(['knee', 'low_back', 'ankle', 'hamstring', 'foot', 'elbow', 'shoulder', 'neck', 'hip']);
 function viewRehab(body) {
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
   let h = '<div class="ap-sec"><b>' + esc(L('تقييم سريع للألم', 'Quick pain check')) + '</b></div><div class="ap-card ap-form">';
   h += '<div class="ap-q"><b>' + esc(L('أين الألم؟', 'Where does it hurt?')) + '</b>' + chips(INJURY_AREAS.map((a) => [a[0], L(a[1], a[2])]), d.area, 'ra') + '</div>';
+  if (REHAB_AREA_PHOTOS.has(d.area)) h += '<img class="ap-rarea" src="media-rehab/area-' + d.area + '.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin:8px auto 4px;background:#0d1215">';
   h += '<div class="ap-q"><b>' + esc(L('شدة الألم الآن (0 إلى 10): ', 'Pain level now (0 to 10): ')) + '<span id="ap-pv">' + d.level + '</span></b><input type="range" id="ap-pl" min="0" max="10" value="' + d.level + '"></div>';
   h += '<div class="ap-q"><b>' + esc(L('بدأ من متى؟', 'Since when?')) + '</b>' + chips([['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]], d.since, 'rs') + '</div>';
   h += '<div class="ap-q"><b>' + esc(L('هل يحدث شيء من هذه؟', 'Any of these?')) + '</b>' + REHAB_FLAGS.map((f) => '<label class="ap-task"><input type="checkbox" data-flag="' + f[0] + '"' + (d.flags[f[0]] ? ' checked' : '') + '><span>' + esc(L(f[1], f[2])) + '</span></label>').join('') + '</div>';
