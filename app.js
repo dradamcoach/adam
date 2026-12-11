@@ -7328,7 +7328,6 @@ function showEmptyArt(anchorEl, name, id) {
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
 async function routeUser(user) {
-  lcDbg('routeUser ' + (user ? 'in' : 'out'));
   if (!user) {
     currentProviderEmail = '';
     currentProviderSpecialty = '';
@@ -7444,7 +7443,6 @@ async function routeUser(user) {
     } else if (clientData.trialStartedAt && isTrialExpired(clientData) && !accessOverrideActive(clientData)) {
       showAccessLocked('trial', email);
     } else {
-      lcDbg('route client');
       showScreen(clientScreen);
       renderTrialBanner(clientData);
       loadClient(email);
@@ -15511,19 +15509,20 @@ async function startPersonalClient() {
 }
 
 let loadClientRetried = false;
-function lcDbg(m) { if (window.__adamDbg) console.warn('LC ' + Math.round(performance.now()) + ' ' + m); }
 async function loadClient(email) {
-  lcDbg('start');
   clientEmail = email;
   progress.textContent = t('loading');
   touchClientActivity(email);
   try {
-    const workoutDoc = await getDoc(doc(db, 'workouts', email)); lcDbg('w');
-    const progressDoc = await getDoc(doc(db, 'progress', email)); lcDbg('p');
-    const rehabDoc = await getDoc(doc(db, 'rehab', email)); lcDbg('r');
-    const nutritionDoc = await getDoc(doc(db, 'nutrition', email)); lcDbg('n');
-    const activityDoc = await getDoc(doc(db, 'activity', email)); lcDbg('a');
-    const meDoc = await getDoc(doc(db, 'clients', email)); lcDbg('me ' + (meDoc.exists() ? 'y' : 'n'));
+    /* الست قراءات مع بعض بدل واحدة ورا التانية: الاسم والتحية بيظهروا أسرع */
+    const [workoutDoc, progressDoc, rehabDoc, nutritionDoc, activityDoc, meDoc] = await Promise.all([
+      getDoc(doc(db, 'workouts', email)),
+      getDoc(doc(db, 'progress', email)),
+      getDoc(doc(db, 'rehab', email)),
+      getDoc(doc(db, 'nutrition', email)),
+      getDoc(doc(db, 'activity', email)),
+      getDoc(doc(db, 'clients', email))
+    ]);
 
     clientSport = (meDoc.exists() && meDoc.data().sport) ? meDoc.data().sport : '';
     clientName = (meDoc.exists() && meDoc.data().name) ? meDoc.data().name : '';
@@ -15543,11 +15542,9 @@ async function loadClient(email) {
     clientWeekCoach = clientWeek;
     clientNutritionCoach = clientNutrition;
     await loadSelfProgram(email);
-    lcDbg('self');
     applySelfProgram();
     if (previewMode && !personalMode) applyPreviewDemo();
-    await physioLoadClient(email); lcDbg('physio');
-
+    await physioLoadClient(email);
     // العلامات القديمة كانت أرقام تخص القائمة الواحدة؛ بنحولها لقسم "التمرين الأساسي"
     const rawDone = (progressDoc.exists() && progressDoc.data().date === today)
       ? (progressDoc.data().done || [])
@@ -15625,7 +15622,6 @@ async function loadClient(email) {
     showClientNutrition();
     showClientActivity();
     refreshClientConsultBadge();
-    lcDbg('done');
     loadClientRetried = false;
   } catch (error) {
     progress.textContent = t('problem') + error.message;
