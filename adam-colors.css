@@ -250,3 +250,5 @@ body .axe-tx small, body .axe-go { color: #8b9592; }
 img.icon-photo.home-tile-icon,
 img.icon-photo.home-card-icon { width:40px; height:40px; border-radius:12px; object-fit:cover; filter:none; flex:0 0 auto; display:block; }
 #clients-screen img.icon-photo.home-tile-icon { filter:none; }
+/* رسومات ADAM فيها جسم كامل، فبنكبّرها شوية في المربعات عشان تبان */
+img.icon-photo.home-tile-icon[src^="adam-icons/"] { width:54px; height:54px; border-radius:14px; }
