@@ -68,6 +68,11 @@ a.lnk{margin-inline-start:auto;color:var(--ac);font-size:13.5px;text-decoration:
 .exc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .exc span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--bd);color:var(--mut)}
 .exc span.p{border-color:var(--ac);color:var(--ac)}
+.exl2{margin-top:12px;font-size:12.5px;color:var(--mut)}
+.exl2+.exc{margin-top:6px}
+.bmd{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:14px;line-height:1.75}
+.bmd dt{color:var(--mut);white-space:nowrap}.bmd dd{margin:0}
+@media(max-width:420px){.bmd{grid-template-columns:1fr;gap:0}.bmd dt{margin-top:6px}}
 .excr{margin-top:14px;font-size:11.5px;color:var(--mut)}
 footer{margin-top:14px;color:var(--mut);font-size:11.5px;text-align:center}
 @media(max-width:820px){#wrap{flex-direction:column}#side{width:100%}#stage{width:100%}}
@@ -184,9 +189,11 @@ var BIOOPEN=true;
 var REG={};
 /* تمارين كل عضلة: ملف صغير لكل عضلة (map/ex) فيه التمارين وشرحها، وصور مصغّرة ثابتة (map/th) */
 var EX={},EXL={},SHOWALL={};
+var BMP=null;function loadBm(){if(!BMP)BMP=fetch('map/ex/_bm.json?v=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){BMP=j;return j}).catch(function(){BMP=null});return BMP}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadEx(m){
- if(!EXL[m])EXL[m]=fetch('map/ex/'+encodeURIComponent(m)+'.json?v=1').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(l){EX[m]=l;return l}).catch(function(e){delete EXL[m];EX[m]=null;throw e});
+ loadBm();
+ if(!EXL[m])EXL[m]=fetch('map/ex/'+encodeURIComponent(m)+'.json?v=2').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(l){EX[m]=l;return l}).catch(function(e){delete EXL[m];EX[m]=null;throw e});
  return EXL[m]}
 function thumb(e){return e.sv?'../'+e.img:'map/th/'+e.id+'.webp'}
 function exList(m){
@@ -198,21 +205,31 @@ function exList(m){
  h+='</div>';
  if(n<l.length)h+='<button class="exmore" data-all="'+esc(m)+'">عرض كل التمارين ('+l.length+')</button>';
  return h}
+function bmHtml(e){
+ if(!e.bm||!BMP||typeof BMP.then==='function')return '';
+ var k=e.bm.split('|'),t=BMP[k[0]];if(!t)return '';
+ var r=[['نمط الحركة',t[0]]];
+ if(k[1])r.push(['نوع التمرين',k[1]==='i'?'عزل: يعمل فيه مفصل واحد أساسًا.':'مركّب: تعمل فيه أكثر من مفصل.']);
+ r.push(['حركة المفاصل',t[1]],['المستوى الحركي',t[2]]);
+ if(t[3]&&t[3]!=='—')r.push(['السلسلة الحركية',t[3]]);
+ r.push(['نوع الانقباض',t[4]]);
+ return '<h4>الميكانيكا الحيوية وعلم الحركة</h4><dl class="bmd">'+r.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl>'}
 function mName(id){return REG[id]?REG[id].label_ar:id}
 function openEx(m,id){
  var e=(EX[m]||[]).filter(function(x){return x.id===id})[0];if(!e)return;
  var b=$('exb'),h='<button id="exx" type="button">إغلاق</button>';
  h+='<div class="exm'+(e.sv?' sv':'')+'"><img alt="'+esc(e.ar)+'" src="'+esc('../'+e.img)+'"'+(e.sv?'':' style="background:url('+esc(thumb(e))+') center/contain no-repeat"')+'></div>';
- h+='<h3>'+esc(e.ar)+'</h3><div class="exe">'+esc(e.en)+'</div><div class="exc">';
- e.p.forEach(function(x){h+='<span class="p">'+esc(mName(x))+'</span>'});
- e.s.forEach(function(x){h+='<span>'+esc(mName(x))+'</span>'});
- h+='</div>';
+ h+='<h3>'+esc(e.ar)+'</h3><div class="exe">'+esc(e.en)+'</div>';
+ if(e.p.length)h+='<div class="exl2">العضلات العاملة</div><div class="exc">'+e.p.map(function(x){return '<span class="p">'+esc(mName(x))+'</span>'}).join('')+'</div>';
+ if(e.s.length)h+='<div class="exl2">العضلات المساعدة</div><div class="exc">'+e.s.map(function(x){return '<span>'+esc(mName(x))+'</span>'}).join('')+'</div>';
+ h+=bmHtml(e);
  if(e.how)h+='<h4>طريقة الأداء</h4><p>'+esc(e.how)+'</p>';
  function ul(t,a){if(!a||!a.length)return '';return '<h4>'+t+'</h4><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
  h+=ul('نصائح أثناء الأداء',e.cues)+ul('أخطاء شائعة',e.err);
  if(e.sv&&(e.src==='ek'||e.src==='wg'))h+='<p class="excr">الرسم من '+(e.src==='ek'?'Everkinetic':'Workout Guide')+'، بترخيص CC BY-SA 4.0.</p>';
  b.innerHTML=h;$('exx').onclick=closeEx;
- $('exs').classList.add('on');b.scrollTop=0}
+ $('exs').classList.add('on');b.scrollTop=0;
+ if(e.bm&&BMP&&typeof BMP.then==='function')BMP.then(function(){if($('exs').classList.contains('on')&&$('exb').querySelector('h3')&&$('exb').querySelector('h3').textContent===e.ar&&!$('exb').querySelector('.bmd')){var st=$('exb').scrollTop;openEx(m,id);$('exb').scrollTop=st}})}
 function closeEx(){$('exs').classList.remove('on')}
 document.getElementById('exs').addEventListener('click',function(e){if(e.target===this)closeEx()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEx()});
