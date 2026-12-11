@@ -78,10 +78,11 @@ footer{margin-top:14px;color:var(--mut);font-size:11.5px;text-align:center}
 @media(max-width:820px){#wrap{flex-direction:column}#side{width:100%}#stage{width:100%}}
 </style></head>
 <body><div id="app">
-<header><h1>خريطة الجسم</h1><p>رسم ADAM: العضلات والعظام والأعصاب، من الأمام ومن الخلف. اضغط على أي جزء.</p></header>
+<header><h1>خريطة الجسم</h1><p>رسم ADAM: العضلات والعظام والأعصاب، من الأمام ومن الخلف، للذكر والأنثى. اضغط على أي جزء.</p></header>
 <div class="bar">
  <div class="seg" id="sys"><button data-s="muscles" class="on">العضلات</button><button data-s="bones">العظام</button><button data-s="nerves">الأعصاب</button></div>
  <div class="seg" id="view"><button data-v="front" class="on">أمام</button><button data-v="back">خلف</button></div>
+ <div class="seg" id="sex"><button data-x="male" class="on">ذكر</button><button data-x="female">أنثى</button></div>
  <a class="lnk" id="go3d" href="./">المجسم 3D</a>
 </div>
 <div id="wrap">
@@ -234,20 +235,20 @@ function closeEx(){$('exs').classList.remove('on')}
 document.getElementById('exs').addEventListener('click',function(e){if(e.target===this)closeEx()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEx()});
 
-var S={sys:'muscles',view:'front',sel:''},CACHE={};
+var S={sys:'muscles',view:'front',sex:'male',sel:''},CACHE={};
 var $=function(i){return document.getElementById(i)};
 function get(u){if(!CACHE[u])CACHE[u]=fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});return CACHE[u]}
 fetch('../muscle-map/regions.json').then(function(r){return r.json()}).then(function(j){(j.muscles||[]).forEach(function(m){REG[m.svg_id||m.id]=m});info()}).catch(function(){});
 function draw(){
  document.body.className='sys-'+S.sys;
- $('body').src='../muscle-map/body-male-'+S.view+'.jpg';
+ $('body').src='../muscle-map/body-'+S.sex+'-'+S.view+'.jpg';
  $('mus').style.display=S.sys==='muscles'?'':'none';
  $('bon').style.display=S.sys!=='muscles'?'':'none';
  $('ner').style.display=S.sys==='nerves'?'':'none';
- var key=S.view;
- if(S.sys==='muscles')get('../muscle-map/overlay-male-'+key+'.svg').then(function(t){$('mus').innerHTML=t;mark()});
- else get('map/bones-male-'+key+'.svg?v=1').then(function(t){$('bon').innerHTML=t;mark()});
- if(S.sys==='nerves')get('map/nerves-male-'+key+'.svg?v=1').then(function(t){$('ner').innerHTML=t;mark()});
+ var key=S.sex+'-'+S.view;
+ if(S.sys==='muscles')get('../muscle-map/overlay-'+key+'.svg').then(function(t){$('mus').innerHTML=t;mark()});
+ else get('map/bones-'+key+'.svg?v=1').then(function(t){$('bon').innerHTML=t;mark()});
+ if(S.sys==='nerves')get('map/nerves-'+key+'.svg?v=1').then(function(t){$('ner').innerHTML=t;mark()});
  info()}
 function mark(){
  document.querySelectorAll('#mus path').forEach(function(p){p.classList.toggle('on',S.sys==='muscles'&&p.getAttribute('data-region')===S.sel)});
@@ -272,8 +273,8 @@ function pick(r){S.sel=(S.sel===r?'':r);mark();info()}
 $('stage').addEventListener('click',function(e){var t=e.target.closest('[data-region]');if(t)pick(t.getAttribute('data-region'))});
 $('info').addEventListener('toggle',function(e){if(e.target.classList&&e.target.classList.contains('bio'))BIOOPEN=e.target.open},true);
 $('info').addEventListener('click',function(e){var x=e.target.closest('button[data-ex]');if(x){openEx(x.getAttribute('data-m'),x.getAttribute('data-ex'));return}var rt=e.target.closest('button[data-retry]');if(rt){delete EX[rt.getAttribute('data-retry')];info();return}var a=e.target.closest('button[data-all]');if(a){SHOWALL[a.getAttribute('data-all')]=1;info();return}var t=e.target.closest('button[data-r]');if(t)pick(t.getAttribute('data-r'))});
-function seg(id,k){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});S[k]=b.dataset[k==='sys'?'s':'v'];S.sel='';draw()})}
-seg('sys','sys');seg('view','view');
+function seg(id,k){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});S[k]=b.dataset[{sys:'s',view:'v',sex:'x'}[k]];if(k!=='sex')S.sel='';draw()})}
+seg('sys','sys');seg('view','view');seg('sex','sex');
 var ob=new MutationObserver(function(){info()});ob.observe($('bon'),{childList:true});ob.observe($('mus'),{childList:true});ob.observe($('ner'),{childList:true});
 draw();
 })();
