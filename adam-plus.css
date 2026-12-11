@@ -314,3 +314,4 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 #gs-res .ap-ex { padding: 12px 0; }
 #gs-res .ap-ex em { font-size: 20px; line-height: 1; }
 #gs-res .ap-card > .ap-btn { margin: 6px 0 10px; }
+@media (min-width: 900px) { #gs-q, #gs-res { max-width: 760px; margin-inline: auto; display: block; } }
