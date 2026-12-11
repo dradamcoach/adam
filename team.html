@@ -198,12 +198,12 @@
     </header>
 
     <!-- جاري التحميل -->
-    <div class="card" id="loading-box"><span class="spin"></span> <span class="muted">بيحمّل…</span></div>
+    <div class="card" id="loading-box"><span class="spin"></span> <span class="muted">يحمّل…</span></div>
 
     <!-- مش داخل -->
     <div class="card hidden" id="login-box">
       <h2>ادخل بحسابك</h2>
-      <p class="muted">الصفحة دي لصاحب المنصة بس. نفس الإيميل والباسورد بتوع البرنامج.</p>
+      <p class="muted">هذه الصفحة لصاحب المنصة فقط. البريد الإلكتروني وكلمة المرور نفسهما الخاصان بالبرنامج.</p>
       <input id="login-email" type="email" placeholder="الإيميل" dir="ltr" autocomplete="username">
       <input id="login-pass" type="password" placeholder="الباسورد" dir="ltr" autocomplete="current-password">
       <button type="button" id="login-btn">دخول</button>
@@ -227,41 +227,41 @@
       <!-- صندوق «لكلود» -->
       <div class="card" id="claude-card">
         <h2>صندوق «لكلود»</h2>
-        <p class="muted">أي حاجة عاوز Claude يعملها في البرنامج: ميزة جديدة، حاجة بايظة، سؤال. موظف التطوير بيحط هنا لوحده أي فكرة تقول عليها «عاوزها». كل طلب جديد بيوصلك إيميل عنوانه [ADAM → Claude]، وClaude بيقرا الإيميلات دي (والـ Issues المفتوحة على GitHub) كل يوم الصبح، وبيجهّز الملفات اللي اتغيرت على Google Drive ويسيبلك إيميل فيه اللينك والخطوات. تقدر كمان تفتح أي طلب كـ Issue على GitHub بدوسة.</p>
+        <p class="muted">أي شيء تريد أن ينفّذه Claude في البرنامج: ميزة جديدة، أو خلل، أو سؤال. يضع موظف التطوير هنا تلقائيًا أي فكرة تقول عنها «أريدها». يصلك بريد عن كل طلب جديد بعنوان [ADAM → Claude]، ويقرأ Claude هذه الرسائل (والـ Issues المفتوحة على GitHub) كل صباح، ويجهّز الملفات المتغيرة على Google Drive ويترك لك بريدًا فيه الرابط والخطوات. ويمكنك أيضًا فتح أي طلب كـ Issue على GitHub بضغطة.</p>
         <div class="cl-form">
           <select id="cl-kind">
             <option value="feature">ميزة جديدة</option>
-            <option value="bug">حاجة بايظة</option>
+            <option value="bug">خلل</option>
             <option value="question">سؤال</option>
             <option value="content">محتوى</option>
           </select>
           <input id="cl-title" placeholder="عنوان قصير">
-          <textarea id="cl-text" rows="3" placeholder="اشرح عاوز إيه بالظبط — ولو حاجة بايظة: بيحصل إيه وكان المفروض يحصل إيه"></textarea>
-          <button type="button" id="cl-add-btn">ضيف الطلب</button>
+          <textarea id="cl-text" rows="3" placeholder="اشرح ما تريد بالضبط، وإن كان هناك خلل: ماذا يحدث وماذا كان يُفترض أن يحدث"></textarea>
+          <button type="button" id="cl-add-btn">أضف الطلب</button>
         </div>
         <p class="msg" id="cl-msg"></p>
-        <p class="muted hidden" id="cl-empty">مفيش طلبات مفتوحة.</p>
+        <p class="muted hidden" id="cl-empty">لا توجد طلبات مفتوحة.</p>
         <div id="cl-list"></div>
         <button type="button" class="ghost" id="cl-copy-btn">انسخ الطلبات المفتوحة لكلود</button>
         <details id="cl-done-box" class="hidden">
-          <summary>اللي اتنفّذ</summary>
+          <summary>ما نُفّذ</summary>
           <ul class="log" id="cl-done"></ul>
         </details>
       </div>
 
       <!-- الموظفين -->
       <div class="card">
-        <h2>الموظفين</h2>
-        <p class="muted">كل موظف بيقرا بس — مفيش حد فيهم بيكتب في بيانات العملاء أو بيبعت لحد من غير موافقتك.</p>
+        <h2>الموظفون</h2>
+        <p class="muted">كل موظف يقرأ فقط، ولا يكتب أي منهم في بيانات العملاء أو يرسل لأحد دون موافقتك.</p>
         <details class="flow">
-          <summary>الموظفين شغالين مع بعض إزاي؟</summary>
+          <summary>كيف يعمل الموظفون معًا؟</summary>
           <ul>
-            <li>كل يوم ٧ الصبح: مساعد نجاح العملاء بيدوّر على الساكتين. السبت ٧: المحلّل. الأحد ٧: موظف التطوير.</li>
-            <li>الساعة ٨: تقرير الإيميل اليومي فيه «فريق الذكاء الاصطناعي» — كل اللي مستنيك من الكل في مكان واحد (نفس قايمة «مستني منك» هنا).</li>
-            <li>المحلّل بيشوف شغل الفريق: كام عميل ساكت رجع، كام بوست اتنشر، كام مسودة برنامج اتستخدمت.</li>
-            <li>موظف التطوير بيقرا آخر تقرير للمحلّل، فبيقترح أفكار للأرقام اللي نازلة.</li>
-            <li>رسايل نجاح العملاء بتتبعت في الشات، ولو العميل ماشافهاش بعد ساعتين ساعي البريد بيبعتهاله إيميل.</li>
-            <li>مستشار البرامج جوه صفحة العميل، والمسودات اللي بتستخدمها بتتعد في تقرير المحلّل.</li>
+            <li>كل يوم الساعة 7 صباحًا: يبحث مساعد نجاح العملاء عن غير النشطين. السبت 7: المحلّل. الأحد 7: موظف التطوير.</li>
+            <li>الساعة 8: تقرير البريد اليومي فيه «فريق الذكاء الاصطناعي»، وكل ما ينتظرك من الجميع في مكان واحد (القائمة نفسها «ينتظر منك» هنا).</li>
+            <li>يطّلع المحلّل على عمل الفريق: كم عميلًا غير نشط عاد، وكم منشورًا نُشر، وكم مسودة برنامج استُخدمت.</li>
+            <li>يقرأ موظف التطوير آخر تقرير للمحلّل، فيقترح أفكارًا للأرقام المنخفضة.</li>
+            <li>تُرسل رسائل نجاح العملاء في المحادثة، وإن لم يرها العميل بعد ساعتين يرسلها ساعي البريد إليه بالبريد الإلكتروني.</li>
+            <li>مستشار البرامج داخل صفحة العميل، والمسودات التي تستخدمها تُحسب في تقرير المحلّل.</li>
           </ul>
         </details>
         <div class="staff" id="staff"></div>
@@ -275,14 +275,14 @@
             <p class="muted" id="report-period"></p>
           </div>
           <div class="toolbar">
-            <button type="button" id="run-btn">شغّله دلوقتي</button>
+            <button type="button" id="run-btn">شغّله الآن</button>
             <button type="button" class="ghost" id="toggle-btn"></button>
           </div>
         </div>
         <p class="msg" id="run-msg"></p>
 
         <div id="report-empty" class="hidden">
-          <p class="muted">لسه مفيش تقارير. دوس «شغّله دلوقتي» عشان يعمل أول تقرير، وبعد كده هيشتغل لوحده كل سبت الصبح.</p>
+          <p class="muted">لا توجد تقارير بعد. اضغط «شغّله الآن» لإنشاء أول تقرير، وبعد ذلك سيعمل وحده كل سبت صباحًا.</p>
         </div>
 
         <div id="report-body" class="hidden">
@@ -290,25 +290,25 @@
           <div class="warn-box hidden" id="report-ai-err"></div>
           <div class="movers" id="report-movers"></div>
 
-          <h3>الأرقام: الأسبوع ده قدّام اللي قبله</h3>
+          <h3>الأرقام: هذا الأسبوع مقارنة بالأسبوع السابق</h3>
           <table>
-            <thead><tr><th>الرقم</th><th class="n">الأسبوع ده</th><th class="n">اللي قبله</th><th class="n">الفرق</th></tr></thead>
+            <thead><tr><th>الرقم</th><th class="n">هذا الأسبوع</th><th class="n">الأسبوع السابق</th><th class="n">الفرق</th></tr></thead>
             <tbody id="report-table"></tbody>
           </table>
 
           <div id="todo-wrap">
-            <h3>مستني منك دلوقتي</h3>
+            <h3>ينتظر منك الآن</h3>
             <ul class="todo" id="report-todo"></ul>
           </div>
 
           <div class="feedback" id="feedback">
             <strong>خدت قرار بسبب التقرير ده؟</strong>
-            <p class="muted" style="margin:2px 0 0">ده الرقم الوحيد اللي بيقول الموظف ده نافع ولا لأ.</p>
+            <p class="muted" style="margin:2px 0 0">هذا هو الرقم الوحيد الذي يبيّن إن كان هذا الموظف مفيدًا أم لا.</p>
             <div id="fb-ask">
-              <input id="fb-note" placeholder="القرار كان إيه؟ (اختياري)">
+              <input id="fb-note" placeholder="ما القرار؟ (اختياري)">
               <div class="row">
-                <button type="button" id="fb-yes">أيوه، خدت قرار</button>
-                <button type="button" class="ghost" id="fb-no">لأ، مفيدش</button>
+                <button type="button" id="fb-yes">نعم، اتخذت قرارًا</button>
+                <button type="button" class="ghost" id="fb-no">لا، لم يفد</button>
               </div>
             </div>
             <p class="fb-done hidden" id="fb-done"></p>
@@ -322,19 +322,19 @@
         <div class="report-head">
           <div>
             <h2>مساعد نجاح العملاء</h2>
-            <p class="muted">بيكتب رسالة لكل عميل ساكت. ولا رسالة بتتبعت غير لما تدوس «وافق وابعت» — وتقدر تعدّلها قبلها.</p>
+            <p class="muted">يكتب رسالة لكل عميل غير نشط. ولا تُرسل أي رسالة إلا عندما تضغط «وافق وأرسل»، ويمكنك تعديلها قبل ذلك.</p>
           </div>
           <div class="toolbar">
-            <button type="button" id="cs-scan-btn">دوّر دلوقتي</button>
+            <button type="button" id="cs-scan-btn">ابحث الآن</button>
             <button type="button" class="ghost" id="cs-toggle-btn"></button>
           </div>
         </div>
         <p class="msg" id="cs-msg"></p>
-        <p class="muted hidden" id="cs-empty">مفيش رسايل مستنياك. المساعد بيدوّر لوحده كل يوم الساعة ١٠ الصبح، والعميل مابيتكتبلوش أكتر من مرة في الأسبوع.</p>
+        <p class="muted hidden" id="cs-empty">لا توجد رسائل تنتظرك. يبحث المساعد وحده كل يوم الساعة 10 صباحًا، ولا يُكتب للعميل أكثر من مرة في الأسبوع.</p>
         <div id="cs-list"></div>
         <p class="score" id="cs-score"></p>
         <details id="cs-done-box" class="hidden">
-          <summary>اللي اتعمل قبل كده</summary>
+          <summary>ما أُنجز من قبل</summary>
           <ul class="log" id="cs-done"></ul>
         </details>
       </div>
@@ -344,16 +344,16 @@
         <div class="report-head">
           <div>
             <h2>مدير المتابعة</h2>
-            <p class="muted">كل يوم ٧ الصبح بيبعت لكل مدرب وأخصائي عنده عملاء إيميل بحالاته: مين ساكت، مين متأخر، مين مالوش برنامج، والاستشارات والإصابات المستنياه، ومستواه. وكل سبت ترتيبه بالأسامي وسط زمايله في نفس التخصص. وإنت بيوصلك كل سبت تقرير بالكل.</p>
+            <p class="muted">كل يوم الساعة 7 صباحًا يرسل لكل مدرب وأخصائي لديه عملاء بريدًا بحالاته: من هو غير نشط، ومن تأخر، ومن ليس لديه برنامج، والاستشارات والإصابات التي تنتظره، ومستواه. وكل سبت ترتيبه بالأسماء بين زملائه في التخصص نفسه. ويصلك أنت كل سبت تقرير بالجميع.</p>
           </div>
           <div class="toolbar">
-            <button type="button" id="sup-run-btn">احسب دلوقتي</button>
+            <button type="button" id="sup-run-btn">احسب الآن</button>
             <button type="button" class="ghost" id="sup-toggle-btn"></button>
           </div>
         </div>
         <p class="msg" id="sup-msg"></p>
         <p class="muted" id="sup-when"></p>
-        <p class="muted hidden" id="sup-empty">لسه ماتحسبش. دوس «احسب دلوقتي» — مابيبعتش إيميلات، بيحسب بس.</p>
+        <p class="muted hidden" id="sup-empty">لم يُحسب بعد. اضغط «احسب الآن»، فهو لا يرسل رسائل بريد، بل يحسب فقط.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>الاسم</th><th>التخصص</th><th class="n">عملاء (نشط)</th><th class="n">النقط</th><th>المستوى</th><th class="n">الترتيب</th><th>آخر دخول</th></tr></thead>
@@ -362,10 +362,10 @@
         </div>
         <div class="row hidden" id="sup-preview-row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
           <select id="sup-preview-pick"></select>
-          <button type="button" class="ghost" id="sup-preview-btn">ابعتلي نسخة من الإيميل بتاعه</button>
+          <button type="button" class="ghost" id="sup-preview-btn">أرسل لي نسخة من بريده</button>
         </div>
-        <h3 style="margin:18px 0 6px;font-size:15px">البونص — <span id="sup-month"></span></h3>
-        <p class="muted">اكتب مبلغ البونص للشهر، والموظف بيقسّمه على نقط كل واحد في الشهر (غير النشط مالوش). ده اقتراح — الدفع إنت اللي بتعمله.</p>
+        <h3 style="margin:18px 0 6px;font-size:15px">المكافأة — <span id="sup-month"></span></h3>
+        <p class="muted">اكتب مبلغ المكافأة للشهر، ويقسّمه الموظف على نقاط كل شخص في الشهر (غير النشط ليس له نصيب). هذا اقتراح، والدفع أنت من يقوم به.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <input id="sup-amount" type="number" min="0" placeholder="المبلغ بالجنيه" style="max-width:180px">
           <button type="button" class="ghost" id="sup-amount-btn">احفظ المبلغ</button>
@@ -374,7 +374,7 @@
           <thead><tr><th>الاسم</th><th class="n">النقط</th><th class="n">نصيبه</th></tr></thead>
           <tbody id="sup-bonus-rows"></tbody>
         </table>
-        <p class="muted hidden" id="sup-bonus-empty">لسه مفيش نقط الشهر ده — بتتجمع كل يوم الساعة ٧.</p>
+        <p class="muted hidden" id="sup-bonus-empty">لا توجد نقاط هذا الشهر بعد، وتُجمع كل يوم الساعة 7.</p>
         <button type="button" id="sup-approve-btn" style="margin-top:8px">اعتمد التوزيع</button>
         <p class="muted" id="sup-approved"></p>
       </div>
@@ -384,23 +384,23 @@
         <div class="report-head">
           <div>
             <h2>موظف التطوير</h2>
-            <p class="muted">كل أحد بيلم الجديد من أخبار جوجل وأبحاث PubMed وأدوات GitHub: مميزات عند المنافسين، أبحاث في التدريب والتأهيل والتغذية، مكتبات وأدوات، وأفكار تسويق ونمو. كل فكرة معاها مصادرها. إنت بتختار، واللي تقول عليه «عاوزها» بيروح لوحده لصندوق «لكلود».</p>
+            <p class="muted">كل أحد يجمع الجديد من أخبار جوجل وأبحاث PubMed وأدوات GitHub: مميزات لدى المنافسين، وأبحاث في التدريب والتأهيل والتغذية، ومكتبات وأدوات، وأفكار تسويق ونمو. كل فكرة معها مصادرها. أنت من يختار، وما تقول عنه «أريدها» يذهب تلقائيًا إلى صندوق «لـ Claude».</p>
           </div>
           <div class="toolbar">
-            <button type="button" id="rd-run-btn">دوّر دلوقتي</button>
+            <button type="button" id="rd-run-btn">ابحث الآن</button>
             <button type="button" class="ghost" id="rd-toggle-btn"></button>
           </div>
         </div>
         <p class="msg" id="rd-msg"></p>
-        <p class="muted hidden" id="rd-empty">مفيش أفكار مستنياك. هيدوّر لوحده يوم الأحد الساعة ١١ الصبح، أو دوس «دوّر دلوقتي».</p>
+        <p class="muted hidden" id="rd-empty">لا توجد أفكار تنتظرك. سيبحث وحده يوم الأحد الساعة 11 صباحًا، أو اضغط «ابحث الآن».</p>
         <div id="rd-list"></div>
         <div class="hidden" id="rd-wanted-box">
-          <h3 style="margin:16px 0 4px;font-size:15px">اللي وافقت عليه</h3>
-          <button type="button" id="rd-copy-btn">انسخ القايمة وابعتها لـ Claude</button>
+          <h3 style="margin:16px 0 4px;font-size:15px">ما وافقت عليه</h3>
+          <button type="button" id="rd-copy-btn">انسخ القائمة وأرسلها إلى Claude</button>
           <div id="rd-wanted"></div>
         </div>
         <details id="rd-done-box" class="hidden">
-          <summary>اللي اتعمل أو اترفض</summary>
+          <summary>ما نُفّذ أو رُفض</summary>
           <ul class="log" id="rd-done"></ul>
         </details>
       </div>
@@ -410,8 +410,8 @@
         <div class="report-head">
           <div>
             <h2>مستشار البرامج</h2>
-            <p class="muted">بيشتغل من جوه صفحة العميل (تبويب التمرين): بيقترح برنامج أسبوع من مكتبة التمارين، ويتكلم معاك فيه، والاقتراح بيتحط في المحرر كمسودة لحد ما تحفظ. بيوصله بيانات العميل من غير اسم ولا تواصل.</p>
-            <p class="muted">مين يستخدمه: إنت دايمًا. ولأي متخصص — من البرنامج ← المتخصصين ← افتح كارته ← «مستشار البرامج».</p>
+            <p class="muted">يعمل من داخل صفحة العميل (تبويب التمرين): يقترح برنامج أسبوع من مكتبة التمارين، ويتحدث معك فيه، ويوضع الاقتراح في المحرر كمسودة حتى تحفظ. تصله بيانات العميل دون اسم ولا وسيلة تواصل.</p>
+            <p class="muted">من يستخدمه: أنت دائمًا، وأي متخصص من البرنامج ← المتخصصون ← افتح بطاقته ← «مستشار البرامج».</p>
           </div>
           <div class="toolbar">
             <button type="button" class="ghost" id="av-toggle-btn"></button>
@@ -427,14 +427,14 @@
         <div class="report-head">
           <div>
             <h2>ساعي البريد</h2>
-            <p class="muted">لو عميل ماشافش رسالة أو تحديث بقاله أكتر من ساعتين، بيوصله إيميل واحد فيه كل اللي فاته وزرار يفتح ADAM. مرة واحدة في اليوم بالكتير، من ٩ الصبح لـ ١٠ بالليل، وفي آخره رابط يوقّف الإيميلات.</p>
+            <p class="muted">إن لم يرَ عميل رسالة أو تحديثًا منذ أكثر من ساعتين، يصله بريد واحد فيه كل ما فاته وزر يفتح ADAM. مرة واحدة يوميًا على الأكثر، من 9 صباحًا إلى 10 مساءً، وفي آخره رابط لإيقاف رسائل البريد.</p>
           </div>
           <div class="toolbar">
             <button type="button" class="ghost" id="ml-toggle-btn"></button>
           </div>
         </div>
         <div class="ml-stats" id="ml-stats"></div>
-        <button type="button" class="ghost" id="ml-preview-btn">مين هيوصله إيميل دلوقتي؟</button>
+        <button type="button" class="ghost" id="ml-preview-btn">من سيصله بريد الآن؟</button>
         <p class="msg" id="ml-msg"></p>
         <ul class="log hidden" id="ml-preview"></ul>
       </div>
@@ -444,23 +444,23 @@
         <div class="report-head">
           <div>
             <h2>مدير السوشيال ميديا</h2>
-            <p class="muted">كل سبت الساعة ٩ الصبح: بيشوف التريند في مصر وأخبار الرياضة، ويعملك جدول الأسبوع — ٧ بوستات بميعادها ومكانها، أول جملة، الكلام، الهاشتاجات، والصورة أو الفيديو يتعمل إزاي. والصور بتطلع بلوجو ADAM من الاستوديو تحت.</p>
+            <p class="muted">كل سبت الساعة 9 صباحًا: يطّلع على الرائج في مصر وأخبار الرياضة، ويُعدّ لك جدول الأسبوع: 7 منشورات بموعدها ومكانها، والجملة الأولى، والنص، والوسوم، وكيفية إنشاء الصورة أو الفيديو. وتخرج الصور بشعار ADAM من الاستوديو بالأسفل.</p>
           </div>
           <div class="toolbar">
-            <button type="button" id="socm-run-btn">اعمل جدول دلوقتي</button>
+            <button type="button" id="socm-run-btn">أنشئ جدولًا الآن</button>
             <button type="button" class="ghost" id="socm-toggle-btn"></button>
           </div>
         </div>
         <p class="msg" id="socm-msg"></p>
         <div class="socm-times">
-          <label for="socm-times">أحسن مواعيد للنشر عندك (من Instagram ← Insights): </label>
+          <label for="socm-times">أفضل مواعيد للنشر لديك (من Instagram ← Insights): </label>
           <input id="socm-times" dir="ltr" placeholder="20:30, 21:30">
           <button type="button" class="ghost" id="socm-times-btn">احفظ</button>
         </div>
-        <h3>التريند في مصر دلوقتي</h3>
+        <h3>الرائج في مصر الآن</h3>
         <div class="socm-trends" id="socm-trends"></div>
         <h3>جدول الأسبوع</h3>
-        <p class="muted hidden" id="socm-empty">لسه مفيش جدول — دوس «اعمل جدول دلوقتي» أو استنى السبت الساعة ٩.</p>
+        <p class="muted hidden" id="socm-empty">لا يوجد جدول بعد. اضغط «أنشئ جدولًا الآن» أو انتظر السبت الساعة 9.</p>
         <div id="socm-list"></div>
 
         <h3 id="studio-head">استوديو الصور بلوجو ADAM</h3>
@@ -483,7 +483,7 @@
             <input id="st-title" placeholder="العنوان">
             <textarea id="st-body" rows="3" placeholder="الكلام"></textarea>
             <label class="studio-file" id="st-file-wrap">صورة (من موبايلك أو من Gemini) <input type="file" id="st-file" accept="image/*"></label>
-            <p class="muted" id="st-champ-note">بطل الأسبوع: اكتب الاسم بس لو العميل موافق ينزل اسمه.</p>
+            <p class="muted" id="st-champ-note">بطل الأسبوع: اكتب الاسم فقط إن وافق العميل على نشر اسمه.</p>
             <div class="studio-row">
               <button type="button" id="st-download">نزّل الصورة</button>
               <button type="button" class="ghost" id="st-gemini">افتح Gemini</button>
@@ -498,14 +498,14 @@
         <div class="report-head">
           <div>
             <h2>صانع المحتوى</h2>
-            <p class="muted">بيكتب بوستات وسكريبتات ريلز من مكتبات ADAM نفسها. إنت اللي بتراجع وتنسخ وتنشر.</p>
+            <p class="muted">يكتب منشورات ونصوص ريلز من مكتبات ADAM نفسها. وأنت من يراجع وينسخ وينشر.</p>
           </div>
           <div class="toolbar">
             <button type="button" class="ghost" id="ct-toggle-btn"></button>
           </div>
         </div>
         <div class="ct-controls">
-          <label>عن إيه
+          <label>عن ماذا
             <select id="ct-kind">
               <option value="mix">مزيج</option>
               <option value="exercise">تمرين وطريقته</option>
@@ -537,14 +537,14 @@
         <div id="ct-list"></div>
         <p class="score" id="ct-score"></p>
         <details id="ct-done-box" class="hidden">
-          <summary>اللي اتعمل قبل كده</summary>
+          <summary>ما أُنجز من قبل</summary>
           <ul class="log" id="ct-done"></ul>
         </details>
       </div>
 
       <!-- التقارير القديمة -->
       <div class="card hidden" id="history-card">
-        <h2>التقارير اللي فاتت</h2>
+        <h2>التقارير السابقة</h2>
         <ul class="history" id="history"></ul>
       </div>
 
@@ -556,6 +556,6 @@
     </div>
   </div>
 
-  <script type="module" src="team.js"></script>
+  <script type="module" src="team.js?v=2"></script>
 </body>
 </html>

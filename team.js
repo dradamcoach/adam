@@ -14,7 +14,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from 'https:/
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { SPORTS } from './sports.js';
-import { TEAM_EN } from './team-i18n.js';
+import { TEAM_EN } from './team-i18n.js?v=2';
 
 /* ---------- اللغة: عربي أو إنجليزي ----------
    الصفحة بتتكتب عربي، و L() بتقلبها إنجليزي لو اخترت EN. تغيير اللغة
@@ -109,7 +109,7 @@ function blocked(title, text) {
 
 async function call(action, extra) {
   const user = auth.currentUser;
-  if (!user) throw new Error(L('مش داخل'));
+  if (!user) throw new Error(L('غير مسجّل الدخول'));
   const idToken = await user.getIdToken();
   // text/plain عشان المتصفح مايعملش preflight — Apps Script مابيردّش على OPTIONS
   const res = await fetch(scriptUrl, {
@@ -119,7 +119,7 @@ async function call(action, extra) {
   });
   const data = await res.json();
   // نسخة Apps Script قديمة (قبل ملف analyst) — بتفهم الطلب غلط
-  if (!data.teamApi) throw new Error(L('ملف analyst مش متضاف'));
+  if (!data.teamApi) throw new Error(L('ملف analyst غير مضاف'));
   if (!data.ok) throw new Error(data.error || L('حصلت مشكلة'));
   /* أي رد فيه القايمة بيحدّث «مستني منك» — بعد ما اللي نادى يحفظ الحالة */
   if (data.pending) setTimeout(renderInbox, 0);
@@ -144,17 +144,17 @@ function fmtDay(stamp) {
 function renderStaff() {
   const a = state.analyst;
   const staff = [
-    { key: 'analyst', name: L('محلّل الأعمال'), job: L('كل سبت: أرقام الأسبوع قدّام اللي قبله، و٥ أسطر تعمل إيه.'), chip: a.on ? ['on', L('شغّال')] : ['off', L('موقوف')] },
+    { key: 'analyst', name: L('محلّل الأعمال'), job: L('كل سبت: أرقام الأسبوع مقارنة بالأسبوع السابق، و5 أسطر بما يجب فعله.'), chip: a.on ? ['on', L('شغّال')] : ['off', L('موقوف')] },
     { key: 'success', name: L('مساعد نجاح العملاء'), job: L('كل يوم: رسالة لكل عميل ساكت — ماتتبعتش غير بموافقتك.'), chip: !state.success ? ['soon', L('محتاج تحديث')] : (state.success.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'mail', name: L('ساعي البريد'), job: L('إيميل واحد في اليوم للعميل اللي فاتته رسايل أو تحديثات أكتر من ساعتين.'), chip: !state.mail ? ['soon', L('محتاج تحديث')] : (state.mail.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'advisor', name: L('مستشار البرامج'), job: L('جوه صفحة العميل: بيقترح برنامج تمرين من المكتبة، وإنت أو المتخصص تراجعوا وتحفظوا.'), chip: !state.advisor ? ['soon', L('محتاج تحديث')] : (state.advisor.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'sup', name: L('مدير المتابعة'), job: L('كل يوم: بريف لكل مدرب وأخصائي بحالاته ومستواه، وكل سبت ترتيبه وسط زمايله — وليك البونص.'), chip: !state.sup ? ['soon', L('محتاج تحديث')] : (state.sup.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'rd', name: L('موظف التطوير'), job: L('كل أحد: أفكار جديدة بمصادرها — منافسين وأبحاث وأدوات وتسويق. إنت اللي بتختار.'), chip: !state.rd ? ['soon', L('محتاج تحديث')] : (state.rd.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'content', name: L('صانع المحتوى'), job: L('بوستات وسكريبتات ريلز من مكتبات التمارين والأكل والمكملات.'), chip: !state.content ? ['soon', L('محتاج تحديث')] : (state.content.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: التريند في مصر + جدول ٧ بوستات بميعادها وكلامها وصورتها — والصور بلوجو ADAM.'), chip: !state.socm ? ['soon', L('محتاج تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: ٣ أفكار مسابقات للأسبوع الجاي — بتنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
-    { key: 'inbody', name: L('فريق الإنبودي'), job: L('العميل أو الأخصائي يصوّر ورقة الإنبودي: الأرقام بتتقري لوحدها، وبعد الحفظ تحليل بيوصل للعميل ولأخصائي التغذية والمدرب.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
-    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم ٨ بالليل: إشعار للعميل اللي سلسلته في خطر — مرة واحدة بالكتير.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] }
+    { key: 'mail', name: L('ساعي البريد'), job: L('بريد إلكتروني واحد يوميًا للعميل الذي فاتته رسائل أو تحديثات لأكثر من ساعتين.'), chip: !state.mail ? ['soon', L('محتاج تحديث')] : (state.mail.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'advisor', name: L('مستشار البرامج'), job: L('داخل صفحة العميل: يقترح برنامج تمرين من المكتبة، وتراجعه أنت أو المتخصص وتحفظانه.'), chip: !state.advisor ? ['soon', L('محتاج تحديث')] : (state.advisor.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'sup', name: L('مدير المتابعة'), job: L('كل يوم: ملخص لكل مدرب وأخصائي بحالاته ومستواه، وكل سبت ترتيبه بين زملائه، ولك المكافأة.'), chip: !state.sup ? ['soon', L('محتاج تحديث')] : (state.sup.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'rd', name: L('موظف التطوير'), job: L('كل أحد: أفكار جديدة بمصادرها من المنافسين والأبحاث والأدوات والتسويق. وأنت من يختار.'), chip: !state.rd ? ['soon', L('محتاج تحديث')] : (state.rd.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'content', name: L('صانع المحتوى'), job: L('منشورات ونصوص ريلز من مكتبات التمارين والطعام والمكملات.'), chip: !state.content ? ['soon', L('محتاج تحديث')] : (state.content.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: الرائج في مصر + جدول 7 منشورات بموعدها ونصها وصورتها، والصور بشعار ADAM.'), chip: !state.socm ? ['soon', L('محتاج تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: 3 أفكار مسابقات للأسبوع القادم، تنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
+    { key: 'inbody', name: L('فريق الإنبودي'), job: L('يصوّر العميل أو الأخصائي ورقة الإنبودي: تُقرأ الأرقام تلقائيًا، وبعد الحفظ يصل تحليل إلى العميل وأخصائي التغذية والمدرب.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
+    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم الساعة 8 مساءً: إشعار للعميل الذي سلسلته في خطر، مرة واحدة على الأكثر.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] }
   ];
   $('staff').innerHTML = '';
   staff.forEach(s => {
@@ -186,7 +186,7 @@ function renderReport(report) {
   $('report-empty').classList.toggle('hidden', !empty);
   $('report-body').classList.toggle('hidden', empty);
   $('report-period').textContent = empty ? '' :
-    (L('من ') + fmtDay(report.period.from) + L(' لـ ') + fmtDay(report.period.to) + L(' · اتعمل ') + fmtDate(report.at) + (report.by === 'schedule' ? L(' (تلقائي)') : L(' (يدوي)')));
+    (L('من ') + fmtDay(report.period.from) + L(' لـ ') + fmtDay(report.period.to) + L(' · أُنشئ ') + fmtDate(report.at) + (report.by === 'schedule' ? L(' (تلقائي)') : L(' (يدوي)')));
   if (empty) return;
   shownId = report.id;
 
@@ -199,7 +199,7 @@ function renderReport(report) {
   });
   const aiErr = $('report-ai-err');
   aiErr.classList.toggle('hidden', !!(report.lines && report.lines.length));
-  aiErr.textContent = L('الذكاء الاصطناعي ما ردّش المرة دي (') + (report.aiError || L('مش معروف ليه')) + L(') — الأرقام تحت كاملة ومظبوطة.');
+  aiErr.textContent = L('لم يرد الذكاء الاصطناعي هذه المرة (') + (report.aiError || L('السبب غير معروف')) + L(') — الأرقام بالأسفل كاملة ودقيقة.');
 
   const movers = $('report-movers');
   movers.innerHTML = '';
@@ -207,7 +207,7 @@ function renderReport(report) {
     const chip = document.createElement('span');
     chip.className = 'mover' + (m.better === true ? ' good' : (m.better === false ? ' bad' : ''));
     // "كان ٠ وبقى ٣" بدل السهم — الأسهم والأرقام بتتقلب في الكلام العربي
-    chip.textContent = m.label + L(': كان ') + m.before + L(' وبقى ') + m.now;
+    chip.textContent = m.label + L(': كان ') + m.before + L(' وأصبح ') + m.now;
     movers.appendChild(chip);
   });
 
@@ -231,10 +231,10 @@ function renderReport(report) {
 
   const t = report.totals || {};
   const todo = [
-    [t.waitingInjuries, L('بلاغ إصابة مستني رد من أكتر من يومين')],
-    [t.waitingConsults, L('طلب استشارة مستني رد من أكتر من يومين')],
-    [t.leadsNotContacted, L('رسالة تواصل ماحدش كلّم صاحبها')],
-    [t.trialsEnding, L('عميل تجربته المجانية بتخلص خلال أسبوع')],
+    [t.waitingInjuries, L('بلاغ إصابة ينتظر الرد منذ أكثر من يومين')],
+    [t.waitingConsults, L('طلب استشارة ينتظر الرد منذ أكثر من يومين')],
+    [t.leadsNotContacted, L('رسالة تواصل لم يتحدث أحد مع صاحبها')],
+    [t.trialsEnding, L('عميل تنتهي تجربته المجانية خلال أسبوع')],
     [t.newOrdersOpen, L('طلب متجر جديد')]
   ].filter(x => x[0] > 0);
   $('todo-wrap').classList.toggle('hidden', !todo.length);
@@ -270,8 +270,8 @@ function renderReport(report) {
 function renderScore() {
   const a = state.analyst;
   $('score').textContent = a.rated
-    ? (L('قرارات اتاخدت بسبب المحلّل: ') + a.decisions + L(' من ') + a.rated + L(' تقرير متقيّم. لو الرقم ده فضل صفر بعد شهر، أوقف الموظف — ده توفير مش فشل.'))
-    : L('قيّم كل تقرير بدوسة — بعد شهر هنعرف الموظف ده نافع ولا لأ.');
+    ? (L('قرارات اتُّخذت بسبب المحلّل: ') + a.decisions + L(' من ') + a.rated + L(' تقرير مقيَّم. إن بقي هذا الرقم صفرًا بعد شهر، فأوقف الموظف، فهذا توفير وليس فشلًا.'))
+    : L('قيّم كل تقرير بضغطة، وبعد شهر سنعرف إن كان هذا الموظف مفيدًا أم لا.');
 }
 
 function highlightHistory() {
@@ -299,7 +299,7 @@ function renderLog() {
   const log = state.log || [];
   $('log').innerHTML = '';
   if (!log.length) {
-    $('log').innerHTML = L('<li>لسه مفيش تشغيل.</li>');
+    $('log').innerHTML = L('<li>لا يوجد تشغيل بعد.</li>');
     return;
   }
   log.forEach(e => {
@@ -307,17 +307,17 @@ function renderLog() {
     if (!e.ok) li.className = 'bad';
     const who = e.by === 'schedule' ? L('تلقائي') : (e.by === 'client' ? L('العميل') : L('يدوي'));
     const agent = { success: L('نجاح العملاء'), content: L('صانع المحتوى'), mail: L('ساعي البريد'), advisor: L('مستشار البرامج'), rd: L('موظف التطوير'), sup: L('مدير المتابعة'), rings: L('تذكير الحلقات'), chal: L('موظف المسابقات'), socm: L('مدير السوشيال'), inbody: L('فريق الإنبودي') }[e.agent] || L('المحلّل');
-    li.textContent = fmtDate(e.at) + ' · ' + agent + ' · ' + who + ' · ' + (e.ok ? L('تمام') : L('فشل')) + (e.ms >= 1000 ? ' · ' + Math.round(e.ms / 1000) + L(' ث') : '') + (e.note ? ' · ' + e.note : '');
+    li.textContent = fmtDate(e.at) + ' · ' + agent + ' · ' + who + ' · ' + (e.ok ? L('حسنًا') : L('فشل')) + (e.ms >= 1000 ? ' · ' + Math.round(e.ms / 1000) + L(' ث') : '') + (e.note ? ' · ' + e.note : '');
     $('log').appendChild(li);
   });
 }
 
 function renderControls() {
   const a = state.analyst;
-  $('toggle-btn').textContent = a.on ? L('أوقفه') : L('شغّله تاني');
+  $('toggle-btn').textContent = a.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('toggle-btn').className = a.on ? 'danger' : '';
   $('run-btn').disabled = busy || !a.on || a.runsLeft <= 0;
-  $('run-btn').textContent = L('شغّله دلوقتي') + (a.on ? ' (' + a.runsLeft + L(' فاضلين النهارده)') : '');
+  $('run-btn').textContent = L('شغّله الآن') + (a.on ? ' (' + a.runsLeft + L(' متبقية اليوم)') : '');
 }
 
 /* ---------- مساعد نجاح العملاء ---------- */
@@ -330,7 +330,7 @@ function sportLabel(key) {
 function reasonChip(d) {
   const since = d.days ? (TEAM_LANG === 'en' ? ' for ' + d.days + ' days' : ' من ' + d.days + ' يوم') : '';
   if (d.kind === 'care') return ['danger', d.care === 'clearance' ? L('مستني إذن طبي') : L('بلاغ إصابة مفتوح')];
-  if (d.kind === 'noplan') return ['danger', L('مالوش برنامج لسه')];
+  if (d.kind === 'noplan') return ['danger', L('ليس لديه برنامج بعد')];
   if (d.kind === 'never') return ['warn', L('ما بدأش') + since];
   return ['warn', L('ساكت') + since];
 }
@@ -343,10 +343,10 @@ function renderSuccess() {
   const cs = state.success;
   $('success-card').classList.toggle('hidden', !cs);
   if (!cs) return;
-  $('cs-toggle-btn').textContent = cs.on ? L('أوقفه') : L('شغّله تاني');
+  $('cs-toggle-btn').textContent = cs.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('cs-toggle-btn').className = cs.on ? 'danger' : '';
   $('cs-scan-btn').disabled = csBusy || !cs.on || cs.scansLeft <= 0;
-  $('cs-scan-btn').textContent = L('دوّر دلوقتي') + (cs.on ? ' (' + cs.scansLeft + ')' : '');
+  $('cs-scan-btn').textContent = L('ابحث الآن') + (cs.on ? ' (' + cs.scansLeft + ')' : '');
   $('cs-empty').classList.toggle('hidden', cs.pending.length > 0);
 
   const list = $('cs-list');
@@ -384,13 +384,13 @@ function renderSuccess() {
       const note = document.createElement('p');
       note.className = 'care-note';
       note.textContent = d.kind === 'noplan'
-        ? L('مفيش رسالة عن قصد — العميل ده مالوش برنامج تمرين ولا تغذية ولا تأهيل لسه، فمش هنقوله "ابدأ". اكتبله برنامج الأول (أو قول لمدربه).')
-        : L('مفيش رسالة جاهزة للعميل ده عن قصد — عنده حاجة صحية مفتوحة، فالأحسن تكلّمه إنت بنفسك من الشات.');
+        ? L('لا توجد رسالة عن قصد: هذا العميل ليس لديه برنامج تمرين ولا تغذية ولا تأهيل بعد، فلن نقول له "ابدأ". اكتب له برنامجًا أولًا (أو أخبر مدربه).')
+        : L('لا توجد رسالة جاهزة لهذا العميل عن قصد: لديه أمر صحي مفتوح، فالأفضل أن تتحدث معه بنفسك من المحادثة.');
       box.appendChild(note);
       const okBtn = document.createElement('button');
       okBtn.type = 'button';
       okBtn.className = 'ghost cs-skip';
-      okBtn.textContent = d.kind === 'noplan' ? L('تمام، هظبطله برنامج') : L('تمام، هكلّمه بنفسي');
+      okBtn.textContent = d.kind === 'noplan' ? L('حسنًا، سأجهّز له برنامجًا') : L('حسنًا، سأتحدث معه بنفسي');
       okBtn.addEventListener('click', () => markDraft(d, 'skipped', '', box));
       row.appendChild(okBtn);
     } else {
@@ -402,7 +402,7 @@ function renderSuccess() {
       const send = document.createElement('button');
       send.type = 'button';
       send.className = 'cs-send';
-      send.textContent = L('وافق وابعت');
+      send.textContent = L('وافق وأرسل');
       send.addEventListener('click', () => sendDraft(d, area.value.trim(), box));
       const skip = document.createElement('button');
       skip.type = 'button';
@@ -416,15 +416,15 @@ function renderSuccess() {
   });
 
   $('cs-score').textContent = cs.sent
-    ? (L('اتبعت ') + cs.sent + L(' رسالة · ') + cs.returned + L(' منهم رجعوا يتمرنوا أو يسجّلوا · ') + cs.unedited + L(' اتبعتت من غير تعديل'))
-    : L('أول ما تبعت رسايل، هنا هتعرف كام عميل رجع بسببها.');
+    ? (L('أُرسلت ') + cs.sent + L(' رسالة · ') + cs.returned + L(' منهم رجعوا يتمرنوا أو يسجّلوا · ') + cs.unedited + L(' أُرسلت دون تعديل'))
+    : L('بمجرد أن ترسل رسائل، ستعرف هنا كم عميلًا عاد بسببها.');
 
   const done = cs.done || [];
   $('cs-done-box').classList.toggle('hidden', !done.length);
   $('cs-done').innerHTML = '';
   done.forEach(d => {
     const li = document.createElement('li');
-    const what = d.status === 'sent' ? (L('اتبعتت') + (d.returned ? L(' · رجع') : '')) : L('اتخطّت');
+    const what = d.status === 'sent' ? (L('أُرسلت') + (d.returned ? L(' · رجع') : '')) : L('اتخطّت');
     li.textContent = (d.name || d.firstName) + ' · ' + what + ' · ' + fmtDate(d.doneAt);
     $('cs-done').appendChild(li);
   });
@@ -444,7 +444,7 @@ async function markDraft(d, status, finalText, box) {
     renderSuccess();
     renderLog();
     renderStaff();
-    csMsg(status === 'sent' ? (L('اتبعتت لـ ') + (d.firstName || d.name) + L(' في الشات')) : L('اتشالت من القايمة'), 'ok');
+    csMsg(status === 'sent' ? (L('أُرسلت إلى ') + (d.firstName || d.name) + L(' في الشات')) : L('حُذفت من القائمة'), 'ok');
   } catch (err) {
     box.classList.remove('sending');
     csMsg(err.message, 'err');
@@ -465,7 +465,7 @@ async function sendDraft(d, text, box) {
     await setDoc(doc(db, 'chats', d.email), { clientEmail: d.email, lastMessage: text, lastMessageAt: now, lastSender: 'coach' }, { merge: true });
   } catch (err) {
     box.classList.remove('sending');
-    csMsg(L('الرسالة ما اتبعتتش: ') + err.message, 'err');
+    csMsg(L('لم تُرسل الرسالة: ') + err.message, 'err');
     return;
   }
   /* الإشعار إضافة — لو فشل، الرسالة وصلت الشات في كل الأحوال */
@@ -486,12 +486,12 @@ $('cs-scan-btn').addEventListener('click', async () => {
   if (csBusy) return;
   csBusy = true;
   renderSuccess();
-  $('cs-msg').innerHTML = L('<span class="spin"></span> بيدوّر على العملاء الساكتين ويكتب الرسايل… ممكن ياخد دقيقة');
+  $('cs-msg').innerHTML = L('<span class="spin"></span> يبحث عن العملاء غير النشطين ويكتب الرسائل… قد يستغرق دقيقة');
   try {
     const before = state.success.pending.length;
     state = await call('team_cs_scan');
     const added = state.success.pending.length - before;
-    csMsg(added > 0 ? (L('اتكتب ') + added + L(' رسالة جديدة — راجعهم تحت')) : L('مفيش حد ساكت جديد محتاج رسالة'), 'ok');
+    csMsg(added > 0 ? (L('اتكتب ') + added + L(' رسالة جديدة — راجعهم تحت')) : L('لا يوجد عميل غير نشط جديد يحتاج إلى رسالة'), 'ok');
   } catch (err) {
     csMsg(err.message, 'err');
   }
@@ -507,7 +507,7 @@ $('cs-toggle-btn').addEventListener('click', async () => {
     renderSuccess();
     renderStaff();
     renderLog();
-    csMsg(turnOn ? L('المساعد رجع يشتغل') : L('المساعد اتوقف — مش هيكتب رسايل جديدة لحد ما تشغّله'), turnOn ? 'ok' : '');
+    csMsg(turnOn ? L('المساعد رجع يشتغل') : L('توقف المساعد، ولن يكتب رسائل جديدة حتى تشغّله'), turnOn ? 'ok' : '');
   } catch (err) {
     csMsg(err.message, 'err');
   }
@@ -596,10 +596,10 @@ function renderContent() {
   const ct = state.content;
   $('content-card').classList.toggle('hidden', !ct);
   if (!ct) return;
-  $('ct-toggle-btn').textContent = ct.on ? L('أوقفه') : L('شغّله تاني');
+  $('ct-toggle-btn').textContent = ct.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('ct-toggle-btn').className = ct.on ? 'danger' : '';
   $('ct-write-btn').disabled = ctBusy || !ct.on || ct.writesLeft <= 0;
-  $('ct-write-btn').textContent = L('اكتب مسودات') + (ct.on ? ' (' + ct.writesLeft + L(' فاضلين النهارده)') : '');
+  $('ct-write-btn').textContent = L('اكتب مسودات') + (ct.on ? ' (' + ct.writesLeft + L(' متبقية اليوم)') : '');
 
   const list = $('ct-list');
   list.innerHTML = '';
@@ -645,7 +645,7 @@ function renderContent() {
     if (d.credit) {
       const cr = document.createElement('p');
       cr.className = 'post-credit';
-      cr.textContent = d.credit + L(' — السطر ده بيتنسخ مع البوست ولازم يفضل (شرط رخصة الرسم)');
+      cr.textContent = d.credit + L(' — هذا السطر يُنسخ مع المنشور ويجب أن يبقى (شرط ترخيص الرسم)');
       box.appendChild(cr);
     }
     const row = document.createElement('div');
@@ -660,7 +660,7 @@ function renderContent() {
         ctMsg(L('اتنسخ — الصقه في البوست'), 'ok');
       } catch (e) {
         area.select();
-        ctMsg(L('علّم على النص وانسخه بإيدك (Cmd+C)'), '');
+        ctMsg(L('حدّد النص وانسخه يدويًا (Cmd+C)'), '');
       }
     });
     const done = document.createElement('button');
@@ -679,8 +679,8 @@ function renderContent() {
   });
 
   $('ct-score').textContent = ct.posted
-    ? (L('اتنشر ') + ct.posted + L(' بوست · ') + ct.unedited + L(' منهم من غير تعديل'))
-    : L('بعد ما تنشر، دوس «نشرته» — كده نعرف كام بوست بيطلع صالح من أول مرة.');
+    ? (L('اتنشر ') + ct.posted + L(' بوست · ') + ct.unedited + L(' منها دون تعديل'))
+    : L('بعد النشر اضغط «نشرته»، لنعرف كم منشورًا يصلح من أول مرة.');
   const doneList = ct.done || [];
   $('ct-done-box').classList.toggle('hidden', !doneList.length);
   $('ct-done').innerHTML = '';
@@ -701,7 +701,7 @@ async function markPost(d, status, finalText, box) {
   try {
     state = await call('team_ct_mark', { id: d.id, status, finalText });
     renderContent();
-    ctMsg(status === 'posted' ? L('اتسجّل إنه اتنشر') : L('اتشال من القايمة'), 'ok');
+    ctMsg(status === 'posted' ? L('سُجّل أنه نُشر') : L('حُذف من القائمة'), 'ok');
   } catch (err) {
     box.classList.remove('sending');
     ctMsg(err.message, 'err');
@@ -712,7 +712,7 @@ $('ct-write-btn').addEventListener('click', async () => {
   if (ctBusy) return;
   ctBusy = true;
   renderContent();
-  $('ct-msg').innerHTML = L('<span class="spin"></span> بيختار من المكتبة ويكتب… ممكن ياخد دقيقة');
+  $('ct-msg').innerHTML = L('<span class="spin"></span> يختار من المكتبة ويكتب… قد يستغرق دقيقة');
   try {
     const LIB = await loadLibs();
     const kindSel = $('ct-kind').value;
@@ -725,9 +725,9 @@ $('ct-write-btn').addEventListener('click', async () => {
       const it = buildItem(kinds[i % kinds.length], LIB, lang, used);
       if (it) { items.push(it); used.push(it.id); }
     }
-    if (!items.length) throw new Error(L('خلصت الحاجات الجديدة في النوع ده — جرّب نوع تاني'));
+    if (!items.length) throw new Error(L('انتهت الأفكار الجديدة في هذا النوع، جرّب نوعًا آخر'));
     state = await call('team_ct_write', { items, format: $('ct-format').value, lang });
-    ctMsg(state.written ? (L('اتكتب ') + state.written + L(' مسودة') + (state.writeNote ? ' · ' + state.writeNote : '')) : (state.writeNote || L('ما اتكتبش حاجة')), state.written ? 'ok' : 'err');
+    ctMsg(state.written ? (L('اتكتب ') + state.written + L(' مسودة') + (state.writeNote ? ' · ' + state.writeNote : '')) : (state.writeNote || L('لم يُكتب شيء')), state.written ? 'ok' : 'err');
   } catch (err) {
     ctMsg(err.message, 'err');
   }
@@ -759,10 +759,10 @@ function renderMail() {
   const ml = state.mail;
   $('mail-card').classList.toggle('hidden', !ml);
   if (!ml) return;
-  $('ml-toggle-btn').textContent = ml.on ? L('أوقفه') : L('شغّله تاني');
+  $('ml-toggle-btn').textContent = ml.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('ml-toggle-btn').className = ml.on ? 'danger' : '';
   $('ml-stats').innerHTML = '';
-  [[L('النهارده'), ml.today], [L('آخر ٧ أيام'), ml.week], [L('وقّفوا الإيميلات'), ml.unsubscribed]].forEach(([label, n]) => {
+  [[L('اليوم'), ml.today], [L('آخر ٧ أيام'), ml.week], [L('أوقفوا رسائل البريد'), ml.unsubscribed]].forEach(([label, n]) => {
     const box = document.createElement('div');
     box.className = 'ml-stat';
     box.innerHTML = '<b></b><span></span>';
@@ -777,14 +777,14 @@ function renderMailPreview(list) {
   ul.innerHTML = '';
   ul.classList.remove('hidden');
   if (!list.length) {
-    ul.innerHTML = L('<li>مفيش حد محتاج إيميل دلوقتي — كل العملاء شافوا رسايلهم أو لسه ماعدّاش ساعتين.</li>');
+    ul.innerHTML = L('<li>لا يوجد من يحتاج إلى بريد الآن: كل العملاء رأوا رسائلهم أو لم تمر ساعتان بعد.</li>');
     return;
   }
   list.forEach(p => {
     const li = document.createElement('li');
     li.innerHTML = '<strong></strong> <span class="muted"></span><div class="ml-titles"></div>';
     li.querySelector('strong').textContent = p.name;
-    li.querySelector('.muted').textContent = '· ' + p.count + (p.count === 1 ? L(' حاجة') : L(' حاجات')) + (p.lang === 'en' ? ' · English' : '');
+    li.querySelector('.muted').textContent = '· ' + p.count + (p.count === 1 ? L(' عنصر') : L(' حاجات')) + (p.lang === 'en' ? ' · English' : '');
     li.querySelector('.ml-titles').textContent = p.titles.join(' · ');
     ul.appendChild(li);
   });
@@ -804,7 +804,7 @@ $('ml-toggle-btn').addEventListener('click', async () => {
 
 $('ml-preview-btn').addEventListener('click', async () => {
   $('ml-preview-btn').disabled = true;
-  mailMsg(L('بيبص على الإشعارات…'));
+  mailMsg(L('يتحقق من الإشعارات…'));
   try {
     const data = await call('team_mail_preview');
     state = data;
@@ -823,10 +823,10 @@ function renderAdvisor() {
   const av = state.advisor;
   $('advisor-card').classList.toggle('hidden', !av);
   if (!av) return;
-  $('av-toggle-btn').textContent = av.on ? L('أوقفه') : L('شغّله تاني');
+  $('av-toggle-btn').textContent = av.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('av-toggle-btn').className = av.on ? 'danger' : '';
   $('av-stats').innerHTML = '';
-  [[L('أسئلة'), av.week.asked], [L('اقترح برنامج'), av.week.drafts], [L('اتحط في المحرر'), av.week.applied]].forEach(([label, n]) => {
+  [[L('أسئلة'), av.week.asked], [L('اقترح برنامج'), av.week.drafts], [L('وُضع في المحرر'), av.week.applied]].forEach(([label, n]) => {
     const box = document.createElement('div');
     box.className = 'ml-stat';
     box.innerHTML = '<b></b><span></span>';
@@ -889,7 +889,7 @@ function rdIdeaCard(idea, mode) {
   if (idea.status === 'later') {
     const later = document.createElement('span');
     later.className = 'chip soon';
-    later.textContent = L('بعدين');
+    later.textContent = L('لاحقًا');
     top.appendChild(later);
   }
   box.appendChild(top);
@@ -898,7 +898,7 @@ function rdIdeaCard(idea, mode) {
   what.textContent = idea.what;
   const why = document.createElement('p');
   why.className = 'draft-meta';
-  why.textContent = L('ليه: ') + idea.why;
+  why.textContent = L('السبب: ') + idea.why;
   box.append(what, why);
   if (idea.sources && idea.sources.length) {
     const src = document.createElement('div');
@@ -916,7 +916,7 @@ function rdIdeaCard(idea, mode) {
   } else {
     const none = document.createElement('p');
     none.className = 'draft-meta';
-    none.textContent = L('مفيش مصدر — دي فكرة من عنده، اتأكد منها.');
+    none.textContent = L('لا يوجد مصدر: هذه فكرة منه، فتأكد منها.');
     box.appendChild(none);
   }
   if (idea.note) {
@@ -939,14 +939,14 @@ function rdIdeaCard(idea, mode) {
   if (mode === 'new') {
     const note = document.createElement('input');
     note.className = 'rd-note';
-    note.placeholder = L('ملاحظة ليك أو لـ Claude (اختياري)');
+    note.placeholder = L('ملاحظة لك أو لـ Claude (اختياري)');
     box.appendChild(note);
-    btn(L('عاوزها'), 'rd-want', () => rdMark(idea.id, 'want', note.value.trim()));
-    if (idea.status !== 'later') btn(L('بعدين'), 'ghost rd-later', () => rdMark(idea.id, 'later', note.value.trim()));
-    btn(L('لأ'), 'ghost rd-no', () => rdMark(idea.id, 'no', note.value.trim()));
+    btn(L('أريدها'), 'rd-want', () => rdMark(idea.id, 'want', note.value.trim()));
+    if (idea.status !== 'later') btn(L('لاحقًا'), 'ghost rd-later', () => rdMark(idea.id, 'later', note.value.trim()));
+    btn(L('لا'), 'ghost rd-no', () => rdMark(idea.id, 'no', note.value.trim()));
   } else if (mode === 'want') {
     btn(L('اتنفّذت'), 'rd-done', () => rdMark(idea.id, 'done', idea.note));
-    btn(L('رجّعها للأفكار'), 'ghost rd-back', () => rdMark(idea.id, 'new', idea.note));
+    btn(L('أعِدها إلى الأفكار'), 'ghost rd-back', () => rdMark(idea.id, 'new', idea.note));
   }
   if (row.children.length) box.appendChild(row);
   return box;
@@ -954,7 +954,7 @@ function rdIdeaCard(idea, mode) {
 
 function rdCopyText() {
   const list = (state.rd && state.rd.wanted) || [];
-  return L('أفكار وافقت عليها من موظف التطوير — نفّذها واحدة واحدة:\n\n') + list.map((i, n) =>
+  return L('أفكار وافقت عليها من موظف التطوير، نفّذها واحدة تلو الأخرى:\n\n') + list.map((i, n) =>
     (n + 1) + '. ' + i.title + '\n' + i.what + (i.note ? L('\nملاحظتي: ') + i.note : '')
     + (i.sources && i.sources.length ? L('\nمصادر: ') + i.sources.map(s => s.url).join(' ') : '')
   ).join('\n\n');
@@ -964,10 +964,10 @@ function renderRd() {
   const rd = state.rd;
   $('rd-card').classList.toggle('hidden', !rd);
   if (!rd) return;
-  $('rd-toggle-btn').textContent = rd.on ? L('أوقفه') : L('شغّله تاني');
+  $('rd-toggle-btn').textContent = rd.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('rd-toggle-btn').className = rd.on ? 'danger' : '';
   $('rd-run-btn').disabled = rdBusy || !rd.on || rd.runsLeft <= 0;
-  $('rd-run-btn').textContent = L('دوّر دلوقتي') + (rd.on ? ' (' + rd.runsLeft + L(' فاضلين النهارده)') : '');
+  $('rd-run-btn').textContent = L('ابحث الآن') + (rd.on ? ' (' + rd.runsLeft + L(' متبقية اليوم)') : '');
   $('rd-list').innerHTML = '';
   rd.ideas.forEach(i => $('rd-list').appendChild(rdIdeaCard(i, 'new')));
   $('rd-empty').classList.toggle('hidden', rd.ideas.length > 0);
@@ -978,7 +978,7 @@ function renderRd() {
   $('rd-done').innerHTML = '';
   rd.done.forEach(i => {
     const li = document.createElement('li');
-    li.textContent = (i.status === 'done' ? L('اتنفّذت · ') : L('لأ · ')) + i.title;
+    li.textContent = (i.status === 'done' ? L('اتنفّذت · ') : L('لا · ')) + i.title;
     $('rd-done').appendChild(li);
   });
   renderStaff();
@@ -987,10 +987,10 @@ function renderRd() {
 $('rd-run-btn').addEventListener('click', async () => {
   rdBusy = true;
   renderRd();
-  rdMsg(L('بيلم الجديد ويرتّب الأفكار… ممكن ياخد دقيقة'));
+  rdMsg(L('يجمع الجديد ويرتّب الأفكار… قد يستغرق دقيقة'));
   try {
     state = await call('team_rd_run');
-    rdMsg(state.rdFound ? (L('لقى ') + state.rdFound + L(' أفكار جديدة')) : (state.rdNote || L('مالقاش حاجة جديدة')), state.rdFound ? 'ok' : 'err');
+    rdMsg(state.rdFound ? (L('لقى ') + state.rdFound + L(' أفكار جديدة')) : (state.rdNote || L('لم يجد شيئًا جديدًا')), state.rdFound ? 'ok' : 'err');
     renderLog();
   } catch (err) {
     rdMsg(err.message, 'err');
@@ -1012,9 +1012,9 @@ $('rd-toggle-btn').addEventListener('click', async () => {
 $('rd-copy-btn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(rdCopyText());
-    $('rd-copy-btn').textContent = L('اتنسخت — ابعتها لـ Claude');
+    $('rd-copy-btn').textContent = L('نُسخت، أرسلها إلى Claude');
   } catch (err) {
-    rdMsg(L('النسخ مااشتغلش — علّم على الأفكار وانسخها بإيدك'), 'err');
+    rdMsg(L('لم ينجح النسخ، حدّد الأفكار وانسخها يدويًا'), 'err');
   }
 });
 
@@ -1024,7 +1024,7 @@ function renderInbox() {
   const list = state.pending || [];
   $('inbox').innerHTML = '';
   if (!list.length) {
-    $('inbox').innerHTML = L('<li class="clear">مفيش حاجة مستنياك دلوقتي.</li>');
+    $('inbox').innerHTML = L('<li class="clear">لا يوجد ما ينتظرك الآن.</li>');
   }
   list.forEach(item => {
     const li = document.createElement('li');
@@ -1056,8 +1056,8 @@ function renderInbox() {
    موظف التطوير)، كل طلب بيوصلك إيميل [ADAM → Claude] بتقراه مهمة
    Claude المجدولة، و«انسخ لكلود» بتعمل رسالة واحدة تلزقها في الشات */
 
-const CLAUDE_FROM = { me: 'إنت', rd: 'موظف التطوير', analyst: 'محلّل الأعمال', success: 'مساعد نجاح العملاء', socm: 'مدير السوشيال ميديا', sup: 'مدير المتابعة', content: 'صانع المحتوى', chal: 'موظف المسابقات' };
-const CLAUDE_KIND = { feature: 'ميزة جديدة', bug: 'حاجة بايظة', question: 'سؤال', content: 'محتوى' };
+const CLAUDE_FROM = { me: 'أنت', rd: 'موظف التطوير', analyst: 'محلّل الأعمال', success: 'مساعد نجاح العملاء', socm: 'مدير السوشيال ميديا', sup: 'مدير المتابعة', content: 'صانع المحتوى', chal: 'موظف المسابقات' };
+const CLAUDE_KIND = { feature: 'ميزة جديدة', bug: 'خلل', question: 'سؤال', content: 'محتوى' };
 
 function clMsg(text, kind) {
   $('cl-msg').textContent = text || '';
@@ -1085,7 +1085,7 @@ function renderClaude() {
     if (item.status === 'sent') {
       const sent = document.createElement('span');
       sent.className = 'chip on';
-      sent.textContent = L('اتبعت لكلود');
+      sent.textContent = L('أُرسل إلى Claude');
       head.appendChild(sent);
     }
     const meta = document.createElement('div');
@@ -1103,7 +1103,7 @@ function renderClaude() {
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'ghost';
-    del.textContent = L('امسح');
+    del.textContent = L('احذف');
     del.addEventListener('click', async () => {
       try { state = await call('team_claude_delete', { id: item.id }); renderAll(true); } catch (err) { clMsg(err.message, 'err'); }
     });
@@ -1184,7 +1184,7 @@ $('cl-add-btn').addEventListener('click', async () => {
     $('cl-title').value = '';
     $('cl-text').value = '';
     renderAll(true);
-    clMsg(L('الطلب اتضاف — ووصلك إيميل بيه'), 'ok');
+    clMsg(L('أُضيف الطلب، ووصلك بريد به'), 'ok');
   } catch (err) {
     clMsg(err.message, 'err');
   } finally {
@@ -1194,20 +1194,20 @@ $('cl-add-btn').addEventListener('click', async () => {
 
 $('cl-copy-btn').addEventListener('click', async () => {
   const open = ((state && state.claude && state.claude.open) || []);
-  if (!open.length) { clMsg(L('مفيش طلبات مفتوحة تتنسخ'), 'err'); return; }
+  if (!open.length) { clMsg(L('لا توجد طلبات مفتوحة للنسخ'), 'err'); return; }
   try {
     await navigator.clipboard.writeText(claudeBrief(open));
-    clMsg(L('اتنسخت — افتح شات Claude والزقها'), 'ok');
+    clMsg(L('نُسخت، افتح محادثة Claude والصقها'), 'ok');
     const fresh = open.filter(x => x.status === 'new').map(x => x.id);
     if (fresh.length) claudeMark(fresh, 'sent');
   } catch (err) {
-    clMsg(L('النسخ مااشتغلش — علّم على الأفكار وانسخها بإيدك'), 'err');
+    clMsg(L('لم ينجح النسخ، حدّد الأفكار وانسخها يدويًا'), 'err');
   }
 });
 
 /* ---------- مدير المتابعة ---------- */
 
-const SUP_LEVEL = { top: ['on', L('متميز')], ok: ['soon', L('كويس')], low: ['warn', L('محتاج يتحسن')], idle: ['danger', L('غير نشط')], none: ['soon', L('مالوش عملاء')] };
+const SUP_LEVEL = { top: ['on', L('متميز')], ok: ['soon', L('جيد')], low: ['warn', L('محتاج يتحسن')], idle: ['danger', L('غير نشط')], none: ['soon', L('مالوش عملاء')] };
 
 function supMsg(text, kind) {
   $('sup-msg').textContent = text || '';
@@ -1218,7 +1218,7 @@ function renderSup() {
   const sp = state.sup;
   $('sup-card').classList.toggle('hidden', !sp);
   if (!sp) return;
-  $('sup-toggle-btn').textContent = sp.on ? L('أوقفه') : L('شغّله تاني');
+  $('sup-toggle-btn').textContent = sp.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('sup-toggle-btn').className = sp.on ? 'danger' : '';
   const body = $('sup-table');
   body.innerHTML = '';
@@ -1232,7 +1232,7 @@ function renderSup() {
     const tr = document.createElement('tr');
     const lv = SUP_LEVEL[p.level] || SUP_LEVEL.none;
     const cells = [p.name, p.specialty, p.clients + ' (' + p.active + ')', p.clients ? p.score : '—', '', p.rank ? p.rank + '/' + p.groupSize : '—',
-      p.lastSeenDays === null ? L('ماخلش') : (p.lastSeenDays === 0 ? L('النهارده') : (TEAM_LANG === 'en' ? p.lastSeenDays + ' days ago' : 'من ' + p.lastSeenDays + ' يوم'))];
+      p.lastSeenDays === null ? L('ماخلش') : (p.lastSeenDays === 0 ? L('اليوم') : (TEAM_LANG === 'en' ? p.lastSeenDays + ' days ago' : 'من ' + p.lastSeenDays + ' يوم'))];
     cells.forEach((c, i) => {
       const td = document.createElement('td');
       if (i === 4) {
@@ -1245,7 +1245,7 @@ function renderSup() {
       tr.appendChild(td);
     });
     if (p.counts && (p.counts.silent || p.counts.overdue || p.counts.noPlan)) {
-      tr.title = [p.counts.silent ? p.counts.silent + L(' عميل ساكت') : '', p.counts.overdue ? p.counts.overdue + L(' استشارة متأخرة') : '', p.counts.noPlan ? p.counts.noPlan + L(' من غير برنامج') : ''].filter(Boolean).join(' · ');
+      tr.title = [p.counts.silent ? p.counts.silent + L(' عميل ساكت') : '', p.counts.overdue ? p.counts.overdue + L(' استشارة متأخرة') : '', p.counts.noPlan ? p.counts.noPlan + L(' دون برنامج') : ''].filter(Boolean).join(' · ');
     }
     body.appendChild(tr);
     if (!p.isOwner && p.clients) {
@@ -1275,24 +1275,24 @@ function renderSup() {
   });
   $('sup-bonus-empty').classList.toggle('hidden', b.rows.length > 0);
   $('sup-approve-btn').disabled = !b.amount || !b.rows.length;
-  $('sup-approved').textContent = b.approved ? (L('اعتمدت توزيع الشهر ده (') + b.approved.amount + L(' جنيه) — ') + fmtDate(b.approved.at)) : '';
+  $('sup-approved').textContent = b.approved ? (L('اعتمدت توزيع هذا الشهر (') + b.approved.amount + L(' جنيه) — ') + fmtDate(b.approved.at)) : '';
 }
 
 $('sup-run-btn').addEventListener('click', async () => {
   $('sup-run-btn').disabled = true;
-  supMsg(L('بيحسب…'));
-  try { state = await call('team_sup_run'); renderSup(); renderLog(); supMsg(L('اتحسب — مفيش إيميلات اتبعتت'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
+  supMsg(L('يحسب…'));
+  try { state = await call('team_sup_run'); renderSup(); renderLog(); supMsg(L('حُسب، ولم تُرسل أي رسائل بريد'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
   $('sup-run-btn').disabled = false;
 });
 $('sup-preview-btn').addEventListener('click', async () => {
-  supMsg(L('بيبعت نسخة ليك…'));
-  try { state = await call('team_sup_preview', { provider: $('sup-preview-pick').value }); renderSup(); supMsg(state.supNote || L('اتبعتت'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
+  supMsg(L('يرسل نسخة إليك…'));
+  try { state = await call('team_sup_preview', { provider: $('sup-preview-pick').value }); renderSup(); supMsg(state.supNote || L('أُرسلت'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
 });
 $('sup-amount-btn').addEventListener('click', async () => {
-  try { state = await call('team_sup_bonus', { month: state.sup.bonus.month, amount: Number($('sup-amount').value) || 0 }); renderSup(); supMsg(L('اتحفظ مبلغ البونص'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
+  try { state = await call('team_sup_bonus', { month: state.sup.bonus.month, amount: Number($('sup-amount').value) || 0 }); renderSup(); supMsg(L('حُفظ مبلغ المكافأة'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
 });
 $('sup-approve-btn').addEventListener('click', async () => {
-  try { state = await call('team_sup_approve'); renderSup(); renderLog(); supMsg(L('اتعتمد — الدفع عليك إنت'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
+  try { state = await call('team_sup_approve'); renderSup(); renderLog(); supMsg(L('اعتُمد، والدفع عليك أنت'), 'ok'); } catch (err) { supMsg(err.message, 'err'); }
 });
 $('sup-toggle-btn').addEventListener('click', async () => {
   try { state = await call('team_sup_toggle', { on: !state.sup.on }); renderSup(); renderStaff(); renderLog(); } catch (err) { supMsg(err.message, 'err'); }
@@ -1365,12 +1365,12 @@ $('run-btn').addEventListener('click', async () => {
   busy = true;
   renderControls();
   setMsg('');
-  $('run-msg').innerHTML = L('<span class="spin"></span> بيقرا الأرقام ويكتب التقرير… ممكن ياخد دقيقة');
+  $('run-msg').innerHTML = L('<span class="spin"></span> يقرأ الأرقام ويكتب التقرير… قد يستغرق دقيقة');
   try {
     state = await call('team_run');
     shownId = '';
     renderAll(false);
-    setMsg(L('اتعمل تقرير جديد'), 'ok');
+    setMsg(L('أُنشئ تقرير جديد'), 'ok');
   } catch (err) {
     setMsg(err.message, 'err');
   }
@@ -1383,7 +1383,7 @@ $('toggle-btn').addEventListener('click', async () => {
   try {
     state = await call('team_toggle', { on: turnOn });
     renderAll(true);
-    setMsg(turnOn ? L('المحلّل رجع يشتغل') : L('المحلّل اتوقف — مش هيشتغل السبت الجاي لحد ما تشغّله'), turnOn ? 'ok' : '');
+    setMsg(turnOn ? L('المحلّل رجع يشتغل') : L('توقف المحلّل، ولن يعمل السبت القادم حتى تشغّله'), turnOn ? 'ok' : '');
   } catch (err) {
     setMsg(err.message, 'err');
   }
@@ -1394,7 +1394,7 @@ $('login-btn').addEventListener('click', async () => {
   try {
     await signInWithEmailAndPassword(auth, $('login-email').value.trim(), $('login-pass').value);
   } catch (err) {
-    $('login-msg').textContent = L('الإيميل أو الباسورد مش مظبوطين');
+    $('login-msg').textContent = L('البريد الإلكتروني أو كلمة المرور غير صحيحين');
   }
 });
 
@@ -1417,7 +1417,7 @@ onAuthStateChanged(auth, async user => {
     scriptUrl = '';
   }
   if (!scriptUrl) {
-    blocked(L('رابط Apps Script مش متحط'), L('افتح لوحة التحكم ← رسالة الترحيب، واتأكد إن الرابط موجود ومحفوظ.'));
+    blocked(L('رابط Apps Script غير موضوع'), L('افتح لوحة التحكم ← رسالة الترحيب، وتأكد من أن الرابط موجود ومحفوظ.'));
     return;
   }
 
@@ -1425,25 +1425,25 @@ onAuthStateChanged(auth, async user => {
     await refresh();
     show('main');
   } catch (err) {
-    if (/مش مسموح/.test(err.message)) blocked(L('الصفحة دي مش ليك'), L('فريق الذكاء الاصطناعي لصاحب المنصة بس.'));
-    else if (/مش متضاف|طلب مش معروف/.test(err.message)) blocked(L('ملف analyst لسه مش في Apps Script'), L('ضيف ملف analyst.gs في مشروع Apps Script واعمل Deploy بـ New version.'));
+    if (/مش مسموح/.test(err.message)) blocked(L('هذه الصفحة ليست لك'), L('فريق الذكاء الاصطناعي لصاحب المنصة فقط.'));
+    else if (/مش متضاف|طلب مش معروف/.test(err.message)) blocked(L('ملف analyst ليس في Apps Script بعد'), L('أضف ملف analyst.gs إلى مشروع Apps Script ثم نفّذ Deploy بـ New version.'));
     else blocked(L('حصلت مشكلة'), err.message);
   }
 });
 
 /* ---------- مدير السوشيال ميديا + استوديو الصور ---------- */
 
-const SOCM_DAYS = [L('السبت'), L('الحد'), L('الاتنين'), L('التلات'), L('الأربع'), L('الخميس'), L('الجمعة')];
+const SOCM_DAYS = [L('السبت'), L('الحد'), L('الاتنين'), L('التلات'), L('الأربعاء'), L('الخميس'), L('الجمعة')];
 const SOCM_PLATFORM = { instagram: L('إنستجرام'), tiktok: L('تيك توك'), facebook: L('فيسبوك') };
 const SOCM_FORMAT = { reel: L('ريل'), post: L('بوست'), carousel: L('كاروسيل'), story: L('ستوري') };
 const SOCM_VISUAL = {
-  photo_you: L('صورة ليك أو لعميل (بموافقته) — وحط عليها اللوجو من الاستوديو'),
+  photo_you: L('صورة لك أو لعميل (بموافقته)، وضع عليها الشعار من الاستوديو'),
   video_you: L('فيديو تصوّره بموبايلك'),
-  template_tip: L('قالب نصيحة جاهز — دوس «اعمل الصورة»'),
-  template_quote: L('قالب جملة جاهز — دوس «اعمل الصورة»'),
-  template_stat: L('قالب رقم من ADAM — دوس «اعمل الصورة»'),
-  template_champion: L('قالب بطل الأسبوع — دوس «اعمل الصورة»'),
-  ai_image: L('صورة من Gemini: انسخ الوصف، افتح Gemini واطلب الصورة، وبعدين ارفعها في الاستوديو عشان اللوجو')
+  template_tip: L('قالب نصيحة جاهز، اضغط «أنشئ الصورة»'),
+  template_quote: L('قالب عبارة جاهز، اضغط «أنشئ الصورة»'),
+  template_stat: L('قالب رقم من ADAM، اضغط «أنشئ الصورة»'),
+  template_champion: L('قالب بطل الأسبوع، اضغط «أنشئ الصورة»'),
+  ai_image: L('صورة من Gemini: انسخ الوصف، وافتح Gemini واطلب الصورة، ثم ارفعها في الاستوديو لإضافة الشعار')
 };
 let socmBusy = false;
 
@@ -1453,7 +1453,7 @@ function socmMsg(text, kind) {
 }
 
 function socmCopy(text, okText) {
-  try { navigator.clipboard.writeText(text); socmMsg(okText || L('اتنسخ'), 'ok'); } catch (err) { socmMsg(L('مقدرتش أنسخ — علّم الكلام وانسخه بإيدك'), 'err'); }
+  try { navigator.clipboard.writeText(text); socmMsg(okText || L('اتنسخ'), 'ok'); } catch (err) { socmMsg(L('تعذّر النسخ، حدّد النص وانسخه يدويًا'), 'err'); }
 }
 
 function socmPostCard(p, todayIdx) {
@@ -1463,7 +1463,7 @@ function socmPostCard(p, todayIdx) {
   top.className = 'draft-top';
   const when = document.createElement('span');
   when.className = 'chip ' + (p.day === todayIdx ? 'warn' : 'soon');
-  when.textContent = SOCM_DAYS[p.day] + ' ' + p.time + (p.day === todayIdx ? L(' · النهارده') : '');
+  when.textContent = SOCM_DAYS[p.day] + ' ' + p.time + (p.day === todayIdx ? L(' · اليوم') : '');
   const where = document.createElement('span');
   where.className = 'chip on';
   where.textContent = (SOCM_PLATFORM[p.platform] || p.platform) + ' · ' + (SOCM_FORMAT[p.format] || p.format);
@@ -1520,7 +1520,7 @@ function socmPostCard(p, todayIdx) {
     const mk = document.createElement('button');
     mk.type = 'button';
     mk.className = 'ghost';
-    mk.textContent = p.visual.indexOf('template_') === 0 ? L('اعمل الصورة') : L('حط اللوجو على صورتك');
+    mk.textContent = p.visual.indexOf('template_') === 0 ? L('أنشئ الصورة') : L('ضع الشعار على صورتك');
     mk.addEventListener('click', () => studioFrom(p));
     actions.appendChild(mk);
   }
@@ -1547,13 +1547,13 @@ function renderSocm() {
   const sm = state.socm;
   $('socm-card').classList.toggle('hidden', !sm);
   if (!sm) return;
-  $('socm-toggle-btn').textContent = sm.on ? L('أوقفه') : L('شغّله تاني');
+  $('socm-toggle-btn').textContent = sm.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('socm-toggle-btn').className = sm.on ? 'danger' : '';
   $('socm-run-btn').disabled = socmBusy || sm.runsLeft <= 0;
-  $('socm-run-btn').textContent = socmBusy ? L('بيشتغل… (دقيقة)') : L('اعمل جدول دلوقتي (') + sm.runsLeft + L(' فاضلين النهارده)');
+  $('socm-run-btn').textContent = socmBusy ? L('يعمل… (دقيقة)') : L('أنشئ جدولًا الآن (') + sm.runsLeft + L(' متبقية اليوم)');
   if (document.activeElement !== $('socm-times')) $('socm-times').value = sm.times || '';
   $('socm-trends').innerHTML = '';
-  if (!(sm.trends || []).length) $('socm-trends').appendChild(Object.assign(document.createElement('span'), { className: 'muted', textContent: L('لسه مفيش — بيتجاب مع الجدول') }));
+  if (!(sm.trends || []).length) $('socm-trends').appendChild(Object.assign(document.createElement('span'), { className: 'muted', textContent: L('لا يوجد بعد، يُجلب مع الجدول') }));
   (sm.trends || []).forEach(t => {
     const a = document.createElement(t.url ? 'a' : 'span');
     a.className = 'socm-trend';
@@ -1570,10 +1570,10 @@ function renderSocm() {
 }
 
 $('socm-run-btn').addEventListener('click', async () => {
-  socmBusy = true; renderSocm(); socmMsg(L('بيشوف التريند ويكتب الجدول…'));
+  socmBusy = true; renderSocm(); socmMsg(L('يطّلع على الرائج ويكتب الجدول…'));
   try {
     state = await call('team_socm_run');
-    socmMsg(state.socmNote ? L('مقدرش يعمل جدول: ') + state.socmNote : L('الجدول جاهز'), state.socmNote ? 'err' : 'ok');
+    socmMsg(state.socmNote ? L('تعذّر إنشاء الجدول: ') + state.socmNote : L('الجدول جاهز'), state.socmNote ? 'err' : 'ok');
   } catch (err) { socmMsg(err.message, 'err'); }
   socmBusy = false; renderSocm(); renderLog(); renderInbox();
 });
@@ -1581,7 +1581,7 @@ $('socm-toggle-btn').addEventListener('click', async () => {
   try { state = await call('team_socm_toggle', { on: !state.socm.on }); renderSocm(); renderStaff(); renderLog(); } catch (err) { socmMsg(err.message, 'err'); }
 });
 $('socm-times-btn').addEventListener('click', async () => {
-  try { state = await call('team_socm_times', { times: $('socm-times').value }); renderSocm(); socmMsg(L('المواعيد اتحفظت — الجدول الجاي هيمشي عليها'), 'ok'); } catch (err) { socmMsg(err.message, 'err'); }
+  try { state = await call('team_socm_times', { times: $('socm-times').value }); renderSocm(); socmMsg(L('حُفظت المواعيد، وسيسير الجدول القادم عليها'), 'ok'); } catch (err) { socmMsg(err.message, 'err'); }
 });
 
 /* الاستوديو: كل الرسم على الموبايل/الكمبيوتر نفسه — مفيش رفع لأي حتة */
@@ -1683,7 +1683,7 @@ async function studioDraw() {
   if (ctx.roundRect) ctx.roundRect(W / 2 - 330, fy, 660, 100, 50); else ctx.rect(W / 2 - 330, fy, 660, 100);
   ctx.fill();
   ctx.fillStyle = '#06210f'; ctx.font = '700 40px Cairo, sans-serif';
-  ctx.fillText('ابدأ مع ADAM — اللينك في البايو', W / 2, fy + 64);
+  ctx.fillText('ابدأ مع ADAM، الرابط في النبذة', W / 2, fy + 64);
 }
 
 function studioSync() {
