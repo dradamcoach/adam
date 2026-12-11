@@ -1187,7 +1187,7 @@ const TEXT = {
     class_map_bad: 'رابط الموقع غير صالح، انسخ الرابط من خرائط Google ويبدأ بـ https',
     class_price_ph: 'السعر (جنيه)',
     class_capacity_ph: 'عدد الأماكن',
-    class_choose_photo: 'اختر صورة للكلاس (اختياري)',
+    class_choose_photo: 'اختر صورة للكلاس (اختياري، وإلا تظهر صورة الرياضة)',
     class_coach_label: 'المدرب: {name}',
     class_price_label: '{price} جنيه',
     class_booked_ratio: '{n} من {cap} محجوز',
@@ -4062,7 +4062,7 @@ const TEXT = {
     class_map_bad: 'That map link is not valid — copy it from Google Maps (starts with https)',
     class_price_ph: 'Price (EGP)',
     class_capacity_ph: 'Number of places',
-    class_choose_photo: 'Choose a class photo (optional)',
+    class_choose_photo: 'Choose a class photo (optional, otherwise the sport photo shows)',
     class_coach_label: 'Coach: {name}',
     class_price_label: '{price} EGP',
     class_booked_ratio: '{n} of {cap} booked',
@@ -20798,14 +20798,33 @@ function classInfoRow(box, icon, text) {
   box.appendChild(row);
 }
 
+/* صور الرياضات الجاهزة من مكتبة ADAM: تظهر للكلاس لو المدرب ما رفعش صورة خاصة بيه */
+function classSportPhotoList(sport) {
+  const id = String(sport || '').replace(/[^a-z0-9_]/gi, '');
+  const list = [];
+  if (id) {
+    list.push('adam-images/ad-sp-' + id + '.jpg');
+    list.push('assets/v6/sp/' + id + '.jpg');
+  }
+  list.push('assets/v6/sp/general.jpg');
+  return list;
+}
+
 function classPhotoEl(cls) {
-  if (!cls || !cls.image) return null;
+  if (!cls) return null;
+  const list = cls.image ? [cls.image] : classSportPhotoList(cls.sport);
   const img = document.createElement('img');
   img.className = 'class-photo';
-  img.src = cls.image;
   img.alt = cls.name || '';
   img.loading = 'lazy';
   img.decoding = 'async';
+  let step = 0;
+  img.addEventListener('error', function () {
+    step += 1;
+    if (step < list.length) img.src = list[step];
+    else img.remove();
+  });
+  img.src = list[0];
   return img;
 }
 
