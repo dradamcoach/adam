@@ -98,14 +98,14 @@
   {
    "id": "obliques",
    "label_ar": "الجوانب",
-   "label_en": "Sides (love handles area)",
+   "label_en": "Obliques",
    "detail_anatomical": "Internal and external obliques",
    "svg_id": "obliques"
   },
   {
    "id": "lats",
    "label_ar": "الظهر العريض",
-   "label_en": "Wide back (lats)",
+   "label_en": "Lats",
    "detail_anatomical": "Latissimus dorsi",
    "svg_id": "lats"
   },
