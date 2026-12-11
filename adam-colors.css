@@ -196,3 +196,20 @@ body .axe-tx small, body .axe-go { color: #8b9592; }
 #food-screen .add-box { background: #12171b; border-color: rgba(255,255,255,0.08); border-radius: 20px; }
 #food-screen .add-box h3 { color: #f3f5f4; }
 #food-screen .or { color: #8b9592; }
+
+/* ===== المدرب (لوحة المدرب): الشكل الجديد — ألوان وحواف بس ===== */
+#clients-screen h2 { color:#f3f5f4; font-weight:700; }
+.card#clients-screen button.home-tile { background:#12171b; border:1px solid rgba(255,255,255,0.08); border-radius:20px; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.card#clients-screen button.home-tile:hover { border-color:rgba(255,255,255,0.14); }
+#clients-screen .home-tile-icon { color:#22c55e; filter:none; }
+#clients-screen .home-tile-label { color:#c7cfcc; }
+#clients-screen #clients-search { background:#0d1215; border-color:rgba(255,255,255,0.10); border-radius:16px; }
+#clients-screen #clients-search:focus { border-color:#22c55e; }
+.card#clients-screen button.cl-chip { background:#12171b; color:#8b9592; border-color:rgba(255,255,255,0.08); border-radius:14px; }
+.card#clients-screen button.cl-chip.on { background:#22c55e; color:#04130a; border-color:#22c55e; }
+#clients-screen .cl-count { color:#8b9592; }
+.card#clients-screen li.client-cell { background:#12171b; border-color:rgba(255,255,255,0.08); border-radius:20px; }
+.card#clients-screen li.client-cell .client-name { color:#f3f5f4; }
+.card#clients-screen li.client-cell .client-status { color:#22c55e; }
+.card#clients-screen li.client-cell .client-status.none { color:#8b9592; }
+#clients-screen #clients-admin-box input, #clients-screen #clients-admin-box select { background:#0d1215; border-color:rgba(255,255,255,0.10); border-radius:16px; }
