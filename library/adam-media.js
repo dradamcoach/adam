@@ -27,7 +27,7 @@ export const ADAM_MEDIA = {
 "ad_bench_press_with_chains": "TRICEPS-0571.webp",
 "ad_bent_over_low_pulley_side_lateral": "SHOULDER-0653.webp",
 "ad_bent_over_two_arm_long_bar_row": "BACK-0135.webp",
-"ad_bent_over_two_dumbbell_row_with_palms_in": "BACK-0156.webp",
+"ad_bent_over_two_dumbbell_row_with_palms_in": "ad_bent_over_two_dumbbell_row_with_palms_in.webp",
 "ad_bent_press": "CORE-0818.webp",
 "ad_body_tricep_press": "TRICEPS-0633.webp",
 "ad_bodyweight_flyes": "CHEST-0032.webp",
@@ -191,14 +191,14 @@ export const ADAM_MEDIA = {
 "ad_suspended_push_up": "CHEST-0093.webp",
 "ad_suspended_reverse_crunch": "CORE-0922.webp",
 "ad_svend_press": "CHEST-0094.webp",
-"ad_t_bar_row_with_handle": "BACK-0152.webp",
+"ad_t_bar_row_with_handle": "ad_t_bar_row_with_handle.webp",
 "ad_triceps_overhead_extension_with_rope": "TRICEPS-0564.webp",
 "ad_tuck_crunch": "CORE-0926.webp",
 "ad_two_arm_kettlebell_clean": "SHOULDER-0782.webp",
 "ad_two_arm_kettlebell_military_press": "SHOULDER-0784.webp",
 "ad_two_arm_kettlebell_row": "BACK-0165.webp",
 "ad_v_bar_pulldown": "BACK-0128.webp",
-"ad_v_bar_pullup": "BACK-0198.webp",
+"ad_v_bar_pullup": "ad_v_bar_pullup.webp",
 "ad_weighted_sit_ups_with_bands": "CORE-0932.webp",
 "ad_wide_grip_pulldown_behind_the_neck": "BACK-0130.webp",
 "ad_wide_grip_rear_pull_up": "BACK-0201.webp",
@@ -289,7 +289,7 @@ export const ADAM_MEDIA = {
   ,"ad_brisk_walk": "ad_brisk_walk.webp"
   ,"wg_cycling": "wg_cycling.webp"
   ,"ad_easy_freestyle_swim": "ad_easy_freestyle_swim.webp"
-  ,"ad_freestyle_kick_sets": "ad_freestyle_kick_sets.webp"
+  ,"ad_freestyle_kick_sets": "ad_freestyle_kick_sets_v2.webp"
   ,"ek_air_bike": "ek_air_bike.webp"
   ,"ek_bent_knee_hip_raise": "ek_bent_knee_hip_raise.webp"
   ,"wg_heel_tap": "wg_heel_tap.webp"
