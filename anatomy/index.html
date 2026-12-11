@@ -35,7 +35,23 @@ footer{padding:2px 12px 8px;color:var(--mut);font-size:10.5px;text-align:center;
 #infocard .hint{font-size:15px}
 #infocard .chip{font-size:15px;padding:11px 14px}}
 @media(min-width:821px){#info{font-size:14px;line-height:1.8}#infocard #ar{font-size:21px}}
-</style></head><body>
+/* الشكل الجديد (ديسمبر): أسود وأخضر، كروت أنعم */
+:root{--bg:#060709;--card:#12171b;--tx:#f3f5f4;--mut:#8b9592;--ac:#22c55e;--bd:rgba(255,255,255,.08)}
+html{color-scheme:dark}
+html,body{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#stage{border-radius:22px;background:radial-gradient(ellipse at 50% 35%,#122019 0%,#060709 75%)}
+.card{border-radius:18px;padding:12px}
+.card h3{font-weight:700}
+.chip{background:#0d1215}
+.chip.on{color:#04130a;font-weight:700}
+#infocard{border-color:rgba(34,197,94,.45)}
+#msq{background:#0d1215!important;border-radius:14px!important}
+.emb #h1{display:none}
+.emb header{padding-inline-end:64px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<script>if(window.parent!==window)document.documentElement.classList.add('emb')</script>
+</head><body>
 <div id="app">
 <header style="position:relative"><div class="chip" id="lang" style="position:absolute;top:8px;inset-inline-end:12px;padding:5px 12px;font-size:12px">EN</div><h1 id="h1">التشريح ثلاثي الأبعاد</h1><p id="hp">اسحب للدوران، وعجلة الماوس أو القرص بإصبعين للتكبير، واضغط على أي جزء لمعرفة اسمه.</p></header>
 <div id="main">
