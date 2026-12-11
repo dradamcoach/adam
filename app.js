@@ -27260,7 +27260,8 @@ function renderSubscriptionStatus(data) {
     subscriptionStatusText.textContent = (left !== null && left > 0) ? fill('subscription_status_trial', { n: left }) : t('subscription_status_none');
   } else {
     subscriptionStatusText.textContent = t('subscription_status_none');
-  }  subscriptionStatusText.dataset.state = isAccessBlocked(data) ? 'blocked' : (subscriptionStatusText.textContent === t('subscription_status_none') ? 'none' : 'on');
+  }
+  subscriptionStatusText.dataset.state = isAccessBlocked(data) ? 'blocked' : (subscriptionStatusText.textContent === t('subscription_status_none') ? 'none' : 'on');
 }
 
 async function loadSubscriptionScreen() {
@@ -27368,7 +27369,8 @@ function renderProviderSubscriptionStatus(data) {
     providerSubscriptionStatusText.textContent = fill('subscription_status_active', { date: data.accessOverride.until });
   } else {
     providerSubscriptionStatusText.textContent = t('subscription_status_none');
-  }  providerSubscriptionStatusText.dataset.state = isAccessBlocked(data) ? 'blocked' : (providerSubscriptionStatusText.textContent === t('subscription_status_none') ? 'none' : 'on');
+  }
+  providerSubscriptionStatusText.dataset.state = isAccessBlocked(data) ? 'blocked' : (providerSubscriptionStatusText.textContent === t('subscription_status_none') ? 'none' : 'on');
 }
 
 async function loadProviderSubscriptionScreen() {
