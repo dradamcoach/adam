@@ -521,6 +521,7 @@ const TEXT = {
     per_set_hide: 'اخفِ تفاصيل المجموعات',
     per_set_clear: 'احذف تفاصيل المجموعات',
     per_set_weight: 'الوزن (كجم)',
+    lift_last: 'آخر مرة ({d}): {s}',
     anatomy_add: '+ تفاصيل تشريحية (اختياري)',
     anatomy_edit: 'عدّل التفاصيل التشريحية',
     anatomy_hide: 'اخفِ التفاصيل التشريحية',
@@ -3436,6 +3437,7 @@ const TEXT = {
     per_set_hide: 'Hide per-set details',
     per_set_clear: 'Clear per-set details',
     per_set_weight: 'Weight (kg)',
+    lift_last: 'Last time ({d}): {s}',
     anatomy_add: '+ Anatomy details (optional)',
     anatomy_edit: 'Edit anatomy details',
     anatomy_hide: 'Hide anatomy details',
@@ -12223,6 +12225,8 @@ let clientNutritionCoach = null;
 let clientName = '';
 let doneToday = [];
 let actualSetsToday = {};
+/* آخر أوزان سجّلها العميل لكل تمرين (حسب التمرين نفسه لا مكانه في اليوم) لتعبئة الجلسة التالية */
+let liftLast = {};
 /* السبحة: كام مجموعة خلّصها العميل في كل تمرين النهاردة { 'main:0': 3 } */
 let setsDoneToday = {};
 let rehabSetsDoneToday = {};
@@ -16220,6 +16224,7 @@ async function loadClient(email) {
 
     actualSetsToday = (progressDoc.exists() && progressDoc.data().date === today && progressDoc.data().actualSets)
       ? progressDoc.data().actualSets : {};
+    liftLast = (progressDoc.exists() && progressDoc.data().liftLast) || {};
 
     setsDoneToday = (progressDoc.exists() && progressDoc.data().date === today && progressDoc.data().setsDone)
       ? progressDoc.data().setsDone : {};
@@ -16531,18 +16536,67 @@ function actualSummaryText(actualArr) {
   }).join('   ');
 }
 
-function defaultActualSets(exercise) {
+function defaultActualSets(exercise, useLast) {
+  let rows;
   if (exercise.setDetails && exercise.setDetails.length) {
-    return exercise.setDetails.map(function (set) {
+    rows = exercise.setDetails.map(function (set) {
       return { weight: set.weight || '', reps: set.reps || '' };
     });
+  } else {
+    const count = parseNum(exercise.sets) || 1;
+    rows = [];
+    for (let i = 0; i < count; i++) {
+      rows.push({ weight: exercise.load || '', reps: exercise.reps || '' });
+    }
   }
-  const count = parseNum(exercise.sets) || 1;
-  const rows = [];
-  for (let i = 0; i < count; i++) {
-    rows.push({ weight: exercise.load || '', reps: exercise.reps || '' });
+  /* تعبئة الوزن من آخر جلسة لنفس التمرين، والتكرار يبقى كما كتبه المدرب */
+  const last = useLast ? lastLift(exercise) : null;
+  if (last) {
+    rows.forEach(function (row, i) {
+      const prev = last.sets[i] || last.sets[last.sets.length - 1];
+      if (prev && prev.weight) row.weight = prev.weight;
+      if (!row.reps && prev && prev.reps) row.reps = prev.reps;
+    });
   }
   return rows;
+}
+
+function liftKey(exercise) {
+  if (!exercise) return '';
+  if (exercise.libId) return 'id_' + String(exercise.libId);
+  const en = (exercise.i18n && exercise.i18n.en && exercise.i18n.en.name) || exercise.en || (exercise.name && exercise.name.en) || '';
+  const latin = normaliseName(en || (typeof exercise.name === 'string' ? exercise.name : ''));
+  if (latin) return 'n_' + latin.replace(/ /g, '_');
+  const ar = (typeof exercise.name === 'string' ? exercise.name : (exercise.name && exercise.name.ar)) || '';
+  const k = String(ar).replace(/[\u064B-\u0652\u0640]/g, '').replace(/\s+/g, '_').trim();
+  return k ? 'a_' + k : '';
+}
+
+function lastLift(exercise) {
+  const k = liftKey(exercise);
+  const v = k ? liftLast[k] : null;
+  return (v && v.date !== todayStamp && Array.isArray(v.sets) && v.sets.length) ? v : null;
+}
+
+function rememberLift(exercise, sets) {
+  const k = liftKey(exercise);
+  if (!k || !clientEmail) return;
+  const clean = (sets || []).filter(function (x) { return x && (x.weight || x.reps); })
+    .map(function (x) { return { weight: x.weight || '', reps: x.reps || '' }; });
+  if (!clean.length) return;
+  liftLast[k] = { date: todayStamp, sets: clean };
+  const patch = {}; patch[k] = liftLast[k];
+  /* حفظ منفصل حتى لا يوقف أي خطأ هنا حفظ مجموعات اليوم */
+  setDoc(doc(db, 'progress', clientEmail), { liftLast: patch }, { merge: true }).catch(function () { /* تجاهل */ });
+}
+
+function lastLiftLine(exercise) {
+  const last = lastLift(exercise);
+  if (!last) return null;
+  const el = document.createElement('div');
+  el.className = 'actual-summary lift-last';
+  el.textContent = fill('lift_last', { d: phDateText(last.date), s: actualSummaryText(last.sets) });
+  return el;
 }
 
 function saveActualSets() {
@@ -17118,7 +17172,9 @@ function renderFocusLogBox() {
   box.innerHTML = '';
 
   const rows = (actualSetsToday[entry.key] && actualSetsToday[entry.key].length)
-    ? actualSetsToday[entry.key] : defaultActualSets(entry.exercise);
+    ? actualSetsToday[entry.key] : defaultActualSets(entry.exercise, true);
+  const lastLine = lastLiftLine(entry.exercise);
+  if (lastLine) box.appendChild(lastLine);
 
   rows.forEach(function (set, setIndex) {
     const row = document.createElement('div');
@@ -17147,6 +17203,7 @@ function renderFocusLogBox() {
       }
       actualSetsToday[entry.key][setIndex] = { weight: weightInput.value.trim(), reps: repsInput.value.trim() };
       saveActualSets();
+      rememberLift(entry.exercise, actualSetsToday[entry.key]);
       updateProgress();
     }
     weightInput.addEventListener('change', commit);
@@ -18457,7 +18514,9 @@ function showClientDay() {
           function renderActualBox() {
             actualBox.innerHTML = '';
             const rows = (actualSetsToday[exKey] && actualSetsToday[exKey].length)
-              ? actualSetsToday[exKey] : defaultActualSets(exercise);
+              ? actualSetsToday[exKey] : defaultActualSets(exercise, true);
+            const lastLine = lastLiftLine(exercise);
+            if (lastLine) actualBox.appendChild(lastLine);
             rows.forEach(function (set, setIndex) {
               const row = document.createElement('div');
               row.className = 'per-set-row';
@@ -18483,6 +18542,7 @@ function showClientDay() {
                 if (!actualSetsToday[exKey]) actualSetsToday[exKey] = rows.map(function (r) { return { weight: r.weight || '', reps: r.reps || '' }; });
                 actualSetsToday[exKey][setIndex] = { weight: weightInput.value.trim(), reps: repsInput.value.trim() };
                 saveActualSets();
+                rememberLift(exercise, actualSetsToday[exKey]);
                 refreshActualSummary();
                 updateProgress();
               }
