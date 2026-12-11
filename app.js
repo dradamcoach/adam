@@ -7328,7 +7328,6 @@ function showEmptyArt(anchorEl, name, id) {
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
 async function routeUser(user) {
-  adamTr('RU ' + (user ? 'in' : 'out'));
   if (!user) {
     currentProviderEmail = '';
     currentProviderSpecialty = '';
@@ -12200,7 +12199,6 @@ function homeCard(icon, title, value, note, onClick, tint) {
 }
 
 function renderHomeSummary() {
-  adamTr('RHS name=' + JSON.stringify(clientName) + ' rec=' + !!clientRecord + ' <' + ((new Error().stack || '').split('\n')[2] || '').trim().slice(0, 60));
   if (!homeCards) return;
 
   if (homeHello) {
@@ -15516,19 +15514,10 @@ async function startPersonalClient() {
 }
 
 let loadClientRetried = false;
-/* مؤقت للفحص: بيتسجل في الذاكرة بس، وبيظهر بعد 12 ثانية لو الرابط فيه adamtrace */
-function adamTr(m) { try { (window.__adamTr = window.__adamTr || []).push(Math.round(performance.now()) + ' ' + m); } catch (e) {} }
-if (/adamtrace/.test(location.search)) setTimeout(function () {
-  const d = document.createElement('pre'); d.setAttribute('role', 'log');
-  d.style.cssText = 'position:fixed;top:0;left:0;right:0;max-height:50vh;overflow:auto;z-index:99999;background:#003;color:#fff;font:11px monospace;white-space:pre-wrap;margin:0;padding:4px';
-  d.textContent = 'TRACE ' + (window.__adamTr || []).join(' | '); document.body.appendChild(d);
-}, 12000);
 let clientSeed = null;
 async function loadClient(email) {
-  adamTr('LC start ' + email.slice(0, 4) + ' name=' + JSON.stringify(clientName));
   clientEmail = email;
   progress.textContent = t('loading');
-  touchClientActivity(email);
   try {
     /* الست قراءات مع بعض بدل واحدة ورا التانية: الاسم والتحية بيظهروا أسرع */
     const [workoutDoc, progressDoc, rehabDoc, nutritionDoc, activityDoc, meDoc] = await Promise.all([
@@ -15540,13 +15529,15 @@ async function loadClient(email) {
       getDoc(doc(db, 'clients', email))
     ]);
 
-    const meData = meDoc.exists() ? meDoc.data()
-      : ((clientSeed && clientSeed.email === email) ? clientSeed.data : null);
+    /* «آخر نشاط» بيتكتب بعد القراية مش قبلها: الكتابة قبلها كانت بتخلي القراية ترجع
+       المستند فيه آخر نشاط بس من غير الاسم، فالتحية تبقى «أهلًا بيك» */
+    touchClientActivity(email);
+    const seed = (clientSeed && clientSeed.email === email) ? clientSeed.data : null;
+    const meData = meDoc.exists() ? Object.assign({}, seed || {}, meDoc.data()) : seed;
     clientSport = (meData && meData.sport) ? meData.sport : '';
     clientName = (meData && meData.name) ? meData.name : '';
     // بيانات العميل الأساسية — الرئيسية والمساعد الذكي بيقروا منها
     clientRecord = meData;
-    adamTr('LC me ' + meDoc.exists() + ' name=' + JSON.stringify(clientName));
     brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || COACH_EMAIL).toLowerCase());
     /* لغة العميل بتتحفظ عشان فريق الذكاء الاصطناعي يكتبله بلغته */
     if (!previewMode && clientRecord && clientRecord.lang !== lang) saveClientLang(email);
@@ -15641,10 +15632,8 @@ async function loadClient(email) {
     showClientNutrition();
     showClientActivity();
     refreshClientConsultBadge();
-    adamTr('LC done name=' + JSON.stringify(clientName));
     loadClientRetried = false;
   } catch (error) {
-    adamTr('LC ERR ' + (error && (error.code || error.message)));
     progress.textContent = t('problem') + error.message;
     console.error('loadClient:', error);
     /* أوقات أول قراية من Firestore بتفشل وقت فتح الصفحة؛ كانت بتسيب الرئيسية من غير اسم
