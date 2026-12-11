@@ -23,11 +23,12 @@
   'use strict';
 
   var C = window.Capacitor;
-  if (!C || typeof C.isNativePlatform !== 'function' || !C.isNativePlatform()) return;
-  var headers = C.PluginHeaders || [];
-  var hasHealth = headers.some(function (h) { return h && h.name === 'Health'; });
-  if (!hasHealth || typeof C.nativePromise !== 'function') return;
-  if (window.ADAM_HEALTH) return;
+  /* NATIVE: داخل تطبيق الموبايل ومعه إضافة Health. خارج التطبيق نعرض فقط
+     البيانات المحفوظة (للمدرب، وللعميل من المتصفح) دون أي ربط أو قراءة. */
+  var NATIVE = !!(C && typeof C.isNativePlatform === 'function' && C.isNativePlatform() &&
+    (C.PluginHeaders || []).some(function (h) { return h && h.name === 'Health'; }) &&
+    typeof C.nativePromise === 'function');
+  if (window.__adamHealthView) return;
 
   var FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
   var FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -41,7 +42,7 @@
   var RESYNC_MS = 30 * 60 * 1000;
   var LS_KEY = 'adamHealthConnected';
 
-  var platform = (typeof C.getPlatform === 'function' ? C.getPlatform() : '') === 'ios' ? 'ios' : 'android';
+  var platform = (C && typeof C.getPlatform === 'function' ? C.getPlatform() : '') === 'ios' ? 'ios' : 'android';
   var state = { email: '', health: null, busy: false, lastTry: 0, available: null, reason: '' };
 
   function isAr() { return (document.documentElement.lang || 'ar').slice(0, 2) !== 'en'; }
@@ -292,8 +293,8 @@
     var good = checks.filter(Boolean).length;
     var ratio = good / checks.length;
     if (ratio === 1) return { level: 'good', text: L('جاهز للتمرين كما هو مخطط', 'Ready to train as planned') };
-    if (ratio >= 0.5) return { level: 'mid', text: L('جاهزية متوسطة: تمرّن بشدة معتدلة', 'Moderate: train at moderate intensity') };
-    return { level: 'low', text: L('بياناتك تشير إلى حاجتك للراحة: خفّف تمرين اليوم', 'Your data points to rest: go lighter today') };
+    if (ratio >= 0.5) return { level: 'mid', text: L('جاهزية متوسطة: تمرين بشدة معتدلة', 'Moderate: train at moderate intensity') };
+    return { level: 'low', text: L('البيانات تشير إلى الحاجة للراحة: تمرين أخف اليوم', 'The data points to rest: a lighter session today') };
   }
 
   /* ---------------- الواجهة ---------------- */
@@ -306,12 +307,13 @@
     m.className = 'message ahs-msg' + (isError ? ' error' : '');
   }
 
-  function summaryHtml(h) {
+  function summaryHtml(h, coach) {
     var days = (h && h.days) || {};
     var keys = Object.keys(days).sort();
     if (!keys.length) return '<p class="hint-text">' + esc(L('لا توجد بيانات بعد. افتح تطبيق ساعتك ليرسل بياناته، ثم اضغط «زامن الآن».', 'No data yet. Open your watch app so it sends its data, then tap “Sync now”.')) + '</p>';
     var todayKey = dayKey(new Date());
-    var d = days[todayKey] || days[keys[keys.length - 1]] || {};
+    var shownKey = days[todayKey] ? todayKey : keys[keys.length - 1];
+    var d = days[shownKey] || {};
     var last7 = keys.slice(-7);
     var avgSteps = Math.round(last7.reduce(function (a, k) { return a + (days[k].steps || 0); }, 0) / last7.length);
     var rows = [];
@@ -325,10 +327,11 @@
     rows.push([L('متوسط الخطوات (آخر 7 أيام)', 'Avg steps (last 7 days)'), fmt(avgSteps)]);
     var r = readiness(days);
     var html = '';
+    if (shownKey !== todayKey) html += '<p class="hint-text">' + esc(L('أحدث بيانات متاحة: ', 'Latest data: ') + shownKey) + '</p>';
     if (r) {
-      html += '<div class="ahs-ready ahs-' + r.level + '"><strong>' + esc(L('جاهزيتك اليوم: ', 'Today’s readiness: ')) + '</strong>' + esc(r.text) + '</div>' +
+      html += '<div class="ahs-ready ahs-' + r.level + '"><strong>' + esc(coach ? L('جاهزية العميل اليوم: ', 'Client readiness today: ') : L('جاهزيتك اليوم: ', 'Today’s readiness: ')) + '</strong>' + esc(r.text) + '</div>' +
         '<details class="wr-help"><summary>' + esc(L('كيف نحسبها؟', 'How is it calculated?')) + '</summary><p>' +
-        esc(L('نقارن نوم الليلة الماضية ونبض الراحة وتقلّب نبض القلب اليوم بمتوسطك أنت في آخر 14 يومًا. تكون الإشارة جيدة إذا كان النوم 90٪ أو أكثر من المعتاد، ونبض الراحة لا يزيد أكثر من 5 نبضات، وتقلّب النبض لا يقل أكثر من 10٪.\nهذه إرشادات تدريبية وليست تشخيصًا طبيًا. إذا شعرت بأعراض غير معتادة فراجع طبيبك.',
+        esc(L('نقارن نوم الليلة الماضية ونبض الراحة وتقلّب نبض القلب اليوم ' + (coach ? 'بمتوسط العميل نفسه' : 'بمتوسطك أنت') + ' في آخر 14 يومًا. تكون الإشارة جيدة إذا كان النوم 90٪ أو أكثر من المعتاد، ونبض الراحة لا يزيد أكثر من 5 نبضات، وتقلّب النبض لا يقل أكثر من 10٪.\nهذه إرشادات تدريبية وليست تشخيصًا طبيًا. ' + (coach ? 'إذا ظهرت أعراض غير معتادة فيُنصح العميل بمراجعة الطبيب.' : 'إذا شعرت بأعراض غير معتادة فراجع طبيبك.'),
           'We compare last night’s sleep, today’s resting heart rate and HRV with your own average over the last 14 days. A signal is good if sleep is at least 90% of usual, resting heart rate is no more than 5 bpm higher, and HRV is no more than 10% lower.\nThis is training guidance, not a medical diagnosis. If you feel unusual symptoms, see your doctor.')) +
         '</p></details>';
     }
@@ -444,6 +447,36 @@
       if (document.visibilityState === 'visible' && state.health && state.health.connected && state.available) sync(false);
     });
   }
+
+  /* ---------------- العرض فقط (المدرب، أو العميل من المتصفح) ----------------
+     app.js يستدعيها من loadWearables بعد قراءة wearables/{email}. */
+  function view(email, health, isSelf) {
+    var panel = document.getElementById('progress-watch');
+    if (!panel) return;
+    var v = document.getElementById('wr-health-view');
+    var hasData = !!(health && health.days && Object.keys(health.days).length);
+    if ((NATIVE && isSelf) || !hasData) { if (v) v.classList.add('hidden'); return; }
+    injectStyle();
+    if (!v) {
+      v = document.createElement('div');
+      v.className = 'ahs';
+      v.id = 'wr-health-view';
+      var anchor = document.getElementById('wr-strava-box') || document.getElementById('wr-ble-box');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(v, anchor); else panel.appendChild(v);
+    }
+    var src = health.source === 'ios' ? L('صحة Apple', 'Apple Health') : 'Health Connect';
+    var html = '<h4>' + esc(L('بيانات الساعة من ', 'Watch data from ') + src) + '</h4>';
+    if (health.lastSync) {
+      var t = new Date(health.lastSync);
+      if (!isNaN(t)) html += '<p class="hint-text">' + esc(L('آخر مزامنة: ', 'Last sync: ') + t.toLocaleString(isAr() ? 'ar-EG' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })) + '</p>';
+    }
+    html += summaryHtml(health, !isSelf);
+    if (isSelf) html += '<p class="hint-text">' + esc(L('الربط والمزامنة يتمّان من تطبيق ADAM على الموبايل.', 'Linking and syncing happen in the ADAM mobile app.')) + '</p>';
+    v.innerHTML = html;
+    v.classList.remove('hidden');
+  }
+  window.__adamHealthView = view;
+  if (!NATIVE) return;
 
   window.ADAM_HEALTH = {
     sync: function () { return sync(true); },
