@@ -10471,7 +10471,8 @@ function refreshTemplatePhoto() {
   }
   const tpl = templateById(sportTemplatePick.value);
   const sportId = (tpl && tpl.sport) || coachSport.value;
-  const url = sportId ? sportPhotoUrl(sportId) : null;
+  const groupUrl = tpl && !tpl.sport && tpl.group && tpl.group !== 'none' ? sportGroupPhotoUrl(tpl.group) : null;
+  const url = groupUrl || (sportId ? sportPhotoUrl(sportId) : null);
   box.classList.toggle('hidden', !url);
   if (!url) { box.innerHTML = ''; return; }
   box.innerHTML = photoTag(url, 'tpl-photo-img');
