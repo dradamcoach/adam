@@ -94,10 +94,14 @@
 [dir="ltr"] .hero2-steps::before, html[lang="en"] .hero2-steps::before {
   background: linear-gradient(to right, var(--brand) 0 34%, rgba(34,197,94,.28) 34% 100%);
 }
-.hero2-steps li {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
+/* .card li العامة بتعمل كل li كارت بخلفية وإطار — هنا لأ */
+.card .hero2-steps li, .hero2-steps li {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
   position: relative; z-index: 1; font-size: 13px; color: var(--muted);
+  padding: 0; margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+  cursor: default; transform: none;
 }
+.card .hero2-steps li span { color: var(--muted); font-weight: 400; font-size: 13px; display: block; }
 .hero2-steps li i {
   width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
   border: 2px solid rgba(34,197,94,.55); background: #0b1214;
@@ -106,7 +110,7 @@
   background: var(--brand); border: 3px solid #0b1214;
   box-shadow: 0 0 0 2px var(--brand), 0 0 14px rgba(34,197,94,.55);
 }
-.hero2-steps li.on span { color: var(--ink); font-weight: 700; }
+.card .hero2-steps li.on span, .hero2-steps li.on span { color: var(--ink); font-weight: 700; }
 
 /* الزرارين جنب بعض زي التصميم، حتى على الموبايل */
 .hero2 > .hero2-cta { flex-direction: row; }
