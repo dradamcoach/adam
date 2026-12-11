@@ -12337,7 +12337,7 @@ function runModeLoader(mode) {
 
 /* ---------- ملخّص اليوم ---------- */
 
-function homeCard(icon, title, value, note, onClick, tint) {
+function homeCard(icon, title, value, note, onClick, tint, sticker) {
   const box = document.createElement('button');
   box.type = 'button';
   box.className = 'home-card' + (tint ? ' hc-' + tint : '');
@@ -12359,6 +12359,15 @@ function homeCard(icon, title, value, note, onClick, tint) {
     text.appendChild(t3);
   }
   box.appendChild(text);
+  /* ملصق صغير على طرف الكارت حسب حالة اليوم (stickers/*.webp) */
+  if (sticker) {
+    const st = document.createElement('img');
+    st.className = 'home-card-sticker';
+    st.src = 'stickers/' + sticker + '.webp';
+    st.alt = ''; st.decoding = 'async';
+    st.setAttribute('aria-hidden', 'true');
+    box.appendChild(st);
+  }
   box.addEventListener('click', onClick);
   return box;
 }
@@ -12386,12 +12395,13 @@ function renderHomeSummary() {
       fill('home_sets_of', { done: done, total: sets }),
       dayMinutes(day) ? fill('home_minutes', { n: dayMinutes(day) }) : '',
       function () { goClientMode('training'); },
-      'train'
+      'train',
+      done >= sets ? 'done' : (done > 0 ? 'fire' : 'train')
     ));
   } else {
     homeCards.appendChild(homeCard(
       'training', t('home_today_training'), t('home_rest_day'), '',
-      function () { goClientMode('training'); }, 'train'
+      function () { goClientMode('training'); }, 'train', 'rest'
     ));
   }
 
@@ -12408,7 +12418,8 @@ function renderHomeSummary() {
              : fill('home_kcal_only', { n: Math.round(totals.kcal) }),
       '',
       function () { goClientMode('nutrition'); },
-      'food'
+      'food',
+      totals.kcal <= 0 ? 'eat' : (target && totals.kcal >= target * 0.9 ? 'bravo' : '')
     ));
 
     const goal = waterGoal();
@@ -12417,7 +12428,8 @@ function renderHomeSummary() {
       const waterCard = homeCard(
         'water', t('home_today_water'),
         fill('home_water_of', { done: drunk, total: goal }), '',
-        function () { goClientMode('nutrition'); }, 'water'
+        function () { goClientMode('nutrition'); }, 'water',
+        drunk >= goal ? 'done' : 'water'
       );
       /* زرار +1 كوباية من الرئيسية على طول (من غير ما يفتح شاشة الأكل) */
       if (drunk < goal) {
