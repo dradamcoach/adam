@@ -1741,3 +1741,5 @@ img.sq-zoomable { cursor: zoom-in; }
 #adam-v2 .av2-grid .av2-tile svg { color: #dbe5f3; }
 .appbar-btn .appbar-icon { --ic-accent: #2ee07a; }
 .appbar-btn.on .appbar-icon { color: #ffffff; }
+/* الإيموشنات الجديدة كصور */
+img.glyph.glyph-photo { object-fit: contain; }

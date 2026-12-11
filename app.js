@@ -41286,7 +41286,10 @@ function glyphKey(val, fallback) {
 }
 
 function glyph(name, cls, color) {
-  const g = GLYPHS[glyphKey(name, 'sparkle')];
+  const key = glyphKey(name, 'sparkle');
+  /* الإيموشنات الجديدة (emojis/*.webp) بألوانها. لو حد طالب لون معيّن (حالة، أبيض على مربع ملوّن، ترتيب الميداليات) بتفضل مرسومة */
+  if (!color) return '<img class="glyph glyph-photo' + (cls ? ' ' + cls : '') + '" src="emojis/' + key + '.webp" alt="" aria-hidden="true" decoding="async">';
+  const g = GLYPHS[key];
   return '<svg class="glyph' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" style="--gc:' + (color || g[0]) + '">' + g[1] + '</svg>';
 }
 
