@@ -79,7 +79,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط دمبل فوق الرأس بحمل خفيف لمتوسط', en: 'Light-to-moderate dumbbell overhead press' }, sets: 3, reps: '10',
             goal: { ar: 'رجوع الرفع فوق الرأس', en: 'Return to overhead lifting' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس، المسننة الأمامية', en: 'Deltoids, triceps, serratus anterior' },
-            injuryBenefit: { ar: 'بيدخّل الأوضاع الذي كانت مؤلمة بالتدريج', en: 'Gradually reintroduces previously painful positions' } },
+            injuryBenefit: { ar: 'يدخّل الأوضاع الذي كانت مؤلمة بالتدريج', en: 'Gradually reintroduces previously painful positions' } },
           { name: { ar: 'سحب دمبل بإيد واحدة (وان آرم رو)', en: 'One-arm dumbbell row' }, sets: 3, reps: '10',
             goal: { ar: 'قوة السحب', en: 'Pulling strength' },
             primaryMuscles: { ar: 'العريضة الظهرية، المعينان، ذات الرأسين', en: 'Latissimus dorsi, rhomboids, biceps' },
@@ -96,7 +96,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رمي كرة طبية على الحائط', en: 'Medicine ball wall throw' }, sets: 3, reps: '8',
             goal: { ar: 'تحميل سريع للرياضات التي فيها رمي', en: 'Fast loading for throwing sports' },
             primaryMuscles: { ar: 'الكتف، الجذع، ذات الرأسين', en: 'Shoulder, trunk, biceps' },
-            injuryBenefit: { ar: 'آخر مرحلة: الوتر يتحمل السرعة بعد ما يتحمل القوة', en: 'The final stage: the tendon tolerates speed after it tolerates strength' } }
+            injuryBenefit: { ar: 'آخر مرحلة: الوتر يتحمل السرعة بعد أن يتحمل القوة', en: 'The final stage: the tendon tolerates speed after it tolerates strength' } }
         ] }
     ]
   },
@@ -106,7 +106,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'عدم ثبات الكتف (تأهيل تحفظي)', en: 'Shoulder instability — non-operative' },
     about: {
-      ar: 'إحساس إن الكتف "يطلع من مكانه" أو خلع/خلع جزئي متكرر، غالبًا للأمام مع رفع الذراع ولفّها للخارج، وأحيانًا بدون إصابة واضحة عند ناس عندهم مرونة زيادة في المفاصل.\n\nالتأهيل بيهدف لتحسين التحكم العضلي الديناميكي: تثبيت لوح الكتف، وتقوية الكفة المدورة، ثم التحميل التدريجي في الوضعيات التي كانت بتقلق المريض، وصولًا للحركات السريعة.\n\nيتحوّل لطبيب العظام: بعد أول خلع عند رياضي صغير في السن، أو لو فيه شك في كسر أو إصابة عظمية، أو تنميل/ضعف في الذراع بعد الخلع، أو تكرار الخلع رغم التأهيل المنتظم.',
+      ar: 'إحساس إن الكتف "يطلع من مكانه" أو خلع/خلع جزئي متكرر، غالبًا للأمام مع رفع الذراع ولفّها للخارج، وأحيانًا بدون إصابة واضحة عند ناس عندهم مرونة زيادة في المفاصل.\n\nالتأهيل يهدف لتحسين التحكم العضلي الديناميكي: تثبيت لوح الكتف، وتقوية الكفة المدورة، ثم التحميل التدريجي في الوضعيات التي كانت بتقلق المريض، وصولًا للحركات السريعة.\n\nيتحوّل لطبيب العظام: بعد أول خلع عند رياضي صغير في السن، أو لو فيه شك في كسر أو إصابة عظمية، أو تنميل/ضعف في الذراع بعد الخلع، أو تكرار الخلع رغم التأهيل المنتظم.',
       en: 'A feeling that the shoulder "slips out", or recurrent dislocation/subluxation, usually anteriorly with the arm raised and turned out, and sometimes without clear trauma in people with generalised joint laxity.\n\nRehab aims to improve dynamic muscular control: scapular stability, rotator cuff strength, then progressive loading in the positions the person feared, building up to fast movements.\n\nRefer to orthopaedics after a first-time dislocation in a young athlete, if a fracture or bony lesion is suspected, if there is numbness or weakness in the arm after a dislocation, or if the shoulder keeps dislocating despite consistent rehab.'
     },
     phases: [
@@ -180,7 +180,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كتف بالدمبل', en: 'Dumbbell shoulder press' }, sets: 3, reps: '10',
             goal: { ar: 'قوة كاملة فوق الرأس', en: 'Full overhead strength' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس', en: 'Deltoid, triceps' },
-            injuryBenefit: { ar: 'بيأكد إن الكتف متحمّل الحمل فوق الرأس بثبات', en: 'Confirms the shoulder tolerates overhead load with stability' } },
+            injuryBenefit: { ar: 'يأكد إن الكتف متحمّل الحمل فوق الرأس بثبات', en: 'Confirms the shoulder tolerates overhead load with stability' } },
           { name: { ar: 'ضغط كامل', en: 'Full push-up' }, sets: 3, reps: '12',
             goal: { ar: 'قوة دفع كاملة بوزن الجسم', en: 'Full bodyweight pushing strength' },
             primaryMuscles: { ar: 'الصدرية الكبرى، ثلاثية الرؤوس، الزَّنبق الأمامي', en: 'Pectoralis major, triceps, serratus anterior' },
@@ -344,7 +344,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كتف تدريجي', en: 'Progressive shoulder press' }, sets: 4, reps: '8',
             goal: { ar: 'قوة كاملة فوق الرأس', en: 'Full overhead strength' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس', en: 'Deltoid, triceps' },
-            injuryBenefit: { ar: 'بيأكد تحمّل الكتف للحمل الكامل', en: 'Confirms the shoulder tolerates full load' } },
+            injuryBenefit: { ar: 'يأكد تحمّل الكتف للحمل الكامل', en: 'Confirms the shoulder tolerates full load' } },
           { name: { ar: 'حمل فوق الرأس ثابت', en: 'Overhead hold' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'ثبات الكتف تحت حمل مستمر', en: 'Shoulder stability under sustained load' },
             primaryMuscles: { ar: 'الدالية، الكفة المدورة، شبه المنحرف السفلي', en: 'Deltoid, rotator cuff, lower trapezius' },
@@ -395,7 +395,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'كبّ وبطح الساعد بالمطرقة', en: 'Hammer pronation/supination' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الكبّ بمقاومة يمكن التحكم فيها', en: 'Strengthen pronation with controllable resistance' },
             primaryMuscles: { ar: 'الكابة المدورة، الباطحة', en: 'Pronator teres, supinator' },
-            injuryBenefit: { ar: 'بيحمّل منشأ الأوتار الداخلي في حركة وظيفية', en: 'Loads the common flexor-pronator origin in a functional movement' } },
+            injuryBenefit: { ar: 'يحمّل منشأ الأوتار الداخلي في حركة وظيفية', en: 'Loads the common flexor-pronator origin in a functional movement' } },
           { name: { ar: 'ضغط كرة مطاطية', en: 'Ball squeeze' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية القبضة بحمل متوسط', en: 'Build grip at moderate load' },
             primaryMuscles: { ar: 'قابضات الأصابع السطحية والعميقة', en: 'Flexor digitorum superficialis and profundus' },
@@ -476,7 +476,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'قرص بين الإبهام والأصابع', en: 'Pinch strengthening with putty' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات الإبهام', en: 'Strengthen the thumb muscles' },
             primaryMuscles: { ar: 'عضلات بروز الإبهام، القابضة الطويلة للإبهام', en: 'Thenar muscles, flexor pollicis longus' },
-            injuryBenefit: { ar: 'عضلات قاعدة الإبهام بيغذيها العصب الأوسط وبتضعف مع الضغط عليه', en: 'The thenar muscles are supplied by the median nerve and weaken with compression' } },
+            injuryBenefit: { ar: 'عضلات قاعدة الإبهام يغذيها العصب الأوسط وبتضعف مع الضغط عليه', en: 'The thenar muscles are supplied by the median nerve and weaken with compression' } },
           { name: { ar: 'فرد الأصابع ضد أستك', en: 'Finger extension against band' }, sets: 3, reps: '15',
             goal: { ar: 'موازنة عضلات اليد', en: 'Balance the hand muscles' },
             primaryMuscles: { ar: 'الباسطة للأصابع', en: 'Extensor digitorum' },
@@ -493,7 +493,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني وفرد الرسغ بالدمبل الخفيف', en: 'Light dumbbell wrist flexion/extension' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الرسغ للاستخدام اليومي', en: 'Strengthen the wrist for daily use' },
             primaryMuscles: { ar: 'قابضات وباسطات الرسغ', en: 'Wrist flexors and extensors' },
-            injuryBenefit: { ar: 'رسغ أقوى يتحمل الشغل دون ما يلجأ لوضعيات ثني طويلة', en: 'A stronger wrist tolerates work without falling into sustained flexion' } },
+            injuryBenefit: { ar: 'رسغ أقوى يتحمل الشغل دون أن يلجأ لوضعيات ثني طويلة', en: 'A stronger wrist tolerates work without falling into sustained flexion' } },
           { name: { ar: 'حمل خفيف بقبضة محايدة', en: 'Light neutral-grip carry' }, sets: 3, reps: '20 متر',
             goal: { ar: 'قبضة وظيفية بوضع رسغ مستقيم', en: 'Functional grip with a neutral wrist' },
             primaryMuscles: { ar: 'قابضات الأصابع، عضلات الساعد', en: 'Finger flexors, forearm muscles' },
@@ -543,7 +543,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'إبعاد الإبهام بالأستك', en: 'Band thumb abduction' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية مبعدات الإبهام', en: 'Strengthen the thumb abductors' },
             primaryMuscles: { ar: 'المبعدة الطويلة للإبهام', en: 'Abductor pollicis longus' },
-            injuryBenefit: { ar: 'بيحمّل الوتر الثاني المصاب في نفس الغلاف', en: 'Loads the second affected tendon in the same sheath' } },
+            injuryBenefit: { ar: 'يحمّل الوتر الثاني المصاب في نفس الغلاف', en: 'Loads the second affected tendon in the same sheath' } },
           { name: { ar: 'ميل الرسغ ناحية الإبهام بالدمبل الخفيف', en: 'Light dumbbell radial deviation' }, sets: 3, reps: '12',
             goal: { ar: 'تحميل الأوتار في حركة الرسغ الجانبية', en: 'Load the tendons during wrist side movement' },
             primaryMuscles: { ar: 'الباسطات الكعبرية للرسغ، المبعدة الطويلة للإبهام', en: 'Radial wrist extensors, abductor pollicis longus' },
@@ -586,7 +586,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'فرد الظهر على الفوم رولر', en: 'Thoracic extension over foam roller' }, sets: 2, reps: '10',
             goal: { ar: 'تحسين فرد الفقرات الصدرية', en: 'Improve thoracic extension' },
             primaryMuscles: { ar: 'باسطات العمود الفقري (حمل خفيف)', en: 'Spinal extensors (light load)' },
-            injuryBenefit: { ar: 'بيحرّك الفقرات المتيبسة ويخفف الإحساس بالشد', en: 'Mobilises stiff segments and eases the feeling of tightness' } },
+            injuryBenefit: { ar: 'يحرّك الفقرات المتيبسة ويخفف الإحساس بالشد', en: 'Mobilises stiff segments and eases the feeling of tightness' } },
           { name: { ar: 'فتح الكتاب على الجنب', en: 'Side-lying open book' }, sets: 2, reps: '10 لكل جهة',
             goal: { ar: 'تحسين لف الظهر العلوي', en: 'Improve thoracic rotation' },
             primaryMuscles: { ar: 'المائلة البطنية، عضلات الظهر العميقة (حمل خفيف)', en: 'Obliques, deep back muscles (light load)' },
@@ -655,7 +655,7 @@ export const REHAB_TEMPLATES_EXTRA = [
             goal: { ar: 'الحفاظ على الحركة بفترات قصيرة', en: 'Stay active in short bouts' },
             primaryMuscles: { ar: 'عضلات الرجلين والجذع (حمل خفيف)', en: 'Leg and trunk muscles (light load)' },
             injuryBenefit: { ar: 'الحركة المنتظمة أفضل من الراحة في السرير لتعافي عرق النسا', en: 'Regular movement is better than bed rest for sciatica recovery' } },
-          { name: { ar: 'نوم على البطن ثم على الكوعين (لو بيريّح)', en: 'Prone lying progressing to prone on elbows (if easing)' }, sets: 3, reps: '1 دقيقة',
+          { name: { ar: 'نوم على البطن ثم على الكوعين (لو يريّح)', en: 'Prone lying progressing to prone on elbows (if easing)' }, sets: 3, reps: '1 دقيقة',
             goal: { ar: 'تجربة وضع الفرد لو يخفف ألم الرجل', en: 'Trial extension positions if they ease leg pain' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (وضعية)', en: 'No deliberate muscle activation (positioning)' },
             injuryBenefit: { ar: 'عند بعض المرضى يرجّع الألم من الرجل ناحية الظهر، ويتوقف فورًا لو زوّد ألم الرجل', en: 'In some people it draws pain back from the leg towards the back; stop immediately if leg pain increases' } },
@@ -1151,7 +1151,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'ankle',
     name: { ar: 'عدم ثبات الكاحل المزمن', en: 'Chronic ankle instability' },
     about: {
-      ar: 'إحساس متكرر إن الكاحل "بيخون" أو التواءات متكررة بعد التواء سابق، مع ضعف في التوازن وثقة أقل في الحركة. غالبًا السبب إن التأهيل بعد الالتواء الأول ما اكتملش.\n\nالتأهيل يركز على تدريب التوازن وحس الوضع بشكل متدرج، وتقوية عضلات الكاحل خصوصًا العضلات الشظوية، واستعادة مدى ثني الكاحل، ثم القفز وتغيير الاتجاه.\n\nيتحوّل للطبيب: لو استمر إحساس عدم الثبات رغم 3–6 شهور تأهيل منتظم، أو فيه ألم عميق في الكاحل مع تورم متكرر (شك في إصابة غضروفية)، أو إحساس بطقطقة وانزلاق الأوتار خلف البروز الخارجي، أو ألم بعد إصابة جديدة مع عدم القدرة على المشي.',
+      ar: 'إحساس متكرر إن الكاحل "يخون" أو التواءات متكررة بعد التواء سابق، مع ضعف في التوازن وثقة أقل في الحركة. غالبًا السبب إن التأهيل بعد الالتواء الأول ما اكتملش.\n\nالتأهيل يركز على تدريب التوازن وحس الوضع بشكل متدرج، وتقوية عضلات الكاحل خصوصًا العضلات الشظوية، واستعادة مدى ثني الكاحل، ثم القفز وتغيير الاتجاه.\n\nيتحوّل للطبيب: لو استمر إحساس عدم الثبات رغم 3–6 شهور تأهيل منتظم، أو فيه ألم عميق في الكاحل مع تورم متكرر (شك في إصابة غضروفية)، أو إحساس بطقطقة وانزلاق الأوتار خلف البروز الخارجي، أو ألم بعد إصابة جديدة مع عدم القدرة على المشي.',
       en: 'Repeated episodes of the ankle "giving way" or recurrent sprains after a previous sprain, with reduced balance and confidence. Usually the rehab after the first sprain was not completed.\n\nRehab focuses on progressive balance and proprioception training, ankle strengthening (especially the peroneals), restoring dorsiflexion, then hopping and cutting.\n\nRefer to a doctor if the sense of instability persists despite 3–6 months of consistent rehab, there is deep ankle pain with recurrent swelling (possible osteochondral lesion), clicking with tendons slipping behind the outer ankle bone, or pain after a new injury with inability to walk.'
     },
     phases: [
@@ -1310,7 +1310,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'طلوع منحدر قصير', en: 'Short hill repeats' }, sets: 4, reps: '30 متر',
             goal: { ar: 'إعادة إدخال الطلوع', en: 'Reintroduce uphill running' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة، السمانة', en: 'Gluteus maximus, hamstrings, calf' },
-            injuryBenefit: { ar: 'الطلوع يزود ثني الورك فبيدخل بعد ما الوتر يستحمل الجري المستوي', en: 'Uphill running increases hip flexion, so it is added once flat running is tolerated' } }
+            injuryBenefit: { ar: 'الطلوع يزود ثني الورك فبيدخل بعد أن الوتر يستحمل الجري المستوي', en: 'Uphill running increases hip flexion, so it is added once flat running is tolerated' } }
         ] }
     ]
   },
@@ -1320,7 +1320,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'ankle',
     name: { ar: 'التأهيل بعد كسر الكاحل', en: 'Return after ankle fracture' },
     about: {
-      ar: 'القالب هذا يبدأ فقط بعد ما الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات التي حددها، سواء الكسر اتعالج بجبس أو بجراحة. القالب هذا إطار عام فقط.\n\nالتأهيل يمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية ليست بالوقت فقط.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم يزيد بشكل واضح مع التحميل.',
+      ar: 'القالب هذا يبدأ فقط بعد أن الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات التي حددها، سواء الكسر اتعالج بجبس أو بجراحة. القالب هذا إطار عام فقط.\n\nالتأهيل يمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية ليست بالوقت فقط.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم يزيد بشكل واضح مع التحميل.',
       en: 'This template starts only after the surgeon or treating doctor has cleared weight-bearing and set the permitted loading level. Their instructions and timelines must be followed fully, whether the fracture was treated in a cast or surgically. This template is a general framework only.\n\nRehab moves from restoring range and normal walking, to calf strength and balance, then a criteria-based (not time-only) return to running and sport.\n\nRefer to a doctor urgently for calf swelling, pain and warmth or breathlessness (possible blood clot), redness or discharge from the wound, new or increasing pain at the fracture site, persistent numbness, or swelling that clearly increases with loading.'
     },
     phases: [

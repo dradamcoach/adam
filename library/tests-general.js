@@ -153,7 +153,7 @@ const P_BODY = [
       NL('سيدات — خطر أيضي', 'Women — metabolic risk', 'f', null, [{ r: 'good', max: 80 }, { r: 'average', min: 80, max: 88 }, { r: 'poor', min: 88 }])
     ],
     source: 'WHO (2008) Waist circumference and waist-hip ratio: report of a WHO expert consultation; IDF (2006) consensus',
-    notes: t('رجال: 94 سم فأكثر خطر زائد، 102 فأكثر خطر عالي جدًا. سيدات: 80 فأكثر خطر زائد، 88 فأكثر خطر عالي جدًا. الاتحاد الدولي للسكري بيطبّق حدود 94/80 على سكان الشرق الأوسط، وحدود أقل (90/80) لسكان جنوب وشرق آسيا.', 'Men: 94 cm+ increased risk, 102 cm+ substantially increased. Women: 80 cm+ increased, 88 cm+ substantially increased. The IDF applies the 94/80 cut-offs to Middle Eastern populations and lower ones (90/80) to South and East Asian populations.')
+    notes: t('رجال: 94 سم فأكثر خطر زائد، 102 فأكثر خطر عالي جدًا. سيدات: 80 فأكثر خطر زائد، 88 فأكثر خطر عالي جدًا. الاتحاد الدولي للسكري يطبّق حدود 94/80 على سكان الشرق الأوسط، وحدود أقل (90/80) لسكان جنوب وشرق آسيا.', 'Men: 94 cm+ increased risk, 102 cm+ substantially increased. Women: 80 cm+ increased, 88 cm+ substantially increased. The IDF applies the 94/80 cut-offs to Middle Eastern populations and lower ones (90/80) to South and East Asian populations.')
   },
   {
     id: 'ts_waist_hip_ratio',
@@ -189,7 +189,7 @@ const P_BODY = [
     name: t('ثنايا الجلد — جاكسون وبولوك 3 مواضع', 'Skinfolds — Jackson-Pollock 3-site'),
     category: 'body_comp', sports: ['all'],
     measures: t('مجموع 3 ثنايا جلد لتقدير كثافة الجسم ونسبة الدهون', 'Sum of three skinfolds to estimate body density and body fat %'),
-    protocol: t('1) القياس على الجانب اليمين والشخص واقف مرتخي. 2) رجال: الصدر، البطن، الفخذ. سيدات: الترايسبس، فوق عظمة الحوض (suprailiac)، الفخذ. 3) امسك الثنية بالإبهام والسبابة وضع الكاليبر 1 سم تحت صوابعك واقرأ بعد 2 ثانية. 4) لف على المواضع 2-3 مرات وخد المتوسط (لو الفرق أكثر من 1-2 مم قيس تاني). 5) اجمع الثلاثة واحسب بالمعادلة.', '1) Measure on the right side with the subject standing relaxed. 2) Men: chest, abdomen, thigh. Women: triceps, suprailiac, thigh. 3) Pinch the fold with thumb and index finger, place the caliper 1 cm below the fingers and read after 2 s. 4) Rotate through the sites 2-3 times and average (re-measure if readings differ by more than 1-2 mm). 5) Sum the three sites and apply the equation.'),
+    protocol: t('1) القياس على الجانب اليمين والشخص واقف مرتخي. 2) رجال: الصدر، البطن، الفخذ. سيدات: الترايسبس، فوق عظمة الحوض (suprailiac)، الفخذ. 3) امسك الثنية بالإبهام والسبابة وضع الكاليبر 1 سم تحت صوابعك واقرأ بعد 2 ثانية. 4) لف على المواضع 2-3 مرات وخد المتوسط (لو الفرق أكثر من 1-2 مم قيس مجددًا). 5) اجمع الثلاثة واحسب بالمعادلة.', '1) Measure on the right side with the subject standing relaxed. 2) Men: chest, abdomen, thigh. Women: triceps, suprailiac, thigh. 3) Pinch the fold with thumb and index finger, place the caliper 1 cm below the fingers and read after 2 s. 4) Rotate through the sites 2-3 times and average (re-measure if readings differ by more than 1-2 mm). 5) Sum the three sites and apply the equation.'),
     equipment: eq('caliper', 'pen', 'tape', 'calc'),
     unit: 'mm', better: 'lower',
     norms: [],
@@ -445,14 +445,14 @@ const P_STRENGTH = [
       [60, 99, 1.73, 1.56, 1.43, 1.30, 1.16]
     ]),
     source: 'The Cooper Institute norms (Universal DVR leg press), reproduced in ACSM\'s Guidelines for Exercise Testing and Prescription',
-    notes: t('المعايير اتعملت على جهاز Universal DVR؛ أجهزة الليج بريس المايلة (45 درجة) تعطي أرقام أعلى بكثير لأن جزء من الوزن بيشيله الجهاز — استخدم الجدول للأجهزة الأفقية فقط، وقارن الشخص بنفسه على نفس الجهاز. المئينات: ممتاز 90، جيد جدًا 70، جيد 50، متوسط 30، أقل من المتوسط 10.', 'Norms come from a Universal DVR machine; 45° sled leg presses give much higher values because the sled carries part of the load — use the table only for horizontal machines and compare a person with themselves on the same machine. Percentiles: excellent 90th, very good 70th, good 50th, average 30th, below average 10th.')
+    notes: t('المعايير اتعملت على جهاز Universal DVR؛ أجهزة الليج بريس المايلة (45 درجة) تعطي أرقام أعلى بكثير لأن جزء من الوزن يشيله الجهاز — استخدم الجدول للأجهزة الأفقية فقط، وقارن الشخص بنفسه على نفس الجهاز. المئينات: ممتاز 90، جيد جدًا 70، جيد 50، متوسط 30، أقل من المتوسط 10.', 'Norms come from a Universal DVR machine; 45° sled leg presses give much higher values because the sled carries part of the load — use the table only for horizontal machines and compare a person with themselves on the same machine. Percentiles: excellent 90th, very good 70th, good 50th, average 30th, below average 10th.')
   },
   {
     id: 'ts_handgrip',
     name: t('قوة القبضة (دينامومتر اليد)', 'Handgrip strength (dynamometer)'),
     category: 'strength', sports: ['all'],
     measures: t('قوة القبضة القصوى — مؤشر على القوة العامة والصحة وخطر الساركوبينيا عند الكبار', 'Maximal grip strength — a marker of overall strength, health and sarcopenia risk in older adults'),
-    protocol: t('1) اضبط مقبض الجهاز بحيث السلامية الثانية من الأصابع تكون عند 90 درجة. 2) واقف، الذراع جنب الجسم ومفرود وبعيد قليلًا عن الجسم. 3) اضغط بأقصى قوة 2-3 ثوانٍ دون ما تحرك الذراع. 4) محاولتين لكل يد بالتبادل، دقيقة راحة. 5) لجدول CSEP: اجمع أفضل قراءة لليمين مع أفضل قراءة للشمال.', '1) Adjust the handle so the second finger joint sits at about 90°. 2) Stand with the arm straight at the side, slightly away from the body. 3) Squeeze maximally for 2-3 s without swinging the arm. 4) Two trials per hand, alternating, with a minute of rest. 5) For the CSEP table, add the best right-hand and best left-hand scores.'),
+    protocol: t('1) اضبط مقبض الجهاز بحيث السلامية الثانية من الأصابع تكون عند 90 درجة. 2) واقف، الذراع جنب الجسم ومفرود وبعيد قليلًا عن الجسم. 3) اضغط بأقصى قوة 2-3 ثوانٍ دون أن تحرك الذراع. 4) محاولتين لكل يد بالتبادل، دقيقة راحة. 5) لجدول CSEP: اجمع أفضل قراءة لليمين مع أفضل قراءة للشمال.', '1) Adjust the handle so the second finger joint sits at about 90°. 2) Stand with the arm straight at the side, slightly away from the body. 3) Squeeze maximally for 2-3 s without swinging the arm. 4) Two trials per hand, alternating, with a minute of rest. 5) For the CSEP table, add the best right-hand and best left-hand scores.'),
     equipment: eq('dyn'),
     unit: 'kg', better: 'higher',
     norms: [
@@ -469,7 +469,7 @@ const P_STRENGTH = [
     name: t('سحب منتصف الفخذ الإيزومتري (IMTP)', 'Isometric mid-thigh pull (IMTP)'),
     category: 'strength', sports: ['all'],
     measures: t('أقصى قوة إيزومترية ومعدل تطور القوة للجسم كله', 'Whole-body maximal isometric force and rate of force development'),
-    protocol: t('1) البار ثابت في منتصف الفخذ، الركبة 125-145 درجة والفخذ 140-150 درجة (وضع السحبة الثانية). 2) الوقوف على منصة القوة، مسكة ثابتة (يفضل أحزمة). 3) شد خفيف لإزالة الارتخاء وثبات تام قبل البداية. 4) عند الإشارة: شد "بأسرع وأقوى ما يمكن" لمدة 3-5 ثوانٍ. 5) 2-3 محاولات بأقصى جهد وبينهم 1-2 دقيقة راحة.', '1) Fixed bar at mid-thigh with knee angle 125-145° and hip angle 140-150° (second-pull position). 2) Stand on a force plate with a secure grip (straps recommended). 3) Apply light pre-tension and remain completely still before the start. 4) On command, pull "as fast and as hard as possible" for 3-5 s. 5) Two to three maximal trials with 1-2 minutes rest.'),
+    protocol: t('1) البار ثابت في منتصف الفخذ، الركبة 125-145 درجة والفخذ 140-150 درجة (وضع السحبة الثانية). 2) الوقوف على منصة القوة، مسكة ثابتة (يظل أحزمة). 3) شد خفيف لإزالة الارتخاء وثبات تام قبل البداية. 4) عند الإشارة: شد "بأسرع وأقوى ما يمكن" لمدة 3-5 ثوانٍ. 5) 2-3 محاولات بأقصى جهد وبينهم 1-2 دقيقة راحة.', '1) Fixed bar at mid-thigh with knee angle 125-145° and hip angle 140-150° (second-pull position). 2) Stand on a force plate with a secure grip (straps recommended). 3) Apply light pre-tension and remain completely still before the start. 4) On command, pull "as fast and as hard as possible" for 3-5 s. 5) Two to three maximal trials with 1-2 minutes rest.'),
     equipment: eq('imtp_rig', 'force_plate'),
     unit: 'kg/bw', better: 'higher',
     norms: [],
@@ -487,7 +487,7 @@ const P_STRENGTH = [
     unit: 'kg', better: 'higher',
     norms: [],
     source: 'Brzycki M (1993) JOPERD 64:88-90; Epley B (1985) Boyd Epley Workout',
-    notes: t('Epley: 1RM = الوزن × (1 + العدات ÷ 30). Brzycki: 1RM = الوزن × 36 ÷ (37 − العدات). الدقة تقل كل ما العدات تزيد عن 10. بعد التقدير، قسّم على وزن الجسم وقيّم بجداول 1RM المناسبة.', 'Epley: 1RM = load × (1 + reps ÷ 30). Brzycki: 1RM = load × 36 ÷ (37 − reps). Accuracy drops above 10 reps. After estimating, divide by body mass and rate with the matching 1RM table.')
+    notes: t('Epley: 1RM = الوزن × (1 + العدات ÷ 30). Brzycki: 1RM = الوزن × 36 ÷ (37 − العدات). الدقة تقل كلما العدات تزيد عن 10. بعد التقدير، قسّم على وزن الجسم وقيّم بجداول 1RM المناسبة.', 'Epley: 1RM = load × (1 + reps ÷ 30). Brzycki: 1RM = load × 36 ÷ (37 − reps). Accuracy drops above 10 reps. After estimating, divide by body mass and rate with the matching 1RM table.')
   }
 ];
 
@@ -558,7 +558,7 @@ const P_POWER = [
     unit: 'm', better: 'higher',
     norms: [],
     source: 'Davis KL et al. (2008) J Strength Cond Res; Harris C et al. (2011) J Strength Cond Res (reliability)',
-    notes: t('لا يوجد معايير موحدة لأن وزن الكرة والبروتوكول بيختلفوا. ثبّت نفس الكرة ونفس الجلسة في كل مرة وقارن الشخص بنفسه.', 'No universal norms exist because ball mass and protocol vary. Keep the same ball and position every time and compare the person with themselves.')
+    notes: t('لا يوجد معايير موحدة لأن وزن الكرة والبروتوكول يختلفوا. ثبّت نفس الكرة ونفس الجلسة في كل مرة وقارن الشخص بنفسه.', 'No universal norms exist because ball mass and protocol vary. Keep the same ball and position every time and compare the person with themselves.')
   },
   {
     id: 'ts_medball_overhead_back_throw',
@@ -636,11 +636,11 @@ const flying = (id, dist) => ({
   measures: t('السرعة القصوى بعد التسارع', 'Maximal velocity after acceleration'),
   protocol: flyProto(dist), equipment: eq('gates', 'cones', 'track'), unit: 's', better: 'lower', norms: [],
   source: 'Haugen T, Buchheit M (2016) Sports Med 46:641-656; NSCA Essentials of Strength Training and Conditioning',
-  notes: t('لازم بوابات ضوئية — التوقيت اليدوي على مسافات قصيرة كده خطؤه كبير. حوّل الزمن لسرعة بالمتر/ثانية أو كم/ساعة (× 3.6) لكي تستخدمه في تحديد شدة تمارين السرعة القصوى. ' + SPRINT_NOTE.ar, 'Timing gates are required — hand timing over such short distances is too error-prone. Convert time to m/s or km/h (× 3.6) to prescribe maximal-velocity training. ' + SPRINT_NOTE.en)
+  notes: t('لازم بوابات ضوئية — التوقيت اليدوي على مسافات قصيرة هكذا خطؤه كبير. حوّل الزمن لسرعة بالمتر/ثانية أو كم/ساعة (× 3.6) لكي تستخدمه في تحديد شدة تمارين السرعة القصوى. ' + SPRINT_NOTE.ar, 'Timing gates are required — hand timing over such short distances is too error-prone. Convert time to m/s or km/h (× 3.6) to prescribe maximal-velocity training. ' + SPRINT_NOTE.en)
 });
 const P_SPEED = [
   sprint('ts_sprint_10m', 10, 'عدو 10 متر', '10 m sprint', 'التسارع الأولي (أول خطوات)', 'Initial acceleration (first steps)', 'أهم مسافة لرياضات الكرة والقتال الذي فيها انطلاقات قصيرة.', 'The key distance for ball and combat sports with short bursts.'),
-  sprint('ts_sprint_20m', 20, 'عدو 20 متر', '20 m sprint', 'التسارع', 'Acceleration', 'ممكن تاخد زمن 10 متر من نفس العدوة لو عندك 3 بوابات.', 'You can capture a 10 m split in the same run with three gates.'),
+  sprint('ts_sprint_20m', 20, 'عدو 20 متر', '20 m sprint', 'التسارع', 'Acceleration', 'ممكن تأخذ زمن 10 متر من نفس العدوة لو عندك 3 بوابات.', 'You can capture a 10 m split in the same run with three gates.'),
   sprint('ts_sprint_30m', 30, 'عدو 30 متر', '30 m sprint', 'التسارع والانتقال للسرعة القصوى', 'Acceleration and transition toward top speed', 'جزء من بطاريات كثير (ومنها اختبارات اتحادات كرة القدم والرجبي).', 'Part of many batteries, including football and rugby federation testing.'),
   sprint('ts_sprint_40m', 40, 'عدو 40 متر', '40 m sprint', 'التسارع والسرعة القصوى', 'Acceleration and maximal speed', 'البوابات عند 10 و20 و30 و40 متر بتديك منحنى السرعة كامل.', 'Gates at 10, 20, 30 and 40 m give the full speed profile.'),
   sprint('ts_sprint_40yd', 36.58, 'عدو 40 ياردة', '40-yard dash', 'التسارع والسرعة (اختبار كومباين الـ NFL)', 'Acceleration and speed (NFL Combine test)', '40 ياردة = 36.58 متر، والبداية من وضع 3 نقاط في الكومباين. في كومباين الـ NFL اللاعبين السريعين في مراكز المهارة غالبًا يجرون حوالي 4.3-4.6 ثانية إلكتروني، ولاعبي الخط الهجومي حوالي 5.0-5.4 ثانية.', '40 yd = 36.58 m, from a three-point start at the Combine. At the NFL Combine, fast skill-position players commonly run about 4.3-4.6 s (electronic), and offensive linemen about 5.0-5.4 s.'),
@@ -692,7 +692,7 @@ const P_AGILITY = [
     name: t('اختبار 505 للرشاقة', '505 agility test'),
     category: 'agility', sports: ['all'],
     measures: t('سرعة تغيير الاتجاه 180 درجة', 'Speed of a 180° change of direction'),
-    protocol: t('1) بوابة عند خط 10 متر، وخط الدوران عند 15 متر. 2) اللاعب يبدأ من 0 ويجري بأقصى سرعة، يعدّي البوابة، يلف على خط 15 متر (رجل على الخط أو بعده)، ويرجع يعدّي البوابة تاني. 3) الزمن يُحسب من أول عبور لتاني عبور (5 متر رايح + 5 متر راجع). 4) محاولتين لكل رجل دوران وسجّل الأحسن لكل ناحية.', '1) Gate at 10 m, turning line at 15 m. 2) Athlete starts at 0, sprints through the gate, turns on the 15 m line (foot on or over it) and sprints back through the gate. 3) Time runs from first to second gate crossing (5 m in + 5 m out). 4) Two trials turning on each foot; record the best for each side.'),
+    protocol: t('1) بوابة عند خط 10 متر، وخط الدوران عند 15 متر. 2) اللاعب يبدأ من 0 ويجري بأقصى سرعة، يعدّي البوابة، يلف على خط 15 متر (رجل على الخط أو بعده)، ويرجع يعدّي البوابة مجددًا. 3) الزمن يُحسب من أول عبور لتاني عبور (5 متر رايح + 5 متر راجع). 4) محاولتين لكل رجل دوران وسجّل الأحسن لكل ناحية.', '1) Gate at 10 m, turning line at 15 m. 2) Athlete starts at 0, sprints through the gate, turns on the 15 m line (foot on or over it) and sprints back through the gate. 3) Time runs from first to second gate crossing (5 m in + 5 m out). 4) Two trials turning on each foot; record the best for each side.'),
     equipment: eq('gates', 'cones', 'tape_m'),
     unit: 's', better: 'lower',
     norms: [],
@@ -716,7 +716,7 @@ const P_AGILITY = [
     name: t('اختبار الأقماع الثلاثة (L-drill)', 'Three-cone drill (L-drill)'),
     category: 'agility', sports: ['all'],
     measures: t('الرشاقة والدوران الحاد والسيطرة على الجسم', 'Agility, tight turning and body control'),
-    protocol: t('1) 3 أقماع على شكل L، كل ضلع 5 ياردات (4.57 متر). 2) من قمع البداية اجري للقمع الثاني والمسه وارجع. 3) اجري تاني للقمع الثاني، لف حواليه من خارج واتجه للقمع التالت، لف حواليه، وارجع حول القمع الثاني حتى خط البداية. 4) محاولتين وسجّل الأحسن.', '1) Three cones in an L, 5 yd (4.57 m) per side. 2) From the start cone sprint to cone 2, touch the line and return. 3) Sprint back to cone 2, round it on the outside to cone 3, loop cone 3, and return around cone 2 to finish. 4) Two trials; record the best.'),
+    protocol: t('1) 3 أقماع على شكل L، كل ضلع 5 ياردات (4.57 متر). 2) من قمع البداية اجري للقمع الثاني والمسه وارجع. 3) اجري مجددًا للقمع الثاني، لف حواليه من خارج واتجه للقمع التالت، لف حواليه، وارجع حول القمع الثاني حتى خط البداية. 4) محاولتين وسجّل الأحسن.', '1) Three cones in an L, 5 yd (4.57 m) per side. 2) From the start cone sprint to cone 2, touch the line and return. 3) Sprint back to cone 2, round it on the outside to cone 3, loop cone 3, and return around cone 2 to finish. 4) Two trials; record the best.'),
     equipment: eq('cones', 'gates', 'tape_m'),
     unit: 's', better: 'lower',
     norms: [],
@@ -773,7 +773,7 @@ const P_AEROBIC = [
     name: t('اختبار الجري المكوكي المتدرج (البيب تست / ليجيه)', 'Multistage fitness test (beep test / Léger 20 m shuttle)'),
     category: 'aerobic', sports: ['all'],
     measures: t('الحد الأقصى لاستهلاك الأكسجين (تقديري) والتحمل الهوائي', 'Estimated VO2max and aerobic endurance'),
-    protocol: t('1) مسافة 20 متر بين خطين على أرض غير زلقة. 2) شغّل الصوت الرسمي: اجري بين الخطين وتوصل للخط مع الصفارة. 3) السرعة تزيد كل دقيقة تقريبًا (مستوى). 4) لو متوصلتش للخط مع الصفارة ياخد إنذار؛ الثاني على التوالي = نهاية الاختبار. 5) سجّل آخر مستوى ومكوك اتكمّلوا (مثلًا 9.5).', '1) 20 m between two lines on a non-slip surface. 2) Play the official audio: run between the lines, reaching each line on the beep. 3) Speed increases about every minute (level). 4) Missing a line earns a warning; a second consecutive miss ends the test. 5) Record the last completed level and shuttle (e.g. 9.5).'),
+    protocol: t('1) مسافة 20 متر بين خطين على أرض غير زلقة. 2) شغّل الصوت الرسمي: اجري بين الخطين وتوصل للخط مع الصفارة. 3) السرعة تزيد كل دقيقة تقريبًا (مستوى). 4) لو متوصلتش للخط مع الصفارة يأخذ إنذار؛ الثاني على التوالي = نهاية الاختبار. 5) سجّل آخر مستوى ومكوك اتكمّلوا (مثلًا 9.5).', '1) 20 m between two lines on a non-slip surface. 2) Play the official audio: run between the lines, reaching each line on the beep. 3) Speed increases about every minute (level). 4) Missing a line earns a warning; a second consecutive miss ends the test. 5) Record the last completed level and shuttle (e.g. 9.5).'),
     equipment: eq('audio', 'cones', 'tape_m'),
     unit: 'level', better: 'higher',
     norms: [],
@@ -815,7 +815,7 @@ const P_AEROBIC = [
     unit: 'm', better: 'higher',
     norms: [],
     source: 'Bangsbo J (1994) Fitness Training in Football: A Scientific Approach; Bangsbo J (1996) Yo-Yo Tests',
-    notes: t('يقيس نفس القدرة التي بيقيسها البيب تست تقريبًا. لا يوجد جداول سكانية موحدة؛ تابع اللاعب بنفسه.', 'Measures much the same quality as the beep test. No universal population tables; track the athlete over time.')
+    notes: t('يقيس نفس القدرة التي يقيسها البيب تست تقريبًا. لا يوجد جداول سكانية موحدة؛ تابع اللاعب بنفسه.', 'Measures much the same quality as the beep test. No universal population tables; track the athlete over time.')
   },
   {
     id: 'ts_30_15_ift',
@@ -897,7 +897,7 @@ const P_AEROBIC = [
     category: 'aerobic', sports: ['all'],
     population: t('الشباب الأصحاء والرياضيين', 'Healthy young adults and athletes'),
     measures: t('اللياقة الهوائية من سرعة استشفاء النبض', 'Aerobic fitness from heart-rate recovery'),
-    protocol: t('1) بنش ارتفاعه 50.8 سم (20 بوصة) للرجال (وكثير بيستخدموا 40 سم للسيدات). 2) اصعد وانزل 30 مرة في الدقيقة لمدة 5 دقائق أو حتى الإرهاق. 3) اجلس فورًا. 4) اعد النبض 30 ثانية عند: 1-1.5 دقيقة، 2-2.5، 3-3.5 بعد النهاية. 5) مؤشر اللياقة = (100 × مدة الاختبار بالثواني) ÷ (2 × مجموع العدّات التلاتة).', '1) Bench 50.8 cm (20 in) for men (40 cm is often used for women). 2) Step up and down 30 times per minute for 5 minutes or until exhaustion. 3) Sit immediately. 4) Count the pulse for 30 s at 1-1.5, 2-2.5 and 3-3.5 minutes after stopping. 5) Fitness index = (100 × test duration in s) ÷ (2 × sum of the three counts).'),
+    protocol: t('1) بنش ارتفاعه 50.8 سم (20 بوصة) للرجال (وكثير يستخدموا 40 سم للسيدات). 2) اصعد وانزل 30 مرة في الدقيقة لمدة 5 دقائق أو حتى الإرهاق. 3) اجلس فورًا. 4) اعد النبض 30 ثانية عند: 1-1.5 دقيقة، 2-2.5، 3-3.5 بعد النهاية. 5) مؤشر اللياقة = (100 × مدة الاختبار بالثواني) ÷ (2 × مجموع العدّات التلاتة).', '1) Bench 50.8 cm (20 in) for men (40 cm is often used for women). 2) Step up and down 30 times per minute for 5 minutes or until exhaustion. 3) Sit immediately. 4) Count the pulse for 30 s at 1-1.5, 2-2.5 and 3-3.5 minutes after stopping. 5) Fitness index = (100 × test duration in s) ÷ (2 × sum of the three counts).'),
     equipment: eq('step', 'metronome', 'stopwatch'),
     unit: 'score', better: 'higher',
     norms: [NL('البالغين (تصنيف Brouha)', 'Adults (Brouha ratings)', 'any', null, hi(R5b, [90, 80, 65, 55]))],

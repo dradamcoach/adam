@@ -54,7 +54,7 @@ export const SUPPLEMENT_LIBRARY = [
     dose: { ar: '25–40 جم', en: '25–40 g' },
     when: { ar: 'قبل النوم أو في فترة طويلة دون أكل', en: 'Before bed, or across a long gap without food' },
     use: { ar: 'بروتين بطيء الهضم يعطي إطلاق أحماض أمينية ممتد لساعات', en: 'Slow-digesting protein giving a steady amino-acid release for hours' },
-    care: { ar: 'الزبادي اليوناني والجبنة القريش بيدّوا نفس الفكرة من أكل حقيقي.', en: 'Greek yoghurt and cottage cheese give the same effect from real food.' }
+    care: { ar: 'الزبادي اليوناني والجبنة القريش يدّوا نفس الفكرة من أكل حقيقي.', en: 'Greek yoghurt and cottage cheese give the same effect from real food.' }
   },
   {
     id: 'sup_plant_protein', cat: 'protein', icon: '🌱', grade: 'moderate',
@@ -196,7 +196,7 @@ export const SUPPLEMENT_LIBRARY = [
     dose: { ar: 'حسب نتيجة التحليل', en: 'Based on blood-test results' },
     when: { ar: 'على معدة فاضية مع فيتامين سي', en: 'On an empty stomach with vitamin C' },
     use: { ar: 'نقصه يضرب أداء التحمّل بشكل واضح، وشائع عند السيدات والعدّائين', en: 'A deficiency clearly damages endurance performance; common in women and runners' },
-    care: { ar: '⚠️ لا ياخدوا دون تحليل — الزيادة ضارة فعلًا. القهوة والشاي يقللون امتصاصه.', en: '⚠️ Never take without a blood test — excess is genuinely harmful. Tea and coffee block absorption.' }
+    care: { ar: '⚠️ لا يأخذوا دون تحليل — الزيادة ضارة فعلًا. القهوة والشاي يقللون امتصاصه.', en: '⚠️ Never take without a blood test — excess is genuinely harmful. Tea and coffee block absorption.' }
   },
   {
     id: 'sup_calcium', cat: 'mineral', icon: '🦴', grade: 'moderate',

@@ -89,7 +89,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة قدم — أثناء الموسم (صيانة قصيرة)',
     en: 'Football — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة بعد الماتش بيومين تحافظ على القوة والعضلة الخلفية دون ما تتعبك قبل الماتش الجاي. أوزان ثقيلة نسبيًا بعدد قليل، وما فيش شغل للفشل.',
+      ar: 'جلسة قصيرة بعد الماتش بيومين تحافظ على القوة والعضلة الخلفية دون أن تتعبك قبل الماتش الجاي. أوزان ثقيلة نسبيًا بعدد قليل، وما فيش شغل للفشل.',
       en: 'A short session 1–2 days after a match that keeps strength and hamstring capacity without adding fatigue before the next game. Heavy-ish loads, very low volume, never to failure.'
     },
     sections: {
@@ -151,7 +151,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة سلة — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Basketball — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجل الواحدة والجذع والكتف، والكارديو على العجلة لكي تريّح المفاصل من الخبط. كمّل كل مجموعة بتكنيك نضيف دون ما الركبة تميل للداخل.',
+      ar: 'قوة عامة للرجل الواحدة والجذع والكتف، والكارديو على العجلة لكي تريّح المفاصل من الخبط. كمّل كل مجموعة بتكنيك نضيف دون أن الركبة تميل للداخل.',
       en: 'General single-leg, trunk and shoulder strength, with cardio on the bike to spare the joints from impact. Finish every set with clean technique and no knee cave.'
     },
     sections: {
@@ -853,7 +853,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'هوكي — أثناء الموسم (صيانة قصيرة)',
     en: 'Hockey — In-season (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والضامة والنط بعد الماتش بيوم أو اثنين. حجم قليل ووقف قبل ما تحس بتعب في الرجلين.',
+      ar: 'صيانة قصيرة للقوة والضامة والنط بعد الماتش بيوم أو اثنين. حجم قليل ووقف قبل أن تحس بتعب في الرجلين.',
       en: 'Short maintenance of strength, groin capacity and jump ability 1–2 days after a game. Low volume; stop before the legs feel tired.'
     },
     sections: {
@@ -950,7 +950,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'خماسي — قبل الموسم (سرعة ورد فعل ولف)',
     en: 'Futsal — Pre-season (speed, reaction & turning)',
     note: {
-      ar: 'تسارع قصير، رد فعل، ولف 180 درجة مع لياقة سبرنتات متكررة مثل الماتش. خفّض وسطك قبل اللفة ووقف بالرجل الخارجية دون ما الركبة تدخل للداخل.',
+      ar: 'تسارع قصير، رد فعل، ولف 180 درجة مع لياقة سبرنتات متكررة مثل الماتش. خفّض وسطك قبل اللفة ووقف بالرجل الخارجية دون أن الركبة تدخل للداخل.',
       en: 'Short acceleration, reaction and 180-degree turns, with repeated-sprint conditioning like match play. Lower your hips before the turn and brake on the outside leg without knee cave.'
     },
     sections: {
@@ -1331,7 +1331,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'اسكواش — قبل الموسم (انفجار ولياقة رالي)',
     en: 'Squash — Pre-season (power & rally conditioning)',
     note: {
-      ar: 'قوة انفجارية للاندفاع والدوران، مع لياقة حركة في أركان الملعب بنفس طول الرالي. خذ راحة كاملة بين مجموعات الكلين بحيث التكنيك يفضل نضيف.',
+      ar: 'قوة انفجارية للاندفاع والدوران، مع لياقة حركة في أركان الملعب بنفس طول الرالي. خذ راحة كاملة بين مجموعات الكلين بحيث التكنيك يظل نضيف.',
       en: 'Power for lunging and rotation, with court-corner movement conditioning matched to rally length. Take full rest between clean sets so technique stays sharp.'
     },
     sections: {
@@ -1395,7 +1395,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'اسكواش — وقاية من الإصابات (وتر أكيلس وركبة وظهر)',
     en: 'Squash — Injury prevention (Achilles, knee, back)',
     note: {
-      ar: 'تحميل تدريجي لوتر أكيلس والسمانة، أيزومتري لوتر الرضفة، وثبات للظهر والكتف والساعد. أي ألم في الوتر يزيد تاني يوم معناه قلّل الحمل.',
+      ar: 'تحميل تدريجي لوتر أكيلس والسمانة، أيزومتري لوتر الرضفة، وثبات للظهر والكتف والساعد. أي ألم في الوتر يزيد مجددًا يوم معناه قلّل الحمل.',
       en: 'Progressive loading for the Achilles and calf, patellar-tendon isometrics, and back, shoulder and forearm stability. Tendon pain that is worse the next morning means reduce the load.'
     },
     sections: {
@@ -1878,7 +1878,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كيك بوكسينج — فترة المنافسات (صيانة قصيرة)',
     en: 'Kickboxing — Competition phase (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والدوران والضامة والرقبة بين النزالات. حجم قليل وشدة متوسطة لكي تفضل فريش للسبارينج.',
+      ar: 'صيانة قصيرة للقوة والدوران والضامة والرقبة بين النزالات. حجم قليل وشدة متوسطة لكي تظل فريش للسبارينج.',
       en: 'Short maintenance of strength, rotation, groin and neck between bouts. Low volume at moderate intensity so you stay fresh for sparring.'
     },
     sections: {
@@ -2008,7 +2008,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'MMA — فترة المنافسات (صيانة قصيرة)',
     en: 'MMA — Competition phase (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والسحب والرقبة بين النزالات أو بعد يومين من السبارينج. حجم قليل جدًا والهدف تفضل فريش.',
+      ar: 'صيانة قصيرة للقوة والسحب والرقبة بين النزالات أو بعد يومين من السبارينج. حجم قليل جدًا والهدف تظل فريش.',
       en: 'Short maintenance of strength, pulling and neck between fights or 1–2 days after sparring. Very low volume; the goal is to stay fresh.'
     },
     sections: {
@@ -2200,7 +2200,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كاراتيه — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Karate — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجزء العلوي، مع مرونة وقوة في مدى حركة الحوض للوقفات والركلات. الكوساك سكوات بعمق مريح فقط، دون ما تجبر المفصل.',
+      ar: 'قوة عامة للرجلين والجزء العلوي، مع مرونة وقوة في مدى حركة الحوض للوقفات والركلات. الكوساك سكوات بعمق مريح فقط، دون أن تجبر المفصل.',
       en: 'General lower- and upper-body strength with hip strength through range for stances and kicks. Take Cossack squats only to a comfortable depth without forcing the joint.'
     },
     sections: {
@@ -2266,7 +2266,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كاراتيه — فترة البطولات (صيانة قصيرة)',
     en: 'Karate — Competition phase (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والنط والضامة بين البطولات. حجم قليل لكي تفضل سريع وفريش.',
+      ar: 'صيانة قصيرة للقوة والنط والضامة بين البطولات. حجم قليل لكي تظل سريع وفريش.',
       en: 'Short maintenance of strength, jump ability and groin between competitions. Low volume so you stay fast and fresh.'
     },
     sections: {
@@ -2684,7 +2684,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مبارزة — وقاية من الإصابات (ركبة وأكيلس وحوض ورسغ)',
     en: 'Fencing — Injury prevention (knee, Achilles, hip, wrist)',
     note: {
-      ar: 'تحميل وتر الرضفة وأكيلس للاندفاع المتكرر، ثبات الحوض والجذع، وتقوية الساعد لليد المسلحة. أي ألم في الوتر يزيد تاني يوم معناه قلّل الحمل.',
+      ar: 'تحميل وتر الرضفة وأكيلس للاندفاع المتكرر، ثبات الحوض والجذع، وتقوية الساعد لليد المسلحة. أي ألم في الوتر يزيد مجددًا يوم معناه قلّل الحمل.',
       en: 'Patellar-tendon and Achilles loading for repeated lunging, hip and trunk stability, and forearm strength for the weapon hand. Tendon pain that is worse the next morning means reduce the load.'
     },
     sections: {

@@ -95,7 +95,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري — أثناء الموسم (صيانة قصيرة)',
     en: 'Running — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة بعد السباق أو التمرين الصعب بيومين تحافظ على القوة والارتداد دون ما تتقّل الرجل. أوزان متوسطة بعدد قليل، وما لا تعملهى قبل سباق بأقل من 48 ساعة.',
+      ar: 'جلسة قصيرة بعد السباق أو التمرين الصعب بيومين تحافظ على القوة والارتداد دون أن تتقّل الرجل. أوزان متوسطة بعدد قليل، وما لا تعملهى قبل سباق بأقل من 48 ساعة.',
       en: 'A short session two days after a race or hard workout that keeps strength and spring without heavy legs. Moderate loads, low volume, and never within 48 hours of a race.'
     },
     sections: {
@@ -196,7 +196,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري الطرق الوعرة — أثناء الموسم (صيانة بين السباقات)',
     en: 'Trail running — In-season (maintenance between races)',
     note: {
-      ar: 'صيانة قصيرة للقوة وثبات الكاحل بين السباقات، بحجم قليل بحيث الرجل تفضل فريش. بعد سباق طويل (ألترا) خذ 3-4 أيام دون قوة.',
+      ar: 'صيانة قصيرة للقوة وثبات الكاحل بين السباقات، بحجم قليل بحيث الرجل تظل فريش. بعد سباق طويل (ألترا) خذ 3-4 أيام دون قوة.',
       en: 'Short strength and ankle-stability maintenance between races, low volume so the legs stay fresh. After a long (ultra) race, skip strength for 3–4 days.'
     },
     sections: {
@@ -755,7 +755,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سباحة — قبل الموسم (قدرة للبداية والدوران)',
     en: 'Swimming — Pre-season (start & turn power)',
     note: {
-      ar: 'قدرة انفجارية للبداية والدورانات، وسحب خاص بالسباحة، وكيك سيتس بسرعة. الوثب على أرض ناعمة وبعدد قليل لكي يفضل سريع.',
+      ar: 'قدرة انفجارية للبداية والدورانات، وسحب خاص بالسباحة، وكيك سيتس بسرعة. الوثب على أرض ناعمة وبعدد قليل لكي يظل سريع.',
       en: 'Explosive power for starts and turns, swim-specific pulling and fast kick sets. Keep jumps low-volume on a soft surface so every rep stays fast.'
     },
     sections: {
@@ -979,7 +979,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'غطس — أثناء الموسم (صيانة الوثب والثبات)',
     en: 'Diving — In-season (jump & stability maintenance)',
     note: {
-      ar: 'صيانة قصيرة للوثب والقوة وثبات الكتف في موسم البطولات. حجم قليل بحيث الرجل تفضل سريعة على اللوح.',
+      ar: 'صيانة قصيرة للوثب والقوة وثبات الكتف في موسم البطولات. حجم قليل بحيث الرجل تظل سريعة على اللوح.',
       en: 'Short maintenance of jumping, strength and shoulder stability during competition season. Low volume so the legs stay quick on the board.'
     },
     sections: {
@@ -1355,7 +1355,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رفع أثقال أولمبي — أثناء الموسم (سينجلز سريعة)',
     en: 'Olympic weightlifting — In-season (fast singles)',
     note: {
-      ar: 'سينجلز سريعة قريبة من أوزان البطولة وحجم قليل لكي تفضل فريش وتلقط التوقيت. آخر يومين قبل البطولة خفاف جدًا، وما لا تجرب وزن جديد في أسبوع البطولة.',
+      ar: 'سينجلز سريعة قريبة من أوزان البطولة وحجم قليل لكي تظل فريش وتلقط التوقيت. آخر يومين قبل البطولة خفاف جدًا، وما لا تجرب وزن جديد في أسبوع البطولة.',
       en: 'Fast singles near competition weights at low volume to stay fresh and sharp on timing. The final two days before the meet are very light, and no new weights in meet week.'
     },
     sections: {
@@ -1385,7 +1385,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كروسفت — خارج الموسم (قوة وتكنيك وحركات سترِكت)',
     en: 'CrossFit — Off-season (strength, technique & strict work)',
     note: {
-      ar: 'بناء القوة الأساسية والتكنيك وحركات الجمباز الـ "سترِكت" مع كارديو هادئ، قبل كثافة الـ WODs. الجودة قبل السرعة، وما فيش كيبينج قبل ما تعمل سترِكت نضيف.',
+      ar: 'بناء القوة الأساسية والتكنيك وحركات الجمباز الـ "سترِكت" مع كارديو هادئ، قبل كثافة الـ WODs. الجودة قبل السرعة، وما فيش كيبينج قبل أن تعمل سترِكت نضيف.',
       en: 'Build base strength, technique and strict gymnastics with easy cardio before WOD intensity ramps up. Quality before speed, and no kipping until strict reps are solid.'
     },
     sections: {
@@ -1481,7 +1481,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سترونجمان — خارج الموسم (قاعدة قوة بالبار)',
     en: 'Strongman — Off-season (barbell strength base)',
     note: {
-      ar: 'قاعدة قوة عامة بالبار (سحب وسكوات وضغط فوق الرأس) قبل ما تبدأ أدوات المنافسة. الحزام للمجموعات الثقيلة، وخلي الظهر محايد في كل رفعة من الأرض.',
+      ar: 'قاعدة قوة عامة بالبار (سحب وسكوات وضغط فوق الرأس) قبل أن تبدأ أدوات المنافسة. الحزام للمجموعات الثقيلة، وخلي الظهر محايد في كل رفعة من الأرض.',
       en: 'A general barbell strength base (pull, squat, overhead press) before the event implements come in. Belt for heavy sets only, and a neutral spine on every lift from the floor.'
     },
     sections: {
@@ -2372,7 +2372,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جمباز — أثناء الموسم (صيانة بجانب الروتين)',
     en: 'Gymnastics — In-season (maintenance alongside routines)',
     note: {
-      ar: 'صيانة قصيرة للقوة الأساسية والقفز والتوازن بجانب تدريب المهارات في موسم البطولات. الحجم قليل بحيث الجسم يفضل فريش للروتين.',
+      ar: 'صيانة قصيرة للقوة الأساسية والقفز والتوازن بجانب تدريب المهارات في موسم البطولات. الحجم قليل بحيث الجسم يظل فريش للروتين.',
       en: 'Short maintenance of base strength, jumping and balance alongside skill training in competition season. Keep volume low so the body stays fresh for routines.'
     },
     sections: {
@@ -3235,7 +3235,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'فروسية — أثناء الموسم (صيانة أثناء المسابقات)',
     en: 'Equestrian — In-season (competition-season maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة وثبات الجذع أثناء موسم المسابقات. خفيفة بحيث الرجلين تفضل فريش على الحصان.',
+      ar: 'صيانة قصيرة للقوة وثبات الجذع أثناء موسم المسابقات. خفيفة بحيث الرجلين تظل فريش على الحصان.',
       en: 'Short maintenance of strength and trunk stability during competition season. Keep it light so the legs stay fresh in the saddle.'
     },
     sections: {
@@ -3583,7 +3583,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'باركور — تطوير (قفز دقيق وفولت وحيطة)',
     en: 'Parkour — Progression (precision, vaults & wall climbs)',
     note: {
-      ar: 'تطوير المهارات: قفز دقيق، وفولت، وطلوع حائط، وقفز من العمق. كل مهارة تتعلم على ارتفاع واطي وعلى أرض آمنة قبل ما تنقلها للشارع.',
+      ar: 'تطوير المهارات: قفز دقيق، وفولت، وطلوع حائط، وقفز من العمق. كل مهارة تتعلم على ارتفاع واطي وعلى أرض آمنة قبل أن تنقلها للشارع.',
       en: 'Skill progressions: precision jumps, vaults, wall climbs and depth jumps. Learn every skill low and on safe ground before taking it to the street.'
     },
     sections: {
@@ -4055,7 +4055,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'حمل — جلسة عامة آمنة (بعد موافقة الدكتور)',
     en: 'Pregnancy — Safe general session (doctor clearance required)',
     note: {
-      ar: 'جلسة عامة آمنة للحامل بشدة خفيفة لمتوسطة (تقدري تتكلمي بسهولة)، ولازم موافقة الدكتور المتابع قبل ما تبدئي. بعد أول 3 شهور ابعدي عن النوم على الظهر، ووقفي فورًا لو حصل نزيف أو دوخة أو ألم.',
+      ar: 'جلسة عامة آمنة للحامل بشدة خفيفة لمتوسطة (تقدري تتكلمي بسهولة)، ولازم موافقة الدكتور المتابع قبل أن تبدئي. بعد أول 3 شهور ابعدي عن النوم على الظهر، ووقفي فورًا لو حصل نزيف أو دوخة أو ألم.',
       en: 'A general pregnancy-safe session at light-to-moderate effort (able to talk easily), and it requires clearance from the treating doctor before starting. After the first trimester avoid lying flat on the back, and stop immediately with any bleeding, dizziness or pain.'
     },
     sections: {
@@ -4089,7 +4089,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'WOD كروسفت — ثراستر ورينج رو (21-15-9)',
     en: 'CrossFit-style WOD — Thrusters & ring rows (21-15-9)',
     note: {
-      ar: 'جزئين: 21-15-9 ثراستر ورينج رو على الوقت، وبعد 3 دقائق راحة 3 جولات وول بول وبوكس جامب وكيتلبل سوينج. اختار وزن تقدر تكمّل بيه دون ما الظهر يتقوّس، وانزل من البوكس خطوة ليست قفزة.',
+      ar: 'جزئين: 21-15-9 ثراستر ورينج رو على الوقت، وبعد 3 دقائق راحة 3 جولات وول بول وبوكس جامب وكيتلبل سوينج. اختار وزن تقدر تكمّل بيه دون أن الظهر يتقوّس، وانزل من البوكس خطوة ليست قفزة.',
       en: 'Two parts: 21-15-9 thrusters and ring rows for time, then after 3 minutes rest, 3 rounds of wall balls, box jumps and kettlebell swings. Pick a load you can finish without your back rounding, and step down from the box rather than jumping.'
     },
     sections: {

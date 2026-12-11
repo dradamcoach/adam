@@ -48,8 +48,8 @@ const ACTION_BY_PATTERN = {
   anti_rotation: [['الجذع يقاوم اللف، دون حركة.', 'The trunk resists twisting, without moving.'], 'i'],
   anti_lateral: [['الجذع يقاوم الميل لجنب، دون حركة.', 'The trunk resists bending sideways, without moving.'], 'i'],
   flexion: [['ثني الجذع أو الحوض للأمام.', 'Bending the trunk or hips forward.'], 's'],
-  carry: [['الجذع والقبضة بيقاوموا الحمل وأنت ماشي.', 'The trunk and grip resist the load while you walk.'], 'f'],
-  crawl: [['الكتف والحوض بيشيلوا الجسم، والجذع ثابت.', 'The shoulders and hips carry the body while the trunk stays steady.'], 's']
+  carry: [['الجذع والقبضة يقاوموا الحمل وأنت ماشي.', 'The trunk and grip resist the load while you walk.'], 'f'],
+  crawl: [['الكتف والحوض يشيلوا الجسم، والجذع ثابت.', 'The shoulders and hips carry the body while the trunk stays steady.'], 's']
 };
 
 const PLANES = {
@@ -123,9 +123,9 @@ const FREE = ['barbell', 'dumbbell', 'kettlebells', 'plate', 'e-z curl bar', 'me
 
 function resistance(ex, pattern) {
   const e = (ex && ex.equipment) || '';
-  if (FREE.indexOf(e) !== -1) return ['الوزن يشد للأسفل دائمًا، فالصعوبة تزيد كل ما الوزن يبعد أفقيًا عن المفصل.', 'The weight always pulls straight down, so it gets harder the further it is horizontally from the joint.'];
+  if (FREE.indexOf(e) !== -1) return ['الوزن يشد للأسفل دائمًا، فالصعوبة تزيد كلما الوزن يبعد أفقيًا عن المفصل.', 'The weight always pulls straight down, so it gets harder the further it is horizontally from the joint.'];
   if (e === 'cable') return ['الكابل يشد في اتجاهه هو، وأصعب نقطة عندما الكابل يكون عمودي على الجزء الذي يتحرك. غيّر ارتفاع البكرة لكي تختار مكان الصعوبة.', 'The cable pulls along its own line, and it is hardest when the cable is perpendicular to the moving limb. Change the pulley height to choose where it is hardest.'];
-  if (e === 'bands' || e === 'mini band') return ['الأستك بيتقل كل ما يتمط، فالحركة تصبح أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
+  if (e === 'bands' || e === 'mini band') return ['الأستك بيتقل كلما يتمط، فالحركة تصبح أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
   if (e === 'machine' || e === 'smith machine') return ['الجهاز يحدد مسار الحركة، فبتحتاج اتزان أقل وتقدر تركّز على العضلة. منحنى الصعوبة يعتمد على تصميم الجهاز.', 'The machine sets the path, so you need less balance and can focus on the muscle. The resistance curve depends on the machine design.'];
   if (e === 'body only' || e === 'pullup bar' || e === 'wall' || e === 'bench' || e === 'box' || e === 'step') {
     if (pattern === 'jump' || pattern === 'sprint') return ['وزن جسمك هو المقاومة، والصعوبة جاية من السرعة وقوة الصدمة.', 'Your body weight is the resistance; the challenge comes from speed and impact.'];

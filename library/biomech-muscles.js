@@ -17,7 +17,7 @@ export const BIOMECH_MUSCLES = [
     long: ['عندما الذراع مفتوح لجنب ونازل خلف مستوى الجسم: تحت في الفلاي أو البنش.', 'With the arm out to the side and behind the body: the bottom of a fly or bench press.'],
     bias: [
       ['بنش مايل ٣٠–٤٥ درجة يزيد شغل الجزء العلوي (الترقوي).', 'A 30–45 degree incline increases work for the upper (clavicular) part.'],
-      ['الديبس والبنش المقلوب بيركّزوا على الجزء السفلي.', 'Dips and decline pressing emphasise the lower part.'],
+      ['الديبس والبنش المقلوب يركّزوا على الجزء السفلي.', 'Dips and decline pressing emphasise the lower part.'],
       ['خذ المدى كامل تحت بتحكّم، هذا أكثر جزء يبني العضلة.', 'Use the full range at the bottom with control; that stretched position builds the muscle well.']
     ],
     exL: ['ex_dumbbell_flyes', 'ex_barbell_bench_press', 'ex_pushup'], exS: ['ex_cable_crossover', 'ek_butterfly_machine']
@@ -67,7 +67,7 @@ export const BIOMECH_MUSCLES = [
     long: ['عندما الذراع مرفوع فوق الرأس على الآخر، مثل أول العقلة أو البول أوفر.', 'With the arm fully overhead, as at the start of a pull-up or a pullover.'],
     bias: [
       ['فكّر أنك تنزّل الكوع ناحية وسطك، لا تسحب بيدك.', 'Think of driving the elbow towards your hip rather than pulling with your hand.'],
-      ['السحب بدراع مفرود (Straight-arm pulldown) بيشغّلها دون البايسبس.', 'A straight-arm pulldown works it without the biceps.'],
+      ['السحب بدراع مفرود (Straight-arm pulldown) يشغّلها دون البايسبس.', 'A straight-arm pulldown works it without the biceps.'],
       ['خذ المدى كامل فوق في العقلة واللات.', 'Use the full stretch at the top of pull-ups and pulldowns.']
     ],
     exL: ['ex_pullup', 'ex_lat_pulldown', 'ek_dumbbell_bent_arm_pullover'], exS: ['ex_one_arm_dumbbell_row', 'ek_straight_arm_push_down']
@@ -75,7 +75,7 @@ export const BIOMECH_MUSCLES = [
   {
     id: 'trapezius', m: 'trapezius', g: 'upper', joints: ['shoulder', 'back'], two: false, topic: 'hpull',
     t: ['الترابيس (شبه المنحرفة)', 'Trapezius'],
-    act: ['الجزء العلوي يرفع الكتف للأعلى، الأوسط بيضم لوح الكتف للخلف، والسفلي بينزّله للأسفل. التلاتة مع بعض بيلفّوا لوح الكتف للأعلى وأنت رافع ذراعك.', 'The upper part lifts the shoulder, the middle squeezes the shoulder blades back, and the lower part pulls them down. Together they rotate the shoulder blade upward as you raise your arm.'],
+    act: ['الجزء العلوي يرفع الكتف للأعلى، الأوسط بيضم لوح الكتف للخلف، والسفلي بينزّله للأسفل. التلاتة مع بعض يلفّوا لوح الكتف للأعلى وأنت رافع ذراعك.', 'The upper part lifts the shoulder, the middle squeezes the shoulder blades back, and the lower part pulls them down. Together they rotate the shoulder blade upward as you raise your arm.'],
     plane: ['حركة لوح الكتف في كل الاتجاهات.', 'Shoulder blade movement in every direction.'],
     long: ['العلوي: الكتف نازل والرأس مايلة للناحية الثانية. الأوسط: لوح الكتف للأمام.', 'Upper part: shoulder down and head tilted away. Middle part: shoulder blade forward.'],
     bias: [
@@ -90,7 +90,7 @@ export const BIOMECH_MUSCLES = [
     act: ['بتضم لوح الكتف ناحية العمود الفقري وبتلفه للأسفل.', 'Pulls the shoulder blade towards the spine and rotates it downward.'],
     plane: ['حركة لوح الكتف للخلف ولقدام.', 'Shoulder blade movement back and forward.'],
     long: ['عندما لوح الكتف يتزق للأمام، مثل آخر الضغط أو أول الرو.', 'When the shoulder blade moves forward, as at the top of a push-up or the start of a row.'],
-    bias: [['ابدأ أي رو بضم لوح الكتف قبل ما الكوع يتثني.', 'Start every row by squeezing the shoulder blade before the elbow bends.']],
+    bias: [['ابدأ أي رو بضم لوح الكتف قبل أن الكوع يتثني.', 'Start every row by squeezing the shoulder blade before the elbow bends.']],
     exL: ['wg_chest_supported_row'], exS: ['ex_seated_cable_row', 'ex_band_pull_apart']
   },
 
@@ -103,14 +103,14 @@ export const BIOMECH_MUSCLES = [
     long: ['عندما الكوع مفرود والذراع خلف الجسم، مثل البايسبس على بنش مايل.', 'With the elbow straight and the arm behind the body, as in an incline curl.'],
     bias: [
       ['الكف للأعلى يشغّل البايسبس أكثر. الكف ناحية الجسم (هامر) يحوّل الشغل للبراكياليس والساعد.', 'Palms up works the biceps most. Palms facing in (hammer) shifts work to the brachialis and forearm.'],
-      ['الذراع خلف الجسم بيمطّ الرأس الطويلة. الذراع أمام الجسم بيقصّرها.', 'Arm behind the body stretches the long head; arm in front of the body shortens it.']
+      ['الذراع خلف الجسم يمطّ الرأس الطويلة. الذراع أمام الجسم يقصّرها.', 'Arm behind the body stretches the long head; arm in front of the body shortens it.']
     ],
     exL: ['ek_incline_biceps_curl_with_dumbbell'], exS: ['ex_concentration_curl', 'ex_preacher_curl']
   },
   {
     id: 'brachialis', m: '^brachialis|brachioradialis', g: 'arm', joints: ['elbow'], two: false, topic: 'vpull',
     t: ['البراكياليس والساعد العضدي', 'Brachialis and brachioradialis'],
-    act: ['البراكياليس بيثني الكوع في أي وضع للكف. البراكيوراديالس أقوى عندما الكف ناحية الجسم.', 'The brachialis bends the elbow whatever the forearm position. The brachioradialis is strongest with the palm facing in.'],
+    act: ['البراكياليس يثني الكوع في أي وضع للكف. البراكيوراديالس أقوى عندما الكف ناحية الجسم.', 'The brachialis bends the elbow whatever the forearm position. The brachioradialis is strongest with the palm facing in.'],
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الكوع مفرود على الآخر.', 'With the elbow fully straight.'],
     bias: [['الهامر والمسكة المقلوبة (الكف للأسفل) يقللون شغل البايسبس ويزوّدوا شغلهم.', 'Hammer and reverse-grip (palm down) curls reduce biceps work and increase theirs.']],
@@ -123,7 +123,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['الرأس الطويلة: الذراع فوق الرأس والكوع مثني على الآخر.', 'Long head: arm overhead with the elbow fully bent.'],
     bias: [
-      ['الفرد فوق الرأس بيمطّ الرأس الطويلة وبيشغّلها أكثر.', 'Overhead extensions stretch and load the long head more.'],
+      ['الفرد فوق الرأس يمطّ الرأس الطويلة ويشغّلها أكثر.', 'Overhead extensions stretch and load the long head more.'],
       ['البوش داون والكوع جنب الجسم يشغّل الراسين التانيين جيدًا.', 'Pushdowns with the elbow at your side work the other two heads well.']
     ],
     exL: ['ex_overhead_triceps_extension', 'ex_skull_crusher'], exS: ['ex_triceps_pushdown']
@@ -134,7 +134,7 @@ export const BIOMECH_MUSCLES = [
     act: ['بتثني الرسغ والصوابع وتعمل القبضة. منشأها من الناحية الداخلية للكوع.', 'Flex the wrist and fingers and create grip. They start from the inner side of the elbow.'],
     plane: ['المستوى الأمامي الخلفي للرسغ.', 'Sagittal plane at the wrist.'],
     long: ['عندما الرسغ والصوابع مفرودين للخلف.', 'With the wrist and fingers bent back.'],
-    bias: [['الشيل الثقيل (Farmer carry) والديدلفت والعقلة بيقوّوا القبضة. ألم الناحية الداخلية للكوع غالبًا من الحمل الزيادة عليها.', 'Heavy carries, deadlifts and pull-ups build grip. Pain on the inner elbow is often from overload here.']],
+    bias: [['الشيل الثقيل (Farmer carry) والديدلفت والعقلة يقوّوا القبضة. ألم الناحية الداخلية للكوع غالبًا من الحمل الزيادة عليها.', 'Heavy carries, deadlifts and pull-ups build grip. Pain on the inner elbow is often from overload here.']],
     exL: [], exS: ['wg_wrist_curl']
   },
   {
@@ -143,7 +143,7 @@ export const BIOMECH_MUSCLES = [
     act: ['تفرد الرسغ للخلف وبتثبّته وأنت قافل يدك. منشأها من الناحية الخارجية للكوع.', 'Bend the wrist back and hold it steady while you grip. They start from the outer side of the elbow.'],
     plane: ['المستوى الأمامي الخلفي للرسغ.', 'Sagittal plane at the wrist.'],
     long: ['عندما الرسغ مثني للأمام والصوابع مقفولة.', 'With the wrist bent forward and the fingers closed.'],
-    bias: [['في ألم الناحية الخارجية للكوع (التنس)، الانقباض الثابت والنزول البطيء بيساعدوا، بإشراف الأخصائي.', 'For outer elbow pain (tennis elbow), isometrics and slow lowering help, under a specialist\'s guidance.']],
+    bias: [['في ألم الناحية الخارجية للكوع (التنس)، الانقباض الثابت والنزول البطيء يساعدوا، بإشراف الأخصائي.', 'For outer elbow pain (tennis elbow), isometrics and slow lowering help, under a specialist\'s guidance.']],
     exL: ['ad_eccentric_wrist_extension'], exS: ['wg_wrist_extension', 'ad_isometric_wrist_extension']
   },
 
@@ -155,7 +155,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الجسم مفرود والظهر مقوّس، مثل آخر حركة العجلة (Ab wheel).', 'With the body stretched long and the back arched, as at the far point of an ab-wheel rollout.'],
     bias: [
-      ['الرول آوت والديد بج بيشغّلوها وهي بتقاوم التقوّس، وهذا دورها الأهم.', 'Rollouts and dead bugs work it resisting extension, which is its most important job.'],
+      ['الرول آوت والديد بج يشغّلوها وهي بتقاوم التقوّس، وهذا دورها الأهم.', 'Rollouts and dead bugs work it resisting extension, which is its most important job.'],
       ['الكرانش يتعمل بتحكّم ومدى مريح.', 'Do crunches with control and a comfortable range.']
     ],
     exL: ['ex_ab_wheel_rollout'], exS: ['ex_crunch', 'ek_seated_ab_crunch_with_cable', 'ex_dead_bug']
@@ -172,7 +172,7 @@ export const BIOMECH_MUSCLES = [
   {
     id: 'tva', m: 'transvers.*abdom|transversus abdominis|diaphragm', g: 'trunk', joints: ['back'], two: false, topic: 'core',
     t: ['العضلة العميقة والحجاب الحاجز', 'Transversus abdominis and diaphragm'],
-    act: ['ليس بيحرّكوا مفصل. بيعلّوا الضغط داخل البطن ويشدّوا حول الوسط مثل الحزام، وهذا يثبّت العمود الفقري تحت الحمل.', 'They do not move a joint. They raise pressure inside the abdomen and tighten around the waist like a belt, which stabilises the spine under load.'],
+    act: ['ليس يحرّكوا مفصل. بيعلّوا الضغط داخل البطن ويشدّوا حول الوسط مثل الحزام، وهذا يثبّت العمود الفقري تحت الحمل.', 'They do not move a joint. They raise pressure inside the abdomen and tighten around the waist like a belt, which stabilises the spine under load.'],
     plane: ['ثبات دون حركة.', 'Stability without movement.'],
     long: ['—', '—'],
     bias: [['نفس عميق في البطن والجنب والظهر (٣٦٠ درجة) ثم شد قبل أي رفعة ثقيلة.', 'Take a deep breath into the belly, sides and back (360 degrees), then brace before any heavy lift.']],
@@ -184,7 +184,7 @@ export const BIOMECH_MUSCLES = [
     act: ['تفرد الظهر وبتمنعه يتقوّس للأمام تحت الحمل. في أغلب الرفعات تعمل ثابتة لا تتحرك.', 'Extend the spine and stop it rounding under load. In most lifts they work isometrically rather than moving.'],
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الظهر مثني للأمام.', 'With the spine bent forward.'],
-    bias: [['الديدلفت والرومانيان بيقوّوها ثابتة. الباك إكستنشن والسوبرمان بيشغّلوها وهي تتحرك.', 'Deadlifts and Romanian deadlifts strengthen them isometrically. Back extensions and supermans work them through movement.']],
+    bias: [['الديدلفت والرومانيان يقوّوها ثابتة. الباك إكستنشن والسوبرمان يشغّلوها وهي تتحرك.', 'Deadlifts and Romanian deadlifts strengthen them isometrically. Back extensions and supermans work them through movement.']],
     exL: ['ek_hyperextensions'], exS: ['ex_superman', 'ex_bird_dog']
   },
   {
@@ -217,7 +217,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الجانبي.', 'Frontal plane.'],
     long: ['عندما الفخذ معدّي ناحية الرجل الثانية.', 'With the thigh crossed towards the other leg.'],
     bias: [
-      ['تمرين الرفع الجانبي وأنت نايم على جنبك بيشغّلها جيدًا. وتمارين الرجل الواحدة بتدرّبها على شغلها الحقيقي.', 'Side-lying hip abduction works it well; single-leg exercises train its real job.'],
+      ['تمرين الرفع الجانبي وأنت نايم على جنبك يشغّلها جيدًا. وتمارين الرجل الواحدة بتدرّبها على شغلها الحقيقي.', 'Side-lying hip abduction works it well; single-leg exercises train its real job.'],
       ['ضعفها يظهر في الحوض الذي يقع لجنب والركبة التي تدخل للداخل.', 'Weakness shows as the hip dropping and the knee caving in.']
     ],
     exL: [], exS: ['wg_side_lying_hip_abduction', 'wg_banded_monster_walk', 'ek_thigh_abductor', 'ex_side_plank']
@@ -237,16 +237,16 @@ export const BIOMECH_MUSCLES = [
     act: ['أقوى عضلة ترفع الفخذ للأمام، والبسواس متوصل بفقرات أسفل الظهر فبيأثر على وضعه.', 'The strongest muscle for lifting the thigh forward; the psoas attaches to the lower spine and affects its position.'],
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الحوض مفرود للخلف، مثل الرجل الخلفية في اللانچ.', 'With the hip extended behind you, as with the back leg in a lunge.'],
-    bias: [['مهمة جدًا للجري والسرعة (رفع الركبة). القعدة الطويلة بتخليها مشدودة، فمطّها بيريّح ناس كثير.', 'Very important for running and sprinting (knee drive). Long sitting keeps it short, so stretching it helps many people.']],
+    bias: [['مهمة جدًا للجري والسرعة (رفع الركبة). القعدة الطويلة بتخليها مشدودة، فمطّها يريّح ناس كثير.', 'Very important for running and sprinting (knee drive). Long sitting keeps it short, so stretching it helps many people.']],
     exL: ['ex_hip_flexor_stretch'], exS: ['wg_hanging_knee_raise', 'ad_supine_banded_psoas_march']
   },
   {
     id: 'rectus_fem', m: 'rectus femoris', g: 'lower', joints: ['hip', 'knee'], two: true, topic: 'squat',
     t: ['الفخذ الأمامي المستقيمة', 'Rectus femoris'],
-    act: ['الجزء الوحيد من الفخذ الأمامي الذي يمر مفصلين: يفرد الركبة وبيثني الحوض.', 'The only quadriceps part that crosses two joints: it straightens the knee and bends the hip.'],
+    act: ['الجزء الوحيد من الفخذ الأمامي الذي يمر مفصلين: يفرد الركبة ويثني الحوض.', 'The only quadriceps part that crosses two joints: it straightens the knee and bends the hip.'],
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الحوض مفرود للخلف والركبة مثنية، مثل الرجل الخلفية في البلغاري.', 'With the hip extended and the knee bent, as with the back leg in a Bulgarian split squat.'],
-    bias: [['في السكوات طولها لا يتغير كثير لأن المفصلين يتثنوا مع بعض. جهاز الرجل الأمامي والسيسي سكوات بيشغّلوها أكثر.', 'In the squat its length barely changes because both joints bend together. Leg extensions and sissy squats work it more.']],
+    bias: [['في السكوات طولها لا يتغير كثير لأن المفصلين يتثنوا مع بعض. جهاز الرجل الأمامي والسيسي سكوات يشغّلوها أكثر.', 'In the squat its length barely changes because both joints bend together. Leg extensions and sissy squats work it more.']],
     exL: ['wg_sissy_squat'], exS: ['ex_leg_extension']
   },
   {
@@ -256,7 +256,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الركبة مثنية على الآخر: تحت في السكوات العميق.', 'With the knee deeply bent: the bottom of a deep squat.'],
     bias: [
-      ['جذع مفرود وركبة تتقدم أمام الأصابع بيزوّدوا شغلها.', 'An upright trunk and knees travelling past the toes increase their work.'],
+      ['جذع مفرود وركبة تتقدم أمام الأصابع يزوّدوا شغلها.', 'An upright trunk and knees travelling past the toes increase their work.'],
       ['السبانش سكوات (انقباض ثابت) يستخدم في ألم وتر الرضفة بإشراف أخصائي.', 'The Spanish squat (isometric) is used for patellar tendon pain under a specialist\'s guidance.']
     ],
     exL: ['ex_barbell_back_squat', 'ex_bulgarian_split_squat', 'ex_front_squat'], exS: ['ex_leg_extension', 'ad_spanish_squat']
@@ -268,7 +268,7 @@ export const BIOMECH_MUSCLES = [
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما الحوض مثني والركبة مفرودة، مثل تحت في الرومانيان.', 'With the hip bent and the knee straight, as at the bottom of a Romanian deadlift.'],
     bias: [
-      ['جهاز الخلفية وأنت قاعد (الحوض مثني) بيمطّها أكثر من وأنت نايم، وهذا أفضل لبناء العضلة.', 'The seated leg curl (hip bent) stretches them more than the lying curl, which is better for building muscle.'],
+      ['جهاز الخلفية وأنت قاعد (الحوض مثني) يمطّها أكثر من وأنت نايم، وهذا أفضل لبناء العضلة.', 'The seated leg curl (hip bent) stretches them more than the lying curl, which is better for building muscle.'],
       ['النوردك يقلل إصابات شد الخلفية في الرياضات التي فيها جري سريع.', 'Nordic curls reduce hamstring strain injuries in sprinting sports.']
     ],
     exL: ['ex_romanian_deadlift', 'ek_seated_leg_curl', 'ex_nordic_hamstring_curl'], exS: ['ek_lying_leg_curl_machine']
@@ -303,10 +303,10 @@ export const BIOMECH_MUSCLES = [
   {
     id: 'tib_ant', m: 'tibialis anterior|extensor digitorum longus|extensor hallucis longus', g: 'lower', joints: ['ankle'], two: false, topic: 'run',
     t: ['عضلة القصبة الأمامية', 'Tibialis anterior'],
-    act: ['ترفع مشط الرجل للأعلى، وتتحكم في نزول القدم بعد ما الكعب يلمس الأرض في المشي والجري.', 'Lifts the front of the foot and controls the foot as it lowers after the heel lands in walking and running.'],
+    act: ['ترفع مشط الرجل للأعلى، وتتحكم في نزول القدم بعد أن الكعب يلمس الأرض في المشي والجري.', 'Lifts the front of the foot and controls the foot as it lowers after the heel lands in walking and running.'],
     plane: ['المستوى الأمامي الخلفي.', 'Sagittal plane.'],
     long: ['عندما المشط ممدود للأسفل (مثل الوقوف على الأصابع).', 'With the foot pointed down, as when standing on your toes.'],
-    bias: [['تمرين رفع المشط وضهرك على الحائط بيقوّيها، ويساعد ناس كثير عندها ألم قصبة.', 'Tibialis raises with your back against a wall strengthen it and help many people with shin pain.']],
+    bias: [['تمرين رفع المشط وضهرك على الحائط يقوّيها، ويساعد ناس كثير عندها ألم قصبة.', 'Tibialis raises with your back against a wall strengthen it and help many people with shin pain.']],
     exL: [], exS: ['ad_tibialis_raise']
   },
   {

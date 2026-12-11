@@ -23,7 +23,7 @@ export const NUTRITION_PROGRAMS_SPORTS = [
     ar: 'تخسيس معتدل — 60 كيلو',
     en: 'Moderate fat loss — 60 kg',
     goal: 'lose_weight',
-    desc: { ar: 'عجز معتدل في السعرات مع بروتين حوالي 2 جم لكل كيلو بحيث العضل يفضل. نزول نصف كيلو تقريباً في الأسبوع. أكل بيت مصري عادي.', en: 'Moderate calorie deficit with about 2 g/kg protein to keep muscle. Roughly 0.5 kg loss per week. Everyday Egyptian home food.' },
+    desc: { ar: 'عجز معتدل في السعرات مع بروتين حوالي 2 جم لكل كيلو بحيث العضل يظل. نزول نصف كيلو تقريباً في الأسبوع. أكل بيت مصري عادي.', en: 'Moderate calorie deficit with about 2 g/kg protein to keep muscle. Roughly 0.5 kg loss per week. Everyday Egyptian home food.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1457, protein: 125, carbs: 174, fat: 30 },
     days: [

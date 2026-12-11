@@ -447,7 +447,7 @@ export const SPORT_TEMPLATES = [
     ar: 'لياقة عامة — برنامج شامل',
     en: 'General fitness — full body',
     note: {
-      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي حد ليس بيمارس رياضة تخصصية.',
+      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي حد ليس يمارس رياضة تخصصية.',
       en: 'A balanced programme for beginners and intermediates who are not training for a specific sport.'
     },
     sections: {
@@ -552,7 +552,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات القتالية — مرحلة القوة (كامب مبكر)',
     en: 'Combat sports — Strength phase (early camp)',
     note: {
-      ar: 'بداية الكامب: أحمال أثقل وتكرارات أقل لبناء قوة تنفع في الكلينش والرمي، قبل ما الشدة الفنية تعلى.',
+      ar: 'بداية الكامب: أحمال أثقل وتكرارات أقل لبناء قوة تنفع في الكلينش والرمي، قبل أن الشدة الفنية تعلى.',
       en: 'Early camp: heavier loads and lower reps to build strength for clinch and throws, before skill intensity climbs.'
     },
     sections: {
@@ -845,7 +845,7 @@ export const SPORT_TEMPLATES = [
     ar: 'استشفاء نشِط — يوم خفيف',
     en: 'Active recovery — Light day',
     note: {
-      ar: 'يوم بين التمارين الثقيلة: حركة خفيفة وتدفق دم دون تعب إضافي. الشدة تفضل واطية.',
+      ar: 'يوم بين التمارين الثقيلة: حركة خفيفة وتدفق دم دون تعب إضافي. الشدة تظل واطية.',
       en: 'A day between hard sessions: light movement and blood flow with no added fatigue. Keep the intensity low.'
     },
     sections: {

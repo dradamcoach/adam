@@ -275,7 +275,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'في البيت — دمبل فقط',
     en: 'At home — Dumbbells only',
     note: {
-      ar: 'لو معاك جوز دمبل فقط في البيت. البنش ممكن يتعمل على الأرض لو لا يوجد بنش، وزوّد العدات قبل ما تزود الوزن.',
+      ar: 'لو معاك جوز دمبل فقط في البيت. البنش ممكن يتعمل على الأرض لو لا يوجد بنش، وزوّد العدات قبل أن تزود الوزن.',
       en: 'For training at home with just a pair of dumbbells. Press from the floor if there is no bench, and add reps before adding weight.'
     },
     sections: {
@@ -415,7 +415,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سيدات 45+ — قوة وكثافة عظام',
     en: 'Women 45+ — Strength and bone health',
     note: {
-      ar: 'لفترة ما حول انقطاع الدورة وبعدها: العضلة والعظم بيقلّوا أسرع، والحمل التدريجي الثقيل نسبيًا مع حركات فيها تحميل على الرجلين أهم من التمارين الخفيفة الكتير. ابدئي بوزن متوسط وزوّدي بالتدريج على أسابيع. لو فيه هشاشة عظام متشخّصة أو كسر قبل كده أو ضغط/قلب غير منتظم: لازم موافقة الطبيب الأول، وبلاش ثني الظهر للأمام بوزن. الكوتش يراجع ويعدّل قبل ما يسند البرنامج.',
+      ar: 'لفترة ما حول انقطاع الدورة وبعدها: العضلة والعظم يقلّوا أسرع، والحمل التدريجي الثقيل نسبيًا مع حركات فيها تحميل على الرجلين أهم من التمارين الخفيفة الكتير. ابدئي بوزن متوسط وزوّدي بالتدريج على أسابيع. لو فيه هشاشة عظام متشخّصة أو كسر قبل هكذا أو ضغط/قلب غير منتظم: لازم موافقة الطبيب الأول، وبلاش ثني الظهر للأمام بوزن. الكوتش يراجع ويعدّل قبل أن يسند البرنامج.',
       en: 'For the years around and after menopause: muscle and bone decline faster, and gradually heavier loading with weight-bearing leg work matters more than lots of light exercise. Start at a moderate load and progress over weeks. With diagnosed osteoporosis, a previous fragility fracture, or uncontrolled blood pressure or heart conditions, get a doctor\'s clearance first and avoid loaded forward spinal flexion. The coach reviews and adapts before assigning.'
     },
     sections: {
@@ -452,7 +452,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'سيدات — أيام ما قبل الدورة (مقاومة خفيفة + كارديو هادئ)',
     en: 'Women — Premenstrual days (light resistance + easy cardio)',
     note: {
-      ar: 'يوم بديل للعميلات في الأيام التي قبل الدورة لو فيه تعب أو تقلّب مزاج أو تقلصات، بدل ما التمرين يقف خالص. حمل متوسط لخفيف (فاضل 3–4 عدات)، وكارديو هادئ تقدري تتكلمي فيه. هذا ليس علاج: لو الأعراض شديدة لدرجة أنها بتعطّل اليوم، أو فيه نزيف غير طبيعي أو ألم شديد، لازم دكتورة نسا. الكوتش يحدد إمتى يتستخدم حسب كلام العميلة.',
+      ar: 'يوم بديل للعميلات في الأيام التي قبل الدورة لو فيه تعب أو تقلّب مزاج أو تقلصات، بدل ما التمرين يقف خالص. حمل متوسط لخفيف (فاضل 3–4 عدات)، وكارديو هادئ تقدري تتكلمي فيه. هذا ليس علاج: لو الأعراض شديدة لدرجة أنها بتعطّل اليوم، أو فيه نزيف غير طبيعي أو ألم شديد، لازم دكتورة نسا. الكوتش يحدد متى يتستخدم حسب كلام العميلة.',
       en: 'A swap-in day for clients in the days before their period if there is fatigue, low mood or cramps, so training eases rather than stops. Moderate-to-light load (3–4 reps in reserve) and easy cardio at a conversational pace. This is not a treatment: if symptoms are severe enough to disrupt daily life, or there is abnormal bleeding or severe pain, refer to a gynaecologist. The coach decides when to use it based on what the client reports.'
     },
     sections: {
@@ -915,7 +915,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'الرياضات القتالية — لياقة الجولات',
     en: 'Combat sports — Fight-round conditioning',
     note: {
-      ar: 'تكييف بنفس زمن الجولة والراحة للملاكمة والكيك بوكسينج والـ MMA. قرّب زمن الشغل من زمن الجولة الحقيقي كل ما تقرب من النزال.',
+      ar: 'تكييف بنفس زمن الجولة والراحة للملاكمة والكيك بوكسينج والـ MMA. قرّب زمن الشغل من زمن الجولة الحقيقي كلما تقرب من النزال.',
       en: 'Conditioning matched to round and rest times for boxing, kickboxing and MMA. Move work periods closer to real round length as the fight gets nearer.'
     },
     sections: {

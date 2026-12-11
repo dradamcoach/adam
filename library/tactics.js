@@ -43,7 +43,7 @@ ALL.push(
 
   T('boxing_1_2_3', 'boxing', 'combination', 'beginner',
     ['جملة ١-٢-٣ (جاب - كروس - هوك أمامي)', '1-2-3 (jab - cross - lead hook)'],
-    ['الكروس بتحمّل الوزن على الرجل الأمامية فالهوك الأمامي يطلع طبيعي بتحويل الوزن تاني.', 'The cross loads weight onto the lead leg, so the lead hook flows naturally as the weight shifts back.'],
+    ['الكروس بتحمّل الوزن على الرجل الأمامية فالهوك الأمامي يطلع طبيعي بتحويل الوزن مجددًا.', 'The cross loads weight onto the lead leg, so the lead hook flows naturally as the weight shifts back.'],
     ['عندما الخصم يرفع الجارد في المنتصف بعد الـ١-٢ ويسيب جنب الرأس مفتوح.', 'When the opponent closes the middle after the 1-2 and leaves the side of the head open.'],
     [
       ['جاب لقياس المسافة.', 'Jab to measure distance.'],
@@ -55,11 +55,11 @@ ALL.push(
 
   T('boxing_1_1_2', 'boxing', 'combination', 'beginner',
     ['جملة ١-١-٢ (جاب مزدوج - كروس)', '1-1-2 (double jab - cross)'],
-    ['الجاب الأول يغلق المسافة أو يعمي الخصم، والتاني بيثبته، والكروس تنزل وهو متجمد.', 'The first jab closes distance or blinds, the second freezes him, and the cross lands while he is set.'],
+    ['الجاب الأول يغلق المسافة أو يعمي الخصم، والتاني يثبته، والكروس تنزل وهو متجمد.', 'The first jab closes distance or blinds, the second freezes him, and the cross lands while he is set.'],
     ['ضد خصم طويل أو يرجع للخلف، أو عندما الجاب الواحد ليس واصل.', 'Against a taller opponent or one who retreats, or when a single jab falls short.'],
     [
       ['جاب أول بخطوة للأمام لكسر المسافة.', 'First jab with a forward step to break distance.'],
-      ['جاب تاني دون ما ترجع اليد للآخر (نصف رجوع).', 'Second jab from a half-retracted hand.'],
+      ['جاب مجددًا دون أن ترجع اليد للآخر (نصف رجوع).', 'Second jab from a half-retracted hand.'],
       ['كروس مستقيمة خلف الجاب الثاني على طول.', 'Cross straight behind the second jab.'],
       ['اصعد بزاوية أو كمّل بهوك أمامي لو الخصم ساب نفسه.', 'Exit on an angle or add a lead hook if he stays in range.']
     ],
@@ -67,8 +67,8 @@ ALL.push(
 
   T('boxing_1_2_3_2', 'boxing', 'combination', 'intermediate',
     ['جملة ١-٢-٣-٢', '1-2-3-2'],
-    ['جملة أربع لكمات بتتبادل فيها اليمين والشمال، والكروس الأخيرة تلاقي الخصم بعد ما قفل الجنب من أجل الهوك.', 'A four-punch alternating combination; the last cross finds the middle after the opponent covers for the hook.'],
-    ['عندما الخصم محشور على الحبال أو يصد بثبات دون ما يتحرك.', 'When the opponent is on the ropes or shells up without moving.'],
+    ['جملة أربع لكمات بتتبادل فيها اليمين والشمال، والكروس الأخيرة تلاقي الخصم بعد أن قفل الجنب من أجل الهوك.', 'A four-punch alternating combination; the last cross finds the middle after the opponent covers for the hook.'],
+    ['عندما الخصم محشور على الحبال أو يصد بثبات دون أن يتحرك.', 'When the opponent is on the ropes or shells up without moving.'],
     [
       ['جاب - كروس لإجبار الخصم يقفل.', 'Jab-cross to force him to cover.'],
       ['هوك أمامي على جنب الرأس أو الجارد.', 'Lead hook to the side of the head or the guard.'],
@@ -91,12 +91,12 @@ ALL.push(
 
   T('boxing_double_hook', 'boxing', 'combination', 'intermediate',
     ['هوك مزدوج (بطن ثم رأس)', 'Double lead hook (body then head)'],
-    ['هوكين بنفس اليد: الأول للكبد/الضلوع والتاني للراس دون ما ترجع اليد.', 'Two hooks with the same hand: first to the liver/ribs, second to the head without resetting.'],
+    ['هوكين بنفس اليد: الأول للكبد/الضلوع والتاني للراس دون أن ترجع اليد.', 'Two hooks with the same hand: first to the liver/ribs, second to the head without resetting.'],
     ['من المسافة القريبة عندما الخصم يصد بكوعه ناحية البطن.', 'At close range when the opponent drops the elbow to protect the body.'],
     [
       ['اقفل المسافة بجاب أو خطوة.', 'Close distance with a jab or step.'],
       ['هوك أمامي للجنب/البطن مع ثني الركب.', 'Lead hook to the side/body while bending the knees.'],
-      ['دون ما ترجع اليد، اصعد بالركب واضرب هوك للراس.', 'Without resetting the hand, rise and throw the hook to the head.'],
+      ['دون أن ترجع اليد، اصعد بالركب واضرب هوك للراس.', 'Without resetting the hand, rise and throw the hook to the head.'],
       ['كمّل بكروس أو اصعد بـ"رول".', 'Follow with a cross or roll out.']
     ]),
 
@@ -142,7 +142,7 @@ ALL.push(
     ['ضد خصم بيجاب كثير ويسيب إيده خارج أو يرجعها بطيء.', 'Against a busy jabber who leaves the jab out or retracts slowly.'],
     [
       ['اجعل المسافة على طرف جاب الخصم.', 'Stay at the edge of his jab range.'],
-      ['مع الجاب، اسحب الجذع والوزن للخلف على الرجل الخلفية دون ما تتحرك الرجلين.', 'As the jab comes, lean the trunk and weight back over the rear leg without moving the feet.'],
+      ['مع الجاب، اسحب الجذع والوزن للخلف على الرجل الخلفية دون أن تتحرك الرجلين.', 'As the jab comes, lean the trunk and weight back over the rear leg without moving the feet.'],
       ['امسك الجاب بيدك الخلفية أو خليها تعدي قصيرة.', 'Catch the jab with the rear hand or let it fall short.'],
       ['ارجع بالوزن للأمام وكروس على طول فوق إيده.', 'Shift forward and throw the cross over his arm.']
     ],
@@ -186,7 +186,7 @@ ALL.push(
 
   T('boxing_clinch', 'boxing', 'defense', 'intermediate',
     ['الكلينش (الاحتضان) والخروج', 'Clinch and exit'],
-    ['تربط أذرع الخصم لأن توقف هجومه أو تاخد نفس، وتطلع بزاوية أو لكمة عندما الحكم يفصل أو قبلها.', 'Tie up the opponent’s arms to stop his attack or recover, then exit with an angle or punch on the break.'],
+    ['تربط أذرع الخصم لأن توقف هجومه أو تأخذ نفس، وتطلع بزاوية أو لكمة عندما الحكم يفصل أو قبلها.', 'Tie up the opponent’s arms to stop his attack or recover, then exit with an angle or punch on the break.'],
     ['وإنت متأذي أو تعبان، أو ضد خصم أقصر يعمل من قريب.', 'When hurt or tired, or against a shorter inside fighter.'],
     [
       ['ادخل للمسافة القريبة جدًا بعد جملة أو لكمة.', 'Step in tight behind a punch.'],
@@ -194,7 +194,7 @@ ALL.push(
       ['ضع وزنك عليه وراسك جنب راسه لكي تتعبه.', 'Lean your weight on him with your head beside his.'],
       ['مع الفصل، اصعد بزاوية أو لكمة قصيرة بعد الأمر.', 'On the break, exit on an angle or throw a short shot after the command.']
     ],
-    [['الكلينش المتكرر بدون ضرب ممكن ياخد عليه إنذار.', 'Repeated holding without punching can draw a warning.']]),
+    [['الكلينش المتكرر بدون ضرب ممكن يأخذ عليه إنذار.', 'Repeated holding without punching can draw a warning.']]),
 
   T('boxing_ring_cutting', 'boxing', 'game_plan', 'intermediate',
     ['قفل الحلبة (رينج كاتنج)', 'Cutting off the ring'],
@@ -205,13 +205,13 @@ ALL.push(
       ['تحرّك بخطوة جانبية في نفس اتجاه حركته لكي تقفل الطريق.', 'Step laterally in the direction he is moving to cut the path.'],
       ['استخدم الجاب والجملة للبطن لأن توقف حركته.', 'Use the jab and body shots to stop his feet.'],
       ['عندما يتحشر، اشتغل جمل قصيرة ولا تسيب مخرج.', 'Once trapped, work short combinations and deny the exit.'],
-      ['لو لف، غيّر الزاوية تاني بدل ما تطارده.', 'If he escapes, re-cut the angle rather than chasing.']
+      ['لو لف، غيّر الزاوية مجددًا بدل ما تطارده.', 'If he escapes, re-cut the angle rather than chasing.']
     ],
     [['رجلك الأمامية تقفل الجهة التي تريد يهرب منها.', 'Your lead foot blocks the side he wants to escape to.']]),
 
   T('boxing_rope_escape', 'boxing', 'defense', 'intermediate',
     ['الخروج من الحبال بالدوران', 'Pivot off the ropes'],
-    ['بدل ما تفضل محشور، تصد وتلف على رجلك الأمامية لكي تبدّل المكان مع الخصم.', 'Instead of staying trapped, block and pivot on the lead foot to swap positions with the opponent.'],
+    ['بدل ما تظل محشور، تصد وتلف على رجلك الأمامية لكي تبدّل المكان مع الخصم.', 'Instead of staying trapped, block and pivot on the lead foot to swap positions with the opponent.'],
     ['عندما ظهرك على الحبال أو في الكورنر.', 'With your back on the ropes or in a corner.'],
     [
       ['اقفل الجارد وامتص أول جملة.', 'Shell up and absorb the first burst.'],
@@ -253,7 +253,7 @@ ALL.push(
       ['لا تقف على الحبال — ارجع للنص دائمًا.', 'Stay off the ropes — always reset to the centre.'],
       ['أول ما يدخل: تشيك هوك، أو ١-٢ وتلف، أو كلينش.', 'When he enters: check hook, 1-2 and pivot, or clinch.'],
       ['اضرب البطن عندما يوطي لأن يدخل.', 'Punish his ducking entries with body shots.'],
-      ['اجعل الجولة الأخيرة بحركة أكثر لو إنت متقدم في النقط.', 'Move more in the last round if ahead on points.']
+      ['اجعل الجولة الأخيرة بحركة أكثر لو أنت متقدم في النقط.', 'Move more in the last round if ahead on points.']
     ]),
 
   T('boxing_vs_southpaw', 'boxing', 'game_plan', 'intermediate',
@@ -366,7 +366,7 @@ ALL.push(
 
   T('kickboxing_muay_thai_teep_plan', 'kickboxing', 'game_plan', 'intermediate',
     ['مواي تاي: خطة التحكم بالتيب والركلات', 'Muay Thai: teep-and-kick control plan'],
-    ['في المواي تاي الحكام بيقدّروا التوازن والركلات النضيفة والتحكم أكثر من كتر اللكمات، فالخطة تعتمد على التيب والركلة الدائرية والظهور مسيطر.', 'Muay Thai judges reward balance, clean kicks and control more than punch volume, so the plan relies on the teep, roundhouse and looking dominant.'],
+    ['في المواي تاي الحكام يقدّروا التوازن والركلات النضيفة والتحكم أكثر من كتر اللكمات، فالخطة تعتمد على التيب والركلة الدائرية والظهور مسيطر.', 'Muay Thai judges reward balance, clean kicks and control more than punch volume, so the plan relies on the teep, roundhouse and looking dominant.'],
     ['في نزال ٥ جولات بقواعد المواي تاي.', 'In a five-round Muay Thai bout.'],
     [
       ['الجولة الأولى: قراءة الخصم بالتيب والجاب.', 'Round 1: read the opponent with teeps and jabs.'],
@@ -405,7 +405,7 @@ ALL.push(
     [
       ['ادخل اللو كيك في آخر كل جملة لكمات.', 'Finish every punching combination with a low kick.'],
       ['نوّع: فخدة خارجية، فخدة داخلية، سمانة.', 'Vary targets: outer thigh, inner thigh, calf.'],
-      ['راقب علامات الأذى: الرجل ترتفع، بيغير الوقفة.', 'Watch for damage: the leg lifts early or he switches stance.'],
+      ['راقب علامات الأذى: الرجل ترتفع، يغير الوقفة.', 'Watch for damage: the leg lifts early or he switches stance.'],
       ['عندما يتأذى، زوّد الركلات واضغط.', 'Once hurt, increase kick volume and pressure.']
     ]),
 
@@ -490,7 +490,7 @@ ALL.push(
       ['سبرول بالحوض للأسفل والرجلين للخلف.', 'Sprawl with hips down and legs back.'],
       ['لف ذراعك حول راسه (فرونت هيدلوك) والإيد الثانية تمسك دراعه.', 'Wrap his head in a front headlock and control an arm.'],
       ['ضع وزنك على راسه وخليه يتعب.', 'Sag your weight onto his head.'],
-      ['اختار: خنقة جيوتين، أو تلف وراه وتاخد ضهره، أو تزقه وتقف.', 'Choose: guillotine, spin behind to his back, or push off and stand.']
+      ['اختار: خنقة جيوتين، أو تلف وراه وتأخذ ضهره، أو تزقه وتقف.', 'Choose: guillotine, spin behind to his back, or push off and stand.']
     ]),
 
   T('mma_ground_and_pound', 'mma', 'attack', 'intermediate',
@@ -508,7 +508,7 @@ ALL.push(
 
   T('mma_takedown_chain', 'mma', 'combination', 'advanced',
     ['سلسلة نزول: دبل ليج ثم سنجل ثم تريب', 'Takedown chain: double to single to trip'],
-    ['لو أول محاولة اتصدت، تتحول للتانية على طول دون ما تفصل.', 'If the first attempt is stuffed, flow straight into the next without disengaging.'],
+    ['لو أول محاولة اتصدت، تتحول للتانية على طول دون أن تفصل.', 'If the first attempt is stuffed, flow straight into the next without disengaging.'],
     ['ضد خصم دفاعه جيدًا يصد النزول الأول بالسبرول أو بالقفص.', 'Against a good defensive wrestler who sprawls or uses the fence.'],
     [
       ['دبل ليج.', 'Shoot the double leg.'],
@@ -554,7 +554,7 @@ ALL.push(
 
   T('mma_back_take_rnc', 'mma', 'attack', 'advanced',
     ['أخذ الظهر وخنقة خلفية (RNC)', 'Back take to rear-naked choke'],
-    ['عندما الخصم يقوم من تحتك أو يلف، تاخد ضهره بالهوكس وتخلص بخنقة خلفية.', 'When the opponent turns or stands from bottom, take his back with hooks and finish the rear-naked choke.'],
+    ['عندما الخصم يقوم من تحتك أو يلف، تأخذ ضهره بالهوكس وتخلص بخنقة خلفية.', 'When the opponent turns or stands from bottom, take his back with hooks and finish the rear-naked choke.'],
     ['في الاسكرامبل أو عندما الخصم يدّي ضهره لكي يقوم.', 'In scrambles or when he gives his back to get up.'],
     [
       ['امسك الوسط من خلف (بودي لوك) أو سيت بيلت (ذراع فوق ودراع تحت).', 'Secure a body lock or seat belt grip (one arm over, one under).'],
@@ -573,7 +573,7 @@ ALL.push(
       ['اوصل للقفص أو للكلينش.', 'Get to the fence or clinch.'],
       ['سلسلة نزول متواصلة حتى ينزل.', 'Chain takedowns until he goes down.'],
       ['تحكم فوقه واضرب وعدّي للوضع الأحسن.', 'Control on top, strike and pass to better positions.'],
-      ['لو قام، ارجع للقفص تاني.', 'If he stands, return him to the fence.']
+      ['لو قام، ارجع للقفص مجددًا.', 'If he stands, return him to the fence.']
     ])
 );
 
@@ -594,12 +594,12 @@ ALL.push(
 
   T('judo_grip_break', 'judo', 'defense', 'beginner',
     ['كسر مسكة الخصم', 'Breaking the opponent’s grip'],
-    ['تفك مسكة الخصم المسيطرة بسرعة قبل ما يعمل كوزوشي عليك، وتاخد مسكتك إنت.', 'Strip the opponent’s dominant grip before he can off-balance you, then take your own.'],
-    ['عندما الخصم ياخد مسكة ياقة عالية أو مسكة الظهر.', 'When the opponent secures a high collar or back grip.'],
+    ['تفك مسكة الخصم المسيطرة بسرعة قبل أن يعمل كوزوشي عليك، وتأخذ مسكتك أنت.', 'Strip the opponent’s dominant grip before he can off-balance you, then take your own.'],
+    ['عندما الخصم يأخذ مسكة ياقة عالية أو مسكة الظهر.', 'When the opponent secures a high collar or back grip.'],
     [
       ['اتحكم في رسغ اليد التي ماسكاك بالإيدين.', 'Control the gripping wrist with both hands.'],
       ['اكسر بحركة حادة للأسفل ولبرة مع سحب الجسم للخلف.', 'Strip with a sharp downward-outward movement while turning the body away.'],
-      ['خذ مسكتك فورًا قبل ما يرجع.', 'Take your own grip immediately before he regrips.'],
+      ['خذ مسكتك فورًا قبل أن يرجع.', 'Take your own grip immediately before he regrips.'],
       ['هاجم أو حرّك الخصم.', 'Attack or move him.']
     ],
     [['لا تكسر بدراع واحدة وإنت واقف ثابت.', 'Do not strip one-handed while standing static.']]),
@@ -618,7 +618,7 @@ ALL.push(
   T('judo_ouchi_uchimata', 'judo', 'combination', 'intermediate',
     ['رينراكو: أوأوتشي جاري ← أوتشي ماتا', 'Renraku: o-uchi-gari to uchi-mata'],
     ['أوأوتشي جاري يجعل الخصم يرجع رجله ويوزن للأمام، فتدخل أوتشي ماتا في رد فعله.', 'O-uchi-gari makes the opponent step back and lean forward, and uchi-mata enters on that reaction.'],
-    ['في أي يوتسو ضد خصم بيدافع بسحب رجله للخلف.', 'In ai-yotsu against an opponent who defends by withdrawing the leg.'],
+    ['في أي يوتسو ضد خصم يدافع بسحب رجله للخلف.', 'In ai-yotsu against an opponent who defends by withdrawing the leg.'],
     [
       ['كوزوشي للخلف وجنب بالإيدين.', 'Kuzushi back and to the side with both hands.'],
       ['أوأوتشي جاري: احصد رجله القريبة من داخل.', 'O-uchi-gari: reap his near leg from the inside.'],
@@ -641,7 +641,7 @@ ALL.push(
 
   T('judo_ouchi_kouchi', 'judo', 'combination', 'beginner',
     ['رينراكو: أوأوتشي جاري ← كوأوتشي جاري', 'Renraku: o-uchi-gari to ko-uchi-gari'],
-    ['حصدين من الداخل على رجلين مختلفتين، كل واحد بيجهز الثاني.', 'Two inside reaps on different legs, each setting up the other.'],
+    ['حصدين من الداخل على رجلين مختلفتين، كل واحد يجهز الثاني.', 'Two inside reaps on different legs, each setting up the other.'],
     ['تعليم الرينراكو للمبتدئين، ضد خصم واقف ورجليه واسعة.', 'Teaching renraku to beginners; against a wide-stanced opponent.'],
     [
       ['كوزوشي للخلف.', 'Kuzushi backward.'],
@@ -686,7 +686,7 @@ ALL.push(
 
   T('judo_tachi_to_newaza', 'judo', 'transition', 'intermediate',
     ['التحول من الوقوف للأرض (تاتشي واذا ← ني واذا)', 'Transition from tachi-waza to newaza'],
-    ['بعد رمية ماجابتش إيبون، تنزل على طول لتثبيت (أوساي كومي) أو خنقة قبل ما الخصم يفلت.', 'After a throw that does not score ippon, follow straight down into a hold (osaekomi) or strangle before the opponent escapes.'],
+    ['بعد رمية ماجابتش إيبون، تنزل على طول لتثبيت (أوساي كومي) أو خنقة قبل أن الخصم يفلت.', 'After a throw that does not score ippon, follow straight down into a hold (osaekomi) or strangle before the opponent escapes.'],
     ['بعد أي رمية وقع فيها الخصم على جنبه أو بطنه.', 'After any throw where the opponent lands on his side or front.'],
     [
       ['لا تسيب الكم بعد الرمية.', 'Keep the sleeve grip after the throw.'],
@@ -865,7 +865,7 @@ ALL.push(
 
   T('karate_deai_gyaku', 'karate', 'counter', 'intermediate',
     ['هذه آي: جياكو زوكي لحظة دخول الخصم', 'Deai: gyaku-zuki on the opponent’s entry'],
-    ['تضرب في نفس لحظة بداية هجوم الخصم (سين نو سين) قبل ما لكمته توصل.', 'Strike at the very moment the opponent starts his attack (sen no sen), before his technique arrives.'],
+    ['تضرب في نفس لحظة بداية هجوم الخصم (سين نو سين) قبل أن لكمته توصل.', 'Strike at the very moment the opponent starts his attack (sen no sen), before his technique arrives.'],
     ['ضد خصم يهاجم بإيقاع متوقع أو بخطوة كبيرة.', 'Against an opponent with a predictable rhythm or big step-in.'],
     [
       ['حافظ على المسافة على طرف هجومه.', 'Hold distance at the edge of his attack range.'],
@@ -927,7 +927,7 @@ ALL.push(
       ['هاجم بتقنية واحدة واثقة لأول نقطة.', 'Attack with one committed technique for the first point.'],
       ['بعد السينشو: مسافة وحركة وكاونتر.', 'After senshu: distance, movement and counters.'],
       ['لو متأخر: زوّد الخداع والهجمات المركّبة.', 'If behind: increase feints and combination attacks.'],
-      ['آخر ١٥ ثانية: لا تهرب — الهروب ممكن ياخد عقوبة وتخسر السينشو.', 'Final 15 seconds: avoid fleeing — it can be penalised and cost senshu.']
+      ['آخر ١٥ ثانية: لا تهرب — الهروب ممكن يأخذ عقوبة وتخسر السينشو.', 'Final 15 seconds: avoid fleeing — it can be penalised and cost senshu.']
     ])
 );
 
@@ -951,7 +951,7 @@ ALL.push(
     [
       ['بندال بالرجل الخلفية للجذع.', 'Rear-leg bandal to the trunk.'],
       ['وإنت بتنزلها، ابدأ الرجل الثانية بنطة.', 'As it lands, launch the other leg with a hop.'],
-      ['بندال تاني للجذع أو للراس.', 'Second bandal to the trunk or head.'],
+      ['بندال مجددًا للجذع أو للراس.', 'Second bandal to the trunk or head.'],
       ['ارجع للوقفة.', 'Recover.']
     ]),
 
@@ -1001,7 +1001,7 @@ ALL.push(
 
   T('taekwondo_cut_rear_bandal', 'taekwondo', 'combination', 'intermediate',
     ['كت كيك ← بندال بالرجل الخلفية', 'Cut kick to rear bandal'],
-    ['الكت كيك يثبت الخصم أو يرجّعه، والبندال الخلفي بيلاقيه وهو بيستعيد توازنه.', 'The cut kick stops or pushes him back, and the rear bandal lands while he regains balance.'],
+    ['الكت كيك يثبت الخصم أو يرجّعه، والبندال الخلفي يلاقيه وهو يستعيد توازنه.', 'The cut kick stops or pushes him back, and the rear bandal lands while he regains balance.'],
     ['ضد خصم يحب يضغط للأمام.', 'Against a forward-pressing opponent.'],
     [
       ['كت كيك في الجذع.', 'Cut kick to the trunk.'],
@@ -1082,7 +1082,7 @@ ALL.push(
 
   T('fencing_beat_attack', 'fencing', 'attack', 'beginner',
     ['هجوم بخبطة على الشفرة (بيت)', 'Beat attack'],
-    ['تخبط شفرة الخصم خبطة حادة لكي تبعدها وتاخد الأولوية، وتهجم على طول.', 'A sharp beat on the opponent’s blade clears it and takes right of way, followed by an immediate attack.'],
+    ['تخبط شفرة الخصم خبطة حادة لكي تبعدها وتأخذ الأولوية، وتهجم على طول.', 'A sharp beat on the opponent’s blade clears it and takes right of way, followed by an immediate attack.'],
     ['ضد خصم ماد دراعه أو سلاحه في خط (point in line).', 'Against an opponent with arm extended or point in line.'],
     [
       ['قرّب المسافة.', 'Close distance.'],
@@ -1093,7 +1093,7 @@ ALL.push(
 
   T('fencing_stop_hit', 'fencing', 'counter', 'advanced',
     ['الضربة المضادة الموقِفة (ستوب هيت)', 'Stop hit (counter-attack)'],
-    ['تلمس الخصم أثناء تحضيره أو هجومه المركب. في الشيش والسيف يجب أن تسبق الحركة النهائية للهجوم بزمن واضح، في الإيبيه الذي يلمس الأول ياخد.', 'Hit into the opponent’s preparation or compound attack. In foil and sabre it must clearly precede the final action; in épée the first hit scores.'],
+    ['تلمس الخصم أثناء تحضيره أو هجومه المركب. في الشيش والسيف يجب أن تسبق الحركة النهائية للهجوم بزمن واضح، في الإيبيه الذي يلمس الأول يأخذ.', 'Hit into the opponent’s preparation or compound attack. In foil and sabre it must clearly precede the final action; in épée the first hit scores.'],
     ['ضد خصم يحضّر بخطوات طويلة أو يعمل خداع كثير.', 'Against long preparations or excessive feints.'],
     [
       ['حافظ على المسافة وراقب التحضير.', 'Keep distance and watch the preparation.'],
@@ -1109,13 +1109,13 @@ ALL.push(
     [
       ['تقدّم وارجع بخطوات مختلفة الطول لكي تكسر إيقاعه.', 'Advance and retreat with varied step lengths to break his rhythm.'],
       ['اسحب هجومه بخطوة للخلف في اللحظة الأخيرة لكي يقع قصير.', 'Draw his attack and retreat at the last moment to make him fall short.'],
-      ['هاجم وهو بيسترجع (ريميز أو ريبريز).', 'Attack while he recovers (remise or reprise).'],
+      ['هاجم وهو يسترجع (ريميز أو ريبريز).', 'Attack while he recovers (remise or reprise).'],
       ['قرب خط التحذير في آخر المضمار، لا تتراجع أكثر — هاجم أو اصد.', 'Near the rear warning line, stop retreating — attack or parry.']
     ]),
 
   T('fencing_fleche', 'fencing', 'attack', 'advanced',
     ['الفلاش (الهجوم الطائر)', 'Flèche'],
-    ['هجوم مفاجئ بالجري: الذراع تتمد والرجل الخلفية تعدي الأمامية واللمسة قبل ما الرجل الخلفية تلمس الأرض. ممنوع في السيف.', 'A running attack: arm extends and the back leg crosses in front, hitting before the rear foot lands. Not allowed in sabre.'],
+    ['هجوم مفاجئ بالجري: الذراع تتمد والرجل الخلفية تعدي الأمامية واللمسة قبل أن الرجل الخلفية تلمس الأرض. ممنوع في السيف.', 'A running attack: arm extends and the back leg crosses in front, hitting before the rear foot lands. Not allowed in sabre.'],
     ['في الشيش والإيبيه ضد خصم يتراجع ببطء أو من مسافة متوسطة.', 'In foil and épée against a slow retreater or from mid distance.'],
     [
       ['افرد الذراع أولًا.', 'Extend the arm first.'],
@@ -1226,7 +1226,7 @@ ALL.push(
 
   T('football_gegenpress', 'football', 'transition', 'advanced',
     ['الضغط العكسي بعد فقد الكرة (جيجن بريس)', 'Counter-press (gegenpressing)'],
-    ['أول ما الكرة تضيع، أقرب ٣-٤ لاعبين يضغطوا فورًا لمدة ٥-٦ ثوانٍ لكي يرجعوها قبل ما الخصم ينظم مرتدته.', 'Immediately after losing the ball, the nearest 3-4 players press for about 5-6 seconds to win it back before the opponent can counter.'],
+    ['أول ما الكرة تضيع، أقرب ٣-٤ لاعبين يضغطوا فورًا لمدة ٥-٦ ثوانٍ لكي يرجعوها قبل أن الخصم ينظم مرتدته.', 'Immediately after losing the ball, the nearest 3-4 players press for about 5-6 seconds to win it back before the opponent can counter.'],
     ['للفرق التي تهاجم بأعداد كبيرة وقريبة من بعض.', 'For teams that attack with many players close together.'],
     [
       ['لحظة الفقد: أقرب لاعب يضغط حامل الكرة على طول.', 'At the moment of loss: nearest player presses the ball carrier at once.'],
@@ -1240,7 +1240,7 @@ ALL.push(
     ['وإنت تهاجم، تترك هيكل ثابت (غالبًا ٣+٢ أو ٢+٣) خلف الكرة لكي تمنع المرتدة لو الكرة ضاعت.', 'While attacking, leave a fixed structure (often 3+2 or 2+3) behind the ball to stop counters if possession is lost.'],
     ['في أي هجوم منظم، خصوصًا ضد فريق مرتداته سريعة.', 'In every settled attack, especially against fast counter-attacking teams.'],
     [
-      ['حدد مين يفضل خلف: قلبي دفاع وظهير أو ارتكاز.', 'Assign who stays: centre-backs plus a full-back or the 6.'],
+      ['حدد من يظل خلف: قلبي دفاع وظهير أو ارتكاز.', 'Assign who stays: centre-backs plus a full-back or the 6.'],
       ['راقب مهاجمي الخصم: واحد زيادة عن عددهم.', 'Keep one more player than their forwards.'],
       ['اجعل مسافات قصيرة من أجل الضغط العكسي.', 'Keep distances short for counter-pressing.'],
       ['لو الكرة ضاعت: اضغط أو ارجع حسب مكانك.', 'On loss: press or recover depending on your position.']
@@ -1287,14 +1287,14 @@ ALL.push(
     ['ضد دفاع يغلق جهة الكرة بقوة (يضغط ناحية الكرة).', 'Against a defence that shifts heavily to the ball side.'],
     [
       ['تمريرات قصيرة في جهة واحدة تسحب خط الوسط.', 'Short passes on one side to pull the midfield across.'],
-      ['اللاعب الذي في الجهة الثانية يفضل واسع جدًا.', 'Far-side wide player stays very wide.'],
+      ['اللاعب الذي في الجهة الثانية يظل واسع جدًا.', 'Far-side wide player stays very wide.'],
       ['تحويل بكرة طويلة أو من خلال الارتكاز في لمستين.', 'Switch with a long diagonal or through the 6 in two passes.'],
-      ['هاجم بسرعة قبل ما الدفاع يتحرك (١ ضد ١ أو ٢ ضد ١).', 'Attack quickly before the defence shifts (1v1 or 2v1).']
+      ['هاجم بسرعة قبل أن الدفاع يتحرك (١ ضد ١ أو ٢ ضد ١).', 'Attack quickly before the defence shifts (1v1 or 2v1).']
     ]),
 
   T('football_counter_attack', 'football', 'counter', 'intermediate',
     ['الهجمة المرتدة السريعة', 'Fast counter-attack'],
-    ['بعد قطع الكرة في نصك، تهاجم في أقل من ١٠-١٥ ثانية بعدد قليل من التمريرات قبل ما الخصم يرجع.', 'After winning the ball in your half, attack within 10-15 seconds with few passes before the opponent recovers.'],
+    ['بعد قطع الكرة في نصك، تهاجم في أقل من ١٠-١٥ ثانية بعدد قليل من التمريرات قبل أن الخصم يرجع.', 'After winning the ball in your half, attack within 10-15 seconds with few passes before the opponent recovers.'],
     ['بعد قطع الكرة في بلوك متوسط أو منخفض والخصم متقدم بأعداد.', 'After winning the ball in a mid/low block with the opponent committed forward.'],
     [
       ['أول تمريرة للأمام (للمهاجم أو في المساحة) ليست للجنب.', 'First pass forward (to the striker or into space), not sideways.'],
@@ -1402,7 +1402,7 @@ ALL.push(
 ALL.push(
   T('basketball_pick_and_roll', 'basketball', 'attack', 'beginner',
     ['الحجز والدوران (pick-and-roll)', 'Pick-and-roll'],
-    ['لاعب كبير يعمل حجز (سكرين) لحامل الكرة، وبعد ما حامل الكرة يعدّي يدور الحاجز للسلة. بيخلق ٢ ضد ١ على مدافعين.', 'A big sets a screen for the ball handler, then rolls to the rim after the handler uses it, creating a 2v1 against two defenders.'],
+    ['لاعب كبير يعمل حجز (سكرين) لحامل الكرة، وبعد ما حامل الكرة يعدّي يدور الحاجز للسلة. يخلق ٢ ضد ١ على مدافعين.', 'A big sets a screen for the ball handler, then rolls to the rim after the handler uses it, creating a 2v1 against two defenders.'],
     ['أكثر لعبة مستخدمة في السلة الحديثة، ضد الدفاع رجل لرجل.', 'The most-used action in modern basketball, against man-to-man.'],
     [
       ['الحاجز يقف ثابت ملاصق لجنب مدافع حامل الكرة (بزاوية تجاه السلة).', 'The screener sets a stationary screen on the ball defender’s side, angled toward the basket.'],
@@ -1448,7 +1448,7 @@ ALL.push(
   T('basketball_motion_offense', 'basketball', 'system', 'intermediate',
     ['هجوم الحركة (Motion 5-out)', 'Motion offense (5-out)'],
     ['خمس لاعبين برة خط الثلاثة يتحركون بمبادئ (تمرير، قطع، حجز بعيد عن الكرة، ملء الأماكن) بدل لعبات محفوظة.', 'Five players spaced outside the arc moving by principles (pass, cut, screen away, refill spots) rather than set plays.'],
-    ['لفريق عنده لاعبين بيقروا اللعب وبيصوبوا، وضد الدفاع رجل لرجل.', 'For teams of skilled decision-makers and shooters against man-to-man.'],
+    ['لفريق عنده لاعبين يقروا اللعب ويصوبوا، وضد الدفاع رجل لرجل.', 'For teams of skilled decision-makers and shooters against man-to-man.'],
     [
       ['اللاعبين الخمسة برة القوس بمسافات ٤-٥ متر.', 'All five spaced outside the arc 4-5 m apart.'],
       ['مرّر واقطع (pass and cut) للسلة، ولو مالقتش الكرة اصعد للمكان الفاضي.', 'Pass and cut to the basket; if not open, fill the empty spot.'],
@@ -1460,7 +1460,7 @@ ALL.push(
   T('basketball_triangle', 'basketball', 'system', 'advanced',
     ['هجوم المثلث (Triangle offense)', 'Triangle offense'],
     ['شكل مثلث في جهة (السنتر في البوست، لاعب على الجنب، لاعب في الركن) مع لاعبين في الجهة الثانية. القراءات تتحدد حسب رد فعل الدفاع.', 'A sideline triangle (post, wing, corner) plus a two-man game on the weak side, with options dictated by the defence’s reaction.'],
-    ['لفريق عنده سنتر يمرر ولاعبين بيقروا اللعب.', 'For teams with a passing post player and good readers.'],
+    ['لفريق عنده سنتر يمرر ولاعبين يقروا اللعب.', 'For teams with a passing post player and good readers.'],
     [
       ['الكرة للجنب (الوينج) — المثلث يتكوّن في الجهة القوية: بوست، وينج، كورنر.', 'Ball to the wing — the triangle forms: post, wing, corner.'],
       ['الخيار الأول: تمريرة للبوست واللاعبين يقطعوا حوالينه.', 'First option: post entry with cutters around him.'],
@@ -1566,10 +1566,10 @@ ALL.push(
     ['تنظيم ضد الضغط على كامل الملعب: إدخال سريع، لاعب في المنتصف، ولاعبين على الأطراف لكي تتجنب المصايد.', 'An organised answer to a full-court press: quick inbound, a middle man and wide outlets to avoid traps.'],
     ['ضد أي ضغط على كامل الملعب.', 'Against any full-court press.'],
     [
-      ['ارمي الإدخال بسرعة قبل ما الضغط يتنظم.', 'Inbound quickly before the press sets.'],
+      ['ارمي الإدخال بسرعة قبل أن الضغط يتنظم.', 'Inbound quickly before the press sets.'],
       ['لاعب ينزل للنص (الخط الحر) كخيار تمرير.', 'A player flashes to the middle as a release.'],
       ['تمرير على الجنب ثم للنص — لا تنطيط في الأركان.', 'Pass wing to middle — do not dribble into corners.'],
-      ['بعد ما تعدّي: هاجم السلة (الضغط يترك أعداد قليلة خلف).', 'Once through: attack the rim — presses leave few defenders back.']
+      ['بعد أن تعدّي: هاجم السلة (الضغط يترك أعداد قليلة خلف).', 'Once through: attack the rim — presses leave few defenders back.']
     ]),
 
   T('basketball_fast_break', 'basketball', 'transition', 'beginner',
@@ -1614,13 +1614,13 @@ ALL.push(
     [
       ['الكبير يعمل حجز لموزّع يطلع للخلف يستلم الإدخال.', 'A big screens for a guard who comes back to catch.'],
       ['الرامي يمرر ويدخل الملعب.', 'The inbounder passes and steps in.'],
-      ['لاعب تاني يعمل حجز للرامي (فلير سكرين) وهو يطلع لخط الثلاثة.', 'Another player sets a flare screen for the inbounder to the arc.'],
+      ['لاعب مجددًا يعمل حجز للرامي (فلير سكرين) وهو يطلع لخط الثلاثة.', 'Another player sets a flare screen for the inbounder to the arc.'],
       ['تمريرة للرامي وتسديد، أو pick-and-roll لو اتقفل.', 'Pass for the shot, or into pick-and-roll if denied.']
     ]),
 
   T('basketball_two_for_one', 'basketball', 'game_plan', 'intermediate',
     ['هجمتين مقابل واحدة آخر الربع (2-for-1)', 'Two-for-one at the end of a quarter'],
-    ['عندما يفضل حوالي ٣٠-٣٦ ثانية، تسدد بسرعة بحيث الخصم ياخد هجمة واحدة وترجع لك هجمة أخيرة.', 'With about 30-36 seconds left, shoot early so the opponent gets one possession and you get the last one.'],
+    ['عندما يظل حوالي ٣٠-٣٦ ثانية، تسدد بسرعة بحيث الخصم يأخذ هجمة واحدة وترجع لك هجمة أخيرة.', 'With about 30-36 seconds left, shoot early so the opponent gets one possession and you get the last one.'],
     ['آخر كل ربع عندما تكون الكرة معاك والساعة قريبة من ٣٥ ثانية.', 'At the end of any quarter with possession around 35 seconds left.'],
     [
       ['اعبر بسرعة وهاجم بين ٣٦ و٢٨ ثانية.', 'Push and attack between about 36 and 28 seconds.'],
@@ -1639,11 +1639,11 @@ ALL.push(
     [
       ['الستة في خط واحد: جناحين، ظهيرين جانبيين (٢)، ولاعبين في المنتصف (�3).', 'Six in one line: two wings, two halves (2s) and two centre defenders (3s).'],
       ['الذي قدامه الكرة يطلع يقابل الرامي (خطوة للأمام) والجيران يقفلوا الفراغ.', 'The defender facing the ball steps out; neighbours close the gap behind.'],
-      ['يرجع لخط الـ٦ بعد ما الكرة تتمرر.', 'He drops back to 6 m as the ball is passed.'],
+      ['يرجع لخط الـ٦ بعد أن الكرة تتمرر.', 'He drops back to 6 m as the ball is passed.'],
       ['لاعبي النص مسؤولين عن لاعب الدائرة بالتسليم والتسلم.', 'Centre defenders pass the pivot between them.'],
-      ['البلوك على التصويب والحارس ياخد الزاوية الثانية.', 'Block the shot while the keeper covers the other side.']
+      ['البلوك على التصويب والحارس يأخذ الزاوية الثانية.', 'Block the shot while the keeper covers the other side.']
     ],
-    [['اتفاق البلوك مع الحارس: البلوك يقفل زاوية والحارس ياخد الثانية.', 'Agree block and keeper roles: the block takes one corner, the keeper the other.']]),
+    [['اتفاق البلوك مع الحارس: البلوك يقفل زاوية والحارس يأخذ الثانية.', 'Agree block and keeper roles: the block takes one corner, the keeper the other.']]),
 
   T('handball_5_1', 'handball', 'system', 'intermediate',
     ['دفاع ٥-١', '5-1 defense'],
@@ -1670,7 +1670,7 @@ ALL.push(
 
   T('handball_fast_break_waves', 'handball', 'transition', 'intermediate',
     ['الهجوم الخاطف بالموجات (١-٢-٣)', 'Fast break waves (1st, 2nd, 3rd)'],
-    ['الموجة الأولى: الجناحين يجروا فورًا لتمريرة طويلة من الحارس. الموجة الثانية: الظهراء ولاعب الدائرة يهاجموا قبل ما الدفاع يتنظم. الموجة التالتة: هجوم منظم سريع (الهجوم الخاطف الممتد).', 'First wave: wings sprint for a long pass from the keeper. Second wave: backs and pivot attack before the defence sets. Third wave: an extended quick attack into the organised phase.'],
+    ['الموجة الأولى: الجناحين يجروا فورًا لتمريرة طويلة من الحارس. الموجة الثانية: الظهراء ولاعب الدائرة يهاجموا قبل أن الدفاع يتنظم. الموجة التالتة: هجوم منظم سريع (الهجوم الخاطف الممتد).', 'First wave: wings sprint for a long pass from the keeper. Second wave: backs and pivot attack before the defence sets. Third wave: an extended quick attack into the organised phase.'],
     ['بعد صدة الحارس أو قطع الكرة أو تصويبة خصم خارج المرمى.', 'After a save, a steal or a missed shot.'],
     [
       ['الحارس يرمي تمريرة طويلة للجناح الذي انطلق (الموجة الأولى).', 'The keeper throws long to the sprinting wing (first wave).'],
@@ -1698,7 +1698,7 @@ ALL.push(
       ['الظهير يستلم وهو جاري للأمام ناحية الفراغ بين مدافعين.', 'The back receives on the move toward the gap between two defenders.'],
       ['يجذب مدافعين له.', 'He draws two defenders.'],
       ['يمرر للي جنبه الذي يعمل نفس الحركة.', 'He passes to the next player, who does the same.'],
-      ['يرجع للخلف لمكانه جاهز للكرة تاني.', 'He retreats to his spot, ready again.'],
+      ['يرجع للخلف لمكانه جاهز للكرة مجددًا.', 'He retreats to his spot, ready again.'],
       ['عندما مدافع يتأخر: تصويب أو تمريرة للجناح أو الدائرة.', 'When a defender is late: shoot or feed the wing or pivot.']
     ]),
 
@@ -1714,8 +1714,8 @@ ALL.push(
     ]),
 
   T('handball_wing_in', 'handball', 'attack', 'intermediate',
-    ['دخول الجناح كلاعب دائرة تاني', 'Wing running in (second pivot)'],
-    ['الجناح يجري على خط الـ٦ متر ناحية النص ويكون لاعب دائرة تاني، فبيبقى في الدفاع لاعبين دائرة يتقفلوا.', 'The wing runs along the 6 m line into the middle to become a second pivot, overloading the defence’s centre.'],
+    ['دخول الجناح كلاعب دائرة مجددًا', 'Wing running in (second pivot)'],
+    ['الجناح يجري على خط الـ٦ متر ناحية النص ويكون لاعب دائرة مجددًا، فبيبقى في الدفاع لاعبين دائرة يتقفلوا.', 'The wing runs along the 6 m line into the middle to become a second pivot, overloading the defence’s centre.'],
     ['ضد دفاع ٦-٠ أو ٥-١ لكي تغير الشكل لـ٤-٢.', 'Against 6-0 or 5-1 to switch into a 4-2 shape.'],
     [
       ['الظهير يهاجم ناحية الجناح.', 'The half back attacks toward the wing side.'],
@@ -1749,7 +1749,7 @@ ALL.push(
 
   T('handball_quick_throw_off', 'handball', 'transition', 'intermediate',
     ['البداية السريعة بعد الهدف', 'Fast throw-off after conceding'],
-    ['بعد ما الخصم يسجل، الحارس يمرر بسرعة للاعب في منطقة البداية في المنتصف ويبدأ الهجوم قبل ما الخصم يرجع دفاع منظم.', 'After conceding, the keeper feeds a player in the centre throw-off area immediately to attack before the opponent sets up.'],
+    ['بعد أن الخصم يسجل، الحارس يمرر بسرعة للاعب في منطقة البداية في المنتصف ويبدأ الهجوم قبل أن الخصم يرجع دفاع منظم.', 'After conceding, the keeper feeds a player in the centre throw-off area immediately to attack before the opponent sets up.'],
     ['لفريق لياقته عالية وضد خصم بطيء في الرجوع.', 'For a fit team against an opponent slow to transition.'],
     [
       ['الحارس يجيب الكرة بسرعة ويمررها للاعب في منطقة البداية.', 'The keeper retrieves the ball and passes to the player in the throw-off area.'],
@@ -1786,7 +1786,7 @@ ALL.push(
 
   T('volleyball_serve_receive', 'volleyball', 'defense', 'beginner',
     ['استقبال الإرسال بثلاث لاعبين', 'Three-passer serve receive'],
-    ['ثلاث مستقبلين (الليبرو وضاربين الطرف) بيقسموا الملعب لثلاث مناطق لكي يوصلوا كرة مظبوطة للمعد.', 'Three passers (libero and two outsides) split the court into three lanes to deliver a good pass to the setter.'],
+    ['ثلاث مستقبلين (الليبرو وضاربين الطرف) يقسموا الملعب لثلاث مناطق لكي يوصلوا كرة مظبوطة للمعد.', 'Three passers (libero and two outsides) split the court into three lanes to deliver a good pass to the setter.'],
     ['في كل استقبال إرسال، خصوصًا ضد الإرسال القوي.', 'Every serve reception, especially against tough servers.'],
     [
       ['الليبرو في المنتصف والضاربين على الجنبين على بعد حوالي ٦-٧ متر من الشبكة.', 'Libero in the middle, outsides on either side about 6-7 m from the net.'],
@@ -1854,12 +1854,12 @@ ALL.push(
 
   T('volleyball_transition', 'volleyball', 'transition', 'intermediate',
     ['التحول من الدفاع للهجوم', 'Transition from defense to attack'],
-    ['بعد الحائط أو الدفاع الأرضي، الضاربين يرجعوا بسرعة للخلف خط الـ٣ متر لكي ياخدوا خطوات ويضربوا.', 'After blocking or digging, hitters quickly return off the net to open up and approach for the counter-attack.'],
+    ['بعد الحائط أو الدفاع الأرضي، الضاربين يرجعوا بسرعة للخلف خط الـ٣ متر لكي يأخذوا خطوات ويضربوا.', 'After blocking or digging, hitters quickly return off the net to open up and approach for the counter-attack.'],
     ['بعد كل صدة (ديج) ناجحة.', 'After every successful dig.'],
     [
       ['الحائط ينزل ويلف ناحية الكرة.', 'Blockers land and turn toward the ball.'],
       ['الضاربين يرجعوا لنقطة بداية الخطوات (حوالي ٣-٤ متر).', 'Hitters retreat to their approach start (about 3-4 m).'],
-      ['المعد يوصل للكرة، ولو ليس قادر، لاعب تاني يرفع كرة عالية للطرف.', 'The setter gets to the ball; if not, another player sets a high ball to the outside.'],
+      ['المعد يوصل للكرة، ولو ليس قادر، لاعب مجددًا يرفع كرة عالية للطرف.', 'The setter gets to the ball; if not, another player sets a high ball to the outside.'],
       ['الضرب من أي مكان متاح.', 'Attack from any available option.']
     ]),
 

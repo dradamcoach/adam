@@ -20,7 +20,7 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     ar: 'أحماض أمينية أساسية (EAA)', en: 'Essential amino acids (EAAs)',
     dose: { ar: '10–15 جم (فيها حوالي 2–3 جم ليوسين)', en: '10–15 g (providing about 2–3 g leucine)' },
     when: { ar: 'حول التمرين، أو مع وجبة نباتية بروتينها ضعيف', en: 'Around training, or alongside a low-protein plant-based meal' },
-    use: { ar: 'بتحفّز بناء العضلة أفضل من الـ BCAA لأنها فيها التسع أحماض الأساسية — مفيدة لو الشخص ليس قادر ياخد وجبة بروتين كاملة', en: 'Stimulates muscle protein synthesis better than BCAAs because it contains all nine essential amino acids — useful when a full protein meal is not practical' },
+    use: { ar: 'بتحفّز بناء العضلة أفضل من الـ BCAA لأنها فيها التسع أحماض الأساسية — مفيدة لو الشخص ليس قادر يأخذ وجبة بروتين كاملة', en: 'Stimulates muscle protein synthesis better than BCAAs because it contains all nine essential amino acids — useful when a full protein meal is not practical' },
     care: { ar: 'لو البروتين اليومي كفاية، فايدتها الإضافية صغيرة جدًا والواي أرخص ويدّي نفس الأحماض. الذي عنده مرض كلى أو كبد أو مرض وراثي في التمثيل الغذائي (مثل الفينيل كيتونيوريا) يسأل طبيبه. للرياضي: اختار منتج عليه اختبار طرف ثالث مثل Informed Sport.', en: 'With adequate daily protein the added benefit is very small, and whey is cheaper and supplies the same amino acids. Anyone with kidney or liver disease, or an inherited metabolic disorder such as phenylketonuria, should ask their doctor. Tested athletes: choose a third-party tested product (e.g. Informed Sport).' }
   },
   {
@@ -47,7 +47,7 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     dose: { ar: 'حوالي 0.3–0.5 جم لكل كيلو (غالبًا 25 جم للجرعة)', en: 'About 0.3–0.5 g per kg (often 25 g per serving)' },
     when: { ar: 'قبل المجهود بـ 30–60 دقيقة، أو بعده في بعض بروتوكولات الاستشفاء', en: '30–60 minutes before exercise, or afterwards in some recovery protocols' },
     use: { ar: 'يرفع الكيتونات في الدم كمصدر طاقة بديل — الأبحاث على الأداء متضاربة ومعظمها ليس بيورّي تحسّن', en: 'Raises blood ketones as an alternative fuel — performance research is mixed and mostly shows no gain' },
-    care: { ar: 'غالي جدًا وطعمه صعب ويعمل اضطراب معدة. مريض السكر ممنوع يستعمله دون طبيب لأنه بيلخبط قراءة الكيتونات. ليس للحامل أو المرضعة. ليست ممنوع في كشف المنشطات، لكن اختار منتج عليه اختبار طرف ثالث.', en: 'Very expensive, unpleasant tasting and often causes gut upset. People with diabetes must not use it without a doctor, as it confuses ketone monitoring. Not for pregnancy or breastfeeding. Not prohibited in sport, but choose a third-party tested product.' }
+    care: { ar: 'غالي جدًا وطعمه صعب ويعمل اضطراب معدة. مريض السكر ممنوع يستعمله دون طبيب لأنه يلخبط قراءة الكيتونات. ليس للحامل أو المرضعة. ليست ممنوع في كشف المنشطات، لكن اختار منتج عليه اختبار طرف ثالث.', en: 'Very expensive, unpleasant tasting and often causes gut upset. People with diabetes must not use it without a doctor, as it confuses ketone monitoring. Not for pregnancy or breastfeeding. Not prohibited in sport, but choose a third-party tested product.' }
   },
   {
     id: 'sup_taurine', cat: 'performance', icon: '', grade: 'limited',
@@ -97,7 +97,7 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     dose: { ar: '90–180 ميكروجرام', en: '90–180 mcg' },
     when: { ar: 'مع وجبة فيها دهون، وغالبًا مع فيتامين د', en: 'With a meal containing fat, often alongside vitamin D' },
     use: { ar: 'يُباع لصحة العظم وتوجيه الكالسيوم — الدليل على تقليل الكسور لسه محدود', en: 'Sold for bone health and calcium handling — evidence for fewer fractures is still limited' },
-    care: { ar: 'ممنوع تمامًا لأي حد يأخذ وارفارين (ماريفان) دون طبيبه، لأنه بيبطّل مفعول الدوا ويرفع خطر الجلطات. مسيّلات الدم الأحدث تتراجع مع الطبيب أيضًا. الحامل والمرضعة يلتزموا بالأكل.', en: 'Strictly avoid on warfarin without the prescribing doctor, as it counteracts the drug and raises clot risk. Newer blood thinners should also be reviewed with the doctor. In pregnancy and breastfeeding stick to food sources.' }
+    care: { ar: 'ممنوع تمامًا لأي حد يأخذ وارفارين (ماريفان) دون طبيبه، لأنه يبطّل مفعول الدوا ويرفع خطر الجلطات. مسيّلات الدم الأحدث تتراجع مع الطبيب أيضًا. الحامل والمرضعة يلتزموا بالأكل.', en: 'Strictly avoid on warfarin without the prescribing doctor, as it counteracts the drug and raises clot risk. Newer blood thinners should also be reviewed with the doctor. In pregnancy and breastfeeding stick to food sources.' }
   },
   {
     id: 'sup_vit_e', cat: 'vitamin', icon: '', grade: 'limited',
@@ -105,7 +105,7 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     dose: { ar: 'الاحتياج 15 مجم يوميًا من الأكل؛ لا يوجد جرعة روتينية إلا لنقص مثبت وبقرار طبيب', en: 'The need is 15 mg daily from food; no routine supplement dose unless a confirmed deficiency and a doctor\'s decision' },
     when: { ar: 'مع وجبة فيها دهون', en: 'With a meal containing fat' },
     use: { ar: 'مضاد أكسدة — المكسرات والبذور والزيوت بتغطيه بسهولة، ولا يوجد فايدة رياضية من المكمل', en: 'An antioxidant — nuts, seeds and oils cover it easily, and the supplement brings no sports benefit' },
-    care: { ar: 'الجرعات العالية (400 وحدة فأكتر) مرتبطة بزيادة خطر النزيف وممكن تقلل تكيّف التدريب. يتعارض مع مسيّلات الدم ومضادات الصفايح. يتوقف قبل أي عملية. الحامل لا تاخد جرعات عالية.', en: 'High doses (400 IU and above) are linked to higher bleeding risk and may blunt training adaptation. Interacts with blood thinners and antiplatelet drugs. Stop before any surgery. No high doses in pregnancy.' }
+    care: { ar: 'الجرعات العالية (400 وحدة فأكتر) مرتبطة بزيادة خطر النزيف وممكن تقلل تكيّف التدريب. يتعارض مع مسيّلات الدم ومضادات الصفايح. يتوقف قبل أي عملية. الحامل لا تأخذ جرعات عالية.', en: 'High doses (400 IU and above) are linked to higher bleeding risk and may blunt training adaptation. Interacts with blood thinners and antiplatelet drugs. Stop before any surgery. No high doses in pregnancy.' }
   },
 
   /* ---------------- معادن ---------------- */
@@ -115,7 +115,7 @@ export const SUPPLEMENT_LIBRARY_EXTRA = [
     dose: { ar: '150 ميكروجرام يوميًا (الحامل والمرضعة محتاجين أكثر — بقرار طبيب)', en: '150 mcg daily (pregnancy and breastfeeding need more — per doctor)' },
     when: { ar: 'مع الأكل', en: 'With food' },
     use: { ar: 'ضروري لهرمونات الغدة الدرقية — الملح المعالج باليود في مصر يغطي معظم الناس', en: 'Essential for thyroid hormones — iodised salt in Egypt covers most people' },
-    care: { ar: 'الزيادة تعمل خلل في الغدة مثل النقص بالضبط. الذي عنده أي مرض غدة درقية لا ياخدوا غير بطبيب الغدد. يتداخل مع الأميودارون والليثيوم وأدوية الغدة. مكملات الطحالب البحرية (الكِلب) ممكن تكون فيها جرعات ضخمة.', en: 'Too much disrupts the thyroid just like too little. Anyone with a thyroid condition should use it only through an endocrinologist. Interacts with amiodarone, lithium and thyroid medication. Kelp and seaweed supplements can contain very large doses.' }
+    care: { ar: 'الزيادة تعمل خلل في الغدة مثل النقص بالضبط. الذي عنده أي مرض غدة درقية لا يأخذوا غير بطبيب الغدد. يتداخل مع الأميودارون والليثيوم وأدوية الغدة. مكملات الطحالب البحرية (الكِلب) ممكن تكون فيها جرعات ضخمة.', en: 'Too much disrupts the thyroid just like too little. Anyone with a thyroid condition should use it only through an endocrinologist. Interacts with amiodarone, lithium and thyroid medication. Kelp and seaweed supplements can contain very large doses.' }
   },
   {
     id: 'sup_potassium', cat: 'mineral', icon: '', grade: 'limited',

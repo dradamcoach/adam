@@ -112,7 +112,7 @@ const sprMaint = () => ({
   items: [
     ...gymWU(),
     { kind: 'strength', libId: 'ad_hang_power_clean', sets: 3, reps: '2', intensity: '80', basis: '1rm', rest: '3min', purpose: t('الحفاظ على القدرة بدون حجم', 'Maintain power without volume'), component: 'power' },
-    { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 3, reps: '2', intensity: '80-85', basis: '1rm', tempo: '2-0-X-0', rest: '3min', purpose: t('الحفاظ على القوة القصوى', 'Maintain max strength'), component: 'max_strength', note: t('الصعود بأقصى سرعة، وقف قبل ما السرعة تقل', 'Drive up as fast as possible, stop before bar speed drops') },
+    { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 3, reps: '2', intensity: '80-85', basis: '1rm', tempo: '2-0-X-0', rest: '3min', purpose: t('الحفاظ على القوة القصوى', 'Maintain max strength'), component: 'max_strength', note: t('الصعود بأقصى سرعة، وقف قبل أن السرعة تقل', 'Drive up as fast as possible, stop before bar speed drops') },
     { kind: 'drill', libId: 'ad_countermovement_jump', sets: 3, reps: '3', rest: '90s', purpose: t('تنشيط عصبي وقدرة رأسية', 'Neural activation and vertical power'), component: 'power' },
     { kind: 'strength', libId: 'ex_nordic_hamstring_curl', sets: 2, reps: '3', intensity: '7', basis: 'rpe', tempo: '4-0-X-0', rest: '2min', purpose: t('الحفاظ على وقاية الخلفية', 'Keep hamstring protection'), component: 'prevention' },
     ...gymCD()
@@ -377,7 +377,7 @@ const T_100_ADV = {
     },
     s100_spe: {
       title: t('تحمل خاص (١٥٠م)', 'Special endurance (150m)'),
-      goal: t('تحمل خاص للعداء: ١٥٠م بشدة ٩٥٪ براحة كاملة بحيث الجودة تفضل عالية.', 'Sprint-specific special endurance: 150 m at 95% with full recovery to keep quality high.'),
+      goal: t('تحمل خاص للعداء: ١٥٠م بشدة ٩٥٪ براحة كاملة بحيث الجودة تظل عالية.', 'Sprint-specific special endurance: 150 m at 95% with full recovery to keep quality high.'),
       components: ['special_endurance', 'speed_endurance'],
       rpe: 9, duration: 95,
       items: [
@@ -2542,7 +2542,7 @@ const T_FULL_ADV = {
     },
     fm_race: {
       title: t('يوم السباق — ماراثون', 'Race day — marathon'),
-      goal: t('تنفيذ خطة التوزيع (نصف تاني متساوي أو أسرع قليلًا) والتغذية لإنهاء السباق بالزمن المستهدف.', 'Execute pacing (even or slightly negative split) and fuelling to finish on target time.'),
+      goal: t('تنفيذ خطة التوزيع (نصف مجددًا متساوي أو أسرع قليلًا) والتغذية لإنهاء السباق بالزمن المستهدف.', 'Execute pacing (even or slightly negative split) and fuelling to finish on target time.'),
       components: ['aerobic', 'threshold', 'mental'],
       rpe: 10, duration: 200,
       items: [
@@ -2644,7 +2644,7 @@ const T_TRAIL_INT = {
         ...runCD()
       ]
     },
-    tr_easy: easyRun({ title: t('جري سهل على ترايل', 'Easy trail run'), dur: '45-60min', dist: '8-10km', duration: 70, strides: 0, note: t('أرض متموجة؛ امشي في الطلعات الحادة لكي تفضل في Z2', 'Rolling terrain; walk the steep bits to stay in Z2') }),
+    tr_easy: easyRun({ title: t('جري سهل على ترايل', 'Easy trail run'), dur: '45-60min', dist: '8-10km', duration: 70, strides: 0, note: t('أرض متموجة؛ امشي في الطلعات الحادة لكي تظل في Z2', 'Rolling terrain; walk the steep bits to stay in Z2') }),
     tr_long: longRun({
       title: t('الجري الطويل على ترايل', 'Long trail run'),
       goal: t('وقت طويل على الرجلين بأرض السباق، تجربة التغذية والمعدات.', 'Long time on feet on race-like terrain, rehearsing fuelling and kit.'),

@@ -56,7 +56,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'wall ball',
     primaryMuscles: ['quadriceps', 'shoulders'], secondaryMuscles: ['glutes', 'abdominals'],
     howTo: {
-      ar: 'امسك الكرة على الصدر، انزل سكوات كامل، واصعد بقوة وارمِ الكرة على علامة على الحائط (٣ متر للرجالة / ٢.٧ للستات). استقبلها على الصدر وانزل تاني في نفس الحركة.',
+      ar: 'امسك الكرة على الصدر، انزل سكوات كامل، واصعد بقوة وارمِ الكرة على علامة على الحائط (٣ متر للرجالة / ٢.٧ للستات). استقبلها على الصدر وانزل مجددًا في نفس الحركة.',
       en: 'Hold the ball at the chest, squat to full depth, drive up and throw the ball to a target on the wall (10ft men / 9ft women). Catch it at the chest and flow straight into the next rep.'
     }
   },
@@ -96,7 +96,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'pull-up bar',
     primaryMuscles: ['abdominals'], secondaryMuscles: ['lats', 'forearms'],
     howTo: {
-      ar: 'معلّق من البار، استخدم أرجحة الكتف (kip) واطوِ حوضك لكي توصل أصابع رجليك للبار، وارجع بتحكّم دون ما تفقد الشد.',
+      ar: 'معلّق من البار، استخدم أرجحة الكتف (kip) واطوِ حوضك لكي توصل أصابع رجليك للبار، وارجع بتحكّم دون أن تفقد الشد.',
       en: 'Hanging from the bar, use a shoulder kip and posterior pelvic tilt to bring the toes to the bar, then return under control without losing tension.'
     }
   },
@@ -106,7 +106,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'kettlebells',
     primaryMuscles: ['glutes', 'hamstrings'], secondaryMuscles: ['lower back', 'shoulders'],
     howTo: {
-      ar: 'الحركة من الحوض ليس من الذراع: ارجع الكيتل بين رجليك ثم افرد حوضك بقوة لكي ترميها للأمام. الظهر يفضل محايد طوال الوقت.',
+      ar: 'الحركة من الحوض ليس من الذراع: ارجع الكيتل بين رجليك ثم افرد حوضك بقوة لكي ترميها للأمام. الظهر يظل محايد طوال الوقت.',
       en: 'The move comes from the hips, not the arms: hinge the bell back between the legs, then snap the hips forward to float it up. The back stays neutral throughout.'
     }
   },
@@ -146,7 +146,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'rings',
     primaryMuscles: ['lats', 'middle back'], secondaryMuscles: ['biceps', 'abdominals'],
     howTo: {
-      ar: 'امسك الحلق وجسمك مايل في خط مستقيم، اسحب صدرك للحلق مع ضم لوحي الكتف. كل ما رجليك تقرب من تحت الحلق كل ما التمرين صعب.',
+      ar: 'امسك الحلق وجسمك مايل في خط مستقيم، اسحب صدرك للحلق مع ضم لوحي الكتف. كلما رجليك تقرب من تحت الحلق كلما التمرين صعب.',
       en: 'Hold the rings with the body in a straight incline, pull the chest to the rings squeezing the shoulder blades. The closer the feet get under the rings, the harder it gets.'
     }
   },
@@ -183,7 +183,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'sled',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'abdominals'],
     howTo: {
-      ar: 'ميل جسمك للأمام في خط واحد من الكعب للراس، إيدين مفرودة، وخطوات قصيرة سريعة. أصعب محطة على الرجلين — لو وقفت ستلاقي صعوبة تبدأ تاني.',
+      ar: 'ميل جسمك للأمام في خط واحد من الكعب للراس، إيدين مفرودة، وخطوات قصيرة سريعة. أصعب محطة على الرجلين — لو وقفت ستلاقي صعوبة تبدأ مجددًا.',
       en: 'Lean in with a straight line from heel to head, arms extended, short fast steps. The hardest station on the legs — if you stop, restarting is brutal.'
     }
   },
@@ -203,7 +203,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'chest'], secondaryMuscles: ['glutes', 'abdominals'],
     howTo: {
-      ar: 'بيربي ثم قفزة طويلة للأمام، وتكرار حتى تقطع المسافة. قفزات أقصر وإيقاع ثابت بيخلّصوا أسرع من قفزات طويلة بتوقّف.',
+      ar: 'بيربي ثم قفزة طويلة للأمام، وتكرار حتى تقطع المسافة. قفزات أقصر وإيقاع ثابت يخلّصوا أسرع من قفزات طويلة بتوقّف.',
       en: 'A burpee then a broad jump forward, repeated across the distance. Shorter jumps at a steady rhythm finish faster than long jumps with pauses.'
     }
   },
@@ -253,7 +253,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'calves'], secondaryMuscles: ['hamstrings', 'glutes'],
     howTo: {
-      ar: 'تمانية كيلومتر إجمالي، كل واحد بعد محطة وأنت تعبان — هذا الذي بيميّز هايروكس. درّب الجري بعد المجهود (compromised running) ليس الجري وأنت مرتاح.',
+      ar: 'تمانية كيلومتر إجمالي، كل واحد بعد محطة وأنت تعبان — هذا الذي يميّز هايروكس. درّب الجري بعد المجهود (compromised running) ليس الجري وأنت مرتاح.',
       en: 'Eight kilometres in total, each one run on tired legs — that is what defines HYROX. Train compromised running, not fresh running.'
     }
   },
@@ -315,7 +315,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'discs',
     primaryMuscles: ['quadriceps', 'hamstrings'], secondaryMuscles: ['glutes', 'lower back'],
     howTo: {
-      ar: 'كوّم أطباق على خط، واللاعب ينقلها واحد واحد لخط تاني على بعد ١٠-٢٠م. يجمع بين الجري وتغيير الاتجاه والانحناء المتكرر.',
+      ar: 'كوّم أطباق على خط، واللاعب ينقلها واحد واحد لخط مجددًا على بعد ١٠-٢٠م. يجمع بين الجري وتغيير الاتجاه والانحناء المتكرر.',
       en: 'Stack discs on one line; the athlete carries them one at a time to a line 10-20m away. Combines running, direction change and repeated hinging.'
     }
   },
@@ -395,7 +395,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'parachute',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'hamstrings'],
     howTo: {
-      ar: 'جري بمقاومة الباراشوت لمسافة ٢٠-٤٠م. المقاومة يجب أن تكون خفيفة — لو غيّرت شكل جريك يكون الحمل كبير وبيعلّم نمط غلط.',
+      ar: 'جري بمقاومة الباراشوت لمسافة ٢٠-٤٠م. المقاومة يجب أن تكون خفيفة — لو غيّرت شكل جريك يكون الحمل كبير ويعلّم نمط غلط.',
       en: 'Sprint 20-40m against parachute drag. The resistance must stay light — if it changes your running form, the load is too high and teaches a bad pattern.'
     }
   },
@@ -447,7 +447,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'other',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['abdominals', 'shoulders'],
     howTo: {
-      ar: 'في بداية كل دقيقة تعمل عدد محدد من التكرارات، والباقي من الدقيقة راحة. كل ما تخلص أسرع كل ما ترتاح أكثر — وهذا الذي يجعل الإيقاع يضبط نفسه.',
+      ar: 'في بداية كل دقيقة تعمل عدد محدد من التكرارات، والباقي من الدقيقة راحة. كلما تخلص أسرع كلما ترتاح أكثر — وهذا الذي يجعل الإيقاع يضبط نفسه.',
       en: 'At the top of every minute you perform a set number of reps; the rest of the minute is recovery. Finishing faster earns more rest, which self-regulates the pace.'
     }
   },

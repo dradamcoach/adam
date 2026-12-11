@@ -49,12 +49,12 @@ export const BIOMECH = {
     {
       id: 'moment', g: 'basics', fig: 'moment', joints: ['shoulder', 'back'],
       t: ['العزم وذراع العزم', 'Torque and moment arm'],
-      s: ['نفس الوزن يصبح أتقل كل ما يبعد عن المفصل. هذا أهم مفهوم في البيوميكانيك.', 'The same weight feels heavier the further it is from the joint. This is the most important idea in biomechanics.'],
+      s: ['نفس الوزن يصبح أتقل كلما يبعد عن المفصل. هذا أهم مفهوم في البيوميكانيك.', 'The same weight feels heavier the further it is from the joint. This is the most important idea in biomechanics.'],
       body: [
         [['المعادلة', 'The formula'], ['العزم = القوة × المسافة العمودية بين خط القوة والمفصل (ذراع العزم). وزن ٥ كيلو على بُعد ٦٠ سم من الكتف يعمل ضعف العزم الذي بيعمله على بُعد ٣٠ سم.', 'Torque = force × the perpendicular distance between the line of force and the joint (the moment arm). A 5 kg weight 60 cm from the shoulder makes twice the torque it makes at 30 cm.']],
         [['في السكوات', 'In the squat'], ['لو جذعك مايل للأمام أكثر، الحوض يبعد عن خط البار والحمل يذهب على المقعدة والظهر. لو جذعك مفرود أكثر، الركبة تبعد عن الخط والحمل يذهب على الفخذ الأمامي.', 'If your trunk leans further forward, the hip moves away from the bar line and the load shifts to the glutes and back. If your trunk is more upright, the knee moves away from the line and the load shifts to the quads.']],
         [['في الديدلفت', 'In the deadlift'], ['كل سنتيمتر البار يبعد فيه عن رجلك يزيد العزم على أسفل الظهر. لذلك البار يجب أن يمشي لازق في الرجل.', 'Every centimetre the bar drifts away from your legs increases the torque on your lower back. That is why the bar should stay close to your legs.']],
-        [['تستخدمه كيف', 'How to use it'], ['تقدر تصعّب التمرين دون ما تزوّد وزن: بعّد الوزن عن المفصل (ذراع مفرود بدل مثني، أو بلانك بإيدين أمام). وتقدر تسهّله لو في ألم بإنك تقرّب الوزن.', 'You can make an exercise harder without adding weight by moving the load further from the joint (straight arm instead of bent, or a plank with hands further forward). You can make it easier when something hurts by bringing the load closer.']]
+        [['تستخدمه كيف', 'How to use it'], ['تقدر تصعّب التمرين دون أن تزوّد وزن: بعّد الوزن عن المفصل (ذراع مفرود بدل مثني، أو بلانك بإيدين أمام). وتقدر تسهّله لو في ألم بإنك تقرّب الوزن.', 'You can make an exercise harder without adding weight by moving the load further from the joint (straight arm instead of bent, or a plank with hands further forward). You can make it easier when something hurts by bringing the load closer.']]
       ],
       ex: ['ex_barbell_back_squat', 'ex_deadlift']
     },
@@ -64,8 +64,8 @@ export const BIOMECH = {
       s: ['التمرين لا يصبح بنفس الصعوبة طول الحركة. فيه نقطة تقف فيها، وهذه الذي تحدد الوزن الذي تقدر تشيله.', 'An exercise is not equally hard through the whole range. There is a point where you get stuck, and that point sets the weight you can lift.'],
       body: [
         [['لماذا يحدث؟', 'Why it happens'], ['ذراع العزم يتغير مع زاوية المفصل، وقدرة العضلة أيضًا تتغير حسب طولها. في البايسبس بالدمبل، أصعب نقطة عندما الكوع يكون قايم ٩٠ درجة لأن الدمبل في أبعد مسافة أفقية من الكوع.', 'The moment arm changes with joint angle, and the muscle\'s capacity also changes with its length. In a dumbbell curl, the hardest point is with the elbow at 90 degrees because the dumbbell is at its greatest horizontal distance from the elbow.']],
-        [['أمثلة', 'Examples'], ['السكوات: أول الطلوع من تحت قرب ما الفخذ يكون موازي. البنش: كام سنتيمتر فوق الصدر. الديدلفت: أول ما البار يفارق الأرض أو عند الركبة.', 'Squat: early in the ascent, near thighs parallel. Bench: a few centimetres above the chest. Deadlift: as the bar leaves the floor or at the knees.']],
-        [['تتعامل معاها كيف', 'How to deal with it'], ['وقفة ثانيتين عند نقطة الصعوبة، أو تمرين بمدى جزئي عندها، أو أستك مقاومة بيتقل كل ما تطلع. والأهم: تكنيك ثابت.', 'A two-second pause at the sticking point, partial-range work around it, or a resistance band that gets heavier as you rise. Above all, consistent technique.']]
+        [['أمثلة', 'Examples'], ['السكوات: أول الطلوع من تحت قرب ما الفخذ يكون موازي. البنش: كم سنتيمتر فوق الصدر. الديدلفت: أول ما البار يفارق الأرض أو عند الركبة.', 'Squat: early in the ascent, near thighs parallel. Bench: a few centimetres above the chest. Deadlift: as the bar leaves the floor or at the knees.']],
+        [['تتعامل معاها كيف', 'How to deal with it'], ['وقفة ثانيتين عند نقطة الصعوبة، أو تمرين بمدى جزئي عندها، أو أستك مقاومة بيتقل كلما تطلع. والأهم: تكنيك ثابت.', 'A two-second pause at the sticking point, partial-range work around it, or a resistance band that gets heavier as you rise. Above all, consistent technique.']]
       ],
       ex: ['ex_barbell_bench_press', 'ex_barbell_back_squat']
     },
@@ -76,7 +76,7 @@ export const BIOMECH = {
       body: [
         [['انقباض بالقِصَر (Concentric)', 'Concentric'], ['العضلة تقصر وهي تحمل، مثل طلوع البايسبس. هنا تحس بالمجهود أكثر.', 'The muscle shortens as it lifts, like the upward phase of a curl. This is where effort feels highest.']],
         [['انقباض بالإطالة (Eccentric)', 'Eccentric'], ['العضلة تطول وهي تتحكم في النزول. تستطيع تتحمل وزن أكبر من القِصَر، وتعمل ألم عضلات أكثر في الأول. مفيدة جدًا لتقوية الأوتار وللوقاية من شد الخلفية.', 'The muscle lengthens while controlling the lowering. It can handle more load than the concentric phase and causes more soreness at first. Very useful for tendon strength and for hamstring strain prevention.']],
-        [['انقباض ثابت (Isometric)', 'Isometric'], ['العضلة شغالة دون ما المفصل يتحرك، مثل البلانك أو الحائط. مفيد في التأهيل لأنه يقلل الألم عند ناس كثير ويقوّي عند زاوية معينة.', 'The muscle works without the joint moving, like a plank or a wall sit. Useful in rehab because it eases pain for many people and builds strength at a specific angle.']],
+        [['انقباض ثابت (Isometric)', 'Isometric'], ['العضلة شغالة دون أن المفصل يتحرك، مثل البلانك أو الحائط. مفيد في التأهيل لأنه يقلل الألم عند ناس كثير ويقوّي عند زاوية معينة.', 'The muscle works without the joint moving, like a plank or a wall sit. Useful in rehab because it eases pain for many people and builds strength at a specific angle.']],
         [['السرعة', 'Tempo'], ['نزول متحكم فيه (٢–٣ ثوانٍ) يزيد وقت الشغل تحت الحمل ويحسّن التحكم. الطلوع يكون بنية سرعة لو الهدف قوة انفجارية.', 'A controlled lowering (2–3 seconds) increases time under tension and improves control. Lift with intent to move fast when the goal is power.']]
       ],
       ex: ['ex_plank', 'ex_romanian_deadlift']
@@ -95,18 +95,18 @@ export const BIOMECH = {
     {
       id: 'balance', g: 'basics', fig: 'balance', joints: ['ankle'],
       t: ['الثبات ومركز الثقل', 'Stability and centre of mass'],
-      s: ['طول ما مركز ثقلك فوق قاعدة رجليك، إنت ثابت. هذا سر الوقفة الصح في أي تمرين.', 'As long as your centre of mass is over your base of support, you are stable. That is the secret of a good setup in any exercise.'],
+      s: ['طول ما مركز ثقلك فوق قاعدة رجليك، أنت ثابت. هذا سر الوقفة الصح في أي تمرين.', 'As long as your centre of mass is over your base of support, you are stable. That is the secret of a good setup in any exercise.'],
       body: [
         [['قاعدة الارتكاز', 'Base of support'], ['المساحة التي بين نقط لمسك للأرض. رجلين مفتوحين قاعدة أوسع وثبات أكثر، ورجل واحدة قاعدة صغيرة واتزان أصعب.', 'The area between your points of contact with the ground. Feet apart give a wider base and more stability; one foot gives a small base and harder balance.']],
-        [['خط البار', 'The bar line'], ['في السكوات والديدلفت والضغط فوق الرأس، البار (ومعاه مركز ثقلك) يجب أن يفضل فوق نصف القدم. لو راح للأمام أو للخلف، جسمك بيصرف مجهود حتى لا يقع بدل ما يشيل.', 'In the squat, deadlift and overhead press, the bar (and your centre of mass with it) should stay over mid-foot. If it drifts forward or back, your body spends effort staying upright instead of lifting.']],
-        [['تمرين الاتزان', 'Balance training'], ['التمرين على رجل واحدة وتمارين الاتزان تقلل تكرار التواء الكاحل عند الناس الذي اتصابوا قبل كده.', 'Single-leg and balance exercises reduce repeat ankle sprains in people who have sprained before.']]
+        [['خط البار', 'The bar line'], ['في السكوات والديدلفت والضغط فوق الرأس، البار (ومعاه مركز ثقلك) يجب أن يظل فوق نصف القدم. لو راح للأمام أو للخلف، جسمك يصرف مجهود حتى لا يقع بدل ما يشيل.', 'In the squat, deadlift and overhead press, the bar (and your centre of mass with it) should stay over mid-foot. If it drifts forward or back, your body spends effort staying upright instead of lifting.']],
+        [['تمرين الاتزان', 'Balance training'], ['التمرين على رجل واحدة وتمارين الاتزان تقلل تكرار التواء الكاحل عند الناس الذي اتصابوا قبل هكذا.', 'Single-leg and balance exercises reduce repeat ankle sprains in people who have sprained before.']]
       ],
       ex: ['ex_single_leg_rdl', 'ex_bulgarian_split_squat']
     },
     {
       id: 'fv', g: 'basics', fig: 'fv', joints: [],
       t: ['القوة والسرعة', 'Force and velocity'],
-      s: ['كل ما الوزن يتقل، الحركة تبطأ. وأعلى قدرة انفجارية تطلع في المنتصف.', 'The heavier the load, the slower the movement. Peak power sits in the middle.'],
+      s: ['كلما الوزن يتقل، الحركة تبطأ. وأعلى قدرة انفجارية تطلع في المنتصف.', 'The heavier the load, the slower the movement. Peak power sits in the middle.'],
       body: [
         [['العلاقة', 'The relationship'], ['العضلة تقدر تطلّع قوة كبيرة ببطء أو قوة أقل بسرعة، لكن ليس الاثنين في نفس الوقت.', 'A muscle can produce high force slowly or lower force quickly, but not both at once.']],
         [['القدرة (Power)', 'Power'], ['القدرة = القوة × السرعة. تصل لأعلاها عند أحمال متوسطة، وتختلف حسب التمرين (أخف في النط وأتقل في رفعات الأولمبي).', 'Power = force × velocity. It peaks at moderate loads, and the exact load varies by exercise (lighter for jumps, heavier for Olympic lifts).']],
@@ -123,10 +123,10 @@ export const BIOMECH = {
       work: [['الكاحل والركبة والحوض يتثنوا مع بعض، والظهر ثابت.', 'The ankles, knees and hips bend together while the back stays braced.'], ['الفخذ الأمامي، المقعدة، الضامّة (Adductors)، وعضلات الظهر شغالة ثبات.', 'Quadriceps, glutes and adductors, with the back muscles working to hold position.']],
       hard: ['أول الطلوع من تحت، قرب ما الفخذ يكون موازي للأرض. هنا المسافة بين خط البار والركبة والحوض في أكبرها.', 'Early in the ascent, near thighs parallel to the floor. Here the distance between the bar line and the knees and hips is at its largest.'],
       body: [
-        [['الجذع المفرود والجذع المايل', 'Upright versus leaning trunk'], ['البار فوق الظهر من فوق أو أمام على الكتف (Front squat) يجعل الجذع مفرود والحمل أكثر على الفخذ الأمامي. البار نازل على الظهر بيميّل الجذع ويحط حمل أكثر على المقعدة والظهر.', 'A high bar or a front squat keeps the trunk upright and puts more load on the quads. A lower bar position tilts the trunk and puts more load on the glutes and back.']],
+        [['الجذع المفرود والجذع المايل', 'Upright versus leaning trunk'], ['البار فوق الظهر من فوق أو أمام على الكتف (Front squat) يجعل الجذع مفرود والحمل أكثر على الفخذ الأمامي. البار نازل على الظهر يميّل الجذع ويحط حمل أكثر على المقعدة والظهر.', 'A high bar or a front squat keeps the trunk upright and puts more load on the quads. A lower bar position tilts the trunk and puts more load on the glutes and back.']],
         [['الركبة أمام الأصابع', 'Knees past toes'], ['طبيعي ومطلوب عند أغلب الناس. لو منعت الركبة أنها تتقدم، الجسم يميل للأمام والحمل بيتنقل للظهر.', 'Normal and needed for most people. If you stop the knees from travelling forward, the trunk leans more and the load shifts to the back.']]
       ],
-      cues: [['رجلك كلها على الأرض والوزن على نصف القدم.', 'Whole foot on the floor, weight over mid-foot.'], ['الركب في نفس اتجاه أصابع رجلك.', 'Knees track in line with your toes.'], ['خذ نفس واشد بطنك قبل ما تنزل.', 'Breathe in and brace before you descend.'], ['انزل للعمق الذي تقدر تحافظ فيه على ظهرك.', 'Go as deep as you can while keeping your back position.']],
+      cues: [['رجلك كلها على الأرض والوزن على نصف القدم.', 'Whole foot on the floor, weight over mid-foot.'], ['الركب في نفس اتجاه أصابع رجلك.', 'Knees track in line with your toes.'], ['خذ نفس وشُدّ بطنك قبل أن تنزل.', 'Breathe in and brace before you descend.'], ['انزل للعمق الذي تقدر تحافظ فيه على ظهرك.', 'Go as deep as you can while keeping your back position.']],
       mistakes: [
         [['الركب تدخل للداخل', 'Knees caving in'], ['ضغط زيادة على الجزء الداخلي من الركبة والرضفة.', 'Extra stress on the inner knee and kneecap.']],
         [['الكعب يتشال', 'Heels lifting'], ['الوزن يذهب للأمام والركبة تتحمل أكثر. غالبًا السبب حركة الكاحل.', 'Weight shifts forward and the knees take more load. Ankle mobility is often the cause.']],
@@ -148,10 +148,10 @@ export const BIOMECH = {
       work: [['الحوض هو المفصل الأساسي، الركبة تنثني قليلًا، والظهر ثابت.', 'The hip is the main joint, the knees bend a little and the back stays braced.'], ['المقعدة، الخلفية (Hamstrings)، عضلات الظهر شغالة ثبات، اللاتس تقرّب البار، والقبضة.', 'Glutes and hamstrings, with the back muscles holding position, the lats keeping the bar close, and grip.']],
       hard: ['في الديدلفت: أول ما البار يفارق الأرض حتى الركبة. في الرومانيان: تحت عند أقصى مطّ للخلفية.', 'In the deadlift: from the floor to the knees. In the Romanian deadlift: at the bottom, where the hamstrings are most stretched.'],
       body: [
-        [['البار لازق في الرجل', 'Bar close to the legs'], ['كل ما البار يبعد عن رجلك، ذراع العزم على الحوض والظهر يكبر. البار يمشي في خط عمودي فوق نصف القدم.', 'The further the bar drifts from your legs, the larger the moment arm on the hips and back. The bar should travel vertically over mid-foot.']],
+        [['البار لازق في الرجل', 'Bar close to the legs'], ['كلما البار يبعد عن رجلك، ذراع العزم على الحوض والظهر يكبر. البار يمشي في خط عمودي فوق نصف القدم.', 'The further the bar drifts from your legs, the larger the moment arm on the hips and back. The bar should travel vertically over mid-foot.']],
         [['ديدلفت ولا رومانيان؟', 'Deadlift or Romanian?'], ['الديدلفت يبدأ من الأرض وفيه ثني ركبة أكثر. الرومانيان يبدأ من فوق ونازل بالحوض للخلف والركبة شبه ثابتة، فبيشتغل أكثر على الخلفية.', 'The deadlift starts from the floor with more knee bend. The Romanian deadlift starts from the top and pushes the hips back with nearly fixed knees, so it works the hamstrings more.']]
       ],
-      cues: [['البار فوق نصف القدم قبل ما تبدأ.', 'Bar over mid-foot before you start.'], ['ادفع الحوض للخلف ليس للأسفل.', 'Push the hips back, not down.'], ['شد إبطك كأنك بتعصر برتقانة، بحيث البار يفضل لازق.', 'Squeeze your armpits as if holding oranges to keep the bar close.'], ['اقفل بالمقعدة دون ما ترجع بضهرك للخلف.', 'Finish with the glutes without leaning back.']],
+      cues: [['البار فوق نصف القدم قبل أن تبدأ.', 'Bar over mid-foot before you start.'], ['ادفع الحوض للخلف ليس للأسفل.', 'Push the hips back, not down.'], ['شد إبطك كأنك بتعصر برتقانة، بحيث البار يظل لازق.', 'Squeeze your armpits as if holding oranges to keep the bar close.'], ['اقفل بالمقعدة دون أن ترجع بضهرك للخلف.', 'Finish with the glutes without leaning back.']],
       mistakes: [
         [['الظهر يتقوّس تحت الحمل', 'Back rounding under load'], ['يزيد الضغط على الديسك وأربطة الظهر.', 'Increases stress on the discs and spinal ligaments.']],
         [['البار بعيد عن الجسم', 'Bar drifting forward'], ['عزم أكبر على أسفل الظهر لنفس الوزن.', 'More torque on the lower back for the same weight.']],
@@ -176,7 +176,7 @@ export const BIOMECH = {
       ],
       cues: [['رجليك على قضبان قطر، ليس على حبل.', 'Feet on train tracks, not a tightrope.'], ['انزل للأسفل ليس للأمام.', 'Drop straight down, not forward.'], ['الركبة الأمامية في اتجاه الأصابع.', 'Front knee tracks over the toes.'], ['ادفع بالرجل الأمامية وأنت طالع.', 'Drive through the front foot to stand.']],
       mistakes: [
-        [['الركبة الأمامية تدخل للداخل', 'Front knee caving in'], ['ضغط على الركبة وبيبيّن ضعف في المقعدة الجانبية.', 'Stresses the knee and shows weak lateral hip muscles.']],
+        [['الركبة الأمامية تدخل للداخل', 'Front knee caving in'], ['ضغط على الركبة ويبيّن ضعف في المقعدة الجانبية.', 'Stresses the knee and shows weak lateral hip muscles.']],
         [['الرجلين على خط واحد', 'Feet in one line'], ['اتزان صعب والجسم يلف.', 'Balance gets hard and the body twists.']],
         [['الدفع بالرجل الخلفية', 'Pushing with the back leg'], ['الرجل الأمامية تعمل أقل من المطلوب.', 'The front leg does less work than intended.']]
       ],
@@ -191,7 +191,7 @@ export const BIOMECH = {
       t: ['الدفع للأمام (البنش والضغط)', 'Horizontal push (bench and push-up)'],
       s: ['دفع من الصدر للأمام. البنش والضغط وتمارين الصدر.', 'Pushing away from the chest. Bench press, push-ups and chest work.'],
       work: [['الكتف يقرّب الذراع للصدر، والكوع يتفرد، ولوح الكتف ثابت في البنش ويتحرك في الضغط.', 'The shoulder brings the arm across the chest and the elbow straightens; the shoulder blade stays set on the bench and moves freely in a push-up.'], ['الصدر، مقدمة الكتف، الترايسبس، والسيراتس (Serratus) في الضغط.', 'Chest, front deltoids, triceps, and the serratus anterior in push-ups.']],
-      hard: ['كام سنتيمتر فوق الصدر في البنش. وفي الآخر الترايسبس هو الذي يكمل.', 'A few centimetres above the chest on the bench. At the top, the triceps finish the lift.'],
+      hard: ['كم سنتيمتر فوق الصدر في البنش. وفي الآخر الترايسبس هو الذي يكمل.', 'A few centimetres above the chest on the bench. At the top, the triceps finish the lift.'],
       body: [
         [['زاوية الكوع', 'Elbow angle'], ['الكوع حوالي ٤٥ لـ ٧٠ درجة من جسمك أريح للكتف من الكوع المفرود ٩٠ درجة.', 'Elbows at about 45 to 70 degrees from the body are easier on the shoulder than elbows flared to 90 degrees.']],
         [['عرض المسكة', 'Grip width'], ['مسكة أعرض: مدى أقصر وشغل أكثر على الصدر. مسكة أضيق: شغل أكثر على الترايسبس.', 'A wider grip shortens the range and works the chest more. A narrower grip works the triceps more.']]
@@ -218,7 +218,7 @@ export const BIOMECH = {
         [['خط البار', 'Bar path'], ['البار يطلع في خط مستقيم فوق نصف القدم. رجّع رأسك قليلًا بحيث البار يعدّي، ثم دخّلها للأمام.', 'The bar rises in a straight line over mid-foot. Move your head back slightly to let it pass, then bring it through.']],
         [['الظهر', 'The back'], ['الميل للخلف يحوّل التمرين لبنش مايل ويضغط على أسفل الظهر. لو الكتف أو نصف الظهر العلوي ناشف، الظهر هو الذي بيعوّض.', 'Leaning back turns it into an incline press and stresses the lower back. If the shoulders or upper back are stiff, the lower back compensates.']]
       ],
-      cues: [['شد بطنك ومقعدتك قبل ما تدفع.', 'Brace your abs and glutes before you press.'], ['البار يطلع مستقيم، وراسك تدخل بعد ما يعدّي.', 'Press straight up and bring your head through once the bar passes.'], ['في الآخر: الودان جنب الذراع والبار فوق نصف القدم.', 'At the top: ears beside the arms, bar over mid-foot.']],
+      cues: [['شد بطنك ومقعدتك قبل أن تدفع.', 'Brace your abs and glutes before you press.'], ['البار يطلع مستقيم، وراسك تدخل بعد أن يعدّي.', 'Press straight up and bring your head through once the bar passes.'], ['في الآخر: الودان جنب الذراع والبار فوق نصف القدم.', 'At the top: ears beside the arms, bar over mid-foot.']],
       mistakes: [
         [['ميلان للخلف', 'Leaning back'], ['ضغط على أسفل الظهر.', 'Stresses the lower back.']],
         [['البار يلف أمام الوجه', 'Bar looping around the face'], ['عزم أكبر على الكتف.', 'More torque on the shoulder.']]
@@ -273,14 +273,14 @@ export const BIOMECH = {
       id: 'run', g: 'moves', fig: 'run', joints: ['knee', 'ankle', 'hip'],
       t: ['الجري', 'Running'],
       s: ['الجري سلسلة نطات صغيرة. مع كل خطوة الجسم يستقبل حوالي ٢ لـ ٣ أضعاف وزنه.', 'Running is a series of small hops. Each step loads the body with about 2 to 3 times body weight.'],
-      work: [['الحوض والركبة والكاحل بيستقبلوا الصدمة ويدفعوا. الذراعين بيوازنوا لفّ الجسم.', 'The hips, knees and ankles absorb and push off. The arms balance the body\'s rotation.'], ['السمانة ووتر أكيليس (أكبر شغل عند الكاحل)، الفخذ الأمامي، المقعدة، والخلفية.', 'Calves and Achilles tendon (most work at the ankle), quads, glutes and hamstrings.']],
+      work: [['الحوض والركبة والكاحل يستقبلوا الصدمة ويدفعوا. الذراعين بيوازنوا لفّ الجسم.', 'The hips, knees and ankles absorb and push off. The arms balance the body\'s rotation.'], ['السمانة ووتر أكيليس (أكبر شغل عند الكاحل)، الفخذ الأمامي، المقعدة، والخلفية.', 'Calves and Achilles tendon (most work at the ankle), quads, glutes and hamstrings.']],
       hard: ['لحظة نزول الرجل على الأرض. لو الرجل نزلت بعيد أمام الجسم والركبة مفرودة، تعمل فرملة وحمل أكبر على الركبة والقصبة.', 'The moment the foot lands. If it lands far ahead of the body with a straight knee, it brakes and loads the knee and shin more.'],
       body: [
         [['عدد الخطوات في الدقيقة', 'Cadence'], ['زيادة عدد الخطوات ٥ لـ ١٠٪ بنفس السرعة بتقصّر الخطوة وتقلل الحمل على الركبة والحوض.', 'Raising step rate by 5 to 10% at the same speed shortens the stride and reduces load on the knees and hips.']],
         [['النزول على الكعب ولا المشط؟', 'Heel or forefoot?'], ['لا يوجد طريقة واحدة صح للكل. النزول على الكعب يضع حمل أكثر على الركبة، والنزول على المشط يضع حمل أكثر على السمانة وأكيليس. التغيير يكون بالتدريج.', 'There is no single right way for everyone. Heel striking loads the knees more; forefoot striking loads the calves and Achilles more. Change gradually.']],
         [['أكثر سبب للإصابة', 'The biggest cause of injury'], ['زيادة المسافة أو السرعة بسرعة. زوّد الحمل بالتدريج واهتم بتمارين القوة للرجل.', 'Increasing distance or speed too fast. Build load gradually and keep up leg strength work.']]
       ],
-      cues: [['رجلك تنزل تحت جسمك تقريبًا.', 'Land with your foot roughly under your body.'], ['خطوات أقصر وأسرع.', 'Shorter, quicker steps.'], ['ميل خفيف للأمام من الكاحل.', 'A slight forward lean from the ankles.'], ['الذراع يتحرك أمام وورا دون ما يعدّي الجسم.', 'Arms swing forward and back without crossing the body.']],
+      cues: [['رجلك تنزل تحت جسمك تقريبًا.', 'Land with your foot roughly under your body.'], ['خطوات أقصر وأسرع.', 'Shorter, quicker steps.'], ['ميل خفيف للأمام من الكاحل.', 'A slight forward lean from the ankles.'], ['الذراع يتحرك أمام وورا دون أن يعدّي الجسم.', 'Arms swing forward and back without crossing the body.']],
       mistakes: [
         [['خطوة طويلة أمام الجسم', 'Overstriding'], ['فرملة مع كل خطوة وحمل أكبر على الركبة والقصبة.', 'Braking on every step and more load on the knees and shins.']],
         [['الحوض يقع لجنب', 'Hip dropping'], ['ضغط على الركبة والجزء الخارجي من الفخذ. محتاج تقوية للمقعدة الجانبية.', 'Stresses the knee and outer thigh. Needs lateral hip strengthening.']]
@@ -294,7 +294,7 @@ export const BIOMECH = {
     {
       id: 'jump', g: 'moves', fig: 'jump', joints: ['knee', 'ankle'],
       t: ['النط والنزول', 'Jumping and landing'],
-      s: ['النط بيطلّع قوة بسرعة، والنزول هو الذي بيحميك أو بيصيبك.', 'Jumping produces force fast; landing is what protects or injures you.'],
+      s: ['النط يطلّع قوة بسرعة، والنزول هو الذي يحميك أو يصيبك.', 'Jumping produces force fast; landing is what protects or injures you.'],
       work: [['الحوض والركبة والكاحل يتفردوا مع بعض في النط، ويتثنوا مع بعض في النزول لكي يمتصوا الصدمة.', 'The hips, knees and ankles extend together to jump and bend together to absorb the landing.'], ['المقعدة، الفخذ الأمامي، السمانة، والأوتار بتخزّن الطاقة وترجّعها.', 'Glutes, quads and calves, with the tendons storing and returning energy.']],
       hard: ['لحظة النزول. الحمل ممكن يوصل لأضعاف وزن الجسم في جزء من الثانية.', 'The landing. The load can reach several times body weight in a fraction of a second.'],
       body: [
@@ -317,7 +317,7 @@ export const BIOMECH = {
       id: 'throw', g: 'moves', fig: 'throw', joints: ['shoulder', 'back', 'hip'],
       t: ['الرمي واللف', 'Throwing and rotation'],
       s: ['القوة تطلع من الرجلين، وتعدّي بالحوض والجذع، وتخرج من الذراع. سلسلة واحدة.', 'Force starts in the legs, passes through the hips and trunk, and leaves through the arm. One chain.'],
-      work: [['الرجلين والحوض بيبدأوا، الجذع يلف، الكتف والكوع والرسغ آخر حلقة.', 'The legs and hips start, the trunk rotates, and the shoulder, elbow and wrist are the last links.'], ['المقعدة، عضلات البطن الجانبية (Obliques)، اللاتس، الكتف، وعضلات الكفّة المدورة (Rotator cuff) تفرمل الذراع في الآخر.', 'Glutes, obliques, lats and shoulders, with the rotator cuff braking the arm at the end.']],
+      work: [['الرجلين والحوض يبدأوا، الجذع يلف، الكتف والكوع والرسغ آخر حلقة.', 'The legs and hips start, the trunk rotates, and the shoulder, elbow and wrist are the last links.'], ['المقعدة، عضلات البطن الجانبية (Obliques)، اللاتس، الكتف، وعضلات الكفّة المدورة (Rotator cuff) تفرمل الذراع في الآخر.', 'Glutes, obliques, lats and shoulders, with the rotator cuff braking the arm at the end.']],
       hard: ['آخر الرمية، عندما عضلات الكتف يجب أن تفرمل الذراع بسرعة.', 'The follow-through, when the shoulder muscles must brake the arm quickly.'],
       body: [
         [['الترتيب', 'Sequencing'], ['كل جزء يبدأ بعد الذي قبله بلحظة: الحوض، ثم الصدر، ثم الذراع. لو الترتيب اتلخبط، القوة تقل والكتف يحمل أكثر.', 'Each segment starts just after the one before: hips, then chest, then arm. If the order breaks, force drops and the shoulder takes more load.']],
@@ -342,9 +342,9 @@ export const BIOMECH = {
       hard: ['آخر الوقت أو العدات، عندما التعب يخلّي الوسط يقع أو يلف.', 'The end of the set, when fatigue lets the hips sag or twist.'],
       body: [
         [['أربع أنواع', 'Four types'], ['ضد التقوس للخلف (بلانك، ديد بج). ضد الميل لجنب (سايد بلانك، شيل شنطة بإيد واحدة). ضد اللف (Pallof، يرد دوج). وحركات ثني ولف بكمية معقولة.', 'Anti-extension (plank, dead bug). Anti-lateral flexion (side plank, one-arm carry). Anti-rotation (Pallof press, bird dog). Plus flexion and rotation in sensible amounts.']],
-        [['الشد والتنفس', 'Bracing and breathing'], ['اشد بطنك من كل ناحية كأن حد سيزقك. في الأوزان الثقيلة ممكن تحبس نفسك لحظة في أصعب جزء. الذي عنده ضغط عالي يسأل طبيبه الأول.', 'Brace all around as if someone is about to push you. With heavy loads you may hold your breath briefly through the hardest part. Anyone with high blood pressure should ask their doctor first.']]
+        [['الشد والتنفس', 'Bracing and breathing'], ['شُدّ بطنك من كل ناحية كأن حد سيزقك. في الأوزان الثقيلة ممكن تحبس نفسك لحظة في أصعب جزء. الذي عنده ضغط عالي يسأل طبيبه الأول.', 'Brace all around as if someone is about to push you. With heavy loads you may hold your breath briefly through the hardest part. Anyone with high blood pressure should ask their doctor first.']]
       ],
-      cues: [['ضلوعك للأسفل والحوض محايد.', 'Ribs down, pelvis neutral.'], ['اشد بطنك كأن حد سيزقك.', 'Brace as if someone is about to push you.'], ['تنفّس وأنت شادد.', 'Keep breathing while braced.'], ['الجودة قبل الوقت.', 'Quality before time.']],
+      cues: [['ضلوعك للأسفل والحوض محايد.', 'Ribs down, pelvis neutral.'], ['شُدّ بطنك كأن حد سيزقك.', 'Brace as if someone is about to push you.'], ['تنفّس وأنت شادد.', 'Keep breathing while braced.'], ['الجودة قبل الوقت.', 'Quality before time.']],
       mistakes: [
         [['الوسط يقع في البلانك', 'Hips sagging in a plank'], ['ضغط على أسفل الظهر.', 'Loads the lower back.']],
         [['حبس النفس طوال الوقت', 'Holding your breath throughout'], ['الضغط يعلى دون داعي.', 'Raises blood pressure unnecessarily.']]
@@ -372,7 +372,7 @@ BIOMECH.topics.push(
     body: [
       [['إيه الذي يحدث داخل العضلة', 'What happens inside the muscle'], ['القوة تأتي من تلامس خيوط الأكتين والميوسين. عند الطول المتوسط التلامس يصبح أكبر ما يمكن فالقوة النشطة تصبح في القمة. لو العضلة قصرت جدًا الخيوط بتتداخل، ولو طالت جدًا التلامس يقل، وفي الحالتين القوة النشطة تقل.', 'Force comes from actin and myosin overlap. At a mid length the overlap is greatest, so active force peaks. When the muscle is very short the filaments crowd; when very long the overlap drops; either way active force falls.']],
       [['القوة السلبية', 'Passive tension'], ['عندما العضلة تتمدد أكثر، النسيج الضام يشد (القوة السلبية) وبيضيف قوة. لذلك المجموع (الخط المتقطع) يكون عالي في الطول الكبير رغم إن القوة النشطة تقل.', 'As the muscle stretches, connective tissue tightens (passive tension) and adds force. That is why the total (dashed line) stays high at long lengths even as active force drops.']],
-      [['في التمرين', 'In training'], ['تمارين مثل الكيرل المائل والرومانيان بتحمّل العضلة وهي مشدودة، والكيرل بالكابل بيحمّلها وهي مقبوضة. الاثنين مفيدين، والأفضل تغطي الطولين ليس واحد فقط. العضلة التي تعدّي على مفصلين (مثل الهامسترينج) ممكن تقصر جدًا لو الاثنين اتحركوا مع بعض.', 'Incline curls and Romanian deadlifts load the muscle stretched; cable curls load it shortened. Both help, so cover both ends rather than one. A two-joint muscle (like the hamstrings) can run out of length when both joints move together.']]
+      [['في التمرين', 'In training'], ['تمارين مثل الكيرل المائل والرومانيان بتحمّل العضلة وهي مشدودة، والكيرل بالكابل يحمّلها وهي مقبوضة. الاثنين مفيدين، والأفضل تغطي الطولين ليس واحد فقط. العضلة التي تعدّي على مفصلين (مثل الهامسترينج) ممكن تقصر جدًا لو الاثنين اتحركوا مع بعض.', 'Incline curls and Romanian deadlifts load the muscle stretched; cable curls load it shortened. Both help, so cover both ends rather than one. A two-joint muscle (like the hamstrings) can run out of length when both joints move together.']]
     ],
     cues: [['لا تقتصر على نصف المدى طوال الوقت', 'Do not live in half range all the time'], ['اتحكم في الجزء المشدود من الحركة', 'Control the stretched part of the rep'], ['غيّر تمرينك بين مشدود ومقبوض', 'Rotate stretched and shortened variations']],
     ex: ['ex_single_leg_rdl', 'ex_skull_crusher', 'wg_chest_supported_row'] },
@@ -384,14 +384,14 @@ BIOMECH.topics.push(
       [['مثال: كيرل بالدمبل', 'Example: dumbbell curl'], ['الحمل يصل لأقصاه عندما الساعد يكون أفقي (حوالي ٩٠°) لأن الدمبل بعيد جدًا عن الكوع. قبل وبعد النقطة هذه الحمل يقل رغم إن الوزن ثابت.', 'The load peaks when the forearm is horizontal (about 90°) because the dumbbell is farthest from the elbow. Before and after that point the load drops even though the weight is the same.']],
       [['كيف تستفيد', 'How to use it'], ['وقّف ثانية عند أصعب نقطة، أو استخدم كابل أو أستك يغطي الأجزاء السهلة، أو غيّر وضع الجسم لكي تقرّب الوزن من المفصل. السكوات والبنش ليهم نقطة التصاق قريبة من أسفل-منتصف المدى.', 'Pause at the hardest point, add a cable or band to cover the easy parts, or change body position to bring the weight closer to the joint. Squat and bench have a sticking region around the lower-middle of the range.']]
     ],
-    cues: [['اعرف أصعب نقطة في تمرينك', 'Know the hardest point of your lift'], ['قرّب الوزن من المفصل لو عايزه أخف', 'Bring the weight closer to the joint to make it lighter'], ['ثبّت الوزن في أصعب نقطة قبل ما تزوّده', 'Own the hardest point before adding load']],
+    cues: [['اعرف أصعب نقطة في تمرينك', 'Know the hardest point of your lift'], ['قرّب الوزن من المفصل لو عايزه أخف', 'Bring the weight closer to the joint to make it lighter'], ['ثبّت الوزن في أصعب نقطة قبل أن تزوّده', 'Own the hardest point before adding load']],
     ex: ['ex_triceps_pushdown', 'wg_overhead_press', 'wg_cable_lateral_raise'] },
   { id: 'resist', g: 'curves', fig: 'resist', joints: [],
     t: ['منحنى المقاومة: دمبل وكابل وأستك وجهاز', 'Resistance profile: dumbbell, cable, band, machine'],
     s: ['كل أداة بتحمّل المدى بطريقة مختلفة.', 'Each tool loads the range of motion differently.'],
     body: [
       [['الأوزان الحرة', 'Free weights'], ['الجاذبية دائمًا للأسفل، فالصعوبة تتبع المسافة الأفقية: تصبح في القمة في نصف المدى تقريبًا (مثل الكيرل واللاتيرال ريز) وتقل في الآخر.', 'Gravity always pulls down, so difficulty follows the horizontal distance: peak around mid-range (as in curls and lateral raises) and lower at the end.']],
-      [['الكابل والأستك', 'Cable and bands'], ['الكابل مقاومته ثابتة تقريبًا في الحبل، فبيحمّل الأجزاء الذي الدمبل بيسيبها. الأستك يزيد كل ما اتمدد فبيبقى أصعب في آخر الحركة.', 'A cable keeps near-constant tension in the line, so it loads parts a dumbbell leaves easy. A band gets harder as it stretches, so the end of the rep is hardest.']],
+      [['الكابل والأستك', 'Cable and bands'], ['الكابل مقاومته ثابتة تقريبًا في الحبل، فبيحمّل الأجزاء الذي الدمبل يسيبها. الأستك يزيد كلما اتمدد فبيبقى أصعب في آخر الحركة.', 'A cable keeps near-constant tension in the line, so it loads parts a dumbbell leaves easy. A band gets harder as it stretches, so the end of the rep is hardest.']],
       [['الأجهزة', 'Machines'], ['جهاز الكام (الترس غير الدائري) يحاول يطابق قدرتك في كل زاوية، لكن النتيجة تعتمد على تصميم الجهاز وطول جسمك.', 'A cam machine tries to match your strength curve at each angle, but the result depends on the machine design and your body size.']],
       [['إيه الأفضل؟', 'Which is best?'], ['لا يوجد أداة أفضل من الباقي. الأذكى أنك تجمع: دمبل للأساس وكابل أو أستك لتغطية الأجزاء الضعيفة.', 'No tool is best. The smart move is to combine them: dumbbells as the base, cable or bands to cover weak parts.']]
     ],
@@ -405,7 +405,7 @@ BIOMECH.topics.push(
     hard: ['عندما الذراع يعدّي مستوى الكتف، ولو لوح الكتف ليس يدور للأعلى.', 'Once the arm passes shoulder level, if the blade does not rotate upward.'],
     body: [
       [['القاعدة', 'The rule'], ['كل ٣ درجات رفع تقريبًا: درجتين من مفصل الكتف ودرجة من لوح الكتف (٢ : ١). أي رفع كامل ١٨٠° = حوالي ١٢٠° مفصل + ٦٠° لوح.', 'For every 3 degrees of lift about 2 come from the shoulder joint and 1 from the blade (2:1). A full 180° lift is about 120° joint + 60° blade.']],
-      [['لماذا هذا مهم', 'Why it matters'], ['لو اللوح تحرّك بدري جدًا أو متأخر، المساحة تحت الأكروميون بتضيق وهذا بيلبس الأوتار. ضغط الأكتاف فوق الرأس محتاج أيضًا صدر علوي مفرود.', 'If the blade moves too early or too late the space under the acromion narrows and tendons get irritated. Overhead pressing also needs an extended upper back.']]
+      [['لماذا هذا مهم', 'Why it matters'], ['لو اللوح تحرّك بدري جدًا أو متأخر، المساحة تحت الأكروميون بتضيق وهذا يلبس الأوتار. ضغط الأكتاف فوق الرأس محتاج أيضًا صدر علوي مفرود.', 'If the blade moves too early or too late the space under the acromion narrows and tendons get irritated. Overhead pressing also needs an extended upper back.']]
     ],
     cues: [['اصعد بالذراع واللوح مع بعض', 'Lift with arm and blade together'], ['لا تكتف كتفك للأعلى ناحية ودنك', 'Do not shrug toward your ears'], ['افرد صدرك العلوي قبل الضغط', 'Open the upper back before pressing']],
     mistakes: [[['رفع الكتف لدودة الأذن', 'Shrugging toward the ears'], ['يقلل شغل المسننة ويضغط الرقبة والترابيس العلوي.', 'Reduces serratus work and loads the neck and upper traps.']], [['ظهر مقوّس في الضغط', 'Arched back in pressing'], ['بيعوّض نقص مرونة الصدر العلوي ويحمّل أسفل الظهر.', 'Compensates for a stiff upper back and loads the lower back.']]],
@@ -417,7 +417,7 @@ BIOMECH.topics.push(
     work: [['الركبة، الحوض، الكاحل، القدم', 'Knee, hip, ankle, foot'], ['الألوية الوسطى والكبرى، الجزء الداخلي للفخذ، عضلات القدم', 'Gluteus medius and maximus, adductors, foot muscles']],
     hard: ['في نزول السكوات وعند الهبوط من نطة، عندما التعب يزيد.', 'In the bottom of a squat and on landing, especially when fatigued.'],
     body: [
-      [['إيه الذي بيسبّبها', 'What causes it'], ['ضعف عضلات الحوض الجانبية والدوران الخارجي، محدودية ثني الكاحل للأعلى، وقدم مسطحة. وغالبًا الاثنين مع بعض.', 'Weak lateral hip and external rotators, limited ankle dorsiflexion, and a collapsed foot arch. Often several together.']],
+      [['إيه الذي يسبّبها', 'What causes it'], ['ضعف عضلات الحوض الجانبية والدوران الخارجي، محدودية ثني الكاحل للأعلى، وقدم مسطحة. وغالبًا الاثنين مع بعض.', 'Weak lateral hip and external rotators, limited ankle dorsiflexion, and a collapsed foot arch. Often several together.']],
       [['لماذا تهتم', 'Why care'], ['الركبة الداخلة مع حمل أو هبوط تزيد الضغط على الرباط الصليبي الأمامي وعلى مفصل الرضفة. قليلًا ميل داخلي طبيعي، المشكلة في الانهيار الواضح.', 'Inward knee collapse under load or landing raises stress on the ACL and the kneecap joint. A little inward drift is normal; marked collapse is the problem.']],
       [['كيف تصلحها', 'How to fix it'], ['قوّي الألوية بأستك صغير، وحسّن مرونة الكاحل، وقول لنفسك "ادفع الأرض للجنب". ابدأ بوزن خفيف وراقب نفسك من الأمام.', 'Strengthen glutes with mini bands, improve ankle mobility and think "spread the floor". Start light and watch yourself from the front.']]
     ],

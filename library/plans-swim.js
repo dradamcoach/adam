@@ -1248,7 +1248,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '3', distance: '100m', stroke: 'free', intensity: '6', basis: 'rpe', rest: '30s',
             name: { ar: '٣×١٠٠ حرة متواصلة', en: '3x100 free continuous' },
-            purpose: { ar: 'تحمل هوائي — السباحة دون ما يقف', en: 'Aerobic endurance — swimming without stopping' },
+            purpose: { ar: 'تحمل هوائي — السباحة دون أن يقف', en: 'Aerobic endurance — swimming without stopping' },
             component: 'aerobic',
             note: { ar: 'مبتدئ جدا: ٦×٥٠ بدلها', en: 'Very new swimmers: 6x50 instead' }
           },
@@ -1902,7 +1902,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'ثبات إيجبيتر بوزن ٥ كجم فوق الرأس (حتى الفشل)', en: 'Eggbeater hold with 5 kg overhead (to failure)' },
             purpose: { ar: 'قوة تحمل الرجلين', en: 'Leg strength-endurance' },
             component: 'muscular_endurance',
-            note: { ar: 'الكوع يجب أن يفضل فوق الماء', en: 'Elbows must stay above the water' }
+            note: { ar: 'الكوع يجب أن يظل فوق الماء', en: 'Elbows must stay above the water' }
           },
           {
             kind: 'drill', sets: 1, reps: '3',
@@ -2461,7 +2461,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'غطسات القائمة: ٢-٣ من كل مجموعة (أمامي، خلفي، عكسي، داخلي، لف)', en: 'List dives: 2-3 from each group (forward, back, reverse, inward, twist)' },
             purpose: { ar: 'تكرار جودة للغطسات الحالية', en: 'Quality repetitions of current dives' },
             component: 'technique',
-            note: { ar: 'غطسة جديدة تبدأ على ١م بعد ما تتثبت على الترامبولين', en: 'A new dive starts on 1m only after it is consistent on trampoline' }
+            note: { ar: 'غطسة جديدة تبدأ على ١م بعد أن تتثبت على الترامبولين', en: 'A new dive starts on 1m only after it is consistent on trampoline' }
           },
           { kind: 'mobility', libId: 'ex_shoulder_stretch', sets: 2, reps: '30s/side' }
         ]

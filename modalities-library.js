@@ -42,7 +42,7 @@ export const MODALITIES = [
     id: 'tens',
     ar: 'تنس — تنبيه كهربي للأعصاب',
     en: 'TENS',
-    what: { ar: 'تيار خفيف بيشوّش على إشارة الألم قبل ما توصل للمخ.', en: 'A light current that scrambles the pain signal before it reaches the brain.' },
+    what: { ar: 'تيار خفيف يشوّش على إشارة الألم قبل أن توصل للمخ.', en: 'A light current that scrambles the pain signal before it reaches the brain.' },
     indications: {
       ar: ['ألم حاد أو مزمن', 'ألم أسفل الظهر', 'ألم الرقبة', 'ألم ما بعد الجراحة'],
       en: ['Acute or chronic pain', 'Low back pain', 'Neck pain', 'Post-surgical pain']
@@ -70,7 +70,7 @@ export const MODALITIES = [
     id: 'laser',
     ar: 'ليزر علاجي منخفض الطاقة',
     en: 'Low-level laser (LLLT)',
-    what: { ar: 'ضوء يدخل النسيج ويقلّل الالتهاب وبيسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
+    what: { ar: 'ضوء يدخل النسيج ويقلّل الالتهاب ويسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
     indications: {
       ar: ['التهاب أوتار', 'التهاب مفاصل خفيف', 'التئام جروح', 'ألم عضلي موضعي'],
       en: ['Tendinopathy', 'Mild arthritis', 'Wound healing', 'Localised muscle pain']
@@ -112,7 +112,7 @@ export const MODALITIES = [
     id: 'cryo',
     ar: 'تبريد / ضغط بارد',
     en: 'Cryotherapy & compression',
-    what: { ar: 'تبريد وضغط بيقلّلوا التورّم والألم في المرحلة الحادة.', en: 'Cold and compression to cut swelling and pain in the acute phase.' },
+    what: { ar: 'تبريد وضغط يقلّلوا التورّم والألم في المرحلة الحادة.', en: 'Cold and compression to cut swelling and pain in the acute phase.' },
     indications: {
       ar: ['إصابة حادة أول ٤٨ ساعة', 'تورّم بعد الجراحة', 'ألم بعد جلسة ثقيلة'],
       en: ['Acute injury in the first 48 hours', 'Post-surgical swelling', 'Soreness after a heavy session']
@@ -274,7 +274,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'tens',
     ar: 'ألم مزمن',
     en: 'Chronic pain',
-    note: { ar: 'تردد منخفض يعمل على الإندورفين — تأثيره أبطأ فقط بيدوم أطول.', en: 'Low frequency working through endorphins — slower but longer lasting.' },
+    note: { ar: 'تردد منخفض يعمل على الإندورفين — تأثيره أبطأ فقط يدوم أطول.', en: 'Low frequency working through endorphins — slower but longer lasting.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '2 – 10 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '200 – 300 ميكروثانية' },
@@ -288,7 +288,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'nmes',
     ar: 'تفعيل الرباعية بعد الرباط الصليبي',
     en: 'Quadriceps activation after ACL',
-    note: { ar: 'العضلة تكون ليس عارفة تشتغل بعد الجراحة — هذا بيعلّمها تاني.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
+    note: { ar: 'العضلة تكون ليس عارفة تشتغل بعد الجراحة — هذا بيعلّمها مجددًا.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '50 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '300 – 400 ميكروثانية' },

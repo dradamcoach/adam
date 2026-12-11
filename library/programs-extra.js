@@ -385,7 +385,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'أكل صحي بطيء الامتصاص (نمط منخفض السكر)',
     en: 'Low-GI style healthy eating',
     goal: 'fitness',
-    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقول وخضار كثير وبروتين في كل وجبة وسكر قليل، بحيث الشبع يطول والطاقة تفضل ثابتة. هذا ليس نظام علاجي للسكر — لو عندك سكر أو أي حالة صحية، اسأل دكتورك أو أخصائي التغذية قبل ما تغيّر أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
+    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقول وخضار كثير وبروتين في كل وجبة وسكر قليل، بحيث الشبع يطول والطاقة تظل ثابتة. هذا ليس نظام علاجي للسكر — لو عندك سكر أو أي حالة صحية، اسأل دكتورك أو أخصائي التغذية قبل أن تغيّر أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1805, protein: 133, carbs: 191, fat: 60 },
     days: [

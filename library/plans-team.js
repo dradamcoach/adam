@@ -204,7 +204,7 @@ const footballAdv = {
           pattern: ['md_p1', '', 'test_in', 'md_m3', 'md_m2', 'md_m1', 'match']
         },
         {
-          name: T('دور تاني — الحفاظ على الحدة', 'Second round — keep the edge'),
+          name: T('دور مجددًا — الحفاظ على الحدة', 'Second round — keep the edge'),
           goal: T('صيانة القوة (٨٥٪ لعدات قليلة) والتعرض للسرعة القصوى كل أسبوع، والحمل يتظبط حسب دقائق اللعب', 'Maintain strength (85% low reps) and weekly max-velocity exposure, with load adjusted to minutes played'),
           components: ['max_velocity', 'strength', 'tactics', 'recovery', 'prevention'],
           loads: [6, 7, 6, 6, 5], weekTypes: ['comp', 'comp', 'comp', 'comp', 'comp'],

@@ -55,7 +55,7 @@ const P_ENDURANCE = [
       i('فئات الماسترز', 'Masters', 'أغلب السباقات بتقسم من 35 أو 40 سنة بفئات عمرية', 'Most races add age groups from 35 or 40')),
     s('equipment',
       i('الأدوات الإجبارية (مثال)', 'Mandatory kit (example)', 'جاكيت ضد المياه بغطاء رأس، كشاف رأس، حاوية مياه لتر على الأقل، بطانية نجاة، صفارة، موبايل، كوباية، أكل احتياطي — حسب لائحة السباق', 'Waterproof hooded jacket, head torch, at least 1 L water capacity, survival blanket, whistle, phone, cup, reserve food — per race rules'),
-      i('العصيان (Poles)', 'Poles', 'مسموحة في أغلب سباقات الترايل ويجب أن تفضل معاك طول السباق لو بدأت بيها؛ ممنوعة في بعض البطولات', 'Allowed in most trail races and must be carried for the whole race if started with them; banned at some championships'),
+      i('العصيان (Poles)', 'Poles', 'مسموحة في أغلب سباقات الترايل ويجب أن تظل معاك طول السباق لو بدأت بيها؛ ممنوعة في بعض البطولات', 'Allowed in most trail races and must be carried for the whole race if started with them; banned at some championships'),
       i('الأحذية', 'Shoes', 'أحذية ترايل بنعل خشن؛ قاعدة الـ 40 مم لسمك النعل بتنطبق في سباقات World Athletics', 'Lugged trail shoes; the 40 mm sole-thickness limit applies at World Athletics events')),
     s('key_rules',
       i('الالتزام بالمسار', 'Stay on course', 'اختصار المسار أو الخروج عن العلامات = استبعاد', 'Cutting the course or leaving the marked route means disqualification'),
@@ -79,12 +79,12 @@ const P_ENDURANCE = [
       i('الحذاء', 'Shoes', 'سُمك النعل لا يزيد عن 40 مم، ويكون الموديل متاح للبيع للجمهور', 'Sole thickness max 40 mm and the model must be available for retail purchase'),
       i('التكنولوجيا', 'Technology', 'ممنوع السماعات والموبايل للنخبة؛ الساعات ومقاييس النبض مسموحة', 'Elite runners may not use headphones or phones; watches and heart-rate monitors are allowed')),
     s('categories',
-      i('السن', 'Age', 'أغلب المنظمين بيشترطوا 18 سنة فيما فوق؛ World Athletics بتقيّد المسافات الطويلة للناشئين', 'Most organisers require 18+; World Athletics restricts long road distances for youth athletes'),
+      i('السن', 'Age', 'أغلب المنظمين يشترطوا 18 سنة فيما فوق؛ World Athletics بتقيّد المسافات الطويلة للناشئين', 'Most organisers require 18+; World Athletics restricts long road distances for youth athletes'),
       i('الماسترز', 'Masters', 'من 35 سنة بفئات كل 5 سنين للرجال والسيدات', 'From 35 in 5-year age groups for men and women'),
       i('فئات خاصة', 'Special divisions', 'كراسي متحركة وبارالمبي حسب السباق', 'Wheelchair and para divisions depending on the event')),
     s('key_rules',
       i('المساعدة', 'Assistance', 'استلام أكل أو شرب خارج المحطات الرسمية أو جري حد جنبك لتحديد الإيقاع = استبعاد (للنخبة)', 'Taking food or drink outside official stations or being paced by a non-runner means disqualification (elite)'),
-      i('المسار', 'Course', 'يجب أن تفضل على المسار المحدد؛ الاختصار = استبعاد', 'Stay on the marked course; shortcutting means disqualification'),
+      i('المسار', 'Course', 'يجب أن تظل على المسار المحدد؛ الاختصار = استبعاد', 'Stay on the marked course; shortcutting means disqualification'),
       i('الانسحاب الطبي', 'Medical withdrawal', 'الطاقم الطبي الرسمي له حق يوقف أي عدّاء لأسباب صحية', 'Official medical staff may withdraw any runner on medical grounds'))
   ),
 
@@ -107,7 +107,7 @@ const P_ENDURANCE = [
     s('key_rules',
       i('قاعدة 3 كم', '3 km rule', 'في نهايات المراحل المسطحة: لو وقعت أو حصل عطل في آخر 3 كم تأخذ نفس زمن مجموعتك', 'On flat stage finishes, a crash or mechanical in the last 3 km earns the time of your group'),
       i('أوضاع ممنوعة', 'Banned positions', 'ممنوع القعدة على أنبوب الإطار (Supertuck) وممنوع سند الساعدين على المقود في سباقات الطريق الجماعية', 'Sitting on the top tube (supertuck) and resting forearms on the handlebar are banned in road races'),
-      i('ضد الساعة', 'Time trials', 'ممنوع الاستفادة من سحب الهواء (Drafting) خلف دراج تاني أو عربية', 'No drafting behind other riders or vehicles'),
+      i('ضد الساعة', 'Time trials', 'ممنوع الاستفادة من سحب الهواء (Drafting) خلف دراج مجددًا أو عربية', 'No drafting behind other riders or vehicles'),
       i('الإمداد', 'Feeding', 'الأكل والشرب من العربيات أو مناطق الإمداد في الأوقات والأماكن الذي تحددها لائحة السباق فقط', 'Feeding from cars or feed zones only where and when race regulations allow'))
   ),
 
@@ -120,7 +120,7 @@ const P_ENDURANCE = [
       i('المسافات الطويلة', 'Long distance', 'نصف أيرونمان 1.9/90/21.1 كم، أيرونمان 3.8/180/42.2 كم', 'Middle distance 1.9/90/21.1 km; full distance 3.8/180/42.2 km')),
     s('equipment',
       i('بدلة الغطس (Wetsuit)', 'Wetsuit', 'تتحدد بدرجة حرارة المياه والمستوى؛ للهواة في المسافة القياسية: ممنوعة من 24.6 °م فأعلى وإجبارية تحت 16 °م تقريبًا؛ حدود النخبة أقل', 'Depends on water temperature and level; age-group standard distance: forbidden from 24.6 °C and compulsory below about 16 °C; elite limits are lower'),
-      i('الخوذة', 'Helmet', 'خوذة معتمدة مقفولة من قبل ما تشيل الدراجة من الحامل حتى ترجعها', 'Approved helmet fastened before removing the bike from the rack until it is racked again'),
+      i('الخوذة', 'Helmet', 'خوذة معتمدة مقفولة من قبل أن تشيل الدراجة من الحامل حتى ترجعها', 'Approved helmet fastened before removing the bike from the rack until it is racked again'),
       i('الدراجة', 'Bike', 'سباقات النخبة (بالسحب): دراجة طريق بدون مسند إيروبار طويل؛ سباقات بدون سحب: دراجة ضد الساعة مسموحة', 'Elite draft-legal races: road bike with short clip-ons only; non-drafting races: time-trial bikes allowed')),
     s('categories',
       i('النخبة', 'Elite pathway', 'ناشئين 16-19، تحت 23 من 18-23، نخبة', 'Junior 16-19, U23 18-23, Elite'),
@@ -153,14 +153,14 @@ const P_ENDURANCE = [
       i('البدء', 'Start', 'القوارب مثبتة عند خط البداية، والبدء بإشارة ضوئية وصوتية', 'Boats held at the start pontoons; start by light and sound signal')),
     s('key_rules',
       i('البدء الخاطئ', 'False start', 'أول بدء خاطئ = إنذار (كارت أصفر)، والتاني لنفس الطاقم في نفس السباق = استبعاد', 'First false start earns a yellow card; a second by the same crew in the same race excludes it'),
-      i('الحارة', 'Steering', 'يجب أن تفضل في حارتك؛ الخروج منها وإعاقة منافس = استبعاد', 'Stay in your lane; leaving it and impeding a rival means exclusion'),
+      i('الحارة', 'Steering', 'يجب أن تظل في حارتك؛ الخروج منها وإعاقة منافس = استبعاد', 'Stay in your lane; leaving it and impeding a rival means exclusion'),
       i('الفوز', 'Winning', 'القارب الذي مقدمته تعدي خط النهاية الأول يكسب (ويجب أن يكمل بكل الطاقم)', 'First bow across the line wins (the full crew must finish)'))
   ),
 
   r('walking', 'World Athletics Competition & Technical Rules (TR 54 Race Walking) 2025',
     s('key_rules',
       i('تعريف المشي الرياضي', 'Race walking definition', 'تلامس مستمر مع الأرض (بدون فقدان تلامس ظاهر للعين)، والرجل الأمامية مفرودة من أول لمسة للأرض حتى تكون عمودية', 'Continuous contact with the ground (no visible loss of contact) and the advancing leg straightened from first contact until the vertical upright position'),
-      i('الكروت الحمراء', 'Red cards', 'الحكام يبلّغوا عن "فقدان تلامس" أو "ركبة مثنية"؛ 4 كروت حمراء من حكام مختلفين = منطقة العقوبة، وأي كارت بعد كده = استبعاد', 'Judges report loss of contact or bent knee; 4 red cards from different judges send the walker to the penalty zone, and one more means disqualification'),
+      i('الكروت الحمراء', 'Red cards', 'الحكام يبلّغوا عن "فقدان تلامس" أو "ركبة مثنية"؛ 4 كروت حمراء من حكام مختلفين = منطقة العقوبة، وأي كارت بعد هكذا = استبعاد', 'Judges report loss of contact or bent knee; 4 red cards from different judges send the walker to the penalty zone, and one more means disqualification'),
       i('منطقة العقوبة', 'Penalty zone', 'مدة الوقوف تزيد مع المسافة (مثال: دقيقتين في 20 كم)', 'Waiting time increases with distance (e.g., 2 minutes in a 20 km race)'),
       i('المشي للياقة', 'Fitness walking', 'المشي للصحة مالوش قانون تنافسي؛ القواعد هذه للمشي الرياضي في المسابقات', 'Walking for fitness has no competition rules; these rules apply to race walking')),
     s('format',
@@ -195,7 +195,7 @@ const P_ENDURANCE = [
       i('البدء', 'Start', 'قاعدة البدء الواحد: أي سباح يبدأ قبل الإشارة = استبعاد', 'One-start rule: any swimmer starting before the signal is disqualified'),
       i('الغطس تحت الماء', 'Underwater limit', 'في الحرة والظهر والفراشة: الرأس يجب أن تطلع فوق الماء قبل 15 م من البداية وبعد كل دوران', 'Freestyle, backstroke and butterfly: the head must break the surface by 15 m after the start and each turn'),
       i('الصدر والفراشة', 'Breast & fly', 'لمس الحائط باليدين مع بعض في الدوران والنهاية؛ في الصدر مسموح ركلة دولفين واحدة بعد البداية والدوران', 'Two-hand simultaneous touch at turns and finish; breaststroke allows one dolphin kick after the start and each turn'),
-      i('الظهر', 'Backstroke', 'يجب أن تفضل على ظهرك إلا أثناء الدوران، وتلمس الحائط في النهاية وأنت على ظهرك', 'Stay on the back except during the turn, and finish touching the wall on the back'))
+      i('الظهر', 'Backstroke', 'يجب أن تظل على ظهرك إلا أثناء الدوران، وتلمس الحائط في النهاية وأنت على ظهرك', 'Stay on the back except during the turn, and finish touching the wall on the back'))
   ),
 
   r('water_polo', 'World Aquatics Water Polo Rules (2025-2028)',
@@ -252,7 +252,7 @@ const P_ENDURANCE = [
       i('المعايير', 'Criteria', 'الالتزام ودرجة الصعوبة، الحركات المبتكرة، تنوع وتركيب الحركات الكبيرة، السرعة والقوة والانسيابية', 'Commitment and difficulty, innovative manoeuvres, variety and combination of major manoeuvres, speed, power and flow'),
       i('سلّم التقييم', 'Scale', '0-1.9 ضعيف، 2-3.9 مقبول، 4-5.9 متوسط، 6-7.9 جيد، 8-10 ممتاز', '0-1.9 poor, 2-3.9 fair, 4-5.9 average, 6-7.9 good, 8-10 excellent')),
     s('key_rules',
-      i('الأولوية', 'Priority', 'الراكب الذي معاه الأولوية له حق الموجة؛ بعد ما يركب تذهب الأولوية للي بعده', 'The surfer holding priority has right of way; after riding, priority passes to the next surfer'),
+      i('الأولوية', 'Priority', 'الراكب الذي معاه الأولوية له حق الموجة؛ بعد أن يركب تذهب الأولوية للي بعده', 'The surfer holding priority has right of way; after riding, priority passes to the next surfer'),
       i('الإعاقة (Interference)', 'Interference', 'إعاقة صاحب الحق في الموجة = خصم 50% من ثاني أفضل موجة', 'Interfering with the surfer who has right of way costs 50% of the second-best wave'),
       i('الحبل (Leash)', 'Leash', 'مسموح ومُوصى بيه للأمان', 'Allowed and recommended for safety')),
     s('equipment',
@@ -323,7 +323,7 @@ const P_TEAM = [
       i('قواعد الثواني', 'Time violations', '8 ث لعبور نصف الملعب، 3 ث في المنطقة المحرمة، 5 ث للاعب مراقب عن قرب', '8 s to cross half-court, 3 s in the restricted area, 5 s when closely guarded'),
       i('الأخطاء', 'Fouls', '5 أخطاء شخصية = خروج؛ من خطأ الفريق الخامس في الربع = رميتين حرتين', '5 personal fouls = foul-out; from the 5th team foul in a quarter, 2 free throws'),
       i('الاستبعاد', 'Disqualification', '2 خطأ فني أو 2 غير رياضي (أو واحد من كل نوع) = استبعاد', '2 technical or 2 unsportsmanlike fouls (or one of each) = disqualification'),
-      i('المشي والدريبل المزدوج', 'Travel & double dribble', 'خطوتين بعد استلام الكرة وهي تتحرك (مع خطوة صفر)؛ ممنوع تنطيط بعد ما توقف التنطيط', 'Two steps after gathering while moving (plus a zero step); no new dribble after ending one'))
+      i('المشي والدريبل المزدوج', 'Travel & double dribble', 'خطوتين بعد استلام الكرة وهي تتحرك (مع خطوة صفر)؛ ممنوع تنطيط بعد أن توقف التنطيط', 'Two steps after gathering while moving (plus a zero step); no new dribble after ending one'))
   ),
 
   r('handball', 'IHF Rules of the Game (Indoor Handball), 2024 edition',
@@ -338,7 +338,7 @@ const P_TEAM = [
       i('مقاس 1', 'Size 1', 'بنات 8-14 وولاد 8-12: محيط 50-52 سم، وزن 290-330 جم', 'Girls 8-14 and boys 8-12: circumference 50-52 cm, 290-330 g')),
     s('format',
       i('الزمن', 'Duration', 'كبار (16+): شوطين × 30 د وراحة 10 د؛ 12-16 سنة: 2 × 25 د؛ 8-12 سنة: 2 × 20 د', 'Seniors (16+): 2 × 30 min, 10 min break; ages 12-16: 2 × 25 min; ages 8-12: 2 × 20 min'),
-      i('التعادل', 'Tie', 'وقت إضافي 2 × 5 د بعد دقيقة راحة، ولو استمر وقت إضافي تاني، ثم رميات 7 م (5 لكل فريق)', 'Overtime 2 × 5 min after a 1 min break, a second overtime if needed, then 7 m throws (5 each)'),
+      i('التعادل', 'Tie', 'وقت إضافي 2 × 5 د بعد دقيقة راحة، ولو استمر وقت إضافي مجددًا، ثم رميات 7 م (5 لكل فريق)', 'Overtime 2 × 5 min after a 1 min break, a second overtime if needed, then 7 m throws (5 each)'),
       i('الوقت المستقطع', 'Team time-outs', '3 لكل فريق في الماتش، بحد أقصى 2 في الشوط، و1 فقط في آخر 5 دقائق', '3 per team per match, max 2 per half, only 1 in the last 5 minutes')),
     s('players',
       i('العدد', 'Number', '7 في الملعب (6 + حارس)، والقائمة حتى 16 لاعب', '7 on court (6 + goalkeeper); squad up to 16'),
@@ -348,7 +348,7 @@ const P_TEAM = [
       i('الفوز', 'Winning', 'الفريق الأكثر أهدافًا', 'Team with more goals')),
     s('key_rules',
       i('الخطوات والثواني', 'Steps & seconds', 'أقصى 3 خطوات و3 ثوانٍ بالكرة', 'Max 3 steps and 3 seconds holding the ball'),
-      i('منطقة المرمى', 'Goal area', 'للحارس فقط؛ لاعب الملعب يقدر ينط فوقها ويرمي قبل ما يلمس الأرض جواها', 'Goalkeeper only; court players may jump over it and release before landing inside'),
+      i('منطقة المرمى', 'Goal area', 'للحارس فقط؛ لاعب الملعب يقدر ينط فوقها ويرمي قبل أن يلمس الأرض جواها', 'Goalkeeper only; court players may jump over it and release before landing inside'),
       i('اللعب السلبي', 'Passive play', 'بعد إشارة التحذير: أقصى 4 تمريرات وبعدها يجب أن تصويب', 'After the warning signal: max 4 passes before a shot'),
       i('العقوبات', 'Sanctions', 'إنذار (كارت أصفر)، إيقاف دقيقتين، التالت = كارت أحمر؛ الكارت الأزرق بعد الأحمر = تقرير مكتوب', 'Warning (yellow), 2-minute suspension, the third = red card; blue card after a red means a written report'),
       i('رمية 7 م', '7 m throw', 'عندما يتم إفساد فرصة تهديف واضحة بشكل غير قانوني', 'Awarded when a clear chance to score is illegally destroyed'))
@@ -423,7 +423,7 @@ const P_TEAM = [
       i('ساعة الرمي (MLB)', 'Pitch clock (MLB)', '15 ث بدون عدّائين و18 ث مع عدّائين', '15 s with bases empty, 18 s with runners on')),
     s('players',
       i('العدد', 'Number', '9 لاعبين في الدفاع؛ مع الضارب المعيّن (DH) الرامي ما يضربش', '9 fielders; with a designated hitter the pitcher does not bat'),
-      i('التبديل', 'Substitution', 'اللاعب الذي يخرج لا يرجع تاني (إلا قواعد العودة في بعض بطولات الناشئين)', 'A replaced player cannot re-enter (except re-entry rules in some youth play)')),
+      i('التبديل', 'Substitution', 'اللاعب الذي يخرج لا يرجع مجددًا (إلا قواعد العودة في بعض بطولات الناشئين)', 'A replaced player cannot re-enter (except re-entry rules in some youth play)')),
     s('scoring',
       i('الجري (Run)', 'Run', 'نقطة عندما العدّاء يعدي على القواعد الـ 4 ويوصل البيت', 'A run scores when a runner touches all 4 bases and reaches home plate'),
       i('الأوتات', 'Outs', '3 أوتات تنهي نصف الشوط؛ 3 سترايك = أوت، 4 بولز = قاعدة مجانية', '3 outs end a half-inning; 3 strikes = out, 4 balls = walk')),
@@ -450,12 +450,12 @@ const P_TEAM = [
       i('العدد', 'Number', '11 لاعب منهم حارس؛ القائمة غالبًا 16-18 حسب لائحة البطولة', '11 including a goalkeeper; squads usually 16-18 per competition rules'),
       i('التبديل', 'Substitutions', 'غير محدود وفي أي وقت (إلا أثناء الركنية الجزائية)', 'Unlimited rolling substitutions (not during a penalty corner)')),
     s('scoring',
-      i('الهدف', 'Goal', 'لازم الكرة تتلعب من داخل دائرة التسديد بواسطة مهاجم ولا تخرج منها قبل ما تعدي خط المرمى', 'Ball must be played by an attacker inside the circle and not leave it before crossing the goal line')),
+      i('الهدف', 'Goal', 'لازم الكرة تتلعب من داخل دائرة التسديد بواسطة مهاجم ولا تخرج منها قبل أن تعدي خط المرمى', 'Ball must be played by an attacker inside the circle and not leave it before crossing the goal line')),
     s('key_rules',
       i('الكروت', 'Cards', 'أخضر = إيقاف دقيقتين، أصفر = 5 دقائق على الأقل، أحمر = طرد نهائي', 'Green = 2-minute suspension, yellow = at least 5 minutes, red = permanent'),
       i('الركنية الجزائية', 'Penalty corner', '5 مدافعين بحد أقصى (منهم الحارس) خلف خط المرمى؛ الكرة يجب أن تخرج من الدائرة قبل التسديد، وأول ضربة لا تعدي خط المرمى أعلى من 46 سم', 'Max 5 defenders (including goalkeeper) behind the back line; ball must leave the circle before a shot, and a first hit must not cross the line above 46 cm'),
       i('استخدام العصا', 'Stick use', 'اللعب بالوش المسطح للعصا فقط؛ ممنوع لمس الكرة بالرجل أو الجسم', 'Only the flat face of the stick; no playing the ball with feet or body'),
-      i('الضربة الحرة في الـ 23', 'Free hit in the 23', 'الكرة يجب أن تتحرك 5 م أو يلمسها لاعب تاني قبل ما تدخل الدائرة', 'The ball must travel 5 m or be touched by another player before entering the circle'))
+      i('الضربة الحرة في الـ 23', 'Free hit in the 23', 'الكرة يجب أن تتحرك 5 م أو يلمسها لاعب مجددًا قبل أن تدخل الدائرة', 'The ball must travel 5 m or be touched by another player before entering the circle'))
   ),
 
   r('futsal', 'FIFA Futsal Laws of the Game (current edition)',

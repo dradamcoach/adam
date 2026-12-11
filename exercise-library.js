@@ -37,7 +37,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'barbell',
     primaryMuscles: ['chest'], secondaryMuscles: ['shoulders', 'triceps'],
     howTo: {
-      ar: 'نفس حركة البنش برس العادي لكن على بنش مائل بزاوية 30-45 درجة، وهذا بيركّز الحمل أكثر على الجزء العلوي من الصدر.',
+      ar: 'نفس حركة البنش برس العادي لكن على بنش مائل بزاوية 30-45 درجة، وهذا يركّز الحمل أكثر على الجزء العلوي من الصدر.',
       en: 'Same movement as the flat bench press but on a 30-45° incline bench, which shifts more of the load onto the upper chest.'
     }
   },
@@ -47,7 +47,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['chest'], secondaryMuscles: ['triceps', 'shoulders'],
     howTo: {
-      ar: 'امسك دمبلين وأنت مستلقي على البنش، وانزلهم جنب الصدر مع تحكم، وادفعهم لأعلى حتى الذراعين تقرب من الاستقامة دون ما تصطدم الدمبلين ببعض بقوة.',
+      ar: 'امسك دمبلين وأنت مستلقي على البنش، وانزلهم جنب الصدر مع تحكم، وادفعهم لأعلى حتى الذراعين تقرب من الاستقامة دون أن تصطدم الدمبلين ببعض بقوة.',
       en: 'Lie on the bench holding a dumbbell in each hand. Lower them to chest level under control, then press up until the arms are nearly straight without banging the dumbbells together.'
     }
   },
@@ -57,7 +57,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['chest'], secondaryMuscles: ['shoulders', 'triceps'],
     howTo: {
-      ar: 'نفس بنش الدمبل لكن على بنش مائل، بيركّز أكثر على أعلى الصدر والكتف الأمامي.',
+      ar: 'نفس بنش الدمبل لكن على بنش مائل، يركّز أكثر على أعلى الصدر والكتف الأمامي.',
       en: 'Same as the dumbbell bench press but on an incline bench, emphasizing the upper chest and front deltoid more.'
     }
   },
@@ -67,7 +67,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['chest'],
     howTo: {
-      ar: 'استلقِ على البنش والدمبلين فوق الصدر بانحناء بسيط في المرفق. افتح الذراعين لجانبين حتى تحس بشد خفيف في الصدر، وارجع لأعلى بنفس المسار دون ما تقفل المرفق تمامًا.',
+      ar: 'استلقِ على البنش والدمبلين فوق الصدر بانحناء بسيط في المرفق. افتح الذراعين لجانبين حتى تحس بشد خفيف في الصدر، وارجع لأعلى بنفس المسار دون أن تقفل المرفق تمامًا.',
       en: 'Lie on the bench with dumbbells above the chest and a slight elbow bend. Open the arms out to the sides until you feel a light chest stretch, then bring them back along the same path without fully locking the elbows.'
     }
   },
@@ -77,7 +77,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['chest'], secondaryMuscles: ['triceps', 'shoulders', 'abdominals'],
     howTo: {
-      ar: 'ابدأ في وضع اللوح الخشبي بإيدين تحت الكتف مباشرة، وأنزل الجسم كوحدة واحدة حتى الصدر يقرب من الأرض، وادفع لأعلى دون ما ينزل الوسط.',
+      ar: 'ابدأ في وضع اللوح الخشبي بإيدين تحت الكتف مباشرة، وأنزل الجسم كوحدة واحدة حتى الصدر يقرب من الأرض، وادفع لأعلى دون أن ينزل الوسط.',
       en: 'Start in a plank with hands directly under the shoulders. Lower the body as one unit until the chest nears the floor, then push back up without letting the hips sag.'
     }
   },
@@ -97,7 +97,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['chest'], secondaryMuscles: ['triceps', 'shoulders'],
     howTo: {
-      ar: 'تعلّق على متوازي الدِپس والجسم مايل أمام قليلًا. انزل حتى تحس بشد في الصدر، وادفع لأعلى تاني بدون قفل المرفق بقوة.',
+      ar: 'تعلّق على متوازي الدِپس والجسم مايل أمام قليلًا. انزل حتى تحس بشد في الصدر، وادفع لأعلى مجددًا بدون قفل المرفق بقوة.',
       en: 'Support yourself on parallel dip bars, leaning the torso slightly forward. Lower until you feel a chest stretch, then push back up without slamming the elbows locked.'
     }
   },
@@ -109,7 +109,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'barbell',
     primaryMuscles: ['lower back', 'hamstrings', 'glutes'], secondaryMuscles: ['lats', 'traps', 'forearms'],
     howTo: {
-      ar: 'قف والبار قريب من الساق، وامسكه بإيدين عرض الكتف. حافظ على استقامة الظهر وارفع بدفع الأرض بالرجلين مع فرد الوركين، والبار يفضل قريب من الجسم طول الحركة.',
+      ar: 'قف والبار قريب من الساق، وامسكه بإيدين عرض الكتف. حافظ على استقامة الظهر وارفع بدفع الأرض بالرجلين مع فرد الوركين، والبار يظل قريب من الجسم طول الحركة.',
       en: 'Stand with the bar close to your shins and grip it just outside the legs. Keep the back neutral and lift by pushing the floor away and extending the hips, keeping the bar close to the body throughout.'
     }
   },
@@ -139,7 +139,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'cable',
     primaryMuscles: ['lats'], secondaryMuscles: ['biceps', 'middle back'],
     howTo: {
-      ar: 'اجلس والمقبض ممسوك بعرض أوسع من الكتف. اسحبه لأسفل حتى صدرك مع فرد الصدر للأمام قليلًا، وارجع لأعلى بتحكم دون ما تسيب الوزن يسحبك.',
+      ar: 'اجلس والمقبض ممسوك بعرض أوسع من الكتف. اسحبه لأسفل حتى صدرك مع فرد الصدر للأمام قليلًا، وارجع لأعلى بتحكم دون أن تسيب الوزن يسحبك.',
       en: 'Sit with the bar gripped wider than shoulder width. Pull it down to upper chest level while opening the chest slightly, then return under control without letting the weight yank you up.'
     }
   },
@@ -169,7 +169,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'cable',
     primaryMuscles: ['middle back'], secondaryMuscles: ['lats', 'biceps'],
     howTo: {
-      ar: 'اجلس ورجليك ثابتة والظهر مستقيم. اسحب المقبض لناحية البطن مع ضم لوحي الكتف للخلف، وارجع للأمام بتحكم دون ما ينحني الظهر.',
+      ar: 'اجلس ورجليك ثابتة والظهر مستقيم. اسحب المقبض لناحية البطن مع ضم لوحي الكتف للخلف، وارجع للأمام بتحكم دون أن ينحني الظهر.',
       en: 'Sit with feet braced and back upright. Pull the handle toward the abdomen while squeezing the shoulder blades back, then return forward under control without rounding the back.'
     }
   },
@@ -201,7 +201,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'barbell',
     primaryMuscles: ['shoulders'], secondaryMuscles: ['triceps'],
     howTo: {
-      ar: 'قف والبار على مستوى الترقوة. ادفعه لأعلى الرأس بخط مستقيم حتى تمديد كامل، وانزله بتحكم دون ما ينحني الظهر للخلف بزيادة.',
+      ar: 'قف والبار على مستوى الترقوة. ادفعه لأعلى الرأس بخط مستقيم حتى تمديد كامل، وانزله بتحكم دون أن ينحني الظهر للخلف بزيادة.',
       en: 'Stand with the bar at collarbone height. Press it straight overhead to full extension, then lower under control without over-arching the lower back.'
     }
   },
@@ -221,7 +221,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['shoulders'],
     howTo: {
-      ar: 'امسك دمبل في كل يد وأنت واقف، وارفعهم لجانبين حتى مستوى الكتف تقريبًا مع انحناء بسيط في المرفق، وانزل بتحكم دون ما تستعين بزخم الجسم.',
+      ar: 'امسك دمبل في كل يد وأنت واقف، وارفعهم لجانبين حتى مستوى الكتف تقريبًا مع انحناء بسيط في المرفق، وانزل بتحكم دون أن تستعين بزخم الجسم.',
       en: 'Hold a dumbbell in each hand while standing. Raise them out to the sides to roughly shoulder height with a slight elbow bend, then lower under control without swinging the body for momentum.'
     }
   },
@@ -395,7 +395,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['biceps'],
     howTo: {
-      ar: 'امسك دمبل في كل يد وكف اليد للأمام. اثنِ المرفق لرفع الدمبل لأعلى، وانزل بتحكم دون ما تتأرجح بالجسم.',
+      ar: 'امسك دمبل في كل يد وكف اليد للأمام. اثنِ المرفق لرفع الدمبل لأعلى، وانزل بتحكم دون أن تتأرجح بالجسم.',
       en: 'Hold a dumbbell in each hand, palms facing forward. Curl by bending the elbow, then lower under control without swinging the body.'
     }
   },
@@ -405,7 +405,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['biceps'], secondaryMuscles: ['forearms'],
     howTo: {
-      ar: 'نفس باي الدمبل لكن كف اليد لناحية الجسم طول الحركة (وضع المطرقة) — بيشرك الساعد أكثر.',
+      ar: 'نفس باي الدمبل لكن كف اليد لناحية الجسم طول الحركة (وضع المطرقة) — يشرك الساعد أكثر.',
       en: 'Same as the dumbbell curl but with palms facing your body throughout (a hammer grip) — this brings the forearms in more.'
     }
   },
@@ -425,7 +425,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'cable',
     primaryMuscles: ['triceps'],
     howTo: {
-      ar: 'قف أمام جهاز الكابل والمرفقين ثابتين جنب الجسم. ادفع المقبض لأسفل حتى فرد كامل للذراع، وارجع بتحكم دون ما يتحرك المرفق للأمام أو للخلف.',
+      ar: 'قف أمام جهاز الكابل والمرفقين ثابتين جنب الجسم. ادفع المقبض لأسفل حتى فرد كامل للذراع، وارجع بتحكم دون أن يتحرك المرفق للأمام أو للخلف.',
       en: 'Stand facing the cable machine with elbows pinned to your sides. Push the handle down to full arm extension, then return under control without the elbows drifting forward or back.'
     }
   },
@@ -455,7 +455,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'barbell',
     primaryMuscles: ['triceps'], secondaryMuscles: ['chest'],
     howTo: {
-      ar: 'نفس البنش برس لكن بمسكة أضيق من عرض الكتف، وهذا بيشرك الترايسبس أكثر من الصدر.',
+      ar: 'نفس البنش برس لكن بمسكة أضيق من عرض الكتف، وهذا يشرك الترايسبس أكثر من الصدر.',
       en: 'Same as the bench press but with a narrower-than-shoulder-width grip, which brings the triceps in more than the chest.'
     }
   },
@@ -467,7 +467,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'استند على الساعدين وأصابع القدم والجسم في خط مستقيم من الكتف للكاحل، مع شد البطن والأرداف، وثبّت الوضع دون ما ينزل الوسط أو يرتفع.',
+      ar: 'استند على الساعدين وأصابع القدم والجسم في خط مستقيم من الكتف للكاحل، مع شد البطن والأرداف، وثبّت الوضع دون أن ينزل الوسط أو يرتفع.',
       en: 'Support yourself on the forearms and toes with the body in a straight line from shoulders to ankles. Brace the abs and glutes and hold the position without letting the hips sag or pike.'
     }
   },
@@ -477,7 +477,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'استلقِ والركب مثنية والقدم على الأرض. ارفع أعلى الظهر عن الأرض بشد عضلات البطن دون ما تسحب الرقبة بيدك، وانزل بتحكم.',
+      ar: 'استلقِ والركب مثنية والقدم على الأرض. ارفع أعلى الظهر عن الأرض بشد عضلات البطن دون أن تسحب الرقبة بيدك، وانزل بتحكم.',
       en: 'Lie down with knees bent and feet flat. Curl the upper back off the floor by contracting the abs, without pulling on the neck with your hands, then lower under control.'
     }
   },
@@ -487,7 +487,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'تعلّق على البار وارفع الرجلين للأمام حتى تكون موازية للأرض تقريبًا أو أعلى، دون ما تتأرجح، وانزل بتحكم.',
+      ar: 'تعلّق على البار وارفع الرجلين للأمام حتى تكون موازية للأرض تقريبًا أو أعلى، دون أن تتأرجح، وانزل بتحكم.',
       en: 'Hang from a bar and raise the legs forward until roughly parallel to the floor or higher, avoiding swinging, then lower under control.'
     }
   },
@@ -517,7 +517,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'other',
     primaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'اركع وامسك عجلة البطن أمامك. ادفعها للأمام مع فرد الجسم وشد البطن قوي، وارجع لوضع البداية دون ما ينزل الظهر.',
+      ar: 'اركع وامسك عجلة البطن أمامك. ادفعها للأمام مع فرد الجسم وشد البطن قوي، وارجع لوضع البداية دون أن ينزل الظهر.',
       en: 'Kneel and hold the ab wheel in front of you. Roll it forward while extending the body and bracing the abs hard, then pull back to the start without letting the lower back sag.'
     }
   },
@@ -527,7 +527,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'استند على ساعد واحد وحافة القدم في وضع جانبي، والجسم في خط مستقيم، وثبّت الوضع دون ما ينزل الورك.',
+      ar: 'استند على ساعد واحد وحافة القدم في وضع جانبي، والجسم في خط مستقيم، وثبّت الوضع دون أن ينزل الورك.',
       en: 'Support yourself on one forearm and the side of the foot, keeping the body in a straight line, and hold the position without letting the hip drop.'
     }
   },
@@ -539,7 +539,7 @@ export const EXERCISE_LIBRARY = [
     category: 'cardio', equipment: 'machine',
     primaryMuscles: ['quadriceps', 'hamstrings', 'calves'],
     howTo: {
-      ar: 'اجري بسرعة وميل مناسبين لهدفك (تحمل أو حرق دهون)، وحافظ على وضع جسم منتصب وخطوة طبيعية دون ما ترتكز بالكعب بقوة.',
+      ar: 'اجري بسرعة وميل مناسبين لهدفك (تحمل أو حرق دهون)، وحافظ على وضع جسم منتصب وخطوة طبيعية دون أن ترتكز بالكعب بقوة.',
       en: 'Run at a speed and incline suited to your goal (endurance or fat loss), keeping an upright posture and a natural stride without heavy heel-striking.'
     }
   },
@@ -579,7 +579,7 @@ export const EXERCISE_LIBRARY = [
     category: 'cardio', equipment: 'machine',
     primaryMuscles: ['glutes', 'quadriceps'],
     howTo: {
-      ar: 'اصعد بخطوة ثابتة والجذع منتصب دون ما تتكئ على المقابض بوزنك كله.',
+      ar: 'اصعد بخطوة ثابتة والجذع منتصب دون أن تتكئ على المقابض بوزنك كله.',
       en: 'Step at a steady pace with an upright torso, without leaning your full weight on the handrails.'
     }
   },
@@ -701,7 +701,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'dumbbell',
     primaryMuscles: ['forearms'], secondaryMuscles: ['traps', 'abdominals'],
     howTo: {
-      ar: 'امسك دمبلين ثقيلين جنب جسمك، وامشي بخطوات ثابتة مع الحفاظ على الجذع منتصب والكتفين لخلف دون ما تميل لأي جنب.',
+      ar: 'امسك دمبلين ثقيلين جنب جسمك، وامشي بخطوات ثابتة مع الحفاظ على الجذع منتصب والكتفين لخلف دون أن تميل لأي جنب.',
       en: 'Hold a heavy dumbbell in each hand at your sides, and walk with controlled steps while keeping the torso upright and shoulders back without leaning to either side.'
     }
   },
@@ -711,7 +711,7 @@ export const EXERCISE_LIBRARY = [
     category: 'plyometrics', equipment: 'other',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['glutes', 'calves'],
     howTo: {
-      ar: 'قف أمام صندوق ثابت، وانزل بربع سكوات، وافقز لأعلى بالذراعين للاستعانة، واهبط بالكامل فوق الصندوق بركبتين مرنتين، وانزل تاني بهدوء.',
+      ar: 'قف أمام صندوق ثابت، وانزل بربع سكوات، وافقز لأعلى بالذراعين للاستعانة، واهبط بالكامل فوق الصندوق بركبتين مرنتين، وانزل مجددًا بهدوء.',
       en: 'Stand in front of a sturdy box, dip into a quarter squat, jump up using your arms for momentum, land fully on top with soft knees, then step back down calmly.'
     }
   },
@@ -801,7 +801,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['lower back'], secondaryMuscles: ['abdominals'],
     howTo: {
-      ar: 'ابدأ على أربعة، ومد ذراع ورجل مقابلة في نفس الوقت حتى تبقوا في خط واحد مع الجذع، وثبّت 2-3 ثوانٍ قبل ما ترجع وتبدّل الجانب.',
+      ar: 'ابدأ على أربعة، ومد ذراع ورجل مقابلة في نفس الوقت حتى تبقوا في خط واحد مع الجذع، وثبّت 2-3 ثوانٍ قبل أن ترجع وتبدّل الجانب.',
       en: 'Start on all fours and extend one arm and the opposite leg at the same time until they align with the torso, hold for 2-3 seconds, then return and switch sides.'
     }
   },
@@ -821,7 +821,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'machine',
     primaryMuscles: ['shoulders'], secondaryMuscles: ['triceps'],
     howTo: {
-      ar: 'اجلس على الجهاز وضهرك ملزوق باللوح، وادفع المقابض لأعلى حتى مد شبه كامل للذراعين، وارجع ببطء دون ما تقفل الكوعين بقوة.',
+      ar: 'اجلس على الجهاز وضهرك ملزوق باللوح، وادفع المقابض لأعلى حتى مد شبه كامل للذراعين، وارجع ببطء دون أن تقفل الكوعين بقوة.',
       en: 'Sit with your back flat against the pad, press the handles upward to near-full arm extension, then lower slowly without locking the elbows hard.'
     }
   },
@@ -913,7 +913,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'bands',
     primaryMuscles: ['shoulders'],
     howTo: {
-      ar: 'ثبّت الكوع جنب جسمك بزاوية 90 درجة، وشد الأستك للخارج بتدوير الساعد بعيد عن البطن دون ما الكوع يتحرك عن مكانه.',
+      ar: 'ثبّت الكوع جنب جسمك بزاوية 90 درجة، وشد الأستك للخارج بتدوير الساعد بعيد عن البطن دون أن الكوع يتحرك عن مكانه.',
       en: 'Keep the elbow tucked at your side at 90°, and rotate the forearm outward against the band without letting the elbow drift away from your body.'
     }
   },
@@ -925,7 +925,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['glutes', 'hamstrings'],
     howTo: {
-      ar: 'قف والقدمين بعرض الكتفين، وانزل بالورك للخلف وتحت مع إبقاء الصدر مرفوع والكعبين على الأرض، وقف تاني بالضغط على وسط القدم.',
+      ar: 'قف والقدمين بعرض الكتفين، وانزل بالورك للخلف وتحت مع إبقاء الصدر مرفوع والكعبين على الأرض، وقف مجددًا بالضغط على وسط القدم.',
       en: 'Stand with feet shoulder-width apart, sit the hips back and down while keeping the chest up and heels down, then stand by pushing through midfoot.'
     }
   },
@@ -945,7 +945,7 @@ export const EXERCISE_LIBRARY = [
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['glutes', 'hamstrings'],
     howTo: {
-      ar: 'قف على رجل واحدة وانزل بتحكم في المدى الذي تقدر تتحكم فيه دون ما الركبة تميل للداخل، وارجع لأعلى. تقدر تستعين بحاجة للتوازن في البداية.',
+      ar: 'قف على رجل واحدة وانزل بتحكم في المدى الذي تقدر تتحكم فيه دون أن الركبة تميل للداخل، وارجع لأعلى. تقدر تستعين بحاجة للتوازن في البداية.',
       en: 'Stand on one leg and lower under control through a range you can manage without the knee caving inward, then rise back up. Use a support for balance at first.'
     }
   },

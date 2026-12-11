@@ -87,7 +87,7 @@ const SWIM = [
     sports: ['swimming', 'triathlon', 'water_polo'],
     measures: L('السرعة القصوى في السباحة', 'Maximal swimming speed'),
     protocol: L(
-      '1) إحماء كامل مع 2-3 تدريجات سريعة. 2) بداية بالغطس من المكعب (أو دفع من الحائط وسجل هذا). 3) 50 متر أقصى سرعة بالطريقة المطلوبة. 4) سجل الزمن لأقرب 0.01 ثانية، ويفضل توقيت إلكتروني.',
+      '1) إحماء كامل مع 2-3 تدريجات سريعة. 2) بداية بالغطس من المكعب (أو دفع من الحائط وسجل هذا). 3) 50 متر أقصى سرعة بالطريقة المطلوبة. 4) سجل الزمن لأقرب 0.01 ثانية، ويظل توقيت إلكتروني.',
       '1) Full warm-up with 2-3 fast build-ups. 2) Dive start from the block (or push start, and record which). 3) Swim 50 m all-out in the chosen stroke. 4) Record time to 0.01 s, electronic timing preferred.'
     ),
     equipment: EQ(POOL, ['مكعب بداية', 'Starting block'], WATCH),
@@ -375,7 +375,7 @@ const CYC = [
     sports: ['cycling', 'triathlon'],
     measures: L('القدرة الحرجة (الحد بين الشدة الثقيلة والقصوى) وسعة W\'', 'Critical power (heavy/severe boundary) and W\' capacity'),
     protocol: L(
-      '1) إحماء 15 دقيقة. 2) 3 دقائق أقصى جهد منتظم وسجل متوسط القدرة P3. 3) راحة 30 دقيقة سهل (أو في يوم تاني). 4) 12 دقيقة أقصى جهد وسجل P12. 5) CP = (P12×720 − P3×180) ÷ 540. 6) W\' (جول) = (P3 − CP) × 180.',
+      '1) إحماء 15 دقيقة. 2) 3 دقائق أقصى جهد منتظم وسجل متوسط القدرة P3. 3) راحة 30 دقيقة سهل (أو في يوم مجددًا). 4) 12 دقيقة أقصى جهد وسجل P12. 5) CP = (P12×720 − P3×180) ÷ 540. 6) W\' (جول) = (P3 − CP) × 180.',
       '1) 15 min warm-up. 2) 3 min all-out, evenly paced; record average power P3. 3) 30 min easy recovery (or another day). 4) 12 min all-out; record P12. 5) CP = (P12 x 720 - P3 x 180) / 540. 6) W\' (J) = (P3 - CP) x 180.'
     ),
     equipment: EQ(POWER),
@@ -811,7 +811,7 @@ const TEAM = [
     sports: ['football', 'futsal'],
     measures: L('دقة وسرعة التمرير تحت ضغط الوقت والقرار', 'Passing speed and accuracy under time and decision pressure'),
     protocol: L(
-      '1) جهّز الملعب بالمقاسات الموجودة في البروتوكول: مستطيل تمرير و4 بنشات أهداف ملونة. 2) اللاعب يمرر 16 تمريرة (8 قصيرة و8 طويلة) بترتيب عشوائي بيقوله المُختبر. 3) الزمن من أول تمريرة حتى لمس آخر كرة للهدف. 4) تُضاف ثوانٍ عقوبة (مثلاً: 5 ثوانٍ للكرة التي تفوت البنش أو تروح لهدف غلط، 3 ثوانٍ لو ما لمستش منطقة الهدف، 2 ثانية للمس الكرة باليد أو التمرير من خارج المنطقة، ثانية لكل ثانية فوق 43 ثانية)، وتُخصم ثانية لو الكرة لمست الشريط الذي في نصف الهدف. 5) النتيجة = الزمن + العقوبات.',
+      '1) جهّز الملعب بالمقاسات الموجودة في البروتوكول: مستطيل تمرير و4 بنشات أهداف ملونة. 2) اللاعب يمرر 16 تمريرة (8 قصيرة و8 طويلة) بترتيب عشوائي يقوله المُختبر. 3) الزمن من أول تمريرة حتى لمس آخر كرة للهدف. 4) تُضاف ثوانٍ عقوبة (مثلاً: 5 ثوانٍ للكرة التي تفوت البنش أو تروح لهدف غلط، 3 ثوانٍ لو ما لمستش منطقة الهدف، 2 ثانية للمس الكرة باليد أو التمرير من خارج المنطقة، ثانية لكل ثانية فوق 43 ثانية)، وتُخصم ثانية لو الكرة لمست الشريط الذي في نصف الهدف. 5) النتيجة = الزمن + العقوبات.',
       '1) Set up to the protocol dimensions: a passing area and four coloured target benches. 2) Player performs 16 passes (8 short, 8 long) in a random order called by the tester. 3) Time from the first pass until the last ball hits a target. 4) Add penalty seconds (e.g. 5 s for missing the bench or hitting the wrong one, 3 s for missing the target area, 2 s for handling the ball or passing outside the zone, 1 s per second over 43 s) and subtract 1 s for hitting the central target strip. 5) Score = time + penalties.'
     ),
     equipment: EQ(['4 بنشات أهداف أو ألواح ملونة', 'Four target benches or coloured boards'], CONES, WATCH, ['كور مقاس 5', 'Size 5 balls']),
@@ -960,7 +960,7 @@ const TEAM = [
     norms: [],
     source: 'Professional rugby union conditioning practice (New Zealand Rugby, RFU academies); practitioner-developed test with limited peer-reviewed norms',
     notes: L(
-      'لاعبو الرجبي المحترفين غالبًا بيخلصوه في حوالي 4:30-5:30، والظهيرين أسرع من المهاجمين. لازم اللاعب يعدي الخط بالرجل في كل لفّة.',
+      'لاعبو الرجبي المحترفين غالبًا يخلصوه في حوالي 4:30-5:30، والظهيرين أسرع من المهاجمين. لازم اللاعب يعدي الخط بالرجل في كل لفّة.',
       'Professional rugby players commonly finish in roughly 4:30-5:30, with backs faster than forwards. The player must cross each line with a foot at every turn.'
     )
   },
@@ -1020,7 +1020,7 @@ const TEAM = [
     norms: [],
     source: 'Lemmink KAPM, Elferink-Gemser MT, Visscher C (2004) Br J Sports Med 38:138-142',
     notes: L(
-      'في الدراسة الأصلية الاختبارين كانوا ثابتين (reliable) عند الناشئين وبيفرقوا بين مستويات اللعب.',
+      'في الدراسة الأصلية الاختبارين كانوا ثابتين (reliable) عند الناشئين ويفرقوا بين مستويات اللعب.',
       'In the original study both tests were reliable in youth players and discriminated between playing levels.'
     )
   },
@@ -1216,7 +1216,7 @@ const RACKET = [
     population: L('ناشئين 7-12 سنة (انتقاء المواهب)', 'Youth 7-12 years (talent identification)'),
     measures: L('التوافق بين العين واليد والإدراك الحركي', 'Eye-hand coordination and perceptual-motor skill'),
     protocol: L(
-      '1) اللاعب أمام ترابيزة تنس طاولة نصها مرفوع رأسي (أو حائط) على مسافة ثابتة. 2) يرمي كرة تنس طاولة بإيد ويلقطها بالإيد الثانية بعد ما تخبط في السطح، بالتبادل. 3) عدد اللقطات الصحيحة في 30 ثانية. 4) أفضل محاولة من 2.',
+      '1) اللاعب أمام ترابيزة تنس طاولة نصها مرفوع رأسي (أو حائط) على مسافة ثابتة. 2) يرمي كرة تنس طاولة بإيد ويلقطها بالإيد الثانية بعد أن تخبط في السطح، بالتبادل. 3) عدد اللقطات الصحيحة في 30 ثانية. 4) أفضل محاولة من 2.',
       '1) Player faces a table tennis table with one half folded vertical (or a wall) at a fixed distance. 2) Throw a table tennis ball with one hand and catch it with the other after it rebounds, alternating hands. 3) Count correct catches in 30 s. 4) Best of 2 trials.'
     ),
     equipment: EQ(['ترابيزة تنس طاولة', 'Table tennis table'], ['كور تنس طاولة', 'Table tennis balls'], WATCH),
@@ -1364,7 +1364,7 @@ const COMBAT = [
     sports: ['boxing', 'kickboxing', 'mma'],
     measures: L('معدل اللكمات والتحمل الخاص بالملاكمة', 'Punch output and boxing-specific endurance'),
     protocol: L(
-      '1) كيس ملاكمة (يفضل بحساسات أو عداد لكمات). 2) راوند 3 دقائق بأقصى معدل لكمات مع تقنية صحيحة (جاب-كروس-هوك). 3) سجل عدد اللكمات الكلي وكل دقيقة لوحدها. 4) ممكن تكرره 3 راوندات بدقيقة راحة لمحاكاة النزال.',
+      '1) كيس ملاكمة (يظل بحساسات أو عداد لكمات). 2) راوند 3 دقائق بأقصى معدل لكمات مع تقنية صحيحة (جاب-كروس-هوك). 3) سجل عدد اللكمات الكلي وكل دقيقة لوحدها. 4) ممكن تكرره 3 راوندات بدقيقة راحة لمحاكاة النزال.',
       '1) Punch bag (ideally with sensors or a punch counter). 2) 3-min round at maximal output with correct technique (jab-cross-hook). 3) Record total punches and punches per minute. 4) Optionally repeat 3 rounds with 1 min rest to simulate a bout.'
     ),
     equipment: EQ(['كيس ملاكمة', 'Punch bag'], ['جوانتي', 'Gloves'], ['عداد لكمات أو فيديو', 'Punch counter or video'], WATCH),
@@ -1672,7 +1672,7 @@ const OTHER = [
     norms: [],
     source: TOPS_SRC + '; FIG Age Group Development Programme',
     notes: L(
-      'البنود وطريقة التقييم بتتحدث كل كام سنة، فاستخدم دليل السنة الحالية للنقاط. البطارية تستخدم لاختيار الناشئات للمعسكرات القومية في أمريكا ومنها اتاخدت أفكار كثير لبرامج انتقاء في هؤلاء ثانية.',
+      'البنود وطريقة التقييم بتتحدث كل كم سنة، فاستخدم دليل السنة الحالية للنقاط. البطارية تستخدم لاختيار الناشئات للمعسكرات القومية في أمريكا ومنها اتاخدت أفكار كثير لبرامج انتقاء في هؤلاء ثانية.',
       'Items and scoring are updated periodically, so use the current manual for points. The battery selects young gymnasts for US national camps and has inspired talent programmes elsewhere.'
     )
   },

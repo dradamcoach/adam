@@ -211,7 +211,7 @@ function gymCombat(phase, prehab) {
 /* ---------- Recovery session ---------- */
 function recovery(extra) {
   return ses(T('استشفاء نشط ومرونة', 'Active recovery & mobility'),
-    T('تسريع الاستشفاء وتحسين المدى الحركي دون ما نزود التعب', 'Speed up recovery and restore range of motion without adding fatigue'),
+    T('تسريع الاستشفاء وتحسين المدى الحركي دون أن نزود التعب', 'Speed up recovery and restore range of motion without adding fatigue'),
     ['recovery', 'mobility', 'aerobic'], 3, 45, [
       tm('ex_stationary_bike', 1, '1', '25min', 'Z1-Z2', 'hr', undefined, T('دورة دموية تحمل التعب دون حمل', 'Flush circulation without adding load'), 'recovery'),
       mob('ad_foam_roller_thoracic_extension', { sets: 1, duration: '2min' }),

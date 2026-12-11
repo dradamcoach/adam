@@ -190,7 +190,7 @@ const P_MUSC_END = [
     unit: 's', better: 'higher',
     norms: [],
     source: 'McGill SM, Childs A, Liebenson C (1999) Arch Phys Med Rehabil 80:941-944; McGill SM (2016) Low Back Disorders, 3rd ed.',
-    notes: t('المهم هنا النسب ليس الأرقام لوحدها. نسب مرجعية لماكجيل: البطن ÷ الظهر أقل من 1.0 — الجانب اليمين ÷ الشمال بين 0.95 و1.05 — أي جانب ÷ الظهر أقل من 0.75. الخروج عن النسب هذه بيشير لعدم توازن مرتبط بآلام أسفل الظهر أكثر من الزمن المطلق.', 'The ratios matter more than the raw times. McGill reference ratios: flexor ÷ extensor below 1.0; right ÷ left side bridge between 0.95 and 1.05; either side bridge ÷ extensor below 0.75. Imbalanced ratios relate to low-back trouble more than absolute times do.')
+    notes: t('المهم هنا النسب ليس الأرقام لوحدها. نسب مرجعية لماكجيل: البطن ÷ الظهر أقل من 1.0 — الجانب اليمين ÷ الشمال بين 0.95 و1.05 — أي جانب ÷ الظهر أقل من 0.75. الخروج عن النسب هذه يشير لعدم توازن مرتبط بآلام أسفل الظهر أكثر من الزمن المطلق.', 'The ratios matter more than the raw times. McGill reference ratios: flexor ÷ extensor below 1.0; right ÷ left side bridge between 0.95 and 1.05; either side bridge ÷ extensor below 0.75. Imbalanced ratios relate to low-back trouble more than absolute times do.')
   },
   {
     id: 'ts_wall_sit',
@@ -222,7 +222,7 @@ const P_MUSC_END = [
     category: 'muscular_endurance', sports: ['all'],
     population: t('الأطفال والناشئين والمبتدئين', 'Children, youth and beginners'),
     measures: t('التحمل الثابت لعضلات الذراع والكتف', 'Isometric endurance of the arm and shoulder muscles'),
-    protocol: t('1) مسكة أمامية بعرض الكتف. 2) بمساعدة (سلم أو مساعد) اصعد حتى الذقن فوق البار والكوع مثني بالكامل. 3) ابدأ الساعة عندما يسيب المساعدة. 4) اثبت والدقن فوق البار دون ما تسند الذقن عليه. 5) النهاية عندما الذقن تنزل تحت مستوى البار. (في يوروفيت اسمه Bent arm hang ويتقاس بنفس الطريقة.)', '1) Overhand grip, shoulder-width. 2) With help (step or partner) get the chin above the bar with elbows fully flexed. 3) Start timing when support is removed. 4) Hold with the chin above the bar without resting it on the bar. 5) Stop when the chin drops below the bar. (Eurofit calls this the bent arm hang, measured the same way.)'),
+    protocol: t('1) مسكة أمامية بعرض الكتف. 2) بمساعدة (سلم أو مساعد) اصعد حتى الذقن فوق البار والكوع مثني بالكامل. 3) ابدأ الساعة عندما يسيب المساعدة. 4) اثبت والدقن فوق البار دون أن تسند الذقن عليه. 5) النهاية عندما الذقن تنزل تحت مستوى البار. (في يوروفيت اسمه Bent arm hang ويتقاس بنفس الطريقة.)', '1) Overhand grip, shoulder-width. 2) With help (step or partner) get the chin above the bar with elbows fully flexed. 3) Start timing when support is removed. 4) Hold with the chin above the bar without resting it on the bar. 5) Stop when the chin drops below the bar. (Eurofit calls this the bent arm hang, measured the same way.)'),
     equipment: eq('pullbar', 'stopwatch'),
     unit: 's', better: 'higher',
     norms: [],
@@ -279,7 +279,7 @@ const P_BALANCE = [
     name: t('الوقوف على رجل واحدة (عيون مفتوحة ومقفولة)', 'Single-leg stance (eyes open and closed)'),
     category: 'balance', sports: ['all'],
     measures: t('التوازن الثابت على رجل واحدة — مؤشر صحي مهم مع التقدم في السن', 'Static single-leg balance — an important health marker with ageing'),
-    protocol: t('1) حافي، الذراعين متشابكين على الصدر أو على الوسط. 2) ارفع رجل (دون ما تلمس الرجل الواقفة). 3) ابدأ الساعة عندما الرجل تترفع، واثبت حتى 45 ثانية أو 60 ثانية حسب البروتوكول. 4) النهاية: الرجل المرفوعة تلمس الأرض أو الرجل الواقفة، القدم الواقفة تتحرك، الذراعين تتفك، أو العينين تتفتح في نسخة العين المقفولة. 5) 3 محاولات لكل حالة وسجّل الأحسن.', '1) Barefoot, arms crossed over the chest or on the hips. 2) Lift one foot without touching the standing leg. 3) Start timing when the foot leaves the floor; maximum 45 or 60 s per protocol. 4) Stop when the lifted foot touches the floor or the standing leg, the standing foot moves, the arms uncross, or the eyes open in the eyes-closed version. 5) Three trials per condition; record the best.'),
+    protocol: t('1) حافي، الذراعين متشابكين على الصدر أو على الوسط. 2) ارفع رجل (دون أن تلمس الرجل الواقفة). 3) ابدأ الساعة عندما الرجل تترفع، واثبت حتى 45 ثانية أو 60 ثانية حسب البروتوكول. 4) النهاية: الرجل المرفوعة تلمس الأرض أو الرجل الواقفة، القدم الواقفة تتحرك، الذراعين تتفك، أو العينين تتفتح في نسخة العين المقفولة. 5) 3 محاولات لكل حالة وسجّل الأحسن.', '1) Barefoot, arms crossed over the chest or on the hips. 2) Lift one foot without touching the standing leg. 3) Start timing when the foot leaves the floor; maximum 45 or 60 s per protocol. 4) Stop when the lifted foot touches the floor or the standing leg, the standing foot moves, the arms uncross, or the eyes open in the eyes-closed version. 5) Three trials per condition; record the best.'),
     equipment: eq('stopwatch'),
     unit: 's', better: 'higher',
     norms: [
@@ -356,12 +356,12 @@ const P_MOVEMENT = [
     name: t('تقييم السكوات فوق الرأس (OHSA)', 'Overhead squat assessment (OHSA)'),
     category: 'movement', sports: ['all'],
     measures: t('التعويضات الحركية في السلسلة الحركية كلها أثناء السكوات', 'Movement compensations across the kinetic chain during a squat'),
-    protocol: t('1) حافي، القدمين بعرض الكتف ومتجهين للأمام. 2) الذراعين مفرودين فوق الرأس في خط الجسم. 3) 5 تكرارات سكوات لارتفاع كرسي تقريبًا بسرعة عادية. 4) صوّر من أمام ومن الجنب. 5) لاحظ: القدم تلف للخارج أو القوس بيسقط، الركبة تدخل للداخل (Valgus)، ميل الجذع للأمام زيادة، تقوس أسفل الظهر، الذراعين يقعوا للأمام، ونقل الوزن لجنب.', '1) Barefoot, feet shoulder-width and pointing forward. 2) Arms straight overhead in line with the trunk. 3) Five squats to about chair height at a normal pace. 4) Film from the front and side. 5) Look for: feet turning out or arches collapsing, knees moving in (valgus), excessive forward lean, low-back arching, arms falling forward, and weight shifting to one side.'),
+    protocol: t('1) حافي، القدمين بعرض الكتف ومتجهين للأمام. 2) الذراعين مفرودين فوق الرأس في خط الجسم. 3) 5 تكرارات سكوات لارتفاع كرسي تقريبًا بسرعة عادية. 4) صوّر من أمام ومن الجنب. 5) لاحظ: القدم تلف للخارج أو القوس يسقط، الركبة تدخل للداخل (Valgus)، ميل الجذع للأمام زيادة، تقوس أسفل الظهر، الذراعين يقعوا للأمام، ونقل الوزن لجنب.', '1) Barefoot, feet shoulder-width and pointing forward. 2) Arms straight overhead in line with the trunk. 3) Five squats to about chair height at a normal pace. 4) Film from the front and side. 5) Look for: feet turning out or arches collapsing, knees moving in (valgus), excessive forward lean, low-back arching, arms falling forward, and weight shifting to one side.'),
     equipment: eq('dowel', 'camera'),
     unit: 'points', better: 'lower',
     norms: [],
     source: 'Clark MA, Lucett SC (2010) NASM Essentials of Corrective Exercise Training; National Academy of Sports Medicine',
-    notes: t('تقييم وصفي مفيهوش معايير رقمية معتمدة. ممكن تسجل عدد التعويضات الملحوظة (كل تعويض = نقطة) للمتابعة. كل تعويض بيشير لعضلات مشدودة أو ضعيفة محتملة (مثلًا دخول الركبة: ضعف العضلة الألوية الوسطى وشد المقربة)، لكن هذا افتراض يجب أن يتأكد باختبارات ثانية.', 'A descriptive assessment without validated numerical norms. You can count observed compensations (one point each) for tracking. Each compensation suggests possible tight or weak muscles (e.g. knee valgus: weak gluteus medius, tight adductors), but these are hypotheses to confirm with other tests.')
+    notes: t('تقييم وصفي مفيهوش معايير رقمية معتمدة. ممكن تسجل عدد التعويضات الملحوظة (كل تعويض = نقطة) للمتابعة. كل تعويض يشير لعضلات مشدودة أو ضعيفة محتملة (مثلًا دخول الركبة: ضعف العضلة الألوية الوسطى وشد المقربة)، لكن هذا افتراض يجب أن يتأكد باختبارات ثانية.', 'A descriptive assessment without validated numerical norms. You can count observed compensations (one point each) for tracking. Each compensation suggests possible tight or weak muscles (e.g. knee valgus: weak gluteus medius, tight adductors), but these are hypotheses to confirm with other tests.')
   },
   {
     id: 'ts_single_leg_squat',
@@ -450,12 +450,12 @@ const P_REACTION = [
     name: t('حائط رد الفعل (Batak)', 'Batak / wall reaction board'),
     category: 'reaction', sports: ['all'],
     measures: t('سرعة رد الفعل البصري الحركي والتوافق بين العين والإيد ومجال الرؤية الجانبي', 'Visual-motor reaction speed, hand-eye coordination and peripheral awareness'),
-    protocol: t('1) اضبط ارتفاع اللوحة بحيث مركزها في مستوى الكتف، والمختبَر واقف على مسافة ثابتة يقدر يوصل منها لكل الأضواء. 2) اختار وضع ثابت (الشائع: 60 ثانية والضوء يفضل منور حتى يتضرب). 3) مع البداية اضرب كل ضوء ينور بأسرع ما يمكن بأي يد. 4) سجّل عدد الإصابات (وفي بعض الأوضاع متوسط زمن رد الفعل). 5) محاولة تعريفية ومحاولة أو اثنين مسجلين.', '1) Set the board so its centre is at shoulder height, with the subject at a fixed distance from which every light is reachable. 2) Choose a fixed mode (commonly 60 s, with each light staying on until hit). 3) On start, strike each light as it comes on as fast as possible with either hand. 4) Record the number of hits (some modes also give mean reaction time). 5) One familiarisation and one or two recorded trials.'),
+    protocol: t('1) اضبط ارتفاع اللوحة بحيث مركزها في مستوى الكتف، والمختبَر واقف على مسافة ثابتة يقدر يوصل منها لكل الأضواء. 2) اختار وضع ثابت (الشائع: 60 ثانية والضوء يظل منور حتى يتضرب). 3) مع البداية اضرب كل ضوء ينور بأسرع ما يمكن بأي يد. 4) سجّل عدد الإصابات (وفي بعض الأوضاع متوسط زمن رد الفعل). 5) محاولة تعريفية ومحاولة أو اثنين مسجلين.', '1) Set the board so its centre is at shoulder height, with the subject at a fixed distance from which every light is reachable. 2) Choose a fixed mode (commonly 60 s, with each light staying on until hit). 3) On start, strike each light as it comes on as fast as possible with either hand. 4) Record the number of hits (some modes also give mean reaction time). 5) One familiarisation and one or two recorded trials.'),
     equipment: eq('batak'),
     unit: 'score', better: 'higher',
     norms: [],
     source: 'Batak manufacturer protocols (Quotronics); used in motorsport and team-sport testing',
-    notes: t('لا يوجد جداول معتمدة بالسن أو الجنس، والأرقام المتداولة على النت مرتبطة بموديل الجهاز ووضعه. قارن الشخص بنفسه على نفس الجهاز ونفس الوضع. التعلم يحسّن النتيجة بسرعة في أول كام مرة، فاعمل جلسات تعريف قبل ما تعتمد على رقم مرجعي.', 'There are no accepted age or sex tables, and figures quoted online are tied to the device model and mode. Compare the person with themself on the same device and mode. Learning improves scores quickly over the first few sessions, so familiarise before setting a baseline.')
+    notes: t('لا يوجد جداول معتمدة بالسن أو الجنس، والأرقام المتداولة على النت مرتبطة بموديل الجهاز ووضعه. قارن الشخص بنفسه على نفس الجهاز ونفس الوضع. التعلم يحسّن النتيجة بسرعة في أول كم مرة، فاعمل جلسات تعريف قبل أن تعتمد على رقم مرجعي.', 'There are no accepted age or sex tables, and figures quoted online are tied to the device model and mode. Compare the person with themself on the same device and mode. Learning improves scores quickly over the first few sessions, so familiarise before setting a baseline.')
   },
   {
     id: 'ts_plate_tapping',

@@ -50,7 +50,7 @@ const P_RACKET = [
     s('key_rules',
       i('الإرسال', 'Service', 'إرسالتين؛ يجب أن تنزل الكرة في مربع الإرسال القطري؛ لمس الشبكة ونزولها صح = إعادة (Let)', 'Two serves; ball must land in the diagonal service box; a serve clipping the net and landing in is a let'),
       i('خطأ القدم', 'Foot fault', 'لمس خط النهاية أو داخل الملعب قبل ضرب الكرة = خطأ', 'Touching the baseline or court before striking the ball is a fault'),
-      i('خسارة النقطة', 'Losing a point', 'ارتداد الكرة مرتين، لمس الشبكة باللاعب أو المضرب، ضرب الكرة قبل ما تعدي الشبكة، أو ضرب الكرة مرتين عمدًا', 'Double bounce, touching the net with body or racket, volleying before the ball crosses the net, or deliberate double hit'),
+      i('خسارة النقطة', 'Losing a point', 'ارتداد الكرة مرتين، لمس الشبكة باللاعب أو المضرب، ضرب الكرة قبل أن تعدي الشبكة، أو ضرب الكرة مرتين عمدًا', 'Double bounce, touching the net with body or racket, volleying before the ball crosses the net, or deliberate double hit'),
       i('الكرة على الخط', 'Line calls', 'الكرة التي تلمس الخط تعتبر داخل الملعب', 'A ball touching the line is in'))
   ),
 
@@ -81,7 +81,7 @@ const P_RACKET = [
     s('key_rules',
       i('الإرسال', 'Service', 'الكرة على كف مفتوح، ترتفع 16 سم على الأقل رأسيًا، وتتضرب خلف خط النهاية وفوق مستوى الطاولة ومن غير ما تستخبى عن المستقبل', 'Ball on an open palm, tossed at least 16 cm vertically, struck behind the end line and above table level without being hidden from the receiver'),
       i('الإعادة (Let)', 'Let', 'إرسال يلمس الشبكة وينزل صح = إعادة', 'A serve touching the net and landing correctly is a let'),
-      i('خسارة النقطة', 'Losing a point', 'تحريك الطاولة، لمس الشبكة، وضع اليد الحرة على الطاولة، أو ضرب الكرة قبل ما ترتد على جهتك', 'Moving the table, touching the net, free hand on the table, or volleying the ball before it bounces on your side'),
+      i('خسارة النقطة', 'Losing a point', 'تحريك الطاولة، لمس الشبكة، وضع اليد الحرة على الطاولة، أو ضرب الكرة قبل أن ترتد على جهتك', 'Moving the table, touching the net, free hand on the table, or volleying the ball before it bounces on your side'),
       i('الزوجي', 'Doubles', 'الإرسال من المنتصف اليمين للنص اليمين قطريًا، وكل لاعب يضرب بالتبادل مع زميله', 'Serve from right half to right half diagonally; partners strike alternately'))
   ),
 
@@ -108,7 +108,7 @@ const P_RACKET = [
       i('الماسترز', 'Masters', 'من 35 سنة بفئات كل 5 سنين', 'From 35 in 5-year bands')),
     s('key_rules',
       i('الإرسال الصحيح', 'Legal serve', 'قدم على الأقل جوة مربع الإرسال، الكرة تلمس الحائط الأمامي فوق خط الإرسال وتنزل في الربع الخلفي المقابل', 'At least one foot inside the service box; ball hits the front wall above the service line and lands in the opposite back quarter'),
-      i('الضربة الصحيحة', 'Good return', 'الكرة يجب أن توصل الحائط الأمامي فوق التن قبل ما تلمس الأرض، ومسموح ترتد مرة واحدة فقط', 'The ball must reach the front wall above the tin before touching the floor, with at most one bounce'),
+      i('الضربة الصحيحة', 'Good return', 'الكرة يجب أن توصل الحائط الأمامي فوق التن قبل أن تلمس الأرض، ومسموح ترتد مرة واحدة فقط', 'The ball must reach the front wall above the tin before touching the floor, with at most one bounce'),
       i('الإعاقة (Let / Stroke)', 'Interference (Let / Stroke)', 'يجب أن تفسح للمنافس طريق مباشر للكرة ومساحة للضرب: إعاقة بسيطة = إعادة، إعاقة تمنع ضربة فائزة = نقطة (Stroke)، ولو اللاعب مكانش سيقدر يلعبها = لا إعادة', 'You must give the opponent direct access and room to swing: minor interference = let, interference preventing a winning shot = stroke, no genuine attempt possible = no let'),
       i('السلوك', 'Conduct', 'إنذار، ثم نقطة، ثم شوط، ثم المباراة حسب خطورة المخالفة', 'Warning, then stroke, then game, then match depending on severity'))
   ),
@@ -119,7 +119,7 @@ const P_RACKET = [
       i('خطوط الإرسال', 'Service lines', 'خط الإرسال القصير على بُعد 1.98 م من الشبكة؛ خط الإرسال الطويل في الزوجي على بُعد 0.76 م جوة خط النهاية', 'Short service line 1.98 m from the net; doubles long service line 0.76 m inside the back boundary'),
       i('ارتفاع الشبكة', 'Net height', '1.524 م في المنتصف و1.55 م عند القوائم', '1.524 m at the centre and 1.55 m at the posts'),
       i('الشبكة والقوائم', 'Net & posts', 'عمق الشبكة 760 مم، والقوائم بتتحط على خطوط جانب الزوجي', 'Net depth 760 mm; posts stand on the doubles sidelines'),
-      i('الخطوط', 'Lines', 'عرضها 40 مم، والخط جزء من المنطقة التي بيحددها', '40 mm wide, forming part of the area they bound')),
+      i('الخطوط', 'Lines', 'عرضها 40 مم، والخط جزء من المنطقة التي يحددها', '40 mm wide, forming part of the area they bound')),
     s('equipment',
       i('الريشة', 'Shuttlecock', '16 ريشة مثبتة في قاعدة فلين؛ وزن 4.74-5.50 جم', '16 feathers fixed in a cork base; mass 4.74-5.50 g'),
       i('مقاسات الريشة', 'Shuttle dimensions', 'طول الريش 62-70 مم، قطر دايرة الأطراف 58-68 مم، قطر القاعدة 25-28 مم', 'Feather length 62-70 mm, tip circle 58-68 mm, base diameter 25-28 mm'),
@@ -166,7 +166,7 @@ const P_RACKET = [
       i('الفئات', 'Divisions', 'رجال، سيدات، ومختلط', 'Men, women and mixed')),
     s('key_rules',
       i('الإرسال', 'Service', 'من تحت: الكرة ترتد خلف خط الإرسال وتتضرب عند مستوى الوسط أو تحته، وتنزل في مربع الإرسال القطري؛ محاولتين', 'Underhand: bounce behind the service line, strike at or below waist height, land in the diagonal service box; two attempts'),
-      i('الإرسال على الشبك', 'Serve into the mesh', 'لو الكرة المُرسلة لمست الشبك بعد ما ترتد = خطأ؛ لو لمست الزجاج = صح', 'A serve touching the mesh after the bounce is a fault; touching the glass is good'),
+      i('الإرسال على الشبك', 'Serve into the mesh', 'لو الكرة المُرسلة لمست الشبك بعد أن ترتد = خطأ؛ لو لمست الزجاج = صح', 'A serve touching the mesh after the bounce is a fault; touching the glass is good'),
       i('الحيطان', 'Walls', 'الكرة يجب أن تنزل على أرض المنافس الأول قبل أي حائط، وبعدها ينفع تتلعب بعد ارتدادها من الحيطان', 'The ball must bounce on the opponent\'s floor before any wall; afterwards it may be played off the walls'),
       i('اللعب من الحائط بتاعتك', 'Using your own wall', 'مسموح تضرب الكرة على حيطتك لكي ترجع للمنافس', 'You may hit the ball against your own walls to return it'))
   ),

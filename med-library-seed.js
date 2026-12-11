@@ -21,7 +21,7 @@ export const MED_LIBRARY_SEED = [
     category: 'condition',
     title: 'الفرق بين الشد والالتواء والكسر',
     titleEn: 'The difference between a strain, a sprain, and a fracture',
-    body: 'الشد (Strain) إصابة في العضلة أو الوتر بسبب تمدد أو انقباض مفاجئ زيادة عن طاقته. الالتواء (Sprain) إصابة في الرباط الذي يربط بين عظمتين، وغالبًا تحدث بسبب حركة مفاجئة أو التواء في المفصل. الكسر إصابة في العظم نفسه، وممكن يكون كسر كامل أو شعري (إجهاد).\n\nالثلاثة بيشتركوا في ألم وتورم واحمرار محتمل، لكن درجة الخطورة وطريقة التعامل تختلف تمامًا، وهذا الذي يجعل التقييم من طبيب عظام مهم قبل ما نقرر العميل يرجع يتمرن ولا لأ.',
+    body: 'الشد (Strain) إصابة في العضلة أو الوتر بسبب تمدد أو انقباض مفاجئ زيادة عن طاقته. الالتواء (Sprain) إصابة في الرباط الذي يربط بين عظمتين، وغالبًا تحدث بسبب حركة مفاجئة أو التواء في المفصل. الكسر إصابة في العظم نفسه، وممكن يكون كسر كامل أو شعري (إجهاد).\n\nالثلاثة يشتركوا في ألم وتورم واحمرار محتمل، لكن درجة الخطورة وطريقة التعامل تختلف تمامًا، وهذا الذي يجعل التقييم من طبيب عظام مهم قبل أن نقرر العميل يرجع يتمرن ولا لأ.',
     bodyEn: 'A strain is an injury to a muscle or tendon caused by a sudden stretch or contraction beyond its capacity. A sprain is an injury to a ligament connecting two bones, usually from a sudden movement or a twist at the joint. A fracture is an injury to the bone itself, which can be a complete break or a hairline (stress) fracture.\n\nAll three can involve pain, swelling, and possible redness, but their severity and management differ completely — which is why an orthopedic evaluation matters before deciding whether a client is cleared to return to training.'
   },
   {
@@ -51,7 +51,7 @@ export const MED_LIBRARY_SEED = [
   {
     specialty: 'ortho',
     category: 'education',
-    title: 'إمتى يجب أن تروح لطبيب عظام؟',
+    title: 'متى يجب أن تروح لطبيب عظام؟',
     titleEn: 'When should you see an orthopedic doctor?',
     body: 'ليس كل ألم عضلي محتاج طبيب عظام فورًا، لكن فيه علامات تستاهل تقييم متخصص: ألم مستمر أكثر من أسبوعين دون تحسن، تورم أو تغيّر واضح في شكل المفصل، إحساس بعدم ثبات أو "طقطقة" مؤلمة في المفصل، أو ألم يمنعك تحمل وزنك بشكل طبيعي.\n\nلو حصل أي من علامات الخطر الموجودة فوق في المكتبة (مثل العجز الكامل عن تحميل الوزن بعد إصابة مباشرة) الأمر ليس محتاج تفكير — روح فورًا.',
     bodyEn: 'Not every muscle ache needs an orthopedic doctor right away, but some signs are worth a specialist evaluation: pain lasting more than two weeks without improvement, visible swelling or a change in the joint\'s shape, a feeling of instability or a painful "clicking" in the joint, or pain that prevents normal weight-bearing.\n\nIf any of the red-flag signs elsewhere in this library appear (such as a complete inability to bear weight after a direct injury), there is no need to think it over — seek care immediately.'
@@ -61,17 +61,17 @@ export const MED_LIBRARY_SEED = [
   {
     specialty: 'radiology',
     category: 'imaging',
-    title: 'الأشعة السينية (X-ray) — إمتى تستخدم؟',
+    title: 'الأشعة السينية (X-ray) — متى تستخدم؟',
     titleEn: 'X-ray — when is it used?',
-    body: 'الأشعة السينية أسرع وأرخص وسيلة تصوير، وبتبان بيها العظام بوضوح، فهي الاختيار الأول عندما يكون فيه شك في كسر. ليس تبيّن تفاصيل الأنسجة الرخوة مثل الأربطة والأوتار والغضاريف بنفس الوضوح.\n\nلو الأشعة السينية طلعت سليمة لكن الألم مستمر، هذا ليس معناه إن لا يوجد إصابة — يمكن يكون فيه إصابة في نسيج رخو محتاجة نوع تصوير تاني مثل الرنين المغناطيسي.',
+    body: 'الأشعة السينية أسرع وأرخص وسيلة تصوير، وبتبان بيها العظام بوضوح، فهي الاختيار الأول عندما يكون فيه شك في كسر. ليس تبيّن تفاصيل الأنسجة الرخوة مثل الأربطة والأوتار والغضاريف بنفس الوضوح.\n\nلو الأشعة السينية طلعت سليمة لكن الألم مستمر، هذا ليس معناه إن لا يوجد إصابة — يمكن يكون فيه إصابة في نسيج رخو محتاجة نوع تصوير مجددًا مثل الرنين المغناطيسي.',
     bodyEn: 'X-ray is the fastest and cheapest imaging option and shows bone clearly, making it the first choice when a fracture is suspected. It does not show soft-tissue detail — ligaments, tendons, cartilage — with the same clarity.\n\nIf an X-ray comes back clear but the pain persists, that does not mean there is no injury — there may be a soft-tissue injury that needs a different imaging type, such as an MRI.'
   },
   {
     specialty: 'radiology',
     category: 'imaging',
-    title: 'الرنين المغناطيسي (MRI) — إمتى بيتطلب؟',
+    title: 'الرنين المغناطيسي (MRI) — متى بيتطلب؟',
     titleEn: 'MRI — when is it needed?',
-    body: 'الرنين المغناطيسي يعطي تفاصيل دقيقة جدًا عن الأنسجة الرخوة: الأربطة، الأوتار، الغضاريف، والعضلات، وهذا الذي بيخليه الاختيار الأساسي في إصابات مثل تمزق الرباط الصليبي أو مشاكل الكفة المدورة أو الغضروف الهلالي بالركبة.\n\nلا ياخد أشعة مؤيّنة (ليست مثل X-ray أو CT)، لكن يأخذ وقت أطول في الجلسة، وممكن لا يكون مناسب لبعض الحالات (مثل وجود أجسام معدنية معينة بالجسم) — القرار هذا يتاخد مع الطبيب المعالج.',
+    body: 'الرنين المغناطيسي يعطي تفاصيل دقيقة جدًا عن الأنسجة الرخوة: الأربطة، الأوتار، الغضاريف، والعضلات، وهذا الذي يخليه الاختيار الأساسي في إصابات مثل تمزق الرباط الصليبي أو مشاكل الكفة المدورة أو الغضروف الهلالي بالركبة.\n\nلا يأخذ أشعة مؤيّنة (ليست مثل X-ray أو CT)، لكن يأخذ وقت أطول في الجلسة، وممكن لا يكون مناسب لبعض الحالات (مثل وجود أجسام معدنية معينة بالجسم) — القرار هذا يتاخد مع الطبيب المعالج.',
     bodyEn: 'MRI gives very detailed images of soft tissue: ligaments, tendons, cartilage, and muscle, which is why it is the primary choice for injuries such as an ACL tear, rotator cuff problems, or a torn meniscus in the knee.\n\nIt does not use ionizing radiation (unlike X-ray or CT), but the scan takes longer, and it may not be suitable for some cases (such as certain metal implants in the body) — that decision is made with the treating physician.'
   },
   {
@@ -129,7 +129,7 @@ export const MED_LIBRARY_SEED = [
     category: 'education',
     title: 'أهمية إبلاغ فريقك الطبي بكل شيء بتاخدها',
     titleEn: 'Why it matters to tell your medical team everything you take',
-    body: 'كثير من الرياضيين ياخدوا أدوية أو مكملات دون ما يبلّغوا مدربهم أو الفريق الطبي المسؤول عنهم، فاكرين أنها شيء بسيطة أو مالهاش علاقة بالتمرين. لكن أي دواء أو مكمّل ممكن يأثر على قرارات التأهيل، توقيت التمرين، أو حتى نتيجة فحص منشطات لو الرياضي يلعب في مسابقات رسمية.\n\nقاعدة بسيطة: أي شيء بتاخدها بانتظام — دواء، مكمّل، أو حتى فيتامين — يجب أن يعرفها فريقك الطبي على المنصة.',
+    body: 'كثير من الرياضيين يأخذوا أدوية أو مكملات دون أن يبلّغوا مدربهم أو الفريق الطبي المسؤول عنهم، فاكرين أنها شيء بسيطة أو مالهاش علاقة بالتمرين. لكن أي دواء أو مكمّل ممكن يأثر على قرارات التأهيل، توقيت التمرين، أو حتى نتيجة فحص منشطات لو الرياضي يلعب في مسابقات رسمية.\n\nقاعدة بسيطة: أي شيء بتاخدها بانتظام — دواء، مكمّل، أو حتى فيتامين — يجب أن يعرفها فريقك الطبي على المنصة.',
     bodyEn: 'Many athletes take medications or supplements without telling their coach or the medical team responsible for them, assuming it is minor or unrelated to training. But any medication or supplement can affect rehab decisions, training timing, or even a doping test result if the athlete competes in official events.\n\nSimple rule: anything you take regularly — medication, supplement, or even a vitamin — should be known to your medical team on the platform.'
   },
 
@@ -153,7 +153,7 @@ export const MED_LIBRARY_SEED = [
   {
     specialty: 'physio',
     category: 'education',
-    title: 'الإطالة مقابل التقوية — إمتى تحتاج كل واحدة؟',
+    title: 'الإطالة مقابل التقوية — متى تحتاج كل واحدة؟',
     titleEn: 'Stretching versus strengthening — when do you need each?',
     body: 'الإطالة تساعد على تحسين مدى الحركة والمرونة، ومفيدة كجزء من الإحماء أو التهدئة، لكنها لوحدها ليس كافية لعلاج ضعف عضلي أو منع إصابة متكررة. التقوية هي التي تبني قدرة العضلة والوتر على تحمل الحمل بمرور الوقت وتقلل خطر تكرار الإصابة.\n\nالبرنامج المتوازن يجمع الاثنين حسب احتياج الحالة، ليست نوع واحد فقط — والتقييم المهني هو الذي يحدد النسبة المناسبة لكل رياضي.',
     bodyEn: 'Stretching helps improve range of motion and flexibility and is useful as part of a warm-up or cool-down, but on its own it is not enough to treat muscle weakness or prevent a repeat injury. Strengthening is what builds the muscle and tendon\'s capacity to tolerate load over time and reduces the risk of re-injury.\n\nA balanced program combines both according to the case\'s needs, not just one — and a professional assessment is what determines the right mix for each athlete.'
@@ -197,7 +197,7 @@ export const MED_LIBRARY_SEED = [
     category: 'education',
     title: 'الوقاية من تكرار الإصابة',
     titleEn: 'Preventing repeat injuries',
-    body: 'أكثر من نصف إصابات الرياضيين تكون إصابات متكررة لنفس المنطقة، غالبًا بسبب الرجوع للتمرين بدري قبل اكتمال القوة والتحكم الحركي الكامل. من أهم عوامل الوقاية: برنامج تقوية وقائي مستمر (ليس فقط بعد الإصابة)، إحماء منظم قبل كل تمرين، إدارة حمل التدريب بشكل تدريجي بدون قفزات مفاجئة، والاهتمام بالنوم والتغذية كجزء أساسي من التعافي.\n\nمتابعة دورية مع أخصائي التأهيل حتى بعد التعافي الكامل تساعد في اكتشاف أي ضعف متبقي قبل ما يتحول لإصابة جديدة.',
+    body: 'أكثر من نصف إصابات الرياضيين تكون إصابات متكررة لنفس المنطقة، غالبًا بسبب الرجوع للتمرين بدري قبل اكتمال القوة والتحكم الحركي الكامل. من أهم عوامل الوقاية: برنامج تقوية وقائي مستمر (ليس فقط بعد الإصابة)، إحماء منظم قبل كل تمرين، إدارة حمل التدريب بشكل تدريجي بدون قفزات مفاجئة، والاهتمام بالنوم والتغذية كجزء أساسي من التعافي.\n\nمتابعة دورية مع أخصائي التأهيل حتى بعد التعافي الكامل تساعد في اكتشاف أي ضعف متبقي قبل أن يتحول لإصابة جديدة.',
     bodyEn: 'More than half of athletic injuries are repeat injuries to the same area, often because of returning to training early, before strength and full motor control are complete. Key prevention factors include an ongoing preventive strengthening program (not just after an injury), a structured warm-up before every session, gradually managing training load without sudden jumps, and treating sleep and nutrition as an essential part of recovery.\n\nRegular follow-up with a rehab specialist even after full recovery helps catch any remaining weakness before it turns into a new injury.'
   },
 
@@ -205,7 +205,7 @@ export const MED_LIBRARY_SEED = [
   {
     specialty: 'sports_medicine',
     category: 'education',
-    title: 'دور طبيب الطب الرياضي — إمتى نلجأ له تحديدًا؟',
+    title: 'دور طبيب الطب الرياضي — متى نلجأ له تحديدًا؟',
     titleEn: 'The role of a sports medicine doctor — when exactly do you need one?',
     body: 'طبيب الطب الرياضي متخصص في الحالات التي تحدث بسبب أو أثناء ممارسة الرياضة، ويشوف الصورة الكاملة للرياضي: الإصابة، الحمل التدريبي، الأداء، والحالة العامة مع بعض — ليس فقط المنطقة المصابة مثل طبيب العظام، ولا الجانب الحركي فقط مثل أخصائي التأهيل.\n\nيكون الاختيار المناسب عندما يكون فيه أكثر من عامل مؤثر في نفس الوقت — مثل رياضي بيعاني من إصابات متكررة، هبوط في الأداء مع تعب عام، أو شيء لتقييم شامل قبل موسم أو مسابقة مهمة.',
     bodyEn: 'A sports medicine doctor specializes in conditions caused by or occurring during sport, and looks at the athlete\'s full picture together: the injury, training load, performance, and overall health — not just the injured area like an orthopedist, or just the movement side like a rehab specialist.\n\nThey are the right choice when more than one factor is at play at once — such as an athlete with recurring injuries, a performance drop combined with general fatigue, or a need for a comprehensive assessment before an important season or competition.'
@@ -215,7 +215,7 @@ export const MED_LIBRARY_SEED = [
     category: 'protocol',
     title: 'الفحص الطبي الدوري قبل الموسم الرياضي (PPE)',
     titleEn: 'The pre-participation examination (PPE) before a sports season',
-    body: 'الفحص الطبي قبل الموسم (Pre-participation Examination) فحص شامل يتعمل قبل ما الرياضي يبدأ موسم تدريبي أو تنافسي جديد، ويشمل عادة: التاريخ المرضي والعائلي، فحص القلب والأوعية الدموية، فحص الجهاز الحركي (المفاصل والعضلات)، وأحيانًا تقييم للياقة العامة حسب نوع الرياضة.\n\nهدفه الأساسي اكتشاف أي عامل خطورة (مثل مشكلة قلبية غير معروفة أو ضعف عضلي غير متوازن) قبل ما يتحول لمشكلة أثناء المجهود الشديد، ومفروض يتكرر بشكل دوري ليس مرة واحدة فقط.',
+    body: 'الفحص الطبي قبل الموسم (Pre-participation Examination) فحص شامل يتعمل قبل أن الرياضي يبدأ موسم تدريبي أو تنافسي جديد، ويشمل عادة: التاريخ المرضي والعائلي، فحص القلب والأوعية الدموية، فحص الجهاز الحركي (المفاصل والعضلات)، وأحيانًا تقييم للياقة العامة حسب نوع الرياضة.\n\nهدفه الأساسي اكتشاف أي عامل خطورة (مثل مشكلة قلبية غير معروفة أو ضعف عضلي غير متوازن) قبل أن يتحول لمشكلة أثناء المجهود الشديد، ومفروض يتكرر بشكل دوري ليس مرة واحدة فقط.',
     bodyEn: 'The pre-participation examination is a comprehensive check done before an athlete starts a new training or competitive season, and it usually includes personal and family medical history, a cardiovascular exam, a musculoskeletal exam (joints and muscles), and sometimes a general fitness assessment depending on the sport.\n\nIts main goal is to catch any risk factor (such as an undiagnosed heart issue or an imbalanced muscular weakness) before it turns into a problem during intense effort, and it should be repeated periodically, not done just once.'
   },
   {
@@ -249,7 +249,7 @@ export const MED_LIBRARY_SEED = [
     category: 'education',
     title: 'قلق ما قبل المنافسة — شيء طبيعية ومتقدر تتعامل معاها',
     titleEn: 'Pre-competition anxiety — normal, and manageable',
-    body: 'التوتر قبل المنافسة إحساس طبيعي جدًا ومعظم الرياضيين بيمروا بيه، وبدرجة معينة ممكن حتى يحسّن مستوى التركيز والانتباه. المشكلة تصبح عندما القلق يوصل لدرجة يؤثر فيها على الأداء أو النوم أو الاستمتاع بالرياضة نفسها.\n\nمن الأساليب العامة التي تساعد: روتين ثابت قبل المنافسة، تمارين تنفس بسيطة، والتركيز على العملية (الأداء نفسه) بدل النتيجة فقط. لو القلق بقى مستمر ويأثر بشكل واضح على حياة الرياضي اليومية ليست فقط يوم المنافسة، التقييم من أخصائي نفسي رياضي يساعد يحدد السبب والأسلوب الأنسب للتعامل معاه.',
+    body: 'التوتر قبل المنافسة إحساس طبيعي جدًا ومعظم الرياضيين يمروا بيه، وبدرجة معينة ممكن حتى يحسّن مستوى التركيز والانتباه. المشكلة تصبح عندما القلق يوصل لدرجة يؤثر فيها على الأداء أو النوم أو الاستمتاع بالرياضة نفسها.\n\nمن الأساليب العامة التي تساعد: روتين ثابت قبل المنافسة، تمارين تنفس بسيطة، والتركيز على العملية (الأداء نفسه) بدل النتيجة فقط. لو القلق بقى مستمر ويأثر بشكل واضح على حياة الرياضي اليومية ليست فقط يوم المنافسة، التقييم من أخصائي نفسي رياضي يساعد يحدد السبب والأسلوب الأنسب للتعامل معاه.',
     bodyEn: 'Pre-competition nervousness is a very normal feeling and most athletes experience it; at a certain level it can even improve focus and attention. The issue arises when anxiety reaches a level that affects performance, sleep, or enjoyment of the sport itself.\n\nGeneral approaches that help include a consistent pre-competition routine, simple breathing exercises, and focusing on the process (the performance itself) rather than only the outcome. If the anxiety becomes persistent and clearly affects the athlete\'s daily life, not just competition day, an assessment by a sports psychologist helps identify the cause and the most suitable approach for managing it.'
   },
   {
@@ -257,7 +257,7 @@ export const MED_LIBRARY_SEED = [
     category: 'condition',
     title: 'الاحتراق النفسي الرياضي (Burnout)',
     titleEn: 'Athlete burnout',
-    body: 'الاحتراق النفسي حالة من الإنهاك الجسدي والذهني تحدث مع استمرار ضغط التدريب والمنافسة لفترة طويلة دون توازن كافي، ومن علاماتها الشائعة: فقدان الحماس والدافع الذي كان موجود قبل كده، إحساس دائم بالإرهاق لا يتحسن بالراحة العادية، وابتعاد تدريجي عن الرياضة نفسيًا حتى لو الرياضي مستمر فيها جسديًا.\n\nبتتشابه أحيانًا مع الإفراط في التدريب الجسدي، لكن جانبها النفسي محتاج تقييم منفصل. التعامل معاها يحتاج مراجعة شاملة لحمل التدريب والحياة حول الرياضة مع بعض، ليس فقط يوم راحة أو اثنين.',
+    body: 'الاحتراق النفسي حالة من الإنهاك الجسدي والذهني تحدث مع استمرار ضغط التدريب والمنافسة لفترة طويلة دون توازن كافي، ومن علاماتها الشائعة: فقدان الحماس والدافع الذي كان موجود قبل هكذا، إحساس دائم بالإرهاق لا يتحسن بالراحة العادية، وابتعاد تدريجي عن الرياضة نفسيًا حتى لو الرياضي مستمر فيها جسديًا.\n\nبتتشابه أحيانًا مع الإفراط في التدريب الجسدي، لكن جانبها النفسي محتاج تقييم منفصل. التعامل معاها يحتاج مراجعة شاملة لحمل التدريب والحياة حول الرياضة مع بعض، ليس فقط يوم راحة أو اثنين.',
     bodyEn: 'Burnout is a state of physical and mental exhaustion that develops from sustained training and competition pressure over a long period without enough balance. Common signs include losing the enthusiasm and motivation that used to be there, a persistent sense of exhaustion that does not improve with normal rest, and gradually disengaging from the sport emotionally even while continuing to participate physically.\n\nIt sometimes resembles physical overtraining, but its psychological side needs a separate assessment. Managing it requires a comprehensive review of both training load and life around the sport together, not just a day or two of rest.'
   },
   {
@@ -273,7 +273,7 @@ export const MED_LIBRARY_SEED = [
     category: 'education',
     title: 'الجانب النفسي في التعافي من الإصابات الطويلة',
     titleEn: 'The psychological side of recovering from long-term injuries',
-    body: 'الإصابة الطويلة ليست فقط تحدي جسدي — تأتي معاها في الغالب إحساس بالإحباط، فقدان جزء من الهوية أو الروتين اليومي، وأحيانًا قلق على مستقبل الرياضي الرياضي. التعامل مع الجانب هذا بشكل واعي يحسّن التزام الرياضي ببرنامج التأهيل نفسه.\n\nالتواصل المستمر مع الفريق (المدرب والأخصائي والأخصائي النفسي) عن الحالة النفسية أثناء التعافي، ليس فقط التقدم الجسدي، يساعد في اكتشاف أي صعوبة بدري والتعامل معاها قبل ما تأثر على الالتزام بالبرنامج.',
+    body: 'الإصابة الطويلة ليست فقط تحدي جسدي — تأتي معاها في الغالب إحساس بالإحباط، فقدان جزء من الهوية أو الروتين اليومي، وأحيانًا قلق على مستقبل الرياضي الرياضي. التعامل مع الجانب هذا بشكل واعي يحسّن التزام الرياضي ببرنامج التأهيل نفسه.\n\nالتواصل المستمر مع الفريق (المدرب والأخصائي والأخصائي النفسي) عن الحالة النفسية أثناء التعافي، ليس فقط التقدم الجسدي، يساعد في اكتشاف أي صعوبة بدري والتعامل معاها قبل أن تأثر على الالتزام بالبرنامج.',
     bodyEn: 'A long-term injury is not just a physical challenge — it often brings a sense of frustration, the loss of part of one\'s identity or daily routine, and sometimes worry about the athlete\'s future in the sport. Consciously addressing this side improves the athlete\'s commitment to the rehab program itself.\n\nOngoing communication with the team (coach, specialist, and psychologist) about the athlete\'s emotional state during recovery, not just physical progress, helps catch any difficulty early and address it before it affects adherence to the program.'
   }
 ];

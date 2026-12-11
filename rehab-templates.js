@@ -29,7 +29,7 @@ export const REHAB_TEMPLATES = [
           { name: { ar: 'بندول الكتف', en: 'Pendulum swings' }, sets: 2, reps: '30 ثانية',
             goal: { ar: 'حركة سلبية لطيفة بمساعدة الجاذبية لتقليل التيبس والألم دون تحميل على الوتر المصاب', en: 'Gentle gravity-assisted passive movement to reduce stiffness and pain without loading the injured tendon' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (حركة سلبية)', en: 'No deliberate muscle activation (passive movement)' },
-            injuryBenefit: { ar: 'يحافظ على مدى الحركة وبيهدّئ الألم دون ما يستفز الوتر الملتهب', en: 'Maintains range of motion and eases pain without provoking the inflamed tendon' } },
+            injuryBenefit: { ar: 'يحافظ على مدى الحركة ويهدّئ الألم دون أن يستفز الوتر الملتهب', en: 'Maintains range of motion and eases pain without provoking the inflamed tendon' } },
           { name: { ar: 'انزلاق على الحائط', en: 'Wall slides' }, sets: 3, reps: '10',
             goal: { ar: 'تحسين تحكم لوح الكتف أثناء رفع الذراع', en: 'Improve scapular control during arm elevation' },
             primaryMuscles: { ar: 'الزَّنبق الأمامي (سيراتوس)، شبه المنحرف السفلي', en: 'Serratus anterior, lower trapezius' },
@@ -81,7 +81,7 @@ export const REHAB_TEMPLATES = [
             goal: { ar: 'تقوية عضلات الظهر العلوي الداعمة لوضع لوح الكتف', en: 'Strengthen the upper back that supports scapular position' },
             primaryMuscles: { ar: 'العريضة الظهرية، شبه المنحرف الأوسط، المعينان', en: 'Latissimus dorsi, middle trapezius, rhomboids' },
             secondaryMuscles: { ar: 'العضلة ذات الرأسين', en: 'Biceps brachii' },
-            injuryBenefit: { ar: 'بيقوي الظهر العلوي لأن يدعم وضعية الكتف الصح أثناء الحركات فوق الرأس', en: 'Strengthens the upper back to support proper shoulder positioning during overhead tasks' } },
+            injuryBenefit: { ar: 'يقوي الظهر العلوي لأن يدعم وضعية الكتف الصح أثناء الحركات فوق الرأس', en: 'Strengthens the upper back to support proper shoulder positioning during overhead tasks' } },
           { name: { ar: 'رفع أمامي محدود المدى', en: 'Front raise, limited range' }, sets: 3, reps: '12',
             goal: { ar: 'إعادة تحميل الثني الأمامي للكتف في مدى آمن', en: 'Reload shoulder flexion within a safe range' },
             primaryMuscles: { ar: 'الدالية الأمامية', en: 'Anterior deltoid' },
@@ -115,7 +115,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'shoulder',
     name: { ar: 'الكتف المتجمد', en: 'Frozen shoulder (adhesive capsulitis)' },
     about: {
-      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وممكن ياخد شهور.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة التي تزيد الالتهاب.',
+      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وممكن يأخذ شهور.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة التي تزيد الالتهاب.',
       en: 'Progressive stiffening of the shoulder capsule that markedly limits range, especially external rotation. It moves through painful, frozen, then thawing stages and can take months.\n\nRehab is patient and gradual: regular gentle stretching, avoiding aggressive movement that flares it.'
     },
     phases: [
@@ -157,7 +157,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'neck',
     name: { ar: 'شد وآلام الرقبة', en: 'Neck strain / mechanical neck pain' },
     about: {
-      ar: 'ألم وتيبّس في الرقبة غالبًا من وضع الجلوس الطويل، أو النوم بوضع غلط، أو إجهاد عضلي. بيصاحبه أحيانًا صداع من قاعدة الجمجمة وشد في الترابيس.\n\nالتأهيل يركز على تحسين وضع الرأس والرقبة، وتقوية العضلات العميقة، وكسر فترات الجلوس الطويلة.',
+      ar: 'ألم وتيبّس في الرقبة غالبًا من وضع الجلوس الطويل، أو النوم بوضع غلط، أو إجهاد عضلي. يصاحبه أحيانًا صداع من قاعدة الجمجمة وشد في الترابيس.\n\nالتأهيل يركز على تحسين وضع الرأس والرقبة، وتقوية العضلات العميقة، وكسر فترات الجلوس الطويلة.',
       en: 'Neck pain and stiffness, commonly from prolonged sitting, awkward sleeping posture, or muscular overload. Often comes with headaches from the skull base and tight traps.\n\nRehab focuses on head and neck positioning, deep neck flexor strength, and breaking up long sitting bouts.'
     },
     phases: [
@@ -288,7 +288,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'wrist',
     name: { ar: 'التواء الرسغ', en: 'Wrist sprain' },
     about: {
-      ar: 'إجهاد أو تمزق جزئي في أربطة الرسغ، غالبًا بعد الوقوع على اليد المفرودة. بيصاحبه ألم وتورم وصعوبة في تحميل الوزن على اليد.\n\nالتأهيل يبدأ بالحماية، ثم استعادة المدى، وبعدها تحميل تدريجي على الكف.',
+      ar: 'إجهاد أو تمزق جزئي في أربطة الرسغ، غالبًا بعد الوقوع على اليد المفرودة. يصاحبه ألم وتورم وصعوبة في تحميل الوزن على اليد.\n\nالتأهيل يبدأ بالحماية، ثم استعادة المدى، وبعدها تحميل تدريجي على الكف.',
       en: 'Strain or partial tear of the wrist ligaments, often after falling on an outstretched hand. Comes with pain, swelling, and difficulty weight-bearing through the hand.\n\nRehab moves from protection, to restoring range, then graded loading through the palm.'
     },
     phases: [

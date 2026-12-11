@@ -28,7 +28,7 @@ const lowerPrep = () => [
 ];
 const upperPrep = () => [
   wu('ad_band_pass_through', { sets: 2, reps: '10' }),
-  wu('ex_band_pull_apart', { sets: 2, reps: '15', note: t('لوح الكتف للخلف وتحت، دون ما ترفع الكتف', 'Scapulae back and down, no shrugging') })
+  wu('ex_band_pull_apart', { sets: 2, reps: '15', note: t('لوح الكتف للخلف وتحت، دون أن ترفع الكتف', 'Scapulae back and down, no shrugging') })
 ];
 const coolLower = () => [
   mob('ad_couch_stretch', { duration: '1min/side' }),
@@ -316,7 +316,7 @@ const T_BB_HYP = {
     },
     cardio: {
       title: t('كارديو منطقة ٢ ومرونة', 'Zone 2 cardio and mobility'),
-      goal: t('صحة القلب وتحسين الاستشفاء بين الجلسات دون ما نأثر على التضخيم.', 'Cardiovascular health and better between-session recovery without blunting hypertrophy.'),
+      goal: t('صحة القلب وتحسين الاستشفاء بين الجلسات دون أن نأثر على التضخيم.', 'Cardiovascular health and better between-session recovery without blunting hypertrophy.'),
       components: ['aerobic', 'recovery', 'mobility'],
       rpe: 4, duration: 50,
       items: [
@@ -496,7 +496,7 @@ const T_BB_PREP = {
       rpe: 4, duration: 70,
       items: [
         wu('wg_walking', { duration: '5min' }),
-        { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '40-45min', intensity: 'Z2', basis: 'hr', ...P('هوائي منخفض الشدة (٦٠-٧٠٪ من أقصى نبض)', 'Low-intensity aerobic (60-70% HRmax)', 'aerobic'), ...N('اجعل الخطوات اليومية ثابتة؛ لو النزول وقف أسبوعين زود ١٠-١٥ دقيقة كارديو أو ٢٠٠٠ خطوة قبل ما تقلل الأكل', 'Keep daily steps consistent; if loss stalls for 2 weeks add 10-15 min cardio or 2,000 steps before cutting food') },
+        { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '40-45min', intensity: 'Z2', basis: 'hr', ...P('هوائي منخفض الشدة (٦٠-٧٠٪ من أقصى نبض)', 'Low-intensity aerobic (60-70% HRmax)', 'aerobic'), ...N('اجعل الخطوات اليومية ثابتة؛ لو النزول وقف أسبوعين زود ١٠-١٥ دقيقة كارديو أو ٢٠٠٠ خطوة قبل أن تقلل الأكل', 'Keep daily steps consistent; if loss stalls for 2 weeks add 10-15 min cardio or 2,000 steps before cutting food') },
         { kind: 'drill', name: t('روتين بوزينج كامل + الفاكيوم', 'Full posing routine + stomach vacuums'), sets: 3, duration: '20min', ...P('الثبات والتحكم في الوضعيات تحت التعب', 'Control and stability in poses under fatigue', 'technique') },
         coolFull()
       ]
@@ -634,7 +634,7 @@ const T_PL_MEET = {
       blocks: [
         {
           name: t('بلوك ٢ — قوة', 'Block 2 — Strength'),
-          goal: t('٣ أسابيع موجة صاعدة: ٨٠ ← ٨٢.٥ ← ٨٥٪ في مجموعات الباك أوف. السنجل القمة يجب أن يفضل RPE 8 (سرعة البار جيدة).', '3-week ascending wave: 80, 82.5, 85% for back-off sets. The top single must stay at RPE 8 (good bar speed).'),
+          goal: t('٣ أسابيع موجة صاعدة: ٨٠ ← ٨٢.٥ ← ٨٥٪ في مجموعات الباك أوف. السنجل القمة يجب أن يظل RPE 8 (سرعة البار جيدة).', '3-week ascending wave: 80, 82.5, 85% for back-off sets. The top single must stay at RPE 8 (good bar speed).'),
           components: ['max_strength', 'strength'],
           loads: [7, 8, 9],
           weekTypes: ['load', 'load', 'shock'],
@@ -996,7 +996,7 @@ const T_PL_BEG = {
         },
         {
           name: t('بلوك ٢ — استمرار الخطي + تخفيف', 'Block 2 — Continued linear + deload'),
-          goal: t('الزيادة تقل (١-٢.٥ كجم). لو فشلت في نفس الوزن مرتين نزله ١٠٪ وابني تاني. الأسبوع السادس تخفيف (٢×٥ بـ ٨٠٪ من أوزانك). في آخره احسب 1RM التقديري = وزن الـ ٥ × ١.١٥.', 'Increments shrink (1-2.5 kg). If you fail the same load twice, drop 10% and rebuild. Week 6 is a deload (2x5 at 80% of your loads). At its end estimate 1RM = 5-rep load x 1.15.'),
+          goal: t('الزيادة تقل (١-٢.٥ كجم). لو فشلت في نفس الوزن مرتين نزله ١٠٪ وابني مجددًا. الأسبوع السادس تخفيف (٢×٥ بـ ٨٠٪ من أوزانك). في آخره احسب 1RM التقديري = وزن الـ ٥ × ١.١٥.', 'Increments shrink (1-2.5 kg). If you fail the same load twice, drop 10% and rebuild. Week 6 is a deload (2x5 at 80% of your loads). At its end estimate 1RM = 5-rep load x 1.15.'),
           components: ['strength', 'technique'],
           loads: [6, 7, 3],
           weekTypes: ['load', 'shock', 'deload'],
@@ -2060,7 +2060,7 @@ const T_GEN_STR_BEG = {
       items: [
         ...fullWU(),
         S('ex_step_up', 3, '8-10/leg', '3', 'rir', '90s', P('قوة رجل واحدة وتوازن', 'Single-leg strength and balance', 'balance')),
-        S('wg_incline_push_up', 3, '8-12', '2', 'rir', '90s', P('ضغط بتدرج (انزل الارتفاع كل ما تقوى)', 'Scalable push-up (lower the height as you get stronger)', 'strength')),
+        S('wg_incline_push_up', 3, '8-12', '2', 'rir', '90s', P('ضغط بتدرج (انزل الارتفاع كلما تقوى)', 'Scalable push-up (lower the height as you get stronger)', 'strength')),
         S('ex_glute_bridge', 3, '12-15', '2', 'rir', '60s', { tempo: '1-0-1-2', ...P('ألوية', 'Glutes', 'strength') }),
         S('wg_pallof_press', 2, '10/side', '3', 'rir', '60s', P('مقاومة الدوران', 'Anti-rotation', 'core')),
         { kind: 'timed', libId: 'ad_brisk_walk', sets: 1, duration: '15min', intensity: 'Z2', basis: 'hr', ...P('هوائي خفيف بعد الحديد لصحة القلب', 'Easy aerobic finisher for heart health', 'aerobic') },
