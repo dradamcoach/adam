@@ -89,3 +89,7 @@ select optgroup { background: #0f1213; }
 .hero2-phone-notch { background: var(--surface-2); }
 .hp-row,
 .hp-bar { background: var(--surface-2); }
+
+/* خطوة 3: صور ADAM جوه دواير التخصصات — نفس المقاس والمكان */
+.band-dot-photo { overflow: hidden; }
+.band-dot-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50%; display: block; }

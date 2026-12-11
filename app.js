@@ -22712,6 +22712,15 @@ function setHeroBackdrop(key, color) {
   layer.classList.add('hero-bg-in');
 }
 
+/* صور شخصية ADAM لكل تخصص (متابعة مالهاش صورة فبتفضل بأيقونتها) */
+const BAND_PHOTOS = {
+  training: 'assets/team/training.jpg',
+  rehab: 'assets/team/rehab.jpg',
+  nutrition: 'assets/team/nutrition.jpg',
+  medical: 'assets/team/medical.jpg',
+  psych: 'assets/team/psych.jpg'
+};
+
 function renderHeroBand() {
   const root = document.getElementById('hero-band');
   if (!root) return;
@@ -22752,9 +22761,11 @@ function renderHeroBand() {
   BAND_NODES.forEach(function (node) {
     nodes += '<button type="button" class="band-node" data-pillar="' + node.pillar
       + '" data-key="' + node.key + '">'
-      +   '<span class="band-dot" style="background:' + node.color + '22;border-color:' + node.color + '66">'
-      +     '<svg viewBox="0 0 24 24" fill="' + node.color + '" '
-      +       'stroke-linecap="round" stroke-linejoin="round">' + node.art + '</svg>'
+      +   '<span class="band-dot' + (BAND_PHOTOS[node.key] ? ' band-dot-photo' : '') + '" style="background:' + node.color + '22;border-color:' + node.color + '66">'
+      +     (BAND_PHOTOS[node.key]
+              ? '<img src="' + BAND_PHOTOS[node.key] + '" alt="" draggable="false">'
+              : '<svg viewBox="0 0 24 24" fill="' + node.color + '" '
+                + 'stroke-linecap="round" stroke-linejoin="round">' + node.art + '</svg>')
       +   '</span>'
       +   '<span class="band-label">' + t(node.labelKey) + '</span>'
       + '</button>';
