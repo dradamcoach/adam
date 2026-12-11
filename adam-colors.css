@@ -245,3 +245,8 @@ body .axe-tx small, body .axe-go { color: #8b9592; }
 .section-head .sec-photo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none;border:1px solid rgba(255,255,255,.08);background:#12171b}
 .section-head:has(.sec-photo){gap:10px}
 .section-head:has(.sec-photo) .section-name{flex:1}
+
+/* صور الأيقونات الجديدة في مربعات الرئيسية وكروتها */
+img.icon-photo.home-tile-icon,
+img.icon-photo.home-card-icon { width:40px; height:40px; border-radius:12px; object-fit:cover; filter:none; flex:0 0 auto; display:block; }
+#clients-screen img.icon-photo.home-tile-icon { filter:none; }
