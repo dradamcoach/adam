@@ -483,10 +483,10 @@ export const SPORT_TEMPLATES_EXTRA = [
   {
     id: 'tpl_x_travel_bands',
     group: 'none',
-    ar: 'سفر — أستك مقاومة فقط',
+    ar: 'سفر — شريط مطاطي مقاومة فقط',
     en: 'Travel — Resistance bands only',
     note: {
-      ar: 'للسفر أو الفندق بأستك مقاومة في الشنطة، للحفاظ على المستوى ليس لرفعه. صعّب بأستك أتقل أو بتثبيت ثانيتين في آخر الحركة.',
+      ar: 'للسفر أو الفندق بشريط مطاطي مقاومة في الشنطة، للحفاظ على المستوى ليس لرفعه. صعّب بشريط مطاطي أتقل أو بتثبيت ثانيتين في آخر الحركة.',
       en: 'For travel or a hotel room with bands in the bag, to maintain rather than build. Progress with a heavier band or a two-second hold at the end range.'
     },
     sections: {

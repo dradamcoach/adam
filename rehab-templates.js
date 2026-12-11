@@ -48,20 +48,20 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'تحكم أفضل في لوح الكتف وبداية تحميل خفيف', en: 'Better scapular control and light loading' },
         criteria: { ar: 'مدى حركة كامل بدون ألم + تحكم جيد في الرفع', en: 'Full pain-free range with good control on elevation' },
         exercises: [
-          { name: { ar: 'دوران خارجي بالأستك', en: 'Band external rotation' }, sets: 3, reps: '15',
+          { name: { ar: 'دوران خارجي بالشريط المطاطي', en: 'Band external rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية العضلة الأكثر تأثرًا في التهاب أوتار الكفة المدورة', en: 'Strengthen the muscle most often affected in rotator cuff tendinopathy' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
             origin: { ar: 'الحفرة تحت الشوكية للوح الكتف', en: 'Infraspinous fossa of the scapula' },
             insertion: { ar: 'الحديبة الكبرى لعظمة العضد', en: 'Greater tubercle of the humerus' },
             injuryBenefit: { ar: 'تحميل تدريجي مباشر على الوتر المصاب لبناء قدرته على التحمّل', en: 'Direct progressive loading of the injured tendon to build its load tolerance' } },
-          { name: { ar: 'دوران داخلي بالأستك', en: 'Band internal rotation' }, sets: 3, reps: '15',
+          { name: { ar: 'دوران داخلي بالشريط المطاطي', en: 'Band internal rotation' }, sets: 3, reps: '15',
             goal: { ar: 'موازنة قوة عضلات الدوران الداخلي والخارجي للكتف', en: 'Balance internal vs external rotator strength' },
             primaryMuscles: { ar: 'تحت الكتف', en: 'Subscapularis' },
             secondaryMuscles: { ar: 'الصدرية الكبرى، العريضة الظهرية', en: 'Pectoralis major, latissimus dorsi' },
             origin: { ar: 'الحفرة تحت الكتفية', en: 'Subscapular fossa' },
             insertion: { ar: 'الحديبة الصغرى لعظمة العضد', en: 'Lesser tubercle of the humerus' },
             injuryBenefit: { ar: 'توازن قوة الكفة المدورة ككل، وهذا يقلل احتمال إجهاد جزء واحد منها', en: 'Balances overall cuff strength, reducing the chance of overloading one part of it' } },
-          { name: { ar: 'شد الأستك للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15',
+          { name: { ar: 'شد الشريط المطاطي للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية عضلات سحب لوح الكتف للخلف', en: 'Strengthen scapular retraction' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، الدالية الخلفية، المعينان', en: 'Middle trapezius, rear deltoid, rhomboids' },
             injuryBenefit: { ar: 'يدعم وضعية لوح الكتف السليمة ويقلل خطر الاحتكاك المتكرر على الكفة المدورة', en: 'Supports healthy scapular positioning, lowering the risk of repeated impingement on the cuff' } }
@@ -77,7 +77,7 @@ export const REHAB_TEMPLATES = [
             origin: { ar: 'الدالية: الثلث الجانبي للترقوة، والأخرم، وشوكة لوح الكتف', en: 'Deltoid: lateral third of clavicle, acromion, scapular spine' },
             insertion: { ar: 'حدوبة العضد الدالية', en: 'Deltoid tuberosity of the humerus' },
             injuryBenefit: { ar: 'يعيد تحميل وتر فوق الشوكة تدريجيًا بحمل بسيط قبل الرجوع للحمل الكامل', en: 'Gradually reloads the supraspinatus tendon with light resistance before returning to full load' } },
-          { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '12',
+          { name: { ar: 'تجديف بالشريط المطاطي', en: 'Band row' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات الظهر العلوي الداعمة لوضع لوح الكتف', en: 'Strengthen the upper back that supports scapular position' },
             primaryMuscles: { ar: 'العريضة الظهرية، شبه المنحرف الأوسط، المعينان', en: 'Latissimus dorsi, middle trapezius, rhomboids' },
             secondaryMuscles: { ar: 'العضلة ذات الرأسين', en: 'Biceps brachii' },
@@ -138,8 +138,8 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'استرجاع القوة بعد تحسّن المدى', en: 'Rebuild strength as range returns' },
         criteria: { ar: 'قوة مقاربة للجهة السليمة', en: 'Strength approaching the other side' },
         exercises: [
-          { name: { ar: 'دوران خارجي بالأستك', en: 'Band external rotation' }, sets: 3, reps: '15' },
-          { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '12' }
+          { name: { ar: 'دوران خارجي بالشريط المطاطي', en: 'Band external rotation' }, sets: 3, reps: '15' },
+          { name: { ar: 'تجديف بالشريط المطاطي', en: 'Band row' }, sets: 3, reps: '12' }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },
         goal: { ar: 'وظيفة كاملة في الأنشطة اليومية والتمرين', en: 'Full function in daily life and training' },
@@ -181,8 +181,8 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'تقوية الرقبة والظهر العلوي', en: 'Strengthen neck and upper back' },
         criteria: { ar: 'تحمّل يوم عمل كامل بدون أعراض', en: 'Tolerates a full workday symptom-free' },
         exercises: [
-          { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '15' },
-          { name: { ar: 'شد الأستك للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15' },
+          { name: { ar: 'تجديف بالشريط المطاطي', en: 'Band row' }, sets: 3, reps: '15' },
+          { name: { ar: 'شد الشريط المطاطي للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15' },
           { name: { ar: 'مقاومة إيزومترية للرقبة', en: 'Isometric neck resistance' }, sets: 3, reps: '10 ثوانٍ' }
         ] },
       { name: { ar: 'وقاية', en: 'Prevention' },
@@ -346,7 +346,7 @@ export const REHAB_TEMPLATES = [
         exercises: [
           { name: { ar: 'المحارة (كلام شل)', en: 'Clamshell' }, sets: 3, reps: '15' },
           { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '15' },
-          { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
+          { name: { ar: 'مشي جانبي بالشريط المطاطي', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
         ] },
       { name: { ar: 'تحميل وظيفي', en: 'Functional loading' },
         goal: { ar: 'تقوية على رجل واحدة', en: 'Build single-leg strength' },
@@ -517,7 +517,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'قوة جيدة بدون ألم في المدى المتوسط', en: 'Good strength, no pain in mid-range' },
         exercises: [
           { name: { ar: 'جسر الحوض على رجل', en: 'Single-leg glute bridge' }, sets: 3, reps: '12' },
-          { name: { ar: 'ثني الركبة بالأستك', en: 'Band hamstring curl' }, sets: 3, reps: '15' }
+          { name: { ar: 'ثني الركبة بالشريط المطاطي', en: 'Band hamstring curl' }, sets: 3, reps: '15' }
         ] },
       { name: { ar: 'إيكسنتريك', en: 'Eccentric loading' },
         goal: { ar: 'تحميل إيكسنتريك في مدى طويل', en: 'Eccentric loading at long length' },
@@ -561,7 +561,7 @@ export const REHAB_TEMPLATES = [
         exercises: [
           { name: { ar: 'إطالة السمانة على الحائط', en: 'Wall calf stretch' }, sets: 3, reps: '30 ثانية' },
           { name: { ar: 'انزلاق الركبة للحائط', en: 'Knee-to-wall mobilisation' }, sets: 3, reps: '15' },
-          { name: { ar: 'قلب وعكس القدم بالأستك', en: 'Band inversion/eversion' }, sets: 3, reps: '15' }
+          { name: { ar: 'قلب وعكس القدم بالشريط المطاطي', en: 'Band inversion/eversion' }, sets: 3, reps: '15' }
         ] },
       { name: { ar: 'توازن وقوة', en: 'Balance and strength' },
         goal: { ar: 'استعادة حس الوضع والقوة', en: 'Restore proprioception and strength' },
@@ -867,7 +867,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'وقوف على رجل واحدة 20 ثانية بدون ألم', en: '20-second single-leg stand pain-free' },
         exercises: [
           { name: { ar: 'يرد دوج', en: 'Bird dog' }, sets: 3, reps: '10' },
-          { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
+          { name: { ar: 'مشي جانبي بالشريط المطاطي', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },
         goal: { ar: 'الرجوع الكامل للأنشطة والرياضة', en: 'Full return to activity and sport' },

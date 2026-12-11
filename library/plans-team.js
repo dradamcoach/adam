@@ -2280,7 +2280,7 @@ const baseball = {
     bs_arm_care: ses(T('برنامج الرمي ورعاية الذراع', 'Throwing programme & arm care'),
       T('زيادة حمل الرمي تدريجيًا مع حماية الكتف والكوع', 'Build throwing load progressively while protecting shoulder and elbow'),
       ['prevention', 'technique', 'mobility'], 5, 60, [
-        wu(T('روتين الأستك (J-Band): دوران داخلي وخارجي وفتح وسحب', 'Band routine (J-Band style): IR/ER, abduction and rows'), { duration: '8min' }),
+        wu(T('روتين الشريط المطاطي (J-Band): دوران داخلي وخارجي وفتح وسحب', 'Band routine (J-Band style): IR/ER, abduction and rows'), { duration: '8min' }),
         wu('ad_open_book', { sets: 1, reps: '8/side' }),
         dr(T('لونج توس: بناء على قوس حتى المسافة المستهدفة ثم رميات مستقيمة', 'Long toss: on-arc build to target distance, then pull-downs'), { sets: 1, reps: '30-45 throws', distance: '14-55m', duration: '20min' },
           T('بناء قوة وتحمل الذراع بشكل متدرج', 'Build arm strength and endurance progressively'), 'technique',
@@ -2328,7 +2328,7 @@ const baseball = {
         wu(T('إحماء رمي متدرج ولونج توس خفيف', 'Progressive throwing warm-up and light long toss'), { duration: '12min' }),
         matchItem(T('ماتش بيسبول', 'Baseball game'), '9 innings (2:30-3:00)', T('تنفيذ خطة الماتش', 'Execute the game plan'),
           T('الرماة: حد أقصى للرميات حسب الجدول (مثلًا ٨٥-١٠٠) وأيام راحة بعدها', 'Pitchers: pitch-count cap per plan (e.g. 85-100) with mandated rest days')),
-        mob(T('تهدئة ورعاية الذراع (أستك خفيف ودوران خارجي)', 'Cool-down and arm care (light bands and external rotation)'), { duration: '12min' })
+        mob(T('تهدئة ورعاية الذراع (شريط مطاطي خفيف ودوران خارجي)', 'Cool-down and arm care (light bands and external rotation)'), { duration: '12min' })
       ]),
     bs_recovery: ses(T('استشفاء بعد الماتش', 'Post-game recovery'),
       T('استشفاء الذراع والجسم', 'Arm and whole-body recovery'),

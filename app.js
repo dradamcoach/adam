@@ -22312,7 +22312,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=6').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=7').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -34145,7 +34145,7 @@ function rebuildLibraryData() {
 
 function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
-  extraLibPromise = import('./library/exercises-index.js').then(function (mod) {
+  extraLibPromise = import('./library/exercises-index.js?v=f5').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
     trDict = null;
@@ -34164,7 +34164,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f5').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
@@ -34318,7 +34318,7 @@ function libLevelText(level) {
 /* بيوميكانيك التمرين (library/biomech-exercise.js) — بيتحمّل أول مرة يتفتح فيها شيت تمرين */
 let bioExPromise = null;
 function loadBioEx() {
-  if (!bioExPromise) bioExPromise = import('./library/biomech-exercise.js').catch(function () { bioExPromise = null; return null; });
+  if (!bioExPromise) bioExPromise = import('./library/biomech-exercise.js?v=f5').catch(function () { bioExPromise = null; return null; });
   return bioExPromise;
 }
 function renderExBiomech(body, ex, mod) {
@@ -34547,7 +34547,7 @@ async function openMediaCredits() {
   const body = openExSheetShell();
   body.appendChild(el('p', 'hint-text', t('exs_loading')));
   let mod;
-  try { mod = await import('./library/credits.js'); } catch (e) { body.innerHTML = ''; body.appendChild(el('p', 'message', t('problem'))); return; }
+  try { mod = await import('./library/credits.js?v=f5'); } catch (e) { body.innerHTML = ''; body.appendChild(el('p', 'message', t('problem'))); return; }
   body.innerHTML = '';
   body.appendChild(el('h3', 'exs-title', t('credits_title')));
   body.appendChild(el('p', 'exs-text', t('credits_intro')));

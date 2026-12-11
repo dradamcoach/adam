@@ -65,7 +65,7 @@ export const BIOMECH = {
       body: [
         [['لماذا يحدث؟', 'Why it happens'], ['ذراع العزم يتغير مع زاوية المفصل، وقدرة العضلة أيضًا تتغير حسب طولها. في البايسبس بالدمبل، أصعب نقطة عندما الكوع يكون قايم ٩٠ درجة لأن الدمبل في أبعد مسافة أفقية من الكوع.', 'The moment arm changes with joint angle, and the muscle\'s capacity also changes with its length. In a dumbbell curl, the hardest point is with the elbow at 90 degrees because the dumbbell is at its greatest horizontal distance from the elbow.']],
         [['أمثلة', 'Examples'], ['السكوات: أول الطلوع من تحت قرب ما الفخذ يكون موازي. البنش: كم سنتيمتر فوق الصدر. الديدلفت: أول ما البار يفارق الأرض أو عند الركبة.', 'Squat: early in the ascent, near thighs parallel. Bench: a few centimetres above the chest. Deadlift: as the bar leaves the floor or at the knees.']],
-        [['تتعامل معاها كيف', 'How to deal with it'], ['وقفة ثانيتين عند نقطة الصعوبة، أو تمرين بمدى جزئي عندها، أو أستك مقاومة بيتقل كلما تطلع. والأهم: تكنيك ثابت.', 'A two-second pause at the sticking point, partial-range work around it, or a resistance band that gets heavier as you rise. Above all, consistent technique.']]
+        [['تتعامل معاها كيف', 'How to deal with it'], ['وقفة ثانيتين عند نقطة الصعوبة، أو تمرين بمدى جزئي عندها، أو شريط مطاطي مقاومة بيتقل كلما تطلع. والأهم: تكنيك ثابت.', 'A two-second pause at the sticking point, partial-range work around it, or a resistance band that gets heavier as you rise. Above all, consistent technique.']]
       ],
       ex: ['ex_barbell_bench_press', 'ex_barbell_back_squat']
     },
@@ -264,7 +264,7 @@ export const BIOMECH = {
         [['السحب خلف الرقبة', 'Pulling behind the neck'], ['ضغط على مقدمة الكتف دون فايدة زيادة.', 'Stresses the front of the shoulder with no extra benefit.']]
       ],
       tweaks: [
-        ['shoulder', ['ألم في الكتف: مسكة محايدة، أو لات أمام الصدر، أو عقلة بأستك مساعد.', 'Shoulder pain: a neutral grip, lat pulldowns to the front, or band-assisted pull-ups.']],
+        ['shoulder', ['ألم في الكتف: مسكة محايدة، أو لات أمام الصدر، أو عقلة بشريط مطاطي مساعد.', 'Shoulder pain: a neutral grip, lat pulldowns to the front, or band-assisted pull-ups.']],
         ['elbow', ['ألم في الكوع: مسكة محايدة وقلّل الحجم قليلًا.', 'Elbow pain: a neutral grip and slightly less volume.']]
       ],
       ex: ['ex_pullup', 'ex_chinup', 'ex_lat_pulldown']
@@ -382,18 +382,18 @@ BIOMECH.topics.push(
     body: [
       [['الفكرة', 'The idea'], ['حمل المفصل (العزم) = الوزن × المسافة الأفقية بينه وبين المفصل. وقدرة المفصل نفسها تتغير حسب الزاوية لأن طول العضلة وذراع عزمها بيتغيروا. النقطة التي يكون فيها الحمل أعلى من القدرة بنسبة هي نقطة الالتصاق.', 'Joint load (torque) = weight × the horizontal distance to the joint. The joint capacity changes with angle because muscle length and moment arm change. The point where load is highest relative to capacity is the sticking point.']],
       [['مثال: كيرل بالدمبل', 'Example: dumbbell curl'], ['الحمل يصل لأقصاه عندما الساعد يكون أفقي (حوالي ٩٠°) لأن الدمبل بعيد جدًا عن الكوع. قبل وبعد النقطة هذه الحمل يقل رغم إن الوزن ثابت.', 'The load peaks when the forearm is horizontal (about 90°) because the dumbbell is farthest from the elbow. Before and after that point the load drops even though the weight is the same.']],
-      [['كيف تستفيد', 'How to use it'], ['وقّف ثانية عند أصعب نقطة، أو استخدم كابل أو أستك يغطي الأجزاء السهلة، أو غيّر وضع الجسم لكي تقرّب الوزن من المفصل. السكوات والبنش ليهم نقطة التصاق قريبة من أسفل-منتصف المدى.', 'Pause at the hardest point, add a cable or band to cover the easy parts, or change body position to bring the weight closer to the joint. Squat and bench have a sticking region around the lower-middle of the range.']]
+      [['كيف تستفيد', 'How to use it'], ['وقّف ثانية عند أصعب نقطة، أو استخدم كابل أو شريط مطاطي يغطي الأجزاء السهلة، أو غيّر وضع الجسم لكي تقرّب الوزن من المفصل. السكوات والبنش ليهم نقطة التصاق قريبة من أسفل-منتصف المدى.', 'Pause at the hardest point, add a cable or band to cover the easy parts, or change body position to bring the weight closer to the joint. Squat and bench have a sticking region around the lower-middle of the range.']]
     ],
     cues: [['اعرف أصعب نقطة في تمرينك', 'Know the hardest point of your lift'], ['قرّب الوزن من المفصل لو عايزه أخف', 'Bring the weight closer to the joint to make it lighter'], ['ثبّت الوزن في أصعب نقطة قبل أن تزوّده', 'Own the hardest point before adding load']],
     ex: ['ex_triceps_pushdown', 'wg_overhead_press', 'wg_cable_lateral_raise'] },
   { id: 'resist', g: 'curves', fig: 'resist', joints: [],
-    t: ['منحنى المقاومة: دمبل وكابل وأستك وجهاز', 'Resistance profile: dumbbell, cable, band, machine'],
+    t: ['منحنى المقاومة: دمبل وكابل وشريط مطاطي وجهاز', 'Resistance profile: dumbbell, cable, band, machine'],
     s: ['كل أداة بتحمّل المدى بطريقة مختلفة.', 'Each tool loads the range of motion differently.'],
     body: [
       [['الأوزان الحرة', 'Free weights'], ['الجاذبية دائمًا للأسفل، فالصعوبة تتبع المسافة الأفقية: تصبح في القمة في نصف المدى تقريبًا (مثل الكيرل واللاتيرال ريز) وتقل في الآخر.', 'Gravity always pulls down, so difficulty follows the horizontal distance: peak around mid-range (as in curls and lateral raises) and lower at the end.']],
-      [['الكابل والأستك', 'Cable and bands'], ['الكابل مقاومته ثابتة تقريبًا في الحبل، فبيحمّل الأجزاء الذي الدمبل يسيبها. الأستك يزيد كلما اتمدد فبيبقى أصعب في آخر الحركة.', 'A cable keeps near-constant tension in the line, so it loads parts a dumbbell leaves easy. A band gets harder as it stretches, so the end of the rep is hardest.']],
+      [['الكابل والشريط المطاطي', 'Cable and bands'], ['الكابل مقاومته ثابتة تقريبًا في الحبل، فبيحمّل الأجزاء الذي الدمبل يسيبها. الشريط المطاطي يزيد كلما اتمدد فبيبقى أصعب في آخر الحركة.', 'A cable keeps near-constant tension in the line, so it loads parts a dumbbell leaves easy. A band gets harder as it stretches, so the end of the rep is hardest.']],
       [['الأجهزة', 'Machines'], ['جهاز الكام (الترس غير الدائري) يحاول يطابق قدرتك في كل زاوية، لكن النتيجة تعتمد على تصميم الجهاز وطول جسمك.', 'A cam machine tries to match your strength curve at each angle, but the result depends on the machine design and your body size.']],
-      [['إيه الأفضل؟', 'Which is best?'], ['لا يوجد أداة أفضل من الباقي. الأذكى أنك تجمع: دمبل للأساس وكابل أو أستك لتغطية الأجزاء الضعيفة.', 'No tool is best. The smart move is to combine them: dumbbells as the base, cable or bands to cover weak parts.']]
+      [['إيه الأفضل؟', 'Which is best?'], ['لا يوجد أداة أفضل من الباقي. الأذكى أنك تجمع: دمبل للأساس وكابل أو شريط مطاطي لتغطية الأجزاء الضعيفة.', 'No tool is best. The smart move is to combine them: dumbbells as the base, cable or bands to cover weak parts.']]
     ],
     cues: [['اختار الأداة حسب الجزء الذي تريد تحمّله', 'Pick the tool by the part of the range you want loaded'], ['بدّل الأدوات بين الحصص', 'Rotate tools between sessions']],
     ex: ['wg_cable_lateral_raise', 'wg_banded_monster_walk', 'wg_pallof_press'] },
@@ -419,10 +419,10 @@ BIOMECH.topics.push(
     body: [
       [['إيه الذي يسبّبها', 'What causes it'], ['ضعف عضلات الحوض الجانبية والدوران الخارجي، محدودية ثني الكاحل للأعلى، وقدم مسطحة. وغالبًا الاثنين مع بعض.', 'Weak lateral hip and external rotators, limited ankle dorsiflexion, and a collapsed foot arch. Often several together.']],
       [['لماذا تهتم', 'Why care'], ['الركبة الداخلة مع حمل أو هبوط تزيد الضغط على الرباط الصليبي الأمامي وعلى مفصل الرضفة. قليلًا ميل داخلي طبيعي، المشكلة في الانهيار الواضح.', 'Inward knee collapse under load or landing raises stress on the ACL and the kneecap joint. A little inward drift is normal; marked collapse is the problem.']],
-      [['كيف تصلحها', 'How to fix it'], ['قوّي الألوية بأستك صغير، وحسّن مرونة الكاحل، وقول لنفسك "ادفع الأرض للجنب". ابدأ بوزن خفيف وراقب نفسك من الأمام.', 'Strengthen glutes with mini bands, improve ankle mobility and think "spread the floor". Start light and watch yourself from the front.']]
+      [['كيف تصلحها', 'How to fix it'], ['قوّي الألوية بشريط مطاطي صغير، وحسّن مرونة الكاحل، وقول لنفسك "ادفع الأرض للجنب". ابدأ بوزن خفيف وراقب نفسك من الأمام.', 'Strengthen glutes with mini bands, improve ankle mobility and think "spread the floor". Start light and watch yourself from the front.']]
     ],
     cues: [['الركبة فوق الصباع الثاني', 'Knee over the second toe'], ['ادفع الأرض بالجنب', 'Spread the floor'], ['القدم كلها على الأرض', 'Keep the whole foot planted']],
-    mistakes: [[['أستك صغير يشد الركبة', 'Letting a band pull the knees in'], ['قاوم الأستك لا تسيبه يشدك.', 'Resist the band, do not let it pull you in.']]],
+    mistakes: [[['شريط مطاطي صغير يشد الركبة', 'Letting a band pull the knees in'], ['قاوم الشريط المطاطي لا تسيبه يشدك.', 'Resist the band, do not let it pull you in.']]],
     tweaks: [['knee', ['لو ألم أمام الركبة، قلل العمق والوزن وقوّي الألوية الأول.', 'If the front of the knee hurts, reduce depth and load and build the glutes first.']]],
     ex: ['wg_banded_monster_walk', 'wg_clamshell', 'wg_heel_elevated_goblet_squat'] },
   { id: 'spine', g: 'form', fig: 'spine', joints: ['back', 'hip'],

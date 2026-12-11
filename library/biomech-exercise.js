@@ -125,7 +125,7 @@ function resistance(ex, pattern) {
   const e = (ex && ex.equipment) || '';
   if (FREE.indexOf(e) !== -1) return ['الوزن يشد للأسفل دائمًا، فالصعوبة تزيد كلما الوزن يبعد أفقيًا عن المفصل.', 'The weight always pulls straight down, so it gets harder the further it is horizontally from the joint.'];
   if (e === 'cable') return ['الكابل يشد في اتجاهه هو، وأصعب نقطة عندما الكابل يكون عمودي على الجزء الذي يتحرك. غيّر ارتفاع البكرة لكي تختار مكان الصعوبة.', 'The cable pulls along its own line, and it is hardest when the cable is perpendicular to the moving limb. Change the pulley height to choose where it is hardest.'];
-  if (e === 'bands' || e === 'mini band') return ['الأستك بيتقل كلما يتمط، فالحركة تصبح أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
+  if (e === 'bands' || e === 'mini band') return ['الشريط المطاطي بيتقل كلما يتمط، فالحركة تصبح أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
   if (e === 'machine' || e === 'smith machine') return ['الجهاز يحدد مسار الحركة، فبتحتاج اتزان أقل وتقدر تركّز على العضلة. منحنى الصعوبة يعتمد على تصميم الجهاز.', 'The machine sets the path, so you need less balance and can focus on the muscle. The resistance curve depends on the machine design.'];
   if (e === 'body only' || e === 'pullup bar' || e === 'wall' || e === 'bench' || e === 'box' || e === 'step') {
     if (pattern === 'jump' || pattern === 'sprint') return ['وزن جسمك هو المقاومة، والصعوبة جاية من السرعة وقوة الصدمة.', 'Your body weight is the resistance; the challenge comes from speed and impact.'];
@@ -159,7 +159,7 @@ function hardPoint(ex, pattern) {
     return ['عندما الجزء الذي يتحرك (الذراع أو الساعد أو الرجل) يكون موازي للأرض، لأن الوزن هنا في أبعد مسافة أفقية عن المفصل.', 'When the moving limb (arm, forearm or leg) is parallel to the floor, because the weight is then furthest horizontally from the joint.'];
   }
   if (e === 'cable') return ['عندما الكابل يكون عمودي على الجزء الذي يتحرك.', 'When the cable is perpendicular to the moving limb.'];
-  if (e === 'bands' || e === 'mini band') return ['آخر الحركة، عندما الأستك يتمط على الآخر.', 'At the end, when the band is most stretched.'];
+  if (e === 'bands' || e === 'mini band') return ['آخر الحركة، عندما الشريط المطاطي يتمط على الآخر.', 'At the end, when the band is most stretched.'];
   return null;
 }
 

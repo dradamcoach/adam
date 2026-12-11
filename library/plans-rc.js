@@ -1342,7 +1342,7 @@ const judo = {
       T('تحمل لاهوائي متكرر وقوة تحمل القبضة', 'Repeated anaerobic endurance and grip endurance'),
       ['anaerobic', 'muscular_endurance', 'power'], 8, 65, [
         ...wuGrap(),
-        tm(T('فترات أوتشيكومي بالأستك', 'Band uchikomi intervals'), 3, '6', '20s', '9', 'rpe', '10s', T('محاكاة تبادل الهجمات في النزال', 'Mimics attack exchanges in a contest'), 'anaerobic', { setRest: '2min' }),
+        tm(T('فترات أوتشيكومي بالشريط المطاطي', 'Band uchikomi intervals'), 3, '6', '20s', '9', 'rpe', '10s', T('محاكاة تبادل الهجمات في النزال', 'Mimics attack exchanges in a contest'), 'anaerobic', { setRest: '2min' }),
         st('ad_rope_climb', 4, '1', '8', 'rpe', '90s', T('قوة السحب والقبضة', 'Pulling and grip strength'), 'strength'),
         tm(T('تعليق على البدلة (جي هانج)', 'Gi hang'), 3, '1', '30-45s', '9', 'rpe', '90s', T('تحمل القبضة مثل مسكة الكم والياقة', 'Grip endurance like sleeve/lapel grips'), 'muscular_endurance'),
         rn('ad_sled_push_sprints', { sets: 1, reps: '6', distance: '15m', intensity: '9', basis: 'rpe', rest: '60s', restType: 'walk' }, T('قدرة الدفع بالرجلين', 'Leg drive power'), 'power'),

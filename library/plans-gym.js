@@ -588,7 +588,7 @@ const T_BB_PREP = {
       rpe: 5, duration: 30,
       items: [
         wu('ex_arm_circles', { sets: 1, reps: '15' }),
-        S('wg_banded_row', 3, '15-20', '4', 'rir', '30s', P('بامب الظهر بالأستك', 'Band back pump', 'hypertrophy')),
+        S('wg_banded_row', 3, '15-20', '4', 'rir', '30s', P('بامب الظهر بالشريط المطاطي', 'Band back pump', 'hypertrophy')),
         S('ex_pushup', 3, '10-15', '4', 'rir', '30s', P('بامب الصدر والترايسبس', 'Chest and triceps pump', 'hypertrophy')),
         S('ek_upright_band_rows', 2, '20', '4', 'rir', '30s', P('بامب الأكتاف والترابيس', 'Delt and trap pump', 'hypertrophy')),
         { kind: 'drill', name: t('بروفة سريعة للوضعيات خلف الكواليس', 'Quick backstage pose run-through'), sets: 1, duration: '5min', ...P('ثقة وتركيز قبل المسرح؛ لا تبالغ في البامب حتى لا يحصل تشنج', 'Confidence and focus before stage; do not overdo the pump to avoid cramping', 'mental') }
@@ -1888,7 +1888,7 @@ const T_CALI_INT = {
       rpe: 8, duration: 70,
       items: [
         ...caliWU(),
-        { kind: 'drill', name: t('ترانزيشن المسل أب على بار واطي أو بأستك', 'Muscle-up transition on a low bar or with a band'), sets: 5, reps: '3', ...P('تعلم لف الكوع فوق البار (أهم جزء في المسل أب)', 'Learn the wrist/elbow turnover over the bar (the crux of the muscle-up)', 'technique'), ...N('في بلوك ٣: ابدأ بـ ٥ محاولات مسل أب كاملة قبل الترانزيشن', 'In block 3: start with 5 full muscle-up attempts before transitions') },
+        { kind: 'drill', name: t('ترانزيشن المسل أب على بار واطي أو بشريط مطاطي', 'Muscle-up transition on a low bar or with a band'), sets: 5, reps: '3', ...P('تعلم لف الكوع فوق البار (أهم جزء في المسل أب)', 'Learn the wrist/elbow turnover over the bar (the crux of the muscle-up)', 'technique'), ...N('في بلوك ٣: ابدأ بـ ٥ محاولات مسل أب كاملة قبل الترانزيشن', 'In block 3: start with 5 full muscle-up attempts before transitions') },
         S(null, 5, '3', '1-2', 'rir', '2min', { name: t('عقلة انفجارية للصدر (Chest-to-bar)', 'Explosive chest-to-bar pull-up'), tempo: '2-0-X-0', ...P('ارتفاع السحب اللازم للمسل أب', 'Pull height needed for the muscle-up', 'power') }),
         S('wg_weighted_pull_up', 4, '3-5', '2', 'rir', '2.5min', { ...P('قوة قصوى في السحب', 'Maximal pulling strength', 'max_strength'), ...N('ابدأ بـ ٥-١٠٪ من وزن الجسم', 'Start with 5-10% of bodyweight') }),
         S('ek_body_row', 3, '8-10', '1-2', 'rir', '90s', { tempo: '2-2-1-0', ...P('تجديف بوقفة فوق', 'Rows with a top pause', 'hypertrophy') }),

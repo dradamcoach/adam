@@ -1,5 +1,5 @@
 /* أسماء التمارين المذكورة في مكتبة البيوميكانيك [عربي, إنجليزي] — بيتولّد من مكتبة التمارين. */
-export const BIOMECH_EXN = {"ad_banded_ankle_eversion":["لف القدم للخارج بالأستك","Banded Ankle Eversion"],
+export const BIOMECH_EXN = {"ad_banded_ankle_eversion":["لف القدم للخارج بالشريط المطاطي","Banded Ankle Eversion"],
 "ad_bent_knee_soleus_raise":["رفع الكعب بركبة مثنية (سوليوس)","Bent-Knee Soleus Raise"],
 "ad_bent_knee_soleus_stretch":["إطالة السمانة والركبة مثنية","Bent-Knee Soleus Stretch"],
 "ad_broad_jump":["برود جامب","Broad Jump"],
@@ -33,8 +33,8 @@ export const BIOMECH_EXN = {"ad_banded_ankle_eversion":["لف القدم للخ�
 "ek_straight_arm_push_down":["سحب بدراع مفرود بالكابل","Straight-Arm Cable Pulldown"],
 "ek_thigh_abductor":["جهاز فتح الفخذين (أبدكتور)","Machine Hip Abduction"],
 "ex_ab_wheel_rollout":["رول آوت بعجلة البطن","Ab Wheel Rollout"],
-"ex_band_external_rotation":["دوران خارجي بالأستك","Band External Rotation"],
-"ex_band_pull_apart":["فتح الأستك للجانبين","Band Pull Apart"],
+"ex_band_external_rotation":["دوران خارجي بالشريط المطاطي","Band External Rotation"],
+"ex_band_pull_apart":["فتح الشريط المطاطي للجانبين","Band Pull Apart"],
 "ex_barbell_back_squat":["سكوات خلفي بار","Barbell Back Squat"],
 "ex_barbell_bench_press":["بنش برس بار","Barbell Bench Press"],
 "ex_bent_over_row":["تجديف بار منحني","Bent Over Barbell Row"],

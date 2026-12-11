@@ -315,7 +315,7 @@ export const BIOMECH_MUSCLES = [
     act: ['الشظوية تلف القدم للخارج وتحمي من التواء الكاحل. القصبة الخلفية بتلفها للداخل وتسند قوس القدم.', 'The peroneals turn the foot outward and protect against ankle sprains. Tibialis posterior turns it inward and supports the arch.'],
     plane: ['المستوى الجانبي للقدم.', 'Frontal plane at the foot.'],
     long: ['عكس اتجاه شغل كل عضلة.', 'Opposite to each muscle\'s direction of pull.'],
-    bias: [['تمارين الاتزان على رجل واحدة والأستك للف القدم للخارج، خصوصًا بعد التواء قديم.', 'Single-leg balance and banded eversion, especially after a previous sprain.']],
+    bias: [['تمارين الاتزان على رجل واحدة والشريط المطاطي للف القدم للخارج، خصوصًا بعد التواء قديم.', 'Single-leg balance and banded eversion, especially after a previous sprain.']],
     exL: [], exS: ['ad_banded_ankle_eversion', 'ex_calf_raise']
   }
 ];

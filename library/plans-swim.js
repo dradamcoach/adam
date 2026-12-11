@@ -296,7 +296,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '12.5m', stroke: 'free', intensity: '10', basis: 'rpe', rest: '1min',
-            name: { ar: 'سبرنت بمقاومة (أستك / باراشوت)', en: 'Resisted sprint (cord / parachute)' },
+            name: { ar: 'سبرنت بمقاومة (شريط مطاطي / باراشوت)', en: 'Resisted sprint (cord / parachute)' },
             purpose: { ar: 'قوة الشد تحت مقاومة لتحويل قوة الجيم لسرعة', en: 'Pulling force under resistance to transfer gym strength' },
             component: 'power'
           },
@@ -546,7 +546,7 @@ export const PLAN_TEMPLATES_SWIM = [
         duration: 150,
         items: [
           { kind: 'warmup', name: { ar: 'إحماء المسبح: ٤٠٠ سهل + ٤×٥٠ تكنيك + ٤×٥٠ تصاعدي + ٢-٣ انطلاقات ٢٥م + ٢٠٠ سهل', en: 'Pool warm-up: 400 easy + 4x50 drill + 4x50 build + 2-3 dive 25s + 200 easy' }, distance: '1400m', stroke: 'im' },
-          { kind: 'warmup', libId: 'ex_band_pull_apart', sets: 2, reps: '15', name: { ar: 'تنشيط قبل النداء: فتح أستك + ٣ نطات', en: 'Pre-call activation: band pull-aparts + 3 jumps' } },
+          { kind: 'warmup', libId: 'ex_band_pull_apart', sets: 2, reps: '15', name: { ar: 'تنشيط قبل النداء: فتح شريط مطاطي + ٣ نطات', en: 'Pre-call activation: band pull-aparts + 3 jumps' } },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '100m', stroke: 'free', intensity: '100', basis: 'best', rest: '3-6h',
             name: { ar: 'السباق: ١٠٠م / ٥٠م حرة (تمهيدي ثم نهائي)', en: 'Race: 100m / 50m freestyle (heats then finals)' },
@@ -1655,7 +1655,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 6,
         duration: 110,
         items: [
-          { kind: 'warmup', libId: 'ad_band_pass_through', sets: 2, reps: '10', name: { ar: 'إحماء على الشط: أستك + لف أذرع', en: 'Beach warm-up: band pass-throughs + arm circles' } },
+          { kind: 'warmup', libId: 'ad_band_pass_through', sets: 2, reps: '10', name: { ar: 'إحماء على الشط: شريط مطاطي + لف أذرع', en: 'Beach warm-up: band pass-throughs + arm circles' } },
           { kind: 'warmup', name: { ar: '١٠ دقائق سباحة سهلة للتأقلم مع الماء', en: '10 min easy swim to acclimatise' }, duration: '10min', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '4000m', stroke: 'free', intensity: 'CSS+8s', basis: 'css', duration: '60-80min',
@@ -1765,7 +1765,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 9,
         duration: 120,
         items: [
-          { kind: 'warmup', libId: 'ad_band_pass_through', sets: 2, reps: '10', name: { ar: 'إحماء أرضي ١٠ دقائق: أستك ودوائر أذرع', en: '10 min land warm-up: bands and arm circles' } },
+          { kind: 'warmup', libId: 'ad_band_pass_through', sets: 2, reps: '10', name: { ar: 'إحماء أرضي ١٠ دقائق: شريط مطاطي ودوائر أذرع', en: '10 min land warm-up: bands and arm circles' } },
           { kind: 'warmup', name: { ar: 'إحماء في الماء: ١٠ دقائق مع ٣×٢٠ ضربة سريعة ورؤية على العلامات', en: 'Water warm-up: 10 min incl. 3x20 fast strokes sighting the markers' }, duration: '10min', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '5km', stroke: 'free', intensity: 'CSS+1s', basis: 'css', duration: '60-80min',
@@ -2303,7 +2303,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 1, reps: '2',
-            name: { ar: 'مرونة الانثناء: جلوس ومد (سم) وعرض مسكة الأستك فوق الرأس', en: 'Pike sit-and-reach (cm) and band pass-through grip width' },
+            name: { ar: 'مرونة الانثناء: جلوس ومد (سم) وعرض مسكة الشريط المطاطي فوق الرأس', en: 'Pike sit-and-reach (cm) and band pass-through grip width' },
             purpose: { ar: 'مرجع المرونة للانثناء والدخول', en: 'Flexibility baseline for pike and entries' },
             component: 'mobility'
           },

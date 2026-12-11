@@ -1045,7 +1045,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...throwWU(),
           { kind: 'drill', name: t('رميات إحماء متدرجة (٣ خطوات ثم اقتراب كامل)', 'Progressive warm-up throws (3 strides, then full approach)'), sets: 1, reps: '5', intensity: '85-95', basis: 'best', rest: '2min', purpose: t('ضبط العلامات والإيقاع', 'Adjust marks and rhythm'), component: 'technique' },
-          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أفضل رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('اجعل الكتف دافي بين الجولات بالأستك', 'Keep the shoulder warm between rounds with a band') },
+          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أفضل رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('اجعل الكتف دافي بين الجولات بالشريط المطاطي', 'Keep the shoulder warm between rounds with a band') },
           M('تهدئة وإطالات الكتف', 'Cool-down and shoulder stretching', { duration: '15min' })
         ]
       }

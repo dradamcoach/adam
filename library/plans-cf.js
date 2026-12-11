@@ -218,7 +218,7 @@ const T_CF_ONRAMP = {
         cfGen(),
         ...shoulderPrep(),
         S('wg_push_press', 5, '3', '7', 'rpe', '2min', { ...P('نقل القوة من الرجلين للبار فوق الرأس', 'Transfer leg drive to the bar overhead', 'power'), ...N('الدِب قصير ومستقيم (٥-١٠ سم) والكعب على الأرض حتى نهاية الدرايف', 'Short, vertical dip (5-10 cm), heels down until the drive finishes') }),
-        DR('ex_pullup', { name: t('عقلة بالكيب: ٣ هولو/آرتش ثم عقلة، أو عقلة بالأستك', 'Kipping pull-up: 3 hollow/arch swings then a pull-up, or banded pull-ups'), sets: 4, reps: '3-5', rest: '90s', ...P('ربط الكيب بالسحب بأمان مع قوة ستريكت كافية', 'Link the kip to the pull safely with enough strict strength', 'technique') }),
+        DR('ex_pullup', { name: t('عقلة بالكيب: ٣ هولو/آرتش ثم عقلة، أو عقلة بالشريط المطاطي', 'Kipping pull-up: 3 hollow/arch swings then a pull-up, or banded pull-ups'), sets: 4, reps: '3-5', rest: '90s', ...P('ربط الكيب بالسحب بأمان مع قوة ستريكت كافية', 'Link the kip to the pull safely with enough strict strength', 'technique') }),
         WOD('intervals', '٤ جولات: ٣ دقائق شغل / ١ دقيقة راحة — ٢٥٠م تجديف، ١٢ وول بول، وفي الباقي أقصى عدد بيربي', '4 rounds: 3 min work / 1 min rest — 250m row, 12 wall balls, max burpees in the remaining time',
           { duration: '16min', intensity: '7', basis: 'rpe', ...P('بناء التحمل الهوائي وتعلم تثبيت الإيقاع من جولة لجولة', 'Build aerobic capacity and learn to repeat the same pace every round', 'aerobic'), ...N('RX: وول بول ٩/٦ كجم لهدف ٣/٢.٧م. معدّل: ٦/٤ كجم لهدف أوطى. الهدف: عدد البيربي لا يقل أكثر من ٢ بين الجولات.', 'RX: wall ball 9/6 kg to 3/2.7 m. Scaled: 6/4 kg to a lower target. Goal: burpee count drops by no more than 2 between rounds.') }),
         S('ex_walking_lunge', 3, '10/leg', '6', 'rpe', '60s', P('قوة رجل واحدة وتوازن', 'Single-leg strength and balance', 'strength')),
@@ -397,7 +397,7 @@ const T_CF_OPEN = {
         cfGen(), ...shoulderPrep(),
         DR('dr_thruster', { sets: 3, reps: '5', rest: '90s', ...P('صعود لوزن فران ومراجعة الإيقاع', 'Build to Fran load and rehearse rhythm', 'technique') }),
         WOD('fortime', 'فران بأسرع وقت ٢١-١٥-٩: ثراستر ٤٣/٢٩ كجم وعقلة', 'Fran for time 21-15-9: thrusters 43/29 kg and pull-ups',
-          { duration: '10min', intensity: '10', basis: 'rpe', ...P('قياس القدرة اللاهوائية والتحمل العضلي للجزء العلوي', 'Measure anaerobic capacity and upper-body muscular endurance', 'anaerobic'), ...N('معدّل: ٣٥/٢٥ كجم وعقلة بأستك. خطة مقترحة: ٢١ (١٢-٩)، ١٥ (٨-٧)، ٩ متواصل.', 'Scaled: 35/25 kg with banded pull-ups. Suggested splits: 21 (12-9), 15 (8-7), 9 unbroken.') }),
+          { duration: '10min', intensity: '10', basis: 'rpe', ...P('قياس القدرة اللاهوائية والتحمل العضلي للجزء العلوي', 'Measure anaerobic capacity and upper-body muscular endurance', 'anaerobic'), ...N('معدّل: ٣٥/٢٥ كجم وعقلة بشريط مطاطي. خطة مقترحة: ٢١ (١٢-٩)، ١٥ (٨-٧)، ٩ متواصل.', 'Scaled: 35/25 kg with banded pull-ups. Suggested splits: 21 (12-9), 15 (8-7), 9 unbroken.') }),
         S('ex_pullup', 1, 'max strict', '10', 'rpe', '4min', P('أقصى عقلة ستريكت بعد ١٥ دقيقة راحة', 'Max strict pull-ups after 15 min rest', 'strength')),
         S('wg_wall_handstand_push_up', 1, 'max strict', '10', 'rpe', '4min', { ...P('أقصى HSPU ستريكت (أو بايك على بوكس)', 'Max strict HSPU (or box pike push-ups)', 'strength'), ...N('سجل نوع الحركة وارتفاع الأطباق تحت الرأس لو استخدمت', 'Log the variation and any abmat/plate height used') }),
         ...coolCF()
@@ -512,7 +512,7 @@ const T_CF_OPEN = {
       rpe: 8, duration: 65,
       items: [
         cfGen(), ...shoulderPrep(),
-        DR(null, { name: t('تشست تو بار بالكيب + محاولات بار مسل أب (أو ترانزشن بالأستك)', 'Kipping chest-to-bar + bar muscle-up attempts (or banded transitions)'), sets: 5, reps: '3-5', rest: '90s', ...P('تطوير الكيب القوي والوصول بالصدر للبار', 'Develop a powerful kip and chest contact', 'technique') }),
+        DR(null, { name: t('تشست تو بار بالكيب + محاولات بار مسل أب (أو ترانزشن بالشريط المطاطي)', 'Kipping chest-to-bar + bar muscle-up attempts (or banded transitions)'), sets: 5, reps: '3-5', rest: '90s', ...P('تطوير الكيب القوي والوصول بالصدر للبار', 'Develop a powerful kip and chest contact', 'technique') }),
         WOD('emom', 'EMOM ١٦ (يزيد دقيقتين أسبوعيًا): (١) ٨-١٢ تشست تو بار (٢) ٦-٨ HSPU بالكيب (٣) ١٥/١٢ كالوري تجديف (٤) راحة', 'EMOM 16 (add 2 min weekly): (1) 8-12 chest-to-bar (2) 6-8 kipping HSPU (3) 15/12 cal row (4) rest',
           { duration: '16min', intensity: '8', basis: 'rpe', ...P('تحمل عضلي في الجمباز مع نبض عالي', 'Gymnastics muscular endurance with an elevated heart rate', 'muscular_endurance'), ...N('معدّل: عقلة عادية، HSPU بأطباق أو بايك. لو فشلت تكمل العدات في الدقيقة قلل ٢ عدة.', 'Scaled: regular pull-ups, abmat or pike HSPU. If you fail to finish in the minute, drop 2 reps.') }),
         S('dr_toes_to_bar', 4, '10-15', '2', 'rir', '90s', P('حجم تو تو بار بمجموعات متواصلة', 'Toes-to-bar volume in unbroken sets', 'muscular_endurance')),

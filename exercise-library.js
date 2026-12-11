@@ -767,11 +767,11 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_band_lateral_walk',
-    name: { ar: 'مشي جانبي بالأستك', en: 'Band Lateral Walk' },
+    name: { ar: 'مشي جانبي بالشريط المطاطي', en: 'Band Lateral Walk' },
     category: 'strength', equipment: 'bands',
     primaryMuscles: ['abductors'], secondaryMuscles: ['glutes'],
     howTo: {
-      ar: 'ضع الأستك حول الكاحلين أو فوق الركبتين، وانزل بنص سكوات، وامشي بخطوات جانبية صغيرة مع الحفاظ على شد مستمر في الأستك.',
+      ar: 'ضع الشريط المطاطي حول الكاحلين أو فوق الركبتين، وانزل بنص سكوات، وامشي بخطوات جانبية صغيرة مع الحفاظ على شد مستمر في الشريط المطاطي.',
       en: 'Place a resistance band around your ankles or above the knees, drop into a quarter squat, and take small sideways steps while keeping constant tension on the band.'
     }
   },
@@ -899,21 +899,21 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_band_pull_apart',
-    name: { ar: 'فتح الأستك للجانبين', en: 'Band Pull Apart' },
+    name: { ar: 'فتح الشريط المطاطي للجانبين', en: 'Band Pull Apart' },
     category: 'strength', equipment: 'bands',
     primaryMuscles: ['middle back'], secondaryMuscles: ['shoulders', 'traps'],
     howTo: {
-      ar: 'امسك الأستك بالإيدين بعرض الكتفين والذراعين ممدودة أمامك، واسحبه للجانبين حتى يقرب من صدرك مع تقريب لوحي الكتف، وارجع بتحكم.',
+      ar: 'امسك الشريط المطاطي بالإيدين بعرض الكتفين والذراعين ممدودة أمامك، واسحبه للجانبين حتى يقرب من صدرك مع تقريب لوحي الكتف، وارجع بتحكم.',
       en: 'Hold a band at shoulder width with arms extended in front, pull it apart until it nears your chest while squeezing the shoulder blades, then return under control.'
     }
   },
   {
     id: 'ex_band_external_rotation',
-    name: { ar: 'دوران خارجي بالأستك', en: 'Band External Rotation' },
+    name: { ar: 'دوران خارجي بالشريط المطاطي', en: 'Band External Rotation' },
     category: 'strength', equipment: 'bands',
     primaryMuscles: ['shoulders'],
     howTo: {
-      ar: 'ثبّت الكوع جنب جسمك بزاوية 90 درجة، وشد الأستك للخارج بتدوير الساعد بعيد عن البطن دون أن الكوع يتحرك عن مكانه.',
+      ar: 'ثبّت الكوع جنب جسمك بزاوية 90 درجة، وشد الشريط المطاطي للخارج بتدوير الساعد بعيد عن البطن دون أن الكوع يتحرك عن مكانه.',
       en: 'Keep the elbow tucked at your side at 90°, and rotate the forearm outward against the band without letting the elbow drift away from your body.'
     }
   },
