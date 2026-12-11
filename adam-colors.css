@@ -83,3 +83,9 @@ select optgroup { background: #0f1213; }
 .lang-toggle,
 .notif-bell { background: var(--surface-2); border-color: var(--line); }
 .appbar { background: rgba(15, 18, 19, 0.92); border-color: var(--line); }
+
+/* خطوة 2: الحتت الكحلي في الصفحة الأولى (صورة الموبايل) — لون بس */
+.hero2-phone { background: var(--surface); }
+.hero2-phone-notch { background: var(--surface-2); }
+.hp-row,
+.hp-bar { background: var(--surface-2); }
