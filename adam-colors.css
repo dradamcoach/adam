@@ -1,0 +1,85 @@
+/* =====================================================================
+   ADAM — الألوان الجديدة (خطوة 1 من الشكل الجديد)
+   ألوان وخلفية بس: مفيش أي تغيير في المقاسات أو الأماكن أو الحواف.
+   للرجوع: امسح سطر adam-colors.css من index.html (أو امسح الملف ده).
+   ===================================================================== */
+
+:root {
+  --bg: #060709;
+  --surface: #0f1213;
+  --surface-2: #14181a;
+  --field: #0b0d0e;
+  --line: rgba(255, 255, 255, 0.08);
+  --ink: #f3f5f4;
+  --muted: #8b9592;
+  --brand: #22c55e;
+  --brand-dark: #16a34a;
+
+  --glass: #14181a;
+  --glass-strong: #191e20;
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.04);
+  --glass-solid: #0f1213;
+}
+
+/* الخلفية: سودا سادة من غير البقع الملونة */
+html, body { background-color: var(--bg); }
+body { background-image: none; }
+body::before { background: none; animation: none; }
+
+/* العنوان: أخضر سادة */
+h1 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--brand);
+  filter: none;
+  text-shadow: none;
+}
+
+/* الكروت */
+.card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.card li {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+/* الزرار الأساسي: أخضر سادة */
+.card button:not([class]),
+.card button.icon-btn:not(.secondary):not(.link),
+.card button.primary {
+  background: var(--brand);
+  color: #04130a;
+}
+.card button.secondary {
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+
+/* الخانات */
+.card input,
+.card select,
+.card textarea {
+  background-color: var(--field);
+  border-color: var(--line);
+}
+.card input:focus,
+.card select:focus,
+.card textarea:focus {
+  background-color: var(--field);
+  border-color: var(--brand);
+}
+select option,
+select optgroup { background: #0f1213; }
+
+/* التبويبات */
+.tabs { background: var(--field); border-color: var(--line); }
+.card .tab.active { background: var(--surface-2); }
+
+/* زرار اللغة والجرس والشريط السفلي: لون بس */
+.lang-toggle,
+.notif-bell { background: var(--surface-2); border-color: var(--line); }
+.appbar { background: rgba(15, 18, 19, 0.92); border-color: var(--line); }
