@@ -788,6 +788,9 @@ const TEXT = {
     remind_meals: 'الأكل: في ميعاد كل وجبة',
     remind_water: 'المية: ٣ مرات في اليوم',
     remind_sleep: 'النوم: قبل ميعاد نومك بنص ساعة',
+    remind_bookings: 'الحجوزات: يوم قبلها وصباح يومها',
+    remind_rehab: 'التأهيل: مرة في اليوم لو ما خلّصتش تمارينك',
+    remind_tips: 'معلومة اليوم: معلومة صحية كل يوم',
     remind_missing: 'ناقص في «ملفي»: {list}. اكتبها هناك عشان التذكير ده يوصلك.',
     remind_miss_train: 'مواعيد تمرينك',
     remind_miss_meals: 'ميعاد أول وجبة',
@@ -3594,6 +3597,9 @@ const TEXT = {
     remind_meals: 'Food: at each meal time',
     remind_water: 'Water: 3 times a day',
     remind_sleep: 'Sleep: 30 minutes before bedtime',
+    remind_bookings: 'Bookings: the evening before and that morning',
+    remind_rehab: 'Rehab: once a day if your exercises aren’t done',
+    remind_tips: 'Tip of the day: one health tip every day',
     remind_missing: 'Missing in “My profile”: {list}. Add it there to get this reminder.',
     remind_miss_train: 'your workout times',
     remind_miss_meals: 'your first meal time',
@@ -33344,7 +33350,7 @@ document.getElementById('notif-push-btn').addEventListener('click', enablePush);
    clients/{email}.remind — كل نوع مفتوح لحد ما يقفله.
    ============================================================ */
 
-const REMIND_KINDS = ['train', 'meals', 'water', 'sleep'];
+const REMIND_KINDS = ['train', 'meals', 'water', 'sleep', 'bookings', 'rehab', 'tips'];
 
 function remindPrefs() {
   const saved = (clientRecord && clientRecord.remind) || {};

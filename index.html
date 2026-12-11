@@ -23,7 +23,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=36">
+  <link rel="modulepreload" href="app.js?v=37">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -1202,6 +1202,9 @@
         <label class="notif-remind-row"><input type="checkbox" data-remind="meals"><span data-t="remind_meals">الأكل: في ميعاد كل وجبة</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">المية: ٣ مرات في اليوم</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="sleep"><span data-t="remind_sleep">النوم: قبل ميعاد نومك بنص ساعة</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="bookings"><span data-t="remind_bookings">الحجوزات: يوم قبلها وصباح يومها</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="rehab"><span data-t="remind_rehab">التأهيل: مرة في اليوم لو ما خلّصتش تمارينك</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="tips"><span data-t="remind_tips">معلومة اليوم: معلومة صحية كل يوم</span></label>
         <p class="hint-text hidden" id="notif-remind-missing"></p>
       </div>
     </div>
@@ -2618,7 +2621,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=36"></script>
+  <script type="module" src="app.js?v=37"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>
