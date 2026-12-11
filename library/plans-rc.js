@@ -27,7 +27,7 @@ const breathe = (min) => mob(T('تنفس بطني بطيء (٤ ثوانٍ شهي
 
 /* ---------- Warm-ups & cool-downs ---------- */
 const wuCourt = () => [
-  wu('ex_jump_rope', { duration: '4min', note: T('نط خفيف على مشط القدم، ثم تبديل رجلين', 'Light bounces on the balls of the feet, then alternate-foot') }),
+  wu('ex_jump_rope', { duration: '4min', note: T('قفز خفيف على مشط القدم، ثم تبديل القدمين', 'Light bounces on the balls of the feet, then alternate-foot') }),
   wu('wg_worlds_greatest_stretch', { sets: 1, reps: '4/side' }),
   wu(T('تنشيط حركي للملعب: شافل، كاريوكا، سبليت ستيب، انطلاقات ٥م', 'Court movement prep: shuffles, carioca, split steps, 5m starts'), { duration: '6min' })
 ];
@@ -47,7 +47,7 @@ const cdGym = () => [
   mob('ex_hip_flexor_stretch', { sets: 1, duration: '45s', note: T('لكل رجل', 'Each side') })
 ];
 const wuStrike = () => [
-  wu('ex_jump_rope', { duration: '6min', note: T('٢ × ٣ دقائق: خطوة بوكسر ثم تبديل رجلين', '2 x 3min: boxer skip then alternate-foot') }),
+  wu('ex_jump_rope', { duration: '6min', note: T('٢ × ٣ دقائق: خطوة بوكسر ثم تبديل القدمين', '2 x 3min: boxer skip then alternate-foot') }),
   wu(T('مرونة ديناميكية: لف الرقبة والكتف والحوض، زحف الدب، سبرول خفيف', 'Dynamic mobility: neck/shoulder/hip CARs, bear crawl, easy sprawls'), { duration: '6min' }),
   wu('ad_shadow_boxing', { sets: 2, duration: '3min', note: T('إيقاع متدرج، تركيز على القدمين والجارد', 'Build the tempo, focus on feet and guard') })
 ];
@@ -87,7 +87,7 @@ const PH = {
   ham: () => st('ex_nordic_hamstring_curl', 3, '4-6', '8', 'rpe', '90s',
     T('وقاية من شد الخلفية مع الطعن والانطلاق', 'Hamstring-strain prevention for lunging and sprinting'), 'prevention', { tempo: '4-0-X-0' }),
   core: () => st('wg_pallof_press', 3, '10/side', '7', 'rpe', '45s',
-    T('ثبات الجذع ضد الدوران لنقل القوة من الرجلين للدراع', 'Anti-rotation core to transfer force from legs to arm'), 'core'),
+    T('ثبات الجذع ضد الدوران لنقل القوة من الساقين إلى الذراع', 'Anti-rotation core to transfer force from legs to arm'), 'core'),
   back: () => st('ex_side_plank', 3, '30s/side', '7', 'rpe', '45s',
     T('تحمل عضلات الجذع الجانبية وحماية أسفل الظهر', 'Lateral trunk endurance and lower-back protection'), 'core')
 };
@@ -97,10 +97,10 @@ function gymRacket(phase, prehab) {
   const pre = prehab.map((f) => f());
   if (phase === 'base') {
     return ses(T('جيم — قوة عامة وتحمل عضلي', 'Gym — general strength & work capacity'),
-      T('بناء قوة الرجلين والجذع بحجم متوسط وتكنيك مضبوط قبل التحويل للقدرة', 'Build leg and trunk strength with moderate volume and strict technique before converting to power'),
+      T('بناء قوة الساقين والجذع بحجم متوسط وتكنيك مضبوط قبل التحويل للقدرة', 'Build leg and trunk strength with moderate volume and strict technique before converting to power'),
       ['strength', 'hypertrophy', 'core', 'prevention'], 6, 70, [
         ...wuGym(),
-        st('ex_barbell_back_squat', 3, '8', '65-70', '1rm', '2min', T('قوة أساسية للرجلين لتحمل الطعنات والوقفات', 'Foundational leg strength for lunges and braking'), 'strength', { tempo: '3-1-1-0' }),
+        st('ex_barbell_back_squat', 3, '8', '65-70', '1rm', '2min', T('قوة أساسية للساقين لتحمل الطعنات والوقفات', 'Foundational leg strength for lunges and braking'), 'strength', { tempo: '3-1-1-0' }),
         st('ex_romanian_deadlift', 3, '8', '65', '1rm', '2min', T('سلسلة خلفية قوية وحماية الخلفية', 'Posterior-chain strength and hamstring protection'), 'strength', { tempo: '3-0-1-0' }),
         st('ex_lateral_lunge', 3, '8/side', '7', 'rpe', '75s', T('قوة جانبية للوصول للكرات الواسعة', 'Lateral strength to reach wide balls'), 'strength', { tempo: '2-1-1-0' }),
         st('ex_one_arm_dumbbell_row', 3, '10/side', '2', 'rir', '75s', T('توازن عضلات الظهر مع عضلات الضرب الأمامية', 'Balances the back against the dominant hitting muscles'), 'hypertrophy'),
@@ -115,7 +115,7 @@ function gymRacket(phase, prehab) {
       T('رفع القوة القصوى بحجم أقل وشدة أعلى كأساس للانفجارية', 'Raise maximal strength with lower volume and higher intensity as the base for power'),
       ['max_strength', 'strength', 'core', 'prevention'], 7, 70, [
         ...wuGym(),
-        st('ex_barbell_back_squat', 4, '5', '80-85', '1rm', '3min', T('قوة قصوى للرجلين', 'Maximal leg strength'), 'max_strength', { tempo: '2-1-X-0' }),
+        st('ex_barbell_back_squat', 4, '5', '80-85', '1rm', '3min', T('قوة قصوى للساقين', 'Maximal leg strength'), 'max_strength', { tempo: '2-1-X-0' }),
         st('ex_bulgarian_split_squat', 3, '6/leg', '8', 'rpe', '2min', T('قوة الرجل الواحدة مثل وضع الطعنة', 'Single-leg strength in a lunge-like position'), 'strength', { tempo: '2-0-X-0' }),
         st('wg_weighted_pull_up', 4, '5', '8', 'rpe', '2min', T('قوة سحب وثبات لوح الكتف', 'Pulling strength and scapular stability'), 'strength'),
         st('ek_one_arm_bench_press', 3, '6/side', '8', 'rpe', '90s', T('دفع بدراع واحدة مع ثبات الجذع', 'Unilateral pressing with trunk control'), 'strength'),
@@ -130,7 +130,7 @@ function gymRacket(phase, prehab) {
       ['power', 'max_strength', 'agility', 'core'], 7, 65, [
         ...wuGym(),
         st('ad_hang_power_clean', 4, '3', '70-75', '1rm', '2min', T('إنتاج قدرة بالامتداد الثلاثي', 'Triple-extension power production'), 'power', { note: T('سرعة البار أهم من الوزن', 'Bar speed over load') }),
-        st('ad_trap_bar_deadlift_to_broad_jump_contrast', 3, '3 + 3 jumps', '85', '1rm', '3min', T('تباين ثقيل ثم نط لتنشيط الجهاز العصبي', 'Heavy-then-jump contrast for post-activation potentiation'), 'power'),
+        st('ad_trap_bar_deadlift_to_broad_jump_contrast', 3, '3 + 3 jumps', '85', '1rm', '3min', T('تباين ثقيل ثم قفز لتنشيط الجهاز العصبي', 'Heavy-then-jump contrast for post-activation potentiation'), 'power'),
         st('ad_lateral_bound_and_stick', 3, '4/side', '8', 'rpe', '90s', T('انفجارية جانبية مع ثبات في الهبوط', 'Lateral explosiveness with a stable landing'), 'power'),
         st('ad_medicine_ball_rotational_throw', 4, '5/side', '9', 'rpe', '60s', T('قدرة دورانية للفورهاند والباكهاند', 'Rotational power for forehand and backhand'), 'power', { note: T('كرة ٣-٤ كجم، أقصى سرعة', '3-4kg ball, maximal intent') }),
         st('ad_medicine_ball_soccer_throw', 3, '6', '9', 'rpe', '60s', T('قدرة فوق الرأس للإرسال والسماش', 'Overhead power for serve and smash'), 'power', { note: T('كرة ٢-٣ كجم', '2-3kg ball') }),
@@ -139,7 +139,7 @@ function gymRacket(phase, prehab) {
       ]);
   }
   return ses(T('جيم — صيانة في الموسم', 'Gym — in-season maintenance'),
-    T('الحفاظ على القوة والانفجارية بأقل تعب ممكن بين الماتشات', 'Maintain strength and power with minimal fatigue between matches'),
+    T('الحفاظ على القوة والانفجارية بأقل تعب ممكن بين المباريات', 'Maintain strength and power with minimal fatigue between matches'),
     ['max_strength', 'power', 'prevention'], 6, 45, [
       ...wuGym(),
       st('wg_trap_bar_deadlift', 3, '3', '80-85', '1rm', '3min', T('صيانة القوة القصوى بحجم قليل', 'Maintain maximal strength at low volume'), 'max_strength', { tempo: '1-0-X-0' }),
@@ -159,7 +159,7 @@ function gymCombat(phase, prehab) {
       T('قاعدة قوة للجسم كله وتقوية الأوتار والرقبة قبل الأحمال العالية', 'Whole-body strength base and tissue/neck conditioning before heavy loading'),
       ['strength', 'hypertrophy', 'muscular_endurance', 'prevention'], 6, 70, [
         ...wuGym(),
-        st('ex_barbell_back_squat', 3, '8', '65-70', '1rm', '2min', T('قوة الرجلين الأساسية', 'Foundational leg strength'), 'strength', { tempo: '3-1-1-0' }),
+        st('ex_barbell_back_squat', 3, '8', '65-70', '1rm', '2min', T('قوة الساقين الأساسية', 'Foundational leg strength'), 'strength', { tempo: '3-1-1-0' }),
         st('ex_romanian_deadlift', 3, '8', '65', '1rm', '2min', T('سلسلة خلفية قوية للثبات والدفع', 'Posterior chain for posture and drive'), 'strength', { tempo: '3-0-1-0' }),
         st('ex_dumbbell_bench_press', 3, '10', '2', 'rir', '90s', T('قوة الدفع الأفقي', 'Horizontal pushing strength'), 'hypertrophy', { tempo: '2-0-1-0' }),
         st('ex_pullup', 4, '6-8', '2', 'rir', '90s', T('قوة سحب وتوازن الكتف', 'Pulling strength and shoulder balance'), 'strength'),
@@ -170,11 +170,11 @@ function gymCombat(phase, prehab) {
   }
   if (phase === 'max') {
     return ses(T('جيم — قوة قصوى', 'Gym — maximal strength'),
-      T('رفع القوة القصوى بحجم معتدل حتى لا يأثر على الشغل الفني والسبارينج', 'Raise maximal strength at moderate volume so it does not compromise skill and sparring work'),
+      T('رفع القوة القصوى بحجم معتدل حتى لا يؤثر على العمل الفني والسبارينج', 'Raise maximal strength at moderate volume so it does not compromise skill and sparring work'),
       ['max_strength', 'strength', 'core', 'prevention'], 7, 70, [
         ...wuGym(),
         st('wg_trap_bar_deadlift', 4, '4', '82-87', '1rm', '3min', T('قوة قصوى للجسم كله بأمان على الظهر', 'Whole-body maximal strength with a spine-friendly lift'), 'max_strength', { tempo: '1-0-X-0' }),
-        st('ex_front_squat', 3, '5', '78-82', '1rm', '3min', T('قوة الرجلين مع جذع مستقيم', 'Leg strength with an upright torso'), 'max_strength', { tempo: '2-1-X-0' }),
+        st('ex_front_squat', 3, '5', '78-82', '1rm', '3min', T('قوة الساقين مع جذع مستقيم', 'Leg strength with an upright torso'), 'max_strength', { tempo: '2-1-X-0' }),
         st('ex_barbell_bench_press', 4, '5', '80', '1rm', '2min', T('قوة الدفع القصوى', 'Maximal pushing strength'), 'max_strength'),
         st('wg_weighted_pull_up', 4, '5', '8', 'rpe', '2min', T('قوة السحب القصوى', 'Maximal pulling strength'), 'max_strength'),
         st('ad_landmine_rotation', 3, '6/side', '7', 'rpe', '75s', T('قوة دورانية لنقل القوة من الأرض للضربة', 'Rotational strength to transfer force from the ground'), 'core'),
@@ -188,7 +188,7 @@ function gymCombat(phase, prehab) {
       ['power', 'max_strength', 'speed', 'core'], 7, 65, [
         ...wuGym(),
         st('ad_hang_power_clean', 5, '3', '70-75', '1rm', '2min', T('قدرة الامتداد الثلاثي', 'Triple-extension power'), 'power', { note: T('سرعة البار أهم من الوزن', 'Bar speed over load') }),
-        st('ad_trap_bar_deadlift_to_broad_jump_contrast', 3, '3 + 3 jumps', '85', '1rm', '3min', T('تباين ثقيل ثم نط لتنشيط الجهاز العصبي', 'Heavy-then-jump contrast for potentiation'), 'power'),
+        st('ad_trap_bar_deadlift_to_broad_jump_contrast', 3, '3 + 3 jumps', '85', '1rm', '3min', T('تباين ثقيل ثم قفز لتنشيط الجهاز العصبي', 'Heavy-then-jump contrast for potentiation'), 'power'),
         st('ad_bench_press_to_plyo_push_up_contrast', 3, '3 + 5', '80', '1rm', '3min', T('انفجارية الدفع للّكمات والدفع', 'Explosive pushing for punches and frames'), 'power'),
         st('ad_medicine_ball_rotational_throw', 4, '5/side', '9', 'rpe', '60s', T('قدرة دورانية للضربات والرمي', 'Rotational power for strikes and throws'), 'power', { note: T('كرة ٣-٥ كجم، أقصى سرعة', '3-5kg ball, maximal intent') }),
         ...pre,
@@ -211,7 +211,7 @@ function gymCombat(phase, prehab) {
 /* ---------- Recovery session ---------- */
 function recovery(extra) {
   return ses(T('استشفاء نشط ومرونة', 'Active recovery & mobility'),
-    T('تسريع الاستشفاء وتحسين المدى الحركي دون أن نزود التعب', 'Speed up recovery and restore range of motion without adding fatigue'),
+    T('تسريع الاستشفاء وتحسين المدى الحركي دون أن نزيد التعب', 'Speed up recovery and restore range of motion without adding fatigue'),
     ['recovery', 'mobility', 'aerobic'], 3, 45, [
       tm('ex_stationary_bike', 1, '1', '25min', 'Z1-Z2', 'hr', undefined, T('دورة دموية تحمل التعب دون حمل', 'Flush circulation without adding load'), 'recovery'),
       mob('ad_foam_roller_thoracic_extension', { sets: 1, duration: '2min' }),
@@ -228,9 +228,9 @@ function racketTest(specific) {
     T('قياس القدرة والسرعة والرشاقة والتحمل لكي نحدد الأحمال ونتابع التقدم', 'Measure power, speed, agility and endurance to set loads and track progress'),
     ['power', 'acceleration', 'agility', 'aerobic'], 6, 80, [
       ...wuCourt(),
-      dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' }, T('قياس قدرة الرجلين (أفضل محاولة)', 'Lower-body power (best of 3)'), 'power'),
+      dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' }, T('قياس قدرة الساقين (أفضل محاولة)', 'Lower-body power (best of 3)'), 'power'),
       dr('ad_10_m_sprint_test', { sets: 1, reps: '3', rest: '2min' }, T('قياس الخطوة الأولى والتسارع', 'First-step speed and acceleration'), 'acceleration'),
-      dr('ad_505_agility_test', { sets: 1, reps: '2/side', rest: '2min' }, T('قياس تغيير الاتجاه لليمين والشمال', 'Change of direction both sides'), 'agility'),
+      dr('ad_505_agility_test', { sets: 1, reps: '2/side', rest: '2min' }, T('قياس تغيير الاتجاه لليمين واليسار', 'Change of direction both sides'), 'agility'),
       specific,
       dr('ad_medicine_ball_rotational_throw', { sets: 1, reps: '3/side', rest: '60s' }, T('قياس القدرة الدورانية (مسافة الرمية)', 'Rotational power (throw distance)'), 'power', { note: T('كرة ٣ كجم، سجل أفضل رمية لكل جهة', '3kg ball, record best throw each side') }),
       dr('ad_yo_yo_intermittent_recovery_test_level_1', { sets: 1, reps: '1' }, T('قياس التحمل المتقطع مثل طبيعة النقاط', 'Intermittent endurance matching point play'), 'aerobic'),
@@ -243,7 +243,7 @@ function combatTest(specific, grip) {
     ['power', 'strength', 'aerobic', 'anaerobic'], 6, 80, [
       wu('ex_jump_rope', { duration: '5min', note: T('قبلها: وزن الصبح على الريق وتسجيل تكوين الجسم (InBody)', 'Before: fasted morning weight and body composition (InBody)') }),
       wu('wg_worlds_greatest_stretch', { sets: 1, reps: '4/side' }),
-      dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' }, T('قدرة الرجلين', 'Lower-body power'), 'power'),
+      dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' }, T('قدرة الساقين', 'Lower-body power'), 'power'),
       dr('ad_seated_medicine_ball_chest_throw_test', { sets: 1, reps: '3', rest: '60s' }, T('قدرة الدفع لأعلى الجسم', 'Upper-body pushing power'), 'power'),
       dr('ad_max_pull_up_test', { sets: 1, reps: 'max' }, T('قوة تحمل السحب', 'Pulling strength endurance'), 'muscular_endurance'),
       ...(grip ? [dr('ad_grip_dynamometer_test', { sets: 1, reps: '3/hand' }, T('قوة القبضة لكل يد', 'Grip strength each hand'), 'strength')] : []),
@@ -282,7 +282,7 @@ const tennis = {
         },
         {
           name: T('بلوك ١ — قاعدة عامة', 'Block 1 — General base'),
-          goal: T('رفع التحمل الهوائي والقوة العامة وحجم ضربات عالي بشدة متوسطة', 'Raise aerobic endurance and general strength with high stroke volume at moderate intensity'),
+          goal: T('رفع التحمل الهوائي والقوة العامة وحجم ضربات عالٍ بشدة متوسطة', 'Raise aerobic endurance and general strength with high stroke volume at moderate intensity'),
           components: ['aerobic', 'strength', 'technique', 'coordination'],
           loads: [4, 5, 6, 3], weekTypes: ['load', 'load', 'load', 'deload'],
           pattern: ['tech', 'gym_base', 'base_cond', 'tech', 'gym_base', 'base_cond', '']
@@ -291,7 +291,7 @@ const tennis = {
     },
     {
       type: 'spp',
-      goal: T('قوة قصوى ولياقة خاصة على الملعب بنسبة شغل وراحة مثل النقاط', 'Maximal strength and on-court conditioning with point-like work:rest'),
+      goal: T('قوة قصوى ولياقة خاصة على الملعب بنسبة عمل إلى راحة مثل النقاط', 'Maximal strength and on-court conditioning with point-like work:rest'),
       components: ['max_strength', 'agility', 'anaerobic', 'technique', 'tactics'],
       blocks: [
         {
@@ -305,11 +305,11 @@ const tennis = {
     },
     {
       type: 'precomp',
-      goal: T('تحويل القوة لقدرة وسرعة، ولعب ماتشات تدريبية بأهداف تكتيكية', 'Convert strength to power and speed, with tactical practice matches'),
+      goal: T('تحويل القوة لقدرة وسرعة، ولعب مباريات تدريبية بأهداف تكتيكية', 'Convert strength to power and speed, with tactical practice matches'),
       components: ['power', 'speed', 'agility', 'tactics', 'mental'],
       blocks: [
         {
-          name: T('بلوك ٣ — قدرة وماتشات', 'Block 3 — Power & match play'),
+          name: T('بلوك ٣ — قدرة ومباريات', 'Block 3 — Power & match play'),
           goal: T('أعلى جودة حركة وقدرة، وزيادة اللعب تحت ضغط', 'Top movement quality and power, more play under pressure'),
           components: ['power', 'agility', 'anaerobic', 'tactics'],
           loads: [6, 7], weekTypes: ['load', 'shock'],
@@ -326,7 +326,7 @@ const tennis = {
     },
     {
       type: 'comp',
-      goal: T('الحفاظ على الحدة البدنية والاستشفاء بين الماتشات خلال البطولات', 'Maintain physical sharpness and recover between matches during tournaments'),
+      goal: T('الحفاظ على الحدة البدنية والاستشفاء بين المباريات خلال البطولات', 'Maintain physical sharpness and recover between matches during tournaments'),
       components: ['power', 'agility', 'tactics', 'recovery', 'mental'],
       blocks: [
         {
@@ -358,7 +358,7 @@ const tennis = {
         ...cdCourt()
       ]),
     base_cond: ses(T('قاعدة هوائية وحركة قدمين', 'Aerobic base & footwork'),
-      T('رفع القدرة الهوائية لتسريع الاستشفاء بين النقاط والماتشات', 'Raise aerobic capacity to recover faster between points and matches'),
+      T('رفع القدرة الهوائية لتسريع الاستشفاء بين النقاط والمباريات', 'Raise aerobic capacity to recover faster between points and matches'),
       ['aerobic', 'coordination', 'agility'], 6, 70, [
         wu('ad_jog_in_place', { duration: '4min' }), wu('ex_leg_swings', { sets: 1, reps: '10/direction' }), wu('ad_a_skip', { sets: 2, distance: '20m' }),
         dr('dr_ladder_lateral', { sets: 4, reps: '2' }, T('إيقاع القدمين والتوافق الجانبي', 'Foot rhythm and lateral coordination'), 'coordination'),
@@ -372,28 +372,28 @@ const tennis = {
         mob('ex_hamstring_stretch', { sets: 1, duration: '45s' }), mob('ex_calf_stretch', { sets: 1, duration: '45s' })
       ]),
     court_cond: ses(T('لياقة خاصة على الملعب — حركة وفترات نقاط', 'On-court conditioning — movement & point intervals'),
-      T('تحمل لاهوائي متكرر ورشاقة بنسبة شغل وراحة مثل الماتش', 'Repeated anaerobic efforts and agility at match-like work:rest'),
+      T('تحمل لاهوائي متكرر ورشاقة بنسبة عمل إلى راحة مثل المباراة', 'Repeated anaerobic efforts and agility at match-like work:rest'),
       ['agility', 'anaerobic', 'reaction', 'speed'], 8, 75, [
         ...wuCourt(),
-        dr('dr_ladder_icky', { sets: 3, reps: '2' }, T('تجهيز القدمين قبل الشغل السريع', 'Prime the feet before fast work'), 'coordination'),
+        dr('dr_ladder_icky', { sets: 3, reps: '2' }, T('تجهيز القدمين قبل العمل السريع', 'Prime the feet before fast work'), 'coordination'),
         tm(T('دريل العنكبوت (سبايدر) — ٥ أقماع', 'Spider drill — 5 cones'), 1, '6', '18s', '95', 'best', '60s',
           T('رشاقة خاصة بالخط الخلفي وتغيير الاتجاه', 'Baseline-specific agility and change of direction'), 'agility', { restType: 'passive' }),
-        tm(T('فترات الخط الخلفي: يمين وشمال بتغذية المدرب', 'Baseline side-to-side intervals: coach-fed'), 3, '8', '15s', '9', 'rpe', '25s',
-          T('محاكاة زمن النقطة (٥-١٥ ث) ونسبة الشغل للراحة في الماتش', 'Replicates point duration (5-15s) and match work:rest'), 'anaerobic', { setRest: '3min' }),
+        tm(T('فترات الخط الخلفي: يمينًا ويسارًا بتغذية المدرب', 'Baseline side-to-side intervals: coach-fed'), 3, '8', '15s', '9', 'rpe', '25s',
+          T('محاكاة زمن النقطة (٥-١٥ ث) ونسبة العمل إلى الراحة في المباراة', 'Replicates point duration (5-15s) and match work:rest'), 'anaerobic', { setRest: '3min' }),
         dr('ad_split_step_to_lunge_reaction', { sets: 3, reps: '6/side', rest: '45s' }, T('توقيت السبليت ستيب ورد الفعل للكرة', 'Split-step timing and reaction to the ball'), 'reaction'),
         rn('dr_cone_5_10_5', { sets: 1, reps: '6', distance: '20m', intensity: '95', basis: 'best', rest: '75s', restType: 'walk' },
           T('فرملة وانطلاق سريع', 'Fast braking and re-acceleration'), 'agility'),
         ...cdCourt()
       ]),
-    match: ses(T('ماتشات تدريبية بأهداف تكتيكية', 'Practice matches with tactical themes'),
+    match: ses(T('مباريات تدريبية بأهداف تكتيكية', 'Practice matches with tactical themes'),
       T('تطبيق الخطط تحت ضغط النتيجة وتجهيز نفسي للبطولة', 'Apply game plans under score pressure and build match toughness'),
       ['tactics', 'mental', 'anaerobic', 'technique'], 7, 105, [
         ...wuCourt(), wuShoulder(),
-        dr(T('نقاط بسيناريو: الإرسال + الضربة التالتة', 'Scenario points: serve + third ball'), { sets: 3, reps: '10 points', rest: '2min' },
+        dr(T('نقاط بسيناريو: الإرسال + الضربة الثالثة', 'Scenario points: serve + third ball'), { sets: 3, reps: '10 points', rest: '2min' },
           T('بناء النقطة من الإرسال', 'Building the point from the serve'), 'tactics'),
         dr(T('ألعاب تاي بريك لـ ٧ نقاط', 'Tiebreak games to 7'), { sets: 4, reps: '1', rest: '2min' },
           T('اتخاذ القرار تحت الضغط', 'Decision-making under pressure'), 'mental'),
-        dr(T('ست تدريبي كامل بقواعد الماتش', 'Full practice set under match rules'), { sets: 1, reps: '1 set', duration: '45min' },
+        dr(T('ست تدريبي كامل بقواعد المباراة', 'Full practice set under match rules'), { sets: 1, reps: '1 set', duration: '45min' },
           T('تطبيق خطة اللعب ضد الخصم', 'Execute the game plan against an opponent'), 'tactics', { note: T('راحة ٩٠ ث عند تغيير الملعب، مياه وكربوهيدرات', '90s at change of ends, fluids and carbohydrate') }),
         ...cdCourt()
       ]),
@@ -411,7 +411,7 @@ const padel = {
   sport: 'padel',
   level: 'intermediate',
   title: T('موسم بادل — مستوى متوسط', 'Padel season — intermediate'),
-  goal: T('بناء قاعدة بدنية ثم رفع سرعة التحرك الجانبي والرجوع للخلف ولعب الحائط والضربات فوق الرأس، والوصول لقمة الأداء في البطولات مع وقاية الكوع والسمانة.',
+  goal: T('بناء قاعدة بدنية ثم رفع سرعة التحرك الجانبي والرجوع إلى الخلف ولعب الحائط والضربات فوق الرأس، والوصول إلى قمة الأداء في البطولات مع وقاية الكوع والسمانة.',
     'Build a physical base, then improve lateral and backward movement, wall play and overheads, peaking for tournaments while protecting the elbow and calf.'),
   components: ['agility', 'reaction', 'power', 'anaerobic', 'aerobic', 'technique', 'tactics', 'prevention'],
   sessionsPerWeek: 5,
@@ -453,11 +453,11 @@ const padel = {
     },
     {
       type: 'precomp',
-      goal: T('قدرة انفجارية للسماش والبانديخا وماتشات تدريبية بالزوج', 'Explosive power for smash and bandeja, with pairs practice matches'),
+      goal: T('قدرة انفجارية للسماش والبانديخا ومباريات تدريبية بالزوج', 'Explosive power for smash and bandeja, with pairs practice matches'),
       components: ['power', 'reaction', 'tactics', 'mental'],
       blocks: [
         {
-          name: T('بلوك ٣ — قدرة وماتشات', 'Block 3 — Power & matches'),
+          name: T('بلوك ٣ — قدرة ومباريات', 'Block 3 — Power & matches'),
           goal: T('انفجارية وسرعة رد فعل عند الشبكة وتفاهم الزوج', 'Explosiveness, net reactions and pair coordination'),
           components: ['power', 'reaction', 'tactics'],
           loads: [6, 7, 4], weekTypes: ['load', 'shock', 'test'],
@@ -467,7 +467,7 @@ const padel = {
     },
     {
       type: 'comp',
-      goal: T('صيانة الحدة البدنية والاستشفاء بين ماتشات البطولة', 'Maintain sharpness and recover between tournament matches'),
+      goal: T('صيانة الحدة البدنية والاستشفاء بين مباريات البطولة', 'Maintain sharpness and recover between tournament matches'),
       components: ['power', 'agility', 'tactics', 'recovery'],
       blocks: [
         {
@@ -510,18 +510,18 @@ const padel = {
         mob('ex_calf_stretch', { sets: 2, duration: '45s' }), mob('ex_adductor_stretch', { sets: 1, duration: '45s' })
       ]),
     court_cond: ses(T('لياقة خاصة بالبادل — فترات نقاط', 'Padel conditioning — point intervals'),
-      T('تكرار مجهودات قصيرة (١٠-١٥ ث) مع راحة قصيرة مثل الماتش', 'Repeated short efforts (10-15s) with match-like short rest'),
+      T('تكرار مجهودات قصيرة (١٠-١٥ ث) مع راحة قصيرة مثل المباراة', 'Repeated short efforts (10-15s) with match-like short rest'),
       ['anaerobic', 'agility', 'reaction'], 8, 70, [
         ...wuCourt(),
         tm(T('فترات تغذية: فولي ← لوب ← رجوع للحيطة ← شبكة', 'Fed intervals: volley, lob, back to wall, regain net'), 3, '8', '12s', '9', 'rpe', '15s',
-          T('محاكاة نقطة بادل حقيقية بنسبة شغل للراحة ١:١', 'Simulates a padel rally at ~1:1 work:rest'), 'anaerobic', { setRest: '3min' }),
+          T('محاكاة نقطة بادل حقيقية بنسبة عمل إلى راحة ١:١', 'Simulates a padel rally at ~1:1 work:rest'), 'anaerobic', { setRest: '3min' }),
         dr('ad_split_step_to_lunge_reaction', { sets: 3, reps: '6/side', rest: '45s' }, T('رد فعل عند الشبكة', 'Net reactions'), 'reaction'),
         dr('dr_discs_react', { sets: 3, reps: '6', rest: '45s' }, T('رد فعل بصري وتغيير اتجاه', 'Visual reaction and change of direction'), 'reaction'),
         rn('ad_backpedal_to_sprint', { sets: 2, reps: '5', distance: '10m', intensity: '95', basis: 'vmax', rest: '45s', restType: 'walk', setRest: '2min' },
           T('سرعة التحول من الدفاع للهجوم', 'Speed transitioning from defence to attack'), 'agility'),
         ...cdCourt()
       ]),
-    match: ses(T('ماتشات تدريبية بالزوج', 'Pairs practice matches'),
+    match: ses(T('مباريات تدريبية بالزوج', 'Pairs practice matches'),
       T('تفاهم الزوج والتغطية وقرارات اللعب تحت الضغط', 'Pair coordination, court coverage and decisions under pressure'),
       ['tactics', 'mental', 'anaerobic'], 7, 100, [
         ...wuCourt(),
@@ -529,8 +529,8 @@ const padel = {
           T('التحرك كوحدة واحدة مع الشريك', 'Moving as one unit with the partner'), 'tactics'),
         dr(T('نقاط الـ Golden point (ديوس حاسم)', 'Golden-point games'), { sets: 4, reps: '1', rest: '90s' },
           T('التعامل مع النقاط الحاسمة', 'Handling deciding points'), 'mental'),
-        dr(T('ماتش تدريبي (٢ ست)', 'Practice match (2 sets)'), { sets: 1, reps: '2 sets', duration: '60min' },
-          T('تطبيق الخطة في ظروف الماتش', 'Execute the plan in match conditions'), 'tactics'),
+        dr(T('مباراة تدريبية (٢ ست)', 'Practice match (2 sets)'), { sets: 1, reps: '2 sets', duration: '60min' },
+          T('تطبيق الخطة في ظروف المباراة', 'Execute the plan in match conditions'), 'tactics'),
         ...cdCourt()
       ]),
     gym_base: gymRacket('base', [PH.wrist, PH.calf]),
@@ -566,7 +566,7 @@ const squash = {
         },
         {
           name: T('بلوك ١ — قاعدة هوائية', 'Block 1 — Aerobic base'),
-          goal: T('حجم هوائي عالي وضرب منفرد كثير', 'High aerobic volume and lots of solo hitting'),
+          goal: T('حجم هوائي عالٍ وضرب منفرد كثير', 'High aerobic volume and lots of solo hitting'),
           components: ['aerobic', 'strength', 'technique'],
           loads: [4, 5, 6, 3], weekTypes: ['load', 'load', 'load', 'deload'],
           pattern: ['solo', 'gym_base', 'aero', 'solo', 'gym_base', 'aero', '']
@@ -610,12 +610,12 @@ const squash = {
     },
     {
       type: 'comp',
-      goal: T('صيانة الحدة وإدارة التعب بين الماتشات', 'Maintain sharpness and manage fatigue between matches'),
+      goal: T('صيانة الحدة وإدارة التعب بين المباريات', 'Maintain sharpness and manage fatigue between matches'),
       components: ['agility', 'power', 'tactics', 'recovery'],
       blocks: [
         {
           name: T('بلوك ٤ — بطولات', 'Block 4 — Tournaments'),
-          goal: T('جوستينج قصير حاد وصيانة قوة وماتشات', 'Short sharp ghosting, strength maintenance and matches'),
+          goal: T('جوستينج قصير حاد وصيانة قوة ومباريات', 'Short sharp ghosting, strength maintenance and matches'),
           components: ['agility', 'tactics', 'recovery'],
           loads: [6, 5, 6, 4], weekTypes: ['comp', 'comp', 'comp', 'deload'],
           pattern: ['solo', 'gym_maint', 'ghost', 'recovery', 'match', 'match', '']
@@ -675,11 +675,11 @@ const squash = {
           T('الدقة والحركة تحت ضغط', 'Accuracy and movement under pressure'), 'tactics'),
         ...cdCourt()
       ]),
-    match: ses(T('ماتشات تدريبية', 'Practice matches'),
+    match: ses(T('مباريات تدريبية', 'Practice matches'),
       T('تطبيق الخطة ضد خصوم مختلفين وتحت ضغط النتيجة', 'Apply game plans vs different opponents under score pressure'),
       ['tactics', 'mental', 'anaerobic'], 8, 90, [
         ...wuCourt(),
-        dr(T('ماتش أفضل ٥ أشواط (PAR ١١)', 'Best-of-5 match (PAR 11)'), { sets: 1, reps: '1 match', duration: '50min' },
+        dr(T('مباراة من أفضل ٥ أشواط (PAR ١١)', 'Best-of-5 match (PAR 11)'), { sets: 1, reps: '1 match', duration: '50min' },
           T('تطبيق الخطة في ظروف البطولة', 'Execute the plan in tournament conditions'), 'tactics', { note: T('٩٠ ث بين الأشواط، مياه وأملاح', '90s between games, fluids and electrolytes') }),
         dr(T('أشواط تبدأ من ٧-٧', 'Games starting at 7-all'), { sets: 3, reps: '1', rest: '90s' },
           T('التعامل مع نهايات الأشواط', 'Handling game endings'), 'mental'),
@@ -732,7 +732,7 @@ const badminton = {
       blocks: [
         {
           name: T('بلوك ٢ — مالتي شاتل وقوة', 'Block 2 — Multi-shuttle & strength'),
-          goal: T('تحمل خاص بنسبة شغل للراحة مثل الرالي', 'Specific endurance at rally-like work:rest'),
+          goal: T('تحمل خاص بنسبة عمل إلى راحة مثل الرالي', 'Specific endurance at rally-like work:rest'),
           components: ['anaerobic', 'agility', 'max_strength'],
           loads: [5, 6, 7, 4], weekTypes: ['load', 'load', 'shock', 'deload'],
           pattern: ['tech', 'gym_max', 'multi', 'shadow', 'gym_max', 'match', '']
@@ -746,7 +746,7 @@ const badminton = {
       blocks: [
         {
           name: T('بلوك ٣ — قدرة وسرعة', 'Block 3 — Power & speed'),
-          goal: T('أقصى سرعة حركة وقفز مع ماتشات تدريبية', 'Maximal movement speed and jumping with practice matches'),
+          goal: T('أقصى سرعة حركة وقفز مع مباريات تدريبية', 'Maximal movement speed and jumping with practice matches'),
           components: ['power', 'speed', 'anaerobic', 'tactics'],
           loads: [6, 7], weekTypes: ['load', 'shock'],
           pattern: ['multi', 'gym_power', 'tech', 'shadow', 'gym_power', 'match', 'recovery']
@@ -783,7 +783,7 @@ const badminton = {
       ['technique', 'coordination'], 5, 90, [
         ...wuCourt(), wuShoulder(),
         dr(T('كلير — دروب — نت (تسلسل مع شريك)', 'Clear-drop-net sequence (with partner)'), { sets: 4, duration: '5min', rest: '1min' },
-          T('ثبات الضربات والحركة بينهم', 'Stroke consistency with movement between'), 'technique'),
+          T('ثبات الضربات والحركة بينها', 'Stroke consistency with movement between'), 'technique'),
         dr(T('سماش ودفاع السماش', 'Smash and smash defence'), { sets: 4, reps: '12', rest: '75s' },
           T('قوة السماش وسرعة الدفاع', 'Smash quality and defensive speed'), 'technique'),
         dr(T('لعب شبكة: سبين نت وكروس نت', 'Net play: spin net and cross net'), { sets: 3, duration: '4min', rest: '1min' },
@@ -798,7 +798,7 @@ const badminton = {
         ...wuCourt(),
         dr('dr_ladder_icky', { sets: 3, reps: '2' }, T('سرعة القدمين', 'Foot speed'), 'coordination'),
         tm(T('شادو ٦ زوايا بإشارة المدرب', 'Six-corner shadow on coach cue'), 3, '6', '20s', '90', 'best', '20s',
-          T('حركة سريعة بنسبة شغل للراحة مثل الرالي (٨-١٠ ث رالي)', 'Fast movement at rally-like work:rest (8-10s rallies)'), 'agility', { setRest: '2min' }),
+          T('حركة سريعة بنسبة عمل إلى راحة مثل الرالي (٨-١٠ ث رالي)', 'Fast movement at rally-like work:rest (8-10s rallies)'), 'agility', { setRest: '2min' }),
         dr('ad_split_step_to_lunge_reaction', { sets: 3, reps: '6/side', rest: '45s' }, T('توقيت السبليت ستيب والطعنة', 'Split-step timing into the lunge'), 'reaction'),
         st('wg_skater_hop', 3, '6/side', '8', 'rpe', '60s', T('انفجارية جانبية للكرات الجانبية', 'Lateral explosiveness for side shots'), 'power'),
         st('ad_tuck_jump', 3, '5', '8', 'rpe', '75s', T('قفز سريع للسماش بالقفز', 'Reactive jumping for the jump smash'), 'power'),
@@ -817,7 +817,7 @@ const badminton = {
         ...cdCourt()
       ]),
     aero: ses(T('تحمل هوائي', 'Aerobic conditioning'),
-      T('قاعدة هوائية للاستشفاء بين الراليات والماتشات', 'Aerobic base for recovery between rallies and matches'),
+      T('قاعدة هوائية للاستشفاء بين الراليات والمباريات', 'Aerobic base for recovery between rallies and matches'),
       ['aerobic', 'threshold'], 6, 55, [
         wu('ad_jog_in_place', { duration: '5min' }), wu('ex_leg_swings', { sets: 1, reps: '10/direction' }),
         rn(T('جري فترات هوائي', 'Aerobic interval run'), { sets: 1, reps: '5', duration: '4min', intensity: 'Z3', basis: 'hr', rest: '2min', restType: 'jog' },
@@ -825,11 +825,11 @@ const badminton = {
         dr('ex_jump_rope', { sets: 5, duration: '2min', rest: '1min' }, T('تحمل السمانة وإيقاع القدمين', 'Calf endurance and foot rhythm'), 'muscular_endurance'),
         mob('ex_calf_stretch', { sets: 2, duration: '45s' }), mob('ex_quad_stretch', { sets: 1, duration: '45s' })
       ]),
-    match: ses(T('ماتشات تدريبية', 'Practice matches'),
+    match: ses(T('مباريات تدريبية', 'Practice matches'),
       T('تطبيق الخطة تحت ضغط النتيجة', 'Execute the game plan under score pressure'),
       ['tactics', 'mental', 'anaerobic'], 7, 90, [
         ...wuCourt(),
-        dr(T('ماتش أفضل ٣ أشواط لـ ٢١', 'Best-of-3 games to 21'), { sets: 1, reps: '1 match', duration: '45min' },
+        dr(T('مباراة من أفضل ٣ أشواط حتى ٢١', 'Best-of-3 games to 21'), { sets: 1, reps: '1 match', duration: '45min' },
           T('تطبيق الخطة في ظروف البطولة', 'Execute the plan in tournament conditions'), 'tactics', { note: T('٦٠ ث عند ١١ و٢ د بين الأشواط', '60s at 11 and 2min between games') }),
         dr(T('أشواط تبدأ من ١٧-١٧', 'Games starting at 17-all'), { sets: 3, reps: '1', rest: '90s' },
           T('إنهاء الأشواط تحت ضغط', 'Closing out games under pressure'), 'mental'),
@@ -856,7 +856,7 @@ const tableTennis = {
   periods: [
     {
       type: 'gpp',
-      goal: T('قوة عامة للرجلين والجذع وحجم تكنيك كبير', 'General leg and trunk strength with large technical volume'),
+      goal: T('قوة عامة للساقين والجذع وحجم تكنيك كبير', 'General leg and trunk strength with large technical volume'),
       components: ['strength', 'core', 'technique', 'aerobic'],
       blocks: [
         {
@@ -882,7 +882,7 @@ const tableTennis = {
       blocks: [
         {
           name: T('بلوك ٢ — مالتي بول وقوة', 'Block 2 — Multiball & strength'),
-          goal: T('سرعة وتكرار عالي للضربات مع حركة', 'High stroke tempo and frequency while moving'),
+          goal: T('سرعة وتكرار عالٍ للضربات مع حركة', 'High stroke tempo and frequency while moving'),
           components: ['anaerobic', 'agility', 'max_strength'],
           loads: [5, 6, 7, 4], weekTypes: ['load', 'load', 'shock', 'deload'],
           pattern: ['tech', 'gym_max', 'multiball', 'serve', 'gym_max', 'match', '']
@@ -891,12 +891,12 @@ const tableTennis = {
     },
     {
       type: 'precomp',
-      goal: T('قدرة دورانية وسرعة رد فعل وماتشات تحت ضغط', 'Rotational power, reaction speed and pressure matches'),
+      goal: T('قدرة دورانية وسرعة رد فعل ومباريات تحت ضغط', 'Rotational power, reaction speed and pressure matches'),
       components: ['power', 'reaction', 'tactics', 'mental'],
       blocks: [
         {
-          name: T('بلوك ٣ — سرعة وماتشات', 'Block 3 — Speed & matches'),
-          goal: T('أقصى سرعة ودقة في الضربة التالتة', 'Maximal speed and accuracy on the third ball'),
+          name: T('بلوك ٣ — سرعة ومباريات', 'Block 3 — Speed & matches'),
+          goal: T('أقصى سرعة ودقة في الضربة الثالثة', 'Maximal speed and accuracy on the third ball'),
           components: ['power', 'reaction', 'tactics'],
           loads: [6, 7], weekTypes: ['load', 'shock'],
           pattern: ['multiball', 'gym_power', 'serve', 'footwork', 'gym_power', 'match', 'recovery']
@@ -942,13 +942,13 @@ const tableTennis = {
           T('الهجوم على الإرسال القصير', 'Attacking short serves'), 'technique'),
         ...cdCourt()
       ]),
-    serve: ses(T('إرسال واستقبال والضربة التالتة', 'Serve, receive & third ball'),
+    serve: ses(T('إرسال واستقبال والضربة الثالثة', 'Serve, receive & third ball'),
       T('بناء النقطة من الإرسال واستقبال آمن', 'Build the point from the serve and receive safely'),
       ['technique', 'tactics', 'reaction'], 5, 75, [
         ...wuCourt(),
         dr(T('إرسال قصير بالدوران (باك سبين / سايد سبين) على أهداف', 'Short spin serves (backspin / sidespin) to targets'), { sets: 4, reps: '15', rest: '60s' },
           T('إرسال دقيق يصعب الهجوم عليه', 'Accurate serves that are hard to attack'), 'technique'),
-        dr(T('إرسال + هجوم الضربة التالتة', 'Serve + third-ball attack'), { sets: 4, reps: '10', rest: '60s' },
+        dr(T('إرسال + هجوم الضربة الثالثة', 'Serve + third-ball attack'), { sets: 4, reps: '10', rest: '60s' },
           T('أخذ المبادرة بعد الإرسال', 'Seize the initiative after serving'), 'tactics'),
         dr(T('استقبال: بوش قصير وفليك', 'Receive: short push and flick'), { sets: 3, reps: '15', rest: '60s' },
           T('تحييد إرسال الخصم', 'Neutralise the opponent\'s serve'), 'technique'),
@@ -960,7 +960,7 @@ const tableTennis = {
       T('تحمل لاهوائي وسرعة ضربات مع حركة قدمين', 'Anaerobic endurance and stroke speed while moving'),
       ['anaerobic', 'agility', 'technique', 'speed'], 8, 70, [
         ...wuCourt(),
-        tm(T('مالتي بول: فورهاند يمين وشمال (٢ نقطة)', 'Multiball: forehand from two points'), 3, '5', '30s', '9', 'rpe', '30s',
+        tm(T('مالتي بول: فورهاند يمينًا ويسارًا (٢ نقطة)', 'Multiball: forehand from two points'), 3, '5', '30s', '9', 'rpe', '30s',
           T('تحمل حركة جانبية بضرب حقيقي', 'Lateral movement endurance with real strokes'), 'anaerobic', { setRest: '2min' }),
         tm(T('مالتي بول عشوائي (الطاولة كلها)', 'Random multiball (whole table)'), 3, '5', '20s', '9', 'rpe', '30s',
           T('رد فعل وقرار سريع', 'Reaction and fast decision'), 'reaction', { setRest: '2min' }),
@@ -978,11 +978,11 @@ const tableTennis = {
         dr('ex_jump_rope', { sets: 4, duration: '90s', rest: '45s' }, T('إيقاع القدمين وتحمل السمانة', 'Foot rhythm and calf endurance'), 'coordination'),
         ...cdCourt()
       ]),
-    match: ses(T('ماتشات تدريبية', 'Practice matches'),
-      T('تطبيق الخطة وتغييرها أثناء الماتش', 'Execute and adapt the plan during matches'),
+    match: ses(T('مباريات تدريبية', 'Practice matches'),
+      T('تطبيق الخطة وتغييرها أثناء المباراة', 'Execute and adapt the plan during matches'),
       ['tactics', 'mental', 'technique'], 7, 90, [
         ...wuCourt(),
-        dr(T('ماتشات أفضل ٥ أشواط لـ ١١', 'Best-of-5 matches to 11'), { sets: 2, reps: '1 match', rest: '10min' },
+        dr(T('مباريات من أفضل ٥ أشواط حتى ١١', 'Best-of-5 matches to 11'), { sets: 2, reps: '1 match', rest: '10min' },
           T('ظروف البطولة', 'Tournament conditions'), 'tactics', { note: T('دقيقة بين الأشواط، مراجعة الخطة', '1min between games, review the plan') }),
         dr(T('أشواط تبدأ من ٨-٨', 'Games starting at 8-all'), { sets: 4, reps: '1', rest: '60s' },
           T('إنهاء الأشواط تحت ضغط', 'Closing games under pressure'), 'mental'),
@@ -1064,7 +1064,7 @@ const boxing = {
       blocks: [
         { name: T('أسبوع ١ — اختبارات ووزن', 'Week 1 — Testing & weigh-in'), goal: T('تقييم بدني وتسجيل الوزن وتكوين الجسم وتحديد خطة النزول', 'Physical testing, body mass and composition, and set the weight plan'),
           components: ['power', 'aerobic', 'anaerobic'], loads: [4], weekTypes: ['test'], pattern: ['test', 'box_tech', 'box_road', 'box_tech', 'gym_base', '', ''] },
-        { name: T('بلوك ١ — قاعدة', 'Block 1 — Base'), goal: T('حجم رود ورك عالي بشدة منخفضة وقوة عامة وتكنيك على البادات', 'High-volume low-intensity roadwork, general strength and pad technique'),
+        { name: T('بلوك ١ — قاعدة', 'Block 1 — Base'), goal: T('حجم رود ورك عالٍ بشدة منخفضة وقوة عامة وتكنيك على البادات', 'High-volume low-intensity roadwork, general strength and pad technique'),
           components: ['aerobic', 'strength', 'technique'], loads: [6, 7, 5], weekTypes: ['load', 'load', 'deload'], pattern: ['box_tech', 'gym_base', 'box_road', 'box_tech', 'gym_base', 'box_road', ''] }
       ]
     },
@@ -1111,7 +1111,7 @@ const boxing = {
           T('قوة اللكمة مع تحرك مستمر', 'Punching power while moving'), 'anaerobic'),
         tm(T('دفاع: حبل السليب والرول مع مرتدة', 'Defence: slip-rope and rolls with counter'), 1, '3', '3min', '6', 'rpe', '1min',
           T('حركة الرأس والدفاع النشط', 'Head movement and active defence'), 'reaction'),
-        tm(T('شغل القرب والكلنش مع شريك', 'Inside fighting and clinch with partner'), 1, '2', '3min', '7', 'rpe', '1min',
+        tm(T('العمل من المسافة القريبة والكلنش مع شريك', 'Inside fighting and clinch with partner'), 1, '2', '3min', '7', 'rpe', '1min',
           T('السيطرة في المسافة القريبة', 'Control at close range'), 'tactics'),
         PH.neck(),
         ...cdCombat()
@@ -1186,7 +1186,7 @@ const mma = {
       blocks: [
         { name: T('أسبوع ١ — اختبارات ووزن', 'Week 1 — Testing & weigh-in'), goal: T('تقييم بدني وتسجيل الوزن وخطة النزول', 'Physical testing, body mass and weight plan'),
           components: ['power', 'aerobic', 'anaerobic'], loads: [4], weekTypes: ['test'], pattern: ['test', 'mma_strike', 'mma_grap', 'recovery', 'gym_base', '', ''] },
-        { name: T('بلوك ١ — قاعدة', 'Block 1 — Base'), goal: T('حجم فني عالي بشدة متوسطة وقوة عامة', 'High technical volume at moderate intensity and general strength'),
+        { name: T('بلوك ١ — قاعدة', 'Block 1 — Base'), goal: T('حجم فني عالٍ بشدة متوسطة وقوة عامة', 'High technical volume at moderate intensity and general strength'),
           components: ['aerobic', 'strength', 'technique'], loads: [6, 7, 5], weekTypes: ['load', 'load', 'deload'], pattern: ['mma_strike', 'gym_base', 'mma_grap', 'mma_strike', 'gym_base', 'mma_grap', ''] }
       ]
     },
@@ -1230,7 +1230,7 @@ const mma = {
         tm(T('بادات: تركيبات لكم وركل', 'Pads: punch-kick combinations'), 1, '5', '3min', '7', 'rpe', '1min', T('تركيبات بسرعة وقوة', 'Fast, powerful combinations'), 'technique'),
         tm(T('كيس: ضرب ثم سبرول ثم رجوع للوقفة', 'Bag: strike, sprawl, back to stance'), 1, '4', '3min', '8', 'rpe', '1min', T('ربط الضرب بالدفاع ضد الإسقاط', 'Link striking with takedown defence'), 'anaerobic'),
         dr(T('دريل دفاع ضد الركلات والمرتدات', 'Kick defence and counter drill'), { sets: 3, duration: '3min', rest: '1min' }, T('دفاع وتوقيت', 'Defence and timing'), 'reaction'),
-        tm(T('ضرب على الأرض (Ground and pound) على الكيس', 'Ground-and-pound on the bag'), 1, '3', '1min', '9', 'rpe', '1min', T('قدرة الضرب من فوق', 'Top-position striking power'), 'power'),
+        tm(T('ضرب على الأرض (Ground and pound) على الكيس', 'Ground-and-pound on the bag'), 1, '3', '1min', '9', 'rpe', '1min', T('قدرة الضرب من الأعلى', 'Top-position striking power'), 'power'),
         PH.neck(),
         ...cdCombat()
       ]),
@@ -1297,7 +1297,7 @@ const judo = {
   periods: seasonPeriods({
     gppGoal: T('قاعدة هوائية وقوة عامة وقبضة وحجم أوتشيكومي كبير', 'Aerobic base, general strength, grip and high uchikomi volume'),
     gppComp: ['aerobic', 'strength', 'technique', 'muscular_endurance'],
-    b1Goal: T('حجم تكرار فني عالي وقوة عامة', 'High technical repetition and general strength'),
+    b1Goal: T('حجم تكرار فني عالٍ وقوة عامة', 'High technical repetition and general strength'),
     sppGoal: T('قوة قصوى وتحمل راندوري ونجي-كومي', 'Maximal strength, randori endurance and nage-komi'),
     sppComp: ['max_strength', 'anaerobic', 'technique', 'muscular_endurance'],
     b2Goal: T('زيادة جولات الراندوري وقوة السحب القصوى', 'More randori rounds and maximal pulling strength'),
@@ -1322,7 +1322,7 @@ const judo = {
       ['technique', 'tactics', 'muscular_endurance', 'coordination'], 7, 90, [
         ...wuGrap(),
         dr(T('صراع المسكات (كوميكاتا) مع شريك', 'Grip fighting (kumikata) with partner'), { sets: 4, duration: '1min', rest: '30s' }, T('كسب المسكة والتحكم', 'Win and control the grip'), 'tactics'),
-        dr(T('أوتشيكومي للتوكوي-وازا', 'Uchikomi — tokui-waza'), { sets: 10, reps: '10', rest: '20s', note: T('يمين وشمال، دخول نظيف وسريع', 'Both sides, clean fast entries') }, T('أتمتة الدخول', 'Automate the entry'), 'technique'),
+        dr(T('أوتشيكومي للتوكوي-وازا', 'Uchikomi — tokui-waza'), { sets: 10, reps: '10', rest: '20s', note: T('يمينًا ويسارًا، دخول نظيف وسريع', 'Both sides, clean fast entries') }, T('أتمتة الدخول', 'Automate the entry'), 'technique'),
         tm(T('أوتشيكومي سريع', 'Speed uchikomi'), 1, '6', '20s', '9', 'rpe', '20s', T('سرعة الدخول تحت تعب', 'Entry speed under fatigue'), 'speed'),
         dr(T('نجي-كومي (رمي كامل)', 'Nage-komi (full throws)'), { sets: 5, reps: '5/side', rest: '60s' }, T('إتمام الرمية بقوة وتحكم', 'Complete the throw with power and control'), 'power'),
         dr(T('تحول من الوقوف للأرضي: سيطرة وخنق وكتم', 'Tachi-waza to ne-waza: pins, chokes, armlocks'), { sets: 4, reps: '5', rest: '45s' }, T('استغلال الفرصة على الأرض', 'Capitalise on the ground'), 'technique'),
@@ -1333,7 +1333,7 @@ const judo = {
       ['anaerobic', 'tactics', 'muscular_endurance', 'mental'], 8, 90, [
         ...wuGrap(),
         tm(T('راندوري وقوف (تاتشي-وازا)', 'Standing randori (tachi-waza)'), 1, '8', '4min', '8', 'rpe', '1min', T('محاكاة النزال بزمنه الحقيقي', 'Contest simulation at real duration'), 'anaerobic',
-          { note: T('شريك جديد كل جولة، ٢ جولة ضد أتقل منك', 'Fresh partner each round, 2 rounds vs heavier partner') }),
+          { note: T('شريك جديد كل جولة، ٢ جولة ضد شريك أثقل منك', 'Fresh partner each round, 2 rounds vs heavier partner') }),
         tm(T('راندوري أرضي (ني-وازا)', 'Ground randori (ne-waza)'), 1, '5', '3min', '8', 'rpe', '1min', T('تحمل وسيطرة على الأرض', 'Endurance and control on the ground'), 'muscular_endurance'),
         tm(T('جولات جولدن سكور من وضع التعادل', 'Golden-score rounds from a tie'), 1, '3', '1min', '9', 'rpe', '1min', T('حسم النزال تحت تعب', 'Decide the contest under fatigue'), 'mental'),
         ...cdCombat()
@@ -1345,7 +1345,7 @@ const judo = {
         tm(T('فترات أوتشيكومي بالشريط المطاطي', 'Band uchikomi intervals'), 3, '6', '20s', '9', 'rpe', '10s', T('محاكاة تبادل الهجمات في النزال', 'Mimics attack exchanges in a contest'), 'anaerobic', { setRest: '2min' }),
         st('ad_rope_climb', 4, '1', '8', 'rpe', '90s', T('قوة السحب والقبضة', 'Pulling and grip strength'), 'strength'),
         tm(T('تعليق على البدلة (جي هانج)', 'Gi hang'), 3, '1', '30-45s', '9', 'rpe', '90s', T('تحمل القبضة مثل مسكة الكم والياقة', 'Grip endurance like sleeve/lapel grips'), 'muscular_endurance'),
-        rn('ad_sled_push_sprints', { sets: 1, reps: '6', distance: '15m', intensity: '9', basis: 'rpe', rest: '60s', restType: 'walk' }, T('قدرة الدفع بالرجلين', 'Leg drive power'), 'power'),
+        rn('ad_sled_push_sprints', { sets: 1, reps: '6', distance: '15m', intensity: '9', basis: 'rpe', rest: '60s', restType: 'walk' }, T('قدرة الدفع بالساقين', 'Leg drive power'), 'power'),
         ...cdCombat()
       ]),
     jd_comp: ses(T('محاكاة بطولة / يوم بطولة', 'Competition simulation / tournament day'),
@@ -1378,7 +1378,7 @@ const wrestling = {
   periods: seasonPeriods({
     gppGoal: T('قاعدة هوائية وقوة عامة ورقبة وتكنيك الوقفة والشوت', 'Aerobic base, general strength, neck and stance/shot technique'),
     gppComp: ['aerobic', 'strength', 'technique', 'prevention'],
-    b1Goal: T('حجم دريلنج عالي وقوة عامة وتقوية الرقبة', 'High drilling volume, general strength and neck conditioning'),
+    b1Goal: T('حجم دريلنج عالٍ وقوة عامة وتقوية الرقبة', 'High drilling volume, general strength and neck conditioning'),
     sppGoal: T('قوة قصوى ومصارعة لايف وتحمل خاص', 'Maximal strength, live wrestling and specific endurance'),
     sppComp: ['max_strength', 'anaerobic', 'muscular_endurance', 'technique'],
     b2Goal: T('زيادة جولات اللايف وقوة السحب والدفع', 'More live rounds and pulling/pushing strength'),
@@ -1424,9 +1424,9 @@ const wrestling = {
       ['anaerobic', 'muscular_endurance', 'power'], 8, 65, [
         ...wuGrap(),
         tm(T('فترات سبرول + شوت', 'Sprawl + shot intervals'), 3, '6', '20s', '9', 'rpe', '10s', T('تكرار المجهود مثل تبادل الهجمات', 'Repeat efforts like attack exchanges'), 'anaerobic', { setRest: '2min' }),
-        st(T('حمل الزميل (Buddy carry)', 'Buddy carry'), 4, '20m', '8', 'rpe', '90s', T('قوة الرجلين والجذع تحت وزن حقيقي', 'Leg and trunk strength under live load'), 'muscular_endurance'),
+        st(T('حمل الزميل (Buddy carry)', 'Buddy carry'), 4, '20m', '8', 'rpe', '90s', T('قوة الساقين والجذع تحت وزن حقيقي', 'Leg and trunk strength under live load'), 'muscular_endurance'),
         st('ad_rope_climb', 4, '1', '8', 'rpe', '90s', T('قوة السحب والقبضة', 'Pulling and grip strength'), 'strength'),
-        rn('ad_hill_sprint', { sets: 1, reps: '8', duration: '12s', intensity: '95', basis: 'vmax', rest: '60s', restType: 'walk' }, T('قدرة الرجلين والتسارع', 'Leg power and acceleration'), 'power'),
+        rn('ad_hill_sprint', { sets: 1, reps: '8', duration: '12s', intensity: '95', basis: 'vmax', rest: '60s', restType: 'walk' }, T('قدرة الساقين والتسارع', 'Leg power and acceleration'), 'power'),
         ...cdCombat()
       ]),
     wr_comp: ses(T('محاكاة بطولة / يوم بطولة', 'Tournament simulation / competition day'),
@@ -1459,7 +1459,7 @@ const karate = {
   periods: seasonPeriods({
     gppGoal: T('قاعدة هوائية وقوة عامة وكيهون ومرونة', 'Aerobic base, general strength, kihon and flexibility'),
     gppComp: ['aerobic', 'strength', 'technique', 'mobility'],
-    b1Goal: T('حجم تكنيك عالي وقوة عامة', 'High technical volume and general strength'),
+    b1Goal: T('حجم تكنيك عالٍ وقوة عامة', 'High technical volume and general strength'),
     sppGoal: T('قوة قصوى وسرعة وتحمل نزالات', 'Maximal strength, speed and bout endurance'),
     sppComp: ['max_strength', 'speed', 'anaerobic', 'technique'],
     b2Goal: T('سرعة الدخول والتوقيت مع تحمل لاهوائي', 'Entry speed and timing with anaerobic endurance'),
@@ -1539,7 +1539,7 @@ const taekwondo = {
   periods: seasonPeriods({
     gppGoal: T('قاعدة هوائية وقوة عامة ومرونة وحجم ركلات', 'Aerobic base, general strength, flexibility and kick volume'),
     gppComp: ['aerobic', 'strength', 'mobility', 'technique'],
-    b1Goal: T('حجم ركلات عالي ومرونة وقوة عامة', 'High kicking volume, flexibility and general strength'),
+    b1Goal: T('حجم ركلات عالٍ ومرونة وقوة عامة', 'High kicking volume, flexibility and general strength'),
     sppGoal: T('قوة قصوى وسرعة ركلات وتحمل الجولات', 'Maximal strength, kick speed and round endurance'),
     sppComp: ['max_strength', 'speed', 'anaerobic', 'technique'],
     b2Goal: T('تكرار ركلات سريع تحت تعب', 'Fast kick repetition under fatigue'),
@@ -1566,7 +1566,7 @@ const taekwondo = {
         dr(T('بانديل تشاجي على البادلز', 'Bandal chagi on paddles'), { sets: 5, reps: '10/leg', rest: '45s' }, T('ركلة سريعة للنقاط', 'Fast scoring kick'), 'technique'),
         dr(T('دوليو تشاجي على الدرع', 'Dollyo chagi to body protector'), { sets: 4, reps: '10/leg', rest: '45s' }, T('ركلة قوية تسجل على الـ PSS', 'Powerful kick that registers on PSS'), 'technique'),
         dr(T('كت كيك وركلة دفع (Push kick)', 'Cut kick and push kick'), { sets: 4, reps: '8/leg', rest: '45s' }, T('إيقاف تقدم الخصم', 'Stop the opponent\'s advance'), 'tactics'),
-        dr(T('ركلات للراس (نيريو وديت تشاجي)', 'Head kicks (naeryo and dwit chagi)'), { sets: 3, reps: '6/leg', rest: '60s' }, T('ركلات بنقاط عالية', 'High-value scoring kicks'), 'technique'),
+        dr(T('ركلات للرأس (نيريو وديت تشاجي)', 'Head kicks (naeryo and dwit chagi)'), { sets: 3, reps: '6/leg', rest: '60s' }, T('ركلات بنقاط عالية', 'High-value scoring kicks'), 'technique'),
         ...cdKick()
       ]),
     tkd_spar: ses(T('نزالات تدريبية (كيوروجي)', 'Sparring (kyorugi)'),
@@ -1692,7 +1692,7 @@ const kickboxing = {
         wu('ex_jump_rope', { duration: '6min' }), wu('ad_shadow_boxing', { sets: 2, duration: '3min' }),
         tm(T('كيس بانفجارات: ١٠ ث أقصى كل ٣٠ ث', 'Bag with bursts: 10s all-out every 30s'), 1, '5', '3min', '9', 'rpe', '1min', T('تغيير الإيقاع في النزال', 'Pace changes in the fight'), 'anaerobic'),
         tm('wg_assault_bike', 1, '8', '15s', '10', 'rpe', '45s', T('قدرة لاهوائية', 'Anaerobic power'), 'anaerobic'),
-        tm(T('ركلات متبادلة على الكيس (سويتش كيك)', 'Alternating switch kicks on the bag'), 3, '1', '30s', '9', 'rpe', '60s', T('تحمل الرجلين تحت تعب', 'Leg endurance under fatigue'), 'muscular_endurance'),
+        tm(T('ركلات متبادلة على الكيس (سويتش كيك)', 'Alternating switch kicks on the bag'), 3, '1', '30s', '9', 'rpe', '60s', T('تحمل الساقين تحت تعب', 'Leg endurance under fatigue'), 'muscular_endurance'),
         ...cdCombat()
       ]),
     kb_sharp: ses(T('حدة وسرعة — تهدئة', 'Sharpening — taper'),
@@ -1720,7 +1720,7 @@ function gymFence(phase) {
       T('قوة عامة وتصحيح عدم التوازن بين الرجل الأمامية والخلفية', 'General strength and correcting front/back leg asymmetry'),
       ['strength', 'balance', 'core', 'prevention'], 6, 65, [
         ...wuGym(),
-        st('ex_goblet_squat', 3, '10', '7', 'rpe', '90s', T('قوة الرجلين الأساسية', 'Basic leg strength'), 'strength', { tempo: '3-1-1-0' }),
+        st('ex_goblet_squat', 3, '10', '7', 'rpe', '90s', T('قوة الساقين الأساسية', 'Basic leg strength'), 'strength', { tempo: '3-1-1-0' }),
         st('ex_reverse_lunge', 3, '8/leg', '7', 'rpe', '75s', T('قوة الطعنة والرجوع منها', 'Lunge and recovery strength'), 'strength', { note: T('ابدأ بالرجل الأضعف', 'Start with the weaker leg') }),
         st('ex_single_leg_rdl', 3, '8/leg', '7', 'rpe', '75s', T('خلفية قوية وتوازن', 'Hamstring strength and balance'), 'strength'),
         st('ex_hip_thrust', 3, '10', '65', '1rm', '90s', T('قوة دفع الحوض في الطعنة', 'Hip drive for the lunge'), 'strength'),
@@ -1731,7 +1731,7 @@ function gymFence(phase) {
   }
   if (phase === 'max') {
     return ses(T('جيم — قوة قصوى', 'Gym — maximal strength'),
-      T('رفع القوة القصوى للرجلين كأساس لسرعة الطعنة', 'Raise maximal leg strength as a base for lunge speed'),
+      T('رفع القوة القصوى للساقين كأساس لسرعة الطعنة', 'Raise maximal leg strength as a base for lunge speed'),
       ['max_strength', 'strength', 'core'], 7, 65, [
         ...wuGym(),
         st('wg_trap_bar_deadlift', 4, '4', '80-85', '1rm', '3min', T('قوة قصوى للجسم كله', 'Whole-body maximal strength'), 'max_strength', { tempo: '1-0-X-0' }),
@@ -1776,7 +1776,7 @@ const fencing = {
   periods: seasonPeriods({
     gppGoal: T('قاعدة هوائية وقوة عامة وحركة قدمين أساسية', 'Aerobic base, general strength and basic footwork'),
     gppComp: ['aerobic', 'strength', 'technique', 'balance'],
-    b1Goal: T('حجم حركة قدمين عالي وقوة وتوازن الجهتين', 'High footwork volume, strength and bilateral balance'),
+    b1Goal: T('حجم حركة قدمين عالٍ وقوة وتوازن الجهتين', 'High footwork volume, strength and bilateral balance'),
     sppGoal: T('قوة قصوى وسرعة حركة قدمين ودروس فنية', 'Maximal strength, footwork speed and technical lessons'),
     sppComp: ['max_strength', 'agility', 'technique', 'anaerobic'],
     b2Goal: T('سرعة الطعنة وتحمل حركة القدمين', 'Lunge speed and footwork endurance'),
