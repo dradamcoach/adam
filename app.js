@@ -2216,6 +2216,7 @@ const TEXT = {
     own_build_nut: 'ابنِ خطة أكلك بنفسك',
     own_note: 'الأيام اللي مدربك مجهّزها بتفضل زي ما هي، وبرنامجك الخاص بيظهر في الأيام الفاضية بس. بيتحفظ لما ترجع.',
     own_title: 'تمريني الخاص',
+    own_title_nut: 'أكلي الخاص',
     own_build: 'ابنِ تمرينك بنفسك',
     own_edit: 'عدّل تمريني',
     own_auto: 'جهّز لي جدول تلقائي',
@@ -5021,6 +5022,7 @@ const TEXT = {
     own_build_nut: 'Build your own meal plan',
     own_note: 'Days your coach prepared stay as they are; your own program shows only on empty days. It saves when you go back.',
     own_title: 'My own workout',
+    own_title_nut: 'My own meal plan',
     own_build: 'Build your own workout',
     own_edit: 'Edit my workout',
     own_auto: 'Create a schedule for me',
@@ -16517,7 +16519,7 @@ function appendOwnBuilder(parent, kind) {
   box.className = 'own-wo';
   const head = document.createElement('div');
   head.className = 'own-wo-head';
-  head.textContent = t('own_title');
+  head.textContent = t(kind === 'nutrition' ? 'own_title_nut' : 'own_title');
   box.appendChild(head);
   const hint = document.createElement('p');
   hint.className = 'own-wo-hint';
