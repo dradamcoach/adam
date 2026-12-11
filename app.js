@@ -20272,6 +20272,10 @@ function showClientSupplements() {
 
 function showClientNutrition() {
   showClientSupplements();
+  /* دايرة الأيام فاضية لو مفيش برنامج، فبنخفيها بدل ما تبان دايرة فاضية فوق */
+  const cnutRingEl = document.getElementById('cnut-ring');
+  const cnutDialWrap = cnutRingEl ? cnutRingEl.closest('.dial-wrap') : null;
+  if (cnutDialWrap) cnutDialWrap.classList.toggle('hidden', !nutritionHasContent(clientNutrition));
 
   if (!nutritionHasContent(clientNutrition)) {
     cnutTotals.innerHTML = '';
