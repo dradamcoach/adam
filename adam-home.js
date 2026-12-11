@@ -330,7 +330,9 @@
       if (!r) return;
       if (!r.firstChild) render();
       if (r.offsetParent !== null && !state.loaded && !state.loading) load();
-      if (r.offsetParent !== null) {
+      /* #adam-v2 عليه display: contents فـ offsetParent بتاعه دايمًا null؛ نبص على الرئيسية نفسها */
+      var hm = document.getElementById('client-home');
+      if (hm && hm.offsetParent !== null) {
         refreshSum();
         var e = window.__adamEng && window.__adamEng(); var w = null; try { w = window.__adamWater && window.__adamWater(); } catch (x) { w = null; } var sig = (e ? [e.train, e.food].join('/') : '') + '|' + (w ? w.done + '/' + w.goal : '');
         if (sig !== state.sig) { state.sig = sig; render(); }
