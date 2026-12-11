@@ -65,6 +65,7 @@ html,body{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-ser
    <label>شفافية العضلات</label><input type="range" id="op" min="8" max="100" value="100">
    <label id="opbl">شفافية العظام</label><input type="range" id="opb" min="8" max="100" value="100">
    <div class="row" style="margin-top:8px"><div class="chip" data-v="f">أمام</div><div class="chip" data-v="b">خلف</div><div class="chip" data-v="s">جنب</div></div>
+   <div class="row" style="margin-top:6px"><div class="chip" id="skin">شخصية ADAM</div></div>
    <div class="row" style="margin-top:6px"><div class="chip" id="spin">دوران تلقائي</div><div class="chip" id="reset">إعادة ضبط</div></div></div>
   <div class="card" id="mscard"><h3 id="msh">ابحث عن عضلة</h3><input type="search" id="msq" autocomplete="off" placeholder="اكتب اسم العضلة… مثلًا اللاتس" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:#0f1822;color:var(--tx);font:inherit;font-size:13px"><div class="chips" id="msr" style="margin-top:8px"></div></div>
    <div class="card" id="infocard"><h3>الجزء المحدد</h3><div id="info"><div class="hint">لسه مختارتش حاجة. اضغط على الجسم.</div></div>
@@ -95,18 +96,21 @@ const st={yaw:0,pitch:0.05,dist:330,tx:0,ty:80};
 function applyCam(){const cy=Math.cos(st.pitch),sy=Math.sin(st.pitch);cam.position.set(st.tx+st.dist*cy*Math.sin(st.yaw),st.ty+st.dist*sy,st.dist*cy*Math.cos(st.yaw));cam.lookAt(st.tx,st.ty,0)}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);
-const FIB_V="varying vec3 vObjPos;\n",FIB_F=`varying vec3 vObjPos;uniform vec3 fibAxis;`;
+const FIB_V="varying vec3 vObjPos;\n",FIB_F=`varying vec3 vObjPos;uniform vec3 fibAxis;uniform float fibAmt;`;
+/* شخصية ADAM: العضلات بلون جلد ADAM الناعم، ويمكن الرجوع لألوان التشريح */
+const SKC={head:'#cf9d76',neck:'#c99670',thorax:'#c58f68',abdomen:'#c99470',"vertebral column":'#bf8962',back:'#bf8962',pelvi:'#bd8760',shoulder:'#c9926a',"upper limb":'#c8936b',"lower limb":'#c18b64',other:'#c58f68'};
+let SKIN=true;try{SKIN=localStorage.getItem('adam3d-skin')!=='0'}catch(_){}
 function muscleMat(col,ax){
- const m=new THREE.MeshStandardMaterial({color:col,roughness:0.52,metalness:0.0});
+ const m=new THREE.MeshStandardMaterial({color:col,roughness:SKIN?0.42:0.52,metalness:0.0});m.userData.fib={value:SKIN?0.3:1};
  m.onBeforeCompile=sh=>{
-  sh.uniforms.fibAxis={value:new THREE.Vector3(ax[0],ax[2],-ax[1])};
+  sh.uniforms.fibAmt=m.userData.fib;sh.uniforms.fibAxis={value:new THREE.Vector3(ax[0],ax[2],-ax[1])};
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+FIB_V).replace('#include <begin_vertex>','#include <begin_vertex>\nvObjPos=position*10.0;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+FIB_F).replace('#include <color_fragment>',`#include <color_fragment>
    vec3 pp=vObjPos-fibAxis*dot(vObjPos,fibAxis);
    float a1=dot(pp,normalize(vec3(.8,.5,.33)))*1.9;float a2=dot(pp,normalize(vec3(-.35,.86,.37)))*0.95;
    float w=fwidth(a1);float fd=1.0-smoothstep(0.7,1.8,w);
    float s=0.5+0.5*sin(a1);float s2=0.5+0.5*sin(a2+2.0*s);
-   diffuseColor.rgb*=1.0-fd*(0.17*(1.0-s)+0.1*(1.0-s2));`);
+   diffuseColor.rgb*=1.0-fibAmt*fd*(0.17*(1.0-s)+0.1*(1.0-s2));`);
  };
  m.customProgramCacheKey=()=>'fib';
  return m}
@@ -142,7 +146,7 @@ async function loadLayer(f){
   if(m.g==='att'){let cx=0,cy=0,cz=0;for(let k=0;k<m.nv;k++){cx+=P[k*3];cy+=P[k*3+1];cz+=P[k*3+2]}cx/=m.nv;cy/=m.nv;cz/=m.nv;for(let k=0;k<m.nv;k++){P[k*3]=cx+(P[k*3]-cx)*2.6;P[k*3+1]=cy+(P[k*3+1]-cy)*2.6;P[k*3+2]=cz+(P[k*3+2]-cz)*2.6}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
   let mat,grp;
-  if(m.g==='muscle'){mat=muscleMat(RC[m.r]||RC.other,m.ax);grp='muscle'}
+  if(m.g==='muscle'){const PC=SKIN?SKC:RC;mat=muscleMat(PC[m.r]||PC.other,m.ax);grp='muscle'}
   else if(m.g==='brain'){mat=MAT.brain.clone();grp='nerve'}
   else if(m.g==='nerve'){mat=MAT.nerve.clone();grp='nerve'}
   else if(m.g==='vessel'){mat=(m.r==='artery'?MAT.artery:m.r==='vein'?MAT.vein:MAT.heart).clone();grp='vessel'}
@@ -229,6 +233,8 @@ document.getElementById('opb').oninput=e=>{opb=e.target.value/100;groups.bone.ch
 document.getElementById('op').oninput=e=>{opv=e.target.value/100;groups.muscle.children.forEach(m=>{m.material.transparent=opv<1;m.material.opacity=opv;m.material.depthWrite=opv>=0.6;m.material.needsUpdate=true})};
 document.querySelectorAll('[data-v]').forEach(c=>c.onclick=()=>{st.yaw={f:0,b:Math.PI,s:Math.PI/2}[c.dataset.v];st.pitch=0.05;applyCam()});
 document.getElementById('spin').onclick=function(){auto=!auto;this.classList.toggle('on',auto)};
+function setSkin(on){SKIN=on;try{localStorage.setItem('adam3d-skin',on?'1':'0')}catch(_){}document.getElementById('skin').classList.toggle('on',on);const PC=on?SKC:RC;meshes.forEach(x=>{if(!x)return;const d=META[x.userData.i];if(!d||d.g!=='muscle')return;x.material.color.set(PC[d.r]||PC.other);x.material.roughness=on?0.42:0.52;if(x.material.userData.fib)x.material.userData.fib.value=on?0.3:1})}
+document.getElementById('skin').onclick=()=>setSkin(!SKIN);document.getElementById('skin').classList.toggle('on',SKIN);
 document.getElementById('reset').onclick=()=>{Object.assign(st,{yaw:0,pitch:0.05,dist:330,tx:0,ty:80});applyCam()};
 function loop(){requestAnimationFrame(loop);if(auto&&pts.size==0){st.yaw+=0.006;applyCam()}R.render(scene,cam)}
 
@@ -244,7 +250,7 @@ const I18N=[['#h1','التشريح ثلاثي الأبعاد','3D Anatomy'],['#h
 ['#lt','جاري تحميل النموذج...','Loading model...'],['#tip','اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك','Drag: rotate | Right-drag or two fingers: pan'],
 ['[data-g=muscle]','عضلي','Muscles'],['[data-g=bone]','عظمي','Bones'],['[data-g=cart]','غضاريف وأربطة','Cartilage & ligaments'],['[data-g=nerve]','عصبي','Nerves'],['[data-g=vessel]','أوعية دموية','Blood vessels'],
 ['[data-p=mus]','عضلي فقط','Muscles only'],['[data-p=bone]','عظمي فقط','Bones only'],['[data-p=nerv]','عصبي فقط','Nerves only'],['[data-p=vasc]','أوعية فقط','Vessels only'],
-['[data-v=f]','أمام','Front'],['[data-v=b]','خلف','Back'],['[data-v=s]','جنب','Side'],['#spin','دوران تلقائي','Auto-rotate'],['#reset','إعادة ضبط','Reset'],
+['[data-v=f]','أمام','Front'],['[data-v=b]','خلف','Back'],['[data-v=s]','جنب','Side'],['#skin','شخصية ADAM','ADAM look'],['#spin','دوران تلقائي','Auto-rotate'],['#reset','إعادة ضبط','Reset'],
 ['#hide','إخفاء الجزء ده','Hide this part'],['#showall','إظهار الكل','Show all'],['label[for],#op+*','','']].filter(x=>x[1]);
 const H3=[['العرض','Display'],['الأجهزة','Systems'],['الجزء المحدد','Selected part']];
 const NOTE=['المحتوى تعليمي وليس بديلاً عن الطبيب.','Educational content, not a substitute for a physician.'];
