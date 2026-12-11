@@ -24,7 +24,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=48">
+  <link rel="modulepreload" href="app.js?v=49">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -225,7 +225,7 @@
 
     <div class="welcome-provider-apply-section" id="place-apply-section">
       <h3 class="welcome-section-title" id="place-apply-title">هل لديك متجر أو صالة رياضية أو نادٍ؟</h3>
-      <p class="welcome-lead-sub" id="place-apply-sub">سجّل مكانك وهنراجعه ونظهره في «استكشف ADAM»</p>
+      <p class="welcome-lead-sub" id="place-apply-sub">سجّل مكانك وسنراجعه ونُظهره في «استكشف ADAM»</p>
       <button type="button" class="secondary reveal-btn" id="place-reveal-btn">سجّل مكانك</button>
       <div id="welcome-place-apply-form" class="hidden">
         <label class="field-label" id="place-kind-label">نوع المكان</label>
@@ -575,7 +575,7 @@
         <label class="chal-lbl"><span data-t="chal_f_target">الهدف (رقم)</span><input id="ch-target" type="number" inputmode="decimal" value="5"></label>
         <label class="chal-lbl"><span data-t="chal_f_days">المدة بالأيام</span><input id="ch-days" type="number" inputmode="numeric" value="7"></label>
       </div>
-      <label class="chal-lbl"><span data-t="chal_f_start">بتبدأ يوم</span><input id="ch-start" type="date"></label>
+      <label class="chal-lbl"><span data-t="chal_f_start">تبدأ يوم</span><input id="ch-start" type="date"></label>
       <input id="ch-teams" data-t-ph="chal_f_teams">
       <input id="ch-prize-ar" data-t-ph="chal_f_prize_ar">
       <input id="ch-prize-en" data-t-ph="chal_f_prize_en">
@@ -870,11 +870,11 @@
     <p class="or" data-t="ob_sleep_hint">إن كان عملك بنظام الورديات ومواعيدك تتغير، فضع المواعيد الغالبة عليك حاليًا</p>
     <div class="row">
       <div class="field-block">
-        <label class="field-label" data-t="ob_sleep_time_label">بتنام الساعة كام</label>
+        <label class="field-label" data-t="ob_sleep_time_label">متى تنام؟</label>
         <input id="ob-sleep-time" type="time">
       </div>
       <div class="field-block">
-        <label class="field-label" data-t="ob_wake_time_label">بتصحى الساعة كام</label>
+        <label class="field-label" data-t="ob_wake_time_label">متى تستيقظ؟</label>
         <input id="ob-wake-time" type="time">
       </div>
     </div>
@@ -884,12 +884,12 @@
     <select id="ob-sleep-quality" class="visually-hidden-select"></select>
     <div class="choice-list" id="ob-sleep-quality-rows"></div>
 
-    <label class="field-label" data-t="ob_sleep_hours_label">بتنام كام ساعة في اليوم كله؟</label>
+    <label class="field-label" data-t="ob_sleep_hours_label">كم ساعة تنام في اليوم كله؟</label>
     <p class="hint-text" data-t="ob_sleep_hours_hint">المجموع وليس نومة واحدة، فإن كنت تنام ليلًا وتأخذ قيلولة فاجمعهما</p>
     <select id="ob-sleep-hours" class="visually-hidden-select"></select>
     <div class="choice-list" id="ob-sleep-hours-rows"></div>
 
-    <label class="field-label" data-t="ob_sleep_blocks_label">بتنامهم على كام مرة؟</label>
+    <label class="field-label" data-t="ob_sleep_blocks_label">على كم مرة تقسّمها؟</label>
     <select id="ob-sleep-blocks" class="visually-hidden-select"></select>
     <div class="choice-list" id="ob-sleep-blocks-rows"></div>
     <label class="field-label" data-t="ob_meals_per_day_label">حابب تاكل كام وجبة في اليوم؟</label>
@@ -1115,11 +1115,11 @@
     <label class="field-label" data-t="ob_sleep_label">مواعيد نومك</label>
     <div class="row">
       <div class="field-block">
-        <label class="field-label" data-t="ob_sleep_time_label">بتنام الساعة كام</label>
+        <label class="field-label" data-t="ob_sleep_time_label">متى تنام؟</label>
         <input id="cp-sleep-time" type="time">
       </div>
       <div class="field-block">
-        <label class="field-label" data-t="ob_wake_time_label">بتصحى الساعة كام</label>
+        <label class="field-label" data-t="ob_wake_time_label">متى تستيقظ؟</label>
         <input id="cp-wake-time" type="time">
       </div>
     </div>
@@ -1531,7 +1531,7 @@
         <label class="field-label" data-t="use_sport_template">قالب تحضير بدني</label>
         <select id="sport-template-pick"></select>
         <label class="check-row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="tpl-show-client"><span data-t="tpl_show_client">اعرض اسم البرنامج للعميل (اختياري)</span></label>
-        <button id="apply-sport-template" class="secondary" data-t="apply_template">تحميل القالب لليوم ده</button>
+        <button id="apply-sport-template" class="secondary" data-t="apply_template">تحميل القالب لهذا اليوم</button>
 
         <div class="my-tpl-box">
           <div class="row">
@@ -1834,7 +1834,7 @@
       <select id="lib-level"></select>
     </div>
     <div class="lib-toggles">
-      <button type="button" class="chip small" id="lib-media-only"><span data-t="lib_media_only">بصورة بس</span></button>
+      <button type="button" class="chip small" id="lib-media-only"><span data-t="lib_media_only">بصورة فقط</span></button>
       <button type="button" class="chip small hidden" id="lib-safe-only"><span data-t="lib_safe_only">مناسب للعميل</span></button>
       <button type="button" class="link" id="lib-credits-btn" data-t="lib_credits_link">حقوق الصور</button>
       <button type="button" class="link" id="lib-anatomy-btn" data-t="anat3d_title">التشريح ثلاثي الأبعاد</button>
@@ -2650,12 +2650,12 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=48"></script>
+  <script type="module" src="app.js?v=49"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=2"></script>
-  <script src="adam-explore.js?v=2"></script>
+  <script src="adam-explore.js?v=3"></script>
   <script src="adam-tasks-data.js?v=2"></script>
-  <script src="adam-tasks.js?v=2"></script>
+  <script src="adam-tasks.js?v=3"></script>
   <script src="adam-v5.js?v=2"></script>
   <script src="adam-print.js?v=2"></script>
   <script src="adam-home.js?v=9"></script>

@@ -12436,7 +12436,7 @@ window.__adamFb = {
 let brandModP = null;
 function brandCall(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
-  if (!brandModP) brandModP = import('./adam-brand.js?v=2');
+  if (!brandModP) brandModP = import('./adam-brand.js?v=3');
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 
@@ -13296,7 +13296,7 @@ function renderSquadAttendance(pane) {
     grid.className = 'sq-att-grid';
     grid.append(rating.l, rpe.l, mins.l, kcal.l, hr.l);
     const note = document.createElement('textarea');
-    note.rows = 2; note.placeholder = sqL('ملاحظة المدرب عن اللاعب في الوحدة دي', 'Coach note for this session'); note.value = ex.coachNote || '';
+    note.rows = 2; note.placeholder = sqL('ملاحظة المدرب عن اللاعب في هذه الوحدة', 'Coach note for this session'); note.value = ex.coachNote || '';
     const pn = document.createElement('p');
     pn.className = 'hint-text';
     if (ex.playerNote) pn.textContent = sqL('ملاحظة اللاعب: ', 'Player note: ') + ex.playerNote; else pn.style.display = 'none';
@@ -13323,7 +13323,7 @@ function renderSquadAttendance(pane) {
         await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + email), row, { merge: true });
         const merged = Object.assign({}, ex, row);
         squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === date); }).concat([merged]);
-        msg.textContent = sqL('اتحفظ ✓', 'Saved ✓');
+        msg.textContent = sqL('حُفظ ✓', 'Saved ✓');
         return true;
       } catch (error) { msg.textContent = t('problem') + error.message; return false; }
     };
@@ -13757,7 +13757,7 @@ function renderSquadTests(pane) {
           n++;
         } catch (error) { msg.textContent = t('problem') + error.message; return; }
       }
-      msg.textContent = sqL('اتحفظ ' + n + ' نتيجة ✓', n + ' saved ✓');
+      msg.textContent = sqL('حُفظت ' + n + ' نتيجة ✓', n + ' saved ✓');
       renderSquad();
     });
     rec.append(save, msg);
@@ -14107,7 +14107,7 @@ function renderSquadGroups(pane) {
   vh.textContent = sqL('من يرى البرنامج؟', 'Who can see the program?');
   vb.appendChild(vh);
   const vis = sq.visibility || { mode: 'all', emails: [] };
-  [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL('قادة المجموعات بس', 'Group leaders only')], ['selected', sqL('لاعبين أحددهم', 'Selected players')]].forEach(function (m) {
+  [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL('قادة المجموعات فقط', 'Group leaders only')], ['selected', sqL('لاعبين أحددهم', 'Selected players')]].forEach(function (m) {
     const lab = document.createElement('label');
     lab.className = 'sq-pick-row';
     const r = document.createElement('input');
@@ -29046,8 +29046,8 @@ async function renderRoleManageBox(email) {
         const failed = await adminWipeAccount(email);
         accessResultBox.innerHTML = ''; accessResultBox.classList.add('hidden');
         accessMessage.textContent = failed
-          ? (ar ? 'اتمسح الحساب، بس ' + failed + ' عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
-          : (ar ? 'اتمسح الحساب وبياناته.' : 'Account deleted.');
+          ? (ar ? 'حُذف الحساب، لكن ' + failed + ' عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
+          : (ar ? 'حُذف الحساب وبياناته.' : 'Account deleted.');
       } catch (error) { msg.textContent = t('problem') + error.message; }
     });
     delWrap.append(warn, inp, go);
@@ -43940,7 +43940,7 @@ const DIR_KINDS = [
   ['store', 'محل / متجر', 'Store'], ['club', 'نادي', 'Club'], ['gym', 'جيم', 'Gym']
 ];
 const DIR_CRED_TYPES = [['certificate', 'شهادة', 'Certificate'], ['license', 'ترخيص مزاولة', 'Practice license'], ['syndicate', 'نقابة', 'Syndicate']];
-const DIR_STATE = { pending: ['في انتظار المراجعة', 'Pending review'], approved: ['اتوافق عليه', 'Approved'], rejected: ['اترفض', 'Rejected'] };
+const DIR_STATE = { pending: ['في انتظار المراجعة', 'Pending review'], approved: ['تمت الموافقة عليه', 'Approved'], rejected: ['رُفض', 'Rejected'] };
 
 function dirClip(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
 
@@ -44159,7 +44159,7 @@ async function openDirectoryMigration(host) {
   const go = document.createElement('button');
   go.type = 'button'; go.textContent = ar ? 'انقل المحدد (' + rows.length + ')' : 'Migrate selected (' + rows.length + ')';
   go.addEventListener('click', async function () {
-    if (!confirm(ar ? 'هيتكتب في مجموعة directory (صفحات مخفية). تكمّل؟' : 'This writes hidden pages to the directory collection. Continue?')) return;
+    if (!confirm(ar ? 'سيُكتب في مجموعة directory (صفحات مخفية). هل تكمل؟' : 'This writes hidden pages to the directory collection. Continue?')) return;
     go.disabled = true;
     let made = 0, skipped = 0;
     try {
@@ -44194,7 +44194,7 @@ async function openDirectoryManage(host) {
     const all = document.createElement('button'); all.type = 'button';
     all.textContent = (ar ? 'انشر كل الصفحات المخفية (' : 'Publish all hidden pages (') + hiddenDocs.length + ')';
     all.addEventListener('click', async function () {
-      if (!window.confirm(ar ? 'هتنشر ' + hiddenDocs.length + ' صفحة للعامة في "استكشف". متأكد؟' : 'Publish ' + hiddenDocs.length + ' pages publicly in Explore?')) return;
+      if (!window.confirm(ar ? 'ستنشر ' + hiddenDocs.length + ' صفحة للعامة في "استكشف". هل أنت متأكد؟' : 'Publish ' + hiddenDocs.length + ' pages publicly in Explore?')) return;
       all.disabled = true;
       try {
         for (let i = 0; i < hiddenDocs.length; i++) await setDoc(doc(db, 'directory', hiddenDocs[i].id), { status: 'live', updatedAt: new Date().toISOString() }, { merge: true });
@@ -44255,7 +44255,7 @@ async function openDirectoryAdmin() {
         const cb = document.createElement('input'); cb.type = 'checkbox';
         cb.addEventListener('change', function () { verified[i] = cb.checked; });
         const cr = DIR_CRED_TYPES.filter(function (x) { return x[0] === c.type; })[0];
-        row.append(cb, document.createTextNode(' ' + (cr ? cr[ar ? 1 : 2] : c.type) + ': ' + c.title + (c.issuer ? ' (' + c.issuer + ')' : '') + ' — ' + (c.show ? (ar ? 'هيظهر للزوار' : 'will be public') : (ar ? 'مخفي (اختيار صاحبه)' : 'hidden (owner choice)')) + (ar ? ' · تمت مراجعته' : ' · reviewed')));
+        row.append(cb, document.createTextNode(' ' + (cr ? cr[ar ? 1 : 2] : c.type) + ': ' + c.title + (c.issuer ? ' (' + c.issuer + ')' : '') + ' — ' + (c.show ? (ar ? 'سيظهر للزوار' : 'will be public') : (ar ? 'مخفي (اختيار صاحبه)' : 'hidden (owner choice)')) + (ar ? ' · تمت مراجعته' : ' · reviewed')));
         card.appendChild(row);
       });
       if (r.state === 'pending') {

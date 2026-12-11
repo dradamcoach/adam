@@ -282,7 +282,7 @@ export async function openEditor(email, opts) {
     sheet.appendChild(el('p', 'brand-note', L('ميزة البراند متوقفة على حسابك من إدارة المنصة.', 'Branding is turned off for your account by the platform.')));
     document.body.appendChild(overlay); return;
   }
-  sheet.appendChild(el('p', 'brand-note', L('اللي تختاره هنا هو اللي العملاء بتوعك هيشوفوه لما يدخلوا التطبيق.', 'This is exactly what your clients will see when they open the app.')));
+  sheet.appendChild(el('p', 'brand-note', L('ما تختاره هنا هو ما سيراه عملاؤك عند دخولهم التطبيق.', 'This is exactly what your clients will see when they open the app.')));
 
   var msg = el('p', 'brand-msg');
   function field(label, input) { var w = el('label', 'brand-f'); w.appendChild(el('span', '', label)); w.appendChild(input); return w; }
@@ -430,7 +430,7 @@ export async function openEditor(email, opts) {
   askGo.addEventListener('click', async function () {
     var q = clean(askIn.value, 400); if (!q || !fb() || !fb().askTeam) return;
     askGo.disabled = true;
-    try { await fb().askTeam(q, clean(nAr.value || nEn.value, 40)); askIn.value = ''; msg.textContent = L('اتبعت. هيرد عليك حد من الفريق', 'Sent. Someone from the team will reply'); }
+    try { await fb().askTeam(q, clean(nAr.value || nEn.value, 40)); askIn.value = ''; msg.textContent = L('أُرسل. سيرد عليك أحد أعضاء الفريق', 'Sent. Someone from the team will reply'); }
     catch (e) { msg.textContent = L('تعذّر الإرسال، حاول مرة أخرى', 'Could not send, try again'); }
     askGo.disabled = false;
   });
@@ -442,7 +442,7 @@ export async function openEditor(email, opts) {
     var admBox = el('div', 'brand-adm');
     admBox.appendChild(el('div', 'brand-lbl', L('صلاحيات الإدارة', 'Platform controls')));
     var chk = function (label, val) { var w = el('label', 'brand-chk'); var c = el('input'); c.type = 'checkbox'; c.checked = !!val; w.appendChild(c); w.appendChild(el('span', '', label)); admBox.appendChild(w); return c; };
-    dis = chk(L('أوقف البراند عن المدرب ده', 'Turn off branding for this account'), adm.disabled);
+    dis = chk(L('أوقف الهوية عن هذا المدرب', 'Turn off branding for this account'), adm.disabled);
     hide = chk(L('أخفِ "مدعوم بـ ADAM"', 'Hide "Powered by ADAM"'), adm.hidePowered);
     sheet.appendChild(admBox);
   }
@@ -484,7 +484,7 @@ export async function openAdminList(selfEmail) {
   var head = el('div', 'brand-head'); head.appendChild(el('h3', '', L('براند المتخصصين', 'Specialist brands')));
   var close = el('button', 'brand-x', '×'); close.type = 'button';
   close.addEventListener('click', function () { overlay.remove(); overlay = null; }); head.appendChild(close); sheet.appendChild(head);
-  if (!list.length) sheet.appendChild(el('p', 'brand-note', L('مفيش متخصصين لسه', 'No specialists yet')));
+  if (!list.length) sheet.appendChild(el('p', 'brand-note', L('لا يوجد متخصصون بعد', 'No specialists yet')));
   list.forEach(function (c) {
     var r = el('div', 'brand-li');
     var nm = el('div', 'brand-li-t'); nm.appendChild(el('strong', '', c.name || c.email)); nm.appendChild(el('span', '', (c.brandName ? c.brandName + ' · ' : '') + c.email));
