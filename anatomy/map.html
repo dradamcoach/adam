@@ -207,7 +207,7 @@ function openEx(m,id){
  paint();$('exs').classList.add('on');b.scrollTop=0;
  if(!EXD)loadDet().then(function(){if($('exs').classList.contains('on'))paint()}).catch(function(){})}
 function closeEx(){$('exs').classList.remove('on')}
-$('exs').addEventListener('click',function(e){if(e.target===$('exs'))closeEx()});
+document.getElementById('exs').addEventListener('click',function(e){if(e.target===this)closeEx()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeEx()});
 
 var S={sys:'muscles',view:'front',sel:''},CACHE={};
