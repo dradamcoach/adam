@@ -1,5 +1,7 @@
 /* ADAM+ — شكل الشاشات الجديدة (الرحلات، الطلعات، سؤال اليوم، خطتي، أكلي، تأهيلي). الأخضر بقى نفس أخضر الموقع #22c55e (كان #3ef0b0) — للرجوع: git revert */
 body.ap-lock { overflow: hidden; }
+body.ap-qc-lock { overflow: hidden; }
+.ap-qc { overscroll-behavior: contain; }
 .ap { position: fixed; inset: 0; z-index: 75; background: radial-gradient(120% 50% at 80% -10%, rgba(34,197,94,.12), transparent 60%), #07090b; color: #f4f6f8; display: flex; flex-direction: column; font-family: 'Cairo', system-ui, sans-serif; text-align: start; }
 .ap.hidden { display: none; }
 .ap * { box-sizing: border-box; }
@@ -101,7 +103,7 @@ body.ap-lock { overflow: hidden; }
 .ap-th[src$=".webp"] { object-fit: cover; background: #12171b; }
 .ap-qc { position: fixed; inset: 0; z-index: 76; background: rgba(4,7,9,.72); display: flex; align-items: flex-end; justify-content: center; padding: 0; font-family: 'Cairo', system-ui, sans-serif; color: #f4f6f8; }
 @media (min-width: 700px) { .ap-qc { align-items: center; } }
-.ap-qc-box { position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: #0d1317; border: 1px solid rgba(255,255,255,.1); border-radius: 26px 26px 0 0; padding: 22px 18px 24px; text-align: start; }
+.ap-qc-box { position: relative; width: 100%; max-width: 520px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; background: #0d1317; border: 1px solid rgba(255,255,255,.1); border-radius: 26px 26px 0 0; padding: 22px 18px 24px; text-align: start; }
 @media (min-width: 700px) { .ap-qc-box { border-radius: 26px; } }
 .ap-qc-box .ap-x { position: absolute; top: 12px; inset-inline-end: 12px; }
 .ap-qc-t { display: block; font-size: 20px; font-weight: 600; margin-bottom: 2px; padding-inline-end: 46px; }

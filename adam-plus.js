@@ -2430,7 +2430,10 @@ export async function quickCheck() {
   if (c0 && c0.score != null) return;
   const m = document.createElement('div'); m.id = 'ap-qc'; m.className = 'ap-qc'; m.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   document.body.appendChild(m);
-  const dismiss = () => { try { sessionStorage.setItem('adam-qc-dismissed', today); } catch (e) { /* تجاهل */ } m.remove(); };
+  /* نثبّت الصفحة اللي ورا النافذة عشان السحب يحرّك الأسئلة بس من أول لحظة */
+  document.body.classList.add('ap-qc-lock');
+  const shut = () => { m.remove(); document.body.classList.remove('ap-qc-lock'); };
+  const dismiss = () => { try { sessionStorage.setItem('adam-qc-dismissed', today); } catch (e) { /* تجاهل */ } shut(); };
   const draw2 = () => {
     const c = plus.checkins[today] || {}; const done = CHECK_Q.every((q) => c[q.k] != null);
     let h = '<div class="ap-qc-box"><button type="button" class="ap-x" id="ap-qc-x" aria-label="close"></button><b class="ap-qc-t">' + esc(L('سؤال اليوم', 'Daily check-in')) + '</b><p class="ap-qc-s">' + esc(L('دقيقة لتعرف جاهزيتك اليوم', 'One minute to know your readiness today')) + '</p>';
@@ -2446,10 +2449,16 @@ export async function quickCheck() {
       const cc = plus.checkins[today] || {}; cc[b.dataset.q] = Number(b.dataset.i);
       const sc = readiness(cc); if (sc != null) cc.score = sc; cc.d = today; plus.checkins[today] = cc;
       const keys = Object.keys(plus.checkins).sort(); while (keys.length > 120) delete plus.checkins[keys.shift()];
-      persist(); draw2();
+      persist();
+      /* لو لسه في أسئلة، نعلّم الاختيار في مكانه من غير ما نرسم النافذة من الأول، فالتمرير يفضل زي ما هو */
+      if (!CHECK_Q.every((q) => cc[q.k] != null)) {
+        $$('[data-q="' + b.dataset.q + '"]', m).forEach((x) => x.classList.toggle('on', x === b));
+        return;
+      }
+      draw2(); const bx = $('.ap-qc-box', m); if (bx) bx.scrollTop = 0;
     }));
-    const ok = $('#ap-qc-ok', m); if (ok) ok.addEventListener('click', () => m.remove());
-    const more = $('#ap-qc-more', m); if (more) more.addEventListener('click', () => { m.remove(); open('today'); });
+    const ok = $('#ap-qc-ok', m); if (ok) ok.addEventListener('click', shut);
+    const more = $('#ap-qc-more', m); if (more) more.addEventListener('click', () => { shut(); open('today'); });
   };
   draw2();
 }
