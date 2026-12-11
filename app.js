@@ -15508,6 +15508,7 @@ async function startPersonalClient() {
   await loadClient(user.email.toLowerCase());
 }
 
+let loadClientRetried = false;
 async function loadClient(email) {
   clientEmail = email;
   progress.textContent = t('loading');
@@ -15619,8 +15620,19 @@ async function loadClient(email) {
     showClientNutrition();
     showClientActivity();
     refreshClientConsultBadge();
+    loadClientRetried = false;
   } catch (error) {
     progress.textContent = t('problem') + error.message;
+    console.error('loadClient:', error);
+    /* أوقات أول قراية من Firestore بتفشل وقت فتح الصفحة؛ كانت بتسيب الرئيسية من غير اسم
+       ولا برنامج. نجرب مرة كمان بعد ثانية ونص، ولو فشلت تاني نقول للعميل على الرئيسية */
+    if (!loadClientRetried && clientEmail === email) {
+      loadClientRetried = true;
+      setTimeout(function () { if (clientEmail === email) loadClient(email); }, 1500);
+      return;
+    }
+    const hello = document.getElementById('home-hello');
+    if (hello) hello.textContent = t('problem') + (error.code || error.message);
   }
 }
 
