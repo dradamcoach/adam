@@ -289,7 +289,7 @@ ALL.push(
     [
       ['جاب يثبت الخصم.', 'Jab to freeze the opponent.'],
       ['كروس كاملة بلف الحوض.', 'Full cross with hip rotation.'],
-      ['اصعد لبرة بالرجل الأمامية قليلًا ولف الرجل الخلفية لو كيك على الفخدة الخارجية.', 'Step the lead foot slightly out and swing the rear low kick into the outer thigh.'],
+      ['حرّك الرجل الأمامية للخارج قليلًا، ووجّه لو كيك بالرجل الخلفية على الفخذ من الخارج.', 'Step the lead foot slightly out and swing the rear low kick into the outer thigh.'],
       ['ارجع للوقفة واليدين فوق.', 'Recover to stance with hands up.']
     ],
     [['اضرب بالقصبة ليست بالقدم.', 'Strike with the shin, not the foot.'], ['اليد التي على نفس جهة الركلة تنزل خلف لتوازن، والتانية على الوجه.', 'Same-side arm swings back for balance; the other guards the face.']]),
@@ -302,7 +302,7 @@ ALL.push(
       ['جاب.', 'Jab.'],
       ['كروس.', 'Cross.'],
       ['هوك أمامي — الوزن يرجع على الرجل الأمامية ثم يتحول.', 'Lead hook — weight shifts back and forth.'],
-      ['لو كيك خلفي على الفخدة الأمامية للخصم.', 'Rear low kick to the opponent’s lead thigh.'],
+      ['لو كيك بالرجل الخلفية على فخذ الخصم الأمامي.', 'Rear low kick to the opponent’s lead thigh.'],
       ['ارجع للوقفة أو كمّل بجملة ثانية.', 'Reset or chain into the next combination.']
     ]),
 

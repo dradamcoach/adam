@@ -126,20 +126,20 @@
   {
    "id": "glutes",
    "label_ar": "الأرداف",
-   "label_en": "Glutes (butt)",
+   "label_en": "Glutes",
    "detail_anatomical": "Gluteus maximus and medius",
    "svg_id": "glutes"
   },
   {
    "id": "quads",
-   "label_ar": "الفخد الأمامي",
+   "label_ar": "الفخذ الأمامي",
    "label_en": "Front thigh",
    "detail_anatomical": "Quadriceps",
    "svg_id": "quads"
   },
   {
    "id": "hamstrings",
-   "label_ar": "خلفية الفخد",
+   "label_ar": "خلفية الفخذ",
    "label_en": "Back of thigh",
    "detail_anatomical": "Hamstrings (biceps femoris, semitendinosus, semimembranosus)",
    "svg_id": "hamstrings"

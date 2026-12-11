@@ -727,8 +727,13 @@ const TEXT = {
     exs_cues: 'نصائح الأداء',
     exs_mistakes: 'أخطاء شائعة',
     exs_alternatives: 'بدائل',
-    exs_biomech: 'البيوميكانيك',
-    exs_bio_action: 'المفاصل والحركة',
+    exs_biomech: 'الميكانيكا الحيوية وعلم الحركة',
+    exs_bio_action: 'حركة المفاصل',
+    exs_bio_plane: 'المستوى الحركي',
+    exs_bio_chain: 'السلسلة الحركية',
+    exs_bio_contraction: 'نوع الانقباض',
+    exs_bio_compound: 'تمرين مركّب',
+    exs_bio_isolation: 'تمرين عزل',
     exs_bio_resist: 'المقاومة',
     exs_bio_hard: 'أصعب نقطة',
     exs_bio_long: 'يحمّل عليها وهي مشدودة',
@@ -3639,6 +3644,11 @@ const TEXT = {
     exs_alternatives: 'Alternatives',
     exs_biomech: 'Biomechanics',
     exs_bio_action: 'Joints and movement',
+    exs_bio_plane: 'Plane of motion',
+    exs_bio_chain: 'Kinetic chain',
+    exs_bio_contraction: 'Contraction type',
+    exs_bio_compound: 'Compound exercise',
+    exs_bio_isolation: 'Isolation exercise',
     exs_bio_resist: 'Resistance',
     exs_bio_hard: 'Hardest point',
     exs_bio_long: 'Loads it while stretched',
@@ -35212,28 +35222,57 @@ function libLevelText(level) {
 /* بيوميكانيك التمرين (library/biomech-exercise.js) — بيتحمّل أول مرة يتفتح فيها شيت تمرين */
 let bioExPromise = null;
 function loadBioEx() {
-  if (!bioExPromise) bioExPromise = import('./library/biomech-exercise.js?v=f5').catch(function () { bioExPromise = null; return null; });
+  if (!bioExPromise) {
+    bioExPromise = Promise.all([
+      import('./library/biomech-exercise.js?v=f5'),
+      // نمط الحركة وحركة المفاصل ونوع الانقباض لكل تمرين (نصوص عربية)
+      import('./library/exercise-biomech.js?v=b1').catch(function () { return null; })
+    ]).then(function (mods) {
+      return Object.assign({}, mods[0], { EXERCISE_BIOMECH: mods[1] && mods[1].EXERCISE_BIOMECH, BIOMECH_PATTERNS: mods[1] && mods[1].BIOMECH_PATTERNS });
+    }).catch(function () { bioExPromise = null; return null; });
+  }
   return bioExPromise;
+}
+/* بيانات exercise-biomech.js للتمرين: [نمط، مفاصل، مستوى، سلسلة، انقباض] + مركّب/عزل */
+function exBiomechRow(ex, mod) {
+  if (!mod || !mod.EXERCISE_BIOMECH || !mod.BIOMECH_PATTERNS || !ex) return null;
+  const v = mod.EXERCISE_BIOMECH[ex.id];
+  if (!v) return null;
+  const k = String(v).split('|');
+  const row = mod.BIOMECH_PATTERNS[k[0]];
+  return row ? { row: row, kind: k[1] || '' } : null;
 }
 function renderExBiomech(body, ex, mod) {
   let b = null;
   try { b = mod && mod.exerciseBiomech ? mod.exerciseBiomech(ex) : null; } catch (e) { b = null; }
-  if (!b) return;
+  // النصوص الجديدة عربية فقط، فتظهر في الواجهة العربية
+  const nb = lang === 'ar' ? exBiomechRow(ex, mod) : null;
+  if (!b && !nb) return;
   const P = function (pair) { return pair ? (lang === 'en' ? pair[1] : pair[0]) : ''; };
   const box = el('div', 'exs-bio');
   box.appendChild(el('h4', 'exs-h', t('exs_biomech')));
   const chips = el('div', 'exs-chips');
-  [P(b.patternName), b.chain && mod.CHAIN_NAMES ? P(mod.CHAIN_NAMES[b.chain]) : '', P(b.plane)].filter(Boolean)
-    .forEach(function (txt) { chips.appendChild(el('span', 'exs-chip', txt)); });
+  const chipList = nb
+    ? [nb.row[0], nb.kind === 'c' ? t('exs_bio_compound') : (nb.kind === 'i' ? t('exs_bio_isolation') : '')]
+    : [P(b.patternName), b.chain && mod.CHAIN_NAMES ? P(mod.CHAIN_NAMES[b.chain]) : '', P(b.plane)];
+  chipList.filter(Boolean).forEach(function (txt) { chips.appendChild(el('span', 'exs-chip', txt)); });
   box.appendChild(chips);
   function line(key, text) {
-    if (!text) return;
+    if (!text || text === '—') return;
     const p = el('p', 'exs-line');
     p.appendChild(el('strong', '', t(key) + ': '));
     p.appendChild(document.createTextNode(text));
     box.appendChild(p);
   }
-  line('exs_bio_action', P(b.action));
+  if (nb) {
+    line('exs_bio_action', nb.row[1]);
+    line('exs_bio_plane', nb.row[2]);
+    line('exs_bio_chain', nb.row[3]);
+    line('exs_bio_contraction', nb.row[4]);
+  } else {
+    line('exs_bio_action', P(b.action));
+  }
+  if (!b) { body.appendChild(box); return; }
   line('exs_bio_resist', P(b.resist));
   line('exs_bio_hard', P(b.hard));
   (b.loads || []).forEach(function (l) { line(l.how === 'long' ? 'exs_bio_long' : 'exs_bio_short', P(l.t)); });
