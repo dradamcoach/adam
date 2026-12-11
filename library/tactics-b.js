@@ -72,7 +72,7 @@ ALL.push(
     ['المهاجمين يشيلوا الكرة من الراك ويخبطوا على طول بخطوات قصيرة، لكي يكسبوا سنتيمترات حتى الخط والدفاع ليس قادر يتنظم.', 'Forwards pick from the base of the ruck and drive straight in short bursts, gaining inches to the line before the defence can reorganise.'],
     ['على بُعد ٥ متر أو أقل من خط التسجيل.', 'Within about five metres of the try line.'],
     [
-      ['الـ٩ ليس يمرر؛ المهاجم القريب يشيل الكرة مباشرة من الراك.', 'The 9 does not pass; the nearest forward picks directly from the ruck.'],
+      ['الـ٩ لا يمرر؛ المهاجم القريب يشيل الكرة مباشرة من الراك.', 'The 9 does not pass; the nearest forward picks directly from the ruck.'],
       ['يدخل منخفض جدًا بالكتف ناحية الفراغ بين المدافعين.', 'Go in very low, shoulder first, at the gap between defenders.'],
       ['اثنين دعم يتقفلوا عليه على طول لكي يكملوا الدفع.', 'Two supporters latch on immediately to add drive.'],
       ['بعد التوقف، يمد الكرة للخلف أو يمدها لخط التسجيل لو قريب.', 'When stopped, place the ball back or reach for the line if close.']
@@ -547,7 +547,7 @@ ALL.push(
 ALL.push(
   T('tennis_serve_plus_one', 'tennis', 'attack', 'intermediate',
     ['الإرسال + الضربة الأولى', 'Serve plus one'],
-    ['الإرسال ليس يجب أن يكسب النقطة لوحده؛ هدفه يجيب رد ضعيف تهاجم عليه بالفورهاند في أول ضربة بعد الإرسال.', 'The serve need not win the point outright; it sets up a weak return to attack with the first forehand.'],
+    ['الإرسال لا يجب أن يكسب النقطة وحده؛ هدفه يجيب رد ضعيف تهاجم عليه بالفورهاند في أول ضربة بعد الإرسال.', 'The serve need not win the point outright; it sets up a weak return to attack with the first forehand.'],
     ['في ألعاب إرسالك، خصوصًا على النقط المهمة.', 'In your service games, especially on important points.'],
     [
       ['حدد قبل الإرسال مكانه ومكان الضربة التي بعده.', 'Decide the serve target and the plus-one target before you serve.'],

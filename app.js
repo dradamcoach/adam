@@ -35088,7 +35088,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js?v=f7').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f8').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
@@ -35246,7 +35246,7 @@ function loadBioEx() {
     bioExPromise = Promise.all([
       import('./library/biomech-exercise.js?v=f5'),
       // نمط الحركة وحركة المفاصل ونوع الانقباض لكل تمرين (نصوص عربية)
-      import('./library/exercise-biomech.js?v=b1').catch(function () { return null; })
+      import('./library/exercise-biomech.js?v=b2').catch(function () { return null; })
     ]).then(function (mods) {
       return Object.assign({}, mods[0], { EXERCISE_BIOMECH: mods[1] && mods[1].EXERCISE_BIOMECH, BIOMECH_PATTERNS: mods[1] && mods[1].BIOMECH_PATTERNS });
     }).catch(function () { bioExPromise = null; return null; });

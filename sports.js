@@ -447,7 +447,7 @@ export const SPORT_TEMPLATES = [
     ar: 'لياقة عامة — برنامج شامل',
     en: 'General fitness — full body',
     note: {
-      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي حد ليس يمارس رياضة تخصصية.',
+      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي شخص لا يمارس رياضة تخصصية.',
       en: 'A balanced programme for beginners and intermediates who are not training for a specific sport.'
     },
     sections: {

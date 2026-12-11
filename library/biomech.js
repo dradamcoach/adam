@@ -402,7 +402,7 @@ BIOMECH.topics.push(
     t: ['إيقاع الكتف ولوح الكتف', 'Shoulder rhythm and the shoulder blade'],
     s: ['رفع الذراع فوق الرأس شغل مشترك بين مفصل الكتف ولوح الكتف.', 'Raising the arm overhead is shared work between the shoulder joint and the shoulder blade.'],
     work: [['مفصل الكتف، لوح الكتف، الصدر العلوي', 'Shoulder joint, shoulder blade, upper back'], ['الدالية، الكفة المدورة، المسننة الأمامية، الترابيس', 'Deltoid, rotator cuff, serratus anterior, trapezius']],
-    hard: ['عندما الذراع يعدّي مستوى الكتف، ولو لوح الكتف ليس يدور للأعلى.', 'Once the arm passes shoulder level, if the blade does not rotate upward.'],
+    hard: ['عندما الذراع يعدّي مستوى الكتف، وإذا لم يدُر لوح الكتف للأعلى.', 'Once the arm passes shoulder level, if the blade does not rotate upward.'],
     body: [
       [['القاعدة', 'The rule'], ['كل ٣ درجات رفع تقريبًا: درجتين من مفصل الكتف ودرجة من لوح الكتف (٢ : ١). أي رفع كامل ١٨٠° = حوالي ١٢٠° مفصل + ٦٠° لوح.', 'For every 3 degrees of lift about 2 come from the shoulder joint and 1 from the blade (2:1). A full 180° lift is about 120° joint + 60° blade.']],
       [['لماذا هذا مهم', 'Why it matters'], ['لو اللوح تحرّك بدري جدًا أو متأخر، المساحة تحت الأكروميون بتضيق وهذا يلبس الأوتار. ضغط الأكتاف فوق الرأس محتاج أيضًا صدر علوي مفرود.', 'If the blade moves too early or too late the space under the acromion narrows and tendons get irritated. Overhead pressing also needs an extended upper back.']]
@@ -432,7 +432,7 @@ BIOMECH.topics.push(
     hard: ['في الديدلفت والسكوات الثقيل وآخر التكرارات.', 'In heavy deadlifts and squats and the last reps.'],
     body: [
       [['إيه المقصود بالوضع المحايد', 'What neutral means'], ['ليس خط مستقيم، هذه الانحناءات الطبيعية: الرقبة والقطنية للداخل والصدر للخارج. المقصود تحافظ عليها وأنت تحت الحمل بدل ما تتحول لتقوّس أو تدوير كبير.', 'Not a straight line: natural curves, neck and lower back inward, upper back outward. The aim is to keep them under load instead of collapsing into big rounding or arching.']],
-      [['قليلًا حركة عادي', 'A little motion is normal'], ['العمود الفقري ليس هش، وتحرك بسيط طبيعي. الخطر في التدوير الكبير تحت وزن ثقيل أو مع تعب شديد، خصوصًا لو متكرر.', 'The spine is not fragile and small motion is normal. The risk is large rounding under heavy load or severe fatigue, especially when repeated.']],
+      [['قليلًا حركة عادي', 'A little motion is normal'], ['العمود الفقري ليس هشًّا، وتحرك بسيط طبيعي. الخطر في التدوير الكبير تحت وزن ثقيل أو مع تعب شديد، خصوصًا لو متكرر.', 'The spine is not fragile and small motion is normal. The risk is large rounding under heavy load or severe fatigue, especially when repeated.']],
       [['الثبات', 'Bracing'], ['خذ نفس لبطنك، شد بطنك من كل الجوانب، وحرّك من الحوض ليس من الظهر.', 'Breathe into your belly, tighten the trunk all around and move from the hips, not the back.']]
     ],
     cues: [['صدرك للأعلى وضلوعك للأسفل', 'Chest up, ribs down'], ['تحرّك من الحوض', 'Move from the hips'], ['وقف التكرار لو الظهر بدأ يدوّر', 'Stop the set when the back starts to round']],

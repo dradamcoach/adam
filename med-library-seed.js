@@ -63,7 +63,7 @@ export const MED_LIBRARY_SEED = [
     category: 'imaging',
     title: 'الأشعة السينية (X-ray) — متى تستخدم؟',
     titleEn: 'X-ray — when is it used?',
-    body: 'الأشعة السينية أسرع وأرخص وسيلة تصوير، وبتبان بيها العظام بوضوح، فهي الاختيار الأول عندما يكون فيه شك في كسر. ليس تبيّن تفاصيل الأنسجة الرخوة مثل الأربطة والأوتار والغضاريف بنفس الوضوح.\n\nلو الأشعة السينية طلعت سليمة لكن الألم مستمر، هذا ليس معناه إن لا يوجد إصابة — يمكن يكون فيه إصابة في نسيج رخو محتاجة نوع تصوير مجددًا مثل الرنين المغناطيسي.',
+    body: 'الأشعة السينية أسرع وأرخص وسيلة تصوير، وبتبان بيها العظام بوضوح، فهي الاختيار الأول عندما يكون فيه شك في كسر. ولا تبيّن تفاصيل الأنسجة الرخوة مثل الأربطة والأوتار والغضاريف بنفس الوضوح.\n\nلو الأشعة السينية طلعت سليمة لكن الألم مستمر، هذا ليس معناه إن لا يوجد إصابة — يمكن يكون فيه إصابة في نسيج رخو محتاجة نوع تصوير مجددًا مثل الرنين المغناطيسي.',
     bodyEn: 'X-ray is the fastest and cheapest imaging option and shows bone clearly, making it the first choice when a fracture is suspected. It does not show soft-tissue detail — ligaments, tendons, cartilage — with the same clarity.\n\nIf an X-ray comes back clear but the pain persists, that does not mean there is no injury — there may be a soft-tissue injury that needs a different imaging type, such as an MRI.'
   },
   {

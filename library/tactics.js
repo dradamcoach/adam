@@ -39,7 +39,7 @@ ALL.push(
       ['اضرب الكروس في خط مستقيم والدقن مستخبية خلف الكتف.', 'Throw the cross in a straight line with the chin tucked behind the shoulder.'],
       ['رجّع اليد الخلفية للدقن فورًا واصعد من خط الهجوم بزاوية أو خطوة للخلف.', 'Bring the rear hand straight back to the chin and exit the line with an angle or step back.']
     ],
-    [['الجاب يرجع أسرع ما راح.', 'The jab comes back faster than it goes out.'], ['اليد التي ليس تضرب فاضلة على الذقن.', 'The non-punching hand stays on the chin.']]),
+    [['الجاب يرجع أسرع ما راح.', 'The jab comes back faster than it goes out.'], ['اليد التي لا تضرب تبقى على الذقن.', 'The non-punching hand stays on the chin.']]),
 
   T('boxing_1_2_3', 'boxing', 'combination', 'beginner',
     ['جملة ١-٢-٣ (جاب - كروس - هوك أمامي)', '1-2-3 (jab - cross - lead hook)'],

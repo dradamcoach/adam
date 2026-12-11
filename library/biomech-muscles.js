@@ -172,7 +172,7 @@ export const BIOMECH_MUSCLES = [
   {
     id: 'tva', m: 'transvers.*abdom|transversus abdominis|diaphragm', g: 'trunk', joints: ['back'], two: false, topic: 'core',
     t: ['العضلة العميقة والحجاب الحاجز', 'Transversus abdominis and diaphragm'],
-    act: ['ليس يحرّكوا مفصل. بيعلّوا الضغط داخل البطن ويشدّوا حول الوسط مثل الحزام، وهذا يثبّت العمود الفقري تحت الحمل.', 'They do not move a joint. They raise pressure inside the abdomen and tighten around the waist like a belt, which stabilises the spine under load.'],
+    act: ['لا تحرّك مفصلًا. بيعلّوا الضغط داخل البطن ويشدّوا حول الوسط مثل الحزام، وهذا يثبّت العمود الفقري تحت الحمل.', 'They do not move a joint. They raise pressure inside the abdomen and tighten around the waist like a belt, which stabilises the spine under load.'],
     plane: ['ثبات دون حركة.', 'Stability without movement.'],
     long: ['—', '—'],
     bias: [['نفس عميق في البطن والجنب والظهر (٣٦٠ درجة) ثم شد قبل أي رفعة ثقيلة.', 'Take a deep breath into the belly, sides and back (360 degrees), then brace before any heavy lift.']],
