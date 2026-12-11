@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ADAM - خريطة الجسم</title>
+<link rel="stylesheet" href="../fonts/cairo.css">
+<style>
+:root{--bg:#060709;--card:#12171b;--tx:#f3f5f4;--mut:#8b9592;--ac:#22c55e;--bd:rgba(255,255,255,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#app{max-width:980px;margin:0 auto;padding:10px 12px 18px}
+header h1{font-size:18px;margin:0}header p{margin:2px 0 8px;color:var(--mut);font-size:13px}
+.emb header{display:none}
+.emb .bar{padding-inline-end:64px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--tx);padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--ac);color:#04110a;font-weight:700}
+.seg button:disabled{opacity:.4}
+a.lnk{margin-inline-start:auto;color:var(--ac);font-size:13.5px;text-decoration:none}
+#wrap{display:flex;gap:14px;align-items:flex-start}
+#stage{position:relative;flex:1;min-width:0;max-width:520px;margin:0 auto;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#0a0d10}
+#stage img{display:block;width:100%;height:auto}
+#dim{position:absolute;inset:0;background:rgba(8,10,14,.62);opacity:0;transition:opacity .25s;pointer-events:none}
+.sys-bones #dim{opacity:1}
+.ov{position:absolute;inset:0}.ov svg{display:block;width:100%;height:100%}
+#mus path{fill:#22c55e;fill-opacity:.05;stroke:rgba(34,197,94,.35);stroke-width:1.4;cursor:pointer}
+#mus path.on{fill-opacity:.5;stroke:#a8ffce;stroke-width:2.6}
+.bone{cursor:pointer}
+.bone .h{pointer-events:stroke}
+.bone.on .f{fill:#86efac}.bone.on .s{stroke:#86efac}
+#side{width:330px;flex:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+#nm{font-size:24px;font-weight:700;margin:0 0 2px}#en{color:var(--mut);direction:ltr;text-align:right;font-size:14px}
+#tx{margin:10px 0 0;font-size:15.5px;line-height:1.9;color:#c9d3d0}
+.hint{color:var(--mut);font-size:14.5px;line-height:1.8;margin:0}
+.list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.list button{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--bd);background:#0d1215;color:var(--tx);cursor:pointer}
+.list button.on{border-color:var(--ac);color:var(--ac)}
+footer{margin-top:14px;color:var(--mut);font-size:11.5px;text-align:center}
+@media(max-width:820px){#wrap{flex-direction:column}#side{width:100%}#stage{width:100%}}
+</style></head>
+<body><div id="app">
+<header><h1>خريطة الجسم</h1><p>رسم ADAM: العضلات والعظام، من قدام ومن ورا. دوس على أي جزء.</p></header>
+<div class="bar">
+ <div class="seg" id="sys"><button data-s="muscles" class="on">العضلات</button><button data-s="bones">العظام</button></div>
+ <div class="seg" id="view"><button data-v="front" class="on">قدام</button><button data-v="back">ورا</button></div>
+ <a class="lnk" id="go3d" href="./">المجسم 3D</a>
+</div>
+<div id="wrap">
+ <div id="stage"><img id="body" alt=""><div id="dim"></div><div class="ov" id="mus"></div><div class="ov" id="bon"></div></div>
+ <div id="side"><div class="card" id="info"></div></div>
+</div>
+<footer>رسم ADAM © ADAM</footer>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+if(window.parent!==window)document.documentElement.classList.add('emb');
+var go=document.getElementById('go3d');go.href='./'+location.search;
+if(q.get('nogl')==='1'){go.style.display='none'}
+
+var BONES={
+ skull:['الجمجمة','Skull','بتحمي المخ. الفك السفلي هو العظمة الوحيدة في الجمجمة اللي بتتحرك.'],
+ spine:['العمود الفقري','Vertebral column','7 فقرات في الرقبة، 12 في الصدر، 5 في أسفل الضهر، وبعدهم العجز والعصعص. الفقرات القطنية (أسفل الضهر) بتشيل أكبر حمل في الرفعات زي الديدليفت والسكوات.'],
+ ribs:['الضلوع','Ribs','12 زوج. أول 7 متوصلين بعظمة القص بغضاريف (اللون الفاتح)، و8 و9 و10 متوصلين بالغضروف اللي فوقهم، و11 و12 سايبين من قدام.'],
+ sternum:['عظمة القص','Sternum','في نص الصدر، والضلوع والترقوة متوصلين بيها. جزء من عضلة الصدر بيطلع منها.'],
+ clavicle:['الترقوة','Clavicle','بتربط الدراع بالجسم. من أكتر العظام اللي بتتكسر لما حد يقع على كتفه أو على إيده وهي ممدودة.'],
+ scapula:['لوح الكتف','Scapula','عليه عضلات كتير، منها عضلات الكفة المدوّرة. حركته الصح (للخلف ولتحت) مهمة في البنش والضغط فوق الراس.'],
+ humerus:['عظمة العضد','Humerus','عظمة الدراع من الكتف للكوع. راسها بتقعد في تجويف صغير في لوح الكتف، وده اللي بيخلي الكتف مرن جدًا بس معرّض للخلع.'],
+ forearm:['عظمتين الساعد','Radius and ulna','الكعبرة ناحية الصباع الكبير، والزند ناحية الصباع الصغير. الكعبرة بتلف حوالين الزند لما تقلب كف إيدك لفوق أو لتحت.'],
+ hand:['عظام الإيد','Bones of the hand','27 عظمة: 8 في الرسغ، 5 في كف الإيد، و14 في الصوابع.'],
+ pelvis:['الحوض','Pelvis','بينقل وزن الجسم من فوق للرجلين. ميله لقدام أو لورا بيأثر على شكل أسفل الضهر وعلى الوقفة.'],
+ femur:['عظمة الفخد','Femur','أطول وأقوى عظمة في الجسم. راسها مع الحوض بيعملوا مفصل الورك.'],
+ patella:['صابونة الركبة','Patella','عظمة صغيرة جوه وتر عضلة الفخد الأمامية، بتزوّد قوة فرد الركبة.'],
+ tibia:['القصبة','Tibia','العظمة الكبيرة في الساق، وهي اللي بتشيل الوزن. الوجع في قدامها مع الجري الكتير ممكن يكون التهاب (shin splints) أو كسر إجهادي.'],
+ fibula:['الشظية','Fibula','العظمة الرفيعة على الجنب الخارجي للساق. مش بتشيل وزن كتير، بس طرفها التحتاني جزء من مفصل الكاحل.'],
+ foot:['عظام القدم','Bones of the foot','26 عظمة. عظمة الكعب هي الأكبر، ووتر أكيليس متركب عليها.']
+};
+var MUSC={
+ 'chest-upper':'بتطلّع الدراع لقدام ولفوق. بتشتغل أكتر في البنش المايل.',
+ 'chest-lower':'بتقرّب الدراع للجسم وبتنزّله لتحت. بتشتغل في البنش المستوي والمتوازي.',
+ 'deltoid-front':'بترفع الدراع لقدام. بتشتغل في الضغط فوق الراس والبنش.',
+ 'deltoid-side':'بترفع الدراع للجنب. هي اللي بتعرّض الكتف.',
+ 'deltoid-rear':'بترجّع الدراع لورا. بتشتغل في السحب والفيس بول.',
+ 'biceps':'بتثني الكوع وبتلف كف الإيد لفوق.',
+ 'triceps':'بتفرد الكوع. أكبر عضلة في الدراع.',
+ 'forearms':'بتثني وتفرد الرسغ والصوابع، ومسئولة عن قوة القبضة.',
+ 'traps':'بترفع الكتف ولوح الكتف وبتثبّتهم.',
+ 'neck':'بتحرّك الراس وبتثبّت الرقبة.',
+ 'abs':'بتثني الجذع لقدام وبتثبّت الحوض.',
+ 'obliques':'بتلف الجذع وبتميّله للجنب.',
+ 'lats':'بتشد الدراع لتحت ولورا. أساسية في العقلة والسحب.',
+ 'midback':'بتقرّب لوحين الكتف من بعض وبتثبّتهم.',
+ 'lowerback':'بتفرد الضهر وبتحميه وقت الشيل.',
+ 'glutes':'بتفرد الورك وبتثبّت الحوض. أقوى عضلة في الجسم.',
+ 'quads':'بتفرد الركبة. أساسية في السكوات والطلوع.',
+ 'hamstrings':'بتثني الركبة وبتفرد الورك. مهمة في الجري والديدليفت.',
+ 'adductors':'بتقرّب الرجل لنص الجسم.',
+ 'calves':'بترفع الكعب. بتشتغل في المشي والجري والنط.',
+ 'tibialis':'بترفع مشط الرجل لفوق، وبتحمي من التعثر.',
+ 'abductors':'بتبعّد الرجل للجنب وبتثبّت الحوض في المشي.'
+};
+var REG={};
+var S={sys:'muscles',view:'front',sel:''},CACHE={};
+var $=function(i){return document.getElementById(i)};
+function get(u){if(!CACHE[u])CACHE[u]=fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()});return CACHE[u]}
+fetch('../muscle-map/regions.json').then(function(r){return r.json()}).then(function(j){(j.muscles||[]).forEach(function(m){REG[m.svg_id||m.id]=m});info()}).catch(function(){});
+function draw(){
+ document.body.className='sys-'+S.sys;
+ $('body').src='../muscle-map/body-male-'+S.view+'.jpg';
+ $('mus').style.display=S.sys==='muscles'?'':'none';
+ $('bon').style.display=S.sys==='bones'?'':'none';
+ var key=S.view;
+ if(S.sys==='muscles')get('../muscle-map/overlay-male-'+key+'.svg').then(function(t){$('mus').innerHTML=t;mark()});
+ else get('map/bones-male-'+key+'.svg?v=1').then(function(t){$('bon').innerHTML=t;mark()});
+ info()}
+function mark(){
+ document.querySelectorAll('#mus path').forEach(function(p){p.classList.toggle('on',S.sys==='muscles'&&p.getAttribute('data-region')===S.sel)});
+ document.querySelectorAll('#bon .bone').forEach(function(g){g.classList.toggle('on',S.sys==='bones'&&g.getAttribute('data-region')===S.sel)})}
+function names(){
+ var out=[];
+ if(S.sys==='bones'){var el=$('bon').querySelectorAll('.bone'),seen={};el.forEach(function(g){var r=g.getAttribute('data-region');if(!seen[r]&&BONES[r]){seen[r]=1;out.push([r,BONES[r][0]])}})}
+ else{$('mus').querySelectorAll('path[data-region]').forEach(function(p){var r=p.getAttribute('data-region');if(REG[r])out.push([r,REG[r].label_ar])})}
+ return out}
+function info(){
+ var h='',s=S.sel;
+ if(s&&S.sys==='bones'&&BONES[s]){var b=BONES[s];h='<p id="nm">'+b[0]+'</p><div id="en">'+b[1]+'</div><p id="tx">'+b[2]+'</p>'}
+ else if(s&&S.sys==='muscles'&&REG[s]){var m=REG[s];h='<p id="nm">'+m.label_ar+'</p><div id="en">'+m.label_en+(m.detail_anatomical?' · '+m.detail_anatomical:'')+'</div>'+(MUSC[s]?'<p id="tx">'+MUSC[s]+'</p>':'')}
+ else h='<p class="hint">'+(S.sys==='bones'?'دوس على أي عظمة تشوف اسمها ومعلومة عنها.':'دوس على أي عضلة تشوف اسمها وشغلها.')+'</p>';
+ var l=names();
+ if(l.length){h+='<div class="list">';l.forEach(function(x){h+='<button data-r="'+x[0]+'"'+(x[0]===s?' class="on"':'')+'>'+x[1]+'</button>'});h+='</div>'}
+ $('info').innerHTML=h}
+function pick(r){S.sel=(S.sel===r?'':r);mark();info()}
+$('stage').addEventListener('click',function(e){var t=e.target.closest('[data-region]');if(t)pick(t.getAttribute('data-region'))});
+$('info').addEventListener('click',function(e){var t=e.target.closest('button[data-r]');if(t)pick(t.getAttribute('data-r'))});
+function seg(id,k){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});S[k]=b.dataset[k==='sys'?'s':'v'];S.sel='';draw()})}
+seg('sys','sys');seg('view','view');
+var ob=new MutationObserver(function(){info()});ob.observe($('bon'),{childList:true});ob.observe($('mus'),{childList:true});
+draw();
+})();
+</script>
+</body></html>

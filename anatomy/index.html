@@ -57,6 +57,7 @@ html,body{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-ser
 <div id="main">
  <div id="stage"><canvas id="gl"></canvas><div id="load"><div id="lt">جاري تحميل النموذج...</div><div class="bar"><i id="lb"></i></div></div><div id="tip">اسحب: دوران | سحب بزر الماوس الأيمن أو بإصبعين: تحريك</div></div>
  <div id="side">
+  <a id="map2d" class="chip" href="map.html" style="display:block;text-align:center;text-decoration:none;border-color:var(--ac);color:var(--ac)">خريطة الجسم المرسومة (عضلات وعظام)</a>
   <div class="card"><h3>الأجهزة</h3><div class="chips" id="sys">
    <div class="chip on" data-g="muscle">عضلي</div><div class="chip on" data-g="bone">عظمي</div><div class="chip" data-g="cart">غضاريف وأربطة</div><div class="chip" data-g="nerve">عصبي</div><div class="chip" data-g="vessel">أوعية دموية</div></div>
    <div style="margin-top:8px" class="row"><div class="chip" data-p="mus">عضلي فقط</div><div class="chip" data-p="bone">عظمي فقط</div><div class="chip" data-p="nerv">عصبي فقط</div><div class="chip" data-p="vasc">أوعية فقط</div></div></div>
@@ -82,7 +83,7 @@ const C0=[0,-70,780],HALF=1000;
 const GL={bone:'عظمة',cart:'غضروف / رباط',lig:'غضروف / رباط',muscle:'عضلة',nerve:'جهاز عصبي',brain:'المخ',vessel:'وعاء دموي'};
 const RC={head:'#ee9c6a',neck:'#e57d5f',thorax:'#d24a45',abdomen:'#dc6a50',"vertebral column":'#b5527a',back:'#b5527a',pelvi:'#c85a70',shoulder:'#ea7a3a',"upper limb":'#dc5040',"lower limb":'#c23a55',other:'#cf4a42'};
 const stage=document.getElementById('stage'),cv=document.getElementById('gl');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+let R;try{const _t=document.createElement('canvas');if(!(_t.getContext('webgl2')||_t.getContext('webgl')))throw 0;R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(_){const _q=new URLSearchParams(location.search);_q.set('nogl','1');location.replace('map.html?'+_q.toString());throw new Error('no webgl')}R.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,1,2000);
 scene.add(new THREE.HemisphereLight(0xffffff,0x3a4452,0.85));
 const head=new THREE.DirectionalLight(0xffffff,0.95);cam.add(head);head.position.set(0.4,0.8,1);scene.add(cam);
