@@ -417,3 +417,33 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 /* كارت المية لوحده في آخر صف بياخد العرض كله بدل فراغ جنبه */
 #client-home .home-cards > .home-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #client-home .card button.home-card, .card #client-home button.home-card { background: #12171b; border-color: rgba(255,255,255,.08); }
+
+/* ===== أول خطواتك + أسبوعك + التزامك اليومي: الشكل الجديد (شكل بس) ===== */
+#client-home > .first4 { padding: 16px 16px 14px; border-radius: 20px; border-color: rgba(34,197,94,.28); background: linear-gradient(180deg, rgba(34,197,94,.08), rgba(34,197,94,0) 70%), #12171b; }
+#client-home .f4-head .glyph-chip { --gc: #22c55e !important; background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.35); box-shadow: none; }
+#client-home .f4-head .glyph-chip .glyph { --gc: #22c55e; }
+#client-home .f4-kicker { font-size: 12.5px; }
+#client-home .f4-titles strong { font-size: 17px; font-weight: 700; }
+#client-home .f4-dots span { height: 6px; background: rgba(255,255,255,.08); }
+#client-home .f4-dots span.done { background: #22c55e; }
+#client-home .f4-dots span.now:not(.done) { background: rgba(34,197,94,.45); }
+#client-home .f4-text { color: #8b9592; }
+#client-home .card button.f4-go, .card #client-home button.f4-go { border-radius: 14px; color: #04130a; }
+
+#client-home > .week-streak { padding: 14px 12px 11px; background: #12171b; border-color: rgba(255,255,255,.08); border-radius: 20px; }
+#client-home .ws-mark { width: 26px; height: 26px; border-color: rgba(255,255,255,.12); }
+#client-home .ws-dot.off .ws-mark { border-color: rgba(255,255,255,.06); background: #0d1215; }
+#client-home .ws-dot.today .ws-mark { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.14); }
+#client-home .ws-dot.today .ws-label { color: #22c55e; }
+#client-home .ws-label { font-size: 11.5px; }
+#client-home .ws-note { font-size: 12px; border-top-color: rgba(255,255,255,.06); color: #8b9592; }
+
+#client-home > .eng-card { background: #12171b; border-color: rgba(255,255,255,.08); border-radius: 20px; padding: 14px 16px 12px; }
+#client-home .eng-nudge { background: #0d1215; border-radius: 14px; }
+#client-home > .eng-recap { background: #12171b; border-color: rgba(255,255,255,.08); border-radius: 20px; }
+#eng-sheet .eng-sec-level, #eng-sheet .eng-stat, #eng-sheet .eng-how, #eng-sheet .eng-badge { background: #12171b; border-color: rgba(255,255,255,.08); }
+#eng-sheet .eng-sec-level { border-radius: 20px; }
+#eng-sheet .eng-stat, #eng-sheet .eng-how, #eng-sheet .eng-badge { border-radius: 16px; }
+#eng-sheet .eng-badge.got { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
+#eng-sheet .eng-dot:not(.star):not(.none)::before { background: #12171b; }
+#eng-sheet .eng-dot.none { background: #0d1215; }

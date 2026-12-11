@@ -337,7 +337,7 @@ const TEXT = {
     pl_saved: 'اتحفظت — العميل هيلاقي زرار الأغاني فوق تمرينه.',
     pl_removed: 'اتشالت القايمة.',
     f4_title: 'أول أسبوع معانا',
-    f4_day: 'يوم {n} من ٧',
+    f4_day: 'يوم {n} من 7',
     f4_s1: 'اتعرّف على برنامجك',
     f4_b1: 'افتح برنامج النهارده واتفرّج على التمارين — من غير ما تعمل حاجة لسه.',
     f4_s2: 'أول تمرين',
@@ -15101,7 +15101,7 @@ function renderFirst4() {
   titles.className = 'f4-titles';
   const kicker = document.createElement('div');
   kicker.className = 'f4-kicker';
-  kicker.textContent = t('f4_title') + ' · ' + fill('f4_day', { n: lang === 'ar' ? '١٢٣٤٥٦٧'.charAt(day - 1) : day });
+  kicker.textContent = t('f4_title') + ' · ' + fill('f4_day', { n: day });
   const title = document.createElement('strong');
   title.textContent = t('f4_s' + day);
   titles.append(kicker, title);
