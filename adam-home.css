@@ -447,3 +447,5 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 #eng-sheet .eng-badge.got { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
 #eng-sheet .eng-dot:not(.star):not(.none)::before { background: #12171b; }
 #eng-sheet .eng-dot.none { background: #0d1215; }
+/* صور الأيقونات الجديدة في مربعات «اكتشف ADAM+» */
+#adam-v2 .av2-tile img.av2-ico-photo { width:38px; height:38px; border-radius:12px; object-fit:cover; display:block; flex:0 0 auto; }

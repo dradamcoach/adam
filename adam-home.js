@@ -228,9 +228,12 @@
     var byKey = {}; TILES.forEach(function (t) { byKey[t[0]] = t; });
     var first = PRIMARY.map(function (k) { return byKey[k]; }).filter(Boolean);
     var rest = TILES.filter(function (t) { return PRIMARY.indexOf(t[0]) === -1 && DUP.indexOf(t[0]) === -1; });
+    /* صور الأيقونات الجديدة (icons/*.webp) لمربعات «اكتشف ADAM+» */
+    var TILE_PHOTO = {journeys:'run',events:'walk',today:'log-entry',plan:'target',lib:'my-library',tpl:'training-block-header-main-section',mytrain:'training-nav',food:'food',rehab:'rehab-nav',chal:'trophy',recipes:'salad',stretch:'flexibility-block-header',circ:'team',biomech:'joint',fast:'trial-ended-hourglass',nutri:'nutrition-nav',music:'music',me:'profile-nav',watch:'pulse',daysum:'progress'};
     function mkTile(t) {
       var b = el('button', 'av2-tile'); b.type = 'button';
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[t[0]] + '</svg><span>' + (l === 'en' ? t[2] : t[1]) + '</span>';
+      var ph = TILE_PHOTO[t[0]];
+      b.innerHTML = (ph ? '<img class="av2-ico-photo" src="icons/' + ph + '.webp" alt="" loading="lazy" decoding="async" aria-hidden="true">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[t[0]] + '</svg>') + '<span>' + (l === 'en' ? t[2] : t[1]) + '</span>';
       b.addEventListener('click', function () { goTile(t[0]); });
       return b;
     }
