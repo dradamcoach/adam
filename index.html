@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="adam-home.css?v=9">
   <!-- V5 (beta): new tools. Each can be switched off in adam-features.js -->
@@ -24,7 +24,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=53">
+  <link rel="modulepreload" href="app.js?v=54">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -1402,14 +1402,32 @@
 
     <ul id="classes-list"></ul>
 
-    <div class="add-box">
-      <h3 data-t="add_class">إضافة كلاس</h3>
+    <div class="add-box" id="cl-form">
+      <h3 id="cl-form-title" data-t="add_class">إضافة كلاس</h3>
       <input id="cl-name" data-t-ph="class_name">
       <div class="row">
         <select id="cl-sport"></select>
         <input id="cl-time" data-t-ph="class_time">
       </div>
+      <input id="cl-coach" data-t-ph="class_coach_ph" placeholder="اسم المدرب">
+      <input id="cl-place" data-t-ph="class_place_ph" placeholder="المكان (مثلًا: صالة ADAM – سموحة)">
+      <input id="cl-map" type="url" dir="ltr" inputmode="url" data-t-ph="class_map_ph" placeholder="رابط الموقع على خرائط Google (اختياري)">
+      <button type="button" id="cl-locate-btn" class="mini-btn" data-t="class_use_my_location">استخدم موقعي الحالي</button>
+      <div class="row">
+        <input id="cl-price" type="number" min="0" inputmode="decimal" data-t-ph="class_price_ph" placeholder="السعر (جنيه)">
+        <input id="cl-capacity" type="number" min="0" step="1" inputmode="numeric" data-t-ph="class_capacity_ph" placeholder="عدد الأماكن">
+      </div>
+      <label class="file-pick" id="cl-file-label">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
+        <span id="cl-file-text" data-t="class_choose_photo">اختر صورة للكلاس (اختياري)</span>
+        <input type="file" id="cl-file" accept="image/*">
+      </label>
+      <div class="preview-box hidden" id="cl-preview-box">
+        <img id="cl-preview" alt="">
+        <button type="button" id="cl-remove-image" class="delete"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
       <button id="cl-add-btn" class="secondary" data-t="save_class">+ حفظ الكلاس</button>
+      <button type="button" id="cl-cancel-edit" class="link hidden" data-t="class_cancel_edit">إلغاء التعديل</button>
     </div>
 
     <p class="message" id="classes-message"></p>
@@ -1419,6 +1437,7 @@
     <button id="class-detail-back" class="link" data-t="back_classes">‹ رجوع للكلاسات</button>
     <h2 id="class-detail-title"></h2>
     <p class="progress" id="class-detail-sub"></p>
+    <div id="class-detail-info"></div>
 
     <div class="live-row">
       <span class="live-dot" id="live-dot"></span>
@@ -2650,7 +2669,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=53"></script>
+  <script type="module" src="app.js?v=54"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=2"></script>
   <script src="adam-explore.js?v=3"></script>

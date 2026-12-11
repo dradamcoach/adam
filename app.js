@@ -1178,6 +1178,26 @@ const TEXT = {
     class_name: 'اسم الكلاس',
     class_time: 'الموعد (مثلًا 6:00 م)',
     save_class: '+ حفظ الكلاس',
+    class_coach_ph: 'اسم المدرب',
+    class_place_ph: 'المكان (مثلًا: صالة ADAM – سموحة)',
+    class_map_ph: 'رابط الموقع على خرائط Google (اختياري)',
+    class_use_my_location: 'استخدم موقعي الحالي',
+    class_locating: 'جارٍ تحديد موقعك...',
+    class_location_failed: 'تعذّر تحديد موقعك، الصق رابط الموقع من خرائط Google',
+    class_map_bad: 'رابط الموقع غير صالح، انسخ الرابط من خرائط Google ويبدأ بـ https',
+    class_price_ph: 'السعر (جنيه)',
+    class_capacity_ph: 'عدد الأماكن',
+    class_choose_photo: 'اختر صورة للكلاس (اختياري)',
+    class_coach_label: 'المدرب: {name}',
+    class_price_label: '{price} جنيه',
+    class_booked_ratio: '{n} من {cap} محجوز',
+    class_full: 'مكتمل العدد',
+    class_open_map: 'افتح الموقع على الخريطة',
+    class_edit_btn: 'تعديل',
+    class_save_changes: 'حفظ التعديلات',
+    class_cancel_edit: 'إلغاء التعديل',
+    class_updated: 'تم حفظ تعديلات الكلاس',
+    class_bad_number: 'السعر وعدد الأماكن يجب أن يكونا أرقامًا موجبة',
     class_saved: 'حُفظ الكلاس',
     need_class_name: 'اكتب اسم الكلاس',
     no_classes: 'لا توجد كلاسات بعد — أضف كلاسًا بالأسفل',
@@ -2234,7 +2254,7 @@ const TEXT = {
     add_from_library_btn: '+ أضف من المكتبة',
     no_class_exercises: 'لم تُحدَّد تمارين لهذه الحصة بعد',
     added_class_ex: 'أُضيف: {name}',
-    other_classes_title: 'حصص أخرى — اطّلع على تمارينها',
+    other_classes_title: 'حصص أخرى متاحة',
     no_members: 'لا يوجد أعضاء بعد',
     members_count: '{n} عضو',
     today_board: 'لوحة اليوم',
@@ -4033,6 +4053,26 @@ const TEXT = {
     class_name: 'Class name',
     class_time: 'Time (e.g. 6:00 PM)',
     save_class: '+ Save class',
+    class_coach_ph: 'Coach name',
+    class_place_ph: 'Place (e.g. ADAM gym – Smouha)',
+    class_map_ph: 'Google Maps link (optional)',
+    class_use_my_location: 'Use my current location',
+    class_locating: 'Finding your location...',
+    class_location_failed: 'Could not get your location — paste a Google Maps link',
+    class_map_bad: 'That map link is not valid — copy it from Google Maps (starts with https)',
+    class_price_ph: 'Price (EGP)',
+    class_capacity_ph: 'Number of places',
+    class_choose_photo: 'Choose a class photo (optional)',
+    class_coach_label: 'Coach: {name}',
+    class_price_label: '{price} EGP',
+    class_booked_ratio: '{n} of {cap} booked',
+    class_full: 'Full',
+    class_open_map: 'Open location on the map',
+    class_edit_btn: 'Edit',
+    class_save_changes: 'Save changes',
+    class_cancel_edit: 'Cancel edit',
+    class_updated: 'Class changes saved',
+    class_bad_number: 'Price and places must be positive numbers',
     class_saved: 'Class saved',
     need_class_name: 'Enter a class name',
     no_classes: 'No classes yet — add one below',
@@ -5089,7 +5129,7 @@ const TEXT = {
     add_from_library_btn: '+ Add from library',
     no_class_exercises: 'No exercises set for this class yet',
     added_class_ex: 'Added: {name}',
-    other_classes_title: 'Other classes — view their exercises',
+    other_classes_title: 'Other available classes',
     no_members: 'No members yet',
     members_count: '{n} members',
     today_board: "Today's board",
@@ -12256,6 +12296,8 @@ const UI_ICONS = {
   gear:      '<circle cx="12" cy="12" r="3"/><path d="M19 12c0 .4 0 .8-.1 1.2l2 1.6-2 3.4-2.3-.9c-.6.5-1.3.9-2 1.2L14 21h-4l-.6-2.5c-.7-.3-1.4-.7-2-1.2l-2.3.9-2-3.4 2-1.6C5 12.8 5 12.4 5 12s0-.8.1-1.2l-2-1.6 2-3.4 2.3.9c.6-.5 1.3-.9 2-1.2L10 3h4l.6 2.5c.7.3 1.4.7 2 1.2l2.3-.9 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/>',
   mail:      '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/>',
   chart:     '<path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="11" rx="1"/><rect x="15.5" y="14" width="3.5" height="4" rx="1"/>',
+  pin:       '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" style="stroke:var(--ic-accent,#2ee07a)"/>',
+  clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" style="stroke:var(--ic-accent,#2ee07a)"/>',
   price:     '<path d="M20.5 12.6 12.4 20.7a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.8-1.8l6-.5a2 2 0 0 1 1.6.6l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="8.4" cy="8.4" r="1.5"/>',
   box:       '<path d="M3.5 7.5 12 3.6l8.5 3.9v9L12 20.4 3.5 16.4z"/><path d="M3.5 7.5 12 11.4l8.5-3.9"/><line x1="12" y1="11.4" x2="12" y2="20.4"/>',
   star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
@@ -20721,6 +20763,154 @@ function weekStamps() {
   return out;
 }
 
+/* ---------- تفاصيل الكلاس: صورة ومكان ومدرب وسعر ونسبة حجز ----------
+ * الصورة بتتضغط وتتخزن جوه مستند الكلاس نفسه (زي صور المتجر والتمارين)،
+ * فمفيش أي خدمة تخزين أو مفتاح جديد. واللوكيشن مجرد رابط خرائط Google
+ * بيفتح في تبويب جديد، من غير أي خريطة مدمجة تحتاج مفتاح.
+ */
+const CLASS_IMAGE_MAX_SIDE = 640;
+let clPickedImage = '';
+let clRemoveImage = false;
+let editingClassId = '';
+
+function classCapacity(cls) {
+  const n = parseInt(cls && cls.capacity, 10);
+  return n > 0 ? n : 0;
+}
+
+// بنقبل روابط https بس، عشان رابط زي javascript: ما يتنفذش عند الضغط
+function safeMapUrl(value) {
+  const v = String(value || '').trim();
+  if (!v) return '';
+  if (!/^https:\/\//i.test(v)) return null;
+  try { new URL(v); } catch (e) { return null; }
+  return v;
+}
+
+function classInfoRow(box, icon, text) {
+  if (!text) return;
+  const row = document.createElement('div');
+  row.className = 'class-info-row';
+  row.appendChild(iconSvg(icon, 'ui-icon'));
+  const span = document.createElement('span');
+  span.textContent = text;
+  row.appendChild(span);
+  box.appendChild(row);
+}
+
+function classPhotoEl(cls) {
+  if (!cls || !cls.image) return null;
+  const img = document.createElement('img');
+  img.className = 'class-photo';
+  img.src = cls.image;
+  img.alt = cls.name || '';
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  return img;
+}
+
+function classInfoBox(cls) {
+  const box = document.createElement('div');
+  box.className = 'class-info';
+
+  classInfoRow(box, 'clock', cls.time || '');
+  classInfoRow(box, 'pin', cls.place || '');
+  if (cls.coachName) classInfoRow(box, 'profile', fill('class_coach_label', { name: cls.coachName }));
+  const price = Number(cls.price);
+  if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
+
+  const members = Array.isArray(cls.members) ? cls.members.length : 0;
+  const cap = classCapacity(cls);
+  if (cap) {
+    const book = document.createElement('div');
+    book.className = 'class-booking' + (members >= cap ? ' is-full' : '');
+    const label = document.createElement('div');
+    label.className = 'class-booking-label';
+    label.textContent = fill('class_booked_ratio', { n: members, cap: cap }) + (members >= cap ? ' · ' + t('class_full') : '');
+    book.appendChild(label);
+    const bar = document.createElement('div');
+    bar.className = 'class-booking-bar';
+    const fillEl = document.createElement('span');
+    fillEl.style.width = Math.min(100, Math.round(members * 100 / cap)) + '%';
+    bar.appendChild(fillEl);
+    book.appendChild(bar);
+    box.appendChild(book);
+  } else {
+    const count = document.createElement('div');
+    count.className = 'class-count';
+    count.textContent = fill('members_count', { n: members });
+    box.appendChild(count);
+  }
+
+  const mapUrl = safeMapUrl(cls.mapUrl);
+  if (mapUrl) {
+    const link = document.createElement('a');
+    link.className = 'class-map-link';
+    link.href = mapUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.appendChild(iconSvg('pin', 'ui-icon'));
+    const span = document.createElement('span');
+    span.textContent = t('class_open_map');
+    link.appendChild(span);
+    link.addEventListener('click', function (event) { event.stopPropagation(); });
+    box.appendChild(link);
+  }
+
+  return box;
+}
+
+function clearClassPhotoPick() {
+  clPickedImage = '';
+  const file = document.getElementById('cl-file');
+  if (file) file.value = '';
+  document.getElementById('cl-preview').removeAttribute('src');
+  document.getElementById('cl-preview-box').classList.add('hidden');
+  document.getElementById('cl-file-text').textContent = t('class_choose_photo');
+}
+
+function resetClassForm() {
+  editingClassId = '';
+  clRemoveImage = false;
+  ['cl-name', 'cl-time', 'cl-place', 'cl-map', 'cl-price', 'cl-capacity'].forEach(function (id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('cl-coach').value = (currentProviderData && currentProviderData.name) || '';
+  clSport.value = '';
+  clearClassPhotoPick();
+  document.getElementById('cl-add-btn').textContent = t('save_class');
+  document.getElementById('cl-cancel-edit').classList.add('hidden');
+  document.getElementById('cl-form-title').textContent = t('add_class');
+}
+
+function startEditClass(cls) {
+  editingClassId = cls.id;
+  clRemoveImage = false;
+  clPickedImage = '';
+  document.getElementById('cl-name').value = cls.name || '';
+  clSport.value = cls.sport || '';
+  document.getElementById('cl-time').value = cls.time || '';
+  document.getElementById('cl-place').value = cls.place || '';
+  document.getElementById('cl-map').value = cls.mapUrl || '';
+  document.getElementById('cl-coach').value = cls.coachName || '';
+  document.getElementById('cl-price').value = Number(cls.price) > 0 ? cls.price : '';
+  document.getElementById('cl-capacity').value = classCapacity(cls) || '';
+  const file = document.getElementById('cl-file');
+  file.value = '';
+  if (cls.image) {
+    document.getElementById('cl-preview').src = cls.image;
+    document.getElementById('cl-preview-box').classList.remove('hidden');
+    document.getElementById('cl-file-text').textContent = t('image_chosen');
+  } else {
+    clearClassPhotoPick();
+  }
+  document.getElementById('cl-add-btn').textContent = t('class_save_changes');
+  document.getElementById('cl-cancel-edit').classList.remove('hidden');
+  document.getElementById('cl-form-title').textContent = t('class_edit_btn') + ': ' + (cls.name || '');
+  classesMessage.textContent = '';
+  document.getElementById('cl-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 /* ---------- تحميل وحفظ ---------- */
 
 async function loadClasses() {
@@ -20770,20 +20960,26 @@ function renderClasses() {
     name.textContent = cls.name;
     info.appendChild(name);
 
-    const meta = document.createElement('div');
-    meta.className = 'class-meta';
-    const bits = [];
-    if (cls.sport) bits.push(sportName(cls.sport));
-    if (cls.time) bits.push(cls.time);
-    meta.textContent = bits.join(' · ');
-    info.appendChild(meta);
+    if (cls.sport) {
+      const meta = document.createElement('div');
+      meta.className = 'class-meta';
+      meta.textContent = sportName(cls.sport);
+      info.appendChild(meta);
+    }
 
-    const count = document.createElement('div');
-    count.className = 'class-count';
-    count.textContent = fill('members_count', { n: cls.members.length });
-    info.appendChild(count);
+    info.appendChild(classInfoBox(cls));
 
     head.appendChild(info);
+
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.className = 'mini-btn class-edit-btn';
+    edit.textContent = t('class_edit_btn');
+    edit.addEventListener('click', function (event) {
+      event.stopPropagation();
+      startEditClass(cls);
+    });
+    head.appendChild(edit);
 
     const remove = document.createElement('button');
     remove.className = 'delete';
@@ -20800,6 +20996,8 @@ function renderClasses() {
     });
     head.appendChild(remove);
 
+    const photo = classPhotoEl(cls);
+    if (photo) item.appendChild(photo);
     item.appendChild(head);
 
     item.addEventListener('click', function () {
@@ -20813,6 +21011,7 @@ function renderClasses() {
 document.getElementById('open-classes-btn').addEventListener('click', function () {
   showScreen(classesScreen);
   fillSportSelect(clSport, true);
+  resetClassForm();
   loadClasses();
 });
 
@@ -20828,24 +21027,104 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
     return;
   }
 
+  const mapUrl = safeMapUrl(document.getElementById('cl-map').value);
+  if (mapUrl === null) {
+    classesMessage.textContent = t('class_map_bad');
+    return;
+  }
+
+  const priceRaw = document.getElementById('cl-price').value.trim();
+  const capRaw = document.getElementById('cl-capacity').value.trim();
+  const price = priceRaw ? Number(priceRaw) : 0;
+  const capacity = capRaw ? parseInt(capRaw, 10) : 0;
+  if (!(price >= 0) || !(capacity >= 0) || (capRaw && String(capacity) !== capRaw)) {
+    classesMessage.textContent = t('class_bad_number');
+    return;
+  }
+
+  const fields = {
+    name: name,
+    sport: clSport.value || '',
+    time: document.getElementById('cl-time').value.trim(),
+    place: document.getElementById('cl-place').value.trim(),
+    mapUrl: mapUrl,
+    coachName: document.getElementById('cl-coach').value.trim(),
+    price: price,
+    capacity: capacity
+  };
+
   classesMessage.textContent = t('saving');
-  const id = 'class_' + Date.now();
 
   try {
-    await setDoc(doc(db, 'classes', id), {
-      name: name,
-      sport: clSport.value || '',
-      time: document.getElementById('cl-time').value.trim(),
-      members: [],
-      exercises: []
-    });
-    document.getElementById('cl-name').value = '';
-    document.getElementById('cl-time').value = '';
-    await loadClasses();
-    setStatusMessage(classesMessage, t('class_saved'), 'success');
+    if (editingClassId) {
+      if (clPickedImage) fields.image = clPickedImage;
+      else if (clRemoveImage) fields.image = deleteField();
+      await setDoc(doc(db, 'classes', editingClassId), fields, { merge: true });
+      resetClassForm();
+      await loadClasses();
+      setStatusMessage(classesMessage, t('class_updated'), 'success');
+    } else {
+      const id = 'class_' + Date.now();
+      fields.members = [];
+      fields.exercises = [];
+      fields.coachEmail = currentProviderEmail || '';
+      if (clPickedImage) fields.image = clPickedImage;
+      await setDoc(doc(db, 'classes', id), fields);
+      resetClassForm();
+      await loadClasses();
+      setStatusMessage(classesMessage, t('class_saved'), 'success');
+    }
   } catch (error) {
     classesMessage.textContent = t('problem') + error.message;
   }
+});
+
+document.getElementById('cl-cancel-edit').addEventListener('click', function () {
+  resetClassForm();
+  classesMessage.textContent = '';
+});
+
+document.getElementById('cl-file').addEventListener('change', async function () {
+  const file = this.files[0];
+  if (!file) return;
+  if (file.size > MAX_SOURCE_BYTES) {
+    classesMessage.textContent = t('image_too_big');
+    this.value = '';
+    return;
+  }
+  classesMessage.textContent = t('preparing_image');
+  try {
+    clPickedImage = await compressImage(file, CLASS_IMAGE_MAX_SIDE, 0.72);
+    clRemoveImage = false;
+    document.getElementById('cl-preview').src = clPickedImage;
+    document.getElementById('cl-preview-box').classList.remove('hidden');
+    document.getElementById('cl-file-text').textContent = t('image_chosen');
+    classesMessage.textContent = '';
+  } catch (error) {
+    classesMessage.textContent = t('image_failed');
+    clearClassPhotoPick();
+  }
+});
+
+document.getElementById('cl-remove-image').addEventListener('click', function () {
+  clearClassPhotoPick();
+  if (editingClassId) clRemoveImage = true;
+});
+
+document.getElementById('cl-locate-btn').addEventListener('click', function () {
+  if (!navigator.geolocation) {
+    classesMessage.textContent = t('class_location_failed');
+    return;
+  }
+  classesMessage.textContent = t('class_locating');
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    const lat = pos.coords.latitude.toFixed(6);
+    const lng = pos.coords.longitude.toFixed(6);
+    document.getElementById('cl-map').value = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+    classesMessage.textContent = '';
+  }, function () {
+    classesMessage.textContent = t('class_location_failed');
+  }, { enableHighAccuracy: true, timeout: 15000 });
 });
 
 /* ---------- تفاصيل الكلاس + اللوحات ---------- */
@@ -20861,10 +21140,12 @@ async function openClassDetail(id) {
   showScreen(classDetailScreen);
   classDetailTitle.textContent = currentClass.name;
 
-  const bits = [];
-  if (currentClass.sport) bits.push(sportName(currentClass.sport));
-  if (currentClass.time) bits.push(currentClass.time);
-  classDetailSub.textContent = bits.join(' · ');
+  classDetailSub.textContent = currentClass.sport ? sportName(currentClass.sport) : '';
+  const detailInfo = document.getElementById('class-detail-info');
+  detailInfo.innerHTML = '';
+  const detailPhoto = classPhotoEl(currentClass);
+  if (detailPhoto) detailInfo.appendChild(detailPhoto);
+  detailInfo.appendChild(classInfoBox(currentClass));
 
   document.getElementById('class-members-box').classList.remove('hidden');
   if (!Array.isArray(currentClass.exercises)) currentClass.exercises = [];
@@ -21259,13 +21540,16 @@ async function showClientClasses() {
       title.textContent = cls.name;
       box.appendChild(title);
 
-      const sub = document.createElement('p');
-      sub.className = 'progress';
-      const bits = [];
-      if (cls.sport) bits.push(sportName(cls.sport));
-      if (cls.time) bits.push(cls.time);
-      sub.textContent = bits.join(' · ');
-      box.appendChild(sub);
+      const myPhoto = classPhotoEl(cls);
+      if (myPhoto) box.appendChild(myPhoto);
+
+      if (cls.sport) {
+        const sub = document.createElement('p');
+        sub.className = 'progress';
+        sub.textContent = sportName(cls.sport);
+        box.appendChild(sub);
+      }
+      box.appendChild(classInfoBox(cls));
 
       currentClass = cls;
       progressCache = await loadProgressFor(cls.members);
@@ -21301,46 +21585,58 @@ async function showClientClasses() {
     }
   }
 
-  // كلاسات تانية العميل مش عضو فيها — بس تمارينها متاحة لأي حد يشوفها
-  // ويعملها بنفسه حتى لو مش حاضر الكلاس فعليًا
-  const otherWithExercises = otherClasses.filter(function (c) { return c.exercises.length; });
-  if (otherWithExercises.length) {
+  // كلاسات تانية العميل مش عضو فيها: بنعرض تفاصيلها كلها (صورة، ميعاد،
+  // مكان، مدرب، سعر، نسبة الحجز)، وتمارينها متاحة لأي حد يعملها بنفسه
+  if (otherClasses.length) {
     const otherHead = document.createElement('h2');
     otherHead.textContent = t('other_classes_title');
     box.appendChild(otherHead);
 
     const otherList = document.createElement('ul');
-    otherWithExercises.forEach(function (cls) {
+    otherClasses.forEach(function (cls) {
       const wrapper = document.createElement('li');
       wrapper.className = 'class-card';
 
+      const photo = classPhotoEl(cls);
+      if (photo) wrapper.appendChild(photo);
+
       const head = document.createElement('div');
       head.className = 'class-card-info';
-      head.style.cursor = 'pointer';
 
-      const name = document.createElement('span');
+      const name = document.createElement('div');
       name.className = 'class-name';
       name.textContent = cls.name;
       head.appendChild(name);
 
-      const count = document.createElement('span');
-      count.className = 'class-meta';
-      count.textContent = fill('count_ex', { n: cls.exercises.length });
-      head.appendChild(count);
+      if (cls.sport) {
+        const sport = document.createElement('div');
+        sport.className = 'class-meta';
+        sport.textContent = sportName(cls.sport);
+        head.appendChild(sport);
+      }
 
+      head.appendChild(classInfoBox(cls));
       wrapper.appendChild(head);
 
-      const exBox = document.createElement('div');
-      exBox.className = 'hidden';
-      const exList = document.createElement('ul');
-      exBox.appendChild(exList);
-      wrapper.appendChild(exBox);
+      if (cls.exercises.length) {
+        const exToggle = document.createElement('button');
+        exToggle.type = 'button';
+        exToggle.className = 'mini-btn class-ex-toggle';
+        exToggle.textContent = fill('count_ex', { n: cls.exercises.length });
+        wrapper.appendChild(exToggle);
 
-      head.addEventListener('click', function () {
-        const willOpen = exBox.classList.contains('hidden');
-        exBox.classList.toggle('hidden', !willOpen);
-        if (willOpen) renderClassExercises(exList, cls, false);
-      });
+        const exBox = document.createElement('div');
+        exBox.className = 'hidden';
+        const exList = document.createElement('ul');
+        exBox.appendChild(exList);
+        wrapper.appendChild(exBox);
+
+        exToggle.addEventListener('click', function () {
+          const willOpen = exBox.classList.contains('hidden');
+          exBox.classList.toggle('hidden', !willOpen);
+          if (willOpen) renderClassExercises(exList, cls, false);
+        });
+      }
 
       otherList.appendChild(wrapper);
     });
