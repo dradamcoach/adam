@@ -3,8 +3,8 @@
  * ========================================
  * سباحة (سرعة متقدم، مسافات متوسط، ناشئين مبتدئ، مياه مفتوحة)، كرة ماء، غطس، ركوب أمواج.
  * الشدة في السباحة محسوبة على CSS (سرعة السباحة الحرجة لكل ١٠٠م) أو % من أحسن زمن أو RPE.
- * CSS = (٤٠٠ - ٢٠٠) ÷ (زمن ٤٠٠م - زمن ٢٠٠م) — بيتقاس في أسبوع الاختبارات.
- * "CSS+4s" يعني أبطأ من CSS بـ٤ ثواني لكل ١٠٠م، و"CSS-2s" أسرع بثانيتين.
+ * CSS = (٤٠٠ - ٢٠٠) ÷ (زمن ٤٠٠م - زمن ٢٠٠م) — يُقاس في أسبوع الاختبارات.
+ * "CSS+4s" تعني أبطأ من CSS بـ٤ ثوانٍ لكل ١٠٠م، و"CSS-2s" أسرع بثانيتين.
  */
 
 /* ---------- عناصر مشتركة ---------- */
@@ -70,7 +70,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             name: { ar: 'أسبوع اختبارات — CSS', en: 'Test week — CSS' },
-            goal: { ar: 'قياس CSS (٤٠٠ + ٢٠٠م) وزمن الانطلاقة ١٥م لتحديد شدات البلوكات الجاية، مع تخفيف الحمل.', en: 'Measure CSS (400 + 200m) and 15m start time to set the next blocks\' intensities, with reduced load.' },
+            goal: { ar: 'قياس CSS (٤٠٠ + ٢٠٠م) وزمن الانطلاقة ١٥م لتحديد شدات البلوكات القادمة، مع تخفيف الحمل.', en: 'Measure CSS (400 + 200m) and 15m start time to set the next blocks\' intensities, with reduced load.' },
             components: ['threshold', 'speed', 'recovery'],
             loads: [4],
             weekTypes: ['test'],
@@ -154,7 +154,7 @@ export const PLAN_TEMPLATES_SWIM = [
             kind: 'swim', libId: 'ad_freestyle_kick_sets', sets: 1, reps: '8', distance: '100m', stroke: 'kick', intensity: '6', basis: 'rpe', rest: '15s',
             purpose: { ar: 'تحمل الرجلين — الرجلين مصدر أساسي للسرعة في ٥٠ و١٠٠م', en: 'Kick endurance — the kick is a major speed source in 50/100m' },
             component: 'muscular_endurance',
-            note: { ar: 'بلوح، فردي بدون زعانف، زوجي بزعانف قصيرة', en: 'With board; odds no fins, evens short fins' }
+            note: { ar: 'باللوح، التكرارات الفردية بدون زعانف، والزوجية بزعانف قصيرة', en: 'With board; odds no fins, evens short fins' }
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '4', basis: 'rpe', rest: '15s',
@@ -188,7 +188,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       sa_css: {
         title: { ar: 'عتبة CSS — ٤٢٠٠م', en: 'CSS threshold — 4200m' },
-        goal: { ar: 'رفع سرعة العتبة اللاهوائية بحيث السباح يتحمل حجم سرعة أعلى.', en: 'Raise threshold speed so the swimmer tolerates more high-speed volume.' },
+        goal: { ar: 'رفع سرعة العتبة اللاهوائية لكي يتحمل السباح حجمًا أكبر من السرعة العالية.', en: 'Raise threshold speed so the swimmer tolerates more high-speed volume.' },
         components: ['threshold', 'aerobic', 'speed'],
         rpe: 7,
         duration: 95,
@@ -205,12 +205,12 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'الأساسي أ: ٣ × (٨×٥٠ على CSS)', en: 'Main A: 3 x (8x50 @ CSS)' },
             purpose: { ar: 'تطوير العتبة بفترات قصيرة تناسب سباح السرعة', en: 'Threshold development with short repeats suited to a sprinter' },
             component: 'threshold',
-            note: { ar: 'كل ٥٠ = نصف زمن CSS/١٠٠. لو زاد الزمن أكثر من ١ث عن الهدف وقف المجموعة.', en: 'Each 50 = half the CSS/100 time. Stop the set if you drift more than 1s off target.' }
+            note: { ar: 'كل ٥٠ = نصف زمن CSS/١٠٠. إذا زاد الزمن عن الهدف بأكثر من ١ث فأوقف المجموعة.', en: 'Each 50 = half the CSS/100 time. Stop the set if you drift more than 1s off target.' }
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '100m', stroke: 'pull', intensity: 'CSS+2s', basis: 'css', rest: '15s',
             name: { ar: 'الأساسي ب: ٨×١٠٠ أذرع', en: 'Main B: 8x100 pull' },
-            purpose: { ar: 'عتبة بالدراعات مع الحفاظ على طول الضربة', en: 'Threshold pulling while holding stroke length' },
+            purpose: { ar: 'عتبة بشد الذراعين مع الحفاظ على طول الضربة', en: 'Threshold pulling while holding stroke length' },
             component: 'threshold'
           },
           {
@@ -229,7 +229,7 @@ export const PLAN_TEMPLATES_SWIM = [
         ]
       },
       sa_tech_kick: {
-        title: { ar: 'تكنيك ورجلين تحت الماء — استشفاء', en: 'Technique and underwater kick — recovery' },
+        title: { ar: 'تكنيك وضربات رجلين تحت الماء — استشفاء', en: 'Technique and underwater kick — recovery' },
         goal: { ar: 'تحسين كفاءة الضربة والدولفين تحت الماء بمجهود خفيف.', en: 'Improve stroke efficiency and underwater dolphin kick at low effort.' },
         components: ['technique', 'recovery', 'power'],
         rpe: 4,
@@ -244,14 +244,14 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 2, reps: '4', distance: '15m', stroke: 'kick', intensity: '8', basis: 'rpe', rest: '30s', setRest: '1min',
-            name: { ar: 'دولفين تحت الماء ١٥م (بطن / جانب)', en: 'Underwater dolphin kick 15m (front / side)' },
+            name: { ar: 'دولفين تحت الماء ١٥م (على البطن / على الجانب)', en: 'Underwater dolphin kick 15m (front / side)' },
             purpose: { ar: 'تحسين الجزء تحت الماء بعد الانطلاق والدوران', en: 'Improve the underwater phase after starts and turns' },
             component: 'power',
             note: { ar: 'ستريم لاين محكم، ضربة صغيرة وسريعة من الصدر', en: 'Tight streamline, small fast kick initiated from the chest' }
           },
           {
             kind: 'timed', sets: 6, reps: '1', duration: '20s', intensity: '8', basis: 'rpe', rest: '20s',
-            name: { ar: 'رجلين عمودي (اليدين فوق)', en: 'Vertical kick (hands up)' },
+            name: { ar: 'ضربات رجلين عمودية (اليدان إلى الأعلى)', en: 'Vertical kick (hands up)' },
             purpose: { ar: 'قوة الرجلين والجذع بدون ميزة الحائط', en: 'Leg and trunk power with no wall help' },
             component: 'core'
           },
@@ -273,20 +273,20 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 8,
         duration: 80,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٣٠٠ رجلين + ٦×٥٠ تصاعدي', en: 'Warm-up: 400 swim + 300 kick + 6x50 build' }, distance: '1000m', stroke: 'im' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٣٠٠ ضربات رجلين + ٦×٥٠ تصاعدي', en: 'Warm-up: 400 swim + 300 kick + 6x50 build' }, distance: '1000m', stroke: 'im' },
           {
             kind: 'drill', sets: 1, reps: '6', distance: '15m',
             name: { ar: 'تكنيك الانطلاق: بلوك + دخول + خروج لـ١٥م', en: 'Start technique: block + entry + breakout to 15m' },
             purpose: { ar: 'زاوية دخول وخروج صحيحة وأول ضربة قوية', en: 'Correct entry angle, breakout and a strong first stroke' },
             component: 'reaction',
-            note: { ar: 'تصوير فيديو لو متاح. راحة كاملة ٢ دقيقة.', en: 'Video if available. Full rest, 2 min.' }
+            note: { ar: 'صوّر فيديو إن أمكن. راحة كاملة ٢ دقيقة.', en: 'Video if available. Full rest, 2 min.' }
           },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '25m', stroke: 'free', intensity: '100', basis: 'best', rest: '3min',
             name: { ar: '٦×٢٥ أقصى سرعة من البلوك', en: '6x25 max from dive' },
             purpose: { ar: 'سرعة قصوى — الجزء الأول من ٥٠م', en: 'Max velocity — the opening of the 50m' },
             component: 'speed',
-            note: { ar: 'الزمن من الإشارة لـ١٥م و٢٥م. الراحة سهلة ٥٠م. وقف لو الزمن زاد أكثر من ٣%.', en: 'Time signal-to-15m and 25m. Easy 50 as recovery. Stop if times slow by more than 3%.' }
+            note: { ar: 'قِس الزمن من الإشارة حتى ١٥م و٢٥م. الاستشفاء بسباحة ٥٠م سهلة. توقف إذا زاد الزمن بأكثر من ٣%.', en: 'Time signal-to-15m and 25m. Easy 50 as recovery. Stop if times slow by more than 3%.' }
           },
           {
             kind: 'swim', sets: 2, reps: '4', distance: '15m', stroke: 'free', intensity: '100', basis: 'best', rest: '45s', setRest: '2min',
@@ -297,7 +297,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '6', distance: '12.5m', stroke: 'free', intensity: '10', basis: 'rpe', rest: '1min',
             name: { ar: 'سبرنت بمقاومة (شريط مطاطي / باراشوت)', en: 'Resisted sprint (cord / parachute)' },
-            purpose: { ar: 'قوة الشد تحت مقاومة لتحويل قوة الجيم لسرعة', en: 'Pulling force under resistance to transfer gym strength' },
+            purpose: { ar: 'قوة الشد تحت مقاومة لتحويل قوة الجيم إلى سرعة', en: 'Pulling force under resistance to transfer gym strength' },
             component: 'power'
           },
           {
@@ -322,7 +322,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 9,
         duration: 95,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٣٠٠ رجلين + ٣٠٠ متنوع تكنيك', en: 'Warm-up: 400 swim + 300 kick + 300 IM drill' }, distance: '1000m', stroke: 'im' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٣٠٠ ضربات رجلين + ٣٠٠ متنوع تكنيك', en: 'Warm-up: 400 swim + 300 kick + 300 IM drill' }, distance: '1000m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '25m', stroke: 'free', intensity: '95', basis: 'best', rest: '30s',
             name: { ar: '٤×٢٥ بسرعة السباق', en: '4x25 at race pace' },
@@ -342,11 +342,11 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٦×٥٠ بسرعة الـ١٠٠م (كل ٢:٣٠)', en: '6x50 at 100m race pace (on 2:30)' },
             purpose: { ar: 'تحمل لاكتات بسرعة السباق', en: 'Lactate tolerance at race speed' },
             component: 'anaerobic',
-            note: { ar: 'من الحائط، زمن كل ٥٠ = نصف زمن الـ١٠٠ الهدف + ١ث', en: 'From a push; each 50 = half of goal 100 time + 1s' }
+            note: { ar: 'بالدفع من الحائط، زمن كل ٥٠ = نصف زمن الـ١٠٠ المستهدف + ١ث', en: 'From a push; each 50 = half of goal 100 time + 1s' }
           },
           {
             kind: 'swim', libId: 'ad_freestyle_kick_sets', sets: 1, reps: '8', distance: '25m', stroke: 'kick', intensity: '90', basis: 'best', rest: '30s',
-            purpose: { ar: 'رجلين قوية وهي متعبة مثل آخر السباق', en: 'Strong kick under fatigue, like the end of the race' },
+            purpose: { ar: 'ضربات رجلين قوية تحت التعب كما في نهاية السباق', en: 'Strong kick under fatigue, like the end of the race' },
             component: 'anaerobic'
           },
           coolSwim(600, 12)
@@ -546,7 +546,7 @@ export const PLAN_TEMPLATES_SWIM = [
         duration: 150,
         items: [
           { kind: 'warmup', name: { ar: 'إحماء المسبح: ٤٠٠ سهل + ٤×٥٠ تكنيك + ٤×٥٠ تصاعدي + ٢-٣ انطلاقات ٢٥م + ٢٠٠ سهل', en: 'Pool warm-up: 400 easy + 4x50 drill + 4x50 build + 2-3 dive 25s + 200 easy' }, distance: '1400m', stroke: 'im' },
-          { kind: 'warmup', libId: 'ex_band_pull_apart', sets: 2, reps: '15', name: { ar: 'تنشيط قبل النداء: فتح شريط مطاطي + ٣ نطات', en: 'Pre-call activation: band pull-aparts + 3 jumps' } },
+          { kind: 'warmup', libId: 'ex_band_pull_apart', sets: 2, reps: '15', name: { ar: 'تنشيط قبل النداء: فتح شريط مطاطي + ٣ قفزات', en: 'Pre-call activation: band pull-aparts + 3 jumps' } },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '100m', stroke: 'free', intensity: '100', basis: 'best', rest: '3-6h',
             name: { ar: 'السباق: ١٠٠م / ٥٠م حرة (تمهيدي ثم نهائي)', en: 'Race: 100m / 50m freestyle (heats then finals)' },
@@ -594,7 +594,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             name: { ar: 'بلوك ١ — قاعدة هوائية', en: 'Block 1 — Aerobic base' },
-            goal: { ar: 'حجم متصاعد تحت CSS، أذرع ورجلين، وتكنيك يومي.', en: 'Rising volume below CSS, pull and kick, daily technique.' },
+            goal: { ar: 'حجم متصاعد تحت CSS، وشد بالذراعين وضربات رجلين، وتكنيك يومي.', en: 'Rising volume below CSS, pull and kick, daily technique.' },
             components: ['aerobic', 'muscular_endurance', 'technique'],
             loads: [5, 6, 7, 4],
             weekTypes: ['load', 'load', 'shock', 'deload'],
@@ -631,7 +631,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'precomp',
         goal: {
-          ar: 'سرعة سباق ٤٠٠ و١٥٠٠م، VO2max بفترات ١٠٠م، وتوزيع جهد سلبي (النص الثاني أسرع).',
+          ar: 'سرعة سباق ٤٠٠ و١٥٠٠م، VO2max بفترات ١٠٠م، وتوزيع جهد سلبي (النصف الثاني أسرع).',
           en: '400 and 1500m race pace, VO2max 100m repeats, and negative-split pacing.'
         },
         components: ['vo2max', 'threshold', 'speed_endurance'],
@@ -656,7 +656,7 @@ export const PLAN_TEMPLATES_SWIM = [
         blocks: [
           {
             name: { ar: 'بلوك ٤ — تهدئة وبطولة', en: 'Block 4 — Taper and meet' },
-            goal: { ar: 'وصول للبطولة مرتاح مع إحساس قوي بسرعة السباق.', en: 'Arrive at the meet rested with a sharp feel for race pace.' },
+            goal: { ar: 'الوصول إلى البطولة في حالة راحة مع إحساس حاد بسرعة السباق.', en: 'Arrive at the meet rested with a sharp feel for race pace.' },
             components: ['recovery', 'speed_endurance', 'mental'],
             loads: [5, 4, 3],
             weekTypes: ['taper', 'taper', 'comp'],
@@ -668,7 +668,7 @@ export const PLAN_TEMPLATES_SWIM = [
     sessions: {
       dt_test: {
         title: { ar: 'اختبار CSS (٤٠٠ + ٢٠٠م)', en: 'CSS test (400 + 200m)' },
-        goal: { ar: 'تحديد CSS الذي بتتبني عليه كل الشدات.', en: 'Set the CSS every intensity is built on.' },
+        goal: { ar: 'تحديد CSS الذي تُبنى عليه كل الشدات.', en: 'Set the CSS every intensity is built on.' },
         components: ['threshold', 'technique'],
         rpe: 8,
         duration: 75,
@@ -705,7 +705,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 5,
         duration: 100,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٢٠٠ حرة + ٢٠٠ ظهر + ٢٠٠ رجلين', en: 'Warm-up: 200 free + 200 back + 200 kick' }, distance: '600m', stroke: 'im' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٢٠٠ حرة + ٢٠٠ ظهر + ٢٠٠ ضربات رجلين', en: 'Warm-up: 200 free + 200 back + 200 kick' }, distance: '600m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '4', basis: 'rpe', rest: '15s',
             name: { ar: '٨×٥٠ تكنيك (ذراع واحد / لمس الإبط / سحب الأصابع)', en: '8x50 drill (single-arm / zipper / fingertip drag)' },
@@ -717,7 +717,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٣×٨٠٠ حرة (تنفس ٣ / ٥)', en: '3x800 free (breathe 3 / 5)' },
             purpose: { ar: 'تحمل هوائي منطقة ٢ مع تنفس في الناحيتين', en: 'Zone 2 aerobic endurance with bilateral breathing' },
             component: 'aerobic',
-            note: { ar: 'كل ٨٠٠ النص الثاني أسرع قليلًا (نيجاتيف سبليت)', en: 'Negative split each 800' }
+            note: { ar: 'في كل ٨٠٠ يكون النصف الثاني أسرع قليلًا (نيجاتيف سبليت)', en: 'Negative split each 800' }
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '200m', stroke: 'pull', intensity: 'CSS+4s', basis: 'css', rest: '20s',
@@ -753,11 +753,11 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٨×١٠٠ حرة — عدد ضربات أقل', en: '8x100 free — fewer strokes' },
             purpose: { ar: 'مسافة أطول لكل ضربة (DPS)', en: 'More distance per stroke (DPS)' },
             component: 'technique',
-            note: { ar: 'استخدم التمبو ترينر لو متاح (٥٥-٦٠ ضربة/دقيقة)', en: 'Use a tempo trainer if available (55-60 strokes/min)' }
+            note: { ar: 'استخدم التمبو ترينر إن كان متاحًا (٥٥-٦٠ ضربة/دقيقة)', en: 'Use a tempo trainer if available (55-60 strokes/min)' }
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'kick', intensity: '4', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ رجلين على الجانب (ذراع ممدود)', en: '8x50 side kick (extended arm)' },
+            name: { ar: '٨×٥٠ ضربات رجلين على الجانب (مع ذراع ممدودة)', en: '8x50 side kick (extended arm)' },
             purpose: { ar: 'وضع الجسم والتوازن للتنفس', en: 'Body position and balance for breathing' },
             component: 'technique'
           },
@@ -777,7 +777,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 7,
         duration: 90,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ رجلين + ٤×٥٠ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x50 build' }, distance: '800m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ ضربات رجلين + ٤×٥٠ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x50 build' }, distance: '800m', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '400m', stroke: 'free', intensity: 'CSS+2s', basis: 'css', rest: '30s',
             name: { ar: 'الأساسي أ: ٤×٤٠٠ حرة', en: 'Main A: 4x400 free' },
@@ -793,7 +793,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '50m', stroke: 'kick', intensity: '6', basis: 'rpe', rest: '15s',
-            name: { ar: '٦×٥٠ رجلين', en: '6x50 kick' },
+            name: { ar: '٦×٥٠ ضربات رجلين', en: '6x50 kick' },
             purpose: { ar: 'تحمل الرجلين', en: 'Kick endurance' },
             component: 'muscular_endurance'
           },
@@ -802,7 +802,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       dt_pull: {
         title: { ar: 'أذرع وقوة تحمل — ٤٥٠٠م', en: 'Pull and strength-endurance — 4500m' },
-        goal: { ar: 'قوة الشد في الماء وتحمل عضلي للدراعات والرجلين.', en: 'In-water pulling strength and arm/leg muscular endurance.' },
+        goal: { ar: 'قوة الشد في الماء وتحمل عضلي للذراعين والرجلين.', en: 'In-water pulling strength and arm/leg muscular endurance.' },
         components: ['muscular_endurance', 'aerobic', 'strength'],
         rpe: 6,
         duration: 90,
@@ -813,11 +813,11 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٥×٣٠٠ أذرع بالبادلز والعوامة', en: '5x300 pull with paddles and buoy' },
             purpose: { ar: 'قوة تحمل الشد — مسكة قوية طول المسافة', en: 'Pulling strength-endurance — strong catch throughout' },
             component: 'muscular_endurance',
-            note: { ar: 'بادلز متوسطة الحجم؛ لو في ألم كتف شيلها', en: 'Medium paddles; remove if any shoulder pain' }
+            note: { ar: 'بادلز متوسطة الحجم؛ انزعها إذا شعرت بأي ألم في الكتف', en: 'Medium paddles; remove if any shoulder pain' }
           },
           {
             kind: 'swim', libId: 'ad_freestyle_kick_sets', sets: 1, reps: '12', distance: '50m', stroke: 'kick', intensity: '7', basis: 'rpe', rest: '15s',
-            purpose: { ar: 'رجلين قوية للدفعة الأخيرة في السباق', en: 'A strong kick for the final push of a race' },
+            purpose: { ar: 'ضربات رجلين قوية للدفعة الأخيرة في السباق', en: 'A strong kick for the final push of a race' },
             component: 'muscular_endurance'
           },
           {
@@ -842,7 +842,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 8,
         duration: 85,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ رجلين + ٤×١٠٠ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x100 build' }, distance: '1000m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ ضربات رجلين + ٤×١٠٠ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x100 build' }, distance: '1000m', stroke: 'free' },
           {
             kind: 'swim', sets: 4, reps: '4', distance: '100m', stroke: 'free', intensity: 'CSS-3s', basis: 'css', rest: '20s', setRest: '2min',
             name: { ar: '٤ × (٤×١٠٠ حرة)', en: '4 x (4x100 free)' },
@@ -900,14 +900,14 @@ export const PLAN_TEMPLATES_SWIM = [
           ...DRY_WARMUP,
           {
             kind: 'strength', libId: 'ex_goblet_squat', sets: 3, reps: '10', intensity: '7', basis: 'rpe', tempo: '3-0-1-0', rest: '75s',
-            purpose: { ar: 'قوة رجلين للدفع من الحائط', en: 'Leg strength for wall push-offs' },
+            purpose: { ar: 'قوة الرجلين للدفع من الحائط', en: 'Leg strength for wall push-offs' },
             component: 'strength'
           },
           {
             kind: 'strength', libId: 'ex_pullup', sets: 3, reps: '6-8', intensity: '2', basis: 'rir', tempo: '2-0-1-1', rest: '90s',
             purpose: { ar: 'قوة الشد العمودي', en: 'Vertical pulling strength' },
             component: 'strength',
-            note: { ar: 'بالمساعدة لو أقل من ٦ عدات', en: 'Assisted if fewer than 6 reps' }
+            note: { ar: 'بالمساعدة إذا كانت العدات أقل من ٦', en: 'Assisted if fewer than 6 reps' }
           },
           {
             kind: 'strength', libId: 'ex_single_leg_rdl', sets: 3, reps: '8/leg', intensity: '7', basis: 'rpe', tempo: '3-0-1-0', rest: '60s',
@@ -968,9 +968,9 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '1', distance: '1500m', stroke: 'free', intensity: 'CSS-1s', basis: 'css', rest: 'n/a',
             name: { ar: 'السباق: ١٥٠٠م (أو ٤٠٠م)', en: 'Race: 1500m (or 400m)' },
-            purpose: { ar: 'أفضل زمن بتوزيع جهد متساوي أو نيجاتيف', en: 'Best time with even or negative split' },
+            purpose: { ar: 'أفضل زمن بتوزيع جهد متساوٍ أو نيجاتيف', en: 'Best time with even or negative split' },
             component: 'threshold',
-            note: { ar: 'أول ١٠٠ ليس أسرع من الخطة بأكتر من ٢ث', en: 'First 100 no more than 2s faster than plan' }
+            note: { ar: 'أول ١٠٠ لا يكون أسرع من الخطة بأكثر من ٢ث', en: 'First 100 no more than 2s faster than plan' }
           },
           coolSwim(600, 12),
           { kind: 'mobility', libId: 'ex_shoulder_stretch', sets: 2, reps: '30s/side' }
@@ -988,7 +988,7 @@ export const PLAN_TEMPLATES_SWIM = [
     level: 'beginner',
     title: { ar: 'تأسيس ناشئين — الأربع طرق والانطلاق والدوران', en: 'Age-group development — all four strokes, starts and turns' },
     goal: {
-      ar: 'تعليم وتثبيت تكنيك الحرة والظهر والصدر والفراشة، الرجلين والستريم لاين، والانطلاق والدوران القانوني، والوصول لأول بطولة نادي بثقة.',
+      ar: 'تعليم وتثبيت تكنيك الحرة والظهر والصدر والفراشة، وضربات الرجلين والستريم لاين، والانطلاق والدوران القانونيين، والوصول إلى أول بطولة نادٍ بثقة.',
       en: 'Teach and consolidate freestyle, backstroke, breaststroke and butterfly technique, kick and streamline, legal starts and turns, and reach a first club gala with confidence.'
     },
     components: ['technique', 'coordination', 'aerobic', 'speed'],
@@ -1012,7 +1012,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             name: { ar: 'بلوك ١ — حرة وظهر', en: 'Block 1 — Freestyle and backstroke' },
-            goal: { ar: 'وضع جسم أفقي، رجلين مستمرة، تنفس كل ٣ ضربات، ودوران الكتف في الظهر.', en: 'Horizontal body line, continuous kick, breathing every 3 strokes and shoulder roll in backstroke.' },
+            goal: { ar: 'وضع جسم أفقي، وضربات رجلين مستمرة، وتنفس كل ٣ ضربات، ودوران الكتف في سباحة الظهر.', en: 'Horizontal body line, continuous kick, breathing every 3 strokes and shoulder roll in backstroke.' },
             components: ['technique', 'coordination', 'aerobic'],
             loads: [4, 5, 3],
             weekTypes: ['load', 'load', 'deload'],
@@ -1023,7 +1023,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'spp',
         goal: {
-          ar: 'تأسيس الصدر والفراشة وربط الأربع طرق في المتنوع، مع زيادة بسيطة في المسافة.',
+          ar: 'تأسيس سباحتي الصدر والفراشة وربط الطرق الأربع في المتنوع، مع زيادة بسيطة في المسافة.',
           en: 'Breaststroke and butterfly foundations and linking all four strokes in IM, with a small rise in distance.'
         },
         components: ['technique', 'coordination', 'aerobic'],
@@ -1074,7 +1074,7 @@ export const PLAN_TEMPLATES_SWIM = [
         blocks: [
           {
             name: { ar: 'أسبوع البطولة', en: 'Gala week' },
-            goal: { ar: 'تمرين خفيف وممتع قبل البطولة، وسباقين أو تلاتة يوم البطولة.', en: 'Light, fun practice before the gala, then 2-3 races on gala day.' },
+            goal: { ar: 'تمرين خفيف وممتع قبل البطولة، وسباقان أو ثلاثة يوم البطولة.', en: 'Light, fun practice before the gala, then 2-3 races on gala day.' },
             components: ['speed', 'mental'],
             loads: [3],
             weekTypes: ['comp'],
@@ -1091,7 +1091,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 6,
         duration: 60,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤×٢٥ حرة وظهر سهل + ٤×٢٥ رجلين بلوح', en: 'Warm-up: 4x25 easy free and back + 4x25 kick with board' }, distance: '200m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤×٢٥ حرة وظهر سهل + ٤×٢٥ ضربات رجلين باللوح', en: 'Warm-up: 4x25 easy free and back + 4x25 kick with board' }, distance: '200m', stroke: 'free' },
           {
             kind: 'drill', sets: 1, reps: '3',
             name: { ar: 'مسافة الانزلاق بالستريم لاين من الحائط', en: 'Streamline glide distance from the wall' },
@@ -1104,11 +1104,11 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٢٥م بكل طريقة (فراشة، ظهر، صدر، حرة) بالتوقيت', en: '25m of each stroke (fly, back, breast, free) timed' },
             purpose: { ar: 'زمن أساسي وتقييم تكنيك كل طريقة بالفيديو', en: 'Baseline time and video technique check for each stroke' },
             component: 'speed',
-            note: { ar: 'تقييم من ٥: وضع الجسم، الرجلين، الدراعات، التنفس، التوقيت', en: 'Score out of 5: body line, kick, arms, breathing, timing' }
+            note: { ar: 'تقييم من ٥: وضع الجسم، وضربات الرجلين، والذراعان، والتنفس، والتوقيت', en: 'Score out of 5: body line, kick, arms, breathing, timing' }
           },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '25m', stroke: 'kick', intensity: '9', basis: 'rpe', rest: '2min',
-            name: { ar: '٢٥م رجلين حرة بلوح بالتوقيت', en: '25m freestyle kick with board, timed' },
+            name: { ar: '٢٥م ضربات رجلين حرة باللوح مع التوقيت', en: '25m freestyle kick with board, timed' },
             purpose: { ar: 'قياس قوة الرجلين', en: 'Measure kick strength' },
             component: 'muscular_endurance'
           },
@@ -1125,21 +1125,21 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       ag_fb: {
         title: { ar: 'تكنيك حرة وظهر', en: 'Freestyle and backstroke technique' },
-        goal: { ar: 'وضع جسم أفقي، رجلين من الورك، تنفس جانبي، ودوران الكتف.', en: 'Horizontal body line, kick from the hip, side breathing and shoulder roll.' },
+        goal: { ar: 'وضع جسم أفقي، وضربات رجلين من الورك، وتنفس جانبي، ودوران الكتف.', en: 'Horizontal body line, kick from the hip, side breathing and shoulder roll.' },
         components: ['technique', 'coordination', 'aerobic'],
         rpe: 5,
         duration: 60,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ١٠٠ حرة سهل + ٤×٢٥ رجلين بلوح', en: 'Warm-up: 100 easy free + 4x25 kick with board' }, distance: '200m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ١٠٠ حرة سهلة + ٤×٢٥ ضربات رجلين باللوح', en: 'Warm-up: 100 easy free + 4x25 kick with board' }, distance: '200m', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '25m', stroke: 'kick', intensity: '5', basis: 'rpe', rest: '20s',
-            name: { ar: '٦×٢٥ رجلين ستريم لاين (بطن / ظهر)', en: '6x25 streamline kick (front / back)' },
-            purpose: { ar: 'رجلين من الورك مع ركبة شبه مفرودة وجسم ممدود', en: 'Kick from the hip with near-straight knees and a long body' },
+            name: { ar: '٦×٢٥ ضربات رجلين ستريم لاين (على البطن / على الظهر)', en: '6x25 streamline kick (front / back)' },
+            purpose: { ar: 'ضربات رجلين من الورك مع ركبتين شبه مستقيمتين وجسم ممدود', en: 'Kick from the hip with near-straight knees and a long body' },
             component: 'technique'
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '25m', stroke: 'drill', intensity: '4', basis: 'rpe', rest: '20s',
-            name: { ar: '٨×٢٥ حرة: كاتش أب باللوح / ٦ رجلين وتنفس جانبي', en: '8x25 free: catch-up with board / 6-kick side breathing' },
+            name: { ar: '٨×٢٥ حرة: كاتش أب باللوح / ٦ ضربات رجلين وتنفس جانبي', en: '8x25 free: catch-up with board / 6-kick side breathing' },
             purpose: { ar: 'ذراع يدخل أمام الكتف وتنفس بدون رفع الرأس', en: 'Hand entry in front of the shoulder and breathing without lifting the head' },
             component: 'technique'
           },
@@ -1194,7 +1194,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '8', distance: '12.5m', stroke: 'kick', intensity: '5', basis: 'rpe', rest: '20s',
             name: { ar: '٨×١٢.٥م دولفين (بطن / جانب / ظهر)', en: '8x12.5m dolphin kick (front / side / back)' },
-            purpose: { ar: 'التموج من الصدر ليس من الركبة', en: 'Undulation from the chest, not the knees' },
+            purpose: { ar: 'التموج من الصدر لا من الركبتين', en: 'Undulation from the chest, not the knees' },
             component: 'technique'
           },
           {
@@ -1206,9 +1206,9 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '4', distance: '12.5m', stroke: 'fly', intensity: '7', basis: 'rpe', rest: '40s',
             name: { ar: '٤×١٢.٥م فراشة كاملة', en: '4x12.5m full butterfly' },
-            purpose: { ar: 'فراشة كاملة بمسافة قصيرة بحيث التكنيك لا يبوظ', en: 'Short full-stroke fly so technique holds' },
+            purpose: { ar: 'فراشة كاملة لمسافة قصيرة لكي يبقى التكنيك سليمًا', en: 'Short full-stroke fly so technique holds' },
             component: 'technique',
-            note: { ar: 'زعانف قصيرة مسموحة للي لسه يتعلم', en: 'Short fins allowed for learners' }
+            note: { ar: 'يُسمح بالزعانف القصيرة لمن ما زال يتعلم', en: 'Short fins allowed for learners' }
           },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '25m', stroke: 'breast', intensity: '6', basis: 'rpe', rest: '20s',
@@ -1220,7 +1220,7 @@ export const PLAN_TEMPLATES_SWIM = [
         ]
       },
       ag_kick: {
-        title: { ar: 'رجلين وستريم لاين وتحمل ممتع', en: 'Kick, streamline and fun endurance' },
+        title: { ar: 'ضربات رجلين وستريم لاين وتحمل ممتع', en: 'Kick, streamline and fun endurance' },
         goal: { ar: 'تقوية الرجلين والستريم لاين وبناء تحمل هوائي بألعاب.', en: 'Build kick strength, streamline and aerobic endurance through games.' },
         components: ['aerobic', 'technique', 'muscular_endurance'],
         rpe: 5,
@@ -1230,12 +1230,12 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'drill', sets: 1, reps: '6',
             name: { ar: 'تحدي الانزلاق: دفع من الحائط بستريم لاين', en: 'Glide challenge: streamline push-off' },
-            purpose: { ar: 'ستريم لاين محكم: يد فوق يد والدراعين خلف الودان', en: 'Tight streamline: hand over hand, arms behind the ears' },
+            purpose: { ar: 'ستريم لاين محكم: يد فوق يد والذراعان خلف الأذنين', en: 'Tight streamline: hand over hand, arms behind the ears' },
             component: 'technique'
           },
           {
             kind: 'timed', sets: 4, reps: '1', duration: '15s', intensity: '7', basis: 'rpe', rest: '30s',
-            name: { ar: 'رجلين عمودي في العميق (بمساعدة لو لزم)', en: 'Vertical kick in deep water (assisted if needed)' },
+            name: { ar: 'ضربات رجلين عمودية في المياه العميقة (بمساعدة عند اللزوم)', en: 'Vertical kick in deep water (assisted if needed)' },
             purpose: { ar: 'قوة الرجلين والثقة في العميق', en: 'Kick strength and deep-water confidence' },
             component: 'muscular_endurance'
           },
@@ -1254,7 +1254,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '25m', stroke: 'back', intensity: '5', basis: 'rpe', rest: '20s',
-            name: { ar: '٤×٢٥ رجلين ظهر ستريم لاين', en: '4x25 streamline back kick' },
+            name: { ar: '٤×٢٥ ضربات رجلين ظهر ستريم لاين', en: '4x25 streamline back kick' },
             purpose: { ar: 'وضع جسم عالي على الظهر', en: 'High body position on the back' },
             component: 'technique'
           },
@@ -1295,8 +1295,8 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '25m', stroke: 'kick', intensity: '6', basis: 'rpe', rest: '20s',
-            name: { ar: '٤×٢٥ رجلين متنوع', en: '4x25 IM kick' },
-            purpose: { ar: 'رجلين كل الطرق', en: 'Kick for every stroke' },
+            name: { ar: '٤×٢٥ ضربات رجلين متنوعة', en: '4x25 IM kick' },
+            purpose: { ar: 'ضربات الرجلين لكل الطرق', en: 'Kick for every stroke' },
             component: 'muscular_endurance'
           },
           { kind: 'mobility', name: { ar: 'تهدئة: ١٠٠ سهل + إطالة', en: 'Cool-down: 100 easy + stretch' }, duration: '6min' }
@@ -1425,7 +1425,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'gpp',
         goal: {
-          ar: 'اختبار CSS، قاعدة هوائية في المسبح، تنفس في الناحيتين، وتعلم الرؤية بدون ما الرجلين تنزل.',
+          ar: 'اختبار CSS، قاعدة هوائية في المسبح، والتنفس في الجانبين، وتعلم الرؤية دون أن تنخفض الرجلان.',
           en: 'CSS test, pool aerobic base, bilateral breathing, and learning to sight without dropping the legs.'
         },
         components: ['aerobic', 'technique', 'strength'],
@@ -1506,7 +1506,7 @@ export const PLAN_TEMPLATES_SWIM = [
     sessions: {
       ow_test: {
         title: { ar: 'اختبار CSS + تكلفة الرؤية', en: 'CSS test + sighting cost' },
-        goal: { ar: 'تحديد CSS وقياس قد إيه الرؤية بتبطئ السباح.', en: 'Set CSS and measure how much sighting slows the swimmer.' },
+        goal: { ar: 'تحديد CSS وقياس مدى إبطاء الرؤية للسباح.', en: 'Set CSS and measure how much sighting slows the swimmer.' },
         components: ['threshold', 'technique'],
         rpe: 8,
         duration: 80,
@@ -1541,7 +1541,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 5,
         duration: 95,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٣٠٠ حرة + ٢٠٠ رجلين + ١٠٠ ظهر', en: 'Warm-up: 300 free + 200 kick + 100 back' }, distance: '600m', stroke: 'im' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٣٠٠ حرة + ٢٠٠ ضربات رجلين + ١٠٠ ظهر', en: 'Warm-up: 300 free + 200 kick + 100 back' }, distance: '600m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '3', distance: '1000m', stroke: 'free', intensity: 'CSS+6s', basis: 'css', rest: '30s',
             name: { ar: '٣×١٠٠٠ حرة', en: '3x1000 free' },
@@ -1552,7 +1552,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '4', distance: '200m', stroke: 'pull', intensity: 'CSS+4s', basis: 'css', rest: '20s',
             name: { ar: '٤×٢٠٠ أذرع بالبادلز', en: '4x200 pull with paddles' },
-            purpose: { ar: 'قوة تحمل الدراعات (المياه المفتوحة معظمها أذرع)', en: 'Arm strength-endurance (open water is pull-dominant)' },
+            purpose: { ar: 'قوة تحمل الذراعين (السباحة في المياه المفتوحة تعتمد في معظمها على الذراعين)', en: 'Arm strength-endurance (open water is pull-dominant)' },
             component: 'muscular_endurance'
           },
           coolSwim(200, 5),
@@ -1561,7 +1561,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       ow_sight: {
         title: { ar: 'تكنيك الرؤية والدوران', en: 'Sighting and turning technique' },
-        goal: { ar: 'رؤية سريعة (عيون التمساح) بدون ما الجسم ينزل، ودوران حول العوامة.', en: 'Quick "crocodile eyes" sighting without sinking hips, and buoy turns.' },
+        goal: { ar: 'رؤية سريعة (عيون التمساح) دون أن ينخفض الجسم، ودوران حول العوامة.', en: 'Quick "crocodile eyes" sighting without sinking hips, and buoy turns.' },
         components: ['technique', 'aerobic', 'tactics'],
         rpe: 5,
         duration: 75,
@@ -1569,8 +1569,8 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سهل تنفس في الناحيتين', en: 'Warm-up: 400 easy bilateral breathing' }, distance: '400m', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '5', basis: 'rpe', rest: '20s',
-            name: { ar: '٨×٥٠: ٢٥ سباحة رأس خارج (تارزان) / ٢٥ عيون التمساح', en: '8x50: 25 head-up (Tarzan) / 25 crocodile eyes' },
-            purpose: { ar: 'الرؤية بالعينين فوق الماء فقط ثم النفس جنب', en: 'Eyes just above the water, then breathe to the side' },
+            name: { ar: '٨×٥٠: ٢٥ سباحة والرأس خارج الماء (تارزان) / ٢٥ عيون التمساح', en: '8x50: 25 head-up (Tarzan) / 25 crocodile eyes' },
+            purpose: { ar: 'الرؤية والعينان فوق الماء فقط ثم التنفس جانبًا', en: 'Eyes just above the water, then breathe to the side' },
             component: 'technique'
           },
           {
@@ -1578,7 +1578,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '١٠×١٠٠ رؤية كل ٦ ضربات', en: '10x100 sighting every 6 strokes' },
             purpose: { ar: 'دمج الرؤية في الإيقاع الطبيعي', en: 'Integrate sighting into normal rhythm' },
             component: 'technique',
-            note: { ar: 'ضع علامة في آخر الحارة وارفع عينك عليها', en: 'Place a target at the end of the lane and sight on it' }
+            note: { ar: 'ضع علامة في نهاية الحارة وارفع عينيك نحوها', en: 'Place a target at the end of the lane and sight on it' }
           },
           {
             kind: 'drill', sets: 1, reps: '8', distance: '25m',
@@ -1635,8 +1635,8 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '3', distance: '400m', stroke: 'free', intensity: 'CSS+3s', basis: 'css', rest: '45s',
-            name: { ar: '٣×٤٠٠ درافتنج في تلات (القائد يتغير كل ١٠٠)', en: '3x400 drafting in threes (lead changes every 100)' },
-            purpose: { ar: 'توفير طاقة خلف الرجلين أو جنب الورك', en: 'Save energy on feet or hip draft' },
+            name: { ar: '٣×٤٠٠ درافتنج في مجموعات ثلاثية (يتغير القائد كل ١٠٠)', en: '3x400 drafting in threes (lead changes every 100)' },
+            purpose: { ar: 'توفير الطاقة خلف قدمي السباح الأمامي أو بجانب وركه', en: 'Save energy on feet or hip draft' },
             component: 'tactics'
           },
           {
@@ -1675,7 +1675,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       ow_dry: {
         title: { ar: 'تمرين أرضي — قوة شد وجذع', en: 'Dryland — pulling and trunk strength' },
-        goal: { ar: 'قوة الدراعات والجذع ووقاية الكتف للمسافات الطويلة.', en: 'Arm and trunk strength and shoulder prevention for long distances.' },
+        goal: { ar: 'قوة الذراعين والجذع ووقاية الكتف للمسافات الطويلة.', en: 'Arm and trunk strength and shoulder prevention for long distances.' },
         components: ['strength', 'muscular_endurance', 'prevention'],
         rpe: 6,
         duration: 60,
@@ -1688,7 +1688,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', libId: 'ad_skierg_steady_state', sets: 4, reps: '1', duration: '3min', intensity: '7', basis: 'rpe', rest: '1min',
-            purpose: { ar: 'تحمل عضلي للدراعات بحركة قريبة من الشد', en: 'Arm muscular endurance with a pull-like motion' },
+            purpose: { ar: 'تحمل عضلي للذراعين بحركة قريبة من الشد', en: 'Arm muscular endurance with a pull-like motion' },
             component: 'muscular_endurance'
           },
           {
@@ -1716,7 +1716,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '1', distance: '200m', stroke: 'free', intensity: '9', basis: 'rpe', rest: '0s',
             name: { ar: 'بداية جماعية من الشط ٢٠٠م', en: 'Beach mass start 200m' },
-            purpose: { ar: 'مكان جيدًا في المجموعة من البداية', en: 'Secure a good pack position from the start' },
+            purpose: { ar: 'ضمان مكان جيد في المجموعة من البداية', en: 'Secure a good pack position from the start' },
             component: 'tactics'
           },
           {
@@ -1788,7 +1788,7 @@ export const PLAN_TEMPLATES_SWIM = [
     level: 'intermediate',
     title: { ar: 'موسم كرة ماء — متوسط', en: 'Water polo season — intermediate' },
     goal: {
-      ar: 'بناء تحمل سباحة وقوة رجلين (إيجبيتر)، قوة وقدرة في الجيم، سرعة سبرنت بالراس خارج، ودقة تصويب وهو متعب، والوصول للدوري في أفضل جاهزية ومحافظة عليها.',
+      ar: 'بناء تحمل السباحة وقوة الرجلين (إيجبيتر)، وقوة وقدرة في الجيم، وسرعة سبرنت والرأس خارج الماء، ودقة التصويب تحت التعب، والوصول إلى الدوري في أفضل جاهزية والمحافظة عليها.',
       en: 'Build swim endurance and eggbeater leg strength, gym strength and power, head-up sprint speed and shooting accuracy under fatigue, then peak for and sustain the league phase.'
     },
     components: ['aerobic', 'anaerobic', 'speed', 'power', 'strength', 'technique', 'tactics'],
@@ -1804,7 +1804,7 @@ export const PLAN_TEMPLATES_SWIM = [
         blocks: [
           {
             name: { ar: 'أسبوع اختبارات', en: 'Test week' },
-            goal: { ar: '٤٠٠م سباحة، ٢٥م سبرنت بالراس خارج، ثبات إيجبيتر بوزن، ونطة من الماء.', en: '400m swim, 25m head-up sprint, weighted eggbeater hold and water jump.' },
+            goal: { ar: '٤٠٠م سباحة، و٢٥م سبرنت والرأس خارج الماء، وثبات إيجبيتر بوزن، وقفزة من الماء.', en: '400m swim, 25m head-up sprint, weighted eggbeater hold and water jump.' },
             components: ['aerobic', 'speed', 'power'],
             loads: [4],
             weekTypes: ['test'],
@@ -1823,7 +1823,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'spp',
         goal: {
-          ar: 'سبرنت بالراس خارج، تحمل لاهوائي، قدرة (كلين، رمي كرة طبية)، وتصويب بعد مجهود.',
+          ar: 'سبرنت والرأس خارج الماء، وتحمل لاهوائي، وقدرة (كلين، ورمي كرة طبية)، وتصويب بعد مجهود.',
           en: 'Head-up sprints, anaerobic capacity, power (cleans, med-ball throws) and shooting after exertion.'
         },
         components: ['speed', 'anaerobic', 'power', 'technique'],
@@ -1883,7 +1883,7 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 8,
         duration: 80,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ رجلين + ٤×٢٥ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x25 build' }, distance: '700m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٢٠٠ ضربات رجلين + ٤×٢٥ تصاعدي', en: 'Warm-up: 400 swim + 200 kick + 4x25 build' }, distance: '700m', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '400m', stroke: 'free', intensity: '10', basis: 'rpe', rest: '10min', restType: 'active',
             name: { ar: 'اختبار ٤٠٠م حرة', en: '400m freestyle test' },
@@ -1892,7 +1892,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '2', distance: '25m', stroke: 'free', intensity: '100', basis: 'best', rest: '3min',
-            name: { ar: '٢×٢٥م سبرنت بالراس خارج من وضع عمودي', en: '2x25m head-up sprint from vertical' },
+            name: { ar: '٢×٢٥م سبرنت والرأس خارج الماء من وضع عمودي', en: '2x25m head-up sprint from vertical' },
             purpose: { ar: 'سرعة الهجوم المرتد', en: 'Counterattack speed' },
             component: 'speed',
             note: { ar: 'سجل أفضل زمن', en: 'Record best time' }
@@ -1902,7 +1902,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'ثبات إيجبيتر بوزن ٥ كجم فوق الرأس (حتى الفشل)', en: 'Eggbeater hold with 5 kg overhead (to failure)' },
             purpose: { ar: 'قوة تحمل الرجلين', en: 'Leg strength-endurance' },
             component: 'muscular_endurance',
-            note: { ar: 'الكوع يجب أن يظل فوق الماء', en: 'Elbows must stay above the water' }
+            note: { ar: 'يجب أن يظل المرفقان فوق الماء', en: 'Elbows must stay above the water' }
           },
           {
             kind: 'drill', sets: 1, reps: '3',
@@ -1929,21 +1929,21 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'free', intensity: '6', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ حرة بالراس خارج', en: '8x50 head-up freestyle' },
+            name: { ar: '٨×٥٠ حرة والرأس خارج الماء', en: '8x50 head-up freestyle' },
             purpose: { ar: 'تكنيك سباحة اللعب (عينك على الكرة)', en: 'Game swimming technique (eyes on the ball)' },
             component: 'technique'
           },
           {
             kind: 'timed', sets: 6, reps: '1', duration: '1min', intensity: '7', basis: 'rpe', rest: '30s',
-            name: { ar: 'إيجبيتر واليدين خارج الماء', en: 'Eggbeater with hands out of the water' },
+            name: { ar: 'إيجبيتر مع إبقاء اليدين خارج الماء', en: 'Eggbeater with hands out of the water' },
             purpose: { ar: 'تحمل الإيجبيتر — أساس كل المهارات', en: 'Eggbeater endurance — basis of every skill' },
             component: 'muscular_endurance',
             note: { ar: 'مع التقدم: كرة أو وزن ١-٢ كجم', en: 'Progress to holding a ball or 1-2 kg' }
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '50m', stroke: 'breast', intensity: '5', basis: 'rpe', rest: '15s',
-            name: { ar: '٤×٥٠ رجل صدر بالراس خارج', en: '4x50 head-up breaststroke kick' },
-            purpose: { ar: 'قوة الرجل الدائرية للإيجبيتر', en: 'Circular leg strength for eggbeater' },
+            name: { ar: '٤×٥٠ ضربات رجلين صدر والرأس خارج الماء', en: '4x50 head-up breaststroke kick' },
+            purpose: { ar: 'قوة الرجلين في الحركة الدائرية للإيجبيتر', en: 'Circular leg strength for eggbeater' },
             component: 'muscular_endurance'
           },
           coolSwim(200, 5)
@@ -1956,10 +1956,10 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 8,
         duration: 75,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٤×٢٥ تصاعدي بالراس خارج', en: 'Warm-up: 400 swim + 4x25 head-up build' }, distance: '500m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٤×٢٥ تصاعدي والرأس خارج الماء', en: 'Warm-up: 400 swim + 4x25 head-up build' }, distance: '500m', stroke: 'free' },
           {
             kind: 'swim', sets: 2, reps: '5', distance: '15m', stroke: 'free', intensity: '100', basis: 'best', rest: '30s', setRest: '2min',
-            name: { ar: '١٠×١٥م سبرنت بالراس خارج من وضع عمودي', en: '10x15m head-up sprint from vertical' },
+            name: { ar: '١٠×١٥م سبرنت والرأس خارج الماء من وضع عمودي', en: '10x15m head-up sprint from vertical' },
             purpose: { ar: 'الانطلاق في الهجوم المرتد', en: 'Counterattack acceleration' },
             component: 'acceleration'
           },
@@ -1971,7 +1971,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '20m', stroke: 'free', intensity: '95', basis: 'best', rest: '45s',
-            name: { ar: '٦×(١٠م سبرنت + ٥ نطات إيجبيتر + ١٠م سبرنت)', en: '6x(10m sprint + 5 eggbeater jumps + 10m sprint)' },
+            name: { ar: '٦×(١٠م سبرنت + ٥ قفزات إيجبيتر + ١٠م سبرنت)', en: '6x(10m sprint + 5 eggbeater jumps + 10m sprint)' },
             purpose: { ar: 'تغيير سريع بين السباحة والوضع العمودي مثل المباراة', en: 'Fast horizontal-vertical transitions like a match' },
             component: 'anaerobic'
           },
@@ -2013,7 +2013,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 4, reps: '3', rest: '1min',
-            name: { ar: 'تصويب وهو متعب: ٣٠ث إيجبيتر عالي ثم ٣ تصويبات', en: 'Fatigue shooting: 30s high eggbeater then 3 shots' },
+            name: { ar: 'تصويب تحت التعب: ٣٠ث إيجبيتر عالي ثم ٣ تصويبات', en: 'Fatigue shooting: 30s high eggbeater then 3 shots' },
             purpose: { ar: 'دقة في آخر المباراة', en: 'Accuracy late in the match' },
             component: 'power'
           },
@@ -2071,7 +2071,7 @@ export const PLAN_TEMPLATES_SWIM = [
           ...DRY_WARMUP,
           {
             kind: 'strength', libId: 'ex_barbell_back_squat', sets: 4, reps: '5', intensity: '80', basis: '1rm', tempo: '3-0-X-0', rest: '2.5min',
-            purpose: { ar: 'قوة الرجلين للإيجبيتر والنط من الماء', en: 'Leg strength for eggbeater and water jumps' },
+            purpose: { ar: 'قوة الرجلين للإيجبيتر والقفز من الماء', en: 'Leg strength for eggbeater and water jumps' },
             component: 'max_strength'
           },
           {
@@ -2086,7 +2086,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'strength', libId: 'wg_landmine_press', sets: 3, reps: '8/arm', intensity: '7', basis: 'rpe', tempo: '2-0-1-0', rest: '75s',
-            purpose: { ar: 'دفع بزاوية آمنة للكتف (بدل الضغط فوق الرأس)', en: 'Shoulder-friendly pressing angle (instead of strict overhead)' },
+            purpose: { ar: 'دفع بزاوية آمنة للكتف (بدلًا من الضغط فوق الرأس)', en: 'Shoulder-friendly pressing angle (instead of strict overhead)' },
             component: 'strength'
           },
           {
@@ -2151,7 +2151,7 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: '٢٠٠ سهل متنوع', en: '200 easy mixed' }, distance: '200m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '1', distance: '1000m', stroke: 'free', intensity: '3', basis: 'rpe', duration: '20min',
-            name: { ar: '١٠٠٠م سهل (حرة، ظهر، رجلين)', en: '1000m easy (free, back, kick)' },
+            name: { ar: '١٠٠٠م سهلة (حرة، وظهر، وضربات رجلين)', en: '1000m easy (free, back, kick)' },
             purpose: { ar: 'استشفاء نشط', en: 'Active recovery' },
             component: 'recovery'
           },
@@ -2206,7 +2206,7 @@ export const PLAN_TEMPLATES_SWIM = [
         blocks: [
           {
             name: { ar: 'أسبوع اختبارات', en: 'Test week' },
-            goal: { ar: 'نطة رأسية، وثب طويل، مرونة الانثناء والكتف، وثبات الهولو.', en: 'Vertical jump, broad jump, pike and shoulder flexibility, hollow hold.' },
+            goal: { ar: 'قفزة عمودية، ووثب طويل، ومرونة الانثناء والكتف، وثبات الهولو.', en: 'Vertical jump, broad jump, pike and shoulder flexibility, hollow hold.' },
             components: ['power', 'mobility', 'core'],
             loads: [4],
             weekTypes: ['test'],
@@ -2214,7 +2214,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             name: { ar: 'بلوك ١ — أساسيات وقدرة', en: 'Block 1 — Fundamentals and power' },
-            goal: { ar: 'بليومترك منخفض لمتوسط، هيرديل ثابت، ودخول عمودي (ريب).', en: 'Low-to-moderate plyometrics, a consistent hurdle and vertical (rip) entries.' },
+            goal: { ar: 'بليومترك منخفض إلى متوسط، وهيرديل ثابت، ودخول عمودي (ريب).', en: 'Low-to-moderate plyometrics, a consistent hurdle and vertical (rip) entries.' },
             components: ['power', 'technique', 'core'],
             loads: [5, 6, 7],
             weekTypes: ['load', 'load', 'shock'],
@@ -2243,14 +2243,14 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'precomp',
         goal: {
-          ar: 'ثبات القائمة كاملة، محاكاة بطولة بتحكيم، وروتين ذهني قبل كل غطسة.',
+          ar: 'ثبات أداء القائمة كاملة، ومحاكاة بطولة مع تحكيم، وروتين ذهني قبل كل غطسة.',
           en: 'Full-list consistency, judged competition simulations and a pre-dive mental routine.'
         },
         components: ['technique', 'mental', 'power'],
         blocks: [
           {
             name: { ar: 'بلوك ٣ — محاكاة البطولة', en: 'Block 3 — Competition simulation' },
-            goal: { ar: 'تكرار القائمة بترتيب البطولة وتحكيم، مع تخفيف في آخر أسبوع.', en: 'List in competition order with scoring, easing off in the last week.' },
+            goal: { ar: 'تكرار القائمة بترتيب البطولة مع التحكيم، وتخفيف في الأسبوع الأخير.', en: 'List in competition order with scoring, easing off in the last week.' },
             components: ['technique', 'mental'],
             loads: [7, 8, 5],
             weekTypes: ['load', 'shock', 'deload'],
@@ -2397,10 +2397,10 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 6,
         duration: 60,
         items: [
-          { kind: 'warmup', name: { ar: 'نطات أساسية على الترامبولين ودوران كاحل', en: 'Basic trampoline bounces and ankle circles' }, duration: '8min' },
+          { kind: 'warmup', name: { ar: 'قفزات أساسية على الترامبولين ودوران كاحل', en: 'Basic trampoline bounces and ankle circles' }, duration: '8min' },
           {
             kind: 'drill', sets: 3, reps: '10',
-            name: { ar: 'أشكال النطة: تكور، انثناء، استقامة، فتح', en: 'Shape jumps: tuck, pike, straight, straddle' },
+            name: { ar: 'أشكال القفزة: تكور، انثناء، استقامة، فتح', en: 'Shape jumps: tuck, pike, straight, straddle' },
             purpose: { ar: 'أشكال محكمة في الهوا', en: 'Tight shapes in the air' },
             component: 'coordination'
           },
@@ -2437,16 +2437,16 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 6,
         duration: 90,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء أرضي ١٠ دقائق + ٤ نطات بالرجل من ١م', en: '10-min dryland warm-up + 4 feet-first jumps from 1m' }, duration: '15min' },
+          { kind: 'warmup', name: { ar: 'إحماء أرضي ١٠ دقائق + ٤ قفزات بالقدمين أولًا من ١م', en: '10-min dryland warm-up + 4 feet-first jumps from 1m' }, duration: '15min' },
           {
             kind: 'drill', sets: 1, reps: '10',
-            name: { ar: 'اقتراب وهيرديل ونطة بالرجل (١م)', en: 'Approach, hurdle and feet-first jump (1m)' },
+            name: { ar: 'اقتراب وهيرديل وقفزة بالقدمين أولًا (١م)', en: 'Approach, hurdle and feet-first jump (1m)' },
             purpose: { ar: 'هيرديل ثابت في نفس النقطة كل مرة', en: 'Hurdle landing on the same spot every time' },
             component: 'technique'
           },
           {
             kind: 'drill', sets: 1, reps: '8',
-            name: { ar: 'ارتقاء خلفي (بريس) ونطة مستقيمة', en: 'Back press and straight jump' },
+            name: { ar: 'ارتقاء خلفي (بريس) وقفزة مستقيمة', en: 'Back press and straight jump' },
             purpose: { ar: 'توقيت نزول السلم مع الذراعين', en: 'Timing board depression with the arms' },
             component: 'power'
           },
@@ -2498,7 +2498,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       dv_gym: {
         title: { ar: 'جيم — قوة للغطاس', en: 'Gym — diver strength' },
-        goal: { ar: 'قوة الرجلين والكتف بدون زيادة وزن كبيرة.', en: 'Leg and shoulder strength without much mass gain.' },
+        goal: { ar: 'قوة الرجلين والكتف دون زيادة كبيرة في الوزن.', en: 'Leg and shoulder strength without much mass gain.' },
         components: ['max_strength', 'power', 'prevention'],
         rpe: 7,
         duration: 60,
@@ -2526,7 +2526,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'strength', libId: 'ex_nordic_hamstring_curl', sets: 3, reps: '4', intensity: '8', basis: 'rpe', tempo: '4-0-X-0', rest: '90s',
-            purpose: { ar: 'وقاية الخلفية مع كثرة النط', en: 'Hamstring protection with high jump volume' },
+            purpose: { ar: 'وقاية الخلفية مع كثرة القفز', en: 'Hamstring protection with high jump volume' },
             component: 'prevention'
           },
           ...SHOULDER_PREHAB,
@@ -2534,7 +2534,7 @@ export const PLAN_TEMPLATES_SWIM = [
         ]
       },
       dv_sim: {
-        title: { ar: 'محاكاة بطولة بتحكيم', en: 'Judged competition simulation' },
+        title: { ar: 'محاكاة بطولة مع تحكيم', en: 'Judged competition simulation' },
         goal: { ar: 'روتين البطولة بالكامل تحت ضغط التحكيم.', en: 'The full competition routine under judging pressure.' },
         components: ['mental', 'technique'],
         rpe: 8,
@@ -2543,14 +2543,14 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'روتين إحماء البطولة: ١٥ دقيقة أرضي + ٢٠ دقيقة على السلم', en: 'Competition warm-up routine: 15 min dryland + 20 min on board' }, duration: '35min' },
           {
             kind: 'drill', sets: 2, reps: '6', rest: '4min',
-            name: { ar: 'جولتين قائمة كاملة بتحكيم ٣ حكام', en: 'Two full-list rounds scored by 3 judges' },
+            name: { ar: 'جولتان للقائمة كاملة بتحكيم ٣ حكام', en: 'Two full-list rounds scored by 3 judges' },
             purpose: { ar: 'أداء تحت ضغط والتعود على الانتظار بين الغطسات', en: 'Perform under pressure and manage waiting between dives' },
             component: 'mental'
           },
           {
             kind: 'drill', sets: 1, reps: '1',
             name: { ar: 'مراجعة الفيديو والدرجات', en: 'Video and score review' },
-            purpose: { ar: 'تحديد أولويات الأسبوع الجاي', en: 'Set next week\'s priorities' },
+            purpose: { ar: 'تحديد أولويات الأسبوع القادم', en: 'Set next week\'s priorities' },
             component: 'technique'
           },
           { kind: 'mobility', libId: 'ex_childs_pose', sets: 1, reps: '45s' }
@@ -2596,7 +2596,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'gpp',
         goal: {
-          ar: 'اختبارات، قاعدة تحمل تجديف (سباحة ودراعات)، قوة عامة، ووقاية الكتف.',
+          ar: 'اختبارات، قاعدة تحمل تجديف (سباحة وذراعان)، وقوة عامة، ووقاية الكتف.',
           en: 'Tests, paddle-endurance base (swim and pull), general strength and shoulder prevention.'
         },
         components: ['aerobic', 'muscular_endurance', 'strength', 'prevention'],
@@ -2640,7 +2640,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'precomp',
         goal: {
-          ar: 'نقل اللياقة للموج: جلسات سيرف أكثر، حجم جيم أقل، وجاهزية للرحلة أو البطولة.',
+          ar: 'نقل اللياقة إلى الموج: جلسات سيرف أكثر، وحجم جيم أقل، وجاهزية للرحلة أو البطولة.',
           en: 'Transfer fitness to the waves: more surf sessions, less gym volume, readiness for the trip or contest.'
         },
         components: ['technique', 'power', 'recovery'],
@@ -2693,7 +2693,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       sf_paddle_end: {
         title: { ar: 'تحمل التجديف (مسبح)', en: 'Paddle endurance (pool)' },
-        goal: { ar: 'تحمل الدراعات والكتف للتجديف الطويل خارج منطقة الكسر.', en: 'Arm and shoulder endurance for long paddle-outs.' },
+        goal: { ar: 'تحمل الذراعين والكتف للتجديف الطويل خارج منطقة الكسر.', en: 'Arm and shoulder endurance for long paddle-outs.' },
         components: ['aerobic', 'muscular_endurance'],
         rpe: 6,
         duration: 70,
@@ -2701,19 +2701,19 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ متنوع سهل', en: 'Warm-up: 400 easy mixed' }, distance: '400m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '200m', stroke: 'free', intensity: 'CSS+5s', basis: 'css', rest: '20s',
-            name: { ar: '٦×٢٠٠ حرة (رأس خارج كل ٤ ضربات)', en: '6x200 free (head up every 4th stroke)' },
+            name: { ar: '٦×٢٠٠ حرة (رفع الرأس كل ٤ ضربات)', en: '6x200 free (head up every 4th stroke)' },
             purpose: { ar: 'تحمل هوائي مع رفع الرأس مثل وضع التجديف', en: 'Aerobic endurance with head lift like paddling' },
             component: 'aerobic'
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '200m', stroke: 'pull', intensity: 'CSS+4s', basis: 'css', rest: '20s',
             name: { ar: '٤×٢٠٠ أذرع بالعوامة والبادلز', en: '4x200 pull with buoy and paddles' },
-            purpose: { ar: 'تحمل الدراعات — التجديف كله أذرع', en: 'Arm endurance — paddling is all arms' },
+            purpose: { ar: 'تحمل الذراعين — التجديف يعتمد كليًا على الذراعين', en: 'Arm endurance — paddling is all arms' },
             component: 'muscular_endurance'
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'free', intensity: '6', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ حرة بالراس خارج وضهر مقوس', en: '8x50 head-up free with arched back' },
+            name: { ar: '٨×٥٠ حرة والرأس خارج الماء مع ظهر مقوس', en: '8x50 head-up free with arched back' },
             purpose: { ar: 'تحمل عضلات الظهر في وضع التجديف', en: 'Back-extensor endurance in paddle posture' },
             component: 'muscular_endurance'
           },
@@ -2742,7 +2742,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', libId: 'ad_skierg_sprint_intervals', sets: 8, reps: '1', duration: '20s', intensity: '9', basis: 'rpe', rest: '40s',
-            purpose: { ar: 'قدرة الذراعين والظهر (بديل لو لا يوجد مسبح)', en: 'Arm and back power (alternative when no pool)' },
+            purpose: { ar: 'قدرة الذراعين والظهر (بديل عند عدم توفر مسبح)', en: 'Arm and back power (alternative when no pool)' },
             component: 'power',
             note: { ar: 'في البحر: ٨×(٢٠ث تجديف أقصى / ٤٠ث سهل) على اللوح', en: 'In the ocean: 8x(20s max paddle / 40s easy) on the board' }
           },
@@ -2873,7 +2873,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'سيرف: هدف تكنيك واحد (بوتوم تيرن / كات باك)', en: 'Surf: one technique focus (bottom turn / cutback)' },
             purpose: { ar: 'تحسين المناورة المستهدفة', en: 'Improve the target manoeuvre' },
             component: 'technique',
-            note: { ar: 'سجل عدد الموجات. أمان: لا تسرف لوحدك واعرف التيارات قبل النزول.', en: 'Log wave count. Safety: never surf alone and check rip currents first.' }
+            note: { ar: 'سجّل عدد الموجات. للسلامة: لا تمارس السيرف وحدك أبدًا، وتعرّف على التيارات الساحبة قبل النزول.', en: 'Log wave count. Safety: never surf alone and check rip currents first.' }
           },
           {
             kind: 'timed', sets: 1, reps: '1', duration: '10min', intensity: '7', basis: 'rpe',
