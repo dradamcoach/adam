@@ -1,10 +1,10 @@
 /*
  * ADAM — التخصصات ومقدّمي الخدمة
  *
- * كل تخصص بيحدد:
- *   scopes  : إيه اللي التخصص ده مسموح له يعدّله في ملف العميل
- *   books   : هل بياخد حجوزات جلسات (زي المساج والعلاج الطبيعي)
- *   medical : تخصص طبي — محتواه لازم يتراجع من مختص قبل النشر
+ * كل تخصص يحدد:
+ *   scopes  : ما يُسمح لهذا التخصص بتعديله في ملف العميل
+ *   books   : هل يستقبل حجوزات جلسات (مثل المساج والعلاج الطبيعي)
+ *   medical : تخصص طبي — يجب أن يراجع مختصٌّ محتواه قبل النشر
  */
 
 export const SPECIALTIES = {
@@ -29,7 +29,7 @@ export const SPECIALTIES = {
   rehab: {
     ar: 'أخصائي تأهيل', en: 'Rehabilitation specialist',
     icon: '🩹',
-    /* بيشوف العلاج الطبيعي بس (physio_view) — مابيعدّلش فيه */
+    /* يطّلع على العلاج الطبيعي فقط (physio_view) — ولا يعدّل فيه */
     scopes: ['rehab', 'training', 'physio_view'],
     books: true, medical: true
   },
@@ -79,27 +79,27 @@ export const SPECIALTIES = {
   }
 };
 
-/* الخدمات اللي بتتحجز بالجلسة */
+/* الخدمات التي تُحجز بالجلسة */
 export const SESSION_TYPES = {
   massage_sports:   { ar: 'مساج رياضي',            en: 'Sports massage',        minutes: 60 },
   massage_recovery: { ar: 'مساج استشفاء',          en: 'Recovery massage',      minutes: 45 },
   physio_session:   { ar: 'جلسة علاج طبيعي',       en: 'Physiotherapy session', minutes: 45 },
   rehab_session:    { ar: 'جلسة تأهيل',            en: 'Rehab session',         minutes: 60 },
   assessment:       { ar: 'جلسة تقييم',            en: 'Assessment session',    minutes: 30 },
-  consult_visit:    { ar: 'كشف / استشارة',         en: 'Consultation visit',    minutes: 20 }
+  consult_visit:    { ar: 'فحص / استشارة',         en: 'Consultation visit',    minutes: 20 }
 };
 
 export const BOOKING_STATUS = {
   requested: { ar: 'طلب جديد',  en: 'Requested' },
   confirmed: { ar: 'مؤكد',      en: 'Confirmed' },
   done:      { ar: 'تمت',       en: 'Completed' },
-  cancelled: { ar: 'ملغي',      en: 'Cancelled' }
+  cancelled: { ar: 'ملغى',      en: 'Cancelled' }
 };
 
 /*
- * تصنيفات المكتبة الطبية — الهيكل جاهز، والمحتوى بيتكتب من المختص.
- * ⚠️ مقصود إنها تبدأ فاضية: المحتوى الطبي والدوائي لازم يتكتب
- * ويتراجع من طبيب أو صيدلي مرخّص قبل ما يوصل لأي عميل.
+ * تصنيفات المكتبة الطبية — الهيكل جاهز، والمحتوى يكتبه المختص.
+ * ⚠️ تبدأ فارغة عن قصد: يجب أن يُكتب المحتوى الطبي والدوائي
+ * ويراجعه طبيب أو صيدلي مرخّص قبل أن يصل إلى أي عميل.
  */
 export const MED_CATEGORIES = {
   condition:   { ar: 'حالات وإصابات',      en: 'Conditions & injuries' },
@@ -118,9 +118,9 @@ export const MED_REVIEW = {
 };
 
 /*
- * قائمة علامات الخطر دي هي الاستثناء الوحيد اللي جاي جاهز، لأنها
- * مش تشخيص ولا علاج — هي إشارات تقول "وقّف ووجّه لطبيب"، ووجودها
- * بيقلل الضرر مش بيزوّده. راجعها وعدّلها زي أي محتوى تاني.
+ * قائمة علامات الخطر هذه هي الاستثناء الوحيد الذي يأتي جاهزًا، لأنها
+ * ليست تشخيصًا ولا علاجًا — بل إشارات تقول "توقّف ووجّه إلى طبيب"، ووجودها
+ * يقلّل الضرر ولا يزيده. راجعها وعدّلها كأي محتوى آخر.
  */
 export const DEFAULT_RED_FLAGS = [
   { ar: 'ألم شديد ومفاجئ بعد إصابة مباشرة، مع عجز عن تحميل الوزن',
@@ -131,11 +131,11 @@ export const DEFAULT_RED_FLAGS = [
     en: 'Numbness, weakness, or loss of sensation in a limb' },
   { ar: 'ألم صدر أو ضيق تنفس أثناء المجهود',
     en: 'Chest pain or shortness of breath during exertion' },
-  { ar: 'دوخة أو إغماء أثناء التمرين',
+  { ar: 'دوار أو إغماء أثناء التمرين',
     en: 'Dizziness or fainting during exercise' },
   { ar: 'ألم ليلي مستمر لا يتحسن بالراحة، أو فقدان وزن غير مبرر',
     en: 'Persistent night pain unrelieved by rest, or unexplained weight loss' },
-  { ar: 'سخونية مع ألم واحمرار في مفصل',
+  { ar: 'حمّى مع ألم واحمرار في مفصل',
     en: 'Fever with a hot, red, painful joint' },
   { ar: 'ألم أسفل الظهر مع صعوبة في التحكم في التبول أو التبرز',
     en: 'Low back pain with bladder or bowel control problems' }
@@ -150,8 +150,8 @@ export function specialtyIcon(key) {
 }
 
 /*
- * أيقونات SVG بديلة للإيموجي — نفس ستايل الخط البسيط المستخدم في باقي
- * الموقع (ui-icon). بتتحط جوه عنصر (مش جوه <option> لأنه مش بيعرض HTML).
+ * أيقونات SVG بديلة للإيموجي — بنفس نمط الخط البسيط المستخدم في بقية
+ * الموقع (ui-icon). توضع داخل عنصر (وليس داخل <option> لأنه لا يعرض HTML).
  */
 const SPECIALTY_ICON_PATHS = {
   doctor: '<path d="M8 3v5.4a4 4 0 0 0 8 0V3"></path><path d="M6.2 3h2.4M15.4 3h2.4"></path><path d="M12 12.4v2.3a4.3 4.3 0 0 0 8.6 0v-1"></path><circle cx="20.6" cy="9.6" r="2.2"></circle>',
@@ -175,11 +175,11 @@ export function specialtyIconSvg(key) {
 }
 
 /*
- * مين له حق يوافق على التمرين لحالة مرضية أو حمل؟
- * مش أي متخصص طبي — الصيدلي والأخصائي النفسي مثلاً طبيين بس
- * مش دورهم يقرروا إن التمرين آمن لقلب أو حمل. الحق ده للأطباء
+ * من يحق له الموافقة على التمرين في حالة مرضية أو حمل؟
+ * ليس أي متخصص طبي — فالصيدلي والأخصائي النفسي مثلًا تخصصان طبيان، لكن
+ * ليس من دورهما أن يقرّرا أن التمرين آمن مع حالة قلبية أو حمل. هذا الحق للأطباء
  * (طبيب عام، عظام، طب رياضي) + صاحب المنصة.
- * وهو مش شخص معيّن: أي طبيب من دول يقدر يرد.
+ * وهو ليس شخصًا بعينه: يستطيع أي طبيب من هؤلاء أن يرد.
  */
 export function specialtyClears(key) {
   return !!(SPECIALTIES[key] && SPECIALTIES[key].clears);
