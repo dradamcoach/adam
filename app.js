@@ -12290,16 +12290,11 @@ function renderHomeSummary() {
 }
 
 function renderClientHome() {
-  renderFirst4();
-  renderPushCompatHome();
-  renderSquadHome();
-  renderEngCard();
-  renderSocBar();
-  renderChalRow();
-  renderHomeSummary();
-  renderWeekStreak();
-  renderClientTiles();
-  heatCheck();
+  /* كل جزء لوحده: لو جزء وقع ميوقفش الباقي (التحية والاسم كانوا بيقعوا معاه) */
+  [renderFirst4, renderPushCompatHome, renderSquadHome, renderEngCard, renderSocBar,
+   renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck].forEach(function (fn) {
+    try { fn(); } catch (error) { console.warn('home:', fn.name, error); }
+  });
 }
 
 
