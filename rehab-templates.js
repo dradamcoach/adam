@@ -866,7 +866,7 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'تقوية عضلات الألوية والبطن العميقة', en: 'Strengthen glutes and deep core' },
         criteria: { ar: 'وقوف على رجل واحدة 20 ثانية بدون ألم', en: '20-second single-leg stand pain-free' },
         exercises: [
-          { name: { ar: 'يرد دوج', en: 'Bird dog' }, sets: 3, reps: '10' },
+          { name: { ar: 'بيرد دوج', en: 'Bird dog' }, sets: 3, reps: '10' },
           { name: { ar: 'مشي جانبي بالشريط المطاطي', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },

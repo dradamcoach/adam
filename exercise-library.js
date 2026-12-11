@@ -359,7 +359,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_calf_raise',
-    name: { ar: 'رفرفة سمانة (وقوف)', en: 'Standing Calf Raise' },
+    name: { ar: 'رفع السمانة واقفًا', en: 'Standing Calf Raise' },
     category: 'strength', equipment: 'machine',
     primaryMuscles: ['calves'],
     howTo: {
@@ -797,7 +797,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_bird_dog',
-    name: { ar: 'يرد دوج', en: 'Bird Dog' },
+    name: { ar: 'بيرد دوج', en: 'Bird Dog' },
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['lower back'], secondaryMuscles: ['abdominals'],
     howTo: {
@@ -837,7 +837,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_standing_calf_raise_machine',
-    name: { ar: 'سمانة بالجهاز (وقوف)', en: 'Standing Machine Calf Raise' },
+    name: { ar: 'رفع السمانة بالجهاز واقفًا', en: 'Standing Machine Calf Raise' },
     category: 'strength', equipment: 'machine',
     primaryMuscles: ['calves'],
     howTo: {

@@ -16023,7 +16023,7 @@ function applyPreviewDemo() {
       main: [
         demoExercise('ex_barbell_back_squat', 'سكوات خلفي بار', 'Back squat', 4, '8', '120'),
         demoExercise('ex_leg_press', 'ضغط أرجل', 'Leg press', 3, '12'),
-        demoExercise('ex_calf_raise', 'رفرفة سمانة', 'Calf raise', 3, '15', '45')
+        demoExercise('ex_calf_raise', 'رفع السمانة', 'Calf raise', 3, '15', '45')
       ]
     } });
     const rest = normalizeDay({ rest: true });
