@@ -15585,6 +15585,8 @@ function touchClientActivity(email) {
    بنحدّث "آخر دخول" */
 function paintPreviewBar() {
   let bar = document.getElementById('preview-bar');
+  /* مساحة زيادة تحت عشان الشريط مايغطّيش آخر حاجة في الصفحة */
+  document.body.classList.toggle('has-preview-bar', !!previewMode);
   if (!previewMode) { if (bar) bar.style.display = 'none'; return; }
   if (!bar) {
     bar = document.createElement('div');

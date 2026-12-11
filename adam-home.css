@@ -453,3 +453,8 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 .card button.home-card { position: relative; overflow: visible; }
 .card button.home-card .home-card-sticker { position: absolute; top: -12px; inset-inline-end: -6px; width: 42px; height: 42px; transform: rotate(-10deg); pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
 .card button.home-card.hc-water .home-card-sticker { inset-inline-end: 66px; }
+
+/* شريط غامق خفيف فوق الصفحة في شاشة العميل: المحتوى يعدّي تحته ومايبانش تحت زرار اللغة والجرس */
+body.on-client:not(.self-build):not(.focus-open):not(.sheet-open)::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: calc(62px + env(safe-area-inset-top, 0px)); background: linear-gradient(to bottom, rgba(6,7,9,.97) 0%, rgba(6,7,9,.9) 62%, rgba(6,7,9,0) 100%); z-index: 49; pointer-events: none; }
+/* وضع المعاينة: الشريط بتاعه فوق الشريط السفلي، فنزوّد المساحة تحت */
+body.on-client.has-preview-bar { padding-bottom: 152px; }
