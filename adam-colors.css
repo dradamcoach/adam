@@ -93,3 +93,19 @@ select optgroup { background: #0f1213; }
 /* خطوة 3: صور ADAM جوه دواير التخصصات — نفس المقاس والمكان */
 .band-dot-photo { overflow: hidden; }
 .band-dot-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50%; display: block; }
+
+/* خطوة 4: الشيتات اللي بتطلع من تحت (تفاصيل التمرين وغيرها) — أسود بدل الكحلي */
+.picker, .ex-sheet-overlay, .soc-menu { background: rgba(0, 0, 0, 0.62); }
+.picker-sheet, .ex-sheet, .lightbox-sheet, .soc-menu-box, .eng-cel-box {
+  background: linear-gradient(180deg, #12171b 0%, #0d1215 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+.ex-sheet-close { background: #12171b; border-color: rgba(255, 255, 255, 0.10); }
+.exs-media { border-radius: 20px; }
+.exs-chip { background: #12171b; border-color: rgba(255, 255, 255, 0.08); }
+.ex-sheet .exs-bio-btn { display: inline-flex; width: auto; margin: 4px 0 8px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.10); color: #22c55e; font: 700 13px 'Cairo', sans-serif; text-decoration: none; cursor: pointer; }
+.card .exs-alt, .exs-alt { background: #12171b; border-color: rgba(255, 255, 255, 0.10); }
+.exs-bio { background: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.22); border-radius: 18px; }
+.exs-actions { background: #0d1215; }
