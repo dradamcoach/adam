@@ -786,46 +786,46 @@ const TEXT = {
     tip_title: 'معلومة اليوم',
     tips_admin_title: 'مكتبة المعلومات',
     adm_tab_tips: 'المعلومات',
-    tips_admin_hint: 'كل يوم معلومة من هنا بتظهر للعملاء في الرئيسية وبتوصلهم إشعار. المخفية مابتظهرش.',
-    tips_ar_ph: 'المعلومة بالعربي',
+    tips_admin_hint: 'تظهر للعملاء كل يوم معلومة واحدة من هذه المكتبة في الصفحة الرئيسية، وتصلهم في إشعار. المعلومات المخفية لا تظهر.',
+    tips_ar_ph: 'المعلومة باللغة العربية',
     tips_en_ph: 'The tip in English (optional)',
-    tips_search_ph: 'دوّر في المعلومات',
-    tips_add: 'ضيف المعلومة',
+    tips_search_ph: 'ابحث في المعلومات',
+    tips_add: 'أضف المعلومة',
     tips_save_edit: 'احفظ التعديل',
     tips_cancel: 'إلغاء',
     tips_edit: 'تعديل',
     tips_hide: 'إخفاء',
     tips_show: 'إظهار',
-    tips_delete: 'مسح',
-    tips_confirm_delete: 'تمسح المعلومة دي خالص؟',
-    tips_need_ar: 'اكتب المعلومة بالعربي الأول',
-    tips_saved: 'اتحفظ',
+    tips_delete: 'حذف',
+    tips_confirm_delete: 'هل تريد حذف هذه المعلومة نهائيًا؟',
+    tips_need_ar: 'اكتب المعلومة باللغة العربية أولًا',
+    tips_saved: 'تم الحفظ',
     tips_count: '{n} معلومة — {h} مخفية',
     tips_hidden_badge: 'مخفية',
-    tips_today_badge: 'معلومة النهارده',
+    tips_today_badge: 'معلومة اليوم',
     tips_cat_all: 'كل الأنواع',
     tips_cat_train: 'التمرين',
-    tips_cat_food: 'الأكل',
-    tips_cat_water: 'المية',
+    tips_cat_food: 'التغذية',
+    tips_cat_water: 'الماء',
     tips_cat_sleep: 'النوم',
     tips_cat_rehab: 'التأهيل والإصابات',
-    tips_cat_mind: 'النفسية والالتزام',
+    tips_cat_mind: 'الحالة النفسية والالتزام',
     tips_cat_life: 'الحياة اليومية',
-    tip_more: 'معلومة كمان',
-    tip_extra: 'معلومة كمان',
-    remind_hint: 'بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.',
-    remind_train: 'التمرين: قبل ميعاد الحصة بنص ساعة',
-    remind_meals: 'الأكل: في ميعاد كل وجبة',
-    remind_water: 'المية: 3 مرات في اليوم',
-    remind_sleep: 'النوم: قبل ميعاد نومك بنص ساعة',
-    remind_bookings: 'الحجوزات: يوم قبلها وصباح يومها',
-    remind_rehab: 'التأهيل: مرة في اليوم لو ما خلّصتش تمارينك',
+    tip_more: 'معلومة أخرى',
+    tip_extra: 'معلومة إضافية',
+    remind_hint: 'تصلك في المواعيد المسجلة في «ملفي»، ولا يصلك شيء أثناء نومك.',
+    remind_train: 'التمرين: قبل موعد الحصة بنصف ساعة',
+    remind_meals: 'الوجبات: في موعد كل وجبة',
+    remind_water: 'الماء: 3 مرات يوميًا',
+    remind_sleep: 'النوم: قبل موعد نومك بنصف ساعة',
+    remind_bookings: 'الحجوزات: قبلها بيوم وفي صباح يومها',
+    remind_rehab: 'التأهيل: مرة يوميًا إذا لم تُنهِ تمارينك',
     remind_tips: 'معلومة اليوم: معلومة صحية كل يوم',
-    remind_missing: 'ناقص في «ملفي»: {list}. اكتبها هناك عشان التذكير ده يوصلك.',
+    remind_missing: 'بيانات ناقصة في «ملفي»: {list}. أضفها هناك ليصلك هذا التذكير.',
     remind_miss_train: 'مواعيد تمرينك',
-    remind_miss_meals: 'ميعاد أول وجبة',
-    remind_miss_sleep: 'ميعاد نومك',
-    remind_saved: 'اتحفظ — هيمشي من بكرة الصبح',
+    remind_miss_meals: 'موعد أول وجبة',
+    remind_miss_sleep: 'موعد نومك',
+    remind_saved: 'تم الحفظ، ويبدأ التطبيق من صباح الغد',
     notif_push_denied: 'الإشعارات مقفولة من المتصفح. افتحها من إعدادات الموقع (علامة القفل جنب العنوان) وارجع دوس تاني.',
     notif_push_ios: 'على الآيفون: دوس زرار المشاركة تحت، واختار "إضافة إلى الشاشة الرئيسية"، وافتح ADAM من الأيقونة الجديدة — وفعّل الإشعارات من هناك.',
     notif_push_unsupported: 'المتصفح ده مش بيدعم الإشعارات — جرّب Chrome',
@@ -33442,7 +33442,7 @@ async function loadTips() {
     const list = snap.exists() ? visibleTips(snap.data().tips) : [];
     if (list.length) { tipsLib = list; return tipsLib; }
   } catch (e) { /* نكمّل بالملف */ }
-  const res = await fetch('tips.json?v=2', { cache: 'no-cache' });
+  const res = await fetch('tips.json?v=3', { cache: 'no-cache' });
   const body = await res.json();
   tipsLib = visibleTips(body && body.tips);
   return tipsLib;
@@ -33465,7 +33465,7 @@ async function loadTipsAdmin() {
       const saved = snap.exists() && Array.isArray(snap.data().tips) ? snap.data().tips : [];
       if (saved.length) tipsAdminList = saved.map(function (x) { return Object.assign({}, x); });
       else {
-        const res = await fetch('tips.json?v=2', { cache: 'no-cache' });
+        const res = await fetch('tips.json?v=3', { cache: 'no-cache' });
         const body = await res.json();
         tipsAdminList = (body.tips || []).map(function (x) { return Object.assign({}, x); });
       }

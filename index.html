@@ -24,7 +24,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=41">
+  <link rel="modulepreload" href="app.js?v=42">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -654,20 +654,20 @@
 
     <div class="adm-section hidden" data-sec="tips_admin_title">
     <h3 class="welcome-section-title" data-t="tips_admin_title">مكتبة المعلومات</h3>
-    <p class="hint-text" data-t="tips_admin_hint">كل يوم معلومة من هنا بتظهر للعملاء في الرئيسية وبتوصلهم إشعار. المخفية مابتظهرش.</p>
+    <p class="hint-text" data-t="tips_admin_hint">تظهر للعملاء كل يوم معلومة واحدة من هذه المكتبة في الصفحة الرئيسية، وتصلهم في إشعار. المعلومات المخفية لا تظهر.</p>
     <div class="add-box tips-form">
       <select id="tips-cat"></select>
-      <textarea id="tips-ar" rows="3" data-t-ph="tips_ar_ph" placeholder="المعلومة بالعربي"></textarea>
+      <textarea id="tips-ar" rows="3" data-t-ph="tips_ar_ph" placeholder="المعلومة باللغة العربية"></textarea>
       <textarea id="tips-en" rows="3" dir="ltr" data-t-ph="tips_en_ph" placeholder="The tip in English (optional)"></textarea>
       <div class="row">
-        <button type="button" id="tips-save-btn" data-t="tips_add">ضيف المعلومة</button>
+        <button type="button" id="tips-save-btn" data-t="tips_add">أضف المعلومة</button>
         <button type="button" id="tips-cancel-btn" class="secondary hidden" data-t="tips_cancel">إلغاء</button>
       </div>
       <p class="message" id="tips-message"></p>
     </div>
     <div class="tips-filter row">
       <select id="tips-filter"></select>
-      <input id="tips-search" type="search" data-t-ph="tips_search_ph" placeholder="دوّر في المعلومات">
+      <input id="tips-search" type="search" data-t-ph="tips_search_ph" placeholder="ابحث في المعلومات">
     </div>
     <p class="hint-text" id="tips-count"></p>
     <ul class="tips-list" id="tips-list"></ul>
@@ -1219,13 +1219,13 @@
       <button type="button" id="notif-push-btn" class="hidden" data-t="notif_push_btn">فعّل الإشعارات</button>
       <div class="notif-remind hidden" id="notif-remind">
         <div class="notif-push-title" data-t="remind_title">تذكيراتي</div>
-        <p class="hint-text" data-t="remind_hint">بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.</p>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="train"><span data-t="remind_train">التمرين: قبل ميعاد الحصة بنص ساعة</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="meals"><span data-t="remind_meals">الأكل: في ميعاد كل وجبة</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">المية: 3 مرات في اليوم</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="sleep"><span data-t="remind_sleep">النوم: قبل ميعاد نومك بنص ساعة</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="bookings"><span data-t="remind_bookings">الحجوزات: يوم قبلها وصباح يومها</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="rehab"><span data-t="remind_rehab">التأهيل: مرة في اليوم لو ما خلّصتش تمارينك</span></label>
+        <p class="hint-text" data-t="remind_hint">تصلك في المواعيد المسجلة في «ملفي»، ولا يصلك شيء أثناء نومك.</p>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="train"><span data-t="remind_train">التمرين: قبل موعد الحصة بنصف ساعة</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="meals"><span data-t="remind_meals">الوجبات: في موعد كل وجبة</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">الماء: 3 مرات يوميًا</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="sleep"><span data-t="remind_sleep">النوم: قبل موعد نومك بنصف ساعة</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="bookings"><span data-t="remind_bookings">الحجوزات: قبلها بيوم وفي صباح يومها</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="rehab"><span data-t="remind_rehab">التأهيل: مرة يوميًا إذا لم تُنهِ تمارينك</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="tips"><span data-t="remind_tips">معلومة اليوم: معلومة صحية كل يوم</span></label>
         <p class="hint-text hidden" id="notif-remind-missing"></p>
       </div>
@@ -1960,7 +1960,7 @@
       <div class="tip-card hidden" id="tip-card">
         <div class="tip-head"><span class="tip-icon">💡</span><span class="tip-title" id="tip-title" data-t="tip_title">معلومة اليوم</span></div>
         <p class="tip-text" id="tip-text"></p>
-        <button type="button" class="link tip-more" id="tip-more" data-t="tip_more">معلومة كمان</button>
+        <button type="button" class="link tip-more" id="tip-more" data-t="tip_more">معلومة أخرى</button>
       </div>
       <!-- الصحاب والستوري -->
       <div class="soc-bar hidden" id="soc-bar"></div>
@@ -2650,7 +2650,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=41"></script>
+  <script type="module" src="app.js?v=42"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>
