@@ -783,6 +783,9 @@ const TEXT = {
     notif_push_btn: 'فعّل الإشعارات',
     notif_push_on: 'الإشعارات شغالة على الجهاز ده',
     remind_title: 'تذكيراتي',
+    tip_title: 'معلومة اليوم',
+    tip_more: 'معلومة كمان',
+    tip_extra: 'معلومة كمان',
     remind_hint: 'بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.',
     remind_train: 'التمرين: قبل ميعاد الحصة بنص ساعة',
     remind_meals: 'الأكل: في ميعاد كل وجبة',
@@ -3592,6 +3595,9 @@ const TEXT = {
     notif_push_btn: 'Turn on notifications',
     notif_push_on: 'Notifications are on for this device',
     remind_title: 'My reminders',
+    tip_title: 'Tip of the day',
+    tip_more: 'Another tip',
+    tip_extra: 'One more tip',
     remind_hint: 'They follow the times in “My profile”, and nothing comes while you sleep.',
     remind_train: 'Workout: 30 minutes before your session',
     remind_meals: 'Food: at each meal time',
@@ -12621,7 +12627,7 @@ function renderHomeSummary() {
 function renderClientHome() {
   /* كل جزء لوحده: لو جزء وقع ميوقفش الباقي (التحية والاسم كانوا بيقعوا معاه) */
   [renderFirst4, renderPushCompatHome, renderSquadHome, renderEngCard, renderSocBar,
-   renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck].forEach(function (fn) {
+   renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck, renderTipCard].forEach(function (fn) {
     try { fn(); } catch (error) { console.warn('home:', fn.name, error); }
   });
 }
@@ -33351,6 +33357,54 @@ document.getElementById('notif-push-btn').addEventListener('click', enablePush);
    ============================================================ */
 
 const REMIND_KINDS = ['train', 'meals', 'water', 'sleep', 'bookings', 'rehab', 'tips'];
+
+/* ============================================================
+   معلومة اليوم — مكتبة tips.json (نفس الملف اللي Apps Script
+   بيبعت منه الإشعار). كل يوم معلومة واحدة لكل العملاء بنفس الترتيب،
+   وزرار «معلومة كمان» بيجيب معلومة تانية عشوائية.
+   ============================================================ */
+
+let tipsLib = null;
+let tipShown = -1;
+
+function tipIndexFor(stamp, count) {
+  const d = new Date(String(stamp) + 'T12:00:00Z');
+  const n = isNaN(d) ? 0 : Math.floor(d.getTime() / 86400000);
+  return ((n % count) + count) % count;
+}
+
+async function loadTips() {
+  if (tipsLib) return tipsLib;
+  const res = await fetch('tips.json?v=1', { cache: 'no-cache' });
+  const body = await res.json();
+  tipsLib = (body && Array.isArray(body.tips)) ? body.tips.filter(function (x) { return x && x.ar; }) : [];
+  return tipsLib;
+}
+
+function showTip(index, extra) {
+  const tip = tipsLib[index];
+  if (!tip) return;
+  tipShown = index;
+  document.getElementById('tip-text').textContent = (lang === 'en' && tip.en) ? tip.en : tip.ar;
+  document.getElementById('tip-title').textContent = t(extra ? 'tip_extra' : 'tip_title');
+}
+
+async function renderTipCard() {
+  const card = document.getElementById('tip-card');
+  if (!card) return;
+  if (!clientEmail || currentProviderEmail) { card.classList.add('hidden'); return; }
+  try { await loadTips(); } catch (e) { tipsLib = []; }
+  if (!tipsLib.length) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  showTip(tipShown >= 0 ? tipShown : tipIndexFor(todayStamp, tipsLib.length), tipShown >= 0 && tipShown !== tipIndexFor(todayStamp, tipsLib.length));
+}
+
+document.getElementById('tip-more').addEventListener('click', function () {
+  if (!tipsLib || tipsLib.length < 2) return;
+  let next = tipShown;
+  while (next === tipShown) next = Math.floor(Math.random() * tipsLib.length);
+  showTip(next, true);
+});
 
 function remindPrefs() {
   const saved = (clientRecord && clientRecord.remind) || {};

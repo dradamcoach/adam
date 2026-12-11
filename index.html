@@ -23,7 +23,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=38">
+  <link rel="modulepreload" href="app.js?v=39">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -1934,6 +1934,12 @@
       <div class="sq-home hidden" id="squad-home"></div>
       <div class="eng-card hidden" id="eng-card"></div>
       <div class="eng-recap hidden" id="eng-recap"></div>
+      <!-- معلومة اليوم — من tips.json -->
+      <div class="tip-card hidden" id="tip-card">
+        <div class="tip-head"><span class="tip-icon">💡</span><span class="tip-title" id="tip-title" data-t="tip_title">معلومة اليوم</span></div>
+        <p class="tip-text" id="tip-text"></p>
+        <button type="button" class="link tip-more" id="tip-more" data-t="tip_more">معلومة كمان</button>
+      </div>
       <!-- الصحاب والستوري -->
       <div class="soc-bar hidden" id="soc-bar"></div>
       <!-- المسابقات + متجر النقط -->
@@ -2622,7 +2628,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=38"></script>
+  <script type="module" src="app.js?v=39"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js"></script>
   <script src="adam-explore.js"></script>
