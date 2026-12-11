@@ -98,7 +98,7 @@ function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,fal
 addEventListener('resize',size);
 const FIB_V="varying vec3 vObjPos;\n",FIB_F=`varying vec3 vObjPos;uniform vec3 fibAxis;uniform float fibAmt;`;
 /* شخصية ADAM: العضلات بلون جلد ADAM الناعم، ويمكن الرجوع لألوان التشريح */
-const SKC={head:'#cf9d76',neck:'#c99670',thorax:'#c58f68',abdomen:'#c99470',"vertebral column":'#bf8962',back:'#bf8962',pelvi:'#bd8760',shoulder:'#c9926a',"upper limb":'#c8936b',"lower limb":'#c18b64',other:'#c58f68'};
+const SKC={head:'#cfa089',neck:'#ca9a83',thorax:'#c6957d',abdomen:'#c9987f',"vertebral column":'#c08f78',back:'#c08f78',pelvi:'#be8d76',shoulder:'#c99880',"upper limb":'#c8977f',"lower limb":'#c3927a',other:'#c6957d'};
 let SKIN=true;try{SKIN=localStorage.getItem('adam3d-skin')!=='0'}catch(_){}
 function muscleMat(col,ax){
  const m=new THREE.MeshStandardMaterial({color:col,roughness:SKIN?0.42:0.52,metalness:0.0});m.userData.fib={value:SKIN?0.3:1};
