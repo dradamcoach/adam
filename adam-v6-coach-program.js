@@ -157,8 +157,8 @@
     name: 'يوم الأرجل',
     sections: [
       { key: 'warmup', label: 'إحماء', open: true, rows: [
-        { id: 'ex_band_pull_apart', ar: 'فتح الأستك للجانبين', en: 'Band pull apart', img: 'gifs/band-pull-apart.webp', sets: 2, reps: 15, rest: 45 },
-        { id: 'ex_band_external_rotation', ar: 'دوران خارجي بالأستك', en: 'Band external rotation', img: 'gifs/band-external-rotation.webp', sets: 2, reps: 15, rest: 45 }
+        { id: 'ex_band_pull_apart', ar: 'فتح الشريط المطاطي للجانبين', en: 'Band pull apart', img: 'gifs/band-pull-apart.webp', sets: 2, reps: 15, rest: 45 },
+        { id: 'ex_band_external_rotation', ar: 'دوران خارجي بالشريط المطاطي', en: 'Band external rotation', img: 'gifs/band-external-rotation.webp', sets: 2, reps: 15, rest: 45 }
       ] },
       { key: 'main', label: 'أساسي', open: true, rows: [
         { id: 'ex_romanian_deadlift', ar: 'الديدلفت الروماني', en: 'Romanian deadlift', img: 'gifs/romanian-deadlift.webp', sets: 4, reps: 6, rest: 120 },

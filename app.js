@@ -37,6 +37,7 @@ import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
+import { fushaAlt } from './library/ar-fusha.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
@@ -22713,7 +22714,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=11').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=12').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -34326,7 +34327,7 @@ var MUSCLE_TO_SUB = {
 var SUBCATS = {
   strength: { chest: ['صدر', 'Chest'], back: ['ضهر', 'Back'], shoulders: ['كتف', 'Shoulders'], biceps: ['باي', 'Biceps'], triceps: ['تراي', 'Triceps'], quads: ['فخذ أمامي', 'Quads'], hamstrings: ['خلفية', 'Hamstrings'], glutes: ['مؤخرة', 'Glutes'], calves: ['سمانة', 'Calves'], forearms: ['ساعد', 'Forearms'], neck: ['رقبة', 'Neck'] },
   functional: { push: ['دفع', 'Push'], pull: ['سحب', 'Pull'], squat: ['سكوات', 'Squat'], hinge: ['هينج', 'Hinge'], lunge: ['لانج', 'Lunge'], carry: ['حمل ومشي', 'Carry'], rotation: ['لف', 'Rotation'] },
-  conditioning: { running: ['جري', 'Running'], rowing: ['تجديف', 'Rowing'], skierg: ['SkiErg', 'SkiErg'], bike: ['عجلة', 'Bike'], sled: ['سلِد', 'Sled'], carries: ['حمل', 'Carries'], ropes: ['حبال', 'Ropes'], jump_rope: ['نط الحبل', 'Jump rope'], circuit: ['دواير', 'Circuits'], swim: ['سباحة', 'Swim'], walk: ['مشي', 'Walk'], crossfit: ['كروس فيت', 'CrossFit'], hyrox: ['هايروكس', 'HYROX'] },
+  conditioning: { running: ['جري', 'Running'], rowing: ['تجديف', 'Rowing'], skierg: ['SkiErg', 'SkiErg'], bike: ['عجلة', 'Bike'], sled: ['سلِد', 'Sled'], carries: ['حمل', 'Carries'], ropes: ['حبال', 'Ropes'], jump_rope: ['قفز الحبل', 'Jump rope'], circuit: ['دواير', 'Circuits'], swim: ['سباحة', 'Swim'], walk: ['مشي', 'Walk'], crossfit: ['كروس فيت', 'CrossFit'], hyrox: ['هايروكس', 'HYROX'] },
   mobility: { neck: ['رقبة', 'Neck'], thoracic: ['ضهر علوي', 'Thoracic'], shoulder: ['كتف', 'Shoulder'], hip: ['حوض', 'Hip'], ankle: ['كاحل', 'Ankle'], spine: ['عمود فقري', 'Spine'], stretching: ['إطالة', 'Stretching'] },
   warmup: { general: ['عام', 'General'], activation: ['تنشيط', 'Activation'], dynamic: ['ديناميكي', 'Dynamic'] },
   core: { anti_extension: ['ضد الانحناء لورا', 'Anti-extension'], anti_rotation: ['ضد اللف', 'Anti-rotation'], anti_lateral: ['ضد الميل', 'Anti-lateral'], flexion: ['ثني', 'Flexion'], rotation: ['لف', 'Rotation'], stability: ['ثبات', 'Stability'] },
@@ -34423,7 +34424,10 @@ function libQueryTokens(term) {
     const group = LIB_SYNONYMS.filter(function (g) {
       return g.some(function (w) { const n = normAr(w); return n === token || (token.length >= 3 && n.indexOf(token) === 0); });
     })[0];
-    return group ? [token].concat(group.map(normAr)) : [token];
+    const alts = group ? [token].concat(group.map(normAr)) : [token];
+    // الكلمة العامية القديمة (نايم، الأستك...) تلاقي الاسم الجديد بالفصحى
+    const fa = fushaAlt(token); if (fa) alts.push(normAr(fa));
+    return alts;
   });
 }
 
@@ -34546,7 +34550,7 @@ function rebuildLibraryData() {
 
 function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
-  extraLibPromise = import('./library/exercises-index.js?v=f6').then(function (mod) {
+  extraLibPromise = import('./library/exercises-index.js?v=f7').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
     trDict = null;

@@ -23,6 +23,7 @@ const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA);
 import { foodArt } from './food-art.js?v=2';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=2';
+import { arHit, fushaQuery } from './library/ar-fusha.js';
 
 const FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 const FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
@@ -696,7 +697,7 @@ function planManual(el) {
   const paint = () => {
     const k = q.value.trim().toLowerCase();
     let list = exAll.filter((e) => e.category === 'strength' || !e.category);
-    if (k) list = exAll.filter((e) => (String(e.name && e.name.ar || '') + ' ' + String(e.name && e.name.en || '')).toLowerCase().indexOf(k) !== -1);
+    if (k) list = exAll.filter((e) => arHit(String(e.name && e.name.ar || '') + ' ' + String(e.name && e.name.en || ''), k));
     list = list.slice(0, 30);
     res.innerHTML = list.map((e) => '<button type="button" class="ap-ex" data-madd="' + esc(e.id) + '"><span>' + esc(nameOf(e.name)) + '</span><em>+ ' + esc(L('أضف', 'Add')) + '</em></button>').join('') || '<div class="ap-note">' + esc(L('لا توجد نتيجة', 'No results')) + '</div>';
     $$('[data-madd]', res).forEach((b) => b.addEventListener('click', () => {
@@ -1473,9 +1474,9 @@ async function viewStretchDetail(body, r) {
 /* ================================================================ محطات + جروب + جلسة جماعية بلينك */
 const CIRC_PRE = [
   { id: 'p_full', pre: true, name: { ar: 'محطات جسم كامل (وزن الجسم)', en: 'Full-body stations (bodyweight)' }, work: 40, rest: 20, rounds: 3, rrest: 60,
-    st: [{ n: { ar: 'سكوات', en: 'Squats' } }, { n: { ar: 'ضغط', en: 'Push-ups' } }, { n: { ar: 'نطّ جاك', en: 'Jumping jacks' } }, { n: { ar: 'اندفاع بالتبادل', en: 'Alternating lunges' } }, { n: { ar: 'بلانك', en: 'Plank' } }, { n: { ar: 'تسلّق الجبل', en: 'Mountain climbers' } }, { n: { ar: 'جسر الأرداف', en: 'Glute bridge' } }, { n: { ar: 'بيربي', en: 'Burpees' } }] },
+    st: [{ n: { ar: 'سكوات', en: 'Squats' } }, { n: { ar: 'ضغط', en: 'Push-ups' } }, { n: { ar: 'قفز جاك', en: 'Jumping jacks' } }, { n: { ar: 'اندفاع بالتبادل', en: 'Alternating lunges' } }, { n: { ar: 'بلانك', en: 'Plank' } }, { n: { ar: 'تسلّق الجبل', en: 'Mountain climbers' } }, { n: { ar: 'جسر الأرداف', en: 'Glute bridge' } }, { n: { ar: 'بيربي', en: 'Burpees' } }] },
   { id: 'p_cardio', pre: true, name: { ar: 'كارديو جماعي', en: 'Group cardio' }, work: 45, rest: 15, rounds: 4, rrest: 60,
-    st: [{ n: { ar: 'ركبة عالية', en: 'High knees' } }, { n: { ar: 'ركل الأرداف', en: 'Butt kicks' } }, { n: { ar: 'نطّ جانبي (سكيتر)', en: 'Skater jumps' } }, { n: { ar: 'ملاكمة في الهواء', en: 'Shadow boxing' } }, { n: { ar: 'نطّ الحبل', en: 'Jump rope' } }, { n: { ar: 'خطوات سريعة', en: 'Fast feet' } }] },
+    st: [{ n: { ar: 'ركبة عالية', en: 'High knees' } }, { n: { ar: 'ركل الأرداف', en: 'Butt kicks' } }, { n: { ar: 'قفز جانبي (سكيتر)', en: 'Skater jumps' } }, { n: { ar: 'ملاكمة في الهواء', en: 'Shadow boxing' } }, { n: { ar: 'قفز الحبل', en: 'Jump rope' } }, { n: { ar: 'خطوات سريعة', en: 'Fast feet' } }] },
   { id: 'p_gym', pre: true, name: { ar: 'محطات جيم', en: 'Gym stations' }, work: 45, rest: 15, rounds: 3, rrest: 90,
     st: [{ n: { ar: 'ضغط دمبل', en: 'Dumbbell press' } }, { n: { ar: 'سحب كابل', en: 'Cable row' } }, { n: { ar: 'سكوات جوبلت', en: 'Goblet squat' } }, { n: { ar: 'رفرفة جانبي', en: 'Lateral raise' } }, { n: { ar: 'رومانيان ديدلفت', en: 'Romanian deadlift' } }, { n: { ar: 'تجديف ماكينة', en: 'Rowing machine' } }] }
 ];
@@ -1592,7 +1593,7 @@ function viewCircEdit(body) {
   const q = $('#ce-search', body), res = $('#ce-res', body);
   const paint = () => {
     const k = q.value.trim().toLowerCase(); const pool = libEx || exAll;
-    let list = k ? pool.filter((e) => (String(e.name && e.name.ar || '') + ' ' + String(e.name && e.name.en || '')).toLowerCase().indexOf(k) !== -1) : [];
+    let list = k ? pool.filter((e) => arHit(String(e.name && e.name.ar || '') + ' ' + String(e.name && e.name.en || ''), k)) : [];
     list = list.slice(0, 20);
     res.innerHTML = list.map((e, i) => '<button type="button" class="ap-ex" data-cadd="' + i + '"><span>' + esc(nameOf(e.name)) + '</span><em>+ ' + esc(L('أضف', 'Add')) + '</em></button>').join('');
     $$('[data-cadd]', res).forEach((b) => b.addEventListener('click', () => { const e = list[Number(b.dataset.cadd)]; addSt({ id: e.id, n: { ar: (e.name && e.name.ar) || '', en: (e.name && e.name.en) || '' } }); }));
@@ -1757,7 +1758,7 @@ function bioExSearch(body) {
   const q = $('#bio-exq', body), res = $('#bio-exres', body);
   const paint = () => {
     const k = norm(q.value).trim(); const pool = libEx || exAll;
-    const list = k ? pool.filter((e) => norm((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || '')).indexOf(k) !== -1).slice(0, 30) : pool.filter((e) => e.category === 'strength').slice(0, 14);
+    const list = k ? pool.filter((e) => arHit((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || ''), k)).slice(0, 30) : pool.filter((e) => e.category === 'strength').slice(0, 14);
     res.innerHTML = '<div class="ap-card">' + (list.map(exRow).join('') || '<div class="ap-note">' + esc(L('لا توجد نتيجة', 'No results')) + '</div>') + '</div>';
     $$('[data-bex]', res).forEach((x) => x.addEventListener('click', () => bioNav({ k: 'ex', id: x.dataset.bex })));
   };
@@ -1922,7 +1923,9 @@ function viewSearch(body) {
     const q = norm(st.q).trim();
     if (q.length < 2) { res.innerHTML = '<div class="ap-note">' + esc(L('اكتب حرفين على الأقل. ستجد التمارين والطعام والوصفات والرحلات والتحديات والمفاصل والإصابات والمقالات الطبية وأقسام التطبيق.', 'Type at least two letters. You will find exercises, foods, recipes, journeys, challenges, joints, injuries, medical articles and app sections.')) + '</div>'; return; }
     const toks = q.split(/\s+/);
-    const match = (hay) => { const h = norm(hay); return toks.every((t) => h.indexOf(t) !== -1) ? h.indexOf(toks[0]) : -1; };
+    /* الكلمات العامية القديمة في أسماء التمارين (نايم، الأستك...) تلاقي الاسم الجديد بالفصحى */
+    const ftoks = norm(fushaQuery(st.q)).trim().split(/\s+/).filter(Boolean);
+    const match = (hay) => { const h = norm(hay); if (toks.every((t) => h.indexOf(t) !== -1)) return h.indexOf(toks[0]); return ftoks.length && ftoks.every((t) => h.indexOf(t) !== -1) ? h.indexOf(ftoks[0]) : -1; };
     const groups = {};
     gsIdx.forEach((it) => { const s = match(it.ar + ' ' + it.en + ' ' + it.kw); if (s >= 0) (groups[it.g] = groups[it.g] || []).push({ s: s, it: it }); });
     const exs = (libEx || []).map((e) => { const s = match((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.equipment ? tl(EQL, e.equipment) : '')); return s >= 0 ? { s: s, it: { g: 'ex', ar: nameOf(e.name), en: nameOf(e.name), sub: tl(CATL, e.category), act: () => openExercise(e.id), id: e.id } } : null; }).filter(Boolean);
@@ -2262,7 +2265,7 @@ let libEx = null, libMedia = {}, libPromise = null, tplAll = SPORT_TEMPLATES.sli
 function loadLib() {
   if (libEx) return Promise.resolve();
   if (libPromise) return libPromise;
-  libPromise = import('./library/exercises-index.js?v=f6').then((m) => {
+  libPromise = import('./library/exercises-index.js?v=f7').then((m) => {
     libMedia = m.LOCAL_MEDIA || {};
     const seen = {}, out = [];
     (m.EXERCISE_INDEX || []).forEach((r) => { seen[r.id] = 1; out.push({ id: r.id, name: r.n, category: r.c, primaryMuscles: r.pm || [], equipment: r.e, m: r.m || (libMedia[r.id] ? libMedia[r.id][0] : '') }); });
@@ -2317,7 +2320,7 @@ function paintEx(el) {
     if (sub.cat && e.category !== sub.cat) return false;
     if (sub.mus && (e.primaryMuscles || []).indexOf(sub.mus) === -1) return false;
     if (sub.eqp && e.equipment !== sub.eqp) return false;
-    if (q) { const nm = ((e.name && e.name.ar) || '') + ' ' + ((e.name && e.name.en) || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.primaryMuscles || []).join(' '); if (nm.toLowerCase().indexOf(q) === -1) return false; }
+    if (q) { const nm = ((e.name && e.name.ar) || '') + ' ' + ((e.name && e.name.en) || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.primaryMuscles || []).join(' '); if (!arHit(nm, q)) return false; }
     return true;
   });
   const n = sub.n || 30;

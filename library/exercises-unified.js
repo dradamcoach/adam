@@ -1557,7 +1557,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_jump_rope",
-  "ar": "نط الحبل",
+  "ar": "قفز الحبل",
   "en": "Jump Rope",
   "cat": "cardio",
   "sub": "",
@@ -2263,7 +2263,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_jump_rope_alternate_foot_step",
-  "ar": "نط الحبل بتبديل القدمين",
+  "ar": "قفز الحبل بتبديل القدمين",
   "en": "Jump Rope Alternate-Foot Step",
   "cat": "conditioning",
   "sub": "jump_rope",
@@ -2285,7 +2285,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_jump_rope_basic_bounce",
-  "ar": "نط الحبل الأساسي",
+  "ar": "قفز الحبل الأساسي",
   "en": "Jump Rope Basic Bounce",
   "cat": "conditioning",
   "sub": "jump_rope",
@@ -2307,7 +2307,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_jump_rope_high_knees",
-  "ar": "نط الحبل مع رفع الركبة",
+  "ar": "قفز الحبل مع رفع الركبة",
   "en": "Jump Rope High Knees",
   "cat": "conditioning",
   "sub": "jump_rope",
@@ -2330,7 +2330,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_jump_rope_intervals",
-  "ar": "فترات نط الحبل",
+  "ar": "فترات قفز الحبل",
   "en": "Jump Rope Intervals",
   "cat": "conditioning",
   "sub": "",
@@ -2398,7 +2398,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_overhead_carry",
-  "ar": "مشي بالوزن فوق الراس",
+  "ar": "مشي بالوزن فوق الرأس",
   "en": "Overhead Carry",
   "cat": "conditioning",
   "sub": "carries",
@@ -2681,7 +2681,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_sled_overhead_backward_walk",
-  "ar": "مشي خلفي بالزلاجة والوزن فوق الراس",
+  "ar": "مشي خلفي بالزلاجة والوزن فوق الرأس",
   "en": "Sled Overhead Backward Walk",
   "cat": "conditioning",
   "sub": "sled",
@@ -3667,7 +3667,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_crunch_hands_overhead",
-  "ar": "كرانش والإيدين فوق الراس",
+  "ar": "كرانش واليدين فوق الرأس",
   "en": "Crunch - Hands Overhead",
   "cat": "core",
   "sub": "flexion",
@@ -3707,7 +3707,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_decline_crunch",
-  "ar": "كرانش على بنش مائل لتحت",
+  "ar": "كرانش على بنش مائل للأسفل",
   "en": "Decline Crunch",
   "cat": "core",
   "sub": "flexion",
@@ -3726,7 +3726,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_decline_oblique_crunch",
-  "ar": "كرانش جانبي على بنش مائل لتحت",
+  "ar": "كرانش جانبي على بنش مائل للأسفل",
   "en": "Decline Oblique Crunch",
   "cat": "core",
   "sub": "rotation",
@@ -3745,7 +3745,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_decline_reverse_crunch",
-  "ar": "ريفرس كرانش على بنش مائل لتحت",
+  "ar": "ريفرس كرانش على بنش مائل للأسفل",
   "en": "Decline Reverse Crunch",
   "cat": "core",
   "sub": "flexion",
@@ -3766,7 +3766,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_decline_sit_up",
-  "ar": "طلوع بطن على بنش مائل للأسفل",
+  "ar": "صعود بطن على بنش مائل للأسفل",
   "en": "Decline Sit-up",
   "cat": "core",
   "sub": "flexion",
@@ -3915,7 +3915,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_half_kneeling_cable_lift",
-  "ar": "كيبل ليفت نص ركوع",
+  "ar": "كيبل ليفت نصف ركوع",
   "en": "Half-Kneeling Cable Lift",
   "cat": "core",
   "sub": "rotation",
@@ -4306,7 +4306,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_lying_windshield_wiper",
-  "ar": "مساحات العربية على الأرض",
+  "ar": "مساحات السيارة على الأرض",
   "en": "Lying Windshield Wiper",
   "cat": "core",
   "sub": "rotation",
@@ -4455,7 +4455,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_pallof_press_with_overhead_reach",
-  "ar": "بالوف بريس مع رفع فوق الراس",
+  "ar": "بالوف بريس مع رفع فوق الرأس",
   "en": "Pallof Press with Overhead Reach",
   "cat": "core",
   "sub": "anti_rotation",
@@ -4544,7 +4544,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_plank_up_down",
-  "ar": "بلانك طالع نازل",
+  "ar": "بلانك صعودًا ونزولًا",
   "en": "Plank Up-Down",
   "cat": "core",
   "sub": "stability",
@@ -4611,7 +4611,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_stationary_abdominal_draw_in",
-  "ar": "شفط البطن على الإيدين والركب",
+  "ar": "شفط البطن على اليدين والركب",
   "en": "Quadruped Abdominal Draw-In",
   "cat": "core",
   "sub": "stability",
@@ -5080,7 +5080,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_standing_rope_crunch",
-  "ar": "كرانش بالحبل واقف",
+  "ar": "كرانش بالحبل واقفًا",
   "en": "Standing Rope Crunch",
   "cat": "core",
   "sub": "flexion",
@@ -5124,7 +5124,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_stir_the_pot",
-  "ar": "تقليب الحلة على الكرة",
+  "ar": "تقليب القدر على الكرة",
   "en": "Stir the Pot",
   "cat": "core",
   "sub": "anti_extension",
@@ -5146,7 +5146,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_suitcase_hold",
-  "ar": "ثبات الشنطة",
+  "ar": "ثبات الحقيبة",
   "en": "Suitcase Hold",
   "cat": "core",
   "sub": "anti_lateral",
@@ -5446,7 +5446,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_double_under",
-  "ar": "دابل أندر (نطتين)",
+  "ar": "دابل أندر (قفزتين)",
   "en": "Double Under",
   "cat": "crossfit",
   "sub": "",
@@ -5861,7 +5861,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_hyrox_lunges",
-  "ar": "هايروكس 7: لانجز بشنطة رمل 100م",
+  "ar": "هايروكس 7: لانجز بحقيبة رمل 100م",
   "en": "HYROX 7: Sandbag Lunges 100m",
   "cat": "hyrox",
   "sub": "",
@@ -5952,7 +5952,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_band_pass_through",
-  "ar": "تمرير الأستك فوق الراس",
+  "ar": "تمرير الشريط المطاطي فوق الرأس",
   "en": "Band Pass-Through",
   "cat": "mobility",
   "sub": "shoulder",
@@ -5974,7 +5974,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_banded_ankle_dorsiflexion_mobilization",
-  "ar": "تحريك الكاحل بالأستك",
+  "ar": "تحريك الكاحل بالشريط المطاطي",
   "en": "Banded Ankle Dorsiflexion Mobilization",
   "cat": "mobility",
   "sub": "ankle",
@@ -5993,7 +5993,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_bench_thoracic_extension_stretch",
-  "ar": "إطالة أعلى الضهر على البنش",
+  "ar": "إطالة أعلى الظهر على البنش",
   "en": "Bench Thoracic Extension Stretch",
   "cat": "mobility",
   "sub": "thoracic",
@@ -6122,7 +6122,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_couch_stretch",
-  "ar": "إطالة الكنبة",
+  "ar": "إطالة الأريكة",
   "en": "Couch Stretch",
   "cat": "mobility",
   "sub": "hip",
@@ -6208,7 +6208,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_foam_roller_thoracic_extension",
-  "ar": "فرد أعلى الضهر على الفوم رولر",
+  "ar": "فرد أعلى الظهر على الفوم رولر",
   "en": "Foam Roller Thoracic Extension",
   "cat": "mobility",
   "sub": "thoracic",
@@ -6273,7 +6273,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_knee_to_wall_ankle_mobilization",
-  "ar": "تحريك الكاحل بالركبة على الحيطة",
+  "ar": "تحريك الكاحل بالركبة على الحائط",
   "en": "Knee-to-Wall Ankle Mobilization",
   "cat": "mobility",
   "sub": "ankle",
@@ -6292,7 +6292,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_kneeling_shin_stretch",
-  "ar": "إطالة القصبة وانت راكع",
+  "ar": "إطالة القصبة جاثيًا",
   "en": "Kneeling Shin Stretch",
   "cat": "mobility",
   "sub": "ankle",
@@ -6524,7 +6524,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_supine_spinal_twist",
-  "ar": "لف العمود الفقري على الضهر",
+  "ar": "لف العمود الفقري على الظهر",
   "en": "Supine Spinal Twist",
   "cat": "mobility",
   "sub": "spine",
@@ -6589,7 +6589,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_towel_shoulder_internal_rotation_stretch",
-  "ar": "إطالة الكتف الداخلية بالفوطة",
+  "ar": "إطالة الكتف الداخلية بالمنشفة",
   "en": "Towel Shoulder Internal Rotation Stretch",
   "cat": "mobility",
   "sub": "shoulder",
@@ -6630,7 +6630,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_wall_slides",
-  "ar": "زحلقة الذراعين على الحيطة",
+  "ar": "انزلاق الذراعين على الحائط",
   "en": "Wall Slides",
   "cat": "mobility",
   "sub": "shoulder",
@@ -6747,7 +6747,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_countermovement_jump",
-  "ar": "نطة رأسية بحركة عكسية",
+  "ar": "قفزة رأسية بحركة عكسية",
   "en": "Countermovement Jump",
   "cat": "plyometrics",
   "sub": "jumps",
@@ -6885,7 +6885,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_lateral_bound_and_stick",
-  "ar": "نطة جانبية مع ثبات",
+  "ar": "قفزة جانبية مع ثبات",
   "en": "Lateral Bound and Stick",
   "cat": "plyometrics",
   "sub": "bounds",
@@ -6977,7 +6977,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_medicine_ball_overhead_backward_throw",
-  "ar": "رمية خلفية فوق الراس بالكرة الطبية",
+  "ar": "رمية خلفية فوق الرأس بالكرة الطبية",
   "en": "Medicine Ball Overhead Backward Throw",
   "cat": "plyometrics",
   "sub": "throws",
@@ -7138,7 +7138,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_seated_box_jump",
-  "ar": "بوكس جامب من القعدة",
+  "ar": "بوكس جامب من الجلسة",
   "en": "Seated Box Jump",
   "cat": "plyometrics",
   "sub": "jumps",
@@ -7161,7 +7161,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_single_leg_forward_hop_and_stick",
-  "ar": "هوب لقدام على رجل مع ثبات",
+  "ar": "هوب للأمام على رجل مع ثبات",
   "en": "Single-Leg Forward Hop and Stick",
   "cat": "plyometrics",
   "sub": "hops",
@@ -7371,7 +7371,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_assisted_pull_up_or_lat_pulldown",
-  "ar": "عقلة بمساعدة أو سحب لتحت",
+  "ar": "عقلة بمساعدة أو سحب للأسفل",
   "en": "Assisted pull-up or lat pulldown",
   "cat": "rehab",
   "sub": "shoulder",
@@ -7516,7 +7516,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_eversion",
-  "ar": "عكس القدم للخارج بالأستك",
+  "ar": "عكس القدم للخارج بالشريط المطاطي",
   "en": "Band eversion",
   "cat": "rehab",
   "sub": "ankle",
@@ -7535,7 +7535,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_external_rotation_at_90_abduction",
-  "ar": "دوران خارجي بالأستك على 90 درجة",
+  "ar": "دوران خارجي بالشريط المطاطي على 90 درجة",
   "en": "Band external rotation at 90° abduction",
   "cat": "rehab",
   "sub": "shoulder",
@@ -7554,7 +7554,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_face_pull",
-  "ar": "سحب الأستك للوش (فيس بول)",
+  "ar": "سحب الشريط المطاطي نحو الوجه (فيس بول)",
   "en": "Band face pull",
   "cat": "rehab",
   "sub": "shoulder",
@@ -7573,7 +7573,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_hamstring_curl",
-  "ar": "ثني الركبة بالأستك",
+  "ar": "ثني الركبة بالشريط المطاطي",
   "en": "Band hamstring curl",
   "cat": "rehab",
   "sub": "other",
@@ -7590,7 +7590,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_internal_rotation",
-  "ar": "دوران داخلي بالأستك",
+  "ar": "دوران داخلي بالشريط المطاطي",
   "en": "Band internal rotation",
   "cat": "rehab",
   "sub": "shoulder",
@@ -7609,7 +7609,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_inversion_eversion",
-  "ar": "قلب وعكس القدم بالأستك",
+  "ar": "قلب وعكس القدم بالشريط المطاطي",
   "en": "Band inversion/eversion",
   "cat": "rehab",
   "sub": "ankle",
@@ -7626,7 +7626,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_row",
-  "ar": "تجديف بالأستك",
+  "ar": "تجديف بالشريط المطاطي",
   "en": "Band row",
   "cat": "rehab",
   "sub": "shoulder",
@@ -7645,7 +7645,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_thumb_abduction",
-  "ar": "إبعاد الإبهام بالأستك",
+  "ar": "إبعاد الإبهام بالشريط المطاطي",
   "en": "Band thumb abduction",
   "cat": "rehab",
   "sub": "wrist",
@@ -7664,7 +7664,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_band_thumb_extension",
-  "ar": "فرد الإبهام بالأستك",
+  "ar": "فرد الإبهام بالشريط المطاطي",
   "en": "Band thumb extension",
   "cat": "rehab",
   "sub": "wrist",
@@ -7683,7 +7683,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_banded_ankle_eversion",
-  "ar": "لف القدم للخارج بالأستك",
+  "ar": "لف القدم للخارج بالشريط المطاطي",
   "en": "Banded Ankle Eversion",
   "cat": "rehab",
   "sub": "ankle",
@@ -7702,7 +7702,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_banded_terminal_knee_extension",
-  "ar": "فرد الركبة الأخير بالأستك",
+  "ar": "فرد الركبة الأخير بالشريط المطاطي",
   "en": "Banded Terminal Knee Extension",
   "cat": "rehab",
   "sub": "knee",
@@ -7990,7 +7990,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_deep_neck_flexor_head_lift",
-  "ar": "رفع الراس لعضلات الرقبة العميقة",
+  "ar": "رفع الرأس لعضلات الرقبة العميقة",
   "en": "Deep Neck Flexor Head Lift",
   "cat": "rehab",
   "sub": "neck",
@@ -8119,7 +8119,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_eccentric_heel_drop",
-  "ar": "نزول الكعب البطيء من على سلمة",
+  "ar": "نزول الكعب البطيء من على درجة",
   "en": "Eccentric Heel Drop",
   "cat": "rehab",
   "sub": "achilles",
@@ -8250,7 +8250,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_finger_extension_against_band",
-  "ar": "فرد الأصابع ضد أستك",
+  "ar": "فرد الأصابع ضد شريط مطاطي",
   "en": "Finger extension against band",
   "cat": "rehab",
   "sub": "wrist",
@@ -8339,7 +8339,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_four_way_band_ankle_strengthening",
-  "ar": "تقوية الكاحل بالأستك في 4 اتجاهات",
+  "ar": "تقوية الكاحل بالشريط المطاطي في 4 اتجاهات",
   "en": "Four-way band ankle strengthening",
   "cat": "rehab",
   "sub": "ankle",
@@ -8701,7 +8701,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_heavier_band_eversion",
-  "ar": "عكس القدم للخارج بأستك أقوى",
+  "ar": "عكس القدم للخارج بشريط مطاطي أقوى",
   "en": "Heavier band eversion",
   "cat": "rehab",
   "sub": "ankle",
@@ -8792,7 +8792,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_heel_to_toe_walk",
-  "ar": "المشي كعب لصباع",
+  "ar": "المشي كعب للأصابع",
   "en": "Heel-to-Toe Walk",
   "cat": "rehab",
   "sub": "balance",
@@ -8908,7 +8908,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_incline_dumbbell_curl_moderate_load",
-  "ar": "ثني الكوع على بنش مايل (إنكلاين كيرل) بحمل متوسط",
+  "ar": "ثني الكوع على بنش مائل (إنكلاين كيرل) بحمل متوسط",
   "en": "Incline dumbbell curl, moderate load",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9006,7 +9006,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_isometric_elbow_flexion_elbow_at_the_side",
-  "ar": "ثبات ثني الكوع (إيزومتري) والكوع جنب الجسم",
+  "ar": "ثبات ثني الكوع (إيزومتري) والكوع جانب الجسم",
   "en": "Isometric elbow flexion, elbow at the side",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9044,7 +9044,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_isometric_external_rotation_against_a_wall",
-  "ar": "دوران الكتف للخارج إيزومتري على الحيطة",
+  "ar": "دوران الكتف للخارج إيزومتري على الحائط",
   "en": "Isometric external rotation against a wall",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9249,7 +9249,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_isometric_supination_hold",
-  "ar": "ثبات لف الساعد لفوق (إيزومتري)",
+  "ar": "ثبات لف الساعد للأعلى (إيزومتري)",
   "en": "Isometric supination hold",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9359,7 +9359,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_lifting_and_holding_technique_practice",
-  "ar": "تدريب على طريقة شيل ومسك صحيحة",
+  "ar": "تدريب على طريقة شيل وإمساك صحيحة",
   "en": "Lifting and holding technique practice",
   "cat": "rehab",
   "sub": "wrist",
@@ -9596,7 +9596,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_light_skipping",
-  "ar": "حبل نط خفيف",
+  "ar": "حبل قفز خفيف",
   "en": "Light skipping",
   "cat": "rehab",
   "sub": "ankle",
@@ -9664,7 +9664,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_light_to_moderate_dumbbell_overhead_pres",
-  "ar": "ضغط دمبل فوق الراس بحمل خفيف لمتوسط",
+  "ar": "ضغط دمبل فوق الرأس بحمل خفيف لمتوسط",
   "en": "Light-to-moderate dumbbell overhead press",
   "cat": "rehab",
   "sub": "shoulder",
@@ -9827,7 +9827,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_medicine_ball_wall_throw",
-  "ar": "رمي كورة طبية على الحيطة",
+  "ar": "رمي كرة طبية على الحائط",
   "en": "Medicine ball wall throw",
   "cat": "rehab",
   "sub": "shoulder",
@@ -10262,7 +10262,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_prone_lying_progressing_to_prone_on_elbow_if_easing",
-  "ar": "نوم على البطن ثم على الكوعين (لو بيريّح)",
+  "ar": "نوم على البطن ثم على الكوعين (إن كان مريحًا)",
   "en": "Prone lying progressing to prone on elbows (if easing)",
   "cat": "rehab",
   "sub": "lower_back",
@@ -10394,7 +10394,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_quadruped_thoracic_rotation",
-  "ar": "لف الظهر على الركب والإيدين",
+  "ar": "لف الظهر على الركب واليدين",
   "en": "Quadruped thoracic rotation",
   "cat": "rehab",
   "sub": "back",
@@ -10566,7 +10566,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_serratus_wall_slide",
-  "ar": "انزلاق السيراتس على الحيطة",
+  "ar": "انزلاق السيراتس على الحائط",
   "en": "Serratus Wall Slide",
   "cat": "rehab",
   "sub": "shoulder",
@@ -10643,7 +10643,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_short_hill_repeat",
-  "ar": "طلوع منحدر قصير",
+  "ar": "صعود منحدر قصير",
   "en": "Short hill repeats",
   "cat": "rehab",
   "sub": "hip",
@@ -10679,7 +10679,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_side_lying_external_rotation",
-  "ar": "دوران خارجي على الجنب بالدمبل",
+  "ar": "دوران خارجي على الجانب بالدمبل",
   "en": "Side-Lying External Rotation",
   "cat": "rehab",
   "sub": "shoulder",
@@ -10718,7 +10718,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_side_lying_open_book",
-  "ar": "فتح الكتاب على الجنب",
+  "ar": "فتح الكتاب على الجانب",
   "en": "Side-lying open book",
   "cat": "rehab",
   "sub": "back",
@@ -10986,7 +10986,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_slightly_increased_step_rate",
-  "ar": "زيادة وتيرة الخطوة شوية",
+  "ar": "زيادة وتيرة الخطوة قليلًا",
   "en": "Slightly increased step rate",
   "cat": "rehab",
   "sub": "knee",
@@ -11130,7 +11130,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_sport_or_work_specific_drill",
-  "ar": "تدريب خاص بالرياضة أو الشغل",
+  "ar": "تدريب خاص بالرياضة أو العمل",
   "en": "Sport- or work-specific drills",
   "cat": "rehab",
   "sub": "elbow",
@@ -11166,7 +11166,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_standing_hip_hike",
-  "ar": "رفع الحوض واقف على سلمة",
+  "ar": "رفع الحوض واقفًا على درجة",
   "en": "Standing Hip Hike",
   "cat": "rehab",
   "sub": "hip",
@@ -11188,7 +11188,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_standing_weight_shift_as_permitted",
-  "ar": "نقل الوزن وأنت واقف (حسب المسموح)",
+  "ar": "نقل الوزن واقفًا (حسب المسموح)",
   "en": "Standing weight shifts (as permitted)",
   "cat": "rehab",
   "sub": "ankle",
@@ -11296,7 +11296,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_straight_leg_raise",
-  "ar": "رفع الرجل مفرودة",
+  "ar": "رفع الرجل ممدودة",
   "en": "Straight Leg Raise",
   "cat": "rehab",
   "sub": "knee",
@@ -11335,7 +11335,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_supine_head_lift_with_chin_tuck",
-  "ar": "ثني الرأس الخفيف وأنت نايم مع رفع الرأس",
+  "ar": "ثني الرأس الخفيف مستلقيًا مع رفع الرأس",
   "en": "Supine head lift with chin tuck",
   "cat": "rehab",
   "sub": "neck",
@@ -11354,7 +11354,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_supine_pelvic_tilt",
-  "ar": "إمالة الحوض على الضهر",
+  "ar": "إمالة الحوض على الظهر",
   "en": "Supine Pelvic Tilt",
   "cat": "rehab",
   "sub": "spine",
@@ -11413,7 +11413,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_tandem_stance_hold",
-  "ar": "الوقوف بقدم قدام التانية",
+  "ar": "الوقوف بقدم أمام الأخرى",
   "en": "Tandem Stance Hold",
   "cat": "rehab",
   "sub": "balance",
@@ -11526,7 +11526,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_towel_scrunch",
-  "ar": "سحب الفوطة بصوابع القدم",
+  "ar": "سحب المنشفة بأصابع القدم",
   "en": "Towel Scrunch",
   "cat": "rehab",
   "sub": "foot",
@@ -11545,7 +11545,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_towel_assisted_upper_cervical_rotation_once_taught_by_clinician",
-  "ar": "دوران الرقبة العلوية بالفوطة (بعد تعليم المعالج)",
+  "ar": "دوران الرقبة العلوية بالمنشفة (بعد تعليم المعالج)",
   "en": "Towel-assisted upper cervical rotation (once taught by clinician)",
   "cat": "rehab",
   "sub": "neck",
@@ -11687,7 +11687,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_wall_slide_squat",
-  "ar": "سكوات انزلاق على الحيطة",
+  "ar": "سكوات انزلاق على الحائط",
   "en": "Wall Slide Squat",
   "cat": "rehab",
   "sub": "knee",
@@ -11727,7 +11727,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "rt_work_micro_break_routine",
-  "ar": "روتين استراحة أثناء الشغل",
+  "ar": "روتين استراحة أثناء العمل",
   "en": "Work micro-break routine",
   "cat": "rehab",
   "sub": "wrist",
@@ -11966,7 +11966,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_agility_ladder_single_leg_hops",
-  "ar": "سلم الرشاقة - نط على رجل",
+  "ar": "سلم الرشاقة - قفز على رجل",
   "en": "Agility Ladder — Single-Leg Hops",
   "cat": "speed",
   "sub": "ladder",
@@ -12010,7 +12010,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_backpedal_to_sprint",
-  "ar": "رجوع لورا ثم سبرنت",
+  "ar": "رجوع للخلف ثم سبرنت",
   "en": "Backpedal-to-Sprint",
   "cat": "speed",
   "sub": "change_of_direction",
@@ -12101,7 +12101,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_flying_sprint",
-  "ar": "سبرنت طاير",
+  "ar": "سبرنت طائر",
   "en": "Flying Sprint",
   "cat": "speed",
   "sub": "max_speed",
@@ -12171,7 +12171,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_mirror_drill",
-  "ar": "تمرين المراية",
+  "ar": "تمرين المرآة",
   "en": "Mirror Drill",
   "cat": "speed",
   "sub": "reaction",
@@ -12769,7 +12769,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_calf_raises_with_band",
-  "ar": "سمانة بالأستك",
+  "ar": "سمانة بالشريط المطاطي",
   "en": "Band Calf Raise",
   "cat": "strength",
   "sub": "calves",
@@ -12788,7 +12788,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_crossover_with_bands",
-  "ar": "تفتيح صدر بالأستك",
+  "ar": "تفتيح صدر بالشريط المطاطي",
   "en": "Band Chest Fly",
   "cat": "strength",
   "sub": "chest",
@@ -12810,7 +12810,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_band_external_rotation",
-  "ar": "دوران خارجي بالأستك",
+  "ar": "دوران خارجي بالشريط المطاطي",
   "en": "Band External Rotation",
   "cat": "strength",
   "sub": "",
@@ -12853,7 +12853,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_incline_bench_press_with_bands",
-  "ar": "بنش عالي بالأستك",
+  "ar": "بنش عالي بالشريط المطاطي",
   "en": "Band Incline Bench Press",
   "cat": "strength",
   "sub": "chest",
@@ -12875,7 +12875,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_band_lateral_walk",
-  "ar": "مشي جانبي بالأستك",
+  "ar": "مشي جانبي بالشريط المطاطي",
   "en": "Band Lateral Walk",
   "cat": "strength",
   "sub": "",
@@ -12897,7 +12897,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_band_pull_apart",
-  "ar": "فتح الأستك للجانبين",
+  "ar": "فتح الشريط المطاطي للجانبين",
   "en": "Band Pull Apart",
   "cat": "strength",
   "sub": "",
@@ -12920,7 +12920,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_back_flys_with_exercise_band",
-  "ar": "رفرفة خلفي بالأستك",
+  "ar": "رفرفة خلفي بالشريط المطاطي",
   "en": "Band Reverse Fly",
   "cat": "strength",
   "sub": "shoulders",
@@ -12963,7 +12963,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_squats_with_exercise_bands",
-  "ar": "سكوات بالأستك",
+  "ar": "سكوات بالشريط المطاطي",
   "en": "Band Squat",
   "cat": "strength",
   "sub": "quads",
@@ -12986,7 +12986,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_upright_band_rows",
-  "ar": "سحب عالي بالأستك",
+  "ar": "سحب عالي بالشريط المطاطي",
   "en": "Band Upright Row",
   "cat": "strength",
   "sub": "shoulders",
@@ -13116,7 +13116,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_banded_glute_bridge",
-  "ar": "كوبري المؤخرة بالميني باند",
+  "ar": "جسر المؤخرة بالميني باند",
   "en": "Banded Glute Bridge",
   "cat": "strength",
   "sub": "glutes",
@@ -13945,7 +13945,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_barbell_shrug_behind_the_back",
-  "ar": "شراج بار من ورا الضهر",
+  "ar": "شراج بار من خلف الظهر",
   "en": "Barbell Shrug Behind The Back",
   "cat": "strength",
   "sub": "back",
@@ -14345,7 +14345,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_bent_over_two_dumbbell_row_with_palms_in",
-  "ar": "رو دمبل بالانحناء براحتين لجوه",
+  "ar": "رو دمبل بالانحناء براحتين للداخل",
   "en": "Bent Over Two-Dumbbell Row With Palms In",
   "cat": "strength",
   "sub": "back",
@@ -15445,7 +15445,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_close_grip_bench_press",
-  "ar": "بنش برس مسكة ضيقة",
+  "ar": "بنش برس قبضة ضيقة",
   "en": "Close-Grip Bench Press",
   "cat": "strength",
   "sub": "",
@@ -17680,7 +17680,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_glute_bridge_march",
-  "ar": "كوبري المؤخرة مع رفع الرجل",
+  "ar": "جسر المؤخرة مع رفع الرجل",
   "en": "Glute Bridge March",
   "cat": "strength",
   "sub": "glutes",
@@ -17920,7 +17920,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_bent_over_rear_deltoid_raise_with_head_on_bench",
-  "ar": "رفرفة خلفي بالدمبل مع سند الراس على البنش",
+  "ar": "رفرفة خلفي بالدمبل مع سند الرأس على البنش",
   "en": "Head-Supported Dumbbell Rear Delt Raise",
   "cat": "strength",
   "sub": "shoulders",
@@ -18225,7 +18225,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_incline_pushdown_with_cable",
-  "ar": "سحب الكابل بذراع مفرودة على بنش مائل",
+  "ar": "سحب الكابل بذراع ممدودة على بنش مائل",
   "en": "Incline Cable Straight-Arm Pushdown",
   "cat": "strength",
   "sub": "triceps",
@@ -18724,7 +18724,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_kettlebell_halo_with_overhead_extension",
-  "ar": "هالو مع تمديد فوق الراس بالكيتل بيل",
+  "ar": "هالو مع تمديد فوق الرأس بالكيتل بيل",
   "en": "Kettlebell Halo with Overhead Extension",
   "cat": "strength",
   "sub": "shoulders",
@@ -18769,7 +18769,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_kettlebell_overhead_triceps_extension",
-  "ar": "تمديد تراي فوق الراس بالكيتل بيل",
+  "ar": "تمديد تراي فوق الرأس بالكيتل بيل",
   "en": "Kettlebell Overhead Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19036,7 +19036,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_biceps_curl_with_overhead_extension_using_dumbbells_on_stability_ball",
-  "ar": "بايسبس وترايسبس فوق الراس راكع على الكرة السويسرية",
+  "ar": "بايسبس وترايسبس فوق الرأس راكع على الكرة السويسرية",
   "en": "Kneeling Stability Ball Curl and Overhead Extension",
   "cat": "strength",
   "sub": "biceps",
@@ -19518,7 +19518,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_barbell_front_raise_and_pullover",
-  "ar": "رفع البار من الفخذ لورا الراس نايم",
+  "ar": "رفع البار من الفخذ خلف الرأس مستلقيًا",
   "en": "Lying Barbell Front Raise to Pullover",
   "cat": "strength",
   "sub": "chest",
@@ -19541,7 +19541,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_close_grip_triceps_extension_behind_the_head_with_barbell",
-  "ar": "فرد ترايسبس بالبار خلف الرأس نايم",
+  "ar": "فرد ترايسبس بالبار خلف الرأس مستلقيًا",
   "en": "Lying Barbell Triceps Extension Behind the Head",
   "cat": "strength",
   "sub": "triceps",
@@ -19562,7 +19562,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_tricep_extension_with_cable",
-  "ar": "فرد ترايسبس بالكابل نايم على البنش",
+  "ar": "فرد ترايسبس بالكابل مستلقيًا على البنش",
   "en": "Lying Cable Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19605,7 +19605,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_close_grip_biceps_curls_with_cable",
-  "ar": "بايسبس بالكابل العالي قبضة ضيقة نايم",
+  "ar": "بايسبس بالكابل العالي قبضة ضيقة مستلقيًا",
   "en": "Lying Close-Grip High Cable Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -19626,7 +19626,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_close_grip_triceps_press_to_chin_with_barbell",
-  "ar": "فرد ترايسبس بالبار نايم للذقن",
+  "ar": "فرد ترايسبس بالبار مستلقيًا للذقن",
   "en": "Lying Close-Grip Triceps Extension to Chin",
   "cat": "strength",
   "sub": "triceps",
@@ -19645,7 +19645,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_triceps_extension_across_face_with_dumbbell",
-  "ar": "فرد ترايسبس بالدمبل عبر الوجه نايم",
+  "ar": "فرد ترايسبس بالدمبل عبر الوجه مستلقيًا",
   "en": "Lying Cross-Body Dumbbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19664,7 +19664,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_triceps_extension_with_dumbbells",
-  "ar": "فرد ترايسبس بالدمبل نايم بيدين",
+  "ar": "فرد ترايسبس بالدمبل مستلقيًا بيدين",
   "en": "Lying Dumbbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19683,7 +19683,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_bicep_cable_curl",
-  "ar": "بايسبس بالكابل نايم على الأرض",
+  "ar": "بايسبس بالكابل مستلقيًا على الأرض",
   "en": "Lying Floor Cable Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -19704,7 +19704,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_lying_hamstring_walkout",
-  "ar": "مشي الهامسترينج من الكوبري",
+  "ar": "مشي الهامسترينج من الجسر",
   "en": "Lying Hamstring Walkout",
   "cat": "strength",
   "sub": "hamstrings",
@@ -19726,7 +19726,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_high_cable_curls",
-  "ar": "بايسبس بالكابل العالي نايم على بنش",
+  "ar": "بايسبس بالكابل العالي مستلقيًا على بنش",
   "en": "Lying High Cable Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -19747,7 +19747,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_leg_curl_machine",
-  "ar": "ليج كيرل نايم على الجهاز",
+  "ar": "ليج كيرل مستلقيًا على الجهاز",
   "en": "Lying Leg Curl",
   "cat": "strength",
   "sub": "hamstrings",
@@ -19768,7 +19768,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_low_triceps_extension_with_cable",
-  "ar": "فرد ترايسبس بالحبل نايم من البولي السفلي",
+  "ar": "فرد ترايسبس بالحبل مستلقيًا من البولي السفلي",
   "en": "Lying Low-Pulley Rope Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19830,7 +19830,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_single_arm_pronated_triceps_extension_with_dumbbell",
-  "ar": "فرد ترايسبس بدمبل بيد واحدة نايم والكف ناحية الرجلين",
+  "ar": "فرد ترايسبس بدمبل بيد واحدة مستلقيًا والكف ناحية الرجلين",
   "en": "Lying One-Arm Pronated Dumbbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19849,7 +19849,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_single_arm_supinated_triceps_extension_with_dumbbell",
-  "ar": "فرد ترايسبس بدمبل بيد واحدة نايم والكف ناحية الرأس",
+  "ar": "فرد ترايسبس بدمبل بيد واحدة مستلقيًا والكف ناحية الرأس",
   "en": "Lying One-Arm Supinated Dumbbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -19892,7 +19892,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_two_arm_triceps_extension_with_dumbbell",
-  "ar": "فرد ترايسبس بدمبلين نايم",
+  "ar": "فرد ترايسبس بدمبلين مستلقيًا",
   "en": "Lying Two-Dumbbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -20412,7 +20412,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_bicep_curl_with_olympic_bar_or_barbell",
-  "ar": "بايسبس بالبار بإيد واحدة",
+  "ar": "بايسبس بالبار بيد واحدة",
   "en": "One-Arm Barbell Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -20457,7 +20457,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_standing_one_arm_curl_over_incline_bench_with_dumbbell",
-  "ar": "بايسبس بالدمبل بإيد واحدة على ضهر بنش مائل",
+  "ar": "بايسبس بالدمبل بيد واحدة على ظهر بنش مائل",
   "en": "One-Arm Dumbbell Curl over Incline Bench",
   "cat": "strength",
   "sub": "biceps",
@@ -20478,7 +20478,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_preacher_curl_with_dumbbell",
-  "ar": "بريتشر كيرل بالدمبل بإيد واحدة",
+  "ar": "بريتشر كيرل بالدمبل بيد واحدة",
   "en": "One-Arm Dumbbell Preacher Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -20499,7 +20499,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_one_arm_dumbbell_row",
-  "ar": "تجديف دمبل بإيد واحدة",
+  "ar": "تجديف دمبل بيد واحدة",
   "en": "One-Arm Dumbbell Row",
   "cat": "strength",
   "sub": "",
@@ -20565,7 +20565,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_one_arm_kettlebell_military_press_to_the_side",
-  "ar": "ميليتري برس كيتل بيل للجنب بذراع واحدة",
+  "ar": "ميليتري برس كيتل بيل للجانب بذراع واحدة",
   "en": "One-Arm Kettlebell Military Press To The Side",
   "cat": "strength",
   "sub": "shoulders",
@@ -20676,7 +20676,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_tricep_extension_with_cable",
-  "ar": "ترايسبس بوش داون بيد واحدة بمسكة عكسية",
+  "ar": "ترايسبس بوش داون بيد واحدة بقبضة عكسية",
   "en": "One-Arm Reverse-Grip Cable Pushdown",
   "cat": "strength",
   "sub": "triceps",
@@ -20718,7 +20718,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_overhead_curl_with_cable",
-  "ar": "بايسبس بالكابل العالي من الجنبين",
+  "ar": "بايسبس بالكابل العالي من الجانبين",
   "en": "Overhead Cable Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -20739,7 +20739,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_overhead_press",
-  "ar": "ضغط أكتاف بالبار واقف",
+  "ar": "ضغط أكتاف بالبار واقفًا",
   "en": "Overhead Press",
   "cat": "strength",
   "sub": "shoulders",
@@ -20803,7 +20803,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_standing_triceps_extension_with_towel",
-  "ar": "فرد ترايسبس بالفوطة مع زميل",
+  "ar": "فرد ترايسبس بالمنشفة مع زميل",
   "en": "Partner Towel Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -21147,7 +21147,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_rear_lateral_raise",
-  "ar": "رفرفة خلفي بالدمبل نايم على البنش",
+  "ar": "رفرفة خلفي بالدمبل مستلقيًا على البنش",
   "en": "Prone Dumbbell Rear Delt Raise",
   "cat": "strength",
   "sub": "shoulders",
@@ -21389,7 +21389,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_quick_alternating_biceps_curls_with_band",
-  "ar": "بايسبس بالأستك بالتبادل السريع",
+  "ar": "بايسبس بالشريط المطاطي بالتبادل السريع",
   "en": "Quick Alternating Band Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -21723,7 +21723,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_reverse_triceps_bench_press_with_barbell",
-  "ar": "بنش برس بمسكة عكسية",
+  "ar": "بنش برس بقبضة عكسية",
   "en": "Reverse-Grip Barbell Bench Press",
   "cat": "strength",
   "sub": "triceps",
@@ -21768,7 +21768,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_reverse_grip_triceps_pushdown",
-  "ar": "ترايسبس بوش داون بمسكة عكسية",
+  "ar": "ترايسبس بوش داون بقبضة عكسية",
   "en": "Reverse-Grip Cable Pushdown",
   "cat": "strength",
   "sub": "triceps",
@@ -21811,7 +21811,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_old_school_reverse_extensions",
-  "ar": "فرد ترايسبس بالبار نايم بمسكة عكسية",
+  "ar": "فرد ترايسبس بالبار مستلقيًا بقبضة عكسية",
   "en": "Reverse-Grip Lying Barbell Triceps Extension",
   "cat": "strength",
   "sub": "triceps",
@@ -22542,7 +22542,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_side_lying_hip_abduction",
-  "ar": "فتح الحوض على الجنب",
+  "ar": "فتح الحوض على الجانب",
   "en": "Side-Lying Hip Abduction",
   "cat": "strength",
   "sub": "glutes",
@@ -22565,7 +22565,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_side_lying_leg_raise",
-  "ar": "رفع الرجل على الجنب",
+  "ar": "رفع الرجل على الجانب",
   "en": "Side-Lying Leg Raise",
   "cat": "strength",
   "sub": "glutes",
@@ -22649,7 +22649,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_barbell_floor_press",
-  "ar": "فلور برس بالبار بإيد واحدة",
+  "ar": "فلور برس بالبار بيد واحدة",
   "en": "Single-Arm Barbell Floor Press",
   "cat": "strength",
   "sub": "chest",
@@ -22672,7 +22672,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_bent_over_lateral_cable_raises",
-  "ar": "رفرفة خلفي بالكابل منحني بإيد واحدة",
+  "ar": "رفرفة خلفي بالكابل منحني بيد واحدة",
   "en": "Single-Arm Bent-Over Cable Rear Delt Raise",
   "cat": "strength",
   "sub": "shoulders",
@@ -22694,7 +22694,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_front_cable_raises",
-  "ar": "رفرفة أمامي بالكابل بإيد واحدة",
+  "ar": "رفرفة أمامي بالكابل بيد واحدة",
   "en": "Single-Arm Cable Front Raise",
   "cat": "strength",
   "sub": "shoulders",
@@ -22760,7 +22760,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_bench_press",
-  "ar": "بنش برس بالدمبل بإيد واحدة",
+  "ar": "بنش برس بالدمبل بيد واحدة",
   "en": "Single-Arm Dumbbell Bench Press",
   "cat": "strength",
   "sub": "chest",
@@ -22783,7 +22783,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_flat_bench_flys",
-  "ar": "تفتيح بالدمبل بإيد واحدة",
+  "ar": "تفتيح بالدمبل بيد واحدة",
   "en": "Single-Arm Dumbbell Fly",
   "cat": "strength",
   "sub": "chest",
@@ -22804,7 +22804,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_rear_deltoid_row_dumbbell",
-  "ar": "سحب خلفي بالدمبل بإيد واحدة",
+  "ar": "سحب خلفي بالدمبل بيد واحدة",
   "en": "Single-Arm Dumbbell Rear Delt Row",
   "cat": "strength",
   "sub": "shoulders",
@@ -22827,7 +22827,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_dumbbell_shoulder_press",
-  "ar": "ضغط أكتاف بالدمبل بإيد واحدة",
+  "ar": "ضغط أكتاف بالدمبل بيد واحدة",
   "en": "Single-Arm Dumbbell Shoulder Press",
   "cat": "strength",
   "sub": "shoulders",
@@ -22849,7 +22849,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_one_arm_upright_row",
-  "ar": "سحب عالي بالدمبل بإيد واحدة",
+  "ar": "سحب عالي بالدمبل بيد واحدة",
   "en": "Single-Arm Dumbbell Upright Row",
   "cat": "strength",
   "sub": "shoulders",
@@ -22871,7 +22871,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_one_arm_rear_lateral_raise",
-  "ar": "رفرفة خلفي بإيد واحدة نايم على البنش",
+  "ar": "رفرفة خلفي بيد واحدة مستلقيًا على البنش",
   "en": "Single-Arm Prone Rear Delt Raise",
   "cat": "strength",
   "sub": "shoulders",
@@ -23693,7 +23693,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_speed_band_overhead_triceps",
-  "ar": "تراي فوق الراس بباند السرعة",
+  "ar": "تراي فوق الرأس بباند السرعة",
   "en": "Speed Band Overhead Triceps",
   "cat": "strength",
   "sub": "triceps",
@@ -23986,7 +23986,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_standing_alternating_dumbbell_press",
-  "ar": "برس دمبل واقف بالتبادل",
+  "ar": "برس دمبل واقفًا بالتبادل",
   "en": "Standing Alternating Dumbbell Press",
   "cat": "strength",
   "sub": "shoulders",
@@ -24069,7 +24069,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_hip_adduction",
-  "ar": "ضم الفخذ واقف بالكابل",
+  "ar": "ضم الفخذ واقفًا بالكابل",
   "en": "Standing Cable Hip Adduction",
   "cat": "strength",
   "sub": "quads",
@@ -24167,7 +24167,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_standing_dumbbell_press",
-  "ar": "ضغط أكتاف دمبل واقف",
+  "ar": "ضغط أكتاف دمبل واقفًا",
   "en": "Standing Dumbbell Press",
   "cat": "strength",
   "sub": "shoulders",
@@ -24210,7 +24210,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_standing_leg_curls",
-  "ar": "ليج كيرل واقف بالرجل الواحدة",
+  "ar": "ليج كيرل واقفًا بالرجل الواحدة",
   "en": "Standing Leg Curl",
   "cat": "strength",
   "sub": "hamstrings",
@@ -24250,7 +24250,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_standing_military_press",
-  "ar": "ميليتري برس واقف",
+  "ar": "ميليتري برس واقفًا",
   "en": "Standing Military Press",
   "cat": "strength",
   "sub": "shoulders",
@@ -24272,7 +24272,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_standing_one_arm_bicep_curl_with_cable",
-  "ar": "بايسبس بالكابل بإيد واحدة وقوف",
+  "ar": "بايسبس بالكابل بيد واحدة وقوف",
   "en": "Standing One-Arm Cable Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -24381,7 +24381,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_stiff_leg_barbell_good_morning",
-  "ar": "جود مورنينج بالبار برجلين مفرودة",
+  "ar": "جود مورنينج بالبار برجلين ممدودة",
   "en": "Stiff Leg Barbell Good Morning",
   "cat": "strength",
   "sub": "back",
@@ -24496,7 +24496,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_straight_arm_push_down",
-  "ar": "سحب بدراع مفرود بالكابل",
+  "ar": "سحب بذراع ممدود بالكابل",
   "en": "Straight-Arm Cable Pulldown",
   "cat": "strength",
   "sub": "back",
@@ -24518,7 +24518,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_straight_arm_dumbbell_pullover",
-  "ar": "بول أوفر بالدمبل بدراع مفرود",
+  "ar": "بول أوفر بالدمبل بذراع ممدود",
   "en": "Straight-Arm Dumbbell Pullover",
   "cat": "strength",
   "sub": "chest",
@@ -24541,7 +24541,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_straight_arm_pulldown",
-  "ar": "بول داون بذراع مفرودة",
+  "ar": "بول داون بذراع ممدودة",
   "en": "Straight-Arm Pulldown",
   "cat": "strength",
   "sub": "back",
@@ -24630,7 +24630,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_lying_supine_biceps_curl_with_dumbbell",
-  "ar": "بايسبس بالدمبل نايم على ضهرك على بنش",
+  "ar": "بايسبس بالدمبل مستلقيًا على ظهرك على بنش",
   "en": "Supine Bench Dumbbell Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -24789,7 +24789,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_towel_hamstring_curl",
-  "ar": "ثني الهامسترينج بالفوطة",
+  "ar": "ثني الهامسترينج بالمنشفة",
   "en": "Towel Hamstring Curl",
   "cat": "strength",
   "sub": "hamstrings",
@@ -24811,7 +24811,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_towel_pull_up",
-  "ar": "عقلة بالفوطة",
+  "ar": "عقلة بالمنشفة",
   "en": "Towel Pull-up",
   "cat": "strength",
   "sub": "back",
@@ -24834,7 +24834,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "wg_towel_row",
-  "ar": "سحب بالفوطة",
+  "ar": "سحب بالمنشفة",
   "en": "Towel Row",
   "cat": "strength",
   "sub": "back",
@@ -24882,7 +24882,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_triceps_overhead_extension_with_rope",
-  "ar": "تمديد تراي فوق الراس بالحبل",
+  "ar": "تمديد تراي فوق الرأس بالحبل",
   "en": "Triceps Overhead Extension with Rope",
   "cat": "strength",
   "sub": "triceps",
@@ -24922,7 +24922,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_two_arm_preacher_curl_with_dumbbell",
-  "ar": "بريتشر كيرل بالدمبل بالإيدين",
+  "ar": "بريتشر كيرل بالدمبل باليدين",
   "en": "Two-Arm Dumbbell Preacher Curl",
   "cat": "strength",
   "sub": "biceps",
@@ -25188,7 +25188,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_wall_sit",
-  "ar": "جلسة الحيط (وول سيت)",
+  "ar": "جلسة الحائط (وول سيت)",
   "en": "Wall Sit",
   "cat": "strength",
   "sub": "",
@@ -26498,7 +26498,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_5rm_strength_test",
-  "ar": "اختبار أقصى وزن لـ5 عدات (5RM)",
+  "ar": "اختبار أقصى وزن لـ5 تكرارات (5RM)",
   "en": "5RM Strength Test",
   "cat": "testing",
   "sub": "strength",
@@ -26522,7 +26522,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_active_straight_leg_raise_test",
-  "ar": "اختبار رفع الرجل المفرودة النشط",
+  "ar": "اختبار رفع الرجل الممدودة النشط",
   "en": "Active Straight-Leg Raise Test",
   "cat": "testing",
   "sub": "mobility",
@@ -27527,7 +27527,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_hill_sprint",
-  "ar": "جري صاعد (طلعات)",
+  "ar": "جري صاعد (تكرارات صعود)",
   "en": "Hill Sprints",
   "cat": "track",
   "sub": "",
@@ -27735,7 +27735,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "dr_trk_straight_leg_bound",
-  "ar": "نطّ بالرجل المفرودة",
+  "ar": "قفز بالرجل الممدودة",
   "en": "Straight-Leg Bounds",
   "cat": "track",
   "sub": "",
@@ -27875,7 +27875,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_band_no_money",
-  "ar": "تمرين نو ماني بالأستك",
+  "ar": "تمرين نو ماني بالشريط المطاطي",
   "en": "Band No-Money",
   "cat": "warmup",
   "sub": "activation",
@@ -27896,7 +27896,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_banded_diagonal_pull_apart",
-  "ar": "فتح الأستك بشكل مائل",
+  "ar": "فتح الشريط المطاطي بشكل مائل",
   "en": "Banded Diagonal Pull-Apart",
   "cat": "warmup",
   "sub": "activation",
@@ -28034,7 +28034,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_cross_body_arm_swings",
-  "ar": "مرجحة الذراعين قدام الصدر",
+  "ar": "مرجحة الذراعين أمام الصدر",
   "en": "Cross-Body Arm Swings",
   "cat": "warmup",
   "sub": "dynamic",
@@ -28146,7 +28146,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_mini_band_standing_march",
-  "ar": "مارش واقف بالميني باند",
+  "ar": "مارش واقفًا بالميني باند",
   "en": "Mini-Band Standing March",
   "cat": "warmup",
   "sub": "activation",
@@ -28235,7 +28235,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_seated_marching",
-  "ar": "مشي وانت قاعد",
+  "ar": "مشي جالسًا",
   "en": "Seated Marching",
   "cat": "warmup",
   "sub": "general",
@@ -28321,7 +28321,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ek_ball_wall_circles",
-  "ar": "دوائر الكرة السويسري على الحيطة",
+  "ar": "دوائر الكرة السويسري على الحائط",
   "en": "Stability Ball Wall Circles",
   "cat": "warmup",
   "sub": "activation",
@@ -28366,7 +28366,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_supine_adductor_ball_squeeze",
-  "ar": "ضغط الكورة بين الركبتين",
+  "ar": "ضغط الكرة بين الركبتين",
   "en": "Supine Adductor Ball Squeeze",
   "cat": "warmup",
   "sub": "activation",
@@ -28387,7 +28387,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_supine_banded_psoas_march",
-  "ar": "مارش على الضهر بالميني باند",
+  "ar": "مارش على الظهر بالميني باند",
   "en": "Supine Banded Psoas March",
   "cat": "warmup",
   "sub": "activation",
@@ -28408,7 +28408,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_supine_serratus_punch",
-  "ar": "بانش السيراتس على الضهر",
+  "ar": "بانش السيراتس على الظهر",
   "en": "Supine Serratus Punch",
   "cat": "warmup",
   "sub": "activation",
@@ -28559,7 +28559,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_wall_hip_abduction_isometric",
-  "ar": "ضغط الركبة على الحيطة ثابت",
+  "ar": "ضغط الركبة على الحائط ثابت",
   "en": "Wall Hip Abduction Isometric",
   "cat": "warmup",
   "sub": "activation",
@@ -28600,7 +28600,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_standing_towel_triceps_extension",
-  "ar": "فرد ترايسبس بالفوطة وقوف",
+  "ar": "فرد ترايسبس بالمنشفة وقوف",
   "en": "Standing Towel Triceps Extension",
   "cat": "strength",
   "sub": "",
@@ -28659,7 +28659,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_one_arm_floor_press",
-  "ar": "فلور برس بالدمبل بإيد واحدة",
+  "ar": "فلور برس بالدمبل بيد واحدة",
   "en": "One Arm Floor Press",
   "cat": "strength",
   "sub": "",
@@ -28722,7 +28722,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_cable_one_arm_tricep_extension",
-  "ar": "فرد ترايسبس بالكابل بيد واحدة (الذراع على الجنب)",
+  "ar": "فرد ترايسبس بالكابل بيد واحدة (الذراع على الجانب)",
   "en": "Cable One Arm Tricep Extension",
   "cat": "strength",
   "sub": "",
@@ -28810,7 +28810,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_rocky_pull_ups_pulldowns",
-  "ar": "عقلة روكي (سحب لأعلى ولتحت)",
+  "ar": "عقلة روكي (سحب لأعلى وللأسفل)",
   "en": "Rocky Pull-Ups Pulldowns",
   "cat": "strength",
   "sub": "",
@@ -28832,7 +28832,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_one_arm_chin_up",
-  "ar": "شين أب بإيد واحدة",
+  "ar": "شين أب بيد واحدة",
   "en": "One Arm Chin-Up",
   "cat": "strength",
   "sub": "",
@@ -28921,7 +28921,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_band_assisted_pull_up",
-  "ar": "عقلة مساعدة بالأستك",
+  "ar": "عقلة مساعدة بالشريط المطاطي",
   "en": "Band Assisted Pull-Up",
   "cat": "strength",
   "sub": "",
@@ -29011,7 +29011,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_reverse_band_box_squat",
-  "ar": "بوكس سكوات بأستك معاكس",
+  "ar": "بوكس سكوات بشريط مطاطي معاكس",
   "en": "Reverse Band Box Squat",
   "cat": "strength",
   "sub": "",
@@ -29034,7 +29034,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_reverse_band_power_squat",
-  "ar": "باور سكوات بأستك معاكس",
+  "ar": "باور سكوات بشريط مطاطي معاكس",
   "en": "Reverse Band Power Squat",
   "cat": "strength",
   "sub": "",

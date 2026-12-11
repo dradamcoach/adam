@@ -82,7 +82,7 @@ export const DRILLS_LIBRARY = [
   },
   {
     id: 'dr_double_under',
-    name: { ar: 'دابل أندر (نطتين)', en: 'Double Under' },
+    name: { ar: 'دابل أندر (قفزتين)', en: 'Double Under' },
     category: 'crossfit', equipment: 'jump rope',
     primaryMuscles: ['calves'], secondaryMuscles: ['shoulders', 'abdominals'],
     howTo: {
@@ -229,7 +229,7 @@ export const DRILLS_LIBRARY = [
   },
   {
     id: 'dr_hyrox_lunges',
-    name: { ar: 'هايروكس ٧: لانجز بشنطة رمل ١٠٠م', en: 'HYROX 7: Sandbag Lunges 100m' },
+    name: { ar: 'هايروكس ٧: لانجز بحقيبة رمل ١٠٠م', en: 'HYROX 7: Sandbag Lunges 100m' },
     category: 'hyrox', equipment: 'sandbag',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings', 'abdominals'],
     howTo: {
@@ -503,7 +503,7 @@ export const DRILLS_LIBRARY = [
   },
   {
     id: 'dr_jump_rope_intervals',
-    name: { ar: 'فترات نط الحبل', en: 'Jump Rope Intervals' },
+    name: { ar: 'فترات قفز الحبل', en: 'Jump Rope Intervals' },
     category: 'conditioning', equipment: 'jump rope',
     primaryMuscles: ['calves'], secondaryMuscles: ['shoulders', 'abdominals'],
     howTo: {
@@ -575,7 +575,7 @@ export const DRILLS_LIBRARY = [
   },
   {
     id: 'dr_trk_straight_leg_bound',
-    name: { ar: 'نطّ بالرجل المفرودة', en: 'Straight-Leg Bounds' },
+    name: { ar: 'قفز بالرجل الممدودة', en: 'Straight-Leg Bounds' },
     category: 'track', equipment: 'body only', type: 'distance_time',
     primaryMuscles: ['hamstrings', 'glutes'], secondaryMuscles: ['calves', 'lower back'],
     howTo: {
@@ -625,7 +625,7 @@ export const DRILLS_LIBRARY = [
   },
   {
     id: 'dr_trk_hill_sprint',
-    name: { ar: 'جري صاعد (طلعات)', en: 'Hill Sprints' },
+    name: { ar: 'جري صاعد (تكرارات صعود)', en: 'Hill Sprints' },
     category: 'track', equipment: 'body only', type: 'distance_time',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'hamstrings'],
     howTo: {

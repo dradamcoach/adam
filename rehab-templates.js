@@ -380,7 +380,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'نزول السلم بألم أقل من 3/10', en: 'Stairs under 3/10 pain' },
         exercises: [
           { name: { ar: 'شد الفخذ الأمامي ثابت', en: 'Quad set' }, sets: 4, reps: '10 ثوانٍ' },
-          { name: { ar: 'رفع الرجل مفرودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
+          { name: { ar: 'رفع الرجل ممدودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
           { name: { ar: 'سكوات على الحائط (زاوية صغيرة)', en: 'Wall sit, shallow' }, sets: 3, reps: '20 ثانية' }
         ] },
       { name: { ar: 'استعادة القوة', en: 'Rebuild strength' },
@@ -465,7 +465,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'بسط كامل + رفع رجل مفرودة بدون تأخر', en: 'Full extension + straight leg raise without lag' },
         exercises: [
           { name: { ar: 'شد الفخذ الأمامي', en: 'Quad set' }, sets: 5, reps: '10 ثوانٍ' },
-          { name: { ar: 'رفع الرجل مفرودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
+          { name: { ar: 'رفع الرجل ممدودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
           { name: { ar: 'ضخ الكاحل', en: 'Ankle pumps' }, sets: 3, reps: '20' }
         ] },
       { name: { ar: 'استعادة المدى والقوة', en: 'Range and early strength' },
@@ -608,7 +608,7 @@ export const REHAB_TEMPLATES = [
         criteria: { ar: 'قفز خفيف بدون ألم', en: 'Light hopping pain-free' },
         exercises: [
           { name: { ar: 'قفز في المكان', en: 'Pogo hops' }, sets: 3, reps: '20' },
-          { name: { ar: 'حبل نط خفيف', en: 'Light skipping' }, sets: 3, reps: '30 ثانية' }
+          { name: { ar: 'حبل قفز خفيف', en: 'Light skipping' }, sets: 3, reps: '30 ثانية' }
         ] },
       { name: { ar: 'العودة للجري', en: 'Return to running' },
         goal: { ar: 'زيادة حجم الجري تدريجيًا', en: 'Progressively rebuild running volume' },
@@ -723,7 +723,7 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'استعادة قوة السمانة', en: 'Rebuild calf strength' },
         criteria: { ar: 'رفع سمانة على رجل واحدة 15 مرة', en: '15 single-leg calf raises' },
         exercises: [
-          { name: { ar: 'رفع سمانة واقف', en: 'Standing calf raise' }, sets: 4, reps: '15' },
+          { name: { ar: 'رفع سمانة واقفًا', en: 'Standing calf raise' }, sets: 4, reps: '15' },
           { name: { ar: 'رفع سمانة بركبة مثنية', en: 'Bent-knee calf raise' }, sets: 3, reps: '15' }
         ] },
       { name: { ar: 'قوة وقدرة', en: 'Strength and power' },

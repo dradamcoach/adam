@@ -244,7 +244,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 2, reps: '4', distance: '15m', stroke: 'kick', intensity: '8', basis: 'rpe', rest: '30s', setRest: '1min',
-            name: { ar: 'دولفين تحت الماء ١٥م (بطن / جنب)', en: 'Underwater dolphin kick 15m (front / side)' },
+            name: { ar: 'دولفين تحت الماء ١٥م (بطن / جانب)', en: 'Underwater dolphin kick 15m (front / side)' },
             purpose: { ar: 'تحسين الجزء تحت الماء بعد الانطلاق والدوران', en: 'Improve the underwater phase after starts and turns' },
             component: 'power',
             note: { ar: 'ستريم لاين محكم، ضربة صغيرة وسريعة من الصدر', en: 'Tight streamline, small fast kick initiated from the chest' }
@@ -757,7 +757,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'kick', intensity: '4', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ رجلين على الجنب (ذراع ممدود)', en: '8x50 side kick (extended arm)' },
+            name: { ar: '٨×٥٠ رجلين على الجانب (ذراع ممدود)', en: '8x50 side kick (extended arm)' },
             purpose: { ar: 'وضع الجسم والتوازن للتنفس', en: 'Body position and balance for breathing' },
             component: 'technique'
           },
@@ -1193,7 +1193,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '12.5m', stroke: 'kick', intensity: '5', basis: 'rpe', rest: '20s',
-            name: { ar: '٨×١٢.٥م دولفين (بطن / جنب / ظهر)', en: '8x12.5m dolphin kick (front / side / back)' },
+            name: { ar: '٨×١٢.٥م دولفين (بطن / جانب / ظهر)', en: '8x12.5m dolphin kick (front / side / back)' },
             purpose: { ar: 'التموج من الصدر ليس من الركبة', en: 'Undulation from the chest, not the knees' },
             component: 'technique'
           },
@@ -1312,7 +1312,7 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'إحماء: ٢٠٠ متنوع سهل + ٤×١٢.٥م سريع', en: 'Warm-up: 200 easy IM + 4x12.5m fast' }, distance: '250m', stroke: 'im' },
           {
             kind: 'drill', sets: 1, reps: '8',
-            name: { ar: 'تدرج الغطس: قعدة - ركبة - وقوف - بلوك', en: 'Dive progression: sitting - kneeling - standing - block' },
+            name: { ar: 'تدرج الغطس: جلسة - ركبة - وقوف - بلوك', en: 'Dive progression: sitting - kneeling - standing - block' },
             purpose: { ar: 'دخول الماء من ثقب واحد وستريم لاين', en: 'Enter through one hole with a streamline' },
             component: 'technique',
             note: { ar: 'أمان: الغطس فقط في عمق ١.٨م أو أكثر وتحت إشراف المدرب', en: 'Safety: dive only in 1.8m+ depth under coach supervision' }
@@ -1331,7 +1331,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 1, reps: '8',
-            name: { ar: 'دوران لمس بالإيدين (صدر وفراشة)', en: 'Two-hand touch turns (breast and fly)' },
+            name: { ar: 'دوران لمس باليدين (صدر وفراشة)', en: 'Two-hand touch turns (breast and fly)' },
             purpose: { ar: 'لمس قانوني بالإيدين مع بعض ودوران سريع', en: 'Legal simultaneous two-hand touch and quick turn' },
             component: 'technique'
           },
@@ -1906,7 +1906,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 1, reps: '3',
-            name: { ar: 'نطة من الماء (أعلى نقطة على لوحة قياس)', en: 'Water jump (highest reach on a board)' },
+            name: { ar: 'قفزة من الماء (أعلى نقطة على لوحة قياس)', en: 'Water jump (highest reach on a board)' },
             purpose: { ar: 'قدرة الرجلين في الماء (بلوك / تصويب)', en: 'In-water leg power (blocking / shooting)' },
             component: 'power'
           },
@@ -2303,7 +2303,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 1, reps: '2',
-            name: { ar: 'مرونة الانثناء: جلوس ومد (سم) وعرض مسكة الشريط المطاطي فوق الرأس', en: 'Pike sit-and-reach (cm) and band pass-through grip width' },
+            name: { ar: 'مرونة الانثناء: جلوس ومد (سم) وعرض قبضة الشريط المطاطي فوق الرأس', en: 'Pike sit-and-reach (cm) and band pass-through grip width' },
             purpose: { ar: 'مرجع المرونة للانثناء والدخول', en: 'Flexibility baseline for pike and entries' },
             component: 'mobility'
           },
@@ -2387,7 +2387,7 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'mobility', libId: 'ex_hamstring_stretch', sets: 3, reps: '45s', name: { ar: 'إطالة انثناء جلوس مع زميل', en: 'Partner seated pike stretch' } },
           { kind: 'mobility', libId: 'ad_band_pass_through', sets: 2, reps: '10' },
           { kind: 'mobility', libId: 'ad_foam_roller_thoracic_extension', sets: 1, reps: '10' },
-          { kind: 'mobility', libId: 'wg_wrist_extension', sets: 1, reps: '15', name: { ar: 'تجهيز الرسغ للدخول بكف مفرود', en: 'Wrist prep for flat-hand entry' } }
+          { kind: 'mobility', libId: 'wg_wrist_extension', sets: 1, reps: '15', name: { ar: 'تجهيز الرسغ للدخول بكف ممدود', en: 'Wrist prep for flat-hand entry' } }
         ]
       },
       dv_tramp: {
@@ -2418,7 +2418,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 3, reps: '5',
-            name: { ar: 'تويست: نطة مستقيمة نصف لفة ثم لفة كاملة', en: 'Twist: straight jump half then full twist' },
+            name: { ar: 'تويست: قفزة مستقيمة نصف لفة ثم لفة كاملة', en: 'Twist: straight jump half then full twist' },
             purpose: { ar: 'تكنيك التويست (ضم الذراعين)', en: 'Twist mechanics (arm wrap)' },
             component: 'coordination'
           },
@@ -2452,7 +2452,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'drill', sets: 1, reps: '8',
-            name: { ar: 'تمرين الدخول: وقوع من الحافة بالإيدين (ريب)', en: 'Entry drill: fall-ins from the edge hands-first (rip)' },
+            name: { ar: 'تمرين الدخول: وقوع من الحافة باليدين (ريب)', en: 'Entry drill: fall-ins from the edge hands-first (rip)' },
             purpose: { ar: 'دخول عمودي بكف مفرود وجسم مشدود', en: 'Vertical flat-hand entry with a tight body' },
             component: 'technique'
           },

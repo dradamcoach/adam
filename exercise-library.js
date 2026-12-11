@@ -451,7 +451,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_close_grip_bench_press',
-    name: { ar: 'بنش برس مسكة ضيقة', en: 'Close-Grip Bench Press' },
+    name: { ar: 'بنش برس قبضة ضيقة', en: 'Close-Grip Bench Press' },
     category: 'strength', equipment: 'barbell',
     primaryMuscles: ['triceps'], secondaryMuscles: ['chest'],
     howTo: {
@@ -545,7 +545,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_jump_rope',
-    name: { ar: 'نط الحبل', en: 'Jump Rope' },
+    name: { ar: 'قفز الحبل', en: 'Jump Rope' },
     category: 'cardio', equipment: 'other',
     primaryMuscles: ['calves'],
     howTo: {
@@ -777,7 +777,7 @@ export const EXERCISE_LIBRARY = [
   },
   {
     id: 'ex_wall_sit',
-    name: { ar: 'جلسة الحيط (وول سيت)', en: 'Wall Sit' },
+    name: { ar: 'جلسة الحائط (وول سيت)', en: 'Wall Sit' },
     category: 'strength', equipment: 'body only',
     primaryMuscles: ['quadriceps'],
     howTo: {

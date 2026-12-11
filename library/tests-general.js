@@ -341,7 +341,7 @@ const P_FLEX = [
   },
   {
     id: 'ts_straight_leg_raise',
-    name: t('رفع الرجل مفرودة', 'Straight-leg raise (hamstring length)'),
+    name: t('رفع الرجل ممدودة', 'Straight-leg raise (hamstring length)'),
     category: 'flexibility', sports: ['all'],
     measures: t('طول عضلات الخلفية', 'Hamstring length'),
     protocol: t('1) استلقي على ظهرك والرجلين مفرودين. 2) المُقيّم يثبت الرجل الثانية والحوض على السرير. 3) ارفع الرجل مفرودة (سلبي بيد المقيم أو نشط) حتى أول مقاومة أو ما الحوض يبدأ يلف أو الركبة تتني. 4) قيس الزاوية بين الرجل والسرير. 5) كرر للناحية الثانية.', '1) Lie supine with both legs straight. 2) The assessor stabilises the opposite leg and pelvis. 3) Raise the straight leg (passively or actively) to first firm resistance, or until the pelvis tilts or the knee bends. 4) Measure the angle between the leg and the table. 5) Repeat on the other side.'),

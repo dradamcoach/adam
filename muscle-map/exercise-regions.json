@@ -213,7 +213,7 @@
  {
   "id": "ex_one_arm_dumbbell_row",
   "name_en": "One-Arm Dumbbell Row",
-  "name_ar": "تجديف دمبل بإيد واحدة",
+  "name_ar": "تجديف دمبل بيد واحدة",
   "source": "local",
   "primary": [
    "midback"
@@ -606,7 +606,7 @@
  {
   "id": "ex_close_grip_bench_press",
   "name_en": "Close-Grip Bench Press",
-  "name_ar": "بنش برس مسكة ضيقة",
+  "name_ar": "بنش برس قبضة ضيقة",
   "source": "local",
   "primary": [
    "triceps"
@@ -728,7 +728,7 @@
  {
   "id": "ex_jump_rope",
   "name_en": "Jump Rope",
-  "name_ar": "نط الحبل",
+  "name_ar": "قفز الحبل",
   "source": "local",
   "primary": [
    "calves"
@@ -1047,7 +1047,7 @@
  {
   "id": "ex_band_lateral_walk",
   "name_en": "Band Lateral Walk",
-  "name_ar": "مشي جانبي بالأستك",
+  "name_ar": "مشي جانبي بالشريط المطاطي",
   "source": "local",
   "primary": [
    "glutes"
@@ -1061,7 +1061,7 @@
  {
   "id": "ex_wall_sit",
   "name_en": "Wall Sit",
-  "name_ar": "جلسة الحيط (وول سيت)",
+  "name_ar": "جلسة الحائط (وول سيت)",
   "source": "local",
   "primary": [
    "quads"
@@ -1228,7 +1228,7 @@
  {
   "id": "ex_band_pull_apart",
   "name_en": "Band Pull Apart",
-  "name_ar": "فتح الأستك للجانبين",
+  "name_ar": "فتح الشريط المطاطي للجانبين",
   "source": "local",
   "primary": [
    "midback"
@@ -1248,7 +1248,7 @@
  {
   "id": "ex_band_external_rotation",
   "name_en": "Band External Rotation",
-  "name_ar": "دوران خارجي بالأستك",
+  "name_ar": "دوران خارجي بالشريط المطاطي",
   "source": "local",
   "primary": [],
   "secondary": [
@@ -1548,7 +1548,7 @@
  {
   "id": "dr_double_under",
   "name_en": "Double Under",
-  "name_ar": "دابل أندر (نطتين)",
+  "name_ar": "دابل أندر (قفزتين)",
   "source": "drill",
   "primary": [
    "calves"
@@ -1790,7 +1790,7 @@
  {
   "id": "dr_hyrox_lunges",
   "name_en": "HYROX 7: Sandbag Lunges 100m",
-  "name_ar": "هايروكس 7: لانجز بشنطة رمل 100م",
+  "name_ar": "هايروكس 7: لانجز بحقيبة رمل 100م",
   "source": "drill",
   "primary": [
    "quads",
@@ -2254,7 +2254,7 @@
  {
   "id": "dr_jump_rope_intervals",
   "name_en": "Jump Rope Intervals",
-  "name_ar": "فترات نط الحبل",
+  "name_ar": "فترات قفز الحبل",
   "source": "drill",
   "primary": [
    "calves"
@@ -2367,7 +2367,7 @@
  {
   "id": "dr_trk_straight_leg_bound",
   "name_en": "Straight-Leg Bounds",
-  "name_ar": "نطّ بالرجل المفرودة",
+  "name_ar": "قفز بالرجل الممدودة",
   "source": "drill",
   "primary": [
    "hamstrings",
@@ -2447,7 +2447,7 @@
  {
   "id": "dr_trk_hill_sprint",
   "name_en": "Hill Sprints",
-  "name_ar": "جري صاعد (طلعات)",
+  "name_ar": "جري صاعد (تكرارات صعود)",
   "source": "drill",
   "primary": [
    "quads",
@@ -16517,7 +16517,7 @@
  {
   "id": "ek_front_cable_raises",
   "name_en": "Single-Arm Cable Front Raise",
-  "name_ar": "رفرفة أمامي بالكابل بإيد واحدة",
+  "name_ar": "رفرفة أمامي بالكابل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "deltoid-front"
@@ -16623,7 +16623,7 @@
  {
   "id": "ek_bent_over_lateral_cable_raises",
   "name_en": "Single-Arm Bent-Over Cable Rear Delt Raise",
-  "name_ar": "رفرفة خلفي بالكابل منحني بإيد واحدة",
+  "name_ar": "رفرفة خلفي بالكابل منحني بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear"
@@ -16652,7 +16652,7 @@
  {
   "id": "ek_ball_wall_circles",
   "name_en": "Stability Ball Wall Circles",
-  "name_ar": "دوائر الكرة السويسري على الحيطة",
+  "name_ar": "دوائر الكرة السويسري على الحائط",
   "source": "everkinetic",
   "primary": [],
   "secondary": [
@@ -16672,7 +16672,7 @@
  {
   "id": "ek_back_flys_with_exercise_band",
   "name_en": "Band Reverse Fly",
-  "name_ar": "رفرفة خلفي بالأستك",
+  "name_ar": "رفرفة خلفي بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear"
@@ -16717,7 +16717,7 @@
  {
   "id": "ek_lying_rear_lateral_raise",
   "name_en": "Prone Dumbbell Rear Delt Raise",
-  "name_ar": "رفرفة خلفي بالدمبل نايم على البنش",
+  "name_ar": "رفرفة خلفي بالدمبل مستلقيًا على البنش",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear"
@@ -16732,7 +16732,7 @@
  {
   "id": "ek_rear_deltoid_row_dumbbell",
   "name_en": "Single-Arm Dumbbell Rear Delt Row",
-  "name_ar": "سحب خلفي بالدمبل بإيد واحدة",
+  "name_ar": "سحب خلفي بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear",
@@ -16764,7 +16764,7 @@
  {
   "id": "ek_stationary_abdominal_draw_in",
   "name_en": "Quadruped Abdominal Draw-In",
-  "name_ar": "شفط البطن على الإيدين والركب",
+  "name_ar": "شفط البطن على اليدين والركب",
   "source": "everkinetic",
   "primary": [
    "abs"
@@ -16823,7 +16823,7 @@
  {
   "id": "ek_bent_over_rear_deltoid_raise_with_head_on_bench",
   "name_en": "Head-Supported Dumbbell Rear Delt Raise",
-  "name_ar": "رفرفة خلفي بالدمبل مع سند الراس على البنش",
+  "name_ar": "رفرفة خلفي بالدمبل مع سند الرأس على البنش",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear"
@@ -16903,7 +16903,7 @@
  {
   "id": "ek_lying_one_arm_rear_lateral_raise",
   "name_en": "Single-Arm Prone Rear Delt Raise",
-  "name_ar": "رفرفة خلفي بإيد واحدة نايم على البنش",
+  "name_ar": "رفرفة خلفي بيد واحدة مستلقيًا على البنش",
   "source": "everkinetic",
   "primary": [
    "deltoid-rear"
@@ -16918,7 +16918,7 @@
  {
   "id": "ek_one_arm_dumbbell_shoulder_press",
   "name_en": "Single-Arm Dumbbell Shoulder Press",
-  "name_ar": "ضغط أكتاف بالدمبل بإيد واحدة",
+  "name_ar": "ضغط أكتاف بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "deltoid-front",
@@ -16934,7 +16934,7 @@
  {
   "id": "ek_one_arm_upright_row",
   "name_en": "Single-Arm Dumbbell Upright Row",
-  "name_ar": "سحب عالي بالدمبل بإيد واحدة",
+  "name_ar": "سحب عالي بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "deltoid-side",
@@ -16978,7 +16978,7 @@
  {
   "id": "ek_incline_bench_press_with_bands",
   "name_en": "Band Incline Bench Press",
-  "name_ar": "بنش عالي بالأستك",
+  "name_ar": "بنش عالي بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "chest-upper"
@@ -17058,7 +17058,7 @@
  {
   "id": "ek_crossover_with_bands",
   "name_en": "Band Chest Fly",
-  "name_ar": "تفتيح صدر بالأستك",
+  "name_ar": "تفتيح صدر بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "chest-upper",
@@ -17295,7 +17295,7 @@
  {
   "id": "ek_one_arm_bench_press",
   "name_en": "Single-Arm Dumbbell Bench Press",
-  "name_ar": "بنش برس بالدمبل بإيد واحدة",
+  "name_ar": "بنش برس بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "chest-upper",
@@ -17335,7 +17335,7 @@
  {
   "id": "ek_one_arm_barbell_floor_press",
   "name_en": "Single-Arm Barbell Floor Press",
-  "name_ar": "فلور برس بالبار بإيد واحدة",
+  "name_ar": "فلور برس بالبار بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "chest-upper",
@@ -17353,7 +17353,7 @@
  {
   "id": "ek_one_arm_flat_bench_flys",
   "name_en": "Single-Arm Dumbbell Fly",
-  "name_ar": "تفتيح بالدمبل بإيد واحدة",
+  "name_ar": "تفتيح بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "chest-upper",
@@ -17478,7 +17478,7 @@
  {
   "id": "ek_straight_arm_dumbbell_pullover",
   "name_en": "Straight-Arm Dumbbell Pullover",
-  "name_ar": "بول أوفر بالدمبل بدراع مفرود",
+  "name_ar": "بول أوفر بالدمبل بذراع ممدود",
   "source": "everkinetic",
   "primary": [
    "chest-upper",
@@ -17661,7 +17661,7 @@
  {
   "id": "ek_straight_arm_push_down",
   "name_en": "Straight-Arm Cable Pulldown",
-  "name_ar": "سحب بدراع مفرود بالكابل",
+  "name_ar": "سحب بذراع ممدود بالكابل",
   "source": "everkinetic",
   "primary": [
    "lats"
@@ -17696,7 +17696,7 @@
  {
   "id": "ek_upright_band_rows",
   "name_en": "Band Upright Row",
-  "name_ar": "سحب عالي بالأستك",
+  "name_ar": "سحب عالي بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "deltoid-side",
@@ -17945,7 +17945,7 @@
  {
   "id": "ek_lying_leg_curl_machine",
   "name_en": "Lying Leg Curl",
-  "name_ar": "ليج كيرل نايم على الجهاز",
+  "name_ar": "ليج كيرل مستلقيًا على الجهاز",
   "source": "everkinetic",
   "primary": [
    "hamstrings"
@@ -17973,7 +17973,7 @@
  {
   "id": "ek_standing_leg_curls",
   "name_en": "Standing Leg Curl",
-  "name_ar": "ليج كيرل واقف بالرجل الواحدة",
+  "name_ar": "ليج كيرل واقفًا بالرجل الواحدة",
   "source": "everkinetic",
   "primary": [
    "hamstrings"
@@ -18163,7 +18163,7 @@
  {
   "id": "ek_hip_adduction",
   "name_en": "Standing Cable Hip Adduction",
-  "name_ar": "ضم الفخذ واقف بالكابل",
+  "name_ar": "ضم الفخذ واقفًا بالكابل",
   "source": "everkinetic",
   "primary": [
    "adductors"
@@ -18448,7 +18448,7 @@
  {
   "id": "ek_squats_with_exercise_bands",
   "name_en": "Band Squat",
-  "name_ar": "سكوات بالأستك",
+  "name_ar": "سكوات بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "quads",
@@ -18556,7 +18556,7 @@
  {
   "id": "ek_incline_pushdown_with_cable",
   "name_en": "Incline Cable Straight-Arm Pushdown",
-  "name_ar": "سحب الكابل بذراع مفرودة على بنش مائل",
+  "name_ar": "سحب الكابل بذراع ممدودة على بنش مائل",
   "source": "everkinetic",
   "primary": [
    "triceps",
@@ -18581,7 +18581,7 @@
  {
   "id": "ek_lying_tricep_extension_with_cable",
   "name_en": "Lying Cable Triceps Extension",
-  "name_ar": "فرد ترايسبس بالكابل نايم على البنش",
+  "name_ar": "فرد ترايسبس بالكابل مستلقيًا على البنش",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18593,7 +18593,7 @@
  {
   "id": "ek_one_arm_tricep_extension_with_cable",
   "name_en": "One-Arm Reverse-Grip Cable Pushdown",
-  "name_ar": "ترايسبس بوش داون بيد واحدة بمسكة عكسية",
+  "name_ar": "ترايسبس بوش داون بيد واحدة بقبضة عكسية",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18765,7 +18765,7 @@
  {
   "id": "ek_low_triceps_extension_with_cable",
   "name_en": "Lying Low-Pulley Rope Triceps Extension",
-  "name_ar": "فرد ترايسبس بالحبل نايم من البولي السفلي",
+  "name_ar": "فرد ترايسبس بالحبل مستلقيًا من البولي السفلي",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18777,7 +18777,7 @@
  {
   "id": "ek_lying_close_grip_triceps_extension_behind_the_head_with_barbell",
   "name_en": "Lying Barbell Triceps Extension Behind the Head",
-  "name_ar": "فرد ترايسبس بالبار خلف الرأس نايم",
+  "name_ar": "فرد ترايسبس بالبار خلف الرأس مستلقيًا",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18791,7 +18791,7 @@
  {
   "id": "ek_lying_close_grip_triceps_press_to_chin_with_barbell",
   "name_en": "Lying Close-Grip Triceps Extension to Chin",
-  "name_ar": "فرد ترايسبس بالبار نايم للذقن",
+  "name_ar": "فرد ترايسبس بالبار مستلقيًا للذقن",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18803,7 +18803,7 @@
  {
   "id": "ek_lying_triceps_extension_with_dumbbells",
   "name_en": "Lying Dumbbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بالدمبل نايم بيدين",
+  "name_ar": "فرد ترايسبس بالدمبل مستلقيًا بيدين",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18815,7 +18815,7 @@
  {
   "id": "ek_lying_triceps_extension_across_face_with_dumbbell",
   "name_en": "Lying Cross-Body Dumbbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بالدمبل عبر الوجه نايم",
+  "name_ar": "فرد ترايسبس بالدمبل عبر الوجه مستلقيًا",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18839,7 +18839,7 @@
  {
   "id": "ek_lying_two_arm_triceps_extension_with_dumbbell",
   "name_en": "Lying Two-Dumbbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بدمبلين نايم",
+  "name_ar": "فرد ترايسبس بدمبلين مستلقيًا",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18851,7 +18851,7 @@
  {
   "id": "ek_old_school_reverse_extensions",
   "name_en": "Reverse-Grip Lying Barbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بالبار نايم بمسكة عكسية",
+  "name_ar": "فرد ترايسبس بالبار مستلقيًا بقبضة عكسية",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18865,7 +18865,7 @@
  {
   "id": "ek_single_arm_pronated_triceps_extension_with_dumbbell",
   "name_en": "Lying One-Arm Pronated Dumbbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بدمبل بيد واحدة نايم والكف ناحية الرجلين",
+  "name_ar": "فرد ترايسبس بدمبل بيد واحدة مستلقيًا والكف ناحية الرجلين",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18877,7 +18877,7 @@
  {
   "id": "ek_single_arm_supinated_triceps_extension_with_dumbbell",
   "name_en": "Lying One-Arm Supinated Dumbbell Triceps Extension",
-  "name_ar": "فرد ترايسبس بدمبل بيد واحدة نايم والكف ناحية الرأس",
+  "name_ar": "فرد ترايسبس بدمبل بيد واحدة مستلقيًا والكف ناحية الرأس",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18910,7 +18910,7 @@
  {
   "id": "ek_reverse_grip_triceps_pushdown",
   "name_en": "Reverse-Grip Cable Pushdown",
-  "name_ar": "ترايسبس بوش داون بمسكة عكسية",
+  "name_ar": "ترايسبس بوش داون بقبضة عكسية",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -18924,7 +18924,7 @@
  {
   "id": "ek_reverse_triceps_bench_press_with_barbell",
   "name_en": "Reverse-Grip Barbell Bench Press",
-  "name_ar": "بنش برس بمسكة عكسية",
+  "name_ar": "بنش برس بقبضة عكسية",
   "source": "everkinetic",
   "primary": [
    "triceps",
@@ -19068,7 +19068,7 @@
  {
   "id": "ek_standing_triceps_extension_with_towel",
   "name_en": "Partner Towel Triceps Extension",
-  "name_ar": "فرد ترايسبس بالفوطة مع زميل",
+  "name_ar": "فرد ترايسبس بالمنشفة مع زميل",
   "source": "everkinetic",
   "primary": [
    "triceps"
@@ -19436,7 +19436,7 @@
  {
   "id": "ek_high_cable_curls",
   "name_en": "Lying High Cable Curl",
-  "name_ar": "بايسبس بالكابل العالي نايم على بنش",
+  "name_ar": "بايسبس بالكابل العالي مستلقيًا على بنش",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19478,7 +19478,7 @@
  {
   "id": "ek_lying_bicep_cable_curl",
   "name_en": "Lying Floor Cable Curl",
-  "name_ar": "بايسبس بالكابل نايم على الأرض",
+  "name_ar": "بايسبس بالكابل مستلقيًا على الأرض",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19492,7 +19492,7 @@
  {
   "id": "ek_lying_close_grip_biceps_curls_with_cable",
   "name_en": "Lying Close-Grip High Cable Curl",
-  "name_ar": "بايسبس بالكابل العالي قبضة ضيقة نايم",
+  "name_ar": "بايسبس بالكابل العالي قبضة ضيقة مستلقيًا",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19520,7 +19520,7 @@
  {
   "id": "ek_lying_supine_biceps_curl_with_dumbbell",
   "name_en": "Supine Bench Dumbbell Curl",
-  "name_ar": "بايسبس بالدمبل نايم على ضهرك على بنش",
+  "name_ar": "بايسبس بالدمبل مستلقيًا على ظهرك على بنش",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19548,7 +19548,7 @@
  {
   "id": "ek_one_arm_preacher_curl_with_dumbbell",
   "name_en": "One-Arm Dumbbell Preacher Curl",
-  "name_ar": "بريتشر كيرل بالدمبل بإيد واحدة",
+  "name_ar": "بريتشر كيرل بالدمبل بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19562,7 +19562,7 @@
  {
   "id": "ek_overhead_curl_with_cable",
   "name_en": "Overhead Cable Curl",
-  "name_ar": "بايسبس بالكابل العالي من الجنبين",
+  "name_ar": "بايسبس بالكابل العالي من الجانبين",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19692,7 +19692,7 @@
  {
   "id": "ek_standing_one_arm_bicep_curl_with_cable",
   "name_en": "Standing One-Arm Cable Curl",
-  "name_ar": "بايسبس بالكابل بإيد واحدة وقوف",
+  "name_ar": "بايسبس بالكابل بيد واحدة وقوف",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19706,7 +19706,7 @@
  {
   "id": "ek_standing_one_arm_curl_over_incline_bench_with_dumbbell",
   "name_en": "One-Arm Dumbbell Curl over Incline Bench",
-  "name_ar": "بايسبس بالدمبل بإيد واحدة على ضهر بنش مائل",
+  "name_ar": "بايسبس بالدمبل بيد واحدة على ظهر بنش مائل",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19720,7 +19720,7 @@
  {
   "id": "ek_two_arm_preacher_curl_with_dumbbell",
   "name_en": "Two-Arm Dumbbell Preacher Curl",
-  "name_ar": "بريتشر كيرل بالدمبل بالإيدين",
+  "name_ar": "بريتشر كيرل بالدمبل باليدين",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19788,7 +19788,7 @@
  {
   "id": "ek_one_arm_bicep_curl_with_olympic_bar_or_barbell",
   "name_en": "One-Arm Barbell Curl",
-  "name_ar": "بايسبس بالبار بإيد واحدة",
+  "name_ar": "بايسبس بالبار بيد واحدة",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -19877,7 +19877,7 @@
  {
   "id": "ek_biceps_curl_with_overhead_extension_using_dumbbells_on_stability_ball",
   "name_en": "Kneeling Stability Ball Curl and Overhead Extension",
-  "name_ar": "بايسبس وترايسبس فوق الراس راكع على الكرة السويسرية",
+  "name_ar": "بايسبس وترايسبس فوق الرأس راكع على الكرة السويسرية",
   "source": "everkinetic",
   "primary": [
    "biceps",
@@ -19899,7 +19899,7 @@
  {
   "id": "ek_quick_alternating_biceps_curls_with_band",
   "name_en": "Quick Alternating Band Curl",
-  "name_ar": "بايسبس بالأستك بالتبادل السريع",
+  "name_ar": "بايسبس بالشريط المطاطي بالتبادل السريع",
   "source": "everkinetic",
   "primary": [
    "biceps"
@@ -20087,7 +20087,7 @@
  {
   "id": "ek_calf_raises_with_band",
   "name_en": "Band Calf Raise",
-  "name_ar": "سمانة بالأستك",
+  "name_ar": "سمانة بالشريط المطاطي",
   "source": "everkinetic",
   "primary": [
    "calves"
@@ -20301,7 +20301,7 @@
  {
   "id": "ek_decline_crunch",
   "name_en": "Decline Crunch",
-  "name_ar": "كرانش على بنش مائل لتحت",
+  "name_ar": "كرانش على بنش مائل للأسفل",
   "source": "everkinetic",
   "primary": [
    "abs"
@@ -20313,7 +20313,7 @@
  {
   "id": "ek_decline_oblique_crunch",
   "name_en": "Decline Oblique Crunch",
-  "name_ar": "كرانش جانبي على بنش مائل لتحت",
+  "name_ar": "كرانش جانبي على بنش مائل للأسفل",
   "source": "everkinetic",
   "primary": [
    "abs",
@@ -20456,7 +20456,7 @@
  {
   "id": "wg_overhead_press",
   "name_en": "Overhead Press",
-  "name_ar": "ضغط أكتاف بالبار واقف",
+  "name_ar": "ضغط أكتاف بالبار واقفًا",
   "source": "workout-guide",
   "primary": [
    "deltoid-front",
@@ -20602,7 +20602,7 @@
  {
   "id": "wg_straight_arm_pulldown",
   "name_en": "Straight-Arm Pulldown",
-  "name_ar": "بول داون بذراع مفرودة",
+  "name_ar": "بول داون بذراع ممدودة",
   "source": "workout-guide",
   "primary": [
    "lats"
@@ -20856,7 +20856,7 @@
  {
   "id": "wg_standing_dumbbell_press",
   "name_en": "Standing Dumbbell Press",
-  "name_ar": "ضغط أكتاف دمبل واقف",
+  "name_ar": "ضغط أكتاف دمبل واقفًا",
   "source": "workout-guide",
   "primary": [
    "deltoid-front",
@@ -21727,7 +21727,7 @@
  {
   "id": "wg_decline_sit_up",
   "name_en": "Decline Sit-up",
-  "name_ar": "طلوع بطن على بنش مائل للأسفل",
+  "name_ar": "صعود بطن على بنش مائل للأسفل",
   "source": "workout-guide",
   "primary": [
    "abs"
@@ -22249,7 +22249,7 @@
  {
   "id": "wg_towel_row",
   "name_en": "Towel Row",
-  "name_ar": "سحب بالفوطة",
+  "name_ar": "سحب بالمنشفة",
   "source": "workout-guide",
   "primary": [
    "lats",
@@ -22444,7 +22444,7 @@
  {
   "id": "wg_towel_pull_up",
   "name_en": "Towel Pull-up",
-  "name_ar": "عقلة بالفوطة",
+  "name_ar": "عقلة بالمنشفة",
   "source": "workout-guide",
   "primary": [
    "lats",
@@ -22631,7 +22631,7 @@
  {
   "id": "wg_glute_bridge_march",
   "name_en": "Glute Bridge March",
-  "name_ar": "كوبري المؤخرة مع رفع الرجل",
+  "name_ar": "جسر المؤخرة مع رفع الرجل",
   "source": "workout-guide",
   "primary": [
    "glutes"
@@ -22724,7 +22724,7 @@
  {
   "id": "wg_side_lying_hip_abduction",
   "name_en": "Side-Lying Hip Abduction",
-  "name_ar": "فتح الحوض على الجنب",
+  "name_ar": "فتح الحوض على الجانب",
   "source": "workout-guide",
   "primary": [
    "glutes"
@@ -22740,7 +22740,7 @@
  {
   "id": "wg_side_lying_leg_raise",
   "name_en": "Side-Lying Leg Raise",
-  "name_ar": "رفع الرجل على الجنب",
+  "name_ar": "رفع الرجل على الجانب",
   "source": "workout-guide",
   "primary": [
    "glutes"
@@ -22756,7 +22756,7 @@
  {
   "id": "wg_lying_hamstring_walkout",
   "name_en": "Lying Hamstring Walkout",
-  "name_ar": "مشي الهامسترينج من الكوبري",
+  "name_ar": "مشي الهامسترينج من الجسر",
   "source": "workout-guide",
   "primary": [
    "hamstrings"
@@ -22771,7 +22771,7 @@
  {
   "id": "wg_towel_hamstring_curl",
   "name_en": "Towel Hamstring Curl",
-  "name_ar": "ثني الهامسترينج بالفوطة",
+  "name_ar": "ثني الهامسترينج بالمنشفة",
   "source": "workout-guide",
   "primary": [
    "hamstrings"
@@ -22801,7 +22801,7 @@
  {
   "id": "wg_banded_glute_bridge",
   "name_en": "Banded Glute Bridge",
-  "name_ar": "كوبري المؤخرة بالميني باند",
+  "name_ar": "جسر المؤخرة بالميني باند",
   "source": "workout-guide",
   "primary": [
    "glutes"
@@ -23794,7 +23794,7 @@
  {
   "id": "ad_seated_marching",
   "name_en": "Seated Marching",
-  "name_ar": "مشي وانت قاعد",
+  "name_ar": "مشي جالسًا",
   "source": "adam",
   "primary": [
    "quads"
@@ -23828,7 +23828,7 @@
  {
   "id": "ad_banded_diagonal_pull_apart",
   "name_en": "Banded Diagonal Pull-Apart",
-  "name_ar": "فتح الأستك بشكل مائل",
+  "name_ar": "فتح الشريط المطاطي بشكل مائل",
   "source": "adam",
   "primary": [
    "midback"
@@ -23848,7 +23848,7 @@
  {
   "id": "ad_band_no_money",
   "name_en": "Band No-Money",
-  "name_ar": "تمرين نو ماني بالأستك",
+  "name_ar": "تمرين نو ماني بالشريط المطاطي",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -23866,7 +23866,7 @@
  {
   "id": "ad_supine_serratus_punch",
   "name_en": "Supine Serratus Punch",
-  "name_ar": "بانش السيراتس على الضهر",
+  "name_ar": "بانش السيراتس على الظهر",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -23900,7 +23900,7 @@
  {
   "id": "ad_mini_band_standing_march",
   "name_en": "Mini-Band Standing March",
-  "name_ar": "مارش واقف بالميني باند",
+  "name_ar": "مارش واقفًا بالميني باند",
   "source": "adam",
   "primary": [
    "quads"
@@ -23915,7 +23915,7 @@
  {
   "id": "ad_supine_adductor_ball_squeeze",
   "name_en": "Supine Adductor Ball Squeeze",
-  "name_ar": "ضغط الكورة بين الركبتين",
+  "name_ar": "ضغط الكرة بين الركبتين",
   "source": "adam",
   "primary": [
    "adductors"
@@ -23953,7 +23953,7 @@
  {
   "id": "ad_supine_banded_psoas_march",
   "name_en": "Supine Banded Psoas March",
-  "name_ar": "مارش على الضهر بالميني باند",
+  "name_ar": "مارش على الظهر بالميني باند",
   "source": "adam",
   "primary": [
    "quads"
@@ -23985,7 +23985,7 @@
  {
   "id": "ad_wall_hip_abduction_isometric",
   "name_en": "Wall Hip Abduction Isometric",
-  "name_ar": "ضغط الركبة على الحيطة ثابت",
+  "name_ar": "ضغط الركبة على الحائط ثابت",
   "source": "adam",
   "primary": [
    "glutes"
@@ -24146,7 +24146,7 @@
  {
   "id": "ad_cross_body_arm_swings",
   "name_en": "Cross-Body Arm Swings",
-  "name_ar": "مرجحة الذراعين قدام الصدر",
+  "name_ar": "مرجحة الذراعين أمام الصدر",
   "source": "adam",
   "primary": [
    "chest-upper",
@@ -24247,7 +24247,7 @@
  {
   "id": "ad_foam_roller_thoracic_extension",
   "name_en": "Foam Roller Thoracic Extension",
-  "name_ar": "فرد أعلى الضهر على الفوم رولر",
+  "name_ar": "فرد أعلى الظهر على الفوم رولر",
   "source": "adam",
   "primary": [
    "midback"
@@ -24261,7 +24261,7 @@
  {
   "id": "ad_bench_thoracic_extension_stretch",
   "name_en": "Bench Thoracic Extension Stretch",
-  "name_ar": "إطالة أعلى الضهر على البنش",
+  "name_ar": "إطالة أعلى الظهر على البنش",
   "source": "adam",
   "primary": [
    "midback",
@@ -24299,7 +24299,7 @@
  {
   "id": "ad_wall_slides",
   "name_en": "Wall Slides",
-  "name_ar": "زحلقة الذراعين على الحيطة",
+  "name_ar": "انزلاق الذراعين على الحائط",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -24354,7 +24354,7 @@
  {
   "id": "ad_band_pass_through",
   "name_en": "Band Pass-Through",
-  "name_ar": "تمرير الأستك فوق الراس",
+  "name_ar": "تمرير الشريط المطاطي فوق الرأس",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -24374,7 +24374,7 @@
  {
   "id": "ad_towel_shoulder_internal_rotation_stretch",
   "name_en": "Towel Shoulder Internal Rotation Stretch",
-  "name_ar": "إطالة الكتف الداخلية بالفوطة",
+  "name_ar": "إطالة الكتف الداخلية بالمنشفة",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -24425,7 +24425,7 @@
  {
   "id": "ad_couch_stretch",
   "name_en": "Couch Stretch",
-  "name_ar": "إطالة الكنبة",
+  "name_ar": "إطالة الأريكة",
   "source": "adam",
   "primary": [
    "quads"
@@ -24484,7 +24484,7 @@
  {
   "id": "ad_knee_to_wall_ankle_mobilization",
   "name_en": "Knee-to-Wall Ankle Mobilization",
-  "name_ar": "تحريك الكاحل بالركبة على الحيطة",
+  "name_ar": "تحريك الكاحل بالركبة على الحائط",
   "source": "adam",
   "primary": [
    "calves"
@@ -24496,7 +24496,7 @@
  {
   "id": "ad_banded_ankle_dorsiflexion_mobilization",
   "name_en": "Banded Ankle Dorsiflexion Mobilization",
-  "name_ar": "تحريك الكاحل بالأستك",
+  "name_ar": "تحريك الكاحل بالشريط المطاطي",
   "source": "adam",
   "primary": [
    "calves"
@@ -24508,7 +24508,7 @@
  {
   "id": "ad_kneeling_shin_stretch",
   "name_en": "Kneeling Shin Stretch",
-  "name_ar": "إطالة القصبة وانت راكع",
+  "name_ar": "إطالة القصبة جاثيًا",
   "source": "adam",
   "primary": [
    "tibialis"
@@ -24548,7 +24548,7 @@
  {
   "id": "ad_supine_spinal_twist",
   "name_en": "Supine Spinal Twist",
-  "name_ar": "لف العمود الفقري على الضهر",
+  "name_ar": "لف العمود الفقري على الظهر",
   "source": "adam",
   "primary": [
    "lowerback"
@@ -24600,7 +24600,7 @@
  {
   "id": "ad_stir_the_pot",
   "name_en": "Stir the Pot",
-  "name_ar": "تقليب الحلة على الكرة",
+  "name_ar": "تقليب القدر على الكرة",
   "source": "adam",
   "primary": [
    "abs"
@@ -24717,7 +24717,7 @@
  {
   "id": "ad_pallof_press_with_overhead_reach",
   "name_en": "Pallof Press with Overhead Reach",
-  "name_ar": "بالوف بريس مع رفع فوق الراس",
+  "name_ar": "بالوف بريس مع رفع فوق الرأس",
   "source": "adam",
   "primary": [
    "abs",
@@ -24777,7 +24777,7 @@
  {
   "id": "ad_suitcase_hold",
   "name_en": "Suitcase Hold",
-  "name_ar": "ثبات الشنطة",
+  "name_ar": "ثبات الحقيبة",
   "source": "adam",
   "primary": [
    "abs",
@@ -24930,7 +24930,7 @@
  {
   "id": "ad_lying_windshield_wiper",
   "name_en": "Lying Windshield Wiper",
-  "name_ar": "مساحات العربية على الأرض",
+  "name_ar": "مساحات السيارة على الأرض",
   "source": "adam",
   "primary": [
    "abs"
@@ -24944,7 +24944,7 @@
  {
   "id": "ad_half_kneeling_cable_lift",
   "name_en": "Half-Kneeling Cable Lift",
-  "name_ar": "كيبل ليفت نص ركوع",
+  "name_ar": "كيبل ليفت نصف ركوع",
   "source": "adam",
   "primary": [
    "abs"
@@ -25001,7 +25001,7 @@
  {
   "id": "ad_plank_up_down",
   "name_en": "Plank Up-Down",
-  "name_ar": "بلانك طالع نازل",
+  "name_ar": "بلانك صعودًا ونزولًا",
   "source": "adam",
   "primary": [
    "abs",
@@ -25087,7 +25087,7 @@
  {
   "id": "ad_seated_box_jump",
   "name_en": "Seated Box Jump",
-  "name_ar": "بوكس جامب من القعدة",
+  "name_ar": "بوكس جامب من الجلسة",
   "source": "adam",
   "primary": [
    "quads",
@@ -25103,7 +25103,7 @@
  {
   "id": "ad_countermovement_jump",
   "name_en": "Countermovement Jump",
-  "name_ar": "نطة رأسية بحركة عكسية",
+  "name_ar": "قفزة رأسية بحركة عكسية",
   "source": "adam",
   "primary": [
    "quads",
@@ -25151,7 +25151,7 @@
  {
   "id": "ad_lateral_bound_and_stick",
   "name_en": "Lateral Bound and Stick",
-  "name_ar": "نطة جانبية مع ثبات",
+  "name_ar": "قفزة جانبية مع ثبات",
   "source": "adam",
   "primary": [
    "glutes",
@@ -25197,7 +25197,7 @@
  {
   "id": "ad_single_leg_forward_hop_and_stick",
   "name_en": "Single-Leg Forward Hop and Stick",
-  "name_ar": "هوب لقدام على رجل مع ثبات",
+  "name_ar": "هوب للأمام على رجل مع ثبات",
   "source": "adam",
   "primary": [
    "quads",
@@ -25295,7 +25295,7 @@
  {
   "id": "ad_medicine_ball_overhead_backward_throw",
   "name_en": "Medicine Ball Overhead Backward Throw",
-  "name_ar": "رمية خلفية فوق الراس بالكرة الطبية",
+  "name_ar": "رمية خلفية فوق الرأس بالكرة الطبية",
   "source": "adam",
   "primary": [
    "glutes",
@@ -25432,7 +25432,7 @@
  {
   "id": "ad_hill_sprint",
   "name_en": "Hill Sprint",
-  "name_ar": "سبرنت على طلعة",
+  "name_ar": "سبرنت على منحدر صاعد",
   "source": "adam",
   "primary": [
    "glutes",
@@ -25448,7 +25448,7 @@
  {
   "id": "ad_flying_sprint",
   "name_en": "Flying Sprint",
-  "name_ar": "سبرنت طاير",
+  "name_ar": "سبرنت طائر",
   "source": "adam",
   "primary": [
    "hamstrings",
@@ -25546,7 +25546,7 @@
  {
   "id": "ad_backpedal_to_sprint",
   "name_en": "Backpedal-to-Sprint",
-  "name_ar": "رجوع لورا ثم سبرنت",
+  "name_ar": "رجوع للخلف ثم سبرنت",
   "source": "adam",
   "primary": [
    "quads",
@@ -25626,7 +25626,7 @@
  {
   "id": "ad_agility_ladder_single_leg_hops",
   "name_en": "Agility Ladder — Single-Leg Hops",
-  "name_ar": "سلم الرشاقة - نط على رجل",
+  "name_ar": "سلم الرشاقة - قفز على رجل",
   "source": "adam",
   "primary": [
    "calves",
@@ -25657,7 +25657,7 @@
  {
   "id": "ad_mirror_drill",
   "name_en": "Mirror Drill",
-  "name_ar": "تمرين المراية",
+  "name_ar": "تمرين المرآة",
   "source": "adam",
   "primary": [
    "quads",
@@ -26447,7 +26447,7 @@
  {
   "id": "ad_5rm_strength_test",
   "name_en": "5RM Strength Test",
-  "name_ar": "اختبار أقصى وزن لـ5 عدات (5RM)",
+  "name_ar": "اختبار أقصى وزن لـ5 تكرارات (5RM)",
   "source": "adam",
   "primary": [
    "quads",
@@ -26807,7 +26807,7 @@
  {
   "id": "ad_active_straight_leg_raise_test",
   "name_en": "Active Straight-Leg Raise Test",
-  "name_ar": "اختبار رفع الرجل المفرودة النشط",
+  "name_ar": "اختبار رفع الرجل الممدودة النشط",
   "source": "adam",
   "primary": [
    "hamstrings"
@@ -27219,7 +27219,7 @@
  {
   "id": "ad_overhead_carry",
   "name_en": "Overhead Carry",
-  "name_ar": "مشي بالوزن فوق الراس",
+  "name_ar": "مشي بالوزن فوق الرأس",
   "source": "adam",
   "primary": [
    "abs"
@@ -27321,7 +27321,7 @@
  {
   "id": "ad_jump_rope_basic_bounce",
   "name_en": "Jump Rope Basic Bounce",
-  "name_ar": "نط الحبل الأساسي",
+  "name_ar": "قفز الحبل الأساسي",
   "source": "adam",
   "primary": [
    "calves"
@@ -27341,7 +27341,7 @@
  {
   "id": "ad_jump_rope_alternate_foot_step",
   "name_en": "Jump Rope Alternate-Foot Step",
-  "name_ar": "نط الحبل بتبديل القدمين",
+  "name_ar": "قفز الحبل بتبديل القدمين",
   "source": "adam",
   "primary": [
    "calves"
@@ -27356,7 +27356,7 @@
  {
   "id": "ad_jump_rope_high_knees",
   "name_en": "Jump Rope High Knees",
-  "name_ar": "نط الحبل مع رفع الركبة",
+  "name_ar": "قفز الحبل مع رفع الركبة",
   "source": "adam",
   "primary": [
    "calves",
@@ -27524,7 +27524,7 @@
  {
   "id": "ad_side_lying_external_rotation",
   "name_en": "Side-Lying External Rotation",
-  "name_ar": "دوران خارجي على الجنب بالدمبل",
+  "name_ar": "دوران خارجي على الجانب بالدمبل",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -27542,7 +27542,7 @@
  {
   "id": "ad_serratus_wall_slide",
   "name_en": "Serratus Wall Slide",
-  "name_ar": "انزلاق السيراتس على الحيطة",
+  "name_ar": "انزلاق السيراتس على الحائط",
   "source": "adam",
   "primary": [],
   "secondary": [
@@ -27650,7 +27650,7 @@
  {
   "id": "ad_deep_neck_flexor_head_lift",
   "name_en": "Deep Neck Flexor Head Lift",
-  "name_ar": "رفع الراس لعضلات الرقبة العميقة",
+  "name_ar": "رفع الرأس لعضلات الرقبة العميقة",
   "source": "adam",
   "primary": [
    "neck"
@@ -27686,7 +27686,7 @@
  {
   "id": "ad_supine_pelvic_tilt",
   "name_en": "Supine Pelvic Tilt",
-  "name_ar": "إمالة الحوض على الضهر",
+  "name_ar": "إمالة الحوض على الظهر",
   "source": "adam",
   "primary": [
    "abs"
@@ -27757,7 +27757,7 @@
  {
   "id": "ad_standing_hip_hike",
   "name_en": "Standing Hip Hike",
-  "name_ar": "رفع الحوض واقف على سلمة",
+  "name_ar": "رفع الحوض واقفًا على درجة",
   "source": "adam",
   "primary": [
    "glutes"
@@ -27773,7 +27773,7 @@
  {
   "id": "ad_quad_set",
   "name_en": "Quad Set",
-  "name_ar": "شد عضلة الفخد الأمامية (كواد سيت)",
+  "name_ar": "شد عضلة الفخذ الأمامية (كواد سيت)",
   "source": "adam",
   "primary": [
    "quads"
@@ -27785,7 +27785,7 @@
  {
   "id": "ad_straight_leg_raise",
   "name_en": "Straight Leg Raise",
-  "name_ar": "رفع الرجل مفرودة",
+  "name_ar": "رفع الرجل ممدودة",
   "source": "adam",
   "primary": [
    "quads"
@@ -27799,7 +27799,7 @@
  {
   "id": "ad_banded_terminal_knee_extension",
   "name_en": "Banded Terminal Knee Extension",
-  "name_ar": "فرد الركبة الأخير بالأستك",
+  "name_ar": "فرد الركبة الأخير بالشريط المطاطي",
   "source": "adam",
   "primary": [
    "quads"
@@ -27837,7 +27837,7 @@
  {
   "id": "ad_wall_slide_squat",
   "name_en": "Wall Slide Squat",
-  "name_ar": "سكوات انزلاق على الحيطة",
+  "name_ar": "سكوات انزلاق على الحائط",
   "source": "adam",
   "primary": [
    "quads"
@@ -27863,7 +27863,7 @@
  {
   "id": "ad_banded_ankle_eversion",
   "name_en": "Banded Ankle Eversion",
-  "name_ar": "لف القدم للخارج بالأستك",
+  "name_ar": "لف القدم للخارج بالشريط المطاطي",
   "source": "adam",
   "primary": [
    "calves"
@@ -27915,7 +27915,7 @@
  {
   "id": "ad_eccentric_heel_drop",
   "name_en": "Eccentric Heel Drop",
-  "name_ar": "نزول الكعب البطيء من على سلمة",
+  "name_ar": "نزول الكعب البطيء من على درجة",
   "source": "adam",
   "primary": [
    "calves"
@@ -27939,7 +27939,7 @@
  {
   "id": "ad_towel_scrunch",
   "name_en": "Towel Scrunch",
-  "name_ar": "سحب الفوطة بصوابع القدم",
+  "name_ar": "سحب المنشفة بأصابع القدم",
   "source": "adam",
   "primary": [
    "calves"
@@ -27963,7 +27963,7 @@
  {
   "id": "ad_tandem_stance_hold",
   "name_en": "Tandem Stance Hold",
-  "name_ar": "الوقوف بقدم قدام التانية",
+  "name_ar": "الوقوف بقدم أمام الأخرى",
   "source": "adam",
   "primary": [
    "calves"
@@ -27978,7 +27978,7 @@
  {
   "id": "ad_heel_to_toe_walk",
   "name_en": "Heel-to-Toe Walk",
-  "name_ar": "المشي كعب لصباع",
+  "name_ar": "المشي كعب للأصابع",
   "source": "adam",
   "primary": [
    "calves"
