@@ -109,3 +109,9 @@ select optgroup { background: #0f1213; }
 .card .exs-alt, .exs-alt { background: #12171b; border-color: rgba(255, 255, 255, 0.10); }
 .exs-bio { background: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.22); border-radius: 18px; }
 .exs-actions { background: #0d1215; }
+
+/* شريط التمرير في الشيتات والمكتبة: غامق بدل الرمادي الفاتح */
+.picker-sheet, .ex-sheet, .lightbox-sheet, .soc-menu-box, .ap { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+.picker-sheet::-webkit-scrollbar, .ex-sheet::-webkit-scrollbar, .lightbox-sheet::-webkit-scrollbar, .soc-menu-box::-webkit-scrollbar { width: 6px; }
+.picker-sheet::-webkit-scrollbar-track, .ex-sheet::-webkit-scrollbar-track, .lightbox-sheet::-webkit-scrollbar-track, .soc-menu-box::-webkit-scrollbar-track { background: transparent; }
+.picker-sheet::-webkit-scrollbar-thumb, .ex-sheet::-webkit-scrollbar-thumb, .lightbox-sheet::-webkit-scrollbar-thumb, .soc-menu-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; }
