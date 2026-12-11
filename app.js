@@ -782,6 +782,17 @@ const TEXT = {
     notif_push_hint: 'عشان توصلك حتى والبرنامج مقفول.',
     notif_push_btn: 'فعّل الإشعارات',
     notif_push_on: 'الإشعارات شغالة على الجهاز ده',
+    remind_title: 'تذكيراتي',
+    remind_hint: 'بتوصلك في مواعيدك اللي في «ملفي»، ومفيش حاجة وإنت نايم.',
+    remind_train: 'التمرين: قبل ميعاد الحصة بنص ساعة',
+    remind_meals: 'الأكل: في ميعاد كل وجبة',
+    remind_water: 'المية: ٣ مرات في اليوم',
+    remind_sleep: 'النوم: قبل ميعاد نومك بنص ساعة',
+    remind_missing: 'ناقص في «ملفي»: {list}. اكتبها هناك عشان التذكير ده يوصلك.',
+    remind_miss_train: 'مواعيد تمرينك',
+    remind_miss_meals: 'ميعاد أول وجبة',
+    remind_miss_sleep: 'ميعاد نومك',
+    remind_saved: 'اتحفظ — هيمشي من بكرة الصبح',
     notif_push_denied: 'الإشعارات مقفولة من المتصفح. افتحها من إعدادات الموقع (علامة القفل جنب العنوان) وارجع دوس تاني.',
     notif_push_ios: 'على الآيفون: دوس زرار المشاركة تحت، واختار "إضافة إلى الشاشة الرئيسية"، وافتح ADAM من الأيقونة الجديدة — وفعّل الإشعارات من هناك.',
     notif_push_unsupported: 'المتصفح ده مش بيدعم الإشعارات — جرّب Chrome',
@@ -3576,6 +3587,17 @@ const TEXT = {
     notif_push_hint: 'So they reach you even when the app is closed.',
     notif_push_btn: 'Turn on notifications',
     notif_push_on: 'Notifications are on for this device',
+    remind_title: 'My reminders',
+    remind_hint: 'They follow the times in “My profile”, and nothing comes while you sleep.',
+    remind_train: 'Workout: 30 minutes before your session',
+    remind_meals: 'Food: at each meal time',
+    remind_water: 'Water: 3 times a day',
+    remind_sleep: 'Sleep: 30 minutes before bedtime',
+    remind_missing: 'Missing in “My profile”: {list}. Add it there to get this reminder.',
+    remind_miss_train: 'your workout times',
+    remind_miss_meals: 'your first meal time',
+    remind_miss_sleep: 'your bedtime',
+    remind_saved: 'Saved — it applies from tomorrow morning',
     notif_push_denied: 'Notifications are blocked by the browser. Allow them in the site settings (the lock next to the address) and tap again.',
     notif_push_ios: 'On iPhone: tap the Share button, choose "Add to Home Screen", open ADAM from the new icon — and turn notifications on from there.',
     notif_push_unsupported: 'This browser does not support notifications — try Chrome',
@@ -33259,6 +33281,8 @@ async function renderPushBox() {
   const text = document.getElementById('notif-push-text');
   const btn = document.getElementById('notif-push-btn');
   if (!box) return;
+  const remindBox = document.getElementById('notif-remind');
+  if (remindBox) remindBox.classList.add('hidden');
   if (!welcomeSettings) await fetchWelcomeSettings();
   // الإدارة لسه ما فعّلتهاش؟ الصندوق مايظهرش خالص بدل رسالة محيّرة
   if (!pushConfigured()) { box.classList.add('hidden'); return; }
@@ -33268,7 +33292,7 @@ async function renderPushBox() {
 
   if (isIosDevice() && !isStandaloneApp()) { text.textContent = t('notif_push_ios'); return; }
   if (!pushSupported()) { text.textContent = t('notif_push_unsupported'); return; }
-  if (pushIsOnHere()) { text.textContent = t('notif_push_on'); box.classList.add('is-on'); return; }
+  if (pushIsOnHere()) { text.textContent = t('notif_push_on'); box.classList.add('is-on'); renderRemindBox(); return; }
   if (Notification.permission === 'denied') { text.textContent = t('notif_push_denied'); return; }
   text.textContent = t('notif_push_hint');
   btn.classList.remove('hidden');
@@ -33322,6 +33346,73 @@ async function enablePush() {
 }
 
 document.getElementById('notif-push-btn').addEventListener('click', enablePush);
+
+/* ============================================================
+   تذكيراتي — تمرين، أكل، مية، نوم
+   ------------------------------------------------------------
+   Apps Script (reminders.gs) بيبعتها من مواعيد العميل في «ملفي».
+   هنا العميل بس بيقفل أو يفتح كل نوع، والاختيار بيتحفظ في
+   clients/{email}.remind — كل نوع مفتوح لحد ما يقفله.
+   ============================================================ */
+
+const REMIND_KINDS = ['train', 'meals', 'water', 'sleep'];
+
+function remindPrefs() {
+  const saved = (clientRecord && clientRecord.remind) || {};
+  const out = {};
+  REMIND_KINDS.forEach(function (k) { out[k] = saved[k] !== false; });
+  return out;
+}
+
+function remindMissing(prefs) {
+  const c = clientRecord || {};
+  const miss = [];
+  const rows = Array.isArray(c.sportSchedule) ? c.sportSchedule : [];
+  if (prefs.train && !rows.some(function (r) { return r && r.time; })) miss.push(t('remind_miss_train'));
+  if (prefs.meals && !c.firstMealTime) miss.push(t('remind_miss_meals'));
+  if (prefs.sleep && !c.sleepTime) miss.push(t('remind_miss_sleep'));
+  return miss;
+}
+
+function renderRemindBox() {
+  const box = document.getElementById('notif-remind');
+  if (!box) return;
+  // للعملاء بس — المتخصص مالوش جدول أكل ونوم
+  if (!clientEmail || currentProviderEmail) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const prefs = remindPrefs();
+  box.querySelectorAll('input[data-remind]').forEach(function (input) {
+    input.checked = prefs[input.dataset.remind];
+  });
+  const missBox = document.getElementById('notif-remind-missing');
+  const miss = remindMissing(prefs);
+  missBox.classList.toggle('hidden', !miss.length);
+  if (miss.length) missBox.textContent = notifFill('remind_missing', { list: miss.join(lang === 'en' ? ', ' : '، ') });
+}
+
+document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (input) {
+  input.addEventListener('change', async function () {
+    if (!clientEmail || currentProviderEmail) return;
+    const prefs = remindPrefs();
+    prefs[input.dataset.remind] = input.checked;
+    if (clientRecord) clientRecord.remind = prefs;
+    renderRemindBox();
+    const missBox = document.getElementById('notif-remind-missing');
+    try {
+      await setDoc(doc(db, 'clients', clientEmail), { remind: prefs }, { merge: true });
+      if (missBox && missBox.classList.contains('hidden')) {
+        missBox.textContent = t('remind_saved');
+        missBox.classList.remove('hidden');
+        setTimeout(renderRemindBox, 2500);
+      }
+    } catch (error) {
+      input.checked = !input.checked;
+      prefs[input.dataset.remind] = input.checked;
+      if (clientRecord) clientRecord.remind = prefs;
+      if (missBox) { missBox.textContent = t('problem') + error.message; missBox.classList.remove('hidden'); }
+    }
+  });
+});
 
 /*
  * كل دخول: لو الجهاز ده مفعّل الإشعارات، بنجدد العنوان بتاعه في
