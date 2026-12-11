@@ -23,17 +23,17 @@ const P_STRENGTH = [
       i('فئات الرجال', 'Men\'s categories', 'كمال أجسام (بأوزان)، كلاسيك بودي بلدنج (وزن أقصى مربوط بالطول)، كلاسيك فيزيك، مينز فيزيك (بالطول)', 'Bodybuilding (by weight), Classic Bodybuilding (height-linked weight cap), Classic Physique, Men\'s Physique (by height)'),
       i('فئات السيدات', 'Women\'s categories', 'بيكيني فيتنس، ويلنس، فيجر، بودي فيتنس، ووِمِنز فيزيك — كل فئة مقسمة بالطول غالبًا', 'Bikini Fitness, Wellness, Figure, Bodyfitness and Women\'s Physique — usually split by height'),
       i('الفئات العمرية', 'Age groups', 'جونيور (حتى 23 سنة)، رجال/سيدات مفتوح، وماسترز من 40 سنة بفئات (40+، 45+، 50+...)', 'Juniors (up to 23), open, and masters from 40 in bands (40+, 45+, 50+...)'),
-      i('الطول والوزن', 'Height-weight limits', 'في الكلاسيك تحدد الاتحاد وزن أقصى لكل طول بمعادلة منشورة في اللائحة، والوزن بيتقاس يوم البطولة', 'Classic divisions cap bodyweight for each height using the federation\'s published formula, checked at registration')),
+      i('الطول والوزن', 'Height-weight limits', 'في الكلاسيك تحدد الاتحاد وزن أقصى لكل طول بمعادلة منشورة في اللائحة، والوزن يتقاس يوم البطولة', 'Classic divisions cap bodyweight for each height using the federation\'s published formula, checked at registration')),
     s('format',
       i('مراحل التحكيم', 'Judging rounds', 'تصفية (لو العدد كبير)، ثم جولة المقارنات (لفات ربع دورة + الوقفات الإجبارية)، ثم الروتين الحر في النهائي', 'Elimination if needed, then comparison round (quarter turns + mandatory poses), then free posing in the final'),
       i('الوقفات الإجبارية (كمال أجسام رجال)', 'Mandatory poses (men\'s bodybuilding)', '7 وقفات: دبل بايسبس أمامي، لات سبريد أمامي، صدر جانبي، دبل بايسبس خلفي، لات سبريد خلفي، ترايسبس جانبي، بطن وفخذ؛ وبعض الاتحادات تضيف "موست ماسكيولار"', '7 poses: front double biceps, front lat spread, side chest, back double biceps, back lat spread, side triceps, abdominals & thighs; some federations add most muscular'),
       i('الروتين الحر', 'Free posing routine', 'حوالي 60 ثانية على موسيقى يختارها اللاعب في النهائي', 'About 60 seconds to the athlete\'s own music in the final')),
     s('scoring',
       i('معايير التقييم', 'Criteria', 'الحجم العضلي، التناسق والتوازن بين أجزاء الجسم، التحديد والنشافة (Conditioning)، والعرض على المسرح؛ وكل فئة ليها وزن مختلف للمعايير', 'Muscle size, symmetry and proportion, conditioning (definition and dryness) and stage presentation, weighted differently per category'),
-      i('طريقة الحساب', 'Scoring method', 'كل حكم بيرتب اللاعبين، وبيتشال أعلى وأقل ترتيبات، ومجموع الباقي الأقل هو الفائز', 'Each judge ranks the athletes; the highest and lowest placings are dropped and the lowest total wins')),
+      i('طريقة الحساب', 'Scoring method', 'كل حكم بيرتب اللاعبين، ويتشال أعلى وأقل ترتيبات، ومجموع الباقي الأقل هو الفائز', 'Each judge ranks the athletes; the highest and lowest placings are dropped and the lowest total wins')),
     s('key_rules',
       i('المنشطات', 'Anti-doping', 'بطولات IFBB للهواة ملتزمة بكود WADA وفيه اختبارات منشطات', 'IFBB amateur events follow the WADA Code with doping controls'),
-      i('المظهر', 'Presentation rules', 'ممنوع الإكسسوارات والدعائم على المسرح، واللون الصناعي (التان) مسموح بشرط ما يلطخش، والزيت بكمية معقولة', 'No props on stage; tanning is allowed if it does not rub off, oil only in moderation'),
+      i('المظهر', 'Presentation rules', 'ممنوع الإكسسوارات والدعائم على المسرح، واللون الصناعي (التان) مسموح بشرط لا يلطخ، والزيت بكمية معقولة', 'No props on stage; tanning is allowed if it does not rub off, oil only in moderation'),
       i('ملابس المسابقة', 'Posing attire', 'كل فئة ليها مثل محدد (مايوه/شورت/بيكيني) بمواصفات قصّة ولون في اللائحة', 'Each category has prescribed attire (trunks, board shorts, bikini) with cut and colour rules'))
   ),
 
@@ -55,12 +55,12 @@ const P_STRENGTH = [
       i('الزيادات', 'Increments', 'الأوزان بمضاعفات 2.5 كجم، ومحاولة الرقم القياسي ممكن تكون بزيادة 0.5 كجم على الأقل', 'Loads in multiples of 2.5 kg; a record attempt may be any multiple of 0.5 kg above the record')),
     s('scoring',
       i('التحكيم', 'Refereeing', '3 حكام؛ ضوءين أبيض على الأقل = رفعة ناجحة', 'Three referees; at least two white lights make a good lift'),
-      i('الترتيب', 'Placing', 'أعلى مجموع في كل وزن هو الفائز؛ ولازم تنجح في محاولة واحدة على الأقل في كل رفعة عشان يكون لك مجموع', 'Highest total in each class wins; at least one good lift in each discipline is needed for a total'),
+      i('الترتيب', 'Placing', 'أعلى مجموع في كل وزن هو الفائز؛ ويجب أن تنجح في محاولة واحدة على الأقل في كل رفعة لكي يكون لك مجموع', 'Highest total in each class wins; at least one good lift in each discipline is needed for a total'),
       i('أفضل رباع', 'Best lifter', 'بمعادلة IPF GL Points لمقارنة الأوزان المختلفة', 'By IPF GL points to compare across bodyweights')),
     s('key_rules',
-      i('السكوات', 'Squat', 'أوامر "Squat" و"Rack"؛ لازم ينزل حتى سطح الفخذ عند مفصل الفخذ يبقى أوطى من أعلى الركبة', 'Commands "Squat" and "Rack"; the top surface of the legs at the hip joint must go below the top of the knees'),
+      i('السكوات', 'Squat', 'أوامر "Squat" و"Rack"؛ يجب أن ينزل حتى سطح الفخذ عند مفصل الفخذ يكون أوطى من أعلى الركبة', 'Commands "Squat" and "Rack"; the top surface of the legs at the hip joint must go below the top of the knees'),
       i('البنش برس', 'Bench press', 'أوامر "Start" و"Press" و"Rack"؛ الرأس والكتفين والمقعدة ملامسين للبنش والرجلين ثابتين على الأرض، والبار يثبت على الصدر قبل أمر الضغط', 'Commands "Start", "Press", "Rack"; head, shoulders and buttocks on the bench, feet flat, bar motionless on the chest before the press command'),
-      i('الديدلفت', 'Deadlift', 'مفيش أمر بداية؛ أمر "Down" بعد ما الركب تتفرد والكتفين يرجعوا لورا؛ ممنوع سند البار على الفخذ (Hitching) أو نزوله قبل الأمر', 'No start command; "Down" once knees are locked and shoulders back; supporting the bar on the thighs (hitching) or lowering early is a no-lift'),
+      i('الديدلفت', 'Deadlift', 'لا يوجد أمر بداية؛ أمر "Down" بعد ما الركب تتفرد والكتفين يرجعوا للخلف؛ ممنوع سند البار على الفخذ (Hitching) أو نزوله قبل الأمر', 'No start command; "Down" once knees are locked and shoulders back; supporting the bar on the thighs (hitching) or lowering early is a no-lift'),
       i('المنشطات', 'Anti-doping', 'الاتحاد الدولي ملتزم بكود WADA', 'The IPF follows the WADA Code'))
   ),
 
@@ -81,7 +81,7 @@ const P_STRENGTH = [
       i('الزيادة', 'Increment', 'أقل زيادة 1 كجم', 'Minimum increment 1 kg')),
     s('scoring',
       i('التحكيم', 'Refereeing', '3 حكام؛ ضوءين أبيض = رفعة ناجحة، وفيه لجنة (Jury) ممكن تعكس القرار', 'Three referees; two white lights make a good lift, and the jury can reverse decisions'),
-      i('الترتيب والتعادل', 'Placing & ties', 'ميداليات للخطف والكلين آند جيرك والمجموع في البطولات العالمية؛ في التعادل يتقدم اللي حقق الوزن الأول', 'Medals for snatch, clean & jerk and total at world events; in a tie, the lifter who made the weight first ranks higher')),
+      i('الترتيب والتعادل', 'Placing & ties', 'ميداليات للخطف والكلين آند جيرك والمجموع في البطولات العالمية؛ في التعادل يتقدم الذي حقق الوزن الأول', 'Medals for snatch, clean & jerk and total at world events; in a tie, the lifter who made the weight first ranks higher')),
     s('key_rules',
       i('إشارة النزول', 'Down signal', 'بعد ثبات البار فوق الرأس والرجلين في خط واحد موازي لمستوى الجسم', 'Given when the bar is motionless overhead and the feet are in line, parallel to the torso'),
       i('أخطاء شائعة', 'Common faults', 'الضغط (Press-out) لفرد الذراعين، لمس المنصة بأي جزء غير القدمين، وقفة أثناء المد، ونزول البار قبل الإشارة', 'Press-out to finish the lockout, touching the platform with anything but the feet, stopping during the extension, lowering before the signal'),
@@ -105,8 +105,8 @@ const P_STRENGTH = [
     s('key_rules',
       i('العقلة وChest-to-bar', 'Pull-up & chest-to-bar', 'الذراعين مفرودين تمامًا تحت؛ فوق الذقن تعدي مستوى البار، أو الصدر تحت الترقوة يلمس البار', 'Arms fully extended at the bottom; chin breaks the plane of the bar, or chest below the collarbone touches it'),
       i('كرة الحائط', 'Wall ball', 'الفخذ ينزل تحت مستوى الركبة في السكوات، ومركز الكرة يضرب الهدف عند الارتفاع المحدد أو أعلى', 'Hip crease below the knee in the squat, and the centre of the ball hits the target at or above the set height'),
-      i('Toes-to-bar والبيربي', 'Toes-to-bar & burpee', 'القدمين الاتنين يلمسوا البار مع بعض؛ في البيربي الصدر والفخذ يلمسوا الأرض', 'Both feet touch the bar together; in a burpee the chest and thighs touch the floor'),
-      i('التكرار المرفوض (No-rep)', 'No-rep', 'أي تكرار مش مطابق للمعيار ما يتحسبش ولازم يتعاد', 'Any rep not meeting the standard does not count and must be repeated'))
+      i('Toes-to-bar والبيربي', 'Toes-to-bar & burpee', 'القدمين الاثنين يلمسوا البار مع بعض؛ في البيربي الصدر والفخذ يلمسوا الأرض', 'Both feet touch the bar together; in a burpee the chest and thighs touch the floor'),
+      i('التكرار المرفوض (No-rep)', 'No-rep', 'أي تكرار ليس مطابق للمعيار لا يتحسب ويجب أن يتعاد', 'Any rep not meeting the standard does not count and must be repeated'))
   ),
 
   r('hyrox', 'HYROX Official Rulebook (2025/26 season)',
@@ -124,7 +124,7 @@ const P_STRENGTH = [
       i('الزلاجة', 'Sleds', 'الدفع والسحب على 4 مسافات 12.5 م؛ السحب بالحبل من منطقة ثابتة دون ما تعدي الخط', 'Push and pull over 4 × 12.5 m lengths; the pull is hand-over-hand from behind the line'),
       i('البيربي برود جامب', 'Burpee broad jump', 'الصدر يلمس الأرض، والقفز للأمام بالرجلين مع بعض والهبوط على الرجلين مع بعض', 'Chest to the floor, then jump forward taking off and landing on both feet'),
       i('اللانجز وكرة الحائط', 'Lunges & wall balls', 'الركبة الخلفية تلمس الأرض في كل لانج؛ كرة الحائط لازم السكوات يكسر الموازي والكرة تضرب الهدف، وإلا No-rep', 'Back knee touches the floor on every lunge; wall balls need a squat below parallel and a target hit, or it is a no-rep'),
-      i('الجري', 'Running', 'لازم تكمل عدد اللفات المطلوب في كل كيلو، ونقص لفة = عقوبة زمنية أو استبعاد', 'Complete the required laps for each km; a missed lap brings a time penalty or disqualification'))
+      i('الجري', 'Running', 'يجب أن تكمل عدد اللفات المطلوب في كل كيلو، ونقص لفة = عقوبة زمنية أو استبعاد', 'Complete the required laps for each km; a missed lap brings a time penalty or disqualification'))
   ),
 
   r('strongman', 'World\'s Strongest Man and Strongman Champions League event rules; common federation practice',
@@ -142,8 +142,8 @@ const P_STRENGTH = [
       i('الأدوات', 'Implements', 'بار آكسل سُمكه حوالي 5 سم (2 بوصة) بدون دوران، لوج بمقابض داخلية، أحجار أطلس بأوزان متدرجة، ويوك وإطارات', 'Axle bar about 5 cm (2 in) thick with no rotating sleeves, log with neutral handles, graded atlas stones, yoke and tyres'),
       i('أدوات مسموحة', 'Allowed aids', 'حزام، لفافات رسغ وركبة، وتاكي (مادة لاصقة) للأحجار؛ الأشرطة (Straps) مسموحة في بعض مسابقات الديدلفت فقط', 'Belt, wrist and knee wraps, and tacky for stones; straps only in some deadlift events')),
     s('key_rules',
-      i('فوق الرأس', 'Overhead lifts', 'الرفعة تُحسب لما الذراعين يتفردوا والركب والجسم ثابتين وياخد إشارة الحكم', 'An overhead lift counts at full lockout with legs and body still, on the referee\'s signal'),
-      i('الحمل والمشي', 'Carries', 'لو الأداة وقعت بتكمل من مكان الوقوع (حسب اللائحة)، والمسافة بتتقاس لآخر نقطة للأداة', 'If the implement is dropped you restart from that point (per event rules); distance is measured to the implement')),
+      i('فوق الرأس', 'Overhead lifts', 'الرفعة تُحسب عندما الذراعين يتفردوا والركب والجسم ثابتين وياخد إشارة الحكم', 'An overhead lift counts at full lockout with legs and body still, on the referee\'s signal'),
+      i('الحمل والمشي', 'Carries', 'لو الأداة وقعت تكمل من مكان الوقوع (حسب اللائحة)، والمسافة تتقاس لآخر نقطة للأداة', 'If the implement is dropped you restart from that point (per event rules); distance is measured to the implement')),
   ),
 
   r('calisthenics', 'WSWCF (World Street Workout & Calisthenics Federation) competition rules; World Streetlifting Federation standards',
@@ -157,7 +157,7 @@ const P_STRENGTH = [
     s('key_rules',
       i('معيار العقلة', 'Pull-up standard', 'تبدأ من تعلق كامل بذراعين مفرودين، والدقن تعدي فوق البار، بدون أرجحة (Kipping) في منافسات القوة', 'Start from a dead hang with straight arms, chin clearly over the bar, no kipping in strength events'),
       i('معيار الديبس', 'Dip standard', 'الكتف ينزل حتى مستوى الكوع أو تحته، والصعود لفرد كامل للذراعين', 'Shoulder at or below elbow level at the bottom, full lockout at the top'),
-      i('العدّ', 'Counting', 'الحكم بيعد التكرارات الصحيحة بس، وأي تكرار ناقص المدى ما يتحسبش', 'The judge counts only full-range reps; partial reps do not count')),
+      i('العدّ', 'Counting', 'الحكم يعد التكرارات الصحيحة فقط، وأي تكرار ناقص المدى لا يتحسب', 'The judge counts only full-range reps; partial reps do not count')),
     s('categories',
       i('الفئات', 'Categories', 'رجال وسيدات، وبعض البطولات فيها ناشئين؛ الستريت ليفتنج بأوزان جسم مثل الباورليفتنج', 'Men and women, some events add juniors; streetlifting uses bodyweight classes like powerlifting'))
   )
@@ -184,7 +184,7 @@ const P_ATHLETICS = [
       i('البدء الخاطئ', 'False start', 'زمن رد فعل أقل من 0.100 ث على المكعبات أو الحركة قبل الطلقة = استبعاد من أول مرة (في المسابقات المركبة مسموح بدء خاطئ واحد للسباق)', 'Reaction under 0.100 s on the blocks or moving before the gun means disqualification at the first offence (combined events allow one per race)'),
       i('الرياح', 'Wind', 'في 100 م و200 م الرقم يتحسب للأرقام القياسية لو الرياح الخلفية 2.0 م/ث أو أقل', 'In the 100 m and 200 m, performances count for records only with a tailwind of 2.0 m/s or less'),
       i('الحارة', 'Lane infringement', 'الجري داخل الخط الشمال للحارة في المنحنى أو دخول حارة ثانية ويعيق منافس = استبعاد', 'Running inside the left lane line on a bend, or into another lane obstructing a rival, leads to disqualification'),
-      i('خط النهاية', 'Finish', 'الترتيب بوصول الجذع (مش الرأس أو الرقبة أو الذراعين أو الرجلين) للمستوى العمودي لخط النهاية', 'Placing is decided when the torso (not head, neck, arms or legs) reaches the vertical plane of the finish line')),
+      i('خط النهاية', 'Finish', 'الترتيب بوصول الجذع (ليس الرأس أو الرقبة أو الذراعين أو الرجلين) للمستوى العمودي لخط النهاية', 'Placing is decided when the torso (not head, neck, arms or legs) reaches the vertical plane of the finish line')),
     s('categories',
       i('الفئات العمرية', 'Age categories', 'تحت 18 (16-17 سنة)، تحت 20 (18-19 سنة) في 31 ديسمبر من سنة المنافسة، والكبار، والماسترز من 35 سنة', 'U18 (16-17), U20 (18-19) on 31 December of the competition year, seniors, and masters from 35'))
   ),
@@ -194,7 +194,7 @@ const P_ATHLETICS = [
       i('المسافات', 'Events', '800 م، 1500 م، الميل، و3000 م موانع؛ وفي الصالات 800 م و1500 م', '800 m, 1500 m, the mile and 3000 m steeplechase; indoors 800 m and 1500 m'),
       i('بداية 800 م', '800 m start', 'في الحارات حتى نهاية أول منحنى، وبعد خط الكسر (Break line) مسموح الدخول للحارة الأولى', 'In lanes until the end of the first bend; after the break line athletes may cut in'),
       i('بداية 1500 م فأكثر', '1500 m+ start', 'من خط بداية منحني، وممكن تقسيم اللاعبين لمجموعتين لو العدد كبير', 'From a curved start line; the field may be split into two groups when large'),
-      i('الجرس', 'Bell', 'جرس بيرن بداية اللفة الأخيرة، وعداد لفات بيبين اللفات الباقية', 'A bell sounds for the last lap; a lap board shows laps remaining')),
+      i('الجرس', 'Bell', 'جرس بيرن بداية اللفة الأخيرة، وعداد لفات يبين اللفات الباقية', 'A bell sounds for the last lap; a lap board shows laps remaining')),
     s('field',
       i('الموانع 3000 م', '3000 m steeplechase', '28 حاجز ثابت + 7 حفر مياه، وحفرة المياه طولها وعرضها 3.66 م', '28 barrier jumps plus 7 water jumps; the water pit is 3.66 m long and 3.66 m wide'),
       i('ارتفاع حواجز الموانع', 'Steeple barrier heights', 'رجال وتحت 20 رجال: 0.914 م؛ سيدات وتحت 20 سيدات: 0.762 م', 'Men and U20 men: 0.914 m; women and U20 women: 0.762 m'),
@@ -202,8 +202,8 @@ const P_ATHLETICS = [
     s('key_rules',
       i('الإعاقة', 'Obstruction', 'الدفع أو الإعاقة أو قطع الطريق على منافس يعطله = استبعاد', 'Jostling, obstructing or cutting in on a rival leads to disqualification'),
       i('الحافة الداخلية', 'Inside kerb', 'الجري على أو داخل الحافة الداخلية للمضمار في المنحنيات = استبعاد، إلا لو اتدفع', 'Running on or inside the inner kerb on bends means disqualification unless pushed'),
-      i('تحديد الإيقاع', 'Pacing', 'ممنوع تحديد الإيقاع من حد مش مشارك أو بأجهزة (مثل أضواء إيقاع) غير المعتمدة من المنظم', 'No pacing by non-competitors or by devices other than those approved by the organiser'),
-      i('الموانع', 'Steeplechase', 'لازم يعدي فوق كل حاجز وحفرة المياه (مسموح يدوس على الحاجز)، والعدي من جنب الحاجز أو الحفرة = استبعاد', 'Must go over every barrier and over or through the water (stepping on the barrier is allowed); going around either is a disqualification')),
+      i('تحديد الإيقاع', 'Pacing', 'ممنوع تحديد الإيقاع من حد ليس مشارك أو بأجهزة (مثل أضواء إيقاع) غير المعتمدة من المنظم', 'No pacing by non-competitors or by devices other than those approved by the organiser'),
+      i('الموانع', 'Steeplechase', 'يجب أن يعدي فوق كل حاجز وحفرة المياه (مسموح يدوس على الحاجز)، والعدي من جنب الحاجز أو الحفرة = استبعاد', 'Must go over every barrier and over or through the water (stepping on the barrier is allowed); going around either is a disqualification')),
     s('equipment',
       i('الحذاء', 'Shoes', 'سُمك النعل 20 مم كحد أقصى لكل مسابقات المضمار، بما فيها الموانع', 'Max sole thickness 20 mm for all track events, including the steeplechase'),
       i('المسامير', 'Spikes', 'حتى 11 مسمار، وطول كل مسمار 9 مم كحد أقصى على المضمار الصناعي', 'Up to 11 spikes, each max 9 mm on synthetic tracks'))
@@ -220,10 +220,10 @@ const P_ATHLETICS = [
       i('القياس', 'Measurement', 'من أقرب أثر في الرمل لأي جزء من الجسم لخط الارتقاء، عموديًا عليه، لأقرب 1 سم أقل', 'From the nearest mark in the sand made by any part of the body to the take-off line, at right angles, to the lower 0.01 m')),
     s('scoring',
       i('الترتيب', 'Ranking', 'بأحسن وثبة، ولو تعادل بتتقارن تاني أفضل وثبة وهكذا', 'By best jump; ties are broken by the second-best jump, and so on'),
-      i('الرياح', 'Wind', 'بتتقاس 5 ث من لحظة عدي اللاعب علامة على بُعد 40 م من خط الارتقاء؛ والرقم القياسي يتحسب لو الرياح 2.0 م/ث أو أقل', 'Measured for 5 s from when the athlete passes a mark 40 m from the take-off line; records need 2.0 m/s or less')),
+      i('الرياح', 'Wind', 'تتقاس 5 ث من لحظة عدي اللاعب علامة على بُعد 40 م من خط الارتقاء؛ والرقم القياسي يتحسب لو الرياح 2.0 م/ث أو أقل', 'Measured for 5 s from when the athlete passes a mark 40 m from the take-off line; records need 2.0 m/s or less')),
     s('key_rules',
-      i('الوثبة الفاشلة', 'Foul jump', 'لمس الأرض بعد خط الارتقاء بأي جزء من الجسم، الارتقاء من برا طرفي اللوحة، أو أي شقلبة أثناء الوثب', 'Touching the ground beyond the take-off line, taking off outside the board ends, or any somersault during the jump'),
-      i('الخروج من الحفرة', 'Leaving the pit', 'أول لمسة برا الحفرة لازم تكون أبعد من أقرب أثر في الرمل، وإلا المحاولة فاشلة', 'The first contact outside the pit must be further than the nearest mark in the sand, or the trial is a foul'),
+      i('الوثبة الفاشلة', 'Foul jump', 'لمس الأرض بعد خط الارتقاء بأي جزء من الجسم، الارتقاء من خارج طرفي اللوحة، أو أي شقلبة أثناء الوثب', 'Touching the ground beyond the take-off line, taking off outside the board ends, or any somersault during the jump'),
+      i('الخروج من الحفرة', 'Leaving the pit', 'أول لمسة خارج الحفرة يجب أن تكون أبعد من أقرب أثر في الرمل، وإلا المحاولة فاشلة', 'The first contact outside the pit must be further than the nearest mark in the sand, or the trial is a foul'),
       i('العلامات', 'Check marks', 'مسموح علامتين بجانب طريق الاقتراب، ممنوع في الحفرة', 'Up to two markers beside the runway; none in the pit'))
   ),
 
@@ -236,8 +236,8 @@ const P_ATHLETICS = [
       i('العارضة', 'Crossbar', 'طول 4.00 م ± 0.02 م، قطر 30 مم ± 1 مم، ووزن 2 كجم كحد أقصى', '4.00 m ± 0.02 m long, 30 mm ± 1 mm in diameter, max 2 kg'),
       i('الحذاء', 'Shoes', 'سُمك النعل 13 مم كحد أقصى، وسُمك الكعب 19 مم كحد أقصى', 'Max sole thickness 13 mm and heel max 19 mm')),
     s('format',
-      i('الارتفاعات', 'Heights', 'العارضة بترتفع 2 سم على الأقل كل مرة، ونفس الزيادة حتى يفضل لاعب واحد', 'The bar rises at least 2 cm each time, with uniform increments until one athlete remains'),
-      i('الاستبعاد', 'Elimination', '3 محاولات فاشلة متتالية = خروج، بغض النظر عن الارتفاع اللي حصلت فيه', 'Three consecutive failures eliminate the athlete, regardless of the heights at which they occur'),
+      i('الارتفاعات', 'Heights', 'العارضة ترتفع 2 سم على الأقل كل مرة، ونفس الزيادة حتى يفضل لاعب واحد', 'The bar rises at least 2 cm each time, with uniform increments until one athlete remains'),
+      i('الاستبعاد', 'Elimination', '3 محاولات فاشلة متتالية = خروج، بغض النظر عن الارتفاع الذي حصلت فيه', 'Three consecutive failures eliminate the athlete, regardless of the heights at which they occur'),
       i('الزمن', 'Time allowed', 'دقيقة لو فيه أكثر من 3 لاعبين، دقيقة ونص لو 2-3، 3 دقائق للاعب الأخير، ودقيقتين للمحاولات المتتالية', '1 minute with more than 3 athletes, 1.5 minutes with 2-3, 3 minutes for the last athlete, 2 minutes for consecutive trials')),
     s('scoring',
       i('الترتيب', 'Ranking', 'أعلى ارتفاع ناجح', 'Highest height cleared'),
@@ -264,8 +264,8 @@ const P_ATHLETICS = [
       i('المحاولات', 'Trials', '3 محاولات، وأفضل 8 ياخدوا 3 زيادة (6 إجمالي)، ودقيقة لكل محاولة', '3 trials, the best 8 get 3 more (6 total), 1 minute per trial'),
       i('القياس', 'Measurement', 'من أقرب أثر للجلة لحافة الدائرة الداخلية على خط مار بمركزها، لأقرب 1 سم أقل', 'From the nearest mark of the shot to the inside edge of the circle along a line to its centre, to the lower 0.01 m')),
     s('key_rules',
-      i('وضع الجلة', 'Holding the shot', 'تبدأ ثابت داخل الدائرة، والجلة ملامسة أو قريبة من الرقبة أو الدقن، وما تنزلش تحت المستوى ده أثناء الرمي، وما تترميش من خلف خط الكتف', 'Start stationary in the circle with the shot touching or close to the neck or chin; it must not drop below that position or be taken behind the shoulder line'),
-      i('الرمية الفاشلة', 'Foul', 'لمس أعلى لوحة الإيقاف أو الأرض برا الدائرة، أو الخروج قبل ما الجلة تنزل، أو وقوع الجلة برا القطاع', 'Touching the top of the stop board or the ground outside the circle, leaving before the shot lands, or landing outside the sector'),
+      i('وضع الجلة', 'Holding the shot', 'تبدأ ثابت داخل الدائرة، والجلة ملامسة أو قريبة من الرقبة أو الذقن، وما لا تنزل تحت المستوى هذا أثناء الرمي، وما لا تترمي من خلف خط الكتف', 'Start stationary in the circle with the shot touching or close to the neck or chin; it must not drop below that position or be taken behind the shoulder line'),
+      i('الرمية الفاشلة', 'Foul', 'لمس أعلى لوحة الإيقاف أو الأرض خارج الدائرة، أو الخروج قبل ما الجلة تنزل، أو وقوع الجلة خارج القطاع', 'Touching the top of the stop board or the ground outside the circle, leaving before the shot lands, or landing outside the sector'),
       i('الخروج', 'Exit', 'لازم الخروج من المنتصف الخلفي للدائرة', 'Exit must be from the rear half of the circle'))
   ),
 
@@ -288,7 +288,7 @@ const P_ATHLETICS = [
     s('key_rules',
       i('طريقة الرمي', 'Throwing style', 'المسك بإيد واحدة من المقبض، والرمي من فوق الكتف أو أعلى الذراع، ممنوع الرمي بالتدوير أو اللف', 'Held at the grip with one hand, thrown over the shoulder or upper arm; no slinging or hurling'),
       i('ممنوع اللف', 'No turning', 'من بداية الرمي حتى الرمح يطير، ممنوع اللاعب يلف ضهره بالكامل ناحية قوس الرمي', 'From the start of the throw until release the athlete may not turn completely so the back faces the arc'),
-      i('الرمية الصحيحة', 'Valid throw', 'سن الرمح المعدني لازم يلمس الأرض قبل أي جزء تاني، وجوه القطاع', 'The metal tip must strike the ground before any other part, inside the sector'),
+      i('الرمية الصحيحة', 'Valid throw', 'سن الرمح المعدني يجب أن يلمس الأرض قبل أي جزء تاني، وجوه القطاع', 'The metal tip must strike the ground before any other part, inside the sector'),
       i('القوس', 'Arc', 'لمس القوس أو الأرض بعده، أو الخروج قبل وقوع الرمح = فاشلة', 'Touching the arc or the ground beyond it, or leaving before the landing, is a foul'))
   ),
 
@@ -305,9 +305,9 @@ const P_ATHLETICS = [
       i('الحاجز', 'Hurdle', 'عرضه 1.18-1.20 م، والعارضة العلوية عرضها 70 مم', '1.18-1.20 m wide, with a top bar 70 mm high'),
       i('قوة الوقوع', 'Toppling force', 'الحاجز مصمم يقع بقوة 3.6-4.0 كجم على منتصف العارضة العلوية', 'Designed to topple under a force of 3.6-4.0 kg at the centre of the top bar')),
     s('key_rules',
-      i('وقوع الحواجز', 'Knocking hurdles', 'وقوع الحاجز مش مخالفة طالما مش متعمد باليد أو الرجل', 'Knocking a hurdle over is not a foul unless done deliberately with hand or foot'),
-      i('رجل الارتقاء والرجل الحرة', 'Trail leg', 'القدم أو الرجل اللي تعدي من جنب الحاجز تحت مستوى العارضة لحظة العدي = استبعاد', 'A foot or leg passing beside the hurdle below the top of the bar at clearance means disqualification'),
-      i('الحارة', 'Lane', 'كل السباقات في الحارات، ولازم يعدي كل حاجز في حارته', 'All races are run in lanes and every hurdle must be cleared in the athlete\'s own lane'),
+      i('وقوع الحواجز', 'Knocking hurdles', 'وقوع الحاجز ليس مخالفة طالما ليس متعمد باليد أو الرجل', 'Knocking a hurdle over is not a foul unless done deliberately with hand or foot'),
+      i('رجل الارتقاء والرجل الحرة', 'Trail leg', 'القدم أو الرجل التي تعدي من جنب الحاجز تحت مستوى العارضة لحظة العدي = استبعاد', 'A foot or leg passing beside the hurdle below the top of the bar at clearance means disqualification'),
+      i('الحارة', 'Lane', 'كل السباقات في الحارات، ويجب أن يعدي كل حاجز في حارته', 'All races are run in lanes and every hurdle must be cleared in the athlete\'s own lane'),
       i('البدء الخاطئ', 'False start', 'مثل العدو: استبعاد من أول بدء خاطئ', 'As in sprints: disqualification at the first false start'))
   )
 ];
@@ -339,7 +339,7 @@ const P_GYM_WINTER = [
       i('الناشئين', 'Juniors', 'فئات ناشئين ببرامج وأعمار محددة في اللوائح الفنية، وبطولة عالم للناشئين', 'Junior categories with set ages and programmes in the Technical Regulations, plus Junior World Championships')),
     s('key_rules',
       i('الملابس', 'Attire', 'رجال: فانلة بدون أكمام وبنطلون طويل على أجهزة (شورت في الأرضي والقفز)؛ سيدات: ليوتارد أو يونيتارد', 'Men: singlet with long trousers (shorts allowed on floor and vault); women: leotard or unitard'),
-      i('الخروج من الحدود', 'Out of bounds', 'الخروج برا حدود البساط الأرضي عليه خصم محايد', 'Stepping outside the floor boundary brings a neutral deduction'),
+      i('الخروج من الحدود', 'Out of bounds', 'الخروج خارج حدود البساط الأرضي عليه خصم محايد', 'Stepping outside the floor boundary brings a neutral deduction'),
       i('المدرب', 'Coach', 'مسموح للمدرب يكون جنب المختلف والعقلة والحلق للأمان، والمساعدة أثناء العنصر عليها خصم', 'Coaches may stand by uneven bars, high bar and rings for safety; assisting an element is deducted'))
   ),
 
@@ -348,32 +348,32 @@ const P_GYM_WINTER = [
       i('الرقصات الستاندرد', 'Standard dances', 'فالس، تانجو، فالس فييني، فوكس تروت بطيء، كويك ستيب', 'Waltz, Tango, Viennese Waltz, Slow Foxtrot, Quickstep'),
       i('الرقصات اللاتيني', 'Latin dances', 'سامبا، تشا تشا تشا، رومبا، باسو دوبلي، جايف', 'Samba, Cha Cha Cha, Rumba, Paso Doble, Jive'),
       i('سرعة الموسيقى (مازورة/دقيقة)', 'Tempo (bars per minute)', 'فالس 28-30، تانجو 31-33، فييني 58-60، فوكس 28-30، كويك 50-52؛ سامبا 50-52، تشا 30-32، رومبا 25-27، باسو 60-62، جايف 42-44', 'Waltz 28-30, Tango 31-33, Viennese 58-60, Foxtrot 28-30, Quickstep 50-52; Samba 50-52, Cha Cha 30-32, Rumba 25-27, Paso 60-62, Jive 42-44'),
-      i('البريكنج', 'Breaking', 'مواجهات فردي 1 ضد 1 على موسيقى الـ DJ (مش معروفة مسبقًا)، كل لاعب يعمل دورة (Throw) حتى حوالي 60 ث بالتبادل، والنتيجة بالجولات', '1-vs-1 battles to music chosen by the DJ (not known in advance); breakers alternate throws of up to about 60 s, winning by rounds')),
+      i('البريكنج', 'Breaking', 'مواجهات فردي 1 ضد 1 على موسيقى الـ DJ (ليس معروفة مسبقًا)، كل لاعب يعمل دورة (Throw) حتى حوالي 60 ث بالتبادل، والنتيجة بالجولات', '1-vs-1 battles to music chosen by the DJ (not known in advance); breakers alternate throws of up to about 60 s, winning by rounds')),
     s('scoring',
-      i('نظام تقييم الدانس سبورت', 'DanceSport judging', 'في الأدوار الأولى الحكام بيختاروا الأزواج المتأهلة، وفي النهائي ترتيب بنظام الأغلبية (Skating System) أو تقييم مطلق على 4 عناصر: الجودة الفنية، الحركة مع الموسيقى، مهارات الشراكة، والتصميم والعرض', 'Early rounds use marks for qualifiers; finals use majority placing (Skating System) or absolute scoring on four components: technical qualities, movement to music, partnering skills, choreography and presentation'),
+      i('نظام تقييم الدانس سبورت', 'DanceSport judging', 'في الأدوار الأولى الحكام يختاروا الأزواج المتأهلة، وفي النهائي ترتيب بنظام الأغلبية (Skating System) أو تقييم مطلق على 4 عناصر: الجودة الفنية، الحركة مع الموسيقى، مهارات الشراكة، والتصميم والعرض', 'Early rounds use marks for qualifiers; finals use majority placing (Skating System) or absolute scoring on four components: technical qualities, movement to music, partnering skills, choreography and presentation'),
       i('تقييم البريكنج', 'Breaking judging', 'نظام Trivium بـ 9 حكام على 5 معايير: التكنيك، تنوع الحركات، التنفيذ، الإحساس بالموسيقى، والأصالة', 'Trivium system with 9 judges across 5 criteria: technique, vocabulary, execution, musicality, originality')),
     s('categories',
       i('الفئات العمرية (دانس سبورت)', 'Age groups (DanceSport)', 'أطفال (Juvenile)، ناشئين (Junior)، شباب (Youth)، كبار (Adult)، وسينيور بفئات حسب السن', 'Juvenile, Junior, Youth, Adult, and Senior age bands'),
-      i('الأولمبياد', 'Olympics', 'البريكنج كان في باريس 2024 (16 بي بوي و16 بي جيرل) ومش موجود في لوس أنجلوس 2028', 'Breaking featured at Paris 2024 (16 B-Boys, 16 B-Girls) and is not on the LA 2028 programme')),
+      i('الأولمبياد', 'Olympics', 'البريكنج كان في باريس 2024 (16 بي بوي و16 بي جيرل) وليس موجود في لوس أنجلوس 2028', 'Breaking featured at Paris 2024 (16 B-Boys, 16 B-Girls) and is not on the LA 2028 programme')),
     s('key_rules',
       i('الأرضية', 'Floor', 'أرضية خشب لرقص الصالات، وأرضية ناعمة مستوية مناسبة للبريكنج', 'Wooden floor for ballroom, smooth level surface for breaking'),
       i('الملابس', 'Costume', 'قواعد ملابس مشددة للأطفال والناشئين (قصّات وألوان وممنوع الإكسسوارات اللامعة)', 'Strict dress rules for juvenile and junior dancers (cuts, colours, no rhinestones)'),
-      i('البريكنج', 'Breaking conduct', 'ممنوع تكرار نفس الحركات (Biting) أو لمس المنافس بشكل عدائي، وده يؤثر على التقييم', 'Copying moves (biting) or aggressive contact with the opponent is penalised in scoring'))
+      i('البريكنج', 'Breaking conduct', 'ممنوع تكرار نفس الحركات (Biting) أو لمس المنافس بشكل عدائي، وهذا يؤثر على التقييم', 'Copying moves (biting) or aggressive contact with the opponent is penalised in scoring'))
   ),
 
   r('cheerleading', 'ICU (International Cheer Union) Rules & Regulations and Scoring Rubrics (current edition)',
     s('format',
       i('فئات المنافسة', 'Competition types', 'Team Cheer (مختلط أو بنات فقط، إيليت وبريمير)، Group Stunt، Partner Stunt، وPerformance Cheer (بوم وهيب هوب)', 'Team Cheer (coed or all-female, Elite and Premier), Group Stunt, Partner Stunt, and Performance Cheer (pom and hip hop)'),
       i('زمن الروتين', 'Routine time', 'روتين الفريق 2:30 دقيقة كحد أقصى على الموسيقى', 'Team routines max 2:30 minutes of music'),
-      i('عدد اللاعبين', 'Athletes', 'Partner Stunt لاعبين اتنين؛ Group Stunt من 4 لـ 5؛ Team Cheer فريق كبير حتى 24 لاعب', 'Partner Stunt 2 athletes; Group Stunt 4-5; Team Cheer large squads of up to 24')),
+      i('عدد اللاعبين', 'Athletes', 'Partner Stunt لاعبين اثنين؛ Group Stunt من 4 لـ 5؛ Team Cheer فريق كبير حتى 24 لاعب', 'Partner Stunt 2 athletes; Group Stunt 4-5; Team Cheer large squads of up to 24')),
     s('scoring',
       i('عناصر التقييم', 'Scored elements', 'الرفعات (Stunts)، الأهرامات، رميات السلة (Basket tosses)، الجمباز الثابت والمتحرك، النطات، والأداء والتصميم العام', 'Stunts, pyramids, basket tosses, standing and running tumbling, jumps, and overall performance and choreography'),
       i('معايير الحكم', 'Judging criteria', 'الصعوبة والتنفيذ والتزامن والإبداع لكل عنصر', 'Difficulty, execution, synchronisation and creativity for each element'),
       i('الخصومات', 'Deductions', 'خصم على الوقوع أو سقوط الطائر (Flyer)، الخروج من الحدود، تجاوز الزمن، ومخالفات قواعد الأمان', 'Deductions for falls and dropped flyers, boundary violations, time violations and safety infractions')),
     s('key_rules',
       i('الأهرامات', 'Pyramids', 'حد أقصى ارتفاع 2.5 جسم في الأهرامات', 'Pyramids are limited to 2.5 body lengths high'),
-      i('رمية السلة', 'Basket toss', 'بحد أقصى 4 رافعين وواحد منهم لازم يكون خلف الطائر', 'Maximum 4 tossers, one of whom must be behind the flyer'),
-      i('مستويات الأمان', 'Safety levels', 'كل مستوى ليه حركات مسموحة ومحظورة، وممنوع المجوهرات، والأداء على أرضية سوستة/مراتب', 'Each level has permitted and banned skills; no jewellery; performed on a sprung floor or mats')),
+      i('رمية السلة', 'Basket toss', 'بحد أقصى 4 رافعين وواحد منهم يجب أن يكون خلف الطائر', 'Maximum 4 tossers, one of whom must be behind the flyer'),
+      i('مستويات الأمان', 'Safety levels', 'كل مستوى لماذا حركات مسموحة ومحظورة، وممنوع المجوهرات، والأداء على أرضية سوستة/مراتب', 'Each level has permitted and banned skills; no jewellery; performed on a sprung floor or mats')),
     s('categories',
       i('الفئات العمرية', 'Age divisions', 'فئة كبار (Senior) وفئة ناشئين (Junior) بحدود سن محددة في لوائح البطولة، وفئات تكيفية (Adaptive Abilities)', 'Senior and Junior divisions with age limits set in the championship regulations, plus Adaptive Abilities divisions'))
   ),
@@ -394,8 +394,8 @@ const P_GYM_WINTER = [
       i('ارتفاع الوقفة', 'Stand height', 'من قاعدة الزلاجة لنعل الحذاء 50 مم كحد أقصى', 'Max 50 mm from the ski base to the boot sole'),
       i('الخوذة', 'Helmet', 'خوذة معتمدة من FIS إجبارية في كل المسابقات', 'FIS-certified helmet compulsory in all events')),
     s('key_rules',
-      i('البوابات', 'Gates', 'لازم الرجلين الاتنين وأطراف الزلاجتين يعدوا خط البوابة؛ تفويت بوابة = استبعاد (DSQ)', 'Both feet and both ski tips must cross the gate line; missing a gate means disqualification'),
-      i('التدريب', 'Training runs', 'في الانحدار لازم يشارك في نزلة تدريب رسمية واحدة على الأقل قبل السباق', 'Downhill racers must complete at least one official training run'),
+      i('البوابات', 'Gates', 'لازم الرجلين الاثنين وأطراف الزلاجتين يعدوا خط البوابة؛ تفويت بوابة = استبعاد (DSQ)', 'Both feet and both ski tips must cross the gate line; missing a gate means disqualification'),
+      i('التدريب', 'Training runs', 'في الانحدار يجب أن يشارك في نزلة تدريب رسمية واحدة على الأقل قبل السباق', 'Downhill racers must complete at least one official training run'),
       i('البداية', 'Start', 'البداية بفاصل زمني ثابت، والبداية المتأخرة أو المبكرة عن النافذة المسموحة = استبعاد', 'Interval starts; starting outside the allowed start window leads to disqualification'))
   ),
 
@@ -416,7 +416,7 @@ const P_GYM_WINTER = [
       i('سن الكبار', 'Senior age', '17 سنة على الأقل يوم 1 يوليو قبل الموسم (من موسم 2024/25)', 'At least 17 on 1 July preceding the season (from 2024/25)'),
       i('سن الناشئين', 'Junior age', '13 سنة على الأقل وأقل من 19 يوم 1 يوليو (أقل من 21 للرجال في الزوجي والرقص)', 'At least 13 and under 19 on 1 July (under 21 for men in pairs and ice dance)')),
     s('key_rules',
-      i('تبديل الحارات (سرعة)', 'Lane change (long track)', 'اللاعبين بيبدلوا الحارات كل لفة في مستقيم التبديل، والأولوية للي جاي من الحارة الخارجية', 'Skaters change lanes every lap on the crossing straight; the skater coming from the outer lane has priority'),
+      i('تبديل الحارات (سرعة)', 'Lane change (long track)', 'اللاعبين يبدلوا الحارات كل لفة في مستقيم التبديل، والأولوية للي جاي من الحارة الخارجية', 'Skaters change lanes every lap on the crossing straight; the skater coming from the outer lane has priority'),
       i('أدوات الأمان (قصير)', 'Safety kit (short track)', 'خوذة، بدلة وجوانتي ضد القطع، واقي رقبة ورُكب وسيقان إجباري', 'Helmet, cut-resistant suit and gloves, neck, knee and shin protection compulsory'),
       i('الموسيقى', 'Music', 'مسموحة الموسيقى بكلمات في كل البرامج الفنية', 'Vocal music is allowed in all figure skating programmes'))
   )
@@ -439,7 +439,7 @@ const P_OTHER = [
       i('التي (الحامل)', 'Tee', 'طوله 101.6 مم كحد أقصى', 'Max 101.6 mm (4 in) long')),
     s('format',
       i('أنظمة اللعب', 'Forms of play', 'اللعب بالضربات (أقل مجموع ضربات يكسب)، اللعب بالحفر (Match play: كل حفرة نقطة)، وستيبلفورد بالنقاط', 'Stroke play (lowest total wins), match play (hole by hole) and Stableford (points)'),
-      i('سرعة اللعب', 'Pace of play', 'يُنصح إن الضربة ما تاخدش أكثر من 40 ثانية', 'Each stroke recommended within 40 seconds'),
+      i('سرعة اللعب', 'Pace of play', 'يُنصح إن الضربة لا تاخد أكثر من 40 ثانية', 'Each stroke recommended within 40 seconds'),
       i('البحث عن الكرة', 'Ball search', '3 دقائق كحد أقصى، وبعدها الكرة تعتبر ضايعة', 'Max 3 minutes; after that the ball is lost')),
     s('players',
       i('الهانديكاب', 'Handicap', 'نظام الهانديكاب العالمي، وأعلى مؤشر هانديكاب 54.0', 'World Handicap System; maximum Handicap Index 54.0'),
@@ -449,7 +449,7 @@ const P_OTHER = [
       i('الكرة الضايعة أو خارج الحدود', 'Lost or out of bounds', 'جزاء ضربة + المسافة: تعيد الضربة من مكان الضربة السابقة', 'Stroke-and-distance: 1 penalty stroke and replay from where the last stroke was made'),
       i('منطقة الجزاء', 'Penalty area', 'تقدر تلعب الكرة مثل ما هي دون جزاء، أو تاخد إعفاء بجزاء ضربة واحدة', 'Play it as it lies without penalty, or take relief for 1 penalty stroke'),
       i('الكرة غير القابلة للعب', 'Unplayable ball', 'جزاء ضربة مع 3 اختيارات: الضربة والمسافة، أو للخلف على الخط، أو إسقاط جانبي في حدود طول مضربين', '1 penalty stroke with three options: stroke-and-distance, back-on-the-line, or lateral relief within two club-lengths'),
-      i('الإسقاط', 'Dropping', 'الإسقاط من ارتفاع الركبة داخل منطقة الإعفاء (طول مضرب أو اتنين)', 'Drop from knee height into the relief area (one or two club-lengths)'),
+      i('الإسقاط', 'Dropping', 'الإسقاط من ارتفاع الركبة داخل منطقة الإعفاء (طول مضرب أو اثنين)', 'Drop from knee height into the relief area (one or two club-lengths)'),
       i('الجزاء العام وبطاقة النتيجة', 'General penalty and scorecard', 'الجزاء العام ضربتين في الضربات أو خسارة الحفرة في الحفر؛ وتوقيع نتيجة حفرة أقل من الحقيقية = استبعاد', 'General penalty is 2 strokes (stroke play) or loss of hole (match play); returning a lower hole score than actual means disqualification'))
   ),
 
@@ -462,7 +462,7 @@ const P_OTHER = [
     s('format',
       i('الليد', 'Lead', 'محاولة واحدة لكل مسار ووقتها 6 دقائق؛ في نصف النهائي والنهائي بيتفرجوا على المسار 6 دقائق قبل التسلق (أون سايت)', 'One attempt per route, 6 minutes; in semi-finals and finals a 6-minute observation precedes on-sight climbing'),
       i('البولدر', 'Boulder', 'عدة مسائل قصيرة بمحاولات غير محدودة داخل الوقت: التصفيات 5 مسائل × 5 دقائق، والنهائي 4 مسائل × 4 دقائق', 'Several short problems with unlimited attempts within the time: qualification 5 problems × 5 min, final 4 problems × 4 min'),
-      i('السرعة', 'Speed', 'تصفيات بمحاولتين وأحسن زمن، ثم أدوار إقصاء مباشر (اتنين ضد بعض) لـ16 لاعب', 'Qualification of two runs (best time), then head-to-head knockout finals of 16 climbers')),
+      i('السرعة', 'Speed', 'تصفيات بمحاولتين وأحسن زمن، ثم أدوار إقصاء مباشر (اثنين ضد بعض) لـ16 لاعب', 'Qualification of two runs (best time), then head-to-head knockout finals of 16 climbers')),
     s('scoring',
       i('نتيجة الليد', 'Lead score', 'أعلى مسكة اتمسكت بتحكم، و"+" لو عمل حركة مفيدة منها؛ الوصول للقمة وتأمين آخر نقطة = Top', 'Highest hold controlled, with "+" for a usable move from it; clipping the last quickdraw = Top'),
       i('نتيجة البولدر', 'Boulder score', 'التوب 25 نقطة والزون 10 نقاط، ويتخصم 0.1 نقطة عن كل محاولة فاشلة قبلهم', 'Top 25 points, zone 10 points, minus 0.1 for each unsuccessful attempt before it'),
@@ -471,15 +471,15 @@ const P_OTHER = [
       i('الفئات العمرية', 'Age categories', 'تحت 17، تحت 19، تحت 21، والكبار؛ والسن يُحسب بسنة الميلاد', 'U17, U19, U21 and seniors, age counted by birth year')),
     s('key_rules',
       i('البداية الخاطئة', 'False start', 'في السرعة أي بداية خاطئة = إقصاء فوري', 'In speed any false start means immediate elimination'),
-      i('التأمين في الليد', 'Clipping in lead', 'لازم يأمّن كل الكويك دروز بالترتيب، ولو عدّى نقطة دون تأمين المحاولة بتتوقف', 'All quickdraws must be clipped in order; passing one unclipped ends the attempt'),
+      i('التأمين في الليد', 'Clipping in lead', 'يجب أن يأمّن كل الكويك دروز بالترتيب، ولو عدّى نقطة دون تأمين المحاولة بتتوقف', 'All quickdraws must be clipped in order; passing one unclipped ends the attempt'),
       i('حدود الحائط', 'Wall limits', 'ممنوع استخدام حواف الحائط وفتحات المسامير إلا لو الحكم محددها جزء من المسار', 'Wall edges and bolt holes may not be used unless designated as part of the route'),
-      i('بداية البولدر', 'Boulder start', 'اللاعب يبدأ من مسكات البداية المحددة بإيديه ورجليه، والتوب يُحسب لما يمسك مسكة التوب بإيديه الاتنين بثبات', 'Start from the marked start holds; a top counts when both hands hold the top hold in a stable position'))
+      i('بداية البولدر', 'Boulder start', 'اللاعب يبدأ من مسكات البداية المحددة بإيديه ورجليه، والتوب يُحسب عندما يمسك مسكة التوب بإيديه الاثنين بثبات', 'Start from the marked start holds; a top counts when both hands hold the top hold in a stable position'))
   ),
 
   r('equestrian', 'FEI Dressage Rules, FEI Jumping Rules and FEI Eventing Rules (current editions)',
     s('field',
       i('ملعب الدريساج', 'Dressage arena', 'المقاس الدولي 20 × 60 م (والمقاس الصغير 20 × 40 م للمستويات الأقل)، بحروف ثابتة حول الملعب', 'International size 20 m × 60 m (small arena 20 m × 40 m for lower levels), with fixed letters around it'),
-      i('الحروف', 'Arena letters', 'A وC في الطرفين وE وB في النص، والباقي: K وV وS وH وM وR وP وF', 'A and C at the ends, E and B at the middle, plus K, V, S, H, M, R, P, F'),
+      i('الحروف', 'Arena letters', 'A وC في الطرفين وE وB في المنتصف، والباقي: K وV وS وH وM وR وP وF', 'A and C at the ends, E and B at the middle, plus K, V, S, H, M, R, P, F'),
       i('حواجز قفز الموانع', 'Show jumping obstacles', 'في الجائزة الكبرى الارتفاع حتى 1.60 م تقريبًا (والأولمبياد حتى 1.65 م)، والعرض حتى 2 م (التريبل بار حتى 2.20 م)، وحاجز الماء حتى 4.50 م', 'In Grands Prix heights up to about 1.60 m (Olympics up to 1.65 m), spreads up to 2 m (triple bar 2.20 m), water jump up to 4.50 m')),
     s('format',
       i('الدريساج', 'Dressage', 'اختبارات بحركات محفوظة بالترتيب (جراند بري، جراند بري سبيشال)، والفري ستايل على موسيقى في مستوى الجراند بري مدته 5:30 - 6:00 دقيقة', 'Set tests ridden from memory (Grand Prix, Grand Prix Special); the Grand Prix freestyle to music lasts 5:30-6:00 min'),
@@ -490,7 +490,7 @@ const P_OTHER = [
       i('أخطاء قفز الموانع', 'Jumping faults', 'وقوع عارضة 4 أخطاء، أول رفض 4 أخطاء، والرفض الثاني = استبعاد، وخطأ زمن عن كل ثانية (أو جزء منها) فوق الزمن المسموح', 'Knock-down 4 faults, first refusal 4 faults, second refusal elimination, 1 time fault per second (or part) over the time allowed'),
       i('جزاءات الكروس كنتري', 'Cross-country penalties', 'أول رفض عند الحاجز 20، الثاني عند نفس الحاجز 40، وتفعيل جهاز الكسر الآمن 11، و0.4 عن كل ثانية فوق الزمن المثالي', 'First refusal at an obstacle 20, second at the same obstacle 40, frangible device activated 11, 0.4 per second over the optimum time')),
     s('categories',
-      i('فئات الفرسان', 'Rider categories', 'أطفال 12-14 سنة، ناشئين 14-18، شباب (Young Riders) 16-21، والكبار من السنة اللي يكمل فيها 18', 'Children 12-14, juniors 14-18, young riders 16-21, seniors from the year they turn 18')),
+      i('فئات الفرسان', 'Rider categories', 'أطفال 12-14 سنة، ناشئين 14-18، شباب (Young Riders) 16-21، والكبار من السنة التي يكمل فيها 18', 'Children 12-14, juniors 14-18, young riders 16-21, seniors from the year they turn 18')),
     s('key_rules',
       i('الوقوع', 'Falls', 'وقوع الفارس أو الحصان في قفز الموانع أو الكروس كنتري = استبعاد', 'A fall of athlete or horse in jumping or cross-country means elimination'),
       i('أدوات الأمان', 'Safety equipment', 'خوذة معتمدة مربوطة لكل الفرسان على الحصان، وواقي الجسم (Body protector) إجباري في الكروس كنتري', 'An approved, fastened helmet whenever mounted; body protector compulsory in cross-country'),
@@ -510,7 +510,7 @@ const P_OTHER = [
       i('قوس الكومباوند', 'Compound bow', 'بكرات، نيشان بعدسة تكبير، وأداة إطلاق ميكانيكية؛ وأقصى قوة شد 60 رطل', 'Cams, magnifying sight and mechanical release aid; max peak draw weight 60 lb'),
       i('السهم', 'Arrows', 'قطر جسم السهم 9.3 مم كحد أقصى (والرأس 9.4 مم)، وكل سهم عليه اسم أو حروف اللاعب', 'Shaft diameter max 9.3 mm (point 9.4 mm), each arrow marked with the archer\'s name or initials')),
     s('format',
-      i('جولة التصنيف', 'Ranking round', '72 سهم على مجموعتين (2 × 36)، وكل جولة 6 سهام في 4 دقايق؛ أعلى مجموع ممكن 720', '72 arrows in two halves (2 × 36), ends of 6 arrows in 4 minutes; max 720'),
+      i('جولة التصنيف', 'Ranking round', '72 سهم على مجموعتين (2 × 36)، وكل جولة 6 سهام في 4 دقائق؛ أعلى مجموع ممكن 720', '72 arrows in two halves (2 × 36), ends of 6 arrows in 4 minutes; max 720'),
       i('مباريات الريكيرف', 'Recurve matches', 'نظام الأشواط (Sets): كل شوط 3 سهام، الفوز بالشوط نقطتين والتعادل نقطة، وأول واحد يوصل 6 نقاط يكسب', 'Set system: 3 arrows per set, 2 points for a set win, 1 for a tie; first to 6 set points wins'),
       i('مباريات الكومباوند', 'Compound matches', 'مجموع تراكمي: 5 جولات × 3 سهام = 15 سهم، وأعلى نتيجة 150', 'Cumulative score: 5 ends × 3 arrows = 15 arrows, max 150'),
       i('وقت السهم في المباريات', 'Match timing', 'في التبادل الفردي 20 ثانية لكل سهم، أو دقيقتين لكل 3 سهام', '20 seconds per arrow in alternate shooting, or 2 minutes per end of 3 arrows')),
@@ -518,9 +518,9 @@ const P_OTHER = [
       i('الفئات', 'Classes', 'تحت 18، تحت 21، الكبار، و50+ (الماسترز)، رجال وسيدات', 'U18, U21, senior and 50+ (masters), men and women'),
       i('الفرق', 'Teams', 'فرق 3 لاعبين من نفس الجنس، وفريق مختلط (رجل + سيدة)', 'Teams of 3 of the same sex and mixed teams (one man + one woman)')),
     s('key_rules',
-      i('السهم على الخط', 'Line cutters', 'السهم اللي لامس الخط الفاصل بين حلقتين يأخذ الدرجة الأعلى', 'An arrow touching the dividing line scores the higher value'),
+      i('السهم على الخط', 'Line cutters', 'السهم الذي لامس الخط الفاصل بين حلقتين يأخذ الدرجة الأعلى', 'An arrow touching the dividing line scores the higher value'),
       i('الشوط الفاصل', 'Shoot-off', 'عند التعادل: سهم واحد، والأقرب للمركز يكسب', 'In a tie: one arrow each, closest to the centre wins'),
-      i('تجاوز الوقت', 'Shooting after time', 'السهم اللي يتضرب بعد انتهاء الوقت بيتشال أعلى سهم من الجولة', 'An arrow shot after time costs the highest-scoring arrow of that end'),
+      i('تجاوز الوقت', 'Shooting after time', 'السهم الذي يتضرب بعد انتهاء الوقت يتشال أعلى سهم من الجولة', 'An arrow shot after time costs the highest-scoring arrow of that end'),
       i('الأمان', 'Safety', 'ممنوع شد القوس بسهم إلا على خط الرماية وناحية الهدف، والبداية والتوقف بالصفارة', 'Draw only on the shooting line towards the target; start and stop are signalled by whistle'))
   ),
 
@@ -540,10 +540,10 @@ const P_OTHER = [
       i('مسدس 25 م', '25 m pistol', '30 طلقة دقة (مجموعات 5 طلقات في 5 دقائق) + 30 طلقة سريعة (الهدف يظهر 3 ثوانٍ لكل طلقة)', '30 precision shots (5-shot series in 5 minutes) + 30 rapid shots (target exposed 3 seconds per shot)'),
       i('التراب والسكيت', 'Trap and skeet', 'التصفيات 125 طبق (5 جولات × 25)؛ في التراب مسموح طلقتين على الطبق، وفي السكيت طلقة واحدة', 'Qualification 125 targets (5 rounds × 25); two shots per target in trap, one in skeet')),
     s('scoring',
-      i('النهائيات', 'Finals', 'أعلى 8 في التصفيات (6 في الخرطوش) بيبدأوا من الصفر، وبيتم إقصاء الأقل بالتدريج حتى يتحدد البطل', 'Top 8 qualifiers (6 in shotgun) start from zero, with the lowest eliminated progressively until the winner remains'),
+      i('النهائيات', 'Finals', 'أعلى 8 في التصفيات (6 في الخرطوش) بيبدأوا من الصفر، ويتم إقصاء الأقل بالتدريج حتى يتحدد البطل', 'Top 8 qualifiers (6 in shotgun) start from zero, with the lowest eliminated progressively until the winner remains'),
       i('التعادل', 'Ties', 'في النهائي بطلقات فاصلة (Shoot-off)، وفي التصفيات بعدد الطلقات العشرة الداخلية (X) ثم آخر مجموعة', 'Shoot-offs in finals; in qualification by inner tens (X) then last series')),
     s('key_rules',
-      i('الأمان', 'Safety', 'السلاح مفتوح وفيه علم أمان (Safety flag) في أي وقت بره خط الرماية، والتحميل بعد أمر "LOAD" أو "START" فقط', 'Guns open with a safety flag whenever off the firing line; load only after the LOAD or START command'),
+      i('الأمان', 'Safety', 'السلاح مفتوح وفيه علم أمان (Safety flag) في أي وقت خارج خط الرماية، والتحميل بعد أمر "LOAD" أو "START" فقط', 'Guns open with a safety flag whenever off the firing line; load only after the LOAD or START command'),
       i('الطلقة العرضية', 'Cross-fire', 'الطلقة على هدف لاعب تاني تُحسب صفر', 'A shot on another athlete\'s target scores zero'),
       i('الملابس', 'Clothing', 'لملابس الرماية بالبندقية مقاسات صلابة وسُمك محددة وبتتفحص قبل وبعد المسابقة', 'Rifle shooting clothing has specified stiffness and thickness limits, checked before and after competition'),
       i('الفئات', 'Categories', 'الناشئين تحت 21 سنة، والكبار، ومسابقات فرق مختلطة (رجل + سيدة)', 'Juniors under 21, seniors, and mixed team events (one man + one woman)'))
@@ -562,8 +562,8 @@ const P_OTHER = [
       i('مسابقات الطريق', 'Road events', '100 م سرعة، لفة واحدة، 10,000 م نقاط، والماراثون 42.195 كم', '100 m sprint, one lap, 10,000 m points race and the 42.195 km marathon'),
       i('أدوار السرعة', 'Sprint rounds', 'السباقات القصيرة تمشي بتصفيات ثم نصف نهائي ثم نهائي', 'Sprint events run as heats, semi-finals and a final')),
     s('scoring',
-      i('سباق النقاط', 'Points race', 'نقاط بتتوزع على أول المتسابقين في لفات محددة، والأعلى نقاط يكسب', 'Points are awarded to the leading skaters on designated laps; most points wins'),
-      i('سباق الإقصاء', 'Elimination race', 'آخر متسابق بيخرج في لفات محددة حتى يفضل عدد قليل يتسابق على النهاية', 'The last skater is eliminated on designated laps until a few remain to sprint for the finish'),
+      i('سباق النقاط', 'Points race', 'نقاط تتوزع على أول المتسابقين في لفات محددة، والأعلى نقاط يكسب', 'Points are awarded to the leading skaters on designated laps; most points wins'),
+      i('سباق الإقصاء', 'Elimination race', 'آخر متسابق يخرج في لفات محددة حتى يفضل عدد قليل يتسابق على النهاية', 'The last skater is eliminated on designated laps until a few remain to sprint for the finish'),
       i('خط النهاية', 'Finish', 'الترتيب بأول عجلة من الباتيناج تعدي خط النهاية، بتصوير وتوقيت لأقرب 0.001 ث', 'Placing is decided by the first wheel of the skate crossing the line, with photo-finish timing to 0.001 s')),
     s('key_rules',
       i('الاحتكاك', 'Contact', 'الدفع أو الشد أو الاعتراض المتعمد = إنذار ثم استبعاد حسب الخطورة', 'Deliberate pushing, pulling or obstruction leads to a warning or disqualification depending on severity'),
@@ -574,9 +574,9 @@ const P_OTHER = [
   r('parkour', 'FIG Parkour Competition Rules and Code of Points (current edition)',
     s('field',
       i('منطقة المسابقة', 'Competition area', 'مساحة فيها موانع ثابتة: حيطان، قضبان (بارات)، صناديق ومنصات بمسافات وارتفاعات مختلفة', 'An area of fixed obstacles: walls, bars, boxes and platforms at varied distances and heights'),
-      i('مسار السرعة', 'Speed course', 'نقطة بداية ونقطة نهاية محددين، وأي نقاط مرور إجبارية بتحددها اللجنة الفنية', 'A defined start and finish, plus any mandatory checkpoints set by the technical committee')),
+      i('مسار السرعة', 'Speed course', 'نقطة بداية ونقطة نهاية محددين، وأي نقاط مرور إجبارية تحددها اللجنة الفنية', 'A defined start and finish, plus any mandatory checkpoints set by the technical committee')),
     s('format',
-      i('السرعة (Speed run)', 'Speed run', 'اللاعب يمر المسار لوحده ضد الساعة وبيختار خطه الخاص بين الموانع؛ تصفيات ثم نهائي', 'Each athlete runs the course alone against the clock, choosing their own line; qualification then final'),
+      i('السرعة (Speed run)', 'Speed run', 'اللاعب يمر المسار لوحده ضد الساعة ويختار خطه الخاص بين الموانع؛ تصفيات ثم نهائي', 'Each athlete runs the course alone against the clock, choosing their own line; qualification then final'),
       i('الحر (Freestyle)', 'Freestyle', 'عرض لمدة 70 ثانية في منطقة الموانع، اللاعب يبني فيه سلسلة حركات وقفزات من اختياره', 'A 70-second run in the obstacle area, building a sequence of movements and tricks of the athlete\'s choice'),
       i('الفئات', 'Categories', 'مسابقات منفصلة للرجال والسيدات، وناشئين وكبار', 'Separate men\'s and women\'s events, juniors and seniors')),
     s('scoring',
@@ -584,7 +584,7 @@ const P_OTHER = [
       i('نتيجة الحر', 'Freestyle score', 'لجنة حكام بتقيّم الصعوبة، جودة التنفيذ، انسيابية الربط بين الحركات، واستغلال المساحة والموانع', 'A judging panel scores difficulty, execution, flow between movements, and use of space and obstacles'),
       i('الأخطاء في الحر', 'Freestyle errors', 'الوقوع أو فقد التوازن أو التوقف غير المقصود يقلل درجة التنفيذ', 'Falls, loss of balance or unintended stops reduce the execution score')),
     s('key_rules',
-      i('الوقت', 'Time limit', 'الحركات اللي بتتعمل بعد نهاية الـ70 ثانية في الحر ما بتتحسبش', 'In freestyle, movements after the 70 seconds end are not scored'),
+      i('الوقت', 'Time limit', 'الحركات التي تتعمل بعد نهاية الـ70 ثانية في الحر ما تتحسبش', 'In freestyle, movements after the 70 seconds end are not scored'),
       i('الأمان', 'Safety', 'ممنوع تعديل الموانع أو استخدام أدوات مساعدة، والحكم يقدر يوقف المحاولة لو فيها خطر', 'No modifying obstacles or using aids; the judge may stop a run that becomes unsafe'),
       i('التجربة قبل المسابقة', 'Familiarisation', 'فترة تجربة رسمية للمسار والموانع قبل بداية المسابقة', 'An official familiarisation period on the course before competition starts'))
   )

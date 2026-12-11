@@ -56,7 +56,7 @@ export const MODALITIES = [
     id: 'nmes',
     ar: 'تحفيز كهربي للعضلات',
     en: 'NMES / EMS',
-    what: { ar: 'تيار يجعل العضلة تنقبض بنفسها — للعضلة اللي مش قادرة تشتغل لوحدها.', en: 'A current that makes the muscle contract — for a muscle that cannot fire on its own.' },
+    what: { ar: 'تيار يجعل العضلة تنقبض بنفسها — للعضلة التي ليس قادرة تشتغل لوحدها.', en: 'A current that makes the muscle contract — for a muscle that cannot fire on its own.' },
     indications: {
       ar: ['ضعف العضلة الرباعية بعد إصابة الرباط', 'ضمور بعد الجبس', 'إعادة تفعيل العضلة بعد الجراحة', 'ضعف الألوية'],
       en: ['Quadriceps weakness after ACL injury', 'Atrophy after casting', 'Muscle re-education after surgery', 'Glute weakness']
@@ -70,7 +70,7 @@ export const MODALITIES = [
     id: 'laser',
     ar: 'ليزر علاجي منخفض الطاقة',
     en: 'Low-level laser (LLLT)',
-    what: { ar: 'ضوء يدخل النسيج وبيقلّل الالتهاب وبيسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
+    what: { ar: 'ضوء يدخل النسيج ويقلّل الالتهاب وبيسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
     indications: {
       ar: ['التهاب أوتار', 'التهاب مفاصل خفيف', 'التئام جروح', 'ألم عضلي موضعي'],
       en: ['Tendinopathy', 'Mild arthritis', 'Wound healing', 'Localised muscle pain']
@@ -126,7 +126,7 @@ export const MODALITIES = [
     id: 'heat',
     ar: 'حرارة سطحية',
     en: 'Superficial heat',
-    what: { ar: 'كمادات دافئة بتريّح العضلة وبتزوّد المرونة قبل التمرين.', en: 'Warm packs that relax muscle and add flexibility before exercise.' },
+    what: { ar: 'كمادات دافئة تريّح العضلة وتزوّد المرونة قبل التمرين.', en: 'Warm packs that relax muscle and add flexibility before exercise.' },
     indications: {
       ar: ['تشنّج عضلي', 'تيبّس صباحي', 'قبل الإطالة'],
       en: ['Muscle spasm', 'Morning stiffness', 'Before stretching']
@@ -186,7 +186,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'shockwave',
     ar: 'لفافة أخمصية مزمنة',
     en: 'Chronic plantar fasciitis',
-    note: { ar: 'ثلاث لخمس جلسات بفاصل أسبوع. الألم بيقل بعد الجلسة الثانية عادة.', en: 'Three to five sessions a week apart. Pain usually eases after the second.' },
+    note: { ar: 'ثلاث لخمس جلسات بفاصل أسبوع. الألم يقل بعد الجلسة الثانية عادة.', en: 'Three to five sessions a week apart. Pain usually eases after the second.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '2.0 – 3.0 بار' },
       { ar: 'النبضات', en: 'Pulses', value: '2000' },
@@ -201,7 +201,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'shockwave',
     ar: 'أوتار كتف متكلّسة',
     en: 'Calcific shoulder tendinopathy',
-    note: { ar: 'بيتصوّر أشعة قبل وبعد عشان نتابع التكلّس نفسه.', en: 'Image before and after to track the calcification itself.' },
+    note: { ar: 'بيتصوّر أشعة قبل وبعد لكي نتابع التكلّس نفسه.', en: 'Image before and after to track the calcification itself.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '2.5 – 3.5 بار' },
       { ar: 'النبضات', en: 'Pulses', value: '2500' },
@@ -216,7 +216,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'shockwave',
     ar: 'وتر أكيلس مزمن',
     en: 'Chronic Achilles tendinopathy',
-    note: { ar: 'لازم يتمشى مع تمارين إطالة لا مركزية — الجهاز لوحده مش كفاية.', en: 'Must run alongside eccentric loading — the device alone is not enough.' },
+    note: { ar: 'يجب أن يتمشى مع تمارين إطالة لا مركزية — الجهاز لوحده غير كافٍ.', en: 'Must run alongside eccentric loading — the device alone is not enough.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '1.8 – 2.5 بار' },
       { ar: 'النبضات', en: 'Pulses', value: '2000' },
@@ -230,7 +230,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'ultrasound',
     ar: 'تليّف وتيبّس نسيج',
     en: 'Tissue fibrosis and stiffness',
-    note: { ar: 'مستمر عشان التسخين العميق، وبعده إطالة على طول والنسيج لسه دافي.', en: 'Continuous for deep heating, then stretch immediately while warm.' },
+    note: { ar: 'مستمر من أجل التسخين العميق، وبعده إطالة على طول والنسيج لسه دافي.', en: 'Continuous for deep heating, then stretch immediately while warm.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '1 ميجاهرتز' },
       { ar: 'الشدة', en: 'Intensity', value: '1.2 – 1.8 وات/سم²' },
@@ -245,7 +245,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'ultrasound',
     ar: 'التهاب تحت حاد',
     en: 'Subacute inflammation',
-    note: { ar: 'نبضي عشان مفيش حرارة — الحرارة في المرحلة دي تزيد التورّم.', en: 'Pulsed so there is no heating — heat at this stage increases swelling.' },
+    note: { ar: 'نبضي لأن لا يوجد حرارة — الحرارة في المرحلة هذه تزيد التورّم.', en: 'Pulsed so there is no heating — heat at this stage increases swelling.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '3 ميجاهرتز' },
       { ar: 'الشدة', en: 'Intensity', value: '0.5 – 0.8 وات/سم²' },
@@ -288,7 +288,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'nmes',
     ar: 'تفعيل الرباعية بعد الرباط الصليبي',
     en: 'Quadriceps activation after ACL',
-    note: { ar: 'العضلة تبقى مش عارفة تشتغل بعد الجراحة — ده بيعلّمها تاني.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
+    note: { ar: 'العضلة تكون ليس عارفة تشتغل بعد الجراحة — هذا بيعلّمها تاني.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '50 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '300 – 400 ميكروثانية' },
@@ -303,7 +303,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'nmes',
     ar: 'ضعف الألوية',
     en: 'Glute weakness',
-    note: { ar: 'مع تمرين إرادي في نفس الوقت — مش بدل التمرين.', en: 'Paired with voluntary contraction — not a replacement for it.' },
+    note: { ar: 'مع تمرين إرادي في نفس الوقت — ليس بدل التمرين.', en: 'Paired with voluntary contraction — not a replacement for it.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '35 – 50 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '250 ميكروثانية' },
@@ -345,7 +345,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'traction',
     ar: 'شد عنقي',
     en: 'Cervical traction',
-    note: { ar: 'بزاوية ثني بسيطة قدّام — مش شد مستقيم.', en: 'At a slight forward flexion angle — not a straight pull.' },
+    note: { ar: 'بزاوية ثني بسيطة قدّام — ليس شد مستقيم.', en: 'At a slight forward flexion angle — not a straight pull.' },
     settings: [
       { ar: 'الشد', en: 'Force', value: '7 – 12 كجم' },
       { ar: 'الزاوية', en: 'Angle', value: '15 – 25 درجة ثني' },
@@ -373,7 +373,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'heat',
     ar: 'تسخين قبل التمرين',
     en: 'Pre-exercise warming',
-    note: { ar: 'قبل الإطالة مباشرة عشان النسيج يبقى أطوع.', en: 'Right before stretching so tissue gives more.' },
+    note: { ar: 'قبل الإطالة مباشرة بحيث النسيج يكون أطوع.', en: 'Right before stretching so tissue gives more.' },
     settings: [
       { ar: 'المدة', en: 'Duration', value: '15 – 20 دقيقة' },
       { ar: 'الحرارة', en: 'Temperature', value: '40 – 45 مئوية' },

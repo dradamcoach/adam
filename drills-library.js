@@ -86,7 +86,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'jump rope',
     primaryMuscles: ['calves'], secondaryMuscles: ['shoulders', 'abdominals'],
     howTo: {
-      ar: 'نطة واحدة يمر فيها الحبل تحت رجليك مرتين. الرسغ هو اللي يلف مش الذراع، والقفزة أعلى قليلًا من النط العادي مع جسم مشدود.',
+      ar: 'نطة واحدة يمر فيها الحبل تحت رجليك مرتين. الرسغ هو الذي يلف ليس الذراع، والقفزة أعلى قليلًا من النط العادي مع جسم مشدود.',
       en: 'One jump, two rope passes. The wrists spin the rope — not the arms — and the jump is slightly higher than a single under with a tight body.'
     }
   },
@@ -96,7 +96,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'pull-up bar',
     primaryMuscles: ['abdominals'], secondaryMuscles: ['lats', 'forearms'],
     howTo: {
-      ar: 'معلّق من البار، استخدم أرجحة الكتف (kip) واطوِ حوضك عشان توصل أصابع رجليك للبار، وارجع بتحكّم دون ما تفقد الشد.',
+      ar: 'معلّق من البار، استخدم أرجحة الكتف (kip) واطوِ حوضك لكي توصل أصابع رجليك للبار، وارجع بتحكّم دون ما تفقد الشد.',
       en: 'Hanging from the bar, use a shoulder kip and posterior pelvic tilt to bring the toes to the bar, then return under control without losing tension.'
     }
   },
@@ -106,7 +106,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'kettlebells',
     primaryMuscles: ['glutes', 'hamstrings'], secondaryMuscles: ['lower back', 'shoulders'],
     howTo: {
-      ar: 'الحركة من الحوض مش من الذراع: ارجع الكيتل بين رجليك ثم افرد حوضك بقوة عشان ترميها للأمام. الظهر يفضل محايد طوال الوقت.',
+      ar: 'الحركة من الحوض ليس من الذراع: ارجع الكيتل بين رجليك ثم افرد حوضك بقوة لكي ترميها للأمام. الظهر يفضل محايد طوال الوقت.',
       en: 'The move comes from the hips, not the arms: hinge the bell back between the legs, then snap the hips forward to float it up. The back stays neutral throughout.'
     }
   },
@@ -126,7 +126,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['abdominals', 'hamstrings'],
     howTo: {
-      ar: 'قف على رجل واحدة والتانية مفرودة قدامك، انزل سكوات كامل بتحكّم واصعد. لو صعبة، امسك حاجة أو انزل على بوكس عالي في الأول.',
+      ar: 'قف على رجل واحدة والتانية مفرودة أمامك، انزل سكوات كامل بتحكّم واصعد. لو صعبة، امسك شيء أو انزل على بوكس عالي في الأول.',
       en: 'Stand on one leg with the other extended forward, squat to full depth under control and stand up. Hold a support or squat to a high box while learning.'
     }
   },
@@ -136,7 +136,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'body only',
     primaryMuscles: ['shoulders'], secondaryMuscles: ['triceps', 'abdominals'],
     howTo: {
-      ar: 'من وقفة اليدين على الحيطة، انزل براسك حتى تلمس وسادة تحتك ثم ادفع للأعلى. ممنوعة تمامًا لأي حد عنده ضغط أو مشكلة في الرقبة.',
+      ar: 'من وقفة اليدين على الحائط، انزل براسك حتى تلمس وسادة تحتك ثم ادفع للأعلى. ممنوعة تمامًا لأي حد عنده ضغط أو مشكلة في الرقبة.',
       en: 'From a wall-supported handstand, lower until the head touches a pad and press back up. Not suitable at all for anyone with high blood pressure or a neck issue.'
     }
   },
@@ -156,7 +156,7 @@ export const DRILLS_LIBRARY = [
     category: 'crossfit', equipment: 'dumbbell',
     primaryMuscles: ['shoulders', 'middle back'], secondaryMuscles: ['chest', 'abdominals'],
     howTo: {
-      ar: 'بلانك على دمبلين → تجديف يمين → تجديف شمال → ضغط → قفزة للوقوف → كلين وبريس فوق الرأس. تكرار واحد بيساوي كل ده.',
+      ar: 'بلانك على دمبلين → تجديف يمين → تجديف شمال → ضغط → قفزة للوقوف → كلين وبريس فوق الرأس. تكرار واحد يساوي كل هذا.',
       en: 'Plank on dumbbells → right row → left row → push-up → jump to stand → clean and press overhead. All of that is one rep.'
     }
   },
@@ -173,7 +173,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'ski erg',
     primaryMuscles: ['lats', 'abdominals'], secondaryMuscles: ['triceps', 'glutes'],
     howTo: {
-      ar: 'المحطة الأولى. السحب من الجذع والحوض مش من الذراعين فقط: اقفل جذعك، اسحب المقابض حتى الحوض، وارجع بهدوء. إيقاع ثابت أفضل من بداية سريعة.',
+      ar: 'المحطة الأولى. السحب من الجذع والحوض ليس من الذراعين فقط: اقفل جذعك، اسحب المقابض حتى الحوض، وارجع بهدوء. إيقاع ثابت أفضل من بداية سريعة.',
       en: 'Station one. The pull comes from the trunk and hips, not just the arms: brace, pull the handles past the hips, and recover smoothly. A steady rate beats a fast start.'
     }
   },
@@ -183,7 +183,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'sled',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'abdominals'],
     howTo: {
-      ar: 'ميل جسمك للأمام في خط واحد من الكعب للراس، إيدين مفرودة، وخطوات قصيرة سريعة. أصعب محطة على الرجلين — لو وقفت هتلاقي صعوبة تبدأ تاني.',
+      ar: 'ميل جسمك للأمام في خط واحد من الكعب للراس، إيدين مفرودة، وخطوات قصيرة سريعة. أصعب محطة على الرجلين — لو وقفت ستلاقي صعوبة تبدأ تاني.',
       en: 'Lean in with a straight line from heel to head, arms extended, short fast steps. The hardest station on the legs — if you stop, restarting is brutal.'
     }
   },
@@ -193,7 +193,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'sled',
     primaryMuscles: ['lats', 'middle back'], secondaryMuscles: ['biceps', 'glutes'],
     howTo: {
-      ar: 'اسحب الحبل يد خلف يد وانت راجع للخلف وجسمك مايل، أو من وضع القرفصاء. اجعل الحبل مشدود طوال الوقت عشان السليد ما يقفش.',
+      ar: 'اسحب الحبل يد خلف يد وأنت راجع للخلف وجسمك مايل، أو من وضع القرفصاء. اجعل الحبل مشدود طوال الوقت بحيث السليد لا يقف.',
       en: 'Pull the rope hand over hand while walking backwards with the body leaning, or from a seated brace. Keep constant tension so the sled never stops.'
     }
   },
@@ -203,7 +203,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'chest'], secondaryMuscles: ['glutes', 'abdominals'],
     howTo: {
-      ar: 'بيربي ثم قفزة طويلة لقدام، وتكرار حتى تقطع المسافة. قفزات أقصر وإيقاع ثابت بيخلّصوا أسرع من قفزات طويلة بتوقّف.',
+      ar: 'بيربي ثم قفزة طويلة للأمام، وتكرار حتى تقطع المسافة. قفزات أقصر وإيقاع ثابت بيخلّصوا أسرع من قفزات طويلة بتوقّف.',
       en: 'A burpee then a broad jump forward, repeated across the distance. Shorter jumps at a steady rhythm finish faster than long jumps with pauses.'
     }
   },
@@ -223,7 +223,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'kettlebells',
     primaryMuscles: ['forearms', 'traps'], secondaryMuscles: ['abdominals', 'glutes'],
     howTo: {
-      ar: 'امشِ بخطوات سريعة وكتفين للخلف وجذع مقفول. القبضة هي اللي بتستسلم الأول — درّب المسك المعلّق في برنامجك.',
+      ar: 'امشِ بخطوات سريعة وكتفين للخلف وجذع مقفول. القبضة هي التي بتستسلم الأول — درّب المسك المعلّق في برنامجك.',
       en: 'Walk with quick steps, shoulders back and trunk braced. Grip fails first — train hangs and holds in the program.'
     }
   },
@@ -243,7 +243,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'wall ball',
     primaryMuscles: ['quadriceps', 'shoulders'], secondaryMuscles: ['glutes', 'abdominals'],
     howTo: {
-      ar: 'المحطة الأخيرة وانت مرهق. قسّمها من أول تكرار (١٠×١٠ أو ٢٠×٥) بدل ما تبدأ كبير وتقف. عمق السكوات كامل وإلا التكرار مايتحسبش.',
+      ar: 'المحطة الأخيرة وأنت مرهق. قسّمها من أول تكرار (١٠×١٠ أو ٢٠×٥) بدل ما تبدأ كبير وتقف. عمق السكوات كامل وإلا التكرار لا يتحسب.',
       en: 'The final station, on empty legs. Break it up from rep one (10×10 or 20×5) instead of going big and stalling. Full squat depth or the rep does not count.'
     }
   },
@@ -253,7 +253,7 @@ export const DRILLS_LIBRARY = [
     category: 'hyrox', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'calves'], secondaryMuscles: ['hamstrings', 'glutes'],
     howTo: {
-      ar: 'تمانية كيلومتر إجمالي، كل واحد بعد محطة وانت تعبان — ده اللي بيميّز هايروكس. درّب الجري بعد المجهود (compromised running) مش الجري وانت مرتاح.',
+      ar: 'تمانية كيلومتر إجمالي، كل واحد بعد محطة وأنت تعبان — هذا الذي بيميّز هايروكس. درّب الجري بعد المجهود (compromised running) ليس الجري وأنت مرتاح.',
       en: 'Eight kilometres in total, each one run on tired legs — that is what defines HYROX. Train compromised running, not fresh running.'
     }
   },
@@ -285,7 +285,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'cones',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['glutes', 'calves'],
     howTo: {
-      ar: 'مربع ضلعه ٥م. جري أمامي على الضلع الأول، جانبي على التاني، رجوع للخلف على التالت، جانبي على الرابع. كرر بالعكس.',
+      ar: 'مربع ضلعه ٥م. جري أمامي على الضلع الأول، جانبي على الثاني، رجوع للخلف على التالت، جانبي على الرابع. كرر بالعكس.',
       en: 'A 5m square. Sprint the first side, shuffle the second, backpedal the third, shuffle the fourth. Repeat in reverse.'
     }
   },
@@ -295,7 +295,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'cones',
     primaryMuscles: ['quadriceps', 'abductors'], secondaryMuscles: ['calves', 'glutes'],
     howTo: {
-      ar: 'صف أقماع كل ٢م بالتبادل يمين وشمال. اجرِ بينهم بزوايا حادة مع ميل الجسم ناحية الاتجاه الجديد، والعين للأمام مش على رجليك.',
+      ar: 'صف أقماع كل ٢م بالتبادل يمين وشمال. اجرِ بينهم بزوايا حادة مع ميل الجسم ناحية الاتجاه الجديد، والعين للأمام ليس على رجليك.',
       en: 'A row of cones 2m apart alternating left and right. Run through with sharp angles, leaning into each new direction, eyes up not on your feet.'
     }
   },
@@ -305,7 +305,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'discs',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['glutes', 'calves'],
     howTo: {
-      ar: 'وزّع أطباق بألوان مختلفة حول اللاعب. المدرب ينادي لون أو يشاور، واللاعب يجري يلمسه ويرجع للنص. ده يدرّب رد الفعل مش الرشاقة فقط.',
+      ar: 'وزّع أطباق بألوان مختلفة حول اللاعب. المدرب ينادي لون أو يشاور، واللاعب يجري يلمسه ويرجع للنص. هذا يدرّب رد الفعل ليس الرشاقة فقط.',
       en: 'Spread coloured discs around the athlete. The coach calls a colour or points, the athlete sprints to touch it and returns to the middle. This trains reaction, not just agility.'
     }
   },
@@ -325,7 +325,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'hurdles',
     primaryMuscles: ['calves', 'quadriceps'], secondaryMuscles: ['glutes', 'hamstrings'],
     howTo: {
-      ar: 'صف حواجز صغيرة كل ٦٠-٨٠سم. اقفز فوقهم بالرجلين بأقل وقت تلامس مع الأرض. ركبتك متلمسش صدرك — الحركة من الكاحل.',
+      ar: 'صف حواجز صغيرة كل ٦٠-٨٠سم. اقفز فوقهم بالرجلين بأقل وقت تلامس مع الأرض. ركبتك لا تلمس صدرك — الحركة من الكاحل.',
       en: 'A row of low hurdles 60-80cm apart. Hop over with both feet, minimising ground contact time. Knees should not tuck to the chest — the move comes from the ankle.'
     }
   },
@@ -335,7 +335,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'hurdles',
     primaryMuscles: ['abductors', 'quadriceps'], secondaryMuscles: ['calves', 'glutes'],
     howTo: {
-      ar: 'نفس الصف فقط بتقفز جانبي. يدرّب ثبات الركبة في الاتجاه الجانبي — وده مهم جدًا للوقاية من إصابات الرباط الصليبي.',
+      ar: 'نفس الصف فقط تقفز جانبي. يدرّب ثبات الركبة في الاتجاه الجانبي — وهذا مهم جدًا للوقاية من إصابات الرباط الصليبي.',
       en: 'The same row but hopping sideways. Trains frontal-plane knee stability — one of the most useful drills for ACL injury prevention.'
     }
   },
@@ -355,7 +355,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'ladder',
     primaryMuscles: ['calves'], secondaryMuscles: ['quadriceps', 'abductors'],
     howTo: {
-      ar: 'رجلين داخل المربع ثم رجلين بره، وتقدم للمربع اللي بعده. السرعة تيجي بعد الدقة — ابدأ بطيء حتى النمط يبقى تلقائي.',
+      ar: 'رجلين داخل المربع ثم رجلين خارج، وتقدم للمربع الذي بعده. السرعة تيجي بعد الدقة — ابدأ بطيء حتى النمط يكون تلقائي.',
       en: 'Both feet in the square then both feet out, advancing square by square. Speed comes after accuracy — start slow until the pattern is automatic.'
     }
   },
@@ -375,7 +375,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'cones',
     primaryMuscles: ['quadriceps', 'hamstrings'], secondaryMuscles: ['calves', 'glutes'],
     howTo: {
-      ar: 'خطين على بعد ١٠-٢٠م، جري ذهاب وعودة لعدد مرات أو لوقت محدد. الفرملة والانطلاق هما المجهود الحقيقي مش الجري نفسه.',
+      ar: 'خطين على بعد ١٠-٢٠م، جري ذهاب وعودة لعدد مرات أو لوقت محدد. الفرملة والانطلاق هما المجهود الحقيقي ليس الجري نفسه.',
       en: 'Two lines 10-20m apart, running back and forth for reps or time. The braking and re-acceleration are the real work, not the running.'
     }
   },
@@ -385,7 +385,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'cones',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'hamstrings'],
     howTo: {
-      ar: 'انطلاق من الثبات لمسافة ٢٠م بأقصى سرعة، وراحة كاملة (٢-٣ دقائق) بين كل انطلاقة. ده تدريب سرعة مش تدريب لياقة — الراحة جزء من التمرين.',
+      ar: 'انطلاق من الثبات لمسافة ٢٠م بأقصى سرعة، وراحة كاملة (٢-٣ دقائق) بين كل انطلاقة. هذا تدريب سرعة ليست تدريب لياقة — الراحة جزء من التمرين.',
       en: 'Accelerate from a standstill over 20m at full speed, with full recovery (2-3 min) between reps. This is speed work, not conditioning — the rest is part of the session.'
     }
   },
@@ -395,7 +395,7 @@ export const DRILLS_LIBRARY = [
     category: 'agility', equipment: 'parachute',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'hamstrings'],
     howTo: {
-      ar: 'جري بمقاومة الباراشوت لمسافة ٢٠-٤٠م. المقاومة لازم تكون خفيفة — لو غيّرت شكل جريك يبقى الحمل كبير وبيعلّم نمط غلط.',
+      ar: 'جري بمقاومة الباراشوت لمسافة ٢٠-٤٠م. المقاومة يجب أن تكون خفيفة — لو غيّرت شكل جريك يكون الحمل كبير وبيعلّم نمط غلط.',
       en: 'Sprint 20-40m against parachute drag. The resistance must stay light — if it changes your running form, the load is too high and teaches a bad pattern.'
     }
   },
@@ -407,7 +407,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'assault bike',
     primaryMuscles: ['quadriceps', 'shoulders'], secondaryMuscles: ['lats', 'calves'],
     howTo: {
-      ar: 'مثال: ١٠ × (٢٠ ثانية أقصى مجهود / ٤٠ ثانية راحة). العجلة الهوائية تصل للنبض الأقصى أسرع من أي جهاز — خليك واقعي في العدد.',
+      ar: 'مثال: ١٠ × (٢٠ ثانية أقصى مجهود / ٤٠ ثانية راحة). العجلة الهوائية تصل للنبض الأقصى أسرع من أي جهاز — ابقَ واقعي في العدد.',
       en: 'For example 10 × (20s max effort / 40s easy). The air bike drives heart rate up faster than any other machine — be realistic with the number of rounds.'
     }
   },
@@ -427,7 +427,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'battle rope',
     primaryMuscles: ['shoulders'], secondaryMuscles: ['abdominals', 'lats', 'forearms'],
     howTo: {
-      ar: 'وقفة نصف سكوات وجسم مشدود، وموجات متبادلة أو متوازية لمدة ٢٠-٣٠ ثانية. الحركة من الكتف والجذع مش من الرسغ.',
+      ar: 'وقفة نصف سكوات وجسم مشدود، وموجات متبادلة أو متوازية لمدة ٢٠-٣٠ ثانية. الحركة من الكتف والجذع ليس من الرسغ.',
       en: 'Quarter-squat stance with a braced body, alternating or double waves for 20-30 seconds. The movement comes from the shoulders and trunk, not the wrists.'
     }
   },
@@ -437,7 +437,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'body only',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['abdominals', 'shoulders'],
     howTo: {
-      ar: '٢٠ ثانية مجهود أقصى / ١٠ ثوانٍ راحة × ٨ جولات = ٤ دقائق. أي حركة بسيطة تنفع (سكوات، بيربي، نط). المفتاح إن الـ٢٠ ثانية تبقى فعلاً أقصى مجهود.',
+      ar: '٢٠ ثانية مجهود أقصى / ١٠ ثوانٍ راحة × ٨ جولات = ٤ دقائق. أي حركة بسيطة تنفع (سكوات، بيربي، نط). المفتاح إن الـ٢٠ ثانية تكون فعلاً أقصى مجهود.',
       en: '20s max effort / 10s rest × 8 rounds = 4 minutes. Any simple movement works (squats, burpees, skipping). The point is that the 20 seconds is genuinely maximal.'
     }
   },
@@ -447,7 +447,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'other',
     primaryMuscles: ['quadriceps'], secondaryMuscles: ['abdominals', 'shoulders'],
     howTo: {
-      ar: 'في بداية كل دقيقة تعمل عدد محدد من التكرارات، والباقي من الدقيقة راحة. كل ما تخلص أسرع كل ما ترتاح أكثر — وده اللي يجعل الإيقاع يضبط نفسه.',
+      ar: 'في بداية كل دقيقة تعمل عدد محدد من التكرارات، والباقي من الدقيقة راحة. كل ما تخلص أسرع كل ما ترتاح أكثر — وهذا الذي يجعل الإيقاع يضبط نفسه.',
       en: 'At the top of every minute you perform a set number of reps; the rest of the minute is recovery. Finishing faster earns more rest, which self-regulates the pace.'
     }
   },
@@ -457,7 +457,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'calves'], secondaryMuscles: ['hamstrings', 'glutes'],
     howTo: {
-      ar: 'جري مستمر بتغيير السرعة بشكل حر: دقيقة سريع، تلاتة هادي، وهكذا. مناسب جدًا كبداية لتدريب الفترات لأنه أقل ضغطًا نفسيًا من الأرقام.',
+      ar: 'جري مستمر بتغيير السرعة بشكل حر: دقيقة سريع، تلاتة هادئ، وهكذا. مناسب جدًا كبداية لتدريب الفترات لأنه أقل ضغطًا نفسيًا من الأرقام.',
       en: 'Continuous running with free changes of pace: a minute hard, three easy, and so on. A good entry to interval work because it is less mentally rigid than fixed numbers.'
     }
   },
@@ -467,7 +467,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'body only',
     primaryMuscles: ['quadriceps', 'calves'], secondaryMuscles: ['hamstrings', 'glutes'],
     howTo: {
-      ar: '٢٠-٤٠ دقيقة بسرعة "مريحة بصعوبة" — تقدر تقول جملة قصيرة فقط مش تتكلم بحرية. أهم تدريب لتحسين التحمّل الهوائي.',
+      ar: '٢٠-٤٠ دقيقة بسرعة "مريحة بصعوبة" — تقدر تقول جملة قصيرة فقط لا تتكلم بحرية. أهم تدريب لتحسين التحمّل الهوائي.',
       en: '20-40 minutes at a "comfortably hard" pace — you can say a short sentence but not hold a conversation. The single most useful session for aerobic endurance.'
     }
   },
@@ -477,7 +477,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'sled',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings', 'calves'],
     howTo: {
-      ar: 'سحب السليد لمسافة ٢٠-٤٠م بوزن معتدل ومشي مستمر. أفضل تدريب تكييف للي عنده مشكلة في الركبة — مفيش مرحلة هبوط ولا صدمة.',
+      ar: 'سحب السليد لمسافة ٢٠-٤٠م بوزن معتدل ومشي مستمر. أفضل تدريب تكييف للي عنده مشكلة في الركبة — لا يوجد مرحلة هبوط ولا صدمة.',
       en: 'Drag the sled 20-40m at a moderate weight with continuous walking. One of the best conditioning options for a knee issue — no eccentric loading and no impact.'
     }
   },
@@ -507,7 +507,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'jump rope',
     primaryMuscles: ['calves'], secondaryMuscles: ['shoulders', 'abdominals'],
     howTo: {
-      ar: '١٠ × (٣٠ ثانية نط / ٣٠ ثانية راحة). أرخص وأسهل تدريب تكييف، وبيحسّن التناسق وثبات الكاحل كمان.',
+      ar: '١٠ × (٣٠ ثانية نط / ٣٠ ثانية راحة). أرخص وأسهل تدريب تكييف، ويحسّن التناسق وثبات الكاحل أيضًا.',
       en: '10 × (30s skipping / 30s rest). The cheapest and simplest conditioning there is, and it also improves coordination and ankle stiffness.'
     }
   },
@@ -517,7 +517,7 @@ export const DRILLS_LIBRARY = [
     category: 'conditioning', equipment: 'other',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['calves', 'hamstrings'],
     howTo: {
-      ar: 'اصعد بسرعة وانزل مشي كراحة، ٦-١٠ جولات. متاح لأي حد في أي عمارة — والنزول هو اللي بيوجع العضلة فاهبط بهدوء.',
+      ar: 'اصعد بسرعة وانزل مشي كراحة، ٦-١٠ جولات. متاح لأي حد في أي عمارة — والنزول هو الذي يوجع العضلة فاهبط بهدوء.',
       en: 'Climb fast and walk down as recovery, 6-10 rounds. Available to anyone with a staircase — the descent causes the soreness, so come down easy.'
     }
   },
@@ -529,7 +529,7 @@ export const DRILLS_LIBRARY = [
     category: 'track', equipment: 'body only', type: 'distance_time',
     primaryMuscles: ['hamstrings', 'quadriceps'], secondaryMuscles: ['calves', 'abdominals'],
     howTo: {
-      ar: 'مشية نطّ إيقاعية: ارفع الركبة لمستوى الحوض والكعب للمؤخرة، وانزل القدم تحت مركز الجسم على مشط القدم. ٢-٣ × ٢٠-٣٠م. الهدف ميكانيكا جري سليمة مش سرعة.',
+      ar: 'مشية نطّ إيقاعية: ارفع الركبة لمستوى الحوض والكعب للمؤخرة، وانزل القدم تحت مركز الجسم على مشط القدم. ٢-٣ × ٢٠-٣٠م. الهدف ميكانيكا جري سليمة ليست سرعة.',
       en: 'Rhythmic skip: drive the knee to hip height with the foot dorsiflexed, then strike down under the centre of mass on the ball of the foot. 2-3 × 20-30m. It trains running mechanics, not speed.'
     }
   },
@@ -609,7 +609,7 @@ export const DRILLS_LIBRARY = [
     category: 'track', equipment: 'cones', type: 'distance_time',
     primaryMuscles: ['hamstrings', 'glutes'], secondaryMuscles: ['quadriceps', 'calves'],
     howTo: {
-      ar: 'ابدأ بتسارع ٢٠-٣٠م ثم "منطقة" ٣٠م بأقصى سرعة (علّم بقمعين) ثم تخفيف. راحة كاملة ٤-٦ دقائق. ٣-٤ مرات فقط. لأقصى سرعة، مش للتعب.',
+      ar: 'ابدأ بتسارع ٢٠-٣٠م ثم "منطقة" ٣٠م بأقصى سرعة (علّم بقمعين) ثم تخفيف. راحة كاملة ٤-٦ دقائق. ٣-٤ مرات فقط. لأقصى سرعة، ليست للتعب.',
       en: 'Build up over 20-30m, then hit a marked 30m zone at top speed (two cones), then decelerate. Full recovery of 4-6 min. Only 3-4 reps — this is maximum-velocity work, not conditioning.'
     }
   },
@@ -819,7 +819,7 @@ export const DRILLS_LIBRARY = [
     category: 'track', equipment: 'body only', type: 'distance_time',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings', 'calves'],
     howTo: {
-      ar: 'قفزة على رجل ثم الأخرى ثم هبوط على الاتنين بإيقاع متوازن. ٣-٥ × ٣ قفزات. لعمل فقط بعد قوة كافية وأرض مناسبة.',
+      ar: 'قفزة على رجل ثم الأخرى ثم هبوط على الاثنين بإيقاع متوازن. ٣-٥ × ٣ قفزات. لعمل فقط بعد قوة كافية وأرض مناسبة.',
       en: 'Hop on one leg, step to the other, then jump landing on both with balanced rhythm. 3-5 × 3 phases. Only with adequate strength base and a proper surface.'
     }
   },
@@ -869,7 +869,7 @@ export const DRILLS_LIBRARY = [
     category: 'track', equipment: 'sled', type: 'distance_time',
     primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings', 'calves'],
     howTo: {
-      ar: 'حمل خفيف (١٠-٢٠٪ من وزن الجسم) لـ١٥-٣٠م بأقصى جهد مع ميل للأمام. ٤-٦ مرات. تسارع مش تعب.',
+      ar: 'حمل خفيف (١٠-٢٠٪ من وزن الجسم) لـ١٥-٣٠م بأقصى جهد مع ميل للأمام. ٤-٦ مرات. تسارع لا تعب.',
       en: 'Light load (10-20% body mass) over 15-30m at maximum effort with forward lean. 4-6 reps. For acceleration, not fatigue.'
     }
   }

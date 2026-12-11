@@ -36,13 +36,13 @@ export const REHAB_TEMPLATES = [
             secondaryMuscles: { ar: 'عضلات الكفة المدورة (كمثبّتات)', en: 'Rotator cuff (as stabilizers)' },
             origin: { ar: 'الزَّنبق الأمامي: السطح الجانبي للأضلاع 1-8', en: 'Serratus anterior: lateral surface of ribs 1-8' },
             insertion: { ar: 'الحافة الإنسية للوح الكتف', en: 'Medial border of the scapula' },
-            injuryBenefit: { ar: 'يحسّن حركة لوح الكتف مع العضد فبيقلل الاحتكاك اللي يضغط على الكفة المدورة', en: 'Improves scapulohumeral rhythm, reducing impingement stress on the rotator cuff' } },
+            injuryBenefit: { ar: 'يحسّن حركة لوح الكتف مع العضد فبيقلل الاحتكاك الذي يضغط على الكفة المدورة', en: 'Improves scapulohumeral rhythm, reducing impingement stress on the rotator cuff' } },
           { name: { ar: 'شد لوح الكتف للخلف', en: 'Scapular retraction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات تثبيت لوح الكتف', en: 'Strengthen the scapular stabilizers' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، المعينان', en: 'Middle trapezius, rhomboids' },
             origin: { ar: 'شبه المنحرف الأوسط: النواتئ الشوكية من الفقرة الرقبية السابعة حتى الصدرية الخامسة', en: 'Middle trapezius: spinous processes C7-T5' },
             insertion: { ar: 'شوكة لوح الكتف', en: 'Spine of the scapula' },
-            injuryBenefit: { ar: 'يقوّي مثبّتات لوح الكتف اللي تدعم ميكانيكية الكتف السليمة وتقلل حمل زيادة على الكفة المدورة', en: 'Strengthens the scapular stabilizers that support healthy shoulder mechanics, reducing overload on the rotator cuff' } }
+            injuryBenefit: { ar: 'يقوّي مثبّتات لوح الكتف الذي تدعم ميكانيكية الكتف السليمة وتقلل حمل زيادة على الكفة المدورة', en: 'Strengthens the scapular stabilizers that support healthy shoulder mechanics, reducing overload on the rotator cuff' } }
         ] },
       { name: { ar: 'استعادة التحكم', en: 'Restore control' },
         goal: { ar: 'تحكم أفضل في لوح الكتف وبداية تحميل خفيف', en: 'Better scapular control and light loading' },
@@ -60,7 +60,7 @@ export const REHAB_TEMPLATES = [
             secondaryMuscles: { ar: 'الصدرية الكبرى، العريضة الظهرية', en: 'Pectoralis major, latissimus dorsi' },
             origin: { ar: 'الحفرة تحت الكتفية', en: 'Subscapular fossa' },
             insertion: { ar: 'الحديبة الصغرى لعظمة العضد', en: 'Lesser tubercle of the humerus' },
-            injuryBenefit: { ar: 'توازن قوة الكفة المدورة ككل، وده يقلل احتمال إجهاد جزء واحد منها', en: 'Balances overall cuff strength, reducing the chance of overloading one part of it' } },
+            injuryBenefit: { ar: 'توازن قوة الكفة المدورة ككل، وهذا يقلل احتمال إجهاد جزء واحد منها', en: 'Balances overall cuff strength, reducing the chance of overloading one part of it' } },
           { name: { ar: 'شد الأستك للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية عضلات سحب لوح الكتف للخلف', en: 'Strengthen scapular retraction' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، الدالية الخلفية، المعينان', en: 'Middle trapezius, rear deltoid, rhomboids' },
@@ -81,7 +81,7 @@ export const REHAB_TEMPLATES = [
             goal: { ar: 'تقوية عضلات الظهر العلوي الداعمة لوضع لوح الكتف', en: 'Strengthen the upper back that supports scapular position' },
             primaryMuscles: { ar: 'العريضة الظهرية، شبه المنحرف الأوسط، المعينان', en: 'Latissimus dorsi, middle trapezius, rhomboids' },
             secondaryMuscles: { ar: 'العضلة ذات الرأسين', en: 'Biceps brachii' },
-            injuryBenefit: { ar: 'بيقوي الظهر العلوي عشان يدعم وضعية الكتف الصح أثناء الحركات فوق الرأس', en: 'Strengthens the upper back to support proper shoulder positioning during overhead tasks' } },
+            injuryBenefit: { ar: 'بيقوي الظهر العلوي لأن يدعم وضعية الكتف الصح أثناء الحركات فوق الرأس', en: 'Strengthens the upper back to support proper shoulder positioning during overhead tasks' } },
           { name: { ar: 'رفع أمامي محدود المدى', en: 'Front raise, limited range' }, sets: 3, reps: '12',
             goal: { ar: 'إعادة تحميل الثني الأمامي للكتف في مدى آمن', en: 'Reload shoulder flexion within a safe range' },
             primaryMuscles: { ar: 'الدالية الأمامية', en: 'Anterior deltoid' },
@@ -101,7 +101,7 @@ export const REHAB_TEMPLATES = [
             goal: { ar: 'بناء قوة السحب وتحكم خفض لوح الكتف', en: 'Build pulling strength and scapular depression control' },
             primaryMuscles: { ar: 'العريضة الظهرية', en: 'Latissimus dorsi' },
             secondaryMuscles: { ar: 'ذات الرأسين، شبه المنحرف الأوسط، المعينان', en: 'Biceps, middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'يوازن قوة السحب مع قوة الدفع فوق الرأس اللي بنينا عليها في المرحلة دي', en: 'Balances pulling strength against the overhead pushing strength built earlier in this phase' } },
+            injuryBenefit: { ar: 'يوازن قوة السحب مع قوة الدفع فوق الرأس الذي بنينا عليها في المرحلة هذه', en: 'Balances pulling strength against the overhead pushing strength built earlier in this phase' } },
           { name: { ar: 'حمل فوق الرأس ثابت', en: 'Overhead carry / hold' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'اختبار وبناء ثبات الكتف تحت حمل مستمر فوق الرأس', en: 'Test and build shoulder stability under sustained overhead load' },
             primaryMuscles: { ar: 'الدالية، الكفة المدورة (كمثبّتات)، عضلات الجذع', en: 'Deltoid, rotator cuff (as stabilizers), core' },
@@ -115,7 +115,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'shoulder',
     name: { ar: 'الكتف المتجمد', en: 'Frozen shoulder (adhesive capsulitis)' },
     about: {
-      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وممكن ياخد شهور.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة اللي تزيد الالتهاب.',
+      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وممكن ياخد شهور.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة التي تزيد الالتهاب.',
       en: 'Progressive stiffening of the shoulder capsule that markedly limits range, especially external rotation. It moves through painful, frozen, then thawing stages and can take months.\n\nRehab is patient and gradual: regular gentle stretching, avoiding aggressive movement that flares it.'
     },
     phases: [
@@ -187,7 +187,7 @@ export const REHAB_TEMPLATES = [
         ] },
       { name: { ar: 'وقاية', en: 'Prevention' },
         goal: { ar: 'الحفاظ على النتيجة ومنع الرجوع', en: 'Maintain gains and prevent recurrence' },
-        criteria: { ar: 'مفيش أعراض لمدة أسبوعين', en: 'Two weeks symptom-free' },
+        criteria: { ar: 'لا يوجد أعراض لمدة أسبوعين', en: 'Two weeks symptom-free' },
         exercises: [
           { name: { ar: 'روتين إطالة يومي', en: 'Daily mobility routine' }, sets: 1, reps: '5 دقائق' },
           { name: { ar: 'تقوية الظهر العلوي', en: 'Upper back strengthening' }, sets: 3, reps: '12' }
@@ -201,7 +201,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'lower_back',
     name: { ar: 'آلام أسفل الظهر غير النوعية', en: 'Non-specific low back pain' },
     about: {
-      ar: 'أشهر نوع من آلام الظهر، ومش يكون ليه سبب تركيبي واضح. غالبًا يتحسن مع الحركة التدريجية، والراحة الطويلة بتأخّر التحسن.\n\nالتأهيل يركز على استعادة الثقة في الحركة، وتحكم الجذع، وتحميل تدريجي — مش على الراحة.',
+      ar: 'أشهر نوع من آلام الظهر، ولا يكون لماذا سبب تركيبي واضح. غالبًا يتحسن مع الحركة التدريجية، والراحة الطويلة بتأخّر التحسن.\n\nالتأهيل يركز على استعادة الثقة في الحركة، وتحكم الجذع، وتحميل تدريجي — ليس على الراحة.',
       en: 'The most common type of back pain, without a clear structural cause. It usually improves with graded movement; prolonged rest tends to slow recovery.\n\nRehab focuses on restoring confidence in movement, trunk control, and graded loading rather than rest.'
     },
     phases: [
@@ -415,7 +415,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'التهاب وتر الرضفة', en: 'Patellar tendinopathy' },
     about: {
-      ar: 'ألم تحت صابونة الركبة مباشرة، شائع في رياضات القفز. الألم يظهر مع القفز والهبوط والسكوات العميق، وبيتحسن بالإحماء وبيرجع بعد النشاط.\n\nالعلاج الأساسي تحميل تدريجي للوتر: إيزومتري ← بطيء ثقيل ← تخزين طاقة (قفز).',
+      ar: 'ألم تحت صابونة الركبة مباشرة، شائع في رياضات القفز. الألم يظهر مع القفز والهبوط والسكوات العميق، ويتحسن بالإحماء ويرجع بعد النشاط.\n\nالعلاج الأساسي تحميل تدريجي للوتر: إيزومتري ← بطيء ثقيل ← تخزين طاقة (قفز).',
       en: 'Pain right below the kneecap, common in jumping sports. It shows with jumping, landing, and deep squats, often warming up during activity and returning after.\n\nThe mainstay is progressive tendon loading: isometric → heavy slow → energy storage (jumping).'
     },
     phases: [
@@ -456,7 +456,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'ما بعد إصلاح الرباط الصليبي الأمامي', en: 'ACL reconstruction — post-op' },
     about: {
-      ar: '⚠️ الحالة دي لازم تمشي مع بروتوكول الجرّاح المعالج والتوقيتات اللي حدّدها. القالب ده إطار عام فقط.\n\nالتأهيل يأخذ شهور، وبيمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية مش بالوقت فقط.',
+      ar: '⚠️ الحالة هذه يجب أن تمشي مع بروتوكول الجرّاح المعالج والتوقيتات التي حدّدها. القالب هذا إطار عام فقط.\n\nالتأهيل يأخذ شهور، ويمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية ليست بالوقت فقط.',
       en: '⚠️ This must follow the operating surgeon\'s protocol and timelines. This template is a general framework only.\n\nRehab takes months, moving from restoring full extension and muscle control, to strength, then criteria-based (not time-only) return to sport.'
     },
     phases: [
@@ -543,7 +543,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'ankle',
     name: { ar: 'التواء الكاحل الخارجي', en: 'Lateral ankle sprain' },
     about: {
-      ar: 'أشهر إصابة رياضية على الإطلاق، تحدث مع لَيّ القدم للداخل. التورم والألم بيكونوا على الجانب الخارجي.\n\nأهم حاجة في التأهيل — واللي بتتنسي كثير — هي تدريب التوازن وحس الوضع، لأنه اللي يمنع تكرار الالتواء.',
+      ar: 'أشهر إصابة رياضية على الإطلاق، تحدث مع لَيّ القدم للداخل. التورم والألم يكونوا على الجانب الخارجي.\n\nأهم شيء في التأهيل — والذي بتتنسي كثير — هي تدريب التوازن وحس الوضع، لأنه الذي يمنع تكرار الالتواء.',
       en: 'The most common sports injury, from the foot rolling inward. Swelling and pain sit on the outer ankle.\n\nThe most important and most often skipped part of rehab is balance and proprioception training — it is what prevents recurrence.'
     },
     phases: [
@@ -586,7 +586,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'ankle',
     name: { ar: 'التهاب وتر أخيل', en: 'Achilles tendinopathy' },
     about: {
-      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح أول الصبح وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومهم متوقفش النشاط تمامًا.',
+      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح أول الصبح وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومهم لا توقف النشاط تمامًا.',
       en: 'Pain and stiffness in the Achilles tendon, most noticeable first thing in the morning and at the start of activity. Common after a rapid increase in running volume.\n\nThe mainstay is progressive loading: isometric → heavy slow calf raises → plyometrics. Complete rest is not the answer.'
     },
     phases: [
@@ -626,7 +626,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'foot',
     name: { ar: 'التهاب اللفافة الأخمصية', en: 'Plantar fasciitis' },
     about: {
-      ar: 'ألم أسفل الكعب، أوضح ما يكون في أول خطوات بعد النوم أو بعد الجلوس الطويل. يتحسن مع الحركة وبيرجع آخر اليوم.\n\nالتأهيل يجمع بين إطالة اللفافة والسمانة، وتقوية عضلات القدم الصغيرة، وتحميل تدريجي بطيء.',
+      ar: 'ألم أسفل الكعب، أوضح ما يكون في أول خطوات بعد النوم أو بعد الجلوس الطويل. يتحسن مع الحركة ويرجع آخر اليوم.\n\nالتأهيل يجمع بين إطالة اللفافة والسمانة، وتقوية عضلات القدم الصغيرة، وتحميل تدريجي بطيء.',
       en: 'Pain under the heel, sharpest in the first steps after sleeping or long sitting. It eases with movement and returns later in the day.\n\nRehab combines plantar fascia and calf stretching, intrinsic foot strengthening, and slow progressive loading.'
     },
     phases: [
@@ -708,7 +708,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد عضلة السمانة', en: 'Calf strain' },
     about: {
-      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. بيحس المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل لازم يشمل رفع السمانة بالركبة مفرودة (للتوأمية) وبالركبة مثنية (للنعلية) عشان يغطي العضلتين.',
+      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. يحس المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل يجب أن يشمل رفع السمانة بالركبة مفرودة (للتوأمية) وبالركبة مثنية (للنعلية) لكي يغطي العضلتين.',
       en: 'Common in running, jumping, and stop-start sports. Often felt as a sudden strike or pull at the back of the leg.\n\nRehab must include calf raises with the knee straight (gastrocnemius) and bent (soleus) to cover both muscles.'
     },
     phases: [
@@ -749,7 +749,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'قطع غضروف هلالي (تأهيل تحفظي)', en: 'Meniscus tear — non-operative' },
     about: {
-      ar: 'مناسب لقطع غضروف هلالي بسيط بدون قفل مفصلي واضح، وبيتقرر مع الطبيب المعالج. التركيز على تقليل التورم أول حاجة، ثم بناء قوة الفخذ الأمامي والخلفي تدريجيًا مع تجنب السكوات العميق والاستدارة الحادة في المراحل الأولى.',
+      ar: 'مناسب لقطع غضروف هلالي بسيط بدون قفل مفصلي واضح، وبيتقرر مع الطبيب المعالج. التركيز على تقليل التورم أول شيء، ثم بناء قوة الفخذ الأمامي والخلفي تدريجيًا مع تجنب السكوات العميق والاستدارة الحادة في المراحل الأولى.',
       en: 'Suitable for a minor meniscus tear without clear locking, decided together with the treating physician. Focus on reducing swelling first, then gradually building quadriceps and hamstring strength while avoiding deep squats and sharp twisting in the early phases.'
     },
     phases: [
@@ -783,7 +783,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'التهاب الساق الأمامي (شين سبلينتس)', en: 'Shin splints (medial tibial stress syndrome)' },
     about: {
-      ar: 'ألم منتشر على طول عظمة الساق الأمامية، شائع عند زيادة حجم الجري فجأة أو الجري على أرض صلبة. أهم حاجة تقليل الحمل مؤقتًا (تقليل مسافة الجري أو التبديل لأنشطة بدون صدمة) قبل الرجوع التدريجي.',
+      ar: 'ألم منتشر على طول عظمة الساق الأمامية، شائع عند زيادة حجم الجري فجأة أو الجري على أرض صلبة. أهم شيء تقليل الحمل مؤقتًا (تقليل مسافة الجري أو التبديل لأنشطة بدون صدمة) قبل الرجوع التدريجي.',
       en: 'Diffuse pain along the front of the shin, common with a sudden increase in running volume or running on hard surfaces. The priority is temporarily reducing load (cutting running distance or switching to low-impact activity) before a gradual return.'
     },
     phases: [
@@ -817,7 +817,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد عضلة الفخذ الأمامي', en: 'Quadriceps strain' },
     about: {
-      ar: 'إصابة شائعة في الرياضات اللي فيها ركل أو تسارع مفاجئ. مثل شد السمانة، مهم الحفاظ على نطاق الحركة أول حاجة قبل بناء القوة، وتجنب الرجوع المبكر للركض السريع.',
+      ar: 'إصابة شائعة في الرياضات التي فيها ركل أو تسارع مفاجئ. مثل شد السمانة، مهم الحفاظ على نطاق الحركة أول شيء قبل بناء القوة، وتجنب الرجوع المبكر للركض السريع.',
       en: 'Common in sports involving kicking or sudden sprinting. As with calf strains, it is important to maintain range of motion first before rebuilding strength, and to avoid an early return to sprinting.'
     },
     phases: [
@@ -866,7 +866,7 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'تقوية عضلات الألوية والبطن العميقة', en: 'Strengthen glutes and deep core' },
         criteria: { ar: 'وقوف على رجل واحدة 20 ثانية بدون ألم', en: '20-second single-leg stand pain-free' },
         exercises: [
-          { name: { ar: 'بيرد دوج', en: 'Bird dog' }, sets: 3, reps: '10' },
+          { name: { ar: 'يرد دوج', en: 'Bird dog' }, sets: 3, reps: '10' },
           { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },

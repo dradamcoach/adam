@@ -130,7 +130,7 @@ const footballAdv = {
   periods: [
     {
       type: 'gpp',
-      goal: T('برنامج فردي في آخر الإجازة: قاعدة هوائية وقوة عامة عشان اللاعب يدخل الإعداد دون إصابات', 'Late off-season individual programme: aerobic base and general strength so players arrive at pre-season injury-free'),
+      goal: T('برنامج فردي في آخر الإجازة: قاعدة هوائية وقوة عامة من أجل اللاعب يدخل الإعداد دون إصابات', 'Late off-season individual programme: aerobic base and general strength so players arrive at pre-season injury-free'),
       components: ['aerobic', 'vo2max', 'strength', 'prevention'],
       blocks: [
         {
@@ -184,14 +184,14 @@ const footballAdv = {
       blocks: [
         {
           name: T('دور أول — دورة ماتش كل أسبوع', 'First round — one match per week'),
-          goal: T('تثبيت الدورة الأسبوعية وتعويض اللاعيبة اللي ملعبتش (أقل من ٦٠ دقيقة)', 'Establish the weekly microcycle and top up players with under 60 minutes'),
+          goal: T('تثبيت الدورة الأسبوعية وتعويض اللاعيبة التي ملعبتش (أقل من ٦٠ دقيقة)', 'Establish the weekly microcycle and top up players with under 60 minutes'),
           components: ['max_velocity', 'strength', 'tactics', 'recovery'],
           loads: [6, 6, 7, 5], weekTypes: ['comp', 'comp', 'comp', 'comp'],
           pattern: ['md_p1', '', 'md_m4', 'md_m3', 'md_m2', 'md_m1', 'match']
         },
         {
           name: T('ضغط ماتشات — ماتشين في الأسبوع', 'Congested fixtures — two matches per week'),
-          goal: T('استشفاء وتنشيط فقط بين الماتشات، مفيش حمل إضافي للأساسيين، مداورة في التشكيل', 'Recovery and activation only between matches, no extra load for starters, squad rotation'),
+          goal: T('استشفاء وتنشيط فقط بين الماتشات، لا يوجد حمل إضافي للأساسيين، مداورة في التشكيل', 'Recovery and activation only between matches, no extra load for starters, squad rotation'),
           components: ['recovery', 'tactics', 'speed'],
           loads: [7, 6], weekTypes: ['comp', 'comp'],
           pattern: ['md_p1', 'md_m1', 'match', 'md_p1', 'md_m2', 'md_m1', 'match']
@@ -252,7 +252,7 @@ const footballAdv = {
         ...cdPitch()
       ]),
     off_gym: ses(T('جيم عام — قوة وتضخيم وظيفي', 'General gym — strength & functional hypertrophy'),
-      T('بناء القوة العامة وحجم العضل اللي يحمي من الإصابات', 'Build general strength and protective muscle mass'),
+      T('بناء القوة العامة وحجم العضل الذي يحمي من الإصابات', 'Build general strength and protective muscle mass'),
       ['strength', 'hypertrophy', 'prevention', 'core'], 7, 70, [
         ...wuGym().slice(0, 3),
         st('ex_barbell_back_squat', 4, '6', '75', '1rm', '2min 30s', T('قوة عامة للرجلين وأساس للقدرة', 'General leg strength and foundation for power'), 'strength', { tempo: '3-1-1-0' }),
@@ -355,11 +355,11 @@ const footballAdv = {
         PH.squeeze(),
         ...cdPitch()
       ]),
-    friendly: ses(T('ماتش ودي', 'Friendly match'),
+    friendly: ses(T('ماتش وهذه', 'Friendly match'),
       T('زيادة دقائق اللعب تدريجيًا وتجربة التشكيل', 'Build match minutes progressively and test line-ups'),
       ['tactics', 'speed_endurance', 'mental'], 8, 110, [
         ...wuPitch(), wuRondo(),
-        matchItem(T('ماتش ودي', 'Friendly match'), '2 x 45min',
+        matchItem(T('ماتش وهذه', 'Friendly match'), '2 x 45min',
           T('تطبيق خطة اللعب وتراكم دقائق لعب بشدة الماتش', 'Apply the game model and accumulate match-intensity minutes'),
           T('الأساسيين: ٤٥ ← ٦٠ ← ٧٥ ← ٩٠ دقيقة على مدار الوديات', 'Starters: 45 then 60, 75, 90 minutes across the friendlies')),
         rn(T('تعويض للبدلاء بعد الماتش', 'Post-match top-up for substitutes'), { sets: 1, reps: '6', distance: '60m', intensity: '85-90', basis: 'vmax', rest: '45s', restType: 'walk' },
@@ -483,7 +483,7 @@ const fifaPart2 = () => [
   PH.nordic(3, '3-5'),
   st('ad_single_leg_balance_progression', 2, '30s/leg', '6', 'rpe', '30s', T('توازن على رجل واحدة مع تمرير الكرة لزميل', 'Single-leg balance while passing a ball with a partner'), 'balance'),
   st('ad_single_leg_lateral_hop_and_stick', 2, '5/leg', '6', 'rpe', '45s', T('هبوط سليم (الركبة فوق القدم) لحماية الرباط الصليبي', 'Safe landing (knee over toes) to protect the ACL'), 'prevention',
-    { note: T('ركز على الركبة ما تدخلش للداخل', 'Knee must not collapse inwards') })
+    { note: T('ركز على الركبة لا تدخل للداخل', 'Knee must not collapse inwards') })
 ];
 
 const footballYouth = {
@@ -593,7 +593,7 @@ const footballYouth = {
       ['technique', 'acceleration', 'coordination', 'reaction'], 6, 90, [
         ...wuFifa(),
         dr(T('تحكم بالكرة: لمسات بباطن ووش وخارج القدم في مساحة ١٠×١٠م', 'Ball mastery: inside, laces and outside touches in a 10x10m box'), { sets: 3, duration: '4min', rest: '60s' },
-          T('إتقان التحكم بالقدمين الاتنين', 'Two-footed ball control'), 'technique'),
+          T('إتقان التحكم بالقدمين الاثنين', 'Two-footed ball control'), 'technique'),
         dr('ad_agility_ladder_icky_shuffle', { sets: 4, reps: '2', rest: '30s', note: T('بعد السلم استلام كرة وتمرير', 'Receive and pass a ball after the ladder') },
           T('سرعة القدمين والتوافق', 'Foot speed and coordination'), 'coordination'),
         rn('dr_sprint_accel', { sets: 2, reps: '4', distance: '15m', intensity: '95', basis: 'vmax', rest: '60s', restType: 'walk', setRest: '3min' },
@@ -611,7 +611,7 @@ const footballYouth = {
       ['strength', 'prevention', 'core', 'balance'], 6, 70, [
         wuFifa()[0],
         ...fifaPart2(),
-        st('ex_goblet_squat', 3, '8', '6', 'rpe', '90s', T('تكنيك السكوات وقوة الرجلين', 'Squat technique and leg strength'), 'strength', { tempo: '3-1-1-0', note: T('الوزن يزيد فقط لما التكنيك يبقى ممتاز', 'Add load only when technique is excellent') }),
+        st('ex_goblet_squat', 3, '8', '6', 'rpe', '90s', T('تكنيك السكوات وقوة الرجلين', 'Squat technique and leg strength'), 'strength', { tempo: '3-1-1-0', note: T('الوزن يزيد فقط عندما التكنيك يكون ممتاز', 'Add load only when technique is excellent') }),
         st('wg_split_squat', 2, '8/leg', '6', 'rpe', '60s', T('قوة رجل واحدة وثبات الركبة', 'Single-leg strength and knee control'), 'strength'),
         st('ex_pushup', 3, '8-12', '2', 'rir', '60s', T('قوة الجزء العلوي للالتحامات', 'Upper-body strength for duels'), 'strength'),
         st('ek_body_row', 3, '8-10', '2', 'rir', '60s', T('قوة السحب وتوازن الكتف', 'Pulling strength and shoulder balance'), 'strength'),
@@ -642,7 +642,7 @@ const footballYouth = {
           T('تنشيط عصبي قبل الماتش', 'Neural activation before the match'), 'reaction'),
         breathe('3min')
       ]),
-    y_match: ses(T('ماتش (دوري أو ودي)', 'Match (league or friendly)'),
+    y_match: ses(T('ماتش (دوري أو وهذه)', 'Match (league or friendly)'),
       T('تطبيق المهارات والمبادئ في ماتش حقيقي', 'Apply skills and principles in a real match'),
       ['tactics', 'technique', 'mental'], 8, 110, [
         ...wuFifa(),
@@ -845,8 +845,8 @@ const basketball = {
           T('فرملة سريعة وحماية المنطقة', 'Fast braking and protecting the lane'), 'agility'),
         dr(T('تصويب بسرعة الماتش: ٥ مناطق × ١٠ (استلام وتصويب)', 'Game-speed shooting: 5 spots x 10 (catch-and-shoot)'), { sets: 1, reps: '50', duration: '12min' },
           T('ثبات التصويب بإيقاع الماتش', 'Shooting consistency at game rhythm'), 'technique'),
-        dr(T('دريبل بالإيدين الاتنين وإنهاء عند السلة', 'Two-hand ball handling and finishing at the rim'), { sets: 3, duration: '4min', rest: '60s' },
-          T('التحكم في الكرة والإنهاء بالإيدين الاتنين', 'Ball control and two-handed finishing'), 'technique'),
+        dr(T('دريبل بالإيدين الاثنين وإنهاء عند السلة', 'Two-hand ball handling and finishing at the rim'), { sets: 3, duration: '4min', rest: '60s' },
+          T('التحكم في الكرة والإنهاء بالإيدين الاثنين', 'Ball control and two-handed finishing'), 'technique'),
         ...cdCourt()
       ]),
     bb_team: ses(T('تدريب الفريق — تكتيك وماتش تجريبي', 'Team practice — tactics & scrimmage'),
@@ -1295,7 +1295,7 @@ const volleyball = {
         st('ad_depth_jump', 3, '4', '9', 'rpe', '2min', T('قوة ارتدادية للنط بعد الاقتراب', 'Reactive strength for the approach jump'), 'power', JUMP_NOTE('بوكس ٣٠سم، ١٢ لمسة', '30cm box, 12 contacts')),
         st('ad_medicine_ball_overhead_backward_throw', 3, '5', '8', 'rpe', '60s', T('قدرة كلية للجسم', 'Total-body power'), 'power'),
         PH.spanish(3),
-        mob('ad_open_book', { sets: 1, reps: '8/side', note: T('مجموع لمسات الجيم ٢٧ + نطات الملعب: الهدف ٦٠-٨٠ في اليوم ده', 'Gym contacts 27 + court jumps: target 60-80 total today') })
+        mob('ad_open_book', { sets: 1, reps: '8/side', note: T('مجموع لمسات الجيم ٢٧ + نطات الملعب: الهدف ٦٠-٨٠ في اليوم هذا', 'Gym contacts 27 + court jumps: target 60-80 total today') })
       ]),
     vb_gym_maint: ses(T('جيم صيانة (موسم)', 'In-season maintenance gym'),
       T('الحفاظ على القوة والقدرة بأقل نطات', 'Keep strength and power with minimal jumps'),
@@ -1346,7 +1346,7 @@ const volleyball = {
           T('تحمل المجهود المتكرر بنسبة رالي حقيقية', 'Repeated-effort endurance at real rally ratios'), 'anaerobic', { setRest: '2min 30s' }),
         rn('dr_cone_t_drill', { sets: 1, reps: '6', distance: '40m', intensity: '95', basis: 'best', rest: '60s', restType: 'walk' },
           T('رشاقة متعددة الاتجاهات', 'Multi-directional agility'), 'agility'),
-        dr(T('تحرك صد على الشبكة: ٣ صدات متتالية (يمين، نص، شمال)', 'Block-move-block: 3 consecutive blocks (left, middle, right)'), { sets: 4, reps: '3', rest: '60s' },
+        dr(T('تحرك صد على الشبكة: ٣ صدات متتالية (يمين، نصف، شمال)', 'Block-move-block: 3 consecutive blocks (left, middle, right)'), { sets: 4, reps: '3', rest: '60s' },
           T('سرعة التحرك الجانبي على الشبكة', 'Lateral speed along the net'), 'agility', JUMP_NOTE('١٢ نطة، هبوط على الرجلين', '12 jumps, two-foot landings')),
         rn('ad_ball_drop_sprint', { sets: 1, reps: '6', distance: '5m', intensity: '100', basis: 'vmax', rest: '45s', restType: 'walk' },
           T('رد فعل وانطلاق للكرة', 'React and sprint to the ball'), 'reaction'),
@@ -1732,7 +1732,7 @@ const rugby = {
         ...cdPitch().slice(0, 2)
       ]),
     rg_gym_hyp: ses(T('جيم — تضخيم وقوة عامة', 'Gym — hypertrophy & general strength'),
-      T('زيادة الكتلة العضلية اللي تحمي في الالتحام', 'Build protective muscle mass for collisions'),
+      T('زيادة الكتلة العضلية التي تحمي في الالتحام', 'Build protective muscle mass for collisions'),
       ['hypertrophy', 'strength', 'prevention'], 7, 80, [
         ...wuGym().slice(0, 3),
         st('ex_barbell_back_squat', 4, '8', '70', '1rm', '2min 30s', T('تضخيم وقوة الرجلين', 'Leg hypertrophy and strength'), 'hypertrophy', { tempo: '3-1-1-0' }),
@@ -1807,8 +1807,8 @@ const rugby = {
         ...wuPitch().slice(0, 3),
         wu(T('تنشيط الرقبة والكتف: ضغط ثابت في كل الاتجاهات', 'Neck and shoulder activation: isometric presses in all directions'), { sets: 1, duration: '3min' }),
         dr(T('تدرج التاكل: ركبة ← مشي ← جري نصف ← سرعة كاملة', 'Tackle progression: kneeling, walking, half pace, full speed'), { sets: 4, reps: '5/side', rest: '60s' },
-          T('تكنيك التاكل الآمن (الرأس ورا، الكتف، رجلين تشتغل)', 'Safe tackle technique (head behind, shoulder, leg drive)'), 'technique',
-          { note: T('رأس المدافع دائمًا على جنب المهاجم مش قدامه', 'Tackler\'s head always to the side of the ball carrier, never in front') }),
+          T('تكنيك التاكل الآمن (الرأس خلف، الكتف، رجلين تشتغل)', 'Safe tackle technique (head behind, shoulder, leg drive)'), 'technique',
+          { note: T('رأس المدافع دائمًا على جنب المهاجم ليس قدامه', 'Tackler\'s head always to the side of the ball carrier, never in front') }),
         tm(T('مصارعة ١ ضد ١ على الوضع (أرض ووقوف)', '1v1 wrestle for position (ground and standing)'), 3, '4', '10s', '9', 'rpe', '30s',
           T('قوة التحام وتحكم في الجسم', 'Contact strength and body control'), 'strength', { setRest: '2min' }),
         dr(T('كلين أوت ورك: دخول منخفض ودفع', 'Ruck clean-outs: low entry and drive'), { sets: 3, reps: '6', rest: '60s' },
@@ -2205,7 +2205,7 @@ const baseball = {
       blocks: [
         {
           name: T('دوري', 'League'),
-          goal: T('جيم صيانة مرتين، رعاية دراع، وحدود رميات للرماة', 'Maintenance gym twice, arm care, pitch-count limits for pitchers'),
+          goal: T('جيم صيانة مرتين، رعاية ذراع، وحدود رميات للرماة', 'Maintenance gym twice, arm care, pitch-count limits for pitchers'),
           components: ['power', 'strength', 'prevention', 'tactics'],
           loads: [6, 6, 7, 5], weekTypes: ['comp', 'comp', 'comp', 'comp'],
           pattern: ['bs_recovery', 'bs_gym_maint', 'bs_skill', '', 'bs_arm_care', 'bs_game', 'bs_game']

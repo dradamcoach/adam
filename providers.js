@@ -133,7 +133,7 @@ export const DEFAULT_RED_FLAGS = [
     en: 'Chest pain or shortness of breath during exertion' },
   { ar: 'دوخة أو إغماء أثناء التمرين',
     en: 'Dizziness or fainting during exercise' },
-  { ar: 'ألم ليلي مستمر ميتحسنش بالراحة، أو فقدان وزن غير مبرر',
+  { ar: 'ألم ليلي مستمر لا يتحسن بالراحة، أو فقدان وزن غير مبرر',
     en: 'Persistent night pain unrelieved by rest, or unexplained weight loss' },
   { ar: 'سخونية مع ألم واحمرار في مفصل',
     en: 'Fever with a hot, red, painful joint' },

@@ -38,7 +38,7 @@ export const BIOMECH_EXN = {"ad_banded_ankle_eversion":["لف القدم للخ�
 "ex_barbell_back_squat":["سكوات خلفي بار","Barbell Back Squat"],
 "ex_barbell_bench_press":["بنش برس بار","Barbell Bench Press"],
 "ex_bent_over_row":["تجديف بار منحني","Bent Over Barbell Row"],
-"ex_bird_dog":["بيرد دوج","Bird Dog"],
+"ex_bird_dog":["يرد دوج","Bird Dog"],
 "ex_box_jump":["قفز الصندوق","Box Jump"],
 "ex_bulgarian_split_squat":["سكوات بلغاري","Bulgarian Split Squat"],
 "ex_cable_crossover":["كروس أوفر كابل","Cable Crossover"],

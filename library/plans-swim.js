@@ -188,7 +188,7 @@ export const PLAN_TEMPLATES_SWIM = [
       },
       sa_css: {
         title: { ar: 'عتبة CSS — ٤٢٠٠م', en: 'CSS threshold — 4200m' },
-        goal: { ar: 'رفع سرعة العتبة اللاهوائية عشان السباح يتحمل حجم سرعة أعلى.', en: 'Raise threshold speed so the swimmer tolerates more high-speed volume.' },
+        goal: { ar: 'رفع سرعة العتبة اللاهوائية بحيث السباح يتحمل حجم سرعة أعلى.', en: 'Raise threshold speed so the swimmer tolerates more high-speed volume.' },
         components: ['threshold', 'aerobic', 'speed'],
         rpe: 7,
         duration: 95,
@@ -342,7 +342,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '٦×٥٠ بسرعة الـ١٠٠م (كل ٢:٣٠)', en: '6x50 at 100m race pace (on 2:30)' },
             purpose: { ar: 'تحمل لاكتات بسرعة السباق', en: 'Lactate tolerance at race speed' },
             component: 'anaerobic',
-            note: { ar: 'من الحيطة، زمن كل ٥٠ = نصف زمن الـ١٠٠ الهدف + ١ث', en: 'From a push; each 50 = half of goal 100 time + 1s' }
+            note: { ar: 'من الحائط، زمن كل ٥٠ = نصف زمن الـ١٠٠ الهدف + ١ث', en: 'From a push; each 50 = half of goal 100 time + 1s' }
           },
           {
             kind: 'swim', libId: 'ad_freestyle_kick_sets', sets: 1, reps: '8', distance: '25m', stroke: 'kick', intensity: '90', basis: 'best', rest: '30s',
@@ -668,7 +668,7 @@ export const PLAN_TEMPLATES_SWIM = [
     sessions: {
       dt_test: {
         title: { ar: 'اختبار CSS (٤٠٠ + ٢٠٠م)', en: 'CSS test (400 + 200m)' },
-        goal: { ar: 'تحديد CSS اللي بتتبني عليه كل الشدات.', en: 'Set the CSS every intensity is built on.' },
+        goal: { ar: 'تحديد CSS الذي بتتبني عليه كل الشدات.', en: 'Set the CSS every intensity is built on.' },
         components: ['threshold', 'technique'],
         rpe: 8,
         duration: 75,
@@ -970,7 +970,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'السباق: ١٥٠٠م (أو ٤٠٠م)', en: 'Race: 1500m (or 400m)' },
             purpose: { ar: 'أفضل زمن بتوزيع جهد متساوي أو نيجاتيف', en: 'Best time with even or negative split' },
             component: 'threshold',
-            note: { ar: 'أول ١٠٠ مش أسرع من الخطة بأكتر من ٢ث', en: 'First 100 no more than 2s faster than plan' }
+            note: { ar: 'أول ١٠٠ ليس أسرع من الخطة بأكتر من ٢ث', en: 'First 100 no more than 2s faster than plan' }
           },
           coolSwim(600, 12),
           { kind: 'mobility', libId: 'ex_shoulder_stretch', sets: 2, reps: '30s/side' }
@@ -1194,7 +1194,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '8', distance: '12.5m', stroke: 'kick', intensity: '5', basis: 'rpe', rest: '20s',
             name: { ar: '٨×١٢.٥م دولفين (بطن / جنب / ظهر)', en: '8x12.5m dolphin kick (front / side / back)' },
-            purpose: { ar: 'التموج من الصدر مش من الركبة', en: 'Undulation from the chest, not the knees' },
+            purpose: { ar: 'التموج من الصدر ليس من الركبة', en: 'Undulation from the chest, not the knees' },
             component: 'technique'
           },
           {
@@ -1206,7 +1206,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '4', distance: '12.5m', stroke: 'fly', intensity: '7', basis: 'rpe', rest: '40s',
             name: { ar: '٤×١٢.٥م فراشة كاملة', en: '4x12.5m full butterfly' },
-            purpose: { ar: 'فراشة كاملة بمسافة قصيرة عشان التكنيك ما يبوظش', en: 'Short full-stroke fly so technique holds' },
+            purpose: { ar: 'فراشة كاملة بمسافة قصيرة بحيث التكنيك لا يبوظ', en: 'Short full-stroke fly so technique holds' },
             component: 'technique',
             note: { ar: 'زعانف قصيرة مسموحة للي لسه يتعلم', en: 'Short fins allowed for learners' }
           },
@@ -1569,7 +1569,7 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سهل تنفس في الناحيتين', en: 'Warm-up: 400 easy bilateral breathing' }, distance: '400m', stroke: 'free' },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '5', basis: 'rpe', rest: '20s',
-            name: { ar: '٨×٥٠: ٢٥ سباحة رأس بره (تارزان) / ٢٥ عيون التمساح', en: '8x50: 25 head-up (Tarzan) / 25 crocodile eyes' },
+            name: { ar: '٨×٥٠: ٢٥ سباحة رأس خارج (تارزان) / ٢٥ عيون التمساح', en: '8x50: 25 head-up (Tarzan) / 25 crocodile eyes' },
             purpose: { ar: 'الرؤية بالعينين فوق الماء فقط ثم النفس جنب', en: 'Eyes just above the water, then breathe to the side' },
             component: 'technique'
           },
@@ -1578,7 +1578,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: '١٠×١٠٠ رؤية كل ٦ ضربات', en: '10x100 sighting every 6 strokes' },
             purpose: { ar: 'دمج الرؤية في الإيقاع الطبيعي', en: 'Integrate sighting into normal rhythm' },
             component: 'technique',
-            note: { ar: 'حط علامة في آخر الحارة وارفع عينك عليها', en: 'Place a target at the end of the lane and sight on it' }
+            note: { ar: 'ضع علامة في آخر الحارة وارفع عينك عليها', en: 'Place a target at the end of the lane and sight on it' }
           },
           {
             kind: 'drill', sets: 1, reps: '8', distance: '25m',
@@ -1716,7 +1716,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '1', distance: '200m', stroke: 'free', intensity: '9', basis: 'rpe', rest: '0s',
             name: { ar: 'بداية جماعية من الشط ٢٠٠م', en: 'Beach mass start 200m' },
-            purpose: { ar: 'مكان كويس في المجموعة من البداية', en: 'Secure a good pack position from the start' },
+            purpose: { ar: 'مكان جيدًا في المجموعة من البداية', en: 'Secure a good pack position from the start' },
             component: 'tactics'
           },
           {
@@ -1788,7 +1788,7 @@ export const PLAN_TEMPLATES_SWIM = [
     level: 'intermediate',
     title: { ar: 'موسم كرة ماء — متوسط', en: 'Water polo season — intermediate' },
     goal: {
-      ar: 'بناء تحمل سباحة وقوة رجلين (إيجبيتر)، قوة وقدرة في الجيم، سرعة سبرنت بالراس بره، ودقة تصويب وهو متعب، والوصول للدوري في أفضل جاهزية ومحافظة عليها.',
+      ar: 'بناء تحمل سباحة وقوة رجلين (إيجبيتر)، قوة وقدرة في الجيم، سرعة سبرنت بالراس خارج، ودقة تصويب وهو متعب، والوصول للدوري في أفضل جاهزية ومحافظة عليها.',
       en: 'Build swim endurance and eggbeater leg strength, gym strength and power, head-up sprint speed and shooting accuracy under fatigue, then peak for and sustain the league phase.'
     },
     components: ['aerobic', 'anaerobic', 'speed', 'power', 'strength', 'technique', 'tactics'],
@@ -1804,7 +1804,7 @@ export const PLAN_TEMPLATES_SWIM = [
         blocks: [
           {
             name: { ar: 'أسبوع اختبارات', en: 'Test week' },
-            goal: { ar: '٤٠٠م سباحة، ٢٥م سبرنت بالراس بره، ثبات إيجبيتر بوزن، ونطة من الماء.', en: '400m swim, 25m head-up sprint, weighted eggbeater hold and water jump.' },
+            goal: { ar: '٤٠٠م سباحة، ٢٥م سبرنت بالراس خارج، ثبات إيجبيتر بوزن، ونطة من الماء.', en: '400m swim, 25m head-up sprint, weighted eggbeater hold and water jump.' },
             components: ['aerobic', 'speed', 'power'],
             loads: [4],
             weekTypes: ['test'],
@@ -1823,7 +1823,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'spp',
         goal: {
-          ar: 'سبرنت بالراس بره، تحمل لاهوائي، قدرة (كلين، رمي كرة طبية)، وتصويب بعد مجهود.',
+          ar: 'سبرنت بالراس خارج، تحمل لاهوائي، قدرة (كلين، رمي كرة طبية)، وتصويب بعد مجهود.',
           en: 'Head-up sprints, anaerobic capacity, power (cleans, med-ball throws) and shooting after exertion.'
         },
         components: ['speed', 'anaerobic', 'power', 'technique'],
@@ -1892,7 +1892,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '2', distance: '25m', stroke: 'free', intensity: '100', basis: 'best', rest: '3min',
-            name: { ar: '٢×٢٥م سبرنت بالراس بره من وضع عمودي', en: '2x25m head-up sprint from vertical' },
+            name: { ar: '٢×٢٥م سبرنت بالراس خارج من وضع عمودي', en: '2x25m head-up sprint from vertical' },
             purpose: { ar: 'سرعة الهجوم المرتد', en: 'Counterattack speed' },
             component: 'speed',
             note: { ar: 'سجل أفضل زمن', en: 'Record best time' }
@@ -1902,7 +1902,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'ثبات إيجبيتر بوزن ٥ كجم فوق الرأس (حتى الفشل)', en: 'Eggbeater hold with 5 kg overhead (to failure)' },
             purpose: { ar: 'قوة تحمل الرجلين', en: 'Leg strength-endurance' },
             component: 'muscular_endurance',
-            note: { ar: 'الكوع لازم يفضل فوق الماء', en: 'Elbows must stay above the water' }
+            note: { ar: 'الكوع يجب أن يفضل فوق الماء', en: 'Elbows must stay above the water' }
           },
           {
             kind: 'drill', sets: 1, reps: '3',
@@ -1929,20 +1929,20 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'free', intensity: '6', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ حرة بالراس بره', en: '8x50 head-up freestyle' },
+            name: { ar: '٨×٥٠ حرة بالراس خارج', en: '8x50 head-up freestyle' },
             purpose: { ar: 'تكنيك سباحة اللعب (عينك على الكرة)', en: 'Game swimming technique (eyes on the ball)' },
             component: 'technique'
           },
           {
             kind: 'timed', sets: 6, reps: '1', duration: '1min', intensity: '7', basis: 'rpe', rest: '30s',
-            name: { ar: 'إيجبيتر والإيدين بره الماء', en: 'Eggbeater with hands out of the water' },
+            name: { ar: 'إيجبيتر والإيدين خارج الماء', en: 'Eggbeater with hands out of the water' },
             purpose: { ar: 'تحمل الإيجبيتر — أساس كل المهارات', en: 'Eggbeater endurance — basis of every skill' },
             component: 'muscular_endurance',
             note: { ar: 'مع التقدم: كرة أو وزن ١-٢ كجم', en: 'Progress to holding a ball or 1-2 kg' }
           },
           {
             kind: 'swim', sets: 1, reps: '4', distance: '50m', stroke: 'breast', intensity: '5', basis: 'rpe', rest: '15s',
-            name: { ar: '٤×٥٠ رجل صدر بالراس بره', en: '4x50 head-up breaststroke kick' },
+            name: { ar: '٤×٥٠ رجل صدر بالراس خارج', en: '4x50 head-up breaststroke kick' },
             purpose: { ar: 'قوة الرجل الدائرية للإيجبيتر', en: 'Circular leg strength for eggbeater' },
             component: 'muscular_endurance'
           },
@@ -1956,10 +1956,10 @@ export const PLAN_TEMPLATES_SWIM = [
         rpe: 8,
         duration: 75,
         items: [
-          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٤×٢٥ تصاعدي بالراس بره', en: 'Warm-up: 400 swim + 4x25 head-up build' }, distance: '500m', stroke: 'free' },
+          { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ سباحة + ٤×٢٥ تصاعدي بالراس خارج', en: 'Warm-up: 400 swim + 4x25 head-up build' }, distance: '500m', stroke: 'free' },
           {
             kind: 'swim', sets: 2, reps: '5', distance: '15m', stroke: 'free', intensity: '100', basis: 'best', rest: '30s', setRest: '2min',
-            name: { ar: '١٠×١٥م سبرنت بالراس بره من وضع عمودي', en: '10x15m head-up sprint from vertical' },
+            name: { ar: '١٠×١٥م سبرنت بالراس خارج من وضع عمودي', en: '10x15m head-up sprint from vertical' },
             purpose: { ar: 'الانطلاق في الهجوم المرتد', en: 'Counterattack acceleration' },
             component: 'acceleration'
           },
@@ -2640,7 +2640,7 @@ export const PLAN_TEMPLATES_SWIM = [
       {
         type: 'precomp',
         goal: {
-          ar: 'نقل اللياقة للموج: جلسات سيرف أكتر، حجم جيم أقل، وجاهزية للرحلة أو البطولة.',
+          ar: 'نقل اللياقة للموج: جلسات سيرف أكثر، حجم جيم أقل، وجاهزية للرحلة أو البطولة.',
           en: 'Transfer fitness to the waves: more surf sessions, less gym volume, readiness for the trip or contest.'
         },
         components: ['technique', 'power', 'recovery'],
@@ -2701,7 +2701,7 @@ export const PLAN_TEMPLATES_SWIM = [
           { kind: 'warmup', name: { ar: 'إحماء: ٤٠٠ متنوع سهل', en: 'Warm-up: 400 easy mixed' }, distance: '400m', stroke: 'im' },
           {
             kind: 'swim', sets: 1, reps: '6', distance: '200m', stroke: 'free', intensity: 'CSS+5s', basis: 'css', rest: '20s',
-            name: { ar: '٦×٢٠٠ حرة (رأس بره كل ٤ ضربات)', en: '6x200 free (head up every 4th stroke)' },
+            name: { ar: '٦×٢٠٠ حرة (رأس خارج كل ٤ ضربات)', en: '6x200 free (head up every 4th stroke)' },
             purpose: { ar: 'تحمل هوائي مع رفع الرأس مثل وضع التجديف', en: 'Aerobic endurance with head lift like paddling' },
             component: 'aerobic'
           },
@@ -2713,7 +2713,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'swim', sets: 1, reps: '8', distance: '50m', stroke: 'free', intensity: '6', basis: 'rpe', rest: '15s',
-            name: { ar: '٨×٥٠ حرة بالراس بره وضهر مقوس', en: '8x50 head-up free with arched back' },
+            name: { ar: '٨×٥٠ حرة بالراس خارج وضهر مقوس', en: '8x50 head-up free with arched back' },
             purpose: { ar: 'تحمل عضلات الظهر في وضع التجديف', en: 'Back-extensor endurance in paddle posture' },
             component: 'muscular_endurance'
           },
@@ -2742,7 +2742,7 @@ export const PLAN_TEMPLATES_SWIM = [
           },
           {
             kind: 'timed', libId: 'ad_skierg_sprint_intervals', sets: 8, reps: '1', duration: '20s', intensity: '9', basis: 'rpe', rest: '40s',
-            purpose: { ar: 'قدرة الذراعين والظهر (بديل لو مفيش مسبح)', en: 'Arm and back power (alternative when no pool)' },
+            purpose: { ar: 'قدرة الذراعين والظهر (بديل لو لا يوجد مسبح)', en: 'Arm and back power (alternative when no pool)' },
             component: 'power',
             note: { ar: 'في البحر: ٨×(٢٠ث تجديف أقصى / ٤٠ث سهل) على اللوح', en: 'In the ocean: 8x(20s max paddle / 40s easy) on the board' }
           },
@@ -2873,7 +2873,7 @@ export const PLAN_TEMPLATES_SWIM = [
             name: { ar: 'سيرف: هدف تكنيك واحد (بوتوم تيرن / كات باك)', en: 'Surf: one technique focus (bottom turn / cutback)' },
             purpose: { ar: 'تحسين المناورة المستهدفة', en: 'Improve the target manoeuvre' },
             component: 'technique',
-            note: { ar: 'سجل عدد الموجات. أمان: ما تسرفش لوحدك واعرف التيارات قبل النزول.', en: 'Log wave count. Safety: never surf alone and check rip currents first.' }
+            note: { ar: 'سجل عدد الموجات. أمان: لا تسرف لوحدك واعرف التيارات قبل النزول.', en: 'Log wave count. Safety: never surf alone and check rip currents first.' }
           },
           {
             kind: 'timed', sets: 1, reps: '1', duration: '10min', intensity: '7', basis: 'rpe',

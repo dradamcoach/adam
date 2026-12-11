@@ -26,7 +26,7 @@ const mobN = (ar, en, x = {}) => Object.assign({ kind: 'mobility', name: t(ar, e
 
 /* ===== إحماء وتهدئة متكررين ===== */
 const cfGen = () => wuN(
-  'إحماء عام ٢-٣ جولات: ٢٥٠م تجديف أو ٣٠ث نط حبل، ١٠ سكوات هوائي، ١٠ تمرير عصاية فوق الراس، ٥ إنش ورم، ١٠ جامبينج جاك',
+  'إحماء عام ٢-٣ جولات: ٢٥٠م تجديف أو ٣٠ث نط حبل، ١٠ سكوات هوائي، ١٠ تمرير عصاية فوق الرأس، ٥ إنش ورم، ١٠ جامبينج جاك',
   'General warm-up, 2-3 rounds: 250m row or 30s jump rope, 10 air squats, 10 PVC pass-throughs, 5 inchworms, 10 jumping jacks',
   { duration: '8min', note: t('مجهود خفيف RPE 3-4 حتى تعرق عرق خفيف', 'Easy effort RPE 3-4 until a light sweat') });
 const hipAnkle = () => [
@@ -40,7 +40,7 @@ const shoulderPrep = () => [
 const barbellWU = (ar, en) => wuN(
   'إحماء البار (برجنر) بالبار الفاضي: ' + ar,
   'Empty-bar Burgener warm-up: ' + en,
-  { sets: 2, reps: '5 each', note: t('ركز على الوضع والتوقيت مش على السرعة', 'Focus on positions and timing, not speed') });
+  { sets: 2, reps: '5 each', note: t('ركز على الوضع والتوقيت ليس على السرعة', 'Focus on positions and timing, not speed') });
 const coolCF = () => [
   mob('ad_couch_stretch', { duration: '1min/side' }),
   mob('ad_foam_roller_thoracic_extension', { duration: '2min' }),
@@ -118,7 +118,7 @@ const T_CF_ONRAMP = {
       blocks: [
         {
           name: t('أسبوع ٨ — أسبوع البنشمارك', 'Week 8 — Benchmark week'),
-          goal: t('٣ اختبارات: البداية، فران معدّل، هيلين معدّلة. سجل الزمن ونوع التعديل عشان تبني عليهم في الكلاسات العادية.', 'Three tests: Baseline, scaled Fran, scaled Helen. Log times and scales to build on in regular classes.'),
+          goal: t('٣ اختبارات: البداية، فران معدّل، هيلين معدّلة. سجل الزمن ونوع التعديل لكي تبني عليهم في الكلاسات العادية.', 'Three tests: Baseline, scaled Fran, scaled Helen. Log times and scales to build on in regular classes.'),
           components: ['muscular_endurance', 'aerobic', 'mental'],
           loads: [5],
           weekTypes: ['test'],
@@ -136,7 +136,7 @@ const T_CF_ONRAMP = {
       items: [
         cfGen(),
         ...shoulderPrep(),
-        DR(null, { name: t('فحص الحركة: سكوات هوائي، أوفرهيد سكوات بالعصاية، هينج بالعصاية على الضهر، هولو هولد ٢٠ث', 'Movement screen: air squat, PVC overhead squat, PVC-on-back hinge, 20s hollow hold'), sets: 1, reps: '5 each', ...P('تقييم المدى والتحكم: عمق السكوات، وضع الذراع فوق الراس، الظهر المحايد في الهينج', 'Assess range and control: squat depth, overhead arm position, neutral spine in the hinge', 'technique'), ...N('صور فيديو من الجنب واكتب أي قصور (كاحل، حوض، كتف) عشان نديله مرونة خاصة', 'Film from the side and note any limitation (ankle, hip, shoulder) for targeted mobility') }),
+        DR(null, { name: t('فحص الحركة: سكوات هوائي، أوفرهيد سكوات بالعصاية، هينج بالعصاية على الظهر، هولو هولد ٢٠ث', 'Movement screen: air squat, PVC overhead squat, PVC-on-back hinge, 20s hollow hold'), sets: 1, reps: '5 each', ...P('تقييم المدى والتحكم: عمق السكوات، وضع الذراع فوق الرأس، الظهر المحايد في الهينج', 'Assess range and control: squat depth, overhead arm position, neutral spine in the hinge', 'technique'), ...N('صور فيديو من الجنب واكتب أي قصور (كاحل، حوض، كتف) لكي نديله مرونة خاصة', 'Film from the side and note any limitation (ankle, hip, shoulder) for targeted mobility') }),
         WOD('fortime', 'اختبار البداية بأسرع وقت: ٥٠٠م تجديف، ٤٠ سكوات هوائي، ٣٠ سيت أب (أب مات)، ٢٠ ضغط، ١٠ عقلة', 'Baseline for time: 500m row, 40 air squats, 30 AbMat sit-ups, 20 push-ups, 10 pull-ups',
           { duration: '15min', intensity: '8', basis: 'rpe', ...P('رقم مرجعي نقيس بيه التحسن في الأسبوع الثامن', 'A reference score to measure progress in week 8', 'muscular_endurance'), ...N('معدّل: ضغط على بوكس أو على الركب، سحب على الحلق بدل العقلة. سجل الزمن وكل تعديل. الحد الأقصى ١٥ دقيقة.', 'Scaled: box or knee push-ups, ring rows instead of pull-ups. Log the time and every scale. 15-min cap.') }),
         S('ex_goblet_squat', 3, '8', '6', 'rpe', '90s', { tempo: '3-1-1-0', ...P('تحديد وزن العمل للسكوات بالتحكم الكامل', 'Find a controlled working load for the squat', 'strength') }),
@@ -167,9 +167,9 @@ const T_CF_ONRAMP = {
       items: [
         cfGen(),
         wu('ex_glute_bridge', { sets: 2, reps: '12' }),
-        DR(null, { name: t('تسلسل الرفعة الميتة: هينج بالعصاية ← رومانيان بالبار الفاضي ← ديدليفت من الأرض', 'Deadlift progression: PVC hinge → empty-bar RDL → deadlift from the floor'), sets: 3, reps: '5 each', ...P('الظهر محايد، البار لازق في الرجل، الدفع بالرجلين مش بالظهر', 'Neutral spine, bar close to the legs, drive with the legs not the back', 'technique') }),
+        DR(null, { name: t('تسلسل الرفعة الميتة: هينج بالعصاية ← رومانيان بالبار الفاضي ← ديدليفت من الأرض', 'Deadlift progression: PVC hinge → empty-bar RDL → deadlift from the floor'), sets: 3, reps: '5 each', ...P('الظهر محايد، البار لازق في الرجل، الدفع بالرجلين ليس بالظهر', 'Neutral spine, bar close to the legs, drive with the legs not the back', 'technique') }),
         S('ex_deadlift', 5, '5', '6', 'rpe', '2min', { tempo: '2-0-1-1', ...P('قوة السلسلة الخلفية بتكنيك ثابت', 'Posterior-chain strength with consistent technique', 'strength'), ...N('زود ٥ كجم كل أسبوع حتى RPE 7. وقف المجموعة لو الظهر اتقوس.', 'Add 5 kg weekly up to RPE 7. Stop the set if the back rounds.') }),
-        DR('dr_kb_swing', { sets: 3, reps: '10', ...P('تعليم السوينج الروسي: الحوض هو اللي بيحرك الكيتل مش الذراع', 'Teach the Russian swing: the hips move the bell, not the arms', 'technique') }),
+        DR('dr_kb_swing', { sets: 3, reps: '10', ...P('تعليم السوينج الروسي: الحوض هو الذي يحرك الكيتل ليس الذراع', 'Teach the Russian swing: the hips move the bell, not the arms', 'technique') }),
         WOD('fortime', '٣ جولات بأسرع وقت: ١٥ سوينج كيتل بيل روسي، ١٠ ستيب أب على البوكس، ٢٥٠م تجديف', '3 rounds for time: 15 Russian KB swings, 10 box step-ups, 250m row',
           { duration: '12min', intensity: '7', basis: 'rpe', ...P('ربط الهينج بالتحمل الهوائي وضبط الإيقاع', 'Link the hinge to aerobic work and pacing', 'aerobic'), ...N('RX: سوينج أمريكي ٢٤/١٦ كجم وبوكس ٦٠/٥٠ سم. معدّل: روسي ١٦/١٢ كجم وبوكس ٤٠ سم. الحد الأقصى ١٢ دقيقة.', 'RX: American swing 24/16 kg, 60/50 cm box. Scaled: Russian 16/12 kg, 40 cm box. 12-min cap.') }),
         S('ex_side_plank', 2, '30s/side', '6', 'rpe', '30s', P('ثبات الجذع الجانبي لحماية الظهر', 'Lateral trunk stability to protect the back', 'core')),
@@ -187,9 +187,9 @@ const T_CF_ONRAMP = {
         DR(null, { name: t('تسلسل الضغط بالعصاية ثم البار الفاضي: ستريكت بريس ← بوش بريس ← بوش جيرك', 'Press progression with PVC then empty bar: strict press → push press → push jerk'), sets: 3, reps: '5 each', ...P('الدفعة من الرجلين (دِب ودرايف)، الرأس تطلع من الشباك، البار فوق نصف القدم', 'Leg drive (dip and drive), head through the window, bar over mid-foot', 'technique') }),
         S('ex_overhead_barbell_press', 5, '5', '6', 'rpe', '2min', { tempo: '2-0-1-0', ...P('قوة الكتف والجذع في الوضع فوق الرأس', 'Shoulder and trunk strength overhead', 'strength'), ...N('الضلوع للأسفل والمؤخرة مشدودة، دون تقويس الظهر', 'Ribs down, glutes squeezed, no back arching') }),
         S('dr_ring_row', 4, '8', '2', 'rir', '90s', { ...P('قوة السحب الأفقي كتمهيد للعقلة', 'Horizontal pulling strength as a pull-up base', 'strength'), ...N('كل ما الرجل تتقدم للأمام الحركة تصعب. التقدم: عقلة سلبية ٣×٣ بنزول ٥ ثوانٍ.', 'Walk the feet forward to make it harder. Progression: negative pull-ups 3x3 with a 5s lower.') }),
-        DR('wg_hollow_rock', { name: t('هولو وآرتش سوينج على العقلة (أساس الكيب)', 'Hollow-arch swings on the bar (kip foundation)'), sets: 3, reps: '8', ...P('تعليم الكيب بأمان: الحركة من الكتف والجذع مش من الرجلين', 'Teach the kip safely: motion from shoulders and trunk, not the legs', 'coordination') }),
+        DR('wg_hollow_rock', { name: t('هولو وآرتش سوينج على العقلة (أساس الكيب)', 'Hollow-arch swings on the bar (kip foundation)'), sets: 3, reps: '8', ...P('تعليم الكيب بأمان: الحركة من الكتف والجذع ليس من الرجلين', 'Teach the kip safely: motion from shoulders and trunk, not the legs', 'coordination') }),
         WOD('emom', 'EMOM ١٠ دقائق: الدقايق الفردية ١٠ بوش بريس خفيف، الزوجية ١٢ سيت أب + ٦ ضغط', 'EMOM 10: odd minutes 10 light push presses, even minutes 12 sit-ups + 6 push-ups',
-          { duration: '10min', intensity: '6', basis: 'rpe', ...P('تكرار الحركات تحت تعب خفيف مع وقت راحة داخل كل دقيقة', 'Repeat the movements under light fatigue with rest inside each minute', 'muscular_endurance'), ...N('RX: بوش بريس ٣٥/٢٥ كجم. معدّل: البار الفاضي أو دمبل ٢×٧.٥ كجم، ضغط على بوكس. لازم يفضل ١٥-٢٠ ثانية راحة.', 'RX: push press 35/25 kg. Scaled: empty bar or 2x7.5 kg dumbbells, box push-ups. Keep 15-20s rest each minute.') }),
+          { duration: '10min', intensity: '6', basis: 'rpe', ...P('تكرار الحركات تحت تعب خفيف مع وقت راحة داخل كل دقيقة', 'Repeat the movements under light fatigue with rest inside each minute', 'muscular_endurance'), ...N('RX: بوش بريس ٣٥/٢٥ كجم. معدّل: البار الفاضي أو دمبل ٢×٧.٥ كجم، ضغط على بوكس. يجب أن يفضل ١٥-٢٠ ثانية راحة.', 'RX: push press 35/25 kg. Scaled: empty bar or 2x7.5 kg dumbbells, box push-ups. Keep 15-20s rest each minute.') }),
         ...coolCF()
       ]
     },
@@ -220,7 +220,7 @@ const T_CF_ONRAMP = {
         S('wg_push_press', 5, '3', '7', 'rpe', '2min', { ...P('نقل القوة من الرجلين للبار فوق الرأس', 'Transfer leg drive to the bar overhead', 'power'), ...N('الدِب قصير ومستقيم (٥-١٠ سم) والكعب على الأرض حتى نهاية الدرايف', 'Short, vertical dip (5-10 cm), heels down until the drive finishes') }),
         DR('ex_pullup', { name: t('عقلة بالكيب: ٣ هولو/آرتش ثم عقلة، أو عقلة بالأستك', 'Kipping pull-up: 3 hollow/arch swings then a pull-up, or banded pull-ups'), sets: 4, reps: '3-5', rest: '90s', ...P('ربط الكيب بالسحب بأمان مع قوة ستريكت كافية', 'Link the kip to the pull safely with enough strict strength', 'technique') }),
         WOD('intervals', '٤ جولات: ٣ دقائق شغل / ١ دقيقة راحة — ٢٥٠م تجديف، ١٢ وول بول، وفي الباقي أقصى عدد بيربي', '4 rounds: 3 min work / 1 min rest — 250m row, 12 wall balls, max burpees in the remaining time',
-          { duration: '16min', intensity: '7', basis: 'rpe', ...P('بناء التحمل الهوائي وتعلم تثبيت الإيقاع من جولة لجولة', 'Build aerobic capacity and learn to repeat the same pace every round', 'aerobic'), ...N('RX: وول بول ٩/٦ كجم لهدف ٣/٢.٧م. معدّل: ٦/٤ كجم لهدف أوطى. الهدف: عدد البيربي ما يقلش أكثر من ٢ بين الجولات.', 'RX: wall ball 9/6 kg to 3/2.7 m. Scaled: 6/4 kg to a lower target. Goal: burpee count drops by no more than 2 between rounds.') }),
+          { duration: '16min', intensity: '7', basis: 'rpe', ...P('بناء التحمل الهوائي وتعلم تثبيت الإيقاع من جولة لجولة', 'Build aerobic capacity and learn to repeat the same pace every round', 'aerobic'), ...N('RX: وول بول ٩/٦ كجم لهدف ٣/٢.٧م. معدّل: ٦/٤ كجم لهدف أوطى. الهدف: عدد البيربي لا يقل أكثر من ٢ بين الجولات.', 'RX: wall ball 9/6 kg to 3/2.7 m. Scaled: 6/4 kg to a lower target. Goal: burpee count drops by no more than 2 between rounds.') }),
         S('ex_walking_lunge', 3, '10/leg', '6', 'rpe', '60s', P('قوة رجل واحدة وتوازن', 'Single-leg strength and balance', 'strength')),
         ...coolLegs()
       ]
@@ -289,7 +289,7 @@ const T_CF_OPEN = {
       blocks: [
         {
           name: t('أسبوع ١ — اختبارات البداية', 'Week 1 — Baseline testing'),
-          goal: t('1RM سكوات خلفي وكلين آند جيرك، ٢٠٠٠م تجديف، أقصى تو تو بار ودابل أندر متواصل، وفران. الأرقام دي تحدد نسب الأوزان والإيقاع طول الدورة.', 'Back squat and clean and jerk 1RM, 2000m row, max unbroken T2B and double-unders, and Fran. These numbers set loads and paces for the cycle.'),
+          goal: t('1RM سكوات خلفي وكلين آند جيرك، ٢٠٠٠م تجديف، أقصى تو تو بار ودابل أندر متواصل، وفران. الأرقام هذه تحدد نسب الأوزان والإيقاع طول الدورة.', 'Back squat and clean and jerk 1RM, 2000m row, max unbroken T2B and double-unders, and Fran. These numbers set loads and paces for the cycle.'),
           components: ['max_strength', 'aerobic', 'muscular_endurance'],
           loads: [4],
           weekTypes: ['test'],
@@ -350,7 +350,7 @@ const T_CF_OPEN = {
       blocks: [
         {
           name: t('بلوك الأوبن — ٣ أسابيع (أسابيع ١٢-١٤)', 'Open block — 3 weeks (weeks 12-14)'),
-          goal: t('ويد الأوبن يوم الجمعة بعد يوم خفيف، إعادة يوم الاتنين لو قررت، وجلسة قوة ومهارة قصيرة وجلسة استشفاء هوائي.', 'Open workout on Friday after an easy day, optional redo on Monday, one short strength/skill session and one aerobic recovery session.'),
+          goal: t('ويد الأوبن يوم الجمعة بعد يوم خفيف، إعادة يوم الاثنين لو قررت، وجلسة قوة ومهارة قصيرة وجلسة استشفاء هوائي.', 'Open workout on Friday after an easy day, optional redo on Monday, one short strength/skill session and one aerobic recovery session.'),
           components: ['anaerobic', 'muscular_endurance', 'mental', 'recovery'],
           loads: [5, 5, 5],
           weekTypes: ['comp', 'comp', 'comp'],
@@ -412,7 +412,7 @@ const T_CF_OPEN = {
         cfGen(), ...hipAnkle(),
         S('ex_barbell_back_squat', 5, '5', '70-77', '1rm', '2-3min', { tempo: '3-1-1-0', ...P('تراكم قوة: ٧٠٪ ثم ٧٣٪ ثم ٧٧٪، أسبوع التخفيف ٣×٥ على ٦٠٪', 'Accumulation: 70%, 73%, 77%, deload 3x5 at 60%', 'strength') }),
         barbellWU('مسل سناتش، أوفرهيد سكوات، سناتش بالانس', 'muscle snatch, overhead squat, snatch balance'),
-        S('ad_power_snatch', 10, '2', '60-70', '1rm', 'EMOM', { ...P('EMOM ١٠: عدتين باور سناتش كل دقيقة لتثبيت المسار والسرعة تحت البار', 'EMOM 10: 2 power snatches each minute to groove bar path and speed under the bar', 'technique'), ...N('النسبة من 1RM السناتش (لو مش معروف: ٦٠-٧٠٪ من 1RM الكلين آند جيرك تقريبًا).', 'Percent of snatch 1RM (if unknown, roughly 60-70% of clean and jerk 1RM).') }),
+        S('ad_power_snatch', 10, '2', '60-70', '1rm', 'EMOM', { ...P('EMOM ١٠: عدتين باور سناتش كل دقيقة لتثبيت المسار والسرعة تحت البار', 'EMOM 10: 2 power snatches each minute to groove bar path and speed under the bar', 'technique'), ...N('النسبة من 1RM السناتش (لو ليس معروف: ٦٠-٧٠٪ من 1RM الكلين آند جيرك تقريبًا).', 'Percent of snatch 1RM (if unknown, roughly 60-70% of clean and jerk 1RM).') }),
         WOD('amrap', 'AMRAP ١٠: ١٠ بوكس جامب ٦٠/٥٠ سم، ٨ هانج باور سناتش ٤٣/٢٩ كجم، ٦ بيربي فوق البار', 'AMRAP 10: 10 box jumps 60/50 cm, 8 hang power snatches 43/29 kg, 6 bar-facing burpees',
           { duration: '10min', intensity: '8', basis: 'rpe', ...P('قدرة لاهوائية ودورات سريعة على البار تحت التعب', 'Anaerobic power and fast barbell cycling under fatigue', 'anaerobic'), ...N('معدّل: ٣٠/٢٠ كجم، ستيب أب بدل الجامب. السناتش متواصل أو ٥+٣.', 'Scaled: 30/20 kg, step-ups instead of jumps. Snatches unbroken or 5+3.') }),
         ...coolLegs()
@@ -434,7 +434,7 @@ const T_CF_OPEN = {
     },
     gymA: {
       title: t('قوة جمباز ستريكت + EMOM', 'Strict gymnastics strength + EMOM'),
-      goal: t('بناء القوة الستريكت اللي تحمي الكتف وبتخلي الكيب أكفأ.', 'Build the strict strength that protects the shoulders and makes kipping efficient.'),
+      goal: t('بناء القوة الستريكت الذي تحمي الكتف وتخلي الكيب أكفأ.', 'Build the strict strength that protects the shoulders and makes kipping efficient.'),
       components: ['strength', 'technique', 'core', 'muscular_endurance'],
       rpe: 7, duration: 65,
       items: [
@@ -443,7 +443,7 @@ const T_CF_OPEN = {
         S('wg_pike_push_up', 5, '5-8', '2', 'rir', '2min', { ...P('قوة ضغط فوق الرأس كتمهيد لـ HSPU', 'Overhead pressing strength toward HSPU', 'strength'), ...N('التقدم: بايك على بوكس ← HSPU ستريكت بأطباق تحت الرأس ← HSPU كامل', 'Progression: box pike → strict HSPU with abmats → full HSPU') }),
         DR('dr_toes_to_bar', { sets: 4, reps: '5', rest: '90s', ...P('تكنيك الكيب في التو تو بار: رجلين مقفولين وضرب الكيب بإيقاع', 'T2B kipping rhythm: legs together, timed kip', 'technique') }),
         WOD('emom', 'EMOM ١٢: (١) ١٢/١٠ كالوري أسولت بايك (٢) ٨ تو تو بار (٣) ١٢ وول بول ٩/٦ كجم', 'EMOM 12: (1) 12/10 cal air bike (2) 8 toes-to-bar (3) 12 wall balls 9/6 kg',
-          { duration: '12min', intensity: '7', basis: 'rpe', ...P('تكرار حركات الأوبن الشائعة بجودة تحت تعب متوسط', 'Repeat common Open movements with quality under moderate fatigue', 'muscular_endurance'), ...N('معدّل: رفع ركب معلق، وول بول ٦/٤ كجم. لازم يفضل ١٥ ث راحة كل دقيقة.', 'Scaled: hanging knee raises, 6/4 kg wall ball. Keep 15s rest each minute.') }),
+          { duration: '12min', intensity: '7', basis: 'rpe', ...P('تكرار حركات الأوبن الشائعة بجودة تحت تعب متوسط', 'Repeat common Open movements with quality under moderate fatigue', 'muscular_endurance'), ...N('معدّل: رفع ركب معلق، وول بول ٦/٤ كجم. يجب أن يفضل ١٥ ث راحة كل دقيقة.', 'Scaled: hanging knee raises, 6/4 kg wall ball. Keep 15s rest each minute.') }),
         S('ex_hollow_body_hold', 3, '30s', '7', 'rpe', '30s', P('ثبات الجذع للكيب والجمباز', 'Midline control for kipping and gymnastics', 'core')),
         ...coolCF()
       ]
@@ -488,18 +488,18 @@ const T_CF_OPEN = {
         barbellWU('مسل سناتش، سناتش بالانس، أوفرهيد سكوات', 'muscle snatch, snatch balance, overhead squat'),
         S(null, 5, '1+1+1', '70-80', '1rm', '2min', { name: t('كومبلكس: هانج باور سناتش + باور سناتش + أوفرهيد سكوات', 'Complex: hang power snatch + power snatch + overhead squat'), ...P('قوة واستقرار السناتش بأوزان أعلى', 'Snatch strength and stability at higher loads', 'power') }),
         WOD('amrap', 'AMRAP ٨ لادر: ٣-٦-٩-١٢-١٥-١٨... جراوند تو أوفرهيد ٤٣/٢٩ كجم + بيربي فوق البار بنفس العدد', 'AMRAP 8 ladder: 3-6-9-12-15-18... ground-to-overhead 43/29 kg + the same number of bar-facing burpees',
-          { duration: '8min', intensity: '9', basis: 'rpe', ...P('تحمل لاهوائي بصيغة أوبن كلاسيكية وإدارة التقسيم لما العدات تكبر', 'Anaerobic endurance in a classic Open format and managing splits as reps climb', 'anaerobic'), ...N('معدّل: ٣٠/٢٠ كجم. السكور = إجمالي العدات. البيربي بإيقاع ثابت دون وقوف.', 'Scaled: 30/20 kg. Score = total reps. Steady burpees, no standing rests.') }),
+          { duration: '8min', intensity: '9', basis: 'rpe', ...P('تحمل لاهوائي بصيغة أوبن كلاسيكية وإدارة التقسيم عندما العدات تكبر', 'Anaerobic endurance in a classic Open format and managing splits as reps climb', 'anaerobic'), ...N('معدّل: ٣٠/٢٠ كجم. السكور = إجمالي العدات. البيربي بإيقاع ثابت دون وقوف.', 'Scaled: 30/20 kg. Score = total reps. Steady burpees, no standing rests.') }),
         ...coolLegs()
       ]
     },
     engB: {
       title: t('عتبة وVO2 — تجديف وجري', 'Threshold and VO2 — row and run'),
-      goal: t('رفع العتبة اللاهوائية عشان تشتغل أسرع في ويدات ١٠-٢٠ دقيقة دون انهيار.', 'Raise the threshold so you can go faster in 10-20 min WODs without blowing up.'),
+      goal: t('رفع العتبة اللاهوائية لكي تشتغل أسرع في ويدات ١٠-٢٠ دقيقة دون انهيار.', 'Raise the threshold so you can go faster in 10-20 min WODs without blowing up.'),
       components: ['threshold', 'vo2max', 'aerobic'],
       rpe: 8, duration: 60,
       items: [
         cfGen(),
-        WODL('dr_rower_intervals', 'intervals', { sets: 6, reps: '1', distance: '500m', intensity: '8', basis: 'rpe', rest: '1:30', ...P('فترات عتبة: سرعة الـ ٢٠٠٠م ناقص ١-٢ ث/٥٠٠م', 'Threshold intervals: 2k test pace minus 1-2s/500m', 'threshold'), ...N('كل الفترات لازم تكون في حدود ٢ ث من بعض. أسبوع ٨ (صدمة): ٧ فترات.', 'All reps within 2s of each other. Week 8 (shock): 7 reps.') }),
+        WODL('dr_rower_intervals', 'intervals', { sets: 6, reps: '1', distance: '500m', intensity: '8', basis: 'rpe', rest: '1:30', ...P('فترات عتبة: سرعة الـ ٢٠٠٠م ناقص ١-٢ ث/٥٠٠م', 'Threshold intervals: 2k test pace minus 1-2s/500m', 'threshold'), ...N('كل الفترات يجب أن تكون في حدود ٢ ث من بعض. أسبوع ٨ (صدمة): ٧ فترات.', 'All reps within 2s of each other. Week 8 (shock): 7 reps.') }),
         RUN('ex_interval_running', { sets: 1, reps: '6', distance: '400m', intensity: '9', basis: 'rpe', rest: '90s', restType: 'walk', ...P('فترات VO2 في الجري', 'VO2 intervals on the run', 'vo2max'), ...N('سرعة تقدر تكررها ٦ مرات بنفس الزمن تقريبًا', 'A pace you can repeat six times at nearly the same time') }),
         WODL('dr_double_under', 'tabata', { name: t('تاباتا دابل أندر: ٢٠ث شغل / ١٠ث راحة × ٨', 'Double-under Tabata: 20s on / 10s off x 8'), duration: '4min', intensity: '8', basis: 'rpe', ...P('دابل أندر تحت تعب النفس', 'Double-unders under breathing fatigue', 'coordination'), ...N('السكور = أقل جولة. معدّل: سينجل أندر ×٢', 'Score = lowest round. Scaled: single-unders x2') }),
         ...coolCF()
@@ -572,7 +572,7 @@ const T_CF_OPEN = {
       items: [
         cfGen(),
         wuN('إحماء خاص ١٠ دقائق بنفس حركات الويد وبشدة متدرجة (نفس بروتوكول يوم الأوبن)', '10-min specific warm-up with the WOD movements at rising intensity (same protocol as Open day)', { duration: '10min' }),
-        DR(null, { name: t('مراجعة المعايير مع الحكم: الوصول الكامل، لمس الصدر، قفل الكوع', 'Review standards with the judge: full lockout, chest contact, hip extension'), sets: 1, reps: '1', ...P('تقليل الـ No-rep اللي بيضيع وقت وطاقة', 'Minimise no-reps that waste time and energy', 'tactics') }),
+        DR(null, { name: t('مراجعة المعايير مع الحكم: الوصول الكامل، لمس الصدر، قفل الكوع', 'Review standards with the judge: full lockout, chest contact, hip extension'), sets: 1, reps: '1', ...P('تقليل الـ No-rep الذي بيضيع وقت وطاقة', 'Minimise no-reps that waste time and energy', 'tactics') }),
         WOD('fortime', 'محاكاة أوبن — بأسرع وقت (حد ١٥ دقيقة): ٥ جولات من ١٢ تو تو بار + ١٥ كالوري تجديف + ٩ ثراستر ٤٣/٢٩ كجم، ثم أقصى باور كلين ٦٠/٤٠ كجم في الوقت الباقي', 'Open simulation — for time (15-min cap): 5 rounds of 12 toes-to-bar + 15 cal row + 9 thrusters 43/29 kg, then max power cleans 60/40 kg in the remaining time',
           { duration: '15min', intensity: '9-10', basis: 'rpe', ...P('أداء أقصى بخطة إيقاع مسبقة ومعايير رسمية', 'Max effort with a pre-set pacing plan and official standards', 'anaerobic'), ...N('ممكن تستبدله بويد أوبن من سنة سابقة. معدّل: رفع ركب، ٣٠/٢٠ كجم، ٤٠/٢٥ كجم. سجل زمن كل جولة وقارنه بالخطة.', 'Can be swapped for a previous-year Open workout. Scaled: knee raises, 30/20 kg, 40/25 kg. Log each round time against the plan.') }),
         mobN('تبريد: ١٠ دقائق بايك سهل وتنفس', 'Cool-down: 10 min easy bike and breathing', { duration: '10min' }),
@@ -600,9 +600,9 @@ const T_CF_OPEN = {
       rpe: 8, duration: 60,
       items: [
         cfGen(),
-        DR(null, { name: t('مراجعة فيديو المحاولة الأولى: فين ضاع الوقت (راحة، No-rep، تقسيم)', 'Review the first-attempt video: where time was lost (rests, no-reps, splits)'), sets: 1, reps: '1', ...P('قرار الإعادة مبني على بيانات مش إحساس', 'Base the redo decision on data, not feelings', 'tactics') }),
+        DR(null, { name: t('مراجعة فيديو المحاولة الأولى: فين ضاع الوقت (راحة، No-rep، تقسيم)', 'Review the first-attempt video: where time was lost (rests, no-reps, splits)'), sets: 1, reps: '1', ...P('قرار الإعادة مبني على بيانات ليس إحساس', 'Base the redo decision on data, not feelings', 'tactics') }),
         WOD('amrap', 'إعادة ويد الأوبن بخطة معدلة (أو بديل: EMOM ١٠ مهارة خفيفة من حركات الويد بنسبة ٥٠٪)', 'Redo of the Open workout with the adjusted plan (or alternative: EMOM 10 light skill work on the WOD movements at 50%)',
-          { duration: '20min', intensity: '10', basis: 'rpe', ...P('تحسين السكور من خلال تعديل الإيقاع والتقسيم', 'Improve the score by adjusting pacing and splits', 'anaerobic'), ...N('ما تعيدش لو النوم أو الاستشفاء ضعيف أو لو الويد طويل (أكثر من ١٥ دقيقة) والأسبوع الجاي قريب.', 'Skip the redo if sleep or recovery is poor, or if the WOD is long (15+ min) and the next week is close.') }),
+          { duration: '20min', intensity: '10', basis: 'rpe', ...P('تحسين السكور من خلال تعديل الإيقاع والتقسيم', 'Improve the score by adjusting pacing and splits', 'anaerobic'), ...N(' لا تعيد لو النوم أو الاستشفاء ضعيف أو لو الويد طويل (أكثر من ١٥ دقيقة) والأسبوع الجاي قريب.', 'Skip the redo if sleep or recovery is poor, or if the WOD is long (15+ min) and the next week is close.') }),
         ...coolCF()
       ]
     },
@@ -696,7 +696,7 @@ const T_CF_COMP = {
     },
     {
       type: 'taper',
-      goal: t('تهدئة: الحجم ينزل ٤٠-٦٠٪ والشدة تفضل عالية، عشان التعب يروح والجاهزية تطلع لأعلى مستوى يوم البطولة.', 'Taper: volume drops 40-60% while intensity stays high, so fatigue clears and readiness peaks on competition day.'),
+      goal: t('تهدئة: الحجم ينزل ٤٠-٦٠٪ والشدة تفضل عالية، بحيث التعب يروح والجاهزية تطلع لأعلى مستوى يوم البطولة.', 'Taper: volume drops 40-60% while intensity stays high, so fatigue clears and readiness peaks on competition day.'),
       components: ['power', 'anaerobic', 'recovery', 'mental'],
       blocks: [
         {
@@ -819,7 +819,7 @@ const T_CF_COMP = {
         S('ad_clean_pull', 3, '3', '90-100', '1rm', '2min', { ...P('قوة السحب للكلين (النسبة من 1RM الكلين)', 'Clean pulling strength (percent of clean 1RM)', 'strength') }),
         S('ex_deadlift', 4, '5', '72-78', '1rm', '3min', P('حجم قوة السلسلة الخلفية', 'Posterior-chain strength volume', 'strength')),
         WOD('amrap', 'AMRAP ١٤: ٥ رينج مسل أب، ١٠ كلين آند جيرك ٦١/٤٣ كجم (جريس الخفيفة)، ٢٠٠م جري', 'AMRAP 14: 5 ring muscle-ups, 10 clean and jerks 61/43 kg, 200m run',
-          { duration: '14min', intensity: '8', basis: 'rpe', ...P('جمباز وبار متوسط تحت إيقاع ثابت', 'Gymnastics and a moderate barbell at a steady pace', 'muscular_endurance'), ...N('الكلين آند جيرك مفردات سريعة (تاتش آند جو ممنوع لو بيبوظ الظهر). هدف: ٦+ جولات.', 'Clean and jerks as fast singles. Goal: 6+ rounds.') }),
+          { duration: '14min', intensity: '8', basis: 'rpe', ...P('جمباز وبار متوسط تحت إيقاع ثابت', 'Gymnastics and a moderate barbell at a steady pace', 'muscular_endurance'), ...N('الكلين آند جيرك مفردات سريعة (تاتش آند جو ممنوع لو يبوظ الظهر). هدف: ٦+ جولات.', 'Clean and jerks as fast singles. Goal: 6+ rounds.') }),
         ...coolLegs()
       ]
     },
@@ -846,7 +846,7 @@ const T_CF_COMP = {
       items: [
         cfGen(),
         WOD('amrap', 'AMRAP ٤٥ بإيقاع زون ٣: ٨٠٠م جري، ٤٠٠م تجديف، ٢٠ لانج مشي بدمبل ٢×٢٢.٥/١٥ كجم، ١٥ بوكس ستيب أوفر، ١٠ ديفل بريس ٢×٢٢.٥/١٥ كجم', 'AMRAP 45 at Z3 pace: 800m run, 400m row, 20 DB walking lunges 2x22.5/15 kg, 15 box step-overs, 10 devil presses 2x22.5/15 kg',
-          { duration: '45min', intensity: 'Z3', basis: 'hr', ...P('تحمل هوائي طويل مع شغل عضلي خفيف', 'Long aerobic endurance with light muscular work', 'aerobic'), ...N('ما تعديش زون ٣؛ لو النبض طلع امشي. مع شريك: كل واحد يعمل جولة كاملة بالتبادل (٦٠ دقيقة).', 'Do not exceed Z3; walk if HR climbs. With a partner: alternate full rounds (60 min).') }),
+          { duration: '45min', intensity: 'Z3', basis: 'hr', ...P('تحمل هوائي طويل مع شغل عضلي خفيف', 'Long aerobic endurance with light muscular work', 'aerobic'), ...N(' لا تعدي زون ٣؛ لو النبض طلع امشي. مع شريك: كل واحد يعمل جولة كاملة بالتبادل (٦٠ دقيقة).', 'Do not exceed Z3; walk if HR climbs. With a partner: alternate full rounds (60 min).') }),
         S('ex_hip_thrust', 3, '10', '2', 'rir', '90s', P('قوة الألوية لحماية الظهر والركبة', 'Glute strength to protect back and knees', 'prevention')),
         ...coolLegs()
       ]
@@ -948,8 +948,8 @@ const T_CF_COMP = {
       items: [
         cfGen(),
         wuN('إحماء إيفنت ١: سناتش تدريجي حتى ٨٥٪ خلال ١٥ دقيقة', 'Event 1 warm-up: build snatches to 85% over 15 min', { duration: '15min' }),
-        S(null, 1, '1', '95-100', '1rm', '6min window', { name: t('إيفنت ١ — أقصى سناتش في ٦ دقائق', 'Event 1 — max snatch in a 6-min window'), ...P('أداء رفعة قصوى تحت ضغط الوقت والتوتر', 'Max lift under time pressure and stress', 'max_strength'), ...N('٣ محاولات: الافتتاح ٩٠٪ (مضمون)، الثانية ٩٥٪، التالتة رقم قياسي. ما تبدأش بأكتر من ٩٠٪.', '3 attempts: open at 90% (sure make), second 95%, third a PR attempt. Never open above 90%.') }),
-        WOD('fortime', 'إيفنت ٢ (حد ٦ دقايق، بعد ٦٠ دقيقة راحة): ٢١-١٥-٩ كالوري أسولت بايك وبار مسل أب', 'Event 2 (6-min cap, after 60 min rest): 21-15-9 air bike calories and bar muscle-ups',
+        S(null, 1, '1', '95-100', '1rm', '6min window', { name: t('إيفنت ١ — أقصى سناتش في ٦ دقائق', 'Event 1 — max snatch in a 6-min window'), ...P('أداء رفعة قصوى تحت ضغط الوقت والتوتر', 'Max lift under time pressure and stress', 'max_strength'), ...N('٣ محاولات: الافتتاح ٩٠٪ (مضمون)، الثانية ٩٥٪، التالتة رقم قياسي. لا تبدأ بأكتر من ٩٠٪.', '3 attempts: open at 90% (sure make), second 95%, third a PR attempt. Never open above 90%.') }),
+        WOD('fortime', 'إيفنت ٢ (حد ٦ دقائق، بعد ٦٠ دقيقة راحة): ٢١-١٥-٩ كالوري أسولت بايك وبار مسل أب', 'Event 2 (6-min cap, after 60 min rest): 21-15-9 air bike calories and bar muscle-ups',
           { duration: '6min', intensity: '10', basis: 'rpe', ...P('سبرنت لاهوائي بمهارة عالية', 'High-skill anaerobic sprint', 'anaerobic'), ...N('خلال الراحة: وجبة خفيفة (كربوهيدرات ٣٠-٥٠ جم) وسوائل وإلكتروليت.', 'During the break: a small snack (30-50 g carbs), fluids and electrolytes.') }),
         WOD('fortime', 'إيفنت ٣ (حد ٢٥ دقيقة، بعد ٩٠ دقيقة راحة): ٥ جولات — ٤٠٠م جري، ١٥ وول بول ٩/٦ كجم، ١٠ تشست تو بار، ٥ ديدليفت ١٢٥/٨٥ كجم', 'Event 3 (25-min cap, after 90 min rest): 5 rounds — 400m run, 15 wall balls 9/6 kg, 10 chest-to-bar, 5 deadlifts 125/85 kg',
           { duration: '25min', intensity: '8-9', basis: 'rpe', ...P('ويد طويل بإيقاع مخطط بعد إيفنتين', 'A long WOD with planned pacing after two events', 'muscular_endurance'), ...N('الجولة الأولى أبطأ ٥٪ من المستهدف، وسرّع من الجولة الرابعة.', 'Round 1 about 5% slower than target, push from round 4.') }),
@@ -969,7 +969,7 @@ const T_CF_COMP = {
         S(null, 6, '1', '80-92', '1rm', '45s per bar', { name: t('إيفنت ٥ — لادر كلين آند جيرك: بار أتقل كل ٤٥ ثانية', 'Event 5 — clean and jerk ladder: a heavier bar every 45s'), ...P('قدرة وسرعة قرار تحت الوقت', 'Power and quick decisions on the clock', 'power'), ...N('البارات من ٨٠٪ لـ ٩٢٪ بزيادات ٢-٣٪. الفشل يوقف اللادر.', 'Bars from 80% to 92% in 2-3% jumps. A miss ends the ladder.') }),
         WOD('fortime', 'إيفنت ٦ — فاينال (حد ١٠ دقائق): ٤٠ دابل أندر، ٢٠ HSPU، ٢٠ ثراستر ٦١/٤٣ كجم، ١٠ رينج مسل أب', 'Event 6 — final (10-min cap): 40 double-unders, 20 HSPU, 20 thrusters 61/43 kg, 10 ring muscle-ups',
           { duration: '10min', intensity: '10', basis: 'rpe', ...P('جهد أقصى في آخر إيفنت وأنت متراكم عليك تعب', 'Max effort in the final event under accumulated fatigue', 'anaerobic') }),
-        mobN('تبريد ومرونة ١٠ دقائق + تقييم مكتوب لكل إيفنت (إيه اللي نجح وإيه اللي يتعدل)', '10-min cool-down and mobility + written review of each event (what worked, what to change)', { duration: '10min' }),
+        mobN('تبريد ومرونة ١٠ دقائق + تقييم مكتوب لكل إيفنت (إيه الذي نجح وإيه الذي يتعدل)', '10-min cool-down and mobility + written review of each event (what worked, what to change)', { duration: '10min' }),
         ...coolCF().slice(0, 2)
       ]
     },
@@ -1175,17 +1175,17 @@ const T_HX_FIRST = {
     prim: hxPrim(),
     stTech: {
       title: t('تكنيك المحطات الثمانية', 'Technique for the eight stations'),
-      goal: t('تعلم الحركة الاقتصادية لكل محطة عشان توفر طاقة للجري.', 'Learn an economical technique for each station to save energy for the runs.'),
+      goal: t('تعلم الحركة الاقتصادية لكل محطة لكي توفر طاقة للجري.', 'Learn an economical technique for each station to save energy for the runs.'),
       components: ['technique', 'muscular_endurance'],
       rpe: 5, duration: 75,
       items: [
         ...hyroxWU(),
-        DR('dr_hyrox_ski', { sets: 3, distance: '250m', rest: '90s', ...P('سكي: الحركة من الحوض والجذع مش من الدراع، والذراع مفرودة حتى الوسط', 'Ski: drive from hips and trunk, not the arms; arms long to the hips', 'technique') }),
+        DR('dr_hyrox_ski', { sets: 3, distance: '250m', rest: '90s', ...P('سكي: الحركة من الحوض والجذع ليس من الذراع، والذراع مفرودة حتى الوسط', 'Ski: drive from hips and trunk, not the arms; arms long to the hips', 'technique') }),
         DR('dr_hyrox_sled_push', { sets: 4, distance: '12.5m', rest: '90s', ...P('دفع السليد: الجسم مايل ٤٥ درجة، الذراع مفرودة، خطوات قصيرة سريعة', 'Sled push: body at 45°, arms locked, short fast steps', 'technique'), ...N('ابدأ بـ ٦٠-٧٠٪ من وزن السباق ووصل للوزن الكامل في بلوك ٢', 'Start at 60-70% of race weight and reach full weight in Block 2') }),
-        DR('dr_hyrox_sled_pull', { sets: 4, distance: '12.5m', rest: '90s', ...P('سحب السليد: يد خلف إيد، الظهر مستقيم، والرجوع للخلف داخل المربع', 'Sled pull: hand over hand, flat back, step back within the box', 'technique') }),
+        DR('dr_hyrox_sled_pull', { sets: 4, distance: '12.5m', rest: '90s', ...P('سحب السليد: يد خلف يد، الظهر مستقيم، والرجوع للخلف داخل المربع', 'Sled pull: hand over hand, flat back, step back within the box', 'technique') }),
         DR('dr_hyrox_burpee_bj', { sets: 3, distance: '20m', rest: '90s', ...P('بيربي برود جامب: إيقاع ثابت وقفزة متوسطة بدل قفزة قصوى', 'Burpee broad jump: steady rhythm and a moderate jump rather than a max jump', 'technique') }),
-        DR('dr_hyrox_row', { sets: 3, distance: '250m', rest: '60s', ...P('تجديف: رجلين ثم ظهر ثم دراع، ٢٤-٢٨ ضربة/دقيقة', 'Row: legs, back, arms; 24-28 strokes/min', 'technique') }),
-        DR('dr_hyrox_farmers', { sets: 3, distance: '50m', rest: '60s', ...P('حمل الفلاح: خطوات سريعة، كتف لتحت، وقلل الوقفات', 'Farmers carry: quick steps, shoulders down, minimise put-downs', 'technique') }),
+        DR('dr_hyrox_row', { sets: 3, distance: '250m', rest: '60s', ...P('تجديف: رجلين ثم ظهر ثم ذراع، ٢٤-٢٨ ضربة/دقيقة', 'Row: legs, back, arms; 24-28 strokes/min', 'technique') }),
+        DR('dr_hyrox_farmers', { sets: 3, distance: '50m', rest: '60s', ...P('حمل الفلاح: خطوات سريعة، كتف للأسفل، وقلل الوقفات', 'Farmers carry: quick steps, shoulders down, minimise put-downs', 'technique') }),
         DR('dr_hyrox_lunges', { sets: 3, distance: '20m', rest: '90s', ...P('لانجز بالشنطة: الركبة الخلفية تلمس الأرض والجذع عمودي', 'Sandbag lunges: back knee touches, torso upright', 'technique') }),
         DR('dr_hyrox_wallballs', { sets: 4, reps: '15', rest: '60s', ...P('وول بول: سكوات كامل ورمية من الرجلين للهدف', 'Wall balls: full squat and throw driven from the legs to the target', 'technique'), ...N('أوزان الأوبن: رجال ٦ كجم لهدف ٣م، سيدات ٤ كجم لهدف ٢.٧م', 'Open weights: men 6 kg to 3 m, women 4 kg to 2.7 m') }),
         mob('ad_couch_stretch', { duration: '1min/side' }),
@@ -1194,7 +1194,7 @@ const T_HX_FIRST = {
     },
     strF: {
       title: t('قوة عامة لكل الجسم', 'General full-body strength'),
-      goal: t('بناء قوة الرجلين والسحب والدفع والقبضة اللي كل المحطات محتاجاها.', 'Build the leg, pull, push and grip strength every station needs.'),
+      goal: t('بناء قوة الرجلين والسحب والدفع والقبضة التي كل المحطات محتاجاها.', 'Build the leg, pull, push and grip strength every station needs.'),
       components: ['strength', 'core', 'prevention'],
       rpe: 7, duration: 60,
       items: [
@@ -1237,7 +1237,7 @@ const T_HX_FIRST = {
     },
     thr: {
       title: t('فترات عتبة ١ كم', '1 km threshold repeats'),
-      goal: t('رفع سرعة العتبة عشان سرعة السباق تبقى أسهل.', 'Raise threshold speed so race pace feels easier.'),
+      goal: t('رفع سرعة العتبة لأن سرعة السباق تكون أسهل.', 'Raise threshold speed so race pace feels easier.'),
       components: ['threshold', 'aerobic'],
       rpe: 7, duration: 60,
       items: [
@@ -1268,7 +1268,7 @@ const T_HX_FIRST = {
       items: [
         ...hyroxWU(),
         WOD('hyrox_sim', 'نصف سباق: ١ كم + ١٠٠٠م سكي، ١ كم + ٥٠م دفع سليد، ١ كم + ٥٠م سحب سليد، ١ كم + ٨٠م بيربي برود جامب', 'Half race: 1 km + 1000m ski, 1 km + 50m sled push, 1 km + 50m sled pull, 1 km + 80m burpee broad jumps',
-          { duration: '50min', intensity: '7-8', basis: 'rpe', ...P('تجربة الإيقاع وأوزان السباق في أصعب نصف من ناحية القوة', 'Rehearse pacing and race weights through the strength-heavy half', 'muscular_endurance'), ...N('سجل زمن كل جري وكل محطة. الجري الثاني والتالت لازم يبقوا في حدود ٢٠ ث من الأول.', 'Log every run and station split. Runs 2 and 3 should be within 20s of run 1.') }),
+          { duration: '50min', intensity: '7-8', basis: 'rpe', ...P('تجربة الإيقاع وأوزان السباق في أصعب نصف من ناحية القوة', 'Rehearse pacing and race weights through the strength-heavy half', 'muscular_endurance'), ...N('سجل زمن كل جري وكل محطة. الجري الثاني والتالت يجب أن يبقوا في حدود ٢٠ ث من الأول.', 'Log every run and station split. Runs 2 and 3 should be within 20s of run 1.') }),
         ...coolLegs()
       ]
     },
@@ -1280,7 +1280,7 @@ const T_HX_FIRST = {
       items: [
         ...hyroxWU(),
         WOD('hyrox_sim', 'سباق كامل: ٨ × (١ كم جري + محطة): سكي ١٠٠٠م، دفع سليد ٥٠م، سحب سليد ٥٠م، بيربي برود جامب ٨٠م، تجديف ١٠٠٠م، فارمرز ٢٠٠م، لانجز بشنطة ١٠٠م، ١٠٠ وول بول', 'Full race: 8 x (1 km run + station): 1000m ski, 50m sled push, 50m sled pull, 80m burpee broad jumps, 1000m row, 200m farmers carry, 100m sandbag lunges, 100 wall balls',
-          { duration: '100min', intensity: '7-8', basis: 'rpe', ...P('ثقة إنك تكمل السباق ومعرفة الزمن المتوقع', 'Confidence to finish and a realistic time prediction', 'muscular_endurance'), ...N('مجهود ٨٠-٨٥٪ مش سباق كامل. لو الجيم مفيهوش كل المحطات: استبدل سحب السليد بسحب حبل، والسكي بتجديف.', 'Effort 80-85%, not an all-out race. If the gym lacks stations: rope pull for sled pull, row for ski.') }),
+          { duration: '100min', intensity: '7-8', basis: 'rpe', ...P('ثقة أنك تكمل السباق ومعرفة الزمن المتوقع', 'Confidence to finish and a realistic time prediction', 'muscular_endurance'), ...N('مجهود ٨٠-٨٥٪ ليس سباق كامل. لو الجيم مفيهوش كل المحطات: استبدل سحب السليد بسحب حبل، والسكي بتجديف.', 'Effort 80-85%, not an all-out race. If the gym lacks stations: rope pull for sled pull, row for ski.') }),
         mobN('تبريد ١٠ دقائق مشي + أكل استشفاء (بروتين + كربوهيدرات)', '10-min walk cool-down + recovery meal (protein + carbs)', { duration: '10min' }),
         ...coolLegs().slice(0, 2)
       ]
@@ -1299,13 +1299,13 @@ const T_HX_FIRST = {
     },
     race: {
       title: t('يوم السباق — هايروكس أوبن', 'Race day — HYROX Open'),
-      goal: t('إنهاء السباق بإيقاع منظم: أول ٢ كم أبطأ شوية، ثبات في النص، وتسريع في آخر ٢ كم.', 'Finish with controlled pacing: slightly slower first 2 km, steady middle, push the last 2 km.'),
+      goal: t('إنهاء السباق بإيقاع منظم: أول ٢ كم أبطأ قليلًا، ثبات في المنتصف، وتسريع في آخر ٢ كم.', 'Finish with controlled pacing: slightly slower first 2 km, steady middle, push the last 2 km.'),
       components: ['muscular_endurance', 'aerobic', 'mental'],
       rpe: 9, duration: 150,
       items: [
-        wuN('إحماء السباق ٢٠ دقيقة: جري سهل ٨ دقايق، تمارين جري، ٣ ستريدز، ٥ وول بول، ٥ بيربي — وخلص قبل الانطلاق بـ ١٠ دقائق', '20-min race warm-up: 8 min easy jog, drills, 3 strides, 5 wall balls, 5 burpees — finish 10 min before the start', { duration: '20min' }),
+        wuN('إحماء السباق ٢٠ دقيقة: جري سهل ٨ دقائق، تمارين جري، ٣ ستريدز، ٥ وول بول، ٥ بيربي — وخلص قبل الانطلاق بـ ١٠ دقائق', '20-min race warm-up: 8 min easy jog, drills, 3 strides, 5 wall balls, 5 burpees — finish 10 min before the start', { duration: '20min' }),
         WOD('hyrox_sim', 'السباق: ٨ × (١ كم جري + محطة) بالترتيب: سكي ١٠٠٠م، دفع سليد ٥٠م، سحب سليد ٥٠م، بيربي برود جامب ٨٠م، تجديف ١٠٠٠م، فارمرز ٢٠٠م، لانجز ١٠٠م، ١٠٠ وول بول', 'Race: 8 x (1 km run + station) in order: 1000m ski, 50m sled push, 50m sled pull, 80m burpee broad jumps, 1000m row, 200m farmers carry, 100m lunges, 100 wall balls',
-          { duration: '90-120min', intensity: '8-9', basis: 'rpe', ...P('أول سباق: الهدف إنك تخلص بإيقاع منظم وتستمتع', 'First race: finish with controlled pacing and enjoy it', 'mental'), ...N('أوزان الأوبن رجال/سيدات: دفع ١٥٢/١٠٢، سحب ١٠٣/٧٨، فارمرز ٢×٢٤/٢×١٦، شنطة ٢٠/١٠، وول بول ٦/٤ كجم. الوول بول مجموعات ١٠ من الأول. جيل أو كربوهيدرات بعد المحطة ٤.', 'Open men/women: push 152/102, pull 103/78, farmers 2x24/2x16, sandbag 20/10, wall ball 6/4 kg. Wall balls in sets of 10 from the start. Gel or carbs after station 4.') }),
+          { duration: '90-120min', intensity: '8-9', basis: 'rpe', ...P('أول سباق: الهدف أنك تخلص بإيقاع منظم وتستمتع', 'First race: finish with controlled pacing and enjoy it', 'mental'), ...N('أوزان الأوبن رجال/سيدات: دفع ١٥٢/١٠٢، سحب ١٠٣/٧٨، فارمرز ٢×٢٤/٢×١٦، شنطة ٢٠/١٠، وول بول ٦/٤ كجم. الوول بول مجموعات ١٠ من الأول. جيل أو كربوهيدرات بعد المحطة ٤.', 'Open men/women: push 152/102, pull 103/78, farmers 2x24/2x16, sandbag 20/10, wall ball 6/4 kg. Wall balls in sets of 10 from the start. Gel or carbs after station 4.') }),
         mobN('تبريد مشي ١٠ دقائق وسوائل وأكل خلال ساعة', '10-min walk cool-down, fluids and a meal within an hour', { duration: '10min' })
       ]
     }
@@ -1320,7 +1320,7 @@ const T_HX_PRO = {
   sport: 'hyrox',
   level: 'advanced',
   title: t('هايروكس — برو ١٦ أسبوع (متقدم)', 'HYROX — 16-week Pro division cycle (advanced)'),
-  goal: t('تحقيق زمن مستهدف في فئة البرو (مثال: رجال أقل من ٦٥ دقيقة، سيدات أقل من ٧٢ دقيقة) من خلال: قوة قصوى وقدرة للسليد التقيل، فترات ١ كم على سرعة السباق، فترات محطات على الزمن المستهدف، محاكاة كاملة، وتهدئة ٣ أسابيع.',
+  goal: t('تحقيق زمن مستهدف في فئة البرو (مثال: رجال أقل من ٦٥ دقيقة، سيدات أقل من ٧٢ دقيقة) من خلال: قوة قصوى وقدرة للسليد الثقيل، فترات ١ كم على سرعة السباق، فترات محطات على الزمن المستهدف، محاكاة كاملة، وتهدئة ٣ أسابيع.',
     'Hit a Pro-division target time (e.g. men sub-65, women sub-72) through max strength and power for heavy sleds, 1 km repeats at race pace, station intervals at target splits, full simulations and a 3-week taper.'),
   components: ['aerobic', 'threshold', 'vo2max', 'max_strength', 'muscular_endurance', 'power', 'tactics', 'mental'],
   sessionsPerWeek: 6,
@@ -1350,7 +1350,7 @@ const T_HX_PRO = {
     },
     {
       type: 'spp',
-      goal: t('تخصيص: ١ كم على سرعة السباق بحجم متزايد، فترات محطات على الزمن المستهدف، قوة وقدرة للسليد التقيل، وجري بعد المحطات لمسافات أطول.', 'Specific: growing volume of 1 km at race pace, station intervals at target splits, strength and power for heavy sleds, and longer compromised running.'),
+      goal: t('تخصيص: ١ كم على سرعة السباق بحجم متزايد، فترات محطات على الزمن المستهدف، قوة وقدرة للسليد الثقيل، وجري بعد المحطات لمسافات أطول.', 'Specific: growing volume of 1 km at race pace, station intervals at target splits, strength and power for heavy sleds, and longer compromised running.'),
       components: ['threshold', 'muscular_endurance', 'power', 'tactics'],
       blocks: [
         {
@@ -1388,7 +1388,7 @@ const T_HX_PRO = {
     },
     {
       type: 'taper',
-      goal: t('الحجم ينزل ٣٠ ← ٥٠ ← ٦٥٪ والشدة تفضل على سرعة السباق، عشان الرجلين تبقى طازة للسليد والجري.', 'Volume drops 30 → 50 → 65% while intensity stays at race pace, so the legs are fresh for sleds and running.'),
+      goal: t('الحجم ينزل ٣٠ ← ٥٠ ← ٦٥٪ والشدة تفضل على سرعة السباق، بحيث الرجلين تكون طازة للسليد والجري.', 'Volume drops 30 → 50 → 65% while intensity stays at race pace, so the legs are fresh for sleds and running.'),
       components: ['recovery', 'threshold', 'mental'],
       blocks: [
         {
@@ -1439,7 +1439,7 @@ const T_HX_PRO = {
         S('ex_barbell_back_squat', 5, '5', '75-82', '1rm', '3min', { tempo: '3-1-X-0', ...P('قوة الرجلين: ٧٥ ← ٧٨ ← ٨٢٪، تخفيف ٣×٥ على ٦٥٪', 'Leg strength: 75 → 78 → 82%, deload 3x5 at 65%', 'max_strength') }),
         S('wg_trap_bar_deadlift', 4, '5', '78-82', '1rm', '3min', P('قوة السلسلة الخلفية لدفع وسحب السليد', 'Posterior-chain strength for sled push and pull', 'max_strength')),
         S('wg_weighted_pull_up', 4, '5', '2', 'rir', '2min', P('قوة السحب لسحب السليد والتجديف', 'Pulling strength for sled pull and row', 'strength')),
-        WODL('ad_sled_push_sprints', 'intervals', { name: t('دفع سليد ثقيل ١٢٠٪ من وزن البرو', 'Heavy sled push at 120% of Pro weight'), sets: 5, distance: '12.5m', intensity: '9', basis: 'rpe', rest: '2min', ...P('قوة أفقية فوق وزن السباق عشان وزن السباق يبان أخف', 'Horizontal strength above race load so race weight feels lighter', 'max_strength') }),
+        WODL('ad_sled_push_sprints', 'intervals', { name: t('دفع سليد ثقيل ١٢٠٪ من وزن البرو', 'Heavy sled push at 120% of Pro weight'), sets: 5, distance: '12.5m', intensity: '9', basis: 'rpe', rest: '2min', ...P('قوة أفقية فوق وزن السباق لأن وزن السباق يبان أخف', 'Horizontal strength above race load so race weight feels lighter', 'max_strength') }),
         S('ex_bulgarian_split_squat', 3, '8/leg', '2', 'rir', '90s', P('قوة رجل واحدة للانجز والجري', 'Single-leg strength for lunges and running', 'strength')),
         S('ex_copenhagen_plank', 3, '25s/side', '7', 'rpe', '45s', P('وقاية الضامة مع حجم الجري واللانجز', 'Adductor protection given run and lunge volume', 'prevention')),
         ...coolLegs()
@@ -1513,7 +1513,7 @@ const T_HX_PRO = {
     },
     racePace: {
       title: t('١ كم على سرعة السباق', '1 km at race pace'),
-      goal: t('تثبيت سرعة السباق حتى تبقى تلقائية، مع راحة قصيرة مثل الروكس زون.', 'Make race pace automatic, with short rests like the Roxzone.'),
+      goal: t('تثبيت سرعة السباق حتى تكون تلقائية، مع راحة قصيرة مثل الروكس زون.', 'Make race pace automatic, with short rests like the Roxzone.'),
       components: ['threshold', 'aerobic', 'tactics'],
       rpe: 7, duration: 75,
       items: [
@@ -1595,7 +1595,7 @@ const T_HX_PRO = {
       components: ['muscular_endurance', 'threshold', 'mental', 'tactics'],
       rpe: 10, duration: 120,
       items: [
-        wuN('إحماء ٢٠-٢٥ دقيقة: جري سهل ١٠ دقايق، تمارين جري، ٣ ستريدز، ٢×١٢.٥م دفع سليد خفيف لو متاح، ١٠ وول بول', '20-25 min warm-up: 10 min easy jog, drills, 3 strides, 2x12.5m light sled push if available, 10 wall balls', { duration: '25min' }),
+        wuN('إحماء ٢٠-٢٥ دقيقة: جري سهل ١٠ دقائق، تمارين جري، ٣ ستريدز، ٢×١٢.٥م دفع سليد خفيف لو متاح، ١٠ وول بول', '20-25 min warm-up: 10 min easy jog, drills, 3 strides, 2x12.5m light sled push if available, 10 wall balls', { duration: '25min' }),
         WOD('hyrox_sim', 'السباق: ٨ × (١ كم جري + محطة) بأوزان البرو بالترتيب الرسمي', 'Race: 8 x (1 km run + station) at Pro weights in official order',
           { duration: '60-75min', intensity: '10', basis: 'rpe', ...P('أفضل زمن ممكن بخطة أزمنة مكتوبة', 'Best possible time with a written split plan', 'muscular_endurance'), ...N(PRO_W.ar + ' الجري ١-٢ أبطأ ٣-٥ ث/كم من المستهدف. جيل ٢٠-٣٠ جم كربوهيدرات بعد المحطة ٣ و٦.', PRO_W.en + ' Runs 1-2 3-5 s/km slower than target. A 20-30 g carb gel after stations 3 and 6.') }),
         mobN('تبريد مشي وسوائل وأكل خلال ساعة', 'Walk cool-down, fluids and a meal within an hour', { duration: '10min' })
@@ -1610,7 +1610,7 @@ const T_HX_DOUBLES = {
   sport: 'hyrox',
   level: 'intermediate',
   title: t('هايروكس — دبلز وريلاي ١٠ أسابيع (متوسط)', 'HYROX — 10-week Doubles and Relay prep (intermediate)'),
-  goal: t('تجهيز فريق دبلز (الاتنين يجرون الـ ٨ كم مع بعض ويقسموا شغل المحطات) أو ريلاي (٤ لاعبين، كل واحد ٢ × (١ كم + محطة)): جري على سرعة أعلى من الفردي، تقسيم ذكي للمحطات حسب نقاط قوة كل لاعب، تبديلات سريعة، ومحاكاة كفريق.',
+  goal: t('تجهيز فريق دبلز (الاثنين يجرون الـ ٨ كم مع بعض ويقسموا شغل المحطات) أو ريلاي (٤ لاعبين، كل واحد ٢ × (١ كم + محطة)): جري على سرعة أعلى من الفردي، تقسيم ذكي للمحطات حسب نقاط قوة كل لاعب، تبديلات سريعة، ومحاكاة كفريق.',
     'Prepare a Doubles team (both run all 8 km together and split station work) or a Relay team (4 athletes, each 2 x (1 km + station)): faster-than-singles running, smart station splits based on each athlete\'s strengths, fast change-overs and team simulations.'),
   components: ['aerobic', 'threshold', 'muscular_endurance', 'strength', 'tactics', 'mental'],
   sessionsPerWeek: 4,
@@ -1630,7 +1630,7 @@ const T_HX_DOUBLES = {
         },
         {
           name: t('بلوك ١ — قاعدة (أسابيع ٢-٣)', 'Block 1 — Base (weeks 2-3)'),
-          goal: t('جري زون ٢ وطويل، قوة عامة، وأول جلسات "أنا وانت" على المحطات.', 'Z2 and long runs, general strength and the first "you go, I go" station sessions.'),
+          goal: t('جري زون ٢ وطويل، قوة عامة، وأول جلسات "أنا وأنت" على المحطات.', 'Z2 and long runs, general strength and the first "you go, I go" station sessions.'),
           components: ['aerobic', 'strength', 'muscular_endurance'],
           loads: [5, 6],
           weekTypes: ['load', 'load'],
@@ -1694,7 +1694,7 @@ const T_HX_DOUBLES = {
   ],
   sessions: {
     tt: hxTT('كل لاعب يختبر لوحده. سرعة الفريق في السباق تتحدد على اللاعب الأبطأ في الجري.', 'Each athlete tests alone. Team race pace is set by the slower runner.'),
-    easy: hxEasy('35-50min', 60, 'لو ممكن اجروا مع بعض عشان تتعودوا على نفس الإيقاع.', 'Run together when possible to get used to a shared rhythm.'),
+    easy: hxEasy('35-50min', 60, 'لو ممكن اجروا مع بعض لكي تتعودوا على نفس الإيقاع.', 'Run together when possible to get used to a shared rhythm.'),
     prim: hxPrim(),
     pTest: {
       title: t('اختبار محطات لكل لاعب وتوزيع الأدوار', 'Station tests per athlete and role assignment'),
@@ -1707,7 +1707,7 @@ const T_HX_DOUBLES = {
         WODL('dr_hyrox_sled_push', 'fortime', { name: t('٢٥م دفع سليد لكل لاعب (راحة بالتبادل)', '25m sled push per athlete (alternate rest)'), distance: '25m', intensity: '9', basis: 'rpe', rest: '3min', ...P('مين أقوى في السليد', 'Who is stronger on the sled', 'strength') }),
         WODL('dr_hyrox_burpee_bj', 'fortime', { name: t('٤٠م بيربي برود جامب لكل لاعب', '40m BBJ per athlete'), distance: '40m', intensity: '9', basis: 'rpe', rest: '3min', ...P('إيقاع البيربي لكل لاعب', 'BBJ rhythm per athlete', 'muscular_endurance') }),
         WODL('dr_hyrox_wallballs', 'fortime', { name: t('٥٠ وول بول لكل لاعب', '50 wall balls per athlete'), reps: '50', intensity: '9', basis: 'rpe', rest: '3min', ...P('تحمل الوول بول لكل لاعب', 'Wall-ball endurance per athlete', 'muscular_endurance') }),
-        DR(null, { name: t('جلسة تخطيط: جدول مين ياخد كام في كل محطة وإمتى التبديل', 'Planning: a table of who takes how much of each station and when to switch'), sets: 1, reps: '1', ...P('خطة تقسيم مبنية على الأرقام', 'A data-based split plan', 'tactics'), ...N('قاعدة: التبديل كل ٢٥٠م في السكي والتجديف، كل ١٢.٥م في السليد، كل ١٠-١٥ وول بول. اللاعب الأقوى ياخد ٥٥-٦٠٪ من السليد. في الريلاي: اجعل كل لاعب ياخد المحطتين الأنسب ليه.', 'Rule of thumb: switch every 250m on ski and row, every 12.5m on sleds, every 10-15 wall balls. The stronger athlete takes 55-60% of the sleds. In Relay: give each athlete the two stations that suit them.') }),
+        DR(null, { name: t('جلسة تخطيط: جدول مين ياخد كام في كل محطة وإمتى التبديل', 'Planning: a table of who takes how much of each station and when to switch'), sets: 1, reps: '1', ...P('خطة تقسيم مبنية على الأرقام', 'A data-based split plan', 'tactics'), ...N('قاعدة: التبديل كل ٢٥٠م في السكي والتجديف، كل ١٢.٥م في السليد، كل ١٠-١٥ وول بول. اللاعب الأقوى ياخد ٥٥-٦٠٪ من السليد. في الريلاي: اجعل كل لاعب ياخد المحطتين الأنسب لماذا.', 'Rule of thumb: switch every 250m on ski and row, every 12.5m on sleds, every 10-15 wall balls. The stronger athlete takes 55-60% of the sleds. In Relay: give each athlete the two stations that suit them.') }),
         ...coolLegs()
       ]
     },
@@ -1728,13 +1728,13 @@ const T_HX_DOUBLES = {
       ]
     },
     partner: {
-      title: t('محطات "أنا وانت" + جري متزامن', '"You go, I go" stations + synchronised running'),
+      title: t('محطات "أنا وأنت" + جري متزامن', '"You go, I go" stations + synchronised running'),
       goal: t('تعلم التبديل السريع وتقسيم المحطات والجري بنفس الإيقاع جنب بعض.', 'Learn fast switches, station splits and running side by side at one pace.'),
       components: ['muscular_endurance', 'tactics', 'aerobic'],
       rpe: 7, duration: 75,
       items: [
         ...hyroxWU(),
-        WOD('intervals', 'بالتبادل (واحد شغال والتاني بيرتاح): ١٠٠٠م تجديف (تبديل كل ٢٥٠م)، ٥٠م دفع سليد (كل ١٢.٥م)، ١٠٠ وول بول (كل ١٠-١٥)، ٢٠٠م فارمرز (كل ٥٠م)', 'Alternating (one works, one rests): 1000m row (switch every 250m), 50m sled push (every 12.5m), 100 wall balls (every 10-15), 200m farmers (every 50m)',
+        WOD('intervals', 'بالتبادل (واحد شغال والتاني يرتاح): ١٠٠٠م تجديف (تبديل كل ٢٥٠م)، ٥٠م دفع سليد (كل ١٢.٥م)، ١٠٠ وول بول (كل ١٠-١٥)، ٢٠٠م فارمرز (كل ٥٠م)', 'Alternating (one works, one rests): 1000m row (switch every 250m), 50m sled push (every 12.5m), 100 wall balls (every 10-15), 200m farmers (every 50m)',
           { duration: '25min', intensity: '8', basis: 'rpe', ...P('شغل عالي الشدة بفترات راحة قصيرة مثل السباق بالضبط', 'High-intensity work with short rests, exactly like the race', 'muscular_endurance'), ...N('أوزان الدبلز (أوبن): دفع ١٥٢/١٠٢، سحب ١٠٣/٧٨، فارمرز ٢×٢٤/٢×١٦، وول بول ٦/٤ كجم. التبديل في أقل من ٣ ثوانٍ.', 'Doubles (Open) weights: push 152/102, pull 103/78, farmers 2x24/2x16, wall ball 6/4 kg. Switch in under 3 seconds.') }),
         RUN('dr_hyrox_run', { name: t('٤ × ١ كم جري مع بعض على سرعة السباق', '4 x 1 km together at race pace'), sets: 1, reps: '4', distance: '1km', intensity: '7', basis: 'rpe', rest: '90s', restType: 'walk', ...P('الجري كفريق بإيقاع اللاعب الأبطأ دون ما يتقطع', 'Run as a team at the slower athlete\'s pace without splitting up', 'aerobic'), ...N('اللاعب الأسرع يجري نصف خطوة خلف ويدي الإيقاع بالكلام.', 'The faster athlete runs half a step behind and paces verbally.') }),
         ...coolLegs()
@@ -1823,7 +1823,7 @@ const T_HX_DOUBLES = {
       rpe: 9, duration: 120,
       items: [
         wuN('إحماء ٢٠ دقيقة مع بعض: جري سهل، تمارين جري، ستريدز، ٥ وول بول و٥ بيربي لكل لاعب', '20-min warm-up together: easy jog, drills, strides, 5 wall balls and 5 burpees each', { duration: '20min' }),
-        WOD('hyrox_sim', 'السباق: ٨ × (١ كم جري + محطة) — دبلز: الاتنين يجروا كل كيلو ويقسموا المحطات. ريلاي: كل لاعب ٢ × (١ كم + محطة)', 'Race: 8 x (1 km run + station) — Doubles: both run every km and split stations. Relay: each athlete 2 x (1 km + station)',
+        WOD('hyrox_sim', 'السباق: ٨ × (١ كم جري + محطة) — دبلز: الاثنين يجروا كل كيلو ويقسموا المحطات. ريلاي: كل لاعب ٢ × (١ كم + محطة)', 'Race: 8 x (1 km run + station) — Doubles: both run every km and split stations. Relay: each athlete 2 x (1 km + station)',
           { duration: '60-80min', intensity: '9', basis: 'rpe', ...P('أفضل زمن للفريق بخطة التقسيم المتفق عليها', 'Best team time with the agreed split plan', 'muscular_endurance'), ...N('أوزان الدبلز رجال/سيدات/مختلط حسب الفئة (أوبن). اتفقوا على كلمات قصيرة للتبديل. جيل بعد المحطة ٤.', 'Doubles weights per category (men/women/mixed, Open). Agree short switch calls. A gel after station 4.') }),
         mobN('تبريد مشي وسوائل وأكل خلال ساعة', 'Walk cool-down, fluids and a meal within an hour', { duration: '10min' })
       ]

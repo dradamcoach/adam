@@ -17,7 +17,7 @@ export const MODALITIES_EXTRA = [
     id: 'ifc',
     ar: 'تيار متداخل (إنترفيرنشال)',
     en: 'Interferential current (IFC)',
-    what: { ar: 'تيارين متوسطي التردد بيتقاطعوا داخل النسيج ويطلعوا تردد منخفض في العمق — أريح على الجلد من التيارات العادية.', en: 'Two medium-frequency currents crossing in the tissue to produce a low beat frequency at depth — more comfortable on the skin than conventional currents.' },
+    what: { ar: 'تيارين متوسطي التردد يتقاطعوا داخل النسيج ويطلعوا تردد منخفض في العمق — أريح على الجلد من التيارات العادية.', en: 'Two medium-frequency currents crossing in the tissue to produce a low beat frequency at depth — more comfortable on the skin than conventional currents.' },
     indications: {
       ar: ['ألم عضلي هيكلي حاد أو مزمن', 'ألم أسفل الظهر والرقبة', 'ألم الركبة والكتف', 'تشنّج عضلي', 'ألم مع تورّم تحت حاد'],
       en: ['Acute or chronic musculoskeletal pain', 'Low back and neck pain', 'Knee and shoulder pain', 'Muscle spasm', 'Subacute pain with swelling']
@@ -31,7 +31,7 @@ export const MODALITIES_EXTRA = [
     id: 'ipc',
     ar: 'ضغط هوائي متقطع',
     en: 'Intermittent pneumatic compression',
-    what: { ar: 'أكمام بتتنفخ وتفضى بالتتابع من الطرف للجذع عشان تساعد رجوع السوائل وتقلّل التورّم.', en: 'Sleeves that inflate and deflate in sequence from the distal limb towards the trunk to help fluid return and reduce swelling.' },
+    what: { ar: 'أكمام بتتنفخ وتفضى بالتتابع من الطرف للجذع لكي تساعد رجوع السوائل وتقلّل التورّم.', en: 'Sleeves that inflate and deflate in sequence from the distal limb towards the trunk to help fluid return and reduce swelling.' },
     indications: {
       ar: ['تورّم تحت حاد بعد إصابة أو جراحة', 'الوذمة اللمفاوية — ضمن برنامج متخصص', 'قصور وريدي مزمن', 'استشفاء بعد تمرين ثقيل'],
       en: ['Subacute swelling after injury or surgery', 'Lymphoedema — within a specialist programme', 'Chronic venous insufficiency', 'Recovery after heavy training']
@@ -47,7 +47,7 @@ export const MODALITIES_EXTRA = [
     en: 'Blood-flow restriction (BFR) cuffs',
     what: { ar: 'كفّة بتقلّل الدم الراجع من العضلة جزئيًا فتقدر تبني قوة وحجم بأوزان خفيفة جدًا.', en: 'A cuff that partially restricts blood flow so strength and muscle size can be built with very light loads.' },
     indications: {
-      ar: ['ضعف وضمور بعد جراحة (بموافقة الجرّاح)', 'لما الأوزان الثقيلة ممنوعة أو مؤلمة', 'فقدان الكتلة العضلية عند كبار السن', 'مراحل مبكرة من تأهيل الأوتار والمفاصل'],
+      ar: ['ضعف وضمور بعد جراحة (بموافقة الجرّاح)', 'عندما الأوزان الثقيلة ممنوعة أو مؤلمة', 'فقدان الكتلة العضلية عند كبار السن', 'مراحل مبكرة من تأهيل الأوتار والمفاصل'],
       en: ['Weakness and atrophy after surgery (with surgeon approval)', 'When heavy loads are not allowed or are painful', 'Muscle loss in older adults', 'Early-stage tendon and joint rehab']
     },
     contraindications: {
@@ -59,9 +59,9 @@ export const MODALITIES_EXTRA = [
     id: 'wbv',
     ar: 'اهتزاز كامل للجسم',
     en: 'Whole-body vibration',
-    what: { ar: 'منصة بتهتز بتردد محدد وبتنشّط العضلات وردود الفعل وانت واقف أو تتمرن عليها.', en: 'A platform vibrating at a set frequency that activates muscles and reflexes while you stand or exercise on it.' },
+    what: { ar: 'منصة تهتز بتردد محدد وتنشّط العضلات وردود الفعل وأنت واقف أو تتمرن عليها.', en: 'A platform vibrating at a set frequency that activates muscles and reflexes while you stand or exercise on it.' },
     indications: {
-      ar: ['تحسين التوازن عند كبار السن — كعامل مساعد', 'تنشيط عضلي قبل التمرين', 'دعم القوة عند اللي مش قادر على أوزان عالية'],
+      ar: ['تحسين التوازن عند كبار السن — كعامل مساعد', 'تنشيط عضلي قبل التمرين', 'دعم القوة عند الذي ليس قادر على أوزان عالية'],
       en: ['Balance training in older adults — as an adjunct', 'Muscle activation before exercise', 'Supporting strength when high loads are not tolerated']
     },
     contraindications: {
@@ -87,13 +87,13 @@ export const MODALITIES_EXTRA = [
     id: 'infrared',
     ar: 'لمبة أشعة تحت الحمراء',
     en: 'Infrared lamp',
-    what: { ar: 'حرارة سطحية بالإشعاع دون لمس — بتريّح العضلة وتجهّزها للإطالة أو العلاج اليدوي.', en: 'Superficial radiant heat without contact — relaxes muscle and prepares it for stretching or manual therapy.' },
+    what: { ar: 'حرارة سطحية بالإشعاع دون لمس — تريّح العضلة وتجهّزها للإطالة أو العلاج اليدوي.', en: 'Superficial radiant heat without contact — relaxes muscle and prepares it for stretching or manual therapy.' },
     indications: {
       ar: ['تشنّج عضلي', 'تيبّس مزمن', 'ألم تحت حاد أو مزمن', 'قبل الإطالة أو العلاج اليدوي'],
       en: ['Muscle spasm', 'Chronic stiffness', 'Subacute or chronic pain', 'Before stretching or manual therapy']
     },
     contraindications: {
-      ar: ['التهاب حاد أو إصابة جديدة أول 48-72 ساعة', 'نزيف أو اضطرابات نزيف', 'فقدان الإحساس بالحرارة', 'ضعف الدورة الدموية الطرفية', 'فوق العين مباشرة — نظارة حماية', 'سخونية', 'جلد متعرض لعلاج إشعاعي', 'أورام في المنطقة', 'جلد مصاب أو إكزيما نشطة', 'أدوية تزيد حساسية الجلد للضوء', 'الحمل — فوق البطن', 'فوق الخصيتين', 'ندبات أو ترقيع جلد حديث', 'مريض مش قادر يبلّغ بالإحساس'],
+      ar: ['التهاب حاد أو إصابة جديدة أول 48-72 ساعة', 'نزيف أو اضطرابات نزيف', 'فقدان الإحساس بالحرارة', 'ضعف الدورة الدموية الطرفية', 'فوق العين مباشرة — نظارة حماية', 'سخونية', 'جلد متعرض لعلاج إشعاعي', 'أورام في المنطقة', 'جلد مصاب أو إكزيما نشطة', 'أدوية تزيد حساسية الجلد للضوء', 'الحمل — فوق البطن', 'فوق الخصيتين', 'ندبات أو ترقيع جلد حديث', 'مريض ليس قادر يبلّغ بالإحساس'],
       en: ['Acute inflammation or fresh injury in the first 48–72 hours', 'Bleeding or bleeding disorders', 'Loss of thermal sensation', 'Poor peripheral circulation', 'Directly over the eye — use protective goggles', 'Fever', 'Skin that has received radiotherapy', 'Tumour in the area', 'Broken skin or active eczema', 'Photosensitising medicines', 'Pregnancy — over the abdomen', 'Over the testes', 'Fresh scars or recent skin grafts', 'Patient unable to report sensation']
     }
   },
@@ -121,7 +121,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'shockwave',
     ar: 'وتر الرضفة المزمن',
     en: 'Chronic patellar tendinopathy',
-    note: { ar: 'مع تمارين ثبات ثم تمارين ثقيلة بطيئة. ممنوع عند المراهق اللي صفيحة النمو عنده لسه مفتوحة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Combine with isometric then heavy slow resistance work. Not over an open growth plate in adolescents. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'مع تمارين ثبات ثم تمارين ثقيلة بطيئة. ممنوع عند المراهق الذي صفيحة النمو عنده لسه مفتوحة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Combine with isometric then heavy slow resistance work. Not over an open growth plate in adolescents. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '1.5 – 2.5 بار' },
       { ar: 'النبضات', en: 'Pulses', value: '2000' },
@@ -135,7 +135,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'tens',
     ar: 'ألم ما بعد الجراحة',
     en: 'Post-operative pain',
-    note: { ar: 'الأقطاب حول الجرح مش عليه، وبموافقة الجرّاح. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Electrodes around the incision, never on it, with surgeon approval. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'الأقطاب حول الجرح ليس عليه، وبموافقة الجرّاح. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Electrodes around the incision, never on it, with surgeon approval. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '80 – 100 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '50 – 100 ميكروثانية' },
@@ -165,7 +165,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'laser',
     ar: 'خشونة الركبة',
     en: 'Knee osteoarthritis',
-    note: { ar: 'نقط على خط المفصل من الناحيتين، ونظارة حماية للمريض والأخصائي. مساعد للتمرين مش بديل. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Points along both sides of the joint line, with protective eyewear for patient and clinician. An adjunct to exercise, not a replacement. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'نقط على خط المفصل من الناحيتين، ونظارة حماية للمريض والأخصائي. مساعد للتمرين ليس بديل. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Points along both sides of the joint line, with protective eyewear for patient and clinician. An adjunct to exercise, not a replacement. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'الطول الموجي', en: 'Wavelength', value: '808 – 904 نانومتر' },
       { ar: 'الجرعة لكل نقطة', en: 'Dose per point', value: '2 – 4 جول' },
@@ -179,7 +179,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'diathermy',
     ar: 'تيبّس مفصلي مزمن',
     en: 'Chronic joint stiffness',
-    note: { ar: 'شيل أي معدن واتأكد من الإحساس بالحرارة قبل كل جلسة، وبعدها حركة وإطالة على طول. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Remove all metal and check thermal sensation before every session, then move and stretch straight after. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'شيل أي معدن وتأكد من الإحساس بالحرارة قبل كل جلسة، وبعدها حركة وإطالة على طول. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Remove all metal and check thermal sensation before every session, then move and stretch straight after. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '27.12 ميجاهرتز' },
       { ar: 'النمط', en: 'Mode', value: 'مستمر' },
@@ -197,7 +197,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     note: { ar: 'دائمًا بحاجز بين التلج والجلد، وافحص الجلد كل جلسة، وتجنب الضغط الطويل فوق العصب الشظوي جنب الركبة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Always with a barrier between cold and skin, check the skin every session, and avoid prolonged pressure over the fibular nerve near the knee. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'المدة', en: 'Duration', value: '10 – 15 دقيقة' },
-      { ar: 'التكرار', en: 'Frequency', value: 'كل 2 – 3 ساعات وانت صاحي' },
+      { ar: 'التكرار', en: 'Frequency', value: 'كل 2 – 3 ساعات وأنت صاحي' },
       { ar: 'الضغط', en: 'Compression', value: 'خفيف لمتوسط حسب تعليمات الجرّاح' },
     ],
     sessions: 'أول 3 – 7 أيام',
@@ -208,11 +208,11 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'heat',
     ar: 'تيبّس مزمن في أسفل الظهر',
     en: 'Chronic low back stiffness',
-    note: { ar: 'طبقات فوط كفاية وافحص الجلد بعد 5 دقايق، وبعدها تمارين حركة على طول. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Enough towel layers and check the skin after 5 minutes, followed straight away by mobility exercise. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'طبقات فوط كفاية وافحص الجلد بعد 5 دقائق، وبعدها تمارين حركة على طول. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Enough towel layers and check the skin after 5 minutes, followed straight away by mobility exercise. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'المدة', en: 'Duration', value: '15 – 20 دقيقة' },
       { ar: 'الطبقات', en: 'Layers', value: '6 – 8 طبقات فوط' },
-      { ar: 'الحرارة', en: 'Temperature', value: 'دفا مريح — مش سخونية' },
+      { ar: 'الحرارة', en: 'Temperature', value: 'دفا مريح — ليس سخونية' },
     ],
     sessions: 'كل جلسة',
     frequency: 'قبل التمرين'
@@ -222,7 +222,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'cupping',
     ar: 'شد عضلات الظهر المزمن',
     en: 'Chronic back muscle tightness',
-    note: { ar: 'كاسات ثابتة جنب العمود الفقري مش عليه، وبلّغ المريض إن العلامات مؤقتة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Static cups beside the spine, not on it, and tell the patient the marks are temporary. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'كاسات ثابتة جنب العمود الفقري ليس عليه، وبلّغ المريض إن العلامات مؤقتة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Static cups beside the spine, not on it, and tell the patient the marks are temporary. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'عدد الكاسات', en: 'Cups', value: '4 – 6' },
       { ar: 'الشفط', en: 'Suction', value: 'خفيف لمتوسط' },
@@ -267,7 +267,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'ifc',
     ar: 'ألم مزمن في الظهر أو الركبة',
     en: 'Chronic back or knee pain',
-    note: { ar: 'تردد نبض منخفض مع تمرين نشط في نفس الخطة — مش علاج لوحده. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Low beat frequency within a plan that includes active exercise — not a standalone treatment. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'تردد نبض منخفض مع تمرين نشط في نفس الخطة — ليست علاج لوحده. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Low beat frequency within a plan that includes active exercise — not a standalone treatment. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'التردد الحامل', en: 'Carrier frequency', value: '4000 هرتز' },
       { ar: 'تردد النبض', en: 'Beat frequency', value: '1 – 10 هرتز' },
@@ -297,7 +297,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'ipc',
     ar: 'استشفاء بعد تمرين ثقيل',
     en: 'Recovery after heavy training',
-    note: { ar: 'تأثيره الأساسي على الإحساس بالتعافي — مكمّل للنوم والأكل مش بديل. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Its main effect is on perceived recovery — a complement to sleep and nutrition, not a substitute. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'تأثيره الأساسي على الإحساس بالتعافي — مكمّل للنوم والأكل ليس بديل. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Its main effect is on perceived recovery — a complement to sleep and nutrition, not a substitute. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '40 – 60 مم زئبق' },
       { ar: 'النمط', en: 'Mode', value: 'متتابع' },
@@ -342,7 +342,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'wbv',
     ar: 'توازن وقوة عند كبار السن',
     en: 'Balance and strength in older adults',
-    note: { ar: 'ركب مثنية قليلًا (مش مفرودة) عشان الاهتزاز ميوصلش للراس، ومع مسكة جنب المنصة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Knees slightly bent (not locked) so vibration does not travel to the head, with a handrail beside the platform. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'ركب مثنية قليلًا (ليس مفرودة) بحيث الاهتزاز لا يوصل للراس، ومع مسكة جنب المنصة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Knees slightly bent (not locked) so vibration does not travel to the head, with a handrail beside the platform. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '20 – 30 هرتز' },
       { ar: 'السعة', en: 'Amplitude', value: '1 – 2 مم (منخفضة)' },
@@ -357,7 +357,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'wbv',
     ar: 'تنشيط عضلي قبل التمرين',
     en: 'Pre-exercise muscle activation',
-    note: { ar: 'سكوات خفيف ثابت أو ديناميكي على المنصة كجزء من الإحماء، مش بديل عنه. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Light static or dynamic squats on the platform as part of the warm-up, not a replacement for it. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'سكوات خفيف ثابت أو ديناميكي على المنصة كجزء من الإحماء، ليس بديل عنه. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Light static or dynamic squats on the platform as part of the warm-up, not a replacement for it. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '25 – 35 هرتز' },
       { ar: 'السعة', en: 'Amplitude', value: '1 – 2 مم' },
@@ -372,7 +372,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'hydro',
     ar: 'حمام متبادل لتورّم تحت حاد',
     en: 'Contrast bath for subacute swelling',
-    note: { ar: 'بعد أول 72 ساعة، لليد أو القدم أو الكاحل. اختم بالبارد لو الهدف تقليل التورّم، واتأكد من الإحساس بالحرارة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'After the first 72 hours, for the hand, foot or ankle. Finish on cold when the goal is swelling, and confirm thermal sensation. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'بعد أول 72 ساعة، لليد أو القدم أو الكاحل. اختم بالبارد لو الهدف تقليل التورّم، وتأكد من الإحساس بالحرارة. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'After the first 72 hours, for the hand, foot or ankle. Finish on cold when the goal is swelling, and confirm thermal sensation. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'الماء الدافية', en: 'Warm water', value: '38 – 40 مئوية' },
       { ar: 'الماء الباردة', en: 'Cold water', value: '10 – 15 مئوية' },
@@ -387,7 +387,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'hydro',
     ar: 'غطس في مية باردة للاستشفاء',
     en: 'Cold-water immersion for recovery',
-    note: { ar: 'مناسب في البطولات والجو الحار. تجنّبه روتينيًا بعد تمارين القوة والتضخيم لأنه ممكن يقلّل التكيّف العضلي. متستخدموش مع مرض قلب دون موافقة الطبيب. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Useful in tournaments and hot conditions. Avoid it routinely after strength and hypertrophy sessions, as it may blunt muscle adaptation. Not for cardiac patients without medical approval. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'مناسب في البطولات والجو الحار. تجنّبه روتينيًا بعد تمارين القوة والتضخيم لأنه ممكن يقلّل التكيّف العضلي. لا تستخدموا مع مرض قلب دون موافقة الطبيب. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Useful in tournaments and hot conditions. Avoid it routinely after strength and hypertrophy sessions, as it may blunt muscle adaptation. Not for cardiac patients without medical approval. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'الحرارة', en: 'Temperature', value: '11 – 15 مئوية' },
       { ar: 'المدة', en: 'Duration', value: '10 – 15 دقيقة' },
@@ -401,7 +401,7 @@ export const MODALITY_PROTOCOLS_EXTRA = [
     modality: 'hydro',
     ar: 'تمرين في الماء لخشونة المفاصل وألم الظهر',
     en: 'Aquatic exercise for osteoarthritis and back pain',
-    note: { ar: 'الماء تحمل جزء من الوزن وبتسمح بحركة أسهل، ثم بنحوّل التمرين للأرض تدريجيًا. إشراف دايم في الحمام. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Water offloads body weight for easier movement, then exercise progresses gradually to land. Constant supervision in the pool. Starting parameters — adjust to the device manual and clinical judgement.' },
+    note: { ar: 'الماء تحمل جزء من الوزن وتسمح بحركة أسهل، ثم بنحوّل التمرين للأرض تدريجيًا. إشراف دايم في الحمام. إعدادات بداية — عدّل حسب دليل الجهاز وتقديرك الإكلينيكي.', en: 'Water offloads body weight for easier movement, then exercise progresses gradually to land. Constant supervision in the pool. Starting parameters — adjust to the device manual and clinical judgement.' },
     settings: [
       { ar: 'حرارة الماء', en: 'Water temperature', value: '32 – 35 مئوية' },
       { ar: 'العمق', en: 'Depth', value: 'من الوسط للصدر' },

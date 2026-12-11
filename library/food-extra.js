@@ -38,7 +38,7 @@ export const FOOD_LIBRARY_EXTRA = [
   { id: 'molasses',          cat: 'carb', ar: 'عسل أسود',                     en: 'Sugarcane molasses',          c: 290, p: 0,    cb: 75,   f: 0.1 },
 
   /* ---------------- ألبان ---------------- */
-  { id: 'mish',              cat: 'dairy', ar: 'مش',                          en: 'Mish (aged cheese)',          c: 200, p: 12,   cb: 4,    f: 15 },
+  { id: 'mish',              cat: 'dairy', ar: 'ليس',                          en: 'Mish (aged cheese)',          c: 200, p: 12,   cb: 4,    f: 15 },
   { id: 'ayran',             cat: 'dairy', ar: 'لبن زبادي للشرب (عيران)',     en: 'Ayran (yogurt drink)',        c: 36,  p: 1.7,  cb: 2.8,  f: 2 },
   { id: 'cheese_halloumi',   cat: 'dairy', ar: 'جبنة حلومي',                  en: 'Halloumi cheese',             c: 321, p: 21,   cb: 2,    f: 26 },
   { id: 'cheese_white_light',cat: 'dairy', ar: 'جبنة بيضاء لايت',             en: 'Light white cheese',          c: 170, p: 16,   cb: 4,    f: 10 },

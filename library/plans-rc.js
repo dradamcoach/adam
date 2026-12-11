@@ -77,7 +77,7 @@ const PH = {
   knee: () => st('ad_spanish_squat', 4, '45s', '7', 'rpe', '60s',
     T('تحميل ثابت لوتر الرضفة وتقليل ألم الركبة', 'Isometric patellar-tendon loading, reduces knee pain'), 'prevention'),
   neck: () => st('ek_static_neck_flexion_and_extension', 3, '15s/direction', '6', 'rpe', '45s',
-    T('رقبة قوية بتمتص الضربات وتحمي من الارتجاج', 'A strong neck absorbs impacts and lowers concussion risk'), 'prevention'),
+    T('رقبة قوية تمتص الضربات وتحمي من الارتجاج', 'A strong neck absorbs impacts and lowers concussion risk'), 'prevention'),
   neckSide: () => st('ek_static_neck_side_flexion', 3, '15s/side', '6', 'rpe', '45s',
     T('ثبات الرقبة الجانبي في الكلنش والسيطرة', 'Lateral neck strength for clinch and control'), 'prevention'),
   grip: () => st('wg_towel_pull_up', 3, '5-6', '2', 'rir', '2min',
@@ -170,7 +170,7 @@ function gymCombat(phase, prehab) {
   }
   if (phase === 'max') {
     return ses(T('جيم — قوة قصوى', 'Gym — maximal strength'),
-      T('رفع القوة القصوى بحجم معتدل عشان ما يأثرش على الشغل الفني والسبارينج', 'Raise maximal strength at moderate volume so it does not compromise skill and sparring work'),
+      T('رفع القوة القصوى بحجم معتدل حتى لا يأثر على الشغل الفني والسبارينج', 'Raise maximal strength at moderate volume so it does not compromise skill and sparring work'),
       ['max_strength', 'strength', 'core', 'prevention'], 7, 70, [
         ...wuGym(),
         st('wg_trap_bar_deadlift', 4, '4', '82-87', '1rm', '3min', T('قوة قصوى للجسم كله بأمان على الظهر', 'Whole-body maximal strength with a spine-friendly lift'), 'max_strength', { tempo: '1-0-X-0' }),
@@ -225,7 +225,7 @@ function recovery(extra) {
 /* ---------- Test sessions ---------- */
 function racketTest(specific) {
   return ses(T('اختبارات بدنية وتقييم', 'Physical testing & profiling'),
-    T('قياس القدرة والسرعة والرشاقة والتحمل عشان نحدد الأحمال ونتابع التقدم', 'Measure power, speed, agility and endurance to set loads and track progress'),
+    T('قياس القدرة والسرعة والرشاقة والتحمل لكي نحدد الأحمال ونتابع التقدم', 'Measure power, speed, agility and endurance to set loads and track progress'),
     ['power', 'acceleration', 'agility', 'aerobic'], 6, 80, [
       ...wuCourt(),
       dr('ad_countermovement_jump', { sets: 1, reps: '3', rest: '60s' }, T('قياس قدرة الرجلين (أفضل محاولة)', 'Lower-body power (best of 3)'), 'power'),
@@ -411,7 +411,7 @@ const padel = {
   sport: 'padel',
   level: 'intermediate',
   title: T('موسم بادل — مستوى متوسط', 'Padel season — intermediate'),
-  goal: T('بناء قاعدة بدنية ثم رفع سرعة التحرك الجانبي والرجوع للخلف ولعب الحائط والضربات فوق الراس، والوصول لقمة الأداء في البطولات مع وقاية الكوع والسمانة.',
+  goal: T('بناء قاعدة بدنية ثم رفع سرعة التحرك الجانبي والرجوع للخلف ولعب الحائط والضربات فوق الرأس، والوصول لقمة الأداء في البطولات مع وقاية الكوع والسمانة.',
     'Build a physical base, then improve lateral and backward movement, wall play and overheads, peaking for tournaments while protecting the elbow and calf.'),
   components: ['agility', 'reaction', 'power', 'anaerobic', 'aerobic', 'technique', 'tactics', 'prevention'],
   sessionsPerWeek: 5,
@@ -1174,7 +1174,7 @@ const mma = {
   sport: 'mma',
   level: 'advanced',
   title: T('معسكر نزال MMA — ١٢ أسبوع (متقدم)', 'MMA fight camp — 12 weeks (advanced)'),
-  goal: T('تجهيز المقاتل لنزال ٣ جولات × ٥ دقائق: ضرب ومصارعة وأرضي، تحمل جولات ٥ دقايق، قوة وقدرة، سبارينج متدرج، ونزول وزن تدريجي آمن مع تهدئة قبل النزال.',
+  goal: T('تجهيز المقاتل لنزال ٣ جولات × ٥ دقائق: ضرب ومصارعة وأرضي، تحمل جولات ٥ دقائق، قوة وقدرة، سبارينج متدرج، ونزول وزن تدريجي آمن مع تهدئة قبل النزال.',
     'Prepare a fighter for a 3 x 5min bout: striking, wrestling and grappling, 5-minute round endurance, strength and power, progressive sparring, and safe gradual weight loss with a pre-fight taper.'),
   components: ['anaerobic', 'aerobic', 'power', 'max_strength', 'technique', 'tactics', 'muscular_endurance', 'prevention'],
   sessionsPerWeek: 6,
@@ -1290,7 +1290,7 @@ const judo = {
   sport: 'judo',
   level: 'intermediate',
   title: T('موسم جودو — مستوى متوسط', 'Judo season — intermediate'),
-  goal: T('تطوير قوة القبضة والسحب والقدرة الانفجارية في الرمي، وتحمل الراندوري بنزالات ٤ دقايق، مع ثبات الوزن داخل الفئة ووقاية الكتف والركبة والرقبة.',
+  goal: T('تطوير قوة القبضة والسحب والقدرة الانفجارية في الرمي، وتحمل الراندوري بنزالات ٤ دقائق، مع ثبات الوزن داخل الفئة ووقاية الكتف والركبة والرقبة.',
     'Develop grip and pulling strength and explosive throwing power, plus randori endurance for 4-minute contests, while holding weight within the category and protecting shoulder, knee and neck.'),
   components: ['strength', 'power', 'anaerobic', 'aerobic', 'technique', 'tactics', 'muscular_endurance', 'prevention'],
   sessionsPerWeek: 6,
@@ -1371,7 +1371,7 @@ const wrestling = {
   sport: 'wrestling',
   level: 'intermediate',
   title: T('موسم مصارعة — مستوى متوسط', 'Wrestling season — intermediate'),
-  goal: T('رفع قوة الجسم كله والرقبة والقبضة، وسرعة الشوت والدفاع بالسبرول، وتحمل نزال ٢ × ٣ دقايق، مع ثبات الوزن داخل الفئة بطريقة آمنة.',
+  goal: T('رفع قوة الجسم كله والرقبة والقبضة، وسرعة الشوت والدفاع بالسبرول، وتحمل نزال ٢ × ٣ دقائق، مع ثبات الوزن داخل الفئة بطريقة آمنة.',
     'Build whole-body, neck and grip strength, shot speed and sprawl defence, and endurance for a 2 x 3min match, while holding weight safely within the class.'),
   components: ['strength', 'power', 'anaerobic', 'muscular_endurance', 'technique', 'tactics', 'aerobic', 'prevention'],
   sessionsPerWeek: 6,

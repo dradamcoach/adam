@@ -41,8 +41,8 @@ const gymWU = () => [
   wl('wg_scapular_push_up', { sets: 1, reps: '10' }),
   wl('ex_band_pull_apart', { sets: 1, reps: '15' })
 ];
-const wristWU = () => wl('ad_wrist_active_range_of_motion', { sets: 1, reps: '10 each direction', note: t('على الأرض بوزن الجسم: أمام، ورا، جنب، ودوائر', 'Loaded on the floor: forward, back, sideways and circles') });
-const stretchCD = (min, ar, en) => M(ar || 'تهدئة: إطالات ثابتة للعضلات اللي اشتغلت', en || 'Cool-down: static stretching for the worked muscles', { duration: (min || 8) + 'min' });
+const wristWU = () => wl('ad_wrist_active_range_of_motion', { sets: 1, reps: '10 each direction', note: t('على الأرض بوزن الجسم: أمام، خلف، جنب، ودوائر', 'Loaded on the floor: forward, back, sideways and circles') });
+const stretchCD = (min, ar, en) => M(ar || 'تهدئة: إطالات ثابتة للعضلات التي اشتغلت', en || 'Cool-down: static stretching for the worked muscles', { duration: (min || 8) + 'min' });
 const breathCD = (min) => M('تنفس بطيء بالبطن (٤ ثوانٍ شهيق / ٦ زفير) وأنت نايم على ظهرك', 'Slow belly breathing (4s in / 6s out) lying supine', { duration: (min || 3) + 'min' });
 
 export const PLAN_TEMPLATES_OTHER = [
@@ -135,7 +135,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['سرعة اقتراب ثابتة قبل لوح الارتقاء', 'Consistent run-up speed into the board'], 'acceleration'),
           D(['الحصان: اقتراب + لوح + بلوك على مراتب عالية (هاندسبرينج أو يورتشينكو درل)', 'Vault: run, board and block onto stacked mats (handspring or Yurchenko drill)'], { sets: 1, reps: '8-10', rest: '90s' },
             ['ارتقاء قصير على اللوح ودفع بلوك سريع بالكتف', 'Short board contact and a fast shoulder block'], 'power'),
-          D(['تثبيت الهبوط (ستيك) من صندوق ٦٠ سم', 'Stick landings from a 60cm box'], { sets: 3, reps: '5', rest: '45s', note: t('ركبة فوق الصباع، بدون ما الركب تدخل لجوه، ثبات ٣ ثوانٍ', 'Knees over toes, no valgus, hold 3s') },
+          D(['تثبيت الهبوط (ستيك) من صندوق ٦٠ سم', 'Stick landings from a 60cm box'], { sets: 3, reps: '5', rest: '45s', note: t('ركبة فوق الصباع، بدون ما الركب تدخل للداخل، ثبات ٣ ثوانٍ', 'Knees over toes, no valgus, hold 3s') },
             ['امتصاص الهبوط وحماية الركبة والكاحل', 'Landing absorption to protect knees and ankles'], 'prevention'),
           stretchCD(8, 'تهدئة: سبليت أمامي وجانبي + إطالة السمانة', 'Cool-down: front and middle splits + calf stretch')
         ]),
@@ -157,8 +157,8 @@ export const PLAN_TEMPLATES_OTHER = [
           D(['أكروبات العارضة: عجلة وووك أوفر خلفي', 'Beam acro: cartwheel and back walkover'], { sets: 3, reps: '5', rest: '60s' },
             ['ثبات المحور وتوجيه الرجلين على خط العارضة', 'Axis control and placing the feet on the beam line'], 'technique'),
           S('wg_hollow_rock', { sets: 3, reps: '20', intensity: '7', basis: 'rpe', rest: '45s' },
-            ['تحمل الشكل المجوف اللي كل مرجحة تعتمد عليه', 'Endurance of the hollow shape every swing relies on'], 'core'),
-          S('wg_l_sit_hold', { sets: 4, reps: '15s', intensity: '8', basis: 'rpe', rest: '45s', note: t('على المتوازي أو الأرض؛ تقدم لـ V-sit لما توصل ٢٠ ثانية', 'On parallettes or floor; progress to V-sit once 20s is easy') },
+            ['تحمل الشكل المجوف الذي كل مرجحة تعتمد عليه', 'Endurance of the hollow shape every swing relies on'], 'core'),
+          S('wg_l_sit_hold', { sets: 4, reps: '15s', intensity: '8', basis: 'rpe', rest: '45s', note: t('على المتوازي أو الأرض؛ تقدم لـ V-sit عندما توصل ٢٠ ثانية', 'On parallettes or floor; progress to V-sit once 20s is easy') },
             ['قوة ثني الحوض وضغط الكتف للأسفل', 'Hip-flexor compression and shoulder depression strength'], 'core'),
           ml('ad_band_pass_through', { sets: 2, reps: '10' }),
           ml('ad_bench_thoracic_extension_stretch', { sets: 2, duration: '45s' })
@@ -173,7 +173,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['قوة الرجلين للارتقاء والهبوط بوزن خفيف نسبيًا', 'Leg strength for take-off and landing at low body mass cost'], 'max_strength'),
           S('wg_weighted_pull_up', { sets: 4, reps: '5', intensity: '8', basis: 'rpe', tempo: '2-0-1-1', rest: '2min', note: t('لو أقل من ١٠ عقلة نظيفة: بدون وزن ٥×٥', 'If under 10 clean pull-ups: bodyweight 5x5') },
             ['قوة السحب للعقلة والحلق والتسلق', 'Pulling strength for bars, rings and rope'], 'strength'),
-          S('wg_weighted_dip', { sets: 4, reps: '6', intensity: '2', basis: 'rir', tempo: '3-0-1-0', rest: '90s', note: t('على الحلق لو التحكم كويس', 'On rings once control is solid') },
+          S('wg_weighted_dip', { sets: 4, reps: '6', intensity: '2', basis: 'rir', tempo: '3-0-1-0', rest: '90s', note: t('على الحلق لو التحكم جيدًا', 'On rings once control is solid') },
             ['قوة الدعم والدفع للمتوازي والكاست', 'Support and pressing strength for bars and casts'], 'strength'),
           S('ad_rope_climb', { sets: 4, reps: '1 (4m)', intensity: '8', basis: 'rpe', rest: '2min', note: t('بالرجلين في البلوك ١، ليجلس (بدون رجلين) في البلوك ٢', 'With legs in Block 1, legless in Block 2') },
             ['قوة القبضة والسحب الرأسي', 'Grip and vertical pulling strength'], 'strength'),
@@ -249,7 +249,7 @@ export const PLAN_TEMPLATES_OTHER = [
           stretchCD(8)
         ]),
       gy_test: ses('يوم الاختبارات', 'Testing day',
-        'قياس القوة النسبية والقدرة والمرونة ومقارنتها بالاختبار اللي فات.',
+        'قياس القوة النسبية والقدرة والمرونة ومقارنتها بالاختبار الذي فات.',
         'Measure relative strength, power and flexibility and compare with the previous test.',
         ['strength', 'power', 'mobility'], 6, 90, [
           ...genWU(10),
@@ -296,7 +296,7 @@ export const PLAN_TEMPLATES_OTHER = [
     level: 'intermediate',
     title: t('موسم تسلق — متوسط (بولدر ومسارات، ١٣ أسبوع)', 'Climbing season — intermediate (boulder and sport, 13 weeks)'),
     goal: t(
-      'رفع قوة الأصابع القصوى بالفينجر بورد، تحويلها لقدرة على مسائل الحد الأقصى، وبناء تحمل القدرة (٤×٤) عشان المتسلق يطلع مشروعه (redpoint) على درجة أعلى بدرجة أو اتنين.',
+      'رفع قوة الأصابع القصوى بالفينجر بورد، تحويلها لقدرة على مسائل الحد الأقصى، وبناء تحمل القدرة (٤×٤) بحيث المتسلق يطلع مشروعه (redpoint) على درجة أعلى بدرجة أو اثنين.',
       'Raise max finger strength on the fingerboard, convert it into power on limit problems, and build power endurance (4x4s) so the climber sends a project one or two grades harder.'
     ),
     components: ['max_strength', 'power', 'anaerobic', 'aerobic', 'technique', 'prevention'],
@@ -364,7 +364,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['aerobic', 'technique', 'recovery'], 5, 90, [
           W('إحماء عام: نط حبل + حركات كتف وحوض', 'General warm-up: jump rope + shoulder and hip mobility', { duration: '8min' }),
           W('تسلق ٤-٦ مسائل سهلة جدًا بتدرج', '4-6 very easy problems, progressive', { duration: '10min' }),
-          D(['رجلين صامتة: حط الرجل دون صوت على كل مسكة', 'Silent feet: place each foot without a sound'], { duration: '10min' },
+          D(['رجلين صامتة: ضع الرجل دون صوت على كل مسكة', 'Silent feet: place each foot without a sound'], { duration: '10min' },
             ['دقة وضع الرجل وتقليل الحمل على الأصابع', 'Precise foot placement to offload the fingers'], 'technique'),
           D(['درلات الجسم: فلاج، ضغط الورك للحيطة، دروب نِي', 'Body drills: flagging, hip-to-wall, drop knee'], { duration: '10min' },
             ['وضع الجسم الصح يوفر طاقة ويمد الوصول', 'Body positioning that saves energy and extends reach'], 'technique'),
@@ -381,7 +381,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['muscular_endurance', 'strength', 'technique'], 7, 100, [
           W('إحماء عام + تعليقات تدريجية على المسكات الكبيرة', 'General warm-up + progressive hangs on big holds', { duration: '12min' }),
           W('بولدر إحماء: ٦ مسائل من سهل لمتوسط', 'Warm-up boulders: 6 problems easy to moderate', { duration: '12min' }),
-          S(['ريبيترز فينجر بورد ٧:٣ (٧ ث تعليق / ٣ ث راحة × ٦) على ٢٠ مم نصف كرمب', 'Fingerboard repeaters 7:3 (7s hang / 3s rest x 6) on 20mm half crimp'], { sets: 5, reps: '6 hangs', intensity: '7', basis: 'rpe', rest: '3min', note: t('بوزن الجسم؛ لو آخر تعليقة مستحيلة استعمل بكرة مساعدة (إنقاص وزن). زود ٢ كجم لما الـ٥ مجموعات تبقى سهلة', 'Bodyweight; use a pulley to remove weight if the last hang fails. Add 2kg when all 5 sets feel easy') },
+          S(['ريبيترز فينجر بورد ٧:٣ (٧ ث تعليق / ٣ ث راحة × ٦) على ٢٠ مم نصف كرمب', 'Fingerboard repeaters 7:3 (7s hang / 3s rest x 6) on 20mm half crimp'], { sets: 5, reps: '6 hangs', intensity: '7', basis: 'rpe', rest: '3min', note: t('بوزن الجسم؛ لو آخر تعليقة مستحيلة استعمل بكرة مساعدة (إنقاص وزن). زود ٢ كجم عندما الـ٥ مجموعات تكون سهلة', 'Bodyweight; use a pulley to remove weight if the last hang fails. Add 2kg when all 5 sets feel easy') },
             ['تحمل قوة الأصابع وتكيّف الأوتار تدريجيًا', 'Finger strength-endurance and gradual tendon adaptation'], 'muscular_endurance'),
           S(['تعليق بتلات أصابع (مفتوح) على ٢٠ مم', 'Three-finger open drag hangs on 20mm'], { sets: 3, reps: '10s', intensity: '7', basis: 'rpe', rest: '2min' },
             ['قوة المسكة المفتوحة للمسكات المايلة (سلوبر)', 'Open-hand strength for slopers'], 'strength'),
@@ -399,7 +399,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['max_strength', 'power', 'technique'], 9, 120, [
           W('إحماء عام + نبض (رفع حرارة)', 'General warm-up + pulse raiser', { duration: '10min' }),
           W('هرم بولدر إحماء: ٨ مسائل حتى درجة أقل من الحد بدرجة', 'Warm-up boulder pyramid: 8 problems up to one grade below max', { duration: '20min' }),
-          S(['تعليق أقصى ١٠ ث على ١٨-٢٠ مم نصف كرمب بوزن إضافي', 'Max hangs 10s on 18-20mm half crimp with added weight'], { sets: 5, reps: '1 x 10s', intensity: '9', basis: 'rpe', rest: '3min', note: t('الوزن اللي تقدر تعلقه ١٣ ث بالضبط (فاضل ٣ ث). ابدأ على ~٩٠٪ من أقصى وزن اختبار. وقف لو في ألم في الأصابع', 'Load you could hold for 13s (3s in reserve). Start near 90% of tested max. Stop on any finger pain') },
+          S(['تعليق أقصى ١٠ ث على ١٨-٢٠ مم نصف كرمب بوزن إضافي', 'Max hangs 10s on 18-20mm half crimp with added weight'], { sets: 5, reps: '1 x 10s', intensity: '9', basis: 'rpe', rest: '3min', note: t('الوزن الذي تقدر تعلقه ١٣ ث بالضبط (فاضل ٣ ث). ابدأ على ~٩٠٪ من أقصى وزن اختبار. وقف لو في ألم في الأصابع', 'Load you could hold for 13s (3s in reserve). Start near 90% of tested max. Stop on any finger pain') },
             ['رفع قوة الأصابع القصوى — أهم عامل في الدرجات الصعبة', 'Raise max finger strength — the key driver of hard grades'], 'max_strength'),
           D(['بولدرنج حد أقصى: ٤-٥ مسائل على مستواك الأقصى', 'Limit bouldering: 4-5 problems at your max grade'], { sets: 5, reps: '4-6 attempts', rest: '3-4min', duration: '45min', note: t('راحة كاملة بين المحاولات؛ جودة المحاولة أهم من العدد', 'Full rest between attempts; attempt quality over quantity') },
             ['تحويل القوة لحركات قصوى وتجنيد عصبي عالي', 'Turn strength into maximal moves with high neural recruitment'], 'power'),
@@ -419,7 +419,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['قدرة على المسكات الصغيرة بحركات قوية', 'Power on small holds with hard moves'], 'power'),
           D(['درلات ديناميكية: دينو ولانج لمسكة كبيرة وتثبيت (كاتش)', 'Dynamic drills: dynos and lunges to a big hold and catch'], { sets: 4, reps: '3', rest: '2min' },
             ['توقيت الدفع من الرجلين والمسك في آخر نقطة', 'Leg-drive timing and dead-point catching'], 'coordination'),
-          S(['كامبس لادرز على مسكات كبيرة (١-٣-٥)', 'Campus ladders on big rungs (1-3-5)'], { sets: 4, reps: '2', intensity: '8', basis: 'rpe', rest: '3min', note: t('فقط لو عندك سنتين تسلق منتظم على الأقل ومفيش إصابة أصابع؛ غير كده استبدلها بعقلة انفجارية', 'Only with 2+ years of consistent climbing and no finger injury; otherwise replace with explosive pull-ups') },
+          S(['كامبس لادرز على مسكات كبيرة (١-٣-٥)', 'Campus ladders on big rungs (1-3-5)'], { sets: 4, reps: '2', intensity: '8', basis: 'rpe', rest: '3min', note: t('فقط لو عندك سنتين تسلق منتظم على الأقل ولا يوجد إصابة أصابع؛ غير كده استبدلها بعقلة انفجارية', 'Only with 2+ years of consistent climbing and no finger injury; otherwise replace with explosive pull-ups') },
             ['قدرة الأصابع والسحب الانفجاري', 'Finger and explosive pulling power'], 'power'),
           S('ad_medicine_ball_chest_pass', { sets: 3, reps: '6', intensity: '8', basis: 'rpe', rest: '90s', note: t('للحيطة، كرة ٣-٤ كجم', 'Into a wall, 3-4kg ball') },
             ['قدرة دفع انفجارية للمانتل والتوازن العضلي', 'Explosive pushing for mantles and muscular balance'], 'power'),
@@ -678,7 +678,7 @@ export const PLAN_TEMPLATES_OTHER = [
           ...genWU(10),
           D('ad_vertical_jump_test', { sets: 1, reps: '3', rest: '90s' },
             ['القدرة الرأسية', 'Vertical power'], 'power'),
-          D('ad_single_leg_triple_hop_test', { sets: 1, reps: '2/leg', rest: '2min', note: t('الفرق بين الرجلين لازم يكون أقل من ١٠٪', 'Limb difference should be under 10%') },
+          D('ad_single_leg_triple_hop_test', { sets: 1, reps: '2/leg', rest: '2min', note: t('الفرق بين الرجلين يجب أن يكون أقل من ١٠٪', 'Limb difference should be under 10%') },
             ['التماثل بين الرجلين (مؤشر وقاية)', 'Limb symmetry (prevention marker)'], 'prevention'),
           D('ad_y_balance_test', { sets: 1, reps: '3/leg' },
             ['التوازن الديناميكي', 'Dynamic balance'], 'balance'),
@@ -781,7 +781,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['دوران داخلي وخارجي نشط للحوض (أساس نقل الوزن في المرجحة)', 'Active hip internal/external rotation (basis of weight shift in the swing)'], 'mobility'),
           T('ad_90_90_hip_switches', { sets: 2, reps: '8/side', rest: '20s' },
             ['الدوران الداخلي للحوض الأمامي في الفولو ثرو', 'Lead-hip internal rotation in the follow-through'], 'mobility'),
-          T('ex_thoracic_rotation', { sets: 2, reps: '10/side', rest: '20s', note: t('في وضع الركوع على رجل واحدة عشان تقفل الحوض', 'Half-kneeling to lock the pelvis') },
+          T('ex_thoracic_rotation', { sets: 2, reps: '10/side', rest: '20s', note: t('في وضع الركوع على رجل واحدة لكي تقفل الحوض', 'Half-kneeling to lock the pelvis') },
             ['دوران الصدر في الباك سوينج بدون تعويض من الظهر', 'Thoracic rotation in the backswing without lumbar compensation'], 'mobility'),
           D(['فصل الحوض عن الصدر: دوران الحوض والكتف ثابت والعكس (وضع الجولف)', 'Pelvis-thorax separation: rotate pelvis with shoulders still, then reverse (golf posture)'], { sets: 2, reps: '10/side' },
             ['التحكم في تسلسل الحركة (كينماتك سيكوانس)', 'Control of the kinematic sequence'], 'coordination'),
@@ -941,7 +941,7 @@ export const PLAN_TEMPLATES_OTHER = [
     sessionsPerWeek: 6,
     periods: [
       per('gpp',
-        'قوة عامة (مش هتكبر العضلات: تكرارات قليلة وأوزان متوسطة-عالية)، قوة القدم والكاحل، لياقة هوائية، وأساسيات الكلاس.',
+        'قوة عامة (ليست ستكبر العضلات: تكرارات قليلة وأوزان متوسطة-عالية)، قوة القدم والكاحل، لياقة هوائية، وأساسيات الكلاس.',
         'General strength (low reps, moderate-to-heavy loads — not bulk), foot and ankle strength, aerobic fitness and class fundamentals.',
         ['strength', 'aerobic', 'prevention', 'technique'],
         [
@@ -988,7 +988,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['technique', 'recovery', 'mental'],
         [
           blk('بلوك ٤ — تهدئة وعرض', 'Block 4 — Taper and performance',
-            'الحفاظ على الحدة بدون تعب، ونوم كويس وتغذية قبل العرض.',
+            'الحفاظ على الحدة بدون تعب، ونوم جيدًا وتغذية قبل العرض.',
             'Stay sharp without fatigue, with good sleep and fuelling before the show.',
             ['technique', 'recovery', 'mental'],
             [5, 4], ['taper', 'comp'],
@@ -1001,7 +1001,7 @@ export const PLAN_TEMPLATES_OTHER = [
         'Alignment, active turnout, balance and turns, and high-quality allegro.',
         ['technique', 'balance', 'coordination'], 6, 90, [
           W('إحماء على الأرض: تنشيط القدم، حركة الحوض والعمود الفقري', 'Floor warm-up: foot activation, hip and spine mobility', { duration: '10min' }),
-          D(['البار: بليه، تندو، جيتيه، روند دو جامب، فوندو، فرابيه، أداجيو، جراند باتمان', 'Barre: pliés, tendus, jetés, ronds de jambe, fondus, frappés, adage, grand battement'], { duration: '35min', note: t('تيرن آوت من الحوض مش من الركبة أو القدم', 'Turnout from the hip, not the knee or foot') },
+          D(['البار: بليه، تندو، جيتيه، روند دو جامب، فوندو، فرابيه، أداجيو، جراند باتمان', 'Barre: pliés, tendus, jetés, ronds de jambe, fondus, frappés, adage, grand battement'], { duration: '35min', note: t('تيرن آوت من الحوض ليس من الركبة أو القدم', 'Turnout from the hip, not the knee or foot') },
             ['المحاذاة والتيرن آوت النشط وقوة القدم', 'Alignment, active turnout and foot strength'], 'technique'),
           D(['السنتر: أداجيو وتوازنات (ريليفيه على رجل واحدة)', 'Centre: adage and balances (single-leg relevé)'], { duration: '10min' },
             ['توازن ثابت وتحكم في الرجل العالية', 'Static balance and control of the extended leg'], 'balance'),
@@ -1052,7 +1052,7 @@ export const PLAN_TEMPLATES_OTHER = [
           stretchCD(6, 'تهدئة: إطالة السمانة والقدم', 'Cool-down: calf and foot stretching')
         ]),
       dn_cond: ses('لياقة متقطعة خاصة بالرقص', 'Dance-specific intermittent conditioning',
-        'تحمل هوائي ولاهوائي بنفس إيقاع العرض عشان التكنيك ما يقعش آخر الرقصة.',
+        'تحمل هوائي ولاهوائي بنفس إيقاع العرض بحيث التكنيك لا يقع آخر الرقصة.',
         'Aerobic and anaerobic endurance at performance rhythm so technique holds until the end.',
         ['aerobic', 'anaerobic', 'muscular_endurance'], 7, 50, [
           ...genWU(6),
@@ -1090,7 +1090,7 @@ export const PLAN_TEMPLATES_OTHER = [
           D(['كلاس مختصر (بار ٢٠ د + قفزات)', 'Short class (20min barre + jumps)'], { duration: '30min' },
             ['تجهيز الجسم للرقصة', 'Prepare the body for the piece'], 'technique'),
           D(['بروفة الأجزاء الصعبة (تكرار ٢-٣ مرات)', 'Rehearse the difficult sections (2-3 repeats)'], { duration: '25min' },
-            ['تثبيت الأجزاء اللي فيها أخطاء', 'Clean up the sections with errors'], 'technique'),
+            ['تثبيت الأجزاء الذي فيها أخطاء', 'Clean up the sections with errors'], 'technique'),
           D(['رن ثرو كامل للعرض بالشدة الحقيقية', 'Full run-through at performance intensity'], { sets: 2, reps: '1', rest: '10min', note: t('سجل النبض والـRPE بعد كل رن', 'Log HR and RPE after each run') },
             ['تحمل العرض كامل وثبات الأداء', 'Full-piece endurance and consistency'], 'anaerobic'),
           D(['تخيل وتنفس قبل الدخول', 'Visualisation and breathing before entering'], { duration: '3min' },
@@ -1157,7 +1157,7 @@ export const PLAN_TEMPLATES_OTHER = [
             [2], ['test'],
             ['yg_assess', '', 'yg_found', '', 'yg_restore', '', '']),
           blk('بلوك ١ — أساسيات ومحاذاة', 'Block 1 — Foundations and alignment',
-            '٣ جلسات: اتنين أساسيات وواحدة استرخاء؛ الثبات ٣-٥ أنفاس.',
+            '٣ جلسات: اثنين أساسيات وواحدة استرخاء؛ الثبات ٣-٥ أنفاس.',
             '3 sessions: two foundations and one restorative; holds of 3-5 breaths.',
             ['mobility', 'balance', 'mental'],
             [3, 4, 4], ['load', 'load', 'load'],
@@ -1281,7 +1281,7 @@ export const PLAN_TEMPLATES_OTHER = [
           M('سافاسانا مع مسح الجسم (بودي سكان)', 'Savasana with body scan', { duration: '8min' })
         ]),
       yg_integ: ses('كلاس كامل ٧٥ دقيقة', 'Full 75-minute class',
-        'تطبيق كل اللي اتعلمته في كلاس متكامل بتسلسل منطقي.',
+        'تطبيق كل الذي اتعلمته في كلاس متكامل بتسلسل منطقي.',
         'Apply everything learned in a complete, logically sequenced class.',
         ['mobility', 'strength', 'balance', 'mental'], 5, 75, [
           D(['تنفس وتوجيه النية (سانكالبا)', 'Breathing and intention setting (sankalpa)'], { duration: '5min' },
@@ -1307,7 +1307,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['مرونة الخلفية وأسفل الظهر', 'Hamstring and lower-back flexibility'], 'mobility'),
           D('ad_back_scratch_shoulder_reach_test', { sets: 1, reps: '2/side' },
             ['مرونة الكتف', 'Shoulder flexibility'], 'mobility'),
-          D(['الوقوف على رجل واحدة بعين مفتوحة (ثواني، حتى ٦٠)', 'Single-leg stance eyes open (seconds, up to 60)'], { sets: 1, reps: '2/leg' },
+          D(['الوقوف على رجل واحدة بعين مفتوحة (ثوانٍ، حتى ٦٠)', 'Single-leg stance eyes open (seconds, up to 60)'], { sets: 1, reps: '2/leg' },
             ['التوازن', 'Balance'], 'balance'),
           D('ad_plank_endurance_test', { sets: 1, reps: '1' },
             ['تحمل الجذع', 'Core endurance'], 'core'),
@@ -1393,7 +1393,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['التحكم في وضع الحوض', 'Control of pelvic position'], 'core'),
           D('ad_scapular_setting', { sets: 2, reps: '8' },
             ['ثبات لوح الكتف', 'Scapular stability'], 'prevention'),
-          D(['تو تابس (Toe taps) من التيبل توب', 'Toe taps from tabletop'], { sets: 2, reps: '8/side', note: t('الحوض ما يتحركش؛ زفير مع النزول', 'Pelvis stays still; exhale as the leg lowers') },
+          D(['تو تابس (Toe taps) من التيبل توب', 'Toe taps from tabletop'], { sets: 2, reps: '8/side', note: t('الحوض لا يتحرك؛ زفير مع النزول', 'Pelvis stays still; exhale as the leg lowers') },
             ['تنشيط الجذع العميق مع حركة الرجل', 'Deep-core activation with leg movement'], 'core'),
           D('ex_glute_bridge', { sets: 2, reps: '8', name: t('كوبري بتدحرج الفقرات (سبينال أرتيكيوليشن)', 'Bridge with spinal articulation') },
             ['حركة العمود الفقري فقرة فقرة وقوة المؤخرة', 'Segmental spinal movement and glute strength'], 'mobility'),
@@ -1425,14 +1425,14 @@ export const PLAN_TEMPLATES_OTHER = [
           ml('ex_childs_pose', { sets: 1, duration: '60s' })
         ]),
       pl_mat_b: ses('مات B — الحوض والجانب بأدوات بسيطة', 'Mat B — hips and side with small props',
-        'سلسلة الرفس الجانبي، كوبري بالكورة، ثبات جانبي، وقوة الكتف بالباند.',
+        'سلسلة الرفس الجانبي، كوبري بالكرة، ثبات جانبي، وقوة الكتف بالباند.',
         'Side-kick series, ball bridge, lateral stability and banded shoulder work.',
         ['strength', 'core', 'balance'], 5, 50, [
           D(['تنفس + إمبرنت + تو تابس', 'Breathing + imprint + toe taps'], { duration: '4min' },
             ['تنشيط الجذع', 'Core activation'], 'coordination'),
           D('ad_supine_adductor_ball_squeeze', { sets: 2, reps: '10', name: t('كوبري مع ضغط كرة بين الركب', 'Bridge with ball squeeze between the knees') },
             ['المؤخرة والضامة وقاع الحوض', 'Glutes, adductors and pelvic floor'], 'strength'),
-          D(['سلسلة الرفس الجانبي: أمام/ورا، فوق/تحت، دوائر', 'Side-kick series: front/back, up/down, circles'], { sets: 1, reps: '8 each/side' },
+          D(['سلسلة الرفس الجانبي: أمام/خلف، فوق/تحت، دوائر', 'Side-kick series: front/back, up/down, circles'], { sets: 1, reps: '8 each/side' },
             ['ثبات الحوض وقوة المؤخرة الجانبية', 'Pelvic stability and lateral glute strength'], 'strength'),
           D('ad_kneeling_side_plank', { sets: 2, reps: '20s/side' },
             ['ثبات جانبي للجذع', 'Lateral core stability'], 'core'),
@@ -1448,7 +1448,7 @@ export const PLAN_TEMPLATES_OTHER = [
         'تسلسل مستمر دون وقفات طويلة مع أول تمرينات المستوى المتوسط.',
         'A continuous sequence without long pauses, with the first intermediate exercises.',
         ['core', 'strength', 'coordination'], 6, 55, [
-          D(['الهاندرد كامل (رجلين ممدودين على ٤٥° لو التحكم كويس)', 'Full Hundred (legs extended at 45 degrees if control allows)'], { sets: 1, reps: '100 pumps' },
+          D(['الهاندرد كامل (رجلين ممدودين على ٤٥° لو التحكم جيدًا)', 'Full Hundred (legs extended at 45 degrees if control allows)'], { sets: 1, reps: '100 pumps' },
             ['تحمل الجذع', 'Core endurance'], 'core'),
           D(['رول أب كامل', 'Full roll-up'], { sets: 1, reps: '6', note: t('استعمل حزام حول القدم لو محتاج مساعدة', 'Use a strap around the feet if assistance is needed') },
             ['قوة البطن وحركة العمود الفقري', 'Abdominal strength and spinal articulation'], 'core'),
@@ -1933,7 +1933,7 @@ export const PLAN_TEMPLATES_OTHER = [
     level: 'intermediate',
     title: t('لياقة الفارس — متوسط (١٢ أسبوع)', 'Rider fitness — intermediate (12 weeks)'),
     goal: t(
-      'تحسين ثبات الجذع والتوازن وتماثل الجسم عشان الفارس يقعد مستقر ويدي إشارات واضحة للحصان، مع قوة الضامة والمؤخرة، ولياقة تكفي جولة قفز أو كروس كنتري، وتقليل آلام أسفل الظهر.',
+      'تحسين ثبات الجذع والتوازن وتماثل الجسم بحيث الفارس يقعد مستقر ويدي إشارات واضحة للحصان، مع قوة الضامة والمؤخرة، ولياقة تكفي جولة قفز أو كروس كنتري، وتقليل آلام أسفل الظهر.',
       'Improve core stability, balance and body symmetry so the rider sits stable and gives clear aids, with adductor and glute strength, fitness for a jumping round or cross-country, and fewer lower-back complaints.'
     ),
     components: ['core', 'balance', 'strength', 'aerobic', 'mobility', 'coordination', 'prevention'],
@@ -2025,7 +2025,7 @@ export const PLAN_TEMPLATES_OTHER = [
           stretchCD(6)
         ]),
       eq_cond: ses('لياقة الفارس', 'Rider conditioning',
-        'قاعدة هوائية وفترات بتحاكي جولة القفز أو الكروس كنتري.',
+        'قاعدة هوائية وفترات تحاكي جولة القفز أو الكروس كنتري.',
         'Aerobic base and intervals that mimic a jumping round or cross-country.',
         ['aerobic', 'anaerobic', 'recovery'], 6, 50, [
           W('دراجة أو مشي سريع تدريجي', 'Progressive bike or brisk walk', { duration: '6min' }),
@@ -2042,7 +2042,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['mobility', 'recovery', 'prevention'], 3, 35, [
           ml('ad_90_90_hip_switches', { sets: 2, reps: '8/side' }),
           T('ad_couch_stretch', { sets: 2, duration: '60s/side' },
-            ['طول مقدمة الحوض عشان الرجل تنزل تحت الجسم', 'Hip-flexor length so the leg hangs under the body'], 'mobility'),
+            ['طول مقدمة الحوض بحيث الرجل تنزل تحت الجسم', 'Hip-flexor length so the leg hangs under the body'], 'mobility'),
           T('ex_adductor_stretch', { sets: 2, duration: '45s/side' },
             ['مرونة الضامة لقعدة أعمق', 'Adductor flexibility for a deeper seat'], 'mobility'),
           T('ad_open_book', { sets: 2, reps: '8/side', rest: '20s' },
@@ -2076,7 +2076,7 @@ export const PLAN_TEMPLATES_OTHER = [
           D(['إحماء الحصان في حلقة الإحماء', 'Warm-up ring with the horse'], { duration: '20min' },
             ['تجهيز الحصان والفارس', 'Prepare horse and rider'], 'technique'),
           D(['تنفس ٤-٦ قبل الدخول', '4-6 breathing before entering'], { duration: '2min' },
-            ['التحكم في التوتر (الحصان بيحس بيه)', 'Control nerves (the horse feels them)'], 'mental'),
+            ['التحكم في التوتر (الحصان يحس بيه)', 'Control nerves (the horse feels them)'], 'mental'),
           D(['الجولة / التست', 'The round / test'], { sets: 1, reps: '1' },
             ['أفضل أداء', 'Best performance'], 'technique'),
           stretchCD(8)
@@ -2241,12 +2241,12 @@ export const PLAN_TEMPLATES_OTHER = [
             ['مقاومة الدوران وثبات الجذع أثناء السحب', 'Anti-rotation and trunk stability during the draw'], 'core'),
           S('ex_side_plank', { sets: 3, reps: '30s/side', intensity: '7', basis: 'rpe', rest: '30s' },
             ['ثبات جانبي للجذع', 'Lateral core stability'], 'core'),
-          S('ad_grip_squeeze', { sets: 3, reps: '15', intensity: '6', basis: 'rpe', rest: '30s', note: t('يد القوس: قبضة مرتاحة مش مقفولة وقت الرمي', 'Bow hand: relaxed, not clenched, when shooting') },
+          S('ad_grip_squeeze', { sets: 3, reps: '15', intensity: '6', basis: 'rpe', rest: '30s', note: t('يد القوس: قبضة مرتاحة ليست مقفولة وقت الرمي', 'Bow hand: relaxed, not clenched, when shooting') },
             ['تحمل الساعد والأصابع (يد السحب)', 'Forearm and finger endurance (draw hand)'], 'muscular_endurance'),
           stretchCD(6)
         ]),
       ar_cond: ses('لياقة هوائية', 'Aerobic conditioning',
-        'نبض راحة أقل = ثبات تصويب أحسن، وتحمل لأيام المسابقة الطويلة.',
+        'نبض راحة أقل = ثبات تصويب أفضل، وتحمل لأيام المسابقة الطويلة.',
         'A lower resting HR means steadier aiming and endurance for long competition days.',
         ['aerobic', 'recovery'], 4, 45, [
           W('مشي سريع', 'Brisk walk', { duration: '5min' }),
@@ -2399,9 +2399,9 @@ export const PLAN_TEMPLATES_OTHER = [
             ['وضعية مريحة طبيعية بدون شد عضلي', 'A natural position without muscular strain'], 'technique'),
           D(['طلقات جافة للإحماء', 'Warm-up dry shots'], { sets: 1, reps: '10' },
             ['تجهيز الإحساس بالزناد', 'Prime the trigger feel'], 'technique'),
-          D(['رماية حية: مجموعات ١٠ طلقات', 'Live fire: series of 10 shots'], { sets: 6, reps: '10 shots', rest: '2-3min', note: t('بلوك ١: ٦٠ طلقة؛ بلوك ٢: ٨٠-١٠٠؛ اتنفس واجلس بين المجموعات', 'Block 1: 60 shots; Block 2: 80-100; breathe and sit between series') },
+          D(['رماية حية: مجموعات ١٠ طلقات', 'Live fire: series of 10 shots'], { sets: 6, reps: '10 shots', rest: '2-3min', note: t('بلوك ١: ٦٠ طلقة؛ بلوك ٢: ٨٠-١٠٠؛ تنفّس واجلس بين المجموعات', 'Block 1: 60 shots; Block 2: 80-100; breathe and sit between series') },
             ['حجم طلقات بجودة ثابتة', 'Shot volume with consistent quality'], 'technique'),
-          D(['رفض الطلقة (أبورت) لو التصويب مش ثابت بعد ٨-١٠ ث', 'Abort the shot if the hold is not settled after 8-10s'], { sets: 1, reps: 'every shot' },
+          D(['رفض الطلقة (أبورت) لو التصويب ليس ثابت بعد ٨-١٠ ث', 'Abort the shot if the hold is not settled after 8-10s'], { sets: 1, reps: 'every shot' },
             ['قرار صح بدل طلقة ضعيفة', 'A correct decision instead of a weak shot'], 'mental'),
           D(['كتابة ملاحظات كل مجموعة (إحساس الزناد، المتابعة)', 'Log notes after each series (trigger feel, follow-through)'], { sets: 1, reps: '6' },
             ['تحليل ذاتي للأخطاء', 'Self-analysis of errors'], 'tactics'),
@@ -2450,7 +2450,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['ثبات الكتف الساكن', 'Static shoulder stability'], 'prevention'),
           S('ex_wall_sit', { sets: 3, reps: '45s', intensity: '6', basis: 'rpe', rest: '45s' },
             ['تحمل الرجلين للوقوف الطويل', 'Leg endurance for long standing'], 'muscular_endurance'),
-          S('ad_grip_squeeze', { sets: 3, reps: '15', intensity: '5', basis: 'rpe', rest: '30s', note: t('مسدس: ضغط قبضة ثابت ومتوسط، مش أقصى', 'Pistol: consistent, moderate grip pressure, not maximal') },
+          S('ad_grip_squeeze', { sets: 3, reps: '15', intensity: '5', basis: 'rpe', rest: '30s', note: t('مسدس: ضغط قبضة ثابت ومتوسط، ليس أقصى', 'Pistol: consistent, moderate grip pressure, not maximal') },
             ['ثبات ضغط القبضة', 'Consistent grip pressure'], 'muscular_endurance'),
           stretchCD(6)
         ]),
@@ -2474,7 +2474,7 @@ export const PLAN_TEMPLATES_OTHER = [
         'Lower resting HR, a calmer pulse while aiming, and match endurance.',
         ['aerobic', 'recovery'], 4, 45, [
           W('مشي سريع', 'Brisk walk', { duration: '5min' }),
-          T('ad_zone_2_easy_run', { sets: 1, duration: '35min', intensity: 'Z2', basis: 'hr', note: t('أو دراجة/سباحة؛ متتمرنش شدة عالية يوم المباراة', 'Or bike/swim; no high intensity on match day') },
+          T('ad_zone_2_easy_run', { sets: 1, duration: '35min', intensity: 'Z2', basis: 'hr', note: t('أو دراجة/سباحة؛ لا تتمرن شدة عالية يوم المباراة', 'Or bike/swim; no high intensity on match day') },
             ['قاعدة هوائية ونبض أقل', 'Aerobic base and lower HR'], 'aerobic'),
           ml('ex_neck_stretch', { sets: 2, duration: '30s' }),
           breathCD(4)
@@ -2609,11 +2609,11 @@ export const PLAN_TEMPLATES_OTHER = [
         ['technique', 'balance', 'acceleration'], 5, 75, [
           ...genWU(6),
           W('تزلج خفيف على التراك مع التركيز على الإيقاع', 'Easy skating on the track focusing on rhythm', { duration: '10min' }),
-          D(['ثبات وضعية التزلج على الأرض (ركبة ١٠٠-١١٠ درجة، ظهر مايل وموازي تقريبًا)', 'Dry-land skating-position holds (knee 100-110 degrees, back near horizontal)'], { sets: 4, duration: '45s', rest: '45s', note: t('الوزن على الكعب ونص القدم، مش على الأصابع', 'Weight over heel and mid-foot, not the toes') },
-            ['تحمل الوضعية اللي تحدد طول الدفعة', 'Endurance for the position that sets push length'], 'technique'),
+          D(['ثبات وضعية التزلج على الأرض (ركبة ١٠٠-١١٠ درجة، ظهر مايل وموازي تقريبًا)', 'Dry-land skating-position holds (knee 100-110 degrees, back near horizontal)'], { sets: 4, duration: '45s', rest: '45s', note: t('الوزن على الكعب ونص القدم، ليس على الأصابع', 'Weight over heel and mid-foot, not the toes') },
+            ['تحمل الوضعية التي تحدد طول الدفعة', 'Endurance for the position that sets push length'], 'technique'),
           D(['انزلاق على رجل واحدة (سينجل ليج جلايد) مع الحفاظ على الوضعية', 'Single-leg glide holding the skating position'], { sets: 4, reps: '4 x 20m/leg', rest: '45s' },
             ['توازن فوق العجلة الواحدة وتوجيه الوزن', 'Balance over one skate and weight placement'], 'balance'),
-          D(['دفعة جانبية كاملة + رجوع الرجل تحت الجسم (سايد بوش آند ريكفري)', 'Full side push + leg recovery under the body'], { sets: 4, distance: '100m', rest: '60s', note: t('الدفعة للجنب مش لورا، والرجل ترجع قريبة من الأرض', 'Push sideways, not backwards; recover the leg low') },
+          D(['دفعة جانبية كاملة + رجوع الرجل تحت الجسم (سايد بوش آند ريكفري)', 'Full side push + leg recovery under the body'], { sets: 4, distance: '100m', rest: '60s', note: t('الدفعة للجنب ليس للخلف، والرجل ترجع قريبة من الأرض', 'Push sideways, not backwards; recover the leg low') },
             ['كفاءة الدفعة وتقليل عدد الخطوات في اللفة', 'Push efficiency and fewer strides per lap'], 'technique'),
           D(['كروس أوفر في المنحنى على دايرة في اتجاه السباق', 'Crossovers on a circle in race direction'], { sets: 4, reps: '3 laps', rest: '60s' },
             ['الحفاظ على السرعة في المنحنى بدون ما تقوم من الوضعية', 'Hold speed through the turn without rising out of position'], 'technique'),
@@ -2650,7 +2650,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['قاعدة هوائية واستشفاء أسرع بين التكرارات', 'Aerobic base and faster recovery between reps'], 'aerobic'),
           R(['فترات عتبة على التراك أو الطريق', 'Threshold intervals on track or road'], { sets: 1, reps: '4', distance: '2000m', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'active', note: t('الأسبوع ٣: ٥ تكرارات', 'Week 3: 5 reps') },
             ['رفع العتبة لسباقات المسافات والنقاط', 'Raise threshold for distance and points races'], 'threshold'),
-          D(['تزلج في مجموعة (بيلوتون): تبديل القيادة كل لفة والوقوف في الدرافت', 'Pack skating: rotate the lead every lap and sit in the draft'], { duration: '10min', note: t('مسافة نصف متر من اللي قدامك، ونفس إيقاع الدراعات', 'Half a metre behind the skater ahead, matching arm rhythm') },
+          D(['تزلج في مجموعة (بيلوتون): تبديل القيادة كل لفة والوقوف في الدرافت', 'Pack skating: rotate the lead every lap and sit in the draft'], { duration: '10min', note: t('مسافة نصف متر من الذي أمامك، ونفس إيقاع الدراعات', 'Half a metre behind the skater ahead, matching arm rhythm') },
             ['توفير الطاقة بالدرافت والأمان في المجموعة', 'Energy saving in the draft and safety in the pack'], 'tactics'),
           stretchCD(8)
         ]),
@@ -2701,7 +2701,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['نفس اتجاه وزاوية الدفعة على العجل', 'Same direction and angle as the skating push'], 'power'),
           D('ad_lateral_bound_and_stick', { sets: 3, reps: '4/side', rest: '60s' },
             ['هبوط جانبي متحكم فيه على رجل واحدة', 'Controlled single-leg lateral landing'], 'balance'),
-          D('ex_box_jump', { sets: 4, reps: '4', rest: '90s', note: t('ارتفاع يخليك تهبط في وضعية نصف سكوات مش أعمق', 'Box height that lets you land in a half squat, not deeper') },
+          D('ex_box_jump', { sets: 4, reps: '4', rest: '90s', note: t('ارتفاع يخليك تهبط في وضعية نصف سكوات ليس أعمق', 'Box height that lets you land in a half squat, not deeper') },
             ['قدرة رأسية ومعدل إنتاج القوة', 'Vertical power and rate of force development'], 'power'),
           S('ad_trap_bar_jump', { sets: 4, reps: '4', intensity: '20-30', basis: '1rm', rest: '2min', note: t('النسبة من أقصى وزن في الديدليفت بالتراب بار', 'Percentage of trap-bar deadlift 1RM') },
             ['قدرة بحمل خفيف وسرعة عالية', 'Power with light load and high velocity'], 'power'),
@@ -2840,7 +2840,7 @@ export const PLAN_TEMPLATES_OTHER = [
         ['technique', 'power', 'mental'],
         [
           blk('أسبوع التقييم والتحدي', 'Assessment and challenge week',
-            'اختبارات أول الأسبوع ونفس الكورس اللي اتقاس في الأسبوع ٤، وتحدي آخر الأسبوع.',
+            'اختبارات أول الأسبوع ونفس الكورس الذي اتقاس في الأسبوع ٤، وتحدي آخر الأسبوع.',
             'Tests early in the week on the same course measured in week 4, and a challenge at the end of the week.',
             ['technique', 'power', 'mental'],
             [5], ['test'],
@@ -2857,7 +2857,7 @@ export const PLAN_TEMPLATES_OTHER = [
           wl('ad_pogo_hop', { sets: 2, reps: '10', note: t('٢٠ لمسة خفيفة لتجهيز الكاحل', '20 light contacts to prime the ankles') }),
           D('ad_depth_drop', { sets: 4, reps: '4', rest: '60s', note: t('ارتفاع ٤٠ سم أسبوع ١ ثم ٦٠ ثم ٨٠ سم؛ هبوط صامت على مشط القدم، ركبة فوق الصباع — ١٦ لمسة', 'Height 40cm in week 1, then 60, then 80cm; quiet landing on the balls of the feet, knees over toes — 16 contacts') },
             ['امتصاص قوة الهبوط وحماية الركبة والكاحل', 'Absorb landing forces and protect knees and ankles'], 'prevention'),
-          D(['دحرجة الباركور على الكتفين: من الوقوف ثم بعد نزول ٦٠ سم', 'Parkour roll on both shoulders: from standing, then after a 60cm drop'], { sets: 3, reps: '4/side', rest: '45s', note: t('على نجيلة أو مرتبة الأول، الدحرجة على الكتف بالوراب مش على العمود الفقري', 'Grass or mats first; roll diagonally across the shoulder, never down the spine') },
+          D(['دحرجة الباركور على الكتفين: من الوقوف ثم بعد نزول ٦٠ سم', 'Parkour roll on both shoulders: from standing, then after a 60cm drop'], { sets: 3, reps: '4/side', rest: '45s', note: t('على نجيلة أو مرتبة الأول، الدحرجة على الكتف بالوراب ليس على العمود الفقري', 'Grass or mats first; roll diagonally across the shoulder, never down the spine') },
             ['تشتيت السرعة الأفقية بأمان', 'Dissipate horizontal momentum safely'], 'technique'),
           D(['بريسيجن من الثبات لخط على الأرض — ثبات ٣/٣', 'Standing precision to a line on the ground — stick 3/3'], { sets: 4, reps: '5', rest: '45s', note: t('المسافة ٧٠-٨٠٪ من أقصى برود جامب — ٢٠ لمسة', 'Distance 70-80% of max broad jump — 20 contacts') },
             ['دقة مكان الهبوط والثبات فورًا', 'Landing-spot accuracy and an immediate stick'], 'technique'),
@@ -2900,7 +2900,7 @@ export const PLAN_TEMPLATES_OTHER = [
             ['قوة رجل واحدة للسترايد والهبوط', 'Single-leg strength for strides and landings'], 'strength'),
           S('ex_nordic_hamstring_curl', { sets: 3, reps: '5', intensity: '8', basis: 'rpe', tempo: '4-0-X-0', rest: '2min' },
             ['وقاية الخلفية مع الجري والقفز', 'Hamstring protection for running and jumping'], 'prevention'),
-          S('wg_single_leg_calf_raise', { sets: 3, reps: '12/leg', intensity: '2', basis: 'rir', tempo: '2-1-3-0', rest: '60s', note: t('بدمبل في اليد الثانية لما ١٥ عدة تبقى سهلة', 'Hold a dumbbell in the opposite hand once 15 reps is easy') },
+          S('wg_single_leg_calf_raise', { sets: 3, reps: '12/leg', intensity: '2', basis: 'rir', tempo: '2-1-3-0', rest: '60s', note: t('بدمبل في اليد الثانية عندما ١٥ عدة تكون سهلة', 'Hold a dumbbell in the opposite hand once 15 reps is easy') },
             ['وتر أكيلس والسمانة لتحمل الهبوط', 'Achilles and calf capacity for landings'], 'prevention'),
           S('ad_spanish_squat', { sets: 3, reps: '45s', intensity: '7', basis: 'rpe', rest: '60s' },
             ['تحميل ثابت لوتر الرضفة', 'Isometric loading for the patellar tendon'], 'prevention'),
@@ -2918,7 +2918,7 @@ export const PLAN_TEMPLATES_OTHER = [
           wristWU(),
           S('wg_scapular_pull_up', { sets: 2, reps: '10', intensity: '6', basis: 'rpe', tempo: '1-2-1-0', rest: '45s' },
             ['تفعيل لوح الكتف قبل السحب', 'Scapular activation before pulling'], 'prevention'),
-          S('ex_pullup', { name: t('عقلة بوزن إضافي', 'Weighted pull-up'), sets: 5, reps: '3-5', intensity: '8', basis: 'rpe', tempo: '2-0-X-1', rest: '2-3min', note: t('زود ٥-١٠٪ من وزن جسمك لما تعدي ١٢ عقلة نضيفة', 'Add 5-10% of bodyweight once you pass 12 strict reps') },
+          S('ex_pullup', { name: t('عقلة بوزن إضافي', 'Weighted pull-up'), sets: 5, reps: '3-5', intensity: '8', basis: 'rpe', tempo: '2-0-X-1', rest: '2-3min', note: t('زود ٥-١٠٪ من وزن جسمك عندما تعدي ١٢ عقلة نضيفة', 'Add 5-10% of bodyweight once you pass 12 strict reps') },
             ['قوة سحب قصوى نسبة لوزن الجسم', 'Max pulling strength relative to bodyweight'], 'max_strength'),
           S(['عقلة انفجارية للصدر (تشست تو بار)', 'Explosive chest-to-bar pull-up'], { sets: 4, reps: '3', intensity: '8', basis: 'rpe', rest: '2min' },
             ['سحب سريع لطلوع الحافة', 'Fast pull to get above the ledge'], 'power'),
@@ -2996,7 +2996,7 @@ export const PLAN_TEMPLATES_OTHER = [
           wristWU(),
           D(['مراجعة سريعة: ٣ فولتات + ٣ بريسيجن + ٢ كلايم أب بجودة', 'Quick review: 3 vaults + 3 precisions + 2 climb-ups at high quality'], { duration: '10min' },
             ['تجهيز المهارات قبل الربط', 'Prime the skills before linking'], 'technique'),
-          D(['بناء خط من ٤-٦ حركات: فولت ثم بريسيجن ثم كات ليب ثم كلايم أب', 'Build a 4-6 movement line: vault, precision, cat leap, climb-up'], { sets: 6, reps: '1 run', rest: '2min', note: t('السلامة: كل حركة لازم تتثبت لوحدها ٣/٣ قبل ما تدخل الخط', 'Safety: each movement must be stuck 3/3 on its own before entering the line') },
+          D(['بناء خط من ٤-٦ حركات: فولت ثم بريسيجن ثم كات ليب ثم كلايم أب', 'Build a 4-6 movement line: vault, precision, cat leap, climb-up'], { sets: 6, reps: '1 run', rest: '2min', note: t('السلامة: كل حركة يجب أن تتثبت لوحدها ٣/٣ قبل ما تدخل الخط', 'Safety: each movement must be stuck 3/3 on its own before entering the line') },
             ['انتقالات سلسة بدون توقف', 'Smooth transitions without stopping'], 'technique'),
           R(['تكرار الخط بالتوقيت (سبيد ران قصير)', 'Timed line repeats (short speed run)'], { sets: 1, reps: '5', distance: '40-60m', intensity: '9', basis: 'rpe', rest: '3min', restType: 'walk' },
             ['سرعة وكفاءة الخط تحت التعب', 'Line speed and efficiency under fatigue'], 'anaerobic'),

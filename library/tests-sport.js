@@ -56,7 +56,7 @@ const SWIM = [
     norms: [],
     source: 'Wakayoshi K et al. (1992) Int J Sports Med 13:367-371 (critical swimming velocity); Swim Smooth CSS protocol',
     notes: L(
-      'الناتج هو زمن الـ 100 متر عند السرعة الحرجة، وده قريب من إيقاع العتبة اللي ينفع تستمر عليه حوالي 30 دقيقة. استخدمه لتحديد مناطق التدريب (مثلاً CSS +3 إلى +5 ثوانٍ للتحمل). مفيش جداول معايير رسمية؛ قارن السباح بنفسه كل 6-8 أسابيع.',
+      'الناتج هو زمن الـ 100 متر عند السرعة الحرجة، وهذا قريب من إيقاع العتبة التي ينفع تستمر عليه حوالي 30 دقيقة. استخدمه لتحديد مناطق التدريب (مثلاً CSS +3 إلى +5 ثوانٍ للتحمل). لا يوجد جداول معايير رسمية؛ قارن السباح بنفسه كل 6-8 أسابيع.',
       'The result is the 100 m time at critical speed, close to a pace sustainable for about 30 min. Use it to set training zones (e.g. CSS +3 to +5 s for aerobic sets). There are no official norm tables; compare the swimmer with themselves every 6-8 weeks.'
     )
   },
@@ -87,7 +87,7 @@ const SWIM = [
     sports: ['swimming', 'triathlon', 'water_polo'],
     measures: L('السرعة القصوى في السباحة', 'Maximal swimming speed'),
     protocol: L(
-      '1) إحماء كامل مع 2-3 تدريجات سريعة. 2) بداية بالغطس من المكعب (أو دفع من الحائط وسجل ده). 3) 50 متر أقصى سرعة بالطريقة المطلوبة. 4) سجل الزمن لأقرب 0.01 ثانية، ويفضل توقيت إلكتروني.',
+      '1) إحماء كامل مع 2-3 تدريجات سريعة. 2) بداية بالغطس من المكعب (أو دفع من الحائط وسجل هذا). 3) 50 متر أقصى سرعة بالطريقة المطلوبة. 4) سجل الزمن لأقرب 0.01 ثانية، ويفضل توقيت إلكتروني.',
       '1) Full warm-up with 2-3 fast build-ups. 2) Dive start from the block (or push start, and record which). 3) Swim 50 m all-out in the chosen stroke. 4) Record time to 0.01 s, electronic timing preferred.'
     ),
     equipment: EQ(POOL, ['مكعب بداية', 'Starting block'], WATCH),
@@ -128,7 +128,7 @@ const SWIM = [
     population: L('سباحين منافسين', 'Competitive swimmers'),
     measures: L('العتبة اللاكتيكية ومنحنى اللاكتات/النبض مع السرعة', 'Lactate threshold and lactate/heart-rate-velocity curve'),
     protocol: L(
-      '1) إحماء قياسي. 2) 7 تكرارات 200 متر حرة تبدأ كل 5 دقائق. 3) أول تكرار سهل جدًا وكل تكرار أسرع من اللي قبله بحوالي 3-5 ثواني، والسابع أقصى جهد. 4) بعد كل تكرار: قياس النبض فورًا وعينة دم للاكتات من الإصبع أو الأذن. 5) ارسم اللاكتات مقابل السرعة وحدد سرعة 4 ملي مول/لتر أو نقطة الانكسار.',
+      '1) إحماء قياسي. 2) 7 تكرارات 200 متر حرة تبدأ كل 5 دقائق. 3) أول تكرار سهل جدًا وكل تكرار أسرع من الذي قبله بحوالي 3-5 ثوانٍ، والسابع أقصى جهد. 4) بعد كل تكرار: قياس النبض فورًا وعينة دم للاكتات من الإصبع أو الأذن. 5) ارسم اللاكتات مقابل السرعة وحدد سرعة 4 ملي مول/لتر أو نقطة الانكسار.',
       '1) Standard warm-up. 2) 7 x 200 m front crawl starting every 5 min. 3) First rep very easy, each rep about 3-5 s faster than the previous, the 7th maximal. 4) After each rep record heart rate immediately and take a finger or earlobe blood lactate sample. 5) Plot lactate vs velocity and identify the speed at 4 mmol/L or the breakpoint.'
     ),
     equipment: EQ(POOL, WATCH, HRM, LACTATE),
@@ -137,7 +137,7 @@ const SWIM = [
     norms: [],
     source: 'Pyne DB, Lee H, Swanwick KM (2001) Monitoring the lactate threshold in world-ranked swimmers. Med Sci Sports Exerc 33(2):291-297',
     notes: L(
-      'النتيجة المسجلة هنا = زمن الـ 100 متر عند 4 ملي مول/لتر. لو المنحنى اتحرك يمين (سرعة أعلى عند نفس اللاكتات) يبقى التحمل الهوائي اتحسن. كرر الاختبار بنفس الحمام ونفس التوقيت من اليوم.',
+      'النتيجة المسجلة هنا = زمن الـ 100 متر عند 4 ملي مول/لتر. لو المنحنى تحرّك يمين (سرعة أعلى عند نفس اللاكتات) يكون التحمل الهوائي اتحسن. كرر الاختبار بنفس الحمام ونفس التوقيت من اليوم.',
       'The recorded result is the 100 m time at 4 mmol/L. A right shift of the curve (faster speed at the same lactate) indicates improved aerobic fitness. Repeat in the same pool and at the same time of day.'
     )
   },
@@ -177,7 +177,7 @@ const SWIM = [
     norms: [],
     source: 'Maglischo EW (2003) Swimming Fastest; national-federation squad testing practice',
     notes: L(
-      'لو زمن السحب قريب جدًا أو أسرع من السباحة الكاملة فده غالبًا بيدل على رجلين أو وضع جسم ضعيف.',
+      'لو زمن السحب قريب جدًا أو أسرع من السباحة الكاملة فده غالبًا يدل على رجلين أو وضع جسم ضعيف.',
       'If pull time is very close to or faster than full-stroke time, it usually indicates a weak kick or poor body position.'
     )
   },
@@ -188,7 +188,7 @@ const SWIM = [
     sports: ['swimming'],
     measures: L('كفاءة البداية (رد الفعل + الطيران + الانزلاق تحت الماء)', 'Start effectiveness (reaction, flight and underwater phase)'),
     protocol: L(
-      '1) علّم 15 متر من الحائط على الحارة. 2) كاميرا جانبية عند علامة الـ 15 متر. 3) بداية رسمية بإشارة. 4) الزمن من الإشارة حتى رأس السباح يعدي الـ 15 متر. 5) خد أفضل محاولة من 3 براحة كاملة.',
+      '1) علّم 15 متر من الحائط على الحارة. 2) كاميرا جانبية عند علامة الـ 15 متر. 3) بداية رسمية بإشارة. 4) الزمن من الإشارة حتى رأس السباح يعدي الـ 15 متر. 5) خذ أفضل محاولة من 3 براحة كاملة.',
       '1) Mark 15 m from the wall on the lane rope. 2) Side-on camera at the 15 m mark. 3) Official start signal. 4) Time from signal until the head passes 15 m. 5) Best of 3 trials with full rest.'
     ),
     equipment: EQ(POOL, ['مكعب بداية', 'Starting block'], ['كاميرا فيديو', 'Video camera'], WATCH),
@@ -208,7 +208,7 @@ const SWIM = [
     sports: ['water_polo'],
     measures: L('اللياقة الهوائية الخاصة بكرة الماء', 'Water-polo-specific aerobic fitness'),
     protocol: L(
-      '1) حدد مسافة المكوك حسب البروتوكول المعتمد لفريقك وثبّتها. 2) اللاعب يسبح ذهاب وعودة مع إشارات صوتية بتسرع كل مستوى. 3) لازم يلمس الخط قبل الإشارة. 4) الاختبار ينتهي لما يتأخر عن إشارتين متتاليتين. 5) سجل المستوى وعدد المكوكات.',
+      '1) حدد مسافة المكوك حسب البروتوكول المعتمد لفريقك وثبّتها. 2) اللاعب يسبح ذهاب وعودة مع إشارات صوتية تسرع كل مستوى. 3) يجب أن يلمس الخط قبل الإشارة. 4) الاختبار ينتهي عندما يتأخر عن إشارتين متتاليتين. 5) سجل المستوى وعدد المكوكات.',
       '1) Set the shuttle distance per your adopted protocol and keep it fixed. 2) The player swims back and forth to audio beeps that speed up each level. 3) The line must be reached before each beep. 4) The test ends after two consecutive missed beeps. 5) Record level and shuttles completed.'
     ),
     equipment: EQ(POOL, AUDIO, ['خطوط أو أقماع طافية للتعليم', 'Lane markers or floating markers']),
@@ -217,7 +217,7 @@ const SWIM = [
     norms: [],
     source: 'Rechichi C, Dawson B, Lawrence SR (2000) A multistage shuttle swim test to assess aerobic fitness in competitive water polo players. J Sci Med Sport 3(1):55-64',
     notes: L(
-      'أنسب من الجري لتقييم لاعب كرة الماء لأنه يشمل اللفّ والتسارع في الماء. ثبّت شكل اللفّ (بدون دفع من الحائط لو ده البروتوكول).',
+      'أنسب من الجري لتقييم لاعب كرة الماء لأنه يشمل اللفّ والتسارع في الماء. ثبّت شكل اللفّ (بدون دفع من الحائط لو هذا البروتوكول).',
       'More specific than running tests because it includes in-water turns and accelerations. Keep the turning rule fixed (e.g. no wall push-off if that is the protocol).'
     )
   },
@@ -228,7 +228,7 @@ const SWIM = [
     sports: ['water_polo'],
     measures: L('قدرة الرجلين في الماء بحركة الإيجبيتر', 'In-water leg power using the eggbeater kick'),
     protocol: L(
-      '1) اللاعب في الماء العميقة جنب حائط عليها مسطرة مدرجة. 2) يبدأ من وضع الإيجبيتر والكتفين عند سطح الماء. 3) يطلع لأقصى ارتفاع بإيد واحدة ممدودة ويلمس المسطرة. 4) خد أفضل 3 محاولات بالسنتيمتر فوق سطح الماء.',
+      '1) اللاعب في الماء العميقة جنب حائط عليها مسطرة مدرجة. 2) يبدأ من وضع الإيجبيتر والكتفين عند سطح الماء. 3) يطلع لأقصى ارتفاع بإيد واحدة ممدودة ويلمس المسطرة. 4) خذ أفضل 3 محاولات بالسنتيمتر فوق سطح الماء.',
       '1) Player in deep water next to a wall with a graduated scale. 2) Start in eggbeater position with shoulders at the surface. 3) Boost to maximum height with one arm extended, touching the scale. 4) Record best of 3 attempts in cm above the water surface.'
     ),
     equipment: EQ(['حمام عميق', 'Deep-water pool'], ['مسطرة مدرجة على الحائط أو فيديو', 'Wall-mounted scale or video']),
@@ -257,7 +257,7 @@ const SWIM = [
     norms: [],
     source: 'Ferragut C et al. (2011) Anthropometry and throwing velocity in elite water polo by specific playing positions. J Hum Kinet 27:31-44',
     notes: L(
-      'قارن حسب المركز؛ اللاعبين الأجنحة والسنتر عادة أسرع. سجل كمان دقة التصويب لأن السرعة لوحدها مش كفاية.',
+      'قارن حسب المركز؛ اللاعبين الأجنحة والسنتر عادة أسرع. سجل أيضًا دقة التصويب لأن السرعة لوحدها غير كافٍ.',
       'Compare by playing position; wings and centres are usually faster. Also record accuracy, as velocity alone is not enough.'
     )
   }
@@ -295,7 +295,7 @@ const CYC = [
     sports: ['cycling', 'triathlon'],
     measures: L('أقصى قدرة هوائية (MAP) وتقدير FTP', 'Maximal aerobic power (MAP) and FTP estimate'),
     protocol: L(
-      '1) إحماء 5-10 دقائق سهل. 2) الترينر يزود المقاومة كل دقيقة (مثلاً 20 وات/دقيقة، أو حسب برنامج Zwift/TrainerRoad). 3) كمّل حتى مش قادر تحافظ على القدرة المطلوبة. 4) سجل أفضل متوسط قدرة لدقيقة واحدة. 5) FTP ≈ 0.75 × أفضل دقيقة.',
+      '1) إحماء 5-10 دقائق سهل. 2) الترينر يزود المقاومة كل دقيقة (مثلاً 20 وات/دقيقة، أو حسب برنامج Zwift/TrainerRoad). 3) كمّل حتى ليس قادر تحافظ على القدرة المطلوبة. 4) سجل أفضل متوسط قدرة لدقيقة واحدة. 5) FTP ≈ 0.75 × أفضل دقيقة.',
       '1) 5-10 min easy warm-up. 2) Trainer increases load every minute (e.g. 20 W/min, or per the Zwift/TrainerRoad protocol). 3) Continue until the target power can no longer be held. 4) Record best 1-min average power. 5) FTP ~ 0.75 x best 1-min power.'
     ),
     equipment: EQ(['ترينر ذكي بتحكم ERG', 'Smart trainer in ERG mode'], ['تطبيق تدريب (Zwift / TrainerRoad)', 'Training app (Zwift / TrainerRoad)']),
@@ -324,7 +324,7 @@ const CYC = [
     norms: [],
     source: 'Allen H, Coggan A (2010) Training and Racing with a Power Meter - Power Profile chart',
     notes: L(
-      'في جدول كوجان قمة المستوى العالمي للرجال حوالي 7.6 وات/كجم لـ 5 دقائق (وللسيدات حوالي 6.6). قارن الـ 5 ثوانٍ والدقيقة والـ 5 دقائق والـ FTP مع بعض عشان تعرف نوع الراكب (سبرينتر، متسلق، تايم ترايل).',
+      'في جدول كوجان قمة المستوى العالمي للرجال حوالي 7.6 وات/كجم لـ 5 دقائق (وللسيدات حوالي 6.6). قارن الـ 5 ثوانٍ والدقيقة والـ 5 دقائق والـ FTP مع بعض لكي تعرف نوع الراكب (سبرينتر، متسلق، تايم ترايل).',
       'On the Coggan chart the top of world class is about 7.6 W/kg for 5 min in men (about 6.6 in women). Compare 5 s, 1 min, 5 min and FTP together to profile the rider (sprinter, climber, time-trialist).'
     )
   },
@@ -364,7 +364,7 @@ const CYC = [
     norms: [],
     source: 'Allen H, Coggan A (2010) Training and Racing with a Power Meter - Power Profile chart',
     notes: L(
-      'قمة جدول كوجان للرجال حوالي 24 وات/كجم (وللسيدات حوالي 19.4). الترس وسرعة البداية لازم يتثبتوا في كل مرة.',
+      'قمة جدول كوجان للرجال حوالي 24 وات/كجم (وللسيدات حوالي 19.4). الترس وسرعة البداية يجب أن يتثبتوا في كل مرة.',
       'The top of the Coggan chart is about 24 W/kg for men (about 19.4 for women). Keep gearing and starting speed identical each time.'
     )
   },
@@ -468,7 +468,7 @@ const ROW = [
     norms: [],
     source: 'US Rowing and collegiate rowing standard test (30 min at r20)',
     notes: L(
-      'تثبيت المعدل يجعل الاختبار يقيس قوة كل ضربة مش السرعة في الضرب. أي ضربات فوق 20 بتلغي صحة المقارنة.',
+      'تثبيت المعدل يجعل الاختبار يقيس قوة كل ضربة ليست السرعة في الضرب. أي ضربات فوق 20 تلغي صحة المقارنة.',
       'Fixing the rate makes the test measure power per stroke rather than turnover. Rating above 20 invalidates comparisons.'
     )
   },
@@ -575,7 +575,7 @@ const RUN = [
     norms: [],
     source: 'Haugen T et al. (2019) The training and development of elite sprint performance: an integration of scientific and best practice literature. Sports Med Open 5:44',
     notes: L(
-      'قارنه بأفضل 100 متر للعداء: لو الفرق بيكبر يبقى تحمل السرعة محتاج شغل. مفيد لعدائي 200 و400 متر في فترة الإعداد الخاص.',
+      'قارنه بأفضل 100 متر للعداء: لو الفرق يكبر يكون تحمل السرعة محتاج شغل. مفيد لعدائي 200 و400 متر في فترة الإعداد الخاص.',
       'Compare with the athlete\'s best 100 m: a growing gap signals a speed-endurance deficit. Useful for 200 m and 400 m runners in the specific preparation phase.'
     )
   },
@@ -607,7 +607,7 @@ const RUN = [
     sports: ['sprint', 'hurdles', 'long_jump', 'football', 'rugby'],
     measures: L('السرعة القصوى بعد التسارع', 'Maximal sprinting velocity'),
     protocol: L(
-      '1) منطقة تسارع 20-30 متر ثم منطقة قياس 30 متر ببوابتين ضوئيتين. 2) العداء يتسارع ويدخل منطقة القياس بأقصى سرعة. 3) 2-3 محاولات براحة 4-6 دقايق، خد الأفضل. 4) السرعة (م/ث) = 30 ÷ الزمن.',
+      '1) منطقة تسارع 20-30 متر ثم منطقة قياس 30 متر ببوابتين ضوئيتين. 2) العداء يتسارع ويدخل منطقة القياس بأقصى سرعة. 3) 2-3 محاولات براحة 4-6 دقائق، خذ الأفضل. 4) السرعة (م/ث) = 30 ÷ الزمن.',
       '1) 20-30 m acceleration zone then a 30 m timed zone between two timing gates. 2) Athlete accelerates and enters the timed zone at top speed. 3) 2-3 trials with 4-6 min rest; take the best. 4) Velocity (m/s) = 30 / time.'
     ),
     equipment: EQ(['بوابتين توقيت ضوئية', 'Two timing gates'], CONES, ['تراك', 'Track']),
@@ -616,7 +616,7 @@ const RUN = [
     norms: [],
     source: 'Haugen T et al. (2019) Sports Med Open 5:44; Haugen T, Buchheit M (2016) Sprint running performance monitoring. Sports Med 46:641-656',
     notes: L(
-      'عدائي 100 متر الرجال على المستوى العالمي بيوصلوا لسرعات قصوى حوالي 11.5-12.4 م/ث (يعني حوالي 2.4-2.6 ثانية لـ 30 متر). ساعة الإيقاف اليدوي مش دقيقة كفاية للمسافات دي.',
+      'عدائي 100 متر الرجال على المستوى العالمي يوصلوا لسرعات قصوى حوالي 11.5-12.4 م/ث (أي حوالي 2.4-2.6 ثانية لـ 30 متر). ساعة الإيقاف اليدوي ليس دقيقة كفاية للمسافات هذه.',
       'World-class male 100 m sprinters reach peak velocities of about 11.5-12.4 m/s (about 2.4-2.6 s over 30 m). Hand timing is not accurate enough over this distance.'
     )
   },
@@ -627,7 +627,7 @@ const RUN = [
     sports: ['sprint', 'long_jump', 'high_jump', 'hurdles'],
     measures: L('القدرة الأفقية والمرونة الارتدادية للرجلين', 'Horizontal power and reactive leg strength'),
     protocol: L(
-      '1) الوقوف خلف الخط بالقدمين. 2) دفعة بالقدمين والهبوط على رجل واحدة (حجلة)، ثم خطوة على الرجل التانية، ثم وثبة والهبوط بالقدمين في حفرة الرمل. 3) قياس المسافة من الخط لأقرب أثر. 4) أفضل 3 محاولات.',
+      '1) الوقوف خلف الخط بالقدمين. 2) دفعة بالقدمين والهبوط على رجل واحدة (حجلة)، ثم خطوة على الرجل الثانية، ثم وثبة والهبوط بالقدمين في حفرة الرمل. 3) قياس المسافة من الخط لأقرب أثر. 4) أفضل 3 محاولات.',
       '1) Stand behind the line with both feet. 2) Two-foot take-off landing on one foot (hop), a step onto the other foot, then a jump landing on both feet in the sand pit. 3) Measure from the line to the nearest mark. 4) Best of 3 attempts.'
     ),
     equipment: EQ(['حفرة رمل', 'Sand pit'], TAPE),
@@ -636,7 +636,7 @@ const RUN = [
     norms: [],
     source: 'Mackala K, Fostiak M, Kowalski K (2015) Selected determinants of acceleration in the 100 m sprint. J Hum Kinet 45:135-148',
     notes: L(
-      'مرتبط بقوة التسارع في العدو والوثب. سجل النتيجة نسبة لطول الجسم كمان لو هتقارن ناشئين.',
+      'مرتبط بقوة التسارع في العدو والوثب. سجل النتيجة نسبة لطول الجسم أيضًا لو ستقارن ناشئين.',
       'Related to sprint acceleration and jumping. Also express it relative to height when comparing youth athletes.'
     )
   },
@@ -656,7 +656,7 @@ const RUN = [
     norms: [],
     source: 'Hudgins B, Scharfenberg J, Triplett NT, McBride JM (2013) Relationship between jumping ability and running performance in events of varying distance. J Strength Cond Res 27(3):563-567',
     notes: L(
-      'ارتبط في الدراسات بأداء العدو والمسافات المتوسطة. سطح الجري لازم يكون واحد في كل مرة.',
+      'ارتبط في الدراسات بأداء العدو والمسافات المتوسطة. سطح الجري يجب أن يكون واحد في كل مرة.',
       'Linked in research to sprint and middle-distance performance. Use the same surface every time.'
     )
   },
@@ -731,7 +731,7 @@ const TEAM = [
     sports: ['football', 'basketball', 'handball', 'rugby', 'futsal', 'hockey'],
     measures: L('السرعة الهوائية المتقطعة القصوى (VIFT) مع تغيير الاتجاه', 'Maximal intermittent running velocity (VIFT) including changes of direction'),
     protocol: L(
-      '1) مسار 40 متر مع منطقة 3 متر عند الطرفين والنص. 2) جري 30 ثانية ذهاب وعودة على إيقاع الصافرة، ثم 15 ثانية مشي للخط التالي. 3) البداية 8 كم/س وتزيد 0.5 كم/س كل مرحلة. 4) الاختبار ينتهي لما اللاعب ما يوصلش لمنطقة الـ 3 متر 3 مرات متتالية. 5) VIFT = سرعة آخر مرحلة مكتملة.',
+      '1) مسار 40 متر مع منطقة 3 متر عند الطرفين والنص. 2) جري 30 ثانية ذهاب وعودة على إيقاع الصافرة، ثم 15 ثانية مشي للخط التالي. 3) البداية 8 كم/س وتزيد 0.5 كم/س كل مرحلة. 4) الاختبار ينتهي عندما اللاعب لا يوصل لمنطقة الـ 3 متر 3 مرات متتالية. 5) VIFT = سرعة آخر مرحلة مكتملة.',
       '1) 40 m course with 3 m zones at each end and the middle. 2) Run 30 s back and forth to the beeps, then walk 15 s to the next line. 3) Start at 8 km/h, +0.5 km/h each stage. 4) Test ends when the player fails to reach the 3 m zone on three consecutive beeps. 5) VIFT = speed of the last completed stage.'
     ),
     equipment: EQ(CONES, AUDIO, TAPE),
@@ -811,7 +811,7 @@ const TEAM = [
     sports: ['football', 'futsal'],
     measures: L('دقة وسرعة التمرير تحت ضغط الوقت والقرار', 'Passing speed and accuracy under time and decision pressure'),
     protocol: L(
-      '1) جهّز الملعب بالمقاسات الموجودة في البروتوكول: مستطيل تمرير و4 بنشات أهداف ملونة. 2) اللاعب يمرر 16 تمريرة (8 قصيرة و8 طويلة) بترتيب عشوائي بيقوله المُختبر. 3) الزمن من أول تمريرة حتى لمس آخر كرة للهدف. 4) تُضاف ثوانٍ عقوبة (مثلاً: 5 ثوانٍ للكرة اللي تفوت البنش أو تروح لهدف غلط، 3 ثوانٍ لو ما لمستش منطقة الهدف، 2 ثانية للمس الكرة باليد أو التمرير من برا المنطقة، ثانية لكل ثانية فوق 43 ثانية)، وتُخصم ثانية لو الكرة لمست الشريط اللي في نصف الهدف. 5) النتيجة = الزمن + العقوبات.',
+      '1) جهّز الملعب بالمقاسات الموجودة في البروتوكول: مستطيل تمرير و4 بنشات أهداف ملونة. 2) اللاعب يمرر 16 تمريرة (8 قصيرة و8 طويلة) بترتيب عشوائي بيقوله المُختبر. 3) الزمن من أول تمريرة حتى لمس آخر كرة للهدف. 4) تُضاف ثوانٍ عقوبة (مثلاً: 5 ثوانٍ للكرة التي تفوت البنش أو تروح لهدف غلط، 3 ثوانٍ لو ما لمستش منطقة الهدف، 2 ثانية للمس الكرة باليد أو التمرير من خارج المنطقة، ثانية لكل ثانية فوق 43 ثانية)، وتُخصم ثانية لو الكرة لمست الشريط الذي في نصف الهدف. 5) النتيجة = الزمن + العقوبات.',
       '1) Set up to the protocol dimensions: a passing area and four coloured target benches. 2) Player performs 16 passes (8 short, 8 long) in a random order called by the tester. 3) Time from the first pass until the last ball hits a target. 4) Add penalty seconds (e.g. 5 s for missing the bench or hitting the wrong one, 3 s for missing the target area, 2 s for handling the ball or passing outside the zone, 1 s per second over 43 s) and subtract 1 s for hitting the central target strip. 5) Score = time + penalties.'
     ),
     equipment: EQ(['4 بنشات أهداف أو ألواح ملونة', 'Four target benches or coloured boards'], CONES, WATCH, ['كور مقاس 5', 'Size 5 balls']),
@@ -900,7 +900,7 @@ const TEAM = [
     norms: [],
     source: 'Sheppard JM et al. (2008) Relative importance of strength, power, and anthropometric measures to jump performance of elite volleyball players. J Strength Cond Res 22(3):758-765; FIVB player spike/block reach records',
     notes: L(
-      'الاتحاد الدولي FIVB بينشر ارتفاع الضربة والصد للاعبين الدوليين. كمرجع تقريبي: رجال المستوى الدولي غالبًا 330-365 سم، والسيدات 290-320 سم. سجل الوصول والوثب الصافي الاتنين.',
+      'الاتحاد الدولي FIVB بينشر ارتفاع الضربة والصد للاعبين الدوليين. كمرجع تقريبي: رجال المستوى الدولي غالبًا 330-365 سم، والسيدات 290-320 سم. سجل الوصول والوثب الصافي الاثنين.',
       'FIVB publishes spike and block reach for international players. As a rough reference, international men are commonly 330-365 cm and women 290-320 cm. Record both reach and net jump height.'
     )
   },
@@ -911,7 +911,7 @@ const TEAM = [
     sports: ['volleyball'],
     measures: L('أقصى ارتفاع وصول بالإيدين في حائط الصد', 'Maximal two-hand reach in a block jump'),
     protocol: L(
-      '1) الوقوف والإيدين أمام الكتف مثل وضع الصد. 2) وثبة من الثبات (مع ثني سريع) ولمس أعلى نقطة بالإيدين الاتنين. 3) أفضل 3 محاولات. 4) سجل ارتفاع الوصول والوثب الصافي.',
+      '1) الوقوف والإيدين أمام الكتف مثل وضع الصد. 2) وثبة من الثبات (مع ثني سريع) ولمس أعلى نقطة بالإيدين الاثنين. 3) أفضل 3 محاولات. 4) سجل ارتفاع الوصول والوثب الصافي.',
       '1) Stand with hands in front of the shoulders in a blocking stance. 2) Countermovement jump without steps, reaching as high as possible with both hands. 3) Best of 3 attempts. 4) Record reach height and net jump.'
     ),
     equipment: EQ(['جهاز Vertec أو حائط مدرجة', 'Vertec or graduated wall'], TAPE),
@@ -920,7 +920,7 @@ const TEAM = [
     norms: [],
     source: 'Sheppard JM et al. (2008) J Strength Cond Res 22(3):758-765; FIVB player block-reach records',
     notes: L(
-      'ممكن كمان تعمل نسخة بخطوة جانبية (slide/cross-over) قبل الصد لأنها أقرب للمباراة. عادة الصد أقل من الضرب بحوالي 15-25 سم.',
+      'ممكن أيضًا تعمل نسخة بخطوة جانبية (slide/cross-over) قبل الصد لأنها أقرب للمباراة. عادة الصد أقل من الضرب بحوالي 15-25 سم.',
       'You can add a side-step (slide or cross-over) version, which is closer to match play. Block reach is usually about 15-25 cm lower than spike reach.'
     )
   },
@@ -980,7 +980,7 @@ const TEAM = [
     norms: [],
     source: 'Used in Australian rugby league, Australian football and Australian Defence Force physical assessment; e.g. Gabbett TJ, rugby league fitness studies (J Sci Med Sport, J Strength Cond Res)',
     notes: L(
-      'اختبار بسيط ومكلفش، لكن النتيجة تتأثر كثير بمهارة اللفّ وطول المكوك، فما تقارنش بين نسخ مختلفة.',
+      'اختبار بسيط ومكلفش، لكن النتيجة تتأثر كثير بمهارة اللفّ وطول المكوك، فما لا تقارن بين نسخ مختلفة.',
       'Simple and cheap, but results depend heavily on turning skill and shuttle length, so do not compare different versions.'
     )
   },
@@ -1075,7 +1075,7 @@ const RACKET = [
     sports: ['tennis', 'padel'],
     measures: L('التحمل الخاص بالتنس مع حركة جانبية وضربات وهمية', 'Tennis-specific endurance with lateral movement and shadow strokes'),
     protocol: L(
-      '1) اللاعب في نصف خط القاعدة ومعاه المضرب. 2) مع الإشارة الصوتية يتحرك جانبيًا لعلامة على اليمين أو الشمال ويعمل ضربة وهمية (فورهاند/باكهاند) ويرجع للنص. 3) الإيقاع يزيد كل مستوى. 4) الاختبار ينتهي لما يتأخر عن الإشارة مرتين متتاليتين أو يوقف. 5) سجل آخر مستوى مكتمل.',
+      '1) اللاعب في نصف خط القاعدة ومعاه المضرب. 2) مع الإشارة الصوتية يتحرك جانبيًا لعلامة على اليمين أو الشمال ويعمل ضربة وهمية (فورهاند/باكهاند) ويرجع للنص. 3) الإيقاع يزيد كل مستوى. 4) الاختبار ينتهي عندما يتأخر عن الإشارة مرتين متتاليتين أو يوقف. 5) سجل آخر مستوى مكتمل.',
       '1) Player at the centre of the baseline holding a racket. 2) On each audio signal, move sideways to a marker on the right or left, play a shadow forehand or backhand and return to the centre. 3) Tempo increases each level. 4) Test ends after two consecutive late arrivals or voluntary stop. 5) Record the last completed level.'
     ),
     equipment: EQ(['ملعب تنس', 'Tennis court'], ['مضرب', 'Racket'], AUDIO, HRM),
@@ -1095,7 +1095,7 @@ const RACKET = [
     sports: ['tennis', 'padel'],
     measures: L('الرشاقة وتغيير الاتجاه في مساحة الملعب', 'Agility and change of direction across the court'),
     protocol: L(
-      '1) حط مضرب أو صندوق عند نصف خط القاعدة. 2) 5 كور عند: تقاطع خط القاعدة مع خط الفردي يمين وشمال، تقاطع خط الإرسال مع خط الفردي يمين وشمال، ونص خط الإرسال. 3) من الإشارة يجيب الكور واحدة واحدة ويحطها على المضرب. 4) الزمن من البداية حتى آخر كرة. 5) أفضل محاولتين.',
+      '1) ضع مضرب أو صندوق عند نصف خط القاعدة. 2) 5 كور عند: تقاطع خط القاعدة مع خط الفردي يمين وشمال، تقاطع خط الإرسال مع خط الفردي يمين وشمال، ونص خط الإرسال. 3) من الإشارة يجيب الكور واحدة واحدة ويحطها على المضرب. 4) الزمن من البداية حتى آخر كرة. 5) أفضل محاولتين.',
       '1) Place a racket or box at the centre mark of the baseline. 2) Place 5 balls at: both baseline/singles-sideline corners, both service-line/singles-sideline intersections, and the centre of the service line. 3) On the signal, retrieve the balls one at a time and place each on the racket. 4) Time from start until the last ball is placed. 5) Best of two trials.'
     ),
     equipment: EQ(['ملعب تنس', 'Tennis court'], ['5 كور تنس', '5 tennis balls'], ['مضرب أو صندوق', 'Racket or box'], WATCH),
@@ -1124,7 +1124,7 @@ const RACKET = [
     norms: [],
     source: 'Fernandez-Fernandez J, Ulbricht A, Ferrauti A (2014) Br J Sports Med 48:i22-i31',
     notes: L(
-      'السرعة لازم تتقيم مع نسبة الدخول؛ سرعة عالية بنسبة دخول ضعيفة مش ميزة. متابعة مفيدة بعد برامج القوة والقدرة للكتف والجذع.',
+      'السرعة يجب أن تتقيم مع نسبة الدخول؛ سرعة عالية بنسبة دخول ضعيفة ليست ميزة. متابعة مفيدة بعد برامج القوة والقدرة للكتف والجذع.',
       'Assess speed together with serve percentage; high speed with a poor percentage is not an asset. Useful for tracking shoulder and trunk power programmes.'
     )
   },
@@ -1144,7 +1144,7 @@ const RACKET = [
     norms: [],
     source: 'Phomsoupha M, Laffaye G (2015) The science of badminton: game characteristics, anthropometry, physiology, visual fitness and biomechanics. Sports Med 45(4):473-495; Chin MK et al. (1995) Br J Sports Med 29(3):153-157',
     notes: L(
-      'النسخة بالإشارات الضوئية العشوائية تضيف عنصر الإدراك ورد الفعل. ثبّت عدد اللمسات والترتيب علشان المقارنة.',
+      'النسخة بالإشارات الضوئية العشوائية تضيف عنصر الإدراك ورد الفعل. ثبّت عدد اللمسات والترتيب من أجل المقارنة.',
       'The random light-cue version adds perception and reaction. Keep the number of touches and the order fixed for comparisons.'
     )
   },
@@ -1175,7 +1175,7 @@ const RACKET = [
     sports: ['squash'],
     measures: L('اللياقة الهوائية الخاصة بالاسكواش', 'Squash-specific aerobic fitness'),
     protocol: L(
-      '1) اللاعب في الـ T ومعاه المضرب. 2) مع كل إشارة (صوت أو ضوء) يتحرك لواحدة من 6 زوايا (أمامي، نص، خلفي يمين وشمال)، يعمل ضربة وهمية ويرجع للـ T. 3) الفترة بين الإشارات بتقل كل مستوى. 4) الاختبار ينتهي عند التأخر المتكرر أو الإرهاق؛ سجل المستوى.',
+      '1) اللاعب في الـ T ومعاه المضرب. 2) مع كل إشارة (صوت أو ضوء) يتحرك لواحدة من 6 زوايا (أمامي، نصف، خلفي يمين وشمال)، يعمل ضربة وهمية ويرجع للـ T. 3) الفترة بين الإشارات تقل كل مستوى. 4) الاختبار ينتهي عند التأخر المتكرر أو الإرهاق؛ سجل المستوى.',
       '1) Player on the T with a racket. 2) On each cue (sound or light) move to one of 6 corners (front, middle, back on each side), play a shadow stroke and return to the T. 3) Interval between cues shortens each level. 4) Test ends on repeated late arrival or exhaustion; record the level.'
     ),
     equipment: EQ(['ملعب اسكواش', 'Squash court'], ['مضرب', 'Racket'], AUDIO, HRM),
@@ -1184,7 +1184,7 @@ const RACKET = [
     norms: [],
     source: 'Girard O et al. (2005) Specific incremental test in elite squash players. Br J Sports Med 39:921-926',
     notes: L(
-      'في الدراسة الأصلية VO2max في الاختبار ده كان مشابه لاختبار السير المتحرك، مع استجابة أقرب لطبيعة اللعبة.',
+      'في الدراسة الأصلية VO2max في الاختبار هذا كان مشابه لاختبار السير المتحرك، مع استجابة أقرب لطبيعة اللعبة.',
       'In the original study, VO2max reached in this test was similar to treadmill testing, with a response closer to match demands.'
     )
   },
@@ -1253,7 +1253,7 @@ const COMBAT = [
     ],
     source: 'Sterkowicz S (1995) Special Judo Fitness Test; Franchini E, Del Vecchio FB, Sterkowicz S (2009) A special judo fitness test classificatory table. Arch Budo 5:127-129',
     notes: L(
-      'المؤشر الأقل = لياقة أفضل. التصنيف الأصلي: ممتاز ≤ 11.73، جيد 11.74-13.03، متوسط 13.04-13.94، ضعيف 13.95-14.84، ضعيف جدًا ≥ 14.85. سجل كمان عدد الرميات الكلي ونبض بعد دقيقة لأن كل واحد بيوضح جانب مختلف.',
+      'المؤشر الأقل = لياقة أفضل. التصنيف الأصلي: ممتاز ≤ 11.73، جيد 11.74-13.03، متوسط 13.04-13.94، ضعيف 13.95-14.84، ضعيف جدًا ≥ 14.85. سجل أيضًا عدد الرميات الكلي ونبض بعد دقيقة لأن كل واحد بيوضح جانب مختلف.',
       'Lower index = better fitness. Original classes: excellent <= 11.73, good 11.74-13.03, average 13.04-13.94, poor 13.95-14.84, very poor >= 14.85. Also record total throws and 1-min HR, as each shows a different aspect.'
     )
   },
@@ -1264,7 +1264,7 @@ const COMBAT = [
     sports: ['judo', 'wrestling', 'mma'],
     measures: L('تحمل قبضة الجي والذراعين الثابت', 'Isometric gi-grip and arm endurance'),
     protocol: L(
-      '1) جاكيت جودو ملفوف على بار عقلة. 2) اللاعب يمسك الجي بالإيدين ويطلع حتى الذقن فوق مستوى الإيدين (الكوع مثني). 3) يثبت أطول وقت ممكن. 4) الوقت يقف لما الذقن ينزل تحت مستوى الإيدين.',
+      '1) جاكيت جودو ملفوف على بار عقلة. 2) اللاعب يمسك الجي بالإيدين ويطلع حتى الذقن فوق مستوى الإيدين (الكوع مثني). 3) يثبت أطول وقت ممكن. 4) الوقت يقف عندما الذقن ينزل تحت مستوى الإيدين.',
       '1) A judo jacket wrapped over a pull-up bar. 2) Athlete grips the gi with both hands and pulls up until the chin is above the hands (elbows flexed). 3) Hold as long as possible. 4) Time stops when the chin drops below the hands.'
     ),
     equipment: EQ(['بار عقلة', 'Pull-up bar'], ['جاكيت جودو', 'Judogi jacket'], WATCH),
@@ -1344,7 +1344,7 @@ const COMBAT = [
     sports: ['karate'],
     measures: L('التحمل الخاص بالكاراتيه (كوميتيه)', 'Karate-specific (kumite) endurance'),
     protocol: L(
-      '1) كيس ملاكمة بارتفاع مناسب. 2) مجموعات متدرجة من تقنيات الكاراتيه (كيزامي زوكي، جياكو زوكي، ماواشي جيري) على إيقاع صوتي. 3) مدة المجهود تزيد تدريجيًا مع فترات راحة قصيرة. 4) الاختبار ينتهي لما اللاعب ما يقدرش يكمل الإيقاع. 5) سجل الزمن الكلي حتى الإرهاق.',
+      '1) كيس ملاكمة بارتفاع مناسب. 2) مجموعات متدرجة من تقنيات الكاراتيه (كيزامي زوكي، جياكو زوكي، ماواشي جيري) على إيقاع صوتي. 3) مدة المجهود تزيد تدريجيًا مع فترات راحة قصيرة. 4) الاختبار ينتهي عندما اللاعب لا يقدر يكمل الإيقاع. 5) سجل الزمن الكلي حتى الإرهاق.',
       '1) Punch bag at a suitable height. 2) Progressive sets of karate techniques (kizami-zuki, gyaku-zuki, mawashi-geri) to an audio signal. 3) Work duration increases progressively with short rests. 4) Test ends when the athlete cannot keep the pace. 5) Record total time to exhaustion.'
     ),
     equipment: EQ(['كيس ملاكمة', 'Punch bag'], AUDIO, HRM),
@@ -1373,7 +1373,7 @@ const COMBAT = [
     norms: [],
     source: 'Smith MS (2006) Physiological profile of senior and junior England international amateur boxers. J Sports Sci Med 5(CSSI):74-89; Chaabene H et al. (2015) Amateur boxing: physical and physiological attributes. Sports Med 45(3):337-352',
     notes: L(
-      'انخفاض عدد اللكمات من الدقيقة الأولى للتالتة مؤشر للتعب. لو فيه حساسات قوة، سجل القوة كمان لأن العدد لوحده ممكن يشجع على لكمات خفيفة.',
+      'انخفاض عدد اللكمات من الدقيقة الأولى للتالتة مؤشر للتعب. لو فيه حساسات قوة، سجل القوة أيضًا لأن العدد لوحده ممكن يشجع على لكمات خفيفة.',
       'A drop in punches from minute one to minute three indicates fatigue. If force sensors are available, record force too, as counts alone can encourage light punches.'
     )
   },
@@ -1413,7 +1413,7 @@ const COMBAT = [
     norms: [],
     source: 'Chaabene H et al. (2017) Physical and physiological attributes of wrestlers: an update. J Strength Cond Res 31(5):1411-1442',
     notes: L(
-      'مفيش بروتوكول دولي موحد؛ ثبّت وزن الدمية ونوع الرمية وقارن اللاعب بنفسه. ممكن تحسب مؤشر مثل SJFT (نبض ÷ رميات).',
+      'لا يوجد بروتوكول دولي موحد؛ ثبّت وزن الدمية ونوع الرمية وقارن اللاعب بنفسه. ممكن تحسب مؤشر مثل SJFT (نبض ÷ رميات).',
       'There is no single international protocol; fix dummy mass and throw type and compare athletes with themselves. An SJFT-like index (HR / throws) can be calculated.'
     )
   },
@@ -1477,7 +1477,7 @@ const CF = (id, ar, en, wodAr, wodEn, unit, better, category, tiersAr, tiersEn, 
   norms: [],
   source: CF_SOURCE,
   notes: L(
-    'مستويات تقريبية منشورة في مواقع البنشمارك (Rx): ' + tiersAr + ' دي مش جداول علمية رسمية؛ الأهم مقارنة اللاعب بنفسه وبنفس المعايير.',
+    'مستويات تقريبية منشورة في مواقع البنشمارك (Rx): ' + tiersAr + ' هذه ليس جداول علمية رسمية؛ الأهم مقارنة اللاعب بنفسه وبنفس المعايير.',
     'Approximate tiers published by benchmark databases (Rx): ' + tiersEn + ' These are not formal scientific norms; the key comparison is the athlete against themselves under the same standards.'
   )
 });
@@ -1487,28 +1487,28 @@ const CROSSFIT = [
     '21-15-9 تكرار: ثراستر 43/29 كجم (95/65 رطل) + عقلة، في أسرع وقت.',
     '21-15-9 reps of thrusters 43/29 kg (95/65 lb) and pull-ups, for time.',
     's', 'lower', 'anaerobic',
-    'نخبة أقل من 3 دقايق، متقدم حوالي 3-5 دقايق، متوسط حوالي 5-8 دقايق، مبتدئ أكثر من 8 دقائق.',
+    'نخبة أقل من 3 دقائق، متقدم حوالي 3-5 دقائق، متوسط حوالي 5-8 دقائق، مبتدئ أكثر من 8 دقائق.',
     'elite under 3 min, advanced about 3-5 min, intermediate about 5-8 min, beginner over 8 min.',
     [['بار وأوزان', 'Barbell and plates'], ['بار عقلة', 'Pull-up bar']]),
   CF('ts_cf_grace', 'جريس (Grace)', 'Grace',
     '30 كلين آند جيرك بوزن 61/43 كجم (135/95 رطل) في أسرع وقت.',
     '30 clean and jerks at 61/43 kg (135/95 lb), for time.',
     's', 'lower', 'anaerobic',
-    'نخبة أقل من دقيقتين، متقدم حوالي 2-3 دقايق، متوسط حوالي 3-5 دقايق، مبتدئ أكثر من 6 دقائق.',
+    'نخبة أقل من دقيقتين، متقدم حوالي 2-3 دقائق، متوسط حوالي 3-5 دقائق، مبتدئ أكثر من 6 دقائق.',
     'elite under 2 min, advanced about 2-3 min, intermediate about 3-5 min, beginner over 6 min.',
     [['بار وأوزان', 'Barbell and plates']]),
   CF('ts_cf_helen', 'هيلين (Helen)', 'Helen',
     '3 جولات: جري 400 متر + 21 كيتل بل سوينج 24/16 كجم + 12 عقلة، في أسرع وقت.',
     '3 rounds of 400 m run, 21 kettlebell swings 24/16 kg and 12 pull-ups, for time.',
     's', 'lower', 'aerobic',
-    'نخبة أقل من 8 دقايق، متقدم حوالي 8-10 دقايق، متوسط حوالي 10-13 دقيقة، مبتدئ أكثر من 14 دقيقة.',
+    'نخبة أقل من 8 دقائق، متقدم حوالي 8-10 دقائق، متوسط حوالي 10-13 دقيقة، مبتدئ أكثر من 14 دقيقة.',
     'elite under 8 min, advanced about 8-10 min, intermediate about 10-13 min, beginner over 14 min.',
     [['كيتل بل', 'Kettlebell'], ['بار عقلة', 'Pull-up bar']]),
   CF('ts_cf_cindy', 'سيندي (Cindy)', 'Cindy',
     'أكبر عدد جولات في 20 دقيقة (AMRAP): 5 عقلة + 10 ضغط + 15 سكوات بوزن الجسم.',
     'As many rounds as possible in 20 min of 5 pull-ups, 10 push-ups and 15 air squats.',
     'reps', 'higher', 'muscular_endurance',
-    'نخبة 25 جولة أو أكتر، متقدم حوالي 20-24، متوسط حوالي 13-19، مبتدئ أقل من 12 (النتيجة = عدد الجولات).',
+    'نخبة 25 جولة أو أكثر، متقدم حوالي 20-24، متوسط حوالي 13-19، مبتدئ أقل من 12 (النتيجة = عدد الجولات).',
     'elite 25+ rounds, advanced about 20-24, intermediate about 13-19, beginner under 12 (score = rounds).',
     [['بار عقلة', 'Pull-up bar']]),
   CF('ts_cf_murph', 'مِرف (Murph)', 'Murph',
@@ -1522,28 +1522,28 @@ const CROSSFIT = [
     '21-15-9 تكرار: ديدلفت 102/70 كجم (225/155 رطل) + ضغط بالوقوف على اليدين (HSPU)، في أسرع وقت.',
     '21-15-9 reps of deadlifts 102/70 kg (225/155 lb) and handstand push-ups, for time.',
     's', 'lower', 'strength',
-    'نخبة أقل من 3 دقايق، متقدم حوالي 3-5 دقايق، متوسط حوالي 5-8 دقايق، مبتدئ أكثر من 10 دقائق.',
+    'نخبة أقل من 3 دقائق، متقدم حوالي 3-5 دقائق، متوسط حوالي 5-8 دقائق، مبتدئ أكثر من 10 دقائق.',
     'elite under 3 min, advanced about 3-5 min, intermediate about 5-8 min, beginner over 10 min.',
     [['بار وأوزان', 'Barbell and plates'], ['حائط ومرتبة للرأس', 'Wall and head mat']]),
   CF('ts_cf_isabel', 'إيزابيل (Isabel)', 'Isabel',
     '30 سناتش بوزن 61/43 كجم (135/95 رطل) في أسرع وقت.',
     '30 snatches at 61/43 kg (135/95 lb), for time.',
     's', 'lower', 'power',
-    'نخبة أقل من دقيقتين، متقدم حوالي 2-3 دقايق، متوسط حوالي 3-5 دقايق، مبتدئ أكثر من 6 دقائق.',
+    'نخبة أقل من دقيقتين، متقدم حوالي 2-3 دقائق، متوسط حوالي 3-5 دقائق، مبتدئ أكثر من 6 دقائق.',
     'elite under 2 min, advanced about 2-3 min, intermediate about 3-5 min, beginner over 6 min.',
     [['بار وأوزان', 'Barbell and plates']]),
   CF('ts_cf_annie', 'آني (Annie)', 'Annie',
     '50-40-30-20-10 تكرار: نط حبل دبل أندر + سيت أب (AbMat)، في أسرع وقت.',
     '50-40-30-20-10 reps of double-unders and AbMat sit-ups, for time.',
     's', 'lower', 'muscular_endurance',
-    'نخبة أقل من 7 دقايق، متقدم حوالي 7-9 دقايق، متوسط حوالي 9-12 دقيقة، مبتدئ أكثر من 13 دقيقة.',
+    'نخبة أقل من 7 دقائق، متقدم حوالي 7-9 دقائق، متوسط حوالي 9-12 دقيقة، مبتدئ أكثر من 13 دقيقة.',
     'elite under 7 min, advanced about 7-9 min, intermediate about 9-12 min, beginner over 13 min.',
     [['حبل نط سريع', 'Speed rope'], ['مخدة بطن AbMat', 'AbMat']]),
   CF('ts_cf_karen', 'كارين (Karen)', 'Karen',
     '150 رمية كرة حائط (Wall ball) بكرة 9/6 كجم (20/14 رطل) لهدف 3/2.7 متر (10/9 قدم)، في أسرع وقت.',
     '150 wall-ball shots with a 9/6 kg (20/14 lb) ball to a 3/2.7 m (10/9 ft) target, for time.',
     's', 'lower', 'muscular_endurance',
-    'نخبة أقل من 6 دقايق، متقدم حوالي 6-8 دقايق، متوسط حوالي 8-11 دقيقة، مبتدئ أكثر من 12 دقيقة.',
+    'نخبة أقل من 6 دقائق، متقدم حوالي 6-8 دقائق، متوسط حوالي 8-11 دقيقة، مبتدئ أكثر من 12 دقيقة.',
     'elite under 6 min, advanced about 6-8 min, intermediate about 8-11 min, beginner over 12 min.',
     [['كرة حائط', 'Wall ball'], ['هدف على الحائط', 'Wall target']])
 ];
@@ -1566,7 +1566,7 @@ const HYROX = [
     norms: [],
     source: HYROX_SRC,
     notes: L(
-      'أوزان فئة Open: دفع الزلاجة 152 كجم رجال / 102 كجم سيدات (شامل الزلاجة)، سحب 103/78 كجم، فارمرز 2×24 / 2×16 كجم، شنطة رمل 20/10 كجم، كرة حائط 6 كجم لـ 3 متر / 4 كجم لـ 2.7 متر؛ فئة Pro أتقل. أسرع الرجال المحترفين حوالي 53-58 دقيقة والسيدات حوالي 56-62 دقيقة، وأغلب المشاركين في Open بيخلصوا بين ساعة وربع وساعتين. راجع الـ Rulebook الحالي لأن الأوزان ممكن تتغير.',
+      'أوزان فئة Open: دفع الزلاجة 152 كجم رجال / 102 كجم سيدات (شامل الزلاجة)، سحب 103/78 كجم، فارمرز 2×24 / 2×16 كجم، شنطة رمل 20/10 كجم، كرة حائط 6 كجم لـ 3 متر / 4 كجم لـ 2.7 متر؛ فئة Pro أتقل. أسرع الرجال المحترفين حوالي 53-58 دقيقة والسيدات حوالي 56-62 دقيقة، وأغلب المشاركين في Open يخلصوا بين ساعة وربع وساعتين. راجع الـ Rulebook الحالي لأن الأوزان ممكن تتغير.',
       'Open division loads: sled push 152 kg men / 102 kg women (including sled), sled pull 103/78 kg, farmers carry 2 x 24 / 2 x 16 kg, sandbag 20/10 kg, wall ball 6 kg to 3 m / 4 kg to 2.7 m; Pro is heavier. The fastest elite men finish in about 53-58 min and elite women about 56-62 min; most Open athletes finish between about 1 h 15 and 2 h. Check the current Rulebook, as loads can change.'
     )
   },
@@ -1586,7 +1586,7 @@ const HYROX = [
     norms: [],
     source: HYROX_SRC + '; Concept2 SkiErg',
     notes: L(
-      'قارن زمن المحطة في الاختبار بزمنها في السباق؛ الفرق الكبير معناه إن التعب من الجري بيأثر، ومحتاج تدريب "compromised running".',
+      'قارن زمن المحطة في الاختبار بزمنها في السباق؛ الفرق الكبير معناه إن التعب من الجري يؤثر، ومحتاج تدريب "compromised running".',
       'Compare the test time with the race split; a large gap shows run-induced fatigue and a need for compromised-running training.'
     )
   },
@@ -1606,7 +1606,7 @@ const HYROX = [
     norms: [],
     source: HYROX_SRC + '; Concept2 Indoor Rower',
     notes: L(
-      'في السباق الهدف تقسيم جهد يسمح بجري قوي بعد المحطة، فسجل كمان زمن الكيلو اللي بعدها.',
+      'في السباق الهدف تقسيم جهد يسمح بجري قوي بعد المحطة، فسجل أيضًا زمن الكيلو الذي بعدها.',
       'In a race the aim is pacing that still allows a strong run afterwards, so also record the following 1 km split.'
     )
   },
@@ -1626,7 +1626,7 @@ const HYROX = [
     norms: [],
     source: HYROX_SRC,
     notes: L(
-      'الاحتكاك يختلف جدًا حسب الأرضية، فما تقارنش إلا على نفس السطح ونفس الزلاجة.',
+      'الاحتكاك يختلف جدًا حسب الأرضية، فما لا تقارن إلا على نفس السطح ونفس الزلاجة.',
       'Friction varies greatly with the surface, so only compare on the same floor with the same sled.'
     )
   },
@@ -1672,7 +1672,7 @@ const OTHER = [
     norms: [],
     source: TOPS_SRC + '; FIG Age Group Development Programme',
     notes: L(
-      'البنود وطريقة التقييم بتتحدث كل كام سنة، فاستخدم دليل السنة الحالية للنقاط. البطارية تستخدم لاختيار الناشئات للمعسكرات القومية في أمريكا ومنها اتاخدت أفكار كثير لبرامج انتقاء في دول ثانية.',
+      'البنود وطريقة التقييم بتتحدث كل كام سنة، فاستخدم دليل السنة الحالية للنقاط. البطارية تستخدم لاختيار الناشئات للمعسكرات القومية في أمريكا ومنها اتاخدت أفكار كثير لبرامج انتقاء في هؤلاء ثانية.',
       'Items and scoring are updated periodically, so use the current manual for points. The battery selects young gymnasts for US national camps and has inspired talent programmes elsewhere.'
     )
   },
@@ -1692,7 +1692,7 @@ const OTHER = [
     norms: [],
     source: TOPS_SRC,
     notes: L(
-      'لازم مرتبة أمان ومدرب واقف. ثبّت ارتفاع العلامة ووضع الرجلين علشان المقارنة.',
+      'لازم مرتبة أمان ومدرب واقف. ثبّت ارتفاع العلامة ووضع الرجلين من أجل المقارنة.',
       'A safety mat and spotter are required. Keep mark height and leg position fixed for comparisons.'
     )
   },
@@ -1712,7 +1712,7 @@ const OTHER = [
     norms: [],
     source: TOPS_SRC,
     notes: L(
-      'التكرار يُحسب فقط لو الجسم وصل للوقوف المستقيم بدون قفزة. سجل جودة الأداء كمان.',
+      'التكرار يُحسب فقط لو الجسم وصل للوقوف المستقيم بدون قفزة. سجل جودة الأداء أيضًا.',
       'A repetition only counts if a straight handstand is reached without a jump. Also note execution quality.'
     )
   },
@@ -1732,7 +1732,7 @@ const OTHER = [
     norms: [],
     source: TOPS_SRC,
     notes: L(
-      'التكرارات بالمرجحة أو الركب مثنية ما تتحسبش.',
+      'التكرارات بالمرجحة أو الركب مثنية لا تتحسب.',
       'Repetitions with swinging or bent knees are not counted.'
     )
   },
@@ -1743,7 +1743,7 @@ const OTHER = [
     sports: ['gymnastics', 'calisthenics', 'cheerleading'],
     measures: L('التوازن والتحكم في الوقوف على اليدين', 'Handstand balance and control'),
     protocol: L(
-      '1) طلوع للوقوف على اليدين على الأرض (بدون حائط). 2) الثبات بجسم مستقيم أطول وقت (بحد أقصى حسب الدليل، مثلًا 60 ثانية). 3) الوقت يقف لما الإيدين تتحرك أو الرجلين تنزل.',
+      '1) طلوع للوقوف على اليدين على الأرض (بدون حائط). 2) الثبات بجسم مستقيم أطول وقت (بحد أقصى حسب الدليل، مثلًا 60 ثانية). 3) الوقت يقف عندما الإيدين تتحرك أو الرجلين تنزل.',
       '1) Kick up to a freestanding handstand on the floor. 2) Hold with a straight body as long as possible (up to the manual limit, e.g. 60 s). 3) Time stops when the hands move or the feet come down.'
     ),
     equipment: EQ(['مرتبة', 'Mat'], WATCH),
@@ -1773,7 +1773,7 @@ const OTHER = [
     norms: [],
     source: 'Lopez-Rivera E, Gonzalez-Badillo JJ (2012) The effects of two maximum grip strength training methods using the same effort duration and different edge depth on grip endurance in elite climbers. Sports Technol 5(3-4):100-110; Balas J et al. (2012) Hand-arm strength and endurance as predictors of climbing performance. Eur J Sport Sci 12(1):16-25',
     notes: L(
-      'قوة الأصابع النسبية من أقوى العوامل المرتبطة بمستوى التسلق. المتسلقين المتقدمين غالبًا بيتعدوا 150% من وزن الجسم على 20 مم لمدة 10 ثوانٍ. ما يتعملش للناشئين تحت 16 سنة بأوزان إضافية لحماية صفائح النمو في الأصابع.',
+      'قوة الأصابع النسبية من أقوى العوامل المرتبطة بمستوى التسلق. المتسلقين المتقدمين غالبًا بيتعدوا 150% من وزن الجسم على 20 مم لمدة 10 ثوانٍ. لا يتعمل للناشئين تحت 16 سنة بأوزان إضافية لحماية صفائح النمو في الأصابع.',
       'Relative finger strength is among the strongest correlates of climbing grade. Advanced climbers commonly exceed 150% of body mass on 20 mm for 10 s. Avoid added-load testing in climbers under 16 to protect finger growth plates.'
     )
   },
@@ -1784,7 +1784,7 @@ const OTHER = [
     sports: ['climbing'],
     measures: L('تحمل عضلات الساعد والأصابع المتقطع', 'Intermittent forearm and finger endurance'),
     protocol: L(
-      '1) حافة 20 مم بوزن الجسم (أو نسبة ثابتة من أقصى تعلق، مثلًا 60%). 2) تعلق 7 ثوانٍ وراحة 3 ثوانٍ بشكل متواصل. 3) كمّل حتى مش قادر تكمل 7 ثوانٍ. 4) سجل عدد التكرارات المكتملة.',
+      '1) حافة 20 مم بوزن الجسم (أو نسبة ثابتة من أقصى تعلق، مثلًا 60%). 2) تعلق 7 ثوانٍ وراحة 3 ثوانٍ بشكل متواصل. 3) كمّل حتى ليس قادر تكمل 7 ثوانٍ. 4) سجل عدد التكرارات المكتملة.',
       '1) 20 mm edge at body mass (or a fixed percentage of max hang, e.g. 60%). 2) Hang 7 s, rest 3 s, continuously. 3) Continue until a 7 s hang cannot be completed. 4) Record completed repetitions.'
     ),
     equipment: EQ(['هانج بورد بحافة 20 مم', 'Hangboard with 20 mm edge'], ['تايمر فترات', 'Interval timer']),
@@ -1824,7 +1824,7 @@ const OTHER = [
     sports: ['archery'],
     measures: L('تحمل عضلات الكتف والظهر عند الثبات في وضع الشد', 'Shoulder and back endurance while holding at full draw'),
     protocol: L(
-      '1) قوس المنافسة (أو قوس تدريب بنفس الوزن) وبدون سهم أو بشريط أمان (شريط SPT). 2) الشد لوضع الانكور الكامل بوضع جسم صحيح. 3) الثبات أطول وقت ممكن مع الحفاظ على الوضع. 4) الوقت يقف لما الشد يرجع أو الوضع ينهار.',
+      '1) قوس المنافسة (أو قوس تدريب بنفس الوزن) وبدون سهم أو بشريط أمان (شريط SPT). 2) الشد لوضع الانكور الكامل بوضع جسم صحيح. 3) الثبات أطول وقت ممكن مع الحفاظ على الوضع. 4) الوقت يقف عندما الشد يرجع أو الوضع ينهار.',
       '1) Competition bow (or a training bow of the same draw weight) with no arrow, or a safety strap (SPT band). 2) Draw to full anchor with correct posture. 3) Hold as long as possible while maintaining form. 4) Time stops when the draw creeps forward or form breaks.'
     ),
     equipment: EQ(['قوس بوزن شد ثابت', 'Bow of fixed draw weight'], ['شريط SPT أو ضاغط قوس', 'SPT strap or bow trainer'], WATCH),
@@ -1833,7 +1833,7 @@ const OTHER = [
     norms: [],
     source: 'World Archery Coach\'s Manual (specific physical training, holding exercises); Ertan H et al. (2003) Activation patterns in forearm muscles during archery shooting. Hum Mov Sci 22(1):37-45',
     notes: L(
-      'ممنوع تمامًا تفك الوتر بدون سهم (dry fire) لأنه بيبوظ القوس وخطر. ممكن تستخدم نسخة التكرارات (مثلًا 10 ثوانٍ ثبات × عدد تكرارات) لقياس التحمل الخاص.',
+      'ممنوع تمامًا تفك الوتر بدون سهم (dry fire) لأنه يبوظ القوس وخطر. ممكن تستخدم نسخة التكرارات (مثلًا 10 ثوانٍ ثبات × عدد تكرارات) لقياس التحمل الخاص.',
       'Never release the string without an arrow (dry fire), as it damages the bow and is dangerous. A repeat version (e.g. 10 s holds x repetitions) can measure specific endurance.'
     )
   },
@@ -1864,7 +1864,7 @@ const OTHER = [
     sports: ['skiing', 'ice_skating'],
     measures: L('التحمل اللاهوائي والقدرة المتكررة للرجلين', 'Anaerobic endurance and repeated leg power'),
     protocol: L(
-      '1) صندوق بارتفاع وعرض ثابتين حسب بروتوكول فريقك. 2) اللاعب واقف جنب الصندوق ويوثب جانبيًا فوقه وينزل الناحية الثانية بشكل متواصل. 3) عدد مرات لمس سطح الصندوق في 90 ثانية. 4) سجل كمان العدد في أول وآخر 30 ثانية.',
+      '1) صندوق بارتفاع وعرض ثابتين حسب بروتوكول فريقك. 2) اللاعب واقف جنب الصندوق ويوثب جانبيًا فوقه وينزل الناحية الثانية بشكل متواصل. 3) عدد مرات لمس سطح الصندوق في 90 ثانية. 4) سجل أيضًا العدد في أول وآخر 30 ثانية.',
       '1) Box of fixed height and width per your team protocol. 2) Athlete stands beside the box and jumps laterally onto it and down the other side, continuously. 3) Count box-top contacts in 90 s. 4) Also record counts in the first and last 30 s.'
     ),
     equipment: EQ(['صندوق وثب ثابت', 'Stable plyo box'], WATCH),
@@ -2003,7 +2003,7 @@ const YOUTH = [
     norms: [],
     source: 'Australian Sports Commission / Australian Institute of Sport National Talent Search Program (1994); Hoare DG, Warr CR (2000) Talent identification and women\'s soccer: an Australian experience. J Sports Sci 18(9):751-758',
     notes: L(
-      'الهدف مش ترتيب الأطفال وإنما توجيه كل طفل للرياضة اللي ملفه الجسمي والبدني بيناسبها. خد في الاعتبار العمر البيولوجي (البلوغ المبكر أو المتأخر) قبل أي قرار انتقاء.',
+      'الهدف لا ترتيب الأطفال وإنما توجيه كل طفل للرياضة التي ملفه الجسمي والبدني بيناسبها. خذ في الاعتبار العمر البيولوجي (البلوغ المبكر أو المتأخر) قبل أي قرار انتقاء.',
       'The aim is not to rank children but to direct each child towards sports that suit their physical profile. Account for biological maturation (early vs late maturers) before any selection decision.'
     )
   }

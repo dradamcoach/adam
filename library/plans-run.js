@@ -120,7 +120,7 @@ const sprMaint = () => ({
 });
 const sprPlyoGen = () => ({
   title: t('بليومتري عام وكرة طبية', 'General plyometrics & med ball'),
-  goal: t('تجهيز الكاحل والأوتار لأحمال الارتداد اللي جاية بشدة منخفضة ومتوسطة (١٠٠-١٢٠ ارتكاز).', 'Prepare ankles and tendons for later reactive loads at low-moderate intensity (100-120 contacts).'),
+  goal: t('تجهيز الكاحل والأوتار لأحمال الارتداد الذي جاية بشدة منخفضة ومتوسطة (١٠٠-١٢٠ ارتكاز).', 'Prepare ankles and tendons for later reactive loads at low-moderate intensity (100-120 contacts).'),
   components: ['power', 'coordination', 'prevention'],
   rpe: 6, duration: 70,
   items: [
@@ -305,7 +305,7 @@ const T_100_ADV = {
         { kind: 'run', libId: 'ad_30_m_sprint_test', name: t('٣٠م من البلوك (توقيت)', '30m from blocks (timed)'), sets: 1, reps: '2', distance: '30m', time: '3.85-3.95s', intensity: '100', basis: 'vmax', rest: '6min', restType: 'walk', purpose: t('قياس التسارع من البلوك', 'Measure block acceleration'), component: 'acceleration', note: t('توقيت إلكتروني من المسدس لو متاح؛ سجل أفضل محاولة', 'Electronic timing from the gun if available; record the best trial') },
         { kind: 'run', libId: 'ad_flying_sprint', name: t('٣٠م طاير (بعد ٣٠م اقتراب)', '30m fly (after 30m run-in)'), sets: 1, reps: '2', distance: '30m', time: '2.75-2.85s', intensity: '100', basis: 'vmax', rest: '8min', restType: 'walk', purpose: t('قياس السرعة القصوى', 'Measure max velocity'), component: 'max_velocity' },
         { kind: 'drill', libId: 'ad_standing_broad_jump_test', sets: 1, reps: '3', rest: '2min', purpose: t('قياس القدرة الأفقية', 'Measure horizontal power'), component: 'power', note: t('مرجع المتقدم: ٢.٩٠-٣.٢٠م', 'Advanced reference: 2.90-3.20 m') },
-        { kind: 'run', name: t('١٥٠م اختبار زمن (بداية واقف)', '150m time trial (standing start)'), sets: 1, reps: '1', distance: '150m', time: '15.6-16.2s', intensity: '100', basis: 'best', rest: '15min', restType: 'passive', purpose: t('قياس تحمل السرعة والقدرة على الحفاظ عليها', 'Measure speed endurance and the ability to hold speed'), component: 'speed_endurance', note: t('آخر اختبار في اليوم؛ الأزمنة دي مرجع لتدريبات الـ١٢٠-١٥٠م', 'Last test of the day; this sets targets for the 120-150 m work') },
+        { kind: 'run', name: t('١٥٠م اختبار زمن (بداية واقف)', '150m time trial (standing start)'), sets: 1, reps: '1', distance: '150m', time: '15.6-16.2s', intensity: '100', basis: 'best', rest: '15min', restType: 'passive', purpose: t('قياس تحمل السرعة والقدرة على الحفاظ عليها', 'Measure speed endurance and the ability to hold speed'), component: 'speed_endurance', note: t('آخر اختبار في اليوم؛ الأزمنة هذه مرجع لتدريبات الـ١٢٠-١٥٠م', 'Last test of the day; this sets targets for the 120-150 m work') },
         ...sprintCD()
       ]
     },
@@ -377,12 +377,12 @@ const T_100_ADV = {
     },
     s100_spe: {
       title: t('تحمل خاص (١٥٠م)', 'Special endurance (150m)'),
-      goal: t('تحمل خاص للعداء: ١٥٠م بشدة ٩٥٪ براحة كاملة عشان الجودة تفضل عالية.', 'Sprint-specific special endurance: 150 m at 95% with full recovery to keep quality high.'),
+      goal: t('تحمل خاص للعداء: ١٥٠م بشدة ٩٥٪ براحة كاملة بحيث الجودة تفضل عالية.', 'Sprint-specific special endurance: 150 m at 95% with full recovery to keep quality high.'),
       components: ['special_endurance', 'speed_endurance'],
       rpe: 9, duration: 95,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('١٥٠م تحمل خاص', '150m special endurance'), sets: 2, reps: '2', distance: '150m', time: '15.8-16.2s', intensity: '95', basis: 'best', rest: '10min', restType: 'walk', setRest: '15min', purpose: t('الحفاظ على الميكانيكا تحت التعب اللاكتيكي', 'Maintain mechanics under lactic fatigue'), component: 'special_endurance', note: t('راحة كاملة؛ الهدف جودة مش تعب', 'Full recovery; the aim is quality, not fatigue') },
+        { kind: 'run', name: t('١٥٠م تحمل خاص', '150m special endurance'), sets: 2, reps: '2', distance: '150m', time: '15.8-16.2s', intensity: '95', basis: 'best', rest: '10min', restType: 'walk', setRest: '15min', purpose: t('الحفاظ على الميكانيكا تحت التعب اللاكتيكي', 'Maintain mechanics under lactic fatigue'), component: 'special_endurance', note: t('راحة كاملة؛ الهدف جودة لا تعب', 'Full recovery; the aim is quality, not fatigue') },
         { kind: 'strength', libId: 'ex_side_plank', sets: 2, reps: '30s/side', intensity: '7', basis: 'rpe', rest: '30s', purpose: t('ثبات الجذع الجانبي', 'Lateral trunk stiffness'), component: 'core' },
         ...sprintCD()
       ]
@@ -408,7 +408,7 @@ const T_100_ADV = {
       items: [
         ...sprintWU(true),
         { kind: 'run', name: t('٨٠م من البلوك', '80m from blocks'), sets: 1, reps: '2', distance: '80m', time: '8.45-8.65s', intensity: '97', basis: 'best', rest: '10min', restType: 'walk', purpose: t('تنفيذ أول ٨٠م من السباق بتوقيت', 'Execute the first 80 m of the race under timing'), component: 'max_velocity' },
-        { kind: 'run', name: t('١٢٠م من البلوك', '120m from blocks'), sets: 1, reps: '1', distance: '120m', time: '12.3-12.5s', intensity: '97', basis: 'best', rest: '15min', restType: 'passive', purpose: t('الحفاظ على السرعة لما بعد خط النهاية', 'Hold speed beyond the finish line'), component: 'speed_endurance' },
+        { kind: 'run', name: t('١٢٠م من البلوك', '120m from blocks'), sets: 1, reps: '1', distance: '120m', time: '12.3-12.5s', intensity: '97', basis: 'best', rest: '15min', restType: 'passive', purpose: t('الحفاظ على السرعة عندما بعد خط النهاية', 'Hold speed beyond the finish line'), component: 'speed_endurance' },
         ...sprintCD()
       ]
     },
@@ -583,7 +583,7 @@ const T_200_INT = {
       items: [
         ...sprintWU(true),
         { kind: 'drill', name: t('جري دواير (نصف قطر ١٥-٢٠م)', 'Circle runs (15-20 m radius)'), sets: 2, reps: '3', distance: '40m', rest: '90s', purpose: t('إحساس الميل للداخل والقوى الجانبية', 'Feel the inward lean and lateral forces'), component: 'technique' },
-        { kind: 'run', name: t('٤٠م من البلوك على المنحنى', '40m from blocks on the bend'), sets: 2, reps: '3', distance: '40m', time: '5.10-5.30s', intensity: '95', basis: 'vmax', rest: '4min', restType: 'walk', setRest: '6min', purpose: t('تسارع على المنحنى من بلوك الـ٢٠٠م', 'Acceleration on the bend from the 200 m blocks'), component: 'acceleration', note: t('البلوك على الحافة الخارجية للحارة عشان أول خطوات تكون مستقيمة', 'Set blocks at the outside of the lane so the first steps run straight') },
+        { kind: 'run', name: t('٤٠م من البلوك على المنحنى', '40m from blocks on the bend'), sets: 2, reps: '3', distance: '40m', time: '5.10-5.30s', intensity: '95', basis: 'vmax', rest: '4min', restType: 'walk', setRest: '6min', purpose: t('تسارع على المنحنى من بلوك الـ٢٠٠م', 'Acceleration on the bend from the 200 m blocks'), component: 'acceleration', note: t('البلوك على الحافة الخارجية للحارة لأن أول خطوات تكون مستقيمة', 'Set blocks at the outside of the lane so the first steps run straight') },
         { kind: 'run', name: t('منحنى إلى مستقيم ٨٠م (من ٦٠م قبل المستقيم)', 'Bend-to-straight 80m (starting 60 m before the straight)'), sets: 1, reps: '3', distance: '80m', intensity: '95', basis: 'vmax', rest: '6min', restType: 'walk', purpose: t('الخروج من المنحنى بأقصى سرعة واسترخاء', 'Exit the bend at top speed and relaxed'), component: 'max_velocity' },
         ...sprintCD()
       ]
@@ -801,14 +801,14 @@ const T_400_ADV = {
       items: [
         ...sprintWU(false),
         { kind: 'run', libId: 'dr_sprint_accel', name: t('٣٠م من البلوك على المنحنى', '30m from blocks on the bend'), sets: 2, reps: '3', distance: '30m', time: '3.95-4.10s', intensity: '95', basis: 'vmax', rest: '3min', restType: 'walk', setRest: '6min', purpose: t('تسارع قوي من بلوك الـ٤٠٠م', 'Strong acceleration from 400 m blocks'), component: 'acceleration' },
-        { kind: 'run', name: t('٦٠م من البلوك', '60m from blocks'), sets: 1, reps: '3', distance: '60m', time: '6.9-7.1s', intensity: '95', basis: 'best', rest: '6min', restType: 'walk', purpose: t('الوصول للسرعة العالية بسلاسة (مش أقصى)', 'Reach high speed smoothly, not all-out'), component: 'acceleration' },
+        { kind: 'run', name: t('٦٠م من البلوك', '60m from blocks'), sets: 1, reps: '3', distance: '60m', time: '6.9-7.1s', intensity: '95', basis: 'best', rest: '6min', restType: 'walk', purpose: t('الوصول للسرعة العالية بسلاسة (ليست أقصى)', 'Reach high speed smoothly, not all-out'), component: 'acceleration' },
         { kind: 'drill', libId: 'ad_medicine_ball_scoop_toss', sets: 3, reps: '4', rest: '90s', purpose: t('قدرة امتداد ثلاثي', 'Triple-extension power'), component: 'power' },
         ...sprintCD()
       ]
     },
     s4_maxv: {
       title: t('سرعة قصوى (احتياطي السرعة)', 'Max velocity (speed reserve)'),
-      goal: t('رفع السرعة القصوى عشان سرعة السباق تبقى أسهل نسبيًا.', 'Raise top speed so race pace becomes relatively easier.'),
+      goal: t('رفع السرعة القصوى لأن سرعة السباق تكون أسهل نسبيًا.', 'Raise top speed so race pace becomes relatively easier.'),
       components: ['max_velocity', 'coordination'],
       rpe: 8, duration: 80,
       items: [
@@ -851,7 +851,7 @@ const T_400_ADV = {
       rpe: 10, duration: 90,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('٢٠٠م تحمل لاكتيك', '200m lactate tolerance'), sets: 2, reps: '2', distance: '200m', time: '22.8-23.5s', intensity: '90-93', basis: 'best', rest: '2min', restType: 'walk', setRest: '15min', purpose: t('تحمل حموضة عالية جدًا والحفاظ على الميكانيكا', 'Tolerate very high acidity and hold mechanics'), component: 'anaerobic', note: t('الراحة القصيرة مقصودة؛ التكرار الثاني هو اللي يعمل التكيف', 'The short rest is deliberate; the second rep drives the adaptation') },
+        { kind: 'run', name: t('٢٠٠م تحمل لاكتيك', '200m lactate tolerance'), sets: 2, reps: '2', distance: '200m', time: '22.8-23.5s', intensity: '90-93', basis: 'best', rest: '2min', restType: 'walk', setRest: '15min', purpose: t('تحمل حموضة عالية جدًا والحفاظ على الميكانيكا', 'Tolerate very high acidity and hold mechanics'), component: 'anaerobic', note: t('الراحة القصيرة مقصودة؛ التكرار الثاني هو الذي يعمل التكيف', 'The short rest is deliberate; the second rep drives the adaptation') },
         { kind: 'run', name: t('١٠٠م سريع مسترخي بعد المجموعة الثانية', '100m relaxed-fast after the second set'), sets: 1, reps: '1', distance: '100m', intensity: '85', basis: 'best', rest: '10min', restType: 'walk', purpose: t('الحفاظ على التكنيك تحت التعب', 'Keep technique under fatigue'), component: 'technique' },
         M('مشي ٥ دقائق ثم جري خفيف جدًا', 'Walk 5 min then very easy jog', { duration: '15min' })
       ]
@@ -928,7 +928,7 @@ const T_SPEED_BEG = {
     },
     {
       type: 'comp',
-      goal: t('إعادة الاختبار ومسابقة ودية لتطبيق كل اللي اتعلم.', 'Retest and a friendly competition to apply everything learned.'),
+      goal: t('إعادة الاختبار ومسابقة ودية لتطبيق كل الذي اتعلم.', 'Retest and a friendly competition to apply everything learned.'),
       components: ['acceleration', 'max_velocity', 'mental'],
       blocks: [
         {
@@ -1039,7 +1039,7 @@ const easyRun = (o) => ({
   rpe: o.rpe || 3, duration: o.duration,
   items: [
     W('مشي سريع + حركات مرونة ديناميكية', 'Brisk walk + dynamic mobility', { duration: '5min' }),
-    { kind: 'run', libId: 'ad_zone_2_easy_run', distance: o.dist, duration: o.dur, intensity: o.hr || 'Z2', basis: 'hr', purpose: t('بناء القاعدة الهوائية (كثافة الميتوكوندريا والشعيرات الدموية)', 'Build the aerobic base (mitochondrial and capillary density)'), component: 'aerobic', note: o.note || t('لازم تقدر تتكلم بجمل كاملة', 'You should be able to talk in full sentences') },
+    { kind: 'run', libId: 'ad_zone_2_easy_run', distance: o.dist, duration: o.dur, intensity: o.hr || 'Z2', basis: 'hr', purpose: t('بناء القاعدة الهوائية (كثافة الميتوكوندريا والشعيرات الدموية)', 'Build the aerobic base (mitochondrial and capillary density)'), component: 'aerobic', note: o.note || t('يجب أن تقدر تتكلم بجمل كاملة', 'You should be able to talk in full sentences') },
     ...(o.strides ? [{ kind: 'run', libId: 'ad_strides', sets: 1, reps: String(o.strides), distance: '80m', intensity: '85-90', basis: 'vmax', rest: '60s', restType: 'walk', purpose: t('الحفاظ على السرعة والتكنيك بدون تعب', 'Keep speed and mechanics without fatigue'), component: 'technique' }] : []),
     ...runCD()
   ]
@@ -1249,7 +1249,7 @@ const T_HURDLES_ADV = {
     },
     sh_rhythm: {
       title: t('إيقاع الحواجز', 'Hurdle rhythm'),
-      goal: t('إيقاع ٣ خطوات سريع ومسترخي، رجل أمامية بتضرب لتحت، ورجل خلفية تسحب للأمام بسرعة.', 'Fast, relaxed 3-step rhythm, attacking lead leg that snaps down and a quick trail leg pulling through.'),
+      goal: t('إيقاع ٣ خطوات سريع ومسترخي، رجل أمامية تضرب للأسفل، ورجل خلفية تسحب للأمام بسرعة.', 'Fast, relaxed 3-step rhythm, attacking lead leg that snaps down and a quick trail leg pulling through.'),
       components: ['technique', 'coordination', 'max_velocity'],
       rpe: 7, duration: 90,
       items: [
@@ -1474,7 +1474,7 @@ const T_800_ADV = {
       ]
     },
     s8_easy: easyRun({ dur: '40-50min', dist: '10-12km', duration: 60, strides: 6, note: t('سرعة مرجعية ٤:٠٠-٤:٣٠ د/كم', 'Reference pace 4:00-4:30 min/km') }),
-    s8_long: longRun({ dur: '60-75min', dist: '14-17km', duration: 85, note: t('سرعة مرجعية ٣:٥٠-٤:١٥ د/كم؛ آخر ١٠ دقائق ممكن تبقى أسرع قليلًا', 'Reference pace 3:50-4:15 min/km; the last 10 min may be slightly quicker') }),
+    s8_long: longRun({ dur: '60-75min', dist: '14-17km', duration: 85, note: t('سرعة مرجعية ٣:٥٠-٤:١٥ د/كم؛ آخر ١٠ دقائق ممكن تكون أسرع قليلًا', 'Reference pace 3:50-4:15 min/km; the last 10 min may be slightly quicker') }),
     s8_hills: {
       title: t('طلعات ٢٠٠م + طلعات قصيرة', '200m hills + short hill sprints'),
       goal: t('قوة خاصة بالجري وتحمل عضلي وقدرة بحمل أقل على الأوتار.', 'Running-specific strength, muscular endurance and power with less tendon stress.'),
@@ -1489,7 +1489,7 @@ const T_800_ADV = {
     },
     s8_thresh: {
       title: t('عتبة (كروز ١٠٠٠م)', 'Threshold (1000m cruise)'),
-      goal: t('رفع سرعة العتبة اللاكتيكية عشان سرعة الاختبار تبقى أسهل نسبيًا.', 'Raise lactate-threshold speed so race-specific paces feel relatively easier.'),
+      goal: t('رفع سرعة العتبة اللاكتيكية لأن سرعة الاختبار تكون أسهل نسبيًا.', 'Raise lactate-threshold speed so race-specific paces feel relatively easier.'),
       components: ['threshold', 'aerobic'],
       rpe: 7, duration: 70,
       items: [
@@ -1536,7 +1536,7 @@ const T_800_ADV = {
     },
     s8_speed: {
       title: t('سرعة واحتياطي سرعة', 'Speed & speed reserve'),
-      goal: t('رفع السرعة القصوى عشان سرعة الـ٨٠٠م تبقى نسبة أقل منها.', 'Raise top speed so 800 m pace becomes a lower percentage of it.'),
+      goal: t('رفع السرعة القصوى لأن سرعة الـ٨٠٠م تكون نسبة أقل منها.', 'Raise top speed so 800 m pace becomes a lower percentage of it.'),
       components: ['max_velocity', 'acceleration', 'speed_endurance'],
       rpe: 7, duration: 75,
       items: [
@@ -1805,7 +1805,7 @@ const T_1500_INT = {
       rpe: 10, duration: 85,
       items: [
         ...runWU(true),
-        { kind: 'run', name: t('السباق ١٥٠٠م', '1500m race'), sets: 1, reps: '1', distance: '1500m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أفضل زمن بتوزيع متساوي', 'Best time with even pacing'), component: 'special_endurance', note: t('أول ٤٠٠م مش أسرع من الهدف بأكتر من ثانية؛ الدورة التالتة هي الأهم', 'First 400 m no more than 1 s faster than target; lap three is the key lap') },
+        { kind: 'run', name: t('السباق ١٥٠٠م', '1500m race'), sets: 1, reps: '1', distance: '1500m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أفضل زمن بتوزيع متساوي', 'Best time with even pacing'), component: 'special_endurance', note: t('أول ٤٠٠م ليس أسرع من الهدف بأكتر من ثانية؛ الدورة التالتة هي الأهم', 'First 400 m no more than 1 s faster than target; lap three is the key lap') },
         ...runCD()
       ]
     },
@@ -1884,7 +1884,7 @@ const T_5K_BEG = {
   sessions: {
     k5_assess: {
       title: t('تقييم: اختبار كوبر ١٢ دقيقة', 'Assessment: Cooper 12-minute test'),
-      goal: t('معرفة نقطة البداية (المسافة في ١٢ دقيقة) عشان نقارن في آخر البرنامج.', 'Find the starting point (distance in 12 min) to compare at the end of the plan.'),
+      goal: t('معرفة نقطة البداية (المسافة في ١٢ دقيقة) لكي نقارن في آخر البرنامج.', 'Find the starting point (distance in 12 min) to compare at the end of the plan.'),
       components: ['aerobic'],
       rpe: 7, duration: 35,
       items: [
@@ -1945,7 +1945,7 @@ const T_5K_BEG = {
       items: [
         W('مشي سريع + جري خفيف', 'Brisk walk + easy jog', { duration: '8min' }),
         { kind: 'run', libId: 'ad_zone_2_easy_run', duration: '15min', intensity: 'Z2', basis: 'hr', purpose: t('حجم هوائي', 'Aerobic volume'), component: 'aerobic' },
-        { kind: 'run', name: t('تسريعات ٢٠ ثانية', '20-second pick-ups'), sets: 1, reps: '6', duration: '20s', intensity: '6-7', basis: 'rpe', rest: '90s', restType: 'jog', purpose: t('إيقاع أسرع وتكنيك أنضف', 'Quicker rhythm and cleaner mechanics'), component: 'technique', note: t('سريع ومسترخي، مش سبرنت', 'Quick and relaxed, not a sprint') },
+        { kind: 'run', name: t('تسريعات ٢٠ ثانية', '20-second pick-ups'), sets: 1, reps: '6', duration: '20s', intensity: '6-7', basis: 'rpe', rest: '90s', restType: 'jog', purpose: t('إيقاع أسرع وتكنيك أنضف', 'Quicker rhythm and cleaner mechanics'), component: 'technique', note: t('سريع ومسترخي، ليس سبرنت', 'Quick and relaxed, not a sprint') },
         ...walkCD()
       ]
     },
@@ -2013,7 +2013,7 @@ const T_10K_INT = {
         },
         {
           name: t('بلوك ٢ — قاعدة وطلعات', 'Block 2 — Base & hills'),
-          goal: t('طلعات ٧٥ث، فارتلك ٣ دقايق، وجري طويل يوصل لـ١٦ كم.', '75s hills, 3-min fartlek and a long run up to 16 km.'),
+          goal: t('طلعات ٧٥ث، فارتلك ٣ دقائق، وجري طويل يوصل لـ١٦ كم.', '75s hills, 3-min fartlek and a long run up to 16 km.'),
           components: ['aerobic', 'muscular_endurance', 'vo2max'],
           loads: [5, 6, 7, 4], weekTypes: ['load', 'load', 'shock', 'deload'],
           pattern: ['k10_easy', 'k10_hills', 'k10_str', 'k10_fartlek', '', 'k10_easy', 'k10_long']
@@ -2147,7 +2147,7 @@ const T_10K_INT = {
       rpe: 9, duration: 80,
       items: [
         ...runWU(true),
-        { kind: 'run', name: t('سباق ١٠ كم', '10k race'), sets: 1, reps: '1', distance: '10km', intensity: '4:22-4:25', basis: 'pace', rest: '10min', restType: 'walk', purpose: t('رقم شخصي جديد', 'A new personal best'), component: 'threshold', note: t('أول ٢ كم على السرعة المستهدفة بالظبط، من كم ٧ زود تدريجيًا', 'First 2 km exactly on target pace; build gradually from km 7') },
+        { kind: 'run', name: t('سباق ١٠ كم', '10k race'), sets: 1, reps: '1', distance: '10km', intensity: '4:22-4:25', basis: 'pace', rest: '10min', restType: 'walk', purpose: t('رقم شخصي جديد', 'A new personal best'), component: 'threshold', note: t('أول ٢ كم على السرعة المستهدفة بالضبط، من كم ٧ زود تدريجيًا', 'First 2 km exactly on target pace; build gradually from km 7') },
         ...runCD()
       ]
     },
@@ -2293,7 +2293,7 @@ const T_HALF_INT = {
     },
     hm_vo2: {
       title: t('VO2max (١٠٠٠م)', 'VO2max (1000m)'),
-      goal: t('رفع السقف الهوائي عشان سرعة السباق تبقى أسهل.', 'Raise the aerobic ceiling so race pace feels easier.'),
+      goal: t('رفع السقف الهوائي لأن سرعة السباق تكون أسهل.', 'Raise the aerobic ceiling so race pace feels easier.'),
       components: ['vo2max'],
       rpe: 8, duration: 70,
       items: [
@@ -2486,7 +2486,7 @@ const T_FULL_ADV = {
     },
     fm_thresh: {
       title: t('عتبة (٣×٣ كم / ٢×٥ كم)', 'Threshold (3x3km / 2x5km)'),
-      goal: t('رفع سرعة العتبة اللاكتيكية عشان سرعة الماراثون تبقى أقل نسبة منها.', 'Raise lactate-threshold speed so marathon pace becomes a lower fraction of it.'),
+      goal: t('رفع سرعة العتبة اللاكتيكية لأن سرعة الماراثون تكون أقل نسبة منها.', 'Raise lactate-threshold speed so marathon pace becomes a lower fraction of it.'),
       components: ['threshold', 'aerobic'],
       rpe: 7, duration: 85,
       items: [
@@ -2547,7 +2547,7 @@ const T_FULL_ADV = {
       rpe: 10, duration: 200,
       items: [
         W('جري خفيف ١٠ دقائق + ٣ تسريعات', 'Easy jog 10 min + 3 strides', { duration: '12min' }),
-        { kind: 'run', name: t('ماراثون', 'Marathon'), sets: 1, reps: '1', distance: '42.2km', intensity: '3:50-3:55', basis: 'pace', rest: '20min', restType: 'walk', purpose: t('إنهاء الماراثون بالزمن المستهدف', 'Finish the marathon on target time'), component: 'aerobic', note: t('أول ١٠ كم مش أسرع من السرعة المستهدفة؛ ٦٠-٩٠ جم كربوهيدرات/ساعة؛ الحكم الحقيقي من كم ٣٠', 'First 10 km no faster than target; 60-90 g carbs per hour; the real race starts at km 30') },
+        { kind: 'run', name: t('ماراثون', 'Marathon'), sets: 1, reps: '1', distance: '42.2km', intensity: '3:50-3:55', basis: 'pace', rest: '20min', restType: 'walk', purpose: t('إنهاء الماراثون بالزمن المستهدف', 'Finish the marathon on target time'), component: 'aerobic', note: t('أول ١٠ كم ليس أسرع من السرعة المستهدفة؛ ٦٠-٩٠ جم كربوهيدرات/ساعة؛ الحكم الحقيقي من كم ٣٠', 'First 10 km no faster than target; 60-90 g carbs per hour; the real race starts at km 30') },
         ...walkCD()
       ]
     },
@@ -2582,7 +2582,7 @@ const T_TRAIL_INT = {
         },
         {
           name: t('بلوك ٢ — قاعدة وطلعات', 'Block 2 — Base & hills'),
-          goal: t('طلعات ٣ دقايق، عتبة على أرض متموجة، وجري طويل ٢ ساعة.', '3-min hill repeats, rolling threshold and a 2-hour long run.'),
+          goal: t('طلعات ٣ دقائق، عتبة على أرض متموجة، وجري طويل ٢ ساعة.', '3-min hill repeats, rolling threshold and a 2-hour long run.'),
           components: ['aerobic', 'muscular_endurance', 'threshold'],
           loads: [5, 6, 4], weekTypes: ['load', 'shock', 'deload'],
           pattern: ['tr_easy', 'tr_hills', 'tr_str', '', 'tr_thresh', 'tr_long', '']
@@ -2644,7 +2644,7 @@ const T_TRAIL_INT = {
         ...runCD()
       ]
     },
-    tr_easy: easyRun({ title: t('جري سهل على ترايل', 'Easy trail run'), dur: '45-60min', dist: '8-10km', duration: 70, strides: 0, note: t('أرض متموجة؛ امشي في الطلعات الحادة عشان تفضل في Z2', 'Rolling terrain; walk the steep bits to stay in Z2') }),
+    tr_easy: easyRun({ title: t('جري سهل على ترايل', 'Easy trail run'), dur: '45-60min', dist: '8-10km', duration: 70, strides: 0, note: t('أرض متموجة؛ امشي في الطلعات الحادة لكي تفضل في Z2', 'Rolling terrain; walk the steep bits to stay in Z2') }),
     tr_long: longRun({
       title: t('الجري الطويل على ترايل', 'Long trail run'),
       goal: t('وقت طويل على الرجلين بأرض السباق، تجربة التغذية والمعدات.', 'Long time on feet on race-like terrain, rehearsing fuelling and kit.'),
@@ -2678,7 +2678,7 @@ const T_TRAIL_INT = {
       rpe: 7, duration: 70,
       items: [
         ...runWU(false),
-        { kind: 'run', libId: 'dr_tempo_run', name: t('١٠ دقائق على العتبة', '10 min at threshold'), sets: 1, reps: '3', duration: '10min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('تحمل على العتبة بالنبض مش السرعة', 'Threshold endurance by heart rate, not pace'), component: 'threshold', note: t('أسبوع السباق: ٢×٨ دقائق', 'Race week: 2x8 min') },
+        { kind: 'run', libId: 'dr_tempo_run', name: t('١٠ دقائق على العتبة', '10 min at threshold'), sets: 1, reps: '3', duration: '10min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('تحمل على العتبة بالنبض ليس السرعة', 'Threshold endurance by heart rate, not pace'), component: 'threshold', note: t('أسبوع السباق: ٢×٨ دقائق', 'Race week: 2x8 min') },
         ...runCD()
       ]
     },
@@ -2690,13 +2690,13 @@ const T_TRAIL_INT = {
       items: [
         W('جري سهل على أرض مسطحة', 'Easy jog on flat ground', { duration: '15min', intensity: 'Z2', basis: 'hr' }),
         { kind: 'run', name: t('صعود طويل (جري + مشي قوي)', 'Long climbs (run + power hike)'), sets: 1, reps: '4-5', duration: '10-12min', intensity: 'Z3', basis: 'hr', rest: '8min', restType: 'walk', purpose: t('قوة صعود وتحمل عضلي للفخذ والسمانة', 'Climbing strength and quad/calf muscular endurance'), component: 'muscular_endurance', note: t('انحدار ١٥-٢٥٪: امشي بقوة وإيدك على ركبتك أو بالعصيان؛ النزول مشي أو جري خفيف', '15-25% grade: power hike hands-on-knees or with poles; walk or jog down') },
-        { kind: 'run', libId: 'dr_stair_intervals', name: t('بديل: سلالم أو تريدميل ١٥٪', 'Alternative: stairs or 15% treadmill'), sets: 1, reps: '6', duration: '5min', intensity: 'Z3', basis: 'hr', rest: '2min', restType: 'walk', purpose: t('صعود في المدينة لو مفيش جبل', 'Urban climbing when no mountain is available'), component: 'muscular_endurance', note: t('استخدم ده بدل البند اللي قبله لو مفيش طلعات طويلة', 'Use this in place of the previous item when no long climbs are available') },
+        { kind: 'run', libId: 'dr_stair_intervals', name: t('بديل: سلالم أو تريدميل ١٥٪', 'Alternative: stairs or 15% treadmill'), sets: 1, reps: '6', duration: '5min', intensity: 'Z3', basis: 'hr', rest: '2min', restType: 'walk', purpose: t('صعود في المدينة لو لا يوجد جبل', 'Urban climbing when no mountain is available'), component: 'muscular_endurance', note: t('استخدم هذا بدل البند الذي قبله لو لا يوجد طلعات طويلة', 'Use this in place of the previous item when no long climbs are available') },
         ...runCD()
       ]
     },
     tr_downhill: {
       title: t('تكنيك النزول وقوة لامركزية', 'Downhill technique & eccentric strength'),
-      goal: t('نزول أسرع وأأمن بتقليل إجهاد الفخذ الأمامي: خطوات قصيرة سريعة، نظر ٣-٤م قدام، ودراعات للتوازن.', 'Faster, safer descending with less quad damage: short quick steps, eyes 3-4 m ahead and arms for balance.'),
+      goal: t('نزول أسرع وأأمن بتقليل إجهاد الفخذ الأمامي: خطوات قصيرة سريعة، نظر ٣-٤م أمام، ودراعات للتوازن.', 'Faster, safer descending with less quad damage: short quick steps, eyes 3-4 m ahead and arms for balance.'),
       components: ['balance', 'technique', 'strength'],
       rpe: 7, duration: 75,
       items: [

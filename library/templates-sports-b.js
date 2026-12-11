@@ -27,7 +27,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Running — Off-season (strength & aerobic base)',
     note: {
-      ar: 'بناء قوة الرجلين والسمانة وثبات الحوض مع جري هادئ طويل يبني القاعدة الهوائية. الجري الهادي لازم تقدر تتكلم فيه، وما تزودش المسافة الأسبوعية أكثر من 10% في المرة.',
+      ar: 'بناء قوة الرجلين والسمانة وثبات الحوض مع جري هادئ طويل يبني القاعدة الهوائية. الجري الهادي يجب أن تقدر تتكلم فيه، وما لا تزود المسافة الأسبوعية أكثر من 10% في المرة.',
       en: 'Build leg, calf and pelvic-stability strength alongside a long easy run for the aerobic base. Easy runs should be conversational, and weekly mileage should rise by no more than about 10% at a time.'
     },
     sections: {
@@ -95,7 +95,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري — أثناء الموسم (صيانة قصيرة)',
     en: 'Running — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة بعد السباق أو التمرين الصعب بيومين تحافظ على القوة والارتداد دون ما تتقّل الرجل. أوزان متوسطة بعدد قليل، وما تعملهاش قبل سباق بأقل من 48 ساعة.',
+      ar: 'جلسة قصيرة بعد السباق أو التمرين الصعب بيومين تحافظ على القوة والارتداد دون ما تتقّل الرجل. أوزان متوسطة بعدد قليل، وما لا تعملهى قبل سباق بأقل من 48 ساعة.',
       en: 'A short session two days after a race or hard workout that keeps strength and spring without heavy legs. Moderate loads, low volume, and never within 48 hours of a race.'
     },
     sections: {
@@ -162,7 +162,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري الطرق الوعرة — قبل الموسم (طلعات ونزول إكسنتريك)',
     en: 'Trail running — Pre-season (hills & eccentric downhill)',
     note: {
-      ar: 'طلعات جري وقوة نزول (إكسنتريك) للفخذ عشان النزلات، وقفزات جانبية لثبات الكاحل. في النزول اجعل الخطوة قصيرة وسريعة، ووقف لو ظهر ألم أمام الركبة.',
+      ar: 'طلعات جري وقوة نزول (إكسنتريك) للفخذ من أجل النزلات، وقفزات جانبية لثبات الكاحل. في النزول اجعل الخطوة قصيرة وسريعة، ووقف لو ظهر ألم أمام الركبة.',
       en: 'Hill repeats and eccentric quad strength for descents, with lateral hops for ankle stability. Keep downhill steps short and quick, and stop at any pain at the front of the knee.'
     },
     sections: {
@@ -196,7 +196,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جري الطرق الوعرة — أثناء الموسم (صيانة بين السباقات)',
     en: 'Trail running — In-season (maintenance between races)',
     note: {
-      ar: 'صيانة قصيرة للقوة وثبات الكاحل بين السباقات، بحجم قليل عشان الرجل تفضل فريش. بعد سباق طويل (ألترا) خد 3-4 أيام دون قوة.',
+      ar: 'صيانة قصيرة للقوة وثبات الكاحل بين السباقات، بحجم قليل بحيث الرجل تفضل فريش. بعد سباق طويل (ألترا) خذ 3-4 أيام دون قوة.',
       en: 'Short strength and ankle-stability maintenance between races, low volume so the legs stay fresh. After a long (ultra) race, skip strength for 3–4 days.'
     },
     sections: {
@@ -228,7 +228,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ماراثون — خارج الموسم (قوة وحجم جري هادئ)',
     en: 'Marathon — Off-season (strength & easy volume)',
     note: {
-      ar: 'بناء قوة عامة للرجلين والسمانة العميقة (السوليوس) اللي تحمل الحمل في الكيلومترات الطويلة، مع جري طويل هادئ. زوّد الجري الطويل تدريجي، وما تزودش الحجم والشدة في نفس الأسبوع.',
+      ar: 'بناء قوة عامة للرجلين والسمانة العميقة (السوليوس) الذي تحمل الحمل في الكيلومترات الطويلة، مع جري طويل هادئ. زوّد الجري الطويل تدريجي، وما لا تزود الحجم والشدة في نفس الأسبوع.',
       en: 'Build general leg strength and deep-calf (soleus) capacity that carries the load over long kilometres, plus a long easy run. Lengthen the long run gradually and never raise volume and intensity in the same week.'
     },
     sections: {
@@ -262,7 +262,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ماراثون — قبل الموسم (جري عتبة وقوة خاصة)',
     en: 'Marathon — Pre-season (threshold & specific strength)',
     note: {
-      ar: 'جري عتبة بسرعة قريبة من سرعة الماراثون أو أسرع شوية، مع قوة ومرونة للسمانة ووتر أكيليس. الجري الطويل هو الأهم في المرحلة دي، فخلي القوة متوسطة وما توصلش للفشل.',
+      ar: 'جري عتبة بسرعة قريبة من سرعة الماراثون أو أسرع قليلًا، مع قوة ومرونة للسمانة ووتر أكيليس. الجري الطويل هو الأهم في المرحلة هذه، فخلي القوة متوسطة وما لا توصل للفشل.',
       en: 'Threshold running at or slightly faster than marathon pace, plus calf and Achilles strength and stiffness. The long run is the priority in this block, so keep strength moderate and never to failure.'
     },
     sections: {
@@ -396,7 +396,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'دراجات — أثناء الموسم (صيانة وتقوية الظهر)',
     en: 'Cycling — In-season (maintenance & back care)',
     note: {
-      ar: 'صيانة قصيرة للقوة وتقوية للظهر والكتف اللي بيتعبوا من وضع الركوب، بعيد عن أيام السباق. ما تعملهاش قبل سباق أو ركوب صعب بأقل من 48 ساعة.',
+      ar: 'صيانة قصيرة للقوة وتقوية للظهر والكتف الذي بيتعبوا من وضع الركوب، بعيد عن أيام السباق. لا تعملهى قبل سباق أو ركوب صعب بأقل من 48 ساعة.',
       en: 'Short strength maintenance plus upper-back and shoulder work to offset the riding posture, away from race days. Never within 48 hours of a race or hard ride.'
     },
     sections: {
@@ -428,7 +428,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ترايثلون — خارج الموسم (قوة عامة وسباحة تقنية)',
     en: 'Triathlon — Off-season (general strength & technique swim)',
     note: {
-      ar: 'قوة عامة للرجلين والظهر وسحب للدراعين يخدم السباحة، مع سباحة هادئة للتقنية والقاعدة الهوائية. وزّع الحمل على الرياضات التلاتة وما تحطش الجلسة دي قبل جري طويل.',
+      ar: 'قوة عامة للرجلين والظهر وسحب للدراعين يخدم السباحة، مع سباحة هادئة للتقنية والقاعدة الهوائية. وزّع الحمل على الرياضات التلاتة وما لا تحط الجلسة هذه قبل جري طويل.',
       en: 'General leg and back strength plus pulling work that carries over to swimming, with an easy technique swim. Balance load across all three sports and do not place this session before a long run.'
     },
     sections: {
@@ -461,7 +461,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ترايثلون — قبل الموسم (قوة خاصة وتمرين بريك)',
     en: 'Triathlon — Pre-season (specific strength & brick)',
     note: {
-      ar: 'قوة خاصة للجري والسحب في السباحة، وبعدها تمرين "بريك" (عجلة وبعدها جري على طول) عشان الرجل تتعود على التحويل. أول كيلو جري بعد العجلة خليه أهدى من سرعتك.',
+      ar: 'قوة خاصة للجري والسحب في السباحة، وبعدها تمرين "بريك" (عجلة وبعدها جري على طول) بحيث الرجل تتعود على التحويل. أول كيلو جري بعد العجلة خليه أهدى من سرعتك.',
       en: 'Run- and swim-specific strength, then a brick (bike straight into a run) so the legs adapt to the transition. Run the first kilometre off the bike slightly slower than goal pace.'
     },
     sections: {
@@ -526,7 +526,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تجديف — خارج الموسم (قوة قصوى وتجديف طويل)',
     en: 'Rowing — Off-season (max strength & steady row)',
     note: {
-      ar: 'قوة قصوى للرجلين والظهر (حوالي 60% من الضربة من الرجلين) مع تجديف طويل هادئ بمعدل ضربات منخفض. اجعل الظهر محايد في الديدلفت والتجديف، والتعب في أسفل الظهر إشارة إنك توقف.',
+      ar: 'قوة قصوى للرجلين والظهر (حوالي 60% من الضربة من الرجلين) مع تجديف طويل هادئ بمعدل ضربات منخفض. اجعل الظهر محايد في الديدلفت والتجديف، والتعب في أسفل الظهر إشارة أنك توقف.',
       en: 'Maximal leg and back strength (roughly 60% of the stroke comes from the legs) plus a long, low-rate steady row. Keep a neutral spine on deadlifts and rows; low-back fatigue is the signal to stop.'
     },
     sections: {
@@ -624,7 +624,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'مشي — أساس (قوة ومشي سريع)',
     en: 'Walking — Foundation (strength & brisk walking)',
     note: {
-      ar: 'أساس قوة للرجلين والسمانة وثبات الجذع يخلي المشي أسهل وأطول، مع مشي سريع نصف ساعة. المشي السريع يعني تنهج قليلًا لكن تقدر تتكلم.',
+      ar: 'أساس قوة للرجلين والسمانة وثبات الجذع يخلي المشي أسهل وأطول، مع مشي سريع نصف ساعة. المشي السريع أي تنهج قليلًا لكن تقدر تتكلم.',
       en: 'A strength base for the legs, calves and trunk that makes walking easier and longer, with 30 minutes of brisk walking. Brisk means slightly breathless but still able to talk.'
     },
     sections: {
@@ -656,7 +656,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'مشي — تطوير (مشي على ميل وقوة أكثر)',
     en: 'Walking — Progression (incline walking & more strength)',
     note: {
-      ar: 'زيادة الشدة بمشي على ميل وقوة أكثر للفخذ وقصبة الرجل عشان الطلعات والمسافات الأطول. زوّد الميل أو السرعة، واحد فقط في المرة مش الاتنين.',
+      ar: 'زيادة الشدة بمشي على ميل وقوة أكثر للفخذ وقصبة الرجل من أجل الطلعات والمسافات الأطول. زوّد الميل أو السرعة، واحد فقط في المرة ليست الاثنين.',
       en: 'Raise intensity with incline walking and more thigh and shin strength for hills and longer distances. Increase incline or speed, one at a time, never both.'
     },
     sections: {
@@ -722,7 +722,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سباحة — خارج الموسم (قوة على الأرض وحماية الكتف)',
     en: 'Swimming — Off-season (dryland strength & shoulder care)',
     note: {
-      ar: 'قوة عامة على الأرض (دراي لاند) للسحب والرجلين والجذع، مع تقوية الروتيتور كاف لحماية الكتف. ما تعملش ضغط فوق الرأس تقيل، وأي ألم أمام الكتف وقّف التمرين.',
+      ar: 'قوة عامة على الأرض (دراي لاند) للسحب والرجلين والجذع، مع تقوية الروتيتور كاف لحماية الكتف. لا تعمل ضغط فوق الرأس ثقيل، وأي ألم أمام الكتف وقّف التمرين.',
       en: 'General dryland strength for pulling, legs and trunk, plus rotator-cuff work to protect the shoulder. Avoid heavy overhead pressing and stop at any pain at the front of the shoulder.'
     },
     sections: {
@@ -755,7 +755,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سباحة — قبل الموسم (قدرة للبداية والدوران)',
     en: 'Swimming — Pre-season (start & turn power)',
     note: {
-      ar: 'قدرة انفجارية للبداية والدورانات، وسحب خاص بالسباحة، وكيك سيتس بسرعة. الوثب على أرض ناعمة وبعدد قليل عشان يفضل سريع.',
+      ar: 'قدرة انفجارية للبداية والدورانات، وسحب خاص بالسباحة، وكيك سيتس بسرعة. الوثب على أرض ناعمة وبعدد قليل لكي يفضل سريع.',
       en: 'Explosive power for starts and turns, swim-specific pulling and fast kick sets. Keep jumps low-volume on a soft surface so every rep stays fast.'
     },
     sections: {
@@ -787,7 +787,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سباحة — أثناء الموسم (صيانة قصيرة)',
     en: 'Swimming — In-season (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والوثب وحماية الكتف في فترة البطولات، لأن حجم الماء عالي أصلًا. ما تعملهاش قبل سباق بأقل من يومين.',
+      ar: 'صيانة قصيرة للقوة والوثب وحماية الكتف في فترة البطولات، لأن حجم الماء عالي أصلًا. لا تعملهى قبل سباق بأقل من يومين.',
       en: 'Short maintenance of strength, jumping and shoulder care during the competition period, since pool volume is already high. Never within two days of a race.'
     },
     sections: {
@@ -819,7 +819,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كرة ماء — خارج الموسم (قوة عامة وضامة)',
     en: 'Water polo — Off-season (general strength & adductors)',
     note: {
-      ar: 'قوة عامة للرجلين والسحب والدفع، وتقوية الضامة للدوس في الماء (إيج بيتر)، وحماية الكتف للرمي. في البنش ما تنزلش الدمبل تحت مستوى الصدر بزيادة.',
+      ar: 'قوة عامة للرجلين والسحب والدفع، وتقوية الضامة للدوس في الماء (إيج بيتر)، وحماية الكتف للرمي. في البنش لا تنزل الدمبل تحت مستوى الصدر بزيادة.',
       en: 'General leg, pulling and pressing strength, adductor work for the eggbeater kick, and shoulder care for throwing. On the bench, do not lower the dumbbells far below chest level.'
     },
     sections: {
@@ -851,7 +851,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كرة ماء — قبل الموسم (رمي ودوران وسبرنت مية)',
     en: 'Water polo — Pre-season (throwing, rotation & water sprints)',
     note: {
-      ar: 'قدرة انفجارية للرمي والدوران والطلوع من المية، مع سبرنتات رجلين في الماء. رمي الكرة الطبية بتحكم في الكتف، والعدد قليل عشان السرعة.',
+      ar: 'قدرة انفجارية للرمي والدوران والطلوع من الماء، مع سبرنتات رجلين في الماء. رمي الكرة الطبية بتحكم في الكتف، والعدد قليل من أجل السرعة.',
       en: 'Explosive power for throwing, rotating and lifting out of the water, plus in-water kick sprints. Control the shoulder on medicine-ball throws and keep reps low to stay fast.'
     },
     sections: {
@@ -915,7 +915,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'غطس — خارج الموسم (قوة وجسم مشدود)',
     en: 'Diving — Off-season (strength & body tension)',
     note: {
-      ar: 'قوة عامة للرجلين والكتف فوق الراس، وجسم مشدود (هولو) للدخول المستقيم في الماء. الضغط فوق الرأس بضهر محايد دون تقويس.',
+      ar: 'قوة عامة للرجلين والكتف فوق الرأس، وجسم مشدود (هولو) للدخول المستقيم في الماء. الضغط فوق الرأس بضهر محايد دون تقويس.',
       en: 'General leg and overhead shoulder strength, plus hollow-body tension for a straight water entry. Press overhead with a neutral spine and no arching.'
     },
     sections: {
@@ -979,7 +979,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'غطس — أثناء الموسم (صيانة الوثب والثبات)',
     en: 'Diving — In-season (jump & stability maintenance)',
     note: {
-      ar: 'صيانة قصيرة للوثب والقوة وثبات الكتف في موسم البطولات. حجم قليل عشان الرجل تفضل سريعة على اللوح.',
+      ar: 'صيانة قصيرة للوثب والقوة وثبات الكتف في موسم البطولات. حجم قليل بحيث الرجل تفضل سريعة على اللوح.',
       en: 'Short maintenance of jumping, strength and shoulder stability during competition season. Low volume so the legs stay quick on the board.'
     },
     sections: {
@@ -1077,7 +1077,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ركوب الأمواج — أثناء الموسم (صيانة خفيفة)',
     en: 'Surfing — In-season (light maintenance)',
     note: {
-      ar: 'صيانة خفيفة للقوة والتوازن وحماية الكتف في أيام البحر الكتير. لو جدفت كثير الأسبوع ده قلّل تمارين السحب.',
+      ar: 'صيانة خفيفة للقوة والتوازن وحماية الكتف في أيام البحر الكتير. لو جدفت كثير الأسبوع هذا قلّل تمارين السحب.',
       en: 'Light maintenance of strength, balance and shoulder health during heavy surf weeks. If you paddled a lot this week, cut back the pulling work.'
     },
     sections: {
@@ -1172,7 +1172,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كمال أجسام — قمة وصيانة (رجل بحجم أقل وشدة عالية)',
     en: 'Bodybuilding — Peak & maintenance (legs, lower volume, high effort)',
     note: {
-      ar: 'في فترة التنشيف أو الصيانة حافظ على الأوزان الثقيلة وقلّل عدد المجموعات، وركّز على التحكم في النزول. مع السعرات القليلة اجعل بالك من الدوخة، وما تعملش تكرارات إجبارية في السكوات.',
+      ar: 'في فترة التنشيف أو الصيانة حافظ على الأوزان الثقيلة وقلّل عدد المجموعات، وركّز على التحكم في النزول. مع السعرات القليلة اجعل بالك من الدوخة، وما لا تعمل تكرارات إجبارية في السكوات.',
       en: 'During a cut or maintenance phase keep loads heavy, trim the number of sets and control every lowering phase. On low calories watch for dizziness and never do forced reps on squats.'
     },
     sections: {
@@ -1264,7 +1264,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'باورليفتنج — تجهيز البطولة (سينجلز ثقيلة)',
     en: 'Powerlifting — Meet peaking (heavy singles)',
     note: {
-      ar: 'سينجلز ثقيلة (90-95%) بحجم قليل جدًا عشان تتعود على الوزن الثقيل وتوصل البطولة فريش. آخر جلسة ثقيلة قبل البطولة بـ 7-10 أيام، وما فيش محاولات رقم قياسي في التمرين.',
+      ar: 'سينجلز ثقيلة (90-95%) بحجم قليل جدًا لكي تتعود على الوزن الثقيل وتوصل البطولة فريش. آخر جلسة ثقيلة قبل البطولة بـ 7-10 أيام، وما فيش محاولات رقم قياسي في التمرين.',
       en: 'Heavy singles (90–95%) at very low volume to get used to heavy weights and arrive at the meet fresh. The last heavy session is 7–10 days out, and no max attempts in training.'
     },
     sections: {
@@ -1355,7 +1355,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رفع أثقال أولمبي — أثناء الموسم (سينجلز سريعة)',
     en: 'Olympic weightlifting — In-season (fast singles)',
     note: {
-      ar: 'سينجلز سريعة قريبة من أوزان البطولة وحجم قليل عشان تفضل فريش وتلقط التوقيت. آخر يومين قبل البطولة خفاف جدًا، وما تجربش وزن جديد في أسبوع البطولة.',
+      ar: 'سينجلز سريعة قريبة من أوزان البطولة وحجم قليل لكي تفضل فريش وتلقط التوقيت. آخر يومين قبل البطولة خفاف جدًا، وما لا تجرب وزن جديد في أسبوع البطولة.',
       en: 'Fast singles near competition weights at low volume to stay fresh and sharp on timing. The final two days before the meet are very light, and no new weights in meet week.'
     },
     sections: {
@@ -1385,7 +1385,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كروسفت — خارج الموسم (قوة وتكنيك وحركات سترِكت)',
     en: 'CrossFit — Off-season (strength, technique & strict work)',
     note: {
-      ar: 'بناء القوة الأساسية والتكنيك وحركات الجمباز الـ "سترِكت" مع كارديو هادي، قبل كثافة الـ WODs. الجودة قبل السرعة، وما فيش كيبينج قبل ما تعمل سترِكت نضيف.',
+      ar: 'بناء القوة الأساسية والتكنيك وحركات الجمباز الـ "سترِكت" مع كارديو هادئ، قبل كثافة الـ WODs. الجودة قبل السرعة، وما فيش كيبينج قبل ما تعمل سترِكت نضيف.',
       en: 'Build base strength, technique and strict gymnastics with easy cardio before WOD intensity ramps up. Quality before speed, and no kipping until strict reps are solid.'
     },
     sections: {
@@ -1417,7 +1417,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كروسفت — قبل الموسم (تجهيز للمنافسة)',
     en: 'CrossFit — Pre-season (competition prep)',
     note: {
-      ar: 'تحويل القوة لشغل خاص بالمنافسة بحركات جمباز وكرة وعدد عالي، وبعدها EMOM. في التعب حافظ على شكل الضهر، وقلّل العدد بدل ما تبوّظ الحركة.',
+      ar: 'تحويل القوة لشغل خاص بالمنافسة بحركات جمباز وكرة وعدد عالي، وبعدها EMOM. في التعب حافظ على شكل الظهر، وقلّل العدد بدل ما تبوّظ الحركة.',
       en: 'Turn strength into competition-style work with gymnastics, wall balls and higher reps, then an EMOM. Under fatigue keep your back position and cut reps rather than let the movement break down.'
     },
     sections: {
@@ -1449,7 +1449,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كروسفت — أثناء الموسم (صيانة أسابيع المنافسات)',
     en: 'CrossFit — In-season (competition-week maintenance)',
     note: {
-      ar: 'صيانة للقوة والسرعة بحجم قليل في أسابيع المنافسات، ومتكون حادة فقط قصيرة. ما تجربش أوزان جديدة قبل المنافسة، والنوم والأكل أهم من أي WOD زيادة.',
+      ar: 'صيانة للقوة والسرعة بحجم قليل في أسابيع المنافسات، ومتكون حادة فقط قصيرة. لا تجرب أوزان جديدة قبل المنافسة، والنوم والأكل أهم من أي WOD زيادة.',
       en: 'Low-volume strength and speed maintenance during competition weeks, with a short, sharp metcon. Do not test new weights before the event; sleep and food matter more than an extra WOD.'
     },
     sections: {
@@ -1481,7 +1481,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سترونجمان — خارج الموسم (قاعدة قوة بالبار)',
     en: 'Strongman — Off-season (barbell strength base)',
     note: {
-      ar: 'قاعدة قوة عامة بالبار (سحب وسكوات وضغط فوق الرأس) قبل ما تبدأ أدوات المنافسة. الحزام للمجموعات التقيلة، وخلي الظهر محايد في كل رفعة من الأرض.',
+      ar: 'قاعدة قوة عامة بالبار (سحب وسكوات وضغط فوق الرأس) قبل ما تبدأ أدوات المنافسة. الحزام للمجموعات الثقيلة، وخلي الظهر محايد في كل رفعة من الأرض.',
       en: 'A general barbell strength base (pull, squat, overhead press) before the event implements come in. Belt for heavy sets only, and a neutral spine on every lift from the floor.'
     },
     sections: {
@@ -1511,7 +1511,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سترونجمان — قبل الموسم (أحداث المنافسة)',
     en: 'Strongman — Pre-season (event training)',
     note: {
-      ar: 'تحويل القوة لأحداث المنافسة: ضغط فوق الراس، وحمل ساندبج، وزق زلاجة، وفارمرز على مسافة. اعمل الأحداث بترتيب البطولة، ووقّف لو القبضة أو الظهر فلتوا.',
+      ar: 'تحويل القوة لأحداث المنافسة: ضغط فوق الرأس، وحمل ساندبج، وزق زلاجة، وفارمرز على مسافة. اعمل الأحداث بترتيب البطولة، ووقّف لو القبضة أو الظهر فلتوا.',
       en: 'Convert strength into events: overhead pressing, sandbag carry, sled push and farmers carry for distance. Run the events in meet order and stop if grip or back position is lost.'
     },
     sections: {
@@ -1573,7 +1573,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كاليسثينكس — أساس (سحب وضغط وهولو)',
     en: 'Calisthenics — Foundation (pull, push & hollow)',
     note: {
-      ar: 'أساس قوة وزن الجسم (سحب وضغط ودبس وهولو) قبل المهارات. النزول البطيء في العقلة 3-5 ثواني، والكتف متسحب للأسفل في كل حركة.',
+      ar: 'أساس قوة وزن الجسم (سحب وضغط ودبس وهولو) قبل المهارات. النزول البطيء في العقلة 3-5 ثوانٍ، والكتف متسحب للأسفل في كل حركة.',
       en: 'A bodyweight strength base (pull, push, dip, hollow) before skills. Take 3–5 seconds on pull-up negatives and keep the shoulders pulled down on every rep.'
     },
     sections: {
@@ -1604,7 +1604,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كاليسثينكس — تطوير (طريق المهارات)',
     en: 'Calisthenics — Progression (toward skills)',
     note: {
-      ar: 'تطوير نحو المهارات: عقلة أكتر، وضغط أحادي (آرتشر)، وإل سيت، وبايك لتجهيز الوقوف على الإيدين. انتقل للمستوى الأصعب لما تكمّل كل المجموعات بشكل نضيف.',
+      ar: 'تطوير نحو المهارات: عقلة أكثر، وضغط أحادي (آرتشر)، وإل سيت، وبايك لتجهيز الوقوف على الإيدين. انتقل للمستوى الأصعب عندما تكمّل كل المجموعات بشكل نضيف.',
       en: 'Progress toward skills: more pull-ups, archer push-ups, L-sit and pike work to prepare for handstands. Move to the harder level once every set is completed cleanly.'
     },
     sections: {
@@ -1634,7 +1634,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كاليسثينكس — قمة وصيانة (مستوى متقدم)',
     en: 'Calisthenics — Peak & maintenance (advanced level)',
     note: {
-      ar: 'مستوى متقدم: هاندستاند بوش أب على الحيطة، وعقلة ودبس بوزن زيادة، ودراجون فلاج، وبيستول. الرسغ لازم يكون متسخن كويس قبل الهاندستاند، والوزن الزيادة بخطوات صغيرة.',
+      ar: 'مستوى متقدم: هاندستاند بوش أب على الحائط، وعقلة ودبس بوزن زيادة، ودراجون فلاج، وبيستول. الرسغ يجب أن يكون متسخن جيدًا قبل الهاندستاند، والوزن الزيادة بخطوات صغيرة.',
       en: 'Advanced level: wall handstand push-ups, weighted pull-ups and dips, dragon flags and pistols. Warm the wrists thoroughly before handstands and add external load in small steps.'
     },
     sections: {
@@ -1665,7 +1665,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'عدو سريع — خارج الموسم (قوة وعضلة خلفية)',
     en: 'Sprinting — Off-season (strength & hamstrings)',
     note: {
-      ar: 'بناء قوة عامة وعضلة خلفية قوية (نوردك) كأساس للسرعة، مع سبرنتات طلوع تعلّم وضعية الدفع. الطلعات قصيرة وبراحة كاملة، مش لياقة.',
+      ar: 'بناء قوة عامة وعضلة خلفية قوية (نوردك) كأساس للسرعة، مع سبرنتات طلوع تعلّم وضعية الدفع. الطلعات قصيرة وبراحة كاملة، ليست لياقة.',
       en: 'Build general strength and robust hamstrings (Nordics) as the base for speed, with hill sprints that teach the drive position. Keep hills short with full recovery; this is not conditioning.'
     },
     sections: {
@@ -1697,7 +1697,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'عدو سريع — قبل الموسم (تسارع وقدرة)',
     en: 'Sprinting — Pre-season (acceleration & power)',
     note: {
-      ar: 'تحويل القوة لتسارع: كلين، وبدايات، وسبرنت بزلاجة خفيفة، ووثب متبادل. راحة كاملة بين التكرارات عشان كل واحد يبقى بأقصى سرعة، ووقّف لو حسيت شد في الخلفية.',
+      ar: 'تحويل القوة لتسارع: كلين، وبدايات، وسبرنت بزلاجة خفيفة، ووثب متبادل. راحة كاملة بين التكرارات لأن كل واحد يكون بأقصى سرعة، ووقّف لو حسيت شد في الخلفية.',
       en: 'Turn strength into acceleration: cleans, starts, light sled sprints and bounding. Take full rest so every rep is maximal, and stop at any hamstring tightness.'
     },
     sections: {
@@ -1757,7 +1757,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'مسافات متوسطة — خارج الموسم (قوة وحجم هوائي)',
     en: 'Middle distance — Off-season (strength & aerobic volume)',
     note: {
-      ar: 'بناء قوة عامة وحجم جري هادئ كبير يشيل شغل الشدة ثم. معظم الجري في المرحلة دي هادي، والقوة دون فشل عضلي.',
+      ar: 'بناء قوة عامة وحجم جري هادئ كبير يشيل شغل الشدة ثم. معظم الجري في المرحلة هذه هادئ، والقوة دون فشل عضلي.',
       en: 'Build general strength and a large volume of easy running to support later intensity. Most running in this phase is easy, and strength work stays short of failure.'
     },
     sections: {
@@ -1853,7 +1853,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'وثب طويل — خارج الموسم (قاعدة قوة وأوتار)',
     en: 'Long jump — Off-season (strength & tendon base)',
     note: {
-      ar: 'قاعدة قوة للرجلين والخلفية، مع قفز خفيف (بوجو) يقوّي الأوتار قبل الشغل الانفجاري. اجعل الوثب قليل وعلى أرض طرية في المرحلة دي.',
+      ar: 'قاعدة قوة للرجلين والخلفية، مع قفز خفيف (بوجو) يقوّي الأوتار قبل الشغل الانفجاري. اجعل الوثب قليل وعلى أرض طرية في المرحلة هذه.',
       en: 'A leg and posterior-chain strength base with light pogo hops to prepare the tendons for explosive work. Keep jumping low-volume and on a soft surface in this phase.'
     },
     sections: {
@@ -1976,7 +1976,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'وثب عالي — قبل الموسم (قفز أحادي وانفجار)',
     en: 'High jump — Pre-season (single-leg power)',
     note: {
-      ar: 'قدرة انفجارية لرجل الارتقاء (قفز من العمق وقفز أحادي) مع قفزات جانبية تخدم الاقتراب المنحني. الهبوط ناعم وثابت، وعدد اللمسات قليل عشان الجودة.',
+      ar: 'قدرة انفجارية لرجل الارتقاء (قفز من العمق وقفز أحادي) مع قفزات جانبية تخدم الاقتراب المنحني. الهبوط ناعم وثابت، وعدد اللمسات قليل من أجل الجودة.',
       en: 'Explosive power for the take-off leg (depth jumps, single-leg hops) with lateral hops for the curved approach. Land softly and stably, and keep contacts low for quality.'
     },
     sections: {
@@ -2127,7 +2127,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رمي الرمح — خارج الموسم (قوة وحماية الكتف)',
     en: 'Javelin — Off-season (strength & shoulder care)',
     note: {
-      ar: 'قوة عامة للرجلين والظهر، وضغط لاندماين آمن للكتف، وتقوية الروتيتور كاف وثبات الجذع كأساس للرمي. الكتف يحمل حمل عالي في الرمح، فتقوية الروتيتور كاف أساسية مش اختيارية.',
+      ar: 'قوة عامة للرجلين والظهر، وضغط لاندماين آمن للكتف، وتقوية الروتيتور كاف وثبات الجذع كأساس للرمي. الكتف يحمل حمل عالي في الرمح، فتقوية الروتيتور كاف أساسية ليست اختيارية.',
       en: 'General leg and back strength, shoulder-friendly landmine pressing, rotator-cuff and trunk stability as the base for throwing. The javelin shoulder takes huge loads, so cuff work is essential, not optional.'
     },
     sections: {
@@ -2158,7 +2158,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رمي الرمح — قبل الموسم (اقتراب ورجل تثبيت ورمي)',
     en: 'Javelin — Pre-season (approach, block leg & throws)',
     note: {
-      ar: 'قدرة انفجارية للاقتراب ورجل التثبيت، ورمي كرة طبية فوق الرأس ودوراني يحاكي الرمية. الكرة الطبية خفيفة (2-3 كيلو) عشان السرعة، ووقّف لو في ألم في الكوع.',
+      ar: 'قدرة انفجارية للاقتراب ورجل التثبيت، ورمي كرة طبية فوق الرأس ودوراني يحاكي الرمية. الكرة الطبية خفيفة (2-3 كيلو) من أجل السرعة، ووقّف لو في ألم في الكوع.',
       en: 'Explosive power for the approach and block leg, with overhead and rotational medicine-ball throws that mimic the release. Use a light ball (2–3 kg) for speed and stop at any elbow pain.'
     },
     sections: {
@@ -2188,7 +2188,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رمي الرمح — أثناء الموسم (صيانة وحماية الكوع والكتف)',
     en: 'Javelin — In-season (maintenance & arm care)',
     note: {
-      ar: 'صيانة للسرعة وحماية الكتف والكوع بحجم قليل في موسم المسابقات. عدد الرميات في الأسبوع هو اللي يحدد الحمل، فخلي الجلسة دي خفيفة.',
+      ar: 'صيانة للسرعة وحماية الكتف والكوع بحجم قليل في موسم المسابقات. عدد الرميات في الأسبوع هو الذي يحدد الحمل، فخلي الجلسة هذه خفيفة.',
       en: 'Low-volume maintenance of speed plus shoulder and elbow care during competition season. Weekly throw count drives the load, so keep this session light.'
     },
     sections: {
@@ -2218,7 +2218,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'حواجز — خارج الموسم (قوة ومرونة ورك)',
     en: 'Hurdles — Off-season (strength & hip mobility)',
     note: {
-      ar: 'قوة عامة للخلفية وعضلات الحوض (رافع الفخذ والضامة) اللي تعمل في كل حاجز، مع مرونة ورك. مشي فوق الحواجز بتحكم قبل أي جري.',
+      ar: 'قوة عامة للخلفية وعضلات الحوض (رافع الفخذ والضامة) التي تعمل في كل حاجز، مع مرونة ورك. مشي فوق الحواجز بتحكم قبل أي جري.',
       en: 'General posterior-chain and hip strength (hip flexors and adductors) used over every hurdle, plus hip mobility. Walk the hurdles under control before any running.'
     },
     sections: {
@@ -2280,7 +2280,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'حواجز — أثناء الموسم (صيانة الإيقاع والسرعة)',
     en: 'Hurdles — In-season (rhythm & speed maintenance)',
     note: {
-      ar: 'صيانة للإيقاع والسرعة القصوى بحجم قليل قبل السباقات. سيب 3-4 أيام بين الجلسة دي والسباق.',
+      ar: 'صيانة للإيقاع والسرعة القصوى بحجم قليل قبل السباقات. سيب 3-4 أيام بين الجلسة هذه والسباق.',
       en: 'Low-volume maintenance of rhythm and top speed before races. Leave 3–4 days between this session and the race.'
     },
     sections: {
@@ -2310,7 +2310,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جمباز — خارج الموسم (قوة أساسية وهولو وآرش)',
     en: 'Gymnastics — Off-season (base strength, hollow & arch)',
     note: {
-      ar: 'قوة عامة للسحب والضغط والرجلين، مع هولو وآرش (سوبرمان) كأساس لكل المهارات. سخّن الرسغ كويس لأنه يحمل وزن الجسم في معظم الحركات.',
+      ar: 'قوة عامة للسحب والضغط والرجلين، مع هولو وآرش (سوبرمان) كأساس لكل المهارات. سخّن الرسغ جيدًا لأنه يحمل وزن الجسم في معظم الحركات.',
       en: 'General pulling, pushing and leg strength, with hollow and arch (superman) holds as the base for every skill. Warm up the wrists well, since they carry bodyweight in most elements.'
     },
     sections: {
@@ -2342,7 +2342,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جمباز — قبل الموسم (قوة المهارات والقفز)',
     en: 'Gymnastics — Pre-season (skill strength & jumping)',
     note: {
-      ar: 'قوة خاصة بالمهارات: وقوف على الإيدين على الحيطة، وإل سيت، وضغط فوق الراس، وقفز انفجاري للأرضي وحصان القفز. الهبوط من القفز ناعم على مشط القدم وبركبة مثنية.',
+      ar: 'قوة خاصة بالمهارات: وقوف على الإيدين على الحائط، وإل سيت، وضغط فوق الرأس، وقفز انفجاري للأرضي وحصان القفز. الهبوط من القفز ناعم على مشط القدم وبركبة مثنية.',
       en: 'Skill-specific strength: wall handstand work, L-sits, overhead pressing, and explosive jumps for floor and vault. Land softly on the balls of the feet with bent knees.'
     },
     sections: {
@@ -2372,7 +2372,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جمباز — أثناء الموسم (صيانة بجانب الروتين)',
     en: 'Gymnastics — In-season (maintenance alongside routines)',
     note: {
-      ar: 'صيانة قصيرة للقوة الأساسية والقفز والتوازن بجانب تدريب المهارات في موسم البطولات. الحجم قليل عشان الجسم يفضل فريش للروتين.',
+      ar: 'صيانة قصيرة للقوة الأساسية والقفز والتوازن بجانب تدريب المهارات في موسم البطولات. الحجم قليل بحيث الجسم يفضل فريش للروتين.',
       en: 'Short maintenance of base strength, jumping and balance alongside skill training in competition season. Keep volume low so the body stays fresh for routines.'
     },
     sections: {
@@ -2404,7 +2404,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'يوجا — أساس (ثبات وتنفس)',
     en: 'Yoga — Foundation (stability & breathing)',
     note: {
-      ar: 'أساس ثبات للجذع والكتف والحوض، مع تنفس بطيء من المناخير في كل وضع. ادخل الوضع حتى إحساس شد مريح، مش ألم.',
+      ar: 'أساس ثبات للجذع والكتف والحوض، مع تنفس بطيء من المناخير في كل وضع. ادخل الوضع حتى إحساس شد مريح، ليس ألم.',
       en: 'A stability base for the trunk, shoulders and pelvis, with slow nasal breathing in every position. Go only to a comfortable stretch, never to pain.'
     },
     sections: {
@@ -2436,7 +2436,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'يوجا — تطوير (قوة في المدى الكامل)',
     en: 'Yoga — Progression (strength through full range)',
     note: {
-      ar: 'تطوير القوة في المدى الكامل: هندو بوش أب (مثل تحية الشمس)، وتوازن على رجل، وكوساك سكوات، وتركيش جت أب. حافظ على نفس ثابت، ولو النفس اتقطع يبقى الوضع أصعب من مستواك الآن.',
+      ar: 'تطوير القوة في المدى الكامل: هندو بوش أب (مثل تحية الشمس)، وتوازن على رجل، وكوساك سكوات، وتركيش جت أب. حافظ على نفس ثابت، ولو النفس اتقطع يكون الوضع أصعب من مستواك الآن.',
       en: 'Build strength through full range: Hindu push-ups (sun-salutation style), single-leg balance, Cossack squats and Turkish get-ups. Keep the breath steady; if it breaks, the position is beyond your current level.'
     },
     sections: {
@@ -2468,7 +2468,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'يوجا — قمة وصيانة (مستوى متقدم)',
     en: 'Yoga — Peak & maintenance (advanced practice)',
     note: {
-      ar: 'مستوى متقدم يحافظ على القوة والمرونة: سايد بلانك نجمة، وبايك بوش أب لتجهيز الوقوف على الراس، وتوازن متحرك. ما تعملش وقوف على الرأس أو ضغط على الرقبة دون مدرب وكتف قوي.',
+      ar: 'مستوى متقدم يحافظ على القوة والمرونة: سايد بلانك نجمة، وبايك بوش أب لتجهيز الوقوف على الرأس، وتوازن متحرك. لا تعمل وقوف على الرأس أو ضغط على الرقبة دون مدرب وكتف قوي.',
       en: 'An advanced level that maintains strength and flexibility: star side planks, pike push-ups to prepare for inversions and dynamic balance. Do not load the neck in headstands without a coach and strong shoulders.'
     },
     sections: {
@@ -2500,7 +2500,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'بيلاتس — أساس (تحكم في الجذع)',
     en: 'Pilates — Foundation (core control)',
     note: {
-      ar: 'أساس تحكم في الجذع والحوض (الوضع المحايد) مع تنفس جانبي في الضلوع. الحركة بطيئة ومتحكم فيها، وأسفل الظهر ما يرفعش عن الأرض في الديد بج.',
+      ar: 'أساس تحكم في الجذع والحوض (الوضع المحايد) مع تنفس جانبي في الضلوع. الحركة بطيئة ومتحكم فيها، وأسفل الظهر لا يرفع عن الأرض في الديد بج.',
       en: 'A foundation of trunk and pelvic control (neutral spine) with lateral rib breathing. Move slowly with control, and keep the low back on the floor during dead bugs.'
     },
     sections: {
@@ -2661,7 +2661,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رقص — فترة العروض (صيانة خفيفة)',
     en: 'Dance — Performance season (light maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والتوازن في فترة العروض والبروفات الكتير. خفيفة جدًا يوم العرض أو اليوم اللي قبله.',
+      ar: 'صيانة قصيرة للقوة والتوازن في فترة العروض والبروفات الكتير. خفيفة جدًا يوم العرض أو اليوم الذي قبله.',
       en: 'Short strength and balance maintenance during performance runs with heavy rehearsal loads. Keep it very light on show day or the day before.'
     },
     sections: {
@@ -2725,7 +2725,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تشجيع استعراضي — قبل الموسم (قفز ورفعات ولياقة روتين)',
     en: 'Cheerleading — Pre-season (jumps, stunts & routine fitness)',
     note: {
-      ar: 'قدرة انفجارية للقفزات والرفعات، وثبات الكتف تحت الوزن فوق الراس، ولياقة قصيرة عالية مثل طول الروتين. في الرفعات الجماعية لازم سبوتر دائمًا.',
+      ar: 'قدرة انفجارية للقفزات والرفعات، وثبات الكتف تحت الوزن فوق الرأس، ولياقة قصيرة عالية مثل طول الروتين. في الرفعات الجماعية لازم سبوتر دائمًا.',
       en: 'Explosive power for jumps and stunts, shoulder stability under overhead load, and short high-intensity conditioning matching routine length. Group stunts always need a spotter.'
     },
     sections: {
@@ -2789,7 +2789,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزلج على الجليد — خارج الموسم (قوة فخذ وقاعدة هوائية)',
     en: 'Skiing — Off-season (quad strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للفخذ والحوض ومقاومة ثابتة (وول سيت) مثل وضع التزلج، مع قاعدة هوائية على العجلة. الركبة في خط الصباع في كل الحركات عشان الرباط الصليبي.',
+      ar: 'قوة عامة للفخذ والحوض ومقاومة ثابتة (وول سيت) مثل وضع التزلج، مع قاعدة هوائية على العجلة. الركبة في خط الصباع في كل الحركات من أجل الرباط الصليبي.',
       en: 'General quad and hip strength with isometric holds (wall sit) that mimic the ski stance, plus an aerobic base on the bike. Keep knees over toes on every rep to protect the ACL.'
     },
     sections: {
@@ -2821,7 +2821,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزلج على الجليد — قبل الموسم (قدرة جانبية وثبات هبوط)',
     en: 'Skiing — Pre-season (lateral power & landing control)',
     note: {
-      ar: 'قدرة جانبية وثبات في الهبوط مثل اللفات على الجليد، مع إنترفال على السكي إرج. ثبّت الهبوط ثانيتين وما تسيبش الركبة تدخل للداخل.',
+      ar: 'قدرة جانبية وثبات في الهبوط مثل اللفات على الجليد، مع إنترفال على السكي إرج. ثبّت الهبوط ثانيتين وما لا تسيب الركبة تدخل للداخل.',
       en: 'Lateral power and landing control that mirror turns on snow, with SkiErg intervals. Stick each landing for two seconds and never let the knee cave in.'
     },
     sections: {
@@ -2853,7 +2853,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزلج على الجليد — أثناء الموسم (صيانة أيام التزلج)',
     en: 'Skiing — In-season (on-snow maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والثبات في أيام التزلج، عشان الرجل ما تتعبش على الجبل. لو اتزحلقت كذا يوم خلف بعض، خليها في يوم الراحة أو قلّل الحجم للنص.',
+      ar: 'صيانة قصيرة للقوة والثبات في أيام التزلج، بحيث الرجل لا تتعب على الجبل. لو اتزحلقت كذا يوم خلف بعض، خليها في يوم الراحة أو قلّل الحجم للنص.',
       en: 'Short strength and stability maintenance during ski days so the legs do not fade on the mountain. After several consecutive ski days, do it on the rest day or halve the volume.'
     },
     sections: {
@@ -2917,7 +2917,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزحلق على الجليد — قبل الموسم (قفز بدوران وهبوط أحادي)',
     en: 'Ice skating — Pre-season (rotational jumps & single-leg landings)',
     note: {
-      ar: 'قدرة انفجارية جانبية وقفز ودوران وثبات هبوط على رجل واحدة، مع تحمل قصير مثل البرنامج. الهبوط على رجل واحدة وثبّت ثانيتين قبل التكرار اللي بعده.',
+      ar: 'قدرة انفجارية جانبية وقفز ودوران وثبات هبوط على رجل واحدة، مع تحمل قصير مثل البرنامج. الهبوط على رجل واحدة وثبّت ثانيتين قبل التكرار الذي بعده.',
       en: 'Lateral power, jumping and rotation, and single-leg landing control, with short conditioning matching programme length. Land on one leg and hold for two seconds before the next rep.'
     },
     sections: {
@@ -2949,7 +2949,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزحلق على الجليد — أثناء الموسم (صيانة جنب ساعات الجليد)',
     en: 'Ice skating — In-season (maintenance alongside ice time)',
     note: {
-      ar: 'صيانة قصيرة للقوة والضامة والتوازن جنب ساعات الجليد في الموسم. قبل المسابقة بيومين ما فيش قفز برا الجليد.',
+      ar: 'صيانة قصيرة للقوة والضامة والتوازن جنب ساعات الجليد في الموسم. قبل المسابقة بيومين ما فيش قفز خارج الجليد.',
       en: 'Short maintenance of strength, adductors and balance alongside in-season ice time. No off-ice jumping in the two days before a competition.'
     },
     sections: {
@@ -3013,7 +3013,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'جولف — قبل الموسم (سرعة المضرب)',
     en: 'Golf — Pre-season (club-head speed)',
     note: {
-      ar: 'تحويل القوة لسرعة المضرب: رمي دوراني بالكرة الطبية، ولاندماين، وقفز للقوة الأرضية. كل رمية بأقصى سرعة، وعدد قليل عشان الجودة.',
+      ar: 'تحويل القوة لسرعة المضرب: رمي دوراني بالكرة الطبية، ولاندماين، وقفز للقوة الأرضية. كل رمية بأقصى سرعة، وعدد قليل من أجل الجودة.',
       en: 'Turn strength into club-head speed: rotational medicine-ball throws, landmine rotations and jumps for ground force. Every throw at maximal speed, low reps for quality.'
     },
     sections: {
@@ -3077,7 +3077,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تسلق — أساس (سحب وتعليق وتوازن الكتف)',
     en: 'Climbing — Foundation (pulling, hangs & shoulder balance)',
     note: {
-      ar: 'أساس قوة سحب وتعليق، مع تمارين دفع وروتيتور كاف لتوازن الكتف. الأصابع بتتقوى أبطأ من العضل، فما تعملش تعليق على حواف صغيرة في المرحلة دي.',
+      ar: 'أساس قوة سحب وتعليق، مع تمارين دفع وروتيتور كاف لتوازن الكتف. الأصابع بتتقوى أبطأ من العضل، فما لا تعمل تعليق على حواف صغيرة في المرحلة هذه.',
       en: 'A base of pulling and hanging strength with pushing and rotator-cuff work to balance the shoulder. Fingers adapt more slowly than muscle, so avoid small-edge hangs in this phase.'
     },
     sections: {
@@ -3171,7 +3171,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'فروسية — خارج الموسم (قوة وضامة وثبات جذع)',
     en: 'Equestrian — Off-season (strength, adductors & trunk)',
     note: {
-      ar: 'قوة عامة للرجلين والضامة (مسكة الحصان) وثبات الجذع عشان وضع الركوب، مع قاعدة هوائية. الظهر محايد والحوض ثابت في كل تمارين الجذع.',
+      ar: 'قوة عامة للرجلين والضامة (مسكة الحصان) وثبات الجذع لأن وضع الركوب، مع قاعدة هوائية. الظهر محايد والحوض ثابت في كل تمارين الجذع.',
       en: 'General leg and adductor strength (for the grip on the horse) and trunk stability for the riding position, with an aerobic base. Keep a neutral spine and a still pelvis on every core drill.'
     },
     sections: {
@@ -3235,7 +3235,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'فروسية — أثناء الموسم (صيانة أثناء المسابقات)',
     en: 'Equestrian — In-season (competition-season maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة وثبات الجذع أثناء موسم المسابقات. خفيفة عشان الرجلين تفضل فريش على الحصان.',
+      ar: 'صيانة قصيرة للقوة وثبات الجذع أثناء موسم المسابقات. خفيفة بحيث الرجلين تفضل فريش على الحصان.',
       en: 'Short maintenance of strength and trunk stability during competition season. Keep it light so the legs stay fresh in the saddle.'
     },
     sections: {
@@ -3267,7 +3267,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رماية بالسهام — خارج الموسم (ظهر وكتف متوازن)',
     en: 'Archery — Off-season (balanced back & shoulders)',
     note: {
-      ar: 'قوة ظهر وكتف متوازنة (شد ودفع) وثبات جذع ورجلين عشان وقفة ثابتة. جنب الشد يتعب أكتر، فاشتغل على الجنبين بنفس العدد.',
+      ar: 'قوة ظهر وكتف متوازنة (شد ودفع) وثبات جذع ورجلين لأن وقفة ثابتة. جنب الشد يتعب أكثر، فاشتغل على الجنبين بنفس العدد.',
       en: 'Balanced back and shoulder strength (pull and push) plus trunk and leg stability for a steady stance. The drawing side works harder in the sport, so train both sides equally.'
     },
     sections: {
@@ -3423,7 +3423,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رماية — أثناء الموسم (صيانة خفيفة)',
     en: 'Shooting — In-season (light maintenance)',
     note: {
-      ar: 'صيانة خفيفة لثبات الجذع والرقبة والكتف بعيد عن المسابقة. خليها قصيرة وما تتعبش الذراع يوم قبل المسابقة.',
+      ar: 'صيانة خفيفة لثبات الجذع والرقبة والكتف بعيد عن المسابقة. خليها قصيرة وما لا تتعب الذراع يوم قبل المسابقة.',
       en: 'Light maintenance of trunk, neck and shoulder stability away from competition. Keep it short and do not fatigue the arms the day before competing.'
     },
     sections: {
@@ -3455,7 +3455,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزلج بعجل — أساس (قوة وثبات كاحل)',
     en: 'Skateboarding — Foundation (strength & ankle stability)',
     note: {
-      ar: 'أساس قوة للرجلين وثبات الكاحل والتوازن اللي كل حركة على البورد محتاجاه. الكاحل أكثر مكان بيتصاب فتقويته أساسية، والبس الحماية دائمًا على البورد.',
+      ar: 'أساس قوة للرجلين وثبات الكاحل والتوازن الذي كل حركة على البورد محتاجاه. الكاحل أكثر مكان بيتصاب فتقويته أساسية، والبس الحماية دائمًا على البورد.',
       en: 'A strength base for the legs plus the ankle stability and balance every board move depends on. The ankle is the most injured area, so strengthen it and always wear protective gear on the board.'
     },
     sections: {
@@ -3519,7 +3519,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تزلج بعجل — قمة وصيانة (صيانة الكاحل والهبوط)',
     en: 'Skateboarding — Peak & maintenance (ankle & landing maintenance)',
     note: {
-      ar: 'صيانة قصيرة لثبات الكاحل والهبوط والتوازن في أيام السكيت الكتير. لو عندك التواء قديم في الكاحل، اجعل الجلسة دي 3 مرات في الأسبوع.',
+      ar: 'صيانة قصيرة لثبات الكاحل والهبوط والتوازن في أيام السكيت الكتير. لو عندك التواء قديم في الكاحل، اجعل الجلسة هذه 3 مرات في الأسبوع.',
       en: 'Short maintenance of ankle stability, landings and balance during heavy skating weeks. With a previous ankle sprain, run this session three times a week.'
     },
     sections: {
@@ -3583,7 +3583,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'باركور — تطوير (قفز دقيق وفولت وحيطة)',
     en: 'Parkour — Progression (precision, vaults & wall climbs)',
     note: {
-      ar: 'تطوير المهارات: قفز دقيق، وفولت، وطلوع حيطة، وقفز من العمق. كل مهارة تتعلم على ارتفاع واطي وعلى أرض آمنة قبل ما تنقلها للشارع.',
+      ar: 'تطوير المهارات: قفز دقيق، وفولت، وطلوع حائط، وقفز من العمق. كل مهارة تتعلم على ارتفاع واطي وعلى أرض آمنة قبل ما تنقلها للشارع.',
       en: 'Skill progressions: precision jumps, vaults, wall climbs and depth jumps. Learn every skill low and on safe ground before taking it to the street.'
     },
     sections: {
@@ -3615,7 +3615,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'باركور — قمة وصيانة (صيانة القوة والهبوط)',
     en: 'Parkour — Peak & maintenance (strength & landing maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والهبوط بين أيام التدريب في الشارع. الهبوط العالي يتعب الأوتار، فعدّ الهبوطات في الأسبوع وما تزودهاش فجأة.',
+      ar: 'صيانة قصيرة للقوة والهبوط بين أيام التدريب في الشارع. الهبوط العالي يتعب الأوتار، فعدّ الهبوطات في الأسبوع وما لا تزودهى فجأة.',
       en: 'Short strength and landing maintenance between street sessions. High drops load the tendons, so count weekly landings and never spike them.'
     },
     sections: {
@@ -3647,7 +3647,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'قوة — مبتدئ',
     en: 'Strength — Beginner',
     note: {
-      ar: 'أول برنامج قوة: حركات أساسية بتكرارات قليلة وأوزان متوسطة عشان تتعلم الأداء قبل الوزن. زوّد الوزن خطوة صغيرة فقط لما كل المجموعات تكمل بأداء نضيف.',
+      ar: 'أول برنامج قوة: حركات أساسية بتكرارات قليلة وأوزان متوسطة لكي تتعلم الأداء قبل الوزن. زوّد الوزن خطوة صغيرة فقط عندما كل المجموعات تكمل بأداء نضيف.',
       en: 'A first strength programme: basic lifts for low reps at moderate loads to learn technique before load. Add a small amount of weight only once every set is completed with clean form.'
     },
     sections: {
@@ -3709,7 +3709,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تضخيم — جزء علوي',
     en: 'Hypertrophy — Upper body',
     note: {
-      ar: 'تضخيم للجزء العلوي بتكرارات 8-15 وحجم عالي. تحكم في النزول 2-3 ثواني، وآخر مجموعة في تمارين العزل ممكن توصل قريب من الفشل.',
+      ar: 'تضخيم للجزء العلوي بتكرارات 8-15 وحجم عالي. تحكم في النزول 2-3 ثوانٍ، وآخر مجموعة في تمارين العزل ممكن توصل قريب من الفشل.',
       en: 'Upper-body hypertrophy with 8–15 reps and high volume. Control each lowering for 2–3 seconds; the last set of isolation work may go close to failure.'
     },
     sections: {
@@ -3741,7 +3741,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'تضخيم — رجل',
     en: 'Hypertrophy — Lower body',
     note: {
-      ar: 'تضخيم للرجل والمؤخرة بحجم عالي وتكرارات 8-15. الظهر محايد في السكوات والـ RDL، والتكرارات الأخيرة بأداء نضيف مش بمرجحة.',
+      ar: 'تضخيم للرجل والمؤخرة بحجم عالي وتكرارات 8-15. الظهر محايد في السكوات والـ RDL، والتكرارات الأخيرة بأداء نضيف ليس بمرجحة.',
       en: 'Lower-body and glute hypertrophy with high volume and 8–15 reps. Keep a neutral spine on squats and RDLs, and finish the last reps cleanly without swinging.'
     },
     sections: {
@@ -3803,7 +3803,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'HIIT — إنترفال عالي الشدة',
     en: 'HIIT — High-intensity intervals',
     note: {
-      ar: 'إنترفال عالي الشدة: 40 ثانية شغل و20 راحة لكل حركة كسيركت، وبعدها سبرنتات على الأير بايك. مش للمبتدئين، ولا لأي حد عنده مشكلة في القلب أو ضغط مش متظبط دون إذن دكتور.',
+      ar: 'إنترفال عالي الشدة: 40 ثانية شغل و20 راحة لكل حركة كسيركت، وبعدها سبرنتات على الأير بايك. ليس للمبتدئين، ولا لأي حد عنده مشكلة في القلب أو ضغط ليس متظبط دون إذن دكتور.',
       en: 'High-intensity intervals: 40 seconds work and 20 seconds rest per movement as a circuit, then air-bike sprints. Not for beginners, or for anyone with a heart condition or uncontrolled blood pressure without medical clearance.'
     },
     sections: {
@@ -3866,7 +3866,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'سرعة ورشاقة (أقماع وسلم)',
     en: 'Speed & agility (cones & ladder)',
     note: {
-      ar: 'سرعة ورشاقة بالسلم والأقماع: رجلين سريعة، وتغيير اتجاه، وتسارع، ورد فعل. كل تكرار بأقصى جودة وبراحة كاملة، ووقّف لما السرعة تقل.',
+      ar: 'سرعة ورشاقة بالسلم والأقماع: رجلين سريعة، وتغيير اتجاه، وتسارع، ورد فعل. كل تكرار بأقصى جودة وبراحة كاملة، ووقّف عندما السرعة تقل.',
       en: 'Speed and agility with ladder and cones: fast feet, change of direction, acceleration and reaction. Every rep at top quality with full rest; stop once speed drops.'
     },
     sections: {
@@ -3928,7 +3928,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'ثبات الجذع',
     en: 'Core stability',
     note: {
-      ar: 'ثبات الجذع ومقاومة الحركة (تقويس ودوران وميل) بدل الكرانشات الكتير، يحمي الظهر ويحسّن نقل القوة. أسفل الظهر محايد والنفس مستمر، ما تكتمش نفسك.',
+      ar: 'ثبات الجذع ومقاومة الحركة (تقويس ودوران وميل) بدل الكرانشات الكتير، يحمي الظهر ويحسّن نقل القوة. أسفل الظهر محايد والنفس مستمر، لا تكتم نفسك.',
       en: 'Trunk stability that resists extension, rotation and side-bending instead of endless crunches, protecting the back and improving force transfer. Keep the low back neutral and keep breathing; never hold your breath.'
     },
     sections: {
@@ -3959,7 +3959,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'وزن الجسم في البيت',
     en: 'Bodyweight at home',
     note: {
-      ar: 'جسم كامل في البيت دون أدوات، ينفع 3 مرات في الأسبوع. لو بقى سهل زوّد التكرارات أو بطّأ النزول، وفي تجديف الباب امسك حلق الباب كويس واتأكد إنه ثابت.',
+      ar: 'جسم كامل في البيت دون أدوات، ينفع 3 مرات في الأسبوع. لو بقى سهل زوّد التكرارات أو بطّأ النزول، وفي تجديف الباب امسك حلق الباب جيدًا وتأكد أنه ثابت.',
       en: 'A full-body session at home with no equipment, suitable three times a week. When it gets easy add reps or slow the lowering, and for doorway rows hold a sturdy frame firmly.'
     },
     sections: {
@@ -3992,7 +3992,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'كبار السن — قوة وظيفية',
     en: 'Older adults — Functional strength',
     note: {
-      ar: 'قوة وظيفية لكبار السن: القيام من الكرسي، وطلوع السلم، والشيل، والتوازن، عشان الاستقلالية وتقليل الوقوع. اجعل جنبك حائط أو كرسي تسند عليه في تمارين التوازن، وما تكتمش نفسك وأنت تحمل.',
+      ar: 'قوة وظيفية لكبار السن: القيام من الكرسي، وطلوع السلم، والشيل، والتوازن، بحيث الاستقلالية وتقليل الوقوع. اجعل جنبك حائط أو كرسي تسند عليه في تمارين التوازن، وما لا تكتم نفسك وأنت تحمل.',
       en: 'Functional strength for older adults: sit-to-stand, stair climbing, carrying and balance for independence and fall prevention. Keep a wall or chair within reach for balance work and never hold your breath while lifting.'
     },
     sections: {
@@ -4023,7 +4023,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'رجوع للتمرين بعد انقطاع',
     en: 'Return to training after a break',
     note: {
-      ar: 'رجوع للتمرين بعد انقطاع: حجم وشدة قليلين (حوالي نصف اللي كنت بتعمله) أول أسبوعين، ثم زوّد تدريجي. ما تحاولش ترجع لأوزانك القديمة في أول أسبوع عشان تتجنب الإصابة والتكسير الزيادة.',
+      ar: 'رجوع للتمرين بعد انقطاع: حجم وشدة قليلين (حوالي نصف الذي كنت تعمله) أول أسبوعين، ثم زوّد تدريجي. لا تحاول ترجع لأوزانك القديمة في أول أسبوع لكي تتجنب الإصابة والتكسير الزيادة.',
       en: 'Returning after a break: low volume and intensity (about half of what you used to do) for the first two weeks, then build gradually. Do not chase your old weights in week one, to avoid injury and excessive soreness.'
     },
     sections: {
@@ -4055,7 +4055,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'حمل — جلسة عامة آمنة (بعد موافقة الدكتور)',
     en: 'Pregnancy — Safe general session (doctor clearance required)',
     note: {
-      ar: 'جلسة عامة آمنة للحامل بشدة خفيفة لمتوسطة (تقدري تتكلمي بسهولة)، ولازم موافقة الدكتور المتابع قبل ما تبدئي. بعد أول 3 شهور ابعدي عن النوم على الضهر، ووقفي فورًا لو حصل نزيف أو دوخة أو ألم.',
+      ar: 'جلسة عامة آمنة للحامل بشدة خفيفة لمتوسطة (تقدري تتكلمي بسهولة)، ولازم موافقة الدكتور المتابع قبل ما تبدئي. بعد أول 3 شهور ابعدي عن النوم على الظهر، ووقفي فورًا لو حصل نزيف أو دوخة أو ألم.',
       en: 'A general pregnancy-safe session at light-to-moderate effort (able to talk easily), and it requires clearance from the treating doctor before starting. After the first trimester avoid lying flat on the back, and stop immediately with any bleeding, dizziness or pain.'
     },
     sections: {
@@ -4089,7 +4089,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'WOD كروسفت — ثراستر ورينج رو (21-15-9)',
     en: 'CrossFit-style WOD — Thrusters & ring rows (21-15-9)',
     note: {
-      ar: 'جزئين: 21-15-9 ثراستر ورينج رو على الوقت، وبعد 3 دقائق راحة 3 جولات وول بول وبوكس جامب وكيتلبل سوينج. اختار وزن تقدر تكمّل بيه دون ما الظهر يتقوّس، وانزل من البوكس خطوة مش قفزة.',
+      ar: 'جزئين: 21-15-9 ثراستر ورينج رو على الوقت، وبعد 3 دقائق راحة 3 جولات وول بول وبوكس جامب وكيتلبل سوينج. اختار وزن تقدر تكمّل بيه دون ما الظهر يتقوّس، وانزل من البوكس خطوة ليست قفزة.',
       en: 'Two parts: 21-15-9 thrusters and ring rows for time, then after 3 minutes rest, 3 rounds of wall balls, box jumps and kettlebell swings. Pick a load you can finish without your back rounding, and step down from the box rather than jumping.'
     },
     sections: {
@@ -4121,7 +4121,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'WOD دمبل — جولات وتاباتا',
     en: 'CrossFit-style WOD — Dumbbell rounds & Tabata',
     note: {
-      ar: '4 جولات على الوقت (ديفل برس، مان ميكر، بيربي، دبل أندر) وبعدها تاباتا 4 دقائق. في الديفل برس اصعد بالدمبل بقوة الورك مش بالضهر، ولو الدبل أندر لسه صعب اعمل 80 نطة عادية بداله.',
+      ar: '4 جولات على الوقت (ديفل برس، مان ميكر، بيربي، دبل أندر) وبعدها تاباتا 4 دقائق. في الديفل برس اصعد بالدمبل بقوة الورك ليس بالظهر، ولو الدبل أندر لسه صعب اعمل 80 نطة عادية بداله.',
       en: 'Four rounds for time (devil press, man maker, burpee, double-unders), then a 4-minute Tabata. Drive the devil press with the hips, not the back, and swap double-unders for 80 single skips if they are not there yet.'
     },
     sections: {
@@ -4154,7 +4154,7 @@ export const SPORT_TEMPLATES_SPORTS_B = [
     ar: 'مهارات جمباز كروسفت',
     en: 'CrossFit gymnastics skills',
     note: {
-      ar: 'جلسة مهارات مش لياقة: تكرارات قليلة بجودة عالية لحركات الجمباز في الكروسفت مع راحة كاملة. الهاندستاند بوش أب على حائط وتحت رأسك مخدة، ولو لسه صعب اعمل بايك بوش أب بداله.',
+      ar: 'جلسة مهارات ليس لياقة: تكرارات قليلة بجودة عالية لحركات الجمباز في الكروسفت مع راحة كاملة. الهاندستاند بوش أب على حائط وتحت رأسك مخدة، ولو لسه صعب اعمل بايك بوش أب بداله.',
       en: 'A skill session, not conditioning: low reps of CrossFit gymnastics movements at high quality with full rest. Do handstand push-ups against a wall with a mat under the head, and use pike push-ups if they are not there yet.'
     },
     sections: {

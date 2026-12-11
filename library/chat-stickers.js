@@ -50,7 +50,7 @@ export const STICKERS = [
   { id: 'sleep', art: 'moon', color: 'night', ar: 'نام بدري', en: 'Sleep early' },
   { id: 'rest', art: 'rest', color: 'teal', ar: 'يوم راحة', en: 'Rest day' },
   { id: 'focus', art: 'target', color: 'red', ar: 'ركّز', en: 'Focus' },
-  { id: 'up', art: 'up', color: 'teal', ar: 'بتتقدّم', en: 'Leveling up' },
+  { id: 'up', art: 'up', color: 'teal', ar: 'تتقدّم', en: 'Leveling up' },
   { id: 'bravo', art: 'burst', color: 'pink', ar: 'برافو', en: 'Bravo' },
   { id: 'love', art: 'heart', color: 'pink', ar: 'من القلب', en: 'Love it' },
   { id: 'morning', art: 'sun', color: 'amber', ar: 'صباح الفل', en: 'Good morning' },

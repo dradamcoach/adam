@@ -260,7 +260,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تحضير بدني — الرياضات القتالية',
     en: 'Conditioning — combat sports',
     note: {
-      ar: 'قدرة انفجارية، تحمّل لا هوائي، وقوة رقبة وجذع. الأحمال بتتوزع على أسابيع حسب قرب النزال.',
+      ar: 'قدرة انفجارية، تحمّل لا هوائي، وقوة رقبة وجذع. الأحمال تتوزع على أسابيع حسب قرب النزال.',
       en: 'Explosive power, anaerobic capacity, plus neck and trunk strength. Load is periodised around fight date.'
     },
     sections: {
@@ -294,7 +294,7 @@ export const SPORT_TEMPLATES = [
     ar: 'رياضات القوة — القوة القصوى (Strength)',
     en: 'Strength sports — Max strength phase',
     note: {
-      ar: 'التركيز على الحركات الأساسية بتقنية سليمة وتدرج في الحمل. الاستشفاء جزء من البرنامج مش إضافة.',
+      ar: 'التركيز على الحركات الأساسية بتقنية سليمة وتدرج في الحمل. الاستشفاء جزء من البرنامج ليس إضافة.',
       en: 'Focus on the main lifts with sound technique and progressive load. Recovery is part of the plan, not an extra.'
     },
     sections: {
@@ -311,7 +311,7 @@ export const SPORT_TEMPLATES = [
     ar: 'رياضات القوة — القدرة الانفجارية (Power)',
     en: 'Strength sports — Power phase',
     note: {
-      ar: 'أحمال عالية وتكرارات قليلة (2-5) مع راحة كاملة بين المجموعات — الهدف سرعة الأداء مش التعب العضلي، وده بييجي بعد مرحلتي الحجم والقوة.',
+      ar: 'أحمال عالية وتكرارات قليلة (2-5) مع راحة كاملة بين المجموعات — الهدف سرعة الأداء ليس التعب العضلي، وهذا ييجي بعد مرحلتي الحجم والقوة.',
       en: 'Heavy loads with low reps (2-5) and full rest between sets — the goal is bar speed, not muscular fatigue. Follows the hypertrophy and strength phases.'
     },
     sections: {
@@ -362,7 +362,7 @@ export const SPORT_TEMPLATES = [
     ar: 'ألعاب القوى — مرحلة المنافسات والتايبر',
     en: 'Athletics — Competition & taper',
     note: {
-      ar: 'تقليل الحجم الكلي مع الحفاظ على الشدة قبل السباق مباشرة، عشان الجسم يوصل للمنافسة مستريح وقادر على أعلى أداء.',
+      ar: 'تقليل الحجم الكلي مع الحفاظ على الشدة قبل السباق مباشرة، بحيث الجسم يوصل للمنافسة مستريح وقادر على أعلى أداء.',
       en: 'Cut total volume while keeping intensity high right before competition, so the athlete arrives fresh and at peak power.'
     },
     sections: {
@@ -396,7 +396,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تحضير بدني — الجمباز والمرونة',
     en: 'Conditioning — gymnastics & flexibility',
     note: {
-      ar: 'قوة في مدى حركة كامل، وتحكم في الأوضاع الصعبة. المرونة تتبنى بقوة مش بإطالة سلبية فقط.',
+      ar: 'قوة في مدى حركة كامل، وتحكم في الأوضاع الصعبة. المرونة تتبنى بقوة ليست بإطالة سلبية فقط.',
       en: 'Strength through full range and control in end positions. Flexibility is built with strength, not passive stretching alone.'
     },
     sections: {
@@ -447,7 +447,7 @@ export const SPORT_TEMPLATES = [
     ar: 'لياقة عامة — برنامج شامل',
     en: 'General fitness — full body',
     note: {
-      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي حد مش بيمارس رياضة تخصصية.',
+      ar: 'برنامج متوازن للمبتدئين والمتوسطين، مناسب لأي حد ليس بيمارس رياضة تخصصية.',
       en: 'A balanced programme for beginners and intermediates who are not training for a specific sport.'
     },
     sections: {
@@ -517,7 +517,7 @@ export const SPORT_TEMPLATES = [
     ar: 'رياضات المضرب — خارج الموسم (قوة وقاعدة)',
     en: 'Racket sports — Off-season (strength base)',
     note: {
-      ar: 'وقت بناء القوة والتوازن بين الجهتين — لاعب المضرب يعمل على جهة واحدة أكتر، فالشغل أحادي الجانب مهم.',
+      ar: 'وقت بناء القوة والتوازن بين الجهتين — لاعب المضرب يعمل على جهة واحدة أكثر، فالشغل أحادي الجانب مهم.',
       en: 'The window for building strength and side-to-side balance — racket players overload one side, so unilateral work matters.'
     },
     sections: {
@@ -604,7 +604,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات المائية — تحضير للسباق',
     en: 'Water sports — Race preparation',
     note: {
-      ar: 'قبل السباق: شغل انفجاري قصير للبداية والانقلاب، وحجم بري أقل بكثير عشان الماء يبقى هو الأساس.',
+      ar: 'قبل السباق: شغل انفجاري قصير للبداية والانقلاب، وحجم بري أقل بكثير بحيث الماء يكون هو الأساس.',
       en: 'Before the race: short explosive work for the start and turns, with much less land volume so the water stays the priority.'
     },
     sections: {
@@ -692,7 +692,7 @@ export const SPORT_TEMPLATES = [
     ar: 'مبتدئ — جسم كامل (أول ٦ أسابيع)',
     en: 'Beginner — Full body (first 6 weeks)',
     note: {
-      ar: 'للمبتدئ خالص: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، ٣ أيام في الأسبوع، التركيز على الأداء الصح مش الوزن.',
+      ar: 'للمبتدئ خالص: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، ٣ أيام في الأسبوع، التركيز على الأداء الصح ليس الوزن.',
       en: 'For a true beginner: basic movements, light loads, moderate reps, three days a week — focus on form, not load.'
     },
     sections: {
@@ -760,7 +760,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم دفع/سحب/رجل — يوم الدفع',
     en: 'Push / Pull / Legs — Push day',
     note: {
-      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة اللي يتمرن ٥–٦ أيام.',
+      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة التي يتمرن ٥–٦ أيام.',
       en: 'Chest, shoulders and triceps. Suits an intermediate training five or six days a week.'
     },
     sections: {
@@ -777,7 +777,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم دفع/سحب/رجل — يوم السحب',
     en: 'Push / Pull / Legs — Pull day',
     note: {
-      ar: 'ظهر وبايسبس وخلفية الكتف — الجزء اللي معظم الناس بتقصّر فيه.',
+      ar: 'ظهر وبايسبس وخلفية الكتف — الجزء الذي معظم الناس بتقصّر فيه.',
       en: 'Back, biceps and rear delts — the part most people under-train.'
     },
     sections: {
@@ -811,7 +811,7 @@ export const SPORT_TEMPLATES = [
     ar: 'في البيت — بوزن الجسم بدون أجهزة',
     en: 'At home — Bodyweight, no equipment',
     note: {
-      ar: 'مفيش جيم ولا أوزان: كل التمارين بوزن الجسم، تنفع في البيت أو في السفر.',
+      ar: 'لا يوجد جيم ولا أوزان: كل التمارين بوزن الجسم، تنفع في البيت أو في السفر.',
       en: 'No gym, no weights: every exercise uses body weight — works at home or while travelling.'
     },
     sections: {
