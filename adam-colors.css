@@ -183,3 +183,16 @@ html { color-scheme: dark; scrollbar-color: rgba(255,255,255,0.16) #060709; }
 body .axe-card { background: #12171b; border-color: rgba(255,255,255,.08); color: #f3f5f4; border-radius: 20px; }
 body .axe-ic { color: #22c55e; }
 body .axe-tx small, body .axe-go { color: #8b9592; }
+
+/* ===== مكتبة الأكل: الشكل الجديد ===== */
+#food-screen h2 { color: #f3f5f4; }
+#food-screen #food-search, #food-screen .add-box input, #food-screen .add-box select { background: #0d1215; border-color: rgba(255,255,255,0.10); border-radius: 16px; }
+#food-screen #food-search:focus { border-color: #22c55e; }
+#food-message.is-count { color: #8b9592; }
+#food-list li { background: #0d1215; border-color: rgba(255,255,255,0.08); border-radius: 18px; }
+#food-list li .food-name { color: #f3f5f4; }
+#food-list li .food-per100 { color: #8b9592; font-size: 11.5px; }
+#food-screen .food-icon-btn { background: #12171b; border-radius: 14px; }
+#food-screen .add-box { background: #12171b; border-color: rgba(255,255,255,0.08); border-radius: 20px; }
+#food-screen .add-box h3 { color: #f3f5f4; }
+#food-screen .or { color: #8b9592; }

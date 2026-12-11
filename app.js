@@ -10718,7 +10718,7 @@ function pickLibraryImage(key) {
 
 function setLibraryImageMessage(msg) {
   if (!libraryScreen.classList.contains('hidden')) { libMessage.textContent = msg; return; }
-  if (typeof foodScreen !== 'undefined' && foodScreen && !foodScreen.classList.contains('hidden')) { foodMessage.textContent = msg; return; }
+  if (typeof foodScreen !== 'undefined' && foodScreen && !foodScreen.classList.contains('hidden')) { foodMessage.classList.remove('is-count'); foodMessage.textContent = msg; return; }
   if (typeof coachMessage !== 'undefined' && coachMessage) coachMessage.textContent = msg;
 }
 
@@ -19110,7 +19110,7 @@ function fillFoodCatSelect() {
 }
 
 async function loadMyFoods() {
-  foodMessage.textContent = t('loading');
+  foodMessage.classList.remove('is-count'); foodMessage.textContent = t('loading');
   try {
     const snapshot = await getDocs(collection(db, 'myFoods'));
     myFoods = snapshot.docs.map(function (item) {
@@ -19119,9 +19119,9 @@ async function loadMyFoods() {
       data.custom = true;
       return data;
     });
-    foodMessage.textContent = '';
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = '';
   } catch (error) {
-    foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
   }
   renderFoodChips();
   renderFoodList();
@@ -19238,6 +19238,7 @@ function renderFoodList() {
   });
 
   const shownFoods = Math.min(foodShown, matches.length);
+  foodMessage.classList.add('is-count');
   foodMessage.textContent = matches.length
     ? (matches.length > shownFoods
         ? fill('showing', { a: shownFoods, b: matches.length })
@@ -19257,12 +19258,12 @@ document.getElementById('cf-add-btn').addEventListener('click', async function (
   const kcal = Number(document.getElementById('cf-kcal').value);
 
   if (!name || !kcal) {
-    foodMessage.textContent = t('need_food_name');
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('need_food_name');
     return;
   }
 
   const id = 'food_' + Date.now();
-  foodMessage.textContent = t('saving');
+  foodMessage.classList.remove('is-count'); foodMessage.textContent = t('saving');
 
   try {
     await setDoc(doc(db, 'myFoods', id), {
@@ -19283,9 +19284,9 @@ document.getElementById('cf-add-btn').addEventListener('click', async function (
     document.getElementById('cf-fat').value = '';
 
     await loadMyFoods();
-    setStatusMessage(foodMessage, t('food_saved'), 'success');
+    foodMessage.classList.remove('is-count'); setStatusMessage(foodMessage, t('food_saved'), 'success');
   } catch (error) {
-    foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
   }
 });
 
