@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 1200" width="896" height="1200" data-layer="nerves" data-view="front">
+<!-- ADAM layer, drawn by ADAM. Same frame as overlay-male-front.svg -->
+<g class="nerve" data-region="brachial-plexus">
+<path class="e" d="M443,206 C439.2,209.3 430.5,219 420,226 C409.5,233 392.3,240.3 380,248 C367.7,255.7 351.7,268 346,272" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M443,206 C439.2,209.3 430.5,219 420,226 C409.5,233 392.3,240.3 380,248 C367.7,255.7 351.7,268 346,272" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M443,212 C439.2,215 430.5,223.5 420,230 C409.5,236.5 392.3,243.8 380,251 C367.7,258.2 351.7,269.3 346,273" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M443,212 C439.2,215 430.5,223.5 420,230 C409.5,236.5 392.3,243.8 380,251 C367.7,258.2 351.7,269.3 346,273" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M443,218 C439.2,220.7 430.5,228 420,234 C409.5,240 392.3,247.3 380,254 C367.7,260.7 351.7,270.7 346,274" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M443,218 C439.2,220.7 430.5,228 420,234 C409.5,240 392.3,247.3 380,254 C367.7,260.7 351.7,270.7 346,274" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M443,224 C439.2,226.3 430.5,232.5 420,238 C409.5,243.5 392.3,250.8 380,257 C367.7,263.2 351.7,272 346,275" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M443,224 C439.2,226.3 430.5,232.5 420,238 C409.5,243.5 392.3,250.8 380,257 C367.7,263.2 351.7,272 346,275" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M346,272 C344,274 336,282 334,284" fill="none" stroke="#5c4300" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M346,272 C344,274 336,282 334,284" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M346,272 C344,274 336,282 334,284" fill="none" stroke="transparent" stroke-width="16.5"/>
+</g>
+<g class="nerve" data-region="musculocutaneous">
+<path class="e" d="M334,284 C331.3,290 322.7,304 318,320 C313.3,336 309.3,360 306,380 C302.7,400 301.3,421.7 298,440 C294.7,458.3 289.7,470 286,490 C282.3,510 277.7,548.3 276,560" fill="none" stroke="#5c4300" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M334,284 C331.3,290 322.7,304 318,320 C313.3,336 309.3,360 306,380 C302.7,400 301.3,421.7 298,440 C294.7,458.3 289.7,470 286,490 C282.3,510 277.7,548.3 276,560" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="median">
+<path class="e" d="M334,286 C332,293.3 325.7,312.7 322,330 C318.3,347.3 315.3,371 312,390 C308.7,409 304.7,425.7 302,444 C299.3,462.3 298,480.7 296,500 C294,519.3 292,544 290,560 C288,576 284.7,587.3 284,596 C283.3,604.7 285.7,609.3 286,612" fill="none" stroke="#5c4300" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M334,286 C332,293.3 325.7,312.7 322,330 C318.3,347.3 315.3,371 312,390 C308.7,409 304.7,425.7 302,444 C299.3,462.3 298,480.7 296,500 C294,519.3 292,544 290,560 C288,576 284.7,587.3 284,596 C283.3,604.7 285.7,609.3 286,612" fill="none" stroke="#facc15" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M334,286 C332,293.3 325.7,312.7 322,330 C318.3,347.3 315.3,371 312,390 C308.7,409 304.7,425.7 302,444 C299.3,462.3 298,480.7 296,500 C294,519.3 292,544 290,560 C288,576 284.7,587.3 284,596 C283.3,604.7 285.7,609.3 286,612" fill="none" stroke="transparent" stroke-width="16.0"/>
+<path class="e" d="M286,612 C285,616.7 280.8,630.7 280,640 C279.2,649.3 280.8,663.3 281,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M286,612 C285,616.7 280.8,630.7 280,640 C279.2,649.3 280.8,663.3 281,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M286,612 C286.2,616.7 286.5,630.7 287,640 C287.5,649.3 288.7,663.3 289,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M286,612 C286.2,616.7 286.5,630.7 287,640 C287.5,649.3 288.7,663.3 289,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M286,612 C287.3,616.7 292.2,630.7 294,640 C295.8,649.3 296.5,663.3 297,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M286,612 C287.3,616.7 292.2,630.7 294,640 C295.8,649.3 296.5,663.3 297,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="ulnar">
+<path class="e" d="M336,288 C334.7,296.7 331,321.3 328,340 C325,358.7 320.5,383.3 318,400 C315.5,416.7 314.7,423.3 313,440 C311.3,456.7 310.2,480 308,500 C305.8,520 302,543.7 300,560 C298,576.3 296,586.3 296,598 C296,609.7 299,618.3 300,630 C301,641.7 301.7,661.7 302,668" fill="none" stroke="#5c4300" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M336,288 C334.7,296.7 331,321.3 328,340 C325,358.7 320.5,383.3 318,400 C315.5,416.7 314.7,423.3 313,440 C311.3,456.7 310.2,480 308,500 C305.8,520 302,543.7 300,560 C298,576.3 296,586.3 296,598 C296,609.7 299,618.3 300,630 C301,641.7 301.7,661.7 302,668" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M336,288 C334.7,296.7 331,321.3 328,340 C325,358.7 320.5,383.3 318,400 C315.5,416.7 314.7,423.3 313,440 C311.3,456.7 310.2,480 308,500 C305.8,520 302,543.7 300,560 C298,576.3 296,586.3 296,598 C296,609.7 299,618.3 300,630 C301,641.7 301.7,661.7 302,668" fill="none" stroke="transparent" stroke-width="15.2"/>
+</g>
+<g class="nerve" data-region="radial">
+<path class="e" d="M332,286 C329.3,293.3 321.3,316 316,330 C310.7,344 304,355 300,370 C296,385 294,406.3 292,420 C290,433.7 289.7,438.7 288,452 C286.3,465.3 284,482 282,500 C280,518 277.3,544 276,560 C274.7,576 275,584.3 274,596 C273,607.7 270.7,624.3 270,630" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M332,286 C329.3,293.3 321.3,316 316,330 C310.7,344 304,355 300,370 C296,385 294,406.3 292,420 C290,433.7 289.7,438.7 288,452 C286.3,465.3 284,482 282,500 C280,518 277.3,544 276,560 C274.7,576 275,584.3 274,596 C273,607.7 270.7,624.3 270,630" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="axillary">
+<path class="e" d="M334,284 C332.3,283.3 327.3,281.3 324,280 C320.7,278.7 315.7,276.7 314,276" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M334,284 C332.3,283.3 327.3,281.3 324,280 C320.7,278.7 315.7,276.7 314,276" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="intercostal">
+<path class="e" d="M437,259 C432,261 415.6,267.3 406.8,271 C398,274.7 387.8,279.3 384,281" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,259 C432,261 415.6,267.3 406.8,271 C398,274.7 387.8,279.3 384,281" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,274 C430.6,276 409.6,282.3 398.4,286 C387.2,289.7 374.7,294.3 370,296" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,274 C430.6,276 409.6,282.3 398.4,286 C387.2,289.7 374.7,294.3 370,296" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,289 C429.7,291 405.7,297.3 393,301 C380.3,304.7 366.3,309.3 361,311" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,289 C429.7,291 405.7,297.3 393,301 C380.3,304.7 366.3,309.3 361,311" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,304 C429.2,306 403.5,312.3 390,316 C376.5,319.7 361.7,324.3 356,326" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,304 C429.2,306 403.5,312.3 390,316 C376.5,319.7 361.7,324.3 356,326" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,319 C428.9,321 402.2,327.3 388.2,331 C374.2,334.7 358.9,339.3 353,341" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,319 C428.9,321 402.2,327.3 388.2,331 C374.2,334.7 358.9,339.3 353,341" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,334 C428.8,336 401.8,342.3 387.6,346 C373.4,349.7 357.9,354.3 352,356" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,334 C428.8,336 401.8,342.3 387.6,346 C373.4,349.7 357.9,354.3 352,356" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,349 C429,351 402.6,357.3 388.8,361 C375,364.7 359.8,369.3 354,371" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,349 C429,351 402.6,357.3 388.8,361 C375,364.7 359.8,369.3 354,371" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M437,364 C429.4,366 404.4,372.3 391.2,376 C378,379.7 363.5,384.3 358,386" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M437,364 C429.4,366 404.4,372.3 391.2,376 C378,379.7 363.5,384.3 358,386" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="lat-fem-cut">
+<path class="e" d="M436,470 C431.7,475 420.7,490.7 410,500 C399.3,509.3 380,516 372,526 C364,536 364.7,546 362,560 C359.3,574 357.7,590 356,610 C354.3,630 352.7,668.3 352,680" fill="none" stroke="#5c4300" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M436,470 C431.7,475 420.7,490.7 410,500 C399.3,509.3 380,516 372,526 C364,536 364.7,546 362,560 C359.3,574 357.7,590 356,610 C354.3,630 352.7,668.3 352,680" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="femoral">
+<path class="e" d="M438,480 C435.7,486.7 428.7,507.3 424,520 C419.3,532.7 413.7,546 410,556 C406.3,566 403.3,576 402,580" fill="none" stroke="#5c4300" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M438,480 C435.7,486.7 428.7,507.3 424,520 C419.3,532.7 413.7,546 410,556 C406.3,566 403.3,576 402,580" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M438,480 C435.7,486.7 428.7,507.3 424,520 C419.3,532.7 413.7,546 410,556 C406.3,566 403.3,576 402,580" fill="none" stroke="transparent" stroke-width="16.5"/>
+<path class="e" d="M402,580 C400.5,586.5 396,607.3 393,619 C390,630.7 385.5,644.8 384,650" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M402,580 C400.5,586.5 396,607.3 393,619 C390,630.7 385.5,644.8 384,650" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M402,580 C401.5,589 400,617.3 399,634 C398,650.7 396.5,672.3 396,680" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M402,580 C401.5,589 400,617.3 399,634 C398,650.7 396.5,672.3 396,680" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M402,580 C402.7,585.7 404.7,604 406,614 C407.3,624 409.3,635.7 410,640" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M402,580 C402.7,585.7 404.7,604 406,614 C407.3,624 409.3,635.7 410,640" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="saphenous">
+<path class="e" d="M404,584 C405,596.7 410,634 410,660 C410,686 406.3,716.7 404,740 C401.7,763.3 397.7,780 396,800 C394.3,820 395.3,833.3 394,860 C392.7,886.7 390.7,928.3 388,960 C385.3,991.7 380.7,1030 378,1050 C375.3,1070 373,1075 372,1080" fill="none" stroke="#5c4300" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M404,584 C405,596.7 410,634 410,660 C410,686 406.3,716.7 404,740 C401.7,763.3 397.7,780 396,800 C394.3,820 395.3,833.3 394,860 C392.7,886.7 390.7,928.3 388,960 C385.3,991.7 380.7,1030 378,1050 C375.3,1070 373,1075 372,1080" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="obturator">
+<path class="e" d="M440,486 C438.7,495 434.7,522.7 432,540 C429.3,557.3 426.7,576.7 424,590 C421.3,603.3 418.3,605 416,620 C413.7,635 411,670 410,680" fill="none" stroke="#5c4300" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M440,486 C438.7,495 434.7,522.7 432,540 C429.3,557.3 426.7,576.7 424,590 C421.3,603.3 418.3,605 416,620 C413.7,635 411,670 410,680" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="peroneal">
+<path class="e" d="M352,826 C352.7,831.7 354.7,841 356,860 C357.3,879 359.7,915 360,940 C360.3,965 358,989 358,1010 C358,1031 361,1052.3 360,1066 C359,1079.7 353.3,1087.7 352,1092" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M352,826 C352.7,831.7 354.7,841 356,860 C357.3,879 359.7,915 360,940 C360.3,965 358,989 358,1010 C358,1031 361,1052.3 360,1066 C359,1079.7 353.3,1087.7 352,1092" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M358,1080 C358.3,1084.7 359.3,1100.7 360,1108 C360.7,1115.3 361.7,1121.3 362,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M358,1080 C358.3,1084.7 359.3,1100.7 360,1108 C360.7,1115.3 361.7,1121.3 362,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M358,1080 C356,1084.7 348.3,1100.7 346,1108 C343.7,1115.3 344.3,1121.3 344,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M358,1080 C356,1084.7 348.3,1100.7 346,1108 C343.7,1115.3 344.3,1121.3 344,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M358,1080 C353.7,1084.7 337.3,1100.7 332,1108 C326.7,1115.3 327,1121.3 326,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M358,1080 C353.7,1084.7 337.3,1100.7 332,1108 C326.7,1115.3 327,1121.3 326,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="brachial-plexus">
+<path class="e" d="M457,206 C460.8,209.3 469.5,219 480,226 C490.5,233 507.7,240.3 520,248 C532.3,255.7 548.3,268 554,272" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M457,206 C460.8,209.3 469.5,219 480,226 C490.5,233 507.7,240.3 520,248 C532.3,255.7 548.3,268 554,272" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M457,212 C460.8,215 469.5,223.5 480,230 C490.5,236.5 507.7,243.8 520,251 C532.3,258.2 548.3,269.3 554,273" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M457,212 C460.8,215 469.5,223.5 480,230 C490.5,236.5 507.7,243.8 520,251 C532.3,258.2 548.3,269.3 554,273" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M457,218 C460.8,220.7 469.5,228 480,234 C490.5,240 507.7,247.3 520,254 C532.3,260.7 548.3,270.7 554,274" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M457,218 C460.8,220.7 469.5,228 480,234 C490.5,240 507.7,247.3 520,254 C532.3,260.7 548.3,270.7 554,274" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M457,224 C460.8,226.3 469.5,232.5 480,238 C490.5,243.5 507.7,250.8 520,257 C532.3,263.2 548.3,272 554,275" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M457,224 C460.8,226.3 469.5,232.5 480,238 C490.5,243.5 507.7,250.8 520,257 C532.3,263.2 548.3,272 554,275" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M554,272 C556,274 564,282 566,284" fill="none" stroke="#5c4300" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M554,272 C556,274 564,282 566,284" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M554,272 C556,274 564,282 566,284" fill="none" stroke="transparent" stroke-width="16.5"/>
+</g>
+<g class="nerve" data-region="musculocutaneous">
+<path class="e" d="M566,284 C568.7,290 577.3,304 582,320 C586.7,336 590.7,360 594,380 C597.3,400 598.7,421.7 602,440 C605.3,458.3 610.3,470 614,490 C617.7,510 622.3,548.3 624,560" fill="none" stroke="#5c4300" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M566,284 C568.7,290 577.3,304 582,320 C586.7,336 590.7,360 594,380 C597.3,400 598.7,421.7 602,440 C605.3,458.3 610.3,470 614,490 C617.7,510 622.3,548.3 624,560" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="median">
+<path class="e" d="M566,286 C568,293.3 574.3,312.7 578,330 C581.7,347.3 584.7,371 588,390 C591.3,409 595.3,425.7 598,444 C600.7,462.3 602,480.7 604,500 C606,519.3 608,544 610,560 C612,576 615.3,587.3 616,596 C616.7,604.7 614.3,609.3 614,612" fill="none" stroke="#5c4300" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M566,286 C568,293.3 574.3,312.7 578,330 C581.7,347.3 584.7,371 588,390 C591.3,409 595.3,425.7 598,444 C600.7,462.3 602,480.7 604,500 C606,519.3 608,544 610,560 C612,576 615.3,587.3 616,596 C616.7,604.7 614.3,609.3 614,612" fill="none" stroke="#facc15" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M566,286 C568,293.3 574.3,312.7 578,330 C581.7,347.3 584.7,371 588,390 C591.3,409 595.3,425.7 598,444 C600.7,462.3 602,480.7 604,500 C606,519.3 608,544 610,560 C612,576 615.3,587.3 616,596 C616.7,604.7 614.3,609.3 614,612" fill="none" stroke="transparent" stroke-width="16.0"/>
+<path class="e" d="M614,612 C615,616.7 619.2,630.7 620,640 C620.8,649.3 619.2,663.3 619,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M614,612 C615,616.7 619.2,630.7 620,640 C620.8,649.3 619.2,663.3 619,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M614,612 C613.8,616.7 613.5,630.7 613,640 C612.5,649.3 611.3,663.3 611,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M614,612 C613.8,616.7 613.5,630.7 613,640 C612.5,649.3 611.3,663.3 611,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M614,612 C612.7,616.7 607.8,630.7 606,640 C604.2,649.3 603.5,663.3 603,668" fill="none" stroke="#5c4300" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M614,612 C612.7,616.7 607.8,630.7 606,640 C604.2,649.3 603.5,663.3 603,668" fill="none" stroke="#facc15" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="ulnar">
+<path class="e" d="M564,288 C565.3,296.7 569,321.3 572,340 C575,358.7 579.5,383.3 582,400 C584.5,416.7 585.3,423.3 587,440 C588.7,456.7 589.8,480 592,500 C594.2,520 598,543.7 600,560 C602,576.3 604,586.3 604,598 C604,609.7 601,618.3 600,630 C599,641.7 598.3,661.7 598,668" fill="none" stroke="#5c4300" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M564,288 C565.3,296.7 569,321.3 572,340 C575,358.7 579.5,383.3 582,400 C584.5,416.7 585.3,423.3 587,440 C588.7,456.7 589.8,480 592,500 C594.2,520 598,543.7 600,560 C602,576.3 604,586.3 604,598 C604,609.7 601,618.3 600,630 C599,641.7 598.3,661.7 598,668" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M564,288 C565.3,296.7 569,321.3 572,340 C575,358.7 579.5,383.3 582,400 C584.5,416.7 585.3,423.3 587,440 C588.7,456.7 589.8,480 592,500 C594.2,520 598,543.7 600,560 C602,576.3 604,586.3 604,598 C604,609.7 601,618.3 600,630 C599,641.7 598.3,661.7 598,668" fill="none" stroke="transparent" stroke-width="15.2"/>
+</g>
+<g class="nerve" data-region="radial">
+<path class="e" d="M568,286 C570.7,293.3 578.7,316 584,330 C589.3,344 596,355 600,370 C604,385 606,406.3 608,420 C610,433.7 610.3,438.7 612,452 C613.7,465.3 616,482 618,500 C620,518 622.7,544 624,560 C625.3,576 625,584.3 626,596 C627,607.7 629.3,624.3 630,630" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M568,286 C570.7,293.3 578.7,316 584,330 C589.3,344 596,355 600,370 C604,385 606,406.3 608,420 C610,433.7 610.3,438.7 612,452 C613.7,465.3 616,482 618,500 C620,518 622.7,544 624,560 C625.3,576 625,584.3 626,596 C627,607.7 629.3,624.3 630,630" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="axillary">
+<path class="e" d="M566,284 C567.7,283.3 572.7,281.3 576,280 C579.3,278.7 584.3,276.7 586,276" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M566,284 C567.7,283.3 572.7,281.3 576,280 C579.3,278.7 584.3,276.7 586,276" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="intercostal">
+<path class="e" d="M463,259 C468,261 484.4,267.3 493.2,271 C502,274.7 512.2,279.3 516,281" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,259 C468,261 484.4,267.3 493.2,271 C502,274.7 512.2,279.3 516,281" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,274 C469.4,276 490.4,282.3 501.6,286 C512.8,289.7 525.3,294.3 530,296" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,274 C469.4,276 490.4,282.3 501.6,286 C512.8,289.7 525.3,294.3 530,296" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,289 C470.3,291 494.3,297.3 507,301 C519.7,304.7 533.7,309.3 539,311" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,289 C470.3,291 494.3,297.3 507,301 C519.7,304.7 533.7,309.3 539,311" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,304 C470.8,306 496.5,312.3 510,316 C523.5,319.7 538.3,324.3 544,326" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,304 C470.8,306 496.5,312.3 510,316 C523.5,319.7 538.3,324.3 544,326" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,319 C471.1,321 497.8,327.3 511.8,331 C525.8,334.7 541.1,339.3 547,341" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,319 C471.1,321 497.8,327.3 511.8,331 C525.8,334.7 541.1,339.3 547,341" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,334 C471.2,336 498.2,342.3 512.4,346 C526.6,349.7 542.1,354.3 548,356" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,334 C471.2,336 498.2,342.3 512.4,346 C526.6,349.7 542.1,354.3 548,356" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,349 C471,351 497.4,357.3 511.2,361 C525,364.7 540.2,369.3 546,371" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,349 C471,351 497.4,357.3 511.2,361 C525,364.7 540.2,369.3 546,371" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M463,364 C470.6,366 495.6,372.3 508.8,376 C522,379.7 536.5,384.3 542,386" fill="none" stroke="#5c4300" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M463,364 C470.6,366 495.6,372.3 508.8,376 C522,379.7 536.5,384.3 542,386" fill="none" stroke="#facc15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="lat-fem-cut">
+<path class="e" d="M464,470 C468.3,475 479.3,490.7 490,500 C500.7,509.3 520,516 528,526 C536,536 535.3,546 538,560 C540.7,574 542.3,590 544,610 C545.7,630 547.3,668.3 548,680" fill="none" stroke="#5c4300" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M464,470 C468.3,475 479.3,490.7 490,500 C500.7,509.3 520,516 528,526 C536,536 535.3,546 538,560 C540.7,574 542.3,590 544,610 C545.7,630 547.3,668.3 548,680" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="femoral">
+<path class="e" d="M462,480 C464.3,486.7 471.3,507.3 476,520 C480.7,532.7 486.3,546 490,556 C493.7,566 496.7,576 498,580" fill="none" stroke="#5c4300" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M462,480 C464.3,486.7 471.3,507.3 476,520 C480.7,532.7 486.3,546 490,556 C493.7,566 496.7,576 498,580" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M462,480 C464.3,486.7 471.3,507.3 476,520 C480.7,532.7 486.3,546 490,556 C493.7,566 496.7,576 498,580" fill="none" stroke="transparent" stroke-width="16.5"/>
+<path class="e" d="M498,580 C499.5,586.5 504,607.3 507,619 C510,630.7 514.5,644.8 516,650" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M498,580 C499.5,586.5 504,607.3 507,619 C510,630.7 514.5,644.8 516,650" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M498,580 C498.5,589 500,617.3 501,634 C502,650.7 503.5,672.3 504,680" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M498,580 C498.5,589 500,617.3 501,634 C502,650.7 503.5,672.3 504,680" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M498,580 C497.3,585.7 495.3,604 494,614 C492.7,624 490.7,635.7 490,640" fill="none" stroke="#5c4300" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M498,580 C497.3,585.7 495.3,604 494,614 C492.7,624 490.7,635.7 490,640" fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="saphenous">
+<path class="e" d="M496,584 C495,596.7 490,634 490,660 C490,686 493.7,716.7 496,740 C498.3,763.3 502.3,780 504,800 C505.7,820 504.7,833.3 506,860 C507.3,886.7 509.3,928.3 512,960 C514.7,991.7 519.3,1030 522,1050 C524.7,1070 527,1075 528,1080" fill="none" stroke="#5c4300" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M496,584 C495,596.7 490,634 490,660 C490,686 493.7,716.7 496,740 C498.3,763.3 502.3,780 504,800 C505.7,820 504.7,833.3 506,860 C507.3,886.7 509.3,928.3 512,960 C514.7,991.7 519.3,1030 522,1050 C524.7,1070 527,1075 528,1080" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="obturator">
+<path class="e" d="M460,486 C461.3,495 465.3,522.7 468,540 C470.7,557.3 473.3,576.7 476,590 C478.7,603.3 481.7,605 484,620 C486.3,635 489,670 490,680" fill="none" stroke="#5c4300" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M460,486 C461.3,495 465.3,522.7 468,540 C470.7,557.3 473.3,576.7 476,590 C478.7,603.3 481.7,605 484,620 C486.3,635 489,670 490,680" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="nerve" data-region="peroneal">
+<path class="e" d="M548,826 C547.3,831.7 545.3,841 544,860 C542.7,879 540.3,915 540,940 C539.7,965 542,989 542,1010 C542,1031 539,1052.3 540,1066 C541,1079.7 546.7,1087.7 548,1092" fill="none" stroke="#5c4300" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M548,826 C547.3,831.7 545.3,841 544,860 C542.7,879 540.3,915 540,940 C539.7,965 542,989 542,1010 C542,1031 539,1052.3 540,1066 C541,1079.7 546.7,1087.7 548,1092" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M542,1080 C541.7,1084.7 540.7,1100.7 540,1108 C539.3,1115.3 538.3,1121.3 538,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M542,1080 C541.7,1084.7 540.7,1100.7 540,1108 C539.3,1115.3 538.3,1121.3 538,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M542,1080 C544,1084.7 551.7,1100.7 554,1108 C556.3,1115.3 555.7,1121.3 556,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M542,1080 C544,1084.7 551.7,1100.7 554,1108 C556.3,1115.3 555.7,1121.3 556,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="e" d="M542,1080 C546.3,1084.7 562.7,1100.7 568,1108 C573.3,1115.3 573,1121.3 574,1124" fill="none" stroke="#5c4300" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="s" d="M542,1080 C546.3,1084.7 562.7,1100.7 568,1108 C573.3,1115.3 573,1121.3 574,1124" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
