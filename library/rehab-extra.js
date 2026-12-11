@@ -22,78 +22,78 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'التهاب وتر الرأس الطويل للعضلة ذات الرأسين (البايسبس)', en: 'Long-head biceps tendinopathy' },
     about: {
-      ar: 'ألم في مقدمة الكتف بيزيد مع رفع حاجة قدام الجسم، وثني الكوع بحمل، ولف الساعد لفوق (زي فتح برطمان أو مفك)، وأحيانًا مع الضغط على مقدمة الكتف. كتير بيكون مصاحب لمشاكل أوتار الكفة المدورة أو الاحتكاك تحت عظمة الكتف، فلازم يتقيّم الكتف كله.\n\nالتأهيل بيعتمد على تقليل الأنشطة اللي بتهيّج الوتر لفترة (مش راحة تامة)، وتحميل إيزومتري خفيف، ثم تقوية تدريجية للبايسبس والكفة المدورة وعضلات لوح الكتف، ثم الرجوع للرفع فوق الراس والرياضة.\n\nيتحوّل للطبيب فورًا: لو حصل صوت "طقة" مفاجئ مع كدمة وانتفاخ في نص الدراع (علامة "باي" — شك في قطع الوتر)، أو ضعف واضح في رفع الدراع، أو ألم بالليل مستمر، أو تنميل نازل في الدراع، أو عدم تحسّن بعد 6–8 أسابيع.',
+      ar: 'ألم في مقدمة الكتف يزيد مع رفع حاجة أمام الجسم، وثني الكوع بحمل، ولف الساعد للأعلى (مثل فتح برطمان أو مفك)، وأحيانًا مع الضغط على مقدمة الكتف. كثير يكون مصاحب لمشاكل أوتار الكفة المدورة أو الاحتكاك تحت عظمة الكتف، فلازم يتقيّم الكتف كله.\n\nالتأهيل يعتمد على تقليل الأنشطة اللي بتهيّج الوتر لفترة (مش راحة تامة)، وتحميل إيزومتري خفيف، ثم تقوية تدريجية للبايسبس والكفة المدورة وعضلات لوح الكتف، ثم الرجوع للرفع فوق الرأس والرياضة.\n\nيتحوّل للطبيب فورًا: لو حصل صوت "طقة" مفاجئ مع كدمة وانتفاخ في نصف الذراع (علامة "باي" — شك في قطع الوتر)، أو ضعف واضح في رفع الدراع، أو ألم بالليل مستمر، أو تنميل نازل في الدراع، أو عدم تحسّن بعد 6–8 أسابيع.',
       en: 'Pain at the front of the shoulder, worse lifting objects in front of the body, bending the elbow under load, and turning the forearm palm-up (like opening a jar or using a screwdriver), sometimes tender to touch at the front of the shoulder. It often coexists with rotator cuff or subacromial problems, so the whole shoulder should be assessed.\n\nRehab relies on temporarily reducing aggravating activities (not complete rest), light isometric loading, then progressive strengthening of the biceps, rotator cuff and scapular muscles, then a return to overhead lifting and sport.\n\nRefer to a doctor urgently after a sudden "pop" with bruising and a bulge in the mid-arm ("Popeye" sign — possible tendon rupture), clear weakness lifting the arm, persistent night pain, numbness running down the arm, or no improvement after 6–8 weeks.'
     },
     phases: [
       { name: { ar: 'تهدئة وإيزومتري', en: 'Settle and isometrics' },
-        goal: { ar: 'تقليل الألم وتحميل الوتر بشكل ثابت من غير حركة مؤلمة', en: 'Reduce pain and load the tendon statically without painful movement' },
-        criteria: { ar: 'الألم في الأنشطة اليومية أقل من 3/10 + التمارين الإيزومترية من غير زيادة ألم لليوم التالي', en: 'Daily-activity pain under 3/10 + isometrics with no next-day increase in pain' },
+        goal: { ar: 'تقليل الألم وتحميل الوتر بشكل ثابت دون حركة مؤلمة', en: 'Reduce pain and load the tendon statically without painful movement' },
+        criteria: { ar: 'الألم في الأنشطة اليومية أقل من 3/10 + التمارين الإيزومترية دون زيادة ألم لليوم التالي', en: 'Daily-activity pain under 3/10 + isometrics with no next-day increase in pain' },
         exercises: [
           { name: { ar: 'ثبات ثني الكوع (إيزومتري) والكوع جنب الجسم', en: 'Isometric elbow flexion, elbow at the side' }, sets: 5, reps: '30 ثانية',
             goal: { ar: 'تحميل الوتر بدون حركة', en: 'Load the tendon without movement' },
             primaryMuscles: { ar: 'العضلة ذات الرأسين، العضدية', en: 'Biceps brachii, brachialis' },
             injuryBenefit: { ar: 'الانقباض الثابت ممكن يقلل ألم الوتر ويحافظ على قوته', en: 'Static contraction may ease tendon pain and maintain strength' } },
-          { name: { ar: 'ثبات لف الساعد لفوق (إيزومتري)', en: 'Isometric supination hold' }, sets: 4, reps: '20 ثانية',
+          { name: { ar: 'ثبات لف الساعد للأعلى (إيزومتري)', en: 'Isometric supination hold' }, sets: 4, reps: '20 ثانية',
             goal: { ar: 'تحميل وظيفة اللف بالتدريج', en: 'Gradually load the supination function' },
             primaryMuscles: { ar: 'العضلة ذات الرأسين، الباسطة الدوّارة', en: 'Biceps brachii, supinator' },
-            injuryBenefit: { ar: 'اللف لفوق من وظايف البايسبس الأساسية وغالبًا بيكون مؤلم', en: 'Supination is a key biceps function and is often painful' } },
-          { name: { ar: 'تثبيت لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثواني',
+            injuryBenefit: { ar: 'اللف للأعلى من وظايف البايسبس الأساسية وغالبًا يكون مؤلم', en: 'Supination is a key biceps function and is often painful' } },
+          { name: { ar: 'تثبيت لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تحسين التحكم في لوح الكتف', en: 'Improve scapular control' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي والأوسط، المسننة الأمامية', en: 'Lower and middle trapezius, serratus anterior' },
-            injuryBenefit: { ar: 'لوح كتف ثابت بيقلل الحمل على مقدمة الكتف', en: 'A stable shoulder blade reduces load on the front of the shoulder' } },
-          { name: { ar: 'دوران الكتف للخارج إيزومتري على الحيطة', en: 'Isometric external rotation against a wall' }, sets: 4, reps: '30 ثانية',
+            injuryBenefit: { ar: 'لوح كتف ثابت يقلل الحمل على مقدمة الكتف', en: 'A stable shoulder blade reduces load on the front of the shoulder' } },
+          { name: { ar: 'دوران الكتف للخارج إيزومتري على الحائط', en: 'Isometric external rotation against a wall' }, sets: 4, reps: '30 ثانية',
             goal: { ar: 'تنشيط الكفة المدورة', en: 'Activate the rotator cuff' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'الكفة المدورة بتثبّت راس عظمة العضد فبتخفف الضغط على الوتر', en: 'The rotator cuff centres the humeral head, easing pressure on the tendon' } }
+            injuryBenefit: { ar: 'الكفة المدورة تثبّت رأس عظمة العضد فبتخفف الضغط على الوتر', en: 'The rotator cuff centres the humeral head, easing pressure on the tendon' } }
         ] },
       { name: { ar: 'تقوية تدريجية', en: 'Progressive strengthening' },
         goal: { ar: 'تقوية البايسبس والكفة المدورة بحمل متدرج', en: 'Strengthen the biceps and rotator cuff with graded load' },
         criteria: { ar: 'ثني كوع بدمبل خفيف 3 × 12 وألم أقل من 3/10 يهدى خلال 24 ساعة', en: 'Light dumbbell curls 3 × 12 with pain under 3/10 settling within 24 hours' },
         exercises: [
-          { name: { ar: 'ثني الكوع البطيء بدمبل خفيف (نزول 3–4 ثواني)', en: 'Slow light dumbbell curl (3–4 s lowering)' }, sets: 3, reps: '12',
+          { name: { ar: 'ثني الكوع البطيء بدمبل خفيف (نزول 3–4 ثوانٍ)', en: 'Slow light dumbbell curl (3–4 s lowering)' }, sets: 3, reps: '12',
             goal: { ar: 'تحميل الوتر في الحركة ببطء', en: 'Load the tendon dynamically and slowly' },
             primaryMuscles: { ar: 'العضلة ذات الرأسين، العضدية', en: 'Biceps brachii, brachialis' },
-            injuryBenefit: { ar: 'التحميل البطيء بيحفّز تكيّف الوتر بأقل تهيّج', en: 'Slow loading stimulates tendon adaptation with less irritation' } },
+            injuryBenefit: { ar: 'التحميل البطيء يحفّز تكيّف الوتر بأقل تهيّج', en: 'Slow loading stimulates tendon adaptation with less irritation' } },
           { name: { ar: 'هامر كيرل', en: 'Hammer curl' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية ثني الكوع بوضع ساعد مريح', en: 'Strengthen elbow flexion in a comfortable forearm position' },
             primaryMuscles: { ar: 'العضدية الكعبرية، العضدية', en: 'Brachioradialis, brachialis' },
-            injuryBenefit: { ar: 'بيقلل اللف على الوتر وهو بيبني القوة', en: 'Reduces supination stress while building strength' } },
+            injuryBenefit: { ar: 'يقلل اللف على الوتر وهو يبني القوة', en: 'Reduces supination stress while building strength' } },
           { name: { ar: 'دوران الكتف للخارج بالأستك', en: 'Band external rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الكفة المدورة', en: 'Strengthen the rotator cuff' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'كفة أقوى بتحمي مقدمة الكتف', en: 'A stronger cuff protects the front of the shoulder' } },
+            injuryBenefit: { ar: 'كفة أقوى تحمي مقدمة الكتف', en: 'A stronger cuff protects the front of the shoulder' } },
           { name: { ar: 'سحب الأستك للوش (فيس بول)', en: 'Band face pull' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية عضلات لوح الكتف الخلفية', en: 'Strengthen the posterior scapular muscles' },
             primaryMuscles: { ar: 'الدالية الخلفية، شبه المنحرف الأوسط، المعينان', en: 'Rear deltoid, middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'بيوازن الكتف ويقلل ميله لقدام', en: 'Balances the shoulder and reduces forward posture' } }
+            injuryBenefit: { ar: 'يوازن الكتف ويقلل ميله للأمام', en: 'Balances the shoulder and reduces forward posture' } }
         ] },
-      { name: { ar: 'قوة وتحميل فوق الراس', en: 'Strength and overhead loading' },
-        goal: { ar: 'رجوع القوة الكاملة والرفع فوق الراس', en: 'Restore full strength and overhead lifting' },
-        criteria: { ar: 'قوة ثني الكوع ولف الساعد 90% من الجهة السليمة + رفع فوق الراس من غير ألم لليوم التالي', en: 'Elbow flexion and supination strength at 90% of the other side + overhead lifting with no next-day pain' },
+      { name: { ar: 'قوة وتحميل فوق الرأس', en: 'Strength and overhead loading' },
+        goal: { ar: 'رجوع القوة الكاملة والرفع فوق الرأس', en: 'Restore full strength and overhead lifting' },
+        criteria: { ar: 'قوة ثني الكوع ولف الساعد 90% من الجهة السليمة + رفع فوق الرأس دون ألم لليوم التالي', en: 'Elbow flexion and supination strength at 90% of the other side + overhead lifting with no next-day pain' },
         exercises: [
           { name: { ar: 'ثني الكوع على بنش مايل (إنكلاين كيرل) بحمل متوسط', en: 'Incline dumbbell curl, moderate load' }, sets: 3, reps: '10',
             goal: { ar: 'تحميل البايسبس في وضع طويل', en: 'Load the biceps at long length' },
             primaryMuscles: { ar: 'العضلة ذات الرأسين', en: 'Biceps brachii' },
-            injuryBenefit: { ar: 'بيحضّر الوتر لأوضاع الكتف لورا اللي في الرياضة', en: 'Prepares the tendon for shoulder-extended positions used in sport' } },
-          { name: { ar: 'ضغط دمبل فوق الراس بحمل خفيف لمتوسط', en: 'Light-to-moderate dumbbell overhead press' }, sets: 3, reps: '10',
-            goal: { ar: 'رجوع الرفع فوق الراس', en: 'Return to overhead lifting' },
+            injuryBenefit: { ar: 'يحضّر الوتر لأوضاع الكتف للخلف اللي في الرياضة', en: 'Prepares the tendon for shoulder-extended positions used in sport' } },
+          { name: { ar: 'ضغط دمبل فوق الرأس بحمل خفيف لمتوسط', en: 'Light-to-moderate dumbbell overhead press' }, sets: 3, reps: '10',
+            goal: { ar: 'رجوع الرفع فوق الرأس', en: 'Return to overhead lifting' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس، المسننة الأمامية', en: 'Deltoids, triceps, serratus anterior' },
             injuryBenefit: { ar: 'بيدخّل الأوضاع اللي كانت مؤلمة بالتدريج', en: 'Gradually reintroduces previously painful positions' } },
           { name: { ar: 'سحب دمبل بإيد واحدة (وان آرم رو)', en: 'One-arm dumbbell row' }, sets: 3, reps: '10',
             goal: { ar: 'قوة السحب', en: 'Pulling strength' },
             primaryMuscles: { ar: 'العريضة الظهرية، المعينان، ذات الرأسين', en: 'Latissimus dorsi, rhomboids, biceps' },
-            injuryBenefit: { ar: 'السحب فيه شغل للبايسبس بحمل مشترك مع الضهر', en: 'Pulling works the biceps while the back shares the load' } }
+            injuryBenefit: { ar: 'السحب فيه شغل للبايسبس بحمل مشترك مع الظهر', en: 'Pulling works the biceps while the back shares the load' } }
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'رجوع تدريجي للتمرين والرياضة الكاملة', en: 'Graded return to full training and sport' },
-        criteria: { ar: 'أداء حركات الرياضة (رمي، سحب، ضغط) بكامل الشدة من غير ألم لليوم التالي + موافقة الأخصائي', en: 'Sport movements (throwing, pulling, pressing) at full intensity with no next-day pain + specialist sign-off' },
+        criteria: { ar: 'أداء حركات الرياضة (رمي، سحب، ضغط) بكامل الشدة دون ألم لليوم التالي + موافقة الأخصائي', en: 'Sport movements (throwing, pulling, pressing) at full intensity with no next-day pain + specialist sign-off' },
         exercises: [
-          { name: { ar: 'عقلة بمساعدة أو سحب لتحت', en: 'Assisted pull-up or lat pulldown' }, sets: 3, reps: '8',
-            goal: { ar: 'رجوع حركات السحب التقيلة', en: 'Return to heavy pulling' },
+          { name: { ar: 'عقلة بمساعدة أو سحب للأسفل', en: 'Assisted pull-up or lat pulldown' }, sets: 3, reps: '8',
+            goal: { ar: 'رجوع حركات السحب الثقيلة', en: 'Return to heavy pulling' },
             primaryMuscles: { ar: 'العريضة الظهرية، ذات الرأسين', en: 'Latissimus dorsi, biceps' },
-            injuryBenefit: { ar: 'بيختبر تحمّل الوتر لحمل عالي في وضع فوق الراس', en: 'Tests tendon tolerance to high load overhead' } },
-          { name: { ar: 'رمي كورة طبية على الحيطة', en: 'Medicine ball wall throw' }, sets: 3, reps: '8',
+            injuryBenefit: { ar: 'يختبر تحمّل الوتر لحمل عالي في وضع فوق الرأس', en: 'Tests tendon tolerance to high load overhead' } },
+          { name: { ar: 'رمي كرة طبية على الحائط', en: 'Medicine ball wall throw' }, sets: 3, reps: '8',
             goal: { ar: 'تحميل سريع للرياضات اللي فيها رمي', en: 'Fast loading for throwing sports' },
             primaryMuscles: { ar: 'الكتف، الجذع، ذات الرأسين', en: 'Shoulder, trunk, biceps' },
             injuryBenefit: { ar: 'آخر مرحلة: الوتر بيتحمل السرعة بعد ما يتحمل القوة', en: 'The final stage: the tendon tolerates speed after it tolerates strength' } }
@@ -106,7 +106,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'عدم ثبات الكتف (تأهيل تحفظي)', en: 'Shoulder instability — non-operative' },
     about: {
-      ar: 'إحساس إن الكتف "بيطلع من مكانه" أو خلع/خلع جزئي متكرر، غالبًا للأمام مع رفع الذراع ولفّها للخارج، وأحيانًا بدون إصابة واضحة عند ناس عندهم مرونة زيادة في المفاصل.\n\nالتأهيل بيهدف لتحسين التحكم العضلي الديناميكي: تثبيت لوح الكتف، وتقوية الكفة المدورة، وبعدين التحميل التدريجي في الوضعيات اللي كانت بتقلق المريض، وصولًا للحركات السريعة.\n\nيتحوّل لطبيب العظام: بعد أول خلع عند رياضي صغير في السن، أو لو فيه شك في كسر أو إصابة عظمية، أو تنميل/ضعف في الذراع بعد الخلع، أو تكرار الخلع رغم التأهيل المنتظم.',
+      ar: 'إحساس إن الكتف "بيطلع من مكانه" أو خلع/خلع جزئي متكرر، غالبًا للأمام مع رفع الذراع ولفّها للخارج، وأحيانًا بدون إصابة واضحة عند ناس عندهم مرونة زيادة في المفاصل.\n\nالتأهيل بيهدف لتحسين التحكم العضلي الديناميكي: تثبيت لوح الكتف، وتقوية الكفة المدورة، ثم التحميل التدريجي في الوضعيات اللي كانت بتقلق المريض، وصولًا للحركات السريعة.\n\nيتحوّل لطبيب العظام: بعد أول خلع عند رياضي صغير في السن، أو لو فيه شك في كسر أو إصابة عظمية، أو تنميل/ضعف في الذراع بعد الخلع، أو تكرار الخلع رغم التأهيل المنتظم.',
       en: 'A feeling that the shoulder "slips out", or recurrent dislocation/subluxation, usually anteriorly with the arm raised and turned out, and sometimes without clear trauma in people with generalised joint laxity.\n\nRehab aims to improve dynamic muscular control: scapular stability, rotator cuff strength, then progressive loading in the positions the person feared, building up to fast movements.\n\nRefer to orthopaedics after a first-time dislocation in a young athlete, if a fracture or bony lesion is suspected, if there is numbness or weakness in the arm after a dislocation, or if the shoulder keeps dislocating despite consistent rehab.'
     },
     phases: [
@@ -114,18 +114,18 @@ export const REHAB_TEMPLATES_EXTRA = [
         goal: { ar: 'تهدئة الألم وتفعيل عضلات الكفة ولوح الكتف في وضعيات آمنة تحت مستوى الكتف', en: 'Settle pain and activate the cuff and scapular muscles in safe positions below shoulder height' },
         criteria: { ar: 'ألم أقل من 3/10 في الأنشطة اليومية + رفع أمامي نشط لـ 90 درجة بدون إحساس بعدم الثبات', en: 'Pain under 3/10 in daily tasks + active forward elevation to 90° without apprehension' },
         exercises: [
-          { name: { ar: 'دوران خارجي إيزومتري على الحائط', en: 'Isometric external rotation against wall' }, sets: 3, reps: '10 × 10 ثواني',
+          { name: { ar: 'دوران خارجي إيزومتري على الحائط', en: 'Isometric external rotation against wall' }, sets: 3, reps: '10 × 10 ثوانٍ',
             goal: { ar: 'تفعيل الكفة المدورة بدون حركة في المفصل', en: 'Activate the rotator cuff without moving the joint' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيبدأ يرجّع دور الكفة في تثبيت رأس العضد في مكانه من غير تعريض الكتف لوضعية الخلع', en: 'Starts restoring the cuff\'s role in centring the humeral head without exposing the shoulder to the dislocation position' } },
-          { name: { ar: 'دوران داخلي إيزومتري على الحائط', en: 'Isometric internal rotation against wall' }, sets: 3, reps: '10 × 10 ثواني',
+            injuryBenefit: { ar: 'يبدأ يرجّع دور الكفة في تثبيت رأس العضد في مكانه دون تعريض الكتف لوضعية الخلع', en: 'Starts restoring the cuff\'s role in centring the humeral head without exposing the shoulder to the dislocation position' } },
+          { name: { ar: 'دوران داخلي إيزومتري على الحائط', en: 'Isometric internal rotation against wall' }, sets: 3, reps: '10 × 10 ثوانٍ',
             goal: { ar: 'تفعيل العضلات الأمامية الداعمة للمفصل', en: 'Activate the anterior muscles supporting the joint' },
             primaryMuscles: { ar: 'تحت الكتفية', en: 'Subscapularis' },
             injuryBenefit: { ar: 'العضلة تحت الكتفية بتعتبر حاجز أمامي مهم ضد الخلع الأمامي', en: 'Subscapularis acts as an important anterior restraint against anterior dislocation' } },
-          { name: { ar: 'ضبط وضع لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثواني',
+          { name: { ar: 'ضبط وضع لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تعلّم وضع لوح الكتف الصح قبل أي حركة للذراع', en: 'Learn correct scapular position before any arm movement' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط والسفلي، المعينان', en: 'Middle and lower trapezius, rhomboids' },
-            injuryBenefit: { ar: 'لوح كتف ثابت بيدّي قاعدة مستقرة لرأس العضد فبيقلل الإحساس بعدم الثبات', en: 'A stable scapula gives the humeral head a steady base, reducing the sense of instability' } }
+            injuryBenefit: { ar: 'لوح كتف ثابت يعطي قاعدة مستقرة لرأس العضد فبيقلل الإحساس بعدم الثبات', en: 'A stable scapula gives the humeral head a steady base, reducing the sense of instability' } }
         ] },
       { name: { ar: 'ثبات ديناميكي', en: 'Dynamic stability' },
         goal: { ar: 'تقوية الكفة ولوح الكتف بالمقاومة الخفيفة مع الذراع جنب الجسم', en: 'Strengthen the cuff and scapula with light resistance, arm at the side' },
@@ -134,19 +134,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'دوران خارجي بالأستك', en: 'Band external rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الدوّارات الخارجية مع الكوع جنب الجسم', en: 'Strengthen the external rotators with the elbow at the side' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيحسّن توازن القوة حوالين المفصل ويساعد يثبّت رأس العضد أثناء الحركة', en: 'Improves force balance around the joint and helps keep the humeral head centred during movement' } },
+            injuryBenefit: { ar: 'يحسّن توازن القوة حول المفصل ويساعد يثبّت رأس العضد أثناء الحركة', en: 'Improves force balance around the joint and helps keep the humeral head centred during movement' } },
           { name: { ar: 'دوران داخلي بالأستك', en: 'Band internal rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الدوّارات الداخلية', en: 'Strengthen the internal rotators' },
             primaryMuscles: { ar: 'تحت الكتفية، الصدرية الكبرى', en: 'Subscapularis, pectoralis major' },
-            injuryBenefit: { ar: 'بيقوّي الدعم العضلي الأمامي للمفصل', en: 'Builds the anterior muscular support of the joint' } },
+            injuryBenefit: { ar: 'يقوّي الدعم العضلي الأمامي للمفصل', en: 'Builds the anterior muscular support of the joint' } },
           { name: { ar: 'دفع لوح الكتف للأمام (سيراتوس بانش)', en: 'Serratus punch' }, sets: 3, reps: '12',
-            goal: { ar: 'تقوية العضلة اللي بتثبّت لوح الكتف على القفص الصدري', en: 'Strengthen the muscle that holds the scapula on the ribcage' },
+            goal: { ar: 'تقوية العضلة اللي تثبّت لوح الكتف على القفص الصدري', en: 'Strengthen the muscle that holds the scapula on the ribcage' },
             primaryMuscles: { ar: 'الزَّنبق الأمامي (سيراتوس)', en: 'Serratus anterior' },
-            injuryBenefit: { ar: 'بيحسّن حركة لوح الكتف مع الذراع فبيقلل الحمل على الأربطة الأمامية', en: 'Improves scapulohumeral rhythm, reducing load on the anterior ligaments' } },
+            injuryBenefit: { ar: 'يحسّن حركة لوح الكتف مع الذراع فبيقلل الحمل على الأربطة الأمامية', en: 'Improves scapulohumeral rhythm, reducing load on the anterior ligaments' } },
           { name: { ar: 'نقل الوزن على الحائط', en: 'Wall weight shifts' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'تحميل خفيف في سلسلة مغلقة لتنشيط حس الوضع', en: 'Light closed-chain loading to stimulate joint position sense' },
             primaryMuscles: { ar: 'الكفة المدورة، الزَّنبق الأمامي (كمثبّتات)', en: 'Rotator cuff, serratus anterior (as stabilizers)' },
-            injuryBenefit: { ar: 'تمارين السلسلة المغلقة بتحسّن الإحساس بوضع المفصل والتحكم العضلي التلقائي', en: 'Closed-chain work improves joint position sense and automatic muscular control' } }
+            injuryBenefit: { ar: 'تمارين السلسلة المغلقة تحسّن الإحساس بوضع المفصل والتحكم العضلي التلقائي', en: 'Closed-chain work improves joint position sense and automatic muscular control' } }
         ] },
       { name: { ar: 'قوة في الوضعيات الصعبة', en: 'Strength in challenging positions' },
         goal: { ar: 'نقل القوة تدريجيًا لوضعيات رفع الذراع ولفّها للخارج', en: 'Progress strength gradually into elevated and externally rotated positions' },
@@ -155,19 +155,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'دوران خارجي بالأستك على 90 درجة', en: 'Band external rotation at 90° abduction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الكفة في وضعية الرمي', en: 'Strengthen the cuff in the throwing position' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيبني ثقة وتحكم في الوضعية اللي غالبًا بيحصل فيها الخلع الأمامي', en: 'Builds confidence and control in the position where anterior dislocation usually happens' } },
+            injuryBenefit: { ar: 'يبني ثقة وتحكم في الوضعية اللي غالبًا يحدث فيها الخلع الأمامي', en: 'Builds confidence and control in the position where anterior dislocation usually happens' } },
           { name: { ar: 'ضغط بلس على الركب', en: 'Push-up plus from knees' }, sets: 3, reps: '10',
             goal: { ar: 'تحميل الكتف في سلسلة مغلقة مع تقوية السيراتوس', en: 'Closed-chain shoulder loading with serratus strengthening' },
             primaryMuscles: { ar: 'الصدرية الكبرى، ثلاثية الرؤوس، الزَّنبق الأمامي', en: 'Pectoralis major, triceps, serratus anterior' },
-            injuryBenefit: { ar: 'بيقوّي عضلات الدفع مع الحفاظ على تحكم لوح الكتف', en: 'Strengthens pushing muscles while maintaining scapular control' } },
+            injuryBenefit: { ar: 'يقوّي عضلات الدفع مع الحفاظ على تحكم لوح الكتف', en: 'Strengthens pushing muscles while maintaining scapular control' } },
           { name: { ar: 'رفع Y وT على البطن', en: 'Prone Y and T raises' }, sets: 3, reps: '10',
             goal: { ar: 'تقوية مثبّتات لوح الكتف في مدى الرفع العالي', en: 'Strengthen the scapular stabilizers in high elevation' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي والأوسط، الدالية الخلفية', en: 'Lower and middle trapezius, posterior deltoid' },
-            injuryBenefit: { ar: 'بيدعم وضع لوح الكتف في الحركات فوق الرأس', en: 'Supports scapular position during overhead movement' } },
+            injuryBenefit: { ar: 'يدعم وضع لوح الكتف في الحركات فوق الرأس', en: 'Supports scapular position during overhead movement' } },
           { name: { ar: 'تثبيت إيقاعي', en: 'Rhythmic stabilisation' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'تحسين رد الفعل العضلي للاضطرابات المفاجئة', en: 'Improve muscular reaction to sudden perturbations' },
             primaryMuscles: { ar: 'الكفة المدورة، الدالية', en: 'Rotator cuff, deltoid' },
-            injuryBenefit: { ar: 'بيدرّب العضلات تستجيب بسرعة لحماية المفصل لما يتعرض لقوة مفاجئة', en: 'Trains the muscles to respond quickly to protect the joint against sudden forces' } }
+            injuryBenefit: { ar: 'يدرّب العضلات تستجيب بسرعة لحماية المفصل لما يتعرض لقوة مفاجئة', en: 'Trains the muscles to respond quickly to protect the joint against sudden forces' } }
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'حركات سريعة وقوية فوق الرأس والتلامس حسب الرياضة', en: 'Fast, powerful overhead and contact demands as the sport requires' },
@@ -176,7 +176,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رمي كرة طبية على الحائط', en: 'Medicine ball wall throws' }, sets: 3, reps: '10',
             goal: { ar: 'تدريب القدرة الانفجارية للكتف', en: 'Train shoulder power' },
             primaryMuscles: { ar: 'الصدرية الكبرى، الدالية الأمامية، الكفة المدورة', en: 'Pectoralis major, anterior deltoid, rotator cuff' },
-            injuryBenefit: { ar: 'بيجهّز الكتف للسرعات والأحمال المفاجئة في الرياضة', en: 'Prepares the shoulder for the speeds and sudden loads of sport' } },
+            injuryBenefit: { ar: 'يجهّز الكتف للسرعات والأحمال المفاجئة في الرياضة', en: 'Prepares the shoulder for the speeds and sudden loads of sport' } },
           { name: { ar: 'ضغط كتف بالدمبل', en: 'Dumbbell shoulder press' }, sets: 3, reps: '10',
             goal: { ar: 'قوة كاملة فوق الرأس', en: 'Full overhead strength' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس', en: 'Deltoid, triceps' },
@@ -184,7 +184,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كامل', en: 'Full push-up' }, sets: 3, reps: '12',
             goal: { ar: 'قوة دفع كاملة بوزن الجسم', en: 'Full bodyweight pushing strength' },
             primaryMuscles: { ar: 'الصدرية الكبرى، ثلاثية الرؤوس، الزَّنبق الأمامي', en: 'Pectoralis major, triceps, serratus anterior' },
-            injuryBenefit: { ar: 'بيختبر ثبات الكتف تحت وزن الجسم قبل الرجوع للتلامس أو السقوط على اليد', en: 'Tests shoulder stability under bodyweight before returning to contact or falls onto the hand' } }
+            injuryBenefit: { ar: 'يختبر ثبات الكتف تحت وزن الجسم قبل الرجوع للتلامس أو السقوط على اليد', en: 'Tests shoulder stability under bodyweight before returning to contact or falls onto the hand' } }
         ] }
     ]
   },
@@ -194,7 +194,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'التواء المفصل الأخرمي الترقوي', en: 'Acromioclavicular (AC) joint sprain' },
     about: {
-      ar: 'إصابة في أربطة المفصل اللي فوق الكتف بين الترقوة والأخرم، غالبًا من وقعة مباشرة على الكتف. الألم بيكون فوق الكتف، وبيزيد مع رفع الذراع فوق الرأس وتقريبها عبر الصدر.\n\nالقالب ده للدرجات البسيطة والمتوسطة. التأهيل بيبدأ بحماية المفصل وتهدئة الألم، وبعدين استعادة المدى، ثم التقوية مع تأجيل التمارين اللي بتضغط على المفصل (زي الديبس والبنش الثقيل والتقريب عبر الصدر).\n\nيتحوّل لطبيب العظام: لو فيه بروز واضح للترقوة أو تشوّه، أو شك في كسر، أو ألم شديد مستمر، أو تنميل في الذراع.',
+      ar: 'إصابة في أربطة المفصل اللي فوق الكتف بين الترقوة والأخرم، غالبًا من وقعة مباشرة على الكتف. الألم يكون فوق الكتف، ويزيد مع رفع الذراع فوق الرأس وتقريبها عبر الصدر.\n\nالقالب ده للدرجات البسيطة والمتوسطة. التأهيل يبدأ بحماية المفصل وتهدئة الألم، ثم استعادة المدى، ثم التقوية مع تأجيل التمارين اللي تضغط على المفصل (مثل الديبس والبنش الثقيل والتقريب عبر الصدر).\n\nيتحوّل لطبيب العظام: لو فيه بروز واضح للترقوة أو تشوّه، أو شك في كسر، أو ألم شديد مستمر، أو تنميل في الذراع.',
       en: 'An injury to the ligaments of the joint on top of the shoulder between the clavicle and acromion, usually from a direct fall onto the shoulder. Pain sits on top of the shoulder and worsens with overhead reaching and bringing the arm across the chest.\n\nThis template is for mild-to-moderate grades. Rehab starts by protecting the joint and settling pain, then restoring range, then strengthening while delaying exercises that compress the joint (dips, heavy bench press, cross-body adduction).\n\nRefer to orthopaedics if there is a clear step or deformity, a suspected fracture, severe persistent pain, or numbness in the arm.'
     },
     phases: [
@@ -205,15 +205,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'بندول الكتف', en: 'Pendulum swings' }, sets: 2, reps: '30 ثانية',
             goal: { ar: 'حركة سلبية لطيفة لتقليل التيبس', en: 'Gentle passive movement to reduce stiffness' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (حركة سلبية)', en: 'No deliberate muscle activation (passive movement)' },
-            injuryBenefit: { ar: 'بيحافظ على حركة الكتف من غير ضغط على المفصل المصاب', en: 'Keeps the shoulder moving without compressing the injured joint' } },
+            injuryBenefit: { ar: 'يحافظ على حركة الكتف دون ضغط على المفصل المصاب', en: 'Keeps the shoulder moving without compressing the injured joint' } },
           { name: { ar: 'ثني وفرد الكوع والرسغ', en: 'Elbow and wrist flexion/extension' }, sets: 2, reps: '15',
             goal: { ar: 'منع تيبس المفاصل المجاورة', en: 'Prevent stiffness in neighbouring joints' },
             primaryMuscles: { ar: 'ذات الرأسين، ثلاثية الرؤوس، عضلات الساعد', en: 'Biceps, triceps, forearm muscles' },
-            injuryBenefit: { ar: 'بيحافظ على وظيفة الذراع لو المريض بيستخدم حمالة لفترة قصيرة', en: 'Maintains arm function if a sling is used for a short period' } },
-          { name: { ar: 'ضبط وضع لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثواني',
+            injuryBenefit: { ar: 'يحافظ على وظيفة الذراع لو المريض يستخدم حمالة لفترة قصيرة', en: 'Maintains arm function if a sling is used for a short period' } },
+          { name: { ar: 'ضبط وضع لوح الكتف', en: 'Scapular setting' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تفعيل مثبّتات لوح الكتف بدون تحميل على المفصل', en: 'Activate the scapular stabilizers without loading the joint' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط والسفلي، المعينان', en: 'Middle and lower trapezius, rhomboids' },
-            injuryBenefit: { ar: 'عضلات لوح الكتف القوية بتقلل الحمل على الأربطة المصابة', en: 'Strong scapular muscles offload the injured ligaments' } }
+            injuryBenefit: { ar: 'عضلات لوح الكتف القوية تقلل الحمل على الأربطة المصابة', en: 'Strong scapular muscles offload the injured ligaments' } }
         ] },
       { name: { ar: 'استعادة المدى', en: 'Restore range' },
         goal: { ar: 'مدى حركة نشط كامل تقريبًا في الرفع والدوران', en: 'Near-full active range in elevation and rotation' },
@@ -226,11 +226,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'انزلاق على الحائط', en: 'Wall slides' }, sets: 3, reps: '10',
             goal: { ar: 'رفع نشط بتحكم في لوح الكتف', en: 'Active elevation with scapular control' },
             primaryMuscles: { ar: 'الزَّنبق الأمامي، شبه المنحرف السفلي', en: 'Serratus anterior, lower trapezius' },
-            injuryBenefit: { ar: 'بيحسّن حركة لوح الكتف فبيقلل الضغط على المفصل الأخرمي الترقوي', en: 'Improves scapular motion, reducing stress on the AC joint' } },
-          { name: { ar: 'دوران خارجي إيزومتري', en: 'Isometric external rotation' }, sets: 3, reps: '10 × 10 ثواني',
+            injuryBenefit: { ar: 'يحسّن حركة لوح الكتف فبيقلل الضغط على المفصل الأخرمي الترقوي', en: 'Improves scapular motion, reducing stress on the AC joint' } },
+          { name: { ar: 'دوران خارجي إيزومتري', en: 'Isometric external rotation' }, sets: 3, reps: '10 × 10 ثوانٍ',
             goal: { ar: 'بداية تحميل الكفة المدورة', en: 'Begin loading the rotator cuff' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيحافظ على قوة الكفة أثناء فترة تعافي الأربطة', en: 'Maintains cuff strength while the ligaments heal' } }
+            injuryBenefit: { ar: 'يحافظ على قوة الكفة أثناء فترة تعافي الأربطة', en: 'Maintains cuff strength while the ligaments heal' } }
         ] },
       { name: { ar: 'تقوية', en: 'Strengthening' },
         goal: { ar: 'بناء قوة الكفة والظهر العلوي مع تجنّب التمارين الضاغطة على المفصل', en: 'Build cuff and upper-back strength while avoiding joint-compressing exercises' },
@@ -239,19 +239,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات الظهر العلوي', en: 'Strengthen the upper back' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، المعينان، العريضة الظهرية', en: 'Middle trapezius, rhomboids, latissimus dorsi' },
-            injuryBenefit: { ar: 'بيدعم وضع لوح الكتف ويخفف الحمل عن المفصل', en: 'Supports scapular position and offloads the joint' } },
+            injuryBenefit: { ar: 'يدعم وضع لوح الكتف ويخفف الحمل عن المفصل', en: 'Supports scapular position and offloads the joint' } },
           { name: { ar: 'دوران خارجي بالأستك', en: 'Band external rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الكفة المدورة بالمقاومة', en: 'Strengthen the rotator cuff against resistance' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'كفة قوية بتحسّن ثبات الكتف ككل', en: 'A strong cuff improves overall shoulder stability' } },
+            injuryBenefit: { ar: 'كفة قوية تحسّن ثبات الكتف ككل', en: 'A strong cuff improves overall shoulder stability' } },
           { name: { ar: 'رفع جانبي في مستوى لوح الكتف (سكابشن)', en: 'Scaption raise' }, sets: 3, reps: '12',
             goal: { ar: 'تحميل رفع الذراع في مستوى مريح للمفصل', en: 'Load arm elevation in a joint-friendly plane' },
             primaryMuscles: { ar: 'فوق الشوكة، الدالية', en: 'Supraspinatus, deltoid' },
-            injuryBenefit: { ar: 'بيرجّع قوة الرفع من غير الضغط اللي بيحصل في الرفع الجانبي الكامل بحمل ثقيل', en: 'Restores elevation strength without the compression of heavy full lateral raises' } },
+            injuryBenefit: { ar: 'بيرجّع قوة الرفع دون الضغط اللي يحدث في الرفع الجانبي الكامل بحمل ثقيل', en: 'Restores elevation strength without the compression of heavy full lateral raises' } },
           { name: { ar: 'ضغط على الحائط', en: 'Wall push-up' }, sets: 3, reps: '12',
             goal: { ar: 'بداية تحميل الدفع بحمل خفيف', en: 'Begin light pushing load' },
             primaryMuscles: { ar: 'الصدرية الكبرى، ثلاثية الرؤوس، الزَّنبق الأمامي', en: 'Pectoralis major, triceps, serratus anterior' },
-            injuryBenefit: { ar: 'بيعيد تحميل المفصل تدريجيًا قبل الضغط الكامل والبنش', en: 'Gradually reloads the joint before full push-ups and bench press' } }
+            injuryBenefit: { ar: 'يعيد تحميل المفصل تدريجيًا قبل الضغط الكامل والبنش', en: 'Gradually reloads the joint before full push-ups and bench press' } }
         ] },
       { name: { ar: 'العودة للنشاط', en: 'Return to activity' },
         goal: { ar: 'الرجوع للدفع فوق الرأس والتمارين الثقيلة والرياضة', en: 'Return to overhead pushing, heavy training and sport' },
@@ -260,7 +260,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كامل تدريجي', en: 'Progressive full push-up' }, sets: 3, reps: '10',
             goal: { ar: 'قوة دفع كاملة بوزن الجسم', en: 'Full bodyweight pushing strength' },
             primaryMuscles: { ar: 'الصدرية الكبرى، ثلاثية الرؤوس', en: 'Pectoralis major, triceps' },
-            injuryBenefit: { ar: 'بيختبر تحمّل المفصل للضغط قبل البنش الثقيل', en: 'Tests the joint\'s tolerance to compression before heavy bench press' } },
+            injuryBenefit: { ar: 'يختبر تحمّل المفصل للضغط قبل البنش الثقيل', en: 'Tests the joint\'s tolerance to compression before heavy bench press' } },
           { name: { ar: 'ضغط كتف بالدمبل', en: 'Dumbbell shoulder press' }, sets: 3, reps: '10',
             goal: { ar: 'تحميل كامل فوق الرأس', en: 'Full overhead loading' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس', en: 'Deltoid, triceps' },
@@ -268,7 +268,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'سحب علوي', en: 'Lat pulldown' }, sets: 3, reps: '10',
             goal: { ar: 'قوة سحب متوازنة', en: 'Balanced pulling strength' },
             primaryMuscles: { ar: 'العريضة الظهرية', en: 'Latissimus dorsi' },
-            injuryBenefit: { ar: 'بيوازن عضلات الدفع ويدعم وضع الكتف السليم', en: 'Balances the pushing muscles and supports healthy shoulder position' } }
+            injuryBenefit: { ar: 'يوازن عضلات الدفع ويدعم وضع الكتف السليم', en: 'Balances the pushing muscles and supports healthy shoulder position' } }
         ] }
     ]
   },
@@ -278,7 +278,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'متلازمة ألم تحت الأخرم', en: 'Subacromial pain syndrome' },
     about: {
-      ar: 'ألم في الجزء الأمامي الجانبي للكتف بيزيد مع رفع الذراع بين 60 و120 درجة ومع الحركات فوق الرأس. المصطلح بيشمل مشاكل الكفة المدورة والكيس الزلالي تحت الأخرم، والتمارين هي العلاج الأساسي فيه.\n\nالتأهيل بيعتمد على تعديل الحمل المؤلم، وتمارين تقوية تدريجية للكفة ولوح الكتف، مع متابعة الألم: ألم أثناء التمرين لحد 3–4/10 مقبول لو بيهدى خلال 24 ساعة.\n\nيتحوّل للطبيب: لو فيه ضعف مفاجئ بعد إصابة (شك في قطع كامل)، أو ألم ليلي شديد مستمر، أو ألم بينزل للذراع مع تنميل، أو عدم تحسّن بعد 12 أسبوع من التمارين المنتظمة.',
+      ar: 'ألم في الجزء الأمامي الجانبي للكتف يزيد مع رفع الذراع بين 60 و120 درجة ومع الحركات فوق الرأس. المصطلح يشمل مشاكل الكفة المدورة والكيس الزلالي تحت الأخرم، والتمارين هي العلاج الأساسي فيه.\n\nالتأهيل يعتمد على تعديل الحمل المؤلم، وتمارين تقوية تدريجية للكفة ولوح الكتف، مع متابعة الألم: ألم أثناء التمرين حتى 3–4/10 مقبول لو بيهدى خلال 24 ساعة.\n\nيتحوّل للطبيب: لو فيه ضعف مفاجئ بعد إصابة (شك في قطع كامل)، أو ألم ليلي شديد مستمر، أو ألم ينزل للذراع مع تنميل، أو عدم تحسّن بعد 12 أسبوع من التمارين المنتظمة.',
       en: 'Pain at the front and side of the shoulder that worsens when raising the arm between about 60° and 120° and with overhead tasks. The term covers rotator cuff and subacromial bursa problems, and exercise is the mainstay of treatment.\n\nRehab relies on modifying painful load and progressive cuff and scapular strengthening, using pain monitoring: pain during exercise up to 3–4/10 is acceptable if it settles within 24 hours.\n\nRefer to a doctor if there is sudden weakness after trauma (possible full-thickness tear), severe persistent night pain, pain radiating down the arm with numbness, or no improvement after 12 weeks of consistent exercise.'
     },
     phases: [
@@ -293,7 +293,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'دوران خارجي إيزومتري', en: 'Isometric external rotation' }, sets: 4, reps: '30 ثانية',
             goal: { ar: 'تحميل الدوّارات الخارجية بدون حركة', en: 'Load the external rotators without movement' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيساعد يثبّت رأس العضد ويقلل انضغاطه تحت الأخرم', en: 'Helps centre the humeral head and reduce its crowding under the acromion' } },
+            injuryBenefit: { ar: 'يساعد يثبّت رأس العضد ويقلل انضغاطه تحت الأخرم', en: 'Helps centre the humeral head and reduce its crowding under the acromion' } },
           { name: { ar: 'شد لوح الكتف للخلف', en: 'Scapular retraction' }, sets: 3, reps: '12',
             goal: { ar: 'تحسين وضع لوح الكتف', en: 'Improve scapular position' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، المعينان', en: 'Middle trapezius, rhomboids' },
@@ -306,19 +306,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'دوران خارجي على الجنب', en: 'Side-lying external rotation' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الدوّارات الخارجية في وضع مريح', en: 'Strengthen the external rotators in a comfortable position' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'من أكتر التمارين تفعيلًا للكفة الخلفية مع أقل تهيّج', en: 'One of the most effective posterior cuff exercises with low irritation' } },
+            injuryBenefit: { ar: 'من أكثر التمارين تفعيلًا للكفة الخلفية مع أقل تهيّج', en: 'One of the most effective posterior cuff exercises with low irritation' } },
           { name: { ar: 'رفع في مستوى لوح الكتف (سكابشن)', en: 'Scaption raise' }, sets: 3, reps: '12',
             goal: { ar: 'تحميل الرفع في المستوى الطبيعي للمفصل', en: 'Load elevation in the joint\'s natural plane' },
             primaryMuscles: { ar: 'فوق الشوكة، الدالية', en: 'Supraspinatus, deltoid' },
-            injuryBenefit: { ar: 'بيقوّي وتر فوق الشوكة تدريجيًا في مدى مقبول', en: 'Progressively strengthens the supraspinatus tendon within a tolerable range' } },
+            injuryBenefit: { ar: 'يقوّي وتر فوق الشوكة تدريجيًا في مدى مقبول', en: 'Progressively strengthens the supraspinatus tendon within a tolerable range' } },
           { name: { ar: 'إبعاد أفقي على البطن', en: 'Prone horizontal abduction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الظهر العلوي ومثبّتات لوح الكتف', en: 'Strengthen the upper back and scapular stabilizers' },
             primaryMuscles: { ar: 'الدالية الخلفية، شبه المنحرف الأوسط، المعينان', en: 'Posterior deltoid, middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'بيحسّن التحكم في لوح الكتف أثناء الرفع', en: 'Improves scapular control during elevation' } },
+            injuryBenefit: { ar: 'يحسّن التحكم في لوح الكتف أثناء الرفع', en: 'Improves scapular control during elevation' } },
           { name: { ar: 'انزلاق على الحائط', en: 'Wall slides' }, sets: 3, reps: '10',
             goal: { ar: 'رفع بتحكم مع تنشيط السيراتوس', en: 'Controlled elevation with serratus activation' },
             primaryMuscles: { ar: 'الزَّنبق الأمامي، شبه المنحرف السفلي', en: 'Serratus anterior, lower trapezius' },
-            injuryBenefit: { ar: 'بيحسّن دوران لوح الكتف للأعلى فبيقلل الانضغاط تحت الأخرم', en: 'Improves upward scapular rotation, reducing subacromial compression' } }
+            injuryBenefit: { ar: 'يحسّن دوران لوح الكتف للأعلى فبيقلل الانضغاط تحت الأخرم', en: 'Improves upward scapular rotation, reducing subacromial compression' } }
         ] },
       { name: { ar: 'تحميل وظيفي', en: 'Functional loading' },
         goal: { ar: 'نقل القوة للحركات فوق الرأس والأنشطة اليومية', en: 'Carry strength over into overhead and daily tasks' },
@@ -327,15 +327,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'دوران خارجي بالأستك على 90 درجة', en: 'Band external rotation at 90° abduction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الكفة في وضع فوق الرأس', en: 'Strengthen the cuff in an overhead position' },
             primaryMuscles: { ar: 'تحت الشوكة، المدورة الصغرى', en: 'Infraspinatus, teres minor' },
-            injuryBenefit: { ar: 'بيجهّز الكفة لمتطلبات الحركات فوق الرأس', en: 'Prepares the cuff for overhead demands' } },
+            injuryBenefit: { ar: 'يجهّز الكفة لمتطلبات الحركات فوق الرأس', en: 'Prepares the cuff for overhead demands' } },
           { name: { ar: 'ضغط كتف خفيف', en: 'Light shoulder press' }, sets: 3, reps: '10',
             goal: { ar: 'إعادة إدخال الدفع فوق الرأس', en: 'Reintroduce overhead pressing' },
             primaryMuscles: { ar: 'الدالية، ثلاثية الرؤوس', en: 'Deltoid, triceps' },
-            injuryBenefit: { ar: 'بيعيد تحميل الكتف تدريجيًا في المدى اللي كان بيستفز الألم', en: 'Gradually reloads the shoulder in the range that used to provoke pain' } },
+            injuryBenefit: { ar: 'يعيد تحميل الكتف تدريجيًا في المدى اللي كان بيستفز الألم', en: 'Gradually reloads the shoulder in the range that used to provoke pain' } },
           { name: { ar: 'تجديف بالدمبل', en: 'Dumbbell row' }, sets: 3, reps: '12',
             goal: { ar: 'قوة سحب متوازنة', en: 'Balanced pulling strength' },
             primaryMuscles: { ar: 'العريضة الظهرية، المعينان، شبه المنحرف الأوسط', en: 'Latissimus dorsi, rhomboids, middle trapezius' },
-            injuryBenefit: { ar: 'بيدعم وضعية الكتف السليمة أثناء الشغل فوق الرأس', en: 'Supports healthy shoulder posture during overhead work' } }
+            injuryBenefit: { ar: 'يدعم وضعية الكتف السليمة أثناء الشغل فوق الرأس', en: 'Supports healthy shoulder posture during overhead work' } }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },
         goal: { ar: 'الرجوع للشغل والرياضة فوق الرأس بالحمل المعتاد', en: 'Return to overhead work and sport at usual load' },
@@ -352,7 +352,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'سحب علوي', en: 'Lat pulldown' }, sets: 3, reps: '10',
             goal: { ar: 'الحفاظ على توازن الدفع والسحب', en: 'Maintain push-pull balance' },
             primaryMuscles: { ar: 'العريضة الظهرية', en: 'Latissimus dorsi' },
-            injuryBenefit: { ar: 'بيقلل احتمال رجوع الأعراض بالحفاظ على توازن العضلات', en: 'Lowers recurrence risk by keeping muscle balance' } }
+            injuryBenefit: { ar: 'يقلل احتمال رجوع الأعراض بالحفاظ على توازن العضلات', en: 'Lowers recurrence risk by keeping muscle balance' } }
         ] }
     ]
   },
@@ -363,7 +363,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'elbow',
     name: { ar: 'مرفق لاعب الجولف', en: "Golfer's elbow (medial epicondylalgia)" },
     about: {
-      ar: 'ألم على الجانب الداخلي للكوع بسبب إجهاد أوتار العضلات القابضة للرسغ والمكبّة للساعد. بيزيد مع القبضة القوية، ولفّ الساعد لتحت، وحركات الرمي والضرب.\n\nالتأهيل بيعتمد على تعديل الحمل مؤقتًا، وتحميل تدريجي للوتر: إيزومتري، ثم بطيء بالمقاومة، ثم قبضة ووظيفة.\n\nيتحوّل للطبيب: لو فيه تنميل أو ضعف في الخنصر والبنصر (شك في تهيّج العصب الزندي)، أو ألم داخلي في الكوع عند لاعبي الرمي مع إحساس بعدم ثبات (شك في إصابة الرباط الجانبي الداخلي)، أو عدم تحسّن بعد 12 أسبوع.',
+      ar: 'ألم على الجانب الداخلي للكوع بسبب إجهاد أوتار العضلات القابضة للرسغ والمكبّة للساعد. يزيد مع القبضة القوية، ولفّ الساعد لتحت، وحركات الرمي والضرب.\n\nالتأهيل يعتمد على تعديل الحمل مؤقتًا، وتحميل تدريجي للوتر: إيزومتري، ثم بطيء بالمقاومة، ثم قبضة ووظيفة.\n\nيتحوّل للطبيب: لو فيه تنميل أو ضعف في الخنصر والبنصر (شك في تهيّج العصب الزندي)، أو ألم داخلي في الكوع عند لاعبي الرمي مع إحساس بعدم ثبات (شك في إصابة الرباط الجانبي الداخلي)، أو عدم تحسّن بعد 12 أسبوع.',
       en: 'Pain on the inner side of the elbow from overload of the wrist flexor and forearm pronator tendons. Worse with strong gripping, turning the forearm palm-down, and throwing or striking.\n\nRehab relies on temporary load modification and progressive tendon loading: isometric, then slow resisted work, then grip and function.\n\nRefer to a doctor if there is numbness or weakness in the ring and little fingers (possible ulnar nerve irritation), medial elbow pain with a sense of instability in throwing athletes (possible ulnar collateral ligament injury), or no improvement after 12 weeks.'
     },
     phases: [
@@ -374,7 +374,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني رسغ إيزومتري', en: 'Isometric wrist flexion' }, sets: 4, reps: '30 ثانية',
             goal: { ar: 'تحميل الوتر بدون حركة مؤلمة', en: 'Load the tendon without painful movement' },
             primaryMuscles: { ar: 'القابضة الكعبرية للرسغ، القابضة الزندية للرسغ', en: 'Flexor carpi radialis, flexor carpi ulnaris' },
-            injuryBenefit: { ar: 'بيحافظ على تحميل الوتر ويساعد في تخفيف الألم', en: 'Keeps the tendon loaded and may help ease pain' } },
+            injuryBenefit: { ar: 'يحافظ على تحميل الوتر ويساعد في تخفيف الألم', en: 'Keeps the tendon loaded and may help ease pain' } },
           { name: { ar: 'كبّ الساعد إيزومتري', en: 'Isometric forearm pronation' }, sets: 4, reps: '30 ثانية',
             goal: { ar: 'تحميل العضلة المكبّة بثبات', en: 'Load the pronator statically' },
             primaryMuscles: { ar: 'الكابة المدورة', en: 'Pronator teres' },
@@ -382,7 +382,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'تحريك الأصابع والرسغ اللطيف', en: 'Gentle finger and wrist mobility' }, sets: 2, reps: '15',
             goal: { ar: 'الحفاظ على الحركة بدون تهيّج', en: 'Maintain movement without irritation' },
             primaryMuscles: { ar: 'عضلات الساعد (حمل خفيف جدًا)', en: 'Forearm muscles (very light load)' },
-            injuryBenefit: { ar: 'بيمنع التيبّس ويحافظ على دورة الدم في المنطقة', en: 'Prevents stiffness and maintains local circulation' } }
+            injuryBenefit: { ar: 'يمنع التيبّس ويحافظ على دورة الدم في المنطقة', en: 'Prevents stiffness and maintains local circulation' } }
         ] },
       { name: { ar: 'تحميل بطيء بالمقاومة', en: 'Slow resisted loading' },
         goal: { ar: 'إعادة بناء تحمّل الوتر بحركات بطيئة', en: 'Rebuild tendon capacity with slow movements' },
@@ -391,7 +391,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني رسغ بالدمبل بنزول بطيء', en: 'Dumbbell wrist curl with slow lowering' }, sets: 3, reps: '15',
             goal: { ar: 'تحميل الوتر في الاتجاهين مع تركيز على النزول', en: 'Load the tendon both ways with emphasis on lowering' },
             primaryMuscles: { ar: 'القابضات الكعبرية والزندية للرسغ', en: 'Flexor carpi radialis and ulnaris' },
-            injuryBenefit: { ar: 'التحميل البطيء بيحفّز إعادة تشكيل الوتر وتحسين تحمّله', en: 'Slow loading stimulates tendon remodelling and capacity' } },
+            injuryBenefit: { ar: 'التحميل البطيء يحفّز إعادة تشكيل الوتر وتحسين تحمّله', en: 'Slow loading stimulates tendon remodelling and capacity' } },
           { name: { ar: 'كبّ وبطح الساعد بالمطرقة', en: 'Hammer pronation/supination' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الكبّ بمقاومة يمكن التحكم فيها', en: 'Strengthen pronation with controllable resistance' },
             primaryMuscles: { ar: 'الكابة المدورة، الباطحة', en: 'Pronator teres, supinator' },
@@ -399,7 +399,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كرة مطاطية', en: 'Ball squeeze' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية القبضة بحمل متوسط', en: 'Build grip at moderate load' },
             primaryMuscles: { ar: 'قابضات الأصابع السطحية والعميقة', en: 'Flexor digitorum superficialis and profundus' },
-            injuryBenefit: { ar: 'بيعيد تحميل الوتر في القبضة اللي كانت أكتر حاجة مؤلمة', en: 'Reloads the tendon in the gripping that was most painful' } }
+            injuryBenefit: { ar: 'يعيد تحميل الوتر في القبضة اللي كانت أكثر حاجة مؤلمة', en: 'Reloads the tendon in the gripping that was most painful' } }
         ] },
       { name: { ar: 'قوة وقبضة', en: 'Strength and grip' },
         goal: { ar: 'زيادة الحمل والوصول لقبضة قوية', en: 'Increase load and reach strong grip' },
@@ -408,15 +408,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني رسغ بحمل أثقل', en: 'Heavier wrist curl' }, sets: 4, reps: '8',
             goal: { ar: 'بناء قوة الوتر بحمل أعلى', en: 'Build tendon strength at higher load' },
             primaryMuscles: { ar: 'قابضات الرسغ', en: 'Wrist flexors' },
-            injuryBenefit: { ar: 'الحمل الأثقل بيجهّز الوتر لمتطلبات الشغل والرياضة', en: 'Heavier load prepares the tendon for work and sport demands' } },
+            injuryBenefit: { ar: 'الحمل الأثقل يجهّز الوتر لمتطلبات الشغل والرياضة', en: 'Heavier load prepares the tendon for work and sport demands' } },
           { name: { ar: 'حمل مزدوج (فارمر)', en: "Farmer's carry" }, sets: 3, reps: '30 متر',
             goal: { ar: 'قبضة مستمرة تحت حمل', en: 'Sustained grip under load' },
             primaryMuscles: { ar: 'قابضات الأصابع والرسغ، شبه المنحرف العلوي', en: 'Finger and wrist flexors, upper trapezius' },
-            injuryBenefit: { ar: 'بيختبر تحمّل الوتر للقبضة المستمرة', en: 'Tests the tendon\'s tolerance to sustained gripping' } },
+            injuryBenefit: { ar: 'يختبر تحمّل الوتر للقبضة المستمرة', en: 'Tests the tendon\'s tolerance to sustained gripping' } },
           { name: { ar: 'تجديف بالدمبل', en: 'Dumbbell row' }, sets: 3, reps: '12',
             goal: { ar: 'دمج القبضة مع حركة سحب كاملة', en: 'Integrate grip into a full pulling movement' },
             primaryMuscles: { ar: 'العريضة الظهرية، ذات الرأسين، قابضات الأصابع', en: 'Latissimus dorsi, biceps, finger flexors' },
-            injuryBenefit: { ar: 'بيدرّب الكوع على الحمل الوظيفي في سلسلة حركية كاملة', en: 'Trains the elbow under functional load in a full kinetic chain' } }
+            injuryBenefit: { ar: 'يدرّب الكوع على الحمل الوظيفي في سلسلة حركية كاملة', en: 'Trains the elbow under functional load in a full kinetic chain' } }
         ] },
       { name: { ar: 'العودة للنشاط', en: 'Return to activity' },
         goal: { ar: 'الرجوع للرياضة والشغل اليدوي الكامل', en: 'Return to sport and full manual work' },
@@ -425,15 +425,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رمي كرة طبية خفيفة', en: 'Light medicine ball throw' }, sets: 3, reps: '10',
             goal: { ar: 'تحميل سريع للساعد', en: 'Fast loading of the forearm' },
             primaryMuscles: { ar: 'قابضات الرسغ، الكابة المدورة، عضلات الكتف', en: 'Wrist flexors, pronator teres, shoulder muscles' },
-            injuryBenefit: { ar: 'بيجهّز الوتر للسرعات العالية في الرمي والضرب', en: 'Prepares the tendon for the high speeds of throwing and striking' } },
+            injuryBenefit: { ar: 'يجهّز الوتر للسرعات العالية في الرمي والضرب', en: 'Prepares the tendon for the high speeds of throwing and striking' } },
           { name: { ar: 'تدريب خاص بالرياضة أو الشغل', en: 'Sport- or work-specific drills' }, sets: 3, reps: '10',
             goal: { ar: 'رجوع تدريجي للمهارة الأصلية', en: 'Graded return to the original skill' },
             primaryMuscles: { ar: 'حسب المهارة', en: 'Depends on the skill' },
-            injuryBenefit: { ar: 'بيقفل الفجوة بين قوة الجيم ومتطلبات الملعب أو الشغل', en: 'Bridges the gap between gym strength and field or job demands' } },
+            injuryBenefit: { ar: 'يغلق الفجوة بين قوة الجيم ومتطلبات الملعب أو الشغل', en: 'Bridges the gap between gym strength and field or job demands' } },
           { name: { ar: 'ثني رسغ للصيانة', en: 'Maintenance wrist curl' }, sets: 2, reps: '12',
             goal: { ar: 'الحفاظ على قوة الوتر', en: 'Maintain tendon strength' },
             primaryMuscles: { ar: 'قابضات الرسغ', en: 'Wrist flexors' },
-            injuryBenefit: { ar: 'بيقلل احتمال رجوع الأعراض', en: 'Reduces the chance of recurrence' } }
+            injuryBenefit: { ar: 'يقلل احتمال رجوع الأعراض', en: 'Reduces the chance of recurrence' } }
         ] }
     ]
   },
@@ -444,7 +444,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'wrist',
     name: { ar: 'متلازمة النفق الرسغي (تأهيل تحفظي)', en: 'Carpal tunnel syndrome — conservative' },
     about: {
-      ar: 'ضغط على العصب الأوسط في الرسغ، بيسبب تنميل ووخز في الإبهام والسبابة والوسطى، وغالبًا بيزيد بالليل أو مع ثني الرسغ لفترة طويلة (موبايل، سواقة، كيبورد).\n\nالقالب ده للحالات البسيطة والمتوسطة. التأهيل بيركز على تقليل الضغط على العصب: جبيرة ليلية بالرسغ في وضع مستقيم، وتعديل الأنشطة، وتمارين انزلاق الأوتار والعصب بلطف، وبعدين تقوية خفيفة. تمارين العصب لازم تكون لطيفة ومتزودش التنميل.\n\nيتحوّل للطبيب: لو التنميل مستمر طول الوقت، أو فيه ضمور في عضلة قاعدة الإبهام، أو ضعف واضح أو وقوع الحاجات من الإيد، أو عدم تحسّن بعد 6–12 أسبوع — عشان تقييم برسم أعصاب واحتمال التدخل.',
+      ar: 'ضغط على العصب الأوسط في الرسغ، بيسبب تنميل ووخز في الإبهام والسبابة والوسطى، وغالبًا يزيد بالليل أو مع ثني الرسغ لفترة طويلة (موبايل، سواقة، كيبورد).\n\nالقالب ده للحالات البسيطة والمتوسطة. التأهيل يركز على تقليل الضغط على العصب: جبيرة ليلية بالرسغ في وضع مستقيم، وتعديل الأنشطة، وتمارين انزلاق الأوتار والعصب بلطف، ثم تقوية خفيفة. تمارين العصب لازم تكون لطيفة ومتزودش التنميل.\n\nيتحوّل للطبيب: لو التنميل مستمر طول الوقت، أو فيه ضمور في عضلة قاعدة الإبهام، أو ضعف واضح أو وقوع الحاجات من الإيد، أو عدم تحسّن بعد 6–12 أسبوع — عشان تقييم برسم أعصاب واحتمال التدخل.',
       en: 'Compression of the median nerve at the wrist, causing numbness and tingling in the thumb, index and middle fingers, often worse at night or with sustained wrist flexion (phone use, driving, keyboard).\n\nThis template is for mild-to-moderate cases. Rehab aims to reduce pressure on the nerve: a night splint holding the wrist in neutral, activity modification, gentle tendon and nerve gliding, then light strengthening. Nerve glides must be gentle and must not increase tingling.\n\nRefer to a doctor if numbness is constant, there is wasting at the base of the thumb, clear weakness or dropping objects, or no improvement after 6–12 weeks, for nerve conduction studies and consideration of intervention.'
     },
     phases: [
@@ -455,15 +455,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'انزلاق أوتار الأصابع', en: 'Tendon gliding sequence' }, sets: 3, reps: '5 لكل وضع',
             goal: { ar: 'تحريك أوتار القابضات داخل النفق الرسغي', en: 'Move the flexor tendons through the carpal tunnel' },
             primaryMuscles: { ar: 'قابضات الأصابع السطحية والعميقة', en: 'Flexor digitorum superficialis and profundus' },
-            injuryBenefit: { ar: 'ممكن يقلل التورم حوالين الأوتار ويخفف الضغط على العصب', en: 'May reduce swelling around the tendons and ease pressure on the nerve' } },
+            injuryBenefit: { ar: 'ممكن يقلل التورم حول الأوتار ويخفف الضغط على العصب', en: 'May reduce swelling around the tendons and ease pressure on the nerve' } },
           { name: { ar: 'انزلاق العصب الأوسط اللطيف', en: 'Gentle median nerve slider' }, sets: 2, reps: '10',
             goal: { ar: 'تحريك العصب بدون شد', en: 'Move the nerve without tensioning it' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (تمرين عصبي)', en: 'No deliberate muscle activation (neural mobility)' },
-            injuryBenefit: { ar: 'بيحسّن حركة العصب في مساره، ولازم يتوقف لو زوّد التنميل', en: 'Improves nerve movement along its path; stop if it increases tingling' } },
+            injuryBenefit: { ar: 'يحسّن حركة العصب في مساره، ولازم يتوقف لو زوّد التنميل', en: 'Improves nerve movement along its path; stop if it increases tingling' } },
           { name: { ar: 'ثني وفرد الرسغ في مدى مريح', en: 'Wrist flexion/extension in comfortable range' }, sets: 2, reps: '15',
             goal: { ar: 'الحفاظ على حركة الرسغ بدون ثبات طويل في الثني', en: 'Maintain wrist movement without sustained flexion' },
             primaryMuscles: { ar: 'قابضات وباسطات الرسغ (حمل خفيف)', en: 'Wrist flexors and extensors (light load)' },
-            injuryBenefit: { ar: 'بيكسر فترات الثبات الطويلة اللي بتزود الضغط داخل النفق', en: 'Breaks up long static positions that raise carpal tunnel pressure' } }
+            injuryBenefit: { ar: 'بيكسر فترات الثبات الطويلة اللي تزيد الضغط داخل النفق', en: 'Breaks up long static positions that raise carpal tunnel pressure' } }
         ] },
       { name: { ar: 'حركة وتقوية خفيفة', en: 'Mobility and light strengthening' },
         goal: { ar: 'استعادة قوة القبضة والقرص بدون رجوع الأعراض', en: 'Restore grip and pinch strength without symptom return' },
@@ -472,7 +472,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ضغط كرة خفيف', en: 'Light ball squeeze' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية القبضة بحمل خفيف', en: 'Strengthen grip at light load' },
             primaryMuscles: { ar: 'قابضات الأصابع', en: 'Finger flexors' },
-            injuryBenefit: { ar: 'بيرجّع القوة من غير ضغط طويل على النفق الرسغي', en: 'Restores strength without prolonged carpal tunnel compression' } },
+            injuryBenefit: { ar: 'بيرجّع القوة دون ضغط طويل على النفق الرسغي', en: 'Restores strength without prolonged carpal tunnel compression' } },
           { name: { ar: 'قرص بين الإبهام والأصابع', en: 'Pinch strengthening with putty' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات الإبهام', en: 'Strengthen the thumb muscles' },
             primaryMuscles: { ar: 'عضلات بروز الإبهام، القابضة الطويلة للإبهام', en: 'Thenar muscles, flexor pollicis longus' },
@@ -480,11 +480,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'فرد الأصابع ضد أستك', en: 'Finger extension against band' }, sets: 3, reps: '15',
             goal: { ar: 'موازنة عضلات اليد', en: 'Balance the hand muscles' },
             primaryMuscles: { ar: 'الباسطة للأصابع', en: 'Extensor digitorum' },
-            injuryBenefit: { ar: 'بيوازن القابضات ويشجّع الإيد تشتغل في وضع مفتوح', en: 'Balances the flexors and encourages the hand to work open' } },
+            injuryBenefit: { ar: 'يوازن القابضات ويشجّع اليد تشتغل في وضع مفتوح', en: 'Balances the flexors and encourages the hand to work open' } },
           { name: { ar: 'شد لوح الكتف للخلف', en: 'Scapular retraction' }, sets: 3, reps: '12',
             goal: { ar: 'تحسين وضعية الطرف العلوي أثناء الشغل', en: 'Improve upper-limb posture during work' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، المعينان', en: 'Middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'وضعية أفضل للكتف والرقبة بتقلل الشد على مسار العصب كله', en: 'Better shoulder and neck posture reduces strain along the whole nerve path' } }
+            injuryBenefit: { ar: 'وضعية أفضل للكتف والرقبة تقلل الشد على مسار العصب كله', en: 'Better shoulder and neck posture reduces strain along the whole nerve path' } }
         ] },
       { name: { ar: 'العودة للوظيفة', en: 'Return to function' },
         goal: { ar: 'تحمّل الشغل اليدوي والكمبيوتر بدون رجوع الأعراض', en: 'Tolerate manual and computer work without symptom return' },
@@ -493,15 +493,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني وفرد الرسغ بالدمبل الخفيف', en: 'Light dumbbell wrist flexion/extension' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الرسغ للاستخدام اليومي', en: 'Strengthen the wrist for daily use' },
             primaryMuscles: { ar: 'قابضات وباسطات الرسغ', en: 'Wrist flexors and extensors' },
-            injuryBenefit: { ar: 'رسغ أقوى بيتحمل الشغل من غير ما يلجأ لوضعيات ثني طويلة', en: 'A stronger wrist tolerates work without falling into sustained flexion' } },
+            injuryBenefit: { ar: 'رسغ أقوى بيتحمل الشغل دون ما يلجأ لوضعيات ثني طويلة', en: 'A stronger wrist tolerates work without falling into sustained flexion' } },
           { name: { ar: 'حمل خفيف بقبضة محايدة', en: 'Light neutral-grip carry' }, sets: 3, reps: '20 متر',
             goal: { ar: 'قبضة وظيفية بوضع رسغ مستقيم', en: 'Functional grip with a neutral wrist' },
             primaryMuscles: { ar: 'قابضات الأصابع، عضلات الساعد', en: 'Finger flexors, forearm muscles' },
-            injuryBenefit: { ar: 'بيدرّب الإيد على الشغل الوظيفي في الوضع الأقل ضغطًا على العصب', en: 'Trains functional hand use in the position that least compresses the nerve' } },
+            injuryBenefit: { ar: 'يدرّب اليد على الشغل الوظيفي في الوضع الأقل ضغطًا على العصب', en: 'Trains functional hand use in the position that least compresses the nerve' } },
           { name: { ar: 'روتين استراحة أثناء الشغل', en: 'Work micro-break routine' }, sets: 1, reps: '2 دقيقة كل ساعة',
             goal: { ar: 'كسر فترات الكتابة والإمساك الطويلة', en: 'Break up long typing and gripping bouts' },
             primaryMuscles: { ar: 'عضلات الساعد واليد (حركة خفيفة)', en: 'Forearm and hand muscles (light movement)' },
-            injuryBenefit: { ar: 'بيمنع تراكم الضغط على العصب خلال اليوم', en: 'Prevents pressure on the nerve building up through the day' } }
+            injuryBenefit: { ar: 'يمنع تراكم الضغط على العصب خلال اليوم', en: 'Prevents pressure on the nerve building up through the day' } }
         ] }
     ]
   },
@@ -511,7 +511,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'wrist',
     name: { ar: 'التهاب أوتار دي كيرفان', en: "De Quervain's tenosynovitis" },
     about: {
-      ar: 'ألم على جانب الرسغ من ناحية الإبهام بسبب تهيّج وترين الإبهام في غلافهم. شائع عند الأمهات الجدد (شيل الطفل)، ومع استخدام الموبايل بالإبهام، والشغل اليدوي المتكرر.\n\nالتأهيل بيبدأ بتقليل الحركات المستفزة (قرص الإبهام مع ميل الرسغ ناحية الخنصر)، وغالبًا جبيرة للإبهام والرسغ لفترة، وبعدين تحميل تدريجي للأوتار وتعديل طريقة الإمساك.\n\nيتحوّل للطبيب: لو فيه تورم كبير أو احمرار وسخونة، أو عدم تحسّن بعد 4–6 أسابيع من الجبيرة وتعديل النشاط — ممكن الطبيب يقيّم لحقنة أو تدخل.',
+      ar: 'ألم على جانب الرسغ من ناحية الإبهام بسبب تهيّج وترين الإبهام في غلافهم. شائع عند الأمهات الجدد (شيل الطفل)، ومع استخدام الموبايل بالإبهام، والشغل اليدوي المتكرر.\n\nالتأهيل يبدأ بتقليل الحركات المستفزة (قرص الإبهام مع ميل الرسغ ناحية الخنصر)، وغالبًا جبيرة للإبهام والرسغ لفترة، ثم تحميل تدريجي للأوتار وتعديل طريقة الإمساك.\n\nيتحوّل للطبيب: لو فيه تورم كبير أو احمرار وسخونة، أو عدم تحسّن بعد 4–6 أسابيع من الجبيرة وتعديل النشاط — ممكن الطبيب يقيّم لحقنة أو تدخل.',
       en: "Pain on the thumb side of the wrist from irritation of two thumb tendons within their sheath. Common in new parents (lifting a baby), with thumb-heavy phone use, and repetitive manual work.\n\nRehab starts by reducing provocative movements (thumb pinch combined with wrist deviation towards the little finger), often with a thumb-wrist splint for a period, then progressive tendon loading and modified gripping technique.\n\nRefer to a doctor if there is marked swelling, redness and heat, or no improvement after 4–6 weeks of splinting and activity modification, for assessment for injection or intervention."
     },
     phases: [
@@ -519,18 +519,18 @@ export const REHAB_TEMPLATES_EXTRA = [
         goal: { ar: 'تقليل الألم وتجنّب الحركات المستفزة', en: 'Reduce pain and avoid provocative movements' },
         criteria: { ar: 'ألم في الأنشطة اليومية أقل من 3/10 + مفيش ألم في الراحة', en: 'Pain in daily tasks under 3/10 + no resting pain' },
         exercises: [
-          { name: { ar: 'فرد الإبهام إيزومتري', en: 'Isometric thumb extension' }, sets: 3, reps: '10 × 5 ثواني',
+          { name: { ar: 'فرد الإبهام إيزومتري', en: 'Isometric thumb extension' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تحميل الأوتار بدون حركة مؤلمة', en: 'Load the tendons without painful movement' },
             primaryMuscles: { ar: 'الباسطة القصيرة للإبهام، المبعدة الطويلة للإبهام', en: 'Extensor pollicis brevis, abductor pollicis longus' },
-            injuryBenefit: { ar: 'بيحافظ على تحميل الأوتار المصابة بشكل آمن', en: 'Keeps the affected tendons loaded safely' } },
+            injuryBenefit: { ar: 'يحافظ على تحميل الأوتار المصابة بشكل آمن', en: 'Keeps the affected tendons loaded safely' } },
           { name: { ar: 'تحريك الإبهام اللطيف', en: 'Gentle thumb active range' }, sets: 2, reps: '10',
             goal: { ar: 'الحفاظ على الحركة بدون شد على الأوتار', en: 'Maintain movement without stretching the tendons' },
             primaryMuscles: { ar: 'عضلات الإبهام (حمل خفيف)', en: 'Thumb muscles (light load)' },
-            injuryBenefit: { ar: 'بيمنع التيبّس أثناء فترة الجبيرة', en: 'Prevents stiffness during splinting' } },
+            injuryBenefit: { ar: 'يمنع التيبّس أثناء فترة الجبيرة', en: 'Prevents stiffness during splinting' } },
           { name: { ar: 'ثني وفرد الرسغ في مدى مريح', en: 'Wrist flexion/extension in comfortable range' }, sets: 2, reps: '15',
             goal: { ar: 'الحفاظ على حركة الرسغ بدون ميل جانبي', en: 'Maintain wrist movement without side deviation' },
             primaryMuscles: { ar: 'قابضات وباسطات الرسغ', en: 'Wrist flexors and extensors' },
-            injuryBenefit: { ar: 'بيحافظ على وظيفة الرسغ من غير استفزاز الأوتار', en: 'Maintains wrist function without provoking the tendons' } }
+            injuryBenefit: { ar: 'يحافظ على وظيفة الرسغ دون استفزاز الأوتار', en: 'Maintains wrist function without provoking the tendons' } }
         ] },
       { name: { ar: 'تحميل تدريجي', en: 'Progressive loading' },
         goal: { ar: 'إعادة بناء تحمّل أوتار الإبهام', en: 'Rebuild thumb tendon capacity' },
@@ -539,15 +539,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'فرد الإبهام بالأستك', en: 'Band thumb extension' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية باسطات الإبهام بالمقاومة', en: 'Strengthen the thumb extensors against resistance' },
             primaryMuscles: { ar: 'الباسطة القصيرة للإبهام', en: 'Extensor pollicis brevis' },
-            injuryBenefit: { ar: 'تحميل تدريجي بيساعد الوتر يستحمل الاستخدام اليومي', en: 'Progressive loading helps the tendon tolerate daily use' } },
+            injuryBenefit: { ar: 'تحميل تدريجي يساعد الوتر يستحمل الاستخدام اليومي', en: 'Progressive loading helps the tendon tolerate daily use' } },
           { name: { ar: 'إبعاد الإبهام بالأستك', en: 'Band thumb abduction' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية مبعدات الإبهام', en: 'Strengthen the thumb abductors' },
             primaryMuscles: { ar: 'المبعدة الطويلة للإبهام', en: 'Abductor pollicis longus' },
-            injuryBenefit: { ar: 'بيحمّل الوتر التاني المصاب في نفس الغلاف', en: 'Loads the second affected tendon in the same sheath' } },
+            injuryBenefit: { ar: 'بيحمّل الوتر الثاني المصاب في نفس الغلاف', en: 'Loads the second affected tendon in the same sheath' } },
           { name: { ar: 'ميل الرسغ ناحية الإبهام بالدمبل الخفيف', en: 'Light dumbbell radial deviation' }, sets: 3, reps: '12',
             goal: { ar: 'تحميل الأوتار في حركة الرسغ الجانبية', en: 'Load the tendons during wrist side movement' },
             primaryMuscles: { ar: 'الباسطات الكعبرية للرسغ، المبعدة الطويلة للإبهام', en: 'Radial wrist extensors, abductor pollicis longus' },
-            injuryBenefit: { ar: 'بيجهّز الرسغ للحركات اللي كانت بتستفز الألم بحمل مضبوط', en: 'Prepares the wrist for previously provocative movements under controlled load' } }
+            injuryBenefit: { ar: 'يجهّز الرسغ للحركات اللي كانت بتستفز الألم بحمل مضبوط', en: 'Prepares the wrist for previously provocative movements under controlled load' } }
         ] },
       { name: { ar: 'العودة للوظيفة', en: 'Return to function' },
         goal: { ar: 'استخدام اليد بالكامل في الشغل والرعاية اليومية', en: 'Full use of the hand at work and in daily care tasks' },
@@ -560,11 +560,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثني وفرد الرسغ بالدمبل', en: 'Dumbbell wrist flexion/extension' }, sets: 3, reps: '12',
             goal: { ar: 'قوة رسغ عامة', en: 'General wrist strength' },
             primaryMuscles: { ar: 'قابضات وباسطات الرسغ', en: 'Wrist flexors and extensors' },
-            injuryBenefit: { ar: 'رسغ أقوى بيقلل الحمل على أوتار الإبهام', en: 'A stronger wrist reduces load on the thumb tendons' } },
+            injuryBenefit: { ar: 'رسغ أقوى يقلل الحمل على أوتار الإبهام', en: 'A stronger wrist reduces load on the thumb tendons' } },
           { name: { ar: 'تدريب على طريقة شيل ومسك صحيحة', en: 'Lifting and holding technique practice' }, sets: 3, reps: '5',
             goal: { ar: 'شيل بكف مفرود ورسغ مستقيم بدل قرص الإبهام', en: 'Lift with an open palm and neutral wrist instead of thumb pinch' },
             primaryMuscles: { ar: 'عضلات الساعد والكتف', en: 'Forearm and shoulder muscles' },
-            injuryBenefit: { ar: 'تعديل الطريقة بيقلل احتمال رجوع الالتهاب', en: 'Modified technique lowers the chance of recurrence' } }
+            injuryBenefit: { ar: 'تعديل الطريقة يقلل احتمال رجوع الالتهاب', en: 'Modified technique lowers the chance of recurrence' } }
         ] }
     ]
   },
@@ -575,7 +575,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'back',
     name: { ar: 'تيبّس الظهر العلوي وألم الوضعية', en: 'Thoracic stiffness and postural pain' },
     about: {
-      ar: 'تيبّس وألم في منتصف الظهر وبين لوحي الكتف، غالبًا مع الجلوس الطويل على المكتب أو الموبايل وقلة الحركة. الوضعية نفسها مش "غلط"، لكن الثبات الطويل في أي وضع بيسبب انزعاج.\n\nالتأهيل بيركز على تحسين حركة الفقرات الصدرية (الفرد واللف)، وتقوية عضلات الظهر العلوي، وكسر فترات الجلوس الطويلة.\n\nيتحوّل للطبيب: لو الألم ثابت ومش بيتأثر بالحركة أو بيزيد بالليل، أو مصحوب بفقدان وزن غير مبرر أو حرارة، أو تاريخ أورام، أو هشاشة عظام مع ألم مفاجئ، أو ألم في الصدر مع ضيق نفس أو مجهود — لازم يستبعد أسباب قلبية أو باطنية أولًا.',
+      ar: 'تيبّس وألم في منتصف الظهر وبين لوحي الكتف، غالبًا مع الجلوس الطويل على المكتب أو الموبايل وقلة الحركة. الوضعية نفسها مش "غلط"، لكن الثبات الطويل في أي وضع بيسبب انزعاج.\n\nالتأهيل يركز على تحسين حركة الفقرات الصدرية (الفرد واللف)، وتقوية عضلات الظهر العلوي، وكسر فترات الجلوس الطويلة.\n\nيتحوّل للطبيب: لو الألم ثابت ومش بيتأثر بالحركة أو يزيد بالليل، أو مصحوب بفقدان وزن غير مبرر أو حرارة، أو تاريخ أورام، أو هشاشة عظام مع ألم مفاجئ، أو ألم في الصدر مع ضيق نفس أو مجهود — لازم يستبعد أسباب قلبية أو باطنية أولًا.',
       en: 'Stiffness and pain in the mid back and between the shoulder blades, often with long desk or phone use and little movement. Posture itself is not "wrong", but staying still in any position for long causes discomfort.\n\nRehab focuses on improving thoracic mobility (extension and rotation), strengthening the upper back, and breaking up long sitting bouts.\n\nRefer to a doctor if pain is constant and unaffected by movement or worse at night, comes with unexplained weight loss or fever, there is a history of cancer, sudden pain with known osteoporosis, or chest pain with breathlessness or on exertion — cardiac and visceral causes must be ruled out first.'
     },
     phases: [
@@ -594,7 +594,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'قطة وبقرة', en: 'Cat-cow' }, sets: 2, reps: '10',
             goal: { ar: 'حركة لطيفة للعمود الفقري كله', en: 'Gentle whole-spine movement' },
             primaryMuscles: { ar: 'باسطات العمود الفقري، عضلات البطن (حمل خفيف)', en: 'Spinal extensors, abdominals (light load)' },
-            injuryBenefit: { ar: 'بيقلل التيبّس بعد فترات الثبات', en: 'Reduces stiffness after static periods' } }
+            injuryBenefit: { ar: 'يقلل التيبّس بعد فترات الثبات', en: 'Reduces stiffness after static periods' } }
         ] },
       { name: { ar: 'تنشيط الظهر العلوي', en: 'Activate the upper back' },
         goal: { ar: 'تقوية عضلات لوح الكتف والظهر العلوي', en: 'Strengthen the scapular and upper-back muscles' },
@@ -603,7 +603,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رفع Y وT على البطن', en: 'Prone Y and T raises' }, sets: 3, reps: '10',
             goal: { ar: 'تقوية شبه المنحرف السفلي والأوسط', en: 'Strengthen the lower and middle trapezius' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي والأوسط، المعينان', en: 'Lower and middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'عضلات أقوى بتتحمل الجلوس لفترة أطول بدون تعب وألم', en: 'Stronger muscles tolerate longer sitting without fatigue and pain' } },
+            injuryBenefit: { ar: 'عضلات أقوى تتحمل الجلوس لفترة أطول بدون تعب وألم', en: 'Stronger muscles tolerate longer sitting without fatigue and pain' } },
           { name: { ar: 'شد الأستك للجانبين', en: 'Band pull-apart' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية سحب لوح الكتف', en: 'Strengthen scapular retraction' },
             primaryMuscles: { ar: 'الدالية الخلفية، شبه المنحرف الأوسط، المعينان', en: 'Rear deltoid, middle trapezius, rhomboids' },
@@ -611,11 +611,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'زحف الذراعين على الحائط (وول أنجلز)', en: 'Wall angels' }, sets: 3, reps: '10',
             goal: { ar: 'دمج فرد الظهر مع رفع الذراعين', en: 'Combine thoracic extension with arm elevation' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي، الزَّنبق الأمامي', en: 'Lower trapezius, serratus anterior' },
-            injuryBenefit: { ar: 'بيحسّن التنسيق بين الظهر العلوي والكتف', en: 'Improves coordination between the upper back and shoulders' } },
+            injuryBenefit: { ar: 'يحسّن التنسيق بين الظهر العلوي والكتف', en: 'Improves coordination between the upper back and shoulders' } },
           { name: { ar: 'لف الظهر على الركب والإيدين', en: 'Quadruped thoracic rotation' }, sets: 2, reps: '10 لكل جهة',
             goal: { ar: 'لف نشط بتحكم', en: 'Controlled active rotation' },
             primaryMuscles: { ar: 'المائلة البطنية، عضلات الظهر العميقة', en: 'Obliques, deep back muscles' },
-            injuryBenefit: { ar: 'بيثبّت المدى الجديد بتحكم عضلي', en: 'Consolidates new range with muscular control' } }
+            injuryBenefit: { ar: 'يثبّت المدى الجديد بتحكم عضلي', en: 'Consolidates new range with muscular control' } }
         ] },
       { name: { ar: 'تقوية وتحمّل', en: 'Strength and endurance' },
         goal: { ar: 'بناء تحمّل الظهر العلوي للشغل والتمرين', en: 'Build upper-back endurance for work and training' },
@@ -624,15 +624,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية عضلات السحب', en: 'Strengthen pulling muscles' },
             primaryMuscles: { ar: 'العريضة الظهرية، شبه المنحرف الأوسط، المعينان', en: 'Latissimus dorsi, middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'بيبني تحمّل عضلات الظهر العلوي', en: 'Builds upper-back muscular endurance' } },
+            injuryBenefit: { ar: 'يبني تحمّل عضلات الظهر العلوي', en: 'Builds upper-back muscular endurance' } },
           { name: { ar: 'تجديف بالدمبل', en: 'Dumbbell row' }, sets: 3, reps: '12',
             goal: { ar: 'زيادة الحمل على عضلات الظهر', en: 'Increase load on the back muscles' },
             primaryMuscles: { ar: 'العريضة الظهرية، المعينان', en: 'Latissimus dorsi, rhomboids' },
-            injuryBenefit: { ar: 'عضلات أقوى بتدعم الظهر العلوي في الأنشطة اليومية', en: 'Stronger muscles support the upper back in daily tasks' } },
+            injuryBenefit: { ar: 'عضلات أقوى تدعم الظهر العلوي في الأنشطة اليومية', en: 'Stronger muscles support the upper back in daily tasks' } },
           { name: { ar: 'روتين حركة يومي للمكتب', en: 'Daily desk mobility routine' }, sets: 1, reps: '5 دقائق',
             goal: { ar: 'كسر الجلوس الطويل كل 30–45 دقيقة', en: 'Break up sitting every 30–45 minutes' },
             primaryMuscles: { ar: 'عضلات الظهر والكتف (حركة خفيفة)', en: 'Back and shoulder muscles (light movement)' },
-            injuryBenefit: { ar: 'تغيير الوضع كتير أهم من البحث عن وضعية مثالية', en: 'Changing position often matters more than finding a perfect posture' } }
+            injuryBenefit: { ar: 'تغيير الوضع كثير أهم من البحث عن وضعية مثالية', en: 'Changing position often matters more than finding a perfect posture' } }
         ] }
     ]
   },
@@ -643,20 +643,20 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'lower_back',
     name: { ar: 'ألم أسفل الظهر مع عرق النسا (تأهيل تحفظي)', en: 'Low back pain with sciatica (radicular) — conservative' },
     about: {
-      ar: 'ألم في أسفل الظهر بينزل على الرجل تحت الركبة، أحيانًا مع تنميل أو وخز، غالبًا بسبب تهيّج جذر عصبي (زي الانزلاق الغضروفي). معظم الحالات بتتحسن مع الوقت والحركة التدريجية خلال أسابيع لشهور.\n\nالتأهيل بيركز على الحفاظ على الحركة والمشي، وإيجاد الأوضاع والحركات اللي بتخفف ألم الرجل أو بتخليه يرجع ناحية الظهر، وتمارين انزلاق العصب بلطف، وبعدين تقوية الجذع والرجلين تدريجيًا.\n\nتحويل فوري للطوارئ: لو فيه تنميل حوالين الشرج أو الأعضاء التناسلية أو بين الفخذين، أو احتباس أو عدم تحكم في البول أو البراز، أو أعراض في الرجلين الاتنين، أو ضعف بيزيد بسرعة (زي سقوط القدم).\nتحويل للطبيب: لو فيه حرارة أو فقدان وزن غير مبرر أو تاريخ أورام، أو إصابة قوية، أو ألم ليلي شديد مستمر، أو ضعف عضلي أو نقص في الإحساس بيزيد، أو عدم تحسّن بعد 6 أسابيع.',
+      ar: 'ألم في أسفل الظهر ينزل على الرجل تحت الركبة، أحيانًا مع تنميل أو وخز، غالبًا بسبب تهيّج جذر عصبي (مثل الانزلاق الغضروفي). معظم الحالات تتحسن مع الوقت والحركة التدريجية خلال أسابيع لشهور.\n\nالتأهيل يركز على الحفاظ على الحركة والمشي، وإيجاد الأوضاع والحركات اللي بتخفف ألم الرجل أو بتخليه يرجع ناحية الظهر، وتمارين انزلاق العصب بلطف، ثم تقوية الجذع والرجلين تدريجيًا.\n\nتحويل فوري للطوارئ: لو فيه تنميل حول الشرج أو الأعضاء التناسلية أو بين الفخذين، أو احتباس أو عدم تحكم في البول أو البراز، أو أعراض في الرجلين الاتنين، أو ضعف يزيد بسرعة (مثل سقوط القدم).\nتحويل للطبيب: لو فيه حرارة أو فقدان وزن غير مبرر أو تاريخ أورام، أو إصابة قوية، أو ألم ليلي شديد مستمر، أو ضعف عضلي أو نقص في الإحساس بيزيد، أو عدم تحسّن بعد 6 أسابيع.',
       en: 'Low back pain that travels down the leg below the knee, sometimes with numbness or pins and needles, usually from nerve root irritation (such as a disc herniation). Most cases improve with time and graded movement over weeks to months.\n\nRehab focuses on staying active and walking, finding positions and movements that ease leg pain or bring it back towards the back, gentle nerve sliders, then progressive trunk and leg strengthening.\n\nUrgent emergency referral if there is numbness around the anus, genitals or inner thighs (saddle area), difficulty passing or controlling urine or stool, symptoms in both legs, or rapidly progressing weakness (such as foot drop).\nRefer to a doctor if there is fever, unexplained weight loss or a history of cancer, significant trauma, severe persistent night pain, worsening weakness or sensory loss, or no improvement after 6 weeks.'
     },
     phases: [
       { name: { ar: 'تهدئة والحفاظ على الحركة', en: 'Settle and stay active' },
         goal: { ar: 'تقليل ألم الرجل وإيجاد الأوضاع المريحة', en: 'Reduce leg pain and find easing positions' },
-        criteria: { ar: 'ألم الرجل أقل من ألم الظهر أو بيرجع ناحية الظهر + مشي 10 دقائق بدون زيادة أعراض الرجل + مفيش ضعف أو تنميل بيزيد', en: 'Leg pain less than back pain or centralising + 10-minute walk without increasing leg symptoms + no worsening weakness or numbness' },
+        criteria: { ar: 'ألم الرجل أقل من ألم الظهر أو يرجع ناحية الظهر + مشي 10 دقائق بدون زيادة أعراض الرجل + مفيش ضعف أو تنميل يزيد', en: 'Leg pain less than back pain or centralising + 10-minute walk without increasing leg symptoms + no worsening weakness or numbness' },
         exercises: [
           { name: { ar: 'مشي خفيف', en: 'Light walking' }, sets: 3, reps: '5 دقائق',
             goal: { ar: 'الحفاظ على الحركة بفترات قصيرة', en: 'Stay active in short bouts' },
             primaryMuscles: { ar: 'عضلات الرجلين والجذع (حمل خفيف)', en: 'Leg and trunk muscles (light load)' },
             injuryBenefit: { ar: 'الحركة المنتظمة أفضل من الراحة في السرير لتعافي عرق النسا', en: 'Regular movement is better than bed rest for sciatica recovery' } },
           { name: { ar: 'نوم على البطن ثم على الكوعين (لو بيريّح)', en: 'Prone lying progressing to prone on elbows (if easing)' }, sets: 3, reps: '1 دقيقة',
-            goal: { ar: 'تجربة وضع الفرد لو بيخفف ألم الرجل', en: 'Trial extension positions if they ease leg pain' },
+            goal: { ar: 'تجربة وضع الفرد لو يخفف ألم الرجل', en: 'Trial extension positions if they ease leg pain' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (وضعية)', en: 'No deliberate muscle activation (positioning)' },
             injuryBenefit: { ar: 'عند بعض المرضى بيرجّع الألم من الرجل ناحية الظهر، ويتوقف فورًا لو زوّد ألم الرجل', en: 'In some people it draws pain back from the leg towards the back; stop immediately if leg pain increases' } },
           { name: { ar: 'انزلاق العصب الوركي اللطيف', en: 'Gentle sciatic nerve slider' }, sets: 2, reps: '10',
@@ -666,24 +666,24 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'إمالة الحوض', en: 'Pelvic tilt' }, sets: 2, reps: '10',
             goal: { ar: 'حركة لطيفة لأسفل الظهر', en: 'Gentle lower-back movement' },
             primaryMuscles: { ar: 'عضلات البطن العميقة', en: 'Deep abdominals' },
-            injuryBenefit: { ar: 'بيقلل التشنج والخوف من الحركة', en: 'Reduces guarding and fear of movement' } }
+            injuryBenefit: { ar: 'يقلل التشنج والخوف من الحركة', en: 'Reduces guarding and fear of movement' } }
         ] },
       { name: { ar: 'تحكم الجذع', en: 'Trunk control' },
         goal: { ar: 'تفعيل عضلات الجذع والألوية بدون استفزاز أعراض الرجل', en: 'Activate trunk and glute muscles without provoking leg symptoms' },
-        criteria: { ar: 'مشي 20 دقيقة وجلوس 30 دقيقة بدون زيادة أعراض الرجل + رفع الرجل مفرودة أحسن بشكل واضح عن البداية', en: '20-minute walk and 30-minute sit without increasing leg symptoms + straight leg raise clearly improved from baseline' },
+        criteria: { ar: 'مشي 20 دقيقة وجلوس 30 دقيقة بدون زيادة أعراض الرجل + رفع الرجل مفرودة أفضل بشكل واضح عن البداية', en: '20-minute walk and 30-minute sit without increasing leg symptoms + straight leg raise clearly improved from baseline' },
         exercises: [
           { name: { ar: 'الكلب الطائر', en: 'Bird dog' }, sets: 3, reps: '8 لكل جهة',
             goal: { ar: 'ثبات الجذع مع حركة الأطراف', en: 'Trunk stability with limb movement' },
             primaryMuscles: { ar: 'باسطات العمود الفقري، الألوية الكبرى، عضلات البطن العميقة', en: 'Spinal extensors, gluteus maximus, deep abdominals' },
-            injuryBenefit: { ar: 'بيقوّي الجذع بحمل قليل على الأقراص', en: 'Builds trunk control with low disc load' } },
+            injuryBenefit: { ar: 'يقوّي الجذع بحمل قليل على الأقراص', en: 'Builds trunk control with low disc load' } },
           { name: { ar: 'جسر الحوض', en: 'Glute bridge' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الألوية', en: 'Strengthen the glutes' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'ألوية أقوى بتدعم الحوض وتقلل الحمل على أسفل الظهر', en: 'Stronger glutes support the pelvis and offload the lower back' } },
+            injuryBenefit: { ar: 'ألوية أقوى تدعم الحوض وتقلل الحمل على أسفل الظهر', en: 'Stronger glutes support the pelvis and offload the lower back' } },
           { name: { ar: 'بلانك جانبي على الركبة', en: 'Side plank from knees' }, sets: 3, reps: '20 ثانية',
             goal: { ar: 'تقوية الجوانب', en: 'Strengthen the lateral trunk' },
             primaryMuscles: { ar: 'المائلة البطنية، المربعة القطنية', en: 'Obliques, quadratus lumborum' },
-            injuryBenefit: { ar: 'بيحسّن ثبات الجذع بضغط قليل على الأقراص', en: 'Improves trunk stability with low disc compression' } }
+            injuryBenefit: { ar: 'يحسّن ثبات الجذع بضغط قليل على الأقراص', en: 'Improves trunk stability with low disc compression' } }
         ] },
       { name: { ar: 'تحميل تدريجي', en: 'Graded loading' },
         goal: { ar: 'إدخال أنماط الانحناء والقرفصاء بحمل خفيف', en: 'Reintroduce hinge and squat patterns at light load' },
@@ -696,11 +696,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'هيب هينج بعصا', en: 'Hip hinge with dowel' }, sets: 3, reps: '10',
             goal: { ar: 'تعلّم الانحناء من الورك', en: 'Learn to bend from the hips' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة، باسطات العمود الفقري', en: 'Gluteus maximus, hamstrings, spinal extensors' },
-            injuryBenefit: { ar: 'بيجهّز لرفع الحاجات من الأرض بثقة', en: 'Prepares for confident lifting from the floor' } },
+            injuryBenefit: { ar: 'يجهّز لرفع الحاجات من الأرض بثقة', en: 'Prepares for confident lifting from the floor' } },
           { name: { ar: 'حمل جانبي (سوتكيس)', en: 'Suitcase carry' }, sets: 3, reps: '20 متر',
             goal: { ar: 'ثبات الجذع أثناء الشيل', en: 'Trunk stability while carrying' },
             primaryMuscles: { ar: 'المائلة البطنية، المربعة القطنية، قابضات الأصابع', en: 'Obliques, quadratus lumborum, finger flexors' },
-            injuryBenefit: { ar: 'بيدرّب الجذع على الحمل اليومي الحقيقي', en: 'Trains the trunk for real-life carrying' } }
+            injuryBenefit: { ar: 'يدرّب الجذع على الحمل اليومي الحقيقي', en: 'Trains the trunk for real-life carrying' } }
         ] },
       { name: { ar: 'العودة للنشاط', en: 'Return to activity' },
         goal: { ar: 'الرجوع للشغل والتمرين بالحمل المعتاد', en: 'Return to work and training at usual load' },
@@ -709,7 +709,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ديدليفت تدريجي من مرتفع', en: 'Progressive elevated deadlift' }, sets: 3, reps: '8',
             goal: { ar: 'رفع بحمل متدرج', en: 'Lifting with graded load' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة، باسطات العمود الفقري', en: 'Gluteus maximus, hamstrings, spinal extensors' },
-            injuryBenefit: { ar: 'بيبني تحمّل الظهر للرفع الحقيقي', en: 'Builds back capacity for real lifting' } },
+            injuryBenefit: { ar: 'يبني تحمّل الظهر للرفع الحقيقي', en: 'Builds back capacity for real lifting' } },
           { name: { ar: 'سكوات بالكوب (جوبلت)', en: 'Goblet squat' }, sets: 3, reps: '10',
             goal: { ar: 'قوة الرجلين مع جذع ثابت', en: 'Leg strength with a stable trunk' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
@@ -717,7 +717,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'مشي سريع أو دراجة', en: 'Brisk walking or cycling' }, sets: 1, reps: '30 دقيقة',
             goal: { ar: 'لياقة عامة', en: 'General fitness' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'النشاط المنتظم بيقلل احتمال رجوع الأعراض', en: 'Regular activity reduces the chance of recurrence' } }
+            injuryBenefit: { ar: 'النشاط المنتظم يقلل احتمال رجوع الأعراض', en: 'Regular activity reduces the chance of recurrence' } }
         ] }
     ]
   },
@@ -728,26 +728,26 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'neck',
     name: { ar: 'صداع مصدره الرقبة (تأهيل تحفظي)', en: 'Cervicogenic headache — conservative' },
     about: {
-      ar: 'صداع غالبًا في جهة واحدة، بيبدأ من قاعدة الجمجمة ويمتد للجبهة أو حوالين العين، وبيزيد مع وضعيات أو حركات معينة للرقبة، ومصحوب بتيبّس في الرقبة العلوية. تشخيصه بيحتاج تقييم من المعالج أو الطبيب لاستبعاد أنواع الصداع التانية.\n\nالتأهيل بيجمع بين تحسين حركة الرقبة العلوية، وتمارين العضلات العميقة القابضة للرقبة (تمرين ثني الرأس الخفيف)، وتقوية عضلات لوح الكتف، وتعديل فترات الجلوس.\n\nيتحوّل للطبيب فورًا: صداع مفاجئ وشديد جدًا (أسوأ صداع في حياته)، أو صداع مع حرارة وتيبّس رقبة، أو أعراض عصبية (ضعف، تنميل، ازدواج رؤية، صعوبة في الكلام أو البلع، دوخة شديدة، وقوع مفاجئ)، أو صداع بعد إصابة في الرأس أو الرقبة، أو صداع جديد بعد سن 50، أو صداع بيزيد تدريجيًا وبيصحّي من النوم. لو ظهر أي عرض من دول أثناء التمرين يتوقف فورًا.',
+      ar: 'صداع غالبًا في جهة واحدة، يبدأ من قاعدة الجمجمة ويمتد للجبهة أو حول العين، ويزيد مع وضعيات أو حركات معينة للرقبة، ومصحوب بتيبّس في الرقبة العلوية. تشخيصه يحتاج تقييم من المعالج أو الطبيب لاستبعاد أنواع الصداع الثانية.\n\nالتأهيل يجمع بين تحسين حركة الرقبة العلوية، وتمارين العضلات العميقة القابضة للرقبة (تمرين ثني الرأس الخفيف)، وتقوية عضلات لوح الكتف، وتعديل فترات الجلوس.\n\nيتحوّل للطبيب فورًا: صداع مفاجئ وشديد جدًا (أسوأ صداع في حياته)، أو صداع مع حرارة وتيبّس رقبة، أو أعراض عصبية (ضعف، تنميل، ازدواج رؤية، صعوبة في الكلام أو البلع، دوخة شديدة، وقوع مفاجئ)، أو صداع بعد إصابة في الرأس أو الرقبة، أو صداع جديد بعد سن 50، أو صداع يزيد تدريجيًا وبيصحّي من النوم. لو ظهر أي عرض من دول أثناء التمرين يتوقف فورًا.',
       en: 'A usually one-sided headache that starts at the base of the skull and spreads to the forehead or around the eye, is provoked by certain neck postures or movements, and comes with upper-neck stiffness. Diagnosis needs clinician or doctor assessment to exclude other headache types.\n\nRehab combines upper cervical mobility, deep neck flexor training (craniocervical flexion), scapular strengthening and changes to sitting habits.\n\nRefer to a doctor urgently for a sudden, extremely severe headache (worst ever), headache with fever and neck stiffness, neurological symptoms (weakness, numbness, double vision, difficulty speaking or swallowing, severe dizziness, drop attacks), headache after head or neck trauma, a new headache after age 50, or a progressively worsening headache that wakes the person from sleep. Stop exercise immediately if any of these appear.'
     },
     phases: [
       { name: { ar: 'تهدئة وتحكم عميق', en: 'Settle and deep control' },
         goal: { ar: 'تقليل تكرار الصداع وتفعيل العضلات العميقة للرقبة', en: 'Reduce headache frequency and activate the deep neck muscles' },
-        criteria: { ar: 'تمرين ثني الرأس الخفيف 10 × 10 ثواني بتحكم بدون تعويض بالعضلات السطحية + تكرار الصداع أقل بـ 30% عن البداية', en: 'Craniocervical flexion 10 × 10 seconds with control and no superficial muscle substitution + headache frequency reduced by 30% from baseline' },
+        criteria: { ar: 'تمرين ثني الرأس الخفيف 10 × 10 ثوانٍ بتحكم بدون تعويض بالعضلات السطحية + تكرار الصداع أقل بـ 30% عن البداية', en: 'Craniocervical flexion 10 × 10 seconds with control and no superficial muscle substitution + headache frequency reduced by 30% from baseline' },
         exercises: [
-          { name: { ar: 'ثني الرأس الخفيف (إيماءة بسيطة)', en: 'Craniocervical flexion (gentle nod)' }, sets: 1, reps: '10 × 10 ثواني',
+          { name: { ar: 'ثني الرأس الخفيف (إيماءة بسيطة)', en: 'Craniocervical flexion (gentle nod)' }, sets: 1, reps: '10 × 10 ثوانٍ',
             goal: { ar: 'تفعيل العضلات القابضة العميقة للرقبة', en: 'Activate the deep neck flexors' },
             primaryMuscles: { ar: 'الطويلة الرقبية، الطويلة الرأسية', en: 'Longus colli, longus capitis' },
-            injuryBenefit: { ar: 'من أكتر التمارين اللي عليها أدلة في تقليل الصداع اللي مصدره الرقبة', en: 'One of the best-supported exercises for reducing cervicogenic headache' } },
+            injuryBenefit: { ar: 'من أكثر التمارين اللي عليها أدلة في تقليل الصداع اللي مصدره الرقبة', en: 'One of the best-supported exercises for reducing cervicogenic headache' } },
           { name: { ar: 'سحب الذقن للخلف', en: 'Chin tuck' }, sets: 3, reps: '10',
             goal: { ar: 'تحسين وضع الرأس فوق الرقبة', en: 'Improve head position over the neck' },
             primaryMuscles: { ar: 'القابضات العميقة للرقبة', en: 'Deep neck flexors' },
-            injuryBenefit: { ar: 'بيقلل الحمل على مفاصل الرقبة العلوية', en: 'Reduces load on the upper cervical joints' } },
+            injuryBenefit: { ar: 'يقلل الحمل على مفاصل الرقبة العلوية', en: 'Reduces load on the upper cervical joints' } },
           { name: { ar: 'دوران الرقبة اللطيف', en: 'Gentle neck rotation' }, sets: 2, reps: '10 لكل جهة',
             goal: { ar: 'الحفاظ على حركة الرقبة', en: 'Maintain neck movement' },
             primaryMuscles: { ar: 'عضلات الرقبة (حمل خفيف)', en: 'Neck muscles (light load)' },
-            injuryBenefit: { ar: 'بيقلل التيبّس بدون استفزاز الصداع', en: 'Reduces stiffness without provoking headache' } }
+            injuryBenefit: { ar: 'يقلل التيبّس بدون استفزاز الصداع', en: 'Reduces stiffness without provoking headache' } }
         ] },
       { name: { ar: 'حركة الرقبة العلوية ولوح الكتف', en: 'Upper neck mobility and scapular control' },
         goal: { ar: 'تحسين دوران الرقبة العلوية وتقوية عضلات لوح الكتف', en: 'Improve upper cervical rotation and strengthen the scapular muscles' },
@@ -760,32 +760,32 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رفع Y وT على البطن', en: 'Prone Y and T raises' }, sets: 3, reps: '10',
             goal: { ar: 'تقوية مثبّتات لوح الكتف', en: 'Strengthen the scapular stabilizers' },
             primaryMuscles: { ar: 'شبه المنحرف السفلي والأوسط، المعينان', en: 'Lower and middle trapezius, rhomboids' },
-            injuryBenefit: { ar: 'بيقلل الحمل على الرقبة من عضلات الكتف العلوية المشدودة', en: 'Reduces load on the neck from overworked upper shoulder muscles' } },
+            injuryBenefit: { ar: 'يقلل الحمل على الرقبة من عضلات الكتف العلوية المشدودة', en: 'Reduces load on the neck from overworked upper shoulder muscles' } },
           { name: { ar: 'تجديف بالأستك', en: 'Band row' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الظهر العلوي', en: 'Strengthen the upper back' },
             primaryMuscles: { ar: 'شبه المنحرف الأوسط، المعينان، العريضة الظهرية', en: 'Middle trapezius, rhomboids, latissimus dorsi' },
-            injuryBenefit: { ar: 'بيحسّن تحمّل الوضعيات الطويلة', en: 'Improves tolerance to sustained postures' } },
+            injuryBenefit: { ar: 'يحسّن تحمّل الوضعيات الطويلة', en: 'Improves tolerance to sustained postures' } },
           { name: { ar: 'إطالة العضلة الرافعة للكتف', en: 'Levator scapulae stretch' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'تخفيف الشد في الرقبة العلوية الخلفية', en: 'Ease tension in the upper posterior neck' },
             primaryMuscles: { ar: 'الرافعة للوح الكتف (إطالة)', en: 'Levator scapulae (stretch)' },
-            injuryBenefit: { ar: 'بيخفف الشد اللي ممكن يساهم في الصداع', en: 'Eases tension that may contribute to headache' } }
+            injuryBenefit: { ar: 'يخفف الشد اللي ممكن يساهم في الصداع', en: 'Eases tension that may contribute to headache' } }
         ] },
       { name: { ar: 'تحمّل وقوة', en: 'Endurance and strength' },
         goal: { ar: 'بناء تحمّل الرقبة للشغل واليوم الكامل', en: 'Build neck endurance for work and the full day' },
-        criteria: { ar: 'تحمّل يوم شغل كامل بدون صداع + تكرار الصداع أقل بـ 50% عن البداية أو أكتر', en: 'A full workday without headache + headache frequency reduced by 50% or more from baseline' },
+        criteria: { ar: 'تحمّل يوم شغل كامل بدون صداع + تكرار الصداع أقل بـ 50% عن البداية أو أكثر', en: 'A full workday without headache + headache frequency reduced by 50% or more from baseline' },
         exercises: [
-          { name: { ar: 'ثني الرأس الخفيف وأنت نايم مع رفع الرأس', en: 'Supine head lift with chin tuck' }, sets: 3, reps: '10 × 5 ثواني',
+          { name: { ar: 'ثني الرأس الخفيف وأنت نايم مع رفع الرأس', en: 'Supine head lift with chin tuck' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'زيادة تحمّل القابضات العميقة', en: 'Increase deep flexor endurance' },
             primaryMuscles: { ar: 'القابضات العميقة للرقبة، القترائية', en: 'Deep neck flexors, sternocleidomastoid' },
-            injuryBenefit: { ar: 'بيرفع قدرة الرقبة على الثبات لفترات طويلة', en: 'Raises the neck\'s capacity to hold positions for long periods' } },
-          { name: { ar: 'مقاومة إيزومترية للرقبة', en: 'Isometric neck resistance' }, sets: 3, reps: '10 ثواني',
+            injuryBenefit: { ar: 'يرفع قدرة الرقبة على الثبات لفترات طويلة', en: 'Raises the neck\'s capacity to hold positions for long periods' } },
+          { name: { ar: 'مقاومة إيزومترية للرقبة', en: 'Isometric neck resistance' }, sets: 3, reps: '10 ثوانٍ',
             goal: { ar: 'تقوية الرقبة في كل الاتجاهات', en: 'Strengthen the neck in all directions' },
             primaryMuscles: { ar: 'قابضات وباسطات ومائلات الرقبة', en: 'Neck flexors, extensors and lateral flexors' },
-            injuryBenefit: { ar: 'رقبة أقوى بتتحمل الضغوط اليومية بدون صداع', en: 'A stronger neck handles daily demands without headache' } },
+            injuryBenefit: { ar: 'رقبة أقوى تتحمل الضغوط اليومية بدون صداع', en: 'A stronger neck handles daily demands without headache' } },
           { name: { ar: 'روتين استراحة أثناء الجلوس', en: 'Sitting break routine' }, sets: 1, reps: '2 دقيقة كل 45 دقيقة',
             goal: { ar: 'كسر الثبات الطويل', en: 'Break up sustained positions' },
             primaryMuscles: { ar: 'عضلات الرقبة والكتف (حركة خفيفة)', en: 'Neck and shoulder muscles (light movement)' },
-            injuryBenefit: { ar: 'بيمنع تراكم الحمل اللي بيبدأ الصداع', en: 'Prevents the load build-up that triggers headache' } }
+            injuryBenefit: { ar: 'يمنع تراكم الحمل اللي يبدأ الصداع', en: 'Prevents the load build-up that triggers headache' } }
         ] }
     ]
   },
@@ -796,7 +796,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'hip',
     name: { ar: 'خشونة مفصل الورك', en: 'Hip osteoarthritis' },
     about: {
-      ar: 'تغيّرات في غضروف ومفصل الورك بتسبب ألم في الأربية أو الفخذ، وتيبّس الصبح أو بعد الجلوس، وصعوبة في لبس الشراب والجزمة وصعود السلم. الخشونة مش معناها إن المفصل "بيتآكل" مع كل حركة — بالعكس، التمرين من أهم العلاجات.\n\nالتأهيل بيعتمد على التثقيف، وتمارين التقوية والتحكم، والنشاط الهوائي المنتظم، والتحكم في الوزن لو محتاج. ألم خفيف أثناء التمرين (لحد 3–4/10) مقبول لو بيهدى خلال 24 ساعة.\n\nيتحوّل للطبيب: لو فيه ألم شديد مفاجئ أو عدم قدرة على الوقوف على الرجل، أو ألم ليلي شديد مستمر، أو حرارة، أو تدهور سريع في الوظيفة، أو عدم تحسّن مع 3 شهور تمارين منتظمة والألم بيأثر بشدة على الحياة اليومية — لتقييم عظام.',
+      ar: 'تغيّرات في غضروف ومفصل الورك بتسبب ألم في الأربية أو الفخذ، وتيبّس الصبح أو بعد الجلوس، وصعوبة في لبس الشراب والجزمة وصعود السلم. الخشونة مش معناها إن المفصل "بيتآكل" مع كل حركة — بالعكس، التمرين من أهم العلاجات.\n\nالتأهيل يعتمد على التثقيف، وتمارين التقوية والتحكم، والنشاط الهوائي المنتظم، والتحكم في الوزن لو محتاج. ألم خفيف أثناء التمرين (حتى 3–4/10) مقبول لو بيهدى خلال 24 ساعة.\n\nيتحوّل للطبيب: لو فيه ألم شديد مفاجئ أو عدم قدرة على الوقوف على الرجل، أو ألم ليلي شديد مستمر، أو حرارة، أو تدهور سريع في الوظيفة، أو عدم تحسّن مع 3 شهور تمارين منتظمة والألم يؤثر بشدة على الحياة اليومية — لتقييم عظام.',
       en: 'Changes in the cartilage and joint of the hip causing groin or thigh pain, stiffness in the morning or after sitting, and difficulty with socks, shoes and stairs. Osteoarthritis does not mean the joint "wears away" with every movement — exercise is one of the most effective treatments.\n\nRehab relies on education, strengthening and control exercise, regular aerobic activity, and weight management where needed. Mild pain during exercise (up to 3–4/10) is acceptable if it settles within 24 hours.\n\nRefer to a doctor for sudden severe pain or inability to weight-bear, severe persistent night pain, fever, rapid functional decline, or no improvement after 3 months of consistent exercise with pain severely affecting daily life — for orthopaedic assessment.'
     },
     phases: [
@@ -807,19 +807,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جسر الحوض', en: 'Glute bridge' }, sets: 3, reps: '10',
             goal: { ar: 'تفعيل الألوية بحمل خفيف', en: 'Activate the glutes at light load' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'ألوية أقوى بتدعم مفصل الورك وتقلل الألم', en: 'Stronger glutes support the hip joint and reduce pain' } },
+            injuryBenefit: { ar: 'ألوية أقوى تدعم مفصل الورك وتقلل الألم', en: 'Stronger glutes support the hip joint and reduce pain' } },
           { name: { ar: 'قيام وجلوس من كرسي', en: 'Sit-to-stand' }, sets: 3, reps: '10',
             goal: { ar: 'قوة وظيفية للرجلين', en: 'Functional leg strength' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيحسّن حركة يومية أساسية بتتأثر مع الخشونة', en: 'Improves a key daily movement affected by osteoarthritis' } },
+            injuryBenefit: { ar: 'يحسّن حركة يومية أساسية تتأثر مع الخشونة', en: 'Improves a key daily movement affected by osteoarthritis' } },
           { name: { ar: 'انزلاق الكعب على السرير', en: 'Heel slide' }, sets: 2, reps: '15',
             goal: { ar: 'تحسين مدى ثني الورك', en: 'Improve hip flexion range' },
             primaryMuscles: { ar: 'قابضات الورك (حمل خفيف)', en: 'Hip flexors (light load)' },
-            injuryBenefit: { ar: 'بيقلل التيبّس الصباحي ويحافظ على المدى', en: 'Reduces morning stiffness and maintains range' } },
+            injuryBenefit: { ar: 'يقلل التيبّس الصباحي ويحافظ على المدى', en: 'Reduces morning stiffness and maintains range' } },
           { name: { ar: 'مشي أو دراجة ثابتة', en: 'Walking or stationary bike' }, sets: 1, reps: '10 دقائق',
             goal: { ar: 'نشاط هوائي بحمل مقبول', en: 'Aerobic activity at a tolerable load' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'النشاط المنتظم بيقلل الألم ويحسّن الوظيفة في الخشونة', en: 'Regular activity reduces pain and improves function in osteoarthritis' } }
+            injuryBenefit: { ar: 'النشاط المنتظم يقلل الألم ويحسّن الوظيفة في الخشونة', en: 'Regular activity reduces pain and improves function in osteoarthritis' } }
         ] },
       { name: { ar: 'تقوية وتحكم', en: 'Strength and control' },
         goal: { ar: 'تقوية عضلات الورك والفخذ وتحسين التوازن', en: 'Strengthen the hip and thigh muscles and improve balance' },
@@ -828,36 +828,36 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية عضلات الورك الجانبية', en: 'Strengthen the lateral hip muscles' },
             primaryMuscles: { ar: 'الألوية الوسطى والصغرى', en: 'Gluteus medius and minimus' },
-            injuryBenefit: { ar: 'بتثبّت الحوض أثناء المشي وتقلل العرج', en: 'Stabilises the pelvis during walking and reduces limping' } },
+            injuryBenefit: { ar: 'تثبّت الحوض أثناء المشي وتقلل العرج', en: 'Stabilises the pelvis during walking and reduces limping' } },
           { name: { ar: 'صعود صندوق منخفض', en: 'Low step-up' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'قوة على رجل واحدة', en: 'Single-leg strength' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية الكبرى والوسطى', en: 'Quadriceps, gluteus maximus and medius' },
-            injuryBenefit: { ar: 'بيجهّز لصعود السلم في الحياة اليومية', en: 'Prepares for climbing stairs in daily life' } },
+            injuryBenefit: { ar: 'يجهّز لصعود السلم في الحياة اليومية', en: 'Prepares for climbing stairs in daily life' } },
           { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '10 خطوات',
             goal: { ar: 'تقوية الألوية في وضع الوقوف', en: 'Strengthen the glutes in standing' },
             primaryMuscles: { ar: 'الألوية الوسطى', en: 'Gluteus medius' },
-            injuryBenefit: { ar: 'بيحسّن التحكم في الحوض', en: 'Improves pelvic control' } },
+            injuryBenefit: { ar: 'يحسّن التحكم في الحوض', en: 'Improves pelvic control' } },
           { name: { ar: 'وقوف على رجل واحدة', en: 'Single-leg stand' }, sets: 3, reps: '20 ثانية',
             goal: { ar: 'تحسين التوازن', en: 'Improve balance' },
             primaryMuscles: { ar: 'الألوية الوسطى، عضلات الكاحل', en: 'Gluteus medius, ankle muscles' },
-            injuryBenefit: { ar: 'بيقلل خطر الوقوع ويحسّن ثقة المشي', en: 'Reduces fall risk and improves walking confidence' } }
+            injuryBenefit: { ar: 'يقلل خطر الوقوع ويحسّن ثقة المشي', en: 'Reduces fall risk and improves walking confidence' } }
         ] },
       { name: { ar: 'تحميل وظيفي', en: 'Functional loading' },
         goal: { ar: 'زيادة الحمل للأنشطة اليومية والترفيهية', en: 'Increase load for daily and recreational activities' },
-        criteria: { ar: 'مشي 30 دقيقة بدون زيادة ألم لليوم التالي + اختبار القيام والجلوس 30 ثانية أحسن بشكل واضح عن البداية', en: '30-minute walk with no next-day flare + 30-second chair stand test clearly improved from baseline' },
+        criteria: { ar: 'مشي 30 دقيقة بدون زيادة ألم لليوم التالي + اختبار القيام والجلوس 30 ثانية أفضل بشكل واضح عن البداية', en: '30-minute walk with no next-day flare + 30-second chair stand test clearly improved from baseline' },
         exercises: [
           { name: { ar: 'سكوات لكرسي بحمل', en: 'Loaded box squat' }, sets: 3, reps: '10',
             goal: { ar: 'قوة الرجلين بحمل متدرج', en: 'Leg strength with graded load' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'تقوية بحمل بتحسّن الألم والوظيفة على المدى الطويل', en: 'Loaded strengthening improves pain and function long term' } },
+            injuryBenefit: { ar: 'تقوية بحمل تحسّن الألم والوظيفة على المدى الطويل', en: 'Loaded strengthening improves pain and function long term' } },
           { name: { ar: 'لانج ثابت مدعوم', en: 'Supported split squat' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'قوة وتحكم على رجل واحدة', en: 'Single-leg strength and control' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيحسّن الاتزان والقوة لحركات زي النزول على الأرض', en: 'Improves balance and strength for tasks like getting down to the floor' } },
+            injuryBenefit: { ar: 'يحسّن الاتزان والقوة لحركات مثل النزول على الأرض', en: 'Improves balance and strength for tasks like getting down to the floor' } },
           { name: { ar: 'مشي سريع أو دراجة', en: 'Brisk walking or cycling' }, sets: 1, reps: '30 دقيقة',
             goal: { ar: 'لياقة هوائية منتظمة', en: 'Regular aerobic fitness' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيساعد في التحكم في الوزن والألم على المدى الطويل', en: 'Helps manage weight and pain in the long term' } }
+            injuryBenefit: { ar: 'يساعد في التحكم في الوزن والألم على المدى الطويل', en: 'Helps manage weight and pain in the long term' } }
         ] },
       { name: { ar: 'صيانة', en: 'Maintenance' },
         goal: { ar: 'الحفاظ على النتيجة بروتين أسبوعي مستقل', en: 'Maintain gains with an independent weekly routine' },
@@ -866,15 +866,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ديدليفت رومانى خفيف', en: 'Light Romanian deadlift' }, sets: 3, reps: '10',
             goal: { ar: 'قوة الورك الخلفية', en: 'Posterior hip strength' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'بيحافظ على قوة الورك والظهر', en: 'Maintains hip and back strength' } },
+            injuryBenefit: { ar: 'يحافظ على قوة الورك والظهر', en: 'Maintains hip and back strength' } },
           { name: { ar: 'صعود صندوق أعلى', en: 'Higher step-up' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'قوة وظيفية أعلى', en: 'Greater functional strength' },
             primaryMuscles: { ar: 'الفخذ الأمامي، الألوية', en: 'Quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيحافظ على القدرة على السلم والمرتفعات', en: 'Maintains the ability to manage stairs and inclines' } },
+            injuryBenefit: { ar: 'يحافظ على القدرة على السلم والمرتفعات', en: 'Maintains the ability to manage stairs and inclines' } },
           { name: { ar: 'توازن على رجل مع حركة الذراعين', en: 'Single-leg balance with arm reaches' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'توازن ديناميكي', en: 'Dynamic balance' },
             primaryMuscles: { ar: 'الألوية الوسطى، عضلات الجذع والكاحل', en: 'Gluteus medius, trunk and ankle muscles' },
-            injuryBenefit: { ar: 'بيحافظ على الاتزان ويقلل خطر الوقوع', en: 'Maintains balance and reduces fall risk' } }
+            injuryBenefit: { ar: 'يحافظ على الاتزان ويقلل خطر الوقوع', en: 'Maintains balance and reduces fall risk' } }
         ] }
     ]
   },
@@ -885,7 +885,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'knee',
     name: { ar: 'خشونة مفصل الركبة', en: 'Knee osteoarthritis' },
     about: {
-      ar: 'تغيّرات في غضروف ومفصل الركبة بتسبب ألم مع المشي والسلم والقيام من الكرسي، وتيبّس بعد الراحة، وأحيانًا تورم بسيط. التمرين والتحكم في الوزن من أقوى العلاجات المثبتة، والأشعة مش دايمًا بتعكس شدة الأعراض.\n\nالتأهيل بيركز على تقوية الفخذ الأمامي والألوية، وتحسين التوازن، ونشاط هوائي منتظم. ألم خفيف أثناء التمرين (لحد 3–4/10) مقبول لو بيهدى خلال 24 ساعة ومفيش تورم بيزيد.\n\nيتحوّل للطبيب: لو الركبة سخنة ومتورمة ومحمرّة فجأة (شك في التهاب أو عدوى أو نقرس)، أو فيه قفل حقيقي للمفصل، أو ركبة بتخون بشكل متكرر، أو عدم قدرة على الوقوف، أو عدم تحسّن بعد 3 شهور تمارين منتظمة والألم بيأثر بشدة على الحياة.',
+      ar: 'تغيّرات في غضروف ومفصل الركبة بتسبب ألم مع المشي والسلم والقيام من الكرسي، وتيبّس بعد الراحة، وأحيانًا تورم بسيط. التمرين والتحكم في الوزن من أقوى العلاجات المثبتة، والأشعة مش دائمًا بتعكس شدة الأعراض.\n\nالتأهيل يركز على تقوية الفخذ الأمامي والألوية، وتحسين التوازن، ونشاط هوائي منتظم. ألم خفيف أثناء التمرين (حتى 3–4/10) مقبول لو بيهدى خلال 24 ساعة ومفيش تورم يزيد.\n\nيتحوّل للطبيب: لو الركبة سخنة ومتورمة ومحمرّة فجأة (شك في التهاب أو عدوى أو نقرس)، أو فيه قفل حقيقي للمفصل، أو ركبة بتخون بشكل متكرر، أو عدم قدرة على الوقوف، أو عدم تحسّن بعد 3 شهور تمارين منتظمة والألم يؤثر بشدة على الحياة.',
       en: 'Changes in the cartilage and joint of the knee causing pain with walking, stairs and rising from a chair, stiffness after rest, and sometimes mild swelling. Exercise and weight management are among the strongest proven treatments, and imaging does not always reflect symptom severity.\n\nRehab focuses on quadriceps and glute strengthening, balance, and regular aerobic activity. Mild pain during exercise (up to 3–4/10) is acceptable if it settles within 24 hours without increasing swelling.\n\nRefer to a doctor if the knee becomes suddenly hot, swollen and red (possible inflammatory flare, infection or gout), there is true locking, repeated giving way, inability to weight-bear, or no improvement after 3 months of consistent exercise with pain severely affecting daily life.'
     },
     phases: [
@@ -893,18 +893,18 @@ export const REHAB_TEMPLATES_EXTRA = [
         goal: { ar: 'تفعيل الفخذ الأمامي وتحسين مدى الركبة', en: 'Activate the quadriceps and improve knee range' },
         criteria: { ar: 'رفع الرجل مفرودة بدون تأخر في فرد الركبة + مشي 10 دقائق بألم أقل من 4/10 يهدى خلال 24 ساعة', en: 'Straight leg raise without extensor lag + 10-minute walk with pain under 4/10 settling within 24 hours' },
         exercises: [
-          { name: { ar: 'شد الفخذ الأمامي ثابت', en: 'Quad set' }, sets: 3, reps: '10 × 5 ثواني',
+          { name: { ar: 'شد الفخذ الأمامي ثابت', en: 'Quad set' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تفعيل الفخذ الأمامي', en: 'Activate the quadriceps' },
             primaryMuscles: { ar: 'العضلة رباعية الرؤوس', en: 'Quadriceps' },
-            injuryBenefit: { ar: 'الفخذ الأمامي بيضعف بسرعة مع ألم الركبة وهو أهم داعم ليها', en: 'The quadriceps weaken quickly with knee pain and are the knee\'s main support' } },
+            injuryBenefit: { ar: 'الفخذ الأمامي يضعف بسرعة مع ألم الركبة وهو أهم داعم ليها', en: 'The quadriceps weaken quickly with knee pain and are the knee\'s main support' } },
           { name: { ar: 'رفع الرجل مفرودة', en: 'Straight leg raise' }, sets: 3, reps: '10',
             goal: { ar: 'تقوية الفخذ بدون حمل على المفصل', en: 'Strengthen the thigh without loading the joint' },
             primaryMuscles: { ar: 'رباعية الرؤوس، قابضات الورك', en: 'Quadriceps, hip flexors' },
-            injuryBenefit: { ar: 'بيبني القوة من غير ضغط على سطح المفصل', en: 'Builds strength without compressing the joint surfaces' } },
+            injuryBenefit: { ar: 'يبني القوة دون ضغط على سطح المفصل', en: 'Builds strength without compressing the joint surfaces' } },
           { name: { ar: 'انزلاق الكعب', en: 'Heel slide' }, sets: 2, reps: '15',
             goal: { ar: 'تحسين مدى ثني الركبة', en: 'Improve knee flexion range' },
             primaryMuscles: { ar: 'أوتار الركبة (حمل خفيف)', en: 'Hamstrings (light load)' },
-            injuryBenefit: { ar: 'بيقلل التيبّس بعد الراحة', en: 'Reduces stiffness after rest' } },
+            injuryBenefit: { ar: 'يقلل التيبّس بعد الراحة', en: 'Reduces stiffness after rest' } },
           { name: { ar: 'دراجة ثابتة', en: 'Stationary bike' }, sets: 1, reps: '10 دقائق',
             goal: { ar: 'نشاط هوائي بحمل قليل على الركبة', en: 'Aerobic activity with low knee load' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية، الجهاز القلبي التنفسي', en: 'Quadriceps, glutes, cardiorespiratory system' },
@@ -917,19 +917,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'سكوات لكرسي', en: 'Box squat' }, sets: 3, reps: '12',
             goal: { ar: 'قوة وظيفية للقيام والجلوس', en: 'Functional strength for sitting and standing' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيحسّن حركة يومية أساسية بتتأثر بالخشونة', en: 'Improves a key daily movement affected by osteoarthritis' } },
+            injuryBenefit: { ar: 'يحسّن حركة يومية أساسية تتأثر بالخشونة', en: 'Improves a key daily movement affected by osteoarthritis' } },
           { name: { ar: 'صعود صندوق منخفض', en: 'Low step-up' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'قوة على رجل واحدة', en: 'Single-leg strength' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية', en: 'Quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيجهّز لصعود السلم بثقة', en: 'Prepares for confident stair climbing' } },
+            injuryBenefit: { ar: 'يجهّز لصعود السلم بثقة', en: 'Prepares for confident stair climbing' } },
           { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الورك الجانبي', en: 'Strengthen the lateral hip' },
             primaryMuscles: { ar: 'الألوية الوسطى والصغرى', en: 'Gluteus medius and minimus' },
-            injuryBenefit: { ar: 'تحكم أفضل في الحوض بيقلل الحمل الداخلي على الركبة', en: 'Better pelvic control reduces medial knee load' } },
+            injuryBenefit: { ar: 'تحكم أفضل في الحوض يقلل الحمل الداخلي على الركبة', en: 'Better pelvic control reduces medial knee load' } },
           { name: { ar: 'ثني الركبة بالأستك', en: 'Band hamstring curl' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية أوتار الركبة', en: 'Strengthen the hamstrings' },
             primaryMuscles: { ar: 'أوتار الركبة (الهامسترينج)', en: 'Hamstrings' },
-            injuryBenefit: { ar: 'بيوازن قوة الفخذ الأمامي والخلفي حوالين الركبة', en: 'Balances front and back thigh strength around the knee' } }
+            injuryBenefit: { ar: 'يوازن قوة الفخذ الأمامي والخلفي حول الركبة', en: 'Balances front and back thigh strength around the knee' } }
         ] },
       { name: { ar: 'تحميل وظيفي وتوازن', en: 'Functional loading and balance' },
         goal: { ar: 'زيادة الحمل وتحسين الثبات', en: 'Increase load and improve stability' },
@@ -938,15 +938,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ليج برس خفيف', en: 'Light leg press' }, sets: 3, reps: '12',
             goal: { ar: 'قوة بحمل قابل للضبط', en: 'Strength with adjustable load' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيسمح بزيادة الحمل تدريجيًا بأمان', en: 'Allows safe, gradual load increase' } },
+            injuryBenefit: { ar: 'يسمح بزيادة الحمل تدريجيًا بأمان', en: 'Allows safe, gradual load increase' } },
           { name: { ar: 'نزول من صندوق منخفض', en: 'Low step-down' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'تحكم في النزول', en: 'Control when descending' },
             primaryMuscles: { ar: 'رباعية الرؤوس (انقباض إيكسنتريك)، الألوية الوسطى', en: 'Quadriceps (eccentric), gluteus medius' },
-            injuryBenefit: { ar: 'بيحسّن نزول السلم اللي غالبًا بيكون أصعب حاجة', en: 'Improves stair descent, often the hardest task' } },
+            injuryBenefit: { ar: 'يحسّن نزول السلم اللي غالبًا يكون أصعب حاجة', en: 'Improves stair descent, often the hardest task' } },
           { name: { ar: 'وقوف على رجل واحدة', en: 'Single-leg stand' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'تحسين التوازن', en: 'Improve balance' },
             primaryMuscles: { ar: 'الألوية الوسطى، عضلات الكاحل', en: 'Gluteus medius, ankle muscles' },
-            injuryBenefit: { ar: 'بيقلل خطر الوقوع ويحسّن ثبات الركبة', en: 'Reduces fall risk and improves knee stability' } }
+            injuryBenefit: { ar: 'يقلل خطر الوقوع ويحسّن ثبات الركبة', en: 'Reduces fall risk and improves knee stability' } }
         ] },
       { name: { ar: 'صيانة', en: 'Maintenance' },
         goal: { ar: 'روتين مستقل طويل المدى', en: 'A long-term independent routine' },
@@ -959,11 +959,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'صعود صندوق أعلى', en: 'Higher step-up' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'قوة وظيفية أعلى', en: 'Greater functional strength' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية', en: 'Quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيحافظ على القدرة على السلم والمرتفعات', en: 'Maintains the ability to manage stairs and inclines' } },
+            injuryBenefit: { ar: 'يحافظ على القدرة على السلم والمرتفعات', en: 'Maintains the ability to manage stairs and inclines' } },
           { name: { ar: 'مشي سريع أو دراجة', en: 'Brisk walking or cycling' }, sets: 1, reps: '30 دقيقة',
             goal: { ar: 'لياقة هوائية منتظمة', en: 'Regular aerobic fitness' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيساعد في التحكم في الوزن وتقليل الحمل على الركبة', en: 'Helps manage weight and reduce knee load' } }
+            injuryBenefit: { ar: 'يساعد في التحكم في الوزن وتقليل الحمل على الركبة', en: 'Helps manage weight and reduce knee load' } }
         ] }
     ]
   },
@@ -973,7 +973,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'hip',
     name: { ar: 'احتكاك مفصل الورك (تأهيل تحفظي)', en: 'Femoroacetabular impingement (FAI) — conservative' },
     about: {
-      ar: 'ألم في الأربية أو مقدمة الورك عند الشباب والرياضيين، بيزيد مع ثني الورك العميق واللف للداخل (زي السكوات العميق، والقعدة الطويلة على كرسي واطي، والركل). بيرتبط بشكل العظم في رأس الفخذ أو الحُق، وممكن يكون مصحوب بإصابة في الغضروف الحلقي (اللابرم).\n\nالتأهيل بيركز على تعديل الحمل وتجنّب المدى المؤلم مؤقتًا، وتقوية الألوية والجذع، وتحسين التحكم في الحوض، وبعدين الرجوع التدريجي للمدى العميق والرياضة.\n\nيتحوّل للطبيب: لو فيه قفل أو تعليق حقيقي للمفصل، أو عدم تحسّن بعد 3 شهور تأهيل منتظم، أو ألم في الأربية عند عداء مع ألم ليلي أو ألم مع الوقوف على الرجل (شك في كسر إجهادي في عنق الفخذ — يحتاج تقييم عاجل)، أو ألم مع حرارة.',
+      ar: 'ألم في الأربية أو مقدمة الورك عند الشباب والرياضيين، يزيد مع ثني الورك العميق واللف للداخل (مثل السكوات العميق، والقعدة الطويلة على كرسي واطي، والركل). يرتبط بشكل العظم في رأس الفخذ أو الحُق، وممكن يكون مصحوب بإصابة في الغضروف الحلقي (اللابرم).\n\nالتأهيل يركز على تعديل الحمل وتجنّب المدى المؤلم مؤقتًا، وتقوية الألوية والجذع، وتحسين التحكم في الحوض، ثم الرجوع التدريجي للمدى العميق والرياضة.\n\nيتحوّل للطبيب: لو فيه قفل أو تعليق حقيقي للمفصل، أو عدم تحسّن بعد 3 شهور تأهيل منتظم، أو ألم في الأربية عند عداء مع ألم ليلي أو ألم مع الوقوف على الرجل (شك في كسر إجهادي في عنق الفخذ — يحتاج تقييم عاجل)، أو ألم مع حرارة.',
       en: 'Groin or front-of-hip pain in young adults and athletes, worse with deep hip flexion combined with internal rotation (deep squats, long sitting in low chairs, kicking). It relates to bony shape of the femoral head or acetabulum and may be accompanied by a labral injury.\n\nRehab focuses on load modification and temporarily avoiding the painful range, glute and trunk strengthening, pelvic control, then a graded return to deep range and sport.\n\nRefer to a doctor for true locking or catching, no improvement after 3 months of consistent rehab, groin pain in a runner with night pain or pain on weight-bearing (possible femoral neck stress fracture — needs urgent assessment), or pain with fever.'
     },
     phases: [
@@ -988,15 +988,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'المحارة (كلام شل)', en: 'Clamshell' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الدوّارات الخارجية للورك', en: 'Strengthen the hip external rotators' },
             primaryMuscles: { ar: 'الألوية الوسطى، الدوّارات الخارجية العميقة', en: 'Gluteus medius, deep external rotators' },
-            injuryBenefit: { ar: 'بيقلل ميل الفخذ للدوران للداخل اللي بيستفز الألم', en: 'Reduces the tendency of the femur to rotate inward, which provokes pain' } },
+            injuryBenefit: { ar: 'يقلل ميل الفخذ للدوران للداخل اللي بيستفز الألم', en: 'Reduces the tendency of the femur to rotate inward, which provokes pain' } },
           { name: { ar: 'الحشرة الميتة (ديد باج)', en: 'Dead bug' }, sets: 3, reps: '8 لكل جهة',
             goal: { ar: 'تحكم في الجذع والحوض', en: 'Trunk and pelvic control' },
             primaryMuscles: { ar: 'عضلات البطن العميقة، المستقيمة البطنية', en: 'Deep abdominals, rectus abdominis' },
-            injuryBenefit: { ar: 'ثبات الحوض بيقلل الحركة الزيادة اللي بتزود الاحتكاك', en: 'Pelvic stability reduces excess motion that increases impingement' } },
+            injuryBenefit: { ar: 'ثبات الحوض يقلل الحركة الزيادة اللي تزيد الاحتكاك', en: 'Pelvic stability reduces excess motion that increases impingement' } },
           { name: { ar: 'هزّ الحوض على الركب في مدى مريح', en: 'Quadruped rocking within comfortable range' }, sets: 2, reps: '10',
             goal: { ar: 'الحفاظ على ثني الورك بدون ألم', en: 'Maintain hip flexion without pain' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (حركة لطيفة)', en: 'No deliberate muscle activation (gentle movement)' },
-            injuryBenefit: { ar: 'بيحافظ على المدى من غير الوصول لنقطة الاحتكاك', en: 'Maintains range without reaching the impingement point' } }
+            injuryBenefit: { ar: 'يحافظ على المدى دون الوصول لنقطة الاحتكاك', en: 'Maintains range without reaching the impingement point' } }
         ] },
       { name: { ar: 'قوة وتحكم', en: 'Strength and control' },
         goal: { ar: 'بناء قوة الورك في كل الاتجاهات مع تحكم على رجل واحدة', en: 'Build hip strength in all directions with single-leg control' },
@@ -1005,19 +1005,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'بلانك جانبي', en: 'Side plank' }, sets: 3, reps: '20 ثانية',
             goal: { ar: 'تقوية الورك الجانبي والجذع مع بعض', en: 'Strengthen the lateral hip and trunk together' },
             primaryMuscles: { ar: 'الألوية الوسطى، المائلة البطنية', en: 'Gluteus medius, obliques' },
-            injuryBenefit: { ar: 'بيحسّن ثبات الحوض في الحركات الرياضية', en: 'Improves pelvic stability in sport movements' } },
+            injuryBenefit: { ar: 'يحسّن ثبات الحوض في الحركات الرياضية', en: 'Improves pelvic stability in sport movements' } },
           { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة',
             goal: { ar: 'قوة الألوية في الوقوف', en: 'Glute strength in standing' },
             primaryMuscles: { ar: 'الألوية الوسطى', en: 'Gluteus medius' },
-            injuryBenefit: { ar: 'بيدرّب التحكم في الورك في وضع وظيفي', en: 'Trains hip control in a functional position' } },
+            injuryBenefit: { ar: 'يدرّب التحكم في الورك في وضع وظيفي', en: 'Trains hip control in a functional position' } },
           { name: { ar: 'ديدليفت رومانى على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'قوة وتحكم على رجل واحدة', en: 'Single-leg strength and control' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'بيحسّن التحكم في دوران الحوض والفخذ', en: 'Improves control of pelvic and femoral rotation' } },
+            injuryBenefit: { ar: 'يحسّن التحكم في دوران الحوض والفخذ', en: 'Improves control of pelvic and femoral rotation' } },
           { name: { ar: 'لانج ثابت', en: 'Split squat' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'قوة الرجل بمدى ثني متوسط', en: 'Leg strength in mid-range flexion' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيقوّي الورك من غير ثني عميق مع دوران داخلي', en: 'Strengthens the hip without deep flexion plus internal rotation' } }
+            injuryBenefit: { ar: 'يقوّي الورك دون ثني عميق مع دوران داخلي', en: 'Strengthens the hip without deep flexion plus internal rotation' } }
         ] },
       { name: { ar: 'تحميل متقدم', en: 'Advanced loading' },
         goal: { ar: 'الرجوع التدريجي للمدى الأعمق والحمل الأعلى', en: 'Graded return to deeper range and higher load' },
@@ -1026,15 +1026,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'سكوات بالكوب لعمق مريح', en: 'Goblet squat to comfortable depth' }, sets: 3, reps: '10',
             goal: { ar: 'زيادة العمق تدريجيًا بحمل', en: 'Progressively increase depth under load' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الكبرى', en: 'Quadriceps, gluteus maximus' },
-            injuryBenefit: { ar: 'بيبني تحمّل الورك للمدى الأعمق بشكل مضبوط', en: 'Builds hip tolerance to deeper range in a controlled way' } },
+            injuryBenefit: { ar: 'يبني تحمّل الورك للمدى الأعمق بشكل مضبوط', en: 'Builds hip tolerance to deeper range in a controlled way' } },
           { name: { ar: 'كوبنهاجن جزئي (على الركبة)', en: 'Copenhagen plank, short lever' }, sets: 3, reps: '8',
             goal: { ar: 'تقوية المقربات', en: 'Strengthen the adductors' },
             primaryMuscles: { ar: 'العضلات المقربة للفخذ', en: 'Hip adductors' },
-            injuryBenefit: { ar: 'المقربات القوية بتحمي الأربية في الرياضات اللي فيها ركل وتغيير اتجاه', en: 'Strong adductors protect the groin in kicking and cutting sports' } },
+            injuryBenefit: { ar: 'المقربات القوية تحمي الأربية في الرياضات اللي فيها ركل وتغيير اتجاه', en: 'Strong adductors protect the groin in kicking and cutting sports' } },
           { name: { ar: 'صعود صندوق عالي', en: 'High step-up' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'قوة في مدى ثني أكبر', en: 'Strength in greater flexion' },
             primaryMuscles: { ar: 'الألوية الكبرى، رباعية الرؤوس', en: 'Gluteus maximus, quadriceps' },
-            injuryBenefit: { ar: 'بيجهّز الورك للمتطلبات الرياضية', en: 'Prepares the hip for sport demands' } }
+            injuryBenefit: { ar: 'يجهّز الورك للمتطلبات الرياضية', en: 'Prepares the hip for sport demands' } }
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'الرجوع للجري والركل وتغيير الاتجاه', en: 'Return to running, kicking and cutting' },
@@ -1043,15 +1043,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جري متدرج', en: 'Graded running' }, sets: 1, reps: '20 دقيقة',
             goal: { ar: 'رجوع تدريجي لحجم الجري', en: 'Gradual return to running volume' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيسمح بمتابعة رد فعل الورك مع زيادة الحمل', en: 'Allows monitoring of the hip response as load rises' } },
+            injuryBenefit: { ar: 'يسمح بمتابعة رد فعل الورك مع زيادة الحمل', en: 'Allows monitoring of the hip response as load rises' } },
           { name: { ar: 'تدريب تغيير الاتجاه', en: 'Cutting drills' }, sets: 3, reps: '8',
             goal: { ar: 'تحكم في الورك مع السرعة', en: 'Hip control at speed' },
             primaryMuscles: { ar: 'الألوية، المقربات، رباعية الرؤوس', en: 'Glutes, adductors, quadriceps' },
-            injuryBenefit: { ar: 'بيحضّر للحركات الرياضية الأصعب على الورك', en: 'Prepares for the most hip-demanding sport movements' } },
+            injuryBenefit: { ar: 'يحضّر للحركات الرياضية الأصعب على الورك', en: 'Prepares for the most hip-demanding sport movements' } },
           { name: { ar: 'ركل تدريجي', en: 'Graded kicking' }, sets: 3, reps: '10',
             goal: { ar: 'رجوع للركل بقوة متدرجة', en: 'Return to kicking with graded force' },
             primaryMuscles: { ar: 'قابضات الورك، رباعية الرؤوس، المقربات', en: 'Hip flexors, quadriceps, adductors' },
-            injuryBenefit: { ar: 'بيعيد تحميل ثني الورك السريع اللي ممكن يستفز الاحتكاك', en: 'Reloads fast hip flexion that can provoke impingement' } }
+            injuryBenefit: { ar: 'يعيد تحميل ثني الورك السريع اللي ممكن يستفز الاحتكاك', en: 'Reloads fast hip flexion that can provoke impingement' } }
         ] }
     ]
   },
@@ -1062,7 +1062,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'knee',
     name: { ar: 'متلازمة الرباط الحرقفي الظنبوبي', en: 'Iliotibial band (ITB) syndrome' },
     about: {
-      ar: 'ألم على الجانب الخارجي للركبة، شائع عند العدائين وراكبي الدراجات، بيبدأ غالبًا بعد مسافة معينة من الجري وبيزيد في النزول. بيرتبط بزيادة الحمل بسرعة، وضعف التحكم في الورك.\n\nالتأهيل بيعتمد على تعديل حجم الجري مؤقتًا (تقليل المسافة وتجنّب النزول)، وتقوية الألوية وعضلات الورك الجانبية، وبعدين الرجوع التدريجي للجري. شد الرباط نفسه بالإطالة أو الفوم رولر فايدته محدودة، والتقوية هي الأساس.\n\nيتحوّل للطبيب: لو فيه تورم داخل مفصل الركبة، أو قفل أو تعليق، أو ركبة بتخون (شك في مشكلة داخل المفصل)، أو عدم تحسّن بعد 6–8 أسابيع تأهيل منتظم.',
+      ar: 'ألم على الجانب الخارجي للركبة، شائع عند العدائين وراكبي الدراجات، يبدأ غالبًا بعد مسافة معينة من الجري ويزيد في النزول. يرتبط بزيادة الحمل بسرعة، وضعف التحكم في الورك.\n\nالتأهيل يعتمد على تعديل حجم الجري مؤقتًا (تقليل المسافة وتجنّب النزول)، وتقوية الألوية وعضلات الورك الجانبية، ثم الرجوع التدريجي للجري. شد الرباط نفسه بالإطالة أو الفوم رولر فايدته محدودة، والتقوية هي الأساس.\n\nيتحوّل للطبيب: لو فيه تورم داخل مفصل الركبة، أو قفل أو تعليق، أو ركبة بتخون (شك في مشكلة داخل المفصل)، أو عدم تحسّن بعد 6–8 أسابيع تأهيل منتظم.',
       en: 'Pain on the outside of the knee, common in runners and cyclists, typically starting after a set distance and worse running downhill. It is linked to rapid load increases and reduced hip control.\n\nRehab relies on temporarily modifying running volume (shorter distances, avoiding downhill), strengthening the glutes and lateral hip, then a graded return to running. Stretching or foam rolling the band itself has limited benefit; strengthening is the foundation.\n\nRefer to a doctor if there is swelling inside the knee joint, locking or catching, giving way (possible intra-articular problem), or no improvement after 6–8 weeks of consistent rehab.'
     },
     phases: [
@@ -1073,19 +1073,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الورك الجانبي', en: 'Strengthen the lateral hip' },
             primaryMuscles: { ar: 'الألوية الوسطى والصغرى', en: 'Gluteus medius and minimus' },
-            injuryBenefit: { ar: 'ضعف الألوية الوسطى بيرتبط بزيادة الحمل على الجانب الخارجي للركبة', en: 'Gluteus medius weakness is linked to increased lateral knee load' } },
+            injuryBenefit: { ar: 'ضعف الألوية الوسطى يرتبط بزيادة الحمل على الجانب الخارجي للركبة', en: 'Gluteus medius weakness is linked to increased lateral knee load' } },
           { name: { ar: 'المحارة (كلام شل)', en: 'Clamshell' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية الدوّارات الخارجية', en: 'Strengthen the external rotators' },
             primaryMuscles: { ar: 'الألوية الوسطى، الدوّارات الخارجية العميقة', en: 'Gluteus medius, deep external rotators' },
-            injuryBenefit: { ar: 'بيقلل ميل الركبة للداخل أثناء الجري', en: 'Reduces the knee drifting inward during running' } },
+            injuryBenefit: { ar: 'يقلل ميل الركبة للداخل أثناء الجري', en: 'Reduces the knee drifting inward during running' } },
           { name: { ar: 'جسر الحوض', en: 'Glute bridge' }, sets: 3, reps: '12',
             goal: { ar: 'تفعيل الألوية الكبرى', en: 'Activate gluteus maximus' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'بيدعم التحكم في الورك في مرحلة الهبوط في الجري', en: 'Supports hip control during the landing phase of running' } },
+            injuryBenefit: { ar: 'يدعم التحكم في الورك في مرحلة الهبوط في الجري', en: 'Supports hip control during the landing phase of running' } },
           { name: { ar: 'دراجة ثابتة أو سباحة', en: 'Stationary bike or swimming' }, sets: 1, reps: '20 دقيقة',
             goal: { ar: 'الحفاظ على اللياقة بدون استفزاز', en: 'Maintain fitness without provocation' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيحافظ على اللياقة لحد ما الأعراض تهدى (الدراجة بمقعد عالي شوية لو بتستفز الألم)', en: 'Maintains fitness while symptoms settle (raise the saddle slightly if cycling provokes pain)' } }
+            injuryBenefit: { ar: 'يحافظ على اللياقة حتى الأعراض تهدى (الدراجة بمقعد عالي قليلًا لو بتستفز الألم)', en: 'Maintains fitness while symptoms settle (raise the saddle slightly if cycling provokes pain)' } }
         ] },
       { name: { ar: 'قوة وتحكم', en: 'Strength and control' },
         goal: { ar: 'تحكم على رجل واحدة وتقوية بحمل', en: 'Single-leg control and loaded strengthening' },
@@ -1094,19 +1094,19 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'بلانك جانبي', en: 'Side plank' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'تقوية الورك الجانبي والجذع', en: 'Strengthen the lateral hip and trunk' },
             primaryMuscles: { ar: 'الألوية الوسطى، المائلة البطنية', en: 'Gluteus medius, obliques' },
-            injuryBenefit: { ar: 'بيحسّن ثبات الحوض في الجري', en: 'Improves pelvic stability when running' } },
+            injuryBenefit: { ar: 'يحسّن ثبات الحوض في الجري', en: 'Improves pelvic stability when running' } },
           { name: { ar: 'نزول من صندوق', en: 'Step-down' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'تحكم في الركبة والورك في النزول', en: 'Knee and hip control when descending' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الوسطى', en: 'Quadriceps, gluteus medius' },
-            injuryBenefit: { ar: 'بيحاكي مرحلة الهبوط في الجري اللي فيها الحمل الأعلى', en: 'Mimics the high-load landing phase of running' } },
+            injuryBenefit: { ar: 'يحاكي مرحلة الهبوط في الجري اللي فيها الحمل الأعلى', en: 'Mimics the high-load landing phase of running' } },
           { name: { ar: 'ديدليفت رومانى على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'قوة وتوازن على رجل واحدة', en: 'Single-leg strength and balance' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة', en: 'Gluteus maximus, hamstrings' },
-            injuryBenefit: { ar: 'بيقوّي سلسلة الرجل الخلفية ويحسّن التحكم', en: 'Strengthens the posterior chain and improves control' } },
+            injuryBenefit: { ar: 'يقوّي سلسلة الرجل الخلفية ويحسّن التحكم', en: 'Strengthens the posterior chain and improves control' } },
           { name: { ar: 'مشي جانبي بالأستك', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة',
             goal: { ar: 'قوة الألوية في الوقوف', en: 'Glute strength in standing' },
             primaryMuscles: { ar: 'الألوية الوسطى', en: 'Gluteus medius' },
-            injuryBenefit: { ar: 'بيدرّب الألوية في وضع وظيفي قريب من الجري', en: 'Trains the glutes in a functional, run-like position' } }
+            injuryBenefit: { ar: 'يدرّب الألوية في وضع وظيفي قريب من الجري', en: 'Trains the glutes in a functional, run-like position' } }
         ] },
       { name: { ar: 'العودة للجري', en: 'Return to running' },
         goal: { ar: 'رجوع تدريجي للجري على أرض مستوية', en: 'Graded return to running on flat ground' },
@@ -1115,12 +1115,12 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جري/مشي متبادل', en: 'Run/walk intervals' }, sets: 1, reps: '20 دقيقة',
             goal: { ar: 'إعادة الجري بحمل صغير', en: 'Reintroduce running at low load' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'فترات قصيرة بتسمح بالجري قبل الوصول للمسافة اللي بتبدأ عندها الأعراض', en: 'Short bouts allow running before reaching the distance where symptoms start' } },
+            injuryBenefit: { ar: 'فترات قصيرة تسمح بالجري قبل الوصول للمسافة اللي تبدأ عندها الأعراض', en: 'Short bouts allow running before reaching the distance where symptoms start' } },
           { name: { ar: 'سكوات على رجل واحدة (جزئي)', en: 'Partial single-leg squat' }, sets: 3, reps: '10',
             goal: { ar: 'الحفاظ على قوة الرجل', en: 'Maintain single-leg strength' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية', en: 'Quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيحافظ على المكاسب أثناء زيادة الجري', en: 'Preserves gains while running increases' } },
-          { name: { ar: 'زيادة وتيرة الخطوة شوية', en: 'Slightly increased step rate' }, sets: 1, reps: '10 دقائق',
+            injuryBenefit: { ar: 'يحافظ على المكاسب أثناء زيادة الجري', en: 'Preserves gains while running increases' } },
+          { name: { ar: 'زيادة وتيرة الخطوة قليلًا', en: 'Slightly increased step rate' }, sets: 1, reps: '10 دقائق',
             goal: { ar: 'تقليل طول الخطوة أثناء الجري', en: 'Reduce stride length while running' },
             primaryMuscles: { ar: 'عضلات الرجلين (تعديل أسلوب)', en: 'Leg muscles (technique change)' },
             injuryBenefit: { ar: 'زيادة وتيرة الخطوة بحوالي 5–10% ممكن تقلل الحمل على الركبة والورك', en: 'Raising step rate by about 5–10% may reduce knee and hip load' } }
@@ -1132,7 +1132,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جري متدرج', en: 'Graded running' }, sets: 1, reps: '40 دقيقة',
             goal: { ar: 'رجوع للحجم المعتاد', en: 'Return to usual volume' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'زيادة الحجم بحوالي 10% أسبوعيًا بتقلل خطر الرجوع', en: 'Increasing volume by about 10% per week lowers recurrence risk' } },
+            injuryBenefit: { ar: 'زيادة الحجم بحوالي 10% أسبوعيًا تقلل خطر الرجوع', en: 'Increasing volume by about 10% per week lowers recurrence risk' } },
           { name: { ar: 'نزول منحدر قصير', en: 'Short downhill repeats' }, sets: 4, reps: '30 متر',
             goal: { ar: 'إعادة إدخال النزول', en: 'Reintroduce downhill running' },
             primaryMuscles: { ar: 'رباعية الرؤوس (إيكسنتريك)، الألوية', en: 'Quadriceps (eccentric), glutes' },
@@ -1140,7 +1140,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'لانج مشي', en: 'Walking lunge' }, sets: 3, reps: '10 لكل رجل',
             goal: { ar: 'صيانة القوة', en: 'Maintain strength' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية', en: 'Quadriceps, glutes' },
-            injuryBenefit: { ar: 'التقوية المستمرة بتقلل احتمال رجوع الأعراض', en: 'Ongoing strengthening reduces the chance of recurrence' } }
+            injuryBenefit: { ar: 'التقوية المستمرة تقلل احتمال رجوع الأعراض', en: 'Ongoing strengthening reduces the chance of recurrence' } }
         ] }
     ]
   },
@@ -1151,7 +1151,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'ankle',
     name: { ar: 'عدم ثبات الكاحل المزمن', en: 'Chronic ankle instability' },
     about: {
-      ar: 'إحساس متكرر إن الكاحل "بيخون" أو التواءات متكررة بعد التواء سابق، مع ضعف في التوازن وثقة أقل في الحركة. غالبًا السبب إن التأهيل بعد الالتواء الأول ما اكتملش.\n\nالتأهيل بيركز على تدريب التوازن وحس الوضع بشكل متدرج، وتقوية عضلات الكاحل خصوصًا العضلات الشظوية، واستعادة مدى ثني الكاحل، وبعدين القفز وتغيير الاتجاه.\n\nيتحوّل للطبيب: لو استمر إحساس عدم الثبات رغم 3–6 شهور تأهيل منتظم، أو فيه ألم عميق في الكاحل مع تورم متكرر (شك في إصابة غضروفية)، أو إحساس بطقطقة وانزلاق الأوتار ورا البروز الخارجي، أو ألم بعد إصابة جديدة مع عدم القدرة على المشي.',
+      ar: 'إحساس متكرر إن الكاحل "بيخون" أو التواءات متكررة بعد التواء سابق، مع ضعف في التوازن وثقة أقل في الحركة. غالبًا السبب إن التأهيل بعد الالتواء الأول ما اكتملش.\n\nالتأهيل يركز على تدريب التوازن وحس الوضع بشكل متدرج، وتقوية عضلات الكاحل خصوصًا العضلات الشظوية، واستعادة مدى ثني الكاحل، ثم القفز وتغيير الاتجاه.\n\nيتحوّل للطبيب: لو استمر إحساس عدم الثبات رغم 3–6 شهور تأهيل منتظم، أو فيه ألم عميق في الكاحل مع تورم متكرر (شك في إصابة غضروفية)، أو إحساس بطقطقة وانزلاق الأوتار خلف البروز الخارجي، أو ألم بعد إصابة جديدة مع عدم القدرة على المشي.',
       en: 'Repeated episodes of the ankle "giving way" or recurrent sprains after a previous sprain, with reduced balance and confidence. Usually the rehab after the first sprain was not completed.\n\nRehab focuses on progressive balance and proprioception training, ankle strengthening (especially the peroneals), restoring dorsiflexion, then hopping and cutting.\n\nRefer to a doctor if the sense of instability persists despite 3–6 months of consistent rehab, there is deep ankle pain with recurrent swelling (possible osteochondral lesion), clicking with tendons slipping behind the outer ankle bone, or pain after a new injury with inability to walk.'
     },
     phases: [
@@ -1170,11 +1170,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رفع السمانة', en: 'Calf raise' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية السمانة', en: 'Strengthen the calf' },
             primaryMuscles: { ar: 'التوأمية، النعلية', en: 'Gastrocnemius, soleus' },
-            injuryBenefit: { ar: 'سمانة قوية بتحسّن ثبات الكاحل في الوقوف على مقدمة القدم', en: 'A strong calf improves ankle stability when up on the toes' } },
+            injuryBenefit: { ar: 'سمانة قوية تحسّن ثبات الكاحل في الوقوف على مقدمة القدم', en: 'A strong calf improves ankle stability when up on the toes' } },
           { name: { ar: 'وقوف على رجل واحدة', en: 'Single-leg stand' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'بداية تدريب حس الوضع', en: 'Begin proprioceptive training' },
             primaryMuscles: { ar: 'عضلات الكاحل والقدم، الألوية الوسطى', en: 'Ankle and foot muscles, gluteus medius' },
-            injuryBenefit: { ar: 'بيعيد تدريب الإحساس بوضع المفصل اللي بيضعف بعد الالتواءات', en: 'Retrains joint position sense that is reduced after sprains' } }
+            injuryBenefit: { ar: 'يعيد تدريب الإحساس بوضع المفصل اللي يضعف بعد الالتواءات', en: 'Retrains joint position sense that is reduced after sprains' } }
         ] },
       { name: { ar: 'توازن متقدم وقوة', en: 'Advanced balance and strength' },
         goal: { ar: 'توازن ديناميكي وقوة على رجل واحدة', en: 'Dynamic balance and single-leg strength' },
@@ -1187,15 +1187,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'الوصول النجمي', en: 'Star excursion reach' }, sets: 3, reps: '3 لكل اتجاه',
             goal: { ar: 'توازن ديناميكي في اتجاهات مختلفة', en: 'Dynamic balance in multiple directions' },
             primaryMuscles: { ar: 'عضلات الكاحل، رباعية الرؤوس، الألوية', en: 'Ankle muscles, quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيحسّن التحكم في الكاحل في الأوضاع اللي بيحصل فيها الالتواء', en: 'Improves ankle control in the positions where sprains occur' } },
+            injuryBenefit: { ar: 'يحسّن التحكم في الكاحل في الأوضاع اللي يحدث فيها الالتواء', en: 'Improves ankle control in the positions where sprains occur' } },
           { name: { ar: 'رفع سمانة على رجل واحدة', en: 'Single-leg calf raise' }, sets: 3, reps: '15',
             goal: { ar: 'قوة السمانة على رجل واحدة', en: 'Single-leg calf strength' },
             primaryMuscles: { ar: 'التوأمية، النعلية', en: 'Gastrocnemius, soleus' },
-            injuryBenefit: { ar: 'بيجهّز الكاحل للقفز والجري', en: 'Prepares the ankle for hopping and running' } },
+            injuryBenefit: { ar: 'يجهّز الكاحل للقفز والجري', en: 'Prepares the ankle for hopping and running' } },
           { name: { ar: 'عكس القدم للخارج بأستك أقوى', en: 'Heavier band eversion' }, sets: 3, reps: '15',
             goal: { ar: 'زيادة قوة الشظوية', en: 'Increase peroneal strength' },
             primaryMuscles: { ar: 'الشظوية الطويلة والقصيرة', en: 'Peroneus longus and brevis' },
-            injuryBenefit: { ar: 'بيقوّي رد الفعل ضد لف القدم', en: 'Strengthens the reaction against ankle inversion' } }
+            injuryBenefit: { ar: 'يقوّي رد الفعل ضد لف القدم', en: 'Strengthens the reaction against ankle inversion' } }
         ] },
       { name: { ar: 'قفز وهبوط', en: 'Hopping and landing' },
         goal: { ar: 'تحكم في الهبوط والقفز الجانبي', en: 'Control of landing and lateral hopping' },
@@ -1204,15 +1204,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'قفز في المكان', en: 'Pogo hops' }, sets: 3, reps: '15',
             goal: { ar: 'تحميل الكاحل بسرعة', en: 'Load the ankle at speed' },
             primaryMuscles: { ar: 'التوأمية، النعلية، وتر أخيل', en: 'Gastrocnemius, soleus, Achilles tendon' },
-            injuryBenefit: { ar: 'بيجهّز الكاحل لتخزين الطاقة في الجري والقفز', en: 'Prepares the ankle for energy storage in running and jumping' } },
+            injuryBenefit: { ar: 'يجهّز الكاحل لتخزين الطاقة في الجري والقفز', en: 'Prepares the ankle for energy storage in running and jumping' } },
           { name: { ar: 'قفز جانبي على رجل واحدة', en: 'Single-leg lateral hop' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'تحكم جانبي في الهبوط', en: 'Lateral landing control' },
             primaryMuscles: { ar: 'الشظوية، الألوية الوسطى، السمانة', en: 'Peroneals, gluteus medius, calf' },
-            injuryBenefit: { ar: 'بيدرّب الكاحل على الحركات الجانبية اللي بيحصل فيها الالتواء', en: 'Trains the ankle for the lateral movements where sprains happen' } },
+            injuryBenefit: { ar: 'يدرّب الكاحل على الحركات الجانبية اللي يحدث فيها الالتواء', en: 'Trains the ankle for the lateral movements where sprains happen' } },
           { name: { ar: 'هبوط من صندوق منخفض على رجل', en: 'Single-leg drop landing from low box' }, sets: 3, reps: '6 لكل رجل',
             goal: { ar: 'امتصاص الصدمة بتحكم', en: 'Controlled shock absorption' },
             primaryMuscles: { ar: 'السمانة، رباعية الرؤوس، الألوية', en: 'Calf, quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيحسّن الهبوط الآمن بعد القفز', en: 'Improves safe landing after jumping' } }
+            injuryBenefit: { ar: 'يحسّن الهبوط الآمن بعد القفز', en: 'Improves safe landing after jumping' } }
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'تغيير اتجاه وحركات رياضية بثقة', en: 'Confident cutting and sport movements' },
@@ -1221,7 +1221,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جري متعرج', en: 'Zig-zag running' }, sets: 4, reps: '20 متر',
             goal: { ar: 'تغيير اتجاه متدرج', en: 'Graded change of direction' },
             primaryMuscles: { ar: 'عضلات الرجل والكاحل', en: 'Leg and ankle muscles' },
-            injuryBenefit: { ar: 'بيختبر ثبات الكاحل في حركات رياضية حقيقية', en: 'Tests ankle stability in real sport movements' } },
+            injuryBenefit: { ar: 'يختبر ثبات الكاحل في حركات رياضية حقيقية', en: 'Tests ankle stability in real sport movements' } },
           { name: { ar: 'قفز رقم 8', en: 'Figure-of-eight hops' }, sets: 3, reps: '20 ثانية',
             goal: { ar: 'رشاقة وتحكم', en: 'Agility and control' },
             primaryMuscles: { ar: 'الشظوية، السمانة، الألوية', en: 'Peroneals, calf, glutes' },
@@ -1229,7 +1229,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'توازن على رجل مع رمي والتقاط كرة', en: 'Single-leg balance with ball catch' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'توازن مع تشتيت الانتباه', en: 'Balance with a dual task' },
             primaryMuscles: { ar: 'عضلات الكاحل، الجذع', en: 'Ankle and trunk muscles' },
-            injuryBenefit: { ar: 'في الملعب الانتباه مش على الكاحل، فالتمرين ده بيحاكي الواقع', en: 'On the field attention is not on the ankle, so this mimics reality' } }
+            injuryBenefit: { ar: 'في الملعب الانتباه مش على الكاحل، فالتمرين ده يحاكي الواقع', en: 'On the field attention is not on the ankle, so this mimics reality' } }
         ] }
     ]
   },
@@ -1240,7 +1240,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'hip',
     name: { ar: 'التهاب وتر العضلة الخلفية العلوي', en: 'Proximal hamstring tendinopathy' },
     about: {
-      ar: 'ألم عميق في أسفل الإلية عند عظمة الجلوس، بيزيد مع الجلوس الطويل خصوصًا على أسطح صلبة، والجري السريع أو الطلوع، والانحناء لقدام برجل مفرودة. شائع عند العدائين.\n\nالتأهيل بيعتمد على تقليل ضغط الوتر (تقليل الجلوس الطويل على أسطح صلبة وتجنّب إطالة أوتار الركبة القوية)، وتحميل إيزومتري في مدى ثني ورك قليل، ثم تحميل تدريجي مع زيادة ثني الورك، ثم الجري والسرعة.\n\nيتحوّل للطبيب فورًا: لو حصل صوت "طقة" مفاجئ مع كدمة خلف الفخذ وضعف في ثني الركبة (شك في انفصال الوتر — محتاج تقييم عاجل). وكمان لو فيه تنميل أو ألم نازل على الرجل (شك في تهيّج العصب الوركي)، أو عدم تحسّن بعد 3 شهور.',
+      ar: 'ألم عميق في أسفل الإلية عند عظمة الجلوس، يزيد مع الجلوس الطويل خصوصًا على أسطح صلبة، والجري السريع أو الطلوع، والانحناء للأمام برجل مفرودة. شائع عند العدائين.\n\nالتأهيل يعتمد على تقليل ضغط الوتر (تقليل الجلوس الطويل على أسطح صلبة وتجنّب إطالة أوتار الركبة القوية)، وتحميل إيزومتري في مدى ثني ورك قليل، ثم تحميل تدريجي مع زيادة ثني الورك، ثم الجري والسرعة.\n\nيتحوّل للطبيب فورًا: لو حصل صوت "طقة" مفاجئ مع كدمة خلف الفخذ وضعف في ثني الركبة (شك في انفصال الوتر — محتاج تقييم عاجل). وكمان لو فيه تنميل أو ألم نازل على الرجل (شك في تهيّج العصب الوركي)، أو عدم تحسّن بعد 3 شهور.',
       en: 'Deep pain low in the buttock at the sitting bone, worse with prolonged sitting especially on hard surfaces, sprinting or uphill running, and bending forward with straight legs. Common in runners.\n\nRehab relies on reducing tendon compression (limiting long sitting on hard surfaces and avoiding strong hamstring stretching), isometric loading in low hip flexion, then progressive loading into greater hip flexion, then running and speed.\n\nRefer urgently if there was a sudden "pop" with bruising at the back of the thigh and weakness bending the knee (possible tendon avulsion — needs urgent assessment). Also refer if there is numbness or pain running down the leg (possible sciatic nerve irritation), or no improvement after 3 months.'
     },
     phases: [
@@ -1251,15 +1251,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ثبات جسر الحوض بكعب على الأرض', en: 'Isometric bridge hold on heels' }, sets: 5, reps: '30 ثانية',
             goal: { ar: 'تحميل الأوتار الخلفية بدون ضغط على الوتر', en: 'Load the hamstrings without compressing the tendon' },
             primaryMuscles: { ar: 'أوتار الركبة، الألوية الكبرى', en: 'Hamstrings, gluteus maximus' },
-            injuryBenefit: { ar: 'الورك مفرود نسبيًا فبيحمّل الوتر من غير ضغطه على عظمة الجلوس', en: 'The hip stays relatively extended, loading the tendon without compressing it on the sitting bone' } },
+            injuryBenefit: { ar: 'الورك مفرود نسبيًا فبيحمّل الوتر دون ضغطه على عظمة الجلوس', en: 'The hip stays relatively extended, loading the tendon without compressing it on the sitting bone' } },
           { name: { ar: 'ثني الركبة إيزومتري على البطن', en: 'Prone isometric knee flexion' }, sets: 4, reps: '30 ثانية',
             goal: { ar: 'تحميل ثابت للأوتار الخلفية', en: 'Static hamstring loading' },
             primaryMuscles: { ar: 'أوتار الركبة (الهامسترينج)', en: 'Hamstrings' },
-            injuryBenefit: { ar: 'بيحافظ على قوة العضلة ويساعد في تخفيف الألم', en: 'Maintains muscle strength and may help ease pain' } },
+            injuryBenefit: { ar: 'يحافظ على قوة العضلة ويساعد في تخفيف الألم', en: 'Maintains muscle strength and may help ease pain' } },
           { name: { ar: 'جسر الحوض', en: 'Glute bridge' }, sets: 3, reps: '12',
             goal: { ar: 'تقوية الألوية لمشاركة الحمل', en: 'Strengthen the glutes to share load' },
             primaryMuscles: { ar: 'الألوية الكبرى', en: 'Gluteus maximus' },
-            injuryBenefit: { ar: 'ألوية أقوى بتقلل الحمل على الأوتار الخلفية في الجري', en: 'Stronger glutes reduce hamstring load when running' } }
+            injuryBenefit: { ar: 'ألوية أقوى تقلل الحمل على الأوتار الخلفية في الجري', en: 'Stronger glutes reduce hamstring load when running' } }
         ] },
       { name: { ar: 'تحميل تدريجي', en: 'Progressive loading' },
         goal: { ar: 'زيادة الحمل مع زيادة ثني الورك تدريجيًا', en: 'Increase load while gradually increasing hip flexion' },
@@ -1268,15 +1268,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جسر على رجل واحدة', en: 'Single-leg bridge' }, sets: 3, reps: '10',
             goal: { ar: 'زيادة الحمل على الوتر', en: 'Increase tendon load' },
             primaryMuscles: { ar: 'أوتار الركبة، الألوية الكبرى', en: 'Hamstrings, gluteus maximus' },
-            injuryBenefit: { ar: 'بيضاعف الحمل من غير زيادة ثني الورك', en: 'Doubles the load without increasing hip flexion' } },
+            injuryBenefit: { ar: 'بيضاعف الحمل دون زيادة ثني الورك', en: 'Doubles the load without increasing hip flexion' } },
           { name: { ar: 'ثني الركبة بالانزلاق', en: 'Hamstring slider curl' }, sets: 3, reps: '8',
             goal: { ar: 'تحميل الأوتار الخلفية في الحركة', en: 'Dynamic hamstring loading' },
             primaryMuscles: { ar: 'أوتار الركبة (الهامسترينج)', en: 'Hamstrings' },
-            injuryBenefit: { ar: 'تحميل بطيء بيحفّز تكيّف الوتر', en: 'Slow loading stimulates tendon adaptation' } },
+            injuryBenefit: { ar: 'تحميل بطيء يحفّز تكيّف الوتر', en: 'Slow loading stimulates tendon adaptation' } },
           { name: { ar: 'ديدليفت رومانى في مدى جزئي', en: 'Partial-range Romanian deadlift' }, sets: 3, reps: '10',
             goal: { ar: 'زيادة ثني الورك بحمل مضبوط', en: 'Increase hip flexion under controlled load' },
             primaryMuscles: { ar: 'أوتار الركبة، الألوية الكبرى، باسطات العمود الفقري', en: 'Hamstrings, gluteus maximus, spinal extensors' },
-            injuryBenefit: { ar: 'بيعيد تعويد الوتر على الحمل في مدى ثني أكبر بالتدريج', en: 'Gradually re-accustoms the tendon to load in greater hip flexion' } }
+            injuryBenefit: { ar: 'يعيد تعويد الوتر على الحمل في مدى ثني أكبر بالتدريج', en: 'Gradually re-accustoms the tendon to load in greater hip flexion' } }
         ] },
       { name: { ar: 'قوة كاملة', en: 'Full strength' },
         goal: { ar: 'قوة الأوتار الخلفية في المدى الطويل', en: 'Hamstring strength at long length' },
@@ -1285,15 +1285,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'ديدليفت رومانى على رجل', en: 'Single-leg RDL' }, sets: 3, reps: '10',
             goal: { ar: 'قوة على رجل واحدة في المدى الطويل', en: 'Single-leg strength at long length' },
             primaryMuscles: { ar: 'أوتار الركبة، الألوية الكبرى', en: 'Hamstrings, gluteus maximus' },
-            injuryBenefit: { ar: 'بيحضّر الوتر لمتطلبات الجري السريع', en: 'Prepares the tendon for sprinting demands' } },
+            injuryBenefit: { ar: 'يحضّر الوتر لمتطلبات الجري السريع', en: 'Prepares the tendon for sprinting demands' } },
           { name: { ar: 'نورديك هامسترينج بمساعدة', en: 'Assisted Nordic hamstring curl' }, sets: 3, reps: '5',
             goal: { ar: 'تحميل إيكسنتريك قوي', en: 'Strong eccentric loading' },
             primaryMuscles: { ar: 'أوتار الركبة (الهامسترينج)', en: 'Hamstrings' },
-            injuryBenefit: { ar: 'بيبني قوة إيكسنتريك مهمة للسرعة، ويتدرّج بحذر', en: 'Builds eccentric strength needed for speed; progress cautiously' } },
+            injuryBenefit: { ar: 'يبني قوة إيكسنتريك مهمة للسرعة، ويتدرّج بحذر', en: 'Builds eccentric strength needed for speed; progress cautiously' } },
           { name: { ar: 'صعود صندوق عالي', en: 'High step-up' }, sets: 3, reps: '8 لكل رجل',
             goal: { ar: 'قوة في ثني ورك كبير', en: 'Strength in deep hip flexion' },
             primaryMuscles: { ar: 'الألوية الكبرى، أوتار الركبة، رباعية الرؤوس', en: 'Gluteus maximus, hamstrings, quadriceps' },
-            injuryBenefit: { ar: 'بيجهّز للطلوع والجري على المرتفعات', en: 'Prepares for uphill running and climbing' } }
+            injuryBenefit: { ar: 'يجهّز للطلوع والجري على المرتفعات', en: 'Prepares for uphill running and climbing' } }
         ] },
       { name: { ar: 'العودة للجري والسرعة', en: 'Return to running and speed' },
         goal: { ar: 'رجوع تدريجي للجري السريع والطلوع', en: 'Graded return to sprinting and hills' },
@@ -1302,7 +1302,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'جري متدرج', en: 'Graded running' }, sets: 1, reps: '20 دقيقة',
             goal: { ar: 'رجوع لحجم الجري', en: 'Return to running volume' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيسمح بمتابعة رد فعل الوتر مع زيادة الحمل', en: 'Allows monitoring of the tendon response as load rises' } },
+            injuryBenefit: { ar: 'يسمح بمتابعة رد فعل الوتر مع زيادة الحمل', en: 'Allows monitoring of the tendon response as load rises' } },
           { name: { ar: 'جري متدرج السرعة', en: 'Graded speed running' }, sets: 5, reps: '60 متر',
             goal: { ar: 'زيادة السرعة تدريجيًا', en: 'Gradually increase speed' },
             primaryMuscles: { ar: 'أوتار الركبة، الألوية، قابضات الورك', en: 'Hamstrings, glutes, hip flexors' },
@@ -1320,18 +1320,18 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'ankle',
     name: { ar: 'التأهيل بعد كسر الكاحل', en: 'Return after ankle fracture' },
     about: {
-      ar: 'القالب ده يبدأ فقط بعد ما الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات اللي حددها، سواء الكسر اتعالج بجبس أو بجراحة. القالب ده إطار عام بس.\n\nالتأهيل بيمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية مش بالوقت بس.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم بيزيد بشكل واضح مع التحميل.',
+      ar: 'القالب ده يبدأ فقط بعد ما الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات اللي حددها، سواء الكسر اتعالج بجبس أو بجراحة. القالب ده إطار عام فقط.\n\nالتأهيل يمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية مش بالوقت فقط.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم يزيد بشكل واضح مع التحميل.',
       en: 'This template starts only after the surgeon or treating doctor has cleared weight-bearing and set the permitted loading level. Their instructions and timelines must be followed fully, whether the fracture was treated in a cast or surgically. This template is a general framework only.\n\nRehab moves from restoring range and normal walking, to calf strength and balance, then a criteria-based (not time-only) return to running and sport.\n\nRefer to a doctor urgently for calf swelling, pain and warmth or breathlessness (possible blood clot), redness or discharge from the wound, new or increasing pain at the fracture site, persistent numbness, or swelling that clearly increases with loading.'
     },
     phases: [
       { name: { ar: 'مدى الحركة وتحميل مسموح', en: 'Range of motion and permitted loading' },
         goal: { ar: 'استعادة حركة الكاحل وتقليل التورم في حدود التحميل اللي الطبيب سمح بيه', en: 'Restore ankle movement and reduce swelling within the loading the doctor has permitted' },
-        criteria: { ar: 'موافقة الطبيب على التحميل الكامل + مشي بدون عكاز بدون عرج واضح + ثني الكاحل النشط لحد 10 درجات على الأقل', en: 'Doctor clearance for full weight-bearing + walking without crutches and without an obvious limp + at least 10° active dorsiflexion' },
+        criteria: { ar: 'موافقة الطبيب على التحميل الكامل + مشي بدون عكاز بدون عرج واضح + ثني الكاحل النشط حتى 10 درجات على الأقل', en: 'Doctor clearance for full weight-bearing + walking without crutches and without an obvious limp + at least 10° active dorsiflexion' },
         exercises: [
           { name: { ar: 'ضخ الكاحل', en: 'Ankle pumps' }, sets: 3, reps: '20',
             goal: { ar: 'تحريك الكاحل وتحسين الدورة الدموية', en: 'Move the ankle and improve circulation' },
             primaryMuscles: { ar: 'الظنبوبية الأمامية، السمانة (حمل خفيف)', en: 'Tibialis anterior, calf (light load)' },
-            injuryBenefit: { ar: 'بيقلل التورم والتيبّس بعد فترة التثبيت', en: 'Reduces swelling and stiffness after immobilisation' } },
+            injuryBenefit: { ar: 'يقلل التورم والتيبّس بعد فترة التثبيت', en: 'Reduces swelling and stiffness after immobilisation' } },
           { name: { ar: 'رسم الحروف بالقدم', en: 'Ankle alphabet' }, sets: 2, reps: 'مرة كاملة',
             goal: { ar: 'حركة في كل الاتجاهات', en: 'Movement in all directions' },
             primaryMuscles: { ar: 'عضلات الكاحل (حمل خفيف)', en: 'Ankle muscles (light load)' },
@@ -1343,11 +1343,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'نقل الوزن وأنت واقف (حسب المسموح)', en: 'Standing weight shifts (as permitted)' }, sets: 3, reps: '10',
             goal: { ar: 'تعويد الرجل على التحميل تدريجيًا', en: 'Gradually accustom the leg to loading' },
             primaryMuscles: { ar: 'عضلات الرجل والكاحل', en: 'Leg and ankle muscles' },
-            injuryBenefit: { ar: 'بيبني الثقة في التحميل في حدود تعليمات الطبيب', en: 'Builds confidence in loading within the doctor\'s instructions' } },
+            injuryBenefit: { ar: 'يبني الثقة في التحميل في حدود تعليمات الطبيب', en: 'Builds confidence in loading within the doctor\'s instructions' } },
           { name: { ar: 'رفع القدم لأعلى', en: 'Elevation' }, sets: 3, reps: '10 دقائق',
             goal: { ar: 'تقليل التورم', en: 'Reduce swelling' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (وضعية)', en: 'No deliberate muscle activation (positioning)' },
-            injuryBenefit: { ar: 'بيساعد في تصريف التورم بعد النشاط', en: 'Helps drain swelling after activity' } }
+            injuryBenefit: { ar: 'يساعد في تصريف التورم بعد النشاط', en: 'Helps drain swelling after activity' } }
         ] },
       { name: { ar: 'مشي طبيعي وقوة مبكرة', en: 'Normal gait and early strength' },
         goal: { ar: 'مشي طبيعي وتقوية السمانة وبداية التوازن', en: 'Normal walking, calf strengthening and early balance' },
@@ -1356,7 +1356,7 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'رفع سمانة على الرجلين', en: 'Double-leg calf raise' }, sets: 3, reps: '15',
             goal: { ar: 'تقوية السمانة بحمل مشترك', en: 'Strengthen the calf with shared load' },
             primaryMuscles: { ar: 'التوأمية، النعلية', en: 'Gastrocnemius, soleus' },
-            injuryBenefit: { ar: 'السمانة بتضعف كتير بعد الكسر وهي أساس المشي والجري', en: 'The calf weakens markedly after fracture and is key for walking and running' } },
+            injuryBenefit: { ar: 'السمانة بتضعف كثير بعد الكسر وهي أساس المشي والجري', en: 'The calf weakens markedly after fracture and is key for walking and running' } },
           { name: { ar: 'انزلاق الركبة للحائط', en: 'Knee-to-wall mobilisation' }, sets: 3, reps: '15',
             goal: { ar: 'تحسين ثني الكاحل', en: 'Improve dorsiflexion' },
             primaryMuscles: { ar: 'لا يوجد تنشيط عضلي مقصود (تحريك مفصلي)', en: 'No deliberate muscle activation (joint mobility)' },
@@ -1364,11 +1364,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'تقوية الكاحل بالأستك في 4 اتجاهات', en: 'Four-way band ankle strengthening' }, sets: 3, reps: '12 لكل اتجاه',
             goal: { ar: 'تقوية كل عضلات الكاحل', en: 'Strengthen all the ankle muscles' },
             primaryMuscles: { ar: 'الظنبوبية الأمامية والخلفية، الشظوية، السمانة', en: 'Tibialis anterior and posterior, peroneals, calf' },
-            injuryBenefit: { ar: 'بيرجّع التوازن العضلي حوالين الكاحل', en: 'Restores muscular balance around the ankle' } },
+            injuryBenefit: { ar: 'بيرجّع التوازن العضلي حول الكاحل', en: 'Restores muscular balance around the ankle' } },
           { name: { ar: 'وقوف على رجل واحدة بمسند', en: 'Supported single-leg stand' }, sets: 3, reps: '20 ثانية',
             goal: { ar: 'بداية تدريب التوازن', en: 'Begin balance training' },
             primaryMuscles: { ar: 'عضلات الكاحل والقدم، الألوية الوسطى', en: 'Ankle and foot muscles, gluteus medius' },
-            injuryBenefit: { ar: 'بيعيد حس الوضع اللي بيضعف مع فترة التثبيت', en: 'Restores joint position sense lost during immobilisation' } }
+            injuryBenefit: { ar: 'يعيد حس الوضع اللي يضعف مع فترة التثبيت', en: 'Restores joint position sense lost during immobilisation' } }
         ] },
       { name: { ar: 'قوة وتوازن', en: 'Strength and balance' },
         goal: { ar: 'قوة على رجل واحدة وتوازن متقدم', en: 'Single-leg strength and advanced balance' },
@@ -1381,11 +1381,11 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'توازن على وسادة', en: 'Balance on cushion' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'توازن على سطح غير ثابت', en: 'Balance on an unstable surface' },
             primaryMuscles: { ar: 'الشظوية، الظنبوبية الأمامية والخلفية', en: 'Peroneals, tibialis anterior and posterior' },
-            injuryBenefit: { ar: 'بيقلل خطر الالتواء بعد الرجوع للنشاط', en: 'Reduces the risk of sprains after returning to activity' } },
+            injuryBenefit: { ar: 'يقلل خطر الالتواء بعد الرجوع للنشاط', en: 'Reduces the risk of sprains after returning to activity' } },
           { name: { ar: 'نزول من صندوق', en: 'Step-down' }, sets: 3, reps: '10',
             goal: { ar: 'تحكم في النزول', en: 'Control when descending' },
             primaryMuscles: { ar: 'رباعية الرؤوس، السمانة، الألوية الوسطى', en: 'Quadriceps, calf, gluteus medius' },
-            injuryBenefit: { ar: 'بيحسّن نزول السلم اللي بيحتاج ثني كاحل وتحكم كويس', en: 'Improves stair descent, which needs good dorsiflexion and control' } },
+            injuryBenefit: { ar: 'يحسّن نزول السلم اللي يحتاج ثني كاحل وتحكم كويس', en: 'Improves stair descent, which needs good dorsiflexion and control' } },
           { name: { ar: 'سكوات بوزن الجسم', en: 'Bodyweight squat' }, sets: 3, reps: '12',
             goal: { ar: 'قوة الرجل كلها', en: 'Whole-leg strength' },
             primaryMuscles: { ar: 'رباعية الرؤوس، الألوية الكبرى، السمانة', en: 'Quadriceps, gluteus maximus, calf' },
@@ -1398,15 +1398,15 @@ export const REHAB_TEMPLATES_EXTRA = [
           { name: { ar: 'قفز في المكان على الرجلين', en: 'Double-leg pogo hops' }, sets: 3, reps: '15',
             goal: { ar: 'بداية تحميل الصدمة', en: 'Begin impact loading' },
             primaryMuscles: { ar: 'التوأمية، النعلية، وتر أخيل', en: 'Gastrocnemius, soleus, Achilles tendon' },
-            injuryBenefit: { ar: 'بيختبر تحمّل العظم والمفصل للصدمة قبل الجري', en: 'Tests bone and joint tolerance to impact before running' } },
+            injuryBenefit: { ar: 'يختبر تحمّل العظم والمفصل للصدمة قبل الجري', en: 'Tests bone and joint tolerance to impact before running' } },
           { name: { ar: 'جري/مشي متبادل', en: 'Run/walk intervals' }, sets: 1, reps: '20 دقيقة',
             goal: { ar: 'رجوع تدريجي للجري', en: 'Gradual return to running' },
             primaryMuscles: { ar: 'عضلات الرجلين، الجهاز القلبي التنفسي', en: 'Leg muscles, cardiorespiratory system' },
-            injuryBenefit: { ar: 'بيسمح بمتابعة التورم والألم مع زيادة الحمل', en: 'Allows monitoring of swelling and pain as load rises' } },
+            injuryBenefit: { ar: 'يسمح بمتابعة التورم والألم مع زيادة الحمل', en: 'Allows monitoring of swelling and pain as load rises' } },
           { name: { ar: 'قفز على رجل واحدة', en: 'Single-leg hop' }, sets: 3, reps: '8',
             goal: { ar: 'قوة وتحكم على رجل واحدة', en: 'Single-leg power and control' },
             primaryMuscles: { ar: 'السمانة، رباعية الرؤوس، الألوية', en: 'Calf, quadriceps, glutes' },
-            injuryBenefit: { ar: 'بيجهّز للحركات الرياضية ويستخدم كاختبار للجاهزية', en: 'Prepares for sport movements and serves as a readiness test' } },
+            injuryBenefit: { ar: 'يجهّز للحركات الرياضية ويستخدم كاختبار للجاهزية', en: 'Prepares for sport movements and serves as a readiness test' } },
           { name: { ar: 'جري متعرج', en: 'Zig-zag running' }, sets: 4, reps: '20 متر',
             goal: { ar: 'تغيير اتجاه متدرج', en: 'Graded change of direction' },
             primaryMuscles: { ar: 'عضلات الرجل والكاحل', en: 'Leg and ankle muscles' },

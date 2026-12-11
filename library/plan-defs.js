@@ -87,7 +87,7 @@ export const PLAN_BASES = [
   { id: 'rpe', ar: 'المجهود RPE (١-١٠)', en: 'RPE (1-10)', unit: '' },
   { id: 'rir', ar: 'عدات متبقية RIR', en: 'Reps in reserve (RIR)', unit: '' },
   { id: 'vmax', ar: '% من أقصى سرعة', en: '% of max speed', unit: '%' },
-  { id: 'best', ar: '% من أحسن زمن', en: '% of best time', unit: '%' },
+  { id: 'best', ar: '% من أفضل زمن', en: '% of best time', unit: '%' },
   { id: 'hr', ar: 'منطقة النبض', en: 'Heart-rate zone', unit: '' },
   { id: 'pace', ar: 'سرعة (دقيقة/كم)', en: 'Pace (min/km)', unit: '' },
   { id: 'css', ar: 'سرعة السباحة الحرجة CSS', en: 'Critical swim speed (CSS)', unit: '' },
@@ -118,7 +118,7 @@ export const PLAN_STROKES = [
   { id: 'fly', ar: 'فراشة', en: 'Butterfly' },
   { id: 'im', ar: 'متنوع', en: 'IM' },
   { id: 'kick', ar: 'رجلين (كيك)', en: 'Kick' },
-  { id: 'pull', ar: 'دراعات (بول)', en: 'Pull' },
+  { id: 'pull', ar: 'أذرع (بول)', en: 'Pull' },
   { id: 'drill', ar: 'تكنيك', en: 'Drill' }
 ];
 

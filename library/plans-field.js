@@ -19,7 +19,7 @@ const trackWU = (strides) => {
     wl('ad_a_skip', { sets: 2, distance: '20m' }),
     wl('ad_b_skip', { sets: 2, distance: '20m' })
   ];
-  if (strides) a.push(wl('ad_strides', { sets: 1, reps: '3', distance: '60m', note: t('تدريجي لحد ٨٥٪ تقريبًا', 'Progressive up to about 85%') }));
+  if (strides) a.push(wl('ad_strides', { sets: 1, reps: '3', distance: '60m', note: t('تدريجي حتى ٨٥٪ تقريبًا', 'Progressive up to about 85%') }));
   return a;
 };
 const trackCD = () => [
@@ -152,7 +152,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 8, duration: 120,
         items: [
           ...trackWU(true),
-          { kind: 'run', libId: 'ad_30_m_sprint_test', sets: 1, reps: '2', distance: '30m', intensity: '100', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('قياس التسارع من وضع ٣ نقط', 'Measure acceleration from a 3-point start'), component: 'acceleration', note: t('توقيت إلكتروني لو متاح؛ سجل أحسن محاولة', 'Electronic timing if available; record the best trial') },
+          { kind: 'run', libId: 'ad_30_m_sprint_test', sets: 1, reps: '2', distance: '30m', intensity: '100', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('قياس التسارع من وضع ٣ نقط', 'Measure acceleration from a 3-point start'), component: 'acceleration', note: t('توقيت إلكتروني لو متاح؛ سجل أفضل محاولة', 'Electronic timing if available; record the best trial') },
           { kind: 'run', libId: 'ad_flying_sprint', sets: 1, reps: '2', distance: '20m', intensity: '100', basis: 'vmax', rest: '6min', restType: 'walk', purpose: t('قياس السرعة القصوى (٢٠م طاير بعد ٣٠م اقتراب)', 'Measure max velocity (20m fly after a 30m run-in)'), component: 'max_velocity' },
           { kind: 'drill', libId: 'ad_standing_broad_jump_test', sets: 1, reps: '3', rest: '2min', purpose: t('قياس القدرة الأفقية من الثبات', 'Measure horizontal power from standing'), component: 'power' },
           { kind: 'drill', name: t('اختبار ٥ وثبات متتالية من الثبات', 'Standing 5-bound test'), sets: 1, reps: '2', rest: '3min', purpose: t('قياس القدرة الارتدادية الأفقية (الأقرب لطبيعة الوثب)', 'Measure horizontal reactive power, closest to jumping demands'), component: 'power', note: t('مرجع المتقدم: ١٦-١٨م تقريبًا', 'Advanced reference: about 16-18 m') },
@@ -177,14 +177,14 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       lj_maxv: {
         title: t('سرعة قصوى وإيقاع', 'Max velocity & rhythm'),
-        goal: t('رفع السرعة القصوى وتعليم الجري "العالي" بارتكاز تحت الحوض زي آخر الاقتراب.', 'Raise max velocity and teach tall front-side running with foot strike under the hips, as at the end of the approach.'),
+        goal: t('رفع السرعة القصوى وتعليم الجري "العالي" بارتكاز تحت الحوض مثل آخر الاقتراب.', 'Raise max velocity and teach tall front-side running with foot strike under the hips, as at the end of the approach.'),
         components: ['max_velocity', 'coordination', 'technique'],
         rpe: 8, duration: 90,
         items: [
           ...trackWU(true),
           { kind: 'run', libId: 'ad_wicket_run', sets: 1, reps: '5', distance: '40m', intensity: '90-95', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('ثبات طول ومعدل الخطوة على السرعة العالية', 'Stabilise stride length and frequency at high speed'), component: 'max_velocity', note: t('مسافة الويكتس ١.٩٠-٢.١٠م حسب اللاعب، ١٥م اقتراب قبلهم', 'Wicket spacing 1.90-2.10 m per athlete, 15 m run-in') },
           { kind: 'run', libId: 'ad_flying_sprint', sets: 2, reps: '3', distance: '20m', time: '1.95-2.05s', intensity: '98', basis: 'vmax', rest: '5min', restType: 'walk', setRest: '8min', purpose: t('تحفيز أقصى سرعة (٢٠م طاير بعد ٣٠م اقتراب)', 'Max velocity stimulus (20m fly after 30m run-in)'), component: 'max_velocity' },
-          { kind: 'run', name: t('إن-آند-آوت (٢٠ سريع / ٢٠ طفو / ٢٠ سريع)', 'In-and-outs (20 fast / 20 float / 20 fast)'), sets: 1, reps: '3', distance: '60m', intensity: '95', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('الحفاظ على الاسترخاء وقت السرعة العالية والتحكم فيها زي آخر الاقتراب', 'Relaxation and control at high speed, as needed at the end of the approach'), component: 'max_velocity' },
+          { kind: 'run', name: t('إن-آند-آوت (٢٠ سريع / ٢٠ طفو / ٢٠ سريع)', 'In-and-outs (20 fast / 20 float / 20 fast)'), sets: 1, reps: '3', distance: '60m', intensity: '95', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('الحفاظ على الاسترخاء وقت السرعة العالية والتحكم فيها مثل آخر الاقتراب', 'Relaxation and control at high speed, as needed at the end of the approach'), component: 'max_velocity' },
           ...trackCD()
         ]
       },
@@ -212,7 +212,7 @@ export const PLAN_TEMPLATES_FIELD = [
           ...trackWU(true),
           { kind: 'run', name: t('جري اقتراب كامل بعلامات التحكم (بدون وثب)', 'Full approach run-throughs with check marks (no jump)'), sets: 1, reps: '4', distance: '42m', intensity: '95', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('ثبات الاقتراب: انحراف أقل من ١٠سم عند علامة الـ٤ خطوات واللوحة', 'Approach consistency: under 10 cm deviation at the 4-stride mark and board'), component: 'technique', note: t('قيس سرعة آخر ٥م لو فيه بوابات توقيت', 'Measure last-5m speed if timing gates are available') },
           { kind: 'drill', name: t('وثبات من اقتراب متوسط (١٢-١٤ خطوة)', 'Mid-approach jumps (12-14 strides)'), sets: 1, reps: '4', intensity: '90-95', basis: 'best', rest: '5min', purpose: t('ربط السرعة العالية بالارتقاء قبل المحاولات الكاملة', 'Link high speed with take-off before full attempts'), component: 'technique' },
-          { kind: 'drill', name: t('وثبات من الاقتراب الكامل', 'Full-approach jumps'), sets: 1, reps: '6', intensity: '95-100', basis: 'best', rest: '7min', purpose: t('تنفيذ الوثبة كاملة بظروف المنافسة', 'Execute complete jumps under competition conditions'), component: 'power', note: t('وقف بعد ٦ وثبات أو لو السرعة قلت أكتر من ٣٪', 'Stop after 6 jumps or if approach speed drops more than 3%') },
+          { kind: 'drill', name: t('وثبات من الاقتراب الكامل', 'Full-approach jumps'), sets: 1, reps: '6', intensity: '95-100', basis: 'best', rest: '7min', purpose: t('تنفيذ الوثبة كاملة بظروف المنافسة', 'Execute complete jumps under competition conditions'), component: 'power', note: t('وقف بعد ٦ وثبات أو لو السرعة قلت أكثر من ٣٪', 'Stop after 6 jumps or if approach speed drops more than 3%') },
           { kind: 'strength', libId: 'ex_side_plank', sets: 3, reps: '30s/side', intensity: '7', basis: 'rpe', rest: '45s', purpose: t('ثبات الجذع الجانبي وقت الارتكاز', 'Lateral trunk stiffness at the plant'), component: 'core' },
           ...trackCD()
         ]
@@ -227,7 +227,7 @@ export const PLAN_TEMPLATES_FIELD = [
           { kind: 'drill', libId: 'ad_pogo_hop', sets: 2, reps: '15', rest: '90s', purpose: t('صلابة الكاحل وسرعة الارتداد', 'Ankle stiffness and fast rebound'), component: 'power' },
           { kind: 'drill', libId: 'ad_alternate_leg_bound', sets: 5, reps: '1', distance: '30m', rest: '3min', purpose: t('قدرة أفقية بارتكاز نشط تحت الحوض', 'Horizontal power with an active plant under the hips'), component: 'power', note: t('سجّل الزمن وعدد الارتكازات؛ الهدف تقليل الارتكازات بنفس الزمن', 'Record time and number of contacts; aim for fewer contacts at the same time') },
           { kind: 'drill', name: t('حجلات على رجل واحدة', 'Single-leg hops'), sets: 1, reps: '3/leg', distance: '20m', rest: '3min', purpose: t('قوة رجل الارتقاء بشكل منفرد وتعويض الفرق بين الرجلين', 'Unilateral take-off leg power and balancing left-right differences'), component: 'power' },
-          { kind: 'drill', libId: 'ad_depth_jump', sets: 3, reps: '4', rest: '2min', purpose: t('قوة ارتدادية عالية (زمن ارتكاز أقل من ٠.٢ ث)', 'High reactive strength (ground contact under 0.2 s)'), component: 'power', note: t('صندوق ٥٠-٦٠سم، اسقط واطلع فورًا', '50-60 cm box, drop and rebound immediately') },
+          { kind: 'drill', libId: 'ad_depth_jump', sets: 3, reps: '4', rest: '2min', purpose: t('قوة ارتدادية عالية (زمن ارتكاز أقل من ٠.٢ ث)', 'High reactive strength (ground contact under 0.2 s)'), component: 'power', note: t('صندوق ٥٠-٦٠سم، اسقط واصعد فورًا', '50-60 cm box, drop and rebound immediately') },
           { kind: 'drill', libId: 'dr_hurdle_hops', sets: 3, reps: '6', rest: '2min', purpose: t('ارتداد رأسي متكرر بارتكاز قصير', 'Repeated vertical rebounds with short contacts'), component: 'power', note: t('حواجز ٧٦-٨٤سم', '76-84 cm hurdles') },
           ...trackCD()
         ]
@@ -447,14 +447,14 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       hj_speed: {
         title: t('تسارع وسرعة', 'Acceleration & speed'),
-        goal: t('تحسين السرعة المستقيمة اللي بتتحول بعدين لسرعة على المنحنى.', 'Improve straight-line speed that later transfers into curve speed.'),
+        goal: t('تحسين السرعة المستقيمة اللي بتتحول ثم لسرعة على المنحنى.', 'Improve straight-line speed that later transfers into curve speed.'),
         components: ['acceleration', 'max_velocity', 'coordination'],
         rpe: 7, duration: 75,
         items: [
           ...trackWU(false),
           { kind: 'run', libId: 'dr_sprint_accel', sets: 2, reps: '4', distance: '20m', time: '3.1-3.3s', intensity: '95', basis: 'vmax', rest: '2min', restType: 'walk', setRest: '5min', purpose: t('تسارع من وضع وقوف متقدم', 'Acceleration from a standing split start'), component: 'acceleration' },
           { kind: 'run', libId: 'ad_flying_sprint', sets: 1, reps: '4', distance: '20m', intensity: '95', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('سرعة قصوى وجري مرتفع الحوض', 'Max velocity with tall hip posture'), component: 'max_velocity', note: t('٢٠م اقتراب قبل الـ٢٠م الطاير', '20 m run-in before the 20 m fly') },
-          { kind: 'drill', libId: 'ad_power_skip', sets: 3, reps: '1', distance: '30m', rest: '90s', purpose: t('توافق الذراعين والرجل الحرة زي حركة الارتقاء', 'Arm and free-knee coordination like the take-off action'), component: 'coordination' },
+          { kind: 'drill', libId: 'ad_power_skip', sets: 3, reps: '1', distance: '30m', rest: '90s', purpose: t('توافق الذراعين والرجل الحرة مثل حركة الارتقاء', 'Arm and free-knee coordination like the take-off action'), component: 'coordination' },
           ...trackCD()
         ]
       },
@@ -494,7 +494,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...trackWU(true),
           { kind: 'run', name: t('جري اقتراب كامل بدون ارتقاء', 'Full approach run-throughs without take-off'), sets: 1, reps: '4', distance: '28m', intensity: '90-95', basis: 'vmax', rest: '3min', restType: 'walk', purpose: t('تأكيد العلامات وإيقاع تسارع آخر ٣ خطوات', 'Confirm marks and the rhythm of the last 3 accelerating steps'), component: 'technique' },
-          { kind: 'drill', name: t('وثبات اقتراب كامل بتصاعد الارتفاع', 'Full-approach jumps with rising bar'), sets: 1, reps: '8', intensity: '90-100', basis: 'best', rest: '4min', purpose: t('الوثب تحت ظروف المسابقة من ٩٠٪ لحد ١٠٠٪ من الرقم', 'Jump under competition conditions from 90% up to 100% of PB'), component: 'technique', note: t('ابدأ من ارتفاع البداية في المسابقة؛ ٨-١٠ وثبات كحد أقصى', 'Start at the competition opening height; 8-10 jumps max') },
+          { kind: 'drill', name: t('وثبات اقتراب كامل بتصاعد الارتفاع', 'Full-approach jumps with rising bar'), sets: 1, reps: '8', intensity: '90-100', basis: 'best', rest: '4min', purpose: t('الوثب تحت ظروف المسابقة من ٩٠٪ حتى ١٠٠٪ من الرقم', 'Jump under competition conditions from 90% up to 100% of PB'), component: 'technique', note: t('ابدأ من ارتفاع البداية في المسابقة؛ ٨-١٠ وثبات كحد أقصى', 'Start at the competition opening height; 8-10 jumps max') },
           { kind: 'drill', libId: 'ad_single_leg_pogo_hop', sets: 2, reps: '10/leg', rest: '60s', purpose: t('صلابة كاحل رجل الارتقاء', 'Take-off ankle stiffness'), component: 'power' },
           ...trackCD()
         ]
@@ -566,7 +566,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...trackWU(true),
           { kind: 'run', name: t('ضبط الاقتراب على المسابقة', 'Approach check on the competition apron'), sets: 1, reps: '3', distance: '28m', intensity: '90-95', basis: 'vmax', rest: '3min', restType: 'walk', purpose: t('ضبط العلامات على الأرضية الرسمية', 'Adjust marks on the official surface'), component: 'technique' },
-          { kind: 'drill', name: t('محاولات المسابقة', 'Competition attempts'), sets: 1, reps: '6-12', intensity: '95-100', basis: 'best', rest: '3-10min', purpose: t('أعلى ارتفاع ممكن', 'Clear the highest possible height'), component: 'power', note: t('ارتفاع البداية ≈ ٩٠٪ من الرقم الشخصي؛ ما تعديش ارتفاعات كتير', 'Opening height about 90% of PB; do not waste attempts on many low heights') },
+          { kind: 'drill', name: t('محاولات المسابقة', 'Competition attempts'), sets: 1, reps: '6-12', intensity: '95-100', basis: 'best', rest: '3-10min', purpose: t('أعلى ارتفاع ممكن', 'Clear the highest possible height'), component: 'power', note: t('ارتفاع البداية ≈ ٩٠٪ من الرقم الشخصي؛ ما تعديش ارتفاعات كثير', 'Opening height about 90% of PB; do not waste attempts on many low heights') },
           M('تهدئة وإطالات', 'Cool-down and stretching', { duration: '15min' })
         ]
       }
@@ -605,11 +605,11 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       {
         type: 'spp',
-        goal: t('قوة قصوى بأحمال ٨٥-٩٢٪ ثم تحويلها لقدرة، ورمي بأدوات تقيلة ثم أداة المنافسة والخفيفة.', 'Max strength at 85-92% then conversion to power, throwing heavy implements then competition and light implements.'),
+        goal: t('قوة قصوى بأحمال ٨٥-٩٢٪ ثم تحويلها لقدرة، ورمي بأدوات ثقيلة ثم أداة المنافسة والخفيفة.', 'Max strength at 85-92% then conversion to power, throwing heavy implements then competition and light implements.'),
         components: ['max_strength', 'power', 'technique', 'speed'],
         blocks: [
           {
-            name: t('بلوك ٣ — قوة قصوى وأداة تقيلة', 'Block 3 — Max strength & heavy implement'),
+            name: t('بلوك ٣ — قوة قصوى وأداة ثقيلة', 'Block 3 — Max strength & heavy implement'),
             goal: t('سكوات وبنش ٨٥-٩٠٪، ورميات كاملة بجلة أتقل ٠.٥-١.٥ كجم.', 'Squat and bench at 85-90%, full throws with a shot 0.5-1.5 kg heavier.'),
             components: ['max_strength', 'technique', 'power'],
             loads: [7, 8, 9, 4], weekTypes: ['load', 'load', 'shock', 'deload'],
@@ -626,7 +626,7 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       {
         type: 'precomp',
-        goal: t('إعادة الاختبار ومسابقات تجريبية، والحجم بينزل والشدة بتطلع.', 'Retest and control competitions, volume falling and intensity rising.'),
+        goal: t('إعادة الاختبار ومسابقات تجريبية، والحجم ينزل والشدة بتطلع.', 'Retest and control competitions, volume falling and intensity rising.'),
         components: ['power', 'technique', 'mental'],
         blocks: [
           {
@@ -693,13 +693,13 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       sp_tech: {
         title: t('تكنيك: تدريبات الزحف / الدوران ورمي من الثبات', 'Technique: glide / rotation drills & standing puts'),
-        goal: t('ثبات وضع القوة، ترتيب الحركة (رجل ← حوض ← جذع ← دراع) وحجم رمي عالي بشدة متوسطة.', 'Stable power position, correct sequencing (leg - hip - trunk - arm) and high throw volume at moderate intensity.'),
+        goal: t('ثبات وضع القوة، ترتيب الحركة (رجل ← حوض ← جذع ← ذراع) وحجم رمي عالي بشدة متوسطة.', 'Stable power position, correct sequencing (leg - hip - trunk - arm) and high throw volume at moderate intensity.'),
         components: ['technique', 'coordination', 'power'],
         rpe: 6, duration: 90,
         items: [
           ...throwWU(),
-          { kind: 'drill', name: t('رمي من الثبات (وضع القوة)', 'Standing puts (power position)'), sets: 2, reps: '8', intensity: '85-90', basis: 'best', rest: '90s', purpose: t('ترتيب الحركة من الرجل اليمين للحوض ثم الدراع', 'Sequencing from drive leg through hip to arm'), component: 'technique', note: t('بأداة المنافسة', 'With the competition shot') },
-          { kind: 'drill', name: t('زحف: تمرين A والزحف على الخط / دوران: جنوب أفريقي ونصف لفة', 'Glide: A-drill and line glides / Rotation: South African and half-turn drills'), sets: 3, reps: '6', rest: '90s', purpose: t('دخول وضع القوة متوازن والرجل الشمال بتنزل بسرعة', 'Balanced arrival in the power position with a fast left-foot plant'), component: 'technique', note: t('اختار حسب تكنيك اللاعب؛ نص الرميات بدون إطلاق', 'Choose by athlete technique; half of reps without release') },
+          { kind: 'drill', name: t('رمي من الثبات (وضع القوة)', 'Standing puts (power position)'), sets: 2, reps: '8', intensity: '85-90', basis: 'best', rest: '90s', purpose: t('ترتيب الحركة من الرجل اليمين للحوض ثم الذراع', 'Sequencing from drive leg through hip to arm'), component: 'technique', note: t('بأداة المنافسة', 'With the competition shot') },
+          { kind: 'drill', name: t('زحف: تمرين A والزحف على الخط / دوران: جنوب أفريقي ونصف لفة', 'Glide: A-drill and line glides / Rotation: South African and half-turn drills'), sets: 3, reps: '6', rest: '90s', purpose: t('دخول وضع القوة متوازن والرجل الشمال تنزل بسرعة', 'Balanced arrival in the power position with a fast left-foot plant'), component: 'technique', note: t('اختار حسب تكنيك اللاعب؛ نصف الرميات بدون إطلاق', 'Choose by athlete technique; half of reps without release') },
           { kind: 'drill', name: t('رميات كاملة بشدة متوسطة', 'Full throws at moderate intensity'), sets: 1, reps: '15', intensity: '85-90', basis: 'best', rest: '2min', purpose: t('تثبيت الإيقاع الكامل بدون ضغط', 'Stabilise the full rhythm without strain'), component: 'technique', note: t('فيديو لكل ٥ رميات', 'Video every 5 throws') },
           { kind: 'strength', libId: 'ex_band_external_rotation', sets: 2, reps: '15', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('صحة الكتف والتوازن العضلي', 'Shoulder health and muscle balance'), component: 'prevention' },
           ml('ex_shoulder_stretch', { sets: 2, duration: '30s' }),
@@ -707,15 +707,15 @@ export const PLAN_TEMPLATES_FIELD = [
         ]
       },
       sp_throw_heavy: {
-        title: t('رمي بالأداة التقيلة', 'Heavy implement throwing'),
+        title: t('رمي بالأداة الثقيلة', 'Heavy implement throwing'),
         goal: t('قوة خاصة: رميات كاملة بجلة أتقل (رجال ٨-٩ كجم، سيدات ٥ كجم) بدون ما التكنيك يبوظ.', 'Special strength: full throws with a heavier shot (men 8-9 kg, women 5 kg) without technique breakdown.'),
         components: ['power', 'max_strength', 'technique'],
         rpe: 8, duration: 90,
         items: [
           ...throwWU(),
           { kind: 'drill', name: t('رميات من الثبات بأداة المنافسة (تسخين)', 'Standing puts with competition shot (build-up)'), sets: 1, reps: '6', intensity: '85', basis: 'best', rest: '90s', purpose: t('تسخين خاص وإحساس بالإيقاع', 'Specific warm-up and rhythm feel'), component: 'technique' },
-          { kind: 'drill', name: t('رميات من الثبات بالأداة التقيلة', 'Standing puts with the heavy shot'), sets: 2, reps: '5', intensity: '8', basis: 'rpe', rest: '2min', purpose: t('قوة خاصة لوضع القوة', 'Special strength for the power position'), component: 'max_strength' },
-          { kind: 'drill', name: t('رميات كاملة بالأداة التقيلة', 'Full throws with the heavy shot'), sets: 1, reps: '15', intensity: '8-9', basis: 'rpe', rest: '3min', purpose: t('قوة خاصة بالإيقاع الكامل', 'Special strength within the full rhythm'), component: 'power', note: t('المسافة المتوقعة ≈ ٩٠٪ من رقمك بأداة المنافسة؛ وقف لو التكنيك وقع', 'Expected distance about 90% of your competition-shot PB; stop if technique breaks down') },
+          { kind: 'drill', name: t('رميات من الثبات بالأداة الثقيلة', 'Standing puts with the heavy shot'), sets: 2, reps: '5', intensity: '8', basis: 'rpe', rest: '2min', purpose: t('قوة خاصة لوضع القوة', 'Special strength for the power position'), component: 'max_strength' },
+          { kind: 'drill', name: t('رميات كاملة بالأداة الثقيلة', 'Full throws with the heavy shot'), sets: 1, reps: '15', intensity: '8-9', basis: 'rpe', rest: '3min', purpose: t('قوة خاصة بالإيقاع الكامل', 'Special strength within the full rhythm'), component: 'power', note: t('المسافة المتوقعة ≈ ٩٠٪ من رقمك بأداة المنافسة؛ وقف لو التكنيك وقع', 'Expected distance about 90% of your competition-shot PB; stop if technique breaks down') },
           { kind: 'drill', name: t('رميات كاملة بأداة المنافسة (تباين)', 'Full throws with competition shot (contrast)'), sets: 1, reps: '5', intensity: '92-95', basis: 'best', rest: '3min', purpose: t('نقل القوة الخاصة للأداة الرسمية', 'Transfer special strength back to the official implement'), component: 'power' },
           ml('ex_shoulder_stretch', { sets: 2, duration: '30s' }),
           ml('ad_open_book', { sets: 2, reps: '8/side' })
@@ -729,7 +729,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...throwWU(),
           { kind: 'drill', name: t('رميات من الثبات ونصف دوران (تسخين)', 'Standing and half-turn puts (build-up)'), sets: 1, reps: '6', intensity: '85-90', basis: 'best', rest: '90s', purpose: t('تسخين خاص تدريجي', 'Progressive specific warm-up'), component: 'technique' },
-          { kind: 'drill', name: t('رميات كاملة بأداة المنافسة', 'Full throws with the competition shot'), sets: 2, reps: '6', intensity: '95-100', basis: 'best', rest: '3min', purpose: t('أقصى سرعة إطلاق بتكنيك ثابت', 'Maximal release speed with stable technique'), component: 'power', note: t('المجموعة الثانية: ٦ رميات "مسابقة" بترتيب محاولات حقيقي وراحة ٥ دقايق', 'Second set: 6 "competition" throws in real round order with 5 min rest') },
+          { kind: 'drill', name: t('رميات كاملة بأداة المنافسة', 'Full throws with the competition shot'), sets: 2, reps: '6', intensity: '95-100', basis: 'best', rest: '3min', purpose: t('أقصى سرعة إطلاق بتكنيك ثابت', 'Maximal release speed with stable technique'), component: 'power', note: t('المجموعة الثانية: ٦ رميات "مسابقة" بترتيب محاولات حقيقي وراحة ٥ دقائق', 'Second set: 6 "competition" throws in real round order with 5 min rest') },
           { kind: 'drill', libId: 'ad_medicine_ball_rotational_throw', sets: 3, reps: '4/side', rest: '90s', purpose: t('قدرة دورانية للجذع', 'Rotational trunk power'), component: 'power', note: t('كرة ٤-٥ كجم على الحائط', '4-5 kg ball against a wall') },
           ml('ex_shoulder_stretch', { sets: 2, duration: '30s' }),
           ml('ad_open_book', { sets: 2, reps: '8/side' })
@@ -757,7 +757,7 @@ export const PLAN_TEMPLATES_FIELD = [
           ...throwWU(),
           { kind: 'drill', libId: 'ad_medicine_ball_overhead_backward_throw', sets: 4, reps: '5', rest: '90s', purpose: t('قدرة الامتداد الكلي', 'Total-body extension power'), component: 'power', note: t('كرة ٥-٧ كجم', '5-7 kg ball') },
           { kind: 'drill', libId: 'ad_medicine_ball_rotational_throw', sets: 4, reps: '5/side', rest: '90s', purpose: t('قدرة الجذع الدورانية', 'Rotational trunk power'), component: 'power' },
-          { kind: 'drill', libId: 'ad_medicine_ball_chest_pass', sets: 3, reps: '6', rest: '60s', purpose: t('سرعة دفع الدراعين', 'Arm push speed'), component: 'power', note: t('من وضع الرمي، كرة ٣-٤ كجم', 'From the throwing stance, 3-4 kg ball') },
+          { kind: 'drill', libId: 'ad_medicine_ball_chest_pass', sets: 3, reps: '6', rest: '60s', purpose: t('سرعة دفع الذراعين', 'Arm push speed'), component: 'power', note: t('من وضع الرمي، كرة ٣-٤ كجم', 'From the throwing stance, 3-4 kg ball') },
           { kind: 'drill', libId: 'ad_broad_jump', sets: 4, reps: '3', rest: '90s', purpose: t('قدرة الرجلين', 'Leg power'), component: 'power' },
           { kind: 'run', libId: 'dr_sprint_accel', sets: 1, reps: '5', distance: '20m', intensity: '95', basis: 'vmax', rest: '2min', restType: 'walk', purpose: t('سرعة وقدرة عامة', 'General speed and power'), component: 'acceleration' },
           ...gymCD()
@@ -802,7 +802,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...gymWU(),
           { kind: 'strength', libId: 'ad_power_snatch', sets: 4, reps: '2', intensity: '75-80', basis: '1rm', rest: '3min', purpose: t('سرعة الامتداد الثلاثي', 'Triple-extension speed'), component: 'power' },
-          { kind: 'strength', libId: 'ad_hang_power_clean', sets: 4, reps: '2', intensity: '80-85', basis: '1rm', rest: '3min', purpose: t('قدرة من التعليق (زي مسار الرمية)', 'Power from the hang, similar to the throw path'), component: 'power' },
+          { kind: 'strength', libId: 'ad_hang_power_clean', sets: 4, reps: '2', intensity: '80-85', basis: '1rm', rest: '3min', purpose: t('قدرة من التعليق (مثل مسار الرمية)', 'Power from the hang, similar to the throw path'), component: 'power' },
           { kind: 'strength', libId: 'ex_barbell_bench_press', sets: 3, reps: '3', intensity: '60', basis: '1rm', tempo: '1-0-X-0', rest: '2min', purpose: t('بنش سريع (سرعة البار عالية)', 'Speed bench (high bar velocity)'), component: 'speed', note: t('كل مجموعة يليها ٣ دفعات صدر بالكرة الطبية', 'Each set followed by 3 med-ball chest passes') },
           { kind: 'strength', libId: 'ad_back_squat_to_jump_squat_contrast', sets: 3, reps: '2+3', intensity: '87', basis: '1rm', tempo: '2-0-X-0', rest: '4min', purpose: t('تنشيط ثم وثب انفجاري', 'Potentiate then jump explosively'), component: 'power' },
           ...gymCD()
@@ -828,7 +828,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...throwWU(),
           { kind: 'drill', name: t('رميات الإحماء في الدائرة', 'Warm-up throws in the circle'), sets: 1, reps: '4-6', intensity: '90-95', basis: 'best', rest: '2min', purpose: t('ضبط الإيقاع على الدائرة الرسمية', 'Adjust rhythm to the official circle'), component: 'technique' },
-          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أحسن رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('المحاولة الأولى رمية آمنة ٩٥٪ للتأهل', 'First attempt a safe 95% throw to qualify') },
+          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أفضل رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('المحاولة الأولى رمية آمنة ٩٥٪ للتأهل', 'First attempt a safe 95% throw to qualify') },
           M('تهدئة وإطالات', 'Cool-down and stretching', { duration: '15min' })
         ]
       }
@@ -939,7 +939,7 @@ export const PLAN_TEMPLATES_FIELD = [
           ...throwWU(),
           { kind: 'run', libId: 'ad_30_m_sprint_test', sets: 1, reps: '2', distance: '30m', intensity: '100', basis: 'vmax', rest: '5min', restType: 'walk', purpose: t('قياس التسارع', 'Measure acceleration'), component: 'acceleration' },
           { kind: 'drill', libId: 'ad_standing_broad_jump_test', sets: 1, reps: '3', rest: '2min', purpose: t('قياس قدرة الرجلين', 'Measure leg power'), component: 'power' },
-          { kind: 'drill', name: t('رمية كرة طبية ٢ كجم من فوق الراس للأمام (من الثبات)', 'Standing forward overhead throw, 2 kg med ball'), sets: 1, reps: '3', rest: '2min', purpose: t('قياس القدرة الخاصة لحركة الرمي', 'Measure throwing-specific power'), component: 'power' },
+          { kind: 'drill', name: t('رمية كرة طبية ٢ كجم من فوق الرأس للأمام (من الثبات)', 'Standing forward overhead throw, 2 kg med ball'), sets: 1, reps: '3', rest: '2min', purpose: t('قياس القدرة الخاصة لحركة الرمي', 'Measure throwing-specific power'), component: 'power' },
           { kind: 'drill', libId: 'ad_medicine_ball_overhead_backward_throw', sets: 1, reps: '3', rest: '2min', purpose: t('قياس قدرة الامتداد الكلي (٣ كجم)', 'Measure total-body extension power (3 kg)'), component: 'power' },
           { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 1, reps: '5', intensity: '8-9', basis: 'rpe', tempo: '2-0-X-0', rest: '4min', purpose: t('الوصول لـ 5RM سكوات', 'Work up to a 5RM squat'), component: 'strength', note: t('1RM تقديري = 5RM × 1.15', 'Estimated 1RM = 5RM x 1.15') },
           { kind: 'strength', libId: 'ex_pullup', sets: 1, reps: 'max', intensity: '10', basis: 'rpe', rest: '3min', purpose: t('قوة السحب والتوازن العضلي للكتف', 'Pulling strength and shoulder balance'), component: 'strength' },
@@ -962,12 +962,12 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       jv_throw_tech: {
         title: t('رمي بأدوات خفيفة وتكنيك', 'Light implement & technique throwing'),
-        goal: t('حجم رمي عالي بأدوات خفيفة (كور ٣٠٠-٥٠٠جم ورمح أخف) لتحسين مسار الدراع وسرعة الإطلاق.', 'High throwing volume with light implements (300-500 g balls and a lighter javelin) to improve arm path and release speed.'),
+        goal: t('حجم رمي عالي بأدوات خفيفة (كور ٣٠٠-٥٠٠جم ورمح أخف) لتحسين مسار الذراع وسرعة الإطلاق.', 'High throwing volume with light implements (300-500 g balls and a lighter javelin) to improve arm path and release speed.'),
         components: ['technique', 'speed', 'coordination'],
         rpe: 6, duration: 85,
         items: [
           ...throwWU(),
-          { kind: 'drill', name: t('رمي كور خفيفة (٣٠٠-٥٠٠جم) على الحائط والملعب', 'Light ball throws (300-500 g) against a wall and in the field'), sets: 3, reps: '10', rest: '60s', purpose: t('مسار الدراع العالي والكوع فوق الكتف', 'High arm path with the elbow above the shoulder'), component: 'technique' },
+          { kind: 'drill', name: t('رمي كور خفيفة (٣٠٠-٥٠٠جم) على الحائط والملعب', 'Light ball throws (300-500 g) against a wall and in the field'), sets: 3, reps: '10', rest: '60s', purpose: t('مسار الذراع العالي والكوع فوق الكتف', 'High arm path with the elbow above the shoulder'), component: 'technique' },
           { kind: 'drill', name: t('رمي من الثبات بالرمح (غرس في الأرض)', 'Standing javelin throws (stick into the ground)'), sets: 2, reps: '6', rest: '60s', purpose: t('خط الشد من القدم للرمح وتوجيه طرف الرمح', 'Force line from foot to javelin and tip alignment'), component: 'technique' },
           { kind: 'drill', name: t('رمي من ٣ خطوات بالرمح الخفيف', '3-stride throws with a light javelin'), sets: 1, reps: '10', intensity: '85-90', basis: 'best', rest: '90s', purpose: t('ربط خطوة الارتكاز بالإطلاق بسرعة', 'Link the block step and release at speed'), component: 'speed', note: t('رجال ٦٠٠-٧٠٠جم، سيدات ٤٠٠-٥٠٠جم', 'Men 600-700 g, women 400-500 g') },
           { kind: 'drill', name: t('رمي من ٥ خطوات أو اقتراب كامل بأداة المنافسة', '5-stride or full-approach throws with the competition javelin'), sets: 1, reps: '8', intensity: '90-95', basis: 'best', rest: '3min', purpose: t('نقل التكنيك لأداة المنافسة', 'Transfer technique to the competition javelin'), component: 'technique', note: t('في الإعداد العام من ٥ خطوات فقط؛ وقف فورًا لو فيه ألم في الكوع', 'In GPP from 5 strides only; stop immediately if there is elbow pain') },
@@ -976,14 +976,14 @@ export const PLAN_TEMPLATES_FIELD = [
         ]
       },
       jv_throw_heavy: {
-        title: t('رمي بأدوات تقيلة (قوة خاصة)', 'Heavy implement throwing (special strength)'),
-        goal: t('قوة خاصة لسلسلة الرمي بكور تقيلة ورمح أتقل مع حجم محسوب لحماية الكوع.', 'Special strength for the throwing chain with heavy balls and a heavier javelin, with controlled volume to protect the elbow.'),
+        title: t('رمي بأدوات ثقيلة (قوة خاصة)', 'Heavy implement throwing (special strength)'),
+        goal: t('قوة خاصة لسلسلة الرمي بكور ثقيلة ورمح أتقل مع حجم محسوب لحماية الكوع.', 'Special strength for the throwing chain with heavy balls and a heavier javelin, with controlled volume to protect the elbow.'),
         components: ['power', 'max_strength', 'technique'],
         rpe: 7, duration: 80,
         items: [
           ...throwWU(),
-          { kind: 'drill', name: t('رمي كرة طبية ٢-٣ كجم من فوق الراس (ركوع ثم وقوف)', 'Overhead med-ball throws 2-3 kg (kneeling, then standing)'), sets: 3, reps: '6', rest: '90s', purpose: t('قوة الجذع والكتف في وضع القوس (البو)', 'Trunk and shoulder strength in the bow position'), component: 'power' },
-          { kind: 'drill', name: t('رمي كور تقيلة ١-٢ كجم من ٣ خطوات', 'Heavy ball throws 1-2 kg from 3 strides'), sets: 2, reps: '6', rest: '2min', purpose: t('قوة خاصة بنفس مسار الرمي', 'Special strength along the throwing path'), component: 'max_strength' },
+          { kind: 'drill', name: t('رمي كرة طبية ٢-٣ كجم من فوق الرأس (ركوع ثم وقوف)', 'Overhead med-ball throws 2-3 kg (kneeling, then standing)'), sets: 3, reps: '6', rest: '90s', purpose: t('قوة الجذع والكتف في وضع القوس (البو)', 'Trunk and shoulder strength in the bow position'), component: 'power' },
+          { kind: 'drill', name: t('رمي كور ثقيلة ١-٢ كجم من ٣ خطوات', 'Heavy ball throws 1-2 kg from 3 strides'), sets: 2, reps: '6', rest: '2min', purpose: t('قوة خاصة بنفس مسار الرمي', 'Special strength along the throwing path'), component: 'max_strength' },
           { kind: 'drill', name: t('رمي رمح أتقل من ٥ خطوات', 'Heavier javelin throws from 5 strides'), sets: 1, reps: '8', intensity: '8', basis: 'rpe', rest: '2min', purpose: t('قوة خاصة بالحفاظ على التكنيك', 'Special strength while preserving technique'), component: 'power', note: t('رجال ٩٠٠-١٠٠٠جم، سيدات ٧٠٠جم', 'Men 900-1000 g, women 700 g') },
           { kind: 'strength', libId: 'ex_face_pull', sets: 3, reps: '15', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('توازن الكتف الخلفي ولوح الكتف', 'Posterior shoulder and scapular balance'), component: 'prevention' },
           ml('ad_sleeper_stretch', { sets: 2, duration: '30s' }),
@@ -998,7 +998,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...throwWU(),
           { kind: 'drill', libId: 'ad_medicine_ball_rotational_throw', sets: 4, reps: '5/side', rest: '60s', purpose: t('قدرة دورانية للجذع', 'Rotational trunk power'), component: 'power', note: t('كرة ٣-٤ كجم', '3-4 kg ball') },
-          { kind: 'drill', libId: 'ad_medicine_ball_soccer_throw', sets: 3, reps: '6', rest: '60s', purpose: t('قوة القوس (جذع وكتف) زي وضع الرمية', 'Bow-position strength (trunk and shoulder) as in the throw'), component: 'power' },
+          { kind: 'drill', libId: 'ad_medicine_ball_soccer_throw', sets: 3, reps: '6', rest: '60s', purpose: t('قوة القوس (جذع وكتف) مثل وضع الرمية', 'Bow-position strength (trunk and shoulder) as in the throw'), component: 'power' },
           { kind: 'strength', libId: 'ad_landmine_rotation', sets: 3, reps: '8/side', intensity: '2', basis: 'rir', tempo: '1-0-1-0', rest: '60s', purpose: t('نقل القوة من الحوض للكتف', 'Force transfer from hips to shoulders'), component: 'core' },
           { kind: 'strength', libId: 'wg_pallof_press', sets: 3, reps: '10/side', intensity: '7', basis: 'rpe', tempo: '1-2-1-0', rest: '45s', purpose: t('ثبات ضد الدوران', 'Anti-rotation stability'), component: 'core' },
           { kind: 'strength', libId: 'wg_prone_y_raise', sets: 2, reps: '12', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('قوة أسفل الترابيس وثبات لوح الكتف', 'Lower-trap strength and scapular stability'), component: 'prevention' },
@@ -1016,7 +1016,7 @@ export const PLAN_TEMPLATES_FIELD = [
           { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 4, reps: '6', intensity: '70-75', basis: '1rm', tempo: '3-0-1-0', rest: '3min', purpose: t('قوة الرجلين', 'Leg strength'), component: 'strength' },
           { kind: 'strength', libId: 'ad_hang_power_clean', sets: 4, reps: '3', intensity: '65-70', basis: '1rm', rest: '2min', purpose: t('تعلم الامتداد الثلاثي', 'Learn triple extension'), component: 'power' },
           { kind: 'strength', libId: 'ex_pullup', sets: 4, reps: '6-8', intensity: '2', basis: 'rir', tempo: '2-0-1-0', rest: '2min', purpose: t('قوة السحب', 'Pulling strength'), component: 'strength' },
-          { kind: 'strength', libId: 'ek_dumbbell_bent_arm_pullover', sets: 3, reps: '10', intensity: '3', basis: 'rir', tempo: '3-1-1-0', rest: '90s', purpose: t('قوة اللاتس والصدر بمدى حركي زي الرمية', 'Lat and chest strength through a throwing-like range'), component: 'strength' },
+          { kind: 'strength', libId: 'ek_dumbbell_bent_arm_pullover', sets: 3, reps: '10', intensity: '3', basis: 'rir', tempo: '3-1-1-0', rest: '90s', purpose: t('قوة اللاتس والصدر بمدى حركي مثل الرمية', 'Lat and chest strength through a throwing-like range'), component: 'strength' },
           { kind: 'strength', libId: 'ex_bulgarian_split_squat', sets: 3, reps: '8/leg', intensity: '2', basis: 'rir', tempo: '2-0-1-0', rest: '90s', purpose: t('قوة رجل الارتكاز', 'Block-leg strength'), component: 'strength' },
           { kind: 'strength', libId: 'ex_band_external_rotation', sets: 3, reps: '15', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('وقاية الكتف', 'Shoulder prehab'), component: 'prevention' },
           ...gymCD()
@@ -1030,7 +1030,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...gymWU(),
           { kind: 'strength', libId: 'ad_power_clean', sets: 4, reps: '3', intensity: '75-80', basis: '1rm', rest: '3min', purpose: t('قدرة قصوى', 'Maximal power'), component: 'power' },
-          { kind: 'strength', libId: 'ad_power_snatch', sets: 3, reps: '2', intensity: '70-75', basis: '1rm', rest: '2min', purpose: t('سرعة وامتداد كامل للجسم فوق الراس', 'Speed and full overhead extension'), component: 'power' },
+          { kind: 'strength', libId: 'ad_power_snatch', sets: 3, reps: '2', intensity: '70-75', basis: '1rm', rest: '2min', purpose: t('سرعة وامتداد كامل للجسم فوق الرأس', 'Speed and full overhead extension'), component: 'power' },
           { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 4, reps: '4', intensity: '80-85', basis: '1rm', tempo: '2-0-X-0', rest: '3min', purpose: t('قوة قصوى للرجلين', 'Maximal leg strength'), component: 'max_strength' },
           { kind: 'drill', libId: 'ad_broad_jump', sets: 3, reps: '3', rest: '90s', purpose: t('قدرة الرجلين', 'Leg power'), component: 'power' },
           { kind: 'strength', libId: 'ad_side_lying_external_rotation', sets: 2, reps: '12', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('وقاية الكتف', 'Shoulder prehab'), component: 'prevention' },
@@ -1045,7 +1045,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           ...throwWU(),
           { kind: 'drill', name: t('رميات إحماء متدرجة (٣ خطوات ثم اقتراب كامل)', 'Progressive warm-up throws (3 strides, then full approach)'), sets: 1, reps: '5', intensity: '85-95', basis: 'best', rest: '2min', purpose: t('ضبط العلامات والإيقاع', 'Adjust marks and rhythm'), component: 'technique' },
-          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أحسن رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('خلّي الكتف دافي بين الجولات بالأستك', 'Keep the shoulder warm between rounds with a band') },
+          { kind: 'drill', name: t('محاولات المسابقة (٣ + ٣)', 'Competition attempts (3 + 3)'), sets: 1, reps: '6', intensity: '100', basis: 'best', rest: '8-15min', purpose: t('أفضل رمية في المسابقة', 'Best throw of the competition'), component: 'power', note: t('اجعل الكتف دافي بين الجولات بالأستك', 'Keep the shoulder warm between rounds with a band') },
           M('تهدئة وإطالات الكتف', 'Cool-down and shoulder stretching', { duration: '15min' })
         ]
       }
@@ -1057,7 +1057,7 @@ export const PLAN_TEMPLATES_FIELD = [
     sport: 'cycling',
     level: 'intermediate',
     title: t('دراجات طريق — متوسط (١٤ أسبوع مبني على FTP)', 'Road cycling — intermediate (14-week FTP-based plan)'),
-    goal: t('رفع الـFTP بنسبة ٥-٨٪ وتحسين القدرة على تكرار الهجمات فوق العتبة، للوصول لسباق الطريق الهدف في أحسن حالة.', 'Raise FTP by 5-8% and improve repeatability above threshold to arrive at the target road race in peak form.'),
+    goal: t('رفع الـFTP بنسبة ٥-٨٪ وتحسين القدرة على تكرار الهجمات فوق العتبة، للوصول لسباق الطريق الهدف في أفضل حالة.', 'Raise FTP by 5-8% and improve repeatability above threshold to arrive at the target road race in peak form.'),
     components: ['aerobic', 'threshold', 'vo2max', 'muscular_endurance', 'strength'],
     sessionsPerWeek: 5,
     periods: [
@@ -1089,7 +1089,7 @@ export const PLAN_TEMPLATES_FIELD = [
         blocks: [
           {
             name: t('بلوك ٣ — عتبة وVO2', 'Block 3 — Threshold & VO2'),
-            goal: t('عتبة من ٢×١٢ لـ ٢×٢٠ دقيقة و٥×٤ دقايق على ١١٠-١٢٠٪ FTP.', 'Threshold from 2x12 to 2x20 min and 5x4 min at 110-120% FTP.'),
+            goal: t('عتبة من ٢×١٢ لـ ٢×٢٠ دقيقة و٥×٤ دقائق على ١١٠-١٢٠٪ FTP.', 'Threshold from 2x12 to 2x20 min and 5x4 min at 110-120% FTP.'),
             components: ['threshold', 'vo2max', 'aerobic'],
             loads: [6, 7, 8], weekTypes: ['load', 'load', 'shock'],
             pattern: ['', 'cy_threshold', 'cy_gym', 'cy_vo2', '', 'cy_endurance', 'cy_recovery']
@@ -1110,7 +1110,7 @@ export const PLAN_TEMPLATES_FIELD = [
         blocks: [
           {
             name: t('بلوك ٥ — محاكاة السباق', 'Block 5 — Race simulation'),
-            goal: t('فترات VO2 قصيرة (٣٠/٣٠)، محاكاة سباق بهجمات، وتغذية زي يوم السباق.', 'Short VO2 intervals (30/30), race simulation with attacks and race-day fuelling practice.'),
+            goal: t('فترات VO2 قصيرة (٣٠/٣٠)، محاكاة سباق بهجمات، وتغذية مثل يوم السباق.', 'Short VO2 intervals (30/30), race simulation with attacks and race-day fuelling practice.'),
             components: ['vo2max', 'anaerobic', 'tactics'],
             loads: [7, 8, 5], weekTypes: ['load', 'shock', 'deload'],
             pattern: ['', 'cy_vo2', 'cy_gym', 'cy_race_sim', '', 'cy_endurance', 'cy_recovery']
@@ -1148,8 +1148,8 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           W('تسخين تدريجي من زون ١ لزون ٣', 'Progressive warm-up Zone 1 to Zone 3', { duration: '15min' }),
           { kind: 'timed', libId: 'ad_bike_cadence_drills', sets: 1, reps: '3', duration: '1min', intensity: '5', basis: 'rpe', rest: '1min', note: t('تدوير ١٠٠-١١٠ دورة/دقيقة', 'Cadence 100-110 rpm'), purpose: t('تنشيط العضلات وتدوير سريع', 'Neuromuscular activation with high cadence'), component: 'coordination' },
-          { kind: 'timed', name: t('مجهود تفريغ ٥ دقايق', '5-minute blow-out effort'), sets: 1, duration: '5min', intensity: '9', basis: 'rpe', rest: '10min', purpose: t('تفريغ الطاقة اللاهوائية عشان الاختبار يقيس العتبة بدقة', 'Deplete anaerobic capacity so the test reflects threshold'), component: 'vo2max' },
-          { kind: 'timed', name: t('اختبار ٢٠ دقيقة بأقصى متوسط ثابت', '20-minute max sustainable effort'), sets: 1, duration: '20min', intensity: '10', basis: 'rpe', purpose: t('تحديد الـFTP ومناطق التدريب', 'Determine FTP and training zones'), component: 'threshold', note: t('ابدأ متحفظ أول ٥ دقايق وزوّد تدريجيًا؛ طريق مستوي أو ترينر', 'Start conservatively for 5 min then build; flat road or trainer') },
+          { kind: 'timed', name: t('مجهود تفريغ ٥ دقائق', '5-minute blow-out effort'), sets: 1, duration: '5min', intensity: '9', basis: 'rpe', rest: '10min', purpose: t('تفريغ الطاقة اللاهوائية عشان الاختبار يقيس العتبة بدقة', 'Deplete anaerobic capacity so the test reflects threshold'), component: 'vo2max' },
+          { kind: 'timed', name: t('اختبار ٢٠ دقيقة بأقصى متوسط ثابت', '20-minute max sustainable effort'), sets: 1, duration: '20min', intensity: '10', basis: 'rpe', purpose: t('تحديد الـFTP ومناطق التدريب', 'Determine FTP and training zones'), component: 'threshold', note: t('ابدأ متحفظ أول ٥ دقائق وزوّد تدريجيًا؛ طريق مستوي أو ترينر', 'Start conservatively for 5 min then build; flat road or trainer') },
           M('تهدئة سهلة زون ١', 'Easy cool-down Zone 1', { duration: '10min' })
         ]
       },
@@ -1195,8 +1195,8 @@ export const PLAN_TEMPLATES_FIELD = [
         components: ['threshold', 'muscular_endurance', 'aerobic'],
         rpe: 7, duration: 90,
         items: [
-          W('تسخين تدريجي + ٣ تسارعات ١٠ ثواني', 'Progressive warm-up + 3 x 10 s spin-ups', { duration: '15min' }),
-          { kind: 'timed', name: t('فترات سويت سبوت', 'Sweet spot intervals'), sets: 1, reps: '3', duration: '12-15min', intensity: '88-94% FTP', basis: 'watts', rest: '5min', purpose: t('رفع العتبة وتحمل العضلات', 'Raise threshold and muscular endurance'), component: 'threshold', note: t('الأسبوع الأول ٣×١٠، يزيد لحد ٣×١٥ أو ٢×٢٠. تدوير ٨٥-٩٥', 'Week 1: 3x10, progress to 3x15 or 2x20. Cadence 85-95') },
+          W('تسخين تدريجي + ٣ تسارعات ١٠ ثوانٍ', 'Progressive warm-up + 3 x 10 s spin-ups', { duration: '15min' }),
+          { kind: 'timed', name: t('فترات سويت سبوت', 'Sweet spot intervals'), sets: 1, reps: '3', duration: '12-15min', intensity: '88-94% FTP', basis: 'watts', rest: '5min', purpose: t('رفع العتبة وتحمل العضلات', 'Raise threshold and muscular endurance'), component: 'threshold', note: t('الأسبوع الأول ٣×١٠، يزيد حتى ٣×١٥ أو ٢×٢٠. تدوير ٨٥-٩٥', 'Week 1: 3x10, progress to 3x15 or 2x20. Cadence 85-95') },
           { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '20min', intensity: 'Z2', basis: 'hr', purpose: t('حجم هوائي بعد الفترات', 'Aerobic volume after the intervals'), component: 'aerobic' },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
@@ -1208,8 +1208,8 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 8, duration: 90,
         items: [
           W('تسخين تدريجي + ٣×١ دقيقة على ١٠٥٪', 'Progressive warm-up + 3 x 1 min at 105%', { duration: '20min' }),
-          { kind: 'timed', name: t('فترات عتبة', 'Threshold intervals'), sets: 1, reps: '2', duration: '12-20min', intensity: '95-100% FTP', basis: 'watts', rest: '6min', purpose: t('رفع الـFTP', 'Raise FTP'), component: 'threshold', note: t('يبدأ ٢×١٢ ويزيد ٤ دقايق كل أسبوع لحد ٢×٢٠', 'Start 2x12, add 4 min per week up to 2x20') },
-          { kind: 'timed', name: t('أوفر-أندر (٢ دقيقة ٩٥٪ / ١ دقيقة ١٠٥٪)', 'Over-unders (2 min 95% / 1 min 105%)'), sets: 1, reps: '1', duration: '9min', intensity: '95-105% FTP', basis: 'watts', rest: '5min', purpose: t('التعامل مع اللاكتيك حوالين العتبة زي الطلعات', 'Clear lactate around threshold, as on climbs'), component: 'threshold' },
+          { kind: 'timed', name: t('فترات عتبة', 'Threshold intervals'), sets: 1, reps: '2', duration: '12-20min', intensity: '95-100% FTP', basis: 'watts', rest: '6min', purpose: t('رفع الـFTP', 'Raise FTP'), component: 'threshold', note: t('يبدأ ٢×١٢ ويزيد ٤ دقائق كل أسبوع حتى ٢×٢٠', 'Start 2x12, add 4 min per week up to 2x20') },
+          { kind: 'timed', name: t('أوفر-أندر (٢ دقيقة ٩٥٪ / ١ دقيقة ١٠٥٪)', 'Over-unders (2 min 95% / 1 min 105%)'), sets: 1, reps: '1', duration: '9min', intensity: '95-105% FTP', basis: 'watts', rest: '5min', purpose: t('التعامل مع اللاكتيك حول العتبة مثل الطلعات', 'Clear lactate around threshold, as on climbs'), component: 'threshold' },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
       },
@@ -1220,7 +1220,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 9, duration: 80,
         items: [
           W('تسخين تدريجي + ٢×٣٠ث سريع', 'Progressive warm-up + 2 x 30 s fast', { duration: '20min' }),
-          { kind: 'timed', name: t('فترات ٤ دقايق VO2', '4-minute VO2 intervals'), sets: 1, reps: '5', duration: '4min', intensity: '110-120% FTP', basis: 'watts', rest: '4min', purpose: t('وقت أطول قرب الـVO2max', 'Accumulate time near VO2max'), component: 'vo2max', note: t('في التهدئة: ٣ فترات بس بنفس الشدة', 'Taper weeks: only 3 reps at the same intensity') },
+          { kind: 'timed', name: t('فترات ٤ دقائق VO2', '4-minute VO2 intervals'), sets: 1, reps: '5', duration: '4min', intensity: '110-120% FTP', basis: 'watts', rest: '4min', purpose: t('وقت أطول قرب الـVO2max', 'Accumulate time near VO2max'), component: 'vo2max', note: t('في التهدئة: ٣ فترات فقط بنفس الشدة', 'Taper weeks: only 3 reps at the same intensity') },
           { kind: 'timed', name: t('٣٠/٣٠ (٣٠ث قوي / ٣٠ث سهل)', '30/30s (30 s hard / 30 s easy)'), sets: 2, reps: '8', duration: '30s', intensity: '120-130% FTP', basis: 'watts', rest: '30s', setRest: '5min', purpose: t('قدرة على تكرار الهجمات', 'Repeat-attack capacity'), component: 'anaerobic', note: t('من بلوك ٥ وطالع', 'From Block 5 onwards') },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
@@ -1232,7 +1232,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 8, duration: 150,
         items: [
           W('تسخين تدريجي', 'Progressive warm-up', { duration: '20min' }),
-          { kind: 'timed', name: t('إيقاع سباق مع هجمات ٢٠ ثانية كل ٥ دقايق', 'Race tempo with 20 s surges every 5 min'), sets: 1, duration: '60min', intensity: '80-90% FTP', basis: 'watts', purpose: t('تحمل التغيرات المفاجئة في الإيقاع', 'Tolerate sudden pace changes'), component: 'tactics', note: t('الهجمات على ١٥٠٪ FTP؛ ممكن في جروب رايد منظم', 'Surges at 150% FTP; can be done in a structured group ride') },
+          { kind: 'timed', name: t('إيقاع سباق مع هجمات ٢٠ ثانية كل ٥ دقائق', 'Race tempo with 20 s surges every 5 min'), sets: 1, duration: '60min', intensity: '80-90% FTP', basis: 'watts', purpose: t('تحمل التغيرات المفاجئة في الإيقاع', 'Tolerate sudden pace changes'), component: 'tactics', note: t('الهجمات على ١٥٠٪ FTP؛ ممكن في جروب رايد منظم', 'Surges at 150% FTP; can be done in a structured group ride') },
           { kind: 'timed', name: t('طلعات بمجهود قوي', 'Hard climbing efforts'), sets: 1, reps: '3', duration: '5min', intensity: '105-110% FTP', basis: 'watts', rest: '5min', purpose: t('محاكاة الطلعات الحاسمة', 'Simulate decisive climbs'), component: 'vo2max' },
           { kind: 'timed', name: t('سبرنت نهاية السباق', 'Finishing sprints'), sets: 1, reps: '3', duration: '15s', intensity: '10', basis: 'rpe', rest: '5min', purpose: t('سبرنت بعد تعب', 'Sprint under fatigue'), component: 'anaerobic' },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '15min' })
@@ -1272,7 +1272,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 9, duration: 180,
         items: [
           W('تسخين: ١٥ دقيقة تدريجي + ٢×١ دقيقة على ١٠٥٪', 'Warm-up: 15 min progressive + 2 x 1 min at 105%', { duration: '20min' }),
-          { kind: 'timed', name: t('سباق الطريق', 'Road race'), sets: 1, duration: '120-150min', intensity: '9', basis: 'rpe', purpose: t('أحسن نتيجة في السباق الهدف', 'Best result in the target race'), component: 'tactics', note: t('وفّر طاقتك في الجروب، ٦٠-٩٠ جم كربوهيدرات في الساعة، واتحرك في آخر ٢٠٪ من السباق', 'Save energy in the bunch, 60-90 g carbs per hour, and make your move in the final 20%') },
+          { kind: 'timed', name: t('سباق الطريق', 'Road race'), sets: 1, duration: '120-150min', intensity: '9', basis: 'rpe', purpose: t('أفضل نتيجة في السباق الهدف', 'Best result in the target race'), component: 'tactics', note: t('وفّر طاقتك في الجروب، ٦٠-٩٠ جم كربوهيدرات في الساعة، واتحرك في آخر ٢٠٪ من السباق', 'Save energy in the bunch, 60-90 g carbs per hour, and make your move in the final 20%') },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
       }
@@ -1284,7 +1284,7 @@ export const PLAN_TEMPLATES_FIELD = [
     sport: 'rowing',
     level: 'advanced',
     title: t('تجديف ٢٠٠٠م — متقدم (موسم ١٦ أسبوع)', 'Rowing 2000m — advanced (16-week season)'),
-    goal: t('تحسين زمن ٢٠٠٠م على الإرج والمية ٢-٤ ثواني عن طريق قاعدة هوائية ضخمة (UT2/UT1)، رفع العتبة (AT)، وتحمل إيقاع السباق (TR) مع قوة وقدرة في الجيم.', 'Improve 2000m erg and water time by 2-4 s through a large aerobic base (UT2/UT1), a higher threshold (AT) and race-rate tolerance (TR), supported by gym strength and power.'),
+    goal: t('تحسين زمن ٢٠٠٠م على الإرج والمية ٢-٤ ثوانٍ عن طريق قاعدة هوائية ضخمة (UT2/UT1)، رفع العتبة (AT)، وتحمل إيقاع السباق (TR) مع قوة وقدرة في الجيم.', 'Improve 2000m erg and water time by 2-4 s through a large aerobic base (UT2/UT1), a higher threshold (AT) and race-rate tolerance (TR), supported by gym strength and power.'),
     components: ['aerobic', 'threshold', 'vo2max', 'strength', 'power'],
     sessionsPerWeek: 7,
     periods: [
@@ -1351,7 +1351,7 @@ export const PLAN_TEMPLATES_FIELD = [
         blocks: [
           {
             name: t('بلوك ٦ — سباقات', 'Block 6 — Racing'),
-            goal: t('سباق آخر كل أسبوع وقطعة سرعة سباق واحدة في النص.', 'A race at the end of each week and one race-pace session mid-week.'),
+            goal: t('سباق آخر كل أسبوع وقطعة سرعة سباق واحدة في المنتصف.', 'A race at the end of each week and one race-pace session mid-week.'),
             components: ['tactics', 'vo2max', 'aerobic'],
             loads: [6, 5], weekTypes: ['comp', 'comp'],
             pattern: ['rw_ut2', 'rw_race_pace', 'rw_ut1', 'rw_power', 'rw_ut2', 'rw_primer', 'rw_race']
@@ -1391,9 +1391,9 @@ export const PLAN_TEMPLATES_FIELD = [
         components: ['vo2max', 'anaerobic', 'mental'],
         rpe: 10, duration: 60,
         items: [
-          W('تسخين إرج: ١٠ دقايق UT2 + ٢٠ دقيقة تدريجي', 'Erg warm-up: 10 min UT2 + progressive build', { duration: '20min' }),
+          W('تسخين إرج: ١٠ دقائق UT2 + ٢٠ دقيقة تدريجي', 'Erg warm-up: 10 min UT2 + progressive build', { duration: '20min' }),
           { kind: 'timed', libId: 'ex_rowing_machine', name: t('قطع تنشيط قبل الاختبار', 'Pre-test primers'), sets: 1, reps: '3', distance: '250m', time: '1:33-1:35/500m', intensity: '8', basis: 'rpe', rest: '2min', purpose: t('تجهيز الجسم لإيقاع السباق', 'Prime for race rate'), component: 'vo2max', note: t('إيقاع ٣٢-٣٤', 'Rate 32-34') },
-          { kind: 'timed', libId: 'ex_rowing_machine', name: t('اختبار ٢٠٠٠م', '2000m test'), sets: 1, distance: '2000m', duration: '6:05-6:10', time: '1:32-1:33/500m', intensity: '10', basis: 'rpe', purpose: t('أحسن زمن ٢ كم', 'Best 2k time'), component: 'vo2max', note: t('خطة: بداية ٢٥٠م أسرع ٢-٣ث، ١٢٥٠م ثابت على الهدف، آخر ٥٠٠م زيادة. إيقاع ٣٢-٣٦', 'Plan: first 250m 2-3 s faster, steady 1250m on target, lift the last 500m. Rate 32-36') },
+          { kind: 'timed', libId: 'ex_rowing_machine', name: t('اختبار ٢٠٠٠م', '2000m test'), sets: 1, distance: '2000m', duration: '6:05-6:10', time: '1:32-1:33/500m', intensity: '10', basis: 'rpe', purpose: t('أفضل زمن ٢ كم', 'Best 2k time'), component: 'vo2max', note: t('خطة: بداية ٢٥٠م أسرع ٢-٣ث، ١٢٥٠م ثابت على الهدف، آخر ٥٠٠م زيادة. إيقاع ٣٢-٣٦', 'Plan: first 250m 2-3 s faster, steady 1250m on target, lift the last 500m. Rate 32-36') },
           M('تهدئة إرج سهل ١٠-١٥ دقيقة', 'Easy erg cool-down 10-15 min', { duration: '15min' })
         ]
       },
@@ -1405,7 +1405,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           W('تجديف سهل + تمارين تكنيك (بيك دريل، أذرع فقط، أذرع وجسم)', 'Easy paddle + technique drills (pick drill, arms only, arms and body)', { duration: '10min' }),
           { kind: 'timed', libId: 'ex_rowing_machine', name: t('UT2 متواصل (مية أو إرج)', 'Continuous UT2 (water or erg)'), sets: 1, duration: '60-80min', time: '1:55-2:00/500m', intensity: 'Z2', basis: 'hr', purpose: t('قاعدة هوائية وكفاءة', 'Aerobic base and efficiency'), component: 'aerobic', note: t('إيقاع ١٨-٢٠. السرعة = سرعة ٢ كم + ٢٢-٢٨ث/٥٠٠م', 'Rate 18-20. Split = 2k split + 22-28 s/500m') },
-          { kind: 'drill', name: t('ضربات بتركيز تكنيكي كل ١٠ دقايق', 'Technical focus strokes every 10 min'), sets: 1, reps: '6', duration: '1min', purpose: t('تحسين التوقيت والمسكة والدفع بالرجل', 'Improve timing, catch and leg drive'), component: 'technique' },
+          { kind: 'drill', name: t('ضربات بتركيز تكنيكي كل ١٠ دقائق', 'Technical focus strokes every 10 min'), sets: 1, reps: '6', duration: '1min', purpose: t('تحسين التوقيت والمسكة والدفع بالرجل', 'Improve timing, catch and leg drive'), component: 'technique' },
           ml('ex_hamstring_stretch', { sets: 2, duration: '40s' })
         ]
       },
@@ -1427,7 +1427,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 8, duration: 80,
         items: [
           W('تسخين UT2 + ٣ قطع ٢٥٠م تدريجي', 'UT2 warm-up + 3 x 250m progressive', { duration: '15min' }),
-          { kind: 'timed', libId: 'ex_rowing_machine', name: t('قطع AT', 'AT pieces'), sets: 1, reps: '3', duration: '12min', time: '1:41-1:44/500m', intensity: 'Z4', basis: 'hr', rest: '4min', purpose: t('رفع العتبة', 'Raise threshold'), component: 'threshold', note: t('إيقاع ٢٤-٢٦. سرعة ٢ كم + ٨-١١ث. بديل: ٤×٢٠٠٠م راحة ٥ دقايق', 'Rate 24-26. 2k split + 8-11 s. Alternative: 4 x 2000m, 5 min rest') },
+          { kind: 'timed', libId: 'ex_rowing_machine', name: t('قطع AT', 'AT pieces'), sets: 1, reps: '3', duration: '12min', time: '1:41-1:44/500m', intensity: 'Z4', basis: 'hr', rest: '4min', purpose: t('رفع العتبة', 'Raise threshold'), component: 'threshold', note: t('إيقاع ٢٤-٢٦. سرعة ٢ كم + ٨-١١ث. بديل: ٤×٢٠٠٠م راحة ٥ دقائق', 'Rate 24-26. 2k split + 8-11 s. Alternative: 4 x 2000m, 5 min rest') },
           { kind: 'timed', libId: 'ex_rowing_machine', name: t('UT2 سهل بعد القطع', 'Easy UT2 after the pieces'), sets: 1, duration: '15min', intensity: 'Z2', basis: 'hr', purpose: t('استشفاء نشط وحجم هوائي', 'Active recovery and aerobic volume'), component: 'aerobic' },
           M('تهدئة وإطالات', 'Cool-down and stretching', { duration: '10min' })
         ]
@@ -1439,7 +1439,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 9, duration: 80,
         items: [
           W('تسخين UT2 + ٣×٢٠ ضربة إيقاع ٢٨-٣٢-٣٦', 'UT2 warm-up + 3 x 20 strokes at rate 28-32-36', { duration: '20min' }),
-          { kind: 'timed', libId: 'dr_rower_intervals', name: t('٨×٥٠٠م على سرعة السباق', '8 x 500m at race pace'), sets: 1, reps: '8', distance: '500m', time: '1:31-1:34/500m', intensity: 'Z5', basis: 'hr', rest: '3:30', purpose: t('رفع الـVO2max على إيقاع السباق', 'Develop VO2max at race rate'), component: 'vo2max', note: t('إيقاع ٣٢-٣٤. في أسبوع البطولة: ٤ قطع بس', 'Rate 32-34. Championship week: only 4 reps') },
+          { kind: 'timed', libId: 'dr_rower_intervals', name: t('٨×٥٠٠م على سرعة السباق', '8 x 500m at race pace'), sets: 1, reps: '8', distance: '500m', time: '1:31-1:34/500m', intensity: 'Z5', basis: 'hr', rest: '3:30', purpose: t('رفع الـVO2max على إيقاع السباق', 'Develop VO2max at race rate'), component: 'vo2max', note: t('إيقاع ٣٢-٣٤. في أسبوع البطولة: ٤ قطع فقط', 'Rate 32-34. Championship week: only 4 reps') },
           { kind: 'drill', name: t('بدايات سباق (٥ قصيرة + ١٥ عالي + ضبط)', 'Race starts (5 short + 15 high + settle)'), sets: 1, reps: '4', duration: '40s', purpose: t('تنفيذ بداية السباق والانتقال للإيقاع الثابت', 'Execute race start and settle into rhythm'), component: 'technique' },
           M('تهدئة UT2 سهلة', 'Easy UT2 cool-down', { duration: '15min' })
         ]
@@ -1479,7 +1479,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 8, duration: 75,
         items: [
           ...gymWU(),
-          { kind: 'strength', libId: 'ad_power_clean', sets: 4, reps: '3', intensity: '75-80', basis: '1rm', rest: '2min', purpose: t('قدرة الامتداد الثلاثي زي الدفعة', 'Triple-extension power like the drive'), component: 'power' },
+          { kind: 'strength', libId: 'ad_power_clean', sets: 4, reps: '3', intensity: '75-80', basis: '1rm', rest: '2min', purpose: t('قدرة الامتداد الثلاثي مثل الدفعة', 'Triple-extension power like the drive'), component: 'power' },
           { kind: 'strength', libId: 'ex_deadlift', sets: 4, reps: '3', intensity: '85-87', basis: '1rm', tempo: '2-0-X-0', rest: '3min', purpose: t('قوة قصوى', 'Maximal strength'), component: 'max_strength', note: t('فترة السباقات: ٣×٢ على ٨٥٪ للحفاظ', 'Racing phase: 3x2 at 85% for maintenance') },
           { kind: 'strength', libId: 'ex_bent_over_row', sets: 4, reps: '5', intensity: '80', basis: '1rm', tempo: '1-0-X-1', rest: '2min', purpose: t('سحب قوي وسريع', 'Strong, fast pull'), component: 'max_strength' },
           { kind: 'strength', libId: 'ad_trap_bar_jump', sets: 3, reps: '4', intensity: '30', basis: '1rm', rest: '2min', purpose: t('قدرة بسرعة عالية', 'High-velocity power'), component: 'power' },
@@ -1489,7 +1489,7 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       rw_cross: {
         title: t('تدريب تبادلي UT2 (دراجة أو جري)', 'Cross-training UT2 (bike or run)'),
-        goal: t('حجم هوائي إضافي بدون ضغط على الضهر والضلوع.', 'Extra aerobic volume without loading the back and ribs.'),
+        goal: t('حجم هوائي إضافي بدون ضغط على الظهر والضلوع.', 'Extra aerobic volume without loading the back and ribs.'),
         components: ['aerobic', 'recovery', 'mobility'],
         rpe: 4, duration: 75,
         items: [
@@ -1517,8 +1517,8 @@ export const PLAN_TEMPLATES_FIELD = [
         components: ['tactics', 'vo2max', 'mental'],
         rpe: 10, duration: 90,
         items: [
-          W('إحماء على المية: ٢٠ دقيقة UT2 + ٢ بداية + ٢×٢٠ ضربة على سرعة السباق', 'On-water warm-up: 20 min UT2 + 2 starts + 2 x 20 strokes at race pace', { duration: '30min' }),
-          { kind: 'timed', name: t('سباق ٢٠٠٠م', '2000m race'), sets: 1, distance: '2000m', duration: '6:05-6:10', time: '1:32/500m', intensity: '100', basis: 'best', purpose: t('أحسن زمن ممكن', 'Best possible time'), component: 'tactics', note: t('بداية ٤٠-٤٤، ضبط ٣٤-٣٦، هجوم عند ١٠٠٠م، نهاية ٣٨+ آخر ٢٥٠م', 'Start 40-44, settle 34-36, move at 1000m, finish 38+ in the last 250m') },
+          W('إحماء على الماء: ٢٠ دقيقة UT2 + ٢ بداية + ٢×٢٠ ضربة على سرعة السباق', 'On-water warm-up: 20 min UT2 + 2 starts + 2 x 20 strokes at race pace', { duration: '30min' }),
+          { kind: 'timed', name: t('سباق ٢٠٠٠م', '2000m race'), sets: 1, distance: '2000m', duration: '6:05-6:10', time: '1:32/500m', intensity: '100', basis: 'best', purpose: t('أفضل زمن ممكن', 'Best possible time'), component: 'tactics', note: t('بداية ٤٠-٤٤، ضبط ٣٤-٣٦، هجوم عند ١٠٠٠م، نهاية ٣٨+ آخر ٢٥٠م', 'Start 40-44, settle 34-36, move at 1000m, finish 38+ in the last 250m') },
           M('تهدئة UT2 سهلة', 'Easy UT2 cool-down', { duration: '20min' })
         ]
       }
@@ -1597,7 +1597,7 @@ export const PLAN_TEMPLATES_FIELD = [
         blocks: [
           {
             name: t('بلوك ٦ — تهدئة', 'Block 6 — Taper'),
-            goal: t('نص عدد الفترات بنفس الشدة، وبريك قصير.', 'Half the intervals at the same intensity, and a short brick.'),
+            goal: t('نصف عدد الفترات بنفس الشدة، وبريك قصير.', 'Half the intervals at the same intensity, and a short brick.'),
             components: ['recovery', 'threshold'],
             loads: [5], weekTypes: ['taper'],
             pattern: ['', 'tri_swim_css', 'tri_bike_int', 'tri_run_easy_str', 'tri_open_water', 'tri_brick', 'tri_run_easy_str']
@@ -1622,7 +1622,7 @@ export const PLAN_TEMPLATES_FIELD = [
           { kind: 'warmup', libId: 'ad_easy_freestyle_swim', distance: '400m', note: t('سهل + ٤×٥٠م تكنيك', 'Easy + 4 x 50m drills') },
           { kind: 'swim', name: t('٤×٥٠م تدريجي', '4 x 50m build'), sets: 1, reps: '4', distance: '50m', stroke: 'free', intensity: '6-8', basis: 'rpe', rest: '15s', purpose: t('تجهيز للاختبار', 'Prepare for the test'), component: 'technique' },
           { kind: 'swim', name: t('اختبار ٤٠٠م', '400m time trial'), sets: 1, distance: '400m', stroke: 'free', time: '7:20', intensity: '10', basis: 'rpe', rest: '5min', purpose: t('الزمن الأول لحساب CSS', 'First time for the CSS calculation'), component: 'threshold', note: t('الزمن مثال؛ سجّل زمنك الحقيقي', 'Time is an example; record your actual time') },
-          { kind: 'swim', name: t('اختبار ٢٠٠م', '200m time trial'), sets: 1, distance: '200m', stroke: 'free', time: '3:30', intensity: '10', basis: 'rpe', rest: '3min', purpose: t('الزمن التاني لحساب CSS', 'Second time for the CSS calculation'), component: 'threshold' },
+          { kind: 'swim', name: t('اختبار ٢٠٠م', '200m time trial'), sets: 1, distance: '200m', stroke: 'free', time: '3:30', intensity: '10', basis: 'rpe', rest: '3min', purpose: t('الزمن الثاني لحساب CSS', 'Second time for the CSS calculation'), component: 'threshold' },
           M('سباحة سهلة للتهدئة ٢٠٠م', 'Easy swim-down 200m', { duration: '6min' })
         ]
       },
@@ -1633,8 +1633,8 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 9, duration: 60,
         items: [
           W('تسخين تدريجي على الترينر', 'Progressive warm-up on the trainer', { duration: '15min' }),
-          { kind: 'timed', name: t('مجهود تفريغ ٥ دقايق', '5-minute blow-out effort'), sets: 1, duration: '5min', intensity: '9', basis: 'rpe', rest: '10min', purpose: t('تفريغ الطاقة اللاهوائية', 'Deplete anaerobic capacity'), component: 'vo2max' },
-          { kind: 'timed', name: t('اختبار ٢٠ دقيقة', '20-minute test'), sets: 1, duration: '20min', intensity: '10', basis: 'rpe', purpose: t('تحديد الـFTP', 'Determine FTP'), component: 'threshold', note: t('ابدأ متحفظ وزوّد آخر ٥ دقايق', 'Start conservatively and lift in the final 5 min') },
+          { kind: 'timed', name: t('مجهود تفريغ ٥ دقائق', '5-minute blow-out effort'), sets: 1, duration: '5min', intensity: '9', basis: 'rpe', rest: '10min', purpose: t('تفريغ الطاقة اللاهوائية', 'Deplete anaerobic capacity'), component: 'vo2max' },
+          { kind: 'timed', name: t('اختبار ٢٠ دقيقة', '20-minute test'), sets: 1, duration: '20min', intensity: '10', basis: 'rpe', purpose: t('تحديد الـFTP', 'Determine FTP'), component: 'threshold', note: t('ابدأ متحفظ وزوّد آخر ٥ دقائق', 'Start conservatively and lift in the final 5 min') },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
       },
@@ -1657,7 +1657,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 5, duration: 60,
         items: [
           { kind: 'warmup', libId: 'ad_easy_freestyle_swim', distance: '300m' },
-          { kind: 'swim', name: t('تكنيك: كاتش أب، ٦ رفسات تبديل، سحب الصوابع', 'Drills: catch-up, 6-kick switch, fingertip drag'), sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '4', basis: 'rpe', rest: '15s', purpose: t('تحسين المسكة ووضع الجسم', 'Improve catch and body position'), component: 'technique' },
+          { kind: 'swim', name: t('تكنيك: كاتش أب، ٦ رفسات تبديل، سحب الأصابع', 'Drills: catch-up, 6-kick switch, fingertip drag'), sets: 1, reps: '8', distance: '50m', stroke: 'drill', intensity: '4', basis: 'rpe', rest: '15s', purpose: t('تحسين المسكة ووضع الجسم', 'Improve catch and body position'), component: 'technique' },
           { kind: 'swim', name: t('سحب بالعوامة ودراعات (بول)', 'Pull with buoy'), sets: 1, reps: '4', distance: '100m', stroke: 'pull', intensity: 'CSS+8s/100m', basis: 'css', rest: '20s', purpose: t('قوة السحب وتنفس كل ٣ ضربات', 'Pull strength and breathing every 3 strokes'), component: 'technique' },
           { kind: 'swim', name: t('سباحة هوائية ثابتة', 'Steady aerobic swim'), sets: 1, reps: '6', distance: '100m', stroke: 'free', time: '1:55-2:00', intensity: 'CSS+5s/100m', basis: 'css', rest: '15s', purpose: t('قاعدة هوائية بتكنيك سليم', 'Aerobic base with sound technique'), component: 'aerobic' },
           { kind: 'swim', name: t('رفسات بالبورد', 'Kick with board'), sets: 1, reps: '4', distance: '50m', stroke: 'kick', intensity: '6', basis: 'rpe', rest: '20s', purpose: t('رفسة من الحوض بدون ما الرجلين تنزل', 'Kick from the hips without legs sinking'), component: 'technique' },
@@ -1672,7 +1672,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           { kind: 'warmup', libId: 'ad_easy_freestyle_swim', distance: '400m', note: t('٢٠٠ سهل + ٤×٥٠ تكنيك', '200 easy + 4 x 50 drills') },
           { kind: 'swim', name: t('٤×٥٠م تدريجي', '4 x 50m build'), sets: 1, reps: '4', distance: '50m', stroke: 'free', intensity: '6-8', basis: 'rpe', rest: '15s', purpose: t('تجهيز للسرعة', 'Prepare for pace'), component: 'technique' },
-          { kind: 'swim', name: t('فترات CSS', 'CSS intervals'), sets: 1, reps: '10-15', distance: '100m', stroke: 'free', time: '1:50', intensity: 'CSS', basis: 'css', rest: '15s', purpose: t('رفع سرعة العتبة', 'Raise threshold speed'), component: 'threshold', note: t('ابدأ ١٠ وزوّد لحد ١٥. بديل: ٣×٤٠٠م على CSS+٢ث راحة ٣٠ث', 'Start with 10, build to 15. Alternative: 3 x 400m at CSS+2 s, 30 s rest') },
+          { kind: 'swim', name: t('فترات CSS', 'CSS intervals'), sets: 1, reps: '10-15', distance: '100m', stroke: 'free', time: '1:50', intensity: 'CSS', basis: 'css', rest: '15s', purpose: t('رفع سرعة العتبة', 'Raise threshold speed'), component: 'threshold', note: t('ابدأ ١٠ وزوّد حتى ١٥. بديل: ٣×٤٠٠م على CSS+٢ث راحة ٣٠ث', 'Start with 10, build to 15. Alternative: 3 x 400m at CSS+2 s, 30 s rest') },
           { kind: 'swim', name: t('سرعة قصيرة', 'Short speed'), sets: 1, reps: '4', distance: '25m', stroke: 'free', intensity: '9', basis: 'rpe', rest: '30s', purpose: t('سرعة البداية وتجاوز الزحام في السباق', 'Start speed and breaking away in the race'), component: 'vo2max' },
           M('سباحة سهلة للتهدئة ٢٠٠م', 'Easy swim-down 200m', { duration: '6min' })
         ]
@@ -1684,9 +1684,9 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 6, duration: 60,
         items: [
           { kind: 'warmup', libId: 'ad_easy_freestyle_swim', distance: '300m' },
-          { kind: 'swim', name: t('سباحة بالنظر لقدام كل ٦ ضربات', 'Sighting every 6 strokes'), sets: 1, reps: '6', distance: '100m', stroke: 'free', intensity: 'CSS+3s/100m', basis: 'css', rest: '20s', purpose: t('توجيه بدون فقد السرعة', 'Sighting without losing speed'), component: 'technique' },
+          { kind: 'swim', name: t('سباحة بالنظر للأمام كل ٦ ضربات', 'Sighting every 6 strokes'), sets: 1, reps: '6', distance: '100m', stroke: 'free', intensity: 'CSS+3s/100m', basis: 'css', rest: '20s', purpose: t('توجيه بدون فقد السرعة', 'Sighting without losing speed'), component: 'technique' },
           { kind: 'swim', name: t('بداية سباق + ٢٠٠م سريع ثم ضبط الإيقاع', 'Race start + fast 200m then settle'), sets: 1, reps: '3', distance: '400m', stroke: 'free', intensity: 'CSS', basis: 'css', rest: '2min', purpose: t('محاكاة بداية السباق والاستقرار', 'Simulate the race start and settling'), component: 'tactics' },
-          { kind: 'swim', name: t('سباحة متواصلة بسرعة السباق', 'Continuous swim at race pace'), sets: 1, distance: '1000m', duration: '19-20min', stroke: 'free', intensity: 'CSS+3s/100m', basis: 'css', purpose: t('ثبات الإيقاع في المية المفتوحة', 'Pace consistency in open water'), component: 'aerobic', note: t('دايمًا مع زميل أو في منطقة فيها إنقاذ', 'Always with a partner or in a lifeguarded area') },
+          { kind: 'swim', name: t('سباحة متواصلة بسرعة السباق', 'Continuous swim at race pace'), sets: 1, distance: '1000m', duration: '19-20min', stroke: 'free', intensity: 'CSS+3s/100m', basis: 'css', purpose: t('ثبات الإيقاع في الماء المفتوحة', 'Pace consistency in open water'), component: 'aerobic', note: t('دائمًا مع زميل أو في منطقة فيها إنقاذ', 'Always with a partner or in a lifeguarded area') },
           M('سباحة سهلة', 'Easy swim-down', { duration: '5min' })
         ]
       },
@@ -1697,7 +1697,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 7, duration: 75,
         items: [
           W('تسخين تدريجي + ٣×٣٠ث تدوير سريع', 'Progressive warm-up + 3 x 30 s high cadence', { duration: '15min' }),
-          { kind: 'timed', name: t('فترات سويت سبوت / عتبة', 'Sweet spot / threshold intervals'), sets: 1, reps: '3', duration: '10-15min', intensity: '88-95% FTP', basis: 'watts', rest: '5min', purpose: t('رفع العتبة', 'Raise threshold'), component: 'threshold', note: t('القاعدة: ٣×١٠ سويت سبوت. البناء: ٣×١٢ على ٩٥-١٠٠٪. تخصص السباق: ٢×٢٠ على وات السباق (٩٠-٩٥٪). أسبوع السباق: ٣×٣ دقايق بس', 'Base: 3x10 sweet spot. Build: 3x12 at 95-100%. Race-specific: 2x20 at race power (90-95%). Race week: 3 x 3 min only') },
+          { kind: 'timed', name: t('فترات سويت سبوت / عتبة', 'Sweet spot / threshold intervals'), sets: 1, reps: '3', duration: '10-15min', intensity: '88-95% FTP', basis: 'watts', rest: '5min', purpose: t('رفع العتبة', 'Raise threshold'), component: 'threshold', note: t('القاعدة: ٣×١٠ سويت سبوت. البناء: ٣×١٢ على ٩٥-١٠٠٪. تخصص السباق: ٢×٢٠ على وات السباق (٩٠-٩٥٪). أسبوع السباق: ٣×٣ دقائق فقط', 'Base: 3x10 sweet spot. Build: 3x12 at 95-100%. Race-specific: 2x20 at race power (90-95%). Race week: 3 x 3 min only') },
           { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '15min', intensity: 'Z2', basis: 'hr', purpose: t('حجم هوائي', 'Aerobic volume'), component: 'aerobic' },
           M('تهدئة سهلة', 'Easy cool-down', { duration: '10min' })
         ]
@@ -1750,7 +1750,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 5, duration: 100,
         items: [
           W('مشي سريع ثم جري خفيف', 'Brisk walk into easy jog', { duration: '5min' }),
-          { kind: 'run', libId: 'wg_running', name: t('جري طويل زون ٢', 'Zone 2 long run'), sets: 1, duration: '60-90min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي', 'Aerobic endurance'), component: 'aerobic', note: t('زوّد ١٠ دقايق كل أسبوع تحميل؛ آخر ١٠ دقايق على سرعة السباق في تخصص السباق', 'Add 10 min each loading week; last 10 min at race pace in the race-specific block') },
+          { kind: 'run', libId: 'wg_running', name: t('جري طويل زون ٢', 'Zone 2 long run'), sets: 1, duration: '60-90min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي', 'Aerobic endurance'), component: 'aerobic', note: t('زوّد ١٠ دقائق كل أسبوع تحميل؛ آخر ١٠ دقائق على سرعة السباق في تخصص السباق', 'Add 10 min each loading week; last 10 min at race pace in the race-specific block') },
           { kind: 'run', libId: 'ad_strides', sets: 1, reps: '4', distance: '80m', intensity: '85', basis: 'vmax', rest: '60s', restType: 'walk', purpose: t('الحفاظ على شكل الجري بعد تعب', 'Maintain form when fatigued'), component: 'technique' },
           ml('ex_hamstring_stretch', { sets: 2, duration: '40s' }),
           ml('ex_calf_stretch', { sets: 2, duration: '40s' })
@@ -1758,12 +1758,12 @@ export const PLAN_TEMPLATES_FIELD = [
       },
       tri_brick: {
         title: t('بريك: دراجة + جري', 'Brick: bike + run'),
-        goal: t('التعود على الجري بعد الدراجة (رجلين تقيلة) وتجربة الانتقال T2.', 'Adapt to running off the bike (heavy legs) and rehearse T2.'),
+        goal: t('التعود على الجري بعد الدراجة (رجلين ثقيلة) وتجربة الانتقال T2.', 'Adapt to running off the bike (heavy legs) and rehearse T2.'),
         components: ['muscular_endurance', 'threshold', 'tactics'],
         rpe: 8, duration: 120,
         items: [
           W('تسخين دراجة تدريجي', 'Progressive bike warm-up', { duration: '15min' }),
-          { kind: 'timed', name: t('دراجة مع بلوكات على وات السباق', 'Bike with race-power blocks'), sets: 1, reps: '3', duration: '12min', intensity: '88-95% FTP', basis: 'watts', rest: '5min', purpose: t('وات السباق وإدارة المجهود', 'Race power and effort management'), component: 'muscular_endurance', note: t('آخر ١٠ دقايق تدوير ٩٠+ للتجهيز للجري', 'Last 10 min at 90+ rpm to prepare for the run') },
+          { kind: 'timed', name: t('دراجة مع بلوكات على وات السباق', 'Bike with race-power blocks'), sets: 1, reps: '3', duration: '12min', intensity: '88-95% FTP', basis: 'watts', rest: '5min', purpose: t('وات السباق وإدارة المجهود', 'Race power and effort management'), component: 'muscular_endurance', note: t('آخر ١٠ دقائق تدوير ٩٠+ للتجهيز للجري', 'Last 10 min at 90+ rpm to prepare for the run') },
           { kind: 'drill', name: t('انتقال سريع T2 (خلع الخوذة ولبس الجزمة)', 'Fast T2 transition (helmet off, shoes on)'), sets: 1, reps: '1', purpose: t('انتقال أقل من ٦٠ ثانية', 'Transition under 60 s'), component: 'tactics' },
           { kind: 'run', libId: 'wg_running', name: t('جري بعد الدراجة على سرعة السباق', 'Run off the bike at race pace'), sets: 1, distance: '3-5km', duration: '15-25min', time: '4:45-4:50/km', intensity: '4:45-4:50/km', basis: 'pace', purpose: t('إيقاع الجري بعد الدراجة', 'Run rhythm off the bike'), component: 'threshold', note: t('أول كيلو ما تستعجلش؛ ركّز على خطوات قصيرة وسريعة', 'Do not rush the first km; focus on short, quick steps') },
           M('مشي + إطالات', 'Walk + stretching', { duration: '10min' })
@@ -1786,10 +1786,10 @@ export const PLAN_TEMPLATES_FIELD = [
         components: ['tactics', 'threshold', 'mental'],
         rpe: 9, duration: 170,
         items: [
-          W('إحماء: جري ١٠ دقايق + سباحة ٥ دقايق مع ٣ تسارعات', 'Warm-up: 10 min jog + 5 min swim with 3 surges', { duration: '20min' }),
+          W('إحماء: جري ١٠ دقائق + سباحة ٥ دقائق مع ٣ تسارعات', 'Warm-up: 10 min jog + 5 min swim with 3 surges', { duration: '20min' }),
           { kind: 'swim', name: t('سباحة ١٥٠٠م', '1500m swim'), sets: 1, distance: '1500m', duration: '28-30min', stroke: 'free', intensity: 'CSS+2s/100m', basis: 'css', purpose: t('سباحة ثابتة بأقل مجهود ضايع', 'Steady swim with minimal wasted effort'), component: 'aerobic', note: t('أول ٢٠٠م قوية للخروج من الزحام ثم اضبط', 'Strong first 200m to clear traffic, then settle') },
           { kind: 'timed', name: t('دراجة ٤٠ كم', '40 km bike'), sets: 1, duration: '70-80min', intensity: '85-92% FTP', basis: 'watts', purpose: t('وات ثابت وتغذية ٦٠-٧٥ جم في الساعة', 'Even power and 60-75 g carbs per hour'), component: 'muscular_endurance' },
-          { kind: 'run', name: t('جري ١٠ كم', '10 km run'), sets: 1, distance: '10km', duration: '48min', time: '48:00', intensity: '4:48/km', basis: 'pace', purpose: t('جري بإيقاع سالب (التاني أسرع من الأول)', 'Negative-split run'), component: 'threshold' },
+          { kind: 'run', name: t('جري ١٠ كم', '10 km run'), sets: 1, distance: '10km', duration: '48min', time: '48:00', intensity: '4:48/km', basis: 'pace', purpose: t('جري بإيقاع سالب (الثاني أسرع من الأول)', 'Negative-split run'), component: 'threshold' },
           M('مشي وتهدئة وتعويض سوائل', 'Walk, cool-down and rehydration', { duration: '15min' })
         ]
       }
@@ -1855,11 +1855,11 @@ export const PLAN_TEMPLATES_FIELD = [
         components: ['aerobic', 'strength', 'balance'],
         rpe: 5, duration: 45,
         items: [
-          W('مشي هادي + تحريك المفاصل', 'Easy walk + joint mobility', { duration: '8min' }),
-          { kind: 'run', name: t('اختبار المشي ٦ دقايق', '6-minute walk test'), sets: 1, duration: '6min', intensity: '6-7', basis: 'rpe', purpose: t('قياس التحمل الهوائي (أقصى مسافة في ٦ دقايق)', 'Measure aerobic fitness (max distance in 6 minutes)'), component: 'aerobic', note: t('في ممر أو ملعب مقاس؛ سجّل المسافة والنبض بعد الاختبار', 'In a measured corridor or track; record distance and heart rate afterwards') },
+          W('مشي هادئ + تحريك المفاصل', 'Easy walk + joint mobility', { duration: '8min' }),
+          { kind: 'run', name: t('اختبار المشي ٦ دقائق', '6-minute walk test'), sets: 1, duration: '6min', intensity: '6-7', basis: 'rpe', purpose: t('قياس التحمل الهوائي (أقصى مسافة في ٦ دقائق)', 'Measure aerobic fitness (max distance in 6 minutes)'), component: 'aerobic', note: t('في ممر أو ملعب مقاس؛ سجّل المسافة والنبض بعد الاختبار', 'In a measured corridor or track; record distance and heart rate afterwards') },
           { kind: 'drill', name: t('اختبار القيام من الكرسي ٣٠ ثانية', '30-second chair stand test'), sets: 1, reps: 'max', rest: '2min', purpose: t('قياس قوة الرجلين', 'Measure leg strength'), component: 'strength', note: t('إيدين متقاطعة على الصدر، كرسي ٤٣سم', 'Arms crossed on chest, 43 cm chair') },
           { kind: 'drill', libId: 'ad_timed_up_and_go_test', sets: 1, reps: '2', rest: '1min', purpose: t('قياس الحركة والتوازن الديناميكي', 'Measure mobility and dynamic balance'), component: 'balance' },
-          { kind: 'drill', libId: 'ad_single_leg_balance_progression', name: t('اختبار الوقوف على رجل واحدة', 'Single-leg stance test'), sets: 1, reps: '2/leg', rest: '30s', purpose: t('قياس التوازن الثابت (بحد أقصى ٣٠ ثانية)', 'Measure static balance (max 30 s)'), component: 'balance', note: t('جنب حيطة أو كرسي للأمان', 'Next to a wall or chair for safety') },
+          { kind: 'drill', libId: 'ad_single_leg_balance_progression', name: t('اختبار الوقوف على رجل واحدة', 'Single-leg stance test'), sets: 1, reps: '2/leg', rest: '30s', purpose: t('قياس التوازن الثابت (بحد أقصى ٣٠ ثانية)', 'Measure static balance (max 30 s)'), component: 'balance', note: t('جنب حائط أو كرسي للأمان', 'Next to a wall or chair for safety') },
           M('إطالات خفيفة', 'Gentle stretching', { duration: '5min', note: t('سجّل كمان الوزن ومحيط الوسط ومتوسط الخطوات آخر ٣ أيام', 'Also record weight, waist circumference and average steps over the last 3 days') })
         ]
       },
@@ -1870,20 +1870,20 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 3, duration: 40,
         items: [
           W('مشي بطيء + دوائر الكاحل والدراعين', 'Slow walk + ankle and arm circles', { duration: '5min' }),
-          { kind: 'run', libId: 'wg_walking', name: t('مشي متواصل مريح', 'Continuous easy walk'), sets: 1, duration: '20-30min', intensity: '3-4', basis: 'rpe', purpose: t('بناء القاعدة الهوائية وحرق الدهون بأمان', 'Build aerobic base and burn fat safely'), component: 'aerobic', note: t('زوّد ٥ دقايق كل أسبوع؛ هدف الخطوات اليومي = متوسطك + ١٠٠٠ خطوة', 'Add 5 min each week; daily step target = your baseline + 1,000 steps') },
+          { kind: 'run', libId: 'wg_walking', name: t('مشي متواصل مريح', 'Continuous easy walk'), sets: 1, duration: '20-30min', intensity: '3-4', basis: 'rpe', purpose: t('بناء القاعدة الهوائية وحرق الدهون بأمان', 'Build aerobic base and burn fat safely'), component: 'aerobic', note: t('زوّد ٥ دقائق كل أسبوع؛ هدف الخطوات اليومي = متوسطك + ١٠٠٠ خطوة', 'Add 5 min each week; daily step target = your baseline + 1,000 steps') },
           ml('ex_calf_stretch', { sets: 2, duration: '30s' }),
-          ml('ex_quad_stretch', { sets: 2, duration: '30s', note: t('اسند على حيطة', 'Hold a wall for support') })
+          ml('ex_quad_stretch', { sets: 2, duration: '30s', note: t('اسند على حائط', 'Hold a wall for support') })
         ]
       },
       wk_brisk: {
         title: t('مشي سريع بالفترات', 'Brisk walking intervals'),
-        goal: t('رفع اللياقة الهوائية بفترات مشي سريع (تقدر تتكلم بكلمات قليلة بس) مع مشي هادي بينها.', 'Improve aerobic fitness with brisk intervals (only a few words possible) separated by easy walking.'),
+        goal: t('رفع اللياقة الهوائية بفترات مشي سريع (تقدر تتكلم بكلمات قليلة فقط) مع مشي هادئ بينها.', 'Improve aerobic fitness with brisk intervals (only a few words possible) separated by easy walking.'),
         components: ['aerobic', 'muscular_endurance'],
         rpe: 5, duration: 45,
         items: [
-          W('مشي هادي + حركات ديناميكية', 'Easy walk + dynamic movements', { duration: '8min' }),
-          { kind: 'run', libId: 'ad_brisk_walk', sets: 1, reps: '5-6', duration: '3-4min', intensity: '6', basis: 'rpe', rest: '2min', restType: 'walk', purpose: t('رفع النبض لمنطقة التحمل وتحسين الكفاءة القلبية', 'Raise heart rate into the endurance zone and improve cardiac efficiency'), component: 'aerobic', note: t('بداية: ٥×(٣ سريع / ٢ هادي). تطوير: ٦×(٤ سريع / ١ هادي). خطوات قصيرة وسريعة ودراعات بتتحرك', 'Start: 5 x (3 brisk / 2 easy). Progress: 6 x (4 brisk / 1 easy). Short, quick steps with active arms') },
-          { kind: 'run', libId: 'wg_walking', name: t('مشي هادي للتهدئة', 'Easy cool-down walk'), sets: 1, duration: '5min', intensity: '3', basis: 'rpe', purpose: t('رجوع النبض تدريجيًا', 'Gradual heart-rate return'), component: 'recovery' },
+          W('مشي هادئ + حركات ديناميكية', 'Easy walk + dynamic movements', { duration: '8min' }),
+          { kind: 'run', libId: 'ad_brisk_walk', sets: 1, reps: '5-6', duration: '3-4min', intensity: '6', basis: 'rpe', rest: '2min', restType: 'walk', purpose: t('رفع النبض لمنطقة التحمل وتحسين الكفاءة القلبية', 'Raise heart rate into the endurance zone and improve cardiac efficiency'), component: 'aerobic', note: t('بداية: ٥×(٣ سريع / ٢ هادئ). تطوير: ٦×(٤ سريع / ١ هادئ). خطوات قصيرة وسريعة ودراعات تتحرك', 'Start: 5 x (3 brisk / 2 easy). Progress: 6 x (4 brisk / 1 easy). Short, quick steps with active arms') },
+          { kind: 'run', libId: 'wg_walking', name: t('مشي هادئ للتهدئة', 'Easy cool-down walk'), sets: 1, duration: '5min', intensity: '3', basis: 'rpe', purpose: t('رجوع النبض تدريجيًا', 'Gradual heart-rate return'), component: 'recovery' },
           ml('ex_hamstring_stretch', { sets: 2, duration: '30s' }),
           ml('ex_calf_stretch', { sets: 2, duration: '30s' })
         ]
@@ -1895,7 +1895,7 @@ export const PLAN_TEMPLATES_FIELD = [
         rpe: 4, duration: 70,
         items: [
           W('مشي بطيء', 'Slow walk', { duration: '5min' }),
-          { kind: 'run', libId: 'wg_walking', name: t('مشي طويل متواصل', 'Continuous long walk'), sets: 1, duration: '35-60min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي وحرق دهون', 'Aerobic endurance and fat burning'), component: 'aerobic', note: t('زون ٢ ≈ ٦٠-٧٠٪ من أقصى نبض (٢٢٠ - السن). ابدأ ٣٥ دقيقة وزوّد ٥ كل أسبوع لحد ٦٠', 'Zone 2 about 60-70% of max HR (220 - age). Start at 35 min, add 5 min weekly up to 60') },
+          { kind: 'run', libId: 'wg_walking', name: t('مشي طويل متواصل', 'Continuous long walk'), sets: 1, duration: '35-60min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي وحرق دهون', 'Aerobic endurance and fat burning'), component: 'aerobic', note: t('زون ٢ ≈ ٦٠-٧٠٪ من أقصى نبض (٢٢٠ - السن). ابدأ ٣٥ دقيقة وزوّد ٥ كل أسبوع حتى ٦٠', 'Zone 2 about 60-70% of max HR (220 - age). Start at 35 min, add 5 min weekly up to 60') },
           { kind: 'run', libId: 'ad_brisk_walk', sets: 1, reps: '3', duration: '2min', intensity: '6', basis: 'rpe', rest: '3min', restType: 'walk', purpose: t('لمسات سرعة داخل المشي الطويل', 'Short pickups within the long walk'), component: 'aerobic', note: t('من بلوك ٣ وطالع', 'From Block 3 onwards') },
           ml('ex_hip_flexor_stretch', { sets: 2, duration: '30s' }),
           ml('ex_calf_stretch', { sets: 2, duration: '30s' })
@@ -1909,7 +1909,7 @@ export const PLAN_TEMPLATES_FIELD = [
         items: [
           W('مشي على أرض مستوية', 'Walk on flat ground', { duration: '8min' }),
           { kind: 'run', libId: 'wg_treadmill_incline_walk', sets: 1, reps: '5-6', duration: '2min', intensity: '6-7', basis: 'rpe', rest: '2min', restType: 'walk', purpose: t('قوة الرجلين والمؤخرة وتحمل القلب', 'Leg and glute strength and cardiovascular endurance'), component: 'muscular_endurance', note: t('ميل ٥-٨٪ بسرعة ٤-٥ كم/س، أو صعود سلالم بإيقاع ثابت ومسك الدرابزين', '5-8% incline at 4-5 km/h, or steady stair climbing holding the rail') },
-          { kind: 'run', libId: 'wg_walking', name: t('مشي هادي للتهدئة', 'Easy cool-down walk'), sets: 1, duration: '8min', intensity: '3', basis: 'rpe', purpose: t('رجوع النبض تدريجيًا', 'Gradual heart-rate return'), component: 'recovery' },
+          { kind: 'run', libId: 'wg_walking', name: t('مشي هادئ للتهدئة', 'Easy cool-down walk'), sets: 1, duration: '8min', intensity: '3', basis: 'rpe', purpose: t('رجوع النبض تدريجيًا', 'Gradual heart-rate return'), component: 'recovery' },
           ml('ex_calf_stretch', { sets: 2, duration: '30s' }),
           ml('ex_hip_flexor_stretch', { sets: 2, duration: '30s' })
         ]
@@ -1923,9 +1923,9 @@ export const PLAN_TEMPLATES_FIELD = [
           W('مشي في المكان + دوائر الكتف والكاحل', 'March in place + shoulder and ankle circles', { duration: '5min' }),
           { kind: 'strength', name: t('القيام والجلوس من الكرسي', 'Sit-to-stand from a chair'), sets: 2, reps: '8-12', intensity: '3', basis: 'rir', tempo: '3-0-1-0', rest: '60s', purpose: t('قوة الرجلين للحياة اليومية', 'Leg strength for daily life'), component: 'strength', note: t('سهّلها بالإيدين على الكرسي، وصعّبها بدمبل على الصدر', 'Easier with hands on the chair, harder holding a dumbbell at the chest') },
           { kind: 'strength', libId: 'wg_wall_push_up', sets: 2, reps: '10', intensity: '3', basis: 'rir', tempo: '2-0-1-0', rest: '60s', purpose: t('قوة الصدر والدراعين', 'Chest and arm strength'), component: 'strength' },
-          { kind: 'strength', libId: 'wg_banded_row', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-1-0', rest: '60s', purpose: t('قوة الضهر وتحسين الوقفة', 'Back strength and better posture'), component: 'strength' },
-          { kind: 'strength', libId: 'ex_glute_bridge', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-1-0', rest: '45s', purpose: t('قوة المؤخرة وحماية أسفل الضهر', 'Glute strength and lower-back protection'), component: 'strength' },
-          { kind: 'strength', libId: 'ex_calf_raise', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('قوة السمانة لخطوة أقوى وتوازن أحسن', 'Calf strength for a stronger step and better balance'), component: 'strength', note: t('امسك في كرسي أو حيطة', 'Hold a chair or wall') },
+          { kind: 'strength', libId: 'wg_banded_row', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-1-0', rest: '60s', purpose: t('قوة الظهر وتحسين الوقفة', 'Back strength and better posture'), component: 'strength' },
+          { kind: 'strength', libId: 'ex_glute_bridge', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-1-0', rest: '45s', purpose: t('قوة المؤخرة وحماية أسفل الظهر', 'Glute strength and lower-back protection'), component: 'strength' },
+          { kind: 'strength', libId: 'ex_calf_raise', sets: 2, reps: '12', intensity: '3', basis: 'rir', tempo: '2-1-2-0', rest: '45s', purpose: t('قوة السمانة لخطوة أقوى وتوازن أفضل', 'Calf strength for a stronger step and better balance'), component: 'strength', note: t('امسك في كرسي أو حائط', 'Hold a chair or wall') },
           { kind: 'drill', libId: 'ad_tandem_stance_hold', sets: 2, reps: '30s/side', rest: '30s', purpose: t('توازن ثابت', 'Static balance'), component: 'balance', note: t('جنب حيطة؛ صعّبها بغمض العين لو آمن', 'Next to a wall; progress by closing eyes if safe') },
           { kind: 'drill', libId: 'ad_heel_to_toe_walk', sets: 2, distance: '5m', rest: '30s', purpose: t('توازن ديناميكي أثناء المشي', 'Dynamic balance while walking'), component: 'balance' },
           ml('ex_hamstring_stretch', { sets: 2, duration: '30s' }),

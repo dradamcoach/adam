@@ -5,7 +5,7 @@ export const SWIM_PRESETS = [
   P('إحماء سباحة حرة سهل', 'Easy freestyle warm-up', { sets: 1, distance: '400m', stroke: 'free', rest: '' }),
   P('تكنيك: درلات حرة', 'Technique: freestyle drills', { sets: 6, reps: '1', distance: '50m', stroke: 'drill', rest: '20s' }),
   P('رجلين (كيك) بلوح', 'Kick with board', { sets: 6, reps: '1', distance: '50m', stroke: 'kick', rest: '20s' }),
-  P('دراعات (بول) بكولبوي', 'Pull with buoy', { sets: 4, reps: '1', distance: '100m', stroke: 'pull', rest: '20s' }),
+  P('أذرع (بول) بكولبوي', 'Pull with buoy', { sets: 4, reps: '1', distance: '100m', stroke: 'pull', rest: '20s' }),
   P('بناء قاعدة هوائية 8×100', 'Aerobic base 8 × 100', { sets: 8, reps: '1', distance: '100m', stroke: 'free', rest: '20s', intensity: '6', basis: 'rpe' }),
   P('عتبة 5×200', 'Threshold 5 × 200', { sets: 5, reps: '1', distance: '200m', stroke: 'free', rest: '30s', intensity: '7', basis: 'rpe' }),
   P('سرعة 8×25 سبرينت', 'Speed 8 × 25 sprint', { sets: 8, reps: '1', distance: '25m', stroke: 'free', rest: '30s', intensity: '9', basis: 'rpe' }),

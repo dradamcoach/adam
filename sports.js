@@ -328,7 +328,7 @@ export const SPORT_TEMPLATES = [
     ar: 'ألعاب القوى — الإعداد العام (GPP)',
     en: 'Athletics — General Prep (GPP)',
     note: {
-      ar: 'مرحلة بناء القاعدة قبل موسم المنافسات — قوة عامة وحجم عضلي وتحمّل هوائي أساسي، من غير تخصص حركي عالي لسرعة السباق.',
+      ar: 'مرحلة بناء القاعدة قبل موسم المنافسات — قوة عامة وحجم عضلي وتحمّل هوائي أساسي، دون تخصص حركي عالي لسرعة السباق.',
       en: 'Base-building phase before the competition season — general strength, muscle mass, and aerobic base, without race-specific speed work yet.'
     },
     sections: {
@@ -396,7 +396,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تحضير بدني — الجمباز والمرونة',
     en: 'Conditioning — gymnastics & flexibility',
     note: {
-      ar: 'قوة في مدى حركة كامل، وتحكم في الأوضاع الصعبة. المرونة تتبنى بقوة مش بإطالة سلبية بس.',
+      ar: 'قوة في مدى حركة كامل، وتحكم في الأوضاع الصعبة. المرونة تتبنى بقوة مش بإطالة سلبية فقط.',
       en: 'Strength through full range and control in end positions. Flexibility is built with strength, not passive stretching alone.'
     },
     sections: {
@@ -430,7 +430,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تحضير بدني — رياضات أخرى',
     en: 'Conditioning — other sports',
     note: {
-      ar: 'برنامج قوة وثبات عام يصلح كنقطة بداية لرياضات متنوعة زي التسلق والجولف والرماية — عدّله حسب المتطلبات الحركية الخاصة بكل رياضة.',
+      ar: 'برنامج قوة وثبات عام يصلح كنقطة بداية لرياضات متنوعة مثل التسلق والجولف والرماية — عدّله حسب المتطلبات الحركية الخاصة بكل رياضة.',
       en: 'A general strength & stability starting point for varied sports like climbing, golf, or archery — adapt it to each sport’s specific movement demands.'
     },
     sections: {
@@ -482,7 +482,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات الجماعية — داخل الموسم (محافظة)',
     en: 'Team sports — In-season (maintenance)',
     note: {
-      ar: 'جرعة قصيرة مرة أو مرتين في الأسبوع تحافظ على القوة من غير تعب يأثّر على المباريات. سيبله ٤٨ ساعة قبل الماتش.',
+      ar: 'جرعة قصيرة مرة أو مرتين في الأسبوع تحافظ على القوة دون تعب يأثّر على المباريات. سيبله ٤٨ ساعة قبل الماتش.',
       en: 'A short once- or twice-weekly dose that holds strength without fatigue that hurts match day. Leave 48 hours before a game.'
     },
     sections: {
@@ -517,7 +517,7 @@ export const SPORT_TEMPLATES = [
     ar: 'رياضات المضرب — خارج الموسم (قوة وقاعدة)',
     en: 'Racket sports — Off-season (strength base)',
     note: {
-      ar: 'وقت بناء القوة والتوازن بين الجهتين — لاعب المضرب بيشتغل على جهة واحدة أكتر، فالشغل أحادي الجانب مهم.',
+      ar: 'وقت بناء القوة والتوازن بين الجهتين — لاعب المضرب يعمل على جهة واحدة أكتر، فالشغل أحادي الجانب مهم.',
       en: 'The window for building strength and side-to-side balance — racket players overload one side, so unilateral work matters.'
     },
     sections: {
@@ -534,7 +534,7 @@ export const SPORT_TEMPLATES = [
     ar: 'رياضات المضرب — داخل الموسم (سرعة وخفة)',
     en: 'Racket sports — In-season (speed & agility)',
     note: {
-      ar: 'شغل قصير وسريع يحافظ على الخفة والانفجار مع حماية الكتف، من غير تعب يأثّر على التمرين الفني.',
+      ar: 'شغل قصير وسريع يحافظ على الخفة والانفجار مع حماية الكتف، دون تعب يأثّر على التمرين الفني.',
       en: 'Short, sharp work that keeps agility and power and protects the shoulder, without fatigue that hurts skill sessions.'
     },
     sections: {
@@ -569,7 +569,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات القتالية — الذروة قبل النزال',
     en: 'Combat sports — Peak before the fight',
     note: {
-      ar: 'آخر أسبوعين: حجم أقل وانفجار أعلى وشغل لياقة يشبه إيقاع الراوند. لو في تخفيف وزن، خفّف الحجم أكتر.',
+      ar: 'آخر أسبوعين: حجم أقل وانفجار أعلى وشغل لياقة يشبه إيقاع الراوند. لو في تخفيف وزن، خفّف الحجم أكثر.',
       en: 'The last two weeks: less volume, more power, and conditioning that mirrors round tempo. Cut volume further if weight is coming down.'
     },
     sections: {
@@ -587,7 +587,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات المائية — تحضير بري (Dryland)',
     en: 'Water sports — Dryland preparation',
     note: {
-      ar: 'شغل بري يقوّي الظهر والكتف واللاتس بشكل متوازن — السبّاح محتاج سحب أكتر من دفع لحماية الكتف.',
+      ar: 'شغل بري يقوّي الظهر والكتف واللاتس بشكل متوازن — السبّاح محتاج سحب أكثر من دفع لحماية الكتف.',
       en: 'Land-based work that balances back, shoulder and lats — a swimmer needs more pulling than pressing to protect the shoulder.'
     },
     sections: {
@@ -604,7 +604,7 @@ export const SPORT_TEMPLATES = [
     ar: 'الرياضات المائية — تحضير للسباق',
     en: 'Water sports — Race preparation',
     note: {
-      ar: 'قبل السباق: شغل انفجاري قصير للبداية والانقلاب، وحجم بري أقل بكتير عشان الماء يبقى هو الأساس.',
+      ar: 'قبل السباق: شغل انفجاري قصير للبداية والانقلاب، وحجم بري أقل بكثير عشان الماء يبقى هو الأساس.',
       en: 'Before the race: short explosive work for the start and turns, with much less land volume so the water stays the priority.'
     },
     sections: {
@@ -639,7 +639,7 @@ export const SPORT_TEMPLATES = [
     ar: 'مرونة ومدى حركة — يوم كامل',
     en: 'Mobility & range of motion — full session',
     note: {
-      ar: 'يوم مخصص للمدى الحركي، ينفع كيوم استشفاء بين أيام التمرين التقيلة أو لأي حد مداه محدود.',
+      ar: 'يوم مخصص للمدى الحركي، ينفع كيوم استشفاء بين أيام التمرين الثقيلة أو لأي حد مداه محدود.',
       en: 'A session dedicated to range of motion — useful as a recovery day between hard sessions, or for anyone with limited mobility.'
     },
     sections: {
@@ -709,7 +709,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تنشيف — دائرة كاملة (Circuit)',
     en: 'Fat loss — Full-body circuit',
     note: {
-      ar: 'دايرة من ٥ تمارين ورا بعض براحة قصيرة، ٣–٤ لفّات. الهدف صرف طاقة أعلى مع الحفاظ على العضلة.',
+      ar: 'دايرة من ٥ تمارين متتالية براحة قصيرة، ٣–٤ لفّات. الهدف صرف طاقة أعلى مع الحفاظ على العضلة.',
       en: 'Five exercises back to back with short rest, 3–4 rounds. The aim is higher energy expenditure while holding on to muscle.'
     },
     sections: {
@@ -726,7 +726,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم علوي/سفلي — اليوم العلوي',
     en: 'Upper/Lower split — Upper day',
     note: {
-      ar: 'نص التقسيم العلوي: دفع وسحب متوازن. استعمله مع اليوم السفلي ٤ أيام في الأسبوع.',
+      ar: 'نصف التقسيم العلوي: دفع وسحب متوازن. استعمله مع اليوم السفلي ٤ أيام في الأسبوع.',
       en: 'The upper half of the split: balanced pushing and pulling. Pair it with the lower day for a four-day week.'
     },
     sections: {
@@ -743,7 +743,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم علوي/سفلي — اليوم السفلي',
     en: 'Upper/Lower split — Lower day',
     note: {
-      ar: 'نص التقسيم السفلي: سكوات ورفعة ميتة وشغل أحادي للرجل، وبعدهم جذع.',
+      ar: 'نصف التقسيم السفلي: سكوات ورفعة ميتة وشغل أحادي للرجل، وبعدهم جذع.',
       en: 'The lower half of the split: squat, deadlift, single-leg work, then core.'
     },
     sections: {
@@ -760,7 +760,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تقسيم دفع/سحب/رجل — يوم الدفع',
     en: 'Push / Pull / Legs — Push day',
     note: {
-      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة اللي بيتمرن ٥–٦ أيام.',
+      ar: 'صدر وكتف وترايسبس. مناسب لمتوسط الخبرة اللي يتمرن ٥–٦ أيام.',
       en: 'Chest, shoulders and triceps. Suits an intermediate training five or six days a week.'
     },
     sections: {
@@ -828,7 +828,7 @@ export const SPORT_TEMPLATES = [
     ar: 'جذع وأسفل الظهر — يوم تقوية',
     en: 'Core & lower back — Strengthening day',
     note: {
-      ar: 'للّي عنده شكوى في أسفل الضهر أو جذعه ضعيف: ثبات قبل حركة، من غير أي تحميل على العمود.',
+      ar: 'للّي عنده شكوى في أسفل الظهر أو جذعه ضعيف: ثبات قبل حركة، دون أي تحميل على العمود.',
       en: 'For a client with low-back complaints or a weak core: stability before movement, with no spinal loading.'
     },
     sections: {
@@ -845,7 +845,7 @@ export const SPORT_TEMPLATES = [
     ar: 'استشفاء نشِط — يوم خفيف',
     en: 'Active recovery — Light day',
     note: {
-      ar: 'يوم بين التمارين التقيلة: حركة خفيفة وتدفق دم من غير تعب إضافي. الشدة تفضل واطية.',
+      ar: 'يوم بين التمارين الثقيلة: حركة خفيفة وتدفق دم دون تعب إضافي. الشدة تفضل واطية.',
       en: 'A day between hard sessions: light movement and blood flow with no added fatigue. Keep the intensity low.'
     },
     sections: {
@@ -862,7 +862,7 @@ export const SPORT_TEMPLATES = [
     ar: 'صحة عامة — ٤٠ سنة وأكتر',
     en: 'General health — 40 and over',
     note: {
-      ar: 'تقوية بأحمال متحكم فيها وشغل توازن وكثافة عظام، من غير حركات عالية الخطورة على المفصل.',
+      ar: 'تقوية بأحمال متحكم فيها وشغل توازن وكثافة عظام، دون حركات عالية الخطورة على المفصل.',
       en: 'Strengthening with controlled loads plus balance and bone-density work, avoiding high-risk joint movements.'
     },
     sections: {

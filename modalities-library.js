@@ -14,7 +14,7 @@ export const MODALITIES = [
     id: 'shockwave',
     ar: 'موجات تصادمية (شوك ويف)',
     en: 'Shockwave (ESWT)',
-    what: { ar: 'نبضات ضغط بتوصل للنسيج العميق وبتحفّز الجسم يعيد بناء الوتر المزمن.', en: 'Pressure pulses reaching deep tissue to restart healing in a chronic tendon.' },
+    what: { ar: 'نبضات ضغط تصل للنسيج العميق وبتحفّز الجسم يعيد بناء الوتر المزمن.', en: 'Pressure pulses reaching deep tissue to restart healing in a chronic tendon.' },
     indications: {
       ar: ['التهاب اللفافة الأخمصية المزمن', 'التهاب أوتار الكتف المتكلّس', 'مرفق لاعب التنس والجولف', 'التهاب وتر أكيلس المزمن', 'آلام الرضفة المزمنة'],
       en: ['Chronic plantar fasciitis', 'Calcific shoulder tendinopathy', 'Tennis and golfer’s elbow', 'Chronic Achilles tendinopathy', 'Chronic patellar tendinopathy']
@@ -28,7 +28,7 @@ export const MODALITIES = [
     id: 'ultrasound',
     ar: 'ألتراساوند علاجي',
     en: 'Therapeutic ultrasound',
-    what: { ar: 'موجات صوتية بتسخّن النسيج العميق أو بتشتغل نبضي من غير حرارة.', en: 'Sound waves that heat deep tissue, or work pulsed without heat.' },
+    what: { ar: 'موجات صوتية بتسخّن النسيج العميق أو تعمل نبضي دون حرارة.', en: 'Sound waves that heat deep tissue, or work pulsed without heat.' },
     indications: {
       ar: ['تيبّس وتليّف النسيج الضام', 'تشنّج عضلي مزمن', 'التهاب أوتار تحت الحاد', 'قبل الإطالة لزيادة المدى'],
       en: ['Connective tissue stiffness and fibrosis', 'Chronic muscle spasm', 'Subacute tendinopathy', 'Before stretching to extend range']
@@ -56,7 +56,7 @@ export const MODALITIES = [
     id: 'nmes',
     ar: 'تحفيز كهربي للعضلات',
     en: 'NMES / EMS',
-    what: { ar: 'تيار بيخلّي العضلة تنقبض بنفسها — للعضلة اللي مش قادرة تشتغل لوحدها.', en: 'A current that makes the muscle contract — for a muscle that cannot fire on its own.' },
+    what: { ar: 'تيار يجعل العضلة تنقبض بنفسها — للعضلة اللي مش قادرة تشتغل لوحدها.', en: 'A current that makes the muscle contract — for a muscle that cannot fire on its own.' },
     indications: {
       ar: ['ضعف العضلة الرباعية بعد إصابة الرباط', 'ضمور بعد الجبس', 'إعادة تفعيل العضلة بعد الجراحة', 'ضعف الألوية'],
       en: ['Quadriceps weakness after ACL injury', 'Atrophy after casting', 'Muscle re-education after surgery', 'Glute weakness']
@@ -70,7 +70,7 @@ export const MODALITIES = [
     id: 'laser',
     ar: 'ليزر علاجي منخفض الطاقة',
     en: 'Low-level laser (LLLT)',
-    what: { ar: 'ضوء بيدخل النسيج وبيقلّل الالتهاب وبيسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
+    what: { ar: 'ضوء يدخل النسيج وبيقلّل الالتهاب وبيسرّع الالتئام.', en: 'Light that enters the tissue, calms inflammation and speeds healing.' },
     indications: {
       ar: ['التهاب أوتار', 'التهاب مفاصل خفيف', 'التئام جروح', 'ألم عضلي موضعي'],
       en: ['Tendinopathy', 'Mild arthritis', 'Wound healing', 'Localised muscle pain']
@@ -98,7 +98,7 @@ export const MODALITIES = [
     id: 'traction',
     ar: 'شد فقري (تراكشن)',
     en: 'Spinal traction',
-    what: { ar: 'شد محسوب بيفتح المسافة بين الفقرات ويقلّل الضغط على العصب.', en: 'Measured pull that opens the space between vertebrae and unloads the nerve.' },
+    what: { ar: 'شد محسوب يفتح المسافة بين الفقرات ويقلّل الضغط على العصب.', en: 'Measured pull that opens the space between vertebrae and unloads the nerve.' },
     indications: {
       ar: ['انزلاق غضروفي مع أعراض عصبية', 'ضيق القناة الشوكية', 'ألم عنقي مع تنميل في الذراع'],
       en: ['Disc herniation with nerve symptoms', 'Spinal stenosis', 'Neck pain with arm numbness']
@@ -114,7 +114,7 @@ export const MODALITIES = [
     en: 'Cryotherapy & compression',
     what: { ar: 'تبريد وضغط بيقلّلوا التورّم والألم في المرحلة الحادة.', en: 'Cold and compression to cut swelling and pain in the acute phase.' },
     indications: {
-      ar: ['إصابة حادة أول ٤٨ ساعة', 'تورّم بعد الجراحة', 'ألم بعد جلسة تقيلة'],
+      ar: ['إصابة حادة أول ٤٨ ساعة', 'تورّم بعد الجراحة', 'ألم بعد جلسة ثقيلة'],
       en: ['Acute injury in the first 48 hours', 'Post-surgical swelling', 'Soreness after a heavy session']
     },
     contraindications: {
@@ -140,7 +140,7 @@ export const MODALITIES = [
     id: 'cupping',
     ar: 'حجامة علاجية جافة',
     en: 'Dry cupping',
-    what: { ar: 'شفط بيرفع النسيج وبيزوّد الدم الموضعي ويفكّ النقط المؤلمة.', en: 'Suction that lifts tissue, boosts local blood flow and releases trigger points.' },
+    what: { ar: 'شفط يرفع النسيج ويزيد الدم الموضعي ويفكّ النقط المؤلمة.', en: 'Suction that lifts tissue, boosts local blood flow and releases trigger points.' },
     indications: {
       ar: ['شد عضلي في الظهر', 'نقط مؤلمة', 'تيبّس اللفافة'],
       en: ['Back muscle tightness', 'Trigger points', 'Fascial stiffness']
@@ -168,7 +168,7 @@ export const MODALITIES = [
     id: 'magnetic',
     ar: 'مجال مغناطيسي نبضي',
     en: 'Pulsed magnetic field',
-    what: { ar: 'مجال مغناطيسي بيحفّز العظم والنسيج على الالتئام.', en: 'A magnetic field that stimulates bone and tissue to heal.' },
+    what: { ar: 'مجال مغناطيسي يحفّز العظم والنسيج على الالتئام.', en: 'A magnetic field that stimulates bone and tissue to heal.' },
     indications: {
       ar: ['كسور بطيئة الالتئام', 'التهاب مفاصل', 'ألم مزمن'],
       en: ['Slow-healing fractures', 'Arthritis', 'Chronic pain']
@@ -186,7 +186,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'shockwave',
     ar: 'لفافة أخمصية مزمنة',
     en: 'Chronic plantar fasciitis',
-    note: { ar: 'ثلاث لخمس جلسات بفاصل أسبوع. الألم بيقل بعد الجلسة التانية عادة.', en: 'Three to five sessions a week apart. Pain usually eases after the second.' },
+    note: { ar: 'ثلاث لخمس جلسات بفاصل أسبوع. الألم بيقل بعد الجلسة الثانية عادة.', en: 'Three to five sessions a week apart. Pain usually eases after the second.' },
     settings: [
       { ar: 'الضغط', en: 'Pressure', value: '2.0 – 3.0 بار' },
       { ar: 'النبضات', en: 'Pulses', value: '2000' },
@@ -235,7 +235,7 @@ export const MODALITY_PROTOCOLS = [
       { ar: 'التردد', en: 'Frequency', value: '1 ميجاهرتز' },
       { ar: 'الشدة', en: 'Intensity', value: '1.2 – 1.8 وات/سم²' },
       { ar: 'النمط', en: 'Mode', value: 'مستمر' },
-      { ar: 'المدة', en: 'Duration', value: '6 – 8 دقايق' },
+      { ar: 'المدة', en: 'Duration', value: '6 – 8 دقائق' },
     ],
     sessions: '6 – 10 جلسات',
     frequency: '3 مرات أسبوعيًا'
@@ -245,12 +245,12 @@ export const MODALITY_PROTOCOLS = [
     modality: 'ultrasound',
     ar: 'التهاب تحت حاد',
     en: 'Subacute inflammation',
-    note: { ar: 'نبضي عشان مفيش حرارة — الحرارة في المرحلة دي بتزوّد التورّم.', en: 'Pulsed so there is no heating — heat at this stage increases swelling.' },
+    note: { ar: 'نبضي عشان مفيش حرارة — الحرارة في المرحلة دي تزيد التورّم.', en: 'Pulsed so there is no heating — heat at this stage increases swelling.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '3 ميجاهرتز' },
       { ar: 'الشدة', en: 'Intensity', value: '0.5 – 0.8 وات/سم²' },
       { ar: 'النمط', en: 'Mode', value: 'نبضي 1:4' },
-      { ar: 'المدة', en: 'Duration', value: '5 دقايق' },
+      { ar: 'المدة', en: 'Duration', value: '5 دقائق' },
     ],
     sessions: '5 – 8 جلسات',
     frequency: 'يوم بعد يوم'
@@ -274,7 +274,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'tens',
     ar: 'ألم مزمن',
     en: 'Chronic pain',
-    note: { ar: 'تردد منخفض بيشتغل على الإندورفين — تأثيره أبطأ بس بيدوم أطول.', en: 'Low frequency working through endorphins — slower but longer lasting.' },
+    note: { ar: 'تردد منخفض يعمل على الإندورفين — تأثيره أبطأ فقط بيدوم أطول.', en: 'Low frequency working through endorphins — slower but longer lasting.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '2 – 10 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '200 – 300 ميكروثانية' },
@@ -288,7 +288,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'nmes',
     ar: 'تفعيل الرباعية بعد الرباط الصليبي',
     en: 'Quadriceps activation after ACL',
-    note: { ar: 'العضلة بتفضل مش عارفة تشتغل بعد الجراحة — ده بيعلّمها تاني.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
+    note: { ar: 'العضلة تبقى مش عارفة تشتغل بعد الجراحة — ده بيعلّمها تاني.', en: 'The muscle forgets how to fire after surgery — this teaches it again.' },
     settings: [
       { ar: 'التردد', en: 'Frequency', value: '50 هرتز' },
       { ar: 'عرض النبضة', en: 'Pulse width', value: '300 – 400 ميكروثانية' },
@@ -331,7 +331,7 @@ export const MODALITY_PROTOCOLS = [
     modality: 'traction',
     ar: 'شد قطني',
     en: 'Lumbar traction',
-    note: { ar: 'بيبدأ بنسبة قليلة من وزن الجسم وبيزيد لو العَرَض بيتحسّن.', en: 'Start at a low share of body weight and build if symptoms improve.' },
+    note: { ar: 'يبدأ بنسبة قليلة من وزن الجسم ويزيد لو العَرَض بيتحسّن.', en: 'Start at a low share of body weight and build if symptoms improve.' },
     settings: [
       { ar: 'الشد', en: 'Force', value: '25 – 50٪ من وزن الجسم' },
       { ar: 'النمط', en: 'Mode', value: 'متقطع' },

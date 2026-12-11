@@ -14,7 +14,7 @@
 export const NUTRITION_PROGRAMS = [
   {
     id: 'cut_light',
-    ar: 'تخسيس هادي',
+    ar: 'تخسيس هادئ',
     en: 'Gentle cut',
     goal: 'lose_weight',
     desc: { ar: 'نزول تدريجي مع بروتين عالي عشان العضل ما يروحش. أكل مصري عادي، مفيش حاجة غريبة.', en: 'Gradual loss with high protein so muscle is protected. Everyday Egyptian food.' },
@@ -98,7 +98,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'تضخيم',
     en: 'Bulk',
     goal: 'muscle_gain',
-    desc: { ar: 'زيادة محسوبة عشان العضل يكبر من غير دهون كتير. أكل كتير بس مش عشوائي.', en: 'A measured surplus so muscle grows without much fat. More food, still structured.' },
+    desc: { ar: 'زيادة محسوبة عشان العضل يكبر دون دهون كثير. أكل كثير فقط مش عشوائي.', en: 'A measured surplus so muscle grows without much fat. More food, still structured.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 3001, protein: 201, carbs: 284, fat: 120 },
     days: [
@@ -173,7 +173,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'رمضان — فطار وسحور',
     en: 'Ramadan — iftar and suhoor',
     goal: 'fitness',
-    desc: { ar: 'الفطار خفيف الأول وبعدين الأساسي، والسحور بطيء الهضم عشان تقضي النهار. الترتيب مقصود.', en: 'A light opener then the main iftar, and a slow-digesting suhoor to carry the day.' },
+    desc: { ar: 'الفطار خفيف الأول ثم الأساسي، والسحور بطيء الهضم عشان تقضي النهار. الترتيب مقصود.', en: 'A light opener then the main iftar, and a slow-digesting suhoor to carry the day.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2228, protein: 126, carbs: 249, fat: 83 },
     days: [
@@ -196,7 +196,7 @@ export const NUTRITION_PROGRAMS = [
     ar: 'رياضي — بروتين عالي',
     en: 'Athlete — high protein',
     goal: 'performance',
-    desc: { ar: 'كربوهيدرات حوالين التمرين وبروتين عالي طول اليوم. للي بيتمرن أربع أيام فأكتر.', en: 'Carbs around training and high protein all day. For four-plus sessions a week.' },
+    desc: { ar: 'كربوهيدرات حول التمرين وبروتين عالي طول اليوم. للي يتمرن أربع أيام فأكتر.', en: 'Carbs around training and high protein all day. For four-plus sessions a week.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2566, protein: 205, carbs: 266, fat: 74 },
     days: [

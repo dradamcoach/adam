@@ -21,7 +21,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة قدم — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Football — Off-season (strength & aerobic base)',
     note: {
-      ar: 'بناء قوة عامة للرجلين والظهر مع قاعدة هوائية هادية تجهّزك لشغل السرعة بعدين. خلي الضهر محايد في السكوات والـ RDL وما توصلش للفشل العضلي.',
+      ar: 'بناء قوة عامة للرجلين والظهر مع قاعدة هوائية هادئة تجهّزك لشغل السرعة ثم. اجعل الظهر محايد في السكوات والـ RDL وما توصلش للفشل العضلي.',
       en: 'Build general leg and posterior-chain strength plus an easy aerobic base to support later speed work. Keep a neutral spine on squats and RDLs and stop short of failure.'
     },
     sections: {
@@ -55,7 +55,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة قدم — قبل الموسم (قوة وسرعة)',
     en: 'Football — Pre-season (strength & speed)',
     note: {
-      ar: 'تحويل القوة لانفجارية وسرعة وتغيير اتجاه، مع لياقة سبرنتات متكررة زي الماتش. السبرنت بعد إحماء كامل بس، ووقف لو حسيت شد في العضلة الخلفية.',
+      ar: 'تحويل القوة لانفجارية وسرعة وتغيير اتجاه، مع لياقة سبرنتات متكررة مثل الماتش. السبرنت بعد إحماء كامل بس، ووقف لو حسيت شد في العضلة الخلفية.',
       en: 'Convert strength into power, acceleration and change of direction, with repeated-sprint conditioning that mirrors match play. Sprint only after a full warm-up and stop at any hamstring tightness.'
     },
     sections: {
@@ -89,7 +89,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة قدم — أثناء الموسم (صيانة قصيرة)',
     en: 'Football — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة بعد الماتش بيومين تحافظ على القوة والعضلة الخلفية من غير ما تتعبك قبل الماتش الجاي. أوزان تقيلة نسبيًا بعدد قليل، وما فيش شغل للفشل.',
+      ar: 'جلسة قصيرة بعد الماتش بيومين تحافظ على القوة والعضلة الخلفية دون ما تتعبك قبل الماتش الجاي. أوزان ثقيلة نسبيًا بعدد قليل، وما فيش شغل للفشل.',
       en: 'A short session 1–2 days after a match that keeps strength and hamstring capacity without adding fatigue before the next game. Heavy-ish loads, very low volume, never to failure.'
     },
     sections: {
@@ -120,7 +120,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة قدم — وقاية من الإصابات (عضلة خلفية وضامة ورباط صليبي)',
     en: 'Football — Injury prevention (hamstring, groin, ACL)',
     note: {
-      ar: 'برنامج على طريقة FIFA 11+: نوردك للعضلة الخلفية، كوبنهاجن للضامة، وتحكم في الركبة والهبوط. خلي الركبة على خط صباع الرجل وما تدخلش لجوه في الهبوط.',
+      ar: 'برنامج على طريقة FIFA 11+: نوردك للعضلة الخلفية، كوبنهاجن للضامة، وتحكم في الركبة والهبوط. اجعل الركبة على خط صباع الرجل وما تدخلش للداخل في الهبوط.',
       en: 'A FIFA 11+ style routine: Nordics for the hamstrings, Copenhagen work for the groin, and knee and landing control. Keep the knee tracking over the toes and never let it cave inward on landing.'
     },
     sections: {
@@ -151,7 +151,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة سلة — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Basketball — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجل الواحدة والجذع والكتف، والكارديو على العجلة عشان تريّح المفاصل من الخبط. كمّل كل مجموعة بتكنيك نضيف من غير ما الركبة تميل لجوه.',
+      ar: 'قوة عامة للرجل الواحدة والجذع والكتف، والكارديو على العجلة عشان تريّح المفاصل من الخبط. كمّل كل مجموعة بتكنيك نضيف دون ما الركبة تميل للداخل.',
       en: 'General single-leg, trunk and shoulder strength, with cardio on the bike to spare the joints from impact. Finish every set with clean technique and no knee cave.'
     },
     sections: {
@@ -217,7 +217,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة سلة — أثناء الموسم (صيانة قصيرة)',
     en: 'Basketball — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة تحافظ على القوة والنط من غير حِمل زيادة على الركبة، لأن الماتشات والتمرين فيهم نط كتير أصلًا. خليها بعد الماتش بيوم أو اتنين ووقف قبل التعب.',
+      ar: 'جلسة قصيرة تحافظ على القوة والنط دون حِمل زيادة على الركبة، لأن الماتشات والتمرين فيهم نط كثير أصلًا. خليها بعد الماتش بيوم أو اتنين ووقف قبل التعب.',
       en: 'A short session to keep strength and jump ability without adding knee load, since games and practice already involve a lot of jumping. Do it 1–2 days after a game and stop well before fatigue.'
     },
     sections: {
@@ -279,7 +279,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة يد — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Handball — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجزء العلوي مع توازن بين الدفع والسحب لحماية كتف الرمي. حافظ على لوحي الكتف مشدودين لورا في البنش والتجديف.',
+      ar: 'قوة عامة للرجلين والجزء العلوي مع توازن بين الدفع والسحب لحماية كتف الرمي. حافظ على لوحي الكتف مشدودين للخلف في البنش والتجديف.',
       en: 'General lower- and upper-body strength with a push/pull balance that protects the throwing shoulder. Keep the shoulder blades set back on presses and rows.'
     },
     sections: {
@@ -313,7 +313,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة يد — قبل الموسم (رمي وقفز وانفجار)',
     en: 'Handball — Pre-season (throw, jump & power)',
     note: {
-      ar: 'قوة انفجارية للرمي من فوق الراس والدوران والقفز، مع سبرنتات قصيرة متقطعة. ابدأ رميات الكرة الطبية بوزن خفيف وزوّد تدريجي عشان الكتف.',
+      ar: 'قوة انفجارية للرمي من فوق الرأس والدوران والقفز، مع سبرنتات قصيرة متقطعة. ابدأ رميات الكرة الطبية بوزن خفيف وزوّد تدريجي عشان الكتف.',
       en: 'Power for overhead throwing, rotation and jumping, plus short intermittent sprints. Start medicine-ball throws light and progress gradually to protect the shoulder.'
     },
     sections: {
@@ -345,7 +345,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة يد — أثناء الموسم (صيانة قصيرة)',
     en: 'Handball — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة للحفاظ على قوة الرجلين والكتف والضامة بين الماتشات. حجم قليل وشدة متوسطة، وما تعملش رمي كتير في نفس اليوم.',
+      ar: 'جلسة قصيرة للحفاظ على قوة الرجلين والكتف والضامة بين الماتشات. حجم قليل وشدة متوسطة، وما تعملش رمي كثير في نفس اليوم.',
       en: 'A short session to maintain leg, shoulder and groin strength between matches. Low volume, moderate intensity, and avoid extra throwing volume on the same day.'
     },
     sections: {
@@ -375,7 +375,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة يد — وقاية من الإصابات (كتف الرمي وركبة)',
     en: 'Handball — Injury prevention (throwing shoulder & knee)',
     note: {
-      ar: 'تقوية الكفة المدوّرة ولوح الكتف لكتف الرمي، مع عضلة خلفية وتحكم في الهبوط للركبة. التمارين دي تتعمل بتحكم وبطء، مش بوزن تقيل.',
+      ar: 'تقوية الكفة المدوّرة ولوح الكتف لكتف الرمي، مع عضلة خلفية وتحكم في الهبوط للركبة. التمارين دي تتعمل بتحكم وبطء، مش بوزن ثقيل.',
       en: 'Rotator-cuff and scapular work for the throwing shoulder, plus hamstring strength and landing control for the knee. Move slowly and with control, not with heavy load.'
     },
     sections: {
@@ -471,7 +471,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كرة طائرة — أثناء الموسم (صيانة قصيرة)',
     en: 'Volleyball — In-season (short maintenance)',
     note: {
-      ar: 'صيانة للقوة ووتر الرضفة والكتف من غير نط زيادة، لأن الملعب فيه نط كفاية. شغل الأيزومتري للركبة بيتعمل بشدة مريحة من غير ألم.',
+      ar: 'صيانة للقوة ووتر الرضفة والكتف دون نط زيادة، لأن الملعب فيه نط كفاية. شغل الأيزومتري للركبة بيتعمل بشدة مريحة دون ألم.',
       en: 'Maintains strength, patellar tendon and shoulder health without extra jumps, since court work already has plenty. Knee isometrics should feel comfortable and pain-free.'
     },
     sections: {
@@ -567,7 +567,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'رجبي — قبل الموسم (قوة انفجارية ولياقة التحام)',
     en: 'Rugby — Pre-season (power & contact conditioning)',
     note: {
-      ar: 'تحويل القوة لقدرة انفجارية في الجزء العلوي والسفلي، مع سبرنت بمقاومة ولياقة دفع متكرر زي الالتحام. التكنيك في الكلين أهم من الوزن.',
+      ar: 'تحويل القوة لقدرة انفجارية في الجزء العلوي والسفلي، مع سبرنت بمقاومة ولياقة دفع متكرر مثل الالتحام. التكنيك في الكلين أهم من الوزن.',
       en: 'Convert strength into upper- and lower-body power, with resisted sprints and repeated-push conditioning that mimics contact. Clean technique matters more than load.'
     },
     sections: {
@@ -599,7 +599,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'رجبي — أثناء الموسم (صيانة قصيرة)',
     en: 'Rugby — In-season (short maintenance)',
     note: {
-      ar: 'جلسة قصيرة تحافظ على القوة العامة والرقبة بعد الماتش بيوم أو اتنين. أوزان تقيلة بعدد قليل جدًا، وسيبها لو في كدمات أو ألم من الالتحامات.',
+      ar: 'جلسة قصيرة تحافظ على القوة العامة والرقبة بعد الماتش بيوم أو اتنين. أوزان ثقيلة بعدد قليل جدًا، وسيبها لو في كدمات أو ألم من الالتحامات.',
       en: 'A short session 1–2 days after a match to keep maximal strength and neck strength. Heavy loads at very low volume; skip it if contact bruising or pain is present.'
     },
     sections: {
@@ -660,7 +660,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بيسبول — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Baseball — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجذع وتوازن بين الدفع والسحب لكتف الرمي، مع كارديو خفيف للاستشفاء. بلاش ضغط فوق الراس بالبار، واللاندماين أأمن للكتف.',
+      ar: 'قوة عامة للرجلين والجذع وتوازن بين الدفع والسحب لكتف الرمي، مع كارديو خفيف للاستشفاء. بلاش ضغط فوق الرأس بالبار، واللاندماين أأمن للكتف.',
       en: 'General leg and trunk strength with a push/pull balance for the throwing shoulder, plus easy cardio for recovery. Avoid barbell overhead pressing; the landmine press is kinder to the shoulder.'
     },
     sections: {
@@ -694,7 +694,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بيسبول — قبل الموسم (قوة دوران وسرعة)',
     en: 'Baseball — Pre-season (rotational power & speed)',
     note: {
-      ar: 'قوة دوران للضرب والرمي وتسارع قصير للجري بين القواعد، مع لياقة سبرنت قصيرة جدًا. الرميات بتبدأ من الرجلين والوسط، مش من الدراع.',
+      ar: 'قوة دوران للضرب والرمي وتسارع قصير للجري بين القواعد، مع لياقة سبرنت قصيرة جدًا. الرميات تبدأ من الرجلين والوسط، مش من الذراع.',
       en: 'Rotational power for hitting and throwing plus short acceleration for base running, with very short sprint conditioning. Throws start from the legs and hips, not the arm.'
     },
     sections: {
@@ -756,7 +756,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بيسبول — وقاية من الإصابات (كتف وكوع الرمي)',
     en: 'Baseball — Injury prevention (throwing shoulder & elbow)',
     note: {
-      ar: 'تقوية الكفة المدوّرة ولوح الكتف وعضلات الساعد اللي بتحمي الكوع، مع عضلة خلفية للسبرنت. أوزان خفيفة جدًا وحركة بطيئة، وأي ألم في الكوع الداخلي يستدعي تقييم.',
+      ar: 'تقوية الكفة المدوّرة ولوح الكتف وعضلات الساعد اللي تحمي الكوع، مع عضلة خلفية للسبرنت. أوزان خفيفة جدًا وحركة بطيئة، وأي ألم في الكوع الداخلي يستدعي تقييم.',
       en: 'Rotator-cuff, scapular and forearm-flexor work to protect the elbow, plus hamstrings for sprinting. Very light loads and slow reps; any inner-elbow pain needs assessment.'
     },
     sections: {
@@ -884,7 +884,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'هوكي — وقاية من الإصابات (ضامة وحوض وأسفل الظهر)',
     en: 'Hockey — Injury prevention (groin, hip, lower back)',
     note: {
-      ar: 'بيركز على الضامة ومفصل الحوض وثبات أسفل الظهر، وده أكتر مكان بيتعب من وقفة الهوكي المنحنية. حركات بطيئة ومن غير ألم في الفخذ من جوه.',
+      ar: 'يركز على الضامة ومفصل الحوض وثبات أسفل الظهر، وده أكثر مكان يتعب من وقفة الهوكي المنحنية. حركات بطيئة ومن غير ألم في الفخذ من داخل.',
       en: 'Focuses on the adductors, hip joint and lower-back stability, which take the most strain from the bent hockey posture. Move slowly and keep the inner thigh pain-free.'
     },
     sections: {
@@ -916,7 +916,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'خماسي — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Futsal — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة للرجلين في الاتجاهات كلها وتقوية السمانة والضامة، مع جري هادي للقاعدة الهوائية. الملعب الصغير فيه لف كتير، فالتركيز على الاتجاه الجانبي مهم.',
+      ar: 'قوة للرجلين في الاتجاهات كلها وتقوية السمانة والضامة، مع جري هادئ للقاعدة الهوائية. الملعب الصغير فيه لف كتير، فالتركيز على الاتجاه الجانبي مهم.',
       en: 'Multi-directional leg strength with calf and groin work, plus easy running for the aerobic base. The small court means constant turning, so lateral strength matters.'
     },
     sections: {
@@ -950,7 +950,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'خماسي — قبل الموسم (سرعة ورد فعل ولف)',
     en: 'Futsal — Pre-season (speed, reaction & turning)',
     note: {
-      ar: 'تسارع قصير، رد فعل، ولف 180 درجة مع لياقة سبرنتات متكررة زي الماتش. خفّض وسطك قبل اللفة ووقف بالرجل الخارجية من غير ما الركبة تدخل لجوه.',
+      ar: 'تسارع قصير، رد فعل، ولف 180 درجة مع لياقة سبرنتات متكررة مثل الماتش. خفّض وسطك قبل اللفة ووقف بالرجل الخارجية دون ما الركبة تدخل للداخل.',
       en: 'Short acceleration, reaction and 180-degree turns, with repeated-sprint conditioning like match play. Lower your hips before the turn and brake on the outside leg without knee cave.'
     },
     sections: {
@@ -1044,7 +1044,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تنس — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Tennis — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجذع وتوازن بين الدفع والسحب للكتف، مع قاعدة هوائية تساعدك تستشفى بين النقاط. تمرين الدوران من الوسط مش من الضهر.',
+      ar: 'قوة عامة للرجلين والجذع وتوازن بين الدفع والسحب للكتف، مع قاعدة هوائية تساعدك تستشفى بين النقاط. تمرين الدوران من الوسط مش من الظهر.',
       en: 'General leg and trunk strength with a push/pull balance for the shoulder, plus an aerobic base to recover between points. Rotate from the hips, not the lower back.'
     },
     sections: {
@@ -1140,7 +1140,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تنس — وقاية من الإصابات (كتف وكوع التنس وكاحل)',
     en: 'Tennis — Injury prevention (shoulder, tennis elbow, ankle)',
     note: {
-      ar: 'تقوية الكفة المدوّرة ولوح الكتف، وتمارين لامركزية لعضلات الساعد اللي بتتعب في كوع التنس، وثبات للكاحل. أوزان خفيفة وحركة بطيئة، وأي ألم مستمر محتاج تقييم.',
+      ar: 'تقوية الكفة المدوّرة ولوح الكتف، وتمارين لامركزية لعضلات الساعد اللي تتعب في كوع التنس، وثبات للكاحل. أوزان خفيفة وحركة بطيئة، وأي ألم مستمر محتاج تقييم.',
       en: 'Rotator-cuff and scapular strengthening, eccentric forearm work for the muscles involved in tennis elbow, and ankle stability. Light loads, slow reps; persistent pain needs assessment.'
     },
     sections: {
@@ -1171,7 +1171,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تنس طاولة — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Table tennis — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة للرجلين في وقفة واطية وثبات للجذع ضد الدوران، مع قاعدة هوائية خفيفة. حافظ على ضهر مستقيم في الوقفة الواطية بدل ما تنحني من الوسط.',
+      ar: 'قوة للرجلين في وقفة واطية وثبات للجذع ضد الدوران، مع قاعدة هوائية خفيفة. حافظ على ظهر مستقيم في الوقفة الواطية بدل ما تنحني من الوسط.',
       en: 'Leg strength for the low ready stance and anti-rotation trunk stability, plus a light aerobic base. Keep a straight back in the low stance instead of bending from the waist.'
     },
     sections: {
@@ -1237,7 +1237,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تنس طاولة — أثناء الموسم (صيانة قصيرة)',
     en: 'Table tennis — In-season (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للرجلين والجذع والكتف والساعد بين البطولات. شدة متوسطة وحجم قليل عشان ما تأثرش على لمسة الكورة.',
+      ar: 'صيانة قصيرة للرجلين والجذع والكتف والساعد بين البطولات. شدة متوسطة وحجم قليل عشان ما تأثرش على لمسة الكرة.',
       en: 'Short maintenance for legs, trunk, shoulder and forearm between tournaments. Moderate intensity and low volume so it does not affect touch at the table.'
     },
     sections: {
@@ -1268,7 +1268,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تنس طاولة — وقاية من الإصابات (كتف ورسغ وأسفل الظهر)',
     en: 'Table tennis — Injury prevention (shoulder, wrist, lower back)',
     note: {
-      ar: 'تقوية الكتف والساعد وثبات أسفل الظهر والركبة، لأن الوقفة الواطية والضربات المتكررة بتحمّل عليهم. حركة بطيئة من غير ألم، ووقف لو في تنميل في الإيد.',
+      ar: 'تقوية الكتف والساعد وثبات أسفل الظهر والركبة، لأن الوقفة الواطية والضربات المتكررة بتحمّل عليهم. حركة بطيئة دون ألم، ووقف لو في تنميل في اليد.',
       en: 'Strengthens the shoulder, forearm, lower back and knee, which take load from the low stance and repeated strokes. Slow, pain-free reps; stop if there is numbness in the hand.'
     },
     sections: {
@@ -1299,7 +1299,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'اسكواش — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Squash — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة للاندفاع العميق والسمانة، مع قاعدة هوائية قوية لأن الاسكواش من أعلى الرياضات في الطلب الهوائي. الركبة الأمامية ما تعديش الصباع كتير في الاندفاع.',
+      ar: 'قوة للاندفاع العميق والسمانة، مع قاعدة هوائية قوية لأن الاسكواش من أعلى الرياضات في الطلب الهوائي. الركبة الأمامية ما تعديش الصباع كثير في الاندفاع.',
       en: 'Strength for deep lunging and the calves, plus a big aerobic base because squash is among the most aerobically demanding racket sports. Keep the front knee from drifting far past the toes when lunging.'
     },
     sections: {
@@ -1395,7 +1395,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'اسكواش — وقاية من الإصابات (وتر أكيلس وركبة وظهر)',
     en: 'Squash — Injury prevention (Achilles, knee, back)',
     note: {
-      ar: 'تحميل تدريجي لوتر أكيلس والسمانة، أيزومتري لوتر الرضفة، وثبات للظهر والكتف والساعد. أي ألم في الوتر بيزيد تاني يوم معناه قلّل الحمل.',
+      ar: 'تحميل تدريجي لوتر أكيلس والسمانة، أيزومتري لوتر الرضفة، وثبات للظهر والكتف والساعد. أي ألم في الوتر يزيد تاني يوم معناه قلّل الحمل.',
       en: 'Progressive loading for the Achilles and calf, patellar-tendon isometrics, and back, shoulder and forearm stability. Tendon pain that is worse the next morning means reduce the load.'
     },
     sections: {
@@ -1523,7 +1523,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'ريشة طائرة — وقاية من الإصابات (أكيلس وكاحل وكتف)',
     en: 'Badminton — Injury prevention (Achilles, ankle, shoulder)',
     note: {
-      ar: 'تقوية وتر أكيلس والكاحل للاندفاع والنط، وتقوية الكفة المدوّرة للضربات فوق الراس. أوزان خفيفة وتحكم كامل في الهبوط.',
+      ar: 'تقوية وتر أكيلس والكاحل للاندفاع والنط، وتقوية الكفة المدوّرة للضربات فوق الرأس. أوزان خفيفة وتحكم كامل في الهبوط.',
       en: 'Strengthens the Achilles and ankle for lunging and jumping, and the rotator cuff for overhead shots. Light loads and full control on every landing.'
     },
     sections: {
@@ -1554,7 +1554,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بادل — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Padel — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين في الاتجاهات كلها وثبات للجذع وقوة ظهر، مع قاعدة هوائية على العجلة. البادل فيه وقفة واطية كتير، فخلي الضهر محايد.',
+      ar: 'قوة عامة للرجلين في الاتجاهات كلها وثبات للجذع وقوة ظهر، مع قاعدة هوائية على العجلة. البادل فيه وقفة واطية كتير، فخلي الظهر محايد.',
       en: 'General multi-directional leg strength, trunk stability and back strength, with an aerobic base on the bike. Padel involves a lot of low stance, so keep the spine neutral.'
     },
     sections: {
@@ -1588,7 +1588,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بادل — قبل الموسم (دوران وحركة جانبية)',
     en: 'Padel — Pre-season (rotation & lateral movement)',
     note: {
-      ar: 'قوة دوران للضربات والسماش، خطوة جانبية سريعة، ولياقة تغيير اتجاه قصيرة. في الرميات الدوران يبدأ من الرجلين والوسط والدراع آخر حاجة.',
+      ar: 'قوة دوران للضربات والسماش، خطوة جانبية سريعة، ولياقة تغيير اتجاه قصيرة. في الرميات الدوران يبدأ من الرجلين والوسط والذراع آخر حاجة.',
       en: 'Rotational power for groundstrokes and smashes, quick lateral steps, and short change-of-direction conditioning. In throws, rotation starts from the legs and hips, with the arm last.'
     },
     sections: {
@@ -1651,7 +1651,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'بادل — وقاية من الإصابات (كوع وكتف وسمانة)',
     en: 'Padel — Injury prevention (elbow, shoulder, calf)',
     note: {
-      ar: 'تمارين لامركزية وأيزومتري لعضلات الساعد اللي بتتعب في الكوع، تقوية الكتف، وتحميل للسمانة ووتر أكيلس. أوزان خفيفة، والألم المستمر في الكوع محتاج تقييم.',
+      ar: 'تمارين لامركزية وأيزومتري لعضلات الساعد اللي تتعب في الكوع، تقوية الكتف، وتحميل للسمانة ووتر أكيلس. أوزان خفيفة، والألم المستمر في الكوع محتاج تقييم.',
       en: 'Eccentric and isometric forearm work for the muscles that get irritated at the elbow, shoulder strengthening, and calf and Achilles loading. Light loads; persistent elbow pain needs assessment.'
     },
     sections: {
@@ -1748,7 +1748,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'ملاكمة — فترة المنافسات (صيانة قصيرة)',
     en: 'Boxing — Competition phase (short maintenance)',
     note: {
-      ar: 'صيانة قصيرة للقوة والرقبة والسرعة بين النزالات أو بعد يومين من السبارينج التقيل. حجم قليل، والهدف تحافظ مش تبني.',
+      ar: 'صيانة قصيرة للقوة والرقبة والسرعة بين النزالات أو بعد يومين من السبارينج الثقيل. حجم قليل، والهدف تحافظ مش تبني.',
       en: 'Short maintenance of strength, neck and speed between bouts or 1–2 days after hard sparring. Low volume; the goal is to maintain, not build.'
     },
     sections: {
@@ -1779,7 +1779,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'ملاكمة — وقاية من الإصابات (رقبة وكتف ورسغ)',
     en: 'Boxing — Injury prevention (neck, shoulder, wrist)',
     note: {
-      ar: 'تقوية الرقبة العميقة والكتف والرسغ والقبضة، مع جولات ظل خفيفة للياقة. شغل الرقبة من غير ألم، وأي أعراض ارتجاج بعد السبارينج تستدعي تقييم طبي.',
+      ar: 'تقوية الرقبة العميقة والكتف والرسغ والقبضة، مع جولات ظل خفيفة للياقة. شغل الرقبة دون ألم، وأي أعراض ارتجاج بعد السبارينج تستدعي تقييم طبي.',
       en: 'Deep neck, shoulder, wrist and grip strengthening, with easy shadow rounds for conditioning. Keep neck work pain-free; any concussion symptoms after sparring need medical assessment.'
     },
     sections: {
@@ -1812,7 +1812,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كيك بوكسينج — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Kickboxing — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجزء العلوي وتقوية الضامة للركلات، مع قاعدة هوائية. خلي مرونة الحوض جزء ثابت من كل جلسة.',
+      ar: 'قوة عامة للرجلين والجزء العلوي وتقوية الضامة للركلات، مع قاعدة هوائية. اجعل مرونة الحوض جزء ثابت من كل جلسة.',
       en: 'General lower- and upper-body strength plus groin strength for kicking, with an aerobic base. Make hip mobility a fixed part of every session.'
     },
     sections: {
@@ -1976,7 +1976,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'MMA — قبل النزال (قوة انفجارية ولياقة جولات)',
     en: 'MMA — Fight camp (power & round conditioning)',
     note: {
-      ar: 'قوة انفجارية للضرب والإسقاط، قوة حمل وقبضة للكلينش، ولياقة بنفس زمن الجولة 5 دقايق. خلي شغل البار قبل السبارينج بفترة كافية أو في يوم منفصل.',
+      ar: 'قوة انفجارية للضرب والإسقاط، قوة حمل وقبضة للكلينش، ولياقة بنفس زمن الجولة 5 دقائق. اجعل شغل البار قبل السبارينج بفترة كافية أو في يوم منفصل.',
       en: 'Power for strikes and takedowns, carrying and grip strength for the clinch, and conditioning matched to 5-minute rounds. Keep barbell work well away from sparring or on a separate day.'
     },
     sections: {
@@ -2039,7 +2039,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'MMA — وقاية من الإصابات (رقبة وكتف وحوض وظهر)',
     en: 'MMA — Injury prevention (neck, shoulder, hip, back)',
     note: {
-      ar: 'تقوية الرقبة والكتف والضامة وثبات الحوض وأسفل الظهر، مع جولات ظل خفيفة للياقة. شغل الرقبة من غير ألم، وأي أعراض ارتجاج تستدعي تقييم طبي.',
+      ar: 'تقوية الرقبة والكتف والضامة وثبات الحوض وأسفل الظهر، مع جولات ظل خفيفة للياقة. شغل الرقبة دون ألم، وأي أعراض ارتجاج تستدعي تقييم طبي.',
       en: 'Neck, shoulder, groin, hip and lower-back strengthening, with easy shadow rounds for conditioning. Keep neck work pain-free; any concussion symptoms need medical assessment.'
     },
     sections: {
@@ -2072,7 +2072,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'جودو — خارج الموسم (قوة وقبضة وقاعدة هوائية)',
     en: 'Judo — Off-season (strength, grip & aerobic base)',
     note: {
-      ar: 'بناء قوة قصوى للرفع والسحب مع قبضة قوية للجي، وقاعدة هوائية على الرو. في الديدلفت الضهر محايد والبار قريب من الجسم.',
+      ar: 'بناء قوة قصوى للرفع والسحب مع قبضة قوية للجي، وقاعدة هوائية على الرو. في الديدلفت الظهر محايد والبار قريب من الجسم.',
       en: 'Build maximal lifting and pulling strength with a strong gi grip, plus an aerobic base on the rower. On deadlifts keep a neutral back and the bar close.'
     },
     sections: {
@@ -2104,7 +2104,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'جودو — قبل البطولة (قوة رمي ولياقة نزال)',
     en: 'Judo — Pre-competition (throwing power & match conditioning)',
     note: {
-      ar: 'قوة انفجارية لمد الحوض والدوران في الرميات، سحب بالقبضة، ولياقة متقطعة بنفس إيقاع النزال. رمي الكرة الطبية لورا في مساحة فاضية وأمان كامل.',
+      ar: 'قوة انفجارية لمد الحوض والدوران في الرميات، سحب بالقبضة، ولياقة متقطعة بنفس إيقاع النزال. رمي الكرة الطبية للخلف في مساحة فاضية وأمان كامل.',
       en: 'Explosive hip extension and rotation for throws, grip-based pulling, and interval conditioning matched to match rhythm. Do backward medicine-ball throws in a clear, safe space.'
     },
     sections: {
@@ -2167,7 +2167,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'جودو — وقاية من الإصابات (رقبة وكتف وركبة)',
     en: 'Judo — Injury prevention (neck, shoulder, knee)',
     note: {
-      ar: 'تقوية الرقبة لتحمل السقطات، الكتف ولوحه، والتحكم في الركبة، مع جولات لياقة خفيفة. اتعلم السقوط الصح (أوكيمي) قبل أي شغل رمي كتير.',
+      ar: 'تقوية الرقبة لتحمل السقطات، الكتف ولوحه، والتحكم في الركبة، مع جولات لياقة خفيفة. اتعلم السقوط الصح (أوكيمي) قبل أي شغل رمي كثير.',
       en: 'Neck strengthening for breakfalls, shoulder and scapular work, and knee control, with easy conditioning rounds. Master correct breakfalls (ukemi) before any high-volume throwing.'
     },
     sections: {
@@ -2200,7 +2200,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كاراتيه — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Karate — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والجزء العلوي، مع مرونة وقوة في مدى حركة الحوض للوقفات والركلات. الكوساك سكوات بعمق مريح بس، من غير ما تجبر المفصل.',
+      ar: 'قوة عامة للرجلين والجزء العلوي، مع مرونة وقوة في مدى حركة الحوض للوقفات والركلات. الكوساك سكوات بعمق مريح بس، دون ما تجبر المفصل.',
       en: 'General lower- and upper-body strength with hip strength through range for stances and kicks. Take Cossack squats only to a comfortable depth without forcing the joint.'
     },
     sections: {
@@ -2234,7 +2234,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كاراتيه — قبل البطولة (سرعة وانفجار)',
     en: 'Karate — Pre-competition (speed & explosiveness)',
     note: {
-      ar: 'سرعة الدخول والانفجار في اللكمة والركلة، مع لياقة عالية الشدة قصيرة زي الكوميتيه. كل تكرار بأقصى سرعة، ووقف لما السرعة تقل.',
+      ar: 'سرعة الدخول والانفجار في اللكمة والركلة، مع لياقة عالية الشدة قصيرة مثل الكوميتيه. كل تكرار بأقصى سرعة، ووقف لما السرعة تقل.',
       en: 'Explosive entry speed for punches and kicks, with short high-intensity conditioning like kumite. Every rep at max speed; stop when speed drops.'
     },
     sections: {
@@ -2297,7 +2297,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'كاراتيه — وقاية من الإصابات (ضامة وعضلة خلفية وكاحل)',
     en: 'Karate — Injury prevention (groin, hamstring, ankle)',
     note: {
-      ar: 'تقوية الضامة والعضلة الخلفية وثبات الحوض والكاحل لحماية الركلات العالية والوقفات، مع جولات ظل خفيفة. ما تعملش ركلات عالية من غير إحماء كامل.',
+      ar: 'تقوية الضامة والعضلة الخلفية وثبات الحوض والكاحل لحماية الركلات العالية والوقفات، مع جولات ظل خفيفة. ما تعملش ركلات عالية دون إحماء كامل.',
       en: 'Groin, hamstring, hip and ankle stability to protect high kicks and stances, finished with easy shadow rounds. Never throw high kicks without a full warm-up.'
     },
     sections: {
@@ -2329,7 +2329,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تايكوندو — خارج الموسم (قوة وقاعدة هوائية)',
     en: 'Taekwondo — Off-season (strength & aerobic base)',
     note: {
-      ar: 'قوة عامة للرجلين والعضلة الخلفية وقوة رفع الرجل للركلات العالية، مع قاعدة هوائية. رفع الرجلين بتحكم من غير مرجحة.',
+      ar: 'قوة عامة للرجلين والعضلة الخلفية وقوة رفع الرجل للركلات العالية، مع قاعدة هوائية. رفع الرجلين بتحكم دون مرجحة.',
       en: 'General leg and hamstring strength plus hip-flexor strength for high kicks, with an aerobic base. Raise the legs under control without swinging.'
     },
     sections: {
@@ -2363,7 +2363,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'تايكوندو — قبل البطولة (ركلة انفجارية ولياقة جولات)',
     en: 'Taekwondo — Pre-competition (kick power & round conditioning)',
     note: {
-      ar: 'قوة انفجارية وارتداد سريع على مشط الرجل للركلات، مع لياقة جولات قصيرة متقطعة. النط الارتدادي بكعب مرفوع وركبة شبه مفرودة وهبوط هادي.',
+      ar: 'قوة انفجارية وارتداد سريع على مشط الرجل للركلات، مع لياقة جولات قصيرة متقطعة. النط الارتدادي بكعب مرفوع وركبة شبه مفرودة وهبوط هادئ.',
       en: 'Explosive power and quick bounce off the forefoot for kicking, with short interval round conditioning. Pogo on the balls of the feet with near-straight knees and quiet landings.'
     },
     sections: {
@@ -2457,7 +2457,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مصارعة — خارج الموسم (قوة وتضخيم وقاعدة هوائية)',
     en: 'Wrestling — Off-season (strength, size & aerobic base)',
     note: {
-      ar: 'بناء قوة قصوى في الجسم كله مع قبضة ورقبة قوية، وقاعدة هوائية على العجلة. الديدلفت بضهر محايد، والرقبة بمقاومة خفيفة بس.',
+      ar: 'بناء قوة قصوى في الجسم كله مع قبضة ورقبة قوية، وقاعدة هوائية على العجلة. الديدلفت بضهر محايد، والرقبة بمقاومة خفيفة فقط.',
       en: 'Build full-body maximal strength with strong grip and neck, plus an aerobic base on the bike. Deadlift with a neutral back and keep neck resistance light.'
     },
     sections: {
@@ -2491,7 +2491,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مصارعة — قبل البطولة (قوة انفجارية ولياقة نزال)',
     en: 'Wrestling — Pre-competition (power & match conditioning)',
     note: {
-      ar: 'قوة انفجارية للهجوم على الرجل والرفع، حمل ودفع زي الاشتباك، ولياقة دفع متكرر عالية الشدة. التكنيك في الكلين والرفع أهم من الوزن.',
+      ar: 'قوة انفجارية للهجوم على الرجل والرفع، حمل ودفع مثل الاشتباك، ولياقة دفع متكرر عالية الشدة. التكنيك في الكلين والرفع أهم من الوزن.',
       en: 'Explosive power for shots and lifts, carries and pushes that mimic hand-fighting, and repeated high-intensity push conditioning. Technique on cleans and carries matters more than load.'
     },
     sections: {
@@ -2554,7 +2554,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مصارعة — وقاية من الإصابات (رقبة وكتف وركبة وظهر)',
     en: 'Wrestling — Injury prevention (neck, shoulder, knee, back)',
     note: {
-      ar: 'تقوية الرقبة العميقة والكتف، التحكم في الركبة، وثبات أسفل الظهر، مع لياقة خفيفة. شغل الرقبة من غير ألم، وأي تنميل في الدراع يستدعي تقييم.',
+      ar: 'تقوية الرقبة العميقة والكتف، التحكم في الركبة، وثبات أسفل الظهر، مع لياقة خفيفة. شغل الرقبة دون ألم، وأي تنميل في الذراع يستدعي تقييم.',
       en: 'Deep neck and shoulder strengthening, knee control and lower-back stability, with light conditioning. Keep neck work pain-free; any arm numbness needs assessment.'
     },
     sections: {
@@ -2621,7 +2621,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مبارزة — قبل البطولة (سرعة اندفاع ورد فعل)',
     en: 'Fencing — Pre-competition (lunge speed & reaction)',
     note: {
-      ar: 'سرعة الاندفاع ورد الفعل والقوة على رجل واحدة، مع لياقة قصيرة جدًا عالية الشدة زي الهجمات. كل تكرار بأقصى سرعة والراحة كاملة.',
+      ar: 'سرعة الاندفاع ورد الفعل والقوة على رجل واحدة، مع لياقة قصيرة جدًا عالية الشدة مثل الهجمات. كل تكرار بأقصى سرعة والراحة كاملة.',
       en: 'Lunge speed, reaction and single-leg power, with very short high-intensity conditioning like attacks. Every rep at max speed with full rest.'
     },
     sections: {
@@ -2684,7 +2684,7 @@ export const SPORT_TEMPLATES_SPORTS_A = [
     ar: 'مبارزة — وقاية من الإصابات (ركبة وأكيلس وحوض ورسغ)',
     en: 'Fencing — Injury prevention (knee, Achilles, hip, wrist)',
     note: {
-      ar: 'تحميل وتر الرضفة وأكيلس للاندفاع المتكرر، ثبات الحوض والجذع، وتقوية الساعد لليد المسلحة. أي ألم في الوتر بيزيد تاني يوم معناه قلّل الحمل.',
+      ar: 'تحميل وتر الرضفة وأكيلس للاندفاع المتكرر، ثبات الحوض والجذع، وتقوية الساعد لليد المسلحة. أي ألم في الوتر يزيد تاني يوم معناه قلّل الحمل.',
       en: 'Patellar-tendon and Achilles loading for repeated lunging, hip and trunk stability, and forearm strength for the weapon hand. Tendon pain that is worse the next morning means reduce the load.'
     },
     sections: {

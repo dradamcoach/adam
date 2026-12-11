@@ -186,7 +186,7 @@ export const FOOD_LIBRARY = [
   /* بروتين */
   { id: 'chicken_pane',     icon: '🍗', cat: 'protein', ar: 'بانيه فراخ (مقلي)',     en: 'Breaded chicken, fried',  c: 290, p: 20,  cb: 14,  f: 17 },
   { id: 'chicken_liver',    icon: '🍗', cat: 'protein', ar: 'كبدة فراخ',             en: 'Chicken liver',           c: 167, p: 24,  cb: 1,   f: 6.5 },
-  { id: 'beef_fatty',       icon: '🥩', cat: 'protein', ar: 'لحمة بقري كتير الدهن',  en: 'Fatty beef',              c: 332, p: 22,  cb: 0,   f: 27 },
+  { id: 'beef_fatty',       icon: '🥩', cat: 'protein', ar: 'لحمة بقري كثير الدهن',  en: 'Fatty beef',              c: 332, p: 22,  cb: 0,   f: 27 },
   { id: 'lamb_mince',       icon: '🥩', cat: 'protein', ar: 'لحمة ضاني مفرومة',      en: 'Minced lamb',             c: 282, p: 25,  cb: 0,   f: 20 },
   { id: 'sausage_beef',     icon: '🌭', cat: 'protein', ar: 'سجق بقري',              en: 'Beef sausage',            c: 300, p: 15,  cb: 4,   f: 25 },
   { id: 'luncheon',         icon: '🥓', cat: 'protein', ar: 'لانشون',                en: 'Luncheon meat',           c: 250, p: 12,  cb: 5,   f: 20 },
@@ -250,9 +250,9 @@ export const FOOD_LIBRARY = [
   { id: 'cream_whipping',   icon: '🥛', cat: 'fat', ar: 'كريمة خفق',             en: 'Whipping cream',          c: 340, p: 2.1, cb: 3,   f: 36 },
 
   /* أكلات مصرية */
-  { id: 'foul_plain',       icon: '🫘', cat: 'dish', ar: 'فول سادة (من غير زيت)', en: 'Plain foul',             c: 110, p: 7.6, cb: 19,  f: 0.5 },
+  { id: 'foul_plain',       icon: '🫘', cat: 'dish', ar: 'فول سادة (دون زيت)', en: 'Plain foul',             c: 110, p: 7.6, cb: 19,  f: 0.5 },
   { id: 'foul_iskandarani', icon: '🫘', cat: 'dish', ar: 'فول إسكندراني',         en: 'Foul Iskandarani',        c: 175, p: 7,   cb: 20,  f: 8 },
-  { id: 'koshari_plain',    icon: '🍛', cat: 'dish', ar: 'كشري من غير تقلية',     en: 'Koshari, no fried onion', c: 140, p: 5,   cb: 28,  f: 1.5 },
+  { id: 'koshari_plain',    icon: '🍛', cat: 'dish', ar: 'كشري دون تقلية',     en: 'Koshari, no fried onion', c: 140, p: 5,   cb: 28,  f: 1.5 },
   { id: 'macarona_forn',    icon: '🍝', cat: 'dish', ar: 'مكرونة فرن باللحمة',    en: 'Baked pasta with meat',   c: 215, p: 10,  cb: 22,  f: 10 },
   { id: 'kabab',            icon: '🍢', cat: 'dish', ar: 'كباب مشوي',             en: 'Grilled kebab',           c: 250, p: 21,  cb: 2,   f: 18 },
   { id: 'chicken_grilled_dish', icon: '🍗', cat: 'dish', ar: 'ربع فرخة مشوية',   en: 'Grilled quarter chicken', c: 195, p: 25,  cb: 1,   f: 10 },
@@ -315,8 +315,8 @@ export const FOOD_UNITS = {
   plate:   { ar: 'طبق',         en: 'plate',   step: 0.5 },
   can:     { ar: 'علبة',        en: 'can',     step: 1   },
   bowl:    { ar: 'سلطانية',     en: 'bowl',    step: 0.5 },
-  palm:    { ar: 'كف إيدك',     en: 'palm',    step: 0.5 },
-  fist:    { ar: 'قبضة إيدك',   en: 'fist',    step: 0.5 },
+  palm:    { ar: 'كف يدك',     en: 'palm',    step: 0.5 },
+  fist:    { ar: 'قبضة يدك',   en: 'fist',    step: 0.5 },
   thumb:   { ar: 'إبهامك',      en: 'thumb',   step: 1   },
   handful: { ar: 'حفنة',        en: 'handful', step: 0.5 },
   scoop:   { ar: 'سكوب',        en: 'scoop',   step: 1   },

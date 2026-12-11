@@ -20,7 +20,7 @@ const ramp = (libId, reps, ar, en) => ({ kind: 'warmup', libId, sets: reps.split
 /* إحماء وتهدئة متكررين (دوال عشان كل تمرينة تاخد نسخة مستقلة) */
 const genWU = (libId = 'ex_stationary_bike') => wu(libId, {
   duration: '5min',
-  note: t('إحماء عام بمجهود خفيف (RPE 3-4) لحد ما الجسم يسخن ويبدأ عرق خفيف', 'Easy general warm-up (RPE 3-4) until warm with a light sweat')
+  note: t('إحماء عام بمجهود خفيف (RPE 3-4) حتى الجسم يسخن ويبدأ عرق خفيف', 'Easy general warm-up (RPE 3-4) until warm with a light sweat')
 });
 const lowerPrep = () => [
   wu('ad_90_90_hip_switches', { sets: 1, reps: '8/side' }),
@@ -28,7 +28,7 @@ const lowerPrep = () => [
 ];
 const upperPrep = () => [
   wu('ad_band_pass_through', { sets: 2, reps: '10' }),
-  wu('ex_band_pull_apart', { sets: 2, reps: '15', note: t('لوح الكتف لورا وتحت، من غير ما ترفع الكتف', 'Scapulae back and down, no shrugging') })
+  wu('ex_band_pull_apart', { sets: 2, reps: '15', note: t('لوح الكتف للخلف وتحت، دون ما ترفع الكتف', 'Scapulae back and down, no shrugging') })
 ];
 const coolLower = () => [
   mob('ad_couch_stretch', { duration: '1min/side' }),
@@ -53,7 +53,7 @@ const T_BB_HYP = {
   periods: [
     {
       type: 'accumulation',
-      goal: t('بناء الحجم التدريبي والتكنيك: تقسيمة أعلى/أسفل ثم دفع/سحب/أرجل، والمجموعات بتزيد تدريجيًا.', 'Accumulate volume and groove technique: upper/lower then push/pull/legs, sets added progressively.'),
+      goal: t('بناء الحجم التدريبي والتكنيك: تقسيمة أعلى/أسفل ثم دفع/سحب/أرجل، والمجموعات تزيد تدريجيًا.', 'Accumulate volume and groove technique: upper/lower then push/pull/legs, sets added progressively.'),
       components: ['hypertrophy', 'muscular_endurance', 'technique'],
       blocks: [
         {
@@ -66,7 +66,7 @@ const T_BB_HYP = {
         },
         {
           name: t('بلوك ١ — تأسيس (أعلى/أسفل)', 'Block 1 — Foundation (upper/lower)'),
-          goal: t('٤ أيام أعلى/أسفل، ١٠-١٢ مجموعة أسبوعيًا للعضلة. RIR 3 ثم 2 ثم 1، والأسبوع الرابع تخفيف (نص المجموعات، RIR 4).', '4-day upper/lower, 10-12 weekly sets per muscle. RIR 3, 2, 1, then deload in week 4 (half the sets, RIR 4).'),
+          goal: t('٤ أيام أعلى/أسفل، ١٠-١٢ مجموعة أسبوعيًا للعضلة. RIR 3 ثم 2 ثم 1، والأسبوع الرابع تخفيف (نصف المجموعات، RIR 4).', '4-day upper/lower, 10-12 weekly sets per muscle. RIR 3, 2, 1, then deload in week 4 (half the sets, RIR 4).'),
           components: ['hypertrophy', 'technique'],
           loads: [5, 6, 7, 3],
           weekTypes: ['load', 'load', 'load', 'deload'],
@@ -89,7 +89,7 @@ const T_BB_HYP = {
       blocks: [
         {
           name: t('بلوك ٣ — تكثيف', 'Block 3 — Intensification'),
-          goal: t('رفع الأوزان مع ثبات الحجم تقريبًا. مجموعة القمة RIR 1، والعزل لحد الفشل الفني في آخر مجموعة. الأسبوع الرابع تخفيف.', 'Raise loads with roughly stable volume. Top sets at RIR 1, isolation to technical failure on the last set. Week 4 deload.'),
+          goal: t('رفع الأوزان مع ثبات الحجم تقريبًا. مجموعة القمة RIR 1، والعزل حتى الفشل الفني في آخر مجموعة. الأسبوع الرابع تخفيف.', 'Raise loads with roughly stable volume. Top sets at RIR 1, isolation to technical failure on the last set. Week 4 deload.'),
           components: ['hypertrophy', 'max_strength', 'strength'],
           loads: [6, 7, 8, 3],
           weekTypes: ['load', 'load', 'shock', 'deload'],
@@ -104,7 +104,7 @@ const T_BB_HYP = {
       blocks: [
         {
           name: t('بلوك ٤ — حمل زائد مخطط', 'Block 4 — Planned overreach'),
-          goal: t('٦ أيام: جلسات التكثيف + جلسات الحجم. راقب النوم والشهية وأداء الرفعات؛ لو الأداء نزل أكتر من ١٠٪ ادخل التخفيف بدري.', '6 days: intensification + volume sessions. Monitor sleep, appetite and bar performance; if performance drops >10%, unload early.'),
+          goal: t('٦ أيام: جلسات التكثيف + جلسات الحجم. راقب النوم والشهية وأداء الرفعات؛ لو الأداء نزل أكثر من ١٠٪ ادخل التخفيف بدري.', '6 days: intensification + volume sessions. Monitor sleep, appetite and bar performance; if performance drops >10%, unload early.'),
           components: ['hypertrophy', 'muscular_endurance'],
           loads: [8, 9],
           weekTypes: ['load', 'shock'],
@@ -112,7 +112,7 @@ const T_BB_HYP = {
         },
         {
           name: t('أسبوع ١٦ — تخفيف واختبار', 'Week 16 — Unload and test'),
-          goal: t('جلستين خفاف (نص المجموعات، RIR 3) ثم إعادة اختبار 5RM والقياسات والصور، ومقارنتها بأسبوع ٠.', 'Two light sessions (half the sets, RIR 3), then retest 5RM, measurements and photos against week 0.'),
+          goal: t('جلستين خفاف (نصف المجموعات، RIR 3) ثم إعادة اختبار 5RM والقياسات والصور، ومقارنتها بأسبوع ٠.', 'Two light sessions (half the sets, RIR 3), then retest 5RM, measurements and photos against week 0.'),
           components: ['strength', 'recovery'],
           loads: [4],
           weekTypes: ['test'],
@@ -147,7 +147,7 @@ const T_BB_HYP = {
         genWU('ex_rowing_machine'), ...upperPrep(),
         ramp('ex_barbell_bench_press', '10-5-3', 'البار ×١٠، ٥٠٪ ×٥، ٦٥٪ ×٣', 'Bar x10, 50% x5, 65% x3'),
         S('ex_barbell_bench_press', 4, '6-8', '72.5-77.5', '1rm', '3min', { tempo: '3-0-1-0', ...P('الرفعة الأساسية لتضخيم الصدر وبناء قوة الدفع', 'Main lift for chest hypertrophy and pressing strength', 'strength'), ...N('ابدأ ٧٢.٥٪ وزود ٢.٥٪ كل أسبوع لو كل العدات كملت عند RIR 2', 'Start at 72.5% and add 2.5% weekly if all reps are completed at RIR 2') }),
-        S('wg_chest_supported_row', 4, '8-10', '3-1', 'rir', '2min', { tempo: '2-1-1-0', ...P('ظهر أوسط وسميك من غير ضغط على أسفل الظهر', 'Mid-back thickness without lower-back fatigue', 'hypertrophy') }),
+        S('wg_chest_supported_row', 4, '8-10', '3-1', 'rir', '2min', { tempo: '2-1-1-0', ...P('ظهر أوسط وسميك دون ضغط على أسفل الظهر', 'Mid-back thickness without lower-back fatigue', 'hypertrophy') }),
         S('ex_incline_dumbbell_press', 3, '10-12', '3-1', 'rir', '2min', { tempo: '3-0-1-0', ...P('صدر علوي بمدى حركي كامل', 'Upper chest through a full range', 'hypertrophy') }),
         S('ex_lat_pulldown', 3, '10-12', '2-1', 'rir', '90s', { tempo: '2-1-1-0', ...P('عرض الظهر (اللاتس)', 'Lat width', 'hypertrophy') }),
         S('ex_lateral_raise', 3, '12-15', '1-0', 'rir', '60s', { tempo: '2-0-1-1', ...P('كتف جانبي لعرض الجزء العلوي', 'Side delts for upper-body width', 'hypertrophy') }),
@@ -221,7 +221,7 @@ const T_BB_HYP = {
         S('ex_incline_dumbbell_press', 3, '10-12', '2-1', 'rir', '2min', { tempo: '3-0-1-0', ...P('صدر علوي', 'Upper chest', 'hypertrophy') }),
         S('ex_dumbbell_shoulder_press', 3, '10-12', '2-1', 'rir', '2min', P('كتف أمامي وترايسبس', 'Front delts and triceps', 'hypertrophy')),
         S('wg_cable_fly', 3, '12-15', '1-0', 'rir', '60s', { tempo: '2-1-1-0', ...P('صدر في وضع الإطالة بمقاومة ثابتة', 'Chest in the stretched position with constant tension', 'hypertrophy') }),
-        S('ex_lateral_raise', 4, '12-20', '1-0', 'rir', '60s', { tempo: '2-0-1-1', ...P('كتف جانبي — أكتر عضلة بتستفيد من الحجم العالي', 'Side delts respond well to high volume', 'hypertrophy') }),
+        S('ex_lateral_raise', 4, '12-20', '1-0', 'rir', '60s', { tempo: '2-0-1-1', ...P('كتف جانبي — أكثر عضلة بتستفيد من الحجم العالي', 'Side delts respond well to high volume', 'hypertrophy') }),
         S('ek_triceps_pushdown_with_rope_and_cable', 3, '12-15', '1-0', 'rir', '60s', P('ترايسبس الرأس الجانبية', 'Triceps lateral head', 'hypertrophy')),
         S('ex_overhead_triceps_extension', 2, '12-15', '1', 'rir', '60s', P('الرأس الطويلة للترايسبس في الإطالة', 'Triceps long head in the stretch', 'hypertrophy')),
         coolUpper()[0]
@@ -282,12 +282,12 @@ const T_BB_HYP = {
     },
     pullH: {
       title: t('سحب — تكثيف', 'Pull — intensification'),
-      goal: t('عقلة بوزن وتجديف تقيل مع جزئيات في وضع الإطالة.', 'Weighted pull-ups, heavy rows and lengthened partials.'),
+      goal: t('عقلة بوزن وتجديف ثقيل مع جزئيات في وضع الإطالة.', 'Weighted pull-ups, heavy rows and lengthened partials.'),
       components: ['hypertrophy', 'max_strength'],
       rpe: 9, duration: 75,
       items: [
         genWU('ex_rowing_machine'), ...upperPrep(),
-        ramp('wg_weighted_pull_up', '5-3', 'وزن الجسم ×٥، ثم نص الوزن الإضافي ×٣', 'Bodyweight x5, then half the added load x3'),
+        ramp('wg_weighted_pull_up', '5-3', 'وزن الجسم ×٥، ثم نصف الوزن الإضافي ×٣', 'Bodyweight x5, then half the added load x3'),
         S('wg_weighted_pull_up', 4, '5-7', '2-1', 'rir', '2.5min', { tempo: '2-1-1-0', ...P('قوة وتضخيم اللاتس بحمل عالي', 'Heavy lat strength-hypertrophy', 'max_strength') }),
         S('wg_pendlay_row', 4, '6', '2-1', 'rir', '2min', P('تجديف انفجاري من الأرض لسُمك الظهر', 'Explosive dead-stop row for back thickness', 'strength')),
         S('wg_meadows_row', 3, '8-10/side', '1', 'rir', '90s', P('لاتس وظهر علوي بإيد واحدة', 'Single-arm lats and upper back', 'hypertrophy')),
@@ -307,16 +307,16 @@ const T_BB_HYP = {
         ramp('ex_barbell_back_squat', '5-3-2-1', '٥٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢، ٧٧.٥٪ ×١', '50% x5, 60% x3, 70% x2, 77.5% x1'),
         S('ex_barbell_back_squat', 1, '4-6', '80-85', '1rm', '4min', { tempo: '2-0-X-0', ...P('مجموعة قمة RIR 1', 'Top set at RIR 1', 'max_strength') }),
         S('ex_barbell_back_squat', 3, '6', '72.5', '1rm', '3min', { tempo: '3-0-1-0', ...P('باك أوف لحجم الفخذ', 'Back-offs for quad volume', 'hypertrophy') }),
-        S('wg_hack_squat', 3, '6-8', '1', 'rir', '2min', { tempo: '3-1-1-0', ...P('فخذ أمامي تقيل وعميق', 'Heavy, deep quad work', 'hypertrophy') }),
+        S('wg_hack_squat', 3, '6-8', '1', 'rir', '2min', { tempo: '3-1-1-0', ...P('فخذ أمامي ثقيل وعميق', 'Heavy, deep quad work', 'hypertrophy') }),
         S('ex_romanian_deadlift', 3, '6-8', '2-1', 'rir', '2.5min', { tempo: '3-0-1-0', ...P('خلفية وألوية بحمل أعلى', 'Heavier hamstrings and glutes', 'hypertrophy') }),
-        S('ek_lying_leg_curl_machine', 3, '8-10+4', '0', 'rir', '90s', P('كيرل لحد الفشل + ٤ جزئيات في الإطالة', 'Curls to failure + 4 lengthened partials', 'hypertrophy')),
+        S('ek_lying_leg_curl_machine', 3, '8-10+4', '0', 'rir', '90s', P('كيرل حتى الفشل + ٤ جزئيات في الإطالة', 'Curls to failure + 4 lengthened partials', 'hypertrophy')),
         S('ex_standing_calf_raise_machine', 4, '6-10', '1', 'rir', '90s', { tempo: '2-2-1-0', ...P('سمانة بحمل عالي', 'Heavy calves', 'hypertrophy') }),
         ...coolLower()
       ]
     },
     cardio: {
       title: t('كارديو منطقة ٢ ومرونة', 'Zone 2 cardio and mobility'),
-      goal: t('صحة القلب وتحسين الاستشفاء بين الجلسات من غير ما نأثر على التضخيم.', 'Cardiovascular health and better between-session recovery without blunting hypertrophy.'),
+      goal: t('صحة القلب وتحسين الاستشفاء بين الجلسات دون ما نأثر على التضخيم.', 'Cardiovascular health and better between-session recovery without blunting hypertrophy.'),
       components: ['aerobic', 'recovery', 'mobility'],
       rpe: 4, duration: 50,
       items: [
@@ -341,7 +341,7 @@ const T_BB_PREP = {
   periods: [
     {
       type: 'spp',
-      goal: t('بداية التنشيف (١٦-١٣ أسبوع قبل البطولة): عجز ٣٠٠-٥٠٠ سعر، نزول ٠.٥-٠.٧٪ من وزن الجسم أسبوعيًا، والحجم التدريبي زي الأوف سيزون تقريبًا.', 'Early prep (16-13 weeks out): 300-500 kcal deficit, losing 0.5-0.7% bodyweight per week, training volume close to off-season.'),
+      goal: t('بداية التنشيف (١٦-١٣ أسبوع قبل البطولة): عجز ٣٠٠-٥٠٠ سعر، نزول ٠.٥-٠.٧٪ من وزن الجسم أسبوعيًا، والحجم التدريبي مثل الأوف سيزون تقريبًا.', 'Early prep (16-13 weeks out): 300-500 kcal deficit, losing 0.5-0.7% bodyweight per week, training volume close to off-season.'),
       components: ['hypertrophy', 'strength', 'aerobic'],
       blocks: [
         {
@@ -369,7 +369,7 @@ const T_BB_PREP = {
         },
         {
           name: t('بلوك ٣ — منتصف التنشيف ب', 'Block 3 — Mid prep B'),
-          goal: t('الانتقال لتقسيمة أعلى/أسفل بحجم أقل (-٢٥-٣٠٪) مع الحفاظ على الأوزان التقيلة. بوزينج ٢٠-٣٠ دقيقة يوميًا وعرض روتين كامل مرتين أسبوعيًا.', 'Switch to a lower-volume upper/lower split (-25-30%) while keeping heavy loads. Posing 20-30 min daily and a full routine run-through twice weekly.'),
+          goal: t('الانتقال لتقسيمة أعلى/أسفل بحجم أقل (-٢٥-٣٠٪) مع الحفاظ على الأوزان الثقيلة. بوزينج ٢٠-٣٠ دقيقة يوميًا وعرض روتين كامل مرتين أسبوعيًا.', 'Switch to a lower-volume upper/lower split (-25-30%) while keeping heavy loads. Posing 20-30 min daily and a full routine run-through twice weekly.'),
           components: ['hypertrophy', 'strength', 'technique'],
           loads: [7, 7, 6, 4],
           weekTypes: ['load', 'load', 'load', 'deload'],
@@ -412,7 +412,7 @@ const T_BB_PREP = {
         ramp('ex_incline_barbell_bench_press', '10-5-3-1', 'البار ×١٠، ٥٠٪ ×٥، ٦٥٪ ×٣، ٧٥٪ ×١', 'Bar x10, 50% x5, 65% x3, 75% x1'),
         S('ex_incline_barbell_bench_press', 3, '6-8', '75-80', '1rm', '3min', { tempo: '3-0-1-0', ...P('الرفعة الثقيلة للصدر — الحفاظ على الوزن ده أهم مؤشر إن العضل ما بيتفقدش', 'Heavy chest anchor — holding this load is the key sign muscle is retained', 'strength') }),
         S('ex_dumbbell_bench_press', 3, '8-10', '1-2', 'rir', '2min', { tempo: '3-0-1-0', ...P('حجم الصدر بمدى كامل', 'Full-range chest volume', 'hypertrophy') }),
-        S('ex_seated_shoulder_press_machine', 3, '8-10', '1-2', 'rir', '2min', P('كتف أمامي بثبات من غير إجهاد للمفاصل', 'Stable front-delt work with low joint stress', 'hypertrophy')),
+        S('ex_seated_shoulder_press_machine', 3, '8-10', '1-2', 'rir', '2min', P('كتف أمامي بثبات دون إجهاد للمفاصل', 'Stable front-delt work with low joint stress', 'hypertrophy')),
         S('ek_butterfly_machine', 2, '12-15', '0-1', 'rir', '60s', { tempo: '2-1-1-1', ...P('عزل الصدر وتحسين الانقباض للبوزينج', 'Chest isolation and mind-muscle squeeze for posing', 'hypertrophy') }),
         S('wg_cable_lateral_raise', 4, '12-15', '0-1', 'rir', '60s', P('عرض الأكتاف — أهم نقطة في الـ V-taper', 'Delt width — the key to the V-taper', 'hypertrophy')),
         S('ek_triceps_pushdown_with_rope_and_cable', 3, '10-12', '1', 'rir', '60s', P('ترايسبس', 'Triceps', 'hypertrophy')),
@@ -440,7 +440,7 @@ const T_BB_PREP = {
     },
     legsQ: {
       title: t('أرجل — تركيز الفخذ الأمامي', 'Legs — quad focus'),
-      goal: t('الحفاظ على حجم وتفاصيل الفخذ الأمامي مع سكوات تقيل.', 'Maintain quad size and detail with heavy squatting.'),
+      goal: t('الحفاظ على حجم وتفاصيل الفخذ الأمامي مع سكوات ثقيل.', 'Maintain quad size and detail with heavy squatting.'),
       components: ['hypertrophy', 'strength'],
       rpe: 9, duration: 80,
       items: [
@@ -479,7 +479,7 @@ const T_BB_PREP = {
       rpe: 8, duration: 70,
       items: [
         genWU('ex_rowing_machine'), ...upperPrep(),
-        S('wg_machine_chest_press', 3, '8-10', '1', 'rir', '2min', { tempo: '3-0-1-0', ...P('صدر بحمل تقيل وثبات', 'Heavy, stable chest work', 'hypertrophy') }),
+        S('wg_machine_chest_press', 3, '8-10', '1', 'rir', '2min', { tempo: '3-0-1-0', ...P('صدر بحمل ثقيل وثبات', 'Heavy, stable chest work', 'hypertrophy') }),
         S('ex_lat_pulldown', 3, '8-10', '1', 'rir', '2min', { tempo: '2-1-1-0', ...P('عرض الظهر', 'Back width', 'hypertrophy') }),
         S('ex_dumbbell_shoulder_press', 3, '8-10', '1-2', 'rir', '2min', P('أكتاف', 'Shoulders', 'hypertrophy')),
         S('ex_lateral_raise', 1, '15+5+5+5', '0', 'rir', '5 breaths', P('ميو ريبس للكتف الجانبي: حجم عالي في وقت قليل', 'Side-delt myo-reps: high stimulus in little time', 'hypertrophy')),
@@ -496,7 +496,7 @@ const T_BB_PREP = {
       rpe: 4, duration: 70,
       items: [
         wu('wg_walking', { duration: '5min' }),
-        { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '40-45min', intensity: 'Z2', basis: 'hr', ...P('هوائي منخفض الشدة (٦٠-٧٠٪ من أقصى نبض)', 'Low-intensity aerobic (60-70% HRmax)', 'aerobic'), ...N('خلي الخطوات اليومية ثابتة؛ لو النزول وقف أسبوعين زود ١٠-١٥ دقيقة كارديو أو ٢٠٠٠ خطوة قبل ما تقلل الأكل', 'Keep daily steps consistent; if loss stalls for 2 weeks add 10-15 min cardio or 2,000 steps before cutting food') },
+        { kind: 'timed', libId: 'ad_steady_state_bike_ride', sets: 1, duration: '40-45min', intensity: 'Z2', basis: 'hr', ...P('هوائي منخفض الشدة (٦٠-٧٠٪ من أقصى نبض)', 'Low-intensity aerobic (60-70% HRmax)', 'aerobic'), ...N('اجعل الخطوات اليومية ثابتة؛ لو النزول وقف أسبوعين زود ١٠-١٥ دقيقة كارديو أو ٢٠٠٠ خطوة قبل ما تقلل الأكل', 'Keep daily steps consistent; if loss stalls for 2 weeks add 10-15 min cardio or 2,000 steps before cutting food') },
         { kind: 'drill', name: t('روتين بوزينج كامل + الفاكيوم', 'Full posing routine + stomach vacuums'), sets: 3, duration: '20min', ...P('الثبات والتحكم في الوضعيات تحت التعب', 'Control and stability in poses under fatigue', 'technique') },
         coolFull()
       ]
@@ -526,7 +526,7 @@ const T_BB_PREP = {
       rpe: 8, duration: 60,
       items: [
         genWU(), ...lowerPrep(),
-        ramp('wg_hack_squat', '10-6-3', 'خفيف ×١٠، متوسط ×٦، تقيل ×٣', 'Light x10, medium x6, heavy x3'),
+        ramp('wg_hack_squat', '10-6-3', 'خفيف ×١٠، متوسط ×٦، ثقيل ×٣', 'Light x10, medium x6, heavy x3'),
         S('wg_hack_squat', 2, '6-8', '1-2', 'rir', '3min', { tempo: '3-1-1-0', ...P('فخذ أمامي بأمان أعلى من السكوات الحر مع قلة الطاقة', 'Quads with more safety than free squats when energy is low', 'strength') }),
         S('ex_romanian_deadlift', 2, '6-8', '2', 'rir', '2.5min', { tempo: '3-0-1-0', ...P('خلفية وألوية', 'Hamstrings and glutes', 'hypertrophy') }),
         S('ex_leg_extension', 2, '12-15', '0-1', 'rir', '60s', P('تفاصيل الفخذ', 'Quad detail', 'hypertrophy')),
@@ -543,7 +543,7 @@ const T_BB_PREP = {
       rpe: 4, duration: 60,
       items: [
         wu('ex_arm_circles', { sets: 1, reps: '15' }),
-        { kind: 'drill', name: t('الوضعيات الإجبارية: ٣ لفّات، مسك كل وضعية ٢٠ ث', 'Mandatory poses: 3 rounds, hold each 20 s'), sets: 3, duration: '15min', ...P('التحمل في المسك تحت الإضاءة زي المسرح', 'Holding endurance as under stage lights', 'technique') },
+        { kind: 'drill', name: t('الوضعيات الإجبارية: ٣ لفّات، مسك كل وضعية ٢٠ ث', 'Mandatory poses: 3 rounds, hold each 20 s'), sets: 3, duration: '15min', ...P('التحمل في المسك تحت الإضاءة مثل المسرح', 'Holding endurance as under stage lights', 'technique') },
         { kind: 'drill', name: t('الروتين الحر على الموسيقى + الترانزيشن بين الوضعيات', 'Free routine to music + transitions between poses'), sets: 2, duration: '10min', ...P('انسيابية وثقة على المسرح', 'Flow and stage confidence', 'mental') },
         { kind: 'timed', libId: 'wg_walking', sets: 1, duration: '30-40min', intensity: 'Z1-Z2', basis: 'hr', ...P('خطوات وصرف طاقة بدون إجهاد', 'Steps and energy expenditure without fatigue', 'aerobic') },
         coolFull()
@@ -577,7 +577,7 @@ const T_BB_PREP = {
         S('wg_banded_row', 2, '20', '4', 'rir', '45s', P('تدفق دم للظهر بدون تكسير', 'Back blood flow without damage', 'recovery')),
         S('ex_pushup', 2, '15', '4', 'rir', '45s', P('بامب خفيف للصدر', 'Light chest pump', 'recovery')),
         S('ex_bodyweight_squat', 2, '20', '4', 'rir', '45s', P('رجلين بدون حمل', 'Unloaded legs', 'recovery')),
-        { kind: 'drill', name: t('بوزينج: الوضعيات + الروتين الحر', 'Posing: mandatories + free routine'), sets: 2, duration: '15min', ...P('آخر بروفة كاملة', 'Final full rehearsal', 'technique'), ...N('كربوهيدرات تبدأ تزيد من اليوم ده حسب خطة الكوتش؛ مياه وصوديوم زي الطبيعي', 'Carbs begin rising from today per coach plan; water and sodium as usual') },
+        { kind: 'drill', name: t('بوزينج: الوضعيات + الروتين الحر', 'Posing: mandatories + free routine'), sets: 2, duration: '15min', ...P('آخر بروفة كاملة', 'Final full rehearsal', 'technique'), ...N('كربوهيدرات تبدأ تزيد من اليوم ده حسب خطة الكوتش؛ مياه وصوديوم مثل الطبيعي', 'Carbs begin rising from today per coach plan; water and sodium as usual') },
         coolFull()
       ]
     },
@@ -591,7 +591,7 @@ const T_BB_PREP = {
         S('wg_banded_row', 3, '15-20', '4', 'rir', '30s', P('بامب الظهر بالأستك', 'Band back pump', 'hypertrophy')),
         S('ex_pushup', 3, '10-15', '4', 'rir', '30s', P('بامب الصدر والترايسبس', 'Chest and triceps pump', 'hypertrophy')),
         S('ek_upright_band_rows', 2, '20', '4', 'rir', '30s', P('بامب الأكتاف والترابيس', 'Delt and trap pump', 'hypertrophy')),
-        { kind: 'drill', name: t('بروفة سريعة للوضعيات ورا الكواليس', 'Quick backstage pose run-through'), sets: 1, duration: '5min', ...P('ثقة وتركيز قبل المسرح؛ ما تبالغش في البامب عشان ما يحصلش تشنج', 'Confidence and focus before stage; do not overdo the pump to avoid cramping', 'mental') }
+        { kind: 'drill', name: t('بروفة سريعة للوضعيات خلف الكواليس', 'Quick backstage pose run-through'), sets: 1, duration: '5min', ...P('ثقة وتركيز قبل المسرح؛ ما تبالغش في البامب عشان ما يحصلش تشنج', 'Confidence and focus before stage; do not overdo the pump to avoid cramping', 'mental') }
       ]
     }
   }
@@ -601,7 +601,7 @@ const T_BB_PREP = {
 const sqRamp = () => ramp('ex_barbell_back_squat', '5-3-2-1', 'البار ×٥، ٥٠٪ ×٣، ٦٥٪ ×٢، ٧٥٪ ×١ قبل مجموعات العمل', 'Bar x5, 50% x3, 65% x2, 75% x1 before work sets');
 const bpRamp = () => ramp('ex_barbell_bench_press', '8-5-3-1', 'البار ×٨، ٥٠٪ ×٥، ٦٥٪ ×٣، ٧٥٪ ×١', 'Bar x8, 50% x5, 65% x3, 75% x1');
 const dlRamp = () => ramp('ex_deadlift', '5-3-2-1', '٤٠٪ ×٥، ٥٥٪ ×٣، ٦٥٪ ×٢، ٧٥٪ ×١', '40% x5, 55% x3, 65% x2, 75% x1');
-const compBench = { ...N('بنش بقواعد البطولة: وقفة واضحة على الصدر لحد إشارة "برس"', 'Competition-standard bench: clear pause on the chest until the "press" command') };
+const compBench = { ...N('بنش بقواعد البطولة: وقفة واضحة على الصدر حتى إشارة "برس"', 'Competition-standard bench: clear pause on the chest until the "press" command') };
 
 const T_PL_MEET = {
   id: 'pt_powerlifting_meet_adv',
@@ -619,7 +619,7 @@ const T_PL_MEET = {
       blocks: [
         {
           name: t('بلوك ١ — تراكم (تضخيم)', 'Block 1 — Accumulation (hypertrophy)'),
-          goal: t('٥ أسابيع: النسب بتزيد ٢.٥٪ أسبوعيًا (٦٧.٥ ← ٧٥٪) والعدات ٦-٨. الأسبوع الخامس تخفيف ٦٠-٦٥٪ ٣×٥. استخدم 1RM من آخر بطولة أو اختبار حديث.', '5 weeks: percentages rise 2.5% weekly (67.5 to 75%) for 6-8 reps. Week 5 deload at 60-65% 3x5. Use 1RM from the last meet or a recent test.'),
+          goal: t('٥ أسابيع: النسب تزيد ٢.٥٪ أسبوعيًا (٦٧.٥ ← ٧٥٪) والعدات ٦-٨. الأسبوع الخامس تخفيف ٦٠-٦٥٪ ٣×٥. استخدم 1RM من آخر بطولة أو اختبار حديث.', '5 weeks: percentages rise 2.5% weekly (67.5 to 75%) for 6-8 reps. Week 5 deload at 60-65% 3x5. Use 1RM from the last meet or a recent test.'),
           components: ['hypertrophy', 'strength'],
           loads: [6, 7, 7, 8, 4],
           weekTypes: ['load', 'load', 'load', 'shock', 'deload'],
@@ -652,7 +652,7 @@ const T_PL_MEET = {
     },
     {
       type: 'realization',
-      goal: t('الذروة: شدة ٨٥-٩٧.٥٪ بحجم بينزل، سنجلات تقيلة وتعود على الأوزان الكبيرة وأوامر الحكام.', 'Peaking: 85-97.5% intensity with falling volume, heavy singles and habituation to big loads and judges\' commands.'),
+      goal: t('الذروة: شدة ٨٥-٩٧.٥٪ بحجم بينزل، سنجلات ثقيلة وتعود على الأوزان الكبيرة وأوامر الحكام.', 'Peaking: 85-97.5% intensity with falling volume, heavy singles and habituation to big loads and judges\' commands.'),
       components: ['max_strength', 'technique', 'mental'],
       blocks: [
         {
@@ -762,14 +762,14 @@ const T_PL_MEET = {
     },
     str_sq: {
       title: t('قوة — سكوات + بنش', 'Strength — squat + bench'),
-      goal: t('سنجل قمة RPE 8 ثم باك أوف تقيل للسكوات، وبنش ثلاثيات.', 'RPE 8 top single then heavy squat back-offs, bench triples.'),
+      goal: t('سنجل قمة RPE 8 ثم باك أوف ثقيل للسكوات، وبنش ثلاثيات.', 'RPE 8 top single then heavy squat back-offs, bench triples.'),
       components: ['max_strength', 'strength'],
       rpe: 8, duration: 90,
       items: [
         genWU(), ...lowerPrep(), sqRamp(),
-        S('ex_barbell_back_squat', 1, '1', '8', 'rpe', '4min', { ...P('سنجل قمة لمراقبة الجاهزية وتعود على الوزن التقيل', 'Top single to monitor readiness and habituate to heavy loads', 'max_strength'), ...N('لو السنجل حسيته RPE 9+ قلل الباك أوف ٥٪', 'If the single feels RPE 9+, cut back-offs by 5%') }),
+        S('ex_barbell_back_squat', 1, '1', '8', 'rpe', '4min', { ...P('سنجل قمة لمراقبة الجاهزية وتعود على الوزن الثقيل', 'Top single to monitor readiness and habituate to heavy loads', 'max_strength'), ...N('لو السنجل حسيته RPE 9+ قلل الباك أوف ٥٪', 'If the single feels RPE 9+, cut back-offs by 5%') }),
         S('ex_barbell_back_squat', 4, '4', '80-85', '1rm', '3-4min', { ...P('باك أوف لبناء القوة القصوى', 'Back-offs to build max strength', 'max_strength'), ...N('أسبوع ٦: ٨٠٪، ٧: ٨٢.٥٪، ٨: ٨٥٪', 'Wk6 80%, wk7 82.5%, wk8 85%') }),
-        S('ex_barbell_bench_press', 5, '3', '80-85', '1rm', '3min', { ...P('بنش ثلاثيات تقيلة', 'Heavy bench triples', 'max_strength'), ...compBench }),
+        S('ex_barbell_bench_press', 5, '3', '80-85', '1rm', '3min', { ...P('بنش ثلاثيات ثقيلة', 'Heavy bench triples', 'max_strength'), ...compBench }),
         S('ek_barbell_good_mornings', 3, '5', '2', 'rir', '2min', P('سلسلة خلفية', 'Posterior chain', 'strength')),
         S('wg_chest_supported_row', 3, '8', '2', 'rir', '90s', P('ظهر علوي', 'Upper back', 'hypertrophy')),
         ...coolLower()
@@ -799,8 +799,8 @@ const T_PL_MEET = {
       items: [
         genWU(), ...lowerPrep(), dlRamp(),
         S('ex_deadlift', 1, '1', '8', 'rpe', '4min', P('سنجل قمة ديدليفت', 'Deadlift top single', 'max_strength')),
-        S('ex_deadlift', 3, '3', '82.5-87.5', '1rm', '3-4min', { ...P('ثلاثيات تقيلة للقوة القصوى', 'Heavy triples for max strength', 'max_strength'), ...N('أسبوع ٦: ٨٢.٥٪، ٧: ٨٥٪، ٨: ٨٧.٥٪', 'Wk6 82.5%, wk7 85%, wk8 87.5%') }),
-        S(null, 4, '3', '75-80', '1rm', '2.5min', { name: t('بنش بوقفة ٣ ثواني', '3-second pause bench'), tempo: '2-3-X-0', ...P('قوة من الصدر وثبات تحت الأمر', 'Strength off the chest and stability under command', 'strength') }),
+        S('ex_deadlift', 3, '3', '82.5-87.5', '1rm', '3-4min', { ...P('ثلاثيات ثقيلة للقوة القصوى', 'Heavy triples for max strength', 'max_strength'), ...N('أسبوع ٦: ٨٢.٥٪، ٧: ٨٥٪، ٨: ٨٧.٥٪', 'Wk6 82.5%, wk7 85%, wk8 87.5%') }),
+        S(null, 4, '3', '75-80', '1rm', '2.5min', { name: t('بنش بوقفة ٣ ثوانٍ', '3-second pause bench'), tempo: '2-3-X-0', ...P('قوة من الصدر وثبات تحت الأمر', 'Strength off the chest and stability under command', 'strength') }),
         S('wg_pendlay_row', 3, '6', '2', 'rir', '2min', P('ظهر وقوة سحب من الأرض', 'Back and pulling strength off the floor', 'strength')),
         S('ek_hyperextensions', 3, '10', '2', 'rir', '90s', P('أسفل الظهر', 'Lower back', 'hypertrophy')),
         ...coolLower()
@@ -813,9 +813,9 @@ const T_PL_MEET = {
       rpe: 8, duration: 80,
       items: [
         genWU(), ...lowerPrep(),
-        S(null, 3, '3', '72.5-77.5', '1rm', '3min', { name: t('سكوات من الـ Pins (تحت الموازي بشوية)', 'Pin squat (just below parallel)'), ...P('قوة بدء من غير ارتداد مطاطي', 'Starting strength without the stretch reflex', 'max_strength') }),
+        S(null, 3, '3', '72.5-77.5', '1rm', '3min', { name: t('سكوات من الـ Pins (تحت الموازي بشوية)', 'Pin squat (just below parallel)'), ...P('قوة بدء دون ارتداد مطاطي', 'Starting strength without the stretch reflex', 'max_strength') }),
         S(null, 3, '4', '70-75', '1rm', '3min', { name: t('ديدليفت من ديفيست ٥ سم', '5 cm deficit deadlift'), ...P('سرعة من الأرض ووضعية بداية أقوى', 'Speed off the floor and a stronger start position', 'strength') }),
-        S('ex_close_grip_bench_press', 4, '5', '75', '1rm', '2.5min', P('ترايسبس وقوة البنش في النص', 'Triceps and mid-range bench strength', 'strength')),
+        S('ex_close_grip_bench_press', 4, '5', '75', '1rm', '2.5min', P('ترايسبس وقوة البنش في المنتصف', 'Triceps and mid-range bench strength', 'strength')),
         S('ex_lat_pulldown', 3, '10', '2', 'rir', '90s', P('لاتس', 'Lats', 'hypertrophy')),
         S('wg_pallof_press', 3, '10/side', '2', 'rir', '60s', P('ثبات الجذع', 'Core stability', 'core')),
         coolFull()
@@ -823,7 +823,7 @@ const T_PL_MEET = {
     },
     test: {
       title: t('ميت ميت — سنجلات RPE 8.5-9', 'Mock meet — RPE 8.5-9 singles'),
-      goal: t('سنجلات تقيلة بقواعد البطولة (أوامر، أعماق، وقفات) لتحديث 1RM التقديري.', 'Heavy singles under meet rules (commands, depth, pauses) to update estimated 1RM.'),
+      goal: t('سنجلات ثقيلة بقواعد البطولة (أوامر، أعماق، وقفات) لتحديث 1RM التقديري.', 'Heavy singles under meet rules (commands, depth, pauses) to update estimated 1RM.'),
       components: ['max_strength', 'technique', 'mental'],
       rpe: 9, duration: 120,
       items: [
@@ -832,18 +832,18 @@ const T_PL_MEET = {
         bpRamp(),
         S('ex_barbell_bench_press', 1, '1', '8.5-9', 'rpe', '6-8min', { ...P('سنجل بنش بأوامر "ستارت"، "برس"، "راك"', 'Bench single with "start", "press", "rack" commands', 'max_strength') }),
         dlRamp(),
-        S('ex_deadlift', 1, '1', '8.5-9', 'rpe', '6-8min', { ...P('سنجل ديدليفت لحد أمر "داون"', 'Deadlift single until the "down" command', 'max_strength') }),
+        S('ex_deadlift', 1, '1', '8.5-9', 'rpe', '6-8min', { ...P('سنجل ديدليفت حتى أمر "داون"', 'Deadlift single until the "down" command', 'max_strength') }),
         coolFull()
       ]
     },
     pk_sq: {
       title: t('ذروة — سكوات + بنش', 'Peaking — squat + bench'),
-      goal: t('سكوات تقيل جدًا بحجم قليل، وبنش ثلاثيات/ثنائيات.', 'Very heavy low-volume squats, bench triples/doubles.'),
+      goal: t('سكوات ثقيل جدًا بحجم قليل، وبنش ثلاثيات/ثنائيات.', 'Very heavy low-volume squats, bench triples/doubles.'),
       components: ['max_strength', 'mental'],
       rpe: 9, duration: 90,
       items: [
         genWU(), ...lowerPrep(), sqRamp(),
-        S('ex_barbell_back_squat', 1, '1', '90-97.5', '1rm', '5min', { ...P('سنجل تقيل بيتصاعد أسبوعيًا (أسبوع ١٠ مفيش سنجل: ٣×٣ @ ٨٥٪)', 'Heavy single rising weekly (wk10 no single: 3x3 @ 85%)', 'max_strength'), ...N('١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥-٩٧.٥٪ — ما تعديش RPE 9', 'Wk11 90%, wk12 92.5%, wk13 95-97.5% — never exceed RPE 9') }),
+        S('ex_barbell_back_squat', 1, '1', '90-97.5', '1rm', '5min', { ...P('سنجل ثقيل بيتصاعد أسبوعيًا (أسبوع ١٠ مفيش سنجل: ٣×٣ @ ٨٥٪)', 'Heavy single rising weekly (wk10 no single: 3x3 @ 85%)', 'max_strength'), ...N('١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥-٩٧.٥٪ — ما تعديش RPE 9', 'Wk11 90%, wk12 92.5%, wk13 95-97.5% — never exceed RPE 9') }),
         S('ex_barbell_back_squat', 3, '2-3', '85-87.5', '1rm', '4min', P('باك أوف للحفاظ على الحجم الأدنى', 'Back-offs to keep minimum volume', 'max_strength')),
         S('ex_barbell_bench_press', 4, '3', '82.5-85', '1rm', '3min', { ...P('بنش بحجم متوسط', 'Moderate bench volume', 'max_strength'), ...compBench }),
         S('wg_chest_supported_row', 3, '8', '2', 'rir', '90s', P('ظهر علوي', 'Upper back', 'hypertrophy')),
@@ -851,13 +851,13 @@ const T_PL_MEET = {
       ]
     },
     pk_bp: {
-      title: t('ذروة — بنش تقيل', 'Peaking — heavy bench'),
+      title: t('ذروة — بنش ثقيل', 'Peaking — heavy bench'),
       goal: t('سنجلات بنش ٩٠-٩٧.٥٪ مع حجم مساعد قليل.', 'Bench singles at 90-97.5% with little accessory volume.'),
       components: ['max_strength', 'mental'],
       rpe: 9, duration: 70,
       items: [
         genWU('ex_rowing_machine'), ...upperPrep(), bpRamp(),
-        S('ex_barbell_bench_press', 1, '1', '90-97.5', '1rm', '5min', { ...P('سنجل بنش تقيل بقواعد البطولة', 'Heavy competition bench single', 'max_strength'), ...N('١٠: ٨٧.٥٪ ×٢، ١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥-٩٧.٥٪', 'Wk10 87.5% x2, wk11 90%, wk12 92.5%, wk13 95-97.5%') }),
+        S('ex_barbell_bench_press', 1, '1', '90-97.5', '1rm', '5min', { ...P('سنجل بنش ثقيل بقواعد البطولة', 'Heavy competition bench single', 'max_strength'), ...N('١٠: ٨٧.٥٪ ×٢، ١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥-٩٧.٥٪', 'Wk10 87.5% x2, wk11 90%, wk12 92.5%, wk13 95-97.5%') }),
         S('ex_barbell_bench_press', 3, '3', '85', '1rm', '3min', { ...P('باك أوف', 'Back-offs', 'max_strength'), ...compBench }),
         S('wg_weighted_pull_up', 3, '5', '2', 'rir', '2min', P('لاتس', 'Lats', 'strength')),
         S('ex_triceps_pushdown', 3, '12', '2', 'rir', '60s', P('ترايسبس خفيف', 'Light triceps', 'hypertrophy')),
@@ -866,14 +866,14 @@ const T_PL_MEET = {
     },
     pk_dl: {
       title: t('ذروة — ديدليفت', 'Peaking — deadlift'),
-      goal: t('سنجلات ديدليفت تقيلة (الديدليفت أكتر رفعة مجهدة فحجمها أقل).', 'Heavy deadlift singles (the most fatiguing lift, so the lowest volume).'),
+      goal: t('سنجلات ديدليفت ثقيلة (الديدليفت أكثر رفعة مجهدة فحجمها أقل).', 'Heavy deadlift singles (the most fatiguing lift, so the lowest volume).'),
       components: ['max_strength', 'mental'],
       rpe: 9, duration: 75,
       items: [
         genWU(), ...lowerPrep(), dlRamp(),
-        S('ex_deadlift', 1, '1', '90-95', '1rm', '5min', { ...P('سنجل ديدليفت تقيل', 'Heavy deadlift single', 'max_strength'), ...N('١٠: ٣×٢ @ ٨٥٪، ١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥٪ (١٤ يوم قبل البطولة بحد أقصى)', 'Wk10 3x2 @ 85%, wk11 90%, wk12 92.5%, wk13 95% (no later than 14 days out)') }),
+        S('ex_deadlift', 1, '1', '90-95', '1rm', '5min', { ...P('سنجل ديدليفت ثقيل', 'Heavy deadlift single', 'max_strength'), ...N('١٠: ٣×٢ @ ٨٥٪، ١١: ٩٠٪، ١٢: ٩٢.٥٪، ١٣: ٩٥٪ (١٤ يوم قبل البطولة بحد أقصى)', 'Wk10 3x2 @ 85%, wk11 90%, wk12 92.5%, wk13 95% (no later than 14 days out)') }),
         S('ex_deadlift', 2, '2', '85', '1rm', '4min', P('باك أوف', 'Back-offs', 'max_strength')),
-        S(null, 3, '3', '80', '1rm', '3min', { name: t('بنش بوقفة ٣ ثواني', '3-second pause bench'), tempo: '2-3-X-0', ...P('ثبات على الصدر', 'Control on the chest', 'technique') }),
+        S(null, 3, '3', '80', '1rm', '3min', { name: t('بنش بوقفة ٣ ثوانٍ', '3-second pause bench'), tempo: '2-3-X-0', ...P('ثبات على الصدر', 'Control on the chest', 'technique') }),
         S('ek_hyperextensions', 2, '10', '3', 'rir', '90s', P('أسفل الظهر خفيف', 'Light lower back', 'prevention')),
         coolLower()[1]
       ]
@@ -939,7 +939,7 @@ const T_PL_MEET = {
         S('ex_barbell_back_squat', 1, '1', '90-92', '1rm', '6min', { ...P('أوبنر السكوات — لازم يكون RPE 7-8', 'Squat opener — must be RPE 7-8', 'max_strength'), ...N('لو حسيته RPE 9 نزل الأوبنر ٢.٥-٥ كجم', 'If it feels RPE 9, lower the opener by 2.5-5 kg') }),
         S('ex_barbell_bench_press', 1, '1', '90-92', '1rm', '6min', { ...P('أوبنر البنش بأوامر الحكم', 'Bench opener with judge commands', 'max_strength') }),
         S('ex_deadlift', 1, '1', '88-90', '1rm', '6min', { ...P('أوبنر الديدليفت (أو تتعمل قبل البطولة بـ١٠-١٢ يوم)', 'Deadlift opener (or done 10-12 days out)', 'max_strength') }),
-        { kind: 'drill', name: t('خطة المحاولات: أوبنر ٩٠-٩٢٪، تانية ٩٦-٩٨٪، تالتة ١٠٠-١٠٣٪ حسب اليوم', 'Attempt plan: opener 90-92%, second 96-98%, third 100-103% depending on the day'), sets: 1, reps: '1', ...P('تحديد المحاولات مسبقًا بيقلل التوتر والقرارات يوم البطولة', 'Pre-planned attempts reduce stress and decisions on meet day', 'mental') },
+        { kind: 'drill', name: t('خطة المحاولات: أوبنر ٩٠-٩٢٪، ثانية ٩٦-٩٨٪، تالتة ١٠٠-١٠٣٪ حسب اليوم', 'Attempt plan: opener 90-92%, second 96-98%, third 100-103% depending on the day'), sets: 1, reps: '1', ...P('تحديد المحاولات مسبقًا يقلل التوتر والقرارات يوم البطولة', 'Pre-planned attempts reduce stress and decisions on meet day', 'mental') },
         coolFull()
       ]
     },
@@ -961,10 +961,10 @@ const T_PL_MEET = {
       components: ['max_strength', 'mental'],
       rpe: 10, duration: 240,
       items: [
-        wuN('تسخين غرفة الإحماء: ابدأ ٤٠-٥٠ دقيقة قبل الفلايت؛ آخر تسخين ٨٥-٨٨٪ قبل المحاولة الأولى بـ ٥-٧ دقايق', 'Warm-up room: start 40-50 min before your flight; last warm-up at 85-88% 5-7 min before the opener', { sets: 6, reps: '5-3-2-1-1-1' }),
+        wuN('تسخين غرفة الإحماء: ابدأ ٤٠-٥٠ دقيقة قبل الفلايت؛ آخر تسخين ٨٥-٨٨٪ قبل المحاولة الأولى بـ ٥-٧ دقائق', 'Warm-up room: start 40-50 min before your flight; last warm-up at 85-88% 5-7 min before the opener', { sets: 6, reps: '5-3-2-1-1-1' }),
         S('ex_barbell_back_squat', 3, '1', '90-103', '1rm', 'per flight', { ...P('المحاولات: ٩٠-٩٢٪ / ٩٦-٩٨٪ / ١٠٠-١٠٣٪', 'Attempts: 90-92% / 96-98% / 100-103%', 'max_strength'), ...N('اختار المحاولة الجاية حسب سرعة البار، مش حسب الحماس', 'Choose the next attempt by bar speed, not adrenaline') }),
         S('ex_barbell_bench_press', 3, '1', '90-103', '1rm', 'per flight', { ...P('نفس منطق المحاولات؛ ركز على الأوامر', 'Same attempt logic; focus on commands', 'max_strength') }),
-        S('ex_deadlift', 3, '1', '90-105', '1rm', 'per flight', { ...P('آخر ديدليفت بيتحدد حسب المجموع المستهدف', 'Final deadlift chosen by the target total', 'max_strength') }),
+        S('ex_deadlift', 3, '1', '90-105', '1rm', 'per flight', { ...P('آخر ديدليفت يتحدد حسب المجموع المستهدف', 'Final deadlift chosen by the target total', 'max_strength') }),
         mobN('تبريد وأكل وسوائل بين الرفعات؛ كربوهيدرات سريعة كل ٣٠-٤٥ دقيقة', 'Between lifts: stay warm, eat and drink; fast carbs every 30-45 min', { duration: '10min' })
       ]
     }
@@ -1021,12 +1021,12 @@ const T_PL_BEG = {
     },
     {
       type: 'realization',
-      goal: t('أوزان تقيلة بحجم قليل، تهدئة، ثم اختبار 1RM بقواعد البطولة.', 'Heavy low-volume work, a short taper, then a 1RM test under meet rules.'),
+      goal: t('أوزان ثقيلة بحجم قليل، تهدئة، ثم اختبار 1RM بقواعد البطولة.', 'Heavy low-volume work, a short taper, then a 1RM test under meet rules.'),
       components: ['max_strength', 'technique', 'mental'],
       blocks: [
         {
-          name: t('بلوك ٤ — تقيل وتهدئة', 'Block 4 — Heavy then taper'),
-          goal: t('أسبوع ١٠: ثنائيات وسنجل @ ٨٧.٥-٩٠٪. أسبوع ١١: تهدئة (نص الحجم، ٧٥-٨٠٪).', 'Wk10: doubles and a single @ 87.5-90%. Wk11: taper (half volume, 75-80%).'),
+          name: t('بلوك ٤ — ثقيل وتهدئة', 'Block 4 — Heavy then taper'),
+          goal: t('أسبوع ١٠: ثنائيات وسنجل @ ٨٧.٥-٩٠٪. أسبوع ١١: تهدئة (نصف الحجم، ٧٥-٨٠٪).', 'Wk10: doubles and a single @ 87.5-90%. Wk11: taper (half volume, 75-80%).'),
           components: ['max_strength', 'recovery'],
           loads: [8, 5],
           weekTypes: ['shock', 'taper'],
@@ -1034,7 +1034,7 @@ const T_PL_BEG = {
         },
         {
           name: t('أسبوع ١٢ — اختبار 1RM', 'Week 12 — 1RM test'),
-          goal: t('تنشيط خفيف ثم يوم اختبار: ٣ محاولات لكل رفعة زي البطولة.', 'Light primer then test day: three attempts per lift, meet style.'),
+          goal: t('تنشيط خفيف ثم يوم اختبار: ٣ محاولات لكل رفعة مثل البطولة.', 'Light primer then test day: three attempts per lift, meet style.'),
           components: ['max_strength', 'mental'],
           loads: [6],
           weekTypes: ['test'],
@@ -1052,7 +1052,7 @@ const T_PL_BEG = {
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '5-5-3', 'البار ×٥ ×٢، ثم ٧٠٪ من وزن العمل ×٣', 'Bar x5 x2, then 70% of work weight x3'),
-        S('ex_barbell_back_squat', 3, '5', '3-1', 'rir', '3min', { tempo: '2-0-1-0', ...P('السكوات: عمق تحت الموازي وركب في اتجاه الصوابع', 'Squat: below parallel, knees tracking the toes', 'strength'), ...N('+٢.٥ كجم كل جلسة طالما آخر عدة نضيفة', '+2.5 kg each session while the last rep stays clean') }),
+        S('ex_barbell_back_squat', 3, '5', '3-1', 'rir', '3min', { tempo: '2-0-1-0', ...P('السكوات: عمق تحت الموازي وركب في اتجاه الأصابع', 'Squat: below parallel, knees tracking the toes', 'strength'), ...N('+٢.٥ كجم كل جلسة طالما آخر عدة نضيفة', '+2.5 kg each session while the last rep stays clean') }),
         S('ex_barbell_bench_press', 3, '5', '3-1', 'rir', '3min', { tempo: '2-1-1-0', ...P('البنش: لوح الكتف مقفول، وقفة خفيفة على الصدر', 'Bench: shoulder blades set, light pause on the chest', 'strength'), ...N('+١-٢.٥ كجم كل جلسة', '+1-2.5 kg each session') }),
         S('ex_bent_over_row', 3, '8', '2', 'rir', '2min', P('ظهر علوي لثبات السكوات والبنش', 'Upper back for squat and bench stability', 'hypertrophy')),
         S('ex_plank', 3, '30-45s', '2', 'rir', '60s', P('تعلم البريسينج وثبات الجذع', 'Learn bracing and trunk stiffness', 'core')),
@@ -1069,7 +1069,7 @@ const T_PL_BEG = {
         S('ex_barbell_back_squat', 3, '5', '3-1', 'rir', '3min', { tempo: '2-0-1-0', ...P('سكوات — تكرار عالي لتعلم أسرع', 'Squat — high frequency for faster learning', 'strength') }),
         S('wg_overhead_press', 3, '5', '3-1', 'rir', '2.5min', { ...P('قوة الأكتاف والجذع وبتدعم البنش', 'Shoulder and trunk strength that supports the bench', 'strength'), ...N('+١ كجم كل جلسة (استخدم أقراص صغيرة)', '+1 kg each session (use micro plates)') }),
         ramp('ex_deadlift', '5-3', '٥٠٪ ×٥، ٧٥٪ ×٣ من وزن العمل', '50% x5, 75% x3 of work weight'),
-        S('ex_deadlift', 1, '5', '3-1', 'rir', '3min', { ...P('الديدليفت: ضهر محايد، البار لازق في الرجل', 'Deadlift: neutral spine, bar close to the legs', 'strength'), ...N('+٥ كجم كل جلسة لحد ما الزيادة تبقى صعبة ثم +٢.٥', '+5 kg per session until it gets hard, then +2.5') }),
+        S('ex_deadlift', 1, '5', '3-1', 'rir', '3min', { ...P('الديدليفت: ظهر محايد، البار لازق في الرجل', 'Deadlift: neutral spine, bar close to the legs', 'strength'), ...N('+٥ كجم كل جلسة حتى الزيادة تبقى صعبة ثم +٢.٥', '+5 kg per session until it gets hard, then +2.5') }),
         S('ex_lat_pulldown', 3, '10', '2', 'rir', '90s', P('لاتس', 'Lats', 'hypertrophy')),
         S('ek_hyperextensions', 2, '12', '3', 'rir', '60s', P('أسفل الظهر والألوية', 'Lower back and glutes', 'prevention')),
         coolLower()[1]
@@ -1113,7 +1113,7 @@ const T_PL_BEG = {
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_deadlift', '5-3-2', '٤٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢', '40% x5, 60% x3, 70% x2'),
-        S('ex_deadlift', 3, '5-3', '75-85', '1rm', '3min', { ...P('قوة الديدليفت بالنسب (٣ مجموعات بس عشان الإجهاد)', 'Deadlift strength by percentage (3 sets only due to fatigue)', 'max_strength') }),
+        S('ex_deadlift', 3, '5-3', '75-85', '1rm', '3min', { ...P('قوة الديدليفت بالنسب (٣ مجموعات فقط عشان الإجهاد)', 'Deadlift strength by percentage (3 sets only due to fatigue)', 'max_strength') }),
         S('ex_barbell_back_squat', 3, '5', '65', '1rm', '2min', P('سكوات خفيف للتكرار الفني', 'Light squat for technical frequency', 'technique')),
         S('wg_overhead_press', 3, '6', '72.5', '1rm', '2min', P('أكتاف', 'Shoulders', 'strength')),
         S('ex_hanging_leg_raise', 3, '10', '2', 'rir', '60s', P('بطن', 'Abs', 'core')),
@@ -1121,14 +1121,14 @@ const T_PL_BEG = {
       ]
     },
     hvySB: {
-      title: t('تقيل — سكوات + بنش', 'Heavy — squat + bench'),
+      title: t('ثقيل — سكوات + بنش', 'Heavy — squat + bench'),
       goal: t('أول تعرض لأوزان ٨٧.٥-٩٠٪ بأمان.', 'First safe exposure to 87.5-90% loads.'),
       components: ['max_strength', 'mental'],
       rpe: 9, duration: 80,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '5-3-2-1', 'البار ×٥، ٥٠٪ ×٣، ٦٥٪ ×٢، ٨٠٪ ×١', 'Bar x5, 50% x3, 65% x2, 80% x1'),
-        S('ex_barbell_back_squat', 1, '1', '87.5-90', '1rm', '4min', { ...P('سنجل تقيل — لازم يكون بسبوترز أو سيفتي بارز', 'Heavy single — spotters or safety bars required', 'max_strength'), ...N('أسبوع ١١ (تهدئة): ٣×٢ @ ٧٥-٨٠٪ بدل السنجل', 'Wk11 (taper): 3x2 @ 75-80% instead of the single') }),
+        S('ex_barbell_back_squat', 1, '1', '87.5-90', '1rm', '4min', { ...P('سنجل ثقيل — لازم يكون بسبوترز أو سيفتي بارز', 'Heavy single — spotters or safety bars required', 'max_strength'), ...N('أسبوع ١١ (تهدئة): ٣×٢ @ ٧٥-٨٠٪ بدل السنجل', 'Wk11 (taper): 3x2 @ 75-80% instead of the single') }),
         S('ex_barbell_back_squat', 2, '2', '82.5', '1rm', '3min', P('ثنائيات', 'Doubles', 'max_strength')),
         S('ex_barbell_bench_press', 1, '1', '87.5-90', '1rm', '4min', P('سنجل بنش مع سبوتر', 'Bench single with a spotter', 'max_strength')),
         S('ex_barbell_bench_press', 2, '2', '82.5', '1rm', '3min', P('ثنائيات', 'Doubles', 'max_strength')),
@@ -1136,14 +1136,14 @@ const T_PL_BEG = {
       ]
     },
     hvyDL: {
-      title: t('تقيل — ديدليفت', 'Heavy — deadlift'),
-      goal: t('ثنائيات وسنجل ديدليفت تقيل.', 'Heavy deadlift doubles and a single.'),
+      title: t('ثقيل — ديدليفت', 'Heavy — deadlift'),
+      goal: t('ثنائيات وسنجل ديدليفت ثقيل.', 'Heavy deadlift doubles and a single.'),
       components: ['max_strength'],
       rpe: 9, duration: 65,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_deadlift', '5-3-2-1', '٤٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢، ٨٠٪ ×١', '40% x5, 60% x3, 70% x2, 80% x1'),
-        S('ex_deadlift', 1, '1', '87.5-90', '1rm', '4min', { ...P('سنجل ديدليفت تقيل بتكنيك ثابت', 'Heavy deadlift single with consistent technique', 'max_strength'), ...N('أسبوع ١١: ٢×٢ @ ٧٥٪ بس', 'Wk11: 2x2 @ 75% only') }),
+        S('ex_deadlift', 1, '1', '87.5-90', '1rm', '4min', { ...P('سنجل ديدليفت ثقيل بتكنيك ثابت', 'Heavy deadlift single with consistent technique', 'max_strength'), ...N('أسبوع ١١: ٢×٢ @ ٧٥٪ فقط', 'Wk11: 2x2 @ 75% only') }),
         S('ex_deadlift', 2, '2', '80', '1rm', '3min', P('ثنائيات', 'Doubles', 'max_strength')),
         S('wg_chest_supported_row', 3, '10', '2', 'rir', '90s', P('ظهر', 'Back', 'hypertrophy')),
         coolLower()[1]
@@ -1157,8 +1157,8 @@ const T_PL_BEG = {
       items: [
         genWU(), ...lowerPrep(),
         S('ex_barbell_back_squat', 3, '3', '65', '1rm', '2min', P('أمر "سكوات" و"راك"', '"Squat" and "rack" commands', 'technique')),
-        S('ex_barbell_bench_press', 3, '3', '70', '1rm', '2min', P('وقفة لحد أمر "برس"', 'Pause until the "press" command', 'technique')),
-        S('ex_deadlift', 2, '2', '65', '1rm', '2min', P('قفلة كاملة لحد أمر "داون"', 'Full lockout until the "down" command', 'technique')),
+        S('ex_barbell_bench_press', 3, '3', '70', '1rm', '2min', P('وقفة حتى أمر "برس"', 'Pause until the "press" command', 'technique')),
+        S('ex_deadlift', 2, '2', '65', '1rm', '2min', P('قفلة كاملة حتى أمر "داون"', 'Full lockout until the "down" command', 'technique')),
         coolFull()
       ]
     },
@@ -1182,9 +1182,9 @@ const T_PL_BEG = {
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '5-3-2-1-1', 'البار ×٥، ٥٠٪ ×٣، ٦٥٪ ×٢، ٧٥٪ ×١، ٨٥٪ ×١', 'Bar x5, 50% x3, 65% x2, 75% x1, 85% x1'),
-        S('ex_barbell_back_squat', 3, '1', '90-103', '1rm', '5-8min', { ...P('محاولات السكوات: ٩٠ / ٩٧ / ١٠٠-١٠٣٪', 'Squat attempts: 90 / 97 / 100-103%', 'max_strength'), ...N('ما تجربش التالتة لو التانية كانت RPE 10', 'Skip the third if the second was RPE 10') }),
+        S('ex_barbell_back_squat', 3, '1', '90-103', '1rm', '5-8min', { ...P('محاولات السكوات: ٩٠ / ٩٧ / ١٠٠-١٠٣٪', 'Squat attempts: 90 / 97 / 100-103%', 'max_strength'), ...N('ما تجربش التالتة لو الثانية كانت RPE 10', 'Skip the third if the second was RPE 10') }),
         S('ex_barbell_bench_press', 3, '1', '90-103', '1rm', '5-8min', P('محاولات البنش بنفس المنطق', 'Bench attempts, same logic', 'max_strength')),
-        S('ex_deadlift', 3, '1', '90-105', '1rm', '5-8min', P('محاولات الديدليفت؛ المجموع = أحسن ٣ رفعات', 'Deadlift attempts; total = best of each lift', 'max_strength')),
+        S('ex_deadlift', 3, '1', '90-105', '1rm', '5-8min', P('محاولات الديدليفت؛ المجموع = أفضل ٣ رفعات', 'Deadlift attempts; total = best of each lift', 'max_strength')),
         coolFull()
       ]
     }
@@ -1241,12 +1241,12 @@ const T_WL_COMP = {
     },
     {
       type: 'realization',
-      goal: t('تحقيق: سنجلات ٨٨-٩٥٪، منافسة تجريبية في أسبوع ١٢، ثم موجة ذروة تانية أقصر.', 'Realization: singles at 88-95%, a mock competition in week 12, then a second, shorter peaking wave.'),
+      goal: t('تحقيق: سنجلات ٨٨-٩٥٪، منافسة تجريبية في أسبوع ١٢، ثم موجة ذروة ثانية أقصر.', 'Realization: singles at 88-95%, a mock competition in week 12, then a second, shorter peaking wave.'),
       components: ['power', 'max_strength', 'mental'],
       blocks: [
         {
           name: t('بلوك ٣ — ذروة أولى', 'Block 3 — First peak'),
-          goal: t('سنجلات تقيلة (٣-٥ في الحركة) بقرار حسب سرعة البار؛ السكوات ثنائيات ٨٥-٩٠٪. الأسبوع الـ١١ خفيف قبل التجريبية.', 'Heavy singles (3-5 per lift) auto-regulated by bar speed; squat doubles at 85-90%. Week 11 is light before the mock meet.'),
+          goal: t('سنجلات ثقيلة (٣-٥ في الحركة) بقرار حسب سرعة البار؛ السكوات ثنائيات ٨٥-٩٠٪. الأسبوع الـ١١ خفيف قبل التجريبية.', 'Heavy singles (3-5 per lift) auto-regulated by bar speed; squat doubles at 85-90%. Week 11 is light before the mock meet.'),
           components: ['power', 'max_strength'],
           loads: [8, 9, 6],
           weekTypes: ['load', 'shock', 'taper'],
@@ -1261,7 +1261,7 @@ const T_WL_COMP = {
           pattern: ['tp_b', '', 'tp_a', '', '', 'mock', '']
         },
         {
-          name: t('بلوك ٤ — ذروة تانية', 'Block 4 — Second peak'),
+          name: t('بلوك ٤ — ذروة ثانية', 'Block 4 — Second peak'),
           goal: t('النسب محسوبة من نتيجة التجريبية. سنجلات ٩٠-٩٥٪ في أسبوع ١٣ ثم تقليل في ١٤.', 'Percentages recalculated from the mock result. Singles at 90-95% in week 13, reduced in week 14.'),
           components: ['power', 'max_strength', 'mental'],
           loads: [9, 7],
@@ -1370,21 +1370,21 @@ const T_WL_COMP = {
     },
     cj2: {
       title: t('كلين أند جيرك — تحويل', 'Clean & jerk — transmutation'),
-      goal: t('كلين أند جيرك كامل بنسب عالية، سحب كلين تقيل وفرونت سكوات.', 'Full clean & jerk at higher percentages, heavy clean pulls and front squats.'),
+      goal: t('كلين أند جيرك كامل بنسب عالية، سحب كلين ثقيل وفرونت سكوات.', 'Full clean & jerk at higher percentages, heavy clean pulls and front squats.'),
       components: ['power', 'technique', 'max_strength'],
       rpe: 8, duration: 95,
       items: [
         ...wlWU(),
         S(null, 6, '1+1', '78-85', '1rm', '3min', { name: t('كلين + جيرك', 'Clean + jerk'), ...P('الحركة التنافسية كاملة', 'Full competition lift', 'power'), ...pctCj() }),
         S('ad_clean_pull', 4, '3', '100-110', '1rm', '2.5min', { ...P('قوة السحب', 'Pull strength', 'max_strength'), ...N('النسبة من 1RM الكلين', 'Percentage of clean 1RM') }),
-        S('ex_front_squat', 5, '3', '80-85', '1rm', '3min', { ...P('قوة القيام من الكلين التقيل', 'Strength to recover heavy cleans', 'max_strength') }),
+        S('ex_front_squat', 5, '3', '80-85', '1rm', '3min', { ...P('قوة القيام من الكلين الثقيل', 'Strength to recover heavy cleans', 'max_strength') }),
         S('ex_plank', 3, '45s', '2', 'rir', '60s', P('جذع', 'Trunk', 'core')),
         mob('ad_couch_stretch', { duration: '1min/side' })
       ]
     },
     sq2: {
-      title: t('يوم القوة — ثلاثيات تقيلة', 'Strength day — heavy triples'),
-      goal: t('سكوات خلفي ثلاثيات وبوش برس تقيل.', 'Back-squat triples and heavy push press.'),
+      title: t('يوم القوة — ثلاثيات ثقيلة', 'Strength day — heavy triples'),
+      goal: t('سكوات خلفي ثلاثيات وبوش برس ثقيل.', 'Back-squat triples and heavy push press.'),
       components: ['max_strength', 'power'],
       rpe: 8, duration: 75,
       items: [
@@ -1399,20 +1399,20 @@ const T_WL_COMP = {
     },
     sn3: {
       title: t('خطف — ذروة', 'Snatch — peaking'),
-      goal: t('سنجلات تقيلة ٨٨-٩٥٪ مع قرار حسب الجاهزية.', 'Heavy singles at 88-95% auto-regulated by readiness.'),
+      goal: t('سنجلات ثقيلة ٨٨-٩٥٪ مع قرار حسب الجاهزية.', 'Heavy singles at 88-95% auto-regulated by readiness.'),
       components: ['power', 'max_strength', 'mental'],
       rpe: 9, duration: 80,
       items: [
         ...wlWU(),
         S(null, 4, '1', '88-95', '1rm', '2.5-3min', { name: t('خطف كامل — سنجلات', 'Full snatch — singles'), ...P('التعود على أوزان المنافسة', 'Habituation to competition loads', 'max_strength'), ...N('وصل للنسبة بقفزات ٣-٥ كجم؛ وقف لو السرعة نزلت أو فشلت مرتين', 'Build in 3-5 kg jumps; stop if speed drops or after two misses') }),
-        S(null, 2, '2', '80', '1rm', '2min', { name: t('خطف كامل — باك أوف', 'Full snatch — back-offs'), ...P('تكرار نظيف بعد التقيل', 'Clean repetitions after the heavy work', 'technique'), ...pctSn() }),
+        S(null, 2, '2', '80', '1rm', '2min', { name: t('خطف كامل — باك أوف', 'Full snatch — back-offs'), ...P('تكرار نظيف بعد الثقيل', 'Clean repetitions after the heavy work', 'technique'), ...pctSn() }),
         S(null, 3, '2', '100-105', '1rm', '2.5min', { name: t('سحب سناتش', 'Snatch pull'), ...P('الحفاظ على قوة السحب', 'Maintain pull strength', 'strength'), ...pctSn() }),
         mob('ad_bench_thoracic_extension_stretch', { duration: '2min' })
       ]
     },
     cj3: {
       title: t('كلين أند جيرك — ذروة', 'Clean & jerk — peaking'),
-      goal: t('سنجلات كلين أند جيرك ٨٨-٩٣٪ وفرونت سكوات تقيل.', 'Clean & jerk singles at 88-93% and heavy front squats.'),
+      goal: t('سنجلات كلين أند جيرك ٨٨-٩٣٪ وفرونت سكوات ثقيل.', 'Clean & jerk singles at 88-93% and heavy front squats.'),
       components: ['power', 'max_strength', 'mental'],
       rpe: 9, duration: 85,
       items: [
@@ -1425,14 +1425,14 @@ const T_WL_COMP = {
     },
     sq3: {
       title: t('يوم القوة — ذروة', 'Strength day — peaking'),
-      goal: t('سكوات ثنائيات تقيلة وجيرك من البلوكات فوق أوزان المنافسة.', 'Heavy squat doubles and jerks from blocks at or above competition loads.'),
+      goal: t('سكوات ثنائيات ثقيلة وجيرك من البلوكات فوق أوزان المنافسة.', 'Heavy squat doubles and jerks from blocks at or above competition loads.'),
       components: ['max_strength', 'power'],
       rpe: 8, duration: 70,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '5-3-2-1', 'البار ×٥، ٥٠٪ ×٣، ٦٥٪ ×٢، ٧٥٪ ×١', 'Bar x5, 50% x3, 65% x2, 75% x1'),
         S('ex_barbell_back_squat', 3, '2', '88-92', '1rm', '3min', P('الحفاظ على القوة القصوى بحجم قليل', 'Maintain max strength with low volume', 'max_strength')),
-        S(null, 4, '1', '90-100', '1rm', '2.5min', { name: t('جيرك من البلوكات', 'Jerk from blocks'), ...P('ثقة في الجيرك بأوزان المنافسة', 'Jerk confidence at competition loads', 'power'), ...N('النسبة من أحسن جيرك', 'Percentage of best jerk') }),
+        S(null, 4, '1', '90-100', '1rm', '2.5min', { name: t('جيرك من البلوكات', 'Jerk from blocks'), ...P('ثقة في الجيرك بأوزان المنافسة', 'Jerk confidence at competition loads', 'power'), ...N('النسبة من أفضل جيرك', 'Percentage of best jerk') }),
         coolLower()[1]
       ]
     },
@@ -1450,7 +1450,7 @@ const T_WL_COMP = {
     },
     tp_a: {
       title: t('تهدئة أ — سنجلات للإحساس', 'Taper A — singles for feel'),
-      goal: t('خطف وكلين أند جيرك لحد ٨٥-٩٠٪ سنجلات بسرعة.', 'Snatch and clean & jerk up to 85-90% crisp singles.'),
+      goal: t('خطف وكلين أند جيرك حتى ٨٥-٩٠٪ سنجلات بسرعة.', 'Snatch and clean & jerk up to 85-90% crisp singles.'),
       components: ['power', 'technique'],
       rpe: 7, duration: 70,
       items: [
@@ -1476,12 +1476,12 @@ const T_WL_COMP = {
     },
     comp: {
       title: t('يوم البطولة', 'Competition day'),
-      goal: t('٦ محاولات حسب الخطة؛ الأوبنر ٩٠-٩٣٪ من أحسن رفعة في التجريبية.', 'Six attempts per plan; openers 90-93% of the best mock-meet lift.'),
+      goal: t('٦ محاولات حسب الخطة؛ الأوبنر ٩٠-٩٣٪ من أفضل رفعة في التجريبية.', 'Six attempts per plan; openers 90-93% of the best mock-meet lift.'),
       components: ['max_strength', 'mental'],
       rpe: 10, duration: 180,
       items: [
         wuN('تسخين في غرفة الإحماء مع العدّاد: آخر تسخين قبل الأوبنر بـ ٣-٤ محاولات', 'Warm-up room synced to the attempt counter: last warm-up 3-4 attempts before your opener', { sets: 8, reps: '3-2-2-1-1-1-1-1' }),
-        S(null, 3, '1', '93-102', '1rm', 'per attempt', { name: t('خطف — ٣ محاولات', 'Snatch — 3 attempts'), ...P('أوبنر أكيد، تانية قريبة من الأحسن، تالتة PR لو اليوم يسمح', 'Safe opener, second near best, third a PR if the day allows', 'max_strength'), ...pctSn() }),
+        S(null, 3, '1', '93-102', '1rm', 'per attempt', { name: t('خطف — ٣ محاولات', 'Snatch — 3 attempts'), ...P('أوبنر أكيد، ثانية قريبة من الأحسن، تالتة PR لو اليوم يسمح', 'Safe opener, second near best, third a PR if the day allows', 'max_strength'), ...pctSn() }),
         S(null, 3, '1', '93-102', '1rm', 'per attempt', { name: t('كلين أند جيرك — ٣ محاولات', 'Clean & jerk — 3 attempts'), ...P('المجموع هو الهدف؛ اختار حسب ترتيب المنافسين', 'The total is the goal; choose based on competitors', 'max_strength'), ...pctCj() }),
         mobN('بين الحركتين: دفا، سوائل وكربوهيدرات سريعة', 'Between lifts: stay warm, fluids and fast carbs', { duration: '10min' })
       ]
@@ -1516,11 +1516,11 @@ const T_SM_INT = {
     },
     {
       type: 'spp',
-      goal: t('قوة قصوى وأحداث تقيلة: ٨٠-٩٠٪ في الرفعات، أحداث بأوزان ٨٥-١٠٠٪ من البطولة، وميدلي للتحمل اللاهوائي.', 'Max strength and heavy events: 80-90% on lifts, events at 85-100% of contest weight and medleys for anaerobic capacity.'),
+      goal: t('قوة قصوى وأحداث ثقيلة: ٨٠-٩٠٪ في الرفعات، أحداث بأوزان ٨٥-١٠٠٪ من البطولة، وميدلي للتحمل اللاهوائي.', 'Max strength and heavy events: 80-90% on lifts, events at 85-100% of contest weight and medleys for anaerobic capacity.'),
       components: ['max_strength', 'anaerobic', 'technique'],
       blocks: [
         {
-          name: t('بلوك ٢ — أحداث تقيلة', 'Block 2 — Heavy events'),
+          name: t('بلوك ٢ — أحداث ثقيلة', 'Block 2 — Heavy events'),
           goal: t('أحداث بأوزان البطولة لمسافات أقصر، ثم المسافة تطول. الأسبوع الرابع تخفيف.', 'Events at contest weight over shorter distances, then distance builds. Week 4 deload.'),
           components: ['max_strength', 'anaerobic', 'technique'],
           loads: [6, 7, 8, 4],
@@ -1536,7 +1536,7 @@ const T_SM_INT = {
       blocks: [
         {
           name: t('بلوك ٣ — محاكاة', 'Block 3 — Simulation'),
-          goal: t('أسبوع ٩ محاكاة جزئية، وأسبوع ١٠ محاكاة كاملة (آخر حمل تقيل). قيّم الأحداث الضعيفة واختار الاستراتيجية.', 'Week 9 partial simulation, week 10 full simulation (last heavy load). Assess weak events and set strategy.'),
+          goal: t('أسبوع ٩ محاكاة جزئية، وأسبوع ١٠ محاكاة كاملة (آخر حمل ثقيل). قيّم الأحداث الضعيفة واختار الاستراتيجية.', 'Week 9 partial simulation, week 10 full simulation (last heavy load). Assess weak events and set strategy.'),
           components: ['max_strength', 'anaerobic', 'mental'],
           loads: [8, 9],
           weekTypes: ['load', 'test'],
@@ -1551,7 +1551,7 @@ const T_SM_INT = {
       blocks: [
         {
           name: t('أسبوع ١١ — تهدئة', 'Week 11 — Taper'),
-          goal: t('أوزان ٦٠-٧٠٪ للإحساس بالأدوات، لا شيء لحد الفشل.', 'Loads at 60-70% for implement feel; nothing to failure.'),
+          goal: t('أوزان ٦٠-٧٠٪ للإحساس بالأدوات، لا شيء حتى الفشل.', 'Loads at 60-70% for implement feel; nothing to failure.'),
           components: ['recovery', 'technique'],
           loads: [5],
           weekTypes: ['taper'],
@@ -1592,7 +1592,7 @@ const T_SM_INT = {
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_deadlift', '5-3-2', '٤٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢', '40% x5, 60% x3, 70% x2'),
-        S('ex_deadlift', 5, '3', '72.5-80', '1rm', '3min', { ...P('قوة الديدليفت بقبضة مزدوجة الوش أو هوك، بدون ستراب في أول مجموعتين', 'Deadlift strength with mixed/hook grip, no straps for the first two sets', 'max_strength') }),
+        S('ex_deadlift', 5, '3', '72.5-80', '1rm', '3min', { ...P('قوة الديدليفت بقبضة مزدوجة الوجه أو هوك، بدون ستراب في أول مجموعتين', 'Deadlift strength with mixed/hook grip, no straps for the first two sets', 'max_strength') }),
         S('ex_romanian_deadlift', 3, '8', '2', 'rir', '2min', { tempo: '3-0-1-0', ...P('خلفية وألوية', 'Hamstrings and glutes', 'hypertrophy') }),
         S('ex_farmers_carry', 4, '1', '7', 'rpe', '2min', { distance: '30m', ...P('قبضة ووضعية الحمل (٦٠-٧٠٪ من وزن البطولة)', 'Grip and carry posture (60-70% of contest weight)', 'technique') }),
         S('ek_hyperextensions', 3, '12', '2', 'rir', '60s', P('أسفل الظهر', 'Lower back', 'prevention')),
@@ -1608,7 +1608,7 @@ const T_SM_INT = {
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '5-3-2', 'البار ×٥، ٥٥٪ ×٣، ٦٥٪ ×٢', 'Bar x5, 55% x3, 65% x2'),
         S('ex_barbell_back_squat', 5, '5', '70-77.5', '1rm', '3min', P('قوة الرجلين', 'Leg strength', 'strength')),
-        S('ek_zecher_squats', 3, '6', '2', 'rir', '2min', P('وضعية الحمل الأمامي زي الساندباج والحجارة', 'Front-loaded position like sandbag and stones', 'strength')),
+        S('ek_zecher_squats', 3, '6', '2', 'rir', '2min', P('وضعية الحمل الأمامي مثل الساندباج والحجارة', 'Front-loaded position like sandbag and stones', 'strength')),
         S('ad_sandbag_bear_hug_carry', 3, '1', '7', 'rpe', '2min', { distance: '30m', ...P('حمل في الحضن وتحمل الجذع', 'Bear-hug carry and trunk endurance', 'core') }),
         S('ex_ab_wheel_rollout', 3, '10', '2', 'rir', '60s', P('بريسينج', 'Bracing', 'core')),
         coolLower()[0]
@@ -1624,18 +1624,18 @@ const T_SM_INT = {
         S(null, 5, '1', '6-7', 'rpe', '2min', { name: t('يوك ووك', 'Yoke walk'), distance: '20m', ...P('بداية سريعة وخطوات قصيرة سريعة وضهر ثابت', 'Fast start, short quick steps, braced spine', 'technique'), ...N('٦٠-٧٠٪ من وزن البطولة', '60-70% of contest weight') }),
         S('ex_farmers_carry', 4, '1', '7', 'rpe', '2min', { distance: '20m', ...P('التقاط سريع وسرعة في المشي', 'Fast pick and fast walking', 'technique') }),
         S(null, 4, '3', '7', 'rpe', '90s', { name: t('ساندباج للكتف', 'Sandbag to shoulder'), ...P('نمط الحجارة: لف الشنطة والدفع بالحوض', 'Stone pattern: lap the bag and drive with the hips', 'technique') }),
-        { kind: 'wod', name: t('ميدلي خفيف ×٣: ٢٠م دفع زحافة + ٢٠م فارمرز + ٥ ساندباج للكتف، راحة ٣ دقايق', 'Light medley x3: 20 m sled push + 20 m farmers + 5 sandbag to shoulder, 3 min rest'), format: 'intervals', sets: 3, rest: '3min', ...P('تحمل لاهوائي والتنقل بين الأدوات', 'Anaerobic capacity and implement transitions', 'anaerobic') },
+        { kind: 'wod', name: t('ميدلي خفيف ×٣: ٢٠م دفع زحافة + ٢٠م فارمرز + ٥ ساندباج للكتف، راحة ٣ دقائق', 'Light medley x3: 20 m sled push + 20 m farmers + 5 sandbag to shoulder, 3 min rest'), format: 'intervals', sets: 3, rest: '3min', ...P('تحمل لاهوائي والتنقل بين الأدوات', 'Anaerobic capacity and implement transitions', 'anaerobic') },
         coolFull()
       ]
     },
     press2: {
-      title: t('ضغط — تقيل (لوج/أكسل)', 'Press — heavy (log/axle)'),
-      goal: t('لوج تقيل للقوة القصوى وأكسل للتنويع.', 'Heavy log for max strength and axle for variety.'),
+      title: t('ضغط — ثقيل (لوج/أكسل)', 'Press — heavy (log/axle)'),
+      goal: t('لوج ثقيل للقوة القصوى وأكسل للتنويع.', 'Heavy log for max strength and axle for variety.'),
       components: ['max_strength', 'power'],
       rpe: 9, duration: 85,
       items: [
         genWU('ex_rowing_machine'), ...upperPrep(),
-        S(null, 1, '1', '8', 'rpe', '4min', { name: t('لوج — سنجل قمة', 'Log — top single'), ...P('التعود على الوزن التقيل', 'Heavy-load habituation', 'max_strength') }),
+        S(null, 1, '1', '8', 'rpe', '4min', { name: t('لوج — سنجل قمة', 'Log — top single'), ...P('التعود على الوزن الثقيل', 'Heavy-load habituation', 'max_strength') }),
         S(null, 4, '2-3', '80-87.5', '1rm', '3min', { name: t('لوج كلين أند برس', 'Log clean and press'), ...P('قوة قصوى في الحدث', 'Event max strength', 'max_strength'), ...N('أسبوع ٥: ٤×٣ @ ٨٠٪، ٦: ٤×٣ @ ٨٢.٥٪، ٧: ٤×٢ @ ٨٧.٥٪', 'Wk5 4x3 @ 80%, wk6 4x3 @ 82.5%, wk7 4x2 @ 87.5%') }),
         S(null, 3, '3', '75', '1rm', '2.5min', { name: t('أكسل بوش برس', 'Axle push press'), ...P('قبضة سميكة وقوة الدرايف', 'Thick-bar grip and leg drive', 'power') }),
         S('wg_weighted_pull_up', 3, '6', '2', 'rir', '2min', P('ظهر', 'Back', 'strength')),
@@ -1644,14 +1644,14 @@ const T_SM_INT = {
       ]
     },
     dl2: {
-      title: t('ديدليفت — تقيل + حجارة', 'Deadlift — heavy + stones'),
-      goal: t('ديدليفت تقيل (أو من ارتفاع ٤٥ سم) وحجارة أطلس.', 'Heavy deadlift (or 18-inch pull) and atlas stones.'),
+      title: t('ديدليفت — ثقيل + حجارة', 'Deadlift — heavy + stones'),
+      goal: t('ديدليفت ثقيل (أو من ارتفاع ٤٥ سم) وحجارة أطلس.', 'Heavy deadlift (or 18-inch pull) and atlas stones.'),
       components: ['max_strength', 'power'],
       rpe: 9, duration: 85,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_deadlift', '5-3-2-1', '٤٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢، ٨٠٪ ×١', '40% x5, 60% x3, 70% x2, 80% x1'),
-        S('ex_deadlift', 4, '2-3', '82.5-90', '1rm', '3-4min', { ...P('قوة قصوى في الديدليفت', 'Deadlift max strength', 'max_strength'), ...N('بستراب زي البطولة', 'With straps as in contest') }),
+        S('ex_deadlift', 4, '2-3', '82.5-90', '1rm', '3-4min', { ...P('قوة قصوى في الديدليفت', 'Deadlift max strength', 'max_strength'), ...N('بستراب مثل البطولة', 'With straps as in contest') }),
         S('wg_rack_pull', 3, '3', '90-100', '1rm', '3min', { ...P('قفلة ديدليفت ١٨ إنش (٤٥ سم)', '18-inch (45 cm) deadlift lockout', 'max_strength'), ...N('النسبة من 1RM الديدليفت', 'Percentage of deadlift 1RM') }),
         S(null, 5, '1', '8', 'rpe', '90s', { name: t('حجر أطلس فوق البار (لود)', 'Atlas stone over bar / to platform'), ...P('لف الحجر وامتداد الحوض السريع', 'Lapping and fast hip extension', 'power'), ...N('ابدأ ٨٠٪ من وزن البطولة ووصل للوزن الكامل', 'Start at 80% of contest weight and build to full') }),
         S('ex_hanging_leg_raise', 3, '10', '2', 'rir', '60s', P('بطن', 'Abs', 'core')),
@@ -1659,21 +1659,21 @@ const T_SM_INT = {
       ]
     },
     sq2: {
-      title: t('سكوات تقيل + يوك', 'Heavy squat + yoke'),
-      goal: t('قوة قصوى في السكوات ويوك تقيل لمسافات قصيرة.', 'Maximal squat strength and heavy short yoke runs.'),
+      title: t('سكوات ثقيل + يوك', 'Heavy squat + yoke'),
+      goal: t('قوة قصوى في السكوات ويوك ثقيل لمسافات قصيرة.', 'Maximal squat strength and heavy short yoke runs.'),
       components: ['max_strength', 'core'],
       rpe: 8, duration: 80,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ek_squat_to_bench_with_barbell', '5-3-2', 'البار ×٥، ٥٥٪ ×٣، ٧٠٪ ×٢', 'Bar x5, 55% x3, 70% x2'),
-        S('ek_squat_to_bench_with_barbell', 5, '3', '80-87.5', '1rm', '3min', { ...P('بوكس سكوات: قوة من الوقفة ووضع ضهر مستقيم', 'Box squat: strength from a pause and an upright back', 'max_strength'), ...N('النسبة من 1RM السكوات العادي', 'Percentage of free squat 1RM') }),
-        S(null, 4, '1', '8', 'rpe', '3min', { name: t('يوك تقيل', 'Heavy yoke'), distance: '15m', ...P('وزن البطولة أو أعلى بـ ٥-١٠٪ لمسافة أقصر', 'Contest weight or 5-10% heavier over a shorter distance', 'max_strength') }),
+        S('ek_squat_to_bench_with_barbell', 5, '3', '80-87.5', '1rm', '3min', { ...P('بوكس سكوات: قوة من الوقفة ووضع ظهر مستقيم', 'Box squat: strength from a pause and an upright back', 'max_strength'), ...N('النسبة من 1RM السكوات العادي', 'Percentage of free squat 1RM') }),
+        S(null, 4, '1', '8', 'rpe', '3min', { name: t('يوك ثقيل', 'Heavy yoke'), distance: '15m', ...P('وزن البطولة أو أعلى بـ ٥-١٠٪ لمسافة أقصر', 'Contest weight or 5-10% heavier over a shorter distance', 'max_strength') }),
         S('ad_suitcase_hold', 3, '30s/side', '8', 'rpe', '60s', P('مقاومة الميل الجانبي والقبضة', 'Anti-lateral flexion and grip', 'core')),
         coolLower()[0]
       ]
     },
     events2: {
-      title: t('أحداث — تقيل وميدلي', 'Events — heavy and medley'),
+      title: t('أحداث — ثقيل وميدلي', 'Events — heavy and medley'),
       goal: t('فارمرز بوزن البطولة وميدلي تحت التعب.', 'Contest-weight farmers and medleys under fatigue.'),
       components: ['anaerobic', 'technique', 'max_strength'],
       rpe: 9, duration: 75,
@@ -1681,7 +1681,7 @@ const T_SM_INT = {
         genWU('ex_rowing_machine'), ...lowerPrep(),
         S('ex_farmers_carry', 4, '1', '9', 'rpe', '3min', { distance: '20-30m', ...P('فارمرز بوزن البطولة؛ الهدف ما تنزلش الأوزان', 'Contest-weight farmers; aim for no drops', 'max_strength') }),
         S(null, 4, '1', '8', 'rpe', '2.5min', { name: t('ساندباج كاري + تحميل على رف', 'Sandbag carry + load to platform'), distance: '15m', ...P('نقل تحت التعب', 'Loading under fatigue', 'anaerobic') }),
-        { kind: 'wod', name: t('ميدلي ×٣: ٢٠م يوك + ٢٠م فارمرز + ٢٠م جر إطار/زحافة، أسرع وقت، راحة ٤ دقايق', 'Medley x3: 20 m yoke + 20 m farmers + 20 m tyre/sled drag, for time, 4 min rest'), format: 'fortime', sets: 3, rest: '4min', ...P('التحمل اللاهوائي والتنقل السريع بين الأدوات', 'Anaerobic capacity and fast implement transitions', 'anaerobic') },
+        { kind: 'wod', name: t('ميدلي ×٣: ٢٠م يوك + ٢٠م فارمرز + ٢٠م جر إطار/زحافة، أسرع وقت، راحة ٤ دقائق', 'Medley x3: 20 m yoke + 20 m farmers + 20 m tyre/sled drag, for time, 4 min rest'), format: 'fortime', sets: 3, rest: '4min', ...P('التحمل اللاهوائي والتنقل السريع بين الأدوات', 'Anaerobic capacity and fast implement transitions', 'anaerobic') },
         coolFull()
       ]
     },
@@ -1739,7 +1739,7 @@ const T_CALI_INT = {
   sport: 'calisthenics',
   level: 'intermediate',
   title: t('كاليسثنكس — مهارات وقوة ١٢ أسبوع (متوسط)', 'Calisthenics — 12-week skills and strength (intermediate)'),
-  goal: t('الوصول لأول مسل أب نضيف على البار، ٢٠+ عقلة و٣٠+ متوازي، وقوف على اليدين ٣٠ ث على الحيطة وضغط كتف بالمقلوب جزئي، بتدرج من القوة الأساسية للقوة بوزن ثم التعبير عن المهارة.', 'Achieve a first clean bar muscle-up, 20+ pull-ups and 30+ dips, a 30 s wall handstand and partial handstand push-ups, progressing from base strength to weighted strength to skill expression.'),
+  goal: t('الوصول لأول مسل أب نضيف على البار، ٢٠+ عقلة و٣٠+ متوازي، وقوف على اليدين ٣٠ ث على الحائط وضغط كتف بالمقلوب جزئي، بتدرج من القوة الأساسية للقوة بوزن ثم التعبير عن المهارة.', 'Achieve a first clean bar muscle-up, 20+ pull-ups and 30+ dips, a 30 s wall handstand and partial handstand push-ups, progressing from base strength to weighted strength to skill expression.'),
   components: ['strength', 'max_strength', 'muscular_endurance', 'technique', 'balance', 'core', 'mobility'],
   sessionsPerWeek: 4,
   periods: [
@@ -1750,7 +1750,7 @@ const T_CALI_INT = {
       blocks: [
         {
           name: t('أسبوع ١ — اختبار البداية', 'Week 1 — Baseline test'),
-          goal: t('أقصى عقلة، متوازي، ضغط، مسك هولو وإل سيت ووقوف على الحيطة — عشان نحدد الحجم.', 'Max pull-ups, dips, push-ups, hollow and L-sit holds and wall handstand — to set training volume.'),
+          goal: t('أقصى عقلة، متوازي، ضغط، مسك هولو وإل سيت ووقوف على الحائط — عشان نحدد الحجم.', 'Max pull-ups, dips, push-ups, hollow and L-sit holds and wall handstand — to set training volume.'),
           components: ['strength', 'muscular_endurance'],
           loads: [4],
           weekTypes: ['test'],
@@ -1832,7 +1832,7 @@ const T_CALI_INT = {
         S('ex_pullup', 5, '5-8', '2-3', 'rir', '2min', { tempo: '2-1-1-0', ...P('حجم العقلة (٥٠-٧٠٪ من أقصى عدد)', 'Pull-up volume (50-70% of max reps)', 'strength') }),
         S('ex_chinup', 3, '6-8', '2', 'rir', '2min', P('بايسبس ولاتس بقبضة معكوسة', 'Biceps and lats with a supinated grip', 'strength')),
         S('ek_body_row', 3, '10-12', '2', 'rir', '90s', { tempo: '2-1-1-0', ...P('ظهر أفقي — رجلين مرفوعة لو سهل', 'Horizontal pulling — elevate feet when easy', 'hypertrophy') }),
-        S('wg_negative_pull_up', 3, '3', '2', 'rir', '2min', { tempo: '5-0-1-0', ...P('نزول ٥ ثواني للقوة الإكسنترك', '5-second eccentrics for strength', 'strength') }),
+        S('wg_negative_pull_up', 3, '3', '2', 'rir', '2min', { tempo: '5-0-1-0', ...P('نزول ٥ ثوانٍ للقوة الإكسنترك', '5-second eccentrics for strength', 'strength') }),
         { kind: 'timed', libId: 'ex_hollow_body_hold', sets: 4, duration: '20-30s', rest: '60s', ...P('خط الجسم الأساسي للمسل أب والوقوف', 'Base body line for muscle-ups and handstands', 'core') },
         coolUpper()[1]
       ]
@@ -1844,11 +1844,11 @@ const T_CALI_INT = {
       rpe: 7, duration: 60,
       items: [
         ...caliWU(),
-        S('wg_dip', 5, '6-10', '2-3', 'rir', '2min', { tempo: '2-0-1-0', ...P('حجم المتوازي — أساس الجزء التاني من المسل أب', 'Dip volume — the base for the second half of the muscle-up', 'strength') }),
+        S('wg_dip', 5, '6-10', '2-3', 'rir', '2min', { tempo: '2-0-1-0', ...P('حجم المتوازي — أساس الجزء الثاني من المسل أب', 'Dip volume — the base for the second half of the muscle-up', 'strength') }),
         S('wg_pike_push_up', 4, '6-10', '2', 'rir', '2min', { tempo: '3-0-1-0', ...P('قوة الكتف في وضع رأسي', 'Vertical shoulder strength', 'strength') }),
         S('wg_archer_push_up', 3, '5/side', '2', 'rir', '90s', P('قوة دفع أحادية', 'Unilateral pushing strength', 'strength')),
         S('wg_scapular_push_up', 2, '12', '3', 'rir', '60s', P('السيراتس وثبات الكتف', 'Serratus and shoulder stability', 'prevention')),
-        { kind: 'timed', libId: 'wg_l_sit_hold', sets: 4, duration: '10-20s', rest: '60s', ...P('ضغط الكتف لتحت وقوة الجذع', 'Shoulder depression and compression strength', 'core'), ...N('تاك إل سيت لو الكامل صعب', 'Tuck L-sit if full is too hard') },
+        { kind: 'timed', libId: 'wg_l_sit_hold', sets: 4, duration: '10-20s', rest: '60s', ...P('ضغط الكتف للأسفل وقوة الجذع', 'Shoulder depression and compression strength', 'core'), ...N('تاك إل سيت لو الكامل صعب', 'Tuck L-sit if full is too hard') },
         coolUpper()[0]
       ]
     },
@@ -1875,7 +1875,7 @@ const T_CALI_INT = {
       items: [
         ...caliWU(),
         { kind: 'timed', libId: 'wg_wall_walk', sets: 4, duration: '20-40s', rest: '90s', ...P('وقوف الصدر للحيطة وخط جسم مستقيم', 'Chest-to-wall line and stacking', 'balance') },
-        { kind: 'drill', name: t('طلوع بالرجل (كيك أب) للوقوف الحر بجانب الحيطة', 'Kick-ups to freestanding handstand near a wall'), sets: 10, reps: '1', ...P('التوازن بالصوابع والكفوف', 'Balance with fingers and palms', 'balance'), ...N('١٠ دقايق مجموع، راحة لحد ما تحس إنك فريش', '10 min total, rest until fresh') },
+        { kind: 'drill', name: t('طلوع بالرجل (كيك أب) للوقوف الحر بجانب الحائط', 'Kick-ups to freestanding handstand near a wall'), sets: 10, reps: '1', ...P('التوازن بالصوابع والكفوف', 'Balance with fingers and palms', 'balance'), ...N('١٠ دقائق مجموع، راحة حتى تحس إنك فريش', '10 min total, rest until fresh') },
         { kind: 'timed', libId: 'wg_hollow_rock', sets: 3, duration: '20s', rest: '60s', ...P('خط الجسم الديناميكي', 'Dynamic hollow line', 'core') },
         mob('ad_foam_roller_thoracic_extension', { duration: '2min' }),
         mob('wg_cat_cow_stretch', { duration: '1min' })
@@ -1904,8 +1904,8 @@ const T_CALI_INT = {
       items: [
         ...caliWU(),
         S('wg_weighted_dip', 4, '3-5', '2', 'rir', '2.5min', { ...P('قوة قصوى في الدفع', 'Maximal pushing strength', 'max_strength') }),
-        S('wg_wall_handstand_push_up', 4, '2-4', '2', 'rir', '2.5min', { tempo: '5-0-1-0', ...P('نزول ٥ ثواني والطلوع بمساعدة أو جزئي', '5-second descents, assisted or partial ascents', 'strength') }),
-        S(null, 3, '5-8', '2', 'rir', '2min', { name: t('متوازي على البار المستقيم', 'Straight-bar dip'), ...P('الجزء التاني من المسل أب', 'The second half of the muscle-up', 'technique') }),
+        S('wg_wall_handstand_push_up', 4, '2-4', '2', 'rir', '2.5min', { tempo: '5-0-1-0', ...P('نزول ٥ ثوانٍ والطلوع بمساعدة أو جزئي', '5-second descents, assisted or partial ascents', 'strength') }),
+        S(null, 3, '5-8', '2', 'rir', '2min', { name: t('متوازي على البار المستقيم', 'Straight-bar dip'), ...P('الجزء الثاني من المسل أب', 'The second half of the muscle-up', 'technique') }),
         S('wg_feet_elevated_pike_push_up', 3, '6-8', '2', 'rir', '90s', P('حجم للكتف', 'Shoulder volume', 'hypertrophy')),
         { kind: 'timed', libId: 'wg_l_sit_hold', sets: 4, duration: '15-25s', rest: '60s', ...P('إل سيت أطول', 'Longer L-sit', 'core') },
         coolUpper()[0]
@@ -1919,7 +1919,7 @@ const T_CALI_INT = {
       items: [
         genWU('ex_jump_rope'), ...lowerPrep(),
         S('dr_pistol_squat', 4, '3-5/leg', '2', 'rir', '2min', { tempo: '3-0-1-0', ...P('قوة وتوازن رجل واحدة', 'Single-leg strength and balance', 'balance') }),
-        S('wg_jump_squat', 4, '5', '3', 'rir', '90s', P('انفجار — أقصى ارتفاع وهبوط هادي', 'Power — max height, soft landing', 'power')),
+        S('wg_jump_squat', 4, '5', '3', 'rir', '90s', P('انفجار — أقصى ارتفاع وهبوط هادئ', 'Power — max height, soft landing', 'power')),
         S('ex_nordic_hamstring_curl', 3, '5-6', '2', 'rir', '2min', { tempo: '4-0-1-0', ...P('خلفية', 'Hamstrings', 'prevention') }),
         S('ex_single_leg_rdl', 3, '8/leg', '2', 'rir', '60s', P('توازن وسلسلة خلفية', 'Balance and posterior chain', 'balance')),
         ...coolLower()
@@ -1952,7 +1952,7 @@ const T_GEN_STR_BEG = {
       blocks: [
         {
           name: t('أسبوع ١ — تقييم وتعلم', 'Week 1 — Assessment and learning'),
-          goal: t('اختبارات بسيطة لتحديد أوزان البداية، وتعلم الحركات من غير ضغط.', 'Simple tests to set starting loads and learn the movements without pressure.'),
+          goal: t('اختبارات بسيطة لتحديد أوزان البداية، وتعلم الحركات دون ضغط.', 'Simple tests to set starting loads and learn the movements without pressure.'),
           components: ['technique', 'strength'],
           loads: [3],
           weekTypes: ['test'],
@@ -1960,7 +1960,7 @@ const T_GEN_STR_BEG = {
         },
         {
           name: t('بلوك ١ — أساسيات الحركة', 'Block 1 — Movement foundations'),
-          goal: t('٢-٣ مجموعات × ١٠-١٢ عدة على RIR 3. لما تكمل كل العدات بسهولة زود ٢ كجم. الأسبوع الخامس أخف (مجموعتين بس).', '2-3 sets x 10-12 reps at RIR 3. When all reps are easy, add 2 kg. Week 5 lighter (two sets only).'),
+          goal: t('٢-٣ مجموعات × ١٠-١٢ عدة على RIR 3. لما تكمل كل العدات بسهولة زود ٢ كجم. الأسبوع الخامس أخف (مجموعتين فقط).', '2-3 sets x 10-12 reps at RIR 3. When all reps are easy, add 2 kg. Week 5 lighter (two sets only).'),
           components: ['technique', 'strength', 'core'],
           loads: [4, 5, 6, 3],
           weekTypes: ['load', 'load', 'load', 'deload'],
@@ -2010,7 +2010,7 @@ const T_GEN_STR_BEG = {
   sessions: {
     test: {
       title: t('تقييم القوة واللياقة', 'Strength and fitness assessment'),
-      goal: t('تحديد نقطة البداية بأمان (من غير أقصى وزن لعدة واحدة).', 'Establish a safe baseline (no true 1-rep max).'),
+      goal: t('تحديد نقطة البداية بأمان (دون أقصى وزن لعدة واحدة).', 'Establish a safe baseline (no true 1-rep max).'),
       components: ['strength', 'muscular_endurance', 'core'],
       rpe: 7, duration: 60,
       items: [
@@ -2031,7 +2031,7 @@ const T_GEN_STR_BEG = {
       rpe: 6, duration: 55,
       items: [
         ...fullWU(),
-        S('ex_goblet_squat', 3, '10-12', '3', 'rir', '90s', { tempo: '3-1-1-0', ...P('نمط السكوات: ضهر مستقيم وركب مع الصوابع', 'Squat pattern: tall chest, knees track toes', 'technique') }),
+        S('ex_goblet_squat', 3, '10-12', '3', 'rir', '90s', { tempo: '3-1-1-0', ...P('نمط السكوات: ظهر مستقيم وركب مع الأصابع', 'Squat pattern: tall chest, knees track toes', 'technique') }),
         S('ex_dumbbell_bench_press', 3, '10-12', '3', 'rir', '90s', { tempo: '2-1-1-0', ...P('دفع أفقي للصدر والترايسبس', 'Horizontal push for chest and triceps', 'strength') }),
         S('ex_seated_cable_row', 3, '10-12', '3', 'rir', '90s', { tempo: '2-1-1-0', ...P('سحب أفقي وقوام مستقيم', 'Horizontal pull and posture', 'strength') }),
         S('ex_dead_bug', 2, '8/side', '3', 'rir', '60s', P('ثبات أسفل الظهر مع حركة الأطراف', 'Lower-back control while limbs move', 'core')),
@@ -2045,7 +2045,7 @@ const T_GEN_STR_BEG = {
       rpe: 6, duration: 55,
       items: [
         ...fullWU(),
-        S('wg_kettlebell_romanian_deadlift', 3, '10-12', '3', 'rir', '90s', { tempo: '3-0-1-0', ...P('مفصل الحوض: الحوض لورا والضهر محايد', 'Hip hinge: hips back, neutral spine', 'technique') }),
+        S('wg_kettlebell_romanian_deadlift', 3, '10-12', '3', 'rir', '90s', { tempo: '3-0-1-0', ...P('مفصل الحوض: الحوض للخلف والظهر محايد', 'Hip hinge: hips back, neutral spine', 'technique') }),
         S('ex_dumbbell_shoulder_press', 3, '10-12', '3', 'rir', '90s', P('قوة الكتف', 'Shoulder strength', 'strength')),
         S('ex_lat_pulldown', 3, '10-12', '3', 'rir', '90s', { tempo: '2-1-1-0', ...P('سحب رأسي', 'Vertical pull', 'strength') }),
         S('ex_farmers_carry', 3, '1', '6', 'rpe', '90s', { distance: '30m', ...P('قبضة وثبات الجذع أثناء المشي', 'Grip and trunk stability while walking', 'core') }),
@@ -2090,7 +2090,7 @@ const T_GEN_STR_BEG = {
       items: [
         ...fullWU(),
         ramp('wg_trap_bar_deadlift', '8-5', '٥٠٪ ×٨، ٧٠٪ ×٥ من وزن العمل', '50% x8, 70% x5 of work weight'),
-        S('wg_trap_bar_deadlift', 4, '5-6', '2', 'rir', '2.5min', P('أأمن طريقة لتعلم الرفع التقيل من الأرض', 'The safest way to learn heavy lifting from the floor', 'strength')),
+        S('wg_trap_bar_deadlift', 4, '5-6', '2', 'rir', '2.5min', P('أأمن طريقة لتعلم الرفع الثقيل من الأرض', 'The safest way to learn heavy lifting from the floor', 'strength')),
         S('wg_overhead_press', 3, '6-8', '2', 'rir', '2min', P('ضغط واقف بالبار (أو دمبل)', 'Standing barbell (or dumbbell) press', 'strength')),
         S('ex_lat_pulldown', 3, '8-10', '2', 'rir', '90s', P('سحب رأسي', 'Vertical pull', 'strength')),
         S('ex_farmers_carry', 3, '1', '7', 'rpe', '90s', { distance: '30m', ...P('قبضة وجذع', 'Grip and trunk', 'core') }),
@@ -2123,7 +2123,7 @@ const T_GEN_FAT_INT = {
   sport: 'general',
   level: 'intermediate',
   title: t('حرق دهون وإعادة تشكيل الجسم — ١٢ أسبوع (متوسط)', 'Fat loss and body recomposition — 12 weeks (intermediate)'),
-  goal: t('خسارة ٥-٨٪ من الدهون مع الحفاظ على (أو زيادة) الكتلة العضلية: قوة تقيلة للحفاظ على العضل، كوندشننج متدرج، وهدف خطوات يومي يزيد صرف الطاقة، مع عجز غذائي معتدل (٣٠٠-٥٠٠ سعر) وبروتين ١.٦-٢.٢ جم/كجم.', 'Lose 5-8% body fat while keeping (or adding) muscle: heavy strength work to retain muscle, progressive conditioning and a daily step target to raise expenditure, with a moderate 300-500 kcal deficit and 1.6-2.2 g/kg protein.'),
+  goal: t('خسارة ٥-٨٪ من الدهون مع الحفاظ على (أو زيادة) الكتلة العضلية: قوة ثقيلة للحفاظ على العضل، كوندشننج متدرج، وهدف خطوات يومي يزيد صرف الطاقة، مع عجز غذائي معتدل (٣٠٠-٥٠٠ سعر) وبروتين ١.٦-٢.٢ جم/كجم.', 'Lose 5-8% body fat while keeping (or adding) muscle: heavy strength work to retain muscle, progressive conditioning and a daily step target to raise expenditure, with a moderate 300-500 kcal deficit and 1.6-2.2 g/kg protein.'),
   components: ['strength', 'hypertrophy', 'aerobic', 'anaerobic', 'muscular_endurance', 'core'],
   sessionsPerWeek: 5,
   periods: [
@@ -2202,19 +2202,19 @@ const T_GEN_FAT_INT = {
         S('ex_barbell_bench_press', 1, '5', '1', 'rir', '4min', P('5RM بنش', 'Bench 5RM', 'strength')),
         S('ex_pullup', 1, 'max', '0', 'rir', '3min', P('أقصى عقلة (أو لات بولداون ١٠RM)', 'Max pull-ups (or lat pulldown 10RM)', 'muscular_endurance')),
         { kind: 'timed', libId: 'ex_rowing_machine', sets: 1, reps: '1', distance: '2000m', duration: '7-10min', intensity: '9', basis: 'rpe', ...P('اختبار تجديف ٢ كم — مؤشر اللياقة الهوائية', '2 km row test — aerobic fitness marker', 'aerobic'), ...N('سجل الزمن والسرعة لكل ٥٠٠م', 'Record time and split per 500 m') },
-        { kind: 'drill', name: t('قياسات: وزن الصباح (متوسط ٣ أيام)، محيط الوسط والحوض، صور', 'Measurements: morning weight (3-day average), waist and hip girths, photos'), sets: 1, reps: '1', ...P('متابعة إعادة التشكيل مش الوزن بس', 'Track recomposition, not just scale weight', 'recovery') },
+        { kind: 'drill', name: t('قياسات: وزن الصباح (متوسط ٣ أيام)، محيط الوسط والحوض، صور', 'Measurements: morning weight (3-day average), waist and hip girths, photos'), sets: 1, reps: '1', ...P('متابعة إعادة التشكيل مش الوزن فقط', 'Track recomposition, not just scale weight', 'recovery') },
         coolFull()
       ]
     },
     lowA: {
       title: t('أسفل أ — قوة', 'Lower A — strength'),
-      goal: t('سكوات تقيل ومفصل حوض للحفاظ على عضل الرجلين.', 'Heavy squat and hinge to retain leg muscle.'),
+      goal: t('سكوات ثقيل ومفصل حوض للحفاظ على عضل الرجلين.', 'Heavy squat and hinge to retain leg muscle.'),
       components: ['strength', 'hypertrophy', 'core'],
       rpe: 8, duration: 65,
       items: [
         genWU(), ...lowerPrep(),
         ramp('ex_barbell_back_squat', '8-5-3', 'البار ×٨، ٥٠٪ ×٥، ٦٥٪ ×٣', 'Bar x8, 50% x5, 65% x3'),
-        S('ex_barbell_back_squat', 4, '6-8', '70-77.5', '1rm', '2.5min', { tempo: '3-0-1-0', ...P('الحمل التقيل إشارة للجسم يحافظ على العضل وقت العجز', 'Heavy load signals muscle retention during a deficit', 'strength') }),
+        S('ex_barbell_back_squat', 4, '6-8', '70-77.5', '1rm', '2.5min', { tempo: '3-0-1-0', ...P('الحمل الثقيل إشارة للجسم يحافظ على العضل وقت العجز', 'Heavy load signals muscle retention during a deficit', 'strength') }),
         S('ex_romanian_deadlift', 3, '8', '2', 'rir', '2min', { tempo: '3-0-1-0', ...P('خلفية وألوية', 'Hamstrings and glutes', 'hypertrophy') }),
         S('ex_walking_lunge', 3, '10/leg', '2', 'rir', '90s', P('رجل واحدة وصرف طاقة عالي', 'Single-leg work with high energy cost', 'muscular_endurance')),
         S('ex_leg_curl', 3, '10-12', '1', 'rir', '60s', P('خلفية', 'Hamstrings', 'hypertrophy')),
@@ -2245,7 +2245,7 @@ const T_GEN_FAT_INT = {
       rpe: 7, duration: 50,
       items: [
         genWU('ex_rowing_machine'),
-        { kind: 'timed', libId: 'ad_threshold_cruise_intervals', name: t('فترات عتبة على الدراجة أو التجديف', 'Threshold intervals on bike or rower'), sets: 4, duration: '5min', rest: '2min', intensity: 'Z4', basis: 'hr', ...P('العتبة اللاهوائية — تقدر تتكلم بكلمتين تلاتة بس', 'Threshold — only a few words possible', 'threshold'), ...N('بلوك ٣: ٥×٥ دقايق', 'Block 3: 5x5 min') },
+        { kind: 'timed', libId: 'ad_threshold_cruise_intervals', name: t('فترات عتبة على الدراجة أو التجديف', 'Threshold intervals on bike or rower'), sets: 4, duration: '5min', rest: '2min', intensity: 'Z4', basis: 'hr', ...P('العتبة اللاهوائية — تقدر تتكلم بكلمتين تلاتة فقط', 'Threshold — only a few words possible', 'threshold'), ...N('بلوك ٣: ٥×٥ دقائق', 'Block 3: 5x5 min') },
         { kind: 'timed', libId: 'wg_treadmill_incline_walk', sets: 1, duration: '20min', intensity: 'Z2', basis: 'hr', ...P('هوائي منخفض الشدة لصرف طاقة إضافي', 'Low-intensity aerobic for extra expenditure', 'aerobic') },
         coolFull()
       ]
@@ -2260,7 +2260,7 @@ const T_GEN_FAT_INT = {
         ramp('ex_deadlift', '5-3-2', '٤٠٪ ×٥، ٦٠٪ ×٣، ٧٠٪ ×٢', '40% x5, 60% x3, 70% x2'),
         S('ex_deadlift', 3, '5', '75-80', '1rm', '3min', P('قوة السلسلة الخلفية', 'Posterior-chain strength', 'strength')),
         S('wg_overhead_press', 3, '6-8', '2', 'rir', '2min', P('قوة الكتف والجذع', 'Shoulder and trunk strength', 'strength')),
-        { kind: 'wod', name: t('دائرة ٣ جولات: ١٠ دمبل رو لكل إيد + ١٠ جوبلت سكوات + ١٥ سوينج كيتل بيل + ٣٠م فارمرز', 'Circuit x3: 10/arm dumbbell row + 10 goblet squats + 15 kettlebell swings + 30 m farmers carry'), format: 'intervals', sets: 3, rest: '90s', intensity: '7', basis: 'rpe', ...P('كثافة عالية وصرف طاقة مع الحفاظ على الحركة النضيفة', 'High density and energy cost with clean movement', 'muscular_endurance') },
+        { kind: 'wod', name: t('دائرة ٣ جولات: ١٠ دمبل رو لكل يد + ١٠ جوبلت سكوات + ١٥ سوينج كيتل بيل + ٣٠م فارمرز', 'Circuit x3: 10/arm dumbbell row + 10 goblet squats + 15 kettlebell swings + 30 m farmers carry'), format: 'intervals', sets: 3, rest: '90s', intensity: '7', basis: 'rpe', ...P('كثافة عالية وصرف طاقة مع الحفاظ على الحركة النضيفة', 'High density and energy cost with clean movement', 'muscular_endurance') },
         S('ex_side_plank', 2, '30-40s/side', '2', 'rir', '45s', P('جذع جانبي', 'Lateral trunk', 'core')),
         coolFull()
       ]
@@ -2273,12 +2273,12 @@ const T_GEN_FAT_INT = {
       items: [
         wu('ex_arm_circles', { sets: 1, reps: '10' }),
         { kind: 'timed', libId: 'ad_brisk_walk', sets: 1, duration: '45-60min', intensity: 'Z1-Z2', basis: 'hr', ...P('مشي سريع في الهوا الطلق لاستكمال هدف الخطوات', 'Brisk outdoor walk toward the step target', 'aerobic'), ...stepsNote() },
-        mobN('روتين مرونة ١٥ دقيقة: حوض، ضهر علوي، كاحل، أوتار خلفية', '15-minute mobility routine: hips, upper back, ankles, hamstrings', { duration: '15min' })
+        mobN('روتين مرونة ١٥ دقيقة: حوض، ظهر علوي، كاحل، أوتار خلفية', '15-minute mobility routine: hips, upper back, ankles, hamstrings', { duration: '15min' })
       ]
     },
     lowB: {
       title: t('أسفل ب — قوة كثيفة', 'Lower B — dense strength'),
-      goal: t('سكوات أمامي تقيل وسوبرست للمساعدات.', 'Heavy front squat and supersetted accessories.'),
+      goal: t('سكوات أمامي ثقيل وسوبرست للمساعدات.', 'Heavy front squat and supersetted accessories.'),
       components: ['strength', 'muscular_endurance'],
       rpe: 8, duration: 60,
       items: [
@@ -2293,13 +2293,13 @@ const T_GEN_FAT_INT = {
     },
     upB: {
       title: t('أعلى ب — قوة كثيفة', 'Upper B — dense strength'),
-      goal: t('بنش مائل وتجديف تقيل مع سوبرست.', 'Incline press and heavy rows in supersets.'),
+      goal: t('بنش مائل وتجديف ثقيل مع سوبرست.', 'Incline press and heavy rows in supersets.'),
       components: ['strength', 'hypertrophy', 'muscular_endurance'],
       rpe: 8, duration: 55,
       items: [
         genWU('ex_rowing_machine'), ...upperPrep(),
-        S('ex_incline_barbell_bench_press', 4, '5-6', '2', 'rir', '2min', { tempo: '2-1-1-0', ...P('دفع تقيل — سوبرست مع التجديف', 'Heavy press — superset with the row', 'strength') }),
-        S('ex_bent_over_row', 4, '6-8', '2', 'rir', '2min', P('ظهر تقيل', 'Heavy back', 'strength')),
+        S('ex_incline_barbell_bench_press', 4, '5-6', '2', 'rir', '2min', { tempo: '2-1-1-0', ...P('دفع ثقيل — سوبرست مع التجديف', 'Heavy press — superset with the row', 'strength') }),
+        S('ex_bent_over_row', 4, '6-8', '2', 'rir', '2min', P('ظهر ثقيل', 'Heavy back', 'strength')),
         S('ex_dumbbell_bench_press', 3, '10-12', '1', 'rir', '60s', P('حجم صدر', 'Chest volume', 'hypertrophy')),
         S('ex_lat_pulldown', 3, '10-12', '1', 'rir', '60s', P('حجم ظهر', 'Back volume', 'hypertrophy')),
         S('ex_face_pull', 2, '15', '2', 'rir', '45s', P('صحة الكتف', 'Shoulder health', 'prevention')),
@@ -2454,7 +2454,7 @@ const T_GEN_WOMEN_BEG = {
       ]
     },
     fA2: {
-      title: t('جلسة أ٢ — سكوات تقيل وسحب', 'Session A2 — heavier squat and pull'),
+      title: t('جلسة أ٢ — سكوات ثقيل وسحب', 'Session A2 — heavier squat and pull'),
       goal: t('أحمال أعلى في السكوات لتحفيز العظام، مع ظهر وقفز.', 'Higher squat loads for bone stimulus, plus back and jumps.'),
       components: ['strength', 'power', 'core'],
       rpe: 7, duration: 60,
@@ -2470,7 +2470,7 @@ const T_GEN_WOMEN_BEG = {
     },
     fB2: {
       title: t('جلسة ب٢ — تراب بار وضغط', 'Session B2 — trap bar and press'),
-      goal: t('رفع تقيل من الأرض وضغط فوق الرأس لتحميل العمود الفقري بأمان.', 'Heavy floor lifting and overhead pressing to load the spine safely.'),
+      goal: t('رفع ثقيل من الأرض وضغط فوق الرأس لتحميل العمود الفقري بأمان.', 'Heavy floor lifting and overhead pressing to load the spine safely.'),
       components: ['strength', 'core'],
       rpe: 7, duration: 60,
       items: [
@@ -2479,12 +2479,12 @@ const T_GEN_WOMEN_BEG = {
         S('wg_trap_bar_deadlift', 4, '5-6', '2', 'rir', '2.5min', P('أهم تمرين لتحميل العظام والقوة الوظيفية', 'Key exercise for bone loading and functional strength', 'strength')),
         S('ex_dumbbell_shoulder_press', 3, '8-10', '2', 'rir', '90s', P('تحميل رأسي وقوة الكتف', 'Vertical loading and shoulder strength', 'strength')),
         S('ex_one_arm_dumbbell_row', 3, '8-10/side', '2', 'rir', '90s', P('ظهر', 'Back', 'strength')),
-        S('ex_farmers_carry', 3, '1', '7', 'rpe', '90s', { distance: '30m', ...P('حمل تقيل للجذع والقبضة', 'Heavy carry for trunk and grip', 'core') }),
+        S('ex_farmers_carry', 3, '1', '7', 'rpe', '90s', { distance: '30m', ...P('حمل ثقيل للجذع والقبضة', 'Heavy carry for trunk and grip', 'core') }),
         coolFull()
       ]
     },
     fC2: {
-      title: t('جلسة ج٢ — ألوية تقيل وقفز', 'Session C2 — heavy glutes and impact'),
+      title: t('جلسة ج٢ — ألوية ثقيل وقفز', 'Session C2 — heavy glutes and impact'),
       goal: t('هيب ثرست بالبار ورجل واحدة وقفز متدرج.', 'Barbell hip thrust, single-leg work and progressive impact.'),
       components: ['strength', 'power', 'balance'],
       rpe: 7, duration: 55,
@@ -2492,7 +2492,7 @@ const T_GEN_WOMEN_BEG = {
         ...womenWU(),
         S('ex_hip_thrust', 4, '6-8', '2', 'rir', '2min', { tempo: '1-0-1-2', ...P('ألوية بحمل عالي', 'Heavily loaded glutes', 'strength') }),
         S('ex_reverse_lunge', 3, '8/leg', '2', 'rir', '90s', P('رجل واحدة وتوازن', 'Single leg and balance', 'balance')),
-        S('ek_hyperextensions', 3, '10-12', '2', 'rir', '60s', P('عضلات الضهر للقوام وحماية الفقرات', 'Back extensors for posture and spine health', 'prevention')),
+        S('ek_hyperextensions', 3, '10-12', '2', 'rir', '60s', P('عضلات الظهر للقوام وحماية الفقرات', 'Back extensors for posture and spine health', 'prevention')),
         { kind: 'drill', libId: 'ex_jump_rope', sets: 5, duration: '30s', rest: '30s', ...P('قفز متكرر خفيف (٥٠ هبوط تقريبًا)', 'Repeated light impact (about 50 landings)', 'power') },
         S('ex_side_plank', 2, '30s/side', '2', 'rir', '45s', P('جذع جانبي', 'Lateral trunk', 'core')),
         coolFull()

@@ -38,7 +38,7 @@ const runWU = (strides) => {
     wl('ad_a_skip', { sets: 2, distance: '20m' }),
     wl('ad_butt_kicks', { sets: 2, distance: '20m' })
   ];
-  if (strides) a.push(wl('ad_strides', { sets: 1, reps: '4', distance: '80m', note: t('تدريجي لحد سرعة سباق ١٥٠٠م تقريبًا', 'Progressive up to about 1500m race pace') }));
+  if (strides) a.push(wl('ad_strides', { sets: 1, reps: '4', distance: '80m', note: t('تدريجي حتى سرعة سباق ١٥٠٠م تقريبًا', 'Progressive up to about 1500m race pace') }));
   return a;
 };
 const runCD = () => [
@@ -64,7 +64,7 @@ const sprGenStr = (lv) => ({
   items: [
     ...gymWU(),
     { kind: 'strength', libId: 'ad_hang_power_clean', sets: 4, reps: '4', intensity: lv === 'adv' ? '70' : '65', basis: '1rm', rest: '2min', purpose: t('تعلم وتكرار الامتداد الثلاثي السريع', 'Groove fast triple extension'), component: 'power' },
-    { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 4, reps: '6', intensity: lv === 'adv' ? '75' : '70', basis: '1rm', tempo: '3-0-1-0', rest: '3min', purpose: t('قوة عامة للرجلين وتضخيم', 'General leg strength and hypertrophy'), component: 'strength', note: t('أول أسبوع: اطلع لـ 3RM لحساب نسب الموسم (1RM تقديري = 3RM × 1.08)', 'Week 1: work up to a 3RM to set season percentages (est. 1RM = 3RM x 1.08)') },
+    { kind: 'strength', libId: 'ex_barbell_back_squat', sets: 4, reps: '6', intensity: lv === 'adv' ? '75' : '70', basis: '1rm', tempo: '3-0-1-0', rest: '3min', purpose: t('قوة عامة للرجلين وتضخيم', 'General leg strength and hypertrophy'), component: 'strength', note: t('أول أسبوع: اصعد لـ 3RM لحساب نسب الموسم (1RM تقديري = 3RM × 1.08)', 'Week 1: work up to a 3RM to set season percentages (est. 1RM = 3RM x 1.08)') },
     { kind: 'strength', libId: 'ex_romanian_deadlift', sets: 3, reps: '8', intensity: '2', basis: 'rir', tempo: '3-1-1-0', rest: '2min', purpose: t('قوة الخلفية والمؤخرة (محرك الجري)', 'Hamstring and glute strength, the sprint engine'), component: 'strength' },
     { kind: 'strength', libId: 'ex_bulgarian_split_squat', sets: 3, reps: '8/leg', intensity: '2', basis: 'rir', tempo: '2-0-1-0', rest: '90s', purpose: t('قوة الرجل الواحدة وثبات الحوض', 'Single-leg strength and pelvic control'), component: 'strength' },
     { kind: 'strength', libId: 'ex_nordic_hamstring_curl', sets: 3, reps: '5', intensity: '8', basis: 'rpe', tempo: '4-0-X-0', rest: '2min', purpose: t('وقاية الخلفية من الشد (قوة لامركزية)', 'Hamstring strain prevention (eccentric strength)'), component: 'prevention' },
@@ -143,9 +143,9 @@ const sprPlyo = () => ({
     ...sprintWU(false),
     { kind: 'drill', libId: 'ad_pogo_hop', sets: 2, reps: '15', rest: '90s', purpose: t('صلابة الكاحل وسرعة الارتداد', 'Ankle stiffness and fast rebound'), component: 'power' },
     { kind: 'drill', libId: 'ad_alternate_leg_bound', sets: 5, reps: '1', distance: '30m', rest: '3min', purpose: t('قدرة أفقية بارتكاز نشط تحت الحوض', 'Horizontal power with an active plant under the hips'), component: 'power', note: t('سجل الزمن وعدد الارتكازات', 'Record time and contact count') },
-    { kind: 'drill', libId: 'ad_depth_jump', sets: 3, reps: '4', rest: '2min', purpose: t('قوة ارتدادية عالية (ارتكاز أقل من ٠.٢ ث)', 'High reactive strength (contact under 0.2 s)'), component: 'power', note: t('صندوق ٤٠-٥٠سم، اسقط واطلع فورًا', '40-50 cm box, drop and rebound immediately') },
+    { kind: 'drill', libId: 'ad_depth_jump', sets: 3, reps: '4', rest: '2min', purpose: t('قوة ارتدادية عالية (ارتكاز أقل من ٠.٢ ث)', 'High reactive strength (contact under 0.2 s)'), component: 'power', note: t('صندوق ٤٠-٥٠سم، اسقط واصعد فورًا', '40-50 cm box, drop and rebound immediately') },
     { kind: 'drill', libId: 'dr_hurdle_hops', sets: 3, reps: '6', rest: '2min', purpose: t('ارتداد رأسي متكرر بارتكاز قصير', 'Repeated vertical rebounds with short contacts'), component: 'power', note: t('حواجز ٧٦-٨٤سم', '76-84 cm hurdles') },
-    { kind: 'drill', libId: 'ad_single_leg_pogo_hop', sets: 2, reps: '10/leg', rest: '90s', purpose: t('صلابة الكاحل على رجل واحدة زي الجري', 'Single-leg ankle stiffness, as in sprinting'), component: 'power' },
+    { kind: 'drill', libId: 'ad_single_leg_pogo_hop', sets: 2, reps: '10/leg', rest: '90s', purpose: t('صلابة الكاحل على رجل واحدة مثل الجري', 'Single-leg ankle stiffness, as in sprinting'), component: 'power' },
     ...sprintCD()
   ]
 });
@@ -185,7 +185,7 @@ const sprRace = (ev, evAr) => ({
   items: [
     ...sprintWU(true),
     { kind: 'run', libId: 'dr_sprint_accel', name: t('بدايات من البلوك قبل السباق', 'Pre-race block starts'), sets: 1, reps: '2', distance: '30m', intensity: '90-95', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('تنشيط أخير قبل النداء', 'Final activation before the call room'), component: 'acceleration', note: t('آخر بداية قبل غرفة النداء بـ ٢٠-٢٥ دقيقة', 'Last start 20-25 min before the call room') },
-    { kind: 'run', name: t('السباق (تصفيات + نهائي)', 'Race (heat + final)'), sets: 1, reps: '1-2', distance: (ev === '200' ? '200m' : ev + 'm'), intensity: '100', basis: 'best', rest: '60-120min', restType: 'passive', purpose: t('أحسن زمن في السباق', 'Best time of the meet'), component: ev === '400' ? 'special_endurance' : 'max_velocity', note: t('بين التصفية والنهائي: تهدئة، أكل خفيف، وإعادة إحماء مختصر', 'Between heat and final: cool down, light snack and a short re-warm-up') },
+    { kind: 'run', name: t('السباق (تصفيات + نهائي)', 'Race (heat + final)'), sets: 1, reps: '1-2', distance: (ev === '200' ? '200m' : ev + 'm'), intensity: '100', basis: 'best', rest: '60-120min', restType: 'passive', purpose: t('أفضل زمن في السباق', 'Best time of the meet'), component: ev === '400' ? 'special_endurance' : 'max_velocity', note: t('بين التصفية والنهائي: تهدئة، أكل خفيف، وإعادة إحماء مختصر', 'Between heat and final: cool down, light snack and a short re-warm-up') },
     M('تهدئة وإطالات بعد السباق', 'Post-race cool-down and stretching', { duration: '15min' })
   ]
 });
@@ -302,7 +302,7 @@ const T_100_ADV = {
       rpe: 8, duration: 110,
       items: [
         ...sprintWU(true),
-        { kind: 'run', libId: 'ad_30_m_sprint_test', name: t('٣٠م من البلوك (توقيت)', '30m from blocks (timed)'), sets: 1, reps: '2', distance: '30m', time: '3.85-3.95s', intensity: '100', basis: 'vmax', rest: '6min', restType: 'walk', purpose: t('قياس التسارع من البلوك', 'Measure block acceleration'), component: 'acceleration', note: t('توقيت إلكتروني من المسدس لو متاح؛ سجل أحسن محاولة', 'Electronic timing from the gun if available; record the best trial') },
+        { kind: 'run', libId: 'ad_30_m_sprint_test', name: t('٣٠م من البلوك (توقيت)', '30m from blocks (timed)'), sets: 1, reps: '2', distance: '30m', time: '3.85-3.95s', intensity: '100', basis: 'vmax', rest: '6min', restType: 'walk', purpose: t('قياس التسارع من البلوك', 'Measure block acceleration'), component: 'acceleration', note: t('توقيت إلكتروني من المسدس لو متاح؛ سجل أفضل محاولة', 'Electronic timing from the gun if available; record the best trial') },
         { kind: 'run', libId: 'ad_flying_sprint', name: t('٣٠م طاير (بعد ٣٠م اقتراب)', '30m fly (after 30m run-in)'), sets: 1, reps: '2', distance: '30m', time: '2.75-2.85s', intensity: '100', basis: 'vmax', rest: '8min', restType: 'walk', purpose: t('قياس السرعة القصوى', 'Measure max velocity'), component: 'max_velocity' },
         { kind: 'drill', libId: 'ad_standing_broad_jump_test', sets: 1, reps: '3', rest: '2min', purpose: t('قياس القدرة الأفقية', 'Measure horizontal power'), component: 'power', note: t('مرجع المتقدم: ٢.٩٠-٣.٢٠م', 'Advanced reference: 2.90-3.20 m') },
         { kind: 'run', name: t('١٥٠م اختبار زمن (بداية واقف)', '150m time trial (standing start)'), sets: 1, reps: '1', distance: '150m', time: '15.6-16.2s', intensity: '100', basis: 'best', rest: '15min', restType: 'passive', purpose: t('قياس تحمل السرعة والقدرة على الحفاظ عليها', 'Measure speed endurance and the ability to hold speed'), component: 'speed_endurance', note: t('آخر اختبار في اليوم؛ الأزمنة دي مرجع لتدريبات الـ١٢٠-١٥٠م', 'Last test of the day; this sets targets for the 120-150 m work') },
@@ -325,7 +325,7 @@ const T_100_ADV = {
     },
     s100_se_ext: {
       title: t('تحمل سرعة ممتد (تيمبو مكثف)', 'Extensive speed endurance (intensive tempo)'),
-      goal: t('رفع قدرة الجسم على تكرار الجري السريع بشدة متوسطة عالية كقاعدة لتحمل السرعة الخاص بعدين.', 'Raise the capacity to repeat fast running at moderate-high intensity as a base for later specific speed endurance.'),
+      goal: t('رفع قدرة الجسم على تكرار الجري السريع بشدة متوسطة عالية كقاعدة لتحمل السرعة الخاص ثم.', 'Raise the capacity to repeat fast running at moderate-high intensity as a base for later specific speed endurance.'),
       components: ['speed_endurance', 'anaerobic', 'aerobic'],
       rpe: 7, duration: 80,
       items: [
@@ -557,7 +557,7 @@ const T_200_INT = {
       rpe: 7, duration: 75,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('١٥٠م تكرارات', '150m repeats'), sets: 3, reps: '3', distance: '150m', time: '22-23s', intensity: '75', basis: 'best', rest: '2min', restType: 'walk', setRest: '8min', purpose: t('تحمل سرعة ممتد بتكنيك مسترخي', 'Extensive speed endurance with relaxed mechanics'), component: 'speed_endurance', note: t('أسبوع ١ من البلوك: ٢ مجموعات، بعدين ٣', 'First week of the block: 2 sets, then 3') },
+        { kind: 'run', name: t('١٥٠م تكرارات', '150m repeats'), sets: 3, reps: '3', distance: '150m', time: '22-23s', intensity: '75', basis: 'best', rest: '2min', restType: 'walk', setRest: '8min', purpose: t('تحمل سرعة ممتد بتكنيك مسترخي', 'Extensive speed endurance with relaxed mechanics'), component: 'speed_endurance', note: t('أسبوع ١ من البلوك: ٢ مجموعات، ثم ٣', 'First week of the block: 2 sets, then 3') },
         { kind: 'strength', libId: 'ex_dead_bug', sets: 3, reps: '10/side', intensity: '7', basis: 'rpe', tempo: '2-1-2-0', rest: '45s', purpose: t('ثبات الجذع', 'Trunk control'), component: 'core' },
         ...sprintCD()
       ]
@@ -577,7 +577,7 @@ const T_200_INT = {
     },
     s2_curve: {
       title: t('جري المنحنى', 'Bend running'),
-      goal: t('تكنيك المنحنى: ميل الجسم للداخل، دراع شمال أقصر، ارتكاز على الحافة الخارجية للقدم الشمال، والخروج للمستقيم بدون فقد سرعة.', 'Bend technique: inward lean, shorter left arm swing, left-foot outside-edge contact, and exiting onto the straight without losing speed.'),
+      goal: t('تكنيك المنحنى: ميل الجسم للداخل، ذراع شمال أقصر، ارتكاز على الحافة الخارجية للقدم الشمال، والخروج للمستقيم بدون فقد سرعة.', 'Bend technique: inward lean, shorter left arm swing, left-foot outside-edge contact, and exiting onto the straight without losing speed.'),
       components: ['technique', 'acceleration', 'max_velocity'],
       rpe: 8, duration: 90,
       items: [
@@ -785,7 +785,7 @@ const T_400_ADV = {
       rpe: 7, duration: 55,
       items: [
         ...gymWU(),
-        { kind: 'timed', libId: 'wg_jump_squat', sets: 3, duration: '30s', intensity: '8', basis: 'rpe', rest: '30s', purpose: t('تحمل قدرة الرجلين', 'Leg power endurance'), component: 'muscular_endurance', note: t('٣ جولات، راحة ٣ دقايق بين الجولات', '3 rounds, 3 min between rounds') },
+        { kind: 'timed', libId: 'wg_jump_squat', sets: 3, duration: '30s', intensity: '8', basis: 'rpe', rest: '30s', purpose: t('تحمل قدرة الرجلين', 'Leg power endurance'), component: 'muscular_endurance', note: t('٣ جولات، راحة ٣ دقائق بين الجولات', '3 rounds, 3 min between rounds') },
         { kind: 'timed', libId: 'ex_walking_lunge', sets: 3, duration: '30s', intensity: '8', basis: 'rpe', rest: '30s', purpose: t('تحمل قوة الرجل الواحدة', 'Single-leg strength endurance'), component: 'muscular_endurance' },
         { kind: 'timed', libId: 'ex_pushup', sets: 3, duration: '30s', intensity: '7', basis: 'rpe', rest: '30s', purpose: t('تحمل الجزء العلوي لمرجحة الذراعين', 'Upper-body endurance for arm drive'), component: 'muscular_endurance' },
         { kind: 'timed', libId: 'wg_high_knees', sets: 3, duration: '30s', intensity: '8', basis: 'rpe', rest: '30s', purpose: t('تحمل مثنيات الحوض بسرعة', 'Fast hip-flexor endurance'), component: 'muscular_endurance' },
@@ -815,7 +815,7 @@ const T_400_ADV = {
         ...sprintWU(true),
         { kind: 'run', libId: 'ad_wicket_run', sets: 1, reps: '4', distance: '40m', intensity: '90', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('ثبات الإيقاع وطول الخطوة', 'Stable rhythm and stride length'), component: 'max_velocity', note: t('مسافة الويكتس ٢.٠٠-٢.١٥م', 'Wicket spacing 2.00-2.15 m') },
         { kind: 'run', libId: 'ad_flying_sprint', name: t('٣٠م طاير', '30m fly'), sets: 2, reps: '2', distance: '30m', time: '2.85-2.95s', intensity: '97', basis: 'vmax', rest: '5min', restType: 'walk', setRest: '8min', purpose: t('تحفيز السرعة القصوى', 'Max velocity stimulus'), component: 'max_velocity' },
-        { kind: 'run', name: t('١٢٠م بسرعة مسترخية (فلوت)', '120m relaxed-fast (float)'), sets: 1, reps: '2', distance: '120m', time: '12.8-13.2s', intensity: '90', basis: 'best', rest: '6min', restType: 'walk', purpose: t('سرعة عالية باسترخاء زي أول ٢٠٠م في السباق', 'High speed with relaxation, as in the first 200 m of the race'), component: 'speed_endurance' },
+        { kind: 'run', name: t('١٢٠م بسرعة مسترخية (فلوت)', '120m relaxed-fast (float)'), sets: 1, reps: '2', distance: '120m', time: '12.8-13.2s', intensity: '90', basis: 'best', rest: '6min', restType: 'walk', purpose: t('سرعة عالية باسترخاء مثل أول ٢٠٠م في السباق', 'High speed with relaxation, as in the first 200 m of the race'), component: 'speed_endurance' },
         ...sprintCD()
       ]
     },
@@ -840,7 +840,7 @@ const T_400_ADV = {
         ...sprintWU(true),
         { kind: 'run', name: t('٣٥٠م تحمل خاص', '350m special endurance'), sets: 1, reps: '1', distance: '350m', time: '41.5-42.5s', intensity: '90', basis: 'best', rest: '15min', restType: 'walk', purpose: t('محاكاة آخر السباق تحت تعب لاكتيكي عالي', 'Simulate the end of the race under high lactic fatigue'), component: 'special_endurance', note: t('في بلوك ٣ استبدلها بـ ٣٠٠م', 'In Block 3 replace with a 300 m') },
         { kind: 'run', name: t('٣٠٠م تحمل خاص', '300m special endurance'), sets: 1, reps: '2', distance: '300m', time: '36.5-37.5s', intensity: '90-92', basis: 'best', rest: '15min', restType: 'walk', purpose: t('تحمل خاص بجودة عالية', 'High-quality special endurance'), component: 'special_endurance', note: t('راحة ١٢-١٥ دقيقة، ممكن تمشي وتقعد', '12-15 min recovery, walking and sitting') },
-        M('مشي ٥ دقايق ثم جري خفيف جدًا', 'Walk 5 min then very easy jog', { duration: '15min' }),
+        M('مشي ٥ دقائق ثم جري خفيف جدًا', 'Walk 5 min then very easy jog', { duration: '15min' }),
         ml('ex_hip_flexor_stretch', { sets: 2, duration: '40s' })
       ]
     },
@@ -851,9 +851,9 @@ const T_400_ADV = {
       rpe: 10, duration: 90,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('٢٠٠م تحمل لاكتيك', '200m lactate tolerance'), sets: 2, reps: '2', distance: '200m', time: '22.8-23.5s', intensity: '90-93', basis: 'best', rest: '2min', restType: 'walk', setRest: '15min', purpose: t('تحمل حموضة عالية جدًا والحفاظ على الميكانيكا', 'Tolerate very high acidity and hold mechanics'), component: 'anaerobic', note: t('الراحة القصيرة مقصودة؛ التكرار التاني هو اللي بيعمل التكيف', 'The short rest is deliberate; the second rep drives the adaptation') },
-        { kind: 'run', name: t('١٠٠م سريع مسترخي بعد المجموعة التانية', '100m relaxed-fast after the second set'), sets: 1, reps: '1', distance: '100m', intensity: '85', basis: 'best', rest: '10min', restType: 'walk', purpose: t('الحفاظ على التكنيك تحت التعب', 'Keep technique under fatigue'), component: 'technique' },
-        M('مشي ٥ دقايق ثم جري خفيف جدًا', 'Walk 5 min then very easy jog', { duration: '15min' })
+        { kind: 'run', name: t('٢٠٠م تحمل لاكتيك', '200m lactate tolerance'), sets: 2, reps: '2', distance: '200m', time: '22.8-23.5s', intensity: '90-93', basis: 'best', rest: '2min', restType: 'walk', setRest: '15min', purpose: t('تحمل حموضة عالية جدًا والحفاظ على الميكانيكا', 'Tolerate very high acidity and hold mechanics'), component: 'anaerobic', note: t('الراحة القصيرة مقصودة؛ التكرار الثاني هو اللي يعمل التكيف', 'The short rest is deliberate; the second rep drives the adaptation') },
+        { kind: 'run', name: t('١٠٠م سريع مسترخي بعد المجموعة الثانية', '100m relaxed-fast after the second set'), sets: 1, reps: '1', distance: '100m', intensity: '85', basis: 'best', rest: '10min', restType: 'walk', purpose: t('الحفاظ على التكنيك تحت التعب', 'Keep technique under fatigue'), component: 'technique' },
+        M('مشي ٥ دقائق ثم جري خفيف جدًا', 'Walk 5 min then very easy jog', { duration: '15min' })
       ]
     },
     s4_split: {
@@ -863,7 +863,7 @@ const T_400_ADV = {
       rpe: 9, duration: 90,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('٣٠٠م من البلوك على خطة السباق', '300m from blocks on race plan'), sets: 2, reps: '1', distance: '300m', time: '34.5-35.0s', intensity: '97', basis: 'best', rest: '60s', restType: 'passive', setRest: '20min', purpose: t('تثبيت توزيع السباق (أول ٢٠٠م في حدود ٢١.٨-٢٢.٢ث)', 'Lock in race distribution (first 200 m at 21.8-22.2 s)'), component: 'tactics', note: t('في المنافسات: مجموعة واحدة بس', 'In competition weeks: one set only') },
+        { kind: 'run', name: t('٣٠٠م من البلوك على خطة السباق', '300m from blocks on race plan'), sets: 2, reps: '1', distance: '300m', time: '34.5-35.0s', intensity: '97', basis: 'best', rest: '60s', restType: 'passive', setRest: '20min', purpose: t('تثبيت توزيع السباق (أول ٢٠٠م في حدود ٢١.٨-٢٢.٢ث)', 'Lock in race distribution (first 200 m at 21.8-22.2 s)'), component: 'tactics', note: t('في المنافسات: مجموعة واحدة فقط', 'In competition weeks: one set only') },
         { kind: 'run', name: t('١٠٠م بعد دقيقة راحة', '100m after 1-minute break'), sets: 2, reps: '1', distance: '100m', time: '12.5-13.0s', intensity: '95', basis: 'best', rest: '20min', restType: 'walk', purpose: t('محاكاة آخر ١٠٠م تحت تعب حقيقي', 'Simulate the last 100 m under real fatigue'), component: 'special_endurance' },
         ...sprintCD()
       ]
@@ -949,7 +949,7 @@ const T_SPEED_BEG = {
       rpe: 7, duration: 60,
       items: [
         ...sprintWU(true),
-        { kind: 'run', libId: 'ad_10_m_sprint_test', sets: 1, reps: '2', distance: '10m', intensity: '100', basis: 'vmax', rest: '3min', restType: 'walk', purpose: t('قياس أول خطوات التسارع', 'Measure the first acceleration steps'), component: 'acceleration', note: t('بداية من وقفة متقدمة (رجل قدام)', 'Split-stance standing start') },
+        { kind: 'run', libId: 'ad_10_m_sprint_test', sets: 1, reps: '2', distance: '10m', intensity: '100', basis: 'vmax', rest: '3min', restType: 'walk', purpose: t('قياس أول خطوات التسارع', 'Measure the first acceleration steps'), component: 'acceleration', note: t('بداية من وقفة متقدمة (رجل أمام)', 'Split-stance standing start') },
         { kind: 'run', libId: 'ad_30_m_sprint_test', sets: 1, reps: '2', distance: '30m', intensity: '100', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('قياس التسارع والسرعة', 'Measure acceleration and speed'), component: 'acceleration' },
         { kind: 'drill', libId: 'ad_standing_broad_jump_test', sets: 1, reps: '3', rest: '90s', purpose: t('قياس القدرة الأفقية', 'Measure horizontal power'), component: 'power' },
         ...sprintCD()
@@ -963,7 +963,7 @@ const T_SPEED_BEG = {
       items: [
         W('جري خفيف + ألعاب تسخين', 'Easy jog + warm-up games', { duration: '10min' }),
         { kind: 'drill', libId: 'ad_a_skip', name: t('A مارش ثم A سكيب', 'A-march then A-skip'), sets: 3, distance: '20m', rest: '45s', purpose: t('رفع الركبة وارتكاز تحت الحوض', 'Knee lift and foot strike under the hips'), component: 'technique' },
-        { kind: 'drill', name: t('دراعات في المكان (جلوس ثم وقوف)', 'Arm action drill (seated then standing)'), sets: 3, duration: '15s', rest: '30s', purpose: t('مرجحة دراع من الكتف (من الجيب للدقن)', 'Arm swing from the shoulder (pocket to chin)'), component: 'technique' },
+        { kind: 'drill', name: t('أذرع في المكان (جلوس ثم وقوف)', 'Arm action drill (seated then standing)'), sets: 3, duration: '15s', rest: '30s', purpose: t('مرجحة ذراع من الكتف (من الجيب للدقن)', 'Arm swing from the shoulder (pocket to chin)'), component: 'technique' },
         { kind: 'drill', libId: 'ad_wall_drive', sets: 2, reps: '5/leg', rest: '45s', purpose: t('زاوية الجسم في التسارع', 'Body angle in acceleration'), component: 'acceleration' },
         { kind: 'run', libId: 'ad_falling_start', sets: 1, reps: '5', distance: '15m', intensity: '90', basis: 'vmax', rest: '90s', restType: 'walk', purpose: t('ميل الجسم للأمام وخطوات دفع قوية', 'Forward lean and powerful push steps'), component: 'acceleration' },
         { kind: 'run', libId: 'dr_sprint_accel', sets: 1, reps: '4', distance: '20m', intensity: '90-95', basis: 'vmax', rest: '2min', restType: 'walk', purpose: t('تطبيق التكنيك في تسارع حر', 'Apply technique in free acceleration'), component: 'acceleration' },
@@ -977,7 +977,7 @@ const T_SPEED_BEG = {
       rpe: 6, duration: 60,
       items: [
         ...sprintWU(true),
-        { kind: 'run', libId: 'ad_reaction_start_sprint', sets: 2, reps: '3', distance: '10m', intensity: '100', basis: 'vmax', rest: '90s', restType: 'walk', setRest: '3min', purpose: t('رد فعل سريع على صفارة أو تصفيق', 'Fast reaction to a whistle or clap'), component: 'reaction', note: t('غيّر وضع البداية: جلوس، نايم، ضهر للاتجاه', 'Vary start position: seated, lying, facing backwards') },
+        { kind: 'run', libId: 'ad_reaction_start_sprint', sets: 2, reps: '3', distance: '10m', intensity: '100', basis: 'vmax', rest: '90s', restType: 'walk', setRest: '3min', purpose: t('رد فعل سريع على صفارة أو تصفيق', 'Fast reaction to a whistle or clap'), component: 'reaction', note: t('غيّر وضع البداية: جلوس، نايم، ظهر للاتجاه', 'Vary start position: seated, lying, facing backwards') },
         { kind: 'run', libId: 'ad_flying_sprint', name: t('٢٠م طاير (بعد ٢٠م اقتراب)', '20m fly (after 20m run-in)'), sets: 2, reps: '3', distance: '20m', intensity: '95', basis: 'vmax', rest: '3min', restType: 'walk', setRest: '5min', purpose: t('إحساس السرعة القصوى باسترخاء', 'Feel top speed while relaxed'), component: 'max_velocity' },
         { kind: 'drill', libId: 'ad_pogo_hop', sets: 3, reps: '10', rest: '60s', purpose: t('صلابة الكاحل بشكل آمن', 'Ankle stiffness, safely'), component: 'power' },
         M('مشي + إطالات خفيفة', 'Walk + light stretching', { duration: '8min' })
@@ -995,7 +995,7 @@ const T_SPEED_BEG = {
         { kind: 'strength', libId: 'ex_glute_bridge', sets: 3, reps: '12', intensity: '6', basis: 'rpe', tempo: '1-2-1-0', rest: '45s', purpose: t('تنشيط المؤخرة', 'Glute activation'), component: 'strength' },
         { kind: 'strength', libId: 'ex_pushup', sets: 3, reps: '8-10', intensity: '7', basis: 'rpe', tempo: '2-0-1-0', rest: '60s', purpose: t('قوة الجزء العلوي', 'Upper-body strength'), component: 'strength', note: t('على الركب لو محتاج', 'On knees if needed') },
         { kind: 'strength', libId: 'ex_plank', sets: 3, reps: '20-30s', intensity: '6', basis: 'rpe', rest: '45s', purpose: t('ثبات الجذع', 'Trunk stability'), component: 'core' },
-        { kind: 'drill', libId: 'ad_broad_jump', sets: 3, reps: '3', rest: '90s', purpose: t('قدرة أفقية وهبوط على الرجلين بثبات', 'Horizontal power and stable two-foot landing'), component: 'power', note: t('ثبّت الهبوط ٢ ثانية (ركب فوق الصوابع)', 'Stick the landing 2 s (knees over toes)') },
+        { kind: 'drill', libId: 'ad_broad_jump', sets: 3, reps: '3', rest: '90s', purpose: t('قدرة أفقية وهبوط على الرجلين بثبات', 'Horizontal power and stable two-foot landing'), component: 'power', note: t('ثبّت الهبوط ٢ ثانية (ركب فوق الأصابع)', 'Stick the landing 2 s (knees over toes)') },
         { kind: 'drill', libId: 'ad_single_leg_forward_hop_and_stick', sets: 2, reps: '4/leg', rest: '60s', purpose: t('ثبات الركبة في الهبوط', 'Knee control on landing'), component: 'prevention' },
         M('إطالات خفيفة', 'Light stretching', { duration: '6min' })
       ]
@@ -1022,7 +1022,7 @@ const T_SPEED_BEG = {
       rpe: 8, duration: 75,
       items: [
         ...sprintWU(true),
-        { kind: 'run', name: t('سباق ٦٠م (تصفيات + نهائي)', '60m race (heat + final)'), sets: 1, reps: '2', distance: '60m', intensity: '100', basis: 'best', rest: '20min', restType: 'passive', purpose: t('أحسن زمن في الموسم', 'Season-best time'), component: 'max_velocity' },
+        { kind: 'run', name: t('سباق ٦٠م (تصفيات + نهائي)', '60m race (heat + final)'), sets: 1, reps: '2', distance: '60m', intensity: '100', basis: 'best', rest: '20min', restType: 'passive', purpose: t('أفضل زمن في الموسم', 'Season-best time'), component: 'max_velocity' },
         { kind: 'run', name: t('تتابع ٤×٥٠م', '4x50m relay'), sets: 1, reps: '1', distance: '50m', intensity: '100', basis: 'best', rest: '10min', restType: 'walk', purpose: t('روح الفريق وتسليم العصا', 'Team spirit and baton exchange'), component: 'coordination' },
         M('تهدئة وإطالات', 'Cool-down and stretching', { duration: '10min' })
       ]
@@ -1054,7 +1054,7 @@ const longRun = (o) => ({
     W('مشي سريع + حركات مرونة ديناميكية', 'Brisk walk + dynamic mobility', { duration: '5min' }),
     { kind: 'run', libId: 'wg_running', name: o.name, distance: o.dist, duration: o.dur, intensity: o.hr || 'Z2', basis: 'hr', purpose: o.purpose || t('تحمل هوائي طويل بشدة سهلة ثابتة', 'Long aerobic endurance at a steady easy effort'), component: 'aerobic', note: o.note },
     ...(o.extra ? [o.extra] : []),
-    M('مشي ٥ دقايق + إطالات للسمانة والخلفية والحوض', 'Walk 5 min + calf, hamstring and hip stretches', { duration: '12min' }),
+    M('مشي ٥ دقائق + إطالات للسمانة والخلفية والحوض', 'Walk 5 min + calf, hamstring and hip stretches', { duration: '12min' }),
     ml('ex_calf_stretch', { sets: 2, duration: '40s' })
   ]
 });
@@ -1071,8 +1071,8 @@ const mdStr = (lv) => ({
       : { kind: 'drill', libId: 'ex_box_jump', sets: 3, reps: '4', rest: '90s', purpose: t('قدرة وسرعة إنتاج قوة', 'Power and rate of force development'), component: 'power', note: t('صندوق ٥٠-٦٠سم، انزل مشي', '50-60 cm box, step down') },
     { kind: 'strength', libId: 'ex_barbell_back_squat', sets: lv === 'adv' ? 4 : 3, reps: lv === 'adv' ? '5' : '6', intensity: lv === 'adv' ? '75-80' : '70', basis: '1rm', tempo: '2-0-X-0', rest: '2min', purpose: t('قوة قصوى بدون زيادة وزن (اقتصاد جري أفضل)', 'Max strength without mass gain (better running economy)'), component: 'strength' },
     { kind: 'strength', libId: 'ex_single_leg_rdl', sets: 3, reps: '6/leg', intensity: '2', basis: 'rir', tempo: '3-0-1-0', rest: '90s', purpose: t('قوة الخلفية وثبات الحوض على رجل واحدة', 'Hamstring strength and single-leg pelvic control'), component: 'strength' },
-    { kind: 'strength', libId: 'ex_bulgarian_split_squat', sets: 3, reps: '6/leg', intensity: '2', basis: 'rir', tempo: '2-0-1-0', rest: '90s', purpose: t('قوة الرجل الواحدة زي الجري', 'Single-leg strength, as in running'), component: 'strength' },
-    { kind: 'strength', libId: 'ad_bent_knee_soleus_raise', sets: 3, reps: '12/leg', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '60s', purpose: t('قدرة السوليوس (بيشيل ٦-٨ أضعاف وزن الجسم في الجري)', 'Soleus capacity (it takes 6-8x body weight when running)'), component: 'prevention', note: t('بدمبل أو على جهاز السمانة جلوس', 'With a dumbbell or on the seated calf machine') },
+    { kind: 'strength', libId: 'ex_bulgarian_split_squat', sets: 3, reps: '6/leg', intensity: '2', basis: 'rir', tempo: '2-0-1-0', rest: '90s', purpose: t('قوة الرجل الواحدة مثل الجري', 'Single-leg strength, as in running'), component: 'strength' },
+    { kind: 'strength', libId: 'ad_bent_knee_soleus_raise', sets: 3, reps: '12/leg', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '60s', purpose: t('قدرة السوليوس (يحمل ٦-٨ أضعاف وزن الجسم في الجري)', 'Soleus capacity (it takes 6-8x body weight when running)'), component: 'prevention', note: t('بدمبل أو على جهاز السمانة جلوس', 'With a dumbbell or on the seated calf machine') },
     { kind: 'strength', libId: 'ex_nordic_hamstring_curl', sets: 2, reps: '5', intensity: '8', basis: 'rpe', tempo: '4-0-X-0', rest: '2min', purpose: t('وقاية الخلفية (خصوصًا في السرعات العالية)', 'Hamstring protection, especially at high speeds'), component: 'prevention' },
     { kind: 'strength', libId: 'ex_copenhagen_plank', sets: 2, reps: '20s/side', intensity: '7', basis: 'rpe', rest: '45s', purpose: t('قوة المقربات وثبات الحوض', 'Adductor strength and pelvic stability'), component: 'core' },
     ...gymCD()
@@ -1092,7 +1092,7 @@ const distStr = (lv) => ({
     { kind: 'strength', libId: lv === 'beg' ? 'ex_step_up' : 'ek_step_ups_with_dumbbells', sets: 3, reps: '8/leg', intensity: lv === 'beg' ? '6' : '2', basis: lv === 'beg' ? 'rpe' : 'rir', tempo: '2-0-1-0', rest: '60s', purpose: t('قوة الرجل الواحدة وثبات الركبة', 'Single-leg strength and knee control'), component: 'strength' },
     { kind: 'strength', libId: 'ex_single_leg_rdl', sets: 3, reps: '8/leg', intensity: lv === 'beg' ? '6' : '2', basis: lv === 'beg' ? 'rpe' : 'rir', tempo: '3-0-1-0', rest: '60s', purpose: t('قوة الخلفية والمؤخرة وتوازن', 'Hamstring, glute strength and balance'), component: 'strength', note: lv === 'beg' ? t('بدون وزن أو دمبل خفيف', 'Bodyweight or a light dumbbell') : undefined },
     { kind: 'strength', libId: lv === 'beg' ? 'wg_calf_raise' : 'wg_single_leg_calf_raise', sets: 3, reps: lv === 'beg' ? '15' : '12/leg', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '60s', purpose: t('تحمل السمانة ووتر أكيليس', 'Calf and Achilles capacity'), component: 'prevention' },
-    { kind: 'strength', libId: 'ad_bent_knee_soleus_raise', sets: 3, reps: '15/leg', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '60s', purpose: t('قدرة السوليوس (أكتر عضلة شايلة حمل في الجري)', 'Soleus capacity, the most loaded muscle in running'), component: 'prevention' },
+    { kind: 'strength', libId: 'ad_bent_knee_soleus_raise', sets: 3, reps: '15/leg', intensity: '2', basis: 'rir', tempo: '2-1-2-0', rest: '60s', purpose: t('قدرة السوليوس (أكثر عضلة شايلة حمل في الجري)', 'Soleus capacity, the most loaded muscle in running'), component: 'prevention' },
     { kind: 'strength', libId: 'ad_tibialis_raise', sets: 2, reps: '15', intensity: '2', basis: 'rir', tempo: '1-1-2-0', rest: '45s', purpose: t('وقاية الساق (آلام القصبة)', 'Shin splint prevention'), component: 'prevention' },
     { kind: 'strength', libId: 'wg_side_lying_hip_abduction', sets: 2, reps: '15/side', intensity: '2', basis: 'rir', tempo: '2-1-1-0', rest: '45s', purpose: t('قوة الألوية الوسطى وثبات الحوض (وقاية الركبة)', 'Glute medius strength and pelvic control (knee protection)'), component: 'prevention' },
     { kind: 'strength', libId: 'ex_side_plank', sets: 2, reps: '30s/side', intensity: '7', basis: 'rpe', rest: '30s', purpose: t('ثبات الجذع الجانبي', 'Lateral trunk stiffness'), component: 'core' },
@@ -1249,12 +1249,12 @@ const T_HURDLES_ADV = {
     },
     sh_rhythm: {
       title: t('إيقاع الحواجز', 'Hurdle rhythm'),
-      goal: t('إيقاع ٣ خطوات سريع ومسترخي، رجل أمامية بتضرب لتحت، ورجل خلفية بتسحب للأمام بسرعة.', 'Fast, relaxed 3-step rhythm, attacking lead leg that snaps down and a quick trail leg pulling through.'),
+      goal: t('إيقاع ٣ خطوات سريع ومسترخي، رجل أمامية بتضرب لتحت، ورجل خلفية تسحب للأمام بسرعة.', 'Fast, relaxed 3-step rhythm, attacking lead leg that snaps down and a quick trail leg pulling through.'),
       components: ['technique', 'coordination', 'max_velocity'],
       rpe: 7, duration: 90,
       items: [
         ...hurdleWU(),
-        { kind: 'drill', name: t('دريل الرجل الأمامية بجنب الحواجز (مشي ثم سكيب)', 'Lead-leg drill beside the hurdles (walk then skip)'), sets: 3, reps: '8', rest: '60s', purpose: t('ركبة عالية ورجل أمامية بتنزل نشط تحت الحوض', 'High knee and active lead-leg snap-down under the hips'), component: 'technique', note: t('٨ حواجز مسافة ٣-٤م', '8 hurdles 3-4 m apart') },
+        { kind: 'drill', name: t('دريل الرجل الأمامية بجنب الحواجز (مشي ثم سكيب)', 'Lead-leg drill beside the hurdles (walk then skip)'), sets: 3, reps: '8', rest: '60s', purpose: t('ركبة عالية ورجل أمامية تنزل نشط تحت الحوض', 'High knee and active lead-leg snap-down under the hips'), component: 'technique', note: t('٨ حواجز مسافة ٣-٤م', '8 hurdles 3-4 m apart') },
         { kind: 'drill', name: t('دريل الرجل الخلفية بجنب الحواجز', 'Trail-leg drill beside the hurdles'), sets: 3, reps: '8', rest: '60s', purpose: t('سحب الركبة للأمام والأعلى بسرعة', 'Pull the knee forward and high, quickly'), component: 'technique' },
         { kind: 'run', name: t('جري إيقاع على ٦ حواجز (٣ خطوات، مسافة مخففة)', 'Rhythm runs over 6 hurdles (3-step, reduced spacing)'), sets: 2, reps: '4', distance: '60m', intensity: '85-90', basis: 'vmax', rest: '3min', restType: 'walk', setRest: '6min', purpose: t('إيقاع سريع ومسترخي بين الحواجز', 'Fast, relaxed rhythm between hurdles'), component: 'technique', note: t('مسافة ٨.٠٠-٨.٥٠م وارتفاع ٩١-٩٩سم (سيدات ٧.٥٠-٨.٠٠م / ٧٦سم)', 'Spacing 8.00-8.50 m, height 91-99 cm (women 7.50-8.00 m / 76 cm)') },
         { kind: 'run', name: t('جري ٥ خطوات على ٨ حواجز', '5-stride runs over 8 hurdles'), sets: 1, reps: '3', distance: '100m', intensity: '85', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('تكرار عدد كبير من الحواجز بتكنيك نضيف وبأمان', 'High hurdle-clearance volume with clean technique, safely'), component: 'coordination', note: t('مسافة ١٢-١٣م بين الحواجز', '12-13 m between hurdles') },
@@ -1331,7 +1331,7 @@ const T_HURDLES_ADV = {
       items: [
         ...hurdleWU(),
         { kind: 'run', name: t('بدايات على ١-٢ حاجز', 'Starts over 1-2 hurdles'), sets: 1, reps: '3', distance: '25m', intensity: '95', basis: 'vmax', rest: '4min', restType: 'walk', purpose: t('تنشيط أخير قبل النداء', 'Final activation before the call room'), component: 'acceleration' },
-        { kind: 'run', name: t('السباق (تصفيات + نهائي)', 'Race (heat + final)'), sets: 1, reps: '1-2', distance: '110m', intensity: '100', basis: 'best', rest: '60-120min', restType: 'passive', purpose: t('أحسن زمن في السباق', 'Best time of the meet'), component: 'technique', note: t('السيدات ١٠٠م', 'Women 100 m') },
+        { kind: 'run', name: t('السباق (تصفيات + نهائي)', 'Race (heat + final)'), sets: 1, reps: '1-2', distance: '110m', intensity: '100', basis: 'best', rest: '60-120min', restType: 'passive', purpose: t('أفضل زمن في السباق', 'Best time of the meet'), component: 'technique', note: t('السيدات ١٠٠م', 'Women 100 m') },
         M('تهدئة وإطالات بعد السباق', 'Post-race cool-down and stretching', { duration: '15min' })
       ]
     },
@@ -1474,7 +1474,7 @@ const T_800_ADV = {
       ]
     },
     s8_easy: easyRun({ dur: '40-50min', dist: '10-12km', duration: 60, strides: 6, note: t('سرعة مرجعية ٤:٠٠-٤:٣٠ د/كم', 'Reference pace 4:00-4:30 min/km') }),
-    s8_long: longRun({ dur: '60-75min', dist: '14-17km', duration: 85, note: t('سرعة مرجعية ٣:٥٠-٤:١٥ د/كم؛ آخر ١٠ دقايق ممكن تبقى أسرع شوية', 'Reference pace 3:50-4:15 min/km; the last 10 min may be slightly quicker') }),
+    s8_long: longRun({ dur: '60-75min', dist: '14-17km', duration: 85, note: t('سرعة مرجعية ٣:٥٠-٤:١٥ د/كم؛ آخر ١٠ دقائق ممكن تبقى أسرع قليلًا', 'Reference pace 3:50-4:15 min/km; the last 10 min may be slightly quicker') }),
     s8_hills: {
       title: t('طلعات ٢٠٠م + طلعات قصيرة', '200m hills + short hill sprints'),
       goal: t('قوة خاصة بالجري وتحمل عضلي وقدرة بحمل أقل على الأوتار.', 'Running-specific strength, muscular endurance and power with less tendon stress.'),
@@ -1494,7 +1494,7 @@ const T_800_ADV = {
       rpe: 7, duration: 70,
       items: [
         ...runWU(true),
-        { kind: 'run', libId: 'ad_threshold_cruise_intervals', sets: 1, reps: '5', distance: '1000m', time: '3:05-3:12', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زايد', 'More time at threshold without excess fatigue'), component: 'threshold', note: t('مريح لكن صعب؛ لاكتيك ٣-٤ مل مول لو متاح', 'Comfortably hard; 3-4 mmol lactate if available') },
+        { kind: 'run', libId: 'ad_threshold_cruise_intervals', sets: 1, reps: '5', distance: '1000m', time: '3:05-3:12', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زائد', 'More time at threshold without excess fatigue'), component: 'threshold', note: t('مريح لكن صعب؛ لاكتيك ٣-٤ مل مول لو متاح', 'Comfortably hard; 3-4 mmol lactate if available') },
         ...runCD()
       ]
     },
@@ -1517,7 +1517,7 @@ const T_800_ADV = {
       items: [
         { kind: 'run', libId: 'ad_zone_2_easy_run', duration: '30min', intensity: 'Z2', basis: 'hr', purpose: t('حجم هوائي سهل', 'Easy aerobic volume'), component: 'aerobic' },
         { kind: 'drill', libId: 'ad_pogo_hop', sets: 3, reps: '20', rest: '60s', purpose: t('صلابة الكاحل', 'Ankle stiffness'), component: 'power' },
-        { kind: 'drill', libId: 'ad_power_skip', sets: 3, reps: '1', distance: '30m', rest: '60s', purpose: t('قدرة وتوافق الدراعين والرجلين', 'Power and arm-leg coordination'), component: 'coordination' },
+        { kind: 'drill', libId: 'ad_power_skip', sets: 3, reps: '1', distance: '30m', rest: '60s', purpose: t('قدرة وتوافق الذراعين والرجلين', 'Power and arm-leg coordination'), component: 'coordination' },
         { kind: 'drill', libId: 'ad_alternate_leg_bound', sets: 4, reps: '1', distance: '30m', rest: '90s', purpose: t('قوة الدفع الأفقي', 'Horizontal push strength'), component: 'power' },
         { kind: 'drill', libId: 'dr_hurdle_hops', sets: 3, reps: '5', rest: '90s', purpose: t('ارتداد سريع', 'Quick rebounds'), component: 'power', note: t('حواجز ٥٠-٦٠سم', '50-60 cm hurdles') },
         ...runCD()
@@ -1553,7 +1553,7 @@ const T_800_ADV = {
       rpe: 9, duration: 90,
       items: [
         ...runWU(true),
-        { kind: 'run', name: t('٦٠٠م تحمل خاص', '600m special endurance'), sets: 1, reps: '3', distance: '600m', time: '1:24-1:27', intensity: '95-97', basis: 'best', rest: '10min', restType: 'walk', purpose: t('الحفاظ على سرعة السباق تحت تعب لاكتيكي عالي', 'Hold race pace under high lactic fatigue'), component: 'special_endurance', note: t('في المنافسات: ٢ تكرار بس', 'In competition weeks: 2 reps only') },
+        { kind: 'run', name: t('٦٠٠م تحمل خاص', '600m special endurance'), sets: 1, reps: '3', distance: '600m', time: '1:24-1:27', intensity: '95-97', basis: 'best', rest: '10min', restType: 'walk', purpose: t('الحفاظ على سرعة السباق تحت تعب لاكتيكي عالي', 'Hold race pace under high lactic fatigue'), component: 'special_endurance', note: t('في المنافسات: ٢ تكرار فقط', 'In competition weeks: 2 reps only') },
         ...runCD()
       ]
     },
@@ -1600,7 +1600,7 @@ const T_800_ADV = {
       items: [
         ...runWU(true),
         { kind: 'run', libId: 'ad_strides', name: t('تسارعات قبل النداء', 'Pre-call strides'), sets: 1, reps: '3', distance: '80m', intensity: '90-95', basis: 'vmax', rest: '2min', restType: 'walk', purpose: t('تنشيط أخير', 'Final activation'), component: 'max_velocity' },
-        { kind: 'run', name: t('السباق ٨٠٠م', '800m race'), sets: 1, reps: '1', distance: '800m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أحسن زمن: فرق الدورتين أقل من ٢-٣ ثواني', 'Best time: lap differential under 2-3 s'), component: 'special_endurance', note: t('أول ٢٠٠م سريعة ومسترخية، ثبّت المكان، الهجوم من ٢٠٠م الأخيرة', 'Fast relaxed first 200 m, hold position, attack from 200 m out') },
+        { kind: 'run', name: t('السباق ٨٠٠م', '800m race'), sets: 1, reps: '1', distance: '800m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أفضل زمن: فرق الدورتين أقل من ٢-٣ ثوانٍ', 'Best time: lap differential under 2-3 s'), component: 'special_endurance', note: t('أول ٢٠٠م سريعة ومسترخية، ثبّت المكان، الهجوم من ٢٠٠م الأخيرة', 'Fast relaxed first 200 m, hold position, attack from 200 m out') },
         ...runCD()
       ]
     },
@@ -1750,7 +1750,7 @@ const T_1500_INT = {
       rpe: 7, duration: 70,
       items: [
         ...runWU(true),
-        { kind: 'run', libId: 'ad_threshold_cruise_intervals', sets: 1, reps: '5', distance: '1000m', time: '3:35-3:42', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زايد', 'More time at threshold without excess fatigue'), component: 'threshold' },
+        { kind: 'run', libId: 'ad_threshold_cruise_intervals', sets: 1, reps: '5', distance: '1000m', time: '3:35-3:42', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زائد', 'More time at threshold without excess fatigue'), component: 'threshold' },
         ...runCD()
       ]
     },
@@ -1805,7 +1805,7 @@ const T_1500_INT = {
       rpe: 10, duration: 85,
       items: [
         ...runWU(true),
-        { kind: 'run', name: t('السباق ١٥٠٠م', '1500m race'), sets: 1, reps: '1', distance: '1500m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أحسن زمن بتوزيع متساوي', 'Best time with even pacing'), component: 'special_endurance', note: t('أول ٤٠٠م مش أسرع من الهدف بأكتر من ثانية؛ الدورة التالتة هي الأهم', 'First 400 m no more than 1 s faster than target; lap three is the key lap') },
+        { kind: 'run', name: t('السباق ١٥٠٠م', '1500m race'), sets: 1, reps: '1', distance: '1500m', intensity: '100', basis: 'best', rest: '15min', restType: 'walk', purpose: t('أفضل زمن بتوزيع متساوي', 'Best time with even pacing'), component: 'special_endurance', note: t('أول ٤٠٠م مش أسرع من الهدف بأكتر من ثانية؛ الدورة التالتة هي الأهم', 'First 400 m no more than 1 s faster than target; lap three is the key lap') },
         ...runCD()
       ]
     },
@@ -1818,7 +1818,7 @@ const T_1500_INT = {
  * ٨) أول ٥ كم — مبتدئ (١٠ أسابيع)
  * ============================================================================= */
 const walkCD = () => [
-  M('مشي ٥ دقايق للتهدئة', 'Walk 5 min to cool down', { duration: '5min' }),
+  M('مشي ٥ دقائق للتهدئة', 'Walk 5 min to cool down', { duration: '5min' }),
   ml('ex_calf_stretch', { sets: 2, duration: '30s', note: t('لكل رجل', 'Each leg') }),
   ml('ex_hip_flexor_stretch', { sets: 2, duration: '30s', note: t('لكل رجل', 'Each side') })
 ];
@@ -1900,18 +1900,18 @@ const T_5K_BEG = {
       rpe: 4, duration: 40,
       items: [
         W('مشي سريع + حركات مرونة', 'Brisk walk + mobility moves', { duration: '5min' }),
-        { kind: 'run', name: t('فترات جري + مشي', 'Run + walk intervals'), sets: 1, reps: '8', duration: '90s', intensity: '4-5', basis: 'rpe', rest: '90s', restType: 'walk', purpose: t('بناء القاعدة الهوائية بدون إجهاد زايد', 'Build the aerobic base without excess strain'), component: 'aerobic', note: t('أسبوع ١: ١ دقيقة جري / ٢ مشي — أسبوع ٢: ١:٣٠ / ١:٣٠ — أسبوع ٣: ٢ / ١ — أسبوع ٤: ٢ / ٢ (تخفيف)', 'Week 1: 1 min run / 2 walk — Week 2: 1:30 / 1:30 — Week 3: 2 / 1 — Week 4: 2 / 2 (deload)') },
+        { kind: 'run', name: t('فترات جري + مشي', 'Run + walk intervals'), sets: 1, reps: '8', duration: '90s', intensity: '4-5', basis: 'rpe', rest: '90s', restType: 'walk', purpose: t('بناء القاعدة الهوائية بدون إجهاد زائد', 'Build the aerobic base without excess strain'), component: 'aerobic', note: t('أسبوع ١: ١ دقيقة جري / ٢ مشي — أسبوع ٢: ١:٣٠ / ١:٣٠ — أسبوع ٣: ٢ / ١ — أسبوع ٤: ٢ / ٢ (تخفيف)', 'Week 1: 1 min run / 2 walk — Week 2: 1:30 / 1:30 — Week 3: 2 / 1 — Week 4: 2 / 2 (deload)') },
         ...walkCD()
       ]
     },
     k5_rw_b: {
       title: t('جري-مشي (فترات أطول)', 'Run-walk (longer intervals)'),
-      goal: t('زيادة مدة الجري المتواصل لـ٤-٥ دقايق.', 'Extend continuous running segments to 4-5 min.'),
+      goal: t('زيادة مدة الجري المتواصل لـ٤-٥ دقائق.', 'Extend continuous running segments to 4-5 min.'),
       components: ['aerobic', 'muscular_endurance'],
       rpe: 5, duration: 45,
       items: [
         W('مشي سريع + حركات مرونة', 'Brisk walk + mobility moves', { duration: '5min' }),
-        { kind: 'run', name: t('فترات جري + مشي', 'Run + walk intervals'), sets: 1, reps: '5', duration: '4min', intensity: 'Z2', basis: 'hr', rest: '1min', restType: 'walk', purpose: t('زيادة وقت الجري المتواصل', 'Increase continuous running time'), component: 'aerobic', note: t('أسبوع ١: ٥×٣ دقايق — أسبوع ٢: ٥×٤ — أسبوع ٣: ٤×٥ — أسبوع ٤: ٤×٤ (تخفيف)', 'Week 1: 5x3 min — Week 2: 5x4 — Week 3: 4x5 — Week 4: 4x4 (deload)') },
+        { kind: 'run', name: t('فترات جري + مشي', 'Run + walk intervals'), sets: 1, reps: '5', duration: '4min', intensity: 'Z2', basis: 'hr', rest: '1min', restType: 'walk', purpose: t('زيادة وقت الجري المتواصل', 'Increase continuous running time'), component: 'aerobic', note: t('أسبوع ١: ٥×٣ دقائق — أسبوع ٢: ٥×٤ — أسبوع ٣: ٤×٥ — أسبوع ٤: ٤×٤ (تخفيف)', 'Week 1: 5x3 min — Week 2: 5x4 — Week 3: 4x5 — Week 4: 4x4 (deload)') },
         ...walkCD()
       ]
     },
@@ -1922,7 +1922,7 @@ const T_5K_BEG = {
       rpe: 5, duration: 50,
       items: [
         W('مشي سريع', 'Brisk walk', { duration: '5min' }),
-        { kind: 'run', name: t('جري ٥ دقايق / مشي ١ دقيقة', 'Run 5 min / walk 1 min'), sets: 1, reps: '5-6', duration: '5min', intensity: 'Z2', basis: 'hr', rest: '1min', restType: 'walk', purpose: t('وقت أطول على الرجلين بشدة سهلة', 'More time on feet at an easy effort'), component: 'aerobic', note: t('المجموع ٣٠-٤٠ دقيقة؛ السرعة بتاعة كلام مريح', 'Total 30-40 min; conversational pace') },
+        { kind: 'run', name: t('جري ٥ دقائق / مشي ١ دقيقة', 'Run 5 min / walk 1 min'), sets: 1, reps: '5-6', duration: '5min', intensity: 'Z2', basis: 'hr', rest: '1min', restType: 'walk', purpose: t('وقت أطول على الرجلين بشدة سهلة', 'More time on feet at an easy effort'), component: 'aerobic', note: t('المجموع ٣٠-٤٠ دقيقة؛ السرعة بتاعة كلام مريح', 'Total 30-40 min; conversational pace') },
         ...walkCD()
       ]
     },
@@ -1933,7 +1933,7 @@ const T_5K_BEG = {
       rpe: 4, duration: 40,
       items: [
         W('مشي سريع + حركات مرونة', 'Brisk walk + mobility moves', { duration: '5min' }),
-        { kind: 'run', libId: 'ad_zone_2_easy_run', duration: '20-30min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي متواصل', 'Continuous aerobic endurance'), component: 'aerobic', note: t('زود ٣-٥ دقايق كل أسبوع؛ لو محتاج امشي دقيقة عادي', 'Add 3-5 min each week; a 1-min walk break is fine') },
+        { kind: 'run', libId: 'ad_zone_2_easy_run', duration: '20-30min', intensity: 'Z2', basis: 'hr', purpose: t('تحمل هوائي متواصل', 'Continuous aerobic endurance'), component: 'aerobic', note: t('زود ٣-٥ دقائق كل أسبوع؛ لو محتاج امشي دقيقة عادي', 'Add 3-5 min each week; a 1-min walk break is fine') },
         ...walkCD()
       ]
     },
@@ -1974,11 +1974,11 @@ const T_5K_BEG = {
     },
     k5_race: {
       title: t('يوم السباق — ٥ كم', 'Race day — 5k'),
-      goal: t('إنهاء أول ٥ كم بتوزيع متساوي وبداية هادية.', 'Finish the first 5k with even pacing and a calm start.'),
+      goal: t('إنهاء أول ٥ كم بتوزيع متساوي وبداية هادئة.', 'Finish the first 5k with even pacing and a calm start.'),
       components: ['aerobic', 'threshold', 'mental'],
       rpe: 8, duration: 60,
       items: [
-        W('مشي ٥ دقايق + جري خفيف ٥ دقايق', 'Walk 5 min + easy jog 5 min', { duration: '10min' }),
+        W('مشي ٥ دقائق + جري خفيف ٥ دقائق', 'Walk 5 min + easy jog 5 min', { duration: '10min' }),
         { kind: 'run', name: t('سباق ٥ كم', '5k race'), sets: 1, reps: '1', distance: '5km', intensity: '7-8', basis: 'rpe', rest: '10min', restType: 'walk', purpose: t('إنهاء المسافة بأحسن توزيع', 'Finish the distance with the best pacing'), component: 'aerobic', note: t('أول كيلو أبطأ من إحساسك، من الكيلو ٤ زود لو قادر. اشرب مية قبلها بساعة', 'Run the first km slower than you feel; push from km 4 if able. Drink water an hour before') },
         ...walkCD()
       ]
@@ -2096,13 +2096,13 @@ const T_10K_INT = {
       ]
     },
     k10_fartlek: {
-      title: t('فارتلك ٣ دقايق', '3-minute fartlek'),
+      title: t('فارتلك ٣ دقائق', '3-minute fartlek'),
       goal: t('تعود على سرعة قريبة من العتبة وسرعة الـ١٠ كم بطريقة مرنة.', 'Get used to near-threshold and 10k pace in a flexible way.'),
       components: ['threshold', 'aerobic'],
       rpe: 7, duration: 60,
       items: [
         W('جري سهل', 'Easy jog', { duration: '15min', intensity: 'Z2', basis: 'hr' }),
-        { kind: 'run', libId: 'dr_fartlek', duration: '30min', intensity: '7', basis: 'rpe', purpose: t('٦ × (٣ دقايق مجهود ١٠ كم / ٢ دقيقة سهل)', '6 x (3 min at 10k effort / 2 min easy)'), component: 'threshold' },
+        { kind: 'run', libId: 'dr_fartlek', duration: '30min', intensity: '7', basis: 'rpe', purpose: t('٦ × (٣ دقائق مجهود ١٠ كم / ٢ دقيقة سهل)', '6 x (3 min at 10k effort / 2 min easy)'), component: 'threshold' },
         ...runCD()
       ]
     },
@@ -2135,7 +2135,7 @@ const T_10K_INT = {
       rpe: 8, duration: 70,
       items: [
         ...runWU(true),
-        { kind: 'run', name: t('١٦٠٠م على سرعة ١٠ كم', '1600m at 10k pace'), sets: 1, reps: '5', distance: '1600m', time: '7:00-7:05', intensity: '4:22-4:25', basis: 'pace', rest: '60s', restType: 'jog', purpose: t('إحساس سرعة السباق وتحملها', 'Race-pace feel and tolerance'), component: 'threshold', note: t('أسبوع السباق: ٣ تكرارات بس', 'Race week: 3 reps only') },
+        { kind: 'run', name: t('١٦٠٠م على سرعة ١٠ كم', '1600m at 10k pace'), sets: 1, reps: '5', distance: '1600m', time: '7:00-7:05', intensity: '4:22-4:25', basis: 'pace', rest: '60s', restType: 'jog', purpose: t('إحساس سرعة السباق وتحملها', 'Race-pace feel and tolerance'), component: 'threshold', note: t('أسبوع السباق: ٣ تكرارات فقط', 'Race week: 3 reps only') },
         ...runCD()
       ]
     },
@@ -2287,7 +2287,7 @@ const T_HALF_INT = {
       rpe: 7, duration: 70,
       items: [
         ...runWU(false),
-        { kind: 'run', libId: 'ad_threshold_cruise_intervals', name: t('١٦٠٠م على العتبة', '1600m at threshold'), sets: 1, reps: '4', distance: '1600m', time: '7:20-7:30', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زايد', 'More time at threshold without excess fatigue'), component: 'threshold', note: t('سرعة ٤:٣٥-٤:٤٠ د/كم', '4:35-4:40 min/km') },
+        { kind: 'run', libId: 'ad_threshold_cruise_intervals', name: t('١٦٠٠م على العتبة', '1600m at threshold'), sets: 1, reps: '4', distance: '1600m', time: '7:20-7:30', intensity: 'Z4', basis: 'hr', rest: '60s', restType: 'jog', purpose: t('وقت أطول على العتبة بدون تعب زائد', 'More time at threshold without excess fatigue'), component: 'threshold', note: t('سرعة ٤:٣٥-٤:٤٠ د/كم', '4:35-4:40 min/km') },
         ...runCD()
       ]
     },
@@ -2309,7 +2309,7 @@ const T_HALF_INT = {
       rpe: 7, duration: 65,
       items: [
         ...runWU(false),
-        { kind: 'run', libId: 'dr_tempo_run', duration: '20-30min', intensity: 'Z4', basis: 'hr', purpose: t('تحمل على العتبة بإيقاع ثابت', 'Sustained threshold at a steady rhythm'), component: 'threshold', note: t('٤:٣٥-٤:٤٠ د/كم؛ أسبوع ١: ٢٠ دقيقة، زود ٥ دقايق كل أسبوع', '4:35-4:40 min/km; week 1: 20 min, add 5 min per week') },
+        { kind: 'run', libId: 'dr_tempo_run', duration: '20-30min', intensity: 'Z4', basis: 'hr', purpose: t('تحمل على العتبة بإيقاع ثابت', 'Sustained threshold at a steady rhythm'), component: 'threshold', note: t('٤:٣٥-٤:٤٠ د/كم؛ أسبوع ١: ٢٠ دقيقة، زود ٥ دقائق كل أسبوع', '4:35-4:40 min/km; week 1: 20 min, add 5 min per week') },
         ...runCD()
       ]
     },
@@ -2342,7 +2342,7 @@ const T_HALF_INT = {
       components: ['threshold', 'aerobic', 'mental'],
       rpe: 9, duration: 130,
       items: [
-        W('جري خفيف ١٠ دقايق + ٣ تسريعات', 'Easy jog 10 min + 3 strides', { duration: '15min' }),
+        W('جري خفيف ١٠ دقائق + ٣ تسريعات', 'Easy jog 10 min + 3 strides', { duration: '15min' }),
         { kind: 'run', name: t('نصف ماراثون', 'Half marathon'), sets: 1, reps: '1', distance: '21.1km', intensity: '4:42-4:46', basis: 'pace', rest: '15min', restType: 'walk', purpose: t('إنهاء السباق بالزمن المستهدف', 'Finish on target time'), component: 'threshold', note: t('أول ٥ كم أبطأ ٣-٥ث/كم، جل على كم ٧ و١٤، من كم ١٦ زود لو قادر', 'First 5 km 3-5 s/km slower, gels at km 7 and 14, push from km 16 if able') },
         ...walkCD()
       ]
@@ -2513,7 +2513,7 @@ const T_FULL_ADV = {
       rpe: 7, duration: 85,
       items: [
         ...runWU(false),
-        { kind: 'run', name: t('جري متواصل على سرعة الماراثون', 'Continuous marathon-pace run'), distance: '12-14km', duration: '46-55min', intensity: '3:50-3:55', basis: 'pace', purpose: t('اقتصاد وثبات سرعة الماراثون', 'Marathon-pace economy and consistency'), component: 'threshold', note: t('اشرب مشروب كربوهيدرات كل ٢٠ دقيقة زي السباق؛ التهدئة: ٨-١٠ كم', 'Carb drink every 20 min as in the race; taper: 8-10 km') },
+        { kind: 'run', name: t('جري متواصل على سرعة الماراثون', 'Continuous marathon-pace run'), distance: '12-14km', duration: '46-55min', intensity: '3:50-3:55', basis: 'pace', purpose: t('اقتصاد وثبات سرعة الماراثون', 'Marathon-pace economy and consistency'), component: 'threshold', note: t('اشرب مشروب كربوهيدرات كل ٢٠ دقيقة مثل السباق؛ التهدئة: ٨-١٠ كم', 'Carb drink every 20 min as in the race; taper: 8-10 km') },
         ...runCD()
       ]
     },
@@ -2542,11 +2542,11 @@ const T_FULL_ADV = {
     },
     fm_race: {
       title: t('يوم السباق — ماراثون', 'Race day — marathon'),
-      goal: t('تنفيذ خطة التوزيع (نص تاني متساوي أو أسرع شوية) والتغذية لإنهاء السباق بالزمن المستهدف.', 'Execute pacing (even or slightly negative split) and fuelling to finish on target time.'),
+      goal: t('تنفيذ خطة التوزيع (نصف تاني متساوي أو أسرع قليلًا) والتغذية لإنهاء السباق بالزمن المستهدف.', 'Execute pacing (even or slightly negative split) and fuelling to finish on target time.'),
       components: ['aerobic', 'threshold', 'mental'],
       rpe: 10, duration: 200,
       items: [
-        W('جري خفيف ١٠ دقايق + ٣ تسريعات', 'Easy jog 10 min + 3 strides', { duration: '12min' }),
+        W('جري خفيف ١٠ دقائق + ٣ تسريعات', 'Easy jog 10 min + 3 strides', { duration: '12min' }),
         { kind: 'run', name: t('ماراثون', 'Marathon'), sets: 1, reps: '1', distance: '42.2km', intensity: '3:50-3:55', basis: 'pace', rest: '20min', restType: 'walk', purpose: t('إنهاء الماراثون بالزمن المستهدف', 'Finish the marathon on target time'), component: 'aerobic', note: t('أول ١٠ كم مش أسرع من السرعة المستهدفة؛ ٦٠-٩٠ جم كربوهيدرات/ساعة؛ الحكم الحقيقي من كم ٣٠', 'First 10 km no faster than target; 60-90 g carbs per hour; the real race starts at km 30') },
         ...walkCD()
       ]
@@ -2640,7 +2640,7 @@ const T_TRAIL_INT = {
       rpe: 9, duration: 70,
       items: [
         ...runWU(false),
-        { kind: 'run', name: t('صعود ٣ كم (٢٠٠-٢٥٠م ارتفاع)', '3km climb (200-250 m gain)'), sets: 1, reps: '1', distance: '3km', intensity: '9', basis: 'rpe', rest: '15min', restType: 'walk', purpose: t('مرجع للصعود؛ متوسط النبض في آخر ١٠ دقايق ≈ نبض العتبة', 'Climbing reference; average HR over the last 10 min approximates threshold HR'), component: 'threshold', note: t('نفس الطريق في إعادة الاختبار؛ جري ومشي سريع مسموح', 'Same route for retests; running and power hiking allowed') },
+        { kind: 'run', name: t('صعود ٣ كم (٢٠٠-٢٥٠م ارتفاع)', '3km climb (200-250 m gain)'), sets: 1, reps: '1', distance: '3km', intensity: '9', basis: 'rpe', rest: '15min', restType: 'walk', purpose: t('مرجع للصعود؛ متوسط النبض في آخر ١٠ دقائق ≈ نبض العتبة', 'Climbing reference; average HR over the last 10 min approximates threshold HR'), component: 'threshold', note: t('نفس الطريق في إعادة الاختبار؛ جري ومشي سريع مسموح', 'Same route for retests; running and power hiking allowed') },
         ...runCD()
       ]
     },
@@ -2653,20 +2653,20 @@ const T_TRAIL_INT = {
       note: t('٦٠٠-١٥٠٠م ارتفاع إجمالي؛ ٦٠-٩٠ جم كربوهيدرات/ساعة و٥٠٠-٧٠٠ مل مية/ساعة؛ مشي قوي في الطلعات الحادة', '600-1500 m total gain; 60-90 g carbs and 500-700 ml fluid per hour; power hike the steep climbs')
     }),
     tr_b2b: longRun({
-      title: t('جري متتالي (اليوم التاني)', 'Back-to-back (day 2)'),
-      goal: t('تحمل الجري على رجلين متعبة من اليوم السابق زي النص التاني من السباق.', 'Run on legs tired from the day before, as in the second half of a race.'),
+      title: t('جري متتالي (اليوم الثاني)', 'Back-to-back (day 2)'),
+      goal: t('تحمل الجري على رجلين متعبة من اليوم السابق مثل النص الثاني من السباق.', 'Run on legs tired from the day before, as in the second half of a race.'),
       components: ['aerobic', 'muscular_endurance', 'mental'],
       dur: '75-100min', dist: '12-16km', duration: 110, rpe: 5,
       note: t('بشدة سهلة؛ ركز على تكنيك النزول وأنت متعب', 'Easy effort; focus on downhill technique while fatigued')
     }),
     tr_hills: {
-      title: t('طلعات ٣ دقايق', '3-minute hill repeats'),
+      title: t('طلعات ٣ دقائق', '3-minute hill repeats'),
       goal: t('رفع قدرة الصعود والعتبة على المنحدرات.', 'Raise climbing power and threshold on gradients.'),
       components: ['muscular_endurance', 'threshold', 'vo2max'],
       rpe: 8, duration: 80,
       items: [
         ...runWU(false),
-        { kind: 'run', libId: 'ad_hill_repeats', name: t('طلعات ٣ دقايق', '3-minute hill repeats'), sets: 1, reps: '6-8', duration: '3min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('قوة صعود وعتبة', 'Climbing strength and threshold'), component: 'muscular_endurance', note: t('انحدار ٨-١٢٪، النزول جري خفيف بتكنيك نضيف (خطوات قصيرة سريعة)', '8-12% gradient, easy jog down with clean technique (short quick steps)') },
+        { kind: 'run', libId: 'ad_hill_repeats', name: t('طلعات ٣ دقائق', '3-minute hill repeats'), sets: 1, reps: '6-8', duration: '3min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('قوة صعود وعتبة', 'Climbing strength and threshold'), component: 'muscular_endurance', note: t('انحدار ٨-١٢٪، النزول جري خفيف بتكنيك نضيف (خطوات قصيرة سريعة)', '8-12% gradient, easy jog down with clean technique (short quick steps)') },
         { kind: 'run', libId: 'ad_hill_sprint', sets: 1, reps: '4', distance: '40m', intensity: '9', basis: 'rpe', rest: '2min', restType: 'walk', purpose: t('قدرة وتجنيد ألياف', 'Power and fibre recruitment'), component: 'power' },
         ...runCD()
       ]
@@ -2678,13 +2678,13 @@ const T_TRAIL_INT = {
       rpe: 7, duration: 70,
       items: [
         ...runWU(false),
-        { kind: 'run', libId: 'dr_tempo_run', name: t('١٠ دقايق على العتبة', '10 min at threshold'), sets: 1, reps: '3', duration: '10min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('تحمل على العتبة بالنبض مش السرعة', 'Threshold endurance by heart rate, not pace'), component: 'threshold', note: t('أسبوع السباق: ٢×٨ دقايق', 'Race week: 2x8 min') },
+        { kind: 'run', libId: 'dr_tempo_run', name: t('١٠ دقائق على العتبة', '10 min at threshold'), sets: 1, reps: '3', duration: '10min', intensity: 'Z4', basis: 'hr', rest: '3min', restType: 'jog', purpose: t('تحمل على العتبة بالنبض مش السرعة', 'Threshold endurance by heart rate, not pace'), component: 'threshold', note: t('أسبوع السباق: ٢×٨ دقائق', 'Race week: 2x8 min') },
         ...runCD()
       ]
     },
     tr_vert: {
       title: t('صعود طويل ومشي قوي (فيرت)', 'Vert session: climbing & power hiking'),
-      goal: t('تجميع ٦٠٠-١٢٠٠م صعود بمزيج جري ومشي قوي زي السباق.', 'Accumulate 600-1200 m of climbing with a race-like mix of running and power hiking.'),
+      goal: t('تجميع ٦٠٠-١٢٠٠م صعود بمزيج جري ومشي قوي مثل السباق.', 'Accumulate 600-1200 m of climbing with a race-like mix of running and power hiking.'),
       components: ['muscular_endurance', 'aerobic', 'strength'],
       rpe: 7, duration: 110,
       items: [
@@ -2731,7 +2731,7 @@ const T_TRAIL_INT = {
       components: ['aerobic', 'muscular_endurance', 'mental'],
       rpe: 9, duration: 240,
       items: [
-        W('جري خفيف ١٠ دقايق + حركات مرونة', 'Easy jog 10 min + mobility moves', { duration: '15min' }),
+        W('جري خفيف ١٠ دقائق + حركات مرونة', 'Easy jog 10 min + mobility moves', { duration: '15min' }),
         { kind: 'run', name: t('سباق ترايل ٢٥-٣٥ كم', '25-35 km trail race'), sets: 1, reps: '1', distance: '25-35km', intensity: 'Z3', basis: 'hr', rest: '20min', restType: 'walk', purpose: t('إنهاء السباق بمجهود موزع ونهاية قوية', 'Finish with well-distributed effort and a strong finish'), component: 'aerobic', note: t('أول ساعة أهدى من إحساسك؛ ٦٠-٩٠ جم كربوهيدرات/ساعة؛ امشي أي طلعة فوق ١٥٪', 'First hour easier than you feel; 60-90 g carbs per hour; hike anything steeper than 15%') },
         ...walkCD()
       ]

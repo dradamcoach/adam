@@ -120,7 +120,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'بروتين عالي بميزانية قليلة',
     en: 'Budget high protein',
     goal: 'fitness',
-    desc: { ar: 'بروتين عالي من أرخص المصادر: بيض وجبنة قريش وفول وعدس وترمس وكبدة فراخ وفرخة كاملة وسردين. مناسب للي بيتمرن وميزانيته محدودة.', en: 'High protein from the cheapest sources: eggs, qarish cheese, foul, lentils, lupini, chicken liver, whole chicken and sardines. For trainees on a tight budget.' },
+    desc: { ar: 'بروتين عالي من أرخص المصادر: بيض وجبنة قريش وفول وعدس وترمس وكبدة فراخ وفرخة كاملة وسردين. مناسب للي يتمرن وميزانيته محدودة.', en: 'High protein from the cheapest sources: eggs, qarish cheese, foul, lentils, lupini, chicken liver, whole chicken and sardines. For trainees on a tight budget.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2300, protein: 170, carbs: 264, fat: 63 },
     days: [
@@ -173,7 +173,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'تضخيم نظيف',
     en: 'Lean bulk',
     goal: 'muscle_gain',
-    desc: { ar: 'زيادة بسيطة فوق احتياجك عشان تبني عضل بأقل دهون ممكنة. بروتين عالي في كل وجبة، والنشويات أكتر حوالين التمرين.', en: 'A small surplus to build muscle with minimal fat gain. High protein at every meal, more carbs around training.' },
+    desc: { ar: 'زيادة بسيطة فوق احتياجك عشان تبني عضل بأقل دهون ممكنة. بروتين عالي في كل وجبة، والنشويات أكثر حول التمرين.', en: 'A small surplus to build muscle with minimal fat gain. High protein at every meal, more carbs around training.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2858, protein: 204, carbs: 317, fat: 86 },
     days: [
@@ -279,7 +279,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'موظف مكتب — 3 وجبات',
     en: 'Office worker — 3 meals',
     goal: 'lose_weight',
-    desc: { ar: 'تلات وجبات بس من غير سناكات، مناسبة لليوم المكتبي: فطار سريع، غدا ينفع يتاخد في علبة للشغل، وعشا خفيف. عجز بسيط وبروتين كويس عشان تنزل بهدوء وإنت قاعد أغلب اليوم.', en: 'Three meals, no snacks, built for a desk day: a quick breakfast, a lunch that packs for work and a light dinner. A modest deficit with solid protein for steady loss while mostly seated.' },
+    desc: { ar: 'تلات وجبات فقط دون سناكات، مناسبة لليوم المكتبي: فطار سريع، غدا ينفع يتاخد في علبة للشغل، وعشا خفيف. عجز بسيط وبروتين كويس عشان تنزل بهدوء وإنت قاعد أغلب اليوم.', en: 'Three meals, no snacks, built for a desk day: a quick breakfast, a lunch that packs for work and a light dinner. A modest deficit with solid protein for steady loss while mostly seated.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1748, protein: 122, carbs: 198, fat: 52 },
     days: [
@@ -385,7 +385,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'أكل صحي بطيء الامتصاص (نمط منخفض السكر)',
     en: 'Low-GI style healthy eating',
     goal: 'fitness',
-    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقول وخضار كتير وبروتين في كل وجبة وسكر قليل، عشان الشبع يطول والطاقة تفضل ثابتة. ده مش نظام علاجي للسكر — لو عندك سكر أو أي حالة صحية، اسأل دكتورك أو أخصائي التغذية قبل ما تغيّر أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
+    desc: { ar: 'نمط أكل صحي عام: حبوب كاملة وبقول وخضار كثير وبروتين في كل وجبة وسكر قليل، عشان الشبع يطول والطاقة تفضل ثابتة. ده مش نظام علاجي للسكر — لو عندك سكر أو أي حالة صحية، اسأل دكتورك أو أخصائي التغذية قبل ما تغيّر أكلك.', en: 'General healthy eating: whole grains, legumes, plenty of vegetables, protein at each meal and little added sugar for steadier energy and fullness. Not a medical diabetes diet — if you have diabetes or any condition, consult your doctor or dietitian first.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 1805, protein: 133, carbs: 191, fat: 60 },
     days: [
@@ -438,7 +438,7 @@ export const NUTRITION_PROGRAMS_EXTRA = [
     ar: 'أكل متوازن للحامل (إرشادات عامة)',
     en: 'Pregnancy-friendly (general guidance)',
     goal: 'fitness',
-    desc: { ar: 'إرشادات عامة مش خطة طبية: أكل مطبوخ كويس، ألبان كتير للكالسيوم، لحمة وبقول وخضار ورقية للحديد، وسمك قليل الزئبق. من غير فسيخ ولا كبدة ولا بيض نص سوا، وكافيين قليل. لازم تمشي على كلام دكتورك — هو اللي يحدد السعرات والمكملات حسب مرحلة الحمل.', en: 'General guidance, not a medical plan: well-cooked food, plenty of dairy for calcium, meat, legumes and leafy greens for iron, low-mercury fish. No feseekh, liver or runny eggs, little caffeine. Always follow your doctor, who sets calories and supplements for your stage of pregnancy.' },
+    desc: { ar: 'إرشادات عامة مش خطة طبية: أكل مطبوخ كويس، ألبان كثير للكالسيوم، لحمة وبقول وخضار ورقية للحديد، وسمك قليل الزئبق. دون فسيخ ولا كبدة ولا بيض نصف سوا، وكافيين قليل. لازم تمشي على كلام دكتورك — هو اللي يحدد السعرات والمكملات حسب مرحلة الحمل.', en: 'General guidance, not a medical plan: well-cooked food, plenty of dairy for calcium, meat, legumes and leafy greens for iron, low-mercury fish. No feseekh, liver or runny eggs, little caffeine. Always follow your doctor, who sets calories and supplements for your stage of pregnancy.' },
     /* محسوبة من الأكل اللي تحت — متوسط الأيام */
     targets: { kcal: 2196, protein: 143, carbs: 263, fat: 66 },
     days: [

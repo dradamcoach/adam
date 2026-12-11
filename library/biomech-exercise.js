@@ -15,7 +15,7 @@ const TOPIC_BY_PATTERN = {
 
 export const PATTERN_NAMES = {
   squat: ['سكوات', 'Squat'], hinge: ['ثني من الحوض', 'Hip hinge'], lunge: ['لانچ / رجل واحدة', 'Lunge / single leg'],
-  horizontal_push: ['دفع لقدام', 'Horizontal push'], vertical_push: ['دفع لفوق', 'Vertical push'],
+  horizontal_push: ['دفع للأمام', 'Horizontal push'], vertical_push: ['دفع للأعلى', 'Vertical push'],
   horizontal_pull: ['سحب لجسمك', 'Horizontal pull'], vertical_pull: ['سحب من فوق', 'Vertical pull'],
   jump: ['نط', 'Jump'], sprint: ['جري سريع', 'Sprint'], locomotion: ['حركة وتنقّل', 'Locomotion'], gait: ['مشي وجري', 'Gait'],
   throw: ['رمي', 'Throw'], rotation: ['لف', 'Rotation'], anti_extension: ['ضد التقوّس', 'Anti-extension'],
@@ -32,29 +32,29 @@ const MUSCLE_BY_KEY = {
 
 const ACTION_BY_PATTERN = {
   squat: [['الكاحل والركبة والحوض بيتثنوا ويتفردوا مع بعض.', 'The ankles, knees and hips bend and straighten together.'], 's'],
-  hinge: [['الحوض بيتثني ويتفرد والضهر ثابت، والركبة شبه ثابتة.', 'The hips bend and straighten with a braced back and nearly fixed knees.'], 's'],
+  hinge: [['الحوض ينثني ويتفرد والظهر ثابت، والركبة شبه ثابتة.', 'The hips bend and straighten with a braced back and nearly fixed knees.'], 's'],
   lunge: [['الحوض والركبة والكاحل في الرجل الأمامية أساسًا، مع شغل اتزان.', 'Mainly the hip, knee and ankle of the front leg, with balance demand.'], 's'],
-  horizontal_push: [['الكتف بيقرّب الدراع لقدام والكوع بيتفرد.', 'The shoulder brings the arm forward and the elbow straightens.'], 't'],
-  vertical_push: [['الكتف بيرفع الدراع لفوق، ولوح الكتف بيلف لفوق، والكوع بيتفرد.', 'The arm lifts overhead, the shoulder blade rotates up and the elbow straightens.'], 's'],
-  horizontal_pull: [['لوح الكتف بيرجع لورا، والكتف بيرجّع الدراع، والكوع بيتثني.', 'The shoulder blade pulls back, the arm moves back and the elbow bends.'], 's'],
-  vertical_pull: [['الدراع بينزل من فوق لجنب الجسم، ولوح الكتف بينزل، والكوع بيتثني.', 'The arm drives down from overhead, the shoulder blade lowers and the elbow bends.'], 'f'],
+  horizontal_push: [['الكتف يقرّب الذراع للأمام والكوع بيتفرد.', 'The shoulder brings the arm forward and the elbow straightens.'], 't'],
+  vertical_push: [['الكتف يرفع الذراع لفوق، ولوح الكتف يلف لفوق، والكوع بيتفرد.', 'The arm lifts overhead, the shoulder blade rotates up and the elbow straightens.'], 's'],
+  horizontal_pull: [['لوح الكتف يرجع لورا، والكتف بيرجّع الدراع، والكوع ينثني.', 'The shoulder blade pulls back, the arm moves back and the elbow bends.'], 's'],
+  vertical_pull: [['الذراع ينزل من فوق لجنب الجسم، ولوح الكتف بينزل، والكوع ينثني.', 'The arm drives down from overhead, the shoulder blade lowers and the elbow bends.'], 'f'],
   jump: [['الحوض والركبة والكاحل بيتفردوا بسرعة مع بعض، وبيتثنوا في النزول يمتصوا الصدمة.', 'The hips, knees and ankles extend fast together, then bend to absorb the landing.'], 's'],
   sprint: [['حركة متكررة للحوض والركبة والكاحل، والدراعين بيوازنوا.', 'Repeated hip, knee and ankle action, with the arms balancing.'], 's'],
   locomotion: [['حركة متكررة للحوض والركبة والكاحل.', 'Repeated hip, knee and ankle action.'], 's'],
   gait: [['حركة متكررة للحوض والركبة والكاحل.', 'Repeated hip, knee and ankle action.'], 's'],
-  throw: [['لف متسلسل: الحوض، بعدين الجذع، بعدين الدراع.', 'Sequential rotation: hips, then trunk, then arm.'], 't'],
-  rotation: [['لف الجذع من الحوض ونص الضهر العلوي.', 'Trunk rotation from the hips and upper back.'], 't'],
-  anti_extension: [['الجذع بيقاوم إن الضهر يتقوّس، من غير حركة.', 'The trunk resists arching, without moving.'], 'i'],
-  anti_rotation: [['الجذع بيقاوم اللف، من غير حركة.', 'The trunk resists twisting, without moving.'], 'i'],
-  anti_lateral: [['الجذع بيقاوم الميل لجنب، من غير حركة.', 'The trunk resists bending sideways, without moving.'], 'i'],
-  flexion: [['ثني الجذع أو الحوض لقدام.', 'Bending the trunk or hips forward.'], 's'],
+  throw: [['لف متسلسل: الحوض، ثم الجذع، ثم الذراع.', 'Sequential rotation: hips, then trunk, then arm.'], 't'],
+  rotation: [['لف الجذع من الحوض ونص الظهر العلوي.', 'Trunk rotation from the hips and upper back.'], 't'],
+  anti_extension: [['الجذع يقاوم إن الظهر يتقوّس، دون حركة.', 'The trunk resists arching, without moving.'], 'i'],
+  anti_rotation: [['الجذع يقاوم اللف، دون حركة.', 'The trunk resists twisting, without moving.'], 'i'],
+  anti_lateral: [['الجذع يقاوم الميل لجنب، دون حركة.', 'The trunk resists bending sideways, without moving.'], 'i'],
+  flexion: [['ثني الجذع أو الحوض للأمام.', 'Bending the trunk or hips forward.'], 's'],
   carry: [['الجذع والقبضة بيقاوموا الحمل وانت ماشي.', 'The trunk and grip resist the load while you walk.'], 'f'],
   crawl: [['الكتف والحوض بيشيلوا الجسم، والجذع ثابت.', 'The shoulders and hips carry the body while the trunk stays steady.'], 's']
 };
 
 const PLANES = {
   s: ['المستوى الأمامي الخلفي', 'Sagittal plane'], f: ['المستوى الجانبي', 'Frontal plane'],
-  t: ['مستوى اللف', 'Transverse plane'], i: ['ثبات من غير حركة', 'Stability without movement']
+  t: ['مستوى اللف', 'Transverse plane'], i: ['ثبات دون حركة', 'Stability without movement']
 };
 
 function nameEn(ex) {
@@ -91,31 +91,31 @@ export function inferPattern(ex) {
 function isolationAction(ex) {
   const n = nameEn(ex);
   const m = ((ex && ex.primaryMuscles) || [])[0] || '';
-  if (m === 'biceps' || (/curl/.test(n) && m === 'forearms' && !/wrist/.test(n))) return [['الكوع بيتثني.', 'The elbow bends.'], 's'];
+  if (m === 'biceps' || (/curl/.test(n) && m === 'forearms' && !/wrist/.test(n))) return [['الكوع ينثني.', 'The elbow bends.'], 's'];
   if (m === 'triceps') return [['الكوع بيتفرد.', 'The elbow straightens.'], 's'];
   if (m === 'shoulders') {
-    if (/lateral|side raise/.test(n)) return [['الدراع بيترفع لجنب.', 'The arm lifts out to the side.'], 'f'];
-    if (/front/.test(n)) return [['الدراع بيترفع لقدام.', 'The arm lifts forward.'], 's'];
-    if (/rear|reverse fly|face pull|pull apart/.test(n)) return [['الدراع بيرجع لورا في مستوى الكتف.', 'The arm moves back at shoulder height.'], 't'];
-    if (/rotation/.test(n)) return [['الدراع بيلف لبرّه أو لجوه.', 'The arm rotates outward or inward.'], 't'];
-    if (/shrug/.test(n)) return [['الكتف بيترفع لفوق.', 'The shoulder lifts upward.'], 'f'];
+    if (/lateral|side raise/.test(n)) return [['الذراع يُرفع لجنب.', 'The arm lifts out to the side.'], 'f'];
+    if (/front/.test(n)) return [['الذراع يُرفع للأمام.', 'The arm lifts forward.'], 's'];
+    if (/rear|reverse fly|face pull|pull apart/.test(n)) return [['الذراع يرجع للخلف في مستوى الكتف.', 'The arm moves back at shoulder height.'], 't'];
+    if (/rotation/.test(n)) return [['الذراع يلف للخارج أو للداخل.', 'The arm rotates outward or inward.'], 't'];
+    if (/shrug/.test(n)) return [['الكتف يُرفع للأعلى.', 'The shoulder lifts upward.'], 'f'];
     return null;
   }
-  if (m === 'chest' && /fly|flye|crossover|pec deck|butterfly/.test(n)) return [['الدراع بيقرّب ناحية الصدر والكوع ثابت.', 'The arm moves across towards the chest with a fixed elbow.'], 't'];
-  if (m === 'lats' && /pullover|straight-arm|straight arm/.test(n)) return [['الدراع بينزل من فوق والكوع شبه مفرود.', 'The arm moves down from overhead with a nearly straight elbow.'], 's'];
+  if (m === 'chest' && /fly|flye|crossover|pec deck|butterfly/.test(n)) return [['الذراع يقرّب ناحية الصدر والكوع ثابت.', 'The arm moves across towards the chest with a fixed elbow.'], 't'];
+  if (m === 'lats' && /pullover|straight-arm|straight arm/.test(n)) return [['الذراع ينزل من فوق والكوع شبه مفرود.', 'The arm moves down from overhead with a nearly straight elbow.'], 's'];
   if (m === 'quadriceps' && /extension|sissy/.test(n)) return [['الركبة بتتفرد.', 'The knee straightens.'], 's'];
-  if (m === 'hamstrings' && /curl/.test(n)) return [['الركبة بتتثني.', 'The knee bends.'], 's'];
-  if (m === 'calves') return /tibialis|toe raise/.test(n) ? [['مشط الرجل بيترفع لفوق.', 'The front of the foot lifts.'], 's'] : [['الكعب بيترفع والكاحل بيتمد.', 'The heel lifts as the ankle points.'], 's'];
+  if (m === 'hamstrings' && /curl/.test(n)) return [['الركبة تنثني.', 'The knee bends.'], 's'];
+  if (m === 'calves') return /tibialis|toe raise/.test(n) ? [['مشط الرجل يُرفع للأعلى.', 'The front of the foot lifts.'], 's'] : [['الكعب يُرفع والكاحل بيتمد.', 'The heel lifts as the ankle points.'], 's'];
   if (m === 'glutes' || m === 'abductors') {
     if (/abduct|clam|monster|lateral walk|side-lying leg raise|side lying/.test(n)) return [['الفخذ بيتبعد لجنب.', 'The thigh moves out to the side.'], 'f'];
-    if (/kickback|bridge|thrust/.test(n)) return [['الحوض بيتفرد (الفخذ بيرجع لورا).', 'The hip extends (the thigh moves back).'], 's'];
+    if (/kickback|bridge|thrust/.test(n)) return [['الحوض بيتفرد (الفخذ يرجع للخلف).', 'The hip extends (the thigh moves back).'], 's'];
     return m === 'abductors' ? [['الفخذ بيتبعد لجنب.', 'The thigh moves out to the side.'], 'f'] : null;
   }
-  if (m === 'adductors') return [['الفخذ بيقرّب ناحية الجسم.', 'The thigh moves in towards the body.'], 'f'];
-  if (m === 'forearms') return /reverse|extension/.test(n) ? [['الرسغ بيتفرد لورا.', 'The wrist bends back.'], 's'] : [['الرسغ بيتثني.', 'The wrist bends.'], 's'];
-  if (m === 'traps' && /shrug/.test(n)) return [['الكتف بيترفع لفوق.', 'The shoulder lifts upward.'], 'f'];
-  if (m === 'abdominals') return [['الجذع بيتثني لقدام.', 'The trunk bends forward.'], 's'];
-  if (m === 'neck') return [['الرقبة بتشتغل في اتجاه واحد أو ثابتة.', 'The neck works in one direction or holds still.'], 's'];
+  if (m === 'adductors') return [['الفخذ يقرّب ناحية الجسم.', 'The thigh moves in towards the body.'], 'f'];
+  if (m === 'forearms') return /reverse|extension/.test(n) ? [['الرسغ بيتفرد للخلف.', 'The wrist bends back.'], 's'] : [['الرسغ ينثني.', 'The wrist bends.'], 's'];
+  if (m === 'traps' && /shrug/.test(n)) return [['الكتف يُرفع للأعلى.', 'The shoulder lifts upward.'], 'f'];
+  if (m === 'abdominals') return [['الجذع ينثني للأمام.', 'The trunk bends forward.'], 's'];
+  if (m === 'neck') return [['الرقبة تعمل في اتجاه واحد أو ثابتة.', 'The neck works in one direction or holds still.'], 's'];
   return null;
 }
 
@@ -123,13 +123,13 @@ const FREE = ['barbell', 'dumbbell', 'kettlebells', 'plate', 'e-z curl bar', 'me
 
 function resistance(ex, pattern) {
   const e = (ex && ex.equipment) || '';
-  if (FREE.indexOf(e) !== -1) return ['الوزن بيشد لتحت دايمًا، فالصعوبة بتزيد كل ما الوزن يبعد أفقيًا عن المفصل.', 'The weight always pulls straight down, so it gets harder the further it is horizontally from the joint.'];
-  if (e === 'cable') return ['الكابل بيشد في اتجاهه هو، وأصعب نقطة لما الكابل يبقى عمودي على الجزء اللي بيتحرك. غيّر ارتفاع البكرة عشان تختار مكان الصعوبة.', 'The cable pulls along its own line, and it is hardest when the cable is perpendicular to the moving limb. Change the pulley height to choose where it is hardest.'];
-  if (e === 'bands' || e === 'mini band') return ['الأستك بيتقل كل ما يتمط، فالحركة بتبقى أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
-  if (e === 'machine' || e === 'smith machine') return ['الجهاز بيحدد مسار الحركة، فبتحتاج اتزان أقل وتقدر تركّز على العضلة. منحنى الصعوبة بيعتمد على تصميم الجهاز.', 'The machine sets the path, so you need less balance and can focus on the muscle. The resistance curve depends on the machine design.'];
+  if (FREE.indexOf(e) !== -1) return ['الوزن يشد للأسفل دايمًا، فالصعوبة تزيد كل ما الوزن يبعد أفقيًا عن المفصل.', 'The weight always pulls straight down, so it gets harder the further it is horizontally from the joint.'];
+  if (e === 'cable') return ['الكابل يشد في اتجاهه هو، وأصعب نقطة لما الكابل يبقى عمودي على الجزء اللي يتحرك. غيّر ارتفاع البكرة عشان تختار مكان الصعوبة.', 'The cable pulls along its own line, and it is hardest when the cable is perpendicular to the moving limb. Change the pulley height to choose where it is hardest.'];
+  if (e === 'bands' || e === 'mini band') return ['الأستك بيتقل كل ما يتمط، فالحركة تصبح أصعب في آخرها.', 'The band gets heavier as it stretches, so the movement is hardest at the end.'];
+  if (e === 'machine' || e === 'smith machine') return ['الجهاز يحدد مسار الحركة، فبتحتاج اتزان أقل وتقدر تركّز على العضلة. منحنى الصعوبة يعتمد على تصميم الجهاز.', 'The machine sets the path, so you need less balance and can focus on the muscle. The resistance curve depends on the machine design.'];
   if (e === 'body only' || e === 'pullup bar' || e === 'wall' || e === 'bench' || e === 'box' || e === 'step') {
     if (pattern === 'jump' || pattern === 'sprint') return ['وزن جسمك هو المقاومة، والصعوبة جاية من السرعة وقوة الصدمة.', 'Your body weight is the resistance; the challenge comes from speed and impact.'];
-    return ['وزن جسمك هو المقاومة. صعّبها بتغيير زاوية الجسم، أو رجل/إيد واحدة، أو نزول أبطأ.', 'Your body weight is the resistance. Make it harder by changing body angle, using one limb, or lowering more slowly.'];
+    return ['وزن جسمك هو المقاومة. صعّبها بتغيير زاوية الجسم، أو رجل/يد واحدة، أو نزول أبطأ.', 'Your body weight is the resistance. Make it harder by changing body angle, using one limb, or lowering more slowly.'];
   }
   return null;
 }
@@ -156,9 +156,9 @@ function hardPoint(ex, pattern) {
     if (/hip thrust|glute bridge/.test(n)) return ['فوق، لما الحوض يتفرد على الآخر.', 'At the top, with the hips fully extended.'];
     if (/preacher/.test(n)) return ['تحت، قرب ما الكوع يتفرد (العضلة مشدودة).', 'Near the bottom, as the elbow straightens (muscle stretched).'];
     if (/fly|flye/.test(n)) return ['تحت، والدراعين مفتوحين على الآخر.', 'At the bottom, with the arms wide.'];
-    return ['لما الجزء اللي بيتحرك (الدراع أو الساعد أو الرجل) يبقى موازي للأرض، لأن الوزن هنا في أبعد مسافة أفقية عن المفصل.', 'When the moving limb (arm, forearm or leg) is parallel to the floor, because the weight is then furthest horizontally from the joint.'];
+    return ['لما الجزء اللي يتحرك (الذراع أو الساعد أو الرجل) يبقى موازي للأرض، لأن الوزن هنا في أبعد مسافة أفقية عن المفصل.', 'When the moving limb (arm, forearm or leg) is parallel to the floor, because the weight is then furthest horizontally from the joint.'];
   }
-  if (e === 'cable') return ['لما الكابل يبقى عمودي على الجزء اللي بيتحرك.', 'When the cable is perpendicular to the moving limb.'];
+  if (e === 'cable') return ['لما الكابل يبقى عمودي على الجزء اللي يتحرك.', 'When the cable is perpendicular to the moving limb.'];
   if (e === 'bands' || e === 'mini band') return ['آخر الحركة، لما الأستك يتمط على الآخر.', 'At the end, when the band is most stretched.'];
   return null;
 }
