@@ -1112,5 +1112,6 @@ export const EXERCISE_WEBP = {
 "rt_band_face_pull":"gifs/banded-face-pull.webp",
 "rt_side_plank_from_knee":"gifs/kneeling-side-plank.webp",
 "rt_side_lying_open_book":"gifs/open-book-stretch.webp",
-"rt_towel_curl":"media-adam/ad_towel_scrunch.webp"
+"rt_towel_curl":"media-adam/ad_towel_scrunch.webp",
+"ek_step_up_single_leg_balance_with_bicep_curl_using_dumbbells":"gifs/dumbbell-step-up-with-curl.webp"
 };
