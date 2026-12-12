@@ -18150,7 +18150,9 @@ function bwScore(ex, sportTag, salt) {
   if (tags.indexOf('beginner_friendly') !== -1) score += 1;
   if ((ex.level || 2) <= 2) score += 1;
   if (ex.pattern === 'compound' || ex.pattern === 'push' || ex.pattern === 'pull' || ex.pattern === 'squat' || ex.pattern === 'hinge') score += 1;
-  if (libMediaUrl(ex) || (ex.images && ex.images.length)) score += 2;
+  /* صور ADAM المتحركة أولًا (نفس شخصية ADAM)، والرسمة البسيطة آخر اختيار */
+  if (EXERCISE_WEBP[ex.id]) score += 4;
+  else if (libMediaUrl(ex) || (ex.images && ex.images.length)) score += 0.5;
   return score + bwHash(ex.id + '|' + salt) * 2.5;
 }
 
@@ -32896,6 +32898,9 @@ async function injuryMapLoad() {
     onBack: injuryMapBack,
     onSubmit: injuryMapSubmit
   });
+  /* الخريطة ليها كارت خاص بيها، فنشيل كارت الشاشة عشان ما يبقاش كارت جوه كارت
+     وعشان قاعدة .card button ما تغيّرش شكل أزرارها */
+  if (injuryMapInstance) { injuryScreen.classList.remove('card'); injuryScreen.classList.add('inj-screen'); }
 }
 
 async function injuryMapAttach() {
