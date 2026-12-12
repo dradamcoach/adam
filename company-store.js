@@ -35,7 +35,7 @@ const TX = {
     f_desc: 'وصف قصير (اختياري)',
     cat_supplements: 'مكملات', cat_equipment: 'أدوات رياضية', cat_clothing: 'ملابس رياضية', cat_membership: 'اشتراك أو حصص', cat_other: 'أخرى',
     add: 'إضافة', saving: 'جارٍ الحفظ…',
-    shown: 'ظاهر للعملاء', hidden_lbl: 'مخفي', hide: 'إخفاء', show: 'إظهار', del: 'حذف', qr: 'رمز QR للطباعة',
+    shown: 'ظاهر للعملاء', hidden_lbl: 'مخفي', hide: 'إخفاء', show: 'إظهار', del: 'حذف', qr: 'رمز QR للطباعة', nut: 'القيم الغذائية',
     del_confirm: 'اضغط «حذف» مرة أخرى للتأكيد',
     need: 'أكمل الاسم والسعر والرابط',
     bad_url: 'الرابط يجب أن يبدأ بـ https://',
@@ -64,7 +64,7 @@ const TX = {
     f_desc: 'Short description (optional)',
     cat_supplements: 'Supplements', cat_equipment: 'Equipment', cat_clothing: 'Sportswear', cat_membership: 'Membership or classes', cat_other: 'Other',
     add: 'Add', saving: 'Saving…',
-    shown: 'Visible to clients', hidden_lbl: 'Hidden', hide: 'Hide', show: 'Show', del: 'Delete', qr: 'Print QR code',
+    shown: 'Visible to clients', hidden_lbl: 'Hidden', hide: 'Hide', show: 'Show', del: 'Delete', qr: 'Print QR code', nut: 'Nutrition facts',
     del_confirm: 'Press "Delete" again to confirm',
     need: 'Fill in the name, price and link',
     bad_url: 'The link must start with https://',
@@ -98,7 +98,7 @@ export function safeHttps(u) {
   try { return new URL(s).protocol === 'https:' ? s : ''; } catch (e) { return ''; }
 }
 
-const st = { company: null, products: [], form: {}, msg: '', linkMsg: '', busy: false, confirmDel: '', min: false };
+const st = { company: null, products: [], form: {}, msg: '', linkMsg: '', busy: false, confirmDel: '', min: false, nutOpen: '' };
 let me = '';
 let root = null;
 let fab = null;
@@ -119,12 +119,33 @@ function field(id, label, type, extra) {
 function productRow(p) {
   const on = p.active !== false;
   return '<div class="cs-item">' +
-    '<div class="cs-item-text"><b>' + esc(p.nameAr) + '</b><small>' + esc(companyCategoryName(p.category, lang())) + ' · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + ' · ' + esc(on ? T('shown') : T('hidden_lbl')) + '</small></div>' +
+    '<div class="cs-item-text"><b>' + esc(p.nameAr) + '</b><small>' + esc(companyCategoryName(p.category, lang())) + ' · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + ' · ' + esc(on ? T('shown') : T('hidden_lbl')) + nutText(p) + '</small></div>' +
     '<div class="cs-item-acts">' +
       '<button type="button" class="ci-opt" data-cs-act="toggle" data-id="' + esc(p.id) + '">' + esc(on ? T('hide') : T('show')) + '</button>' +
       '<button type="button" class="ci-opt" data-cs-act="qr" data-id="' + esc(p.id) + '">' + esc(T('qr')) + '</button>' +
+      '<button type="button" class="ci-opt" data-cs-act="nut" data-id="' + esc(p.id) + '">' + esc(T('nut')) + '</button>' +
       '<button type="button" class="ci-opt cs-del" data-cs-act="del" data-id="' + esc(p.id) + '">' + esc(T('del')) + '</button>' +
-    '</div></div>';
+    '</div>' +
+    (st.nutOpen === p.id ? '<div class="cs-nut" data-cs-nut="' + esc(p.id) + '"></div>' : '') +
+    '</div>';
+}
+
+function nutText(p) {
+  const s = window.ADAM_SCAN && window.ADAM_SCAN.nutritionSummary ? window.ADAM_SCAN.nutritionSummary(p) : '';
+  return s ? ' · ' + esc(s) : '';
+}
+
+function mountNut() {
+  if (!root || !st.nutOpen) return;
+  const host = root.querySelector('[data-cs-nut]');
+  const p = st.products.filter(function (x) { return x.id === st.nutOpen; })[0];
+  if (!host || !p || !(window.ADAM_SCAN && window.ADAM_SCAN.nutritionEditor)) return;
+  window.ADAM_SCAN.nutritionEditor(host, p, function (vals) {
+    return updateDoc(doc(db(), 'companyProducts', p.id), Object.assign({}, vals, { updatedAt: new Date().toISOString() }));
+  }, function () {
+    const small = host.parentNode && host.parentNode.querySelector('.cs-item-text small');
+    if (small) small.innerHTML = esc(companyCategoryName(p.category, lang())) + ' · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + ' · ' + esc(p.active !== false ? T('shown') : T('hidden_lbl')) + nutText(p);
+  });
 }
 
 function render() {
@@ -167,6 +188,7 @@ function render() {
         '<button type="button" class="at-link at-link-quiet" data-cs-act="min">' + esc(T('minimize')) + '</button>' +
       '</div>' +
     '</div>';
+  mountNut();
 }
 
 async function loadProducts() {
@@ -239,6 +261,12 @@ async function onClick(e) {
   if (a === 'savelink') { saveLink(); return; }
   const p = st.products.filter(function (x) { return x.id === id; })[0];
   if (!p) return;
+  if (a === 'nut') {
+    readForm();
+    st.nutOpen = st.nutOpen === id ? '' : id;
+    render();
+    return;
+  }
   if (a === 'qr') {
     if (window.ADAM_SCAN && window.ADAM_SCAN.printLabels) window.ADAM_SCAN.printLabels([{ kind: 'p', id: p.id, name: p.nameAr || '', sub: (Number(p.price) || 0) + ' ' + T('egp') }]);
     return;

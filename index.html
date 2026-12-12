@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="glass.css?v=2">
-  <link rel="stylesheet" href="account-type.css?v=3">
-  <link rel="stylesheet" href="adam-home.css?v=10">
+  <link rel="stylesheet" href="account-type.css?v=4">
+  <link rel="stylesheet" href="adam-home.css?v=12">
   <!-- V5 (beta): new tools. Each can be switched off in adam-features.js -->
   <link rel="stylesheet" href="adam-explore.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-tasks.css" media="print" onload="this.media='all'">
@@ -25,7 +25,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=81">
+  <link rel="modulepreload" href="app.js?v=84">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -224,7 +224,9 @@
       </div>
     </div>
 
-    <div class="welcome-provider-apply-section" id="place-apply-section">
+    <!-- مخفي مؤقتًا: زرار «سجّل مكانك» مش متوصّل بأي كود ولا بيبعت حاجة، ومكتوب بالعربي بس.
+         يرجع لما نوصّله ونترجمه -->
+    <div class="welcome-provider-apply-section hidden" id="place-apply-section">
       <h3 class="welcome-section-title" id="place-apply-title">هل لديك متجر أو صالة رياضية أو نادٍ؟</h3>
       <p class="welcome-lead-sub" id="place-apply-sub">سجّل مكانك وسنراجعه ونُظهره في «استكشف ADAM»</p>
       <button type="button" class="secondary reveal-btn" id="place-reveal-btn">سجّل مكانك</button>
@@ -2672,7 +2674,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=81"></script>
+  <script type="module" src="app.js?v=84"></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=2"></script>
@@ -2681,10 +2683,13 @@
   <script src="adam-tasks.js?v=4"></script>
   <script src="adam-v5.js?v=2"></script>
   <script src="adam-print.js?v=2"></script>
-  <script src="adam-home.js?v=21"></script>
+  <script src="adam-shopping.js?v=2"></script>
+  <script src="adam-restaurants.js?v=1" defer></script>
+  <script src="adam-home.js?v=25"></script>
   <script src="squad-pro.js?v=2" defer></script>
   <script src="adam-health-sync.js?v=2" defer></script>
-  <script type="module" src="adam-scan.js?v=1"></script>
+  <script type="module" src="adam-scan.js?v=5"></script>
+  <script type="module" src="adam-gympass.js?v=1"></script>
   <script type="module" src="adam-plate.js?v=1"></script>
 </body>
 </html>
