@@ -8,7 +8,7 @@ import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-progr
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
 import { intakeBits } from './client-intake.js?v=2';
-import { companyCategoryName, safeHttps } from './company-store.js?v=3';
+import { companyCategoryName, safeHttps } from './company-store.js?v=4';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -33329,7 +33329,27 @@ async function loadStoreProductsAdmin() {
       }
     });
     btnRow.appendChild(qrBtn);
+    const nutBtn = document.createElement('button');
+    nutBtn.type = 'button';
+    nutBtn.className = 'secondary';
+    nutBtn.textContent = lang === 'ar' ? 'القيم الغذائية' : 'Nutrition facts';
+    btnRow.appendChild(nutBtn);
     card.appendChild(btnRow);
+    const nutHost = document.createElement('div');
+    card.appendChild(nutHost);
+    const nutSum = window.ADAM_SCAN && window.ADAM_SCAN.nutritionSummary ? window.ADAM_SCAN.nutritionSummary(product) : '';
+    if (nutSum) meta.textContent = storeCategoryName(product.category) + ' · ' + nutSum;
+    nutBtn.addEventListener('click', function () {
+      if (nutHost.firstChild) { nutHost.innerHTML = ''; return; }
+      if (!(window.ADAM_SCAN && window.ADAM_SCAN.nutritionEditor)) return;
+      window.ADAM_SCAN.nutritionEditor(nutHost, product, function (vals) {
+        return updateDoc(doc(db, 'storeProducts', product.id), vals);
+      }, function () {
+        storeProductsLoaded = false;
+        const sum = window.ADAM_SCAN.nutritionSummary(product);
+        meta.textContent = storeCategoryName(product.category) + (sum ? ' · ' + sum : '');
+      });
+    });
 
     const rowMessage = document.createElement('p');
     rowMessage.className = 'message';
