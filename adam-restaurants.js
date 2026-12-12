@@ -30,6 +30,13 @@
     sbarro: { kind: 'brand', ar: 'قيم سبارو المنشورة في أمريكا (2022)', en: 'Sbarro’s published values (US, 2022)', url: 'https://sbarro.com/wp-content/uploads/2022/10/Sbarro-Nutrition-and-Allergen-Info-10.12.22.pdf' },
     tgif: { kind: 'brand', ar: 'قيم تي جي آي فرايدايز المنشورة في أمريكا (فبراير 2026)', en: 'TGI Fridays’ published values (US, February 2026)', url: 'https://tgifridays.com/wp-content/uploads/2026/02/TGI-Fridays-SYSTEM-ANI-Document-Q1-2026-Rollout-post-02.17.2027v1.pdf' },
     dunkin: { kind: 'brand', ar: 'قيم دانكن المنشورة في أمريكا (نوفمبر 2026)', en: 'Dunkin’s published values (US, November 2026)', url: 'https://www.dunkindonuts.com/nutrition/' },
+    texas: { kind: 'brand', ar: 'قيم تكساس تشيكن المنشورة في ماليزيا (سوق حلال)', en: 'Texas Chicken’s published values (Malaysia, halal market)', url: 'https://malaysia.texaschicken.com/nutritionalinformation.pdf' },
+    calories: { kind: 'eg', ar: 'قائمة كالوريز الرسمية في مصر', en: 'Calories’ official Egypt menu', url: 'https://www.calories-eg.com/menu/' },
+    cbtl: { kind: 'brand', ar: 'دليل مشروبات كوفي بين المنشور في قطر', en: 'Coffee Bean & Tea Leaf’s published drinks guide (Qatar)', url: 'https://coffeebean.qa/wp-content/uploads/2023/11/21COR_NutritionGuide_Beverage_Digital_v1.pdf' },
+    cinnabon: { kind: 'brand', ar: 'قيم سينابون المنشورة في قبرص', en: 'Cinnabon’s published values (Cyprus)', url: 'https://cinnaboncyprus.com/wp-content/uploads/2018/10/nutrition.pdf' },
+    krispy: { kind: 'brand', ar: 'قيم كريسبي كريم المنشورة في بريطانيا (2025)', en: 'Krispy Kreme’s published values (UK, 2025)', url: 'https://www.krispykreme.co.uk/media/wysiwyg/Allergens/2025_Allergen_Nutrition_Book_281125_UK__Christmas_v2_.pdf' },
+    baskin: { kind: 'brand', ar: 'قيم باسكن روبنز المنشورة في أمريكا', en: 'Baskin-Robbins’ published values (US)', url: 'https://www.baskinrobbins.com/content/dam/br/pdf/BRNutrition.pdf' },
+    label: { kind: 'label', ar: 'بيانات العبوات على صفحات المنتجات في كارفور مصر، ومن Open Food Facts لما لا تعرضه كارفور', en: 'Pack data on Carrefour Egypt product pages, and Open Food Facts where Carrefour shows none', url: 'https://www.carrefouregypt.com/' },
     est: { kind: 'est', ar: 'تقدير من ADAM محسوب من مكونات الحصة المعتادة', en: 'ADAM estimate, calculated from the usual portion’s ingredients', url: '' }
   };
 
@@ -220,7 +227,38 @@
       }
     },
     {
-      id: 'starbucks', type: 'chain', src: 'starbucks', q: 'Starbucks', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      id: 'texas', type: 'chain', src: 'texas', q: 'Texas Chicken',
+      name: ['تكساس تشيكن', 'Texas Chicken'],
+      i: {
+        breast: { n: ['صدر أوريجينال (قطعة)', 'Original Recipe breast (1 piece)'], k: 387, p: 45, c: 16.1, f: 15.7, g: 185 },
+        thigh: { n: ['ورك أوريجينال (قطعة)', 'Original Recipe thigh (1 piece)'], k: 370, p: 29.5, c: 10.5, f: 23.3, g: 138 },
+        mashr: { n: ['بطاطس مهروسة صغيرة', 'Mashed potatoes, regular'], k: 48, p: 1, c: 9.9, f: 0.6, g: 83 },
+        mashl: { n: ['بطاطس مهروسة كبيرة', 'Mashed potatoes, large'], k: 200, p: 4.1, c: 41.1, f: 2.4, g: 345 },
+        rice: { n: ['أرز متبّل', 'Flavored rice'], k: 312, p: 5.8, c: 58.6, f: 6, g: 177 }
+      },
+      o: {
+        cut: { items: [['breast', 1], ['mashr', 1]], tip: ['اطلب الصدر دائمًا، ففيه أكبر قدر من البروتين لسعراته. اترك البسكويت (199 سعرة) واشرب مشروبًا بلا سكر.', 'Always ask for the breast: it has the most protein for its calories. Skip the biscuit (199 kcal) and drink a sugar-free drink.'] },
+        bal: { items: [['breast', 1], ['mashl', 1]], tip: ['البطاطس المهروسة الكبيرة بدل المقلية توفر الدهون، فالمقلية الصغيرة وحدها 222 سعرة و13 جم دهون.', 'Large mash instead of fries saves fat; small fries alone are 222 kcal and 13 g fat.'] },
+        bulk: { items: [['breast', 1], ['thigh', 1], ['rice', 1]], tip: ['الأرز أنظف مصدر كارب هنا. اترك الصدر الحار، ففيه 461 سعرة ودهون أكثر.', 'Rice is the cleanest carb side here. Skip the spicy breast, which has 461 kcal and more fat.'] }
+      }
+    },
+    {
+      id: 'calories', type: 'chain', src: 'calories', q: 'Calories restaurant',
+      name: ['كالوريز', 'Calories'],
+      ex: ['وجبات صحية بقيم منشورة', 'Healthy meals with published values'],
+      i: {
+        salad: { n: ['سوبر تشيكن سيزر سلاد', 'Super Chicken Caesar Salad'], k: 350, p: 46, c: 15, f: 12, g: 350 },
+        mush: { n: ['وجبة دجاج بالمشروم (أرز بسمتي وخضار)', 'Chicken Mushroom Meal (basmati rice and vegetables)'], k: 599, p: 43, c: 83, f: 10, g: 450 },
+        double: { n: ['وجبة دجاج مشوي مضاعف عالية البروتين', 'High Protein Double Grilled Chicken Meal'], k: 583, p: 70, c: 51, f: 10, g: 450 }
+      },
+      o: {
+        cut: { items: [['salad', 1]], tip: ['سلطة غنية بالبروتين وقليلة الكارب. اشرب معها مشروبًا بلا سكر.', 'A high-protein, low-carb salad. Drink something sugar-free with it.'] },
+        bal: { items: [['mush', 1]], tip: ['وجبة كاملة بكارب من الأرز ودهون قليلة.', 'A full meal with carbs from rice and little fat.'] },
+        bulk: { items: [['double', 1], ['salad', 1]], tip: ['بروتين عالٍ جدًا ودهون قليلة، ومناسبة بعد التمرين.', 'Very high protein with little fat, good after training.'] }
+      }
+    },
+    {
+      id: 'starbucks', type: 'cafe', src: 'starbucks', q: 'Starbucks', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
       name: ['ستاربكس', 'Starbucks'],
       i: {
         wrap: { n: ['راب سبانخ وفيتا وبياض بيض', 'Spinach, feta & egg white wrap'], k: 290, p: 20, c: 34, f: 8, g: 159 },
@@ -237,7 +275,7 @@
       }
     },
     {
-      id: 'costa', type: 'chain', src: 'costa', q: 'Costa Coffee', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      id: 'costa', type: 'cafe', src: 'costa', q: 'Costa Coffee', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
       name: ['كوستا', 'Costa Coffee'],
       i: {
         fajita: { n: ['راب فاهيتا دجاج', 'Chicken fajita wrap'], k: 407, p: 23, c: 49, f: 13, g: 187 },
@@ -251,7 +289,7 @@
       }
     },
     {
-      id: 'dunkin', type: 'chain', src: 'dunkin', q: 'Dunkin', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      id: 'dunkin', type: 'cafe', src: 'dunkin', q: 'Dunkin', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
       name: ['دانكن', 'Dunkin’'],
       i: {
         wrap: { n: ['ويك أب راب بالتركي سوسيج', 'Turkey sausage wake-up wrap'], k: 230, p: 11, c: 15, f: 15, g: 100 },
@@ -262,6 +300,63 @@
         cut: { items: [['wrap', 1], ['latte', 1]], tip: ['اللاتيه الكبير بالحليب خالي الدسم يعطي 12 جرامًا بروتين بلا دهون. اطلبه بلا سكر.', 'A large skim latte gives 12 g protein and no fat. Order it without sugar.'] },
         bal: { items: [['sand', 1], ['latte', 1]], tip: ['الإنجلش مافن أقل سعرات ودهونًا من الكرواسون والبيجل.', 'An English muffin has fewer calories and less fat than a croissant or bagel.'] },
         bulk: { items: [['sand', 1], ['wrap', 1], ['latte', 1]], tip: ['اترك الدوناتس، فكل قطعة تضيف 250 إلى 400 سعرة ببروتين قليل.', 'Skip donuts: each adds 250 to 400 kcal with little protein.'] }
+      }
+    },
+    {
+      id: 'cbtl', type: 'cafe', src: 'cbtl', q: 'Coffee Bean & Tea Leaf',
+      name: ['كوفي بين آند تي ليف', 'Coffee Bean & Tea Leaf'],
+      ex: ['مشروبات فقط', 'Drinks only'],
+      i: {
+        cold: { n: ['كولد برو لاتيه (12 أونصة)', 'Cold Brew Latte (12 oz)'], k: 60, p: 5, c: 9, f: 0, g: 355 },
+        latte16: { n: ['كافيه لاتيه (16 أونصة)', 'Café Latte (16 oz)'], k: 280, p: 14, c: 23, f: 15, g: 473 },
+        latte20: { n: ['كافيه لاتيه (20 أونصة)', 'Café Latte (20 oz)'], k: 340, p: 18, c: 28, f: 18, g: 591 }
+      },
+      o: {
+        cut: { items: [['cold', 1]], tip: ['أو أمريكانو بأي حجم (5 إلى 10 سعرات). بلا شراب سكري.', 'Or an Americano in any size (5 to 10 kcal). No syrup.'] },
+        bal: { items: [['latte16', 1]], tip: ['اطلبه بحليب خالي الدسم لتقل الدهون كثيرًا، فالقيم هنا بالحليب العادي.', 'Ask for skim milk to cut most of the fat; these values use regular milk.'] },
+        bulk: { items: [['latte20', 1]], tip: ['مشروب مع وجبة، لا بديل عنها. بلا شراب سكري.', 'A drink alongside a meal, not instead of one. No syrup.'] }
+      }
+    },
+    {
+      id: 'cinnabon', type: 'cafe', src: 'cinnabon', q: 'Cinnabon', treat: true, 
+      name: ['سينابون', 'Cinnabon'],
+      i: {
+        mini: { n: ['مينيبون', 'Minibon'], k: 318, p: 5, c: 46, f: 14, g: 88 },
+        classic: { n: ['سينابون كلاسيك', 'Classic Cinnabon'], k: 722, p: 11, c: 104, f: 30, g: 220 },
+        coffee: { n: ['قهوة سادة (12 أونصة)', 'Black coffee (12 oz)'], k: 5, p: 0, c: 0, f: 0, g: 355 },
+        milk: { n: ['حليب خالي الدسم (12 أونصة)', 'Skim milk (12 oz)'], k: 120, p: 12, c: 17, f: 0, g: 355 }
+      },
+      o: {
+        cut: { items: [['mini', 1], ['coffee', 1]], tip: ['في التنشيف اكتفِ بالمينيبون، وخذ البروتين من باقي يومك.', 'On a cut keep to the Minibon and get your protein from the rest of the day.'] },
+        bal: { items: [['mini', 1], ['milk', 1]], tip: ['الحليب يضيف بعض البروتين. اترك كوب الكريمة الإضافي (210 سعرات).', 'The milk adds some protein. Skip the extra frosting cup (210 kcal).'] },
+        bulk: { items: [['classic', 1], ['milk', 1]], tip: ['سعرات عالية وبروتين قليل، فاجعلها مكافأة لا وجبة يومية.', 'High calories and little protein, so keep it as a treat, not a daily meal.'] }
+      }
+    },
+    {
+      id: 'krispy', type: 'cafe', src: 'krispy', q: 'Krispy Kreme', treat: true, 
+      name: ['كريسبي كريم', 'Krispy Kreme'],
+      i: {
+        mini: { n: ['ميني أوريجينال جليزد', 'Mini Original Glazed'], k: 100, p: 1.6, c: 14, f: 4.1, g: 26 },
+        orig: { n: ['أوريجينال جليزد', 'Original Glazed'], k: 195, p: 3, c: 27, f: 7.9, g: 51 }
+      },
+      o: {
+        cut: { items: [['mini', 1]], tip: ['قطعة صغيرة واحدة تكفي لو اشتهيتها.', 'One mini is enough if you have a craving.'] },
+        bal: { items: [['orig', 1]], tip: ['الأوريجينال أخف دونات كاملة الحجم، والمحشوة والمغطاة بين 255 و385 سعرة.', 'The Original Glazed is the lightest full-size doughnut; filled and topped ones run 255 to 385 kcal.'] },
+        bulk: { items: [['orig', 2]], tip: ['بروتين قليل جدًا، فاجعلها إضافة لا وجبة.', 'Very little protein, so make it an extra, not a meal.'] }
+      }
+    },
+    {
+      id: 'baskin', type: 'cafe', src: 'baskin', q: 'Baskin Robbins', treat: true, 
+      name: ['باسكن روبنز', 'Baskin-Robbins'],
+      i: {
+        sherbet: { n: ['شربات قوس قزح (كرة صغيرة في كوب)', 'Rainbow Sherbet (small scoop, cup)'], k: 100, p: 1, c: 22, f: 1.5, g: 71 },
+        jamoca: { n: ['جاموكا (كرة عادية في كوب)', 'Jamoca (regular scoop, cup)'], k: 220, p: 5, c: 21, f: 13, g: 113 },
+        mousse: { n: ['شوكولاتة موس رويال (كرة عادية في كوب)', 'Chocolate Mousse Royale (regular scoop, cup)'], k: 310, p: 5, c: 35, f: 17, g: 113 }
+      },
+      o: {
+        cut: { items: [['sherbet', 1]], tip: ['اطلبها في كوب لا في بسكويت، واترك الميلك شيك.', 'Ask for a cup, not a cone, and skip the shakes.'] },
+        bal: { items: [['jamoca', 1]], tip: ['كرة واحدة في كوب. الميلك شيك الصغير وحده أعلى بكثير.', 'One scoop in a cup. A small shake alone is far higher.'] },
+        bulk: { items: [['mousse', 1]], tip: ['حلوى للمتعة لا للبروتين، فأكمل بروتينك من وجبتك.', 'A treat for enjoyment, not protein; get your protein from your meal.'] }
       }
     },
     {
@@ -379,6 +474,61 @@
         bal: { items: [['fish', 1], ['rice', 1], ['salad', 1]], tip: ['وجبة متوازنة: بروتين عالٍ وكارب من الأرز.', 'A balanced meal: high protein with carbs from the rice.'] },
         bulk: { items: [['fish', 1], ['shrimp', 1], ['rice', 1], ['tahina', 1]], tip: ['بروتين عالٍ جدًا، ومناسبة بعد التمرين.', 'Very high in protein and good after training.'] }
       }
+    },
+    {
+      id: 'shop_bf', type: 'shop', src: 'label', q: 'supermarket',
+      name: ['فطور من السوبر ماركت', 'Supermarket breakfast'],
+      ex: ['منتجات موجودة في كارفور وغيره', 'Products sold at Carrefour and others'],
+      i: {
+        hipro: { n: ['زبادي يوناني دانون هاي برو سادة (200 جم)', 'Danone HiPRO plain Greek yogurt (200 g)'], k: 118, p: 18, c: 9.7, f: 0.8, g: 200 },
+        halo: { n: ['قرص أرز هالو (7 جم)', 'Halo rice cake (7 g)'], k: 27, p: 0.5, c: 5.7, f: 0.2, g: 7 },
+        oats60: { n: ['شوفان كويكر (60 جم)', 'Quaker oats (60 g)'], k: 235.5, p: 7.8, c: 39.4, f: 4.8, g: 60 },
+        oats100: { n: ['شوفان كويكر (100 جم)', 'Quaker oats (100 g)'], k: 392.5, p: 13, c: 65.7, f: 8, g: 100 },
+        milk250: { n: ['حليب ذا ملك مان خالي الدسم (250 مل)', 'The Milk Man skimmed milk (250 ml)'], k: 92, p: 7.5, c: 12.2, f: 1.2, g: 250 },
+        milk400: { n: ['حليب ذا ملك مان خالي الدسم (400 مل)', 'The Milk Man skimmed milk (400 ml)'], k: 148, p: 12, c: 19.6, f: 2, g: 400 },
+        hvan: { n: ['مشروب زبادي دانون هاي برو بالفانيليا (260 جم)', 'Danone HiPRO vanilla yogurt drink (260 g)'], k: 187, p: 20.4, c: 17.6, f: 3.9, g: 260 },
+        linohp: { n: ['زبدة فول سوداني لينو عالية البروتين (32 جم)', 'Lino High Protein peanut butter (32 g)'], k: 170, p: 11, c: 9, f: 11, g: 32 }
+      },
+      o: {
+        cut: { items: [['hipro', 1], ['halo', 3]], tip: ['زبادي عالي البروتين مع قرمشة قليلة السعرات. أضف فاكهة صغيرة لو أردت.', 'High-protein yogurt with a low-calorie crunch. Add a small fruit if you like.'] },
+        bal: { items: [['oats60', 1], ['milk250', 1], ['hvan', 1]], tip: ['اطبخ الشوفان بالحليب، واشرب الزبادي بجانبه.', 'Cook the oats in the milk and drink the yogurt drink alongside.'] },
+        bulk: { items: [['oats100', 1], ['milk400', 1], ['linohp', 1], ['hvan', 1]], tip: ['فطور كبير ومناسب لأيام التمرين.', 'A big breakfast, good for training days.'] }
+      }
+    },
+    {
+      id: 'shop_lunch', type: 'shop', src: 'label', q: 'supermarket',
+      name: ['غداء سريع من السوبر ماركت', 'Quick supermarket lunch'],
+      ex: ['بلا طبخ أو بطبخ قليل', 'No cooking or very little'],
+      i: {
+        tuna: { n: ['تونة صن شاين دايت (100 جم)', 'Sunshine Diet tuna (100 g)'], k: 103, p: 23, c: 1, f: 0, g: 100 },
+        toast: { n: ['توست ريتش بيك قمح كامل بلا سكر (شريحتان، 50 جم)', 'Rich Bake whole-wheat sugar-free toast (2 slices, 50 g)'], k: 108, p: 6.2, c: 23.2, f: 0.5, g: 50 },
+        temry: { n: ['فيليه دجاج تمري متبّل بالشواء (100 جم)', 'Temry BBQ marinated chicken fillet (100 g)'], k: 132, p: 18.3, c: 0, f: 6.6, g: 100 },
+        avanti: { n: ['جبن قريش أفانتي (150 جم)', 'Avanti cottage cheese (150 g)'], k: 132, p: 20.2, c: 6, f: 3, g: 150 }
+      },
+      o: {
+        cut: { items: [['tuna', 1], ['toast', 1]], tip: ['ساندويتش تونة سريع. أضف خضارًا كما تشاء، فسعراتها قليلة.', 'A quick tuna sandwich. Add as many vegetables as you like; they are low in calories.'] },
+        bal: { items: [['temry', 2], ['toast', 2]], tip: ['سخّن الفيليه في المقلاة بلا زيت، واصنع منه ساندويتشين.', 'Heat the fillet in a pan without oil and make two sandwiches.'] },
+        bulk: { items: [['temry', 3], ['toast', 3], ['avanti', 1]], tip: ['بروتين عالٍ جدًا، ومناسب بعد التمرين.', 'Very high protein, good after training.'] }
+      }
+    },
+    {
+      id: 'shop_snack', type: 'shop', src: 'label', q: 'supermarket',
+      name: ['سناك من السوبر ماركت', 'Supermarket snack'],
+      ex: ['للطريق أو بين الوجبات', 'On the go or between meals'],
+      i: {
+        asdekaa: { n: ['جبن قريش الأصدقاء (150 جم)', 'Al Asdekaa cottage cheese (150 g)'], k: 88, p: 18, c: 3.4, f: 0.3, g: 150 },
+        halo: { n: ['قرص أرز هالو (7 جم)', 'Halo rice cake (7 g)'], k: 27, p: 0.5, c: 5.7, f: 0.2, g: 7 },
+        gh: { n: ['بار بروتين جود هابيتس بوست (60 جم)', 'The Good Habits Boost protein bar (60 g)'], k: 215, p: 18, c: 21, f: 6.5, g: 60 },
+        hipro: { n: ['زبادي يوناني دانون هاي برو سادة (200 جم)', 'Danone HiPRO plain Greek yogurt (200 g)'], k: 118, p: 18, c: 9.7, f: 0.8, g: 200 },
+        zero: { n: ['بار بروتين زيرو لين (70 جم)', 'Zero Lean protein bar (70 g)'], k: 229, p: 24, c: 28.5, f: 5, g: 70 },
+        hvan: { n: ['مشروب زبادي دانون هاي برو بالفانيليا (260 جم)', 'Danone HiPRO vanilla yogurt drink (260 g)'], k: 187, p: 20.4, c: 17.6, f: 3.9, g: 260 },
+        linolf: { n: ['زبدة فول سوداني لينو قليلة الدسم (32 جم)', 'Lino Less Fat peanut butter (32 g)'], k: 190, p: 7, c: 14, f: 12, g: 32 }
+      },
+      o: {
+        cut: { items: [['asdekaa', 1], ['halo', 2]], tip: ['سناك عالي البروتين بأقل من 150 سعرة.', 'A high-protein snack under 150 kcal.'] },
+        bal: { items: [['gh', 1], ['hipro', 1], ['halo', 4]], tip: ['مناسب للطريق أو العمل، ويغني عن وجبة صغيرة.', 'Good for the road or work, and can replace a small meal.'] },
+        bulk: { items: [['zero', 2], ['hvan', 1], ['linolf', 1], ['halo', 4]], tip: ['قسّمها على اليوم بين الوجبات لتزيد سعراتك وبروتينك.', 'Spread it across the day between meals to raise your calories and protein.'] }
+      }
     }
   ];
 
@@ -386,7 +536,7 @@
   var TX = {
     ar: {
       title: 'مطاعم مصر: أفضل طلب لهدفك',
-      sub: 'اختر هدفك، ثم المطعم، لترى الطلب المقترح وقيمه.',
+      sub: 'اختر هدفك، ثم المطعم أو الكافيه أو السوبر ماركت، لترى الطلب المقترح وقيمه.',
       tile: 'مطاعم مصر',
       open_btn: 'من مطعم',
       cut: 'تنشيف', bal: 'متوازن', bulk: 'بناء عضلات',
@@ -395,6 +545,11 @@
       bulk_d: 'سعرات وبروتين أعلى، ويفضَّل بعد التمرين.',
       chains: 'سلاسل المطاعم',
       egypt: 'الأكل المصري',
+      cafes: 'الكافيهات والحلويات',
+      shops: 'منتجات السوبر ماركت',
+      badge_label: 'من بيانات العبوة',
+      note_label: 'القيم من بيانات العبوة كما تعرضها صفحة المنتج، وقد يغيّر المصنع الوصفة، فراجع العبوة نفسها.',
+      treat: 'حلوى للمتعة وليست وجبة، فاجعلها مرة في الأسبوع واحسبها من سعرات يومك.',
       order: 'الطلب المقترح',
       total: 'الإجمالي',
       kcal: 'سعرة', p: 'بروتين', c: 'كارب', f: 'دهون', g: 'جم',
@@ -418,7 +573,7 @@
     },
     en: {
       title: 'Egypt restaurants: the best order for your goal',
-      sub: 'Pick your goal, then a restaurant, to see the suggested order and its values.',
+      sub: 'Pick your goal, then a restaurant, cafe or supermarket, to see the suggested order and its values.',
       tile: 'Egypt restaurants',
       open_btn: 'From a restaurant',
       cut: 'Cutting', bal: 'Balanced', bulk: 'Muscle gain',
@@ -427,6 +582,11 @@
       bulk_d: 'More calories and protein, best after training.',
       chains: 'Restaurant chains',
       egypt: 'Egyptian food',
+      cafes: 'Cafes and sweets',
+      shops: 'Supermarket products',
+      badge_label: 'From the pack',
+      note_label: 'Values come from the pack data on the product page; the maker may change the recipe, so check the pack itself.',
+      treat: 'A treat for enjoyment, not a meal: have it about once a week and count it in your day’s calories.',
       order: 'Suggested order',
       total: 'Total',
       kcal: 'kcal', p: 'Protein', c: 'Carbs', f: 'Fat', g: 'g',
@@ -514,6 +674,7 @@
       '#adam-rest .ar-r .ar-kc{display:block;font-size:13px;margin-top:6px;color:var(--brand,#22c55e)}',
       '#adam-rest .ar-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.14));opacity:.85;margin-top:4px}',
       '#adam-rest .ar-badge.est{border-color:rgba(255,159,67,.6);color:#ffb26b}',
+      '#adam-rest .ar-badge.label{border-color:rgba(96,165,250,.6);color:#93c5fd}',
       '#adam-rest .ar-badge.eg{border-color:rgba(34,197,94,.6);color:var(--brand,#22c55e)}',
       '#adam-rest .ar-card{border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;padding:12px;margin-top:10px;background:rgba(255,255,255,.03)}',
       '#adam-rest .ar-card h3{margin:0 0 8px;font-size:15px}',
@@ -601,10 +762,14 @@
     }
     var chains = R.filter(function (r) { return r.type === 'chain'; }).map(card).join('');
     var eg = R.filter(function (r) { return r.type === 'eg'; }).map(card).join('');
+    var cafes = R.filter(function (r) { return r.type === 'cafe'; }).map(card).join('');
+    var shops = R.filter(function (r) { return r.type === 'shop'; }).map(card).join('');
     var r = shell(T('title'),
       '<p class="ar-sub">' + esc(T('sub')) + '</p>' + goalBar(goal) +
       '<div class="ar-sec">' + esc(T('chains')) + '</div><div class="ar-list">' + chains + '</div>' +
       '<div class="ar-sec">' + esc(T('egypt')) + '</div><div class="ar-list">' + eg + '</div>' +
+      '<div class="ar-sec">' + esc(T('cafes')) + '</div><div class="ar-list">' + cafes + '</div>' +
+      '<div class="ar-sec">' + esc(T('shops')) + '</div><div class="ar-list">' + shops + '</div>' +
       '<div class="ar-foot">' + esc(T('foot')) + '</div>', false);
     bindGoals(r, renderList);
     Array.prototype.forEach.call(r.querySelectorAll('[data-r]'), function (b) {
@@ -635,14 +800,15 @@
       return '<div class="ar-it"><span>' + esc(nm) + '<small>' + r1(x.p * q) + esc(T('g')) + ' ' + esc(T('p')) + ' · ' + r1(x.c * q) + esc(T('g')) + ' ' + esc(T('c')) + ' · ' + r1(x.f * q) + esc(T('g')) + ' ' + esc(T('f')) + '</small></span><span>' + r0(x.k * q) + ' ' + esc(T('kcal')) + '</span></div>';
     }).join('');
     var src = SRC[rs.src];
-    var note = src.kind === 'brand' ? T('note_brand') : (src.kind === 'est' ? T('note_est') : '');
+    var note = src.kind === 'brand' ? T('note_brand') : (src.kind === 'est' ? T('note_est') : (src.kind === 'label' ? T('note_label') : ''));
     var link = src.url ? ' <a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(T('src_open')) + '</a>' : '';
     var r = shell(rs.name[l],
       goalBar(goal) +
       '<div class="ar-card"><h3>' + esc(T('order')) + ' · ' + esc(T(goal)) + '</h3>' + items +
       '<div class="ar-mac"><div><b>' + r0(t.k) + '</b>' + esc(T('kcal')) + '</div><div><b>' + r0(t.p) + '</b>' + esc(T('p')) + '</div><div><b>' + r0(t.c) + '</b>' + esc(T('c')) + '</div><div><b>' + r0(t.f) + '</b>' + esc(T('f')) + '</div></div>' +
       '<div class="ar-tip"><b>' + esc(T('tip')) + ':</b> ' + esc(ord.tip[l]) + '</div>' +
-      (rs.warn ? '<div class="ar-warn">' + esc(rs.warn[l]) + '</div>' : '') + '</div>' +
+      (rs.warn ? '<div class="ar-warn">' + esc(rs.warn[l]) + '</div>' : '') +
+      (rs.treat ? '<div class="ar-warn">' + esc(T('treat')) + '</div>' : '') + '</div>' +
       '<a class="ar-near" href="' + esc(mapUrl(rs)) + '" target="_blank" rel="noopener noreferrer">' + esc(T('near')) + '</a><div class="ar-near-d">' + esc(T('near_d')) + '</div>' +
       mealSelect() +
       '<button type="button" class="ar-btn" data-ar="log">' + esc(T('log')) + '</button><div class="ar-msg" data-ar="msg"></div>' +
