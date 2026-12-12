@@ -307,6 +307,7 @@ function css() {
     '#adam-scan .as-card{border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;padding:12px;margin-top:10px;background:rgba(255,255,255,.03)}',
     '#adam-scan .as-card h3{margin:0 0 4px;font-size:16px}',
     '#adam-scan .as-kicker{font-size:12px;color:var(--brand,#22c55e);margin-bottom:4px}',
+    '#adam-scan .as-hero{display:block;width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:14px;margin:0 0 10px;background:#0b1214}',
     '#adam-scan .as-img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#000}',
     '#adam-scan .as-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}',
     '#adam-scan .as-mac div{text-align:center;border-radius:10px;background:rgba(255,255,255,.05);padding:6px 2px;font-size:12px}',
@@ -334,6 +335,14 @@ function css() {
 }
 
 const ICON_SCAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
+
+/* صور ADAM التوضيحية (media-adam/scan) */
+const ART = {
+  food: 'media-adam/scan/food-barcode.webp',
+  box: 'media-adam/scan/meal-box-qr.webp',
+  machine: 'media-adam/scan/gym-machine-qr.webp'
+};
+function hero(key) { return '<img class="as-hero" alt="" loading="lazy" decoding="async" src="' + ART[key] + '">'; }
 
 let root = null;
 let stream = null;
@@ -452,6 +461,7 @@ async function open(opts) {
   } catch (e) {
     stopCamera();
     const cam = body.querySelector('.as-cam');
+    if (cam) cam.insertAdjacentHTML('afterend', hero('food'));
     if (cam) cam.remove();
     body.querySelector('[data-as="hint"]').textContent = T('no_camera');
   }
@@ -719,6 +729,7 @@ function adamMeal(body, q) {
   if (k <= 0) throw new Error('gone');
   body.innerHTML =
     '<div class="as-card">' +
+      hero('box') +
       '<div class="as-kicker">' + esc(T('meal_box')) + '</div>' +
       '<h3>' + esc(name) + '</h3>' +
       '<div class="as-hint">' + r0(g) + ' ' + esc(T('g')) + '</div>' +
@@ -773,6 +784,7 @@ async function adamMachine(body, libId) {
   const draw = function (note) {
     body.innerHTML =
       '<div class="as-card">' +
+        hero('machine') +
         '<div class="as-kicker">' + esc(T('machine')) + '</div>' +
         '<h3>' + esc(ex.name) + '</h3>' +
         '<div class="as-row"><button type="button" class="as-btn" data-as="watch">' + esc(T('watch')) + '</button></div>' +
@@ -873,6 +885,7 @@ async function openStudio() {
         '</div>';
     }
     body.innerHTML =
+      hero(tab === 'machine' ? 'machine' : 'box') +
       '<p class="as-hint">' + esc(T('studio_sub')) + '</p>' +
       '<div class="as-tabs">' +
         ['recipe', 'custom', 'machine'].map(function (k) { return '<button type="button" class="as-tab' + (k === tab ? ' on' : '') + '" data-tab="' + k + '">' + esc(T('tab_' + k)) + '</button>'; }).join('') +
