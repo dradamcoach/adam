@@ -179,7 +179,7 @@ function esc(s) {
 function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
 function r1(n) { return Math.round(num(n) * 10) / 10; }
 function r0(n) { return Math.round(num(n)); }
-function plusMod() { return import('./adam-plus.js?v=16'); }
+function plusMod() { return import('./adam-plus.js?v=17'); }
 function safeHttps(u) {
   try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; }
 }

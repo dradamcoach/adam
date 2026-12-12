@@ -794,7 +794,26 @@ function groceryList(pr, f) {
   rows.sort((a, b) => CATS.indexOf(a.cat) - CATS.indexOf(b.cat) || b.g - a.g);
   return rows;
 }
+/* قائمة المشتريات الموحّدة (adam-shopping.js): أقسام السوبر ماركت ووزن قبل الطبخ */
+function openPlusShop(pr, f) {
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const day = pr.days[i % pr.days.length] || {};
+    const rows = [];
+    Object.keys(day).forEach((m) => (day[m] || []).forEach((it) => rows.push({ id: it.id, name: FOOD_BY_ID[it.id] ? nameOf(FOOD_BY_ID[it.id]) : it.id, grams: (Number(it.g) || 0) * f })));
+    days.push({ label: L('اليوم ', 'Day ') + (i + 1), rows: rows });
+  }
+  window.ADAM_SHOP.open({
+    lang: lang(),
+    sub: nameOf(pr),
+    days: days,
+    today: -1,
+    lookup: (id) => { const fd = FOOD_BY_ID[id]; return fd ? { ar: fd.ar, en: fd.en, cat: fd.cat, serv: FOOD_SERVINGS[id] || null } : null; },
+    storeKey: 'adam-shop:plus:' + pr.id
+  });
+}
 function showGrocery(el, pr, f) {
+  if (window.ADAM_SHOP) { openPlusShop(pr, f); return; }
   const rows = groceryList(pr, f); plus.grocery = plus.grocery || {};
   const fmt = (g) => (g >= 1000 ? (Math.round(g / 100) / 10) + ' ' + L('كجم', 'kg') : r5(g) + ' ' + L('جم', 'g'));
   let h = '<button type="button" class="ap-back" id="ap-gback">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(L('مشتريات الأسبوع', 'This week\'s groceries')) + '</b></div><div class="ap-card">';

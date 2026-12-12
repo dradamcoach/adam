@@ -20854,6 +20854,71 @@ function showClientSupplements() {
   if (plan.length) renderSuppPlanInto(list, plan, false);
 }
 
+/* ============================================================
+   قائمة مشتريات الأسبوع (adam-shopping.js): تُبنى من خطة الأكل
+   للأيام السبعة، وتُقسَّم حسب أقسام السوبر ماركت
+   ============================================================ */
+function shoppingFoodByName(name) {
+  const n = String(name || '').trim();
+  if (!n) return null;
+  return FOOD_LIBRARY.filter(function (f) { return f.ar === n || f.en === n; })[0] || null;
+}
+
+function shoppingWeekStamp() {
+  /* الأسبوع في ADAM يبدأ السبت: العلامات تبدأ من جديد كل سبت */
+  const d = new Date();
+  d.setDate(d.getDate() - todayIndex);
+  return dateStamp(d);
+}
+
+function openShoppingList() {
+  if (!window.ADAM_SHOP) return;
+  const names = days();
+  const week = (clientNutrition && clientNutrition.week) || [];
+  const plan = (clientNutrition && Array.isArray(clientNutrition.supplements)) ? clientNutrition.supplements : [];
+  window.ADAM_SHOP.open({
+    lang: lang,
+    sub: lang === 'en' ? 'From your meal plan for this week' : 'من خطة أكلك لهذا الأسبوع',
+    today: todayIndex,
+    days: names.map(function (label, i) {
+      const day = week[i];
+      const rows = [];
+      if (day && day.meals) {
+        MEAL_KEYS.forEach(function (key) {
+          (day.meals[key] || []).forEach(function (item) {
+            const byName = item.foodId ? null : shoppingFoodByName(item.name);
+            rows.push({ id: item.foodId || (byName ? byName.id : ''), name: foodDisplayName(item), grams: Number(item.grams) || 0 });
+          });
+        });
+      }
+      return { label: label, rows: rows };
+    }),
+    lookup: function (id) {
+      const f = foodById(id);
+      if (!f) return null;
+      return { ar: f.ar, en: f.en, cat: f.cat, serv: FOOD_SERVINGS[id] || null };
+    },
+    supplements: plan.map(function (entry) {
+      const source = supplementById(entry.supId);
+      return { name: source ? (source[lang] || source.ar) : (entry.name || ''), dose: entry.dose || '' };
+    }),
+    storeKey: 'adam-shop:' + (clientEmail || 'me') + ':' + shoppingWeekStamp()
+  });
+}
+
+function shoppingListButton() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'secondary shop-list-btn';
+  btn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px';
+  btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.6"></path></svg>';
+  const label = document.createElement('span');
+  label.textContent = lang === 'en' ? 'Weekly shopping list' : 'قائمة مشتريات الأسبوع';
+  btn.appendChild(label);
+  btn.addEventListener('click', openShoppingList);
+  return btn;
+}
+
 function showClientNutrition() {
   showClientSupplements();
   /* دايرة الأيام فاضية لو مفيش برنامج، فبنخفيها بدل ما تبان دايرة فاضية فوق */
@@ -20880,6 +20945,7 @@ function showClientNutrition() {
   renderTotals(cnutTotals, shown, clientNutrition.targets);
   renderWaterCard();
   renderClientMeals(cnutMeals, day);
+  cnutMeals.insertBefore(shoppingListButton(), cnutMeals.firstChild);
   if (clientNutrition.program) {
     const from = document.createElement('p');
     from.className = 'hint-text np-from';
@@ -23116,7 +23182,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=16').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=17').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
