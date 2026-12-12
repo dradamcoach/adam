@@ -44,6 +44,8 @@ import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from './library/hub-defs.js';
+/* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
+import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey } from './adam-progress.js';
 
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
@@ -632,6 +634,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'تقارير المتابعة',
     pgtab_appt: 'المواعيد',
+    pgtab_sessions: 'جلسات التمرين',
+    sess_title: 'سجل الجلسات',
+    sess_hint: 'تُحفظ كل جلسة تمرين بتاريخها ومدتها وحملها ومجموعاتها. يظهر هنا أي ألم سجّله العميل، ويمكنك كتابة ملاحظة على كل جلسة.',
+    sess_empty: 'لا توجد جلسات محفوظة بعد. ستظهر هنا عندما يُنهي العميل أول تمرين من التطبيق.',
+    sess_duration: 'المدة',
+    sess_volume: 'الحمل',
+    sess_sets: 'مجموعة',
+    sess_pain: 'ألم',
+    sess_note_ph: 'ملاحظتك على الجلسة (تظهر للعميل)',
+    sess_note_save: 'احفظ الملاحظة',
+    sess_note_saved: 'حُفظت الملاحظة',
     ib_add_title: 'تسجيل قياس جديد',
     ib_bodyfat: 'نسبة الدهون %',
     ib_muscle: 'الكتلة العضلية (كجم)',
@@ -3651,6 +3664,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'Check-ins',
     pgtab_appt: 'Appointments',
+    pgtab_sessions: 'Workout sessions',
+    sess_title: 'Session log',
+    sess_hint: 'Every finished workout is saved with its date, duration, load and sets. Any pain the client logged shows here, and you can leave a note on each session.',
+    sess_empty: 'No sessions saved yet. They show up here once the client finishes a first workout in the app.',
+    sess_duration: 'Duration',
+    sess_volume: 'Load',
+    sess_sets: 'sets',
+    sess_pain: 'Pain',
+    sess_note_ph: 'Your note on this session (the client sees it)',
+    sess_note_save: 'Save note',
+    sess_note_saved: 'Note saved',
     ib_add_title: 'Log a new measurement',
     ib_bodyfat: 'Body fat %',
     ib_muscle: 'Muscle mass (kg)',
@@ -12592,6 +12616,7 @@ let rehabSetsDoneToday = {};
 let rehabDoneToday = [];
 let rehabActualSetsToday = {};
 let progressHistory = [];
+let clientSessions = [];
 let clientMode = 'training';
 
 const clientTraining = document.getElementById('client-training');
@@ -17125,6 +17150,9 @@ async function loadClient(email) {
       : [];
     progressHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().history))
       ? progressDoc.data().history : [];
+    clientSessions = (progressDoc.exists() && Array.isArray(progressDoc.data().sessions))
+      ? progressDoc.data().sessions : [];
+    sessionClockResume();
     engRehabHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().rehabHistory))
       ? progressDoc.data().rehabHistory : [];
 
@@ -18241,6 +18269,7 @@ function syncFocusToList(exKey, isDone) {
 function openFocus(startIndex) {
   const whole = clientWeek[clientDay];
   if (!whole || whole.rest) return;
+  sessionClockStart();
   focusList = buildFocusList(clientView(), clientPrefix());
   if (!focusList.length) return;
   focusIndex = Math.max(0, Math.min(focusList.length - 1, startIndex || 0));
@@ -18259,7 +18288,70 @@ function closeFocus() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* تجاهل */ }
   focusMode.classList.add('hidden');
   document.body.classList.remove('focus-open');
+  saveFocusSession();
   showClientDay();
+}
+
+/* ============================================================
+   سجل الجلسات + مؤقت الجلسة (من v6)
+   كل جلسة بتتحفظ في progress/{email}.sessions كسطر مستقل فيه التاريخ
+   والمدة وكل تمرين بمجموعاته، فبقى ممكن المدرب يشوف المدة والحمل.
+   ============================================================ */
+const SESSION_CLOCK_KEY = 'adam.sessionclock:';
+let sessionClockAt = 0;
+
+function sessionClockKey() { return SESSION_CLOCK_KEY + (clientEmail || ''); }
+
+function sessionClockResume() {
+  sessionClockAt = 0;
+  try {
+    const raw = localStorage.getItem(sessionClockKey());
+    if (!raw) return;
+    const at = Number(raw) || 0;
+    if (at && dateStamp(new Date(at)) === todayStamp) sessionClockAt = at;
+  } catch (e) { /* تجاهل */ }
+}
+
+/* بداية الجلسة بتتحفظ على الجهاز، فلو الصفحة اتعملها تحديث المؤقت بيكمل */
+function sessionClockStart() {
+  sessionClockResume();
+  if (sessionClockAt) return sessionClockAt;
+  sessionClockAt = Date.now();
+  try { localStorage.setItem(sessionClockKey(), String(sessionClockAt)); } catch (e) { /* تجاهل */ }
+  return sessionClockAt;
+}
+
+function sessionClockClear() {
+  sessionClockAt = 0;
+  try { localStorage.removeItem(sessionClockKey()); } catch (e) { /* تجاهل */ }
+}
+
+function saveFocusSession() {
+  if (!clientEmail || previewMode || !focusList || !focusList.length) return;
+  const rows = [];
+  focusList.forEach(function (row) {
+    const total = exerciseSetCount(row.exercise) || 1;
+    const done = setsDoneFor(setsDoneToday, row.key, total);
+    if (done <= 0) return;
+    const actual = (actualSetsToday[row.key] && actualSetsToday[row.key].length)
+      ? actualSetsToday[row.key] : defaultActualSets(row.exercise);
+    rows.push({ lib: row.exercise.libId || '', key: row.key, name: row.exercise.name || '', sets: actual.slice(0, done) });
+  });
+  if (!rows.length) return;
+  const view = clientView() || {};
+  const entry = makeSession({
+    date: todayStamp,
+    day: sessionDay,
+    session: clientSession,
+    title: view.title || '',
+    startedAt: sessionClockAt || Date.now(),
+    endedAt: Date.now(),
+    setsByExercise: rows,
+    src: 'app'
+  });
+  clientSessions = appendSession(clientSessions, entry);
+  sessionClockClear();
+  setDoc(doc(db, 'progress', clientEmail), { sessions: clientSessions }, { merge: true }).catch(function () { /* مش مشكلة */ });
 }
 
 document.getElementById('focus-close').addEventListener('click', closeFocus);
@@ -33519,6 +33611,7 @@ const PROGRESS_PANELS = {
   appt: document.getElementById('progress-appt'),
   photos: document.getElementById('progress-photos'),
   watch: document.getElementById('progress-watch'),
+  sessions: document.getElementById('progress-sessions'),
   tests: document.getElementById('progress-tests')
 };
 const PROGRESS_TABS = {
@@ -33527,6 +33620,7 @@ const PROGRESS_TABS = {
   appt: document.getElementById('pgtab-appt'),
   photos: document.getElementById('pgtab-photos'),
   watch: document.getElementById('pgtab-watch'),
+  sessions: document.getElementById('pgtab-sessions'),
   tests: document.getElementById('pgtab-tests')
 };
 
@@ -33576,6 +33670,105 @@ const apptCurrent = document.getElementById('appt-current');
 let inbodyEntries = [];
 let checkinEntries = [];
 let progressAppointment = null;
+let progressSessions = [];
+
+/* ---------- سجل الجلسات في شاشة المتابعة (من v6) ---------- */
+function sessionStatText(row) {
+  const parts = [];
+  if (row.dur) parts.push(t('sess_duration') + ': ' + formatClock(row.dur));
+  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
+  parts.push((Number(row.sets) || 0) + ' ' + t('sess_sets'));
+  return parts.join(' · ');
+}
+
+function sessionPainText(pain) {
+  if (!pain) return '';
+  const key = sessMuscleKey(pain.area);
+  const name = (MUSCLES[key] && (lang === 'en' ? MUSCLES[key].en : MUSCLES[key].ar)) || pain.area || '';
+  return t('sess_pain') + ': ' + (Number(pain.level) || 0) + '/10' + (name ? ' · ' + name : '') + (pain.note ? ' · ' + pain.note : '');
+}
+
+function renderSessionsPanel() {
+  const box = document.getElementById('progress-sessions');
+  if (!box) return;
+  box.innerHTML = '';
+  const intro = document.createElement('div');
+  intro.className = 'add-box';
+  const h = document.createElement('h3');
+  h.textContent = t('sess_title');
+  const hint = document.createElement('p');
+  hint.className = 'hint-text';
+  hint.textContent = t('sess_hint');
+  intro.append(h, hint);
+  box.appendChild(intro);
+
+  if (!progressSessions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint-text';
+    empty.textContent = t('sess_empty');
+    box.appendChild(empty);
+    return;
+  }
+
+  const canNote = progressTargetEmail !== clientEmail || !clientEmail;
+  progressSessions.slice(0, 20).forEach(function (row) {
+    const card = document.createElement('div');
+    card.className = 'add-box';
+    const title = document.createElement('h3');
+    title.textContent = row.date + (row.title ? ' — ' + row.title : '');
+    const stats = document.createElement('p');
+    stats.className = 'hint-text';
+    stats.textContent = sessionStatText(row);
+    card.append(title, stats);
+
+    if (row.pain) {
+      const pain = document.createElement('p');
+      pain.className = 'message error';
+      pain.textContent = sessionPainText(row.pain);
+      card.appendChild(pain);
+    }
+
+    if (!canNote) {
+      if (row.note) {
+        const n = document.createElement('p');
+        n.className = 'hint-text';
+        n.textContent = row.note;
+        card.appendChild(n);
+      }
+      box.appendChild(card);
+      return;
+    }
+    const note = document.createElement('textarea');
+    note.rows = 2;
+    note.placeholder = t('sess_note_ph');
+    note.value = row.note || '';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = t('sess_note_save');
+    const msg = document.createElement('p');
+    msg.className = 'message';
+    save.addEventListener('click', async function () {
+      save.disabled = true;
+      try {
+        await saveSessionNote(row.id, note.value);
+        setStatusMessage(msg, t('sess_note_saved'), 'success');
+      } catch (error) {
+        msg.textContent = t('problem') + ((error && error.message) || '');
+      }
+      save.disabled = false;
+    });
+    card.append(note, save, msg);
+    box.appendChild(card);
+  });
+}
+
+async function saveSessionNote(id, text) {
+  const next = patchSession(progressSessions, id, { note: String(text || '').trim().slice(0, 500) });
+  await setDoc(doc(db, 'progress', progressTargetEmail), { sessions: next }, { merge: true });
+  progressSessions = next;
+  if (progressTargetEmail === clientEmail) clientSessions = next;
+}
 let ibPickedImage = '';
 
 const CI_PERIODS = [
@@ -33671,6 +33864,13 @@ async function loadProgressData() {
     checkinEntries = [];
   }
   renderCheckinList();
+  try {
+    const sessDoc = await getDoc(doc(db, 'progress', progressTargetEmail));
+    progressSessions = (sessDoc.exists() && Array.isArray(sessDoc.data().sessions)) ? sessDoc.data().sessions : [];
+  } catch (error) {
+    progressSessions = [];
+  }
+  renderSessionsPanel();
   loadProgressPhotos();
   loadWearables();
   loadTestResults(progressTargetEmail);
