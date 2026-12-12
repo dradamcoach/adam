@@ -8,7 +8,7 @@ import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-progr
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
 import { intakeBits } from './client-intake.js?v=1';
-import { companyCategoryName, safeHttps } from './company-store.js?v=1';
+import { companyCategoryName, safeHttps } from './company-store.js?v=2';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -20513,6 +20513,147 @@ document.getElementById('pa-add').addEventListener('click', function () {
   showClientNutrition();
 });
 
+/* ============================================================
+   جسر الماسح (adam-scan.js): مسح باركود الأكل ورموز QR الخاصة بـ ADAM
+   الماسح ملف مستقل؛ هنا فقط ما يحتاجه من بيانات العميل والتسجيل
+   ============================================================ */
+function scanSelfEmail() {
+  const me = authEmailLower();
+  return (me && clientEmail && clientEmail === me && !coachPreviewOn) ? me : '';
+}
+
+function scanGuessMeal() {
+  const h = new Date().getHours();
+  if (h < 11) return 'breakfast';
+  if (h < 16) return 'lunch';
+  if (h < 21) return 'dinner';
+  return 'snack';
+}
+
+window.__adamScan = {
+  self: scanSelfEmail,
+  isCoach: function () { return !!currentProviderEmail; },
+  lang: function () { return lang; },
+  mealName: function (key) { return mealName(key); },
+  guessMeal: scanGuessMeal,
+  pickerMeal: function () { return (foodPicker && !foodPicker.classList.contains('hidden')) ? pickerMeal : ''; },
+  closePicker: function () { closeFoodPicker(); },
+  /* item: { name, grams, c100, p100, cb100, f100, meal, barcode, src } */
+  addFood: async function (item) {
+    const email = scanSelfEmail();
+    if (!email || !item) return 'no-client';
+    /* نقرأ السجل من جديد قبل الإضافة حتى لا نكتب فوق تسجيل اليوم */
+    await loadFoodLog(email);
+    const row = {
+      name: String(item.name || '').slice(0, 120),
+      foodId: '',
+      grams: Math.max(1, Math.round((Number(item.grams) || 100) * 10) / 10),
+      c100: Number(item.c100) || 0,
+      p100: Number(item.p100) || 0,
+      cb100: Number(item.cb100) || 0,
+      f100: Number(item.f100) || 0,
+      meal: MEAL_KEYS.indexOf(item.meal) >= 0 ? item.meal : scanGuessMeal()
+    };
+    if (item.barcode) row.barcode = String(item.barcode).slice(0, 40);
+    if (item.src) row.src = String(item.src).slice(0, 20);
+    logDay(loggingDayStamp()).extra.push(row);
+    saveFoodLog();
+    try { showClientNutrition(); } catch (e) { /* الشاشة لم تُرسم بعد */ }
+    return 'ok';
+  },
+  /* أصناف المدرب في myFoods التي لها باركود */
+  findBarcode: async function (code) {
+    try {
+      const snap = await getDocs(query(collection(db, 'myFoods'), where('barcode', '==', String(code))));
+      if (snap.empty) return null;
+      const d = snap.docs[0].data();
+      return { id: snap.docs[0].id, name: d[lang] || d.ar || d.en || '', c: Number(d.c) || 0, p: Number(d.p) || 0, cb: Number(d.cb) || 0, f: Number(d.f) || 0, serving: Number(d.serving) || 0 };
+    } catch (e) { return null; }
+  },
+  saveBarcodeFood: async function (code, food) {
+    if (!currentProviderEmail) return false;
+    const id = 'food_bc_' + String(code).replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
+    await setDoc(doc(db, 'myFoods', id), {
+      createdBy: authEmailLower(),
+      ar: String(food.name || '').slice(0, 120),
+      en: String(food.name || '').slice(0, 120),
+      cat: food.cat || 'protein',
+      c: Number(food.c) || 0,
+      p: Number(food.p) || 0,
+      cb: Number(food.cb) || 0,
+      f: Number(food.f) || 0,
+      serving: Number(food.serving) || 0,
+      barcode: String(code)
+    });
+    return true;
+  },
+  /* منتج من متجر الشركات أو متجر ADAM */
+  getProduct: async function (id) {
+    const tries = [['companyProducts', true], ['storeProducts', false]];
+    for (let i = 0; i < tries.length; i++) {
+      try {
+        const snap = await getDoc(doc(db, tries[i][0], String(id)));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.active === false) continue;
+          return Object.assign({ id: snap.id, fromCompany: tries[i][1] }, d);
+        }
+      } catch (e) { /* نجرب التالي */ }
+    }
+    return null;
+  },
+  exercise: async function (libId) {
+    await ensureExtraLibrary();
+    const entry = libraryEntryById(libId);
+    return entry ? { id: entry.id, name: exerciseLibName(entry) } : null;
+  },
+  exerciseList: async function () {
+    await ensureExtraLibrary();
+    return (libraryData || EXERCISE_LIBRARY).map(function (ex) { return { id: ex.id, name: exerciseLibName(ex) }; });
+  },
+  openExercise: async function (libId) {
+    await ensureExtraLibrary();
+    const entry = libraryEntryById(libId);
+    if (!entry) return false;
+    openExerciseSheet(entry);
+    return true;
+  },
+  /* لو التمرين في برنامج اليوم نفتحه في وضع التركيز مباشرة */
+  focusFor: function (libId) {
+    if (!scanSelfEmail()) return false;
+    const whole = clientWeek[sessionDay];
+    if (!whole || whole.rest) return false;
+    const sessions = daySessions(whole);
+    for (let s = 0; s < sessions.length; s++) {
+      const list = buildFocusList(sessions[s], sessionKeyPrefix(s));
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].exercise && String(list[i].exercise.libId || '') === String(libId)) {
+          clientDay = sessionDay;
+          clientSession = s;
+          showScreen(clientScreen);
+          showClientDay();
+          openFocus(i);
+          return true;
+        }
+      }
+    }
+    return false;
+  },
+  /* تسجيل مجموعة سريعة على جهاز خارج البرنامج */
+  logSet: function (libId, weight, reps) {
+    if (!scanSelfEmail()) return false;
+    const ex = { libId: String(libId) };
+    const k = liftKey(ex);
+    const prev = (liftLast[k] && liftLast[k].date === todayStamp && Array.isArray(liftLast[k].sets)) ? liftLast[k].sets : [];
+    rememberLift(ex, prev.concat([{ weight: String(weight || ''), reps: String(reps || '') }]));
+    return true;
+  },
+  setsToday: function (libId) {
+    const v = liftLast['id_' + String(libId)];
+    return (v && v.date === todayStamp && Array.isArray(v.sets)) ? v.sets.length : 0;
+  }
+};
+
 /* ---------- وجبات العميل: يعلّم اللي أكله ويضيف اللي مكانش في الخطة ---------- */
 
 /*
@@ -22974,7 +23115,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=15').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=16').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -33176,6 +33317,16 @@ async function loadStoreProductsAdmin() {
     deleteBtn.className = 'delete';
     deleteBtn.innerHTML = DELETE_ICON_SVG;
     btnRow.appendChild(deleteBtn);
+    const qrBtn = document.createElement('button');
+    qrBtn.type = 'button';
+    qrBtn.className = 'secondary';
+    qrBtn.textContent = lang === 'ar' ? 'رمز QR للطباعة' : 'Print QR code';
+    qrBtn.addEventListener('click', function () {
+      if (window.ADAM_SCAN && window.ADAM_SCAN.printLabels) {
+        window.ADAM_SCAN.printLabels([{ kind: 'p', id: product.id, name: storeProductName(product), sub: (Number(product.price) || 0) + ' ' + t('currency_egp') }]);
+      }
+    });
+    btnRow.appendChild(qrBtn);
     card.appendChild(btnRow);
 
     const rowMessage = document.createElement('p');
@@ -35614,6 +35765,13 @@ async function openExerciseSheet(ex) {
     bioBtn.type = 'button';
     bioBtn.addEventListener('click', function () { const id = ex.id; closeExSheet(); window.adamBio(id); });
     body.appendChild(bioBtn);
+  }
+  /* رمز QR يُلصق على الجهاز: مسحه يفتح التمرين ويسجّل المجموعة */
+  if (currentProviderEmail && window.ADAM_SCAN && window.ADAM_SCAN.printLabels) {
+    const qrBtn = el('button', 'link exs-bio-btn', lang === 'ar' ? 'رمز QR للجهاز' : 'QR code for the machine');
+    qrBtn.type = 'button';
+    qrBtn.addEventListener('click', function () { window.ADAM_SCAN.printLabels([{ kind: 'x', id: ex.id, name: exerciseLibName(ex) }]); });
+    body.appendChild(qrBtn);
   }
 
   // الاحتياطات أول حاجة — قبل الخطوات، زي أجهزة العلاج الطبيعي
