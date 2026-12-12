@@ -458,6 +458,22 @@
       }
     },
     {
+      id: 'feteer', type: 'eg', src: 'est', q: 'فطاطري',
+      name: ['فطير ومعجنات', 'Feteer and pastries'],
+      ex: ['الفطاطري ومحلات المعجنات', 'Feteer and pastry shops'],
+      i: {
+        halfch: { n: ['نصف فطيرة دجاج', 'Half a chicken feteer'], k: 356, p: 20, c: 37.5, f: 14, g: 150 },
+        chick: { n: ['فطيرة دجاج (حوالي 300 جم)', 'Chicken feteer (about 300 g)'], k: 712, p: 40, c: 75, f: 28, g: 300 },
+        meat: { n: ['فطيرة لحم مفروم (حوالي 300 جم)', 'Minced-meat feteer (about 300 g)'], k: 818, p: 38, c: 72, f: 42, g: 300 },
+        salad: { n: ['سلطة خضراء', 'Green salad'], k: 30, p: 1.3, c: 6, f: 0.3, g: 150 }
+      },
+      o: {
+        cut: { items: [['halfch', 1], ['salad', 1]], tip: ['اطلب الفطيرة بلا سمن إضافي على وجهها، وشاركها مع غيرك أو احتفظ بنصفها.', 'Ask for no extra ghee on top, and share it or save half.'] },
+        bal: { items: [['chick', 1], ['salad', 1]], tip: ['الدجاج أخف من اللحم المفروم والسجق، واترك الحلو بالعسل والقشطة.', 'Chicken is lighter than minced meat or sausage; skip the sweet honey-and-cream feteer.'] },
+        bulk: { items: [['meat', 1], ['salad', 1]], tip: ['سعرات عالية ودهون كثيرة، فاجعلها مرة لا عادة، ويُفضَّل بعد التمرين.', 'High in calories and fat, so make it occasional, ideally after training.'] }
+      }
+    },
+    {
       id: 'fish', type: 'eg', src: 'est', q: 'مطعم أسماك',
       name: ['أسماك', 'Seafood'],
       ex: ['محلات السمك المشوي', 'Grilled fish restaurants'],
@@ -633,6 +649,43 @@
     return GOALS.indexOf(g) >= 0 ? g : 'cut';
   }
   function setGoal(g) { goalMem = g; try { localStorage.setItem(GOAL_KEY, g); } catch (e) { /* تجاهل */ } }
+  /* ------------------------------------------------------------ الأقسام (مثل تطبيقات التوصيل) */
+  var CATS = [
+    { id: 'all', n: ['الكل', 'All'], ic: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>' },
+    { id: 'burger', n: ['برجر', 'Burgers'], ic: '<path d="M4 10.5C4 7 7.6 4.5 12 4.5S20 7 20 10.5Z"/><path d="M3.5 13.5c1.4-.9 2.8-.9 4.2 0s2.8.9 4.3 0 2.8-.9 4.2 0 2.9.9 4.3 0"/><path d="M4 16.5h16v1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/>' },
+    { id: 'chicken', n: ['دجاج', 'Chicken'], ic: '<path d="M14.5 3.5a6 6 0 0 1 6 6c0 3.6-3.2 6.3-6.8 5.8L10.5 18.5"/><path d="M14.5 3.5a6 6 0 0 0-6 6c0 1.4.5 2.7 1.3 3.7"/><path d="M10.5 18.5l-1.4 1.4a1.6 1.6 0 1 1-2.3-2.3 1.6 1.6 0 1 1 2.3-2.3l1.4-1.4"/>' },
+    { id: 'pizza', n: ['بيتزا ومعجنات', 'Pizza & pastries'], ic: '<path d="M12 21L3.5 6.5c5-3 12-3 17 0Z"/><path d="M5 9c4.5-2.4 9.5-2.4 14 0"/><circle cx="10" cy="11.5" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="12" cy="16.5" r=".8"/>' },
+    { id: 'grill', n: ['مشويات وشاورما', 'Grills & shawarma'], ic: '<path d="M3.5 20.5l17-17"/><circle cx="8.5" cy="15.5" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="15.5" cy="8.5" r="2.3"/>' },
+    { id: 'sandwich', n: ['سندوتشات', 'Sandwiches'], ic: '<path d="M3 10.5C3 8.5 4.6 7 6.5 7h11c1.9 0 3.5 1.5 3.5 3.5z"/><path d="M3 13.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/><path d="M3 16.5h18v.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' },
+    { id: 'egypt', n: ['أكل مصري', 'Egyptian'], ic: '<path d="M5 10h14v5a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M3 10h18"/><path d="M9 10V8.5a3 3 0 0 1 6 0V10"/>' },
+    { id: 'healthy', n: ['أكل صحي', 'Healthy'], ic: '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8.5 12c0-3 1.8-5.4 4.3-6.5"/><path d="M12.5 12c.4-2.5 2.3-4.4 4.8-5"/>' },
+    { id: 'coffee', n: ['قهوة', 'Coffee'], ic: '<path d="M5 8.5h11v5.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c0 1 1 1 1 2.2M12 3.5c0 1 1 1 1 2.2"/>' },
+    { id: 'sweets', n: ['حلويات', 'Sweets'], ic: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M8 7.6l.6.9M15.6 7.2l-.5 1M17.2 13.6l-1 .3M7 14.6l1-.2M12.3 18l-.2-1"/>' },
+    { id: 'market', n: ['سوبر ماركت', 'Supermarket'], ic: '<path d="M3 4h2.2l2.2 10.5h10.4L20 7.5H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' }
+  ];
+  var CAT_OF = {
+    mcd: ['burger', 'sandwich'], kfc: ['chicken'], hardees: ['burger'], bk: ['burger'],
+    dominos: ['pizza'], subway: ['sandwich', 'healthy'], pizzahut: ['pizza'], papajohns: ['pizza'],
+    popeyes: ['chicken'], littlecaesars: ['pizza'], sbarro: ['pizza'], tgif: ['grill', 'burger'],
+    texas: ['chicken'], calories: ['healthy', 'chicken'],
+    starbucks: ['coffee', 'sandwich'], costa: ['coffee', 'sandwich'], dunkin: ['coffee', 'sweets'],
+    cbtl: ['coffee'], cinnabon: ['sweets'], krispy: ['sweets'], baskin: ['sweets'],
+    foul: ['egypt', 'sandwich'], koshary: ['egypt'], shawarma: ['grill', 'egypt', 'sandwich'], grill: ['grill', 'egypt'],
+    burger: ['burger', 'egypt'], chicksand: ['chicken', 'sandwich', 'egypt'], feteer: ['pizza', 'egypt'],
+    fish: ['egypt', 'healthy'],
+    shop_bf: ['market', 'healthy'], shop_lunch: ['market', 'healthy'], shop_snack: ['market', 'healthy']
+  };
+  var catMem = 'all';
+  function inCat(r, c) { return c === 'all' || (CAT_OF[r.id] || []).indexOf(c) >= 0; }
+  function catBar(cur) {
+    var l = L();
+    return '<div class="ar-cats" role="tablist">' + CATS.map(function (c) {
+      return '<button type="button" role="tab" aria-selected="' + (c.id === cur) + '" class="ar-cat' + (c.id === cur ? ' on' : '') + '" data-cat="' + c.id + '">' +
+        '<span class="ar-cat-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + c.ic + '</svg></span>' +
+        '<span class="ar-cat-n">' + esc(c.n[l]) + '</span></button>';
+    }).join('') + '</div>';
+  }
+
   function byId(id) { for (var i = 0; i < R.length; i++) if (R[i].id === id) return R[i]; return null; }
 
   function mapUrl(r) {
@@ -662,6 +715,14 @@
       '#adam-rest .ar-x,#adam-rest .ar-back{min-width:34px;height:34px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;padding:0 10px}',
       '#adam-rest .ar-x{font-size:18px;padding:0}',
       '#adam-rest .ar-sub{font-size:13px;opacity:.75;margin:0 0 10px}',
+      '#adam-rest .ar-cats{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}',
+      '#adam-rest .ar-cats::-webkit-scrollbar{display:none}',
+      '#adam-rest .ar-cat{flex:0 0 auto;width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}',
+      '#adam-rest .ar-cat-i{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.045);border:1px solid var(--line,rgba(120,255,205,.12));color:var(--brand,#22c55e);transition:background .15s,transform .15s}',
+      '#adam-rest .ar-cat-i svg{width:28px;height:28px}',
+      '#adam-rest .ar-cat-n{font-size:12px;line-height:1.3;text-align:center;opacity:.8}',
+      '#adam-rest .ar-cat.on .ar-cat-i{background:var(--brand,#22c55e);color:#04130a;border-color:transparent;transform:translateY(-1px)}',
+      '#adam-rest .ar-cat.on .ar-cat-n{opacity:1;font-weight:700;color:var(--brand,#22c55e)}',
       '#adam-rest .ar-goals{display:flex;gap:6px;margin:6px 0 4px}',
       '#adam-rest .ar-goal{flex:1;padding:9px 6px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}',
       '#adam-rest .ar-goal.on{background:var(--brand,#22c55e);color:#04130a;border-color:transparent;font-weight:700}',
@@ -760,18 +821,26 @@
         (r.ex ? '<small>' + esc(r.ex[l]) + '</small>' : '') +
         '<span class="ar-kc">' + r0(t.k) + ' ' + esc(T('kcal')) + ' · ' + r0(t.p) + esc(T('g')) + ' ' + esc(T('p')) + '</span>' + badge(r) + '</button>';
     }
-    var chains = R.filter(function (r) { return r.type === 'chain'; }).map(card).join('');
-    var eg = R.filter(function (r) { return r.type === 'eg'; }).map(card).join('');
-    var cafes = R.filter(function (r) { return r.type === 'cafe'; }).map(card).join('');
-    var shops = R.filter(function (r) { return r.type === 'shop'; }).map(card).join('');
+    var cat = catMem;
+    var body;
+    if (cat === 'all') {
+      body = [['chain', 'chains'], ['eg', 'egypt'], ['cafe', 'cafes'], ['shop', 'shops']].map(function (sec) {
+        return '<div class="ar-sec">' + esc(T(sec[1])) + '</div><div class="ar-list">' + R.filter(function (r) { return r.type === sec[0]; }).map(card).join('') + '</div>';
+      }).join('');
+    } else {
+      var cobj = CATS.filter(function (c) { return c.id === cat; })[0];
+      var hits = R.filter(function (r) { return inCat(r, cat); });
+      body = '<div class="ar-sec">' + esc(cobj.n[l]) + ' · ' + hits.length + '</div><div class="ar-list">' + hits.map(card).join('') + '</div>';
+    }
     var r = shell(T('title'),
-      '<p class="ar-sub">' + esc(T('sub')) + '</p>' + goalBar(goal) +
-      '<div class="ar-sec">' + esc(T('chains')) + '</div><div class="ar-list">' + chains + '</div>' +
-      '<div class="ar-sec">' + esc(T('egypt')) + '</div><div class="ar-list">' + eg + '</div>' +
-      '<div class="ar-sec">' + esc(T('cafes')) + '</div><div class="ar-list">' + cafes + '</div>' +
-      '<div class="ar-sec">' + esc(T('shops')) + '</div><div class="ar-list">' + shops + '</div>' +
+      '<p class="ar-sub">' + esc(T('sub')) + '</p>' + catBar(cat) + goalBar(goal) + body +
       '<div class="ar-foot">' + esc(T('foot')) + '</div>', false);
     bindGoals(r, renderList);
+    Array.prototype.forEach.call(r.querySelectorAll('[data-cat]'), function (b) {
+      b.addEventListener('click', function () { catMem = b.getAttribute('data-cat'); renderList(); });
+    });
+    var onCat = r.querySelector('.ar-cat.on');
+    if (onCat && onCat.scrollIntoView && cat !== 'all') { try { onCat.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) { /* تجاهل */ } }
     Array.prototype.forEach.call(r.querySelectorAll('[data-r]'), function (b) {
       b.addEventListener('click', function () { renderOne(b.getAttribute('data-r')); });
     });
