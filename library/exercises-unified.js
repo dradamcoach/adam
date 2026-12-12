@@ -17912,8 +17912,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_hanging_leg_raise.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_hanging_leg_raise.webp",
   "ids": [
    "ex_hanging_leg_raise"
   ]

@@ -1120,5 +1120,6 @@ export const EXERCISE_WEBP = {
 "ex_seated_cable_row":"media-adam/ex_seated_cable_row.webp",
 "ex_barbell_back_squat":"media-adam/ex_barbell_back_squat.webp",
 "ex_leg_extension":"media-adam/ex_leg_extension.webp",
-"ex_bulgarian_split_squat":"media-adam/ex_bulgarian_split_squat.webp"
+"ex_bulgarian_split_squat":"media-adam/ex_bulgarian_split_squat.webp",
+"ex_hanging_leg_raise":"media-adam/ex_hanging_leg_raise.webp"
 };
