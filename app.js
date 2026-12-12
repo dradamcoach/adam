@@ -942,6 +942,14 @@ const TEXT = {
     adm_tab_plans: 'الأسعار',
     adm_tab_provider_plans: 'خطط المتخصصين',
     adm_tab_payments: 'طلبات الدفع',
+    adm_tab_reports: 'البلاغات',
+    rep_none: "لا توجد بلاغات.",
+    rep_new: 'جديد',
+    rep_reviewed: 'تمت المراجعة',
+    rep_mark_reviewed: "سجّل إتمام المراجعة",
+    rep_from: 'من',
+    rep_about: 'المحادثة',
+    rep_messages: 'آخر الرسائل',
     adm_tab_store: 'المتجر',
     adm_tab_orders: 'طلبات المتجر',
     adm_tab_stories: 'قصص النجاح',
@@ -2665,6 +2673,27 @@ const TEXT = {
     open_chat_inbox_btn: 'المحادثات',
     chat_title: 'المحادثة',
     chat_ai_note: 'سيرد عليك المساعد الذكي فورًا، وإن احتجت إلى تفاصيل أكثر فسيدخل مدربك ليرد عليك بنفسه',
+    chat_more_btn: 'المزيد',
+    chat_blocked_note: "حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.",
+    chat_report_btn: 'الإبلاغ عن المحادثة',
+    chat_block_btn: 'حظر',
+    chat_unblock_btn: 'إلغاء الحظر',
+    chat_report_title: 'الإبلاغ عن محتوى مسيء',
+    chat_report_reason: 'السبب',
+    chat_report_r_abuse: 'إساءة أو تحرش',
+    chat_report_r_spam: 'رسائل مزعجة أو إعلانات',
+    chat_report_r_inappropriate: 'محتوى غير لائق',
+    chat_report_r_other: "سبب آخر",
+    chat_report_details_ph: 'تفاصيل إضافية (اختياري)',
+    chat_report_send: 'إرسال البلاغ',
+    chat_report_sent: "وصل بلاغك، وسنراجعه.",
+    chat_report_hint: "ستصل آخر رسائل المحادثة إلى الإدارة مع البلاغ.",
+    chat_blocked_toast: 'تم الحظر.',
+    chat_unblocked_toast: "أُلغي الحظر.",
+    chat_cancel: 'إلغاء',
+    chat_report_err_perm: 'تعذّر إرسال البلاغ الآن. حاول لاحقًا.',
+    chat_reports_title: "بلاغات المحادثات",
+    chat_reports_hint: "بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إتمام المراجعة.",
     chat_input_ph: 'اكتب رسالتك...',
     chat_send_btn: 'إرسال',
     chat_inbox_title: 'المحادثات',
@@ -3867,6 +3896,14 @@ const TEXT = {
     adm_tab_plans: 'Pricing',
     adm_tab_provider_plans: 'Provider plans',
     adm_tab_payments: 'Payment requests',
+    adm_tab_reports: 'Reports',
+    rep_none: 'No reports.',
+    rep_new: 'New',
+    rep_reviewed: 'Reviewed',
+    rep_mark_reviewed: 'Mark reviewed',
+    rep_from: 'From',
+    rep_about: 'Conversation',
+    rep_messages: 'Latest messages',
     adm_tab_store: 'Store',
     adm_tab_orders: 'Store orders',
     adm_tab_stories: 'Success stories',
@@ -5590,6 +5627,27 @@ const TEXT = {
     open_chat_inbox_btn: 'Chats',
     chat_title: 'Chat',
     chat_ai_note: 'The AI assistant replies right away, and your coach will jump in for anything that needs more detail',
+    chat_more_btn: 'More',
+    chat_blocked_note: 'You blocked this conversation. The other side\'s messages are hidden.',
+    chat_report_btn: 'Report conversation',
+    chat_block_btn: 'Block',
+    chat_unblock_btn: 'Unblock',
+    chat_report_title: 'Report abusive content',
+    chat_report_reason: 'Reason',
+    chat_report_r_abuse: 'Abuse or harassment',
+    chat_report_r_spam: 'Spam or ads',
+    chat_report_r_inappropriate: 'Inappropriate content',
+    chat_report_r_other: 'Other',
+    chat_report_details_ph: 'Additional details (optional)',
+    chat_report_send: 'Send report',
+    chat_report_sent: 'Your report was received. We will review it.',
+    chat_report_hint: 'The latest messages of the conversation are sent to the admins with the report.',
+    chat_blocked_toast: 'Blocked.',
+    chat_unblocked_toast: 'Unblocked.',
+    chat_cancel: 'Cancel',
+    chat_report_err_perm: 'The report could not be sent right now. Please try again later.',
+    chat_reports_title: 'Chat reports',
+    chat_reports_hint: 'User reports about abusive conversations. Review them and mark them reviewed.',
     chat_input_ph: 'Type your message...',
     chat_send_btn: 'Send',
     chat_inbox_title: 'Chats',
@@ -8513,6 +8571,7 @@ const ADMIN_SECTION_ICONS = {
   admin_plans_title:         'price',
   admin_provider_plans_title:'price',
   admin_payments_title:      'card',
+  chat_reports_title:        'shield',
   store_admin_title:         'store',
   store_orders_title:        'box',
   stories_admin_title:       'star',
@@ -8591,6 +8650,7 @@ const ADMIN_TAB_SHORT = {
   admin_plans_title:         'adm_tab_plans',
   admin_provider_plans_title:'adm_tab_provider_plans',
   admin_payments_title:      'adm_tab_payments',
+  chat_reports_title:        'adm_tab_reports',
   store_admin_title:         'adm_tab_store',
   store_orders_title:        'adm_tab_orders',
   stories_admin_title:       'adm_tab_stories',
@@ -27759,6 +27819,7 @@ const CHAT_TICK_TWO = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6
 
 function renderChatMessages(messages) {
   chatLastMessages = messages;
+  if (chatIsBlocked(chatThread)) messages = messages.filter(function (m) { return chatIsMine(m); });
   const box = chatMessagesList;
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
   box.innerHTML = '';
@@ -27930,6 +27991,7 @@ function chatPaintHead() {
     chatHeadSub.textContent = th.sub || t('chat_private');
     chatAvatar(chatHeadAvatar, th.name, th.photo, 'dm');
   }
+  chatApplyBlockState();
   const aiNote = document.querySelector('#chat-screen [data-t="chat_ai_note"]');
   if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team');
 }
@@ -28155,6 +28217,136 @@ async function chatPost(payload, preview) {
   /* المساعد الذكي بيرد في شات الفريق بس، ومش على الاستيكرات */
   if (th.kind === 'team' && sender === 'client' && payload.text) requestAiReply(payload.text);
 }
+
+/* ============================================================
+   بلاغ وحظر في الشات (Apple 1.2)
+   - البلاغ: بيتسجل في chatReports ومعاه آخر رسائل المحادثة
+   - الحظر: بيخفي رسائل الطرف التاني ويقفل الكتابة. محفوظ على الجهاز ده
+   ============================================================ */
+function chatReportErrText(error) {
+  if (error && error.code === 'permission-denied') return t('chat_report_err_perm');
+  return t('problem') + ((error && error.message) || '');
+}
+const CHAT_BLOCK_KEY = 'adam_chat_blocked_v1';
+
+function chatThreadKey(th) {
+  if (!th) return '';
+  return [chatMe(), th.kind || 'team', th.id || th.clientEmail || '', th.providerEmail || ''].join('|');
+}
+function chatBlockedList() {
+  try { return JSON.parse(localStorage.getItem(CHAT_BLOCK_KEY) || '[]') || []; } catch (e) { return []; }
+}
+function chatIsBlocked(th) {
+  const k = chatThreadKey(th);
+  return !!k && chatBlockedList().indexOf(k) !== -1;
+}
+function chatSetBlocked(th, on) {
+  const k = chatThreadKey(th);
+  if (!k) return;
+  let list = chatBlockedList().filter(function (x) { return x !== k; });
+  if (on) list.push(k);
+  try { localStorage.setItem(CHAT_BLOCK_KEY, JSON.stringify(list)); } catch (e) { /* تجاهل */ }
+}
+function chatApplyBlockState() {
+  const blocked = chatIsBlocked(chatThread);
+  const note = document.getElementById('chat-blocked-note');
+  if (note) note.classList.toggle('hidden', !blocked);
+  const row = document.querySelector('#chat-screen .chat-input-row');
+  if (row) row.classList.toggle('hidden', blocked);
+}
+
+function chatOverlay(builder) {
+  const old = document.getElementById('chat-sheet-overlay');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = 'chat-sheet-overlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box = document.createElement('div');
+  box.className = 'card';
+  box.style.cssText = 'max-width:420px;width:100%';
+  ov.appendChild(box);
+  const close = function () { ov.remove(); };
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  builder(box, close);
+  document.body.appendChild(ov);
+}
+
+async function chatSendReport(reason, details) {
+  const th = chatThread;
+  if (!th) return;
+  const last = (chatLastMessages || []).slice(-15).map(function (m) {
+    return { sender: m.sender || '', senderEmail: m.senderEmail || '', text: String(m.text || '').slice(0, 500), createdAt: m.createdAt || '' };
+  });
+  await addDoc(collection(db, 'chatReports'), {
+    reporterEmail: chatMe(),
+    reporterRole: chatViewerIsCoach() ? 'provider' : 'client',
+    threadKind: th.kind || 'team',
+    threadId: th.id || th.clientEmail || '',
+    clientEmail: th.clientEmail || '',
+    providerEmail: th.providerEmail || '',
+    reason: reason,
+    details: String(details || '').slice(0, 1000),
+    messages: last,
+    status: 'new',
+    createdAt: new Date().toISOString()
+  });
+}
+
+function chatOpenReport() {
+  chatOverlay(function (box, close) {
+    const h = document.createElement('h3'); h.textContent = t('chat_report_title');
+    const lbl = document.createElement('label'); lbl.className = 'field-label'; lbl.textContent = t('chat_report_reason');
+    const sel = document.createElement('select');
+    ['abuse', 'spam', 'inappropriate', 'other'].forEach(function (k) {
+      const o = document.createElement('option'); o.value = k; o.textContent = t('chat_report_r_' + k); sel.appendChild(o);
+    });
+    const ta = document.createElement('textarea'); ta.rows = 3; ta.placeholder = t('chat_report_details_ph'); ta.maxLength = 1000;
+    const hint = document.createElement('p'); hint.className = 'hint-text'; hint.textContent = t('chat_report_hint');
+    const msg = document.createElement('p'); msg.className = 'message';
+    const send = document.createElement('button'); send.type = 'button'; send.textContent = t('chat_report_send');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('chat_cancel');
+    box.append(h, lbl, sel, ta, hint, msg, send, cancel);
+    cancel.addEventListener('click', close);
+    send.addEventListener('click', async function () {
+      send.disabled = true;
+      try {
+        await chatSendReport(sel.value, ta.value);
+        msg.textContent = t('chat_report_sent');
+        setTimeout(close, 1400);
+      } catch (error) {
+        send.disabled = false;
+        msg.textContent = chatReportErrText(error);
+      }
+    });
+  });
+}
+
+function chatOpenMenu() {
+  if (!chatThread) return;
+  chatOverlay(function (box, close) {
+    const rep = document.createElement('button'); rep.type = 'button'; rep.className = 'secondary'; rep.textContent = t('chat_report_btn');
+    const blocked = chatIsBlocked(chatThread);
+    const blk = document.createElement('button'); blk.type = 'button'; blk.className = blocked ? 'secondary' : 'delete'; blk.textContent = t(blocked ? 'chat_unblock_btn' : 'chat_block_btn');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'link'; cancel.textContent = t('chat_cancel');
+    [rep, blk, cancel].forEach(function (b) { b.style.cssText = 'display:block;width:100%;margin-top:10px'; });
+    rep.style.marginTop = '0';
+    if (!blocked) { blk.className = 'secondary'; blk.style.color = '#ff6b6b'; blk.style.borderColor = 'rgba(255,107,107,.45)'; }
+    cancel.className = 'secondary';
+    box.append(rep, blk, cancel);
+    cancel.addEventListener('click', close);
+    rep.addEventListener('click', function () { close(); chatOpenReport(); });
+    blk.addEventListener('click', function () {
+      chatSetBlocked(chatThread, !blocked);
+      close();
+      chatApplyBlockState();
+      renderChatMessages(chatLastMessages || []);
+      chatMessage.textContent = t(blocked ? 'chat_unblocked_toast' : 'chat_blocked_toast');
+    });
+  });
+}
+document.getElementById('chat-more-btn').addEventListener('click', chatOpenMenu);
 
 async function sendChatMessage() {
   const text = chatInput.value.trim();
@@ -28996,7 +29188,63 @@ if (document.getElementById('daily-report-range-btn')) {
   });
 }
 
+async function loadChatReportsAdmin() {
+  const box = document.getElementById('admin-chat-reports-list');
+  const msg = document.getElementById('admin-chat-reports-msg');
+  if (!box) return;
+  box.innerHTML = '';
+  msg.textContent = '';
+  try {
+    const snap = await getDocs(collection(db, 'chatReports'));
+    const rows = snap.docs.map(function (d) { return { id: d.id, data: d.data() }; });
+    rows.sort(function (a, b) {
+      const na = a.data.status === 'new' ? 0 : 1, nb = b.data.status === 'new' ? 0 : 1;
+      if (na !== nb) return na - nb;
+      return String(b.data.createdAt || '').localeCompare(String(a.data.createdAt || ''));
+    });
+    if (!rows.length) { msg.textContent = t('rep_none'); return; }
+    rows.forEach(function (row) {
+      const r = row.data;
+      const card = document.createElement('div');
+      card.className = 'card';
+      const head = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = t('chat_report_r_' + (r.reason || 'other')) + ' · ' + t(r.status === 'new' ? 'rep_new' : 'rep_reviewed');
+      head.appendChild(strong);
+      const meta = document.createElement('p');
+      meta.className = 'hint-text';
+      meta.textContent = t('rep_from') + ': ' + (r.reporterEmail || '') + ' · ' + t('rep_about') + ': ' + [r.clientEmail, r.providerEmail].filter(Boolean).join(' ↔ ') + ' · ' + String(r.createdAt || '').slice(0, 16).replace('T', ' ');
+      card.append(head, meta);
+      if (r.details) { const d = document.createElement('p'); d.textContent = r.details; card.appendChild(d); }
+      if (Array.isArray(r.messages) && r.messages.length) {
+        const lbl = document.createElement('p'); lbl.className = 'hint-text'; lbl.textContent = t('rep_messages') + ':';
+        const ul = document.createElement('ul');
+        r.messages.forEach(function (m) {
+          const li = document.createElement('li');
+          li.textContent = (m.sender || '') + ': ' + (m.text || '');
+          ul.appendChild(li);
+        });
+        card.append(lbl, ul);
+      }
+      if (r.status === 'new') {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'secondary'; btn.textContent = t('rep_mark_reviewed');
+        btn.addEventListener('click', async function () {
+          btn.disabled = true;
+          try { await updateDoc(doc(db, 'chatReports', row.id), { status: 'reviewed', reviewedAt: new Date().toISOString(), reviewedBy: String((auth.currentUser && auth.currentUser.email) || '') }); loadChatReportsAdmin(); }
+          catch (error) { btn.disabled = false; msg.textContent = chatReportErrText(error); }
+        });
+        card.appendChild(btn);
+      }
+      box.appendChild(card);
+    });
+  } catch (error) {
+    msg.textContent = chatReportErrText(error);
+  }
+}
+
 async function loadAdminPanel() {
+  loadChatReportsAdmin();
   loadDailyReport();
   loadSocialAdmin();
   loadChalAdmin();
