@@ -273,6 +273,7 @@ const TEXT = {
     sq_remove_member: 'احذفه من الفريق',
     sq_add_members: 'أضف لاعبين',
     sq_add_btn: 'أضف',
+    sq_add_failed: 'تعذّر حفظ اللاعبين في الفريق، ولم يُضَف أحد.',
     sq_s_sessions: 'جلسات هذا الموسم',
     sq_s_reps: 'عدّة',
     sq_s_load7: 'حمل 7 أيام',
@@ -3273,6 +3274,7 @@ const TEXT = {
     sq_remove_member: 'Remove from squad',
     sq_add_members: 'Add players',
     sq_add_btn: 'Add',
+    sq_add_failed: 'Could not save the players to the squad, so nothing was added.',
     sq_s_sessions: 'sessions this season',
     sq_s_reps: 'reps',
     sq_s_load7: '7-day load',
@@ -15966,6 +15968,11 @@ function renderSquadPlayers(pane) {
   const addBtn = document.createElement('button');
   addBtn.type = 'button'; addBtn.textContent = t('sq_add_btn');
   addBox.appendChild(addBtn);
+  const addMsg = document.createElement('p');
+  addMsg.className = 'sq-add-msg';
+  addMsg.setAttribute('role', 'alert');
+  addMsg.style.color = '#c0392b';
+  addBox.appendChild(addMsg);
   addBox.addEventListener('toggle', async function () {
     if (!addBox.open || pick.childNodes.length) return;
     try {
@@ -15986,7 +15993,13 @@ function renderSquadPlayers(pane) {
     const members = (sq.members || []).concat(picked.map(function (cb) { return cb.value; }));
     const names = Object.assign({}, sq.memberNames || {});
     picked.forEach(function (cb) { names[cb.value] = cb.getAttribute('data-name'); });
-    await setDoc(doc(db, 'squads', sq.id), { members: members, memberNames: names }, { merge: true });
+    addMsg.textContent = '';
+    try {
+      await setDoc(doc(db, 'squads', sq.id), { members: members, memberNames: names }, { merge: true });
+    } catch (e) {
+      addMsg.textContent = t('sq_add_failed') + ' (' + ((e && (e.code || e.message)) || 'error') + ')';
+      return;
+    }
     notify(picked.map(function (cb) { return cb.value; }), 'squad_joined', { target: 'squad', about: sq.id, aboutName: sq.name, params: function () { return { name: sq.name }; } });
     sq.members = members; sq.memberNames = names;
     renderSquad();
