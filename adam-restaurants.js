@@ -21,6 +21,15 @@
     bk: { kind: 'brand', ar: 'قيم برجر كينج المنشورة في بريطانيا', en: 'Burger King’s published values (UK)', url: '' },
     dominos: { kind: 'brand', ar: 'قيم دومينوز المنشورة في بريطانيا (بيتزا وسط، 8 شرائح)', en: 'Domino’s published values (UK, medium pizza, 8 slices)', url: 'https://dominos.a.bigcontent.io/v1/static/nutrition_pizzas' },
     subway: { kind: 'brand', ar: 'قيم صب واي المنشورة لمنطقة البحر المتوسط (مارس 2026)', en: 'Subway’s published values for the Mediterranean region (March 2026)', url: 'https://www.subway.com/en-cy/-/media/Cyprus/Documents/Nutrition/MED-Nutritional-Information-C2-2026-ENG.pdf' },
+    pizzahut: { kind: 'brand', ar: 'قيم بيتزا هت المنشورة في نيوزيلندا (2021)', en: 'Pizza Hut’s published values (New Zealand, 2021)', url: 'https://static.phdvasia.com/nz/tenant/content/upload_7ef6f7d5-2990-4d11-80bc-f248bf6834fa.pdf' },
+    papajohns: { kind: 'brand', ar: 'قيم بابا جونز المنشورة في بريطانيا (نوفمبر 2026)', en: 'Papa John’s published values (UK, November 2026)', url: 'https://www.papajohns.co.uk/static/assets/pdfs/nutritional-information.pdf' },
+    popeyes: { kind: 'brand', ar: 'قيم بوبايز المنشورة في بريطانيا', en: 'Popeyes’ published values (UK)', url: 'https://popeyesuk.com/nutrition' },
+    starbucks: { kind: 'brand', ar: 'قيم ستاربكس المنشورة: الأكل من أمريكا واللاتيه من بريطانيا', en: 'Starbucks’ published values: food from the US, latte from the UK', url: 'https://www.starbucks.com/menu/product/371/single/nutrition' },
+    costa: { kind: 'brand', ar: 'قيم كوستا المنشورة في بريطانيا', en: 'Costa’s published values (UK)', url: 'https://www.costa.co.uk/menu/chicken-fajita-wrap' },
+    littlecaesars: { kind: 'brand', ar: 'قيم ليتل سيزرز المنشورة في كندا (البيتزا مقسومة على 8 شرائح)', en: 'Little Caesars’ published values (Canada, pizza divided into 8 slices)', url: 'https://littlecaesars.ca/static/canadiannutritionguide-enca.pdf' },
+    sbarro: { kind: 'brand', ar: 'قيم سبارو المنشورة في أمريكا (2022)', en: 'Sbarro’s published values (US, 2022)', url: 'https://sbarro.com/wp-content/uploads/2022/10/Sbarro-Nutrition-and-Allergen-Info-10.12.22.pdf' },
+    tgif: { kind: 'brand', ar: 'قيم تي جي آي فرايدايز المنشورة في أمريكا (فبراير 2026)', en: 'TGI Fridays’ published values (US, February 2026)', url: 'https://tgifridays.com/wp-content/uploads/2026/02/TGI-Fridays-SYSTEM-ANI-Document-Q1-2026-Rollout-post-02.17.2027v1.pdf' },
+    dunkin: { kind: 'brand', ar: 'قيم دانكن المنشورة في أمريكا (نوفمبر 2026)', en: 'Dunkin’s published values (US, November 2026)', url: 'https://www.dunkindonuts.com/nutrition/' },
     est: { kind: 'est', ar: 'تقدير من ADAM محسوب من مكونات الحصة المعتادة', en: 'ADAM estimate, calculated from the usual portion’s ingredients', url: '' }
   };
 
@@ -29,7 +38,7 @@
      o: الطلبات لكل هدف { items: [[صنف، عدد]]، tip: [عربي، إنجليزي] } */
   var R = [
     {
-      id: 'mcd', type: 'chain', src: 'mcd',
+      id: 'mcd', type: 'chain', src: 'mcd', q: 'McDonald’s',
       name: ['ماكدونالدز', 'McDonald’s'],
       i: {
         caesar: { n: ['سلطة سيزر بالدجاج (بدون صلصة)', 'Chicken Caesar Salad (no dressing)'], k: 129, p: 18.3, c: 4.8, f: 4.7, g: 212 },
@@ -46,7 +55,7 @@
       }
     },
     {
-      id: 'kfc', type: 'chain', src: 'kfc',
+      id: 'kfc', type: 'chain', src: 'kfc', q: 'KFC',
       name: ['كنتاكي', 'KFC'],
       i: {
         breast: { n: ['صدر أوريجينال (قطعة)', 'Original Recipe breast (1 piece)'], k: 390, p: 39, c: 11, f: 21, g: 160 },
@@ -61,7 +70,7 @@
       }
     },
     {
-      id: 'hardees', type: 'chain', src: 'hardees',
+      id: 'hardees', type: 'chain', src: 'hardees', q: 'Hardee’s',
       name: ['هارديز', 'Hardee’s'],
       i: {
         mush: { n: ['ماشروم آند سويس', 'Mushroom & Swiss'], k: 580, p: 31, c: 40, f: 38, g: 215 },
@@ -75,7 +84,7 @@
       }
     },
     {
-      id: 'bk', type: 'chain', src: 'bk',
+      id: 'bk', type: 'chain', src: 'bk', q: 'Burger King',
       name: ['برجر كينج', 'Burger King'],
       i: {
         jr: { n: ['ووبر جونيور', 'Whopper Jr'], k: 300, p: 14, c: 28, f: 15, g: 143 },
@@ -89,7 +98,7 @@
       }
     },
     {
-      id: 'dominos', type: 'chain', src: 'dominos',
+      id: 'dominos', type: 'chain', src: 'dominos', q: 'Domino’s Pizza',
       name: ['دومينوز بيتزا', 'Domino’s Pizza'],
       i: {
         thin: { n: ['شريحة مارجريتا رقيقة (وسط)', 'Margherita slice, thin crust (medium)'], k: 157, p: 7.1, c: 16.4, f: 6.9, g: 60 },
@@ -102,7 +111,7 @@
       }
     },
     {
-      id: 'subway', type: 'chain', src: 'subway',
+      id: 'subway', type: 'chain', src: 'subway', q: 'Subway',
       name: ['صب واي', 'Subway'],
       i: {
         chicken: { n: ['صدر دجاج 15 سم', 'Chicken breast, 15 cm'], k: 280, p: 22, c: 41, f: 3, g: 213 },
@@ -116,7 +125,147 @@
       }
     },
     {
-      id: 'foul', type: 'eg', src: 'est',
+      id: 'pizzahut', type: 'chain', src: 'pizzahut', q: 'Pizza Hut',
+      name: ['بيتزا هت', 'Pizza Hut'],
+      i: {
+        tend: { n: ['ساوثرن ستايل تندرز (قطعة)', 'Southern Style Tenders (1 piece)'], k: 65.4, p: 5.5, c: 4.5, f: 2.8, g: 40 },
+        bite: { n: ['تشيكن بايتس (قطعة)', 'Chicken bite (1 piece)'], k: 49.1, p: 4.8, c: 2.6, f: 2.1, g: 31.5 },
+        thin: { n: ['شريحة تشيكن ديلوكس رقيقة (كبيرة)', 'Chicken Deluxe slice, thin & crispy (large)'], k: 148.1, p: 8.1, c: 14.9, f: 6, g: 57.6 },
+        pan: { n: ['شريحة تشيكن ديلوكس بان (كبيرة)', 'Chicken Deluxe slice, deep pan (large)'], k: 166.9, p: 9.1, c: 19, f: 5.8, g: 70.4 }
+      },
+      o: {
+        cut: { items: [['tend', 4], ['thin', 1]], tip: ['التندرز تعطي بروتينًا جيدًا بسعرات قليلة، وشريحة واحدة رقيقة تكفي لطعم البيتزا.', 'Tenders give good protein for few calories, and one thin slice is enough for the pizza taste.'] },
+        bal: { items: [['thin', 3], ['tend', 3]], tip: ['العجينة الرقيقة أقل من البان بنحو 19 سعرة في الشريحة.', 'Thin crust has about 19 kcal less per slice than deep pan.'] },
+        bulk: { items: [['pan', 4], ['bite', 6]], tip: ['أضف قطع دجاج بدل شريحة خامسة لترفع البروتين.', 'Add chicken bites instead of a fifth slice to raise protein.'] }
+      }
+    },
+    {
+      id: 'papajohns', type: 'chain', src: 'papajohns', q: 'Papa John’s Pizza',
+      name: ['بابا جونز', 'Papa John’s'],
+      i: {
+        wings6: { n: ['أجنحة دجاج مشوية سادة (6 قطع)', 'Plain roasted chicken wings (6 pieces)'], k: 404, p: 48.1, c: 2, f: 22.4, g: 204 },
+        wings3: { n: ['أجنحة دجاج مشوية سادة (3 قطع)', 'Plain roasted chicken wings (3 pieces)'], k: 202, p: 24.1, c: 1, f: 11.2, g: 102 },
+        poppers: { n: ['تشيكن بوبرز سادة (5 قطع)', 'Plain chicken poppers (5 pieces)'], k: 196, p: 18.4, c: 14.3, f: 7.1, g: 100 },
+        thin: { n: ['شريحة تشيكن رقيقة (وسط)', 'Chicken slice, thin crust (medium)'], k: 156, p: 8.1, c: 20.4, f: 4.3, g: 72 },
+        bbq: { n: ['شريحة باربكيو تشيكن عادية (وسط)', 'BBQ Chicken slice, original crust (medium)'], k: 219, p: 10.6, c: 29.5, f: 6, g: 89 }
+      },
+      o: {
+        cut: { items: [['wings6', 1]], tip: ['اطلب الأجنحة بلا صوص: نحو 48 جرامًا بروتين في 400 سعرة.', 'Order the wings without a dip: about 48 g protein in 400 kcal.'] },
+        bal: { items: [['thin', 3], ['poppers', 1]], tip: ['العجينة الرقيقة توفر نحو 58 سعرة في الشريحة مقارنة بالعادية.', 'Thin crust saves about 58 kcal per slice compared with the original crust.'] },
+        bulk: { items: [['bbq', 4], ['wings3', 1]], tip: ['نصف بيتزا وسط مع أجنحة. اترك صوص الثوم لأنه يضيف دهونًا كثيرة.', 'Half a medium pizza with wings. Skip the garlic dip, which adds a lot of fat.'] }
+      }
+    },
+    {
+      id: 'popeyes', type: 'chain', src: 'popeyes', q: 'Popeyes',
+      name: ['بوبايز', 'Popeyes'],
+      i: {
+        tend5: { n: ['تندرز كلاسيك (5 قطع)', 'Classic Tenders (5 pieces)'], k: 375, p: 57.3, c: 7.5, f: 13.5, g: 200 },
+        tend3: { n: ['تندرز كلاسيك (3 قطع)', 'Classic Tenders (3 pieces)'], k: 225, p: 34.4, c: 4.5, f: 8.1, g: 120 },
+        salad: { n: ['سلطة جانبية صغيرة', 'Small side salad'], k: 10, p: 0.4, c: 1.3, f: 0.2, g: 60 },
+        fries: { n: ['بطاطس (عادي)', 'Fries (regular)'], k: 328, p: 5.1, c: 38.1, f: 16.1, g: 115 },
+        bbq: { n: ['صوص باربكيو', 'BBQ dip'], k: 71, p: 0.3, c: 17.4, f: 0.2, g: 30 },
+        sig2: { n: ['دجاج سيجنتشر (قطعتان)', 'Signature chicken (2 pieces)'], k: 473, p: 70, c: 2.5, f: 19.9, g: 260 },
+        sand: { n: ['تشيكن ساندويتش كلاسيك', 'Classic chicken sandwich'], k: 528, p: 36.6, c: 35, f: 26.3, g: 230 }
+      },
+      o: {
+        cut: { items: [['tend5', 1], ['salad', 1]], tip: ['التندرز أفضل نسبة بروتين للسعرات في القائمة. اترك صوص المايونيز بالثوم.', 'Tenders have the best protein-to-calorie ratio on the menu. Skip the garlic mayo dip.'] },
+        bal: { items: [['tend3', 1], ['fries', 1], ['bbq', 1]], tip: ['صوص الباربكيو يوفر نحو 150 سعرة مقارنة بصوص المايونيز بالثوم.', 'BBQ dip saves about 150 kcal compared with garlic mayo.'] },
+        bulk: { items: [['sig2', 1], ['sand', 1]], tip: ['كل قطعة دجاج تعطي نحو 35 جرامًا بروتين. إزالة الجلد تقلل الدهون.', 'Each chicken piece gives about 35 g protein. Removing the skin cuts fat.'] }
+      }
+    },
+    {
+      id: 'littlecaesars', type: 'chain', src: 'littlecaesars', q: 'Little Caesars',
+      name: ['ليتل سيزرز', 'Little Caesars'],
+      i: {
+        wings: { n: ['أجنحة مشوية في الفرن (8 قطع)', 'Oven-roasted wings (8 pieces)'], k: 560, p: 56, c: 2, f: 36, g: 280 },
+        bbq: { n: ['شريحة باربكيو تشيكن (كبيرة)', 'BBQ Chicken slice (large)'], k: 264, p: 15, c: 31.5, f: 8.8, g: 110 }
+      },
+      o: {
+        cut: { items: [['wings', 1]], tip: ['أجنحة بلا صوص: نحو 56 جرامًا بروتين. شريحتا جبن أقل سعرات لكن بروتينهما نحو 16 جرامًا فقط.', 'Wings without a dip: about 56 g protein. Two cheese slices have fewer calories but only about 16 g protein.'] },
+        bal: { items: [['bbq', 2]], tip: ['باربكيو تشيكن أعلى بروتينًا بين البيتزا الكبيرة. أضف سلطة إن استطعت.', 'BBQ Chicken has the most protein of the large pizzas. Add a salad if you can.'] },
+        bulk: { items: [['wings', 1], ['bbq', 2]], tip: ['الأجنحة للبروتين والبيتزا للكارب. اترك الكريزي بريد (790 سعرة لـ 8 قطع).', 'Wings for protein, pizza for carbs. Skip Crazy Bread (790 kcal for 8 pieces).'] }
+      }
+    },
+    {
+      id: 'sbarro', type: 'chain', src: 'sbarro', q: 'Sbarro', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      name: ['سبارو', 'Sbarro'],
+      i: {
+        parmS: { n: ['تشيكن بارميزان (ستيم)', 'Chicken Parmesan (steam)'], k: 320, p: 32, c: 14, f: 16, g: 183 },
+        parm: { n: ['تشيكن بارميزان (وحده)', 'Chicken Parmesan (à la carte)'], k: 260, p: 27, c: 15, f: 11, g: 189 },
+        salad: { n: ['سلطة خضراء جانبية', 'Garden side salad'], k: 25, p: 1, c: 5, f: 0, g: 132 },
+        spag: { n: ['سباجيتي (طبق جانبي)', 'Spaghetti (side)'], k: 420, p: 10, c: 52, f: 20, g: 284 },
+        ziti: { n: ['بيكد زيتي بالدجاج (طبق جانبي)', 'Baked ziti with chicken (side)'], k: 760, p: 48, c: 56, f: 38, g: 580 }
+      },
+      o: {
+        cut: { items: [['parmS', 1], ['salad', 1]], tip: ['اطلب الصوص على جنب.', 'Ask for the dressing on the side.'] },
+        bal: { items: [['parm', 1], ['spag', 1]], tip: ['اطلب السباجيتي طبقًا جانبيًا لا وجبة كاملة (850 سعرة).', 'Order spaghetti as a side, not the full entrée (850 kcal).'] },
+        bulk: { items: [['ziti', 1], ['parm', 1]], tip: ['صنفان بالدجاج يعطيان نحو 75 جرامًا بروتين.', 'Two chicken items give about 75 g protein.'] }
+      }
+    },
+    {
+      id: 'tgif', type: 'chain', src: 'tgif', q: 'TGI Fridays', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      name: ['تي جي آي فرايدايز', 'TGI Fridays'],
+      i: {
+        wings: { n: ['أجنحة تقليدية (8 قطع) بصوص بافلو', 'Traditional wings (8 pieces) with Buffalo sauce'], k: 340, p: 48, c: 0, f: 15, g: 280 },
+        broc: { n: ['بروكلي بالزبدة والثوم', 'Garlic-butter broccoli'], k: 110, p: 4, c: 8, f: 8, g: 120 },
+        sir6: { n: ['ستيك سيرلوين 6 أونصات (وحده)', '6 oz sirloin steak (no sides)'], k: 240, p: 23, c: 3, f: 15, g: 170 },
+        mash: { n: ['بطاطس مهروسة', 'Mashed potatoes'], k: 340, p: 5, c: 58, f: 10, g: 200 },
+        sir8: { n: ['طبق سيرلوين 8 أونصات بالبطاطس والبروكلي', '8 oz sirloin plate with mashed potatoes and broccoli'], k: 780, p: 51, c: 69, f: 36, g: 550 },
+        chick: { n: ['صدر دجاج مشوي (إضافة)', 'Grilled chicken breast (add-on)'], k: 130, p: 20, c: 1, f: 5, g: 120 }
+      },
+      o: {
+        cut: { items: [['wings', 1], ['broc', 1]], tip: ['اختر الأجنحة التقليدية لا البونلس، وصوص بافلو لا الصوصات الكريمية أو الحلوة.', 'Pick traditional wings, not boneless, and Buffalo sauce instead of creamy or sweet sauces.'] },
+        bal: { items: [['sir6', 1], ['mash', 1], ['broc', 1]], tip: ['تكوين الطبق من الأصناف الجانبية يبقيه أقل من 700 سعرة.', 'Building the plate from sides keeps it under 700 kcal.'] },
+        bulk: { items: [['sir8', 1], ['chick', 1]], tip: ['ستيك مع صدر دجاج: نحو 71 جرامًا بروتين. اطلب الصوص على جنب.', 'Steak with a chicken breast: about 71 g protein. Ask for sauces on the side.'] }
+      }
+    },
+    {
+      id: 'starbucks', type: 'chain', src: 'starbucks', q: 'Starbucks', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      name: ['ستاربكس', 'Starbucks'],
+      i: {
+        wrap: { n: ['راب سبانخ وفيتا وبياض بيض', 'Spinach, feta & egg white wrap'], k: 290, p: 20, c: 34, f: 8, g: 159 },
+        turkey: { n: ['ساندويتش تركي بيكون وشيدر وبياض بيض', 'Turkey bacon, cheddar & egg white sandwich'], k: 260, p: 17, c: 30, f: 9, g: 142 },
+        bites: { n: ['إيج بايتس بياض بيض وفلفل أحمر (قطعتان)', 'Egg white & red pepper egg bites (2)'], k: 170, p: 12, c: 11, f: 8, g: 130 },
+        pocket: { n: ['تشيكن بروتين بوكيت', 'Chicken protein pocket'], k: 310, p: 20, c: 29, f: 13, g: 124 },
+        latteG: { n: ['لاتيه بحليب خالي الدسم (جراندي)', 'Skim milk latte (grande)'], k: 115, p: 10.9, c: 15.3, f: 1, g: 470 },
+        latteV: { n: ['لاتيه بحليب خالي الدسم (فينتي)', 'Skim milk latte (venti)'], k: 156, p: 14.7, c: 20.7, f: 1.4, g: 590 }
+      },
+      o: {
+        cut: { items: [['wrap', 1], ['latteG', 1]], tip: ['اللاتيه بالحليب خالي الدسم يضيف نحو 11 جرامًا بروتين. اطلبه بلا سيروب.', 'A skim latte adds about 11 g protein. Order it without syrup.'] },
+        bal: { items: [['turkey', 1], ['bites', 1], ['latteG', 1]], tip: ['أصناف بياض البيض تبقي الدهون قليلة.', 'Egg-white items keep fat low.'] },
+        bulk: { items: [['pocket', 1], ['wrap', 1], ['bites', 1], ['latteV', 1]], tip: ['اترك المخبوزات الحلوة، فسعراتها عالية وبروتينها قليل.', 'Skip sweet pastries: high in calories, low in protein.'] }
+      }
+    },
+    {
+      id: 'costa', type: 'chain', src: 'costa', q: 'Costa Coffee', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      name: ['كوستا', 'Costa Coffee'],
+      i: {
+        fajita: { n: ['راب فاهيتا دجاج', 'Chicken fajita wrap'], k: 407, p: 23, c: 49, f: 13, g: 187 },
+        yog: { n: ['زبادي يوناني بالتوت والجرانولا', 'Greek-style yogurt with berries & granola'], k: 206, p: 11, c: 24, f: 6.9, g: 215 },
+        toastie: { n: ['توستي دجاج بالجبن والناتشوز', 'Nacho chilli cheese & chicken toastie'], k: 586, p: 32, c: 55, f: 26, g: 226 }
+      },
+      o: {
+        cut: { items: [['fajita', 1]], tip: ['أعلى صنف مالح في البروتين مقارنة بسعراته. اشرب أمريكانو أو شايًا معه.', 'The savoury item with the most protein for its calories. Have an Americano or tea with it.'] },
+        bal: { items: [['fajita', 1], ['yog', 1]], tip: ['الزبادي يضيف 11 جرامًا بروتين، والجرانولا أكثر ما فيه سكرًا.', 'The yogurt adds 11 g protein; the granola holds most of its sugar.'] },
+        bulk: { items: [['toastie', 1], ['fajita', 1]], tip: ['صنفان بالدجاج يعطيان 55 جرامًا بروتين.', 'Two chicken items give 55 g protein.'] }
+      }
+    },
+    {
+      id: 'dunkin', type: 'chain', src: 'dunkin', q: 'Dunkin', warn: ['بعض هذه الأصناف قد لا تكون في قائمة الفرع في مصر، فاختر أقرب صنف لها.', 'Some of these items may not be on the menu in Egypt, so pick the closest item.'],
+      name: ['دانكن', 'Dunkin’'],
+      i: {
+        wrap: { n: ['ويك أب راب بالتركي سوسيج', 'Turkey sausage wake-up wrap'], k: 230, p: 11, c: 15, f: 15, g: 100 },
+        sand: { n: ['ساندويتش تركي سوسيج في إنجلش مافن', 'Turkey sausage sandwich on English muffin'], k: 460, p: 22, c: 39, f: 24, g: 165 },
+        latte: { n: ['لاتيه بحليب خالي الدسم (كبير)', 'Skim milk latte (large)'], k: 130, p: 12, c: 20, f: 0, g: 590 }
+      },
+      o: {
+        cut: { items: [['wrap', 1], ['latte', 1]], tip: ['اللاتيه الكبير بالحليب خالي الدسم يعطي 12 جرامًا بروتين بلا دهون. اطلبه بلا سكر.', 'A large skim latte gives 12 g protein and no fat. Order it without sugar.'] },
+        bal: { items: [['sand', 1], ['latte', 1]], tip: ['الإنجلش مافن أقل سعرات ودهونًا من الكرواسون والبيجل.', 'An English muffin has fewer calories and less fat than a croissant or bagel.'] },
+        bulk: { items: [['sand', 1], ['wrap', 1], ['latte', 1]], tip: ['اترك الدوناتس، فكل قطعة تضيف 250 إلى 400 سعرة ببروتين قليل.', 'Skip donuts: each adds 250 to 400 kcal with little protein.'] }
+      }
+    },
+    {
+      id: 'foul', type: 'eg', src: 'est', q: 'فول وطعمية',
       name: ['فول وطعمية', 'Foul and falafel'],
       ex: ['مثل جاد وزووبا', 'e.g. Gad, Zooba'],
       i: {
@@ -132,7 +281,7 @@
       }
     },
     {
-      id: 'koshary', type: 'eg', src: 'est',
+      id: 'koshary', type: 'eg', src: 'est', q: 'كشري',
       name: ['كشري', 'Koshary'],
       ex: ['مثل أبو طارق وكشري التحرير', 'e.g. Abou Tarek, Koshary El Tahrir'],
       i: {
@@ -147,7 +296,7 @@
       }
     },
     {
-      id: 'shawarma', type: 'eg', src: 'est',
+      id: 'shawarma', type: 'eg', src: 'est', q: 'شاورما',
       name: ['شاورما وكبدة', 'Shawarma and liver'],
       ex: ['محلات الشاورما والكبدة الإسكندراني', 'Shawarma and Alexandrian liver shops'],
       i: {
@@ -163,7 +312,7 @@
       }
     },
     {
-      id: 'grill', type: 'eg', src: 'est',
+      id: 'grill', type: 'eg', src: 'est', q: 'مشويات',
       name: ['مشويات', 'Grills'],
       ex: ['محلات المشويات والفراخ المشوية', 'Grill houses and grilled chicken shops'],
       i: {
@@ -180,6 +329,55 @@
         cut: { items: [['qbns', 1], ['salad', 1], ['breadh', 1]], tip: ['أفضل اختيار للتنشيف في أي مطعم: بروتين عالٍ ودهون قليلة.', 'The best cutting choice anywhere: high protein and low fat.'] },
         bal: { items: [['kofta', 1], ['salad', 1], ['breadh', 1]], tip: ['الكفتة أعلى دهونًا من الفراخ، فلا تضف الطحينة هنا.', 'Kofta has more fat than chicken, so skip the tahini here.'] },
         bulk: { items: [['qb', 1], ['rice', 1], ['bread', 1], ['tahina', 1]], tip: ['وجبة متكاملة بعد التمرين: بروتين وكارب.', 'A complete post-training meal: protein and carbs.'] }
+      }
+    },
+    {
+      id: 'burger', type: 'eg', src: 'est', q: 'burger',
+      name: ['برجر مصري', 'Egyptian burger chains'],
+      ex: ['مثل بافلو برجر وبازوكا ووحمي', 'e.g. Buffalo Burger, Bazooka, Wahmy'],
+      i: {
+        single: { n: ['برجر لحم كلاسيك (قطعة لحم واحدة)', 'Classic beef burger (single patty)'], k: 560, p: 30, c: 40, f: 31, g: 230 },
+        double: { n: ['برجر لحم دبل', 'Double beef burger'], k: 880, p: 52, c: 42, f: 56, g: 340 },
+        chick: { n: ['برجر دجاج مشوي', 'Grilled chicken burger'], k: 450, p: 34, c: 42, f: 15, g: 240 },
+        salad: { n: ['سلطة خضراء', 'Green salad'], k: 30, p: 1.3, c: 6, f: 0.3, g: 150 }
+      },
+      o: {
+        cut: { items: [['chick', 1], ['salad', 1]], tip: ['اختر الدجاج المشوي لا المقلي، واطلب الصوص قليلًا. البطاطس الوسط تضيف نحو 350 سعرة.', 'Choose grilled, not fried, chicken and ask for little sauce. Medium fries add about 350 kcal.'] },
+        bal: { items: [['single', 1]], tip: ['بلا جبنة إضافية وبلا بطاطس، واشرب ماءً.', 'No extra cheese and no fries; drink water.'] },
+        bulk: { items: [['double', 1]], tip: ['البروتين عالٍ لكن الدهون عالية أيضًا، فلا تجعله عادة يومية.', 'High protein, but high fat too, so don’t make it a daily habit.'] }
+      }
+    },
+    {
+      id: 'chicksand', type: 'eg', src: 'est', q: 'سندوتشات فراخ',
+      name: ['سندوتشات فراخ', 'Chicken sandwich chains'],
+      ex: ['مثل مؤمن وكوك دور', 'e.g. Mo’men, Cook Door'],
+      i: {
+        grill: { n: ['ساندويتش فراخ مشوية (شيش طاووق)', 'Grilled chicken sandwich (shish tawook)'], k: 420, p: 32, c: 45, f: 12, g: 220 },
+        crispy: { n: ['ساندويتش فراخ كرسبي أو بانيه', 'Crispy or breaded chicken sandwich'], k: 620, p: 26, c: 58, f: 31, g: 240 },
+        salad: { n: ['سلطة خضراء', 'Green salad'], k: 30, p: 1.3, c: 6, f: 0.3, g: 150 }
+      },
+      o: {
+        cut: { items: [['grill', 1], ['salad', 1]], tip: ['المشوي أقل من المقلي بنحو 200 سعرة. اطلب المايونيز قليلًا.', 'Grilled has about 200 kcal less than fried. Ask for little mayo.'] },
+        bal: { items: [['crispy', 1]], tip: ['إذا اخترت المقلي فاجعله ساندويتشًا واحدًا بلا بطاطس.', 'If you pick fried, keep it to one sandwich without fries.'] },
+        bulk: { items: [['grill', 2]], tip: ['ساندويتشان مشويان يعطيان بروتينًا أعلى من ساندويتش مقلي بدهون أقل.', 'Two grilled sandwiches give more protein than a fried one, with less fat.'] }
+      }
+    },
+    {
+      id: 'fish', type: 'eg', src: 'est', q: 'مطعم أسماك',
+      name: ['أسماك', 'Seafood'],
+      ex: ['محلات السمك المشوي', 'Grilled fish restaurants'],
+      i: {
+        fish: { n: ['سمك مشوي (بلطي أو دنيس، 200 جم صافي)', 'Grilled fish (tilapia or sea bream, 200 g edible)'], k: 256, p: 52, c: 0, f: 5.4, g: 200 },
+        shrimp: { n: ['جمبري مشوي (150 جم)', 'Grilled shrimp (150 g)'], k: 150, p: 31, c: 1.5, f: 2.5, g: 150 },
+        rice: { n: ['أرز صيادية (طبق)', 'Sayadeya rice (plate)'], k: 350, p: 7, c: 62, f: 8, g: 200 },
+        breadh: { n: ['نصف رغيف عيش بلدي', 'Baladi bread, half loaf'], k: 122, p: 4, c: 25, f: 0.7, g: 45 },
+        tahina: { n: ['طحينة (ملعقتان كبيرتان)', 'Tahini sauce (2 tablespoons)'], k: 120, p: 3.5, c: 4, f: 10, g: 30 },
+        salad: { n: ['سلطة خضراء', 'Green salad'], k: 30, p: 1.3, c: 6, f: 0.3, g: 150 }
+      },
+      o: {
+        cut: { items: [['fish', 1], ['salad', 1], ['breadh', 1]], tip: ['السمك المشوي من أفضل اختيارات التنشيف. اترك السمك المقلي والسنجاري بالزيت الكثير.', 'Grilled fish is one of the best cutting choices. Avoid fried fish and oily styles.'] },
+        bal: { items: [['fish', 1], ['rice', 1], ['salad', 1]], tip: ['وجبة متوازنة: بروتين عالٍ وكارب من الأرز.', 'A balanced meal: high protein with carbs from the rice.'] },
+        bulk: { items: [['fish', 1], ['shrimp', 1], ['rice', 1], ['tahina', 1]], tip: ['بروتين عالٍ جدًا، ومناسبة بعد التمرين.', 'Very high in protein and good after training.'] }
       }
     }
   ];
@@ -214,6 +412,8 @@
       need_client: 'التسجيل متاح من حساب العميل نفسه.',
       back: 'رجوع',
       close: 'إغلاق',
+      near: 'أقرب فرع لك',
+      near_d: 'يفتح خرائط جوجل على أقرب الفروع لموقعك.',
       foot: 'اشرب ماءً أو مشروبًا بلا سكر مع أي وجبة، فالمشروبات الغازية العادية تضيف سكرًا كثيرًا.'
     },
     en: {
@@ -244,6 +444,8 @@
       need_client: 'Logging works from the client’s own account.',
       back: 'Back',
       close: 'Close',
+      near: 'Nearest branch',
+      near_d: 'Opens Google Maps on the branches nearest to you.',
       foot: 'Drink water or a sugar-free drink with any meal; regular soft drinks add a lot of sugar.'
     }
   };
@@ -272,6 +474,10 @@
   }
   function setGoal(g) { goalMem = g; try { localStorage.setItem(GOAL_KEY, g); } catch (e) { /* تجاهل */ } }
   function byId(id) { for (var i = 0; i < R.length; i++) if (R[i].id === id) return R[i]; return null; }
+
+  function mapUrl(r) {
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r.q || r.name[1]) + ' near me');
+  }
 
   function orderTotal(r, goal) {
     var t = { k: 0, p: 0, c: 0, f: 0 };
@@ -326,6 +532,9 @@
       '#adam-rest select{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--field,#0b0d0e);color:inherit;font:inherit;font-size:15px}',
       '#adam-rest .ar-btn{width:100%;min-height:44px;margin-top:10px;border-radius:12px;border:0;background:var(--brand,#22c55e);color:#04130a;font:inherit;font-weight:700;font-size:15px;cursor:pointer}',
       '#adam-rest .ar-btn[disabled]{opacity:.5}',
+      '#adam-rest .ar-near{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;min-height:42px;margin-top:10px;border-radius:12px;border:1px solid var(--brand,#22c55e);color:var(--brand,#22c55e);text-decoration:none;font-size:15px;font-weight:700}',
+      '#adam-rest .ar-near-d{font-size:12px;opacity:.65;text-align:center;margin-top:4px}',
+      '#adam-rest .ar-warn{font-size:12px;line-height:1.6;margin-top:8px;color:#ffb26b}',
       '#adam-rest .ar-msg{font-size:13px;margin-top:8px;min-height:18px}',
       '#adam-rest .ar-msg.ok{color:var(--brand,#22c55e)}',
       '#adam-rest .ar-foot{font-size:12px;opacity:.65;margin-top:14px;line-height:1.6}',
@@ -432,7 +641,9 @@
       goalBar(goal) +
       '<div class="ar-card"><h3>' + esc(T('order')) + ' · ' + esc(T(goal)) + '</h3>' + items +
       '<div class="ar-mac"><div><b>' + r0(t.k) + '</b>' + esc(T('kcal')) + '</div><div><b>' + r0(t.p) + '</b>' + esc(T('p')) + '</div><div><b>' + r0(t.c) + '</b>' + esc(T('c')) + '</div><div><b>' + r0(t.f) + '</b>' + esc(T('f')) + '</div></div>' +
-      '<div class="ar-tip"><b>' + esc(T('tip')) + ':</b> ' + esc(ord.tip[l]) + '</div></div>' +
+      '<div class="ar-tip"><b>' + esc(T('tip')) + ':</b> ' + esc(ord.tip[l]) + '</div>' +
+      (rs.warn ? '<div class="ar-warn">' + esc(rs.warn[l]) + '</div>' : '') + '</div>' +
+      '<a class="ar-near" href="' + esc(mapUrl(rs)) + '" target="_blank" rel="noopener noreferrer">' + esc(T('near')) + '</a><div class="ar-near-d">' + esc(T('near_d')) + '</div>' +
       mealSelect() +
       '<button type="button" class="ar-btn" data-ar="log">' + esc(T('log')) + '</button><div class="ar-msg" data-ar="msg"></div>' +
       '<div class="ar-note">' + badge(rs) + '<br>' + esc(T('src')) + ': ' + esc(src[lang()]) + '.' + link + (note ? '<br>' + esc(note) : '') + '</div>', true);
