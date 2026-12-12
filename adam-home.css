@@ -460,3 +460,24 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 body.on-client:not(.self-build):not(.focus-open):not(.sheet-open)::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: calc(62px + env(safe-area-inset-top, 0px)); background: linear-gradient(to bottom, rgba(6,7,9,.97) 0%, rgba(6,7,9,.9) 62%, rgba(6,7,9,0) 100%); z-index: 49; pointer-events: none; }
 /* وضع المعاينة: الشريط بتاعه فوق الشريط السفلي، فنزوّد المساحة تحت */
 body.on-client.has-preview-bar { padding-bottom: 152px; }
+
+/* ===== الرئيسية المبسّطة: ٤ اختصارات + زرار واحد لكل الأدوات =====
+   باقي المربعات و«اكتشف ADAM+» بتظهر لما يدوس «كل الأدوات»؛ مفيش ميزة اتشالت */
+#client-home > .home-tiles { order: 8; }
+#adam-v2 > .av2-sec-tools, #adam-v2 > .av2-grid, #adam-v2 > .av2-more { order: 9; }
+#adam-v2 > .av2-more-btn { order: 10; }
+#adam-v2 > .av2-sec-team, #adam-v2 > .av2-cols { order: 11; }
+#client-home > .tip-card, #client-home > .soc-bar, #client-home > .chal-row { order: 12; }
+#client-home > .home-tiles .home-tile { order: 5; }
+#client-home > .home-tiles .tile-consult { order: 1; }
+#client-home > .home-tiles .tile-chat { order: 2; }
+#client-home > .home-tiles .tile-progress { order: 3; }
+#client-home > .home-tiles .tile-store { order: 4; }
+#client-home:not(.tools-open) > .home-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+#client-home:not(.tools-open) > .home-tiles .home-tile:not(.tile-consult):not(.tile-chat):not(.tile-progress):not(.tile-store) { display: none; }
+#client-home:not(.tools-open) > .home-tiles .home-tile { padding: 12px 4px 10px; gap: 6px; }
+#client-home:not(.tools-open) > .home-tiles img.icon-photo.home-tile-icon[src^="adam-icons/"] { width: 46px; height: 46px; }
+#client-home:not(.tools-open) #adam-v2 > .av2-sec-tools,
+#client-home:not(.tools-open) #adam-v2 > .av2-grid { display: none; }
+#client-home.tools-open #adam-v2 > .av2-more { display: block; }
+#client-home > .tip-card { margin-top: 14px; }

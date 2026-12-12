@@ -248,9 +248,11 @@
     function paintMore() {
       moreBox.classList.toggle('open', state.moreOpen);
       moreBtn.setAttribute('aria-expanded', state.moreOpen ? 'true' : 'false');
-      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'أغلق') : (l === 'en' ? 'All tools (' + rest.length + ')' : 'كل الأدوات (' + rest.length + ')')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      /* زرار واحد يفتح كل الأدوات: باقي مربعات الرئيسية + اكتشف ADAM+ */
+      var hm = document.getElementById('client-home'); if (hm) hm.classList.toggle('tools-open', !!state.moreOpen);
+      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'عرض أقل') : (l === 'en' ? 'All tools' : 'كل الأدوات')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     }
-    moreBtn.addEventListener('click', function () { state.moreOpen = !state.moreOpen; paintMore(); });
+    moreBtn.addEventListener('click', function () { state.moreOpen = !state.moreOpen; paintMore(); if (!state.moreOpen) { try { moreBtn.scrollIntoView({ block: 'center' }); } catch (e) { /* تجاهل */ } } });
     paintMore();
     r.appendChild(moreBtn);
     r.appendChild(moreBox);
@@ -311,18 +313,38 @@
   }
 
   var qcDone = false;
+  var QC_KEY = 'adam-qc-closed-day';
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function qcClosedToday() { try { return localStorage.getItem(QC_KEY) === todayKey(); } catch (e) { return false; } }
   function maybeQuick() {
     if (qcDone) return;
     var home = document.getElementById('client-home');
     if (!home || home.offsetParent === null) return;
     var anat = document.getElementById('anat-overlay');
     if (anat && anat.offsetParent !== null) return;
+    /* نافذة واحدة في المرة: لو أسئلة البداية مفتوحة نستنى لحد ما تتقفل */
+    var intake = document.getElementById('client-intake-screen');
+    if (intake && intake.offsetParent !== null) return;
+    if (document.body.classList.contains('sheet-open') || document.body.classList.contains('focus-open')) return;
+    /* لو قفل «سؤال اليوم» النهارده مايرجعش تاني لحد بكرة */
+    if (qcClosedToday()) { qcDone = true; return; }
     qcDone = true;
     setTimeout(function () {
       try {
         var h2 = document.getElementById('client-home');
         if (!h2 || h2.offsetParent === null) { qcDone = false; return; }
-        import('./adam-plus.js?v=16').then(function (m) { if (m.quickCheck) m.quickCheck(); }).catch(function () {});
+        if (qcClosedToday()) return;
+        var ik = document.getElementById('client-intake-screen');
+        if (ik && ik.offsetParent !== null) { qcDone = false; return; }
+        import('./adam-plus.js?v=16').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
+          var box = document.getElementById('ap-qc');
+          if (box && !box.__qcMark) {
+            box.__qcMark = true;
+            box.addEventListener('click', function (ev) {
+              if (ev.target && ev.target.closest && ev.target.closest('#ap-qc-x')) { try { localStorage.setItem(QC_KEY, todayKey()); } catch (e) { /* تجاهل */ } }
+            }, true);
+          }
+        }).catch(function () {});
       } catch (e) { /* تجاهل */ }
     }, 2500);
   }
