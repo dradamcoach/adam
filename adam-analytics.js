@@ -532,7 +532,7 @@
   };
 
   function boot() {
-    var q = qp(), fl = q && q.get('lang'), l = (fl === 'ar' || fl === 'en') ? fl : (store('get', LS_LANG) === 'en' ? 'en' : 'ar');
+    var q = qp(), fl = q && q.get('lang'), l = (fl === 'ar' || fl === 'en') ? fl : (store('get', LS_LANG) === 'ar' ? 'ar' : 'en');
     document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     if (q && /^\d{4}-\d{2}-\d{2}$/.test(q.get('today') || '')) window.__adamAnalyticsToday = q.get('today');
     var th = q && q.get('theme'); if (th === 'dark' || th === 'light' || th === 'system') store('set', LS_THEME, th);

@@ -191,8 +191,8 @@ window.startBiomech = function (BIOMECH, MUS, MG, EXN) {
   var B = BIOMECH;
   MUS = MUS || []; MG = MG || []; EXN = EXN || {};
   var lang = 'ar';
-  try { lang = localStorage.getItem('bm-lang') || localStorage.getItem('adam-lang') || 'ar'; } catch (e) { lang = 'ar'; }
-  if (lang !== 'en') lang = 'ar';
+  try { lang = localStorage.getItem('bm-lang') || localStorage.getItem('adam-lang') || 'en'; } catch (e) { lang = 'en'; }
+  if (lang !== 'ar') lang = 'en';
   var state = { tab: 'basics', joint: '', mg: '' };
   var app = document.getElementById('app');
   var inApp = window.parent && window.parent !== window;

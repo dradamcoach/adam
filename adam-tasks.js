@@ -848,7 +848,7 @@
     if (STANDALONE) {
       var p; try { p = new URLSearchParams(location.search); } catch (e) { p = null; }
       var forced = p && p.get('lang');
-      var l = (forced === 'ar' || forced === 'en') ? forced : (store('get', LS_LANG) === 'en' ? 'en' : 'ar');
+      var l = (forced === 'ar' || forced === 'en') ? forced : (store('get', LS_LANG) === 'ar' ? 'ar' : 'en');
       document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       if (p && p.get('xerr')) window.__adamTasksFail = parseInt(p.get('xerr'), 10) || 1;
       if (p && p.get('slow')) window.__adamTasksDelay = parseInt(p.get('slow'), 10) || 1500;
