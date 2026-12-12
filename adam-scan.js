@@ -8,6 +8,7 @@
  *     m&n=&k=&p=&c=&f=&g=       وجبة مخصّصة بقيمها
  *     p.<productId>             منتج من المتجر
  *     x.<exerciseId>            جهاز في الصالة: يفتح التمرين ويسجّل المجموعة
+ *     g.<code>.<t>.<sig>        بطاقة الأندية الشريكة (adam-gympass.js)
  * - استوديو الطباعة للمدربين، و ADAM_SCAN.printLabels لأزرار المتجر.
  *
  * يعتمد على window.__adamScan في app.js، ولا يغيّر قواعد Firestore.
@@ -629,6 +630,13 @@ async function handleAdam(ad) {
     if (a === 'm') return adamMeal(body, ad.q);
     if (a.indexOf('p.') === 0) return await adamProduct(body, a.slice(2));
     if (a.indexOf('x.') === 0) return await adamMachine(body, a.slice(2));
+    /* بطاقة الأندية الشريكة: يتحقق منها adam-gympass.js ويسجّل الزيارة */
+    if (a.indexOf('g.') === 0 && window.ADAM_GYM) {
+      await window.ADAM_GYM.checkIn(a, body);
+      body.insertAdjacentHTML('beforeend', againRow());
+      wireAgain(body);
+      return;
+    }
   } catch (e) { /* نعرض أنه غير متاح */ }
   body.innerHTML = '<div class="as-card"><p>' + esc(T('gone')) + '</p></div>' + againRow();
   wireAgain(body);
