@@ -1002,7 +1002,7 @@
 
   function boot() {
     var q; try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
-    var forced = q && q.get('lang'), l = (forced === 'ar' || forced === 'en') ? forced : (store('get', LS_LANG) === 'en' ? 'en' : 'ar');
+    var forced = q && q.get('lang'), l = (forced === 'ar' || forced === 'en') ? forced : (store('get', LS_LANG) === 'ar' ? 'ar' : 'en');
     document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     if (q && /^\d{4}-\d{2}-\d{2}$/.test(q.get('today') || '')) window.__adamBuilderToday = q.get('today');
     if (q && q.get('noprint')) window.__adamBuilderNoPrint = true;

@@ -23,6 +23,25 @@ const PENDING_KEY = 'adamscan:pending';
 /* ------------------------------------------------------------ النصوص (فصحى) */
 const TX = {
   ar: {
+    nut_btn: 'القيم الغذائية',
+    nut_h: 'القيم الغذائية للمنتج',
+    nut_hint: 'اكتب القيم كما في ملصق المنتج للعبوة كاملة أو للحصة نفسها، ليسجّلها العميل في يومياته عند مسح رمز QR.',
+    nut_g: 'وزن العبوة أو الحصة (جرام)',
+    nut_kcal: 'السعرات',
+    nut_p: 'البروتين (جرام)',
+    nut_c: 'الكربوهيدرات (جرام)',
+    nut_f: 'الدهون (جرام)',
+    nut_save: 'حفظ القيم',
+    nut_clear: 'مسح القيم',
+    nut_cancel: 'إغلاق',
+    nut_need: 'أدخل الوزن والسعرات على الأقل.',
+    nut_sum: 'مجموع البروتين والكربوهيدرات والدهون أكبر من الوزن.',
+    nut_high: 'السعرات أعلى من الممكن لهذا الوزن، راجع الأرقام.',
+    nut_saved: 'تم حفظ القيم.',
+    nut_cleared: 'تم مسح القيم.',
+    nut_failed: 'تعذّر الحفظ، حاول مرة أخرى.',
+    nut_saving: 'جارٍ الحفظ…',
+    nut_short: 'سعرة',
     title: 'امسح الباركود أو رمز QR',
     hint: 'وجّه الكاميرا إلى الباركود أو رمز QR',
     torch: 'الإضاءة',
@@ -94,6 +113,25 @@ const TX = {
     none: 'لا شيء بعد'
   },
   en: {
+    nut_btn: 'Nutrition facts',
+    nut_h: 'Product nutrition facts',
+    nut_hint: 'Enter the values from the product label for the whole pack or one serving, so clients can log it in their food diary when they scan the QR code.',
+    nut_g: 'Pack or serving weight (g)',
+    nut_kcal: 'Calories',
+    nut_p: 'Protein (g)',
+    nut_c: 'Carbs (g)',
+    nut_f: 'Fat (g)',
+    nut_save: 'Save values',
+    nut_clear: 'Clear values',
+    nut_cancel: 'Close',
+    nut_need: 'Enter at least the weight and calories.',
+    nut_sum: 'Protein, carbs and fat add up to more than the weight.',
+    nut_high: 'Calories are higher than possible for this weight; check the numbers.',
+    nut_saved: 'Values saved.',
+    nut_cleared: 'Values cleared.',
+    nut_failed: 'Could not save, please try again.',
+    nut_saving: 'Saving…',
+    nut_short: 'kcal',
     title: 'Scan a barcode or QR code',
     hint: 'Point the camera at a barcode or QR code',
     torch: 'Light',
@@ -180,7 +218,7 @@ function esc(s) {
 function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
 function r1(n) { return Math.round(num(n) * 10) / 10; }
 function r0(n) { return Math.round(num(n)); }
-function plusMod() { return import('./adam-plus.js?v=16'); }
+function plusMod() { return import('./adam-plus.js?v=18'); }
 function safeHttps(u) {
   try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; }
 }
@@ -998,5 +1036,66 @@ function init() {
   new MutationObserver(function () { decorate(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 }
 
-window.ADAM_SCAN = { open: open, handle: handle, openStudio: openStudio, printLabels: printLabels, close: close };
+/* ============ محرر القيم الغذائية لمنتجات المتجر (المدرب والشركات) ============ */
+function nutCss() {
+  if (document.getElementById('adam-nut-css')) return;
+  const st = document.createElement('style');
+  st.id = 'adam-nut-css';
+  st.textContent = [
+    '.asn{border:1px solid var(--line,rgba(127,127,127,.25));border-radius:14px;padding:12px;margin-top:8px}',
+    '.asn h4{margin:0 0 4px;font-size:15px}',
+    '.asn p{margin:0 0 8px;font-size:12.5px;opacity:.75}',
+    '.asn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}',
+    '.asn label{display:flex;flex-direction:column;gap:4px;font-size:12.5px}',
+    '.asn input{padding:8px 10px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:inherit}',
+    '.asn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+    '.asn-row button{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(127,127,127,.3));background:transparent;color:inherit;font:inherit;cursor:pointer}',
+    '.asn-row button.pri{background:var(--brand,#22c55e);border-color:var(--brand,#22c55e);color:#04130a;font-weight:600}',
+    '.asn-msg{min-height:1.2em;margin-top:6px;font-size:13px}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+function nutritionSummary(p) {
+  const k = num(p && p.kcal), g = num(p && p.grams);
+  if (!(k > 0) || !(g > 0)) return '';
+  return r0(k) + ' ' + T('nut_short') + ' / ' + r0(g) + ' ' + T('g');
+}
+/* host: عنصر فارغ، cur: المنتج الحالي، save(values) يحفظ في قاعدة البيانات ويرجع Promise */
+function nutritionEditor(host, cur, save, onDone) {
+  nutCss();
+  cur = cur || {};
+  const v = function (k) { const n = num(cur[k]); return n > 0 ? String(n) : ''; };
+  const fld = function (k, lbl) { return '<label><span>' + esc(T(lbl)) + '</span><input type="number" min="0" step="any" inputmode="decimal" data-asn="' + k + '" value="' + esc(v(k)) + '"></label>'; };
+  host.innerHTML = '<div class="asn" dir="' + (lang() === 'en' ? 'ltr' : 'rtl') + '">' +
+    '<h4>' + esc(T('nut_h')) + '</h4><p>' + esc(T('nut_hint')) + '</p>' +
+    '<div class="asn-grid">' + fld('grams', 'nut_g') + fld('kcal', 'nut_kcal') + fld('protein', 'nut_p') + fld('carbs', 'nut_c') + fld('fat', 'nut_f') + '</div>' +
+    '<div class="asn-row"><button type="button" class="pri" data-asn-act="save">' + esc(T('nut_save')) + '</button>' +
+    '<button type="button" data-asn-act="clear">' + esc(T('nut_clear')) + '</button>' +
+    '<button type="button" data-asn-act="close">' + esc(T('nut_cancel')) + '</button></div>' +
+    '<div class="asn-msg" aria-live="polite"></div></div>';
+  const msg = host.querySelector('.asn-msg');
+  const val = function (k) { return num(host.querySelector('[data-asn="' + k + '"]').value); };
+  let busy = false;
+  const run = async function (values, okKey) {
+    if (busy) return; busy = true; msg.textContent = T('nut_saving');
+    try { await save(values); Object.assign(cur, values); msg.textContent = T(okKey); if (onDone) onDone(values); }
+    catch (e) { msg.textContent = T('nut_failed'); }
+    busy = false;
+  };
+  host.querySelector('[data-asn-act="save"]').addEventListener('click', function () {
+    const g = val('grams'), k = val('kcal'), p = val('protein'), c = val('carbs'), f = val('fat');
+    if (!(g > 0) || !(k > 0)) { msg.textContent = T('nut_need'); return; }
+    if (p < 0 || c < 0 || f < 0) { msg.textContent = T('nut_need'); return; }
+    if (p + c + f > g * 1.02) { msg.textContent = T('nut_sum'); return; }
+    if (k > g * 9.5) { msg.textContent = T('nut_high'); return; }
+    const rd = function (n) { return Math.round(Math.min(n, 10000) * 10) / 10; };
+    run({ grams: rd(g), kcal: rd(k), protein: rd(p), carbs: rd(c), fat: rd(f) }, 'nut_saved');
+  });
+  host.querySelector('[data-asn-act="clear"]').addEventListener('click', function () {
+    run({ grams: 0, kcal: 0, protein: 0, carbs: 0, fat: 0 }, 'nut_cleared');
+  });
+  host.querySelector('[data-asn-act="close"]').addEventListener('click', function () { host.innerHTML = ''; });
+}
+
+window.ADAM_SCAN = { open: open, handle: handle, openStudio: openStudio, printLabels: printLabels, close: close, nutritionEditor: nutritionEditor, nutritionSummary: nutritionSummary };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

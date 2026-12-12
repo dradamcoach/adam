@@ -22,8 +22,8 @@ import { TEAM_EN } from './team-i18n.js?v=2';
 function readTeamLang() {
   try {
     const v = localStorage.getItem('adam-team-lang') || localStorage.getItem('adam-lang');
-    return v === 'en' ? 'en' : 'ar';
-  } catch (e) { return 'ar'; }
+    return v === 'ar' ? 'ar' : 'en';
+  } catch (e) { return 'en'; }
 }
 const TEAM_LANG = readTeamLang();
 const LOCALE = TEAM_LANG === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn';

@@ -96,7 +96,7 @@ const TX = {
 };
 
 function lang() {
-  const l = document.documentElement.lang || localStorage.getItem('adam-lang') || 'ar';
+  const l = document.documentElement.lang || localStorage.getItem('adam-lang') || 'en';
   return l === 'en' ? 'en' : 'ar';
 }
 function T(key, l) {

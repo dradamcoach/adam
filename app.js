@@ -7,8 +7,8 @@ import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SE
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
-import { intakeBits } from './client-intake.js?v=1';
-import { companyCategoryName, safeHttps } from './company-store.js?v=2';
+import { intakeBits } from './client-intake.js?v=2';
+import { companyCategoryName, safeHttps } from './company-store.js?v=4';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -23,7 +23,7 @@ import { DRILLS_LIBRARY, DRILL_CATEGORIES, DRILL_EQUIPMENT } from './drills-libr
 import { SPORT_TEMPLATES_EXTRA } from './library/templates-extra.js';
 import { REHAB_TEMPLATES_EXTRA } from './library/rehab-extra.js';
 import { FOOD_LIBRARY_EXTRA, FOOD_SERVINGS_EXTRA } from './library/food-extra.js';
-import { foodArt, foodDetails } from './food-art.js?v=2';
+import { foodArt, foodDetails } from './food-art.js?v=3';
 import { NUTRITION_PROGRAMS_EXTRA } from './library/programs-extra.js';
 import { SUPPLEMENT_LIBRARY_EXTRA } from './library/supplements-extra.js';
 import { MED_LIBRARY_SEED_EXTRA } from './library/med-extra.js';
@@ -6008,7 +6008,8 @@ Object.keys(DRILL_EQUIPMENT).forEach(function (key) {
 });
 
 
-let lang = localStorage.getItem('adam-lang') || 'ar';
+/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته */
+let lang = localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
 
 function t(key) {
   return (TEXT[lang] && TEXT[lang][key]) || key;
@@ -20853,6 +20854,71 @@ function showClientSupplements() {
   if (plan.length) renderSuppPlanInto(list, plan, false);
 }
 
+/* ============================================================
+   قائمة مشتريات الأسبوع (adam-shopping.js): تُبنى من خطة الأكل
+   للأيام السبعة، وتُقسَّم حسب أقسام السوبر ماركت
+   ============================================================ */
+function shoppingFoodByName(name) {
+  const n = String(name || '').trim();
+  if (!n) return null;
+  return FOOD_LIBRARY.filter(function (f) { return f.ar === n || f.en === n; })[0] || null;
+}
+
+function shoppingWeekStamp() {
+  /* الأسبوع في ADAM يبدأ السبت: العلامات تبدأ من جديد كل سبت */
+  const d = new Date();
+  d.setDate(d.getDate() - todayIndex);
+  return dateStamp(d);
+}
+
+function openShoppingList() {
+  if (!window.ADAM_SHOP) return;
+  const names = days();
+  const week = (clientNutrition && clientNutrition.week) || [];
+  const plan = (clientNutrition && Array.isArray(clientNutrition.supplements)) ? clientNutrition.supplements : [];
+  window.ADAM_SHOP.open({
+    lang: lang,
+    sub: lang === 'en' ? 'From your meal plan for this week' : 'من خطة أكلك لهذا الأسبوع',
+    today: todayIndex,
+    days: names.map(function (label, i) {
+      const day = week[i];
+      const rows = [];
+      if (day && day.meals) {
+        MEAL_KEYS.forEach(function (key) {
+          (day.meals[key] || []).forEach(function (item) {
+            const byName = item.foodId ? null : shoppingFoodByName(item.name);
+            rows.push({ id: item.foodId || (byName ? byName.id : ''), name: foodDisplayName(item), grams: Number(item.grams) || 0 });
+          });
+        });
+      }
+      return { label: label, rows: rows };
+    }),
+    lookup: function (id) {
+      const f = foodById(id);
+      if (!f) return null;
+      return { ar: f.ar, en: f.en, cat: f.cat, serv: FOOD_SERVINGS[id] || null };
+    },
+    supplements: plan.map(function (entry) {
+      const source = supplementById(entry.supId);
+      return { name: source ? (source[lang] || source.ar) : (entry.name || ''), dose: entry.dose || '' };
+    }),
+    storeKey: 'adam-shop:' + (clientEmail || 'me') + ':' + shoppingWeekStamp()
+  });
+}
+
+function shoppingListButton() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'secondary shop-list-btn';
+  btn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px';
+  btn.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3.5h3l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.8H6.6"></path></svg>';
+  const label = document.createElement('span');
+  label.textContent = lang === 'en' ? 'Weekly shopping list' : 'قائمة مشتريات الأسبوع';
+  btn.appendChild(label);
+  btn.addEventListener('click', openShoppingList);
+  return btn;
+}
+
 function showClientNutrition() {
   showClientSupplements();
   /* دايرة الأيام فاضية لو مفيش برنامج، فبنخفيها بدل ما تبان دايرة فاضية فوق */
@@ -20879,6 +20945,7 @@ function showClientNutrition() {
   renderTotals(cnutTotals, shown, clientNutrition.targets);
   renderWaterCard();
   renderClientMeals(cnutMeals, day);
+  cnutMeals.insertBefore(shoppingListButton(), cnutMeals.firstChild);
   if (clientNutrition.program) {
     const from = document.createElement('p');
     from.className = 'hint-text np-from';
@@ -23115,7 +23182,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=16').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=18').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -23973,13 +24040,14 @@ function setHeroBackdrop(key, color) {
   layer.classList.add('hero-bg-in');
 }
 
-/* صور شخصية ADAM لكل تخصص (متابعة مالهاش صورة فبتفضل بأيقونتها) */
+/* صور شخصية ADAM لكل تخصص، والمتابعة كمان بقت صورة بدل الأيقونة */
 const BAND_PHOTOS = {
   training: 'assets/team/training.jpg',
   rehab: 'assets/team/rehab.jpg',
   nutrition: 'assets/team/nutrition.jpg',
   medical: 'assets/team/medical.jpg',
-  psych: 'assets/team/psych.jpg'
+  psych: 'assets/team/psych.jpg',
+  progress: 'assets/team/progress.jpg'
 };
 
 function renderHeroBand() {
@@ -33327,7 +33395,27 @@ async function loadStoreProductsAdmin() {
       }
     });
     btnRow.appendChild(qrBtn);
+    const nutBtn = document.createElement('button');
+    nutBtn.type = 'button';
+    nutBtn.className = 'secondary';
+    nutBtn.textContent = lang === 'ar' ? 'القيم الغذائية' : 'Nutrition facts';
+    btnRow.appendChild(nutBtn);
     card.appendChild(btnRow);
+    const nutHost = document.createElement('div');
+    card.appendChild(nutHost);
+    const nutSum = window.ADAM_SCAN && window.ADAM_SCAN.nutritionSummary ? window.ADAM_SCAN.nutritionSummary(product) : '';
+    if (nutSum) meta.textContent = storeCategoryName(product.category) + ' · ' + nutSum;
+    nutBtn.addEventListener('click', function () {
+      if (nutHost.firstChild) { nutHost.innerHTML = ''; return; }
+      if (!(window.ADAM_SCAN && window.ADAM_SCAN.nutritionEditor)) return;
+      window.ADAM_SCAN.nutritionEditor(nutHost, product, function (vals) {
+        return updateDoc(doc(db, 'storeProducts', product.id), vals);
+      }, function () {
+        storeProductsLoaded = false;
+        const sum = window.ADAM_SCAN.nutritionSummary(product);
+        meta.textContent = storeCategoryName(product.category) + (sum ? ' · ' + sum : '');
+      });
+    });
 
     const rowMessage = document.createElement('p');
     rowMessage.className = 'message';

@@ -62,7 +62,7 @@
     ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'أكلي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'محطات وجروب', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
   ];
   function openPlus(tab) {
-    import('./adam-plus.js?v=16').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
+    import('./adam-plus.js?v=18').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
   }
 
   function lang() { return (document.documentElement.lang === 'en') ? 'en' : 'ar'; }
@@ -248,9 +248,11 @@
     function paintMore() {
       moreBox.classList.toggle('open', state.moreOpen);
       moreBtn.setAttribute('aria-expanded', state.moreOpen ? 'true' : 'false');
-      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'أغلق') : (l === 'en' ? 'All tools (' + rest.length + ')' : 'كل الأدوات (' + rest.length + ')')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+      /* زرار واحد يفتح كل الأدوات: باقي مربعات الرئيسية + اكتشف ADAM+ */
+      var hm = document.getElementById('client-home'); if (hm) hm.classList.toggle('tools-open', !!state.moreOpen);
+      moreBtn.innerHTML = '<span>' + (state.moreOpen ? (l === 'en' ? 'Show less' : 'عرض أقل') : (l === 'en' ? 'All tools' : 'كل الأدوات')) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     }
-    moreBtn.addEventListener('click', function () { state.moreOpen = !state.moreOpen; paintMore(); });
+    moreBtn.addEventListener('click', function () { state.moreOpen = !state.moreOpen; paintMore(); if (!state.moreOpen) { try { moreBtn.scrollIntoView({ block: 'center' }); } catch (e) { /* تجاهل */ } } });
     paintMore();
     r.appendChild(moreBtn);
     r.appendChild(moreBox);
@@ -288,7 +290,7 @@
     var now = Date.now();
     if (now - state.sumAt < 30000) return;
     state.sumAt = now;
-    import('./adam-plus.js?v=16').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
+    import('./adam-plus.js?v=18').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
       if (!sm) return;
       var changed = sm.ready !== state.sum.ready || sm.foodCount !== state.sum.foodCount;
       state.sum = sm; if (changed) render();
@@ -311,18 +313,38 @@
   }
 
   var qcDone = false;
+  var QC_KEY = 'adam-qc-closed-day';
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function qcClosedToday() { try { return localStorage.getItem(QC_KEY) === todayKey(); } catch (e) { return false; } }
   function maybeQuick() {
     if (qcDone) return;
     var home = document.getElementById('client-home');
     if (!home || home.offsetParent === null) return;
     var anat = document.getElementById('anat-overlay');
     if (anat && anat.offsetParent !== null) return;
+    /* نافذة واحدة في المرة: لو أسئلة البداية مفتوحة نستنى لحد ما تتقفل */
+    var intake = document.getElementById('client-intake-screen');
+    if (intake && intake.offsetParent !== null) return;
+    if (document.body.classList.contains('sheet-open') || document.body.classList.contains('focus-open')) return;
+    /* لو قفل «سؤال اليوم» النهارده مايرجعش تاني لحد بكرة */
+    if (qcClosedToday()) { qcDone = true; return; }
     qcDone = true;
     setTimeout(function () {
       try {
         var h2 = document.getElementById('client-home');
         if (!h2 || h2.offsetParent === null) { qcDone = false; return; }
-        import('./adam-plus.js?v=16').then(function (m) { if (m.quickCheck) m.quickCheck(); }).catch(function () {});
+        if (qcClosedToday()) return;
+        var ik = document.getElementById('client-intake-screen');
+        if (ik && ik.offsetParent !== null) { qcDone = false; return; }
+        import('./adam-plus.js?v=18').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
+          var box = document.getElementById('ap-qc');
+          if (box && !box.__qcMark) {
+            box.__qcMark = true;
+            box.addEventListener('click', function (ev) {
+              if (ev.target && ev.target.closest && ev.target.closest('#ap-qc-x')) { try { localStorage.setItem(QC_KEY, todayKey()); } catch (e) { /* تجاهل */ } }
+            }, true);
+          }
+        }).catch(function () {});
       } catch (e) { /* تجاهل */ }
     }, 2500);
   }
@@ -361,7 +383,7 @@
     window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'adam-open-bio') return;
     var c = document.getElementById('bio-close'); if (c) c.click();
-    import('./adam-plus.js?v=16').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
+    import('./adam-plus.js?v=18').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
   });
 document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-adam-open]') : null;
@@ -369,7 +391,7 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     openPlus(t.getAttribute('data-adam-open'));
   });
-  window.adamBio = function (id) { import('./adam-plus.js?v=16').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
+  window.adamBio = function (id) { import('./adam-plus.js?v=18').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
   window.__adamHome = { render: render, setList: function (l) { state.list = l; state.loaded = true; render(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
