@@ -23,7 +23,7 @@ import { DRILLS_LIBRARY, DRILL_CATEGORIES, DRILL_EQUIPMENT } from './drills-libr
 import { SPORT_TEMPLATES_EXTRA } from './library/templates-extra.js';
 import { REHAB_TEMPLATES_EXTRA } from './library/rehab-extra.js';
 import { FOOD_LIBRARY_EXTRA, FOOD_SERVINGS_EXTRA } from './library/food-extra.js';
-import { foodArt, foodDetails } from './food-art.js?v=2';
+import { foodArt, foodDetails } from './food-art.js?v=3';
 import { NUTRITION_PROGRAMS_EXTRA } from './library/programs-extra.js';
 import { SUPPLEMENT_LIBRARY_EXTRA } from './library/supplements-extra.js';
 import { MED_LIBRARY_SEED_EXTRA } from './library/med-extra.js';
@@ -23182,7 +23182,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=17').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=18').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);

@@ -128,7 +128,39 @@ export function foodKind(food) {
   return { kind: c[0], a: c[1], b: c[2] };
 }
 
+/* صور حقيقية للأصناف (بشكل ADAM): القائمة في media-food/index.json،
+   فإضافة صورة جديدة = رفع الصورة باسم المعرّف + إضافة المعرّف للقائمة، من غير
+   تغيير أي رقم إصدار. لحد ما القائمة توصل، أو لو الصورة فشلت، تظهر الأيقونة. */
+const PHOTO_DIR = 'media-food/';
+let PHOTOS = {};
+try {
+  fetch(PHOTO_DIR + 'index.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || !j.photos) return;
+      const map = {};
+      Object.keys(j.photos).forEach(function (id) { map[id] = String(j.photos[id]); });
+      PHOTOS = map;
+      try { window.dispatchEvent(new CustomEvent('adam-food-photos')); } catch (e) { /* قديم */ }
+    })
+    .catch(function () {});
+} catch (e) { /* مفيش fetch */ }
+
+export function foodPhoto(food) {
+  const id = String((food && food.id) || '');
+  const file = id && PHOTOS[id];
+  if (!file || !/^[a-z0-9_.-]+$/i.test(file)) return '';
+  return PHOTO_DIR + file;
+}
+
 export function foodArt(food) {
+  const icon = foodIcon(food);
+  const src = foodPhoto(food);
+  if (!src) return icon;
+  return icon + '<img class="food-photo" src="' + src + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">';
+}
+
+function foodIcon(food) {
   const k = foodKind(food);
   let a = k.a, b = k.b;
   if (k.kind === 'cup' && TEA_ID.test(String(food.id))) a = /karkade/.test(food.id) ? '#b01a3a' : /green/.test(food.id) ? '#9ac24a' : '#c98a3a';

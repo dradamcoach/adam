@@ -481,3 +481,8 @@ body.on-client.has-preview-bar { padding-bottom: 152px; }
 #client-home:not(.tools-open) #adam-v2 > .av2-grid { display: none; }
 #client-home.tools-open #adam-v2 > .av2-more { display: block; }
 #client-home > .tip-card { margin-top: 14px; }
+
+/* صور الأصناف الحقيقية فوق الأيقونة (food-art.js) — لو الصورة فشلت تفضل الأيقونة */
+.meal-food-icon.has-art, .food-icon-btn.has-art, .fd-art { position: relative; overflow: hidden; }
+.has-art .food-photo, .fd-art .food-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.fd-art:has(.food-photo) { padding: 0; }
