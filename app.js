@@ -44,6 +44,8 @@ import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from './library/hub-defs.js';
+/* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
+import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey } from './adam-progress.js';
 
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
@@ -118,6 +120,10 @@ const EXERCISE_IMAGE_MAX_SIDE = 360;
 const TEXT = {
   ar: {
     tagline: 'منصة التدريب والتأهيل والتغذية',
+    load_error_title: 'تعذّر تحميل بياناتك الآن',
+    load_error_text: 'فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.',
+    load_error_pending: 'جارٍ المحاولة...',
+    load_error_retry: 'حاول مرة أخرى',
     anat3d_title: 'التشريح ثلاثي الأبعاد',
     anat3d_close: 'إغلاق',
     biomech_title: 'مكتبة البيوميكانيك',
@@ -628,6 +634,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'تقارير المتابعة',
     pgtab_appt: 'المواعيد',
+    pgtab_sessions: 'جلسات التمرين',
+    sess_title: 'سجل الجلسات',
+    sess_hint: 'تُحفظ كل جلسة تمرين بتاريخها ومدتها وحملها ومجموعاتها. يظهر هنا أي ألم سجّله العميل، ويمكنك كتابة ملاحظة على كل جلسة.',
+    sess_empty: 'لا توجد جلسات محفوظة بعد. ستظهر هنا عندما يُنهي العميل أول تمرين من التطبيق.',
+    sess_duration: 'المدة',
+    sess_volume: 'الحمل',
+    sess_sets: 'مجموعة',
+    sess_pain: 'ألم',
+    sess_note_ph: 'ملاحظتك على الجلسة (تظهر للعميل)',
+    sess_note_save: 'احفظ الملاحظة',
+    sess_note_saved: 'حُفظت الملاحظة',
     ib_add_title: 'تسجيل قياس جديد',
     ib_bodyfat: 'نسبة الدهون %',
     ib_muscle: 'الكتلة العضلية (كجم)',
@@ -703,6 +720,10 @@ const TEXT = {
     cb_schedule: 'جدولة',
     cp_full_edit: 'عدّل كل إجاباتك ›',
     cp_full_edit_hint: 'رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية',
+    cp_ai_label: 'اسمح للمساعد الذكي بالرد عليّ في المحادثة',
+    cp_ai_hint: 'إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.',
+    cp_ai_off_saved: 'لن يرد عليك المساعد الذكي مجددًا، وسيتولى فريقك الرد',
+    cp_ai_on_saved: 'عاد المساعد الذكي للرد عليك في المحادثة',
     // ---- تأكيد الإيميل ----
     // ---- المكتبة الموسّعة ----
     cat_functional: 'وظيفي',
@@ -2405,6 +2426,39 @@ const TEXT = {
     own_title: 'تمريني الخاص',
     own_title_nut: 'طعامي الخاص',
     own_build: 'ابنِ تمرينك بنفسك',
+    bw_title_muscle: 'اختر العضلات',
+    bw_title_sport: 'اختر رياضتك',
+    bw_title_tools: 'ما الأدوات المتاحة لك؟',
+    bw_title_result: 'تمرينك جاهز',
+    bw_tap: 'اضغط على ما يناسبك',
+    bw_picked: 'مختارة',
+    bw_step_muscle: 'العضلة',
+    bw_step_sport: 'الرياضة',
+    bw_step_tools: 'الأدوات',
+    bw_male: 'ذكر',
+    bw_female: 'أنثى',
+    bw_sex_note: 'الاختيار لشكل الرسم فقط، والعضلات واحدة للجنسين.',
+    bw_sport_hint: 'نضيف تمارين تخدم رياضتك. يمكنك تخطي هذه الخطوة.',
+    bw_tools_hint: 'تمارين وزن الجسم متاحة دائمًا.',
+    bw_next_sport: 'التالي: الرياضة',
+    bw_next_tools: 'التالي: الأدوات',
+    bw_skip: 'تخطَّ',
+    bw_build: 'جهّز تمريني',
+    bw_back: 'رجوع',
+    bw_loading: 'جارٍ تجهيز التمارين…',
+    bw_result_hint: 'اخترنا {n} تمارين من مكتبة ADAM حسب اختياراتك.',
+    bw_day_note: 'يوجد برنامج من مدربك اليوم، لذلك سيُحفظ تمرينك يوم {day}.',
+    bw_replace_note: 'سيحل هذا التمرين محل تمرينك الخاص في هذا اليوم.',
+    bw_no_day: 'كل أيام الأسبوع فيها برنامج من مدربك، لذلك لا يوجد يوم فارغ لتمرين جديد.',
+    bw_none: 'لم نجد تمارين تناسب هذا الاختيار. أضف أداة أخرى أو عضلة أخرى.',
+    bw_start: 'احفظ وابدأ التمرين',
+    bw_save: 'احفظ التمرين',
+    bw_shuffle: 'اقترح تمارين أخرى',
+    bw_full_editor: 'تعديل مفصّل',
+    bw_saved: 'حُفظ تمرينك يوم {day}.',
+    bw_sec_warmup: 'إحماء',
+    bw_sec_main: 'التمرين الأساسي',
+    bw_workout_title: 'تمرين {muscles}',
     own_edit: 'عدّل تمريني',
     own_auto: 'جهّز لي جدولًا تلقائيًا',
     own_hint: 'لا يوجد برنامج من المدرب لهذا اليوم؟ اصنع تمرينك بنفسك.',
@@ -3130,6 +3184,10 @@ const TEXT = {
 
   en: {
     tagline: 'Training, Rehab & Nutrition Platform',
+    load_error_title: 'We could not load your account',
+    load_error_text: 'We could not read your account details right now. Your account is fine. Please try again in a moment, and if it keeps happening, contact support.',
+    load_error_pending: 'Trying...',
+    load_error_retry: 'Try again',
     anat3d_title: '3D Anatomy',
     anat3d_close: 'Close',
     biomech_title: 'Biomechanics library',
@@ -3639,6 +3697,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'Check-ins',
     pgtab_appt: 'Appointments',
+    pgtab_sessions: 'Workout sessions',
+    sess_title: 'Session log',
+    sess_hint: 'Every finished workout is saved with its date, duration, load and sets. Any pain the client logged shows here, and you can leave a note on each session.',
+    sess_empty: 'No sessions saved yet. They show up here once the client finishes a first workout in the app.',
+    sess_duration: 'Duration',
+    sess_volume: 'Load',
+    sess_sets: 'sets',
+    sess_pain: 'Pain',
+    sess_note_ph: 'Your note on this session (the client sees it)',
+    sess_note_save: 'Save note',
+    sess_note_saved: 'Note saved',
     ib_add_title: 'Log a new measurement',
     ib_bodyfat: 'Body fat %',
     ib_muscle: 'Muscle mass (kg)',
@@ -3714,6 +3783,10 @@ const TEXT = {
     cb_schedule: 'Their week',
     cp_full_edit: 'Edit all your answers ›',
     cp_full_edit_hint: 'Your sports, goals, weekly schedule, health and everything you were asked at the start',
+    cp_ai_label: 'Let the AI assistant reply to me in chat',
+    cp_ai_hint: 'If you turn it off, your messages go to your team only and they reply themselves. You can turn it back on any time.',
+    cp_ai_off_saved: 'The AI assistant will no longer reply. Your team will.',
+    cp_ai_on_saved: 'The AI assistant is replying in chat again',
     // ---- email verification ----
     // ---- expanded library ----
     cat_functional: 'Functional',
@@ -5416,6 +5489,39 @@ const TEXT = {
     own_title: 'My own workout',
     own_title_nut: 'My own meal plan',
     own_build: 'Build your own workout',
+    bw_title_muscle: 'Pick the muscles',
+    bw_title_sport: 'Pick your sport',
+    bw_title_tools: 'What equipment do you have?',
+    bw_title_result: 'Your workout is ready',
+    bw_tap: 'Tap what fits you',
+    bw_picked: 'picked',
+    bw_step_muscle: 'Muscle',
+    bw_step_sport: 'Sport',
+    bw_step_tools: 'Equipment',
+    bw_male: 'Male',
+    bw_female: 'Female',
+    bw_sex_note: 'This only changes the figure. The muscles are the same for both.',
+    bw_sport_hint: 'We add exercises that help your sport. You can skip this step.',
+    bw_tools_hint: 'Bodyweight exercises are always included.',
+    bw_next_sport: 'Next: sport',
+    bw_next_tools: 'Next: equipment',
+    bw_skip: 'Skip',
+    bw_build: 'Build my workout',
+    bw_back: 'Back',
+    bw_loading: 'Picking exercises…',
+    bw_result_hint: 'We picked {n} exercises from the ADAM library for your choices.',
+    bw_day_note: 'Your coach has a plan for today, so this workout is saved for {day}.',
+    bw_replace_note: 'This replaces your own workout on that day.',
+    bw_no_day: 'Every day this week has a plan from your coach, so there is no free day for a new workout.',
+    bw_none: 'No exercises fit these choices. Add more equipment or another muscle.',
+    bw_start: 'Save and start',
+    bw_save: 'Save workout',
+    bw_shuffle: 'Suggest other exercises',
+    bw_full_editor: 'Detailed edit',
+    bw_saved: 'Workout saved for {day}.',
+    bw_sec_warmup: 'Warm-up',
+    bw_sec_main: 'Main workout',
+    bw_workout_title: '{muscles} workout',
     own_edit: 'Edit my workout',
     own_auto: 'Create a schedule for me',
     own_hint: 'No coach program for this day? Make your own workout.',
@@ -6361,7 +6467,14 @@ const BODY_PARTS = {
 };
 
 function bodyPartName(key) {
-  return (BODY_PARTS[key] && BODY_PARTS[key][lang]) || key || '';
+  const known = BODY_PARTS[key] && BODY_PARTS[key][lang];
+  if (known) return known;
+  /* مناطق خريطة الإصابة (من muscle-map) مش في BODY_PARTS؛
+     الخريطة بتنشر أسماءها على window.INJURY_REGION_LABELS */
+  const regions = (typeof window !== 'undefined' && window.INJURY_REGION_LABELS) || {};
+  const region = regions[key];
+  if (region) return (lang === 'en' ? (region.en || region.ar) : (region.ar || region.en)) || key || '';
+  return key || '';
 }
 
 /* شكل التمرين الموحّد — أي حقل ناقص بيتملي فاضي */
@@ -6921,6 +7034,7 @@ async function openClientProfile() {
   try {
     const clientDoc = await getDoc(doc(db, 'clients', clientEmail));
     const data = clientDoc.exists() ? clientDoc.data() : {};
+    cpAiFill(data);
     cpName.value = data.name || '';
     cpWeight.value = data.weight || '';
     cpHeight.value = data.height || '';
@@ -7072,6 +7186,36 @@ document.getElementById('cp-save-btn').addEventListener('click', async function 
 });
 
 document.getElementById('open-client-profile-btn').addEventListener('click', openClientProfile);
+
+/* ---------- إيقاف ردود المساعد الذكي (اختيار العميل، من v6) ---------- */
+const cpAiBox = document.getElementById('cp-ai-box');
+const cpAiOn = document.getElementById('cp-ai-on');
+
+async function cpAiFill(data) {
+  if (!cpAiBox || !cpAiOn) return;
+  cpAiOn.checked = !(data && data.aiChatOff === true);
+  cpAiBox.classList.add('hidden');
+  /* لو الإدارة ما فعّلتش المساعد أصلًا مفيش داعي نعرض الاختيار */
+  if (!welcomeSettings) { try { await fetchWelcomeSettings(); } catch (e) { /* تجاهل */ } }
+  cpAiBox.classList.toggle('hidden', !aiChatAvailable());
+}
+
+if (cpAiOn) {
+  cpAiOn.addEventListener('change', async function () {
+    if (!clientEmail || previewMode) return;
+    const off = !cpAiOn.checked;
+    try {
+      await setDoc(doc(db, 'clients', clientEmail), { aiChatOff: off }, { merge: true });
+      if (clientRecord) clientRecord.aiChatOff = off;
+      else clientRecord = { aiChatOff: off };
+      if (off) aiQueue = [];
+      setStatusMessage(cpMessage, t(off ? 'cp_ai_off_saved' : 'cp_ai_on_saved'), 'success');
+    } catch (error) {
+      cpAiOn.checked = !cpAiOn.checked;
+      cpMessage.textContent = t('problem') + error.message;
+    }
+  });
+}
 
 document.getElementById('client-profile-back-btn').addEventListener('click', function () {
   showScreen(clientScreen);
@@ -7454,14 +7598,25 @@ function navAfterRestore(el) {
   if (el && el.id === 'chat-inbox-screen' && typeof loadChatInbox === 'function') loadChatInbox();
 }
 
+/* شاشة البداية (من v6): ساتر ثابت لحد ما أول توجيه بعد معرفة حالة الدخول يخلص،
+   عشان المسجّل ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه.
+   سكريبت الأمان في index.html بيشيله لوحده بعد 12 ثانية لو حصل تأخير */
+function hideBootSplash() {
+  const splash = document.getElementById('boot-splash');
+  if (!splash || splash.classList.contains('done')) return;
+  splash.classList.add('done');
+  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+}
+
 function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
+   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
    document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
@@ -7934,7 +8089,9 @@ delAccountButton.addEventListener('click', function () {
   });
 });
 
-onAuthStateChanged(auth, routeUser);
+onAuthStateChanged(auth, async function (user) {
+  try { await routeUser(user); } finally { hideBootSplash(); }
+});
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
 function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
@@ -7962,8 +8119,47 @@ function showEmptyArt(anchorEl, name, id) {
 }
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
+/* شاشة «تعذّر التحميل»: فشل قراءة الحساب مش معناه حساب جديد، فبنوقف ونعرض إعادة محاولة
+   بدل ما نودّي العميل للتسجيل أو نسيبه على شاشة فاضية (من v6) */
+function showLoadError() {
+  showScreen(document.getElementById('load-error-screen'));
+  const b = document.getElementById('load-error-retry');
+  if (b) { b.disabled = false; b.textContent = t('load_error_retry'); }
+}
+var routeSeq = 0;
+var READ_RETRY_CODES = { 'unavailable': 1, 'deadline-exceeded': 1, 'read-timeout': 1, 'internal': 1 };
+function readWithRetry(make, tries) {
+  return make().catch(function (err) {
+    var code = (err && err.code) || (err && err.message) || '';
+    if (tries <= 1 || !READ_RETRY_CODES[code]) throw err;
+    return new Promise(function (resolve) { setTimeout(resolve, 5000); }).then(function () { return readWithRetry(make, tries - 1); });
+  });
+}
+function withReadTimeout(p, ms) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () { reject(new Error('read-timeout')); }, ms);
+    p.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+  });
+}
+let loadErrorRetryBusy = false;
+(function () {
+  const btn = document.getElementById('load-error-retry');
+  if (!btn) return;
+  btn.addEventListener('click', async function () {
+    const b = this;
+    if (b.disabled || loadErrorRetryBusy || !auth.currentUser) return;
+    loadErrorRetryBusy = true;
+    b.disabled = true; b.textContent = t('load_error_pending');
+    try { await routeUser(auth.currentUser); } finally {
+      loadErrorRetryBusy = false;
+      if (!document.getElementById('load-error-screen').classList.contains('hidden')) { b.disabled = false; b.textContent = t('load_error_retry'); }
+    }
+  });
+})();
+
 async function routeUser(user) {
   if (!user) {
+    routeSeq++;
     currentProviderEmail = '';
     currentProviderSpecialty = '';
     currentProviderSpecialties = [];
@@ -7975,18 +8171,28 @@ async function routeUser(user) {
   }
 
   const email = user.email.toLowerCase();
+  const mySeq = ++routeSeq;
   startNotifListener(email);
   upsertUserRegistry(user);
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = getDoc(doc(db, 'clients', email)).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 15000); }, 3).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
+  let providerReadFailed = false;
+  let providerReadError = null;
   try {
-    providerDoc = await getDoc(doc(db, 'providers', email));
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 15000); }, 3);
   } catch (error) {
     providerDoc = null;
+    providerReadFailed = true;
+    providerReadError = error;
+  }
+  if (mySeq !== routeSeq) return;
+  /* فشل قراءة المتخصص مش معناه «عميل جديد». الاستثناء: إيميل مش مؤكد ورفض صلاحية = مسار التأكيد */
+  if (providerReadFailed && !(providerReadError && providerReadError.code === 'permission-denied')) {
+    showLoadError(); return;
   }
 
   const providerData = (providerDoc && providerDoc.exists()) ? providerDoc.data() : null;
@@ -8040,6 +8246,7 @@ async function routeUser(user) {
   } else {
     let clientDoc = null;
     const clientRes = await clientRead;
+    if (mySeq !== routeSeq) return;
     if (clientRes.e) {
       const error = clientRes.e;
       clientDoc = null;
@@ -8048,6 +8255,9 @@ async function routeUser(user) {
         showVerifyScreen(user);
         return;
       }
+      /* أي فشل قراءة تاني = حالة مجهولة، مش حساب جديد */
+      showLoadError();
+      return;
     } else {
       clientDoc = clientRes.d;
     }
@@ -12492,6 +12702,7 @@ let rehabSetsDoneToday = {};
 let rehabDoneToday = [];
 let rehabActualSetsToday = {};
 let progressHistory = [];
+let clientSessions = [];
 let clientMode = 'training';
 
 const clientTraining = document.getElementById('client-training');
@@ -17025,6 +17236,9 @@ async function loadClient(email) {
       : [];
     progressHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().history))
       ? progressDoc.data().history : [];
+    clientSessions = (progressDoc.exists() && Array.isArray(progressDoc.data().sessions))
+      ? progressDoc.data().sessions : [];
+    sessionClockResume();
     engRehabHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().rehabHistory))
       ? progressDoc.data().rehabHistory : [];
 
@@ -17711,8 +17925,15 @@ function appendOwnBuilder(parent, kind) {
   const b1 = document.createElement('button');
   b1.type = 'button'; b1.className = 'own-wo-btn primary';
   b1.textContent = t(kind === 'nutrition' ? 'own_build_nut' : 'own_build');
-  b1.addEventListener('click', function () { openSelfBuilder(kind); });
+  b1.addEventListener('click', function () { if (kind === 'nutrition') openSelfBuilder(kind); else openBuildWorkout(); });
   row.appendChild(b1);
+  if (kind !== 'nutrition') {
+    const b2 = document.createElement('button');
+    b2.type = 'button'; b2.className = 'own-wo-btn';
+    b2.textContent = t('bw_full_editor');
+    b2.addEventListener('click', function () { openSelfBuilder('training'); });
+    row.appendChild(b2);
+  }
   box.appendChild(row);
   parent.appendChild(box);
 }
@@ -17729,7 +17950,7 @@ function ensureOwnLinks() {
       btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'own-link';
-      btn.addEventListener('click', function () { openSelfBuilder(x[1]); });
+      btn.addEventListener('click', function () { if (x[1] === 'training') openBuildWorkout(); else openSelfBuilder(x[1]); });
       const back = panel.querySelector(':scope > .cp-back-link');
       panel.insertBefore(btn, back ? back.nextSibling : panel.firstChild);
     }
@@ -17774,6 +17995,504 @@ function resetSelfMode() {
   document.body.classList.remove('self-build');
   const bb = document.getElementById('back-btn');
   if (bb) { bb.setAttribute('data-t', 'back_clients'); bb.textContent = t('back_clients'); }
+}
+
+/* ============================================================
+   «ابنِ تمرينك» (من v6): عضلة ← رياضة ← أدوات ← تمرين جاهز
+   العميل بيختار بالصور، وإحنا بنختار التمارين من مكتبة ADAM نفسها
+   ونحفظها كتمرينه الخاص (checkins/{email}.selfWeek) في يوم فاضي من
+   برنامج المدرب، وبعدها يبدأ التمرين مباشرة في وضع التركيز.
+   ============================================================ */
+const BW_MUSCLES = [
+  { id: 'chest', ar: 'الصدر', en: 'Chest', lib: ['chest'] },
+  { id: 'shoulders', ar: 'الكتف', en: 'Shoulders', lib: ['shoulders'] },
+  { id: 'biceps', ar: 'البايسبس', en: 'Biceps', lib: ['biceps'] },
+  { id: 'triceps', ar: 'الترايسبس', en: 'Triceps', lib: ['triceps'] },
+  { id: 'forearms', ar: 'الساعد', en: 'Forearms', lib: ['forearms'] },
+  { id: 'abdominals', ar: 'البطن', en: 'Abs', lib: ['abdominals'] },
+  { id: 'obliques', ar: 'عضلات الجانبين', en: 'Obliques', lib: ['abdominals'] },
+  { id: 'neck', ar: 'الرقبة', en: 'Neck', lib: ['neck'] },
+  { id: 'lats', ar: 'اللاتس', en: 'Lats', lib: ['lats'] },
+  { id: 'traps', ar: 'الترابيس', en: 'Traps', lib: ['traps'] },
+  { id: 'middleback', ar: 'منتصف الظهر', en: 'Mid back', lib: ['middle back'] },
+  { id: 'lowerback', ar: 'أسفل الظهر', en: 'Lower back', lib: ['lower back'] },
+  { id: 'glutes', ar: 'الأرداف', en: 'Glutes', lib: ['glutes', 'abductors'] },
+  { id: 'quadriceps', ar: 'الفخذ الأمامي', en: 'Front thigh', lib: ['quadriceps'] },
+  { id: 'hamstrings', ar: 'الفخذ الخلفي', en: 'Back thigh', lib: ['hamstrings'] },
+  { id: 'adductors', ar: 'الفخذ الداخلي', en: 'Inner thigh', lib: ['adductors'] },
+  { id: 'calves', ar: 'ربلة الساق', en: 'Calves', lib: ['calves'] },
+  { id: 'tibialis', ar: 'مقدمة الساق', en: 'Front shin', lib: ['calves'] }
+];
+
+/* الرياضة بتدّي أولوية لتمارين المكتبة اللي عليها نفس الوسم */
+const BW_SPORTS = [
+  ['general', 'لياقة عامة', 'General fitness', ''],
+  ['running', 'الجري', 'Running', 'running'],
+  ['trail_running', 'الجري في الطرق الوعرة', 'Trail running', 'running'],
+  ['marathon', 'الماراثون', 'Marathon', 'running'],
+  ['sprint', 'العدو السريع', 'Sprinting', 'running'],
+  ['walking', 'المشي', 'Walking', 'low_impact'],
+  ['cycling', 'الدراجات', 'Cycling', 'running'],
+  ['triathlon', 'الترايثلون', 'Triathlon', 'running'],
+  ['swimming', 'السباحة', 'Swimming', 'swimming'],
+  ['rowing', 'التجديف', 'Rowing', 'swimming'],
+  ['football', 'كرة القدم', 'Football', 'football'],
+  ['futsal', 'كرة القدم الخماسية', 'Futsal', 'football'],
+  ['basketball', 'كرة السلة', 'Basketball', 'football'],
+  ['handball', 'كرة اليد', 'Handball', 'football'],
+  ['volleyball', 'الكرة الطائرة', 'Volleyball', 'explosive'],
+  ['rugby', 'الرجبي', 'Rugby', 'football'],
+  ['hockey', 'الهوكي', 'Hockey', 'football'],
+  ['tennis', 'التنس', 'Tennis', 'racket'],
+  ['padel', 'البادل', 'Padel', 'racket'],
+  ['squash', 'الإسكواش', 'Squash', 'racket'],
+  ['badminton', 'الريشة الطائرة', 'Badminton', 'racket'],
+  ['table_tennis', 'تنس الطاولة', 'Table tennis', 'racket'],
+  ['boxing', 'الملاكمة', 'Boxing', 'combat'],
+  ['kickboxing', 'الكيك بوكسينج', 'Kickboxing', 'combat'],
+  ['mma', 'الفنون القتالية المختلطة', 'MMA', 'combat'],
+  ['muaythai', 'المواي تاي', 'Muay Thai', 'combat'],
+  ['judo', 'الجودو', 'Judo', 'combat'],
+  ['karate', 'الكاراتيه', 'Karate', 'combat'],
+  ['taekwondo', 'التايكوندو', 'Taekwondo', 'combat'],
+  ['wrestling', 'المصارعة', 'Wrestling', 'combat'],
+  ['bjj', 'الجوجيتسو البرازيلي', 'Brazilian jiu-jitsu', 'combat'],
+  ['fencing', 'المبارزة', 'Fencing', 'explosive'],
+  ['bodybuilding', 'كمال الأجسام', 'Bodybuilding', 'gym'],
+  ['powerlifting', 'رفع القوة', 'Powerlifting', 'gym'],
+  ['weightlifting', 'رفع الأثقال الأولمبي', 'Olympic weightlifting', 'explosive'],
+  ['crossfit', 'الكروس فيت', 'CrossFit', 'crossfit'],
+  ['hyrox', 'الهايروكس', 'HYROX', 'hyrox'],
+  ['calisthenics', 'الكاليسثنكس', 'Calisthenics', 'no_equipment'],
+  ['gymnastics', 'الجمباز', 'Gymnastics', 'explosive'],
+  ['yoga', 'اليوغا', 'Yoga', 'posture'],
+  ['pilates', 'البيلاتس', 'Pilates', 'posture'],
+  ['dance', 'الرقص', 'Dance', 'low_impact'],
+  ['climbing', 'التسلق', 'Climbing', 'grip'],
+  ['golf', 'الجولف', 'Golf', 'posture']
+].map(function (x) { return { id: x[0], ar: x[1], en: x[2], tag: x[3] }; });
+
+/* id الصورة ← قيمة equipment في المكتبة */
+const BW_TOOLS = [
+  ['body-only', 'وزن الجسم', 'Bodyweight', 'body only'],
+  ['dumbbell', 'دمبل', 'Dumbbells', 'dumbbell'],
+  ['barbell', 'بار حديد', 'Barbell', 'barbell'],
+  ['cable', 'كابل', 'Cable', 'cable'],
+  ['machine', 'أجهزة الصالة', 'Machines', 'machine'],
+  ['smith-machine', 'جهاز سميث', 'Smith machine', 'smith machine'],
+  ['bench', 'بنش', 'Bench', 'bench'],
+  ['bands', 'شريط مقاومة', 'Resistance band', 'bands'],
+  ['mini-band', 'شريط مقاومة صغير', 'Mini band', 'mini band'],
+  ['kettlebells', 'كيتل بيل', 'Kettlebell', 'kettlebells'],
+  ['medicine-ball', 'كرة طبية', 'Medicine ball', 'medicine ball'],
+  ['exercise-ball', 'كرة سويسرية', 'Exercise ball', 'exercise ball'],
+  ['e-z-curl-bar', 'بار متعرج', 'EZ bar', 'e-z curl bar'],
+  ['pullup-bar', 'عقلة', 'Pull-up bar', 'pullup bar'],
+  ['plate', 'قرص حديد', 'Weight plate', 'plate'],
+  ['landmine', 'لاند ماين', 'Landmine', 'landmine'],
+  ['box', 'صندوق قفز', 'Plyo box', 'box'],
+  ['step', 'درجة صعود', 'Step', 'step'],
+  ['wall', 'الحائط', 'Wall', 'wall'],
+  ['suspension', 'حبال تعليق', 'Suspension trainer', 'suspension'],
+  ['sled', 'زلاجة دفع', 'Sled', 'sled'],
+  ['sandbag', 'كيس رمل', 'Sandbag', 'sandbag'],
+  ['weight-vest', 'سترة أوزان', 'Weight vest', 'weight vest'],
+  ['bosu', 'كرة بوسو', 'BOSU', 'bosu'],
+  ['foam-roll', 'أسطوانة فوم', 'Foam roller', 'foam roll'],
+  ['cones', 'أقماع', 'Cones', 'cones'],
+  ['ladder', 'سلم رشاقة', 'Agility ladder', 'ladder'],
+  ['hurdles', 'حواجز', 'Hurdles', 'hurdles'],
+  ['jump-rope', 'حبل قفز', 'Jump rope', 'jump rope'],
+  ['battle-rope', 'حبال المعركة', 'Battle ropes', 'battle rope'],
+  ['bike', 'دراجة ثابتة', 'Exercise bike', 'bike'],
+  ['rower', 'جهاز تجديف', 'Rowing machine', 'rower'],
+  ['skierg', 'جهاز سكي إرج', 'SkiErg', 'skierg'],
+  ['treadmill', 'سير كهربائي', 'Treadmill', 'treadmill'],
+  ['balance-board', 'لوح اتزان', 'Balance board', 'balance board']
+].map(function (x) { return { id: x[0], ar: x[1], en: x[2], eq: x[3] }; });
+
+const BW_POOL_CATS = ['strength', 'core', 'athletic', 'plyometrics', 'conditioning', 'functional'];
+const bw = { step: 'muscle', sex: 'm', muscles: [], sport: '', tools: ['body-only'], seed: 0, plan: null, target: -1, msg: '' };
+
+function bwName(x) { return lang === 'en' ? x.en : x.ar; }
+
+function bwHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) / 4294967295;
+}
+
+/* اليوم اللي هيتحفظ فيه التمرين: اليوم المعروض لو المدرب سايبه فاضي، وإلا أقرب يوم فاضي */
+function bwTargetDay() {
+  const coach = clientWeekCoach || emptyWeek();
+  const order = [clientDay];
+  for (let k = 0; k < 7; k++) order.push((todayIndex + k) % 7);
+  for (let i = 0; i < order.length; i++) {
+    const d = order[i];
+    if (coach[d] && !dayHasPlan(coach[d])) return d;
+  }
+  return -1;
+}
+
+function bwAllowedEquipment() {
+  const set = { 'body only': true };
+  bw.tools.forEach(function (id) {
+    const tool = BW_TOOLS.filter(function (x) { return x.id === id; })[0];
+    if (tool) set[tool.eq] = true;
+  });
+  return set;
+}
+
+function bwScore(ex, sportTag, salt) {
+  let score = 0;
+  const tags = ex.tags || [];
+  if (sportTag && tags.indexOf(sportTag) !== -1) score += 3;
+  if (tags.indexOf('beginner_friendly') !== -1) score += 1;
+  if ((ex.level || 2) <= 2) score += 1;
+  if (ex.pattern === 'compound' || ex.pattern === 'push' || ex.pattern === 'pull' || ex.pattern === 'squat' || ex.pattern === 'hinge') score += 1;
+  /* صور ADAM المتحركة أولًا (نفس شخصية ADAM)، والرسمة البسيطة آخر اختيار */
+  if (EXERCISE_WEBP[ex.id]) score += 4;
+  else if (libMediaUrl(ex) || (ex.images && ex.images.length)) score += 0.5;
+  return score + bwHash(ex.id + '|' + salt) * 2.5;
+}
+
+function bwPlan() {
+  const allowed = bwAllowedEquipment();
+  const sport = BW_SPORTS.filter(function (x) { return x.id === bw.sport; })[0];
+  const sportTag = sport ? sport.tag : '';
+  const salt = todayStamp + '|' + bw.seed;
+  const used = {};
+  const all = (libraryData || []).filter(function (ex) {
+    return ex && ex.id && allowed[ex.equipment || 'other'] && !ex._rehab;
+  });
+  all.forEach(prepLibEntry);
+  const pool = all.filter(function (ex) { return BW_POOL_CATS.indexOf(ex.category || 'strength') !== -1; });
+  const perMuscle = bw.muscles.length <= 2 ? 3 : (bw.muscles.length <= 4 ? 2 : 1);
+  const main = [];
+  bw.muscles.forEach(function (id) {
+    const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+    if (!m) return;
+    const hits = pool.filter(function (ex) {
+      if (used[ex.id]) return false;
+      return (ex.primaryMuscles || []).some(function (pm) { return m.lib.indexOf(pm) !== -1; });
+    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); });
+    hits.slice(0, perMuscle).forEach(function (ex) { used[ex.id] = true; main.push(ex); });
+  });
+  /* تمرين رياضي واحد بيخدم الرياضة المختارة */
+  if (sportTag && main.length) {
+    const extra = all.filter(function (ex) {
+      return !used[ex.id] && ['athletic', 'plyometrics', 'speed', 'conditioning'].indexOf(ex.category) !== -1 && (ex.tags || []).indexOf(sportTag) !== -1;
+    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); })[0];
+    if (extra) { used[extra.id] = true; main.push(extra); }
+  }
+  const mainList = main.slice(0, 8);
+  const warm = all.filter(function (ex) {
+    if (used[ex.id] || ex.category !== 'warmup') return false;
+    const pm = ex.primaryMuscles || [];
+    const hitsMuscle = bw.muscles.some(function (id) {
+      const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+      return m && pm.some(function (p) { return m.lib.indexOf(p) !== -1; });
+    });
+    return hitsMuscle || (sportTag && (ex.tags || []).indexOf(sportTag) !== -1);
+  }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); }).slice(0, mainList.length ? 2 : 0);
+  return { warmup: warm, main: mainList };
+}
+
+function bwDayFromPlan(plan) {
+  const names = bw.muscles.map(function (id) {
+    const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+    return m ? bwName(m) : '';
+  }).filter(Boolean).slice(0, 3);
+  const sections = blankSections();
+  sections.warmup = plan.warmup.map(function (ex) { return buildLibExercise(ex); });
+  sections.main = plan.main.map(function (ex) { return buildLibExercise(ex); });
+  return normalizeDay({ title: fill('bw_workout_title', { muscles: names.join(lang === 'ar' ? ' و' : ' & ') }), sections: sections });
+}
+
+function openBuildWorkout() {
+  if (!clientEmail && !previewMode) return;
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  bw.sex = (g === 'female' || g === 'f') ? 'f' : 'm';
+  bw.step = 'muscle';
+  bw.plan = null;
+  bw.msg = '';
+  if (!bw.sport && clientSport) {
+    const hit = BW_SPORTS.filter(function (x) { return x.id === String(clientSport).toLowerCase(); })[0];
+    if (hit) bw.sport = hit.id;
+  }
+  showScreen(document.getElementById('build-screen'));
+  renderBuildWorkout();
+  ensureExtraLibrary().then(function () { if (bw.step === 'result') { bw.plan = bwPlan(); renderBuildWorkout(); } });
+}
+
+function bwStepsBar() {
+  const order = ['muscle', 'sport', 'tools'];
+  const at = order.indexOf(bw.step === 'result' ? 'tools' : bw.step);
+  const bar = document.createElement('div');
+  bar.className = 'bw-steps';
+  order.forEach(function (id, i) {
+    const s = document.createElement('div');
+    s.className = 'bw-step' + (i === at && bw.step !== 'result' ? ' on' : '') + (i < at || bw.step === 'result' ? ' done' : '');
+    s.textContent = t('bw_step_' + id);
+    bar.appendChild(s);
+  });
+  return bar;
+}
+
+function bwTile(img, label, on, onClick, wide) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'bw-tile' + (on ? ' on' : '') + (wide ? ' bw-wide' : '');
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const im = document.createElement('img');
+  im.src = img; im.alt = ''; im.loading = 'lazy';
+  const lb = document.createElement('span');
+  lb.className = 'bw-lbl';
+  lb.textContent = label;
+  const chk = document.createElement('span');
+  chk.className = 'bw-chk';
+  chk.textContent = '✓';
+  b.append(im, lb, chk);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function bwHead(titleKey, count) {
+  const head = document.createElement('div');
+  head.className = 'bw-head';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'bw-back';
+  back.textContent = '‹ ' + t('bw_back');
+  back.addEventListener('click', function () {
+    if (bw.step === 'muscle') { showScreen(clientScreen); showClientDay(); return; }
+    bw.step = bw.step === 'result' ? 'tools' : (bw.step === 'tools' ? 'sport' : 'muscle');
+    renderBuildWorkout();
+  });
+  const txt = document.createElement('div');
+  txt.className = 'bw-hl';
+  const small = document.createElement('small');
+  small.textContent = t('bw_tap');
+  const h = document.createElement('h2');
+  h.textContent = t(titleKey);
+  txt.append(small, h);
+  head.append(back, txt);
+  if (count !== undefined) {
+    const c = document.createElement('span');
+    c.className = 'bw-count';
+    c.innerHTML = '<b></b> ';
+    c.querySelector('b').textContent = String(count);
+    c.appendChild(document.createTextNode(t('bw_picked')));
+    head.appendChild(c);
+  }
+  return head;
+}
+
+function bwCta(label, enabled, onClick, secondary) {
+  const row = document.createElement('div');
+  row.className = 'bw-cta';
+  if (secondary) row.appendChild(secondary);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'bw-next';
+  b.textContent = label;
+  b.disabled = !enabled;
+  b.addEventListener('click', onClick);
+  row.appendChild(b);
+  return row;
+}
+
+function renderBuildWorkout() {
+  const box = document.getElementById('bw-body');
+  if (!box) return;
+  box.innerHTML = '';
+  if (bw.step === 'muscle') {
+    box.appendChild(bwHead('bw_title_muscle', bw.muscles.length));
+    box.appendChild(bwStepsBar());
+    const sex = document.createElement('div');
+    sex.className = 'bw-sex';
+    [['m', 'bw_male'], ['f', 'bw_female']].forEach(function (x) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = bw.sex === x[0] ? 'on' : '';
+      b.textContent = t(x[1]);
+      b.addEventListener('click', function () { bw.sex = x[0]; renderBuildWorkout(); });
+      sex.appendChild(b);
+    });
+    box.appendChild(sex);
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_sex_note');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid bw-grid-mu';
+    BW_MUSCLES.forEach(function (m) {
+      const on = bw.muscles.indexOf(m.id) !== -1;
+      grid.appendChild(bwTile('assets/v6/mu/' + bw.sex + '-' + m.id + '.jpg', bwName(m), on, function () {
+        if (on) bw.muscles = bw.muscles.filter(function (x) { return x !== m.id; });
+        else bw.muscles.push(m.id);
+        renderBuildWorkout();
+      }, true));
+    });
+    box.appendChild(grid);
+    box.appendChild(bwCta(t('bw_next_sport'), bw.muscles.length > 0, function () { bw.step = 'sport'; renderBuildWorkout(); window.scrollTo(0, 0); }));
+    return;
+  }
+  if (bw.step === 'sport') {
+    box.appendChild(bwHead('bw_title_sport', bw.sport ? 1 : 0));
+    box.appendChild(bwStepsBar());
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_sport_hint');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid';
+    BW_SPORTS.forEach(function (sp) {
+      const on = bw.sport === sp.id;
+      grid.appendChild(bwTile('assets/v6/sp/' + sp.id + '.jpg', bwName(sp), on, function () {
+        bw.sport = on ? '' : sp.id;
+        renderBuildWorkout();
+      }));
+    });
+    box.appendChild(grid);
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'bw-skip';
+    skip.textContent = t('bw_skip');
+    skip.addEventListener('click', function () { bw.sport = ''; bw.step = 'tools'; renderBuildWorkout(); window.scrollTo(0, 0); });
+    box.appendChild(bwCta(t('bw_next_tools'), !!bw.sport, function () { bw.step = 'tools'; renderBuildWorkout(); window.scrollTo(0, 0); }, skip));
+    return;
+  }
+  if (bw.step === 'tools') {
+    box.appendChild(bwHead('bw_title_tools', bw.tools.length));
+    box.appendChild(bwStepsBar());
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_tools_hint');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid';
+    BW_TOOLS.forEach(function (tool) {
+      const on = bw.tools.indexOf(tool.id) !== -1;
+      grid.appendChild(bwTile('assets/v6/eq/' + tool.id + '.jpg', bwName(tool), on, function () {
+        if (on) bw.tools = bw.tools.filter(function (x) { return x !== tool.id; });
+        else bw.tools.push(tool.id);
+        renderBuildWorkout();
+      }));
+    });
+    box.appendChild(grid);
+    box.appendChild(bwCta(t('bw_build'), true, function () {
+      bw.step = 'result'; bw.plan = null; bw.msg = '';
+      renderBuildWorkout();
+      window.scrollTo(0, 0);
+      ensureExtraLibrary().then(function () { bw.plan = bwPlan(); renderBuildWorkout(); });
+    }));
+    return;
+  }
+  /* النتيجة */
+  box.appendChild(bwHead('bw_title_result'));
+  box.appendChild(bwStepsBar());
+  if (!bw.plan) {
+    const wait = document.createElement('p');
+    wait.className = 'hint-text';
+    wait.textContent = t('bw_loading');
+    box.appendChild(wait);
+    return;
+  }
+  const items = bw.plan.warmup.length + bw.plan.main.length;
+  const target = bwTargetDay();
+  bw.target = target;
+  const hint = document.createElement('p');
+  hint.className = 'hint-text bw-note';
+  if (!bw.plan.main.length) hint.textContent = t('bw_none');
+  else if (target < 0) hint.textContent = t('bw_no_day');
+  else {
+    hint.textContent = fill('bw_result_hint', { n: items });
+    if (target !== clientDay) hint.textContent += ' ' + fill('bw_day_note', { day: days()[target] });
+    const sw = normalizeWeek(selfWeekData);
+    if (dayHasPlan(sw[target])) hint.textContent += ' ' + t('bw_replace_note');
+  }
+  box.appendChild(hint);
+  [['warmup', bw.plan.warmup], ['main', bw.plan.main]].forEach(function (pair) {
+    if (!pair[1].length) return;
+    const h = document.createElement('h3');
+    h.className = 'bw-sec';
+    h.textContent = t('bw_sec_' + pair[0]);
+    box.appendChild(h);
+    const list = document.createElement('div');
+    list.className = 'bw-list';
+    pair[1].forEach(function (ex) {
+      const built = buildLibExercise(ex);
+      const row = document.createElement('div');
+      row.className = 'bw-row';
+      const src = built.imageUrl || built.image || '';
+      if (src) {
+        const im = document.createElement('img');
+        im.src = src; im.alt = ''; im.loading = 'lazy';
+        im.addEventListener('error', function () { im.remove(); });
+        row.appendChild(im);
+      }
+      const tx = document.createElement('div');
+      tx.className = 'bw-rt';
+      const b = document.createElement('b');
+      b.textContent = built.name;
+      const sm = document.createElement('small');
+      sm.textContent = built.sets + ' × ' + (built.reps || built.duration || '') + (built.rest ? ' · ' + built.rest : '');
+      tx.append(b, sm);
+      row.appendChild(tx);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+  });
+  const msg = document.createElement('p');
+  msg.className = 'message';
+  msg.id = 'bw-msg';
+  msg.textContent = bw.msg;
+  box.appendChild(msg);
+  const shuffle = document.createElement('button');
+  shuffle.type = 'button';
+  shuffle.className = 'bw-skip';
+  shuffle.textContent = t('bw_shuffle');
+  shuffle.addEventListener('click', function () { bw.seed += 1; bw.plan = bwPlan(); renderBuildWorkout(); });
+  const startsToday = target === todayIndex;
+  box.appendChild(bwCta(t(startsToday ? 'bw_start' : 'bw_save'), bw.plan.main.length > 0 && target >= 0, function () { saveBuiltWorkout(startsToday); }, shuffle));
+  const full = document.createElement('button');
+  full.type = 'button';
+  full.className = 'link-btn bw-full';
+  full.textContent = t('bw_full_editor');
+  full.addEventListener('click', function () { openSelfBuilder('training'); });
+  box.appendChild(full);
+}
+
+async function saveBuiltWorkout(start) {
+  const target = bw.target;
+  if (target < 0 || !bw.plan || !bw.plan.main.length) return;
+  const day = bwDayFromPlan(bw.plan);
+  const sw = normalizeWeek(selfWeekData);
+  sw[target] = day;
+  const msg = document.getElementById('bw-msg');
+  if (!previewMode) {
+    if (msg) msg.textContent = t('saving');
+    try {
+      await setDoc(doc(db, 'checkins', clientEmail), { selfWeek: sw }, { merge: true });
+    } catch (error) {
+      if (msg) msg.textContent = t('problem') + ((error && error.message) || '');
+      return;
+    }
+  }
+  selfWeekData = JSON.parse(JSON.stringify(sw));
+  applySelfProgram();
+  clientDay = target;
+  clientSession = 0;
+  showScreen(clientScreen);
+  setClientMode('training');
+  showClientDays();
+  showClientDay();
+  if (start) openFocus(0);
+  else {
+    const cm = document.getElementById('client-message');
+    if (cm) setStatusMessage(cm, fill('bw_saved', { day: days()[target] }), 'success');
+  }
 }
 
 async function openSelfBuilder(mode) {
@@ -18141,6 +18860,7 @@ function syncFocusToList(exKey, isDone) {
 function openFocus(startIndex) {
   const whole = clientWeek[clientDay];
   if (!whole || whole.rest) return;
+  sessionClockStart();
   focusList = buildFocusList(clientView(), clientPrefix());
   if (!focusList.length) return;
   focusIndex = Math.max(0, Math.min(focusList.length - 1, startIndex || 0));
@@ -18159,7 +18879,70 @@ function closeFocus() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* تجاهل */ }
   focusMode.classList.add('hidden');
   document.body.classList.remove('focus-open');
+  saveFocusSession();
   showClientDay();
+}
+
+/* ============================================================
+   سجل الجلسات + مؤقت الجلسة (من v6)
+   كل جلسة بتتحفظ في progress/{email}.sessions كسطر مستقل فيه التاريخ
+   والمدة وكل تمرين بمجموعاته، فبقى ممكن المدرب يشوف المدة والحمل.
+   ============================================================ */
+const SESSION_CLOCK_KEY = 'adam.sessionclock:';
+let sessionClockAt = 0;
+
+function sessionClockKey() { return SESSION_CLOCK_KEY + (clientEmail || ''); }
+
+function sessionClockResume() {
+  sessionClockAt = 0;
+  try {
+    const raw = localStorage.getItem(sessionClockKey());
+    if (!raw) return;
+    const at = Number(raw) || 0;
+    if (at && dateStamp(new Date(at)) === todayStamp) sessionClockAt = at;
+  } catch (e) { /* تجاهل */ }
+}
+
+/* بداية الجلسة بتتحفظ على الجهاز، فلو الصفحة اتعملها تحديث المؤقت بيكمل */
+function sessionClockStart() {
+  sessionClockResume();
+  if (sessionClockAt) return sessionClockAt;
+  sessionClockAt = Date.now();
+  try { localStorage.setItem(sessionClockKey(), String(sessionClockAt)); } catch (e) { /* تجاهل */ }
+  return sessionClockAt;
+}
+
+function sessionClockClear() {
+  sessionClockAt = 0;
+  try { localStorage.removeItem(sessionClockKey()); } catch (e) { /* تجاهل */ }
+}
+
+function saveFocusSession() {
+  if (!clientEmail || previewMode || !focusList || !focusList.length) return;
+  const rows = [];
+  focusList.forEach(function (row) {
+    const total = exerciseSetCount(row.exercise) || 1;
+    const done = setsDoneFor(setsDoneToday, row.key, total);
+    if (done <= 0) return;
+    const actual = (actualSetsToday[row.key] && actualSetsToday[row.key].length)
+      ? actualSetsToday[row.key] : defaultActualSets(row.exercise);
+    rows.push({ lib: row.exercise.libId || '', key: row.key, name: row.exercise.name || '', sets: actual.slice(0, done) });
+  });
+  if (!rows.length) return;
+  const view = clientView() || {};
+  const entry = makeSession({
+    date: todayStamp,
+    day: sessionDay,
+    session: clientSession,
+    title: view.title || '',
+    startedAt: sessionClockAt || Date.now(),
+    endedAt: Date.now(),
+    setsByExercise: rows,
+    src: 'app'
+  });
+  clientSessions = appendSession(clientSessions, entry);
+  sessionClockClear();
+  setDoc(doc(db, 'progress', clientEmail), { sessions: clientSessions }, { merge: true }).catch(function () { /* مش مشكلة */ });
 }
 
 document.getElementById('focus-close').addEventListener('click', closeFocus);
@@ -28821,7 +29604,7 @@ function chatPaintHead() {
   }
   chatApplyBlockState();
   const aiNote = document.querySelector('#chat-screen [data-t="chat_ai_note"]');
-  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team');
+  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team' || clientAiOff());
 }
 
 function openChat(th, returnScreen) {
@@ -28907,7 +29690,17 @@ let aiReplyPending = false;
 let aiQueue = [];
 
 function aiChatEnabled() {
+  return aiChatAvailable() && !clientAiOff();
+}
+
+/* الإدارة فاتحة المساعد الذكي أصلًا؟ (من غير ما نبص على اختيار العميل) */
+function aiChatAvailable() {
   return !!(welcomeSettings && welcomeSettings.url && welcomeSettings.aiEnabled);
+}
+
+/* العميل نفسه قفل ردود المساعد الذكي من ملفه */
+function clientAiOff() {
+  return !!(clientRecord && clientRecord.aiChatOff === true);
 }
 
 /* شوية سطور عن العميل عشان الرد يبقى ليه هو مش رد عام */
@@ -31980,30 +32773,9 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   injuryMessage.textContent = t('saving');
   try {
-    const id = 'injury_' + Date.now();
-    let staff = await injuryStaffFor(clientEmail);
-    if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
-    await setDoc(doc(db, 'injuryReports', id), {
-      clientEmail: clientEmail,
-      clientName: clientName,
-      staff: staff,
-      squadId: injurySquadCtx ? injurySquadCtx.id : '',
-      squadName: injurySquadCtx ? injurySquadCtx.name : '',
-      bodyParts: selectedInjuryParts.slice(),
-      description: injuryDesc.value.trim(),
-      scan: injuryScanImage,
-      files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
-      status: 'requested',
-      createdAt: new Date().toISOString()
-    });
+    const reportedParts = await writeInjuryReport(selectedInjuryParts, injuryDesc.value.trim());
     setStatusMessage(injuryMessage, t('injury_saved'), 'success');
-    const reportedParts = selectedInjuryParts.slice();
-    notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
-      target: 'client', about: clientEmail, aboutName: clientName || '',
-      params: function () {
-        return { name: clientName || clientEmail, parts: reportedParts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
-      }
-    });
+    notifyInjuryReport(reportedParts);
     resetInjuryForm();
     if (injuryFilesPicker) injuryFilesPicker.reset();
     loadInjuryHistory();
@@ -32011,6 +32783,136 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
     injuryMessage.textContent = t('problem') + error.message;
   }
 });
+
+/* ---------------------------- خريطة الإصابة على الجسم (من v6) ----------------------------
+   الخريطة التفاعلية في injury-map/ وبتقرا نفس ملفات muscle-map. بتاخد مكان خريطة
+   شاشة الإصابة بس؛ رفع الأشعة والمرفقات والسجل والتوجيه للفريق فاضلين زي ما هم.
+   الخريطة القديمة فاضلة في الصفحة مخفية عشان المستمعين المربوطين بيها يفضلوا شغالين،
+   ولو مجلد الخريطة مش موجود النموذج القديم بيشتغل عادي. */
+var injuryMapInstance = null;
+var injuryMapPending = null;
+var injuryMapModule = null;
+var injuryMapLang = '';
+
+function injuryMapSex() {
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  return (g === 'female' || g === 'f') ? 'female' : 'male';
+}
+
+function injuryMapHost() {
+  let host = document.getElementById('injury-map-root');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'injury-map-root';
+    injuryScreen.insertBefore(host, injuryScreen.firstChild);
+  }
+  return host;
+}
+
+function injuryMapCss() {
+  if (document.getElementById('injury-map-css')) return;
+  const link = document.createElement('link');
+  link.id = 'injury-map-css';
+  link.rel = 'stylesheet';
+  link.href = 'injury-map/injury-map.css';
+  document.head.appendChild(link);
+}
+
+function injuryMapHideLegacy() {
+  ['.body-maps', '#injury-parts-chips', '#injury-desc', '#injury-submit-btn', '#injury-back-btn', 'h2[data-t="injury_title"]', 'p.or', 'label[data-t="injury_desc_label"]'].forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      node.hidden = true;
+      node.style.display = 'none';
+    });
+  });
+}
+
+function injuryMapBack() {
+  const backToSquad = !!injurySquadCtx;
+  injurySquadCtx = null;
+  showScreen(backToSquad ? sqScreen() : clientScreen);
+}
+
+function notifyInjuryReport(parts) {
+  notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
+    target: 'client', about: clientEmail, aboutName: clientName || '',
+    params: function () {
+      return { name: clientName || clientEmail, parts: parts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
+    }
+  });
+}
+
+async function writeInjuryReport(parts, description, extra) {
+  const id = 'injury_' + Date.now();
+  let staff = await injuryStaffFor(clientEmail);
+  if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
+  await setDoc(doc(db, 'injuryReports', id), Object.assign({
+    clientEmail: clientEmail,
+    clientName: clientName,
+    staff: staff,
+    squadId: injurySquadCtx ? injurySquadCtx.id : '',
+    squadName: injurySquadCtx ? injurySquadCtx.name : '',
+    bodyParts: parts.slice(),
+    description: description,
+    scan: injuryScanImage,
+    files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
+    status: 'requested',
+    createdAt: new Date().toISOString()
+  }, extra || {}));
+  return parts.slice();
+}
+
+async function injuryMapSubmit(report) {
+  const parts = ((report && report.bodyParts) || []).slice();
+  const description = [report.summary, report.note].filter(Boolean).join('\n');
+  await writeInjuryReport(parts, description, {
+    injuryMap: {
+      regions: report.regions || [],
+      place: report.place || '',
+      placeLabel: report.placeLabel || {},
+      answers: report.answers || {},
+      summary: report.summary || '',
+      note: report.note || '',
+      clinicalDecision: null
+    }
+  });
+  notifyInjuryReport(parts);
+  resetInjuryForm();
+  if (injuryFilesPicker) injuryFilesPicker.reset();
+  loadInjuryHistory();
+}
+
+async function injuryMapLoad() {
+  let mod = injuryMapModule;
+  if (!mod) {
+    try { mod = await import('./injury-map/injury-map.js'); }
+    catch (error) { return; }
+    injuryMapModule = mod;
+  }
+  injuryMapCss();
+  injuryMapHideLegacy();
+  injuryMapLang = lang;
+  injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
+    lang: lang,
+    sex: injuryMapSex(),
+    onBack: injuryMapBack,
+    onSubmit: injuryMapSubmit
+  });
+  /* الخريطة ليها كارت خاص بيها، فنشيل كارت الشاشة عشان ما يبقاش كارت جوه كارت
+     وعشان قاعدة .card button ما تغيّرش شكل أزرارها */
+  if (injuryMapInstance) { injuryScreen.classList.remove('card'); injuryScreen.classList.add('inj-screen'); }
+}
+
+async function injuryMapAttach() {
+  if (injuryMapInstance && injuryMapLang !== lang) {
+    injuryMapInstance.close();
+    injuryMapInstance = null;
+  }
+  if (injuryMapInstance) { injuryMapInstance.open(); return; }
+  if (injuryMapPending) return injuryMapPending;
+  injuryMapPending = injuryMapLoad();
+  try { await injuryMapPending; } finally { injuryMapPending = null; }
+}
 
 /* بلاغ إصابة من جوه فريق (سكواد): بيوصل للمدرب الرئيسي والجهاز الفني للفريق كمان */
 let injurySquadCtx = null;
@@ -33409,6 +34311,7 @@ const PROGRESS_PANELS = {
   appt: document.getElementById('progress-appt'),
   photos: document.getElementById('progress-photos'),
   watch: document.getElementById('progress-watch'),
+  sessions: document.getElementById('progress-sessions'),
   tests: document.getElementById('progress-tests')
 };
 const PROGRESS_TABS = {
@@ -33417,6 +34320,7 @@ const PROGRESS_TABS = {
   appt: document.getElementById('pgtab-appt'),
   photos: document.getElementById('pgtab-photos'),
   watch: document.getElementById('pgtab-watch'),
+  sessions: document.getElementById('pgtab-sessions'),
   tests: document.getElementById('pgtab-tests')
 };
 
@@ -33466,6 +34370,105 @@ const apptCurrent = document.getElementById('appt-current');
 let inbodyEntries = [];
 let checkinEntries = [];
 let progressAppointment = null;
+let progressSessions = [];
+
+/* ---------- سجل الجلسات في شاشة المتابعة (من v6) ---------- */
+function sessionStatText(row) {
+  const parts = [];
+  if (row.dur) parts.push(t('sess_duration') + ': ' + formatClock(row.dur));
+  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
+  parts.push((Number(row.sets) || 0) + ' ' + t('sess_sets'));
+  return parts.join(' · ');
+}
+
+function sessionPainText(pain) {
+  if (!pain) return '';
+  const key = sessMuscleKey(pain.area);
+  const name = (MUSCLES[key] && (lang === 'en' ? MUSCLES[key].en : MUSCLES[key].ar)) || pain.area || '';
+  return t('sess_pain') + ': ' + (Number(pain.level) || 0) + '/10' + (name ? ' · ' + name : '') + (pain.note ? ' · ' + pain.note : '');
+}
+
+function renderSessionsPanel() {
+  const box = document.getElementById('progress-sessions');
+  if (!box) return;
+  box.innerHTML = '';
+  const intro = document.createElement('div');
+  intro.className = 'add-box';
+  const h = document.createElement('h3');
+  h.textContent = t('sess_title');
+  const hint = document.createElement('p');
+  hint.className = 'hint-text';
+  hint.textContent = t('sess_hint');
+  intro.append(h, hint);
+  box.appendChild(intro);
+
+  if (!progressSessions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint-text';
+    empty.textContent = t('sess_empty');
+    box.appendChild(empty);
+    return;
+  }
+
+  const canNote = progressTargetEmail !== clientEmail || !clientEmail;
+  progressSessions.slice(0, 20).forEach(function (row) {
+    const card = document.createElement('div');
+    card.className = 'add-box';
+    const title = document.createElement('h3');
+    title.textContent = row.date + (row.title ? ' — ' + row.title : '');
+    const stats = document.createElement('p');
+    stats.className = 'hint-text';
+    stats.textContent = sessionStatText(row);
+    card.append(title, stats);
+
+    if (row.pain) {
+      const pain = document.createElement('p');
+      pain.className = 'message error';
+      pain.textContent = sessionPainText(row.pain);
+      card.appendChild(pain);
+    }
+
+    if (!canNote) {
+      if (row.note) {
+        const n = document.createElement('p');
+        n.className = 'hint-text';
+        n.textContent = row.note;
+        card.appendChild(n);
+      }
+      box.appendChild(card);
+      return;
+    }
+    const note = document.createElement('textarea');
+    note.rows = 2;
+    note.placeholder = t('sess_note_ph');
+    note.value = row.note || '';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = t('sess_note_save');
+    const msg = document.createElement('p');
+    msg.className = 'message';
+    save.addEventListener('click', async function () {
+      save.disabled = true;
+      try {
+        await saveSessionNote(row.id, note.value);
+        setStatusMessage(msg, t('sess_note_saved'), 'success');
+      } catch (error) {
+        msg.textContent = t('problem') + ((error && error.message) || '');
+      }
+      save.disabled = false;
+    });
+    card.append(note, save, msg);
+    box.appendChild(card);
+  });
+}
+
+async function saveSessionNote(id, text) {
+  const next = patchSession(progressSessions, id, { note: String(text || '').trim().slice(0, 500) });
+  await setDoc(doc(db, 'progress', progressTargetEmail), { sessions: next }, { merge: true });
+  progressSessions = next;
+  if (progressTargetEmail === clientEmail) clientSessions = next;
+}
 let ibPickedImage = '';
 
 const CI_PERIODS = [
@@ -33561,6 +34564,13 @@ async function loadProgressData() {
     checkinEntries = [];
   }
   renderCheckinList();
+  try {
+    const sessDoc = await getDoc(doc(db, 'progress', progressTargetEmail));
+    progressSessions = (sessDoc.exists() && Array.isArray(sessDoc.data().sessions)) ? sessDoc.data().sessions : [];
+  } catch (error) {
+    progressSessions = [];
+  }
+  renderSessionsPanel();
   loadProgressPhotos();
   loadWearables();
   loadTestResults(progressTargetEmail);

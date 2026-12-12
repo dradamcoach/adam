@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="account-type.css?v=5">
   <link rel="stylesheet" href="adam-home.css?v=12">
@@ -26,7 +26,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=89">
+  <link rel="modulepreload" href="app.js?v=90">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -1003,6 +1003,9 @@
     <p class="message" id="team-message"></p>
   </div>
 
+  <!-- «ابنِ تمرينك» (من v6): عضلة ثم رياضة ثم أدوات ثم تمرين جاهز. app.js بيرسم المحتوى -->
+  <div class="card hidden" id="build-screen"><div id="bw-body"></div></div>
+
   <div class="card hidden" id="injury-screen">
     <button id="injury-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
     <h2 data-t="injury_title">بلّغ عن إصابة أو ألم</h2>
@@ -1199,6 +1202,15 @@
       </div>
     </div>
 
+    <!-- العميل يقدر يقفل ردود المساعد الذكي في شات فريقه، وبيتحفظ أول ما يغيّره -->
+    <div class="hidden" id="cp-ai-box">
+      <label class="switch-row">
+        <input type="checkbox" id="cp-ai-on">
+        <span data-t="cp_ai_label">اسمح للمساعد الذكي بالرد عليّ في المحادثة</span>
+      </label>
+      <p class="hint-text" data-t="cp_ai_hint">إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.</p>
+    </div>
+
     <button type="button" id="cp-save-btn" data-t="save_profile_btn">احفظ التعديلات</button>
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
@@ -1254,6 +1266,12 @@
   </div>
 
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
+  <div class="card hidden" id="load-error-screen">
+    <h2 data-t="load_error_title">تعذّر تحميل بياناتك الآن</h2>
+    <p class="hint-text" data-t="load_error_text">فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.</p>
+    <button type="button" id="load-error-retry" data-t="load_error_retry">حاول مرة أخرى</button>
+  </div>
+
   <div class="card hidden" id="verify-screen">
     <div class="verify-art" aria-hidden="true">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="m3.6 7 8.4 6 8.4-6"></path></svg>
@@ -2389,7 +2407,10 @@
       <button type="button" class="tab" id="pgtab-photos" data-t="pgtab_photos">صور التقدم</button>
       <button type="button" class="tab" id="pgtab-watch" data-t="pgtab_watch">الساعة</button>
       <button type="button" class="tab" id="pgtab-tests" data-t="pgtab_tests">الاختبارات</button>
+      <button type="button" class="tab" id="pgtab-sessions" data-t="pgtab_sessions">جلسات التمرين</button>
     </div>
+
+    <div id="progress-sessions" class="hidden"></div>
 
     <div id="progress-tests" class="hidden">
       <div class="add-box">
@@ -2774,7 +2795,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=89"></script>
+  <script type="module" src="app.js?v=90"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
@@ -2791,5 +2812,18 @@
   <script src="adam-health-sync.js?v=2" defer></script>
   <script type="module" src="adam-scan.js?v=6"></script>
   <script type="module" src="adam-gympass.js?v=1"></script>
+  <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
+       ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
+  <div id="boot-splash" role="status" aria-label="ADAM">
+    <div class="bs-logo">ADAM</div>
+    <div class="bs-ring"></div>
+  </div>
+  <noscript><style>#boot-splash{display:none}</style></noscript>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById('boot-splash');
+      if (s && !s.classList.contains('done')) { s.classList.add('done'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 450); }
+    }, 12000);
+  </script>
 </body>
 </html>

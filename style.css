@@ -10393,3 +10393,68 @@ body.sheet-open { overflow: hidden; }
 .my-sessions .my-session {
   border-inline-start: 4px solid var(--brand);
 }
+
+/* شاشة البداية (من v6) */
+#boot-splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: var(--bg, #0b1220);
+  transition: opacity .4s ease;
+}
+#boot-splash.done { opacity: 0; pointer-events: none; }
+#boot-splash .bs-logo {
+  font-size: 34px; font-weight: 800; letter-spacing: 10px; color: var(--brand, #22c55e);
+  font-family: inherit; direction: ltr; padding-inline-start: 10px;
+}
+#boot-splash .bs-ring {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 3px solid rgba(34, 197, 94, .18); border-top-color: var(--brand, #22c55e);
+  animation: bs-spin 1s linear infinite;
+}
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #boot-splash .bs-ring { animation: none; } }
+
+/* «ابنِ تمرينك» (من v6) */
+#build-screen { text-align: start; }
+.bw-head { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+.bw-hl { flex: 1; }
+.bw-hl small { color: var(--muted); font-size: 12px; }
+.bw-hl h2 { margin: 2px 0 0; font-size: 21px; }
+.card .bw-back { width: auto; margin: 0; padding: 6px 10px; font-size: 13px; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; align-self: flex-start; }
+.bw-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.bw-count b { color: var(--brand); font-size: 18px; }
+.bw-steps { display: flex; gap: 6px; margin: 4px 0 12px; }
+.bw-step { flex: 1; text-align: center; font-size: 12px; padding: 7px 4px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.bw-step.on { background: rgba(34, 197, 94, .14); color: var(--brand); border-color: var(--brand); font-weight: 700; }
+.bw-step.done { color: var(--ink); }
+.bw-step.done::before { content: '✓ '; color: var(--brand); }
+.bw-sex { display: flex; gap: 8px; margin-bottom: 6px; }
+.card .bw-sex button { flex: 1; margin: 0; padding: 8px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; }
+.card .bw-sex button.on { border-color: var(--brand); color: var(--brand); background: rgba(34, 197, 94, .12); }
+.bw-note { margin: 4px 0 12px; text-align: start; }
+.bw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .bw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card .bw-tile { width: 100%; position: relative; margin: 0; padding: 0; overflow: hidden; border-radius: 14px; border: 2px solid transparent; background: var(--surface-2); color: var(--ink); aspect-ratio: 1 / 1; display: block; }
+.bw-tile.bw-wide { aspect-ratio: 5 / 4; }
+.bw-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bw-tile .bw-lbl { position: absolute; inset-inline: 0; bottom: 0; padding: 18px 6px 6px; font-size: 12px; font-weight: 700; line-height: 1.3; background: linear-gradient(to top, rgba(6, 11, 23, .92), transparent); text-align: center; }
+.bw-tile .bw-chk { position: absolute; top: 6px; inset-inline-end: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #04120a; font-size: 13px; font-weight: 800; line-height: 22px; text-align: center; opacity: 0; transform: scale(.6); transition: .15s; }
+.card .bw-tile.on { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+.bw-tile.on .bw-chk { opacity: 1; transform: none; }
+.bw-cta { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 0 calc(6px + env(safe-area-inset-bottom, 0px)); margin-top: 12px; background: linear-gradient(to top, var(--surface) 70%, transparent); }
+.card .bw-next { flex: 1; margin: 0; }
+.card .bw-next:disabled { opacity: .45; }
+.card .bw-skip { width: auto; margin: 0; padding: 10px 14px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; }
+.bw-sec { font-size: 15px; margin: 14px 0 8px; color: var(--brand); }
+.bw-list { display: flex; flex-direction: column; gap: 8px; }
+.bw-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.bw-row img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; flex: none; background: #fff; }
+.bw-rt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bw-rt b { font-size: 14px; }
+.bw-rt small { color: var(--muted); font-size: 12px; direction: ltr; text-align: start; }
+.card .bw-full { width: auto; padding: 10px 16px; background: transparent; color: var(--ink); border: 1px solid var(--line); display: block; margin: 6px auto 0; }
+
+/* خريطة الإصابة داخل ADAM: نفس أخضر ADAM بدل الليموني، والشاشة بدون كارت حواليها
+   عشان قاعدة .card button ما تكبّرش زرار الرجوع وتلوّنه */
+#injury-map-root .inj { --lime: var(--brand); --lime-soft: rgba(34, 197, 94, .12); }
+#injury-screen.inj-screen { max-width: 540px; margin: 16px auto; padding: 0 10px; }
