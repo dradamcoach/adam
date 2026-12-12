@@ -35,7 +35,7 @@ const TX = {
     f_desc: 'وصف قصير (اختياري)',
     cat_supplements: 'مكملات', cat_equipment: 'أدوات رياضية', cat_clothing: 'ملابس رياضية', cat_membership: 'اشتراك أو حصص', cat_other: 'أخرى',
     add: 'إضافة', saving: 'جارٍ الحفظ…',
-    shown: 'ظاهر للعملاء', hidden_lbl: 'مخفي', hide: 'إخفاء', show: 'إظهار', del: 'حذف',
+    shown: 'ظاهر للعملاء', hidden_lbl: 'مخفي', hide: 'إخفاء', show: 'إظهار', del: 'حذف', qr: 'رمز QR للطباعة',
     del_confirm: 'اضغط «حذف» مرة أخرى للتأكيد',
     need: 'أكمل الاسم والسعر والرابط',
     bad_url: 'الرابط يجب أن يبدأ بـ https://',
@@ -64,7 +64,7 @@ const TX = {
     f_desc: 'Short description (optional)',
     cat_supplements: 'Supplements', cat_equipment: 'Equipment', cat_clothing: 'Sportswear', cat_membership: 'Membership or classes', cat_other: 'Other',
     add: 'Add', saving: 'Saving…',
-    shown: 'Visible to clients', hidden_lbl: 'Hidden', hide: 'Hide', show: 'Show', del: 'Delete',
+    shown: 'Visible to clients', hidden_lbl: 'Hidden', hide: 'Hide', show: 'Show', del: 'Delete', qr: 'Print QR code',
     del_confirm: 'Press "Delete" again to confirm',
     need: 'Fill in the name, price and link',
     bad_url: 'The link must start with https://',
@@ -122,6 +122,7 @@ function productRow(p) {
     '<div class="cs-item-text"><b>' + esc(p.nameAr) + '</b><small>' + esc(companyCategoryName(p.category, lang())) + ' · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + ' · ' + esc(on ? T('shown') : T('hidden_lbl')) + '</small></div>' +
     '<div class="cs-item-acts">' +
       '<button type="button" class="ci-opt" data-cs-act="toggle" data-id="' + esc(p.id) + '">' + esc(on ? T('hide') : T('show')) + '</button>' +
+      '<button type="button" class="ci-opt" data-cs-act="qr" data-id="' + esc(p.id) + '">' + esc(T('qr')) + '</button>' +
       '<button type="button" class="ci-opt cs-del" data-cs-act="del" data-id="' + esc(p.id) + '">' + esc(T('del')) + '</button>' +
     '</div></div>';
 }
@@ -238,6 +239,10 @@ async function onClick(e) {
   if (a === 'savelink') { saveLink(); return; }
   const p = st.products.filter(function (x) { return x.id === id; })[0];
   if (!p) return;
+  if (a === 'qr') {
+    if (window.ADAM_SCAN && window.ADAM_SCAN.printLabels) window.ADAM_SCAN.printLabels([{ kind: 'p', id: p.id, name: p.nameAr || '', sub: (Number(p.price) || 0) + ' ' + T('egp') }]);
+    return;
+  }
   readForm();
   try {
     if (a === 'toggle') {

@@ -2483,3 +2483,18 @@ export async function todayOwn() {
   return { has: true, kind: day.kind, items: day.items.map((it) => { const ex = EX_BY_ID[it.id]; return ex ? { id: it.id, name: nameOf(ex.name), sets: it.sets, reps: it.reps } : null; }).filter(Boolean) };
 }
 window.ADAM_PLUS = { todayOwn: todayOwn, openOwn: openOwn, open: open, close: close, quickCheck: quickCheck, summary: summary };
+
+/* ================================================================ لمسح QR (adam-scan.js) */
+export function recipeInfo(id) {
+  const r = R_BY_ID[id];
+  if (!r) return null;
+  const t = rTotals(r);
+  return { id: r.id, ar: r.ar || r.en || '', en: r.en || r.ar || '', meal: r.meal || '', serv: r.serv || 1, photo: rPhoto(r), kcal: t.kcal, p: t.p, c: t.c, f: t.f, g: t.g };
+}
+export function recipeList() {
+  return ALL_RECIPES.map((r) => ({ id: r.id, ar: r.ar || r.en || '', en: r.en || r.ar || '', meal: r.meal || '' }));
+}
+export async function openRecipe(id) {
+  await open('recipes');
+  if (R_BY_ID[id]) { sub.openRc = id; sub.srv = 0; draw(); }
+}
