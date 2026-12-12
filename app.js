@@ -1350,6 +1350,17 @@ const TEXT = {
     body_endo_note: 'يزيد وزنك بسهولة وتحتاج إلى مجهود في التنشيف',
     ob_progress_note: 'أنهيت {done} من {total}',
     ob_progress_done: 'كل البيانات مكتملة — يمكنك المتابعة',
+    ob_step_count: 'الخطوة {n} من {total}',
+    ob_step_back: 'السابق',
+    ob_step_1: 'بياناتك الأساسية',
+    ob_step_2: 'جسمك',
+    ob_step_3: 'صحتك',
+    ob_step_4: 'رياضتك وهدفك',
+    ob_step_5: 'يومك ونومك وأكلك',
+    ob_step_6: 'كيف عرفتنا',
+    ob_step_need_basic: 'اكتب اسمك واختر نوعك وتاريخ ميلادك لنكمل.',
+    ob_step_need_body: 'اكتب وزنك وطولك لنكمل.',
+    ob_step_need_sport: 'اختر مستوى نشاطك وهدفك لنكمل.',
     onboarding_title: 'بيانات بسيطة عنك',
     choose_photo: 'اختر صورتك (اختياري)',
     ob_name_ph: 'اسمك',
@@ -1510,7 +1521,7 @@ const TEXT = {
     ob_first_meal_label: 'أول وجبة',
     ob_last_meal_label: 'آخر وجبة',
     ob_pain_question: 'هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين الآن؟',
-    ob_health_consent: 'أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع عشان يجهّز برنامجي، ومع إدارة ADAM للدعم والتشغيل بس. وأقدر أسحب موافقتي بحذف حسابي.',
+    ob_health_consent: 'أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع ليُعدّ برنامجي، ومع إدارة ADAM للدعم والتشغيل فقط. ويمكنني سحب موافقتي بحذف حسابي.',
     ob_health_consent_needed: 'يجب أن توافق على استخدام بياناتك الصحية لنكمل.',
     ob_pain_note_ph: 'أخبرنا باختصار...',
     report_injury_btn: 'لديك ألم أو إصابة؟ بلّغ عنها',
@@ -2404,7 +2415,7 @@ const TEXT = {
     ob_health_hint: 'اختر ما ينطبق عليك. هذا يغيّر برنامجك فعلًا — ولن يراه إلا فريقك المتابع.',
     ob_health_note_label: 'هل هناك شيء آخر تريد إخبار فريقك به؟',
     ob_health_note_ph: 'مثلًا: أُجري غسيلًا كلويًا يومين في الأسبوع',
-    ob_health_privacy: 'البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — ومش بتتباع لأي جهة.',
+    ob_health_privacy: 'تُحفظ هذه البيانات في حسابك، ولا يراها إلا فريقك المتابع لك، ولا تُباع لأي جهة.',
     ob_preg_label: 'حامل',
     ob_preg_week_label: 'في أي أسبوع؟',
     ob_postpartum_label: 'ولدت منذ فترة قريبة',
@@ -4350,6 +4361,17 @@ const TEXT = {
     body_endo_note: 'Gains easily, needs more work to lean out',
     ob_progress_note: '{done} of {total} done',
     ob_progress_done: 'All set — you can continue',
+    ob_step_count: 'Step {n} of {total}',
+    ob_step_back: 'Back',
+    ob_step_1: 'Your details',
+    ob_step_2: 'Your body',
+    ob_step_3: 'Your health',
+    ob_step_4: 'Your sport and goal',
+    ob_step_5: 'Your day, sleep and meals',
+    ob_step_6: 'How you found us',
+    ob_step_need_basic: 'Enter your name, gender and date of birth to continue.',
+    ob_step_need_body: 'Enter your weight and height to continue.',
+    ob_step_need_sport: 'Pick your activity level and goal to continue.',
     onboarding_title: 'A few quick details',
     choose_photo: 'Choose your photo (optional)',
     ob_name_ph: 'Your name',
@@ -6981,6 +7003,7 @@ async function openProfileEditor() {
   showScreen(onboardingScreen);
   prefillOnboarding(data);
   applyOnboardingMode();
+  obResetSteps();
 }
 
 /* شكل الشاشة بيتغيّر حسب: تسجيل جديد ولا تعديل */
@@ -6989,6 +7012,7 @@ function applyOnboardingMode() {
   const next = document.getElementById('ob-next-btn');
   if (back) back.classList.toggle('hidden', !onboardingEditMode);
   if (next) next.textContent = onboardingEditMode ? t('save_profile_btn') : t('next_btn');
+  obRenderStep();
 }
 
 const cpFullEditBtn = document.getElementById('cp-full-edit-btn');
@@ -7312,6 +7336,9 @@ let onboardingIsNewSignup = false;
  * في التسجيل هيتعدّل في التعديل لوحده، ومفيش حتة تنسى ورا التانية
  */
 let onboardingEditMode = false;
+/* خطوات الاستمارة — الدوال تحت عند «الاستمارة على خطوات» */
+const OB_STEP_COUNT = 6;
+let obStep = 1;
 let obPickedImage = '';
 let selectedTeam = {};
 let obFocus = [];
@@ -8012,6 +8039,7 @@ async function routeUser(user) {
       await loadClientHealth(email);
       showScreen(onboardingScreen);
       prefillOnboarding(clientData);
+      obResetSteps();
     } else if (isAccessBlocked(clientData)) {
       showAccessLocked('blocked', email);
     } else if (clientData.trialStartedAt && isTrialExpired(clientData) && !accessOverrideActive(clientData)) {
@@ -26468,6 +26496,116 @@ function updateObProgress() {
 /* اسم مختصر لـfill عشان ما يتلخبطش مع متغيّر محلي اسمه fill */
 function fill_(key, vars) { return fill(key, vars); }
 
+/* ============ الاستمارة على خطوات (فكرة v6) ============ */
+/*
+ * العميل الجديد بيشوف الاستمارة 6 خطوات قصيرة بدل صفحة طويلة:
+ * عدّاد «الخطوة X من 6» وشريط مقسّم، وزر «التالي» ثابت تحت، وزر
+ * «السابق». الأسئلة نفسها ما اتغيّرتش. في وضع تعديل البيانات كل
+ * حاجة بتبان مرة واحدة زي الأول عشان التعديل السريع.
+ */
+function obStepsOn() { return !onboardingEditMode; }
+
+function obStepOf(el) {
+  const s = el && el.closest ? el.closest('.ob-step') : null;
+  return s ? Number(s.dataset.obStep) || 0 : 0;
+}
+
+function obRenderStep() {
+  const screen = document.getElementById('onboarding-screen');
+  if (!screen) return;
+  const on = obStepsOn();
+  screen.classList.toggle('ob-stepped', on);
+  screen.querySelectorAll('.ob-step').forEach(function (sec) {
+    sec.classList.toggle('hidden', on && Number(sec.dataset.obStep) !== obStep);
+  });
+  const stepper = document.getElementById('ob-stepper');
+  if (stepper) stepper.classList.toggle('hidden', !on);
+  const segs = document.getElementById('ob-step-segs');
+  if (segs) {
+    let h = '';
+    for (let i = 1; i <= OB_STEP_COUNT; i++) h += '<span class="' + (i <= obStep ? 'on' : '') + '"></span>';
+    segs.innerHTML = h;
+  }
+  const count = document.getElementById('ob-step-count');
+  if (count) count.textContent = fill('ob_step_count', { n: obStep, total: OB_STEP_COUNT });
+  const title = document.getElementById('ob-step-title');
+  if (title) title.textContent = t('ob_step_' + obStep);
+  const back = document.getElementById('ob-step-back');
+  const next = document.getElementById('ob-step-next');
+  const done = document.getElementById('ob-next-btn');
+  if (back) back.classList.toggle('hidden', !on || obStep === 1);
+  if (next) next.classList.toggle('hidden', !on || obStep === OB_STEP_COUNT);
+  if (done) done.classList.toggle('hidden', on && obStep < OB_STEP_COUNT);
+}
+
+function obGoStep(n, scroll) {
+  obStep = Math.max(1, Math.min(OB_STEP_COUNT, n));
+  obRenderStep();
+  if (scroll !== false) {
+    const screen = document.getElementById('onboarding-screen');
+    if (screen) window.scrollTo({ top: Math.max(0, screen.getBoundingClientRect().top + window.scrollY - 12), behavior: 'smooth' });
+  }
+}
+
+function obResetSteps() { obStep = 1; obRenderStep(); }
+
+/* بنراجع الخطوة الحالية بس قبل ما نعدّي — الباقي بيتراجع عند الحفظ */
+function obCheckStep(n) {
+  const msg = function (key) { onboardingMessage.textContent = t(key); };
+  if (n === 1) {
+    const name = obName.value.trim();
+    const dobOk = obDobDay.value && obDobMonth.value && obDobYear.value
+      && calcAge(Number(obDobDay.value), Number(obDobMonth.value), Number(obDobYear.value));
+    if (!name || !obGender.value || !dobOk) {
+      msg('ob_step_need_basic');
+      scrollToFirstMissing([[name, obName], [obGender.value, document.getElementById('ob-gender-rows')], [dobOk, obDobDay]]);
+      return false;
+    }
+    const phoneCheck = validatePhone(obPhoneCode.value, obPhone.value, true);
+    if (!phoneCheck.ok) {
+      onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
+      obPhone.classList.add('field-error');
+      obPhone.focus();
+      return false;
+    }
+    obPhone.classList.remove('field-error');
+  }
+  if (n === 2 && (!Number(obWeight.value) || !Number(obHeight.value))) {
+    msg('ob_step_need_body');
+    scrollToFirstMissing([[Number(obWeight.value), obWeight], [Number(obHeight.value), obHeight]]);
+    return false;
+  }
+  if (n === 3) {
+    const box = document.getElementById('ob-health-consent');
+    if (box && !box.checked) {
+      msg('ob_health_consent_needed');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.focus();
+      return false;
+    }
+  }
+  if (n === 4 && (!obActivity.value || !obGoal.value)) {
+    msg('ob_step_need_sport');
+    scrollToFirstMissing([[obActivity.value, document.getElementById('activity-dial')], [obGoal.value, document.getElementById('goal-ring')]]);
+    return false;
+  }
+  onboardingMessage.textContent = '';
+  return true;
+}
+
+(function () {
+  const next = document.getElementById('ob-step-next');
+  const back = document.getElementById('ob-step-back');
+  if (next) next.addEventListener('click', function () {
+    if (!obCheckStep(obStep)) return;
+    obGoStep(obStep + 1);
+  });
+  if (back) back.addEventListener('click', function () {
+    onboardingMessage.textContent = '';
+    obGoStep(obStep - 1);
+  });
+})();
+
 function prefillOnboarding(data) {
   renderBodyTypes();
   // نرسم الخلفية وشريط التقدّم من أول لحظة، مش بعد أول كتابة
@@ -26637,6 +26775,8 @@ function scrollToFirstMissing(pairs) {
     if (pairs[i][0]) continue;
     const el = pairs[i][1];
     if (!el) continue;
+    const st = obStepOf(el);
+    if (st && obStepsOn() && st !== obStep) obGoStep(st, false);
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     el.classList.add('needs-fill');
     setTimeout(function () { el.classList.remove('needs-fill'); }, 2200);
@@ -26680,6 +26820,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
   const healthConsentBox = document.getElementById('ob-health-consent');
   if (!healthConsentBox.checked) {
     onboardingMessage.textContent = t('ob_health_consent_needed');
+    if (obStepsOn()) obGoStep(obStepOf(healthConsentBox), false);
     healthConsentBox.focus();
     return;
   }
@@ -26692,6 +26833,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
   if (!phoneCheck.ok) {
     onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
     obPhone.classList.add('field-error');
+    if (obStepsOn()) obGoStep(obStepOf(obPhone), false);
     obPhone.focus();
     return;
   }
