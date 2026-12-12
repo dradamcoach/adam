@@ -23974,13 +23974,14 @@ function setHeroBackdrop(key, color) {
   layer.classList.add('hero-bg-in');
 }
 
-/* صور شخصية ADAM لكل تخصص (متابعة مالهاش صورة فبتفضل بأيقونتها) */
+/* صور شخصية ADAM لكل تخصص، والمتابعة كمان بقت صورة بدل الأيقونة */
 const BAND_PHOTOS = {
   training: 'assets/team/training.jpg',
   rehab: 'assets/team/rehab.jpg',
   nutrition: 'assets/team/nutrition.jpg',
   medical: 'assets/team/medical.jpg',
-  psych: 'assets/team/psych.jpg'
+  psych: 'assets/team/psych.jpg',
+  progress: 'assets/team/progress.jpg'
 };
 
 function renderHeroBand() {
