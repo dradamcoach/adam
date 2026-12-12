@@ -20655,6 +20655,214 @@ window.__adamScan = {
   }
 };
 
+/* ============================================================
+   جسر صورة الطبق (adam-plate.js): العميل يصوّر طبقه، والمدرب أو
+   فريق العميل يراجع الكميات ويؤكّدها. لا تقدير آلي للسعرات.
+   plates/{id} بيانات صغيرة، والصورة في plates/{id}/img/main
+   ============================================================ */
+const PLATE_KEEP_DAYS = 30;
+const plateNameCache = {};
+
+function plateMapDocs(snap) {
+  return (snap && snap.docs ? snap.docs : []).map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+}
+
+function plateMerge(lists) {
+  const seen = {};
+  const out = [];
+  lists.forEach(function (list) {
+    list.forEach(function (p) { if (!seen[p.id]) { seen[p.id] = true; out.push(p); } });
+  });
+  return out;
+}
+
+window.__adamPlate = {
+  self: scanSelfEmail,
+  me: function () { return authEmailLower(); },
+  isCoach: function () { return !!currentProviderEmail; },
+  isAdmin: function () { try { return isFullAdminAccount(); } catch (e) { return false; } },
+  lang: function () { return lang; },
+  today: function () { return todayStamp; },
+  mealName: function (key) { return mealName(key); },
+  mealKeys: function () { return MEAL_KEYS.slice(); },
+  guessMeal: scanGuessMeal,
+  currentClient: function () { return { email: currentClient || '', name: currentClientName || '' }; },
+  clientName: async function (email) {
+    if (plateNameCache[email] !== undefined) return plateNameCache[email];
+    let name = '';
+    try {
+      const snap = await getDoc(doc(db, 'clients', email));
+      if (snap.exists()) name = snap.data().name || '';
+    } catch (e) { name = ''; }
+    plateNameCache[email] = name;
+    return name;
+  },
+  /* العميل يرسل الصورة: نقرأ مدربه وفريقه من مستنده حتى تطابق القواعد */
+  create: async function (info) {
+    const me = scanSelfEmail();
+    if (!me) return { error: 'no-client' };
+    const snap = await getDoc(doc(db, 'clients', me));
+    const c = snap.exists() ? snap.data() : {};
+    const coach = String(c.coachEmail || '');
+    const team = Array.isArray(c.teamEmails) ? c.teamEmails : [];
+    if (!coach && !team.length) return { error: 'no-coach' };
+    const ref = await addDoc(collection(db, 'plates'), {
+      clientEmail: me,
+      coachEmail: coach,
+      teamEmails: team,
+      day: info.day || todayStamp,
+      meal: MEAL_KEYS.indexOf(info.meal) >= 0 ? info.meal : scanGuessMeal(),
+      note: String(info.note || '').slice(0, 300),
+      status: 'pending',
+      createdAt: Date.now()
+    });
+    try {
+      await setDoc(doc(db, 'plates', ref.id, 'img', 'main'), { photo: info.photo });
+    } catch (error) {
+      try { await deleteDoc(doc(db, 'plates', ref.id)); } catch (e) { /* نكمل */ }
+      throw error;
+    }
+    return { id: ref.id };
+  },
+  listMine: async function (days) {
+    const me = scanSelfEmail();
+    if (!me) return [];
+    const lists = await Promise.all(days.map(function (d) {
+      return getDocs(query(collection(db, 'plates'), where('clientEmail', '==', me), where('day', '==', d)))
+        .then(plateMapDocs).catch(function () { return []; });
+    }));
+    return plateMerge(lists);
+  },
+  /* صور عميل واحد للمدرب: القواعد تسمح بالاستعلام المقيّد بالمدرب أو الفريق */
+  listForClient: async function (email) {
+    const me = authEmailLower();
+    if (!email || !me) return [];
+    const tries = [];
+    if (window.__adamPlate.isAdmin()) {
+      tries.push(query(collection(db, 'plates'), where('clientEmail', '==', email)));
+    } else {
+      tries.push(query(collection(db, 'plates'), where('clientEmail', '==', email), where('coachEmail', '==', me)));
+      tries.push(query(collection(db, 'plates'), where('clientEmail', '==', email), where('teamEmails', 'array-contains', me)));
+    }
+    const lists = await Promise.all(tries.map(function (q) { return getDocs(q).then(plateMapDocs).catch(function () { return []; }); }));
+    return plateMerge(lists);
+  },
+  listPending: async function () {
+    const me = authEmailLower();
+    if (!me || !currentProviderEmail) return [];
+    const lists = await Promise.all([
+      getDocs(query(collection(db, 'plates'), where('coachEmail', '==', me), where('status', '==', 'pending'))).then(plateMapDocs).catch(function () { return []; }),
+      getDocs(query(collection(db, 'plates'), where('teamEmails', 'array-contains', me))).then(plateMapDocs).catch(function () { return []; })
+    ]);
+    return plateMerge(lists).filter(function (p) { return p.status === 'pending'; });
+  },
+  photo: async function (id) {
+    try {
+      const snap = await getDoc(doc(db, 'plates', id, 'img', 'main'));
+      return snap.exists() ? (snap.data().photo || '') : '';
+    } catch (e) { return ''; }
+  },
+  review: async function (id, data) {
+    const me = authEmailLower();
+    const patch = {
+      status: data.status === 'retake' ? 'retake' : 'confirmed',
+      coachNote: String(data.coachNote || '').slice(0, 300),
+      reviewedBy: me,
+      reviewedAt: Date.now()
+    };
+    if (patch.status === 'confirmed') {
+      patch.items = (data.items || []).slice(0, 20).map(function (it) {
+        return {
+          name: String(it.name || '').slice(0, 120),
+          foodId: String(it.foodId || ''),
+          grams: Math.max(1, Math.round((Number(it.grams) || 0) * 10) / 10),
+          c100: Number(it.c100) || 0,
+          p100: Number(it.p100) || 0,
+          cb100: Number(it.cb100) || 0,
+          f100: Number(it.f100) || 0
+        };
+      });
+      patch.total = mealTotals(patch.items);
+    }
+    await updateDoc(doc(db, 'plates', id), patch);
+    return patch;
+  },
+  remove: async function (id) {
+    await deleteDoc(doc(db, 'plates', id, 'img', 'main')).catch(function () { /* قد لا توجد صورة */ });
+    await deleteDoc(doc(db, 'plates', id));
+  },
+  /* حذف صور العميل الأقدم من ٣٠ يومًا، مرة في اليوم */
+  cleanupMine: async function () {
+    const me = scanSelfEmail();
+    if (!me) return;
+    const key = 'adamplate:clean:' + me;
+    try { if (localStorage.getItem(key) === todayStamp) return; } catch (e) { /* نكمل */ }
+    const limit = new Date();
+    limit.setDate(limit.getDate() - PLATE_KEEP_DAYS);
+    const cutoff = dateStamp(limit);
+    try {
+      const all = plateMapDocs(await getDocs(query(collection(db, 'plates'), where('clientEmail', '==', me))));
+      for (let i = 0; i < all.length; i++) {
+        if (String(all[i].day || '') < cutoff) await window.__adamPlate.remove(all[i].id);
+      }
+      localStorage.setItem(key, todayStamp);
+    } catch (e) { /* نحاول مرة أخرى لاحقًا */ }
+  },
+  foods: function (term) {
+    const q = String(term || '').trim().toLowerCase();
+    if (!q) return [];
+    return allFoods().filter(function (food) {
+      return String(food.ar || '').toLowerCase().indexOf(q) !== -1
+          || String(food.ar || '').indexOf(foodTermFusha(q)) !== -1
+          || String(food.en || '').toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 30).map(function (food) {
+      const item = makeFoodItem(food, 100);
+      return { id: food.id || '', name: item.name, c100: item.c100, p100: item.p100, cb100: item.cb100, f100: item.f100 };
+    });
+  },
+  totals: function (items) { return mealTotals(items || []); },
+  /* الكميات المؤكدة تدخل سجل أكل اليوم مرة واحدة (نعرفها بمعرّف الصورة) */
+  addToLog: async function (plates) {
+    const me = scanSelfEmail();
+    if (!me) return 0;
+    const list = (plates || []).filter(function (p) { return p.status === 'confirmed' || p.status === 'retake'; });
+    if (!list.length) return 0;
+    await loadFoodLog(me);
+    let changed = 0;
+    list.forEach(function (p) {
+      const day = logDay(p.day || todayStamp);
+      const mine = day.extra.filter(function (it) { return it.plateId === p.id; });
+      const stamp = Number(p.reviewedAt) || 0;
+      /* مؤكدة ومسجلة بنفس المراجعة: لا شيء. أعاد المدرب المراجعة أو طلب صورة أخرى: نحذف القديم */
+      if (p.status === 'confirmed' && mine.length && mine[0].plateAt === stamp) return;
+      if (mine.length) {
+        day.extra = day.extra.filter(function (it) { return it.plateId !== p.id; });
+        changed++;
+      }
+      if (p.status !== 'confirmed' || !Array.isArray(p.items)) return;
+      p.items.forEach(function (it) {
+        day.extra.push({
+          name: it.name, foodId: it.foodId || '', grams: Number(it.grams) || 0,
+          c100: Number(it.c100) || 0, p100: Number(it.p100) || 0, cb100: Number(it.cb100) || 0, f100: Number(it.f100) || 0,
+          meal: MEAL_KEYS.indexOf(p.meal) >= 0 ? p.meal : 'snack', plateId: p.id, plateAt: stamp, src: 'plate'
+        });
+      });
+      changed++;
+    });
+    if (changed) {
+      saveFoodLog();
+      try { if (clientNutritionPanel && !clientNutritionPanel.classList.contains('hidden')) showClientNutrition(); } catch (e) { /* الشاشة لم تُرسم بعد */ }
+    }
+    return changed;
+  },
+  inLog: function (plateId) {
+    return Object.keys(clientFoodLog).some(function (k) {
+      const d = clientFoodLog[k];
+      return d && Array.isArray(d.extra) && d.extra.some(function (it) { return it.plateId === plateId; });
+    });
+  }
+};
+
 /* ---------- وجبات العميل: يعلّم اللي أكله ويضيف اللي مكانش في الخطة ---------- */
 
 /*
