@@ -707,6 +707,10 @@ const TEXT = {
     cb_schedule: 'جدولة',
     cp_full_edit: 'عدّل كل إجاباتك ›',
     cp_full_edit_hint: 'رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية',
+    cp_ai_label: 'اسمح للمساعد الذكي بالرد عليّ في المحادثة',
+    cp_ai_hint: 'إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.',
+    cp_ai_off_saved: 'لن يرد عليك المساعد الذكي مجددًا، وسيتولى فريقك الرد',
+    cp_ai_on_saved: 'عاد المساعد الذكي للرد عليك في المحادثة',
     // ---- تأكيد الإيميل ----
     // ---- المكتبة الموسّعة ----
     cat_functional: 'وظيفي',
@@ -3722,6 +3726,10 @@ const TEXT = {
     cb_schedule: 'Their week',
     cp_full_edit: 'Edit all your answers ›',
     cp_full_edit_hint: 'Your sports, goals, weekly schedule, health and everything you were asked at the start',
+    cp_ai_label: 'Let the AI assistant reply to me in chat',
+    cp_ai_hint: 'If you turn it off, your messages go to your team only and they reply themselves. You can turn it back on any time.',
+    cp_ai_off_saved: 'The AI assistant will no longer reply. Your team will.',
+    cp_ai_on_saved: 'The AI assistant is replying in chat again',
     // ---- email verification ----
     // ---- expanded library ----
     cat_functional: 'Functional',
@@ -6929,6 +6937,7 @@ async function openClientProfile() {
   try {
     const clientDoc = await getDoc(doc(db, 'clients', clientEmail));
     const data = clientDoc.exists() ? clientDoc.data() : {};
+    cpAiFill(data);
     cpName.value = data.name || '';
     cpWeight.value = data.weight || '';
     cpHeight.value = data.height || '';
@@ -7080,6 +7089,36 @@ document.getElementById('cp-save-btn').addEventListener('click', async function 
 });
 
 document.getElementById('open-client-profile-btn').addEventListener('click', openClientProfile);
+
+/* ---------- إيقاف ردود المساعد الذكي (اختيار العميل، من v6) ---------- */
+const cpAiBox = document.getElementById('cp-ai-box');
+const cpAiOn = document.getElementById('cp-ai-on');
+
+async function cpAiFill(data) {
+  if (!cpAiBox || !cpAiOn) return;
+  cpAiOn.checked = !(data && data.aiChatOff === true);
+  cpAiBox.classList.add('hidden');
+  /* لو الإدارة ما فعّلتش المساعد أصلًا مفيش داعي نعرض الاختيار */
+  if (!welcomeSettings) { try { await fetchWelcomeSettings(); } catch (e) { /* تجاهل */ } }
+  cpAiBox.classList.toggle('hidden', !aiChatAvailable());
+}
+
+if (cpAiOn) {
+  cpAiOn.addEventListener('change', async function () {
+    if (!clientEmail || previewMode) return;
+    const off = !cpAiOn.checked;
+    try {
+      await setDoc(doc(db, 'clients', clientEmail), { aiChatOff: off }, { merge: true });
+      if (clientRecord) clientRecord.aiChatOff = off;
+      else clientRecord = { aiChatOff: off };
+      if (off) aiQueue = [];
+      setStatusMessage(cpMessage, t(off ? 'cp_ai_off_saved' : 'cp_ai_on_saved'), 'success');
+    } catch (error) {
+      cpAiOn.checked = !cpAiOn.checked;
+      cpMessage.textContent = t('problem') + error.message;
+    }
+  });
+}
 
 document.getElementById('client-profile-back-btn').addEventListener('click', function () {
   showScreen(clientScreen);
@@ -28882,7 +28921,7 @@ function chatPaintHead() {
   }
   chatApplyBlockState();
   const aiNote = document.querySelector('#chat-screen [data-t="chat_ai_note"]');
-  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team');
+  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team' || clientAiOff());
 }
 
 function openChat(th, returnScreen) {
@@ -28968,7 +29007,17 @@ let aiReplyPending = false;
 let aiQueue = [];
 
 function aiChatEnabled() {
+  return aiChatAvailable() && !clientAiOff();
+}
+
+/* الإدارة فاتحة المساعد الذكي أصلًا؟ (من غير ما نبص على اختيار العميل) */
+function aiChatAvailable() {
   return !!(welcomeSettings && welcomeSettings.url && welcomeSettings.aiEnabled);
+}
+
+/* العميل نفسه قفل ردود المساعد الذكي من ملفه */
+function clientAiOff() {
+  return !!(clientRecord && clientRecord.aiChatOff === true);
 }
 
 /* شوية سطور عن العميل عشان الرد يبقى ليه هو مش رد عام */
