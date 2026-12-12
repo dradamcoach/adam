@@ -118,6 +118,10 @@ const EXERCISE_IMAGE_MAX_SIDE = 360;
 const TEXT = {
   ar: {
     tagline: 'منصة التدريب والتأهيل والتغذية',
+    load_error_title: 'تعذّر تحميل بياناتك الآن',
+    load_error_text: 'فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.',
+    load_error_pending: 'جارٍ المحاولة...',
+    load_error_retry: 'حاول مرة أخرى',
     anat3d_title: 'التشريح ثلاثي الأبعاد',
     anat3d_close: 'إغلاق',
     biomech_title: 'مكتبة البيوميكانيك',
@@ -3130,6 +3134,10 @@ const TEXT = {
 
   en: {
     tagline: 'Training, Rehab & Nutrition Platform',
+    load_error_title: 'We could not load your account',
+    load_error_text: 'We could not read your account details right now. Your account is fine. Please try again in a moment, and if it keeps happening, contact support.',
+    load_error_pending: 'Trying...',
+    load_error_retry: 'Try again',
     anat3d_title: '3D Anatomy',
     anat3d_close: 'Close',
     biomech_title: 'Biomechanics library',
@@ -7457,7 +7465,7 @@ function navAfterRestore(el) {
 function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
+   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
    document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
@@ -7962,8 +7970,47 @@ function showEmptyArt(anchorEl, name, id) {
 }
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
+/* شاشة «تعذّر التحميل»: فشل قراءة الحساب مش معناه حساب جديد، فبنوقف ونعرض إعادة محاولة
+   بدل ما نودّي العميل للتسجيل أو نسيبه على شاشة فاضية (من v6) */
+function showLoadError() {
+  showScreen(document.getElementById('load-error-screen'));
+  const b = document.getElementById('load-error-retry');
+  if (b) { b.disabled = false; b.textContent = t('load_error_retry'); }
+}
+var routeSeq = 0;
+var READ_RETRY_CODES = { 'unavailable': 1, 'deadline-exceeded': 1, 'read-timeout': 1, 'internal': 1 };
+function readWithRetry(make, tries) {
+  return make().catch(function (err) {
+    var code = (err && err.code) || (err && err.message) || '';
+    if (tries <= 1 || !READ_RETRY_CODES[code]) throw err;
+    return new Promise(function (resolve) { setTimeout(resolve, 5000); }).then(function () { return readWithRetry(make, tries - 1); });
+  });
+}
+function withReadTimeout(p, ms) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () { reject(new Error('read-timeout')); }, ms);
+    p.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+  });
+}
+let loadErrorRetryBusy = false;
+(function () {
+  const btn = document.getElementById('load-error-retry');
+  if (!btn) return;
+  btn.addEventListener('click', async function () {
+    const b = this;
+    if (b.disabled || loadErrorRetryBusy || !auth.currentUser) return;
+    loadErrorRetryBusy = true;
+    b.disabled = true; b.textContent = t('load_error_pending');
+    try { await routeUser(auth.currentUser); } finally {
+      loadErrorRetryBusy = false;
+      if (!document.getElementById('load-error-screen').classList.contains('hidden')) { b.disabled = false; b.textContent = t('load_error_retry'); }
+    }
+  });
+})();
+
 async function routeUser(user) {
   if (!user) {
+    routeSeq++;
     currentProviderEmail = '';
     currentProviderSpecialty = '';
     currentProviderSpecialties = [];
@@ -7975,18 +8022,28 @@ async function routeUser(user) {
   }
 
   const email = user.email.toLowerCase();
+  const mySeq = ++routeSeq;
   startNotifListener(email);
   upsertUserRegistry(user);
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = getDoc(doc(db, 'clients', email)).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 15000); }, 3).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
+  let providerReadFailed = false;
+  let providerReadError = null;
   try {
-    providerDoc = await getDoc(doc(db, 'providers', email));
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 15000); }, 3);
   } catch (error) {
     providerDoc = null;
+    providerReadFailed = true;
+    providerReadError = error;
+  }
+  if (mySeq !== routeSeq) return;
+  /* فشل قراءة المتخصص مش معناه «عميل جديد». الاستثناء: إيميل مش مؤكد ورفض صلاحية = مسار التأكيد */
+  if (providerReadFailed && !(providerReadError && providerReadError.code === 'permission-denied')) {
+    showLoadError(); return;
   }
 
   const providerData = (providerDoc && providerDoc.exists()) ? providerDoc.data() : null;
@@ -8040,6 +8097,7 @@ async function routeUser(user) {
   } else {
     let clientDoc = null;
     const clientRes = await clientRead;
+    if (mySeq !== routeSeq) return;
     if (clientRes.e) {
       const error = clientRes.e;
       clientDoc = null;
@@ -8048,6 +8106,9 @@ async function routeUser(user) {
         showVerifyScreen(user);
         return;
       }
+      /* أي فشل قراءة تاني = حالة مجهولة، مش حساب جديد */
+      showLoadError();
+      return;
     } else {
       clientDoc = clientRes.d;
     }
