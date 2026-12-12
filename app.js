@@ -33851,6 +33851,45 @@ function storeCategoryName(key) {
 // تصنيفات تظهر في فلتر المتجر فقط (منتجات الشركات قد تكون اشتراكًا أو غيره)
 const STORE_FILTER_CATEGORIES = STORE_CATEGORIES.concat(['membership', 'other']);
 
+// أغلفة أقسام المتجر بأسلوب ADAM (media-adam/store)
+const STORE_COVERS = {
+  supplements: 'media-adam/store/supplements.webp',
+  clothing: 'media-adam/store/clothing.webp',
+  membership: 'media-adam/store/membership.webp'
+};
+
+function renderStoreCovers() {
+  let row = document.getElementById('store-covers');
+  if (!row) {
+    row = document.createElement('div');
+    row.id = 'store-covers';
+    row.className = 'store-covers';
+    storeGrid.parentNode.insertBefore(row, storeGrid);
+  }
+  const active = storeCategoryFilter.value;
+  row.innerHTML = '';
+  Object.keys(STORE_COVERS).forEach(function (key) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'store-cover' + (active === key ? ' on' : '');
+    tile.setAttribute('aria-pressed', active === key ? 'true' : 'false');
+    const img = document.createElement('img');
+    img.src = STORE_COVERS[key];
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const label = document.createElement('span');
+    label.textContent = storeCategoryName(key);
+    tile.appendChild(img);
+    tile.appendChild(label);
+    tile.addEventListener('click', function () {
+      storeCategoryFilter.value = storeCategoryFilter.value === key ? '' : key;
+      renderStoreGrid();
+    });
+    row.appendChild(tile);
+  });
+}
+
 function storeProductName(product) {
   return (lang === 'ar' ? product.nameAr : product.nameEn) || product.nameAr || product.nameEn || '';
 }
@@ -33923,12 +33962,15 @@ function renderStoreGrid() {
 
   storeGrid.innerHTML = '';
   storeEmptyMsg.classList.toggle('hidden', matches.length > 0);
+  renderStoreCovers();
 
   matches.forEach(function (product) {
     const card = document.createElement('div');
     card.className = 'ex-card';
 
-    const imageUrl = product.fromCompany ? safeHttps(product.imageUrl) : product.imageUrl;
+    const ownImage = product.fromCompany ? safeHttps(product.imageUrl) : product.imageUrl;
+    // منتج بلا صورة: يأخذ غلاف قسمه إن وُجد
+    const imageUrl = ownImage || STORE_COVERS[product.category] || '';
     if (imageUrl) {
       const shot = document.createElement('div');
       shot.className = 'ex-shot';
@@ -33936,7 +33978,7 @@ function renderStoreGrid() {
       image.src = imageUrl;
       image.alt = '';
       image.loading = 'lazy';
-      if (product.fromCompany) image.referrerPolicy = 'no-referrer';
+      if (product.fromCompany && ownImage) image.referrerPolicy = 'no-referrer';
       shot.appendChild(image);
       card.appendChild(shot);
     }
