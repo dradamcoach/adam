@@ -13305,8 +13305,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "barbell",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex1/ek_barbell_squat.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_barbell_back_squat.webp",
   "ids": [
    "ex_barbell_back_squat"
   ]
@@ -14670,8 +14670,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 2,
   "src": "base+rehab",
-  "img": "svg",
-  "imgPath": "media/ex3/ex_bulgarian_split_squat.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_bulgarian_split_squat.webp",
   "ids": [
    "ex_bulgarian_split_squat",
    "rt_bulgarian_split_squat"
@@ -15304,8 +15304,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex3/ex_chinup.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_chinup.webp",
   "ids": [
    "ex_chinup"
   ]
@@ -16486,8 +16486,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_dumbbell_flyes.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_dumbbell_flyes.webp",
   "ids": [
    "ex_dumbbell_flyes"
   ]
@@ -19290,8 +19290,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "machine",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_leg_extension.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_leg_extension.webp",
   "ids": [
    "ex_leg_extension"
   ]
@@ -20513,8 +20513,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 1,
   "src": "base+rehab",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_one_arm_dumbbell_row.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_one_arm_dumbbell_row.webp",
   "ids": [
    "ex_one_arm_dumbbell_row",
    "rt_one_arm_dumbbell_row"
@@ -22097,8 +22097,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "cable",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_seated_cable_row.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_seated_cable_row.webp",
   "ids": [
    "ex_seated_cable_row"
   ]

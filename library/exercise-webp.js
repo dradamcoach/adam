@@ -1113,5 +1113,12 @@ export const EXERCISE_WEBP = {
 "rt_side_plank_from_knee":"gifs/kneeling-side-plank.webp",
 "rt_side_lying_open_book":"gifs/open-book-stretch.webp",
 "rt_towel_curl":"media-adam/ad_towel_scrunch.webp",
-"ek_step_up_single_leg_balance_with_bicep_curl_using_dumbbells":"gifs/dumbbell-step-up-with-curl.webp"
+"ek_step_up_single_leg_balance_with_bicep_curl_using_dumbbells":"gifs/dumbbell-step-up-with-curl.webp",
+"ex_dumbbell_flyes":"media-adam/ex_dumbbell_flyes.webp",
+"ex_chinup":"media-adam/ex_chinup.webp",
+"ex_one_arm_dumbbell_row":"media-adam/ex_one_arm_dumbbell_row.webp",
+"ex_seated_cable_row":"media-adam/ex_seated_cable_row.webp",
+"ex_barbell_back_squat":"media-adam/ex_barbell_back_squat.webp",
+"ex_leg_extension":"media-adam/ex_leg_extension.webp",
+"ex_bulgarian_split_squat":"media-adam/ex_bulgarian_split_squat.webp"
 };
