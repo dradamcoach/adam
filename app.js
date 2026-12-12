@@ -419,6 +419,9 @@ const TEXT = {
     no_matches: 'لا توجد تمارين بهذه المواصفات',
     showing: 'يعرض {a} من {b} — ضيّق البحث',
     count_ex: '{n} تمرين',
+    dial_rest_short: 'راحة',
+    dial_week_total: '{n} تمرين في الأسبوع',
+    dial_week_empty: 'لا توجد تمارين في هذا الأسبوع بعد',
     added_ex: 'أُضيف: {name} — عدّل المجموعات والتكرار إن أردت',
 
     mylib_title: 'مكتبتي الخاصة',
@@ -434,6 +437,28 @@ const TEXT = {
     image_chosen: 'تغيير الصورة',
     image_too_big: 'الصورة كبيرة، اختر صورة أصغر من 3 ميجا',
     preparing_image: 'جاري تجهيز الصورة...',
+    rp_title: 'صور التأهيل',
+    rp_hint: 'صور متابعة للإصابة (تورّم، كدمة، الجرح…) بتاريخها، ويمكن ربط كل صورة بتمرين. تظهر في لوحة المتخصصين المتابعين للحالة.',
+    rp_pick: 'ارفع صورة من الكاميرا أو المعرض',
+    rp_pick_again: 'اختر صورة أخرى',
+    rp_caption: 'وصف الصورة',
+    rp_caption_ph: 'مثلًا: التورّم بعد الجلسة — الأسبوع الثالث',
+    rp_date: 'التاريخ',
+    rp_ex: 'التمرين المرتبط',
+    rp_ex_none: '— بلا تمرين —',
+    rp_add: 'أضف الصورة',
+    rp_count: 'صورة',
+    rp_empty: 'لا توجد صور تأهيل لهذا العميل بعد.',
+    rp_no_caption: 'بلا وصف',
+    rp_delete: 'احذف الصورة',
+    rp_delete_confirm: 'حذف هذه الصورة نهائيًا؟',
+    rp_deleted: 'حُذفت الصورة',
+    rp_not_image: 'الملف ليس صورة',
+    rp_ready: 'الصورة جاهزة — اكتب وصفًا ثم اضغط «أضف الصورة»',
+    rp_pick_first: 'اختر صورة أولًا',
+    rp_full: 'وصلت إلى الحد الأقصى ({n} صورة) — احذف صورة قديمة أولًا',
+    rp_added: 'أُضيفت الصورة',
+    rp_not_active: 'صور التأهيل لم تُفعَّل بعد على الخادم — ستعمل بعد تفعيلها من الإدارة.',
     image_failed: 'تعذّرت قراءة هذه الصورة، جرّب صورة أخرى',
     image_uploaded: 'أُضيفت الصورة',
     add_photo_short: 'أضف صورة',
@@ -1765,6 +1790,10 @@ const TEXT = {
     ph_functional_ph: "ما الذي لا يستطيع فعله؟ صعود السلم، الجري، رفع الذراع، النوم على الجنب...",
     ph_assess_history: "التقييمات السابقة",
     ph_pain_short: "ألم {n}/10",
+    ph_hist_worst: "أسوأ ألم {n}/10",
+    ph_hist_rom: "مدى الحركة",
+    ph_hist_mmt: "القوة",
+    ph_hist_tests: "الاختبارات",
     ph_pain_change: "الألم: {a} ← {b}",
     ph_side_none: "الجهة",
     ph_side_r: "يمين",
@@ -3482,6 +3511,9 @@ const TEXT = {
     no_matches: 'No exercises match these filters',
     showing: 'Showing {a} of {b} — narrow your search',
     count_ex: '{n} exercises',
+    dial_rest_short: 'Rest',
+    dial_week_total: '{n} exercises this week',
+    dial_week_empty: 'No exercises this week yet',
     added_ex: 'Added: {name} — adjust sets and reps if you like',
 
     mylib_title: 'My Own Library',
@@ -3497,6 +3529,28 @@ const TEXT = {
     image_chosen: 'Change image',
     image_too_big: 'Image is too large — pick one under 3 MB',
     preparing_image: 'Preparing image...',
+    rp_title: 'Rehab photos',
+    rp_hint: 'Follow-up photos of the injury (swelling, bruising, the wound…) by date; each can be linked to an exercise. They show in the panel of the specialists following the case.',
+    rp_pick: 'Upload a photo from the camera or gallery',
+    rp_pick_again: 'Pick another photo',
+    rp_caption: 'Photo caption',
+    rp_caption_ph: 'e.g. Swelling after the session — week 3',
+    rp_date: 'Date',
+    rp_ex: 'Linked exercise',
+    rp_ex_none: '— No exercise —',
+    rp_add: 'Add photo',
+    rp_count: 'photos',
+    rp_empty: 'No rehab photos for this client yet.',
+    rp_no_caption: 'No caption',
+    rp_delete: 'Delete photo',
+    rp_delete_confirm: 'Delete this photo permanently?',
+    rp_deleted: 'Photo deleted',
+    rp_not_image: 'That file is not an image',
+    rp_ready: 'Photo ready — add a caption, then tap “Add photo”',
+    rp_pick_first: 'Pick a photo first',
+    rp_full: 'You reached the limit ({n} photos) — delete an old one first',
+    rp_added: 'Photo added',
+    rp_not_active: 'Rehab photos are not switched on yet on the server — they will work once an admin turns them on.',
     image_failed: "Couldn't read that image — try another one",
     image_uploaded: 'Photo added',
     add_photo_short: 'Add photo',
@@ -4828,6 +4882,10 @@ const TEXT = {
     ph_functional_ph: "What can’t they do? Stairs, running, lifting the arm, sleeping on the side...",
     ph_assess_history: "Previous assessments",
     ph_pain_short: "pain {n}/10",
+    ph_hist_worst: "worst pain {n}/10",
+    ph_hist_rom: "Range of motion",
+    ph_hist_mmt: "Strength",
+    ph_hist_tests: "Tests",
     ph_pain_change: "Pain: {a} → {b}",
     ph_side_none: "Side",
     ph_side_r: "Right",
@@ -8013,6 +8071,9 @@ async function wipeOwnAccount(email) {
   for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
     try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
   }
+  /* صور التأهيل: لو القاعدة لسه ماتنشرتش القراءة بتترفض والمستند أصلًا مايقدرش يكون اتكتب — ده مش فشل */
+  try { const sn = await getDoc(doc(db, 'rehabPhotos', email)); if (sn.exists()) await kill(doc(db, 'rehabPhotos', email)); }
+  catch (e) { if (!(e && e.code === 'permission-denied')) failed++; }
   // مستند العميل (clients) آخر واحد وبس لو كل اللي قبله اتمسح: لو أي مسح فشل بنسيبه
   // موجود عشان الحساب ما يتحولش لحساب جديد من غير سجل، ونقدر نعيد المحاولة
   if (!failed) {
@@ -10126,6 +10187,7 @@ async function openCoachScreen(email, name, sport) {
 
     const rehabDoc = await getDoc(doc(db, 'rehab', email));
     coachRehab = normalizeRehab(rehabDoc.exists() ? rehabDoc.data() : null);
+    rehabPhotosLoad(email);
 
     const nutritionDoc = await getDoc(doc(db, 'nutrition', email));
     coachNutrition = normalizeNutrition(nutritionDoc.exists() ? nutritionDoc.data() : null);
@@ -10234,6 +10296,29 @@ function showCoachDays() {
     coachSession = 0;
     showCoachDay();
   });
+  coachDialCounts();
+}
+
+/* قرص الأسبوع (من v6): عدد تمارين كل يوم تحت اسمه، وإجمالي الأسبوع تحت القرص */
+function coachDialCounts() {
+  const ring = document.getElementById('coach-ring');
+  if (!ring || !Array.isArray(coachWeek)) return;
+  let total = 0;
+  Array.prototype.forEach.call(ring.querySelectorAll('.dial-day'), function (btn, index) {
+    const day = coachWeek[index];
+    if (!day) return;
+    const n = dayCount(day);
+    total += n;
+    const span = btn.querySelector('span');
+    if (!span) return;
+    const mark = document.createElement('small');
+    mark.className = 'dial-n' + (day.rest ? ' rest' : '');
+    mark.textContent = day.rest ? t('dial_rest_short') : String(n);
+    span.appendChild(mark);
+    btn.classList.toggle('dial-has-n', true);
+  });
+  const out = document.getElementById('coach-dial-total');
+  if (out) out.textContent = total ? fill('dial_week_total', { n: total }) : t('dial_week_empty');
 }
 
 /* الحاجة اللي المدرب بيعدّل فيها دلوقتي: اليوم نفسه (الحصة الأولى) أو حصة زيادة */
@@ -11087,6 +11172,7 @@ function showRehab() {
   });
 
   fillPhasePickers();
+  renderRehabPhotos();
 }
 
 document.getElementById('add-phase-btn').addEventListener('click', function () {
@@ -11141,6 +11227,196 @@ document.getElementById('save-rehab-btn').addEventListener('click', async functi
     coachMessage.textContent = t('problem') + error.message;
   }
 });
+
+/* ---------- صور التأهيل (من v6) ----------
+ * مستند لوحده rehabPhotos/{email} = { entries: [...] } — مش جوه مستند rehab
+ * عشان العميل مايحمّلش الصور مع برنامجه، وعشان حد المستند (1 ميجا) يفضل بعيد.
+ * القاعدة لازم تتنشر في Firestore الأول؛ لحد ما تتنشر بيظهر تنبيه وماحدش بيتحفظ.
+ */
+const RP_MAX = 12;
+const RP_IMAGE_MAX_SIDE = 480;
+let rehabPhotos = [];
+let rehabPhotosEmail = '';
+let rehabPhotosBlocked = false;
+let rpPending = '';
+
+async function rehabPhotosLoad(email) {
+  rehabPhotos = [];
+  rehabPhotosEmail = email;
+  rehabPhotosBlocked = false;
+  rpPending = '';
+  try {
+    const snap = await getDoc(doc(db, 'rehabPhotos', email));
+    if (rehabPhotosEmail !== email) return;
+    rehabPhotos = snap.exists() && Array.isArray(snap.data().entries) ? snap.data().entries : [];
+  } catch (error) {
+    if (error && error.code === 'permission-denied') rehabPhotosBlocked = true;
+  }
+  renderRehabPhotos();
+}
+
+function rpExerciseNames() {
+  const names = [];
+  (coachRehab.phases || []).forEach(function (phase) {
+    (phase.exercises || []).forEach(function (ex) {
+      const n = ex && ex.name ? tr(ex.name) : '';
+      if (n && names.indexOf(n) === -1) names.push(n);
+    });
+  });
+  return names;
+}
+
+function rpSetMessage(text, kind) {
+  const m = document.getElementById('rp-message');
+  if (!m) return;
+  if (kind) setStatusMessage(m, text, kind); else m.textContent = text;
+}
+
+function renderRehabPhotos() {
+  const list = document.getElementById('rp-list');
+  if (!list) return;
+  const sel = document.getElementById('rp-ex');
+  const keep = sel.value;
+  sel.innerHTML = '';
+  const none = document.createElement('option');
+  none.value = '';
+  none.textContent = t('rp_ex_none');
+  sel.appendChild(none);
+  rpExerciseNames().forEach(function (n) {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n;
+    sel.appendChild(o);
+  });
+  sel.value = keep;
+  const date = document.getElementById('rp-date');
+  if (!date.value) date.value = phToday();
+
+  const pend = document.getElementById('rp-pending');
+  pend.classList.toggle('hidden', !rpPending);
+  if (rpPending) document.getElementById('rp-pending-img').src = rpPending;
+  document.getElementById('rp-drop-text').textContent = rpPending ? t('rp_pick_again') : t('rp_pick');
+
+  if (rehabPhotosBlocked) rpSetMessage(t('rp_not_active'), 'warning');
+
+  const cnt = document.getElementById('rp-count');
+  cnt.innerHTML = '';
+  const cb = document.createElement('b');
+  cb.textContent = String(rehabPhotos.length);
+  const cs = document.createElement('span');
+  cs.textContent = t('rp_count');
+  cnt.appendChild(cb);
+  cnt.appendChild(cs);
+  list.innerHTML = '';
+  if (!rehabPhotos.length) {
+    const li = document.createElement('li');
+    li.className = 'section-empty';
+    li.textContent = t('rp_empty');
+    list.appendChild(li);
+    return;
+  }
+  rehabPhotos.forEach(function (p, i) {
+    const li = document.createElement('li');
+    li.className = 'rp-item';
+    const th = document.createElement('div');
+    th.className = 'rp-thumb';
+    const img = document.createElement('img');
+    img.src = p.src;
+    img.alt = p.caption || t('rp_title');
+    img.loading = 'lazy';
+    th.appendChild(img);
+    li.appendChild(th);
+    const meta = document.createElement('div');
+    meta.className = 'rp-meta';
+    const b = document.createElement('b');
+    b.textContent = p.caption || t('rp_no_caption');
+    meta.appendChild(b);
+    const sub = document.createElement('p');
+    sub.textContent = phDateText(p.date) + (p.ex ? ' · ' + p.ex : '');
+    meta.appendChild(sub);
+    li.appendChild(meta);
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'rp-del';
+    del.setAttribute('aria-label', t('rp_delete'));
+    del.title = t('rp_delete');
+    del.textContent = '×';
+    del.addEventListener('click', async function () {
+      if (!window.confirm(t('rp_delete_confirm'))) return;
+      const next = rehabPhotos.slice();
+      next.splice(i, 1);
+      if (await rpSave(next)) rpSetMessage(t('rp_deleted'), 'success');
+    });
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+async function rpSave(next) {
+  const email = rehabPhotosEmail;
+  if (!email) return false;
+  const data = { entries: next, updatedAt: new Date().toISOString(), updatedBy: authEmailLower() };
+  if (docTooBig(data, document.getElementById('rp-message'))) return false;
+  rpSetMessage(t('saving'));
+  try {
+    await setDoc(doc(db, 'rehabPhotos', email), data);
+    if (rehabPhotosEmail !== email) return false;
+    rehabPhotos = next;
+    rehabPhotosBlocked = false;
+    renderRehabPhotos();
+    return true;
+  } catch (error) {
+    if (error && error.code === 'permission-denied') {
+      rehabPhotosBlocked = true;
+      rpSetMessage(t('rp_not_active'), 'warning');
+    } else {
+      rpSetMessage(t('problem') + (error && error.message ? error.message : ''));
+    }
+    return false;
+  }
+}
+
+(function () {
+  const file = document.getElementById('rp-file');
+  if (!file) return;
+  file.addEventListener('change', async function () {
+    const f = file.files && file.files[0];
+    file.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { rpSetMessage(t('rp_not_image')); return; }
+    if (f.size > MAX_SOURCE_BYTES) { rpSetMessage(t('image_too_big')); return; }
+    rpSetMessage(t('preparing_image'));
+    try {
+      rpPending = await compressImage(f, RP_IMAGE_MAX_SIDE, 0.66);
+      rpSetMessage(t('rp_ready'));
+      renderRehabPhotos();
+    } catch (error) {
+      rpSetMessage(t('image_failed'));
+    }
+  });
+  document.getElementById('rp-add').addEventListener('click', async function () {
+    if (!rpPending) { rpSetMessage(t('rp_pick_first')); return; }
+    if (rehabPhotos.length >= RP_MAX) { rpSetMessage(fill('rp_full', { n: RP_MAX })); return; }
+    const cap = document.getElementById('rp-caption');
+    const entry = {
+      id: 'p' + Date.now(),
+      src: rpPending,
+      caption: cap.value.trim().slice(0, 120),
+      date: document.getElementById('rp-date').value || phToday(),
+      ex: document.getElementById('rp-ex').value || '',
+      by: authEmailLower(),
+      at: new Date().toISOString()
+    };
+    const next = [entry].concat(rehabPhotos).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    if (await rpSave(next)) {
+      rpPending = '';
+      cap.value = '';
+      document.getElementById('rp-ex').value = '';
+      renderRehabPhotos();
+      rpSetMessage(t('rp_added'), 'success');
+    }
+  });
+})();
 
 /* ---------- وجهة الإضافة (قسم في التمرين أو مرحلة في التأهيل) ---------- */
 
@@ -31674,6 +31950,9 @@ async function adminWipeAccount(email) {
   for (const n of names) {
     try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
   }
+  /* صور التأهيل: لو القاعدة لسه ماتنشرتش القراءة بتترفض والمستند أصلًا مايقدرش يكون اتكتب — ده مش فشل */
+  try { const sn = await getDoc(doc(db, 'rehabPhotos', email)); if (sn.exists()) await kill(doc(db, 'rehabPhotos', email)); }
+  catch (e) { if (!(e && e.code === 'permission-denied')) failed++; }
   return failed;
 }
 
@@ -44384,10 +44663,32 @@ function renderPhAssess() {
       });
       if (old.painNow !== a.painNow) diffs.unshift(fill('ph_pain_change', { a: old.painNow, b: a.painNow }));
       if (diffs.length) card.appendChild(phEl('div', 'ph-hist-diff', diffs.join(' · ')));
+      phHistDetails(card, old);
       hist.appendChild(card);
     });
   }
   physioApplyAccess();
+}
+
+/* سجل التقييمات (من v6): كل تقييم قديم بتفاصيله كاملة — المكان، الألم، الحركة، القوة، الاختبارات، الوظيفي */
+function phHistDetails(card, old) {
+  const side = function (s) { const x = phSideText(s); return x ? ' (' + x + ')' : ''; };
+  const line = function (key, text) {
+    if (!text) return;
+    const p = phEl('p', 'ph-hist-line');
+    p.appendChild(phEl('span', 'ph-hist-k', t(key)));
+    p.appendChild(document.createTextNode(text));
+    card.appendChild(p);
+  };
+  const place = [old.area, fill('ph_hist_worst', { n: old.painWorst })].filter(Boolean).join(' · ');
+  card.appendChild(phEl('div', 'ph-hist-sub', place));
+  line('ph_hist_rom', (old.rom || []).filter(function (r) { return r.mv && r.deg !== ''; })
+    .map(function (r) { return phRomName(r.mv) + side(r.side) + ': ' + r.deg + '°'; }).join(' · '));
+  line('ph_hist_mmt', (old.strength || []).filter(function (r) { return r.muscle; })
+    .map(function (r) { return r.muscle + side(r.side) + (r.grade !== '' ? ' ' + r.grade + '/5' : ''); }).join(' · '));
+  line('ph_hist_tests', (old.tests || []).filter(function (r) { return r.name; })
+    .map(function (r) { return r.name + side(r.side) + (r.result ? ': ' + t(r.result === 'pos' ? 'ph_pos' : 'ph_neg') : ''); }).join(' · '));
+  if (old.functional) card.appendChild(phEl('p', 'ph-hist-func', old.functional));
 }
 
 function phAddLink(key, onClick) {

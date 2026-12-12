@@ -10458,3 +10458,34 @@ body.sheet-open { overflow: hidden; }
    عشان قاعدة .card button ما تكبّرش زرار الرجوع وتلوّنه */
 #injury-map-root .inj { --lime: var(--brand); --lime-soft: rgba(34, 197, 94, .12); }
 #injury-screen.inj-screen { max-width: 540px; margin: 16px auto; padding: 0 10px; }
+
+/* قرص الأسبوع: عدد تمارين كل يوم + إجمالي الأسبوع */
+.card .dial-day .dial-n { display: block; font-size: 10.5px; font-weight: 700; margin-top: 1px; opacity: .85; }
+.card .dial-day .dial-n.rest { font-weight: 400; font-size: 9.5px; color: var(--warn); }
+.card .dial-day.active .dial-n { opacity: 1; color: #06210f; }
+.dial-total { text-align: center; font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; }
+
+/* سجل التقييمات: تفاصيل كل تقييم قديم */
+.ph-hist-sub { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.ph-hist-line { margin: 6px 0 0; font-size: 12px; line-height: 1.7; }
+.ph-hist-k { display: inline-block; min-width: 78px; color: var(--muted); font-size: 11.5px; margin-inline-end: 6px; }
+.ph-hist-func { margin: 7px 0 0; font-size: 12px; line-height: 1.75; color: var(--muted); border-inline-start: 2px solid var(--brand); padding-inline-start: 9px; }
+
+/* صور التأهيل */
+.rp-drop { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 18px 12px; border-radius: 13px; border: 1px dashed var(--line); color: var(--muted); font-size: 13px; cursor: pointer; margin: 6px 0 4px; }
+.rp-drop:hover { border-color: var(--brand); }
+.rp-plus { font-size: 20px; line-height: 1; color: var(--brand); }
+.rp-pending { margin: 8px 0 2px; }
+.rp-pending img { display: block; max-width: 160px; max-height: 160px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; }
+.rp-count { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 6px; }
+.rp-count b { font-size: 28px; font-weight: 800; color: var(--brand); letter-spacing: -1px; }
+.rp-count span { font-size: 12px; color: var(--muted); }
+.rp-list { list-style: none; margin: 0; padding: 0; }
+.rp-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; background: var(--field); }
+.rp-thumb { width: 62px; height: 62px; border-radius: 11px; overflow: hidden; flex: 0 0 auto; background: var(--surface-2); }
+.rp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rp-meta { flex: 1 1 auto; min-width: 0; }
+.rp-meta b { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.rp-meta p { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+.card .rp-del, .rp-del { appearance: none; width: 28px; height: 28px; min-width: 0; padding: 0; margin: 0; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+.card .rp-del:hover { color: var(--danger, #ef4444); border-color: currentColor; }
