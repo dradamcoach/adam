@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
@@ -2054,6 +2054,7 @@ const TEXT = {
     google_not_enabled: "الدخول بجوجل غير مفعّل بعد — استخدم البريد الإلكتروني وكلمة المرور الآن.",
     google_bad_domain: "الدخول بجوجل غير متاح من هذا الرابط — افتح الموقع من الرابط الأساسي.",
     google_failed: "تعذّر إدخالك بجوجل — حاول مرة أخرى أو استخدم البريد الإلكتروني وكلمة المرور.",
+    google_no_account: "لا يوجد حساب جوجل على هذا الهاتف. أضف حسابك من إعدادات الهاتف، أو ادخل بالبريد الإلكتروني وكلمة المرور.",
     eng_ring_t: "تمرين",
     eng_ring_f: "طعام",
     eng_ring_w: "ماء",
@@ -4970,6 +4971,7 @@ const TEXT = {
     google_not_enabled: "Google sign-in isn't turned on yet — use email and password for now.",
     google_bad_domain: "Google sign-in isn't available from this link — open the site from its main address.",
     google_failed: "We couldn't sign you in with Google — try again or use email and password.",
+    google_no_account: "There's no Google account on this phone. Add one in the phone's settings, or sign in with email and password.",
     eng_ring_t: "Train",
     eng_ring_f: "Food",
     eng_ring_w: "Water",
@@ -7541,7 +7543,31 @@ function inAppBrowser() {
   return /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|; wv\)/i.test(ua);
 }
 
+/* داخل تطبيق ADAM على أندرويد: جوجل ترفض صفحة الدخول داخل التطبيق، فالتطبيق
+   يعرض قائمة حسابات جوجل الخاصة بالهاتف ويعطينا رمز الدخول، ونسلّمه لـ Firebase. */
+function nativeGoogle() {
+  const n = window.AdamNativeAuth;
+  return n && typeof n.available === 'function' && typeof n.google === 'function' && n.available() ? n : null;
+}
+
 async function googleSignIn(messageEl) {
+  const nat = nativeGoogle();
+  if (nat) {
+    messageEl.textContent = t('logging_in');
+    try {
+      const idToken = await nat.google();
+      await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
+      messageEl.textContent = '';
+    } catch (error) {
+      const why = (error && error.message) || '';
+      const code = (error && error.code) || '';
+      if (why === 'cancelled') messageEl.textContent = '';
+      else if (why === 'no_account') messageEl.textContent = t('google_no_account');
+      else if (code === 'auth/operation-not-allowed') messageEl.textContent = t('google_not_enabled');
+      else messageEl.textContent = t('google_failed');
+    }
+    return;
+  }
   if (inAppBrowser()) {
     messageEl.textContent = t('google_inapp');
     return;
