@@ -396,8 +396,10 @@
         <div class="wa-head-sub" id="chat-head-sub"></div>
       </div>
       <button type="button" id="chat-book-btn" class="wa-icon-btn hidden" aria-label="احجز استشارة" title="احجز استشارة"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></button>
+      <button type="button" id="chat-more-btn" class="wa-icon-btn" data-t-title="chat_more_btn" aria-label="menu"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     </div>
     <p class="wa-ai-note" data-t="chat_ai_note">سيردّ عليك المساعد الذكي فورًا، وإن احتجت تفاصيل أكثر فسيرد عليك مدربك بنفسه</p>
+    <p class="hint-text hidden" id="chat-blocked-note" data-t="chat_blocked_note" style="margin:8px 12px;padding:8px 12px;border-radius:12px;background:rgba(255,107,107,.08);text-align:center;white-space:normal">حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.</p>
     <div class="chat-messages wa-body" id="chat-messages-list"></div>
     <div class="chat-typing hidden" id="chat-typing">
       <span></span><span></span><span></span>
@@ -524,6 +526,14 @@
     <h3 class="welcome-section-title" data-t="admin_payments_title">طلبات الدفع الجديدة</h3>
     <p class="hint-text" data-t="admin_payments_hint">طلبات العملاء والمتخصصين مع بعض</p>
     <div id="admin-payments-list"></div>
+
+    </div>
+
+    <div class="adm-section hidden" data-sec="chat_reports_title">
+    <h3 class="welcome-section-title" data-t="chat_reports_title">بلاغات المحادثات</h3>
+    <p class="hint-text" data-t="chat_reports_hint">بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إتمام المراجعة.</p>
+    <div id="admin-chat-reports-list"></div>
+    <p class="message" id="admin-chat-reports-msg"></p>
 
     </div>
 
