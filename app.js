@@ -12933,6 +12933,13 @@ let squadMyLog = null;
 let squadSaveTimer = null;
 let squadTalk = [];
 let squadPlan = null;
+/* جاهزية اللاعبين وحالة توافرهم: مستندات منفصلة يقرؤها الجهاز الفني وصاحبها فقط،
+   ولا يراها زملاء الفريق (عكس سجلات logs التي يراها الفريق كله للوحة والمنافسة)
+   squads/{id}/readiness/{date}__{email} = { date, email, wellness }
+   squads/{id}/availability/{email} = { s, until, at, by } */
+let squadReady = [];
+let squadAvail = {};
+let squadReadyUnsub = null;
 
 function sqScreen() { return document.getElementById('squad-screen'); }
 function sqIsCoach() { return !!currentProviderEmail; }
@@ -13194,6 +13201,65 @@ async function sqLoadLogs(id) {
 
 function sqStopLive() {
   if (squadUnsub) { try { squadUnsub(); } catch (e) { /* تجاهل */ } squadUnsub = null; }
+  if (squadReadyUnsub) { try { squadReadyUnsub(); } catch (e) { /* تجاهل */ } squadReadyUnsub = null; }
+}
+
+/* الجهاز الفني يقرأ الكل، واللاعب يقرأ مستنداته فقط (القواعد ترفض غير ذلك) */
+async function sqLoadReadiness(sq) {
+  const me = sqMe();
+  const asStaff = async function () {
+    const r = await getDocs(collection(db, 'squads', sq.id, 'readiness'));
+    const a = await getDocs(collection(db, 'squads', sq.id, 'availability'));
+    const av = {};
+    a.docs.forEach(function (d) { av[d.id] = d.data(); });
+    return { ready: r.docs.map(function (d) { return d.data(); }), avail: av, staff: true };
+  };
+  const asPlayer = async function () {
+    const out = { ready: [], avail: {}, staff: false };
+    try {
+      const r = await getDocs(query(collection(db, 'squads', sq.id, 'readiness'), where('email', '==', me)));
+      out.ready = r.docs.map(function (d) { return d.data(); });
+    } catch (e) { /* تجاهل */ }
+    try {
+      const a = await getDoc(doc(db, 'squads', sq.id, 'availability', me));
+      if (a.exists()) out.avail[me] = a.data();
+    } catch (e) { /* تجاهل */ }
+    return out;
+  };
+  if (sqIsCoach()) { try { return await asStaff(); } catch (e) { /* ليس من الجهاز الفني لهذا الفريق */ } }
+  return asPlayer();
+}
+
+/* نقل البيانات القديمة: كانت الحالة داخل وثيقة الفريق والاستبيان داخل سجلات logs،
+   وكلاهما يقرؤه الزملاء. أول ما يفتح المدرب الفريق ننقلها للمسارات الخاصة ونحذف الأصل */
+async function sqMigrateReadiness(sq, logs) {
+  if (!sqCanEdit(sq)) return;
+  const old = sq.availability;
+  if (old && typeof old === 'object' && Object.keys(old).length) {
+    try {
+      for (const email of Object.keys(old)) {
+        if (!old[email] || squadAvail[email]) continue;
+        await setDoc(doc(db, 'squads', sq.id, 'availability', email), old[email]);
+        squadAvail[email] = old[email];
+      }
+      await updateDoc(doc(db, 'squads', sq.id), { availability: deleteField() });
+      delete sq.availability;
+    } catch (e) { console.warn('squad availability move:', e); }
+  }
+  for (const l of logs.filter(function (x) { return x && x.wellness && x.email && x.date; })) {
+    try {
+      const id = l.date + '__' + l.email;
+      if (!squadReady.some(function (r) { return r.date === l.date && r.email === l.email; })) {
+        const row = { date: l.date, email: l.email, wellness: l.wellness };
+        await setDoc(doc(db, 'squads', sq.id, 'readiness', id), row);
+        squadReady.push(row);
+      }
+      const rest = Object.keys(l).filter(function (k) { return ['date', 'email', 'wellness', 'name'].indexOf(k) === -1; });
+      if (rest.length) await updateDoc(doc(db, 'squads', sq.id, 'logs', id), { wellness: deleteField() });
+      else { await deleteDoc(doc(db, 'squads', sq.id, 'logs', id)); l.__moved = true; }
+      delete l.wellness;
+    } catch (e) { console.warn('squad wellness move:', e); }
+  }
 }
 
 /* ---------- شاشة الفرق (المدرب) ---------- */
@@ -13312,6 +13378,11 @@ async function openSquad(id, returnScreen) {
   squadCurrent = sq;
   squadTab = 'today';
   squadLogs = await sqLoadLogs(id);
+  const rd = await sqLoadReadiness(sq);
+  squadReady = rd.ready;
+  squadAvail = rd.avail;
+  if (rd.staff) await sqMigrateReadiness(sq, squadLogs);
+  squadLogs = squadLogs.filter(function (l) { return !l.__moved; });
   squadTalk = sqIsCoach() ? await sqLoadTalk(id) : [];
   squadPlan = await planFetch(planDocId('squad', id));
   /* لاعبين جداد اتضافوا؟ نحدّث مين يقدر يشوف المخطط */
@@ -13334,6 +13405,20 @@ function sqStartLive() {
       if (squadTab === 'today') renderSquadBoard();
     });
   } catch (error) { squadUnsub = null; }
+  /* الجهاز الفني: إجابات استبيان اليوم تصل فورًا */
+  if (sqIsCoach()) {
+    try {
+      const rq = query(collection(db, 'squads', squadCurrent.id, 'readiness'), where('date', '==', todayStamp));
+      let first = true;
+      squadReadyUnsub = onSnapshot(rq, function (snap) {
+        const todays = snap.docs.map(function (d) { return d.data(); });
+        squadReady = squadReady.filter(function (r) { return r.date !== todayStamp; }).concat(todays);
+        if (first) { first = false; return; }
+        if (squadTab === 'health') renderSquad();
+        else if (squadTab === 'today') renderSquadBoard();
+      }, function () { squadReadyUnsub = null; });
+    } catch (error) { squadReadyUnsub = null; }
+  }
 }
 
 document.getElementById('squad-back-btn').addEventListener('click', function () {
@@ -13399,6 +13484,19 @@ function renderSquad() {
 window.__adamSquad = {
   current: function () { return squadCurrent; },
   logs: function () { return squadLogs || []; },
+  readiness: function () { return squadReady || []; },
+  availability: function () { return squadAvail || {}; },
+  saveReadiness: async function (date, email, wellness) {
+    const sq = squadCurrent;
+    const row = { date: date, email: email, wellness: wellness };
+    await setDoc(doc(db, 'squads', sq.id, 'readiness', date + '__' + email), row);
+    squadReady = squadReady.filter(function (r) { return !(r.date === date && r.email === email); }).concat([row]);
+  },
+  saveAvailability: async function (email, rec) {
+    const sq = squadCurrent;
+    await setDoc(doc(db, 'squads', sq.id, 'availability', email), rec);
+    squadAvail[email] = rec;
+  },
   me: function () { return sqMe(); },
   isCoach: function () { return sqIsCoach(); },
   canEdit: function () { return !!squadCurrent && sqCanEdit(squadCurrent); },
