@@ -942,6 +942,51 @@ const TEXT = {
     adm_tab_plans: 'الأسعار',
     adm_tab_provider_plans: 'خطط المتخصصين',
     adm_tab_payments: 'طلبات الدفع',
+    nav_complaints: 'شكاويي',
+    complaints_open_btn: "هل لديك شكوى؟ أخبرنا ›",
+    complaints_title: 'شكاويي',
+    complaints_hint: "إذا واجهت مشكلة في التمرين أو مع المدرب أو في الدفع، فاكتبها هنا. يقرأ فريق ADAM كل شكوى ويرد عليك في المكان نفسه.",
+    complaints_new_title: 'شكوى جديدة',
+    complaints_type_label: "ما موضوع الشكوى؟",
+    complaints_type_coach: 'المدرب',
+    complaints_type_workout: 'التمرين',
+    complaints_type_payment: 'الدفع',
+    complaints_type_other: "شيء آخر",
+    complaints_about_label: "من من فريقك؟",
+    complaints_about_none: "— اختر —",
+    complaints_about_prefix: 'بخصوص',
+    complaints_payment_hint: "يراجع المسؤول شكاوى الدفع بنفسه. اكتب رقم العملية أو تاريخ التحويل إن توفر لتسريع الرد.",
+    complaints_medical_label: "هل تتضمن الشكوى تفاصيل طبية أو صحية؟",
+    complaints_medical_hint: "إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.",
+    complaints_text_label: 'اكتب شكواك',
+    complaints_text_ph: "اشرح لنا ما حدث بالتفصيل...",
+    complaints_send_btn: "أرسل الشكوى",
+    complaints_need_text: "اكتب شكواك أولًا",
+    complaints_sent_msg: 'تم الإرسال',
+    complaints_ack_title: 'وصلت شكواك',
+    complaints_ack_body: "وصلت شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.",
+    complaints_list_title: 'شكاويي',
+    complaints_empty: "لا توجد شكاوى بعد. إذا واجهت مشكلة فاكتبها أعلاه.",
+    complaints_reply_title: 'رد فريق ADAM',
+    complaints_sent_on: "أُرسلت في",
+    complaints_status_new: 'جديدة',
+    complaints_status_processing: 'قيد المعالجة',
+    complaints_status_replied: 'تم الرد',
+    complaints_status_closed: 'مغلقة',
+    admin_complaints_title: "شكاوى العملاء",
+    admin_complaints_hint: "راجع الشكوى واكتب الرد. يظهر الرد للعميل في «شكاويي» ويصله إشعار. يُمنع الرد على شكاوى الدفع والشكاوى الصحية بأي نص تلقائي.",
+    adm_tab_complaints: "الشكاوى",
+    complaints_filter_urgent: 'مستعجل',
+    complaints_filter_all: 'الكل',
+    complaints_urgent_payment: 'دفع',
+    complaints_urgent_medical: 'صحي',
+    complaints_from: 'من',
+    complaints_reply_ph: 'اكتب ردك للعميل هنا...',
+    complaints_send_reply: 'حفظ الرد وإبلاغ العميل',
+    complaints_close_btn: 'إغلاق الشكوى',
+    complaints_reply_saved: "حُفظ الرد ووصل إشعار إلى العميل",
+    complaints_none: "لا توجد شكاوى ضمن هذا الفلتر",
+    complaints_need_reply: "اكتب الرد أولًا، لا تُغلق أي شكوى دون رد",
     adm_tab_store: 'المتجر',
     adm_tab_orders: 'طلبات المتجر',
     adm_tab_stories: 'قصص النجاح',
@@ -3867,6 +3912,51 @@ const TEXT = {
     adm_tab_plans: 'Pricing',
     adm_tab_provider_plans: 'Provider plans',
     adm_tab_payments: 'Payment requests',
+    nav_complaints: 'My complaints',
+    complaints_open_btn: 'Have a complaint? Tell us ›',
+    complaints_title: 'My complaints',
+    complaints_hint: 'If something went wrong with your training, with your coach, or with a payment, write it here — the ADAM team reads every complaint and replies in this same place.',
+    complaints_new_title: 'New complaint',
+    complaints_type_label: 'What is the complaint about?',
+    complaints_type_coach: 'The coach',
+    complaints_type_workout: 'The workout',
+    complaints_type_payment: 'Payment',
+    complaints_type_other: 'Something else',
+    complaints_about_label: 'Who on your team?',
+    complaints_about_none: '— Choose —',
+    complaints_about_prefix: 'About',
+    complaints_payment_hint: 'Payment complaints are reviewed by the person in charge — add the transaction number or the transfer date if you have them, it speeds up the reply.',
+    complaints_medical_label: 'Does this complaint involve health or medical content?',
+    complaints_medical_hint: 'If yes, a qualified specialist reads it before any reply.',
+    complaints_text_label: 'Write your complaint',
+    complaints_text_ph: 'Tell us what happened, in detail...',
+    complaints_send_btn: 'Send complaint',
+    complaints_need_text: 'Write your complaint first',
+    complaints_sent_msg: 'Sent',
+    complaints_ack_title: "We've got your complaint",
+    complaints_ack_body: "We received it and the ADAM team has it now. We'll look into it and reply here in “My complaints” — you don't need to do anything else.",
+    complaints_list_title: 'My complaints',
+    complaints_empty: 'No complaints yet — if something goes wrong, write it above.',
+    complaints_reply_title: 'Reply from the ADAM team',
+    complaints_sent_on: 'Sent on',
+    complaints_status_new: 'New',
+    complaints_status_processing: 'In progress',
+    complaints_status_replied: 'Replied',
+    complaints_status_closed: 'Closed',
+    admin_complaints_title: 'Client complaints',
+    admin_complaints_hint: 'Review the complaint and write the reply — the client sees it in “My complaints” and gets a notification. Payment and health complaints must never get any automatic text.',
+    adm_tab_complaints: 'Complaints',
+    complaints_filter_urgent: 'Urgent',
+    complaints_filter_all: 'All',
+    complaints_urgent_payment: 'Payment',
+    complaints_urgent_medical: 'Health',
+    complaints_from: 'From',
+    complaints_reply_ph: 'Write your reply to the client here...',
+    complaints_send_reply: 'Save reply and notify the client',
+    complaints_close_btn: 'Close the complaint',
+    complaints_reply_saved: 'Reply saved and the client was notified',
+    complaints_none: 'No complaints in this filter',
+    complaints_need_reply: 'Write the reply first — no complaint is closed without one',
     adm_tab_store: 'Store',
     adm_tab_orders: 'Store orders',
     adm_tab_stories: 'Success stories',
@@ -7280,7 +7370,7 @@ function navAfterRestore(el) {
 function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('notif-screen'),
+   document.getElementById('verify-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
    document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
@@ -8513,6 +8603,7 @@ const ADMIN_SECTION_ICONS = {
   admin_plans_title:         'price',
   admin_provider_plans_title:'price',
   admin_payments_title:      'card',
+  admin_complaints_title:    'shield',
   store_admin_title:         'store',
   store_orders_title:        'box',
   stories_admin_title:       'star',
@@ -8591,6 +8682,7 @@ const ADMIN_TAB_SHORT = {
   admin_plans_title:         'adm_tab_plans',
   admin_provider_plans_title:'adm_tab_provider_plans',
   admin_payments_title:      'adm_tab_payments',
+  admin_complaints_title:    'adm_tab_complaints',
   store_admin_title:         'adm_tab_store',
   store_orders_title:        'adm_tab_orders',
   stories_admin_title:       'adm_tab_stories',
@@ -12696,6 +12788,453 @@ function paintAppbar() {
 
 /* ---------- مربعات الرئيسية ---------- */
 
+function cmpErrText(error) {
+  if (error && error.code === 'permission-denied') return t('problem') + 'permission-denied';
+  return t('problem') + ((error && error.message) || '');
+}
+
+/* ============================================================
+   الشكاوى — جانب العميل
+   ------------------------------------------------------------
+   العميل بيبعت شكوته، وتتحفظ في complaints بحالة "جديدة"، وبيوصل
+   لصاحب المنصة إشعار في الجرس + إشعار موبايل. وبعدها بيشوفها في
+   "شكاويي" مع حالتها ورد الفريق.
+   بعد الإرسال العميل مالوش أي تعديل — ده متقيّد في القواعد نفسها
+   مش في الواجهة بس. والرد بيتبعت من الإدارة، ومفيش أي رد تلقائي.
+   ============================================================ */
+
+const complaintsScreen = document.getElementById('complaints-screen');
+const cmpTypeTabs = document.getElementById('cmp-type-tabs');
+const cmpAboutBox = document.getElementById('cmp-about-box');
+const cmpAbout = document.getElementById('cmp-about');
+const cmpPaymentHint = document.getElementById('cmp-payment-hint');
+const cmpMedical = document.getElementById('cmp-medical');
+const cmpText = document.getElementById('cmp-text');
+const cmpSendBtn = document.getElementById('cmp-send-btn');
+const cmpFormMsg = document.getElementById('cmp-form-msg');
+const cmpAck = document.getElementById('cmp-ack');
+const cmpList = document.getElementById('cmp-list');
+
+const COMPLAINT_TYPES = ['coach', 'workout', 'payment', 'other'];
+const COMPLAINT_STATUSES = ['new', 'processing', 'replied', 'closed'];
+
+let cmpType = 'coach';
+let cmpSending = false;
+let cmpTeamReady = false;
+
+function complaintTypeLabel(type) {
+  return t('complaints_type_' + (COMPLAINT_TYPES.indexOf(type) >= 0 ? type : 'other'));
+}
+
+function complaintStatusLabel(status) {
+  return t('complaints_status_' + (COMPLAINT_STATUSES.indexOf(status) >= 0 ? status : 'new'));
+}
+
+/* الشكوى عن المدرب = أي حد في فريق العميل، بنفس قايمة الاستشارة */
+async function fillComplaintAbout() {
+  if (!cmpAbout) return;
+  const keep = cmpAbout.value;
+  cmpAbout.innerHTML = '';
+  const none = document.createElement('option');
+  none.value = '';
+  none.textContent = t('complaints_about_none');
+  cmpAbout.appendChild(none);
+  try {
+    if (!cmpTeamReady) {
+      await loadClientConsultTeam();
+      cmpTeamReady = true;
+    }
+  } catch (error) {
+    /* القايمة فاضية مش مشكلة — الشكوى بتتبعت من غير اسم */
+  }
+  clientConsultTeam.forEach(function (member) {
+    const option = document.createElement('option');
+    option.value = member.email;
+    option.textContent = member.name + ' — ' + specialtyName(member.specialty, lang);
+    cmpAbout.appendChild(option);
+  });
+  cmpAbout.value = keep;
+}
+
+function complaintAboutName(email) {
+  const hit = clientConsultTeam.filter(function (member) { return member.email === email; })[0];
+  return hit ? hit.name : '';
+}
+
+function setComplaintType(type) {
+  cmpType = COMPLAINT_TYPES.indexOf(type) >= 0 ? type : 'coach';
+  cmpTypeTabs.querySelectorAll('.tab').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-type') === cmpType);
+  });
+  cmpAboutBox.classList.toggle('hidden', cmpType !== 'coach');
+  cmpPaymentHint.classList.toggle('hidden', cmpType !== 'payment');
+  if (cmpType === 'coach') fillComplaintAbout();
+}
+
+async function openComplaintsScreen() {
+  showScreen(complaintsScreen);
+  cmpAck.classList.add('hidden');
+  cmpFormMsg.textContent = '';
+  setComplaintType(cmpType);
+  await loadClientComplaints();
+}
+
+/* شكاوى العميل نفسه — الاستعلام لازم يكون مقيّد بإيميله زي الاستشارات */
+async function fetchMyComplaints() {
+  const snapshot = await getDocs(query(collection(db, 'complaints'), where('clientEmail', '==', clientEmail)));
+  return snapshot.docs
+    .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+    .filter(function (row) { return row.clientEmail === clientEmail; })
+    .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+}
+
+function complaintCard(row) {
+  const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+  const item = document.createElement('li');
+  item.className = 'injury-report-card ' + ((status === 'replied' || status === 'closed') ? 'status-done' : 'status-requested');
+  item.style.display = 'block';
+
+  const head = document.createElement('div');
+  head.className = 'client-name';
+  head.textContent = complaintTypeLabel(row.type) + ' — ' + complaintStatusLabel(status);
+  item.appendChild(head);
+
+  if (row.aboutName) {
+    const about = document.createElement('div');
+    about.className = 'client-email';
+    about.textContent = t('complaints_about_prefix') + ' ' + row.aboutName;
+    item.appendChild(about);
+  }
+
+  const body = document.createElement('p');
+  body.className = 'or';
+  body.style.whiteSpace = 'pre-wrap';
+  body.style.textAlign = 'start';
+  body.textContent = row.text || '';
+  item.appendChild(body);
+
+  if (row.reply) {
+    const replyTitle = document.createElement('div');
+    replyTitle.className = 'ex-name';
+    replyTitle.textContent = t('complaints_reply_title');
+    item.appendChild(replyTitle);
+    const reply = document.createElement('p');
+    reply.className = 'or';
+    reply.style.whiteSpace = 'pre-wrap';
+    reply.style.textAlign = 'start';
+    reply.textContent = row.reply;
+    item.appendChild(reply);
+  }
+
+  const when = consultDateText(row.createdAt);
+  if (when) {
+    const meta = document.createElement('div');
+    meta.className = 'ex-meta';
+    meta.textContent = t('complaints_sent_on') + ' ' + when;
+    item.appendChild(meta);
+  }
+
+  return item;
+}
+
+async function loadClientComplaints() {
+  if (!clientEmail || !cmpList) return;
+  cmpList.innerHTML = '';
+  try {
+    const rows = await fetchMyComplaints();
+    if (!rows.length) {
+      const empty = document.createElement('li');
+      empty.className = 'section-empty';
+      empty.textContent = t('complaints_empty');
+      cmpList.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) { cmpList.appendChild(complaintCard(row)); });
+  } catch (error) {
+    const fail = document.createElement('li');
+    fail.className = 'message';
+    fail.textContent = cmpErrText(error);
+    cmpList.appendChild(fail);
+  }
+}
+
+cmpTypeTabs.querySelectorAll('.tab').forEach(function (btn) {
+  btn.addEventListener('click', function () { setComplaintType(btn.getAttribute('data-type')); });
+});
+
+document.getElementById('open-complaints-btn').addEventListener('click', function () {
+  openComplaintsScreen();
+});
+
+document.getElementById('complaints-back-btn').addEventListener('click', function () {
+  showScreen(clientScreen);
+});
+
+cmpSendBtn.addEventListener('click', async function () {
+  if (cmpSending) return;
+  const text = cmpText.value.trim();
+  if (!text) {
+    cmpFormMsg.textContent = t('complaints_need_text');
+    return;
+  }
+
+  /* الدفع أو أي كلام صحي = مستعجلة: نوع إشعار مختلف، وترتيب مختلف عند صاحب المنصة */
+  const escalated = (cmpType === 'payment') || (cmpMedical.checked === true);
+  const sentType = cmpType;
+  const aboutEmail = sentType === 'coach' ? String(cmpAbout.value || '') : '';
+  const aboutName = aboutEmail ? complaintAboutName(aboutEmail) : '';
+
+  cmpSending = true;
+  cmpSendBtn.disabled = true;
+  cmpFormMsg.textContent = t('saving');
+  try {
+    await setDoc(doc(db, 'complaints', 'cmp_' + Date.now()), {
+      clientEmail: clientEmail,
+      clientName: clientName || '',
+      type: sentType,
+      text: text,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      lang: lang,
+      medical: cmpMedical.checked === true,
+      aboutEmail: aboutEmail,
+      aboutName: aboutName
+    });
+
+    /* إشعار لصاحب المنصة — مش للعميل. الإيميل بيتبعت من Apps Script كمان */
+    notify(COACH_EMAIL, escalated ? 'complaint_urgent' : 'complaint', {
+      target: 'complaints_admin',
+      about: clientEmail,
+      aboutName: clientName || '',
+      params: function () {
+        return { name: clientName || clientEmail, type: complaintTypeLabel(sentType), text: text };
+      }
+    });
+
+    cmpText.value = '';
+    cmpMedical.checked = false;
+    await loadClientComplaints();
+    cmpAck.classList.remove('hidden');
+    setStatusMessage(cmpFormMsg, t('complaints_sent_msg'), 'success');
+  } catch (error) {
+    cmpFormMsg.textContent = cmpErrText(error);
+  } finally {
+    cmpSending = false;
+    cmpSendBtn.disabled = false;
+  }
+});
+
+/* ============================================================
+   الشكاوى — لوحة التحكم
+   ------------------------------------------------------------
+   الإدارة بس اللي بتقرا الشكاوى كلها. بتغيّر الحالة، وبتكتب الرد،
+   والرد بيظهر للعميل في "شكاويي" وبيوصله إشعار.
+   مفيش أي نص بيتبعت للعميل غير اللي صاحب المنصة بيكتبه بنفسه.
+   ============================================================ */
+
+let adminComplaintFilter = 'new';
+
+function complaintIsUrgent(row) {
+  return row.type === 'payment' || row.medical === true;
+}
+
+function paintComplaintFilters() {
+  const box = document.getElementById('admin-complaints-filters');
+  if (!box) return;
+  box.querySelectorAll('.tab').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-filter') === adminComplaintFilter);
+  });
+}
+
+async function loadAdminComplaints() {
+  const box = document.getElementById('admin-complaints-list');
+  const msg = document.getElementById('admin-complaints-msg');
+  if (!box) return;
+  box.innerHTML = '';
+  msg.textContent = '';
+  paintComplaintFilters();
+  try {
+    const snap = await getDocs(collection(db, 'complaints'));
+    const rows = snap.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
+
+    const shown = rows.filter(function (row) {
+      const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+      if (adminComplaintFilter === 'all') return true;
+      if (adminComplaintFilter === 'urgent') return complaintIsUrgent(row) && status !== 'closed';
+      return status === adminComplaintFilter;
+    });
+
+    /* المستعجل الأول، وبعده الجديد، وبعده الأحدث */
+    shown.sort(function (a, b) {
+      const ua = complaintIsUrgent(a) ? 0 : 1, ub = complaintIsUrgent(b) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+      const na = (a.status || 'new') === 'new' ? 0 : 1, nb = (b.status || 'new') === 'new' ? 0 : 1;
+      if (na !== nb) return na - nb;
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+
+    if (!shown.length) {
+      msg.textContent = t('complaints_none');
+      return;
+    }
+    shown.forEach(function (row) { box.appendChild(adminComplaintCard(row, msg)); });
+  } catch (error) {
+    msg.textContent = cmpErrText(error);
+  }
+}
+
+function adminComplaintCard(row, msg) {
+  const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const head = document.createElement('p');
+  const strong = document.createElement('strong');
+  let title = complaintTypeLabel(row.type) + ' · ' + complaintStatusLabel(status);
+  if (complaintIsUrgent(row)) {
+    title = t(row.type === 'payment' ? 'complaints_urgent_payment' : 'complaints_urgent_medical') + ' · ' + title;
+  }
+  strong.textContent = title;
+  head.appendChild(strong);
+  card.appendChild(head);
+
+  const when = String(row.createdAt || '').slice(0, 16).replace('T', ' ');
+  const meta = document.createElement('p');
+  meta.className = 'hint-text';
+  meta.textContent = t('complaints_from') + ': ' + (row.clientName || '') + ' — ' + (row.clientEmail || '') + (when ? ' · ' + when : '');
+  card.appendChild(meta);
+
+  if (row.aboutName || row.aboutEmail) {
+    const about = document.createElement('p');
+    about.className = 'hint-text';
+    about.textContent = t('complaints_about_prefix') + ' ' + (row.aboutName || row.aboutEmail)
+      + (row.aboutName && row.aboutEmail ? ' (' + row.aboutEmail + ')' : '');
+    card.appendChild(about);
+  }
+
+  const body = document.createElement('p');
+  body.style.whiteSpace = 'pre-wrap';
+  body.textContent = row.text || '';
+  card.appendChild(body);
+
+  if (row.reply) {
+    const label = document.createElement('p');
+    label.className = 'hint-text';
+    const at = String(row.repliedAt || '').slice(0, 16).replace('T', ' ');
+    label.textContent = t('complaints_reply_title') + (at ? ' · ' + at : '');
+    card.appendChild(label);
+    const old = document.createElement('p');
+    old.style.whiteSpace = 'pre-wrap';
+    old.textContent = row.reply;
+    card.appendChild(old);
+  }
+
+  /* الحالة: بتتغيّر لوحدها، من غير ما تلمس أي حقل تاني */
+  const statusRow = document.createElement('div');
+  statusRow.className = 'row';
+  const statusSelect = document.createElement('select');
+  COMPLAINT_STATUSES.forEach(function (key) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = complaintStatusLabel(key);
+    if (key === status) option.selected = true;
+    statusSelect.appendChild(option);
+  });
+  statusSelect.addEventListener('change', async function () {
+    try {
+      await updateDoc(doc(db, 'complaints', row.id), { status: statusSelect.value });
+      loadAdminComplaints();
+    } catch (error) {
+      msg.textContent = cmpErrText(error);
+    }
+  });
+  statusRow.appendChild(statusSelect);
+  card.appendChild(statusRow);
+
+  const replyBox = document.createElement('textarea');
+  replyBox.rows = 3;
+  replyBox.maxLength = 1500;
+  replyBox.value = row.reply || '';
+  replyBox.placeholder = t('complaints_reply_ph');
+  card.appendChild(replyBox);
+
+  const rowMsg = document.createElement('p');
+  rowMsg.className = 'message';
+  card.appendChild(rowMsg);
+
+  function replyPayload(reply) {
+    return {
+      reply: reply,
+      repliedAt: new Date().toISOString(),
+      repliedBy: String((auth.currentUser && auth.currentUser.email) || '')
+    };
+  }
+
+  const replyBtn = document.createElement('button');
+  replyBtn.type = 'button';
+  replyBtn.textContent = t('complaints_send_reply');
+  replyBtn.addEventListener('click', async function () {
+    const reply = replyBox.value.trim();
+    if (!reply) {
+      rowMsg.textContent = t('complaints_need_reply');
+      return;
+    }
+    replyBtn.disabled = true;
+    rowMsg.textContent = t('saving');
+    try {
+      const payload = replyPayload(reply);
+      payload.status = 'replied';
+      await updateDoc(doc(db, 'complaints', row.id), payload);
+      notify(row.clientEmail, 'complaint_reply', { target: 'complaints', about: '', aboutName: '' });
+      setStatusMessage(rowMsg, t('complaints_reply_saved'), 'success');
+      loadAdminComplaints();
+    } catch (error) {
+      replyBtn.disabled = false;
+      rowMsg.textContent = cmpErrText(error);
+    }
+  });
+  card.appendChild(replyBtn);
+
+  /*
+   * الإغلاق ممنوع من غير رد مكتوب — شكوى دفع أو صحية مايتقفلوش
+   * من غير كلام. ولو الرد اتكتب هنا ولسه ماتحفظش، بيتحفظ مع الإغلاق
+   */
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'secondary';
+  closeBtn.textContent = t('complaints_close_btn');
+  closeBtn.addEventListener('click', async function () {
+    const reply = replyBox.value.trim();
+    if (!reply) {
+      rowMsg.textContent = t('complaints_need_reply');
+      return;
+    }
+    closeBtn.disabled = true;
+    rowMsg.textContent = t('saving');
+    try {
+      const payload = { status: 'closed' };
+      const changed = reply !== String(row.reply || '');
+      if (changed) Object.assign(payload, replyPayload(reply));
+      await updateDoc(doc(db, 'complaints', row.id), payload);
+      if (changed) notify(row.clientEmail, 'complaint_reply', { target: 'complaints', about: '', aboutName: '' });
+      loadAdminComplaints();
+    } catch (error) {
+      closeBtn.disabled = false;
+      rowMsg.textContent = cmpErrText(error);
+    }
+  });
+  card.appendChild(closeBtn);
+
+  return card;
+}
+
+document.getElementById('admin-complaints-filters').querySelectorAll('.tab').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    adminComplaintFilter = btn.getAttribute('data-filter');
+    loadAdminComplaints();
+  });
+});
+
 const CLIENT_TILES = [
   { key: 'profile',  icon: 'profile',  labelKey: 'nav_profile',   btn: 'open-client-profile-btn' },
   { key: 'store',    icon: 'store',    labelKey: 'tab_store',     mode: 'store' },
@@ -12706,6 +13245,7 @@ const CLIENT_TILES = [
   { key: 'progress', icon: 'progress', labelKey: 'nav_progress',  btn: 'open-progress-btn' },
   { key: 'team',     icon: 'team',     labelKey: 'nav_team',      btn: 'view-team-btn' },
   { key: 'injury',   icon: 'injury',   labelKey: 'nav_injury',    btn: 'report-injury-btn' },
+  { key: 'complaints', icon: 'shield',  labelKey: 'nav_complaints', btn: 'open-complaints-btn' },
   { key: 'medlib',   icon: 'medlib',   labelKey: 'nav_medlib',    btn: 'open-medlib-btn' },
   { key: 'calc',     icon: 'calc',     labelKey: 'nav_calc',      btn: 'open-calc-btn' },
   { key: 'sub',      icon: 'card',     labelKey: 'nav_sub',       btn: 'open-subscription-btn' }
@@ -22323,6 +22863,7 @@ function refreshAll() {
   // التحميل الأولانية حتى لو المستخدم بدّل اللغة بعدين — لازم تتبنى تاني
   // هنا زي كل القوايم التانية فوق
   fillProviderPlanSpecialtySelect(newProviderPlanSpecialty);
+  if (!complaintsScreen.classList.contains('hidden')) { setComplaintType(cmpType); loadClientComplaints(); }
   fillPlanDurationSelect(newPlanDurationSelect, 1);
   fillPlanDurationSelect(newProviderPlanDurationSelect, 1);
   fillStoreCategoryFilter();
@@ -28997,6 +29538,7 @@ if (document.getElementById('daily-report-range-btn')) {
 }
 
 async function loadAdminPanel() {
+  loadAdminComplaints();
   loadDailyReport();
   loadSocialAdmin();
   loadChalAdmin();
@@ -34666,6 +35208,12 @@ function openNotif(item) {
 /* كل إشعار بيفتح المكان اللي يخصّه على طول */
 function goToNotifTarget(item) {
   const target = item.target || '';
+  if (target === 'complaints_admin' && isFullAdminAccount()) {
+    document.getElementById('open-admin-panel-btn').click();
+    showAdminSection('admin_complaints_title');
+    loadAdminComplaints();
+    return;
+  }
   try {
     if (currentProviderEmail) {
       if (target === 'chat' && item.about) { openChatTeam(item.about, chatInboxScreen, item.aboutName); return; }
@@ -34686,6 +35234,7 @@ function goToNotifTarget(item) {
     if (target === 'squad' && item.about) { openSquad(item.about, clientScreen); return; }
     if (target === 'injury') { document.getElementById('report-injury-btn').click(); return; }
     if (target === 'consult') { setClientMode('consult'); return; }
+    if (target === 'complaints') { openComplaintsScreen(); return; }
     if (target === 'training' || target === 'nutrition' || target === 'rehab' || target === 'physio') { goClientMode(target); return; }
     goClientMode('home');
     if (target === 'friends') { socTab = 'friends'; socLoad().then(openSocSheet); }

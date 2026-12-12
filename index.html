@@ -527,6 +527,22 @@
 
     </div>
 
+    <div class="adm-section hidden" data-sec="admin_complaints_title">
+    <h3 class="welcome-section-title"><span data-t="admin_complaints_title">شكاوى العملاء</span></h3>
+    <p class="hint-text" data-t="admin_complaints_hint">راجع الشكوى واكتب الرد. يظهر الرد للعميل في «شكاويي» ويصله إشعار. يُمنع الرد على شكاوى الدفع والشكاوى الصحية بأي نص تلقائي.</p>
+    <div class="tabs calc-tabs" id="admin-complaints-filters">
+      <button type="button" class="tab active" data-filter="new" data-t="complaints_status_new">جديدة</button>
+      <button type="button" class="tab" data-filter="processing" data-t="complaints_status_processing">قيد المعالجة</button>
+      <button type="button" class="tab" data-filter="replied" data-t="complaints_status_replied">تم الرد</button>
+      <button type="button" class="tab" data-filter="closed" data-t="complaints_status_closed">مغلقة</button>
+      <button type="button" class="tab" data-filter="urgent" data-t="complaints_filter_urgent">مستعجل</button>
+      <button type="button" class="tab" data-filter="all" data-t="complaints_filter_all">الكل</button>
+    </div>
+    <div id="admin-complaints-list"></div>
+    <p class="message" id="admin-complaints-msg"></p>
+
+    </div>
+
     <div class="adm-section hidden" data-sec="store_admin_title">
     <h3 class="welcome-section-title" data-t="store_admin_title">إدارة المتجر</h3>
     <div id="store-admin-list"></div>
@@ -1148,6 +1164,7 @@
     <button type="button" id="cp-save-btn" data-t="save_profile_btn">احفظ التعديلات</button>
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
+    <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">هل لديك شكوى؟ أخبرنا ›</button>
     <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>
@@ -1215,6 +1232,51 @@
   </div>
 
   <!-- ============ الإشعارات (العميل والمتخصص) ============ -->
+  <!-- ============ شكاويي (العميل) ============ -->
+  <div class="card hidden" id="complaints-screen">
+    <button type="button" id="complaints-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
+    <h2 data-t="complaints_title">شكاويي</h2>
+    <p class="hint-text" data-t="complaints_hint">إذا واجهت مشكلة في التمرين أو مع المدرب أو في الدفع، فاكتبها هنا. يقرأ فريق ADAM كل شكوى ويرد عليك في المكان نفسه.</p>
+
+    <!-- تأكيد الاستلام: بيظهر بس بعد ما الشكوى تتحفظ فعلًا -->
+    <div class="hint-banner hidden" id="cmp-ack" role="status">
+      <strong data-t="complaints_ack_title">وصلت شكواك</strong>
+      <span data-t="complaints_ack_body">استلمنا شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.</span>
+    </div>
+
+    <h3 class="welcome-section-title" data-t="complaints_new_title">شكوى جديدة</h3>
+
+    <label class="field-label" data-t="complaints_type_label">ما موضوع الشكوى؟</label>
+    <div class="tabs" id="cmp-type-tabs">
+      <button type="button" class="tab active" data-type="coach" data-t="complaints_type_coach">المدرب</button>
+      <button type="button" class="tab" data-type="workout" data-t="complaints_type_workout">التمرين</button>
+      <button type="button" class="tab" data-type="payment" data-t="complaints_type_payment">الدفع</button>
+      <button type="button" class="tab" data-type="other" data-t="complaints_type_other">شيء آخر</button>
+    </div>
+
+    <div class="hidden" id="cmp-about-box">
+      <label class="field-label" data-t="complaints_about_label">من من فريقك؟</label>
+      <select id="cmp-about"></select>
+    </div>
+
+    <p class="hint-text hidden" id="cmp-payment-hint" data-t="complaints_payment_hint">يراجع المسؤول شكاوى الدفع بنفسه. اكتب رقم العملية أو تاريخ التحويل إن توفر لتسريع الرد.</p>
+
+    <label class="switch-row">
+      <input type="checkbox" id="cmp-medical">
+      <span data-t="complaints_medical_label">هل تتضمن الشكوى تفاصيل طبية أو صحية؟</span>
+    </label>
+    <p class="hint-text" data-t="complaints_medical_hint">إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.</p>
+
+    <label class="field-label" data-t="complaints_text_label">اكتب شكواك</label>
+    <textarea id="cmp-text" rows="5" maxlength="2000" data-t-ph="complaints_text_ph"></textarea>
+
+    <button type="button" id="cmp-send-btn" data-t="complaints_send_btn">أرسل الشكوى</button>
+    <p class="message" id="cmp-form-msg"></p>
+
+    <h3 class="welcome-section-title" data-t="complaints_list_title">شكاويي</h3>
+    <ul class="injury-report-list" id="cmp-list"></ul>
+  </div>
+
   <div class="card hidden" id="notif-screen">
     <button type="button" id="notif-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
     <h2 data-t="notif_title">الإشعارات</h2>
