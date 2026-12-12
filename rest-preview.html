@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة دليل المطاعم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--brand:#22c55e;--line:rgba(120,255,205,.12)}html,body{margin:0;background:#0b1f2a;color:#e8f2ee;font-family:Cairo,system-ui,sans-serif}</style>
+</head><body>
+<script>
+var q=new URLSearchParams(location.search);var LG=q.get('lang')||'ar';document.documentElement.lang=LG;if(LG==='en')document.documentElement.dir='ltr';
+window.__adamScan={self:function(){return 'preview'},lang:function(){return LG},mealName:function(k){return {breakfast:'الإفطار',lunch:'الغداء',dinner:'العشاء',snack:'سناك'}[k]||k},guessMeal:function(){return 'lunch'},addFood:function(){return Promise.resolve('ok')}};
+</script>
+<script src="adam-restaurants.js?v=3"></script>
+<script>
+setTimeout(function(){window.ADAM_REST.open();var c=q.get('cat');if(c){var b=document.querySelector('[data-cat="'+c+'"]');if(b)b.click();}var g=q.get('goal');if(g){var x=document.querySelector('[data-goal="'+g+'"]');if(x)x.click();}var r=q.get('r');if(r){var y=document.querySelector('[data-r="'+r+'"]');if(y)y.click();}},300);
+</script>
+</body></html>
