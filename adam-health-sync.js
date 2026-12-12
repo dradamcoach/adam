@@ -378,7 +378,12 @@
     try {
       if (act === 'connect') await connect();
       else if (act === 'sync') await sync(true);
-      else if (act === 'install') { await safe(call('openHealthConnectSettings')); }
+      else if (act === 'install') {
+        /* إن لم يكن Health Connect مثبتًا (أندرويد 13 وما قبله) فلا توجد إعدادات لفتحها: نفتح صفحته في متجر Google Play */
+        var opened = state.reason && /install|update|not.?available|unavailable/i.test(state.reason) ? null : await safe(call('openHealthConnectSettings'));
+        if (opened === null) window.open('https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata', '_blank');
+        setTimeout(function () { checkAvailable().then(render); }, 1500);
+      }
       else if (act === 'delete') {
         var ok = window.confirm(L('سيُحذف كل ما زامنه ADAM من ' + sourceName() + ' من حسابك. البيانات في ' + sourceName() + ' نفسه لن تتأثر. هل تريد المتابعة؟',
           'Everything ADAM synced from ' + sourceName() + ' will be deleted from your account. Data in ' + sourceName() + ' itself is not affected. Continue?'));
