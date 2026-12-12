@@ -7782,6 +7782,30 @@ logoutButton.addEventListener('click', function () {
    ============================================================ */
 const delAccountButton = document.getElementById('delete-account-btn');
 
+/* المجتمع والتحديات: الحاجات اللي القواعد بتسمح للعميل يمسحها بنفسه.
+ * بنحاول فيها بأقصى جهد ومابنوقفش مسح الحساب عشانها: اللي يفضل
+ * بيتمسح من عندنا (طلب الحذف بيوصل للإدارة) */
+async function wipeOwnSocial(email, friendCode) {
+  const tryKill = async function (ref) { try { await deleteDoc(ref); } catch (e) { /* بيتمسح من عندنا */ } };
+  const killQuery = async function (q) {
+    try { const snap = await getDocs(q); for (const d of snap.docs) await tryKill(d.ref); } catch (e) { /* بيتمسح من عندنا */ }
+  };
+  if (friendCode) await tryKill(doc(db, 'friendCodes', friendCode));
+  await killQuery(query(collection(db, 'friendships'), where('members', 'array-contains', email)));
+  await killQuery(query(collection(db, 'cheers'), where('to', '==', email)));
+  await killQuery(query(collection(db, 'cheers'), where('from', '==', email)));
+  await killQuery(query(collection(db, 'stories'), where('owner', '==', email)));
+  await killQuery(query(collection(db, 'entries'), where('email', '==', email)));
+  await killQuery(query(collection(db, 'notifications'), where('to', '==', email)));
+  try {
+    const evs = await getDocs(collection(db, 'events'));
+    for (const ev of evs.docs) {
+      if (String(ev.data().organizerEmail || '').toLowerCase() === email) await tryKill(ev.ref);
+      else await tryKill(doc(db, 'events', ev.id, 'joins', email));
+    }
+  } catch (e) { /* بيتمسح من عندنا */ }
+}
+
 async function wipeOwnAccount(email) {
   let failed = 0;
   const kill = async function (ref) { try { await deleteDoc(ref); } catch (e) { failed++; } };
@@ -7797,6 +7821,10 @@ async function wipeOwnAccount(email) {
       for (const d of snap.docs) await kill(d.ref);
     } catch (e) { failed++; }
   };
+  // قبل مسح pub: نقرا كود الصحاب عشان نمسحه هو كمان
+  let friendCode = '';
+  try { const ps = await getDoc(doc(db, 'pub', email)); if (ps.exists()) friendCode = String(ps.data().code || ''); } catch (e) { /* مفيش */ }
+  await wipeOwnSocial(email, friendCode);
   await killSub('chats', 'messages');
   await killSub('inbody', 'scans');
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
@@ -7850,8 +7878,14 @@ delAccountButton.addEventListener('click', function () {
       const tok = await user.getIdTokenResult(true);
       const authTime = new Date(tok.claims.auth_time ? tok.claims.auth_time * 1000 : tok.authTime).getTime();
       if (Date.now() - authTime > 4 * 60 * 1000) { msg.textContent = t('delacc_relogin'); cancel.disabled = false; return; }
+      // Strava: نلغي الربط قبل أي حاجة (ده على السيرفر، مش في الداتابيز)
+      try { await scriptCall('strava_disconnect'); } catch (e) { /* مش مربوط */ }
       const failed = await wipeOwnAccount(email);
       if (failed) { msg.textContent = t('delacc_partial'); cancel.disabled = false; return; }
+      // باقي اللي العميل مايقدرش يمسحه بنفسه (الملفات المرفوعة، المحادثات المباشرة،
+      // سجلات الفرق والجيم): السيرفر يرمي الملفات ويبلّغ الإدارة تمسح الباقي.
+      // لازم قبل مسح حساب الدخول عشان التوكن لسه شغال
+      try { await scriptCall('account_purge'); } catch (e) { /* الإدارة بتتابع */ }
       try {
         await user.delete();
       } catch (authError) {
