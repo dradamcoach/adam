@@ -59,7 +59,7 @@
   var TILES = [
     ['journeys', 'الرحلات', 'Journeys'], ['events', 'الطلعات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
     ['plan', 'خطتي', 'My plan'], ['lib', 'المكتبة', 'Library'], ['tpl', 'القوالب', 'Templates'],
-    ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'أكلي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'محطات وجروب', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
+    ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'أكلي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'محطات وجروب', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['rest', 'مطاعم مصر', 'Egypt restaurants'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
   ];
   function openPlus(tab) {
     import('./adam-plus.js?v=18').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
@@ -119,6 +119,7 @@
   }
   function goTile(k) {
     if (k === 'daysum') { if (window.adamDaySummary) window.adamDaySummary(); return; }
+    if (k === 'rest') { if (window.ADAM_REST) window.ADAM_REST.open(); return; }
     if (k === 'water') { var nb = document.getElementById('ctab-nutrition'); if (nb) { nb.click(); window.scrollTo(0, 0); return; } openPlus('food'); return; }
     if (k === 'mytrain') { var tb = document.getElementById('ctab-training'); if (tb) { tb.click(); window.scrollTo(0, 0); return; } openPlus('plan'); return; }
     openPlus(k);
@@ -229,7 +230,7 @@
     var first = PRIMARY.map(function (k) { return byKey[k]; }).filter(Boolean);
     var rest = TILES.filter(function (t) { return PRIMARY.indexOf(t[0]) === -1 && DUP.indexOf(t[0]) === -1; });
     /* صور الأيقونات الجديدة (icons/*.webp) لمربعات «اكتشف ADAM+» */
-    var TILE_PHOTO = {journeys:'run',events:'walk',today:'notebook',plan:'target',lib:'mylib',tpl:'clipboard',mytrain:'training',food:'food',rehab:'physio',chal:'trophy',recipes:'salad',stretch:'stretch',circ:'team',biomech:'joint',fast:'hourglass',nutri:'bowl',music:'music',me:'profile',watch:'pulse',daysum:'chart'};
+    var TILE_PHOTO = {journeys:'run',events:'walk',today:'notebook',plan:'target',lib:'mylib',tpl:'clipboard',mytrain:'training',food:'food',rehab:'physio',chal:'trophy',recipes:'salad',stretch:'stretch',circ:'team',biomech:'joint',fast:'hourglass',nutri:'bowl',rest:'store',music:'music',me:'profile',watch:'pulse',daysum:'chart'};
     function mkTile(t) {
       var b = el('button', 'av2-tile'); b.type = 'button';
       var ph = TILE_PHOTO[t[0]];
