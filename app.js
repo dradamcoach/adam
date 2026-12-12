@@ -2776,6 +2776,8 @@ const TEXT = {
     admin_provider_apps_title: 'طلبات انضمام مدربين ومتخصصين',
     admin_provider_apps_hint: 'راجع بيانات كل طلب، وإن وافقت فاضغط "قبول" ليُضاف متخصصًا تلقائيًا بالبريد الإلكتروني والتخصص اللذين كتبهما',
     provider_apps_empty: 'لا توجد طلبات انضمام بعد',
+    notif_join_t: 'طلب انضمام جديد',
+    notif_join_b: '{name} ينتظر موافقتك في طلبات الانضمام',
     provider_app_status_pending: 'قيد المراجعة',
     provider_app_status_approved: 'تمت الموافقة عليه',
     provider_app_status_rejected: 'رُفض',
@@ -5868,6 +5870,8 @@ const TEXT = {
     admin_provider_apps_title: 'Coach & specialist applications',
     admin_provider_apps_hint: 'Review each application, and hit "Approve" to add them as a specialist automatically with the email and specialty they entered',
     provider_apps_empty: 'No applications yet',
+    notif_join_t: 'New join request',
+    notif_join_b: '{name} is waiting for your approval in Join requests',
     provider_app_status_pending: 'Under review',
     provider_app_status_approved: 'Approved',
     provider_app_status_rejected: 'Rejected',
@@ -8506,7 +8510,7 @@ async function loadClients() {
   if (isFullAdminAccount()) hubLoadCustom().then(renderCoachTiles).catch(function () {});
   openProviderSubscriptionBtn.classList.toggle('hidden', isFullAdminAccount());
   refreshProviderSubBanner();
-  if (isFullAdminAccount()) { refreshLeadsBadge(); refreshPendingSpecsBadge(); }
+  if (isFullAdminAccount()) { refreshLeadsBadge(); refreshPendingSpecsBadge(); startJoinWatch(); }
 
   renderCoachTiles();
   provSocLoad().catch(function () {});
@@ -9051,14 +9055,13 @@ function renderAdminTabs() {
     cell.appendChild(label);
 
     // عدّاد الرسايل الجديدة بيتنقل على مربعه
-    if (key === 'admin_leads_title') {
-      const src = document.getElementById('admin-leads-badge');
-      if (src && !src.classList.contains('hidden') && src.textContent.trim()) {
-        const dot = document.createElement('span');
-        dot.className = 'home-tile-badge';
-        dot.textContent = src.textContent.trim();
-        cell.appendChild(dot);
-      }
+    const tileCount = key === 'admin_leads_title' ? leadsPendingCount
+      : (key === 'admin_provider_apps_title' ? joinPending.length : 0);
+    if (tileCount) {
+      const dot = document.createElement('span');
+      dot.className = 'home-tile-badge';
+      dot.textContent = String(tileCount);
+      cell.appendChild(dot);
     }
 
     cell.addEventListener('click', function () { showAdminSection(key); });
@@ -30896,6 +30899,20 @@ document.getElementById('open-admin-panel-btn').addEventListener('click', functi
 const adminLeadsBadge = document.getElementById('admin-leads-badge');
 
 /*
+ * الرقم على زر لوحة التحكم = رسائل التواصل الجديدة + طلبات الانضمام
+ * التي لم يُبتّ فيها بعد
+ */
+var leadsPendingCount = 0;
+function paintAdminBadge() {
+  if (!adminLeadsBadge) return;
+  const total = leadsPendingCount + joinPending.length;
+  adminLeadsBadge.textContent = total ? String(total) : '';
+  adminLeadsBadge.classList.toggle('hidden', !total);
+  renderCoachTiles();
+  if (adminPanelScreen && !adminPanelScreen.classList.contains('hidden')) renderAdminTabs();
+}
+
+/*
  * عداد طلبات التخصص المستنية موافقتك — بيظهر على زرار "المتخصصين"
  * عشان ماتسيبش متخصص مستني أيام من غير ما تاخد بالك
  */
@@ -30932,11 +30949,8 @@ async function refreshLeadsBadge() {
       const data = item.data() || {};
       if (!data.contacted && !data.accepted) pending++;
     });
-    if (pending) {
-      adminLeadsBadge.textContent = pending;
-      adminLeadsBadge.classList.remove('hidden');
-    }
-    renderCoachTiles();
+    leadsPendingCount = pending;
+    paintAdminBadge();
   } catch (error) {
     // مش مشكلة لو فشل العداد — اللوحة نفسها بتعرض الرسايل عادي
   }
@@ -36903,7 +36917,79 @@ function notifyNewTeamMembers(before, after) {
 /* ---------- الجرس ---------- */
 
 function notifUnreadCount() {
-  return (notifItems || []).filter(function (item) { return !item.read; }).length;
+  return allNotifItems().filter(function (item) { return !item.read; }).length;
+}
+
+/* ---------- طلبات الانضمام في الجرس (للمدير فقط) ----------
+ * الزائر الذي يرسل الطلب لا يملك حسابًا، فلا يستطيع كتابة إشعار.
+ * لذلك يراقب حساب المدير طلبات الانضمام بنفسه، ويعرض كل طلب لم
+ * يُبتّ فيه كإشعار في الجرس حتى يوافق عليه أو يرفضه. حالة "مقروء"
+ * تُحفظ على هذا الجهاز فقط.
+ */
+var JOIN_SEEN_KEY = 'adam-join-seen';
+var joinPending = [];
+var joinUnsub = null;
+
+function joinSeenList() {
+  try { return JSON.parse(localStorage.getItem(JOIN_SEEN_KEY) || '[]') || []; } catch (e) { return []; }
+}
+
+function joinMarkSeen(appId) {
+  const list = joinSeenList();
+  if (list.indexOf(appId) !== -1) return;
+  list.push(appId);
+  try { localStorage.setItem(JOIN_SEEN_KEY, JSON.stringify(list.slice(-200))); } catch (e) { /* تجاهل */ }
+}
+
+function joinNotifItems() {
+  const seen = joinSeenList();
+  return joinPending.map(function (app) {
+    const name = String(app.name || app.email || '').slice(0, 60);
+    const text = {};
+    ['ar', 'en'].forEach(function (code) {
+      text[code] = withLang(code, function () {
+        return { t: t('notif_join_t'), b: notifClip(fill('notif_join_b', { name: name }), 160) };
+      });
+    });
+    return {
+      id: 'join_' + app.id, joinId: app.id, local: true, type: 'join_request',
+      target: 'join_admin', text: text, createdAt: app.createdAt || '',
+      read: seen.indexOf(app.id) !== -1
+    };
+  });
+}
+
+function allNotifItems() {
+  const extra = isFullAdminAccount() ? joinNotifItems() : [];
+  if (!extra.length) return notifItems || [];
+  return (notifItems || []).concat(extra).sort(function (a, b) {
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+}
+
+function startJoinWatch() {
+  if (joinUnsub || !isFullAdminAccount()) return;
+  try {
+    joinUnsub = onSnapshot(collection(db, 'providerApplications'), function (snapshot) {
+      joinPending = snapshot.docs
+        .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+        .filter(function (app) { return app.status !== 'approved' && app.status !== 'rejected'; });
+      paintAdminBadge();
+      paintNotifBell();
+      const screen = document.getElementById('notif-screen');
+      if (screen && !screen.classList.contains('hidden')) renderNotifList();
+    }, function () { joinUnsub = null; });
+  } catch (error) {
+    joinUnsub = null;
+  }
+}
+
+function stopJoinWatch() {
+  if (joinUnsub) {
+    try { joinUnsub(); } catch (e) { /* تجاهل */ }
+  }
+  joinUnsub = null;
+  joinPending = [];
 }
 
 function paintNotifBell(screen) {
@@ -36965,6 +37051,7 @@ function stopNotifListener() {
   notifFor = '';
   notifItems = [];
   notifCleaned = false;
+  stopJoinWatch();
   paintNotifBell();
 }
 
@@ -36990,7 +37077,7 @@ var NOTIF_ICONS = {
   clearance_client: 'shield', clearance_team: 'shield',
   injury_new: 'injury', injury_status: 'injury',
   booking_new: 'classes', booking_status: 'classes',
-  team_joined: 'team',
+  team_joined: 'team', join_request: 'clients',
   squad_joined: 'team', squad_session: 'training', squad_staff: 'team', squad_note: 'chat', squad_suggest: 'consult', squad_decided: 'consult',
   lib_pending: 'medlib', lib_approved: 'medlib', lib_rejected: 'medlib', test_result: 'progress'
 };
@@ -37015,7 +37102,7 @@ function renderNotifList() {
   const list = document.getElementById('notif-list');
   if (!list) return;
   list.innerHTML = '';
-  const items = notifItems || [];
+  const items = allNotifItems();
   document.getElementById('notif-empty').classList.toggle('hidden', items.length > 0);
   document.getElementById('notif-mark-all').classList.toggle('hidden', !notifUnreadCount());
 
@@ -37062,6 +37149,7 @@ function renderNotifList() {
 function markNotifRead(item) {
   if (!item || item.read) return;
   item.read = true;
+  if (item.local) { joinMarkSeen(item.joinId); return; }
   updateDoc(doc(db, 'notifications', item.id), { read: true }).catch(function () {});
 }
 
@@ -37074,6 +37162,12 @@ function openNotif(item) {
 /* كل إشعار بيفتح المكان اللي يخصّه على طول */
 function goToNotifTarget(item) {
   const target = item.target || '';
+  if (target === 'join_admin' && isFullAdminAccount()) {
+    document.getElementById('open-admin-panel-btn').click();
+    showAdminSection('admin_provider_apps_title');
+    loadProviderApplicationsAdmin();
+    return;
+  }
   if (target === 'complaints_admin' && isFullAdminAccount()) {
     document.getElementById('open-admin-panel-btn').click();
     showAdminSection('admin_complaints_title');
@@ -37129,7 +37223,7 @@ document.getElementById('notif-back-btn').addEventListener('click', function () 
 });
 
 document.getElementById('notif-mark-all').addEventListener('click', function () {
-  (notifItems || []).filter(function (item) { return !item.read; }).slice(0, 60).forEach(markNotifRead);
+  allNotifItems().filter(function (item) { return !item.read; }).slice(0, 60).forEach(markNotifRead);
   paintNotifBell();
   renderNotifList();
 });
