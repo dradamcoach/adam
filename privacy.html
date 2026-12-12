@@ -42,7 +42,7 @@ ul{padding-inline-start:22px;margin:6px 0}
 a{color:var(--brand)}
 .note{border-inline-start:3px solid var(--brand);padding-inline-start:12px;color:var(--muted)}
 .mail{direction:ltr;unicode-bidi:embed;display:inline-block}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 6px}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 6px}
 .sum div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(34,197,94,.06)}
 .sum b{display:block;color:var(--brand);font-size:15px}
 .sum span{font-size:14px;color:var(--ink)}
@@ -56,6 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 [data-l]{display:none}
 html[lang="ar"] [data-l="ar"],html[lang="en"] [data-l="en"]{display:block}
 html[lang="ar"] .lang [data-l="ar"],html[lang="en"] .lang [data-l="en"]{display:inline}
+@media(max-width:360px){.sum{grid-template-columns:1fr}}
 @media(max-width:480px){body{padding:20px 12px 48px}h1{font-size:23px}section{padding:4px 14px 10px}table{font-size:13px}}
 </style>
 </head>
