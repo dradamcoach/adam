@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="account-type.css?v=4">
   <link rel="stylesheet" href="adam-home.css?v=12">
@@ -25,7 +25,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=87">
+  <link rel="modulepreload" href="app.js?v=88">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -729,7 +729,13 @@
         <div class="ob-progress-fill" id="ob-progress-fill"></div>
       </div>
       <div class="ob-progress-note" id="ob-progress-note"></div>
+      <div class="ob-stepper hidden" id="ob-stepper">
+        <div class="ob-step-segs" id="ob-step-segs" aria-hidden="true"></div>
+        <div class="ob-step-count" id="ob-step-count"></div>
+        <div class="ob-step-title" id="ob-step-title"></div>
+      </div>
     </div>
+    <section class="ob-step" data-ob-step="1">
 
     <label class="file-pick" id="ob-photo-label">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
@@ -762,6 +768,9 @@
       <select id="ob-dob-year"></select>
     </div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="2">
     <div class="row">
       <div class="field-block">
         <label class="field-label field-label-icon">
@@ -784,6 +793,9 @@
     <select id="ob-body" class="visually-hidden-select"></select>
     <div class="body-types" id="ob-body-types"></div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="3">
     <!-- ====== الحالة الصحية: العميل اللي جاي مش رياضي بالضرورة ====== -->
     <div class="health-block" id="ob-health-block">
       <label class="field-label" data-t="ob_health_label">هل في صحتك شيء يجب أن يعرفه فريقك؟</label>
@@ -827,22 +839,21 @@
       <label class="field-label" data-t="ob_health_note_label">هل هناك شيء آخر تحب أن تخبر به فريقك؟</label>
       <textarea id="ob-health-note" rows="2" data-t-ph="ob_health_note_ph"></textarea>
 
-      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — مش بتتباع ولا بتروح لأي جهة تانية.</span></p>
+      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">تُحفظ هذه البيانات في حسابك، ولا يراها إلا فريقك المتابع لك، ولا تُباع لأي جهة.</span></p>
     </div>
 
-    <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
-    <label class="field-label" data-t="ob_source_label">عرفت ADAM منين؟</label>
-    <div class="src-row" id="ob-source-row"></div>
-    <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
+    <label class="rest">
+      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين حاليًا؟</span>
+    </label>
+    <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
 
-    <div class="ref-block" id="ob-ref-block">
-      <label class="field-label" data-t="ob_ref_label">من رشّح لك ADAM؟</label>
-      <p class="hint-text" data-t="ob_ref_hint">إن دلّك علينا أحد المدربين أو المتخصصين فاختره، ليأخذ حقه.</p>
-      <input id="ob-ref-search" type="search" data-t-ph="team_search_ph">
-      <div class="ref-row" id="ob-ref-row"></div>
-      <div class="ref-picked hidden" id="ob-ref-picked"></div>
-    </div>
+    <label class="rest health-consent">
+      <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع ليُعدّ برنامجي، ومع إدارة ADAM للدعم والتشغيل فقط. ويمكنني سحب موافقتي بحذف حسابي.</span>
+    </label>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="4">
     <label class="field-label" data-t="ob_activity_label">مستوى نشاطك</label>
     <select id="ob-activity" class="visually-hidden-select"></select>
     <div class="dial-wrap">
@@ -877,6 +888,9 @@
     <label class="field-label" data-t="ob_focus_label">على ماذا تريد أن تعمل؟ (اختر كل ما يهمك)</label>
     <div class="chips" id="ob-focus-chips"></div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="5">
     <h3 class="welcome-section-title" data-t="ob_schedule_title">جدولك اليومي</h3>
     <p class="or" data-t="ob_schedule_hint">لنضبط برنامجك على مواعيدك الحقيقية</p>
 
@@ -943,17 +957,30 @@
     <label class="field-label" data-t="ob_food_dislikes_label">أطعمة لا تحبها أو لا تأكلها</label>
     <div class="food-pref" id="ob-food-dislikes"></div>
 
-    <label class="rest">
-      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين حاليًا؟</span>
-    </label>
-    <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
+    </section>
 
-    <label class="rest health-consent">
-      <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع عشان يجهّز برنامجي، ومع إدارة ADAM للدعم والتشغيل بس. وأقدر أسحب موافقتي بحذف حسابي.</span>
-    </label>
+    <section class="ob-step" data-ob-step="6">
+    <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
+    <label class="field-label" data-t="ob_source_label">عرفت ADAM منين؟</label>
+    <div class="src-row" id="ob-source-row"></div>
+    <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
 
-    <button id="ob-next-btn" data-t="next_btn">التالي</button>
+    <div class="ref-block" id="ob-ref-block">
+      <label class="field-label" data-t="ob_ref_label">من رشّح لك ADAM؟</label>
+      <p class="hint-text" data-t="ob_ref_hint">إن دلّك علينا أحد المدربين أو المتخصصين فاختره، ليأخذ حقه.</p>
+      <input id="ob-ref-search" type="search" data-t-ph="team_search_ph">
+      <div class="ref-row" id="ob-ref-row"></div>
+      <div class="ref-picked hidden" id="ob-ref-picked"></div>
+    </div>
+
+    </section>
+
     <p class="message" id="onboarding-message"></p>
+    <div class="ob-foot" id="ob-foot">
+      <button type="button" id="ob-step-back" class="secondary hidden" data-t="ob_step_back">السابق</button>
+      <button type="button" id="ob-step-next" class="hidden" data-t="next_btn">التالي</button>
+      <button id="ob-next-btn" data-t="next_btn">التالي</button>
+    </div>
   </div>
 
   <div class="card hidden" id="team-screen">
@@ -2746,7 +2773,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=87"></script>
+  <script type="module" src="app.js?v=88"></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=2"></script>
