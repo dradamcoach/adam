@@ -6401,7 +6401,14 @@ const BODY_PARTS = {
 };
 
 function bodyPartName(key) {
-  return (BODY_PARTS[key] && BODY_PARTS[key][lang]) || key || '';
+  const known = BODY_PARTS[key] && BODY_PARTS[key][lang];
+  if (known) return known;
+  /* مناطق خريطة الإصابة (من muscle-map) مش في BODY_PARTS؛
+     الخريطة بتنشر أسماءها على window.INJURY_REGION_LABELS */
+  const regions = (typeof window !== 'undefined' && window.INJURY_REGION_LABELS) || {};
+  const region = regions[key];
+  if (region) return (lang === 'en' ? (region.en || region.ar) : (region.ar || region.en)) || key || '';
+  return key || '';
 }
 
 /* شكل التمرين الموحّد — أي حقل ناقص بيتملي فاضي */
@@ -7525,6 +7532,16 @@ function navAfterRestore(el) {
   if (el && el.id === 'chat-inbox-screen' && typeof loadChatInbox === 'function') loadChatInbox();
 }
 
+/* شاشة البداية (من v6): ساتر ثابت لحد ما أول توجيه بعد معرفة حالة الدخول يخلص،
+   عشان المسجّل ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه.
+   سكريبت الأمان في index.html بيشيله لوحده بعد 12 ثانية لو حصل تأخير */
+function hideBootSplash() {
+  const splash = document.getElementById('boot-splash');
+  if (!splash || splash.classList.contains('done')) return;
+  splash.classList.add('done');
+  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+}
+
 function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
@@ -7533,6 +7550,7 @@ function showScreen(screen) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
@@ -8005,7 +8023,9 @@ delAccountButton.addEventListener('click', function () {
   });
 });
 
-onAuthStateChanged(auth, routeUser);
+onAuthStateChanged(auth, async function (user) {
+  try { await routeUser(user); } finally { hideBootSplash(); }
+});
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
 function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
@@ -32182,30 +32202,9 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   injuryMessage.textContent = t('saving');
   try {
-    const id = 'injury_' + Date.now();
-    let staff = await injuryStaffFor(clientEmail);
-    if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
-    await setDoc(doc(db, 'injuryReports', id), {
-      clientEmail: clientEmail,
-      clientName: clientName,
-      staff: staff,
-      squadId: injurySquadCtx ? injurySquadCtx.id : '',
-      squadName: injurySquadCtx ? injurySquadCtx.name : '',
-      bodyParts: selectedInjuryParts.slice(),
-      description: injuryDesc.value.trim(),
-      scan: injuryScanImage,
-      files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
-      status: 'requested',
-      createdAt: new Date().toISOString()
-    });
+    const reportedParts = await writeInjuryReport(selectedInjuryParts, injuryDesc.value.trim());
     setStatusMessage(injuryMessage, t('injury_saved'), 'success');
-    const reportedParts = selectedInjuryParts.slice();
-    notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
-      target: 'client', about: clientEmail, aboutName: clientName || '',
-      params: function () {
-        return { name: clientName || clientEmail, parts: reportedParts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
-      }
-    });
+    notifyInjuryReport(reportedParts);
     resetInjuryForm();
     if (injuryFilesPicker) injuryFilesPicker.reset();
     loadInjuryHistory();
@@ -32213,6 +32212,133 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
     injuryMessage.textContent = t('problem') + error.message;
   }
 });
+
+/* ---------------------------- خريطة الإصابة على الجسم (من v6) ----------------------------
+   الخريطة التفاعلية في injury-map/ وبتقرا نفس ملفات muscle-map. بتاخد مكان خريطة
+   شاشة الإصابة بس؛ رفع الأشعة والمرفقات والسجل والتوجيه للفريق فاضلين زي ما هم.
+   الخريطة القديمة فاضلة في الصفحة مخفية عشان المستمعين المربوطين بيها يفضلوا شغالين،
+   ولو مجلد الخريطة مش موجود النموذج القديم بيشتغل عادي. */
+var injuryMapInstance = null;
+var injuryMapPending = null;
+var injuryMapModule = null;
+var injuryMapLang = '';
+
+function injuryMapSex() {
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  return (g === 'female' || g === 'f') ? 'female' : 'male';
+}
+
+function injuryMapHost() {
+  let host = document.getElementById('injury-map-root');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'injury-map-root';
+    injuryScreen.insertBefore(host, injuryScreen.firstChild);
+  }
+  return host;
+}
+
+function injuryMapCss() {
+  if (document.getElementById('injury-map-css')) return;
+  const link = document.createElement('link');
+  link.id = 'injury-map-css';
+  link.rel = 'stylesheet';
+  link.href = 'injury-map/injury-map.css';
+  document.head.appendChild(link);
+}
+
+function injuryMapHideLegacy() {
+  ['.body-maps', '#injury-parts-chips', '#injury-desc', '#injury-submit-btn', '#injury-back-btn', 'h2[data-t="injury_title"]', 'p.or', 'label[data-t="injury_desc_label"]'].forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      node.hidden = true;
+      node.style.display = 'none';
+    });
+  });
+}
+
+function injuryMapBack() {
+  const backToSquad = !!injurySquadCtx;
+  injurySquadCtx = null;
+  showScreen(backToSquad ? sqScreen() : clientScreen);
+}
+
+function notifyInjuryReport(parts) {
+  notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
+    target: 'client', about: clientEmail, aboutName: clientName || '',
+    params: function () {
+      return { name: clientName || clientEmail, parts: parts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
+    }
+  });
+}
+
+async function writeInjuryReport(parts, description, extra) {
+  const id = 'injury_' + Date.now();
+  let staff = await injuryStaffFor(clientEmail);
+  if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
+  await setDoc(doc(db, 'injuryReports', id), Object.assign({
+    clientEmail: clientEmail,
+    clientName: clientName,
+    staff: staff,
+    squadId: injurySquadCtx ? injurySquadCtx.id : '',
+    squadName: injurySquadCtx ? injurySquadCtx.name : '',
+    bodyParts: parts.slice(),
+    description: description,
+    scan: injuryScanImage,
+    files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
+    status: 'requested',
+    createdAt: new Date().toISOString()
+  }, extra || {}));
+  return parts.slice();
+}
+
+async function injuryMapSubmit(report) {
+  const parts = ((report && report.bodyParts) || []).slice();
+  const description = [report.summary, report.note].filter(Boolean).join('\n');
+  await writeInjuryReport(parts, description, {
+    injuryMap: {
+      regions: report.regions || [],
+      place: report.place || '',
+      placeLabel: report.placeLabel || {},
+      answers: report.answers || {},
+      summary: report.summary || '',
+      note: report.note || '',
+      clinicalDecision: null
+    }
+  });
+  notifyInjuryReport(parts);
+  resetInjuryForm();
+  if (injuryFilesPicker) injuryFilesPicker.reset();
+  loadInjuryHistory();
+}
+
+async function injuryMapLoad() {
+  let mod = injuryMapModule;
+  if (!mod) {
+    try { mod = await import('./injury-map/injury-map.js'); }
+    catch (error) { return; }
+    injuryMapModule = mod;
+  }
+  injuryMapCss();
+  injuryMapHideLegacy();
+  injuryMapLang = lang;
+  injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
+    lang: lang,
+    sex: injuryMapSex(),
+    onBack: injuryMapBack,
+    onSubmit: injuryMapSubmit
+  });
+}
+
+async function injuryMapAttach() {
+  if (injuryMapInstance && injuryMapLang !== lang) {
+    injuryMapInstance.close();
+    injuryMapInstance = null;
+  }
+  if (injuryMapInstance) { injuryMapInstance.open(); return; }
+  if (injuryMapPending) return injuryMapPending;
+  injuryMapPending = injuryMapLoad();
+  try { await injuryMapPending; } finally { injuryMapPending = null; }
+}
 
 /* بلاغ إصابة من جوه فريق (سكواد): بيوصل للمدرب الرئيسي والجهاز الفني للفريق كمان */
 let injurySquadCtx = null;

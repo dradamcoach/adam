@@ -10393,3 +10393,23 @@ body.sheet-open { overflow: hidden; }
 .my-sessions .my-session {
   border-inline-start: 4px solid var(--brand);
 }
+
+/* شاشة البداية (من v6) */
+#boot-splash {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: var(--bg, #0b1220);
+  transition: opacity .4s ease;
+}
+#boot-splash.done { opacity: 0; pointer-events: none; }
+#boot-splash .bs-logo {
+  font-size: 34px; font-weight: 800; letter-spacing: 10px; color: var(--brand, #22c55e);
+  font-family: inherit; direction: ltr; padding-inline-start: 10px;
+}
+#boot-splash .bs-ring {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 3px solid rgba(34, 197, 94, .18); border-top-color: var(--brand, #22c55e);
+  animation: bs-spin 1s linear infinite;
+}
+@keyframes bs-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #boot-splash .bs-ring { animation: none; } }

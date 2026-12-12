@@ -2809,5 +2809,18 @@
   <script src="adam-health-sync.js?v=2" defer></script>
   <script type="module" src="adam-scan.js?v=6"></script>
   <script type="module" src="adam-gympass.js?v=1"></script>
+  <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
+       ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
+  <div id="boot-splash" role="status" aria-label="ADAM">
+    <div class="bs-logo">ADAM</div>
+    <div class="bs-ring"></div>
+  </div>
+  <noscript><style>#boot-splash{display:none}</style></noscript>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById('boot-splash');
+      if (s && !s.classList.contains('done')) { s.classList.add('done'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 450); }
+    }, 12000);
+  </script>
 </body>
 </html>
