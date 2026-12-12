@@ -452,6 +452,8 @@ html[data-br-g] .brand-logo ~ h1, html[data-br-g] body > h1 { color: var(--brand
 /* ملصقات حالة اليوم على كروت الرئيسية */
 .card button.home-card { position: relative; overflow: visible; }
 .card button.home-card .home-card-sticker { position: absolute; top: -12px; inset-inline-end: -6px; width: 42px; height: 42px; transform: rotate(-10deg); pointer-events: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+.card button.home-card .home-card-sticker img { display: block; width: 42px; height: 30px; }
+.card button.home-card .home-card-sticker-label { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'Cairo', sans-serif; font-size: 7px; font-weight: 700; line-height: 9px; color: #fff; background: #0b1a12; border: 1px solid #fff; border-radius: 999px; padding: 0 4px; letter-spacing: 0; }
 .card button.home-card.hc-water .home-card-sticker { inset-inline-end: 66px; }
 
 /* شريط غامق خفيف فوق الصفحة في شاشة العميل: المحتوى يعدّي تحته ومايبانش تحت زرار اللغة والجرس */

@@ -962,6 +962,13 @@ const TEXT = {
     home_hello_named: 'أهلًا {name}',
     home_today_training: 'تمرين اليوم',
     home_today_food: 'طعام اليوم',
+    stk_rest: 'يوم راحة',
+    stk_eat: 'كُل صحيًا',
+    stk_water: 'اشرب الماء',
+    stk_done: 'تمام',
+    stk_fire: 'مولّع',
+    stk_train: 'هيا نتمرّن',
+    stk_bravo: 'برافو',
     home_today_water: 'الماء',
     home_water_add: 'أضف كوب ماء',
     home_today_rehab: 'التأهيل',
@@ -3880,6 +3887,13 @@ const TEXT = {
     home_hello_named: 'Hi {name}',
     home_today_training: "Today's training",
     home_today_food: "Today's food",
+    stk_rest: 'Rest day',
+    stk_eat: 'Eat right',
+    stk_water: 'Drink water',
+    stk_done: 'Done',
+    stk_fire: 'On fire',
+    stk_train: "Let's train",
+    stk_bravo: 'Bravo',
     home_today_water: 'Water',
     home_water_add: 'Add a glass of water',
     home_today_rehab: 'Rehab',
@@ -12767,11 +12781,18 @@ function homeCard(icon, title, value, note, onClick, tint, sticker) {
   box.appendChild(text);
   /* ملصق صغير على طرف الكارت حسب حالة اليوم (stickers/*.webp) */
   if (sticker) {
-    const st = document.createElement('img');
+    /* الأيقونة صورة بلا كتابة، والكلمة تحتها نص يتبع لغة الموقع */
+    const st = document.createElement('span');
     st.className = 'home-card-sticker';
-    st.src = 'stickers/' + sticker + '.webp';
-    st.alt = ''; st.decoding = 'async';
     st.setAttribute('aria-hidden', 'true');
+    const stImg = document.createElement('img');
+    stImg.src = 'stickers/' + sticker + '-icon.webp';
+    stImg.alt = ''; stImg.decoding = 'async';
+    st.appendChild(stImg);
+    const stLabel = document.createElement('span');
+    stLabel.className = 'home-card-sticker-label';
+    stLabel.textContent = t('stk_' + sticker);
+    st.appendChild(stLabel);
     box.appendChild(st);
   }
   box.addEventListener('click', onClick);
