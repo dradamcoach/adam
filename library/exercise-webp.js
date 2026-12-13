@@ -1669,5 +1669,6 @@ export const EXERCISE_WEBP = {
 "db_leg_pull_in":"media-adam/CORE-0848.webp",
 "db_low_cable_crossover":"media-adam/CHEST-0003.webp",
 "db_lying_close_grip_barbell_triceps_extension_behind_the_head":"gifs/lying-barbell-tricep-extension-behind-the-head.webp",
-"db_lying_rear_delt_raise":"media-adam/SHOULDER-0766.webp"
+"db_lying_rear_delt_raise":"media-adam/SHOULDER-0766.webp",
+"dr_hyrox_sled_pull":"media-adam/dr_hyrox_sled_pull.webp"
 };
