@@ -1704,7 +1704,7 @@ export const EXERCISE_WEBP = {
 "db_front_cable_raise":"media-adam/SHOULDER-0664.webp",
 "db_lateral_cone_hops":"gifs/single-leg-lateral-hop-and-stick.webp",
 "db_lying_crossover":"media-adam/CHEST-0003.webp",
-"db_medicine_ball_full_twist":"media-adam/CORE-0894.webp"
+"db_medicine_ball_full_twist":"media-adam/CORE-0894.webp",
 
 "db_zottman_preacher_curl":"gifs/dumbbell-zottman-preacher-curl.webp"
 };
