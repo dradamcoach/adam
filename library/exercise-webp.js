@@ -1711,7 +1711,7 @@ export const EXERCISE_WEBP = {
 "rt_progressive_grip_work":"media-adam/12-rt_progressive_grip_work.webp",
 "rt_prone_isometric_knee_flexion":"media-adam/13-rt_prone_isometric_knee_flexion.webp",
 "rt_sport_or_work_specific_drill":"media-adam/14-rt_sport_or_work_specific_drill.webp",
-"rt_supported_split_squat":"media-adam/15-rt_supported_split_squat.webp"
+"rt_supported_split_squat":"media-adam/15-rt_supported_split_squat.webp",
 
 
 "db_zottman_preacher_curl":"gifs/dumbbell-zottman-preacher-curl.webp"
