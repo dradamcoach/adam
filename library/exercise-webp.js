@@ -1321,5 +1321,8 @@ export const EXERCISE_WEBP = {
 "rt_partial_squat":"media-adam/rt_partial_squat.webp",
 "rt_pinch_strengthening_with_putty":"media-adam/rt_pinch_strengthening_with_putty.webp",
 "rt_plank_on_hand":"media-adam/rt_plank_on_hand.webp",
-"rt_progressive_elevated_deadlift":"media-adam/rt_progressive_elevated_deadlift.webp"
+"rt_progressive_elevated_deadlift":"media-adam/rt_progressive_elevated_deadlift.webp",
+"db_kettlebell_halo":"media-adam/SHOULDER-0740.webp",
+"db_kettlebell_halo_with_overhead_extension":"media-adam/SHOULDER-0741.webp",
+"db_kettlebell_overhead_triceps_extension":"media-adam/TRICEPS-0609.webp"
 };
