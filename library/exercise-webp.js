@@ -851,6 +851,7 @@ export const EXERCISE_WEBP = {
 "ex_walking_lunge":"gifs/walking-lunge.webp",
 "ex_weighted_ball_hyperextension":"gifs/weighted-ball-hyperextension.webp",
 "rt_ankle_alphabet":"media-adam/ad_ankle_alphabet.webp",
+"rt_ankle_pump":"media-adam/rt_ankle_pump.webp",
 "rt_assisted_stick_elevation":"gifs/assisted-stick-elevation.webp",
 "rt_assisted_stick_stretch":"gifs/assisted-stick-stretch.webp",
 "rt_band_external_rotation":"gifs/band-external-rotation.webp",
