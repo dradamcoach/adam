@@ -16,6 +16,7 @@
 
 const SITE = 'https://adamxfit.com/';
 const OFF_BASE = 'https://world.openfoodfacts.org';
+const OFF_LICENSE = 'https://opendatacommons.org/licenses/odbl/1-0/';
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'qr_code', 'code_128'];
 const LOCAL_FOODS_KEY = 'adamscan:foods';
 const PENDING_KEY = 'adamscan:pending';
@@ -61,7 +62,12 @@ const TX = {
     log: 'سجّلها في أكلي',
     logged: 'تم التسجيل في أكل اليوم',
     need_client: 'التسجيل متاح من حساب العميل نفسه.',
-    off_credit: 'البيانات من Open Food Facts (قاعدة بيانات مفتوحة برخصة ODbL)',
+    off_credit: 'مصدر البيانات: ',
+    off_license: 'ترخيص قاعدة البيانات (ODbL)',
+    off_incomplete: 'المنتج موجود، لكن بياناته الغذائية غير مكتملة. اكتب القيم من ملصق العبوة.',
+    off_timeout: 'استغرق البحث وقتًا أطول من المتوقع. يمكنك إعادة المسح أو كتابة القيم من العبوة.',
+    off_network: 'تعذّر الاتصال بقاعدة بيانات المنتجات. تحقّق من الإنترنت أو اكتب القيم من العبوة.',
+    off_error: 'قاعدة بيانات المنتجات لم تستجب بشكل صحيح. جرّب لاحقًا أو اكتب القيم من العبوة.',
     off_open: 'صفحة المنتج',
     ours: 'من أصناف ADAM',
     mine: 'من أصنافك المحفوظة',
@@ -74,6 +80,8 @@ const TX = {
     save_coach: 'احفظه في أصناف المدرب بهذا الباركود',
     saved_coach: 'حُفظ في أصناف المدرب',
     need_name: 'اكتب اسم المنتج والسعرات أولًا.',
+    manual_calories_required: 'أدخل السعرات لكل 100 جم عشان تقدر تسجّل المنتج.',
+    required: 'مطلوب',
     recipe: 'وجبة من وصفات ADAM',
     servings: 'عدد الحصص',
     per_serving: 'للحصة الواحدة',
@@ -151,7 +159,12 @@ const TX = {
     log: 'Log in my food',
     logged: 'Logged in today\'s food',
     need_client: 'Logging works from the client\'s own account.',
-    off_credit: 'Data from Open Food Facts (open database, ODbL licence)',
+    off_credit: 'Data source: ',
+    off_license: 'Open Database License (ODbL)',
+    off_incomplete: 'We found the product, but its nutrition facts are incomplete. Enter the values from the package.',
+    off_timeout: 'The lookup took too long. Scan again or enter the values from the package.',
+    off_network: 'Could not connect to the product database. Check your connection or enter the values from the package.',
+    off_error: 'The product database did not respond correctly. Try again later or enter the values from the package.',
     off_open: 'Product page',
     ours: 'From ADAM foods',
     mine: 'From your saved foods',
@@ -164,6 +177,8 @@ const TX = {
     save_coach: 'Save to coach foods with this barcode',
     saved_coach: 'Saved to coach foods',
     need_name: 'Type the product name and calories first.',
+    manual_calories_required: 'Enter calories per 100 g to log this product.',
+    required: 'Required',
     recipe: 'Meal from ADAM recipes',
     servings: 'Servings',
     per_serving: 'Per serving',
@@ -312,6 +327,11 @@ function css() {
     '#adam-scan .as-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}',
     '#adam-scan .as-mac div{text-align:center;border-radius:10px;background:rgba(255,255,255,.05);padding:6px 2px;font-size:12px}',
     '#adam-scan .as-mac b{display:block;font-size:15px}',
+    '#adam-scan .as-btn.pri:disabled{background:#303638;border-color:#41494b;color:#b0b9bb;opacity:1;cursor:not-allowed}',
+    '#adam-scan .as-required{font-size:11px;font-weight:700;color:#f2c787;margin-inline-start:6px}',
+    '#adam-scan label + input[required]:invalid{border-color:#a37c48}',
+    '#adam-scan .as-manual-requirement{color:#f2c787;margin:8px 0;font-size:12px}',
+    '#adam-scan .as-manual-requirement[hidden]{display:none}',
     '#adam-scan .as-note{font-size:12px;opacity:.7;margin-top:8px}',
     '#adam-scan .as-note a{color:var(--brand,#22c55e)}',
     '#adam-scan .as-msg{font-size:13px;margin-top:8px;min-height:18px}',
@@ -557,32 +577,58 @@ function rememberLocal(code, food) {
   } catch (e) { /* تجاهل */ }
 }
 
+function offNumber(value) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function offCredit(link) {
+  return '<div class="as-note">' + esc(T('off_credit')) +
+    '<a href="' + OFF_BASE + '" target="_blank" rel="noopener noreferrer">Open Food Facts</a> · ' +
+    '<a href="' + OFF_LICENSE + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_license')) + '</a>' +
+    '<span> · </span><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_open')) + '</a></div>';
+}
+
 async function fetchOFF(code) {
-  const fields = 'code,product_name,product_name_ar,product_name_en,brands,nutriments,serving_quantity,image_front_small_url';
+  const fields = 'code,product_name,product_name_ar,product_name_en,brands,nutriments,serving_quantity';
   const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const tm = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
-  try {
+  const link = OFF_BASE + '/product/' + encodeURIComponent(code);
+  let timer;
+  let stage = 'network';
+  const response = async function () {
     const r = await fetch(OFF_BASE + '/api/v2/product/' + encodeURIComponent(code) + '.json?fields=' + fields, { signal: ctl ? ctl.signal : undefined });
-    if (!r.ok) return null;
+    stage = 'service';
+    if (!r.ok && r.status !== 404) return { state: 'service' };
     const j = await r.json();
-    if (!j || j.status !== 1 || !j.product) return null;
+    if (j && j.status === 0) return { state: 'missing' };
+    if (!r.ok || !j || j.status !== 1 || !j.product || typeof j.product !== 'object') return { state: 'service' };
     const p = j.product;
     const n = p.nutriments || {};
-    let kcal = num(n['energy-kcal_100g']);
-    if (!kcal && n.energy_100g) kcal = num(n.energy_100g) / 4.184;
-    const name = (lang() === 'ar' ? (p.product_name_ar || p.product_name) : (p.product_name_en || p.product_name)) || p.product_name || '';
-    if (!name && !kcal) return null;
-    return {
+    let kcal = offNumber(n['energy-kcal_100g']);
+    const kj = offNumber(n.energy_100g);
+    if (kcal === null && kj !== null) kcal = kj / 4.184;
+    const protein = offNumber(n.proteins_100g);
+    const carbs = offNumber(n.carbohydrates_100g);
+    const fat = offNumber(n.fat_100g);
+    const rawName = (lang() === 'ar' ? (p.product_name_ar || p.product_name) : (p.product_name_en || p.product_name)) || '';
+    const name = String(rawName).trim();
+    if (kcal === null || protein === null || carbs === null || fat === null) return { state: 'incomplete', name: name, link: link };
+    return { state: 'found', food: {
       name: [name, p.brands ? String(p.brands).split(',')[0] : ''].filter(Boolean).join(' · '),
-      c: kcal, p: num(n.proteins_100g), cb: num(n.carbohydrates_100g), f: num(n.fat_100g),
-      serving: num(p.serving_quantity),
-      img: safeHttps(p.image_front_small_url),
-      link: OFF_BASE + '/product/' + encodeURIComponent(code)
-    };
+      c: kcal, p: protein, cb: carbs, f: fat,
+      serving: num(p.serving_quantity), link: link
+    } };
+  };
+  try {
+    const timeout = new Promise(function (resolve) {
+      timer = setTimeout(function () { resolve({ state: 'timeout' }); if (ctl) ctl.abort(); }, 9000);
+    });
+    return await Promise.race([response(), timeout]);
   } catch (e) {
-    return null;
+    return { state: stage };
   } finally {
-    clearTimeout(tm);
+    clearTimeout(timer);
   }
 }
 
@@ -593,9 +639,13 @@ async function foodByBarcode(code) {
   let src = '';
   if (h) { food = await h.findBarcode(code); if (food) src = 'ours'; }
   if (!food) { const mine = localFoods()[code]; if (mine) { food = mine; src = 'mine'; } }
-  if (!food) { food = await fetchOFF(code); if (food) src = 'off'; }
-  if (!root || root.classList.contains('hidden')) return;
-  if (!food) return manualFood(body, code);
+  let lookup;
+  if (!food) {
+    lookup = await fetchOFF(code);
+    if (lookup.state === 'found') { food = lookup.food; src = 'off'; }
+  }
+  if (!root || root.classList.contains('hidden') || !body.isConnected) return;
+  if (!food) return manualFood(body, code, lookup);
   showFood(body, code, food, src);
 }
 
@@ -614,7 +664,7 @@ function showFood(body, code, food, src) {
       '<div data-as="sum"></div>' +
       '<div class="as-row"><button type="button" class="as-btn pri" data-as="log">' + esc(T('log')) + '</button></div>' +
       '<div class="as-msg" data-as="msg"></div>' +
-      (src === 'off' ? '<div class="as-note">' + esc(T('off_credit')) + ' · <a href="' + esc(food.link) + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_open')) + '</a></div>' : '') +
+      (src === 'off' ? offCredit(food.link) : '') +
     '</div>' + againRow();
   const gi = body.querySelector('[data-as="grams"]');
   const sum = function () {
@@ -631,16 +681,18 @@ function showFood(body, code, food, src) {
   wireAgain(body);
 }
 
-function manualFood(body, code) {
+function manualFood(body, code, lookup) {
   const h = H();
   const coach = h && h.isCoach();
+  const state = lookup && lookup.state;
+  const message = { incomplete: 'off_incomplete', timeout: 'off_timeout', network: 'off_network', service: 'off_error' }[state] || 'not_found';
   body.innerHTML =
     '<div class="as-card">' +
-      '<p>' + esc(T('not_found')) + '</p>' +
+      '<p role="status">' + esc(T(message)) + '</p>' +
       '<p class="as-hint" dir="ltr">' + esc(code) + '</p>' +
-      '<label>' + esc(T('name')) + '</label><input data-as="n" maxlength="120">' +
+      '<label for="as-manual-name">' + esc(T('name')) + '<span class="as-required">' + esc(T('required')) + '</span></label><input id="as-manual-name" data-as="n" required maxlength="120" value="' + esc(state === 'incomplete' ? lookup.name : '') + '">' +
       '<div class="as-grid2">' +
-        '<div><label>' + esc(T('kcal100')) + '</label><input type="number" inputmode="decimal" data-as="k"></div>' +
+        '<div><label for="as-manual-kcal">' + esc(T('kcal100')) + '<span class="as-required">' + esc(T('required')) + '</span></label><input id="as-manual-kcal" type="number" inputmode="decimal" required min="0" step="any" data-as="k" aria-describedby="as-manual-requirement"></div>' +
         '<div><label>' + esc(T('p100')) + '</label><input type="number" inputmode="decimal" data-as="p"></div>' +
         '<div><label>' + esc(T('c100')) + '</label><input type="number" inputmode="decimal" data-as="c"></div>' +
         '<div><label>' + esc(T('f100')) + '</label><input type="number" inputmode="decimal" data-as="f"></div>' +
@@ -648,10 +700,25 @@ function manualFood(body, code) {
       '<label>' + esc(T('amount')) + '</label><input type="number" inputmode="decimal" data-as="grams" value="100">' +
       mealSelect() +
       (coach ? '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-as="savecoach" style="width:auto;min-height:0"> ' + esc(T('save_coach')) + '</label>' : '') +
-      '<div class="as-row"><button type="button" class="as-btn pri" data-as="log">' + esc(T('log')) + '</button></div>' +
+      '<p id="as-manual-requirement" class="as-manual-requirement">' + esc(T('need_name')) + '</p>' +
+      '<div class="as-row"><button type="button" class="as-btn pri" data-as="log" disabled>' + esc(T('log')) + '</button></div>' +
       '<div class="as-msg" data-as="msg"></div>' +
+      (state === 'incomplete' ? offCredit(lookup.link) : '') +
     '</div>' + againRow();
-  body.querySelector('[data-as="log"]').addEventListener('click', async function () {
+  const nameInput = body.querySelector('[data-as="n"]');
+  const calorieInput = body.querySelector('[data-as="k"]');
+  const logBtn = body.querySelector('[data-as="log"]');
+  const requirement = body.querySelector('#as-manual-requirement');
+  const checkManual = function () {
+    const named = !!nameInput.value.trim();
+    logBtn.disabled = !named || !(num(calorieInput.value) > 0);
+    requirement.hidden = !logBtn.disabled;
+    requirement.textContent = T(named ? 'manual_calories_required' : 'need_name');
+  };
+  checkManual();
+  nameInput.addEventListener('input', checkManual);
+  calorieInput.addEventListener('input', checkManual);
+  logBtn.addEventListener('click', async function () {
     const v = function (k) { return body.querySelector('[data-as="' + k + '"]').value; };
     const food = { name: String(v('n')).trim(), c: num(v('k')), p: num(v('p')), cb: num(v('c')), f: num(v('f')), serving: 0 };
     const msg = body.querySelector('[data-as="msg"]');
