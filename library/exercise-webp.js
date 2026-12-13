@@ -1121,5 +1121,16 @@ export const EXERCISE_WEBP = {
 "ex_barbell_back_squat":"media-adam/ex_barbell_back_squat.webp",
 "ex_leg_extension":"media-adam/ex_leg_extension.webp",
 "ex_bulgarian_split_squat":"media-adam/ex_bulgarian_split_squat.webp",
-"ex_hanging_leg_raise":"media-adam/ex_hanging_leg_raise.webp"
+"ex_hanging_leg_raise":"media-adam/ex_hanging_leg_raise.webp",
+/* تمارين تأهيل بصور متحركة بأسلوب ADAM أنتجها فريق آدم */
+"rt_isometric_forearm_pronation":"media-adam/rt_isometric_forearm_pronation.webp",
+"rt_isometric_grip_hold":"media-adam/rt_isometric_grip_hold.webp",
+"rt_isometric_knee_extension":"media-adam/rt_isometric_knee_extension.webp",
+"rt_isometric_neck_resistance":"media-adam/rt_isometric_neck_resistance.webp",
+"rt_isometric_thumb_extension":"media-adam/rt_isometric_thumb_extension.webp",
+"rt_isometric_wrist_flexion":"media-adam/rt_isometric_wrist_flexion.webp",
+"rt_light_ball_squeeze":"media-adam/rt_light_ball_squeeze.webp",
+"rt_light_dumbbell_radial_deviation":"media-adam/rt_light_dumbbell_radial_deviation.webp",
+"rt_light_hamstring_isometric":"media-adam/rt_light_hamstring_isometric.webp",
+"rt_light_jumping":"media-adam/rt_light_jumping.webp"
 };
