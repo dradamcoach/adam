@@ -1705,6 +1705,14 @@ export const EXERCISE_WEBP = {
 "db_lateral_cone_hops":"gifs/single-leg-lateral-hop-and-stick.webp",
 "db_lying_crossover":"media-adam/CHEST-0003.webp",
 "db_medicine_ball_full_twist":"media-adam/CORE-0894.webp",
+"rt_high_step_up":"media-adam/9-rt_high_step_up.webp",
+"rt_higher_step_up":"media-adam/10-rt_higher_step_up.webp",
+"rt_hammer_pronation_supination":"media-adam/11-rt_hammer_pronation_supination.webp",
+"rt_progressive_grip_work":"media-adam/12-rt_progressive_grip_work.webp",
+"rt_prone_isometric_knee_flexion":"media-adam/13-rt_prone_isometric_knee_flexion.webp",
+"rt_sport_or_work_specific_drill":"media-adam/14-rt_sport_or_work_specific_drill.webp",
+"rt_supported_split_squat":"media-adam/15-rt_supported_split_squat.webp"
+
 
 "db_zottman_preacher_curl":"gifs/dumbbell-zottman-preacher-curl.webp"
 };
