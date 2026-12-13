@@ -864,6 +864,7 @@ export const EXERCISE_WEBP = {
 "rt_clamshell":"gifs/clamshell.webp",
 "rt_dumbbell_shoulder_pres":"gifs/dumbbell-shoulder-pres.webp",
 "rt_farmer_s_carry":"gifs/farmer-s-carry.webp",
+"rt_finger_extension_against_band":"gifs/finger-extension-against-band.webp",
 "rt_front_raise_limited_range":"gifs/front-raise-limited-range.webp",
 "rt_glute_bridge":"gifs/glute-bridge.webp",
 "rt_hammer_curl":"gifs/hammer-curl.webp",
