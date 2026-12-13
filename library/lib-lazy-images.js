@@ -7,7 +7,7 @@
   function load(card){ var i=imgOf(card); if(!i) return; var s=i.getAttribute('data-src'); if(s){ i.setAttribute('src', s); i.removeAttribute('data-src'); } }
   var io = new IntersectionObserver(function(entries){
     for(var k=0;k<entries.length;k++){ var e=entries[k]; if(e.isIntersecting) load(e.target); else unload(e.target); }
-  }, {root:null, rootMargin:'250% 0px 250% 0px', threshold:0});
+  }, {root:null, rootMargin:'50% 0px 50% 0px', threshold:0});
   function attach(root){
     var cards = (root||document).querySelectorAll('.ex-card');
     for(var k=0;k<cards.length;k++){ if(!seen.has(cards[k])){ seen.add(cards[k]); io.observe(cards[k]); } }
