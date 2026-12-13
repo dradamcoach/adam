@@ -1290,5 +1290,6 @@ export const EXERCISE_WEBP = {
 "rt_light_dumbbell_radial_deviation":"gifs/light-dumbbell-radial-deviation.webp",
 "rt_light_hamstring_isometric":"gifs/light-hamstring-isometric.webp",
 "rt_light_jumping":"gifs/light-jumping.webp",
-"ex_ab_wheel_rollout":"media-adam/CORE-0803.webp"
+"ex_ab_wheel_rollout":"media-adam/CORE-0803.webp",
+  "rt_gentle_neck_rotation":"media-adam/rt_gentle_neck_rotation.webp"
 };
