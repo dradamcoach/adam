@@ -165,3 +165,21 @@ const REHAB_LEVELS = {
 };
 
 export const EXERCISE_LEVELS = Object.assign({}, BASE_LEVELS, DRILL_LEVELS, REHAB_LEVELS);
+
+/*
+ * المفاتيح اللي التطبيق بيولّدها فعلاً: normaliseName في app.js بتشيل الـs من أي
+ * كلمة أطول من ٣ حروف، فمفتاح القالب بيتولد مفرد (rt_wall_slide) مش جمع
+ * (rt_wall_slides). بنضيف الصيغة اللي التطبيق بيدوّر بيها ونسيب الأصلية مكانها،
+ * فمفيش مفتاح بيتكسر.
+ */
+(function () {
+  var appKey = function (id) {
+    return String(id).split('_').map(function (w) {
+      return (w.length > 3 && w.slice(-1) === 's') ? w.slice(0, -1) : w;
+    }).join('_');
+  };
+  Object.keys(EXERCISE_LEVELS).forEach(function (id) {
+    var k = appKey(id);
+    if (k !== id && EXERCISE_LEVELS[k] === undefined) EXERCISE_LEVELS[k] = EXERCISE_LEVELS[id];
+  });
+})();

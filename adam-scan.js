@@ -99,6 +99,21 @@ const TX = {
     sets_today: 'مجموعات اليوم',
     other_code: 'هذا الرمز ليس من ADAM. نصّه:',
     sign_in: 'سجّل الدخول لفتح هذا الرمز.',
+    pend_title: 'رمز ADAM',
+    pend_opening: 'جارٍ فتح الرمز…',
+    pend_signin_t: 'الرمز محتاج حسابك',
+    pend_signin_s: 'الرمز اللي مسحته بيفتح جوّه حسابك. سجّل الدخول وهيفتح على طول.',
+    pend_wait_t: 'بنحمّل حسابك…',
+    pend_wait_s: 'الرمز وصل. بنستنى حسابك يخلص تحميل وهيفتح لوحده.',
+    pend_fail_t: 'الرمز ما اتفتحش',
+    pend_fail_s: 'افتحه تاني. ولو لسه، سجّل الدخول في التطبيق الأول وبعدها امسحه.',
+    signin_btn: 'سجّل الدخول',
+    retry_btn: 'افتحه تاني',
+    machine_need_login: 'سجّل الدخول عشان تسجّل مجموعاتك على الجهاز.',
+    machine_pick_client: 'افتح ملف العميل من «عملائي» عشان تسجّل مجموعاته من الجهاز.',
+    machine_log_for: 'بتسجّل لـ',
+    machine_logged_for: 'سجّلت المجموعة لـ',
+    log_failed: 'تعذّر تسجيل المجموعة. جرّب تاني.',
     studio: 'رموز QR للطباعة',
     studio_sub: 'اطبع رمزًا لعلب الوجبات أو للأجهزة. مسح الرمز يسجّل الوجبة أو يفتح التمرين.',
     tab_recipe: 'وصفة',
@@ -196,6 +211,21 @@ const TX = {
     sets_today: 'Sets today',
     other_code: 'This code is not from ADAM. Its text:',
     sign_in: 'Sign in to open this code.',
+    pend_title: 'ADAM code',
+    pend_opening: 'Opening this code…',
+    pend_signin_t: 'This code needs your account',
+    pend_signin_s: 'The code you scanned opens inside your account. Sign in and it opens right away.',
+    pend_wait_t: 'Loading your account…',
+    pend_wait_s: 'The code is here. We are waiting for your account to finish loading and it opens on its own.',
+    pend_fail_t: 'The code did not open',
+    pend_fail_s: 'Try again. If it still does not open, sign in to the app first and scan it again.',
+    signin_btn: 'Sign in',
+    retry_btn: 'Try again',
+    machine_need_login: 'Sign in to log your sets on this machine.',
+    machine_pick_client: 'Open the client from My Clients to log their sets from this machine.',
+    machine_log_for: 'Logging for',
+    machine_logged_for: 'Set logged for',
+    log_failed: 'Could not log the set. Try again.',
     studio: 'QR codes to print',
     studio_sub: 'Print a code for meal boxes or machines. Scanning it logs the meal or opens the exercise.',
     tab_recipe: 'Recipe',
@@ -848,28 +878,49 @@ async function adamMachine(body, libId) {
   const ex = await h.exercise(libId);
   if (!ex) throw new Error('gone');
   if (h.focusFor(libId)) { close(); return; }
+  /* مين هنسجّل له؟ العميل نفسه، أو العميل اللي المدرب فاتحه دلوقتي */
+  const tgt = (h.target ? h.target() : null) || (h.self() ? { self: true, name: '' } : null);
   const draw = function (note) {
+    const mine = !!(tgt && tgt.self);
+    const who = (tgt && !tgt.self) ? String(tgt.name || tgt.email || '') : '';
+    let logBox = '';
+    if (tgt) {
+      logBox =
+        (who ? '<div class="as-hint">' + esc(T('machine_log_for')) + ' ' + esc(who) + '</div>' : '') +
+        '<div class="as-grid2"><div><label>' + esc(T('weight')) + '</label><input type="number" inputmode="decimal" data-as="w"></div>' +
+        '<div><label>' + esc(T('reps')) + '</label><input type="number" inputmode="numeric" data-as="r"></div></div>' +
+        '<div class="as-row"><button type="button" class="as-btn pri" data-as="set">' + esc(T('log_set')) + '</button></div>' +
+        (mine ? '<div class="as-hint">' + esc(T('sets_today')) + ': ' + h.setsToday(libId) + '</div>' : '');
+    } else if (h.signedIn && h.signedIn()) {
+      logBox = '<div class="as-hint">' + esc(T('machine_pick_client')) + '</div>';
+    } else {
+      logBox = '<div class="as-hint">' + esc(T('machine_need_login')) + '</div>' +
+        '<div class="as-row"><button type="button" class="as-btn" data-as="signin">' + esc(T('signin_btn')) + '</button></div>';
+    }
     body.innerHTML =
       '<div class="as-card">' +
         hero('machine') +
         '<div class="as-kicker">' + esc(T('machine')) + '</div>' +
         '<h3>' + esc(ex.name) + '</h3>' +
         '<div class="as-row"><button type="button" class="as-btn" data-as="watch">' + esc(T('watch')) + '</button></div>' +
-        (h.self() ?
-          '<div class="as-grid2"><div><label>' + esc(T('weight')) + '</label><input type="number" inputmode="decimal" data-as="w"></div>' +
-          '<div><label>' + esc(T('reps')) + '</label><input type="number" inputmode="numeric" data-as="r"></div></div>' +
-          '<div class="as-row"><button type="button" class="as-btn pri" data-as="set">' + esc(T('log_set')) + '</button></div>' +
-          '<div class="as-hint">' + esc(T('sets_today')) + ': ' + h.setsToday(libId) + '</div>' : '') +
+        logBox +
         '<div class="as-msg ok" data-as="msg">' + esc(note || '') + '</div>' +
       '</div>' + againRow();
     body.querySelector('[data-as="watch"]').addEventListener('click', function () { close(); h.openExercise(libId); });
+    const ib = body.querySelector('[data-as="signin"]');
+    if (ib) ib.addEventListener('click', function () { close(); if (h.signIn) h.signIn(); });
     const sb = body.querySelector('[data-as="set"]');
     if (sb) sb.addEventListener('click', function () {
       const w = body.querySelector('[data-as="w"]').value;
       const r = body.querySelector('[data-as="r"]').value;
       if (!w && !r) return;
-      h.logSet(libId, w, r);
-      draw(T('set_saved'));
+      const done = function (okSet) {
+        if (okSet === false) { draw(T('log_failed')); return; }
+        draw(who ? T('machine_logged_for') + ' ' + who : T('set_saved'));
+      };
+      const res = h.logSet(libId, w, r);
+      if (res && res.then) res.then(done, function () { draw(T('log_failed')); });
+      else done(res);
     });
     wireAgain(body);
   };
@@ -1084,22 +1135,68 @@ function takePendingFromUrl() {
   } catch (e) { /* تجاهل */ }
 }
 
+function pendingCode() {
+  try { return sessionStorage.getItem(PENDING_KEY) || ''; } catch (e) { return ''; }
+}
+function clearPending() {
+  try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* تجاهل */ }
+}
+
+/* شاشة بسيطة بتقول للعميل إيه اللي بيحصل بدل ما يفضل مستني على الفاضي */
+function pendingSheet(title, sub, opts) {
+  const body = shell(T('pend_title'), '');
+  const o = opts || {};
+  body.innerHTML = '<div class="as-card">' +
+      '<div class="as-kicker">ADAM</div>' +
+      '<h3>' + esc(title) + '</h3>' +
+      '<p class="as-hint">' + esc(sub) + '</p>' +
+      '<div class="as-row">' +
+        (o.signin ? '<button type="button" class="as-btn pri" data-as="signin">' + esc(T('signin_btn')) + '</button>' : '') +
+        (o.retry ? '<button type="button" class="as-btn pri" data-as="retry">' + esc(T('retry_btn')) + '</button>' : '') +
+      '</div>' +
+    '</div>';
+  const ib = body.querySelector('[data-as="signin"]');
+  if (ib) ib.addEventListener('click', function () { const h = H(); close(); if (h && h.signIn) h.signIn(); });
+  const rb = body.querySelector('[data-as="retry"]');
+  if (rb) rb.addEventListener('click', function () { const c = pendingCode(); if (c) { close(); openPending(c); } });
+  return body;
+}
+
+function openPending(code) {
+  clearPending();
+  setTimeout(function () { handle(code); }, 600);
+}
+
 function watchPending() {
+  if (!pendingCode()) return;
   let tries = 0;
+  let shown = '';
   const iv = setInterval(function () {
+    const code = pendingCode();
+    if (!code) { clearInterval(iv); return; }
     tries++;
-    let pending = '';
-    try { pending = sessionStorage.getItem(PENDING_KEY) || ''; } catch (e) { pending = ''; }
-    if (!pending) { clearInterval(iv); return; }
     const h = H();
-    const ready = h && (h.self() || h.isCoach());
-    if (ready) {
+    const ready = h && (h.self() || h.isCoach() || (h.target && h.target()));
+    if (ready) { clearInterval(iv); openPending(code); return; }
+    const signed = !!(h && h.signedIn && h.signedIn());
+    if (tries > 400) {
       clearInterval(iv);
-      try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* تجاهل */ }
-      /* ننتظر لحظة حتى تكتمل شاشة العميل */
-      setTimeout(function () { handle(pending); }, 900);
-    } else if (tries > 400) {
-      clearInterval(iv);
+      if (shown !== 'fail') { shown = 'fail'; pendingSheet(T('pend_fail_t'), T('pend_fail_s'), { retry: true }); }
+      return;
+    }
+    if (!signed && tries >= 3 && shown !== 'signin') {
+      shown = 'signin';
+      pendingSheet(T('pend_signin_t'), T('pend_signin_s'), { signin: true });
+      return;
+    }
+    if (signed && tries >= 3 && shown !== 'wait') {
+      shown = 'wait';
+      pendingSheet(T('pend_wait_t'), T('pend_wait_s'), {});
+      return;
+    }
+    if (tries === 1 && shown !== 'opening') {
+      shown = 'opening';
+      pendingSheet(T('pend_opening'), '', {});
     }
   }, 1500);
 }

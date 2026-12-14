@@ -27,6 +27,7 @@ import { foodArt, foodDetails } from './food-art.js?v=3';
 import { NUTRITION_PROGRAMS_EXTRA } from './library/programs-extra.js';
 import { SUPPLEMENT_LIBRARY_EXTRA } from './library/supplements-extra.js';
 import { MED_LIBRARY_SEED_EXTRA } from './library/med-extra.js';
+import { EXERCISE_LEVELS } from './library/exercise-levels.js';
 import { MODALITIES_EXTRA, MODALITY_PROTOCOLS_EXTRA } from './library/modalities-extra.js';
 import { MODALITY_VALUES_EN } from './library/modalities-en.js';
 /* قوالب لكل رياضة لوحدها (مراحل الموسم) + أنواع التدريب + جلسات دريلز */
@@ -11778,21 +11779,32 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
        */
       const match = (source.libId ? libraryEntryById(source.libId) : null)
         || matchLibraryExercise(source.en || source.name);
-      const libPhoto = match ? libraryImageFor('exercise_' + match.id) : '';
+      /*
+       * لو التمرين موجود في مكتبتنا، بنبنيه بنفس دالة المكتبة (buildLibExercise)
+       * عشان يطلع كارت كامل زي ما لو المدرب ضافه بإيده: صورة ADAM المتحركة،
+       * الاسم بلغة الواجهة، العضلات، طريقة الأداء والنصايح والأخطاء الشائعة.
+       * قبل كده كان بيتبني بإيده فيطلع بلا تفاصيل وبصورة من مكتبة تانية.
+       */
+      if (match) {
+        prepLibEntry(match);
+        coachTarget().sections[key].push(buildLibExercise(match, templateValues(source, match._type)));
+        return;
+      }
+      /* تمرين كتبه المدرب بإيده ومش في المكتبة — بيفضل زي ما هو */
       coachTarget().sections[key].push(makeExercise({
-        libId: match ? match.id : '',
-        name: match ? exerciseLibName(match) : (source.name || source.en),
+        libId: '',
+        name: source.name || source.en,
         sets: source.sets,
         reps: source.reps,
         rest: source.rest || '',
         load: source.load || '',
         rpe: source.rpe || '',
         tempo: source.tempo || '',
-        imageUrl: libPhoto,
-        image: libPhoto ? '' : ((match && match.images && match.images.length) ? match.images[0] : findLibraryImage(source.en || source.name)),
-        primaryMuscles: match ? musclesListText(match.primaryMuscles) : '',
-        secondaryMuscles: match ? musclesListText(match.secondaryMuscles) : '',
-        howTo: (match && match.howTo) ? (match.howTo[lang] || match.howTo.ar || match.howTo.en || '') : ''
+        imageUrl: '',
+        image: findLibraryImage(source.en || source.name),
+        primaryMuscles: '',
+        secondaryMuscles: '',
+        howTo: ''
       }));
     });
   });
@@ -12004,6 +12016,24 @@ function mergeRemoteLibrary(remote) {
 
   remoteLeftovers = merged;
   rebuildLibraryData();
+
+  // الأسماء العربية (مسودة معتمدة الأسلوب) لتمارين المكتبة الخارجية — ملف بيانات مستقل
+  import('./library/db-names-ar.js').then(function (mod) {
+    const names = mod.DB_NAMES_AR || {};
+    let touched = 0;
+    remoteLeftovers.forEach(function (ex) {
+      const n = names[ex.id];
+      if (!n) return;
+      ex.name = { ar: n[0], en: ex.name.en };
+      ex.howTo = { ar: n[1], en: (ex.howTo && ex.howTo.en) || '' };
+      delete ex._prepped; delete ex._nameN;
+      touched++;
+    });
+    if (touched) {
+      rebuildLibraryData();
+      if (typeof renderLibrary === 'function' && document.getElementById('library-screen') && !document.getElementById('library-screen').classList.contains('hidden')) renderLibrary();
+    }
+  }).catch(function () { /* الأسماء الإنجليزي بتفضل شغالة */ });
 
   /*
    * مرحلة تانية: التمارين العربية اللي اسمها الإنجليزي مش مطابق حرفيًا
@@ -22358,6 +22388,40 @@ function scanSelfEmail() {
   return (me && clientEmail && clientEmail === me && !coachPreviewOn) ? me : '';
 }
 
+/* مين هنسجّل له المجموعة اللي جاية من رمز جهاز؟
+   العميل نفسه، أو العميل اللي المدرب فاتحه دلوقتي في شاشة البرنامج */
+function scanTargetInfo() {
+  const me = authEmailLower();
+  if (currentProviderEmail && currentClient && coachScreen && !coachScreen.classList.contains('hidden')) {
+    return { email: String(currentClient).toLowerCase(), name: currentClientName || '', self: false };
+  }
+  if (clientEmail && me && clientEmail === me && !coachPreviewOn) {
+    return { email: clientEmail, name: clientName || '', self: true };
+  }
+  return null;
+}
+
+function scanSignedIn() {
+  try { return !!(auth && auth.currentUser); } catch (e) { return false; }
+}
+
+/* مجموعة من رمز جهاز لعميل المدرب: بنقرا مجموعات النهاردة وبنضيف عليها */
+async function scanLogSetFor(email, ex, weight, reps) {
+  const k = liftKey(ex);
+  if (!k || !email) return false;
+  const ref = doc(db, 'progress', email);
+  let cur = null;
+  try {
+    const snap = await getDoc(ref);
+    cur = (snap.exists() && snap.data().liftLast) || null;
+  } catch (e) { cur = null; }
+  const prev = (cur && cur[k] && cur[k].date === todayStamp && Array.isArray(cur[k].sets)) ? cur[k].sets : [];
+  const patch = {};
+  patch[k] = { date: todayStamp, sets: prev.concat([{ weight: String(weight || ''), reps: String(reps || '') }]) };
+  await setDoc(ref, { liftLast: patch }, { merge: true });
+  return true;
+}
+
 function scanGuessMeal() {
   const h = new Date().getHours();
   if (h < 11) return 'breakfast';
@@ -22369,6 +22433,9 @@ function scanGuessMeal() {
 window.__adamScan = {
   self: scanSelfEmail,
   isCoach: function () { return !!currentProviderEmail; },
+  signedIn: scanSignedIn,
+  target: scanTargetInfo,
+  signIn: function () { try { showScreen(loginScreen); } catch (e) { /* تجاهل */ } },
   lang: function () { return lang; },
   mealName: function (key) { return mealName(key); },
   guessMeal: scanGuessMeal,
@@ -22477,8 +22544,10 @@ window.__adamScan = {
   },
   /* تسجيل مجموعة سريعة على جهاز خارج البرنامج */
   logSet: function (libId, weight, reps) {
-    if (!scanSelfEmail()) return false;
+    const t = scanTargetInfo();
+    if (!t) return false;
     const ex = { libId: String(libId) };
+    if (!t.self) return scanLogSetFor(t.email, ex, weight, reps);
     const k = liftKey(ex);
     const prev = (liftLast[k] && liftLast[k].date === todayStamp && Array.isArray(liftLast[k].sets)) ? liftLast[k].sets : [];
     rememberLift(ex, prev.concat([{ weight: String(weight || ''), reps: String(reps || '') }]));
@@ -37987,6 +38056,8 @@ function exMediaUpgrade(url) {
 
 function prepLibEntry(ex) {
   if (!ex || ex._prepped) return ex;
+  // المستوى من library/exercise-levels.js — بس للتمرين اللي لسه مالوش مستوى
+  if (!ex.level && EXERCISE_LEVELS[ex.id]) ex.level = EXERCISE_LEVELS[ex.id];
   const cat = ex.category || '';
   let group = LIB_GROUP_ORDER.indexOf(cat) !== -1 ? cat : (LEGACY_GROUP[cat] || cat || 'strength');
   const primary = ex.primaryMuscles || [];
