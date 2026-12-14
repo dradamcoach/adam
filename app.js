@@ -2868,6 +2868,7 @@ const TEXT = {
     chat_send_btn: 'إرسال',
     chat_inbox_title: 'المحادثات',
     chat_inbox_empty: 'لا توجد محادثات بعد',
+    chat_inbox_failed: 'تعذّر تحميل المحادثات دلوقتي — افتح الشاشة تاني أو جرّب بعد شوية',
     chat_empty_note: 'أرسل أول رسالة وابدأ المحادثة',
     chat_sender_coach: 'مدربك',
     chat_sender_ai: 'المساعد الذكي',
@@ -5966,6 +5967,7 @@ const TEXT = {
     chat_send_btn: 'Send',
     chat_inbox_title: 'Chats',
     chat_inbox_empty: 'No chats yet',
+    chat_inbox_failed: 'Could not load your chats right now — reopen the screen or try again shortly',
     chat_empty_note: 'Send the first message to start the conversation',
     chat_sender_coach: 'Your coach',
     chat_sender_ai: 'AI assistant',
@@ -29709,6 +29711,7 @@ var chatThreadUnsub = null;     /* متابعة مستند المحادثة (ع�
 var chatThreadMeta = {};
 var chatLastMessages = [];
 let chatInboxRows = [];
+let chatInboxFailed = false;    /* القراءة نفسها فشلت — مش إن مفيش محادثات */
 let chatInboxPicking = false;   /* المدرب بيختار عميل يبدأ معاه محادثة جديدة */
 let chatMyClients = [];         /* [{email, name, photo}] للمدرب */
 const chatPhotoCache = {};
@@ -30650,12 +30653,18 @@ async function loadChatInbox() {
   loading.className = 'hint-text wa-loading';
   loading.textContent = t('loading');
   chatInboxList.appendChild(loading);
+  chatInboxFailed = false;
   const coach = chatViewerIsCoach();
   document.getElementById('chat-new-btn').classList.toggle('hidden', !coach);
   try {
-    chatInboxRows = coach ? await chatInboxRowsCoach() : await chatInboxRowsClient();
+    /* قراءة القائمة بتفشل أحيانًا أول مرة، وإعادة المحاولة واحدة بتوفر على المدرب
+       إنه يشوف «لا توجد محادثات بعد» وهو عنده محادثات فعلًا */
+    chatInboxRows = await readWithRetry(function () {
+      return coach ? chatInboxRowsCoach() : chatInboxRowsClient();
+    }, 2);
   } catch (error) {
     chatInboxRows = [];
+    chatInboxFailed = true;
   }
   paintChatInbox();
 }
@@ -30705,6 +30714,7 @@ function paintChatInbox() {
     return String(a.name).localeCompare(String(b.name), lang);
   });
 
+  chatInboxEmpty.textContent = (!rows.length && chatInboxFailed) ? t('chat_inbox_failed') : t('chat_inbox_empty');
   chatInboxEmpty.classList.toggle('hidden', rows.length > 0);
   rows.forEach(function (row) { chatInboxList.appendChild(chatInboxItem(row, false)); });
 }
