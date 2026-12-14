@@ -12583,7 +12583,7 @@ function renderLibrary() {
         badge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>';
         shot.appendChild(badge);
       }
-      if (libraryContext !== 'class') {
+      if (libraryContext !== 'class' && isFullAdminAccount()) {
         const editBadge = document.createElement('button');
         editBadge.type = 'button';
         editBadge.className = 'photo-edit-badge';
@@ -12597,11 +12597,16 @@ function renderLibrary() {
       }
     } else {
       shot.classList.add('no-photo');
-      shot.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg><span>' + t('add_photo_short') + '</span>';
-      shot.addEventListener('click', function (event) {
-        event.stopPropagation();
-        pickLibraryImage(libImageKey);
-      });
+      /* الصور بتتغيّر من حساب المالك/الأدمن بس — العميل يشوف الأيقونة من غير دعوة لتغييرها */
+      const canEditPhoto = isFullAdminAccount();
+      shot.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>'
+        + (canEditPhoto ? '<span>' + t('add_photo_short') + '</span>' : '');
+      if (canEditPhoto) {
+        shot.addEventListener('click', function (event) {
+          event.stopPropagation();
+          pickLibraryImage(libImageKey);
+        });
+      }
     }
 
     card.appendChild(shot);
