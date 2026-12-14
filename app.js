@@ -8263,7 +8263,7 @@ function readWithRetry(make, tries) {
   return make().catch(function (err) {
     var code = (err && err.code) || (err && err.message) || '';
     if (tries <= 1 || !READ_RETRY_CODES[code]) throw err;
-    return new Promise(function (resolve) { setTimeout(resolve, 5000); }).then(function () { return readWithRetry(make, tries - 1); });
+    return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return readWithRetry(make, tries - 1); });
   });
 }
 function withReadTimeout(p, ms) {
@@ -8278,7 +8278,9 @@ let loadErrorRetryBusy = false;
   if (!btn) return;
   btn.addEventListener('click', async function () {
     const b = this;
-    if (b.disabled || loadErrorRetryBusy || !auth.currentUser) return;
+    if (b.disabled || loadErrorRetryBusy) return;
+    /* مفيش مستخدم محفوظ = إعادة تحميل كاملة أرحم من زرار ميت */
+    if (!auth.currentUser) { location.reload(); return; }
     loadErrorRetryBusy = true;
     b.disabled = true; b.textContent = t('load_error_pending');
     try { await routeUser(auth.currentUser); } finally {
@@ -8308,13 +8310,13 @@ async function routeUser(user) {
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 7000); }, 1).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 7000); }, 2).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
   let providerReadFailed = false;
   let providerReadError = null;
   try {
-    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 7000); }, 1);
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 7000); }, 2);
   } catch (error) {
     providerDoc = null;
     providerReadFailed = true;
