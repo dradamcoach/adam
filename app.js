@@ -8375,13 +8375,13 @@ async function routeUser(user) {
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 7000); }, 2).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 45000); }, 2).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
   let providerReadFailed = false;
   let providerReadError = null;
   try {
-    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 7000); }, 2);
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 45000); }, 2);
   } catch (error) {
     providerDoc = null;
     providerReadFailed = true;
