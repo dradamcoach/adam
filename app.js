@@ -436,6 +436,10 @@ const TEXT = {
     saving: 'جاري الحفظ...',
     saved: 'تم حفظ البرنامج',
     problem: 'حدثت مشكلة: ',
+    problem_generic: 'حدثت مشكلة — جرّب تاني بعد شوية',
+    problem_network: 'مشكلة في الاتصال بالخدمة — جرّب تاني بعد شوية',
+    problem_missing: 'مش لاقيين البيانات المطلوبة',
+    problem_denied: 'مالكش صلاحية على الحاجة دي',
 
     library_title: 'مكتبة التمارين',
     search_ex: 'ابحث عن تمرين...',
@@ -3537,6 +3541,10 @@ const TEXT = {
     saving: 'Saving...',
     saved: 'Program saved',
     problem: 'Something went wrong: ',
+    problem_generic: 'Something went wrong — try again shortly',
+    problem_network: 'Could not reach the service — try again shortly',
+    problem_missing: 'We could not find that data',
+    problem_denied: 'You do not have access to that',
 
     library_title: 'Exercise Library',
     search_ex: 'Search exercises...',
@@ -7164,7 +7172,7 @@ async function openClientProfile() {
     }
     cpMessage.textContent = '';
   } catch (error) {
-    cpMessage.textContent = t('problem') + error.message;
+    cpMessage.textContent = problemText(error);
   }
 }
 
@@ -7282,7 +7290,7 @@ document.getElementById('cp-save-btn').addEventListener('click', async function 
     clientName = name;
     setStatusMessage(cpMessage, t('profile_saved'), 'success');
   } catch (error) {
-    cpMessage.textContent = t('problem') + error.message;
+    cpMessage.textContent = problemText(error);
   }
 });
 
@@ -7313,7 +7321,7 @@ if (cpAiOn) {
       setStatusMessage(cpMessage, t(off ? 'cp_ai_off_saved' : 'cp_ai_on_saved'), 'success');
     } catch (error) {
       cpAiOn.checked = !cpAiOn.checked;
-      cpMessage.textContent = t('problem') + error.message;
+      cpMessage.textContent = problemText(error);
     }
   });
 }
@@ -7736,6 +7744,30 @@ function closeAdamPlusPanel() {
     if (x) x.click(); else ov.classList.add('hidden');
   }
   document.body.classList.remove('ap-lock');
+}
+
+/* أكواد الأخطاء التقنية (unavailable, deadline-exceeded...) مش مفروض تظهر للمستخدم.
+ * بنترجمها لرسالة مفهومة بدل ما نلزق error.message في الشاشة. */
+const PROBLEM_KINDS = {
+  'unavailable': 'network',
+  'deadline-exceeded': 'network',
+  'resource-exhausted': 'network',
+  'cancelled': 'network',
+  'internal': 'network',
+  'not-found': 'missing',
+  'permission-denied': 'denied',
+  'unauthenticated': 'denied'
+};
+function problemText(error) {
+  const raw = String((error && (error.code || error.message)) || '');
+  let kind = PROBLEM_KINDS[raw] || PROBLEM_KINDS[raw.split(':')[0]] || '';
+  if (!kind) {
+    for (const k in PROBLEM_KINDS) { if (raw.indexOf(k) !== -1) { kind = PROBLEM_KINDS[k]; break; } }
+  }
+  if (kind === 'network') return t('problem_network');
+  if (kind === 'missing') return t('problem_missing');
+  if (kind === 'denied') return t('problem_denied');
+  return t('problem_generic');
 }
 
 function showScreen(screen) {
@@ -8684,7 +8716,7 @@ async function loadClients() {
     // لو كان في بحث مكتوب قبل ما القائمة تتحدّث، بيتطبّق على الكل
     paintClientsList();
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 }
 
@@ -8890,7 +8922,7 @@ async function loadAdherence() {
     renderAdherence();
     refreshAdherenceBadge();
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -9400,7 +9432,7 @@ document.getElementById('add-client-btn').addEventListener('click', async functi
     emailInput.value = '';
     await loadClients();
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 });
 
@@ -10188,7 +10220,7 @@ async function loadCoachConsultNotes() {
     await renderCoachConsultRequests();
     consultMessage.textContent = '';
   } catch (error) {
-    consultMessage.textContent = t('problem') + error.message;
+    consultMessage.textContent = problemText(error);
   }
 }
 
@@ -10231,7 +10263,7 @@ consultSaveBtn.addEventListener('click', async function () {
 
     setStatusMessage(consultMessage, t('consult_saved_msg'), 'success');
   } catch (error) {
-    consultMessage.textContent = t('problem') + error.message;
+    consultMessage.textContent = problemText(error);
   }
 });
 
@@ -10345,7 +10377,7 @@ async function openCoachScreen(email, name, sport) {
     coachMessage.textContent = '';
     setTimeout(function () { tourMaybe('program'); }, 900);
   } catch (error) {
-    coachMessage.textContent = (error && error.code === 'permission-denied') ? t('client_not_assigned') : t('problem') + error.message;
+    coachMessage.textContent = (error && error.code === 'permission-denied') ? t('client_not_assigned') : problemText(error);
   }
 }
 
@@ -10788,7 +10820,7 @@ document.getElementById('save-btn').addEventListener('click', async function () 
     setStatusMessage(coachMessage, t('saved'), 'success');
     notifyProgramChange('workout', 'training');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -11342,7 +11374,7 @@ document.getElementById('save-rehab-btn').addEventListener('click', async functi
     setStatusMessage(coachMessage, t('saved_rehab'), 'success');
     notifyProgramChange('rehab', 'rehab');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -11811,7 +11843,7 @@ if (document.getElementById('my-template-save-btn')) {
       myTemplateName.value = '';
       myTemplateMessage.textContent = fill('template_saved', { name: name, count: built.count });
     } catch (error) {
-      myTemplateMessage.textContent = t('problem') + error.message;
+      myTemplateMessage.textContent = problemText(error);
     }
   });
 }
@@ -11828,7 +11860,7 @@ if (deleteMyTemplateBtn) {
       fillSportTemplatePicker();
       myTemplateMessage.textContent = fill('template_deleted', { name: templateTitle(tpl) });
     } catch (error) {
-      myTemplateMessage.textContent = t('problem') + error.message;
+      myTemplateMessage.textContent = problemText(error);
     }
   });
 }
@@ -11845,7 +11877,7 @@ coachSport.addEventListener('change', async function () {
       sport: currentClientSport
     });
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -12961,7 +12993,7 @@ async function loadMyLib() {
     myLibMessage.textContent = '';
     renderMyLib();
   } catch (error) {
-    myLibMessage.textContent = t('problem') + error.message;
+    myLibMessage.textContent = problemText(error);
   }
 }
 
@@ -13032,7 +13064,7 @@ function renderMyLib() {
         await deleteDoc(doc(db, 'myExercises', exercise.id));
         await loadMyLib();
       } catch (error) {
-        myLibMessage.textContent = t('problem') + error.message;
+        myLibMessage.textContent = problemText(error);
       }
     });
     item.appendChild(deleteButton);
@@ -13094,7 +13126,7 @@ document.getElementById('my-add-btn').addEventListener('click', async function (
     await loadMyLib();
     setStatusMessage(myLibMessage, t('mylib_saved'), 'success');
   } catch (error) {
-    myLibMessage.textContent = t('problem') + error.message;
+    myLibMessage.textContent = problemText(error);
   }
 });
 
@@ -14663,7 +14695,7 @@ document.getElementById('sq-create-btn').addEventListener('click', async functio
     renderSquadsList();
     openSquad(id, document.getElementById('squads-screen'));
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 });
 
@@ -14991,7 +15023,7 @@ function renderSquadAttendance(pane) {
         squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === date); }).concat([merged]);
         msg.textContent = sqL('حُفظ ✓', 'Saved ✓');
         return true;
-      } catch (error) { msg.textContent = t('problem') + error.message; return false; }
+      } catch (error) { msg.textContent = problemText(error); return false; }
     };
     save.addEventListener('click', doSave);
     rowsApi.push({ state: state, paint: paint, save: doSave });
@@ -15310,7 +15342,7 @@ async function sqSaveTestsData(list) {
     return true;
   } catch (error) {
     const m = document.getElementById('squad-msg');
-    if (m) m.textContent = t('problem') + error.message;
+    if (m) m.textContent = problemText(error);
     return false;
   }
 }
@@ -15421,7 +15453,7 @@ function renderSquadTests(pane) {
           const merged = Object.assign({}, ex || {}, row, { tests: Object.assign({}, (ex && ex.tests) || {}, row.tests) });
           squadLogs = squadLogs.filter(function (l) { return !(l.email === e && l.date === date); }).concat([merged]);
           n++;
-        } catch (error) { msg.textContent = t('problem') + error.message; return; }
+        } catch (error) { msg.textContent = problemText(error); return; }
       }
       msg.textContent = sqL('حُفظت ' + n + ' نتيجة ✓', n + ' saved ✓');
       renderSquad();
@@ -15568,7 +15600,7 @@ async function sqSaveGroupsData(patch) {
     return true;
   } catch (error) {
     const m = document.getElementById('squad-msg');
-    if (m) m.textContent = t('problem') + error.message;
+    if (m) m.textContent = problemText(error);
     return false;
   }
 }
@@ -16191,7 +16223,7 @@ async function sqSaveMyLog() {
     await setDoc(doc(db, 'squads', squadCurrent.id, 'logs', log.date + '__' + log.email), payload, { merge: true });
   } catch (error) {
     const msg = document.getElementById('squad-msg');
-    if (msg) msg.textContent = t('problem') + error.message;
+    if (msg) msg.textContent = problemText(error);
   }
 }
 
@@ -16546,7 +16578,7 @@ function renderSquadSeasonEditor(pane) {
       notify(sq.members || [], 'squad_session', { target: 'squad', about: sq.id, aboutName: sq.name, params: function () { return { name: sq.name }; } });
       renderSquadSeason();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
   });
   pane.append(add, save);
@@ -16727,7 +16759,7 @@ async function sqDecide(item, approve) {
     });
     renderSquad();
   } catch (error) {
-    document.getElementById('squad-msg').textContent = t('problem') + error.message;
+    document.getElementById('squad-msg').textContent = problemText(error);
   }
 }
 
@@ -16781,7 +16813,7 @@ function renderSquadTalk(pane) {
       document.getElementById('squad-msg').textContent = t(kind === 'suggest' ? 'sq_suggest_sent' : 'sq_note_sent');
       renderSquad();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
     send.disabled = false;
   });
@@ -16906,7 +16938,7 @@ function renderSquadStaff(pane) {
           await setDoc(doc(db, 'squads', sq.id), { staff: staff }, { merge: true });
           sq.staff = staff;
           renderSquad();
-        } catch (error) { document.getElementById('squad-msg').textContent = t('problem') + error.message; }
+        } catch (error) { document.getElementById('squad-msg').textContent = problemText(error); }
       }));
       const can = (sq.staffEditors || []).indexOf(m.email) !== -1;
       const tg = document.createElement('button');
@@ -16922,7 +16954,7 @@ function renderSquadStaff(pane) {
           await setDoc(doc(db, 'squads', sq.id), { staffEditors: list }, { merge: true });
           sq.staffEditors = list;
           renderSquad();
-        } catch (error) { document.getElementById('squad-msg').textContent = t('problem') + error.message; }
+        } catch (error) { document.getElementById('squad-msg').textContent = problemText(error); }
       });
       row.appendChild(tg);
     }
@@ -17021,7 +17053,7 @@ function sqLogForForm(email, playerName) {
       document.getElementById('squad-msg').textContent = t('sq_saved');
       renderSquad();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
   });
   box.append(grid, save);
@@ -17143,7 +17175,7 @@ document.getElementById('coach-playlist-save').addEventListener('click', async f
     input.value = clean;
     msg.textContent = clean ? t('pl_saved') : t('pl_removed');
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 });
 
@@ -17452,7 +17484,7 @@ async function loadClientConsult() {
     await renderClientConsultRequests();
     clientConsultMessage.textContent = '';
   } catch (error) {
-    clientConsultMessage.textContent = t('problem') + error.message;
+    clientConsultMessage.textContent = problemText(error);
   }
 }
 
@@ -17486,7 +17518,7 @@ clientConsultSendBtn.addEventListener('click', async function () {
     await renderClientConsultRequests();
     setStatusMessage(clientConsultMessage, t('client_consult_sent_msg'), 'success');
   } catch (error) {
-    clientConsultMessage.textContent = t('problem') + error.message;
+    clientConsultMessage.textContent = problemText(error);
   }
 });
 
@@ -17742,7 +17774,7 @@ async function loadClient(email) {
     refreshClientConsultBadge();
     loadClientRetried = false;
   } catch (error) {
-    progress.textContent = t('problem') + error.message;
+    progress.textContent = problemText(error);
     console.error('loadClient:', error);
     /* أوقات أول قراية من Firestore بتفشل وقت فتح الصفحة؛ كانت بتسيب الرئيسية من غير اسم
        ولا برنامج. نجرب مرة كمان بعد ثانية ونص، ولو فشلت تاني نقول للعميل على الرئيسية */
@@ -18970,7 +19002,7 @@ async function persistSelf(showMsg) {
     if (showMsg) setStatusMessage(coachMessage, t('saved'), 'success');
     return true;
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
     return false;
   }
 }
@@ -21508,7 +21540,7 @@ document.getElementById('save-nutrition-btn').addEventListener('click', async fu
     setStatusMessage(coachMessage, t('saved_nutrition'), 'success');
     notifyProgramChange('nutrition', 'nutrition');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -21848,7 +21880,7 @@ async function loadMyFoods() {
     });
     foodMessage.classList.remove('is-count'); foodMessage.textContent = '';
   } catch (error) {
-    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = problemText(error);
   }
   renderFoodChips();
   renderFoodList();
@@ -22017,7 +22049,7 @@ document.getElementById('cf-add-btn').addEventListener('click', async function (
     await loadMyFoods();
     foodMessage.classList.remove('is-count'); setStatusMessage(foodMessage, t('food_saved'), 'success');
   } catch (error) {
-    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = problemText(error);
   }
 });
 
@@ -23233,7 +23265,7 @@ document.getElementById('act-add-btn').addEventListener('click', async function 
     renderActivity();
     setStatusMessage(actMessage, t('activity_saved'), 'success');
   } catch (error) {
-    actMessage.textContent = t('problem') + error.message;
+    actMessage.textContent = problemText(error);
   }
 });
 
@@ -23465,7 +23497,7 @@ async function loadClasses() {
     });
     classesMessage.textContent = '';
   } catch (error) {
-    classesMessage.textContent = t('problem') + error.message;
+    classesMessage.textContent = problemText(error);
   }
   renderClasses();
 }
@@ -23530,7 +23562,7 @@ function renderClasses() {
         await deleteDoc(doc(db, 'classes', cls.id));
         await loadClasses();
       } catch (error) {
-        classesMessage.textContent = t('problem') + error.message;
+        classesMessage.textContent = problemText(error);
       }
     });
     head.appendChild(remove);
@@ -23614,7 +23646,7 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       setStatusMessage(classesMessage, t('class_saved'), 'success');
     }
   } catch (error) {
-    classesMessage.textContent = t('problem') + error.message;
+    classesMessage.textContent = problemText(error);
   }
 });
 
@@ -23749,7 +23781,7 @@ document.getElementById('cl-member-add').addEventListener('click', async functio
     classDetailMessage.textContent = '';
     await refreshBoards();
   } catch (error) {
-    classDetailMessage.textContent = t('problem') + error.message;
+    classDetailMessage.textContent = problemText(error);
   }
 });
 
@@ -23902,7 +23934,7 @@ function renderClassMembers() {
         await saveCurrentClassDoc();
         await refreshBoards();
       } catch (error) {
-        classDetailMessage.textContent = t('problem') + error.message;
+        classDetailMessage.textContent = problemText(error);
       }
     });
     item.appendChild(remove);
@@ -23959,7 +23991,7 @@ function renderClassExercises(listEl, cls, allowEdit) {
           await saveCurrentClassDoc();
           renderClassExercises(listEl, cls, true);
         } catch (error) {
-          classDetailMessage.textContent = t('problem') + error.message;
+          classDetailMessage.textContent = problemText(error);
         }
       });
       item.appendChild(remove);
@@ -23978,7 +24010,7 @@ async function addExerciseToCurrentClass(exercise) {
     await saveCurrentClassDoc();
     setStatusMessage(libMessage, fill('added_class_ex', { name: exercise.name }), 'success');
   } catch (error) {
-    libMessage.textContent = t('problem') + error.message;
+    libMessage.textContent = problemText(error);
   }
 }
 
@@ -24634,7 +24666,7 @@ async function decidePendingSpecialty(provider, key, approve, messageEl) {
     loadProviders();
     refreshPendingSpecsBadge();
   } catch (error) {
-    if (messageEl) messageEl.textContent = t('problem') + error.message;
+    if (messageEl) messageEl.textContent = problemText(error);
   }
 }
 
@@ -24855,7 +24887,7 @@ async function loadProviders() {
                 lib: libraryLabel(key), name: provider.name || provider.email
               }), 'success');
             } catch (error) {
-              rowMsg.textContent = t('problem') + error.message;
+              rowMsg.textContent = problemText(error);
             }
           });
           libRow.appendChild(chip);
@@ -24881,7 +24913,7 @@ async function loadProviders() {
             paintAdvChip();
             setStatusMessage(rowMsg, fill(next ? 'adv_granted_msg' : 'adv_revoked_msg', { name: provider.name || provider.email }), 'success');
           } catch (error) {
-            rowMsg.textContent = t('problem') + error.message;
+            rowMsg.textContent = problemText(error);
           }
         });
         libRow.appendChild(advChip);
@@ -24917,7 +24949,7 @@ async function loadProviders() {
             setStatusMessage(adminRowMessage, t('saved'), 'success');
           } catch (error) {
             adminCheckbox.checked = !adminCheckbox.checked;
-            adminRowMessage.textContent = t('problem') + error.message;
+            adminRowMessage.textContent = problemText(error);
           }
         });
       }
@@ -24931,7 +24963,7 @@ async function loadProviders() {
 
     renderProviderGrid();
   } catch (error) {
-    providersMessage.textContent = t('problem') + error.message;
+    providersMessage.textContent = problemText(error);
   }
 }
 
@@ -25064,7 +25096,7 @@ document.getElementById('pv-add-btn').addEventListener('click', async function (
     setStatusMessage(providersMessage, t('provider_saved'), 'success');
     await loadProviders();
   } catch (error) {
-    providersMessage.textContent = t('problem') + error.message;
+    providersMessage.textContent = problemText(error);
   }
 });
 
@@ -25180,7 +25212,7 @@ document.getElementById('ph-save-btn').addEventListener('click', async function 
       setStatusMessage(providerHomeMessage, t('profile_saved'), 'success');
     }
   } catch (error) {
-    providerHomeMessage.textContent = t('problem') + error.message;
+    providerHomeMessage.textContent = problemText(error);
   }
 });
 
@@ -25805,7 +25837,7 @@ document.getElementById('lead-submit-btn').addEventListener('click', async funct
     leadMessageInput.value = '';
     if (leadInterestSelect) leadInterestSelect.value = '';
   } catch (error) {
-    leadMessageStatus.textContent = t('problem') + error.message;
+    leadMessageStatus.textContent = problemText(error);
   }
 });
 
@@ -25847,7 +25879,7 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
     paMessageInput.value = '';
     fillSpecialtyCheckboxes(paSpecialtyMulti, []);
   } catch (error) {
-    providerApplyStatus.textContent = t('problem') + error.message;
+    providerApplyStatus.textContent = problemText(error);
   }
 });
 
@@ -26680,7 +26712,7 @@ document.getElementById('signup-btn').addEventListener('click', async function (
     } else if (error.code === 'auth/email-already-in-use') {
       signupMessage.textContent = t('email_in_use');
     } else {
-      signupMessage.textContent = t('problem') + error.message;
+      signupMessage.textContent = problemText(error);
     }
   }
 });
@@ -28205,7 +28237,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
     showScreen(teamScreen);
     loadTeamPicker();
   } catch (error) {
-    onboardingMessage.textContent = t('problem') + error.message;
+    onboardingMessage.textContent = problemText(error);
   }
 });
 
@@ -28537,7 +28569,7 @@ if (cycLogBtn) {
       renderCycleCard();
       setStatusMessage(message, t('cycle_logged'), 'success');
     } catch (error) {
-      message.textContent = t('problem') + error.message;
+      message.textContent = problemText(error);
     }
   });
 }
@@ -28643,7 +28675,7 @@ async function loadClearanceRequests() {
     renderClearanceList();
     refreshClearanceBadge();
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -28834,7 +28866,7 @@ async function decideClearance(row, status, note, message) {
     refreshClearanceBadge();
     setStatusMessage(message, t('clr_saved'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -29210,7 +29242,7 @@ document.getElementById('ch-request-clearance').addEventListener('click', async 
     renderCoachHealth();
     setStatusMessage(message, t('clearance_sent'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 });
 
@@ -29574,7 +29606,7 @@ async function submitPaymentRequest(plan, method, reference, noteText, messageEl
     setStatusMessage(messageEl, t('payment_submitted_msg'), 'success');
     return true;
   } catch (error) {
-    messageEl.textContent = t('problem') + error.message;
+    messageEl.textContent = problemText(error);
     return false;
   }
 }
@@ -30446,7 +30478,7 @@ async function sendChatMessage() {
   try {
     await chatPost({ text: text }, text);
   } catch (error) {
-    chatMessage.textContent = t('problem') + error.message;
+    chatMessage.textContent = problemText(error);
   }
 }
 
@@ -30456,7 +30488,7 @@ async function sendChatSticker(id) {
   try {
     await chatPost({ sticker: id }, t('chat_sticker_msg'));
   } catch (error) {
-    chatMessage.textContent = t('problem') + error.message;
+    chatMessage.textContent = problemText(error);
   }
 }
 
@@ -30883,7 +30915,7 @@ async function loadSubscriptionScreen() {
 
     subscriptionMessage.textContent = '';
   } catch (error) {
-    subscriptionMessage.textContent = t('problem') + error.message;
+    subscriptionMessage.textContent = problemText(error);
   }
 }
 
@@ -30936,7 +30968,7 @@ async function submitProviderPaymentRequest(plan, method, reference, noteText, m
     setStatusMessage(messageEl, t('payment_submitted_msg'), 'success');
     return true;
   } catch (error) {
-    messageEl.textContent = t('problem') + error.message;
+    messageEl.textContent = problemText(error);
     return false;
   }
 }
@@ -30992,7 +31024,7 @@ async function loadProviderSubscriptionScreen() {
 
     providerSubscriptionMessage.textContent = '';
   } catch (error) {
-    providerSubscriptionMessage.textContent = t('problem') + error.message;
+    providerSubscriptionMessage.textContent = problemText(error);
   }
 }
 
@@ -31407,7 +31439,7 @@ document.getElementById('refresh-public-stats-btn').addEventListener('click', as
     }, { merge: true });
     setStatusMessage(publicStatsMessage, t('public_stats_updated'), 'success');
   } catch (error) {
-    publicStatsMessage.textContent = t('problem') + error.message;
+    publicStatsMessage.textContent = problemText(error);
   }
 });
 
@@ -31541,7 +31573,7 @@ document.getElementById('save-welcome-btn').addEventListener('click', async func
     welcomeSettings = publicPart;
     setStatusMessage(message, t('saved'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 });
 
@@ -31556,7 +31588,7 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
     setStatusMessage(settingsMessage, t('saved'), 'success');
     await fetchPaymentSettings();
   } catch (error) {
-    settingsMessage.textContent = t('problem') + error.message;
+    settingsMessage.textContent = problemText(error);
   }
 });
 
@@ -31675,7 +31707,7 @@ async function renderAdminPlansList() {
         }, { merge: true });
         setStatusMessage(rowMessage, t('saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -31685,7 +31717,7 @@ async function renderAdminPlansList() {
         await deleteDoc(doc(db, 'plans', plan.id));
         renderAdminPlansList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -31723,7 +31755,7 @@ document.getElementById('add-plan-btn').addEventListener('click', async function
     setStatusMessage(plansAdminMessage, t('saved'), 'success');
     renderAdminPlansList();
   } catch (error) {
-    plansAdminMessage.textContent = t('problem') + error.message;
+    plansAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -31851,7 +31883,7 @@ async function renderAdminProviderPlansList() {
         }, { merge: true });
         setStatusMessage(rowMessage, t('provider_plan_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -31861,7 +31893,7 @@ async function renderAdminProviderPlansList() {
         await deleteDoc(doc(db, 'providerPlans', plan.id));
         renderAdminProviderPlansList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -31900,7 +31932,7 @@ document.getElementById('add-provider-plan-btn').addEventListener('click', async
     setStatusMessage(providerPlansAdminMessage, t('provider_plan_saved'), 'success');
     renderAdminProviderPlansList();
   } catch (error) {
-    providerPlansAdminMessage.textContent = t('problem') + error.message;
+    providerPlansAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -31986,7 +32018,7 @@ async function renderAdminPaymentsList() {
         setStatusMessage(rowMessage, t('payment_approved_msg'), 'success');
         renderAdminPaymentsList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -31999,7 +32031,7 @@ async function renderAdminPaymentsList() {
         setStatusMessage(rowMessage, t('payment_rejected_admin_msg'), 'success');
         renderAdminPaymentsList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -32039,7 +32071,7 @@ document.getElementById('access-lookup-btn').addEventListener('click', async fun
     accessMessage.textContent = '';
     renderAccessResultBox(email, collectionName, data);
   } catch (error) {
-    accessMessage.textContent = t('problem') + error.message;
+    accessMessage.textContent = problemText(error);
   }
 });
 
@@ -32107,7 +32139,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 
@@ -32122,7 +32154,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 
@@ -32137,7 +32169,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 }
@@ -32236,7 +32268,7 @@ async function renderRoleManageBox(email) {
           isMedical: specialtiesHaveFlag(specs, 'medical')
         }, { merge: true });
         refresh();
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
   } else {
     const down = mkBtn(ar ? 'رجّعه عميل' : 'Make client again');
@@ -32252,7 +32284,7 @@ async function renderRoleManageBox(email) {
         await deleteDoc(doc(db, 'providers', email));
         try { await deleteDoc(doc(db, 'providerPublic', email)); } catch (e) { /* عادي */ }
         refresh();
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
   }
 
@@ -32282,7 +32314,7 @@ async function renderRoleManageBox(email) {
         accessMessage.textContent = failed
           ? (ar ? 'حُذف الحساب، لكن ' + failed + ' عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
           : (ar ? 'حُذف الحساب وبياناته.' : 'Account deleted.');
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
     delWrap.append(warn, inp, go);
   });
@@ -32427,7 +32459,7 @@ async function saveMedArticle(status) {
     resetMedForm();
     loadMedLibrary();
   } catch (error) {
-    medLibraryMessage.textContent = t('problem') + error.message;
+    medLibraryMessage.textContent = problemText(error);
   }
 }
 
@@ -32550,7 +32582,7 @@ function renderMedLibraryList() {
           if (bd) { bd.className = 'ml-badge ml-st-' + statusSelect.value; bd.textContent = medStatusName(statusSelect.value); }
           setStatusMessage(medLibraryMessage, t('status_update_saved'), 'success');
         } catch (error) {
-          medLibraryMessage.textContent = t('problem') + error.message;
+          medLibraryMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -32586,7 +32618,7 @@ async function loadMedLibrary() {
     medLibraryMessage.textContent = '';
   } catch (error) {
     medLibraryItems = [];
-    medLibraryMessage.textContent = t('problem') + error.message;
+    medLibraryMessage.textContent = problemText(error);
   }
   renderMedLibraryList();
 }
@@ -32663,7 +32695,7 @@ document.getElementById('seed-medlib-btn').addEventListener('click', async funct
     }
     clientsMessage.textContent = fill('seed_done', { n: added });
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 });
 
@@ -32813,7 +32845,7 @@ async function loadTeamPicker(prefillTeam) {
     teamMessage.textContent = '';
     renderTeamPicker();
   } catch (error) {
-    teamMessage.textContent = t('problem') + error.message;
+    teamMessage.textContent = problemText(error);
   }
 }
 
@@ -33126,7 +33158,7 @@ document.getElementById('team-save-btn').addEventListener('click', async functio
     showScreen(clientScreen);
     loadClient(teamEditEmail);
   } catch (error) {
-    teamMessage.textContent = t('problem') + error.message;
+    teamMessage.textContent = problemText(error);
   }
 });
 
@@ -33270,7 +33302,7 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
     if (injuryFilesPicker) injuryFilesPicker.reset();
     loadInjuryHistory();
   } catch (error) {
-    injuryMessage.textContent = t('problem') + error.message;
+    injuryMessage.textContent = problemText(error);
   }
 });
 
@@ -33528,7 +33560,7 @@ async function loadCoachInjuryReports() {
           setStatusMessage(coachInjuriesMessage, t('status_update_saved'), 'success');
           refreshInjuryBadge(currentClient);
         } catch (error) {
-          coachInjuriesMessage.textContent = t('problem') + error.message;
+          coachInjuriesMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -33537,7 +33569,7 @@ async function loadCoachInjuryReports() {
       coachInjuriesList.appendChild(item);
     });
   } catch (error) {
-    coachInjuriesMessage.textContent = t('problem') + error.message;
+    coachInjuriesMessage.textContent = problemText(error);
   }
 }
 
@@ -33662,7 +33694,7 @@ async function loadProviderBookings() {
           item.className = 'booking-card status-' + statusSelect.value;
           setStatusMessage(bookingsMessage, t('status_update_saved'), 'success');
         } catch (error) {
-          bookingsMessage.textContent = t('problem') + error.message;
+          bookingsMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -33671,7 +33703,7 @@ async function loadProviderBookings() {
       bookingsList.appendChild(item);
     });
   } catch (error) {
-    bookingsMessage.textContent = t('problem') + error.message;
+    bookingsMessage.textContent = problemText(error);
   }
 }
 
@@ -33902,7 +33934,7 @@ function buildSlotsPanel() {
       timeInput.value = '';
       loadProviderSlots();
     } catch (error) {
-      msg.textContent = t('problem') + error.message;
+      msg.textContent = problemText(error);
     }
     addBtn.disabled = false;
   });
@@ -33944,14 +33976,14 @@ async function loadProviderSlots() {
         del.addEventListener('click', async function () {
           if (!window.confirm(t('slot_delete_confirm'))) return;
           try { await deleteDoc(doc(db, 'slots', slot.id)); item.remove(); }
-          catch (error) { window.alert(t('problem') + error.message); }
+          catch (error) { window.alert(problemText(error)); }
         });
         item.appendChild(del);
       }
       list.appendChild(item);
     });
   } catch (error) {
-    list.innerHTML = '<p class="message">' + t('problem') + error.message + '</p>';
+    list.innerHTML = '<p class="message">' + problemText(error) + '</p>';
   }
 }
 
@@ -34335,7 +34367,7 @@ async function loadTeamView() {
           }, { merge: true });
           message.textContent = t('review_saved');
         } catch (error) {
-          message.textContent = t('problem') + error.message;
+          message.textContent = problemText(error);
         }
       });
 
@@ -34419,7 +34451,7 @@ async function loadTeamView() {
             });
             noteInput.value = '';
           } catch (error) {
-            bookingMessage.textContent = t('problem') + error.message;
+            bookingMessage.textContent = problemText(error);
           }
         });
 
@@ -34429,7 +34461,7 @@ async function loadTeamView() {
       teamViewList.appendChild(card);
     });
   } catch (error) {
-    teamViewList.innerHTML = '<p class="message">' + t('problem') + error.message + '</p>';
+    teamViewList.innerHTML = '<p class="message">' + problemText(error) + '</p>';
   }
 }
 
@@ -35192,7 +35224,7 @@ document.getElementById('ib-add-btn').addEventListener('click', async function (
     ibAnalyzeEntry(entry.id);
   } catch (error) {
     inbodyEntries.pop();
-    ibMessage.textContent = t('problem') + error.message;
+    ibMessage.textContent = problemText(error);
   }
 });
 
@@ -35258,7 +35290,7 @@ function renderInbodyList() {
         }
       } catch (error) {
         inbodyEntries = backup;
-        ibMessage.textContent = t('problem') + error.message;
+        ibMessage.textContent = problemText(error);
       }
     });
     top.appendChild(remove);
@@ -35370,7 +35402,7 @@ document.getElementById('ci-add-btn').addEventListener('click', async function (
     setStatusMessage(ciMessage, t('checkin_saved_msg'), 'success');
   } catch (error) {
     checkinEntries.pop();
-    ciMessage.textContent = t('problem') + error.message;
+    ciMessage.textContent = problemText(error);
   }
 });
 
@@ -35411,7 +35443,7 @@ function renderCheckinList() {
         renderCheckinList();
       } catch (error) {
         checkinEntries = backup;
-        ciMessage.textContent = t('problem') + error.message;
+        ciMessage.textContent = problemText(error);
       }
     });
     top.appendChild(remove);
@@ -35493,7 +35525,7 @@ document.getElementById('appt-save-btn').addEventListener('click', async functio
     setStatusMessage(apptMessage, t('appt_saved_msg'), 'success');
   } catch (error) {
     progressAppointment = previous;
-    apptMessage.textContent = t('problem') + error.message;
+    apptMessage.textContent = problemText(error);
   }
 });
 
@@ -35510,7 +35542,7 @@ document.getElementById('appt-clear-btn').addEventListener('click', async functi
     setStatusMessage(apptMessage, t('appt_cleared_msg'), 'success');
   } catch (error) {
     progressAppointment = previous;
-    apptMessage.textContent = t('problem') + error.message;
+    apptMessage.textContent = problemText(error);
   }
 });
 
@@ -35845,7 +35877,7 @@ document.getElementById('store-submit-order-btn').addEventListener('click', asyn
     renderCart();
     await loadMyStoreOrders();
   } catch (error) {
-    storeOrderMessage.textContent = t('problem') + error.message;
+    storeOrderMessage.textContent = problemText(error);
   }
 });
 
@@ -36047,7 +36079,7 @@ async function loadStoreProductsAdmin() {
         storeProductsLoaded = false;
         setStatusMessage(rowMessage, t('product_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -36058,7 +36090,7 @@ async function loadStoreProductsAdmin() {
         storeProductsLoaded = false;
         loadStoreProductsAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -36098,7 +36130,7 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
     storeProductsLoaded = false;
     loadStoreProductsAdmin();
   } catch (error) {
-    productAdminMessage.textContent = t('problem') + error.message;
+    productAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -36117,7 +36149,7 @@ function storeOrderAdminStatusButtons(order, container, rowMessage) {
         setStatusMessage(rowMessage, t('saved'), 'success');
         loadStoreOrdersAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
     container.appendChild(btn);
@@ -36339,7 +36371,7 @@ async function loadStoriesAdmin() {
         await updateDoc(doc(db, 'successStories', story.id), { active: activeCheckbox.checked });
         setStatusMessage(rowMessage, t('story_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -36349,7 +36381,7 @@ async function loadStoriesAdmin() {
         await deleteDoc(doc(db, 'successStories', story.id));
         loadStoriesAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -36381,7 +36413,7 @@ document.getElementById('add-story-btn').addEventListener('click', async functio
     clearPickedStoryImage('after');
     loadStoriesAdmin();
   } catch (error) {
-    storyAdminMessage.textContent = t('problem') + error.message;
+    storyAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -36491,7 +36523,7 @@ async function loadLeadsAdmin() {
         setStatusMessage(rowMessage, t('saved'), 'success');
         refreshLeadsBadge();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -36537,7 +36569,7 @@ async function loadLeadsAdmin() {
           acceptBtn.textContent = t('lead_accepted_btn');
           refreshLeadsBadge();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
       card.appendChild(acceptBtn);
@@ -36667,7 +36699,7 @@ async function loadProviderApplicationsAdmin() {
           setStatusMessage(rowMessage, t('provider_app_approved_msg'), 'success');
           await loadProviderApplicationsAdmin();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
 
@@ -36677,7 +36709,7 @@ async function loadProviderApplicationsAdmin() {
           await updateDoc(doc(db, 'providerApplications', app.id), { status: 'rejected' });
           await loadProviderApplicationsAdmin();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
 
@@ -37749,7 +37781,7 @@ async function loadTipsAdmin() {
       msg.textContent = '';
     } catch (error) {
       tipsBase = null;
-      msg.textContent = t('problem') + error.message;
+      msg.textContent = problemText(error);
       return;
     }
   }
@@ -37893,7 +37925,7 @@ async function saveTipsAdmin() {
     tipsLib = null;
     setStatusMessage(msg, t('tips_saved'), 'success');
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
   renderTipsAdmin();
 }
@@ -37967,7 +37999,7 @@ document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (
       input.checked = !input.checked;
       prefs[input.dataset.remind] = input.checked;
       if (clientRecord) clientRecord.remind = prefs;
-      if (missBox) { missBox.textContent = t('problem') + error.message; missBox.classList.remove('hidden'); }
+      if (missBox) { missBox.textContent = problemText(error); missBox.classList.remove('hidden'); }
     }
   });
 });
@@ -39345,7 +39377,7 @@ function advisorCustomTag(li, it, kind) {
       add.textContent = t('adv_added_mylib');
     } catch (error) {
       add.disabled = false;
-      add.textContent = t('problem') + error.message;
+      add.textContent = problemText(error);
     }
   });
   li.appendChild(add);
@@ -45189,7 +45221,7 @@ async function physioPersist(notifyClient) {
     if (notifyClient) notifyProgramChange('physio', 'physio');
     return true;
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
     return false;
   }
 }
@@ -46503,7 +46535,7 @@ async function planSave() {
     return true;
   } catch (error) {
     msg.className = 'message error';
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
     return false;
   }
 }
@@ -47850,7 +47882,7 @@ async function planPushWeekToClient(w, n) {
     setStatusMessage(msg, fill('plan_pushed', { n: n + 1 }), 'success');
   } catch (error) {
     msg.className = 'message error';
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 }
 
@@ -49016,7 +49048,7 @@ function hubCustomActions(body, c) {
         hubPaintBadge();
         planSheetClose();
         if (!document.getElementById('hub-screen').classList.contains('hidden')) renderHub();
-      } catch (error) { window.alert(t('problem') + error.message); }
+      } catch (error) { window.alert(problemText(error)); }
     });
     row.appendChild(del);
   }
@@ -49033,7 +49065,7 @@ async function hubDecide(c, status) {
     planSheetClose();
     if (!document.getElementById('hub-screen').classList.contains('hidden')) renderHub();
     setStatusMessage(document.getElementById('hub-msg'), t(status === 'approved' ? 'hub_approved_msg' : 'hub_rejected_msg'), 'success');
-  } catch (error) { window.alert(t('problem') + error.message); }
+  } catch (error) { window.alert(problemText(error)); }
 }
 
 function renderHubApprovals(list) {
@@ -49175,7 +49207,7 @@ function openHubRecord(test) {
       note.value = '';
       paint();
       hubPaintHistory(hist, test, who.value);
-    } catch (error) { msg.className = 'message error'; msg.textContent = t('problem') + error.message; }
+    } catch (error) { msg.className = 'message error'; msg.textContent = problemText(error); }
   });
   form.append(lbl(t('hub_client'), who), lbl(fill('hub_value', { unit: test.unit || '' }), val), g, lbl(t('hub_date'), date), note, out, save, msg, hist);
   body.appendChild(form);
@@ -49501,7 +49533,7 @@ async function hubSubmit(kind, item, title, msg) {
     setStatusMessage(document.getElementById(kind === 'plan' ? 'plan-msg' : 'hub-msg'), t(owner ? 'hub_published' : 'hub_sent'), 'success');
     return true;
   } catch (error) {
-    if (msg) { msg.className = 'message error'; msg.textContent = t('problem') + error.message; }
+    if (msg) { msg.className = 'message error'; msg.textContent = problemText(error); }
     return false;
   }
 }
