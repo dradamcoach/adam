@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -71,18 +71,42 @@ function dropUndefined(value) {
   return out;
 }
 
+/* حماية المعاينة: في وضع «معاينة كعميل» ممنوع أي كتابة على مستند مش بتاع
+   حساب المستخدم نفسه. القرار من مسار المستند (ref.path) مش من متغير خارجي،
+   والقراءة والتنقل والشكل مابيتأثروش. «أنا كعميل» بيكتب على مستنداته هو
+   فبيعدي عادي. */
+function previewWriteBlocked(ref) {
+  if (!previewMode) return false;
+  var own = '';
+  try { own = String((auth && auth.currentUser && auth.currentUser.email) || '').toLowerCase(); } catch (e) { own = ''; }
+  var path = (ref && ref.path) ? String(ref.path) : '';
+  var segs = path.split('/');
+  var owner = (segs.length >= 2 ? segs[1] : '').toLowerCase();
+  if (own && owner === own) return false;
+  try { console.warn('[preview-guard] blocked write:', path); } catch (e) {}
+  return true;
+}
+
 function setDoc(ref, data, options) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
   return options === undefined
     ? fbSetDoc(ref, dropUndefined(data))
     : fbSetDoc(ref, dropUndefined(data), options);
 }
 
 function addDoc(ref, data) {
+  if (previewWriteBlocked(ref)) return Promise.resolve({ id: '', path: '' });
   return fbAddDoc(ref, dropUndefined(data));
 }
 
 function updateDoc(ref, data) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
   return fbUpdateDoc(ref, dropUndefined(data));
+}
+
+function deleteDoc(ref) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
+  return fbDeleteDoc(ref);
 }
 
 
