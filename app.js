@@ -8727,21 +8727,29 @@ async function loadAdherence() {
     const dates = lastDates(ADH_DAYS);
     const rows = [];
 
-    for (const clientDoc of mine) {
+    /* كل عميل: قراءاته الأربعة متوازية، والعملاء في دفعات صغيرة —
+       قبل كده كانوا 4 قراءات متتالية لكل عميل، يعني ~224 رحلة سيرفر متتالية
+       وسبينر دقيقة ونصف مع 56 عميل */
+    const buildAdhRow = async function (clientDoc) {
       const email = clientDoc.id;
-      let progressData = null;
-      let logData = null;
-      try { const d = await getDoc(doc(db, 'progress', email)); progressData = d.exists() ? d.data() : null; } catch (e) { progressData = null; }
-      try { const d = await getDoc(doc(db, 'foodlog', email)); logData = d.exists() ? d.data() : null; } catch (e) { logData = null; }
+      const snaps = await Promise.all([
+        getDoc(doc(db, 'progress', email)).catch(function () { return null; }),
+        getDoc(doc(db, 'foodlog', email)).catch(function () { return null; }),
+        loadHealthFor(email),
+        getDoc(doc(db, 'checkins', email)).catch(function () { return null; })
+      ]);
+      const progressSnap = snaps[0];
+      const logSnap = snaps[1];
+      const health = snaps[2];
+      const checkinSnap = snaps[3];
+      const progressData = progressSnap && progressSnap.exists() ? progressSnap.data() : null;
+      const logData = logSnap && logSnap.exists() ? logSnap.data() : null;
 
       const stats = adherenceFor(progressData, logData, dates);
-      /* الحالات الخاصة بتتعلّم في القايمة — المدرب بيتعامل معاها بشكل مختلف */
-      const health = await loadHealthFor(email);
       /* ADAM+: جاهزية يومية وألم من checkins/{email}.plus (قراءة بس، أي خطأ يتبلع) */
       let plusInfo = null;
       try {
-        const pd = await getDoc(doc(db, 'checkins', email));
-        const pl = pd.exists() ? (pd.data() || {}).plus : null;
+        const pl = checkinSnap && checkinSnap.exists() ? (checkinSnap.data() || {}).plus : null;
         if (pl && pl.checkins) {
           const cks = Object.keys(pl.checkins).sort();
           const recent = cks.filter(function (k) { return dates.indexOf(k) !== -1; });
@@ -8751,7 +8759,7 @@ async function loadAdherence() {
           plusInfo = { days: recent.length, last: last && last.score != null ? last.score : null, lastDate: cks.length ? cks[cks.length - 1] : '', pain: lastPain ? lastPain.level : null };
         }
       } catch (e) { plusInfo = null; }
-      rows.push({
+      return {
         email: email,
         name: clientDoc.data().name || email,
         sport: clientDoc.data().sport || '',
@@ -8759,7 +8767,13 @@ async function loadAdherence() {
         plusInfo: plusInfo,
         health: health,
         stats: stats
-      });
+      };
+    };
+
+    const ADH_CHUNK = 8;
+    for (let i = 0; i < mine.length; i += ADH_CHUNK) {
+      const batch = await Promise.all(mine.slice(i, i + ADH_CHUNK).map(buildAdhRow));
+      batch.forEach(function (row) { rows.push(row); });
     }
 
     /* الترتيب: اللي محتاج انتباه الأول، والأطول سكوت قبل غيره */
