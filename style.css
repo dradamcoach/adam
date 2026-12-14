@@ -10408,13 +10408,23 @@ body.sheet-open { overflow: hidden; }
   font-size: 34px; font-weight: 800; letter-spacing: 10px; color: var(--brand, #22c55e);
   font-family: inherit; direction: ltr; padding-inline-start: 10px;
 }
-#boot-splash .bs-ring {
+#boot-splash .bs-ring, #route-loading .bs-ring {
   width: 30px; height: 30px; border-radius: 50%;
   border: 3px solid rgba(34, 197, 94, .18); border-top-color: var(--brand, #22c55e);
   animation: bs-spin 1s linear infinite;
 }
 @keyframes bs-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { #boot-splash .bs-ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #boot-splash .bs-ring, #route-loading .bs-ring { animation: none; } }
+
+/* شاشة انتظار التوجيه: بتغطي الشاشة طول ما routeUser شغالة، وبتبان بعد ما
+   ساتر البداية يشيل نفسه (سكريبت الأمان في index.html بيشيله بعد ١٢ ثانية)
+   عشان المستخدم ما يقعدش على شاشة فاضية وهو مستني قراءة بياناته */
+#route-loading {
+  position: fixed; inset: 0; z-index: 9998;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: var(--bg, #0b1220);
+}
+#route-loading .rl-text { font-size: 15px; color: #cbd5e1; text-align: center; padding: 0 24px; }
 
 /* «ابنِ تمرينك» (من v6) */
 #build-screen { text-align: start; }

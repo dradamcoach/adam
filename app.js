@@ -169,6 +169,7 @@ const TEXT = {
     logout: 'تسجيل الخروج',
     delete_account_btn: 'حذف حسابي',
     delete: 'حذف',
+    route_loading: 'بنحمّل بياناتك…',
     delacc_title: 'حذف حسابك نهائيًا',
     delacc_warn: "سيُحذف حسابك وجميع بياناتك (الخطط والمتابعة والمحادثات والتمارين وسجل الطعام والحجوزات والبلاغات). لا يمكن التراجع.",
     delacc_type: "اكتب بريدك الإلكتروني للتأكيد:",
@@ -3267,6 +3268,7 @@ const TEXT = {
     logout: 'Sign out',
     delete_account_btn: 'Delete my account',
     delete: 'Delete',
+    route_loading: 'Loading your data…',
     delacc_title: 'Delete your account permanently',
     delacc_warn: 'Your account and all your data (plans, check-ins, chat, workouts, food log, bookings, reports) will be erased. This cannot be undone.',
     delacc_type: 'Type your email to confirm:',
@@ -7701,6 +7703,20 @@ function hideBootSplash() {
   setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
 }
 
+/* حالة انتظار التوجيه — بتظهر من أول routeUser لحد ما تخلص.
+   تحت ساتر البداية (z-index أقل)، فمش بتتشالش غير لما الساتر يمشي. */
+function showRouteLoading() {
+  const el = document.getElementById('route-loading');
+  if (!el) return;
+  const tx = document.getElementById('route-loading-text');
+  if (tx) tx.textContent = t('route_loading');
+  el.classList.remove('hidden');
+}
+function hideRouteLoading() {
+  const el = document.getElementById('route-loading');
+  if (el) el.classList.add('hidden');
+}
+
 /* لوحة ADAM+ بتتفتح كـ overlay فوق الشاشة. لو الشاشة اتغيّرت وهي مفتوحة،
  * كانت بتفضل معلّقة فوق الشاشة الجديدة وكلاس ap-lock بيفضل على الـ body
  * فبيمنع السكرول، ومفيش طريق للخروج غير زرار ✕.
@@ -8204,7 +8220,8 @@ delAccountButton.addEventListener('click', function () {
 });
 
 onAuthStateChanged(auth, async function (user) {
-  try { await routeUser(user); } finally { hideBootSplash(); }
+  showRouteLoading();
+  try { await routeUser(user); } finally { hideRouteLoading(); hideBootSplash(); }
 });
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
@@ -8291,13 +8308,13 @@ async function routeUser(user) {
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 15000); }, 3).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 7000); }, 1).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
   let providerReadFailed = false;
   let providerReadError = null;
   try {
-    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 15000); }, 3);
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 7000); }, 1);
   } catch (error) {
     providerDoc = null;
     providerReadFailed = true;
