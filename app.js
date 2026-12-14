@@ -22337,7 +22337,7 @@ function renderPickerList() {
 
 function pickFood(food) {
   pickerFood = food;
-  document.getElementById('pa-name').textContent = food[lang] || food.ar || food.en || '';
+  document.getElementById('pa-pick-name').textContent = food[lang] || food.ar || food.en || '';
 
   /* بنفتح على أول مقدار بيتي للصنف — مش على الجرام */
   const servings = foodServings(food);
