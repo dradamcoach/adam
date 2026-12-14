@@ -7697,7 +7697,25 @@ function hideBootSplash() {
   setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
 }
 
+/* لوحة ADAM+ بتتفتح كـ overlay فوق الشاشة. لو الشاشة اتغيّرت وهي مفتوحة،
+ * كانت بتفضل معلّقة فوق الشاشة الجديدة وكلاس ap-lock بيفضل على الـ body
+ * فبيمنع السكرول، ومفيش طريق للخروج غير زرار ✕.
+ * بنقفلها بأول تغيير شاشة حقيقي (مش كل إعادة رسم) عن طريق زرار الإغلاق نفسه
+ * عشان نعدّي على close() بتاعة adam-plus.js اللي بتوقف المشغّل والاختبارات والأدوات. */
+let lastShownScreenId = '';
+function closeAdamPlusPanel() {
+  const ov = document.getElementById('adam-plus');
+  if (ov && !ov.classList.contains('hidden')) {
+    const x = ov.querySelector('#ap-close');
+    if (x) x.click(); else ov.classList.add('hidden');
+  }
+  document.body.classList.remove('ap-lock');
+}
+
 function showScreen(screen) {
+  const shownId = (screen && screen.id) || '';
+  if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
+  if (shownId) lastShownScreenId = shownId;
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
    document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
