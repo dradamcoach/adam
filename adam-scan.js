@@ -378,8 +378,11 @@ function css() {
     '.as-inline-scan{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;cursor:pointer;margin-inline-end:6px}',
     '.as-inline-scan svg,.as-home-scan svg{width:18px;height:18px}',
     '#adam-v2 .av2-search{position:relative}',
-    '.as-home-scan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand,#22c55e);color:#04130a}',
-    '#adam-v2 .av2-search span{padding-inline-end:40px}'
+    /* الزر شفاف زي النسخة الإنجليزية: أيقونة بس من غير دايرة خضرا */
+    '.as-home-scan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;padding:0;border:0;cursor:pointer}',
+    /* النص بس هو اللي بياخد مساحة الأيقونة — القاعدة القديمة كانت بتضرب زر السكان كمان
+       (هو <span>) وتخلي عرض الأيقونة صفر، فكانت الدايرة الخضرا تظهر فاضية */
+    '#adam-v2 .av2-search span:not(.as-home-scan){padding-inline-end:40px}'
   ].join('\n');
   document.head.appendChild(st);
 }
