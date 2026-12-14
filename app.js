@@ -2869,6 +2869,8 @@ const TEXT = {
     chat_inbox_title: 'المحادثات',
     chat_inbox_empty: 'لا توجد محادثات بعد',
     chat_inbox_failed: 'تعذّر تحميل المحادثات دلوقتي — افتح الشاشة تاني أو جرّب بعد شوية',
+    load_error_slow: 'التحميل بياخد وقت أطول من المتوقع',
+    load_error_reload: 'إعادة تحميل التطبيق',
     chat_empty_note: 'أرسل أول رسالة وابدأ المحادثة',
     chat_sender_coach: 'مدربك',
     chat_sender_ai: 'المساعد الذكي',
@@ -5968,6 +5970,8 @@ const TEXT = {
     chat_inbox_title: 'Chats',
     chat_inbox_empty: 'No chats yet',
     chat_inbox_failed: 'Could not load your chats right now — reopen the screen or try again shortly',
+    load_error_slow: 'Loading is taking longer than expected',
+    load_error_reload: 'Reload the app',
     chat_empty_note: 'Send the first message to start the conversation',
     chat_sender_coach: 'Your coach',
     chat_sender_ai: 'AI assistant',
@@ -8274,7 +8278,14 @@ function withReadTimeout(p, ms) {
     p.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
   });
 }
+const LOAD_ERROR_SLOW_MS = 60000;
 let loadErrorRetryBusy = false;
+let loadErrorSlowTimer = null;
+function resetLoadErrorSlowHint() {
+  if (loadErrorSlowTimer) { clearTimeout(loadErrorSlowTimer); loadErrorSlowTimer = null; }
+  const extra = document.getElementById('load-error-reload');
+  if (extra && extra.parentNode) extra.parentNode.removeChild(extra);
+}
 (function () {
   const btn = document.getElementById('load-error-retry');
   if (!btn) return;
@@ -8285,9 +8296,29 @@ let loadErrorRetryBusy = false;
     if (!auth.currentUser) { location.reload(); return; }
     loadErrorRetryBusy = true;
     b.disabled = true; b.textContent = t('load_error_pending');
+    /* المحاولة ممكن تعلق من غير حد أقصى. الزرار بيفضل شغال، وبعد ٦٠ ثانية
+       بنقول للمستخدم إنها بتاخد وقت وبنديله زرار إعادة تحميل يدوس عليه بنفسه —
+       مفيش reload تلقائي عشان الإقلاع نفسه بياخد حوالي ٥١ ثانية */
+    resetLoadErrorSlowHint();
+    loadErrorSlowTimer = setTimeout(function () {
+      if (!loadErrorRetryBusy) return;
+      const errScreen = document.getElementById('load-error-screen');
+      if (!errScreen || errScreen.classList.contains('hidden')) return;
+      b.textContent = t('load_error_slow');
+      if (document.getElementById('load-error-reload')) return;
+      const extra = document.createElement('button');
+      extra.type = 'button';
+      extra.id = 'load-error-reload';
+      extra.className = b.className;
+      extra.textContent = t('load_error_reload');
+      extra.addEventListener('click', function () { location.reload(); });
+      if (b.parentNode) b.parentNode.appendChild(extra);
+    }, LOAD_ERROR_SLOW_MS);
     try { await routeUser(auth.currentUser); } finally {
       loadErrorRetryBusy = false;
-      if (!document.getElementById('load-error-screen').classList.contains('hidden')) { b.disabled = false; b.textContent = t('load_error_retry'); }
+      resetLoadErrorSlowHint();
+      const stillErr = document.getElementById('load-error-screen');
+      if (stillErr && !stillErr.classList.contains('hidden')) { b.disabled = false; b.textContent = t('load_error_retry'); }
     }
   });
 })();
