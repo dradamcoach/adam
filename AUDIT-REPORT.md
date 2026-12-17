@@ -1,257 +1,363 @@
 # ADAM site audit
 
-Live site tested: [https://adamxfit.com](https://adamxfit.com) on 17 December 2026. The page served is this repository’s `main` (`app.js?v=92`, GitHub Pages). Firebase project: `adam-32e6c`.
+Live site: [https://adamxfit.com](https://adamxfit.com), 17 December 2026. The page served is this repository’s `main` (`app.js?v=92`, GitHub Pages). Firebase project: `adam-32e6c`.
 
-This pass did not change product code. No payment was sent. No message was sent to a real coach or client. No real class was joined and no real appointment was booked. The three test accounts are labelled `TEST`. Their passwords are not in this file.
+Investigation only. No product code was changed. No payment was sent. No message was sent to a real person. No real class was joined and no real appointment was booked. Writes were limited to the three `TEST` accounts. Passwords are not in this file.
 
-## Executive summary
+The second pass re-checked specialist, company, and admin code paths, chat, store, classes, bookings, notifications, uploads, Cloud Functions, auth edges, the PWA, page weight, accessibility, SEO, and keys in the repo. Specialist and company dashboards were not opened in production: approval is an admin action, and these accounts have no `providers` or `companies` document. Their screens were read from `routeUser` in `app.js` and from `company-store.js`. The rules file was read line by line. A local emulator was not started: production is a different ruleset from the file, and the file’s effect is unambiguous. Live checks used only the test accounts.
 
-ADAM is a large single-page coaching app (vanilla JS, Firebase Auth, Firestore) with three intended account types: client, specialist, and company. The public homepage, language switch, client sign-up, six-step onboarding, and the client home all work on a desktop width and a phone width, in English and Arabic.
+Counts: **2 Critical, 7 High, 15 Medium, 5 Low.**
 
-The product stops being a three-role platform as soon as someone leaves the marketing page.
+## Summary
 
-- A specialist or company can submit an application, and the form does accept it. Signing in with that email does not open a specialist dashboard or a company panel. Both accounts are sent through client onboarding. The specialist tools and the company panel exist in the code and stay unreachable until an admin approves the request. This audit could not approve them.
-- Paid access cannot be completed. The subscription screen says payment methods are not set up, the payment-details document is missing, and the `plans` collection has no price plan. It has one personal training plan, and any signed-in user can read it.
-- The first time a client reaches home, a daily check-in and a welcome tour open together and stay on top of every later screen, including Store, Chat, and Subscription. They also stay in English after the interface is switched to Arabic.
-- The `firestore.rules` file in git is not what production is enforcing. Shipping that file as-is would make private data easier to read than it is today. Production already has one serious hole: every signed-in user can read `plans`.
+Sorted by severity. “How easy” is the smallest group that can cause it.
 
-[Pull request #1](https://github.com/dradamcoach/adam/pull/1) (branch `cursor/homepage-coaching-upgrades-db09`) is not on the live site. It adds a homepage coach card, exercise clips, a booking calendar, story frames, and SEO pages. It does not fix roles, payments, the stacked dialogs, or the rules gap. It does add the `?lang=` switch that the live app ignores.
+| ID | Severity | What could happen | Who | How easy | Effort |
+|---|---|---|---|---|---|
+| F01 | Critical | Any signed-in person can read the only document in `plans`, and it is someone’s training plan, not a price | Clients, the business | Any signed-in user | Small |
+| F02 | Critical | Publishing the rules file in git would let every signed-in user read every progress log, and would let every provider read every client and every chat | Clients, specialists | One deploy by an admin | Medium |
+| F03 | High | Specialist login emails are public, because they are the document ids of `providerPublic` | Specialists | Anyone on the internet | Small |
+| F04 | High | A client can set `coachEmail` to any address and would then show up on that coach’s list | Specialists, clients | Any signed-in user | Small |
+| F05 | High | Specialist and company sign-in never opens those roles. Approval is manual, and the company write is missing from the rules file | Specialists, companies, the business | Anyone who signs up as those roles | Large |
+| F06 | High | The app tells every client they have no subscription, while the code has billing turned off and there is nothing to buy | Clients, the business | Any signed-in client | Small |
+| F07 | High | The check-in and the welcome tour open together and stay on top of the app, including after a language change | Clients | Every new client | Small |
+| F08 | High | Class rosters, including member emails, are readable by any signed-in user | Clients | Any signed-in user | Small |
+| F09 | High | The Apps Script address is public, and the app sends Firebase sign-in tokens and uploaded files to it | Clients, the business | Anyone on the internet can read the address | Medium |
+| F10 | Medium | A client can file a store or class payment with any amount and any reference number | The business | Any signed-in user | Small |
+| F11 | Medium | The first load is about 1.4 MB and 9 seconds to first render on a fast phone connection | Clients | Everyone who opens the site | Large |
+| F12 | Medium | The installed app does not work offline. The service worker does not cache pages | Clients | Anyone who installs it | Medium |
+| F13 | Medium | Search engines get the title “ADAM”, an Arabic-only description, and no sitemap. `?lang=` is ignored | The business | Anyone fetching the public HTML | Small |
+| F14 | Medium | The public directory cannot be published or read. Explore stays on “coming soon” | Specialists, companies, clients | Any signed-in user who submits a listing | Medium |
+| F15 | Medium | Account-type titles wrap because every `h1` is letter-spaced by 6px | Everyone on those screens | Anyone who opens account type | Small |
+| F16 | Medium | Placeholder text is about 3.4:1 and white-on-green buttons about 3.3:1, under the 4.5:1 text bar | Everyone | Anyone looking at a form or a green button | Small |
+| F17 | Medium | Skipping the team picker still opens a chat with the platform coach | Clients, the business | Any client who skips the team | Small |
+| F18 | Medium | A client can create a private chat document and cannot delete it | Clients, specialists | Any signed-in user | Small |
+| F19 | Medium | The user registry write fails, and a simple notification create fails | Clients, specialists | Any sign-in, any notification send | Medium |
+| F20 | Medium | Tasks, the program builder, analytics, and reports are sample-data screens marked “soon” | Clients | Anyone who opens those beta pages | Small |
+| F21 | Medium | Two different AI backends can answer the same chat. One is the Apps Script the screen calls. The other is a Cloud Function on every new message | Clients, the business | Any client message, if the function is deployed | Medium |
+| F22 | Medium | Photos are stored inside Firestore documents, which cap near 1 MB. There is no Storage rules file | Clients, specialists | Anyone who uploads a photo on a plan or profile | Medium |
+| F23 | Medium | The rules file and production disagree, so the next rules deploy is guesswork | The business | An admin deploy | Medium |
+| F24 | Medium | There is no control to change role after sign-up. A provider account always wins over a client account | Specialists, companies | Anyone who applied and then signed in | Medium |
+| F25 | Low | Opening Classes logged one 404. The address was not captured | Clients | Anyone who opens Classes | Small |
+| F26 | Low | The homepage coach card, videos, calendar, stories, and articles from PR #1 are not on the live site | The business | Anyone who opens the live homepage | Small |
+| F27 | Low | The button chrome is translated. A lot of library prose is still Arabic-first | Clients on English | Anyone who reads an exercise in English | Large |
+| F28 | Low | The `adam-v6-*.js` screens are not loaded by the live page | No one on the live site | Not shipped | Small |
+| F29 | Low | Custom exercises in `myExercises` are readable by every signed-in user | Specialists | Any signed-in user | Small |
 
-## How this was tested
+## Detail
 
-| Surface | What was exercised |
-|---|---|
-| Desktop, about 1440px | Homepage, account type, guest, login, onboarding, team picker, client tiles, store, chat, classes, subscription |
-| Phone, 390px | Arabic homepage, Arabic client onboarding, client home, company application result |
-| English and Arabic | Homepage, account-type overlay, client onboarding, client home after the language toggle |
-| Live Firebase | Auth sign-up for three test users, then reads and writes using only those users’ own documents, plus collection probes that recorded field names and allow/deny, not other people’s values |
+### F01. Personal plans are in a collection every account can read
 
-Admin, the specialist client list, the company product panel, and a real payment were not reachable with these accounts. Those rows are marked from the code plus the live response, not from a finished click-through.
+**Severity:** Critical. **Who:** the person whose plan is stored, and every later client whose plan is saved the same way. **How easy:** any signed-in user. **Effort:** small.
 
-## Product map
+**What could happen.** The subscription catalog and personal training plans share the collection `plans`. A list while signed in as the test client returned exactly one document. Its fields are `ownerKind`, `clientEmail`, `sessions`, `viewers`, `leadEmail`, `squadId`, and the rest of a season plan. There is no `price`. The admin shop already ignores these documents (`!plan.ownerKind` around `app.js` line 29526), so the shop is empty and the private plan is still readable.
 
-The live app is `index.html` plus `app.js`. `adam-v6-*.js` is not loaded. `beta/` and the standalone `explore.html`, `builder.html`, `tasks.html`, `analytics.html`, and `reports.html` pages are a second, mostly sample-data layer (`adam-features.js` marks tasks, builder, analytics, and reports as “soon”).
+**Evidence.** `GET /plans?pageSize=20` as the test client, 17 Dec 2026: 1 document, `ownerKind` set, no price fields. Rules in git, `firestore.rules` lines 149–152, allow any signed-in read. The save path that belongs in `seasonPlans` is `planSave` at `app.js` line 46545. An older copy of that shape is sitting in `plans`.
 
-| Role | How you get it | What you should land on |
+**Fix.** Move that document to `seasonPlans` (or delete it if it is stale). Allow a read only when the caller’s email is in `viewers` or is the owner. Keep prices in a collection that has no client fields.
+
+### F02. The rules file in git would open client data
+
+**Severity:** Critical if that file is published. It is not what production is running today. **Who:** every client. **How easy:** an admin running the deploy command in `DEPLOY.md`. **Effort:** medium.
+
+**What could happen.** `firestore.rules` says any signed-in user can read `progress` (lines 88–91), any provider can read and write every `clients`, `workouts`, `nutrition`, `rehab`, and `chats` document (lines 13–20 and 52–172), and any signed-in user can read `settings` (lines 157–160). `isCoach()` is “this email has a `providers` document”, not “this email is on the client’s team”. The app itself says a non-admin should only query their own clients (`fetchMyClientDocs`, `app.js` lines 49732–49749).
+
+Production is tighter on at least one point. A patch that set `accessOverride.blocked` on the test client’s own document returned permission denied, then a patch of `name` returned success. So a live client cannot clear an admin ban today. Publishing this file would remove that protection and would let every account read every progress log.
+
+**Evidence.** `firestore.rules` lines cited above. `DEPLOY.md` lines 29–31 tell you to deploy that file. Live: `PATCH clients/{test}` field `accessOverride` → 403; field `name` → 200.
+
+**Fix.** Do not deploy this file. Diff it against the rules actually published in the Firebase console, and write the per-client checks the app already assumes (`coachEmail` / `teamEmails` / `viewers`). Keep `accessOverride` writable by admins only.
+
+### F03. Specialist emails are public document ids
+
+**Severity:** High. **Who:** specialists. **How easy:** anyone on the internet, no account. **Effort:** small.
+
+**What could happen.** `providerPublic` is world-readable. The fields on a card are name, photo, and specialty. The document id is an email address. Three sampled ids each contained `@` (lengths 18, 19, and 22). Those addresses were not copied into this report. Anyone can list them and use them for password guesses, spam, or F04.
+
+**Evidence.** Unauthenticated `GET /providerPublic?pageSize=3` returned 200 and a next page. `firestore.rules` does not mention `providerPublic`; production allows the public read.
+
+**Fix.** Use a random id. Keep the email in a field that only that specialist and admins can read.
+
+### F04. A client can attach themselves to any coach
+
+**Severity:** High. **Who:** specialists (unexpected clients) and the client (they share their record with someone they typed). **How easy:** any signed-in user who knows a coach email. F03 makes those emails public. **Effort:** small.
+
+**What could happen.** The test client updated its own `coachEmail` to the other test account’s email, then cleared it. Both writes succeeded. `fetchMyClientDocs` loads clients with `where('coachEmail','==', me)`. A client who writes a real coach’s email would appear on that coach’s list without the coach accepting them. This test did not write a real coach’s email.
+
+**Evidence.** `PATCH clients/{test-client}` `updateMask=coachEmail` → 200, then cleared → 200. `app.js` lines 49736–49742.
+
+**Fix.** Do not let the owner of a client document write `coachEmail`, `team`, or `teamEmails`. Accept those only from the team-picker flow through a checked list of provider ids, or from the coach.
+
+### F05. Specialist and company roles do not turn on
+
+**Severity:** High. **Who:** specialists, companies, and the business (applications sit in a queue). **How easy:** every specialist or company sign-up. **Effort:** large, because approval, email verification, and company rules all have to work together.
+
+**What could happen.** Both application forms returned “Request received”. Signing in still opens the six-step client onboarding, in English on a desktop and in Arabic on a phone. Nothing in the account promotes itself.
+
+What the code would show after approval:
+
+- A provider with an unverified email is sent to the verify screen and does not get the 3-day client grace (`app.js` lines 8412–8420). This test inbox cannot receive mail, so approval alone would still not open the dashboard.
+- Any other provider lands on the same clients screen as a coach (`app.js` lines 8423–8447). Bookings show only if the specialty has `books`. Medical clearance shows only for specialties with `clears`. Admin shows only for `isAdminTeam` or the legacy coach. Squads and the library hub show for every provider.
+- The company panel is a separate overlay in `company-store.js`. It opens only when `companies/{email}.active` is true (lines 326–339). It edits a store link and `companyProducts`. It does not manage specialists. Payment for those products happens on the company’s own site.
+- There is no link from a specialist to a company anywhere in the model.
+
+The approval button for a company writes `companies/{email}` (`app.js` lines 36690–36699). That collection is not in `firestore.rules`, so a deploy of the file would make the approval fail. Production currently allows a client to read `companies/{email}` (missing doc returns “not found”, not “permission denied”) and denies a client write.
+
+**Evidence.** UI sign-in of both test accounts landed on `#onboarding-screen`. Screenshots `docs/audit-screenshots/onboarding-en.png` and `onboarding-ar-mobile.png`. Application result `application-received.png`.
+
+**Fix.** Approve or reject the two TEST applications. Add company rules before relying on that button: the signed-in company may read and update only its own document and its own products; clients may read active products. Then re-test with a mailbox that can open the verification message.
+
+### F06. Billing UI and billing code disagree, and nothing is for sale
+
+**Severity:** High. **Who:** clients (they are told to pay) and the business (no one can pay). **How easy:** any signed-in client opens Subscription. **Effort:** small to hide it, medium to turn billing on for real.
+
+**What could happen.** `FREE_MODE` is `true` (`app.js` line 7977), and the trial lock returns immediately (`trialDaysLeft`, line 7981). The subscription screen still says there is no active subscription and that payment methods are not set up. `settings/payment` does not exist. `providerPlans` is empty. `plans` has no price document (F01). Provider billing is a banner only: the comment at line 31063 says a specialist without a subscription keeps full access.
+
+Payments, when configured, are a typed reference for Vodafone Cash, InstaPay, or a bank transfer. There is no card charge in the repo.
+
+**Evidence.** Subscription screenshot `docs/audit-screenshots/subscription-covered.png` (the sentence was read from the live DOM: “No active subscription. Payment methods are not set up yet”). `GET settings/payment` → 404. `GET providerPlans?pageSize=2` → 200 and an empty body.
+
+**Fix.** While `FREE_MODE` is on, hide the subscription tile and the “no active subscription” copy. When you turn billing on, add prices and payment details in the same change, and do F01 first so prices are not mixed with private plans.
+
+### F07. Two dialogs cover the client app
+
+**Severity:** High. **Who:** clients. **How easy:** the first visit to home after onboarding. **Effort:** small.
+
+**What could happen.** The daily check-in and the “Welcome to ADAM” tour open together. The tour sits on top of the check-in. Both stay up after the user opens Store, Chat, Classes, or Subscription, and both stay in English after the interface is switched to Arabic. On a 390px screen the tour’s Skip and Let’s go row is cramped.
+
+**Evidence.** Screenshots `client-modals.png`, `store-covered.png`, `chat-covered.png`, `subscription-covered.png`, `client-mobile-modals.png`. Check-in strings are bilingual in `adam-plus.js` line 411, but the open dialog is not rebuilt when `lang` changes.
+
+**Fix.** Open one dialog. Close both when leaving home. Re-render them inside the language toggle.
+
+### F08. Class rosters include emails
+
+**Severity:** High. **Who:** clients who join a class. **How easy:** any signed-in user. **Effort:** small.
+
+**What could happen.** `classes` allows any signed-in read (`firestore.rules` lines 174–176). A one-document page returned fields `members`, `name`, `sport`, and `time`. `members` is the list of email addresses. The join rule itself is careful: a user may only add or remove their own email, and only up to `capacity`.
+
+**Evidence.** `GET /classes?pageSize=1` as the test client → 200, field names above. The values were not stored.
+
+**Fix.** Split a public view (name, time, sport, seats left) from the roster. Let only the coach and the member themselves see emails.
+
+### F09. The automation URL is public, and the app posts sign-in tokens to it
+
+**Severity:** High. **Who:** clients (their token and their files) and the business (Drive, mail, and AI cost). **How easy:** anyone can read the URL; using it still depends on what the script checks. **Effort:** medium.
+
+**What could happen.** `settings/public` is readable with no login. Its fields include `url`, `vapidKey`, `aiEnabled`, `enabled`, and `pushEnabled`. The URL is the Google Apps Script used for welcome mail, push, AI chat, and file upload. `scriptCall` (`app.js` lines 39682–39692) posts the user’s Firebase ID token to that URL. Chat AI does the same (lines 30267–30276). File upload sends the file bytes too, up to 15 MB, including consult PDFs and voice notes (lines 39678–39723). The code’s comment says the script is supposed to check that the caller is the client or their team before it returns a file. This audit did not call the script.
+
+The VAPID key is a public push key. The comment in the admin screen says so. The script URL is not in that category: anyone who can read it can try the endpoint.
+
+No service-account JSON and no OpenAI or Gemini key are in the repo. `functions/index.js` reads `OPENAI_API_KEY` from a secret. The Firebase web config in `firebase-config.js` is a normal public client config. The same api key is repeated in `adam-v6-home.js` line 154, which is not loaded by the live page.
+
+**Evidence.** Unauthenticated `GET settings/public` → 200, field names only. `aiEnabled`, `enabled`, and `pushEnabled` are true. The URL value was not copied.
+
+**Fix.** Stop publishing the script URL on a world-readable document. Give the script a check that the ID token is valid and that the caller may see that file, and reject everything else. Prefer Firebase Storage with rules for uploads so file bytes are not posted to a third party.
+
+### F10. Payment claims are whatever the client types
+
+**Severity:** Medium. **Who:** the business, if staff fulfill an order from the reference alone. **How easy:** any signed-in user. **Effort:** small.
+
+**What could happen.** Store checkout writes `total`, `method`, and `reference` from the browser (`app.js` lines 35866–35888). Rules allow the create when `clientEmail` is the caller (`firestore.rules` lines 287–290) and do not check the price against the product. The same pattern exists for subscription payments: the client types a transfer reference and an admin is supposed to confirm it. No order was submitted in this audit. `FREE_MODE` means a fake reference does not unlock the app today. It can still create a store order.
+
+**Fix.** When billing is real, set the price on the server from the product id, and do not fulfill until a person matches the reference to a transfer. Until then, treat every “I paid” row as unverified.
+
+### F11. The first load is heavy on a phone
+
+**Severity:** Medium. **Who:** clients and specialists on mobile data. **How easy:** opening the site. **Effort:** large.
+
+**What could happen.** The homepage pulls 57 script and style files that sit next to `app.js`, about 5.2 MB raw and 1.3 MB gzipped, before images. `app.js` alone is 2,265,138 bytes (585,927 gzipped). A headless phone viewport on a fast-3G profile (1.6 Mbps down, 150 ms delay, cache off) reached DOMContentLoaded in 8.9 seconds, with 76 resources and 1,429,845 bytes transferred. `loadEventEnd` had not fired yet because the test waited for DOMContentLoaded. Libraries for every sport and recipe are imported at the top of `app.js`, so a visitor downloads them before they have an account.
+
+**Fix.** Load libraries when the user opens them. Split `app.js`. Keep the homepage to the shell, the account-type step, and one image.
+
+### F12. The PWA does not work offline
+
+**Severity:** Medium. **Who:** clients who install the app or lose signal in a gym. **How easy:** install, then go offline. **Effort:** medium if you want offline plans; small if you only want the label to match reality.
+
+**What could happen.** `manifest.webmanifest` is valid (`standalone`, icons, Arabic). `icon-180.png` and `icon-badge.png` return 200. After sign-in, `serviceWorker.getRegistrations()` was 0. `push-sw.js` registers only when the user turns notifications on, and its comment (lines 6–8) says it caches nothing so deploys are not stuck. There is no offline shell, no cached plan, and no offline queue.
+
+**Fix.** Either say the install is online-only, or cache the shell and the signed-in user’s own plan, and still skip caching `app.js` forever.
+
+### F13. SEO basics are missing on the live page
+
+**Severity:** Medium. **Who:** the business (discovery). **How easy:** any fetch of the public HTML. **Effort:** small.
+
+**What could happen.** `index.html` title is `ADAM`. The meta description is Arabic only, while `<html lang>` starts as `en`. There is no canonical, Open Graph, or hreflang in that file. `sitemap.xml`, `robots.txt`, and `articles.html` are 404 on the live site. `app.js` on `main` does not read `?lang=`. A company-application URL with `?lang=ar` stayed English until the on-page toggle. PR #1 adds the query, the tags, the sitemap, and two articles. It is not deployed.
+
+**Fix.** Take the SEO and `?lang=` parts of PR #1. They do not fix F01–F09.
+
+### F14. The public directory is closed
+
+**Severity:** Medium. **Who:** specialists and companies who want a public page, and clients using Explore. **How easy:** submitting a listing. **Effort:** medium.
+
+**What could happen.** `explore.html` returns 200 and is a beta page. `adam-features.js` turns Explore on and marks tasks, builder, analytics, and reports as `soon`. Creating `directoryRequests` and querying `directory` where `status == published` both returned permission denied. The code comment at `app.js` line 48558 says the lists stay “coming soon” until those rules exist. The collections are not in `firestore.rules`.
+
+**Fix.** Publish rules for “anyone may read a published listing” and “a signed-in user may create and read their own request”. Do not ship the sample listings (`exploreSample` is already false).
+
+### F15. Headings are tracked too wide
+
+**Severity:** Medium. **Who:** anyone on the account-type flow. **How easy:** opening the site the first time. **Effort:** small.
+
+**What could happen.** `style.css` lines 32–36 set `h1 { letter-spacing: 6px }`. The welcome hero overrides it. `.at-h1` does not, so “Request received” wraps onto two lines on a phone.
+
+**Evidence.** `docs/audit-screenshots/account-type.png`, `application-received-mobile.png`.
+
+**Fix.** Set `letter-spacing: 0` on `.at-h1`, or drop the global rule.
+
+### F16. Two text colors miss the contrast bar
+
+**Severity:** Medium. **Who:** people reading forms and green buttons, more so in sunlight or with low vision. **How easy:** any form. **Effort:** small.
+
+**What could happen.** Placeholder `#5b6d87` on field `#0e1729` is 3.39:1. White on brand `#16a34a` is 3.30:1. Body ink on the page background is 16.8:1, and muted text on the background is 7.3:1, so those are fine. Inputs do show a green focus ring (`style.css` lines 164–168) even though `outline` is `none`, so focus is not invisible. There is no skip link. The account-type layer is a dialog and does not move focus into itself.
+
+**Fix.** Lighten placeholders to at least 4.5:1 and darken the green behind white button text. Move focus into the account-type dialog when it opens.
+
+### F17. Skip team still starts a coach chat
+
+**Severity:** Medium. **Who:** clients who wanted no coach, and the platform coach who then has a thread. **How easy:** Skip on the team screen. **Effort:** small.
+
+**What could happen.** Skip only sets `onboarded: true` (`app.js` lines 33182–33189) and does not notify. The inbox still shows “My team” and a thread with the platform coach, because `loadClient` falls back to `COACH_EMAIL` (line 17694). No message was sent in this audit.
+
+**Evidence.** Live inbox text: “Your whole team + the AI assistant” and “ADAM / Start the conversation”. Screenshot `chat-covered.png`.
+
+**Fix.** If `coachEmail` is empty, do not open a thread to the platform coach. Offer “choose a team” instead.
+
+### F18. Private chats can be created and not deleted
+
+**Severity:** Medium. **Who:** the two people named on the thread. **How easy:** any signed-in user. **Effort:** small.
+
+**What could happen.** `dms` is not in `firestore.rules`. Production allowed the test client to create `dms/{client}__{specialist}` with both test emails and an audit flag, and to update that flag. Delete returned permission denied. No message was written and no real person was named. An empty thread between the two test accounts is still there. A client can open a DM shell with any provider email the same way.
+
+**Fix.** Allow create only when the provider id is a real provider and the client is on their team. Allow the client to delete their own empty thread. Delete the audit thread when convenient.
+
+### F19. Sign-in bookkeeping and notifications fail closed
+
+**Severity:** Medium. **Who:** clients and specialists who expect the bell and the registry. **How easy:** every sign-in; every notification write. **Effort:** medium, because the live rules for these collections are not in git.
+
+**What could happen.** `upsertUserRegistry` writes `users/{uid}` and swallows errors (`app.js` lines 49669–49684). A patch to `users/{a test id}` returned permission denied, so the registry never fills. A minimal `notifications` create was denied. A query of `notifications` where `to` is the test user was allowed and returned no rows, so reading one’s own bell is probably fine and creating one is not. Push therefore depends on the Apps Script path in F09. The bell UI is on the page.
+
+**Fix.** Add rules: a user may write only their own `users/{uid}`, and a sender may create a notification whose `to` is a teammate. Confirm with one test notification between the two test accounts.
+
+### F20. Four beta tools are still sample data
+
+**Severity:** Medium. **Who:** anyone who treats those pages as live. **How easy:** open `tasks.html`, `builder.html`, `analytics.html`, or `reports.html` (all HTTP 200). **Effort:** small to hide, large to finish.
+
+**What could happen.** `adam-features.js` sets `tasks`, `builder`, `analytics`, and `reports` to `'soon'`. The file’s comment says they use sample data and do not talk to Firebase. They are not the main `index.html` tabs, but they are public URLs.
+
+**Fix.** Leave them unlinked until they read real data. Do not turn `exploreSample` on.
+
+### F21. Two AI backends
+
+**Severity:** Medium. **Who:** clients (duplicate or missing replies) and the business (two bills). **How easy:** a client message, if the Cloud Function is deployed. Deployment was not checked, because that would mean writing a chat message. **Effort:** medium.
+
+**What could happen.** The screen calls the Apps Script (`requestAiReply`, `app.js` line 30245). `functions/index.js` `onChatMessageCreated` also replies with OpenAI whenever a message with `sender == 'client'` is created, using the Admin SDK, so it bypasses rules. If both are deployed, one client line can produce two answers and two charges. The function’s prompt refuses diagnosis and payment decisions, which is the right boundary, but it still sends the chat text to OpenAI.
+
+**Fix.** Pick one backend. If the function stays, do not also write an AI reply from the browser.
+
+### F22. Uploads sit inside Firestore documents
+
+**Severity:** Medium. **Who:** clients and coaches when a plan or profile save fails for size, and anyone whose photo is in a document they can read. **How easy:** upload a photo on a program. **Effort:** medium.
+
+**What could happen.** There is no `storage.rules` and the app never calls Cloud Storage. The bucket name in the web config is unused. Profile and product photos are data URLs. `docTooBig` (`app.js` lines 10792–10814) stops a save near 900 KB and the comment says Storage is the real fix. Larger consult files go to Google Drive through F09, not through Storage. Chat text is assigned with `textContent` (for example line 10165), so a stored message does not become HTML.
+
+**Fix.** Put images in Storage with rules: the owner and their team can read, the owner can write, and size and type are limited. Keep the 1 MB guard until that exists.
+
+### F23. Production rules and the git file are different documents
+
+**Severity:** Medium. **Who:** whoever next runs `firebase deploy --only firestore:rules`. **How easy:** that one command. **Effort:** medium. Do this together with F02, not as a second rewrite.
+
+**What could happen.** Live, and not in the file: `providerPublic` is public, `companies/{id}` is readable, `companyProducts` is listable, own `notifications` and own `complaints` queries succeed, a `squads` membership query succeeds, `health/{email}` read is allowed, and `accessOverride` updates are denied. In the file, and not what we saw live: `progress` is world-readable to signed-in users, `providers` is public, `settings` is readable by every account, and `providerApplications` create is unconditional. The UI create of an application did succeed while logged out, which matches the file’s create rule more than a fully locked collection. `directory` is denied live and absent from the file.
+
+**Fix.** Export the live rules, commit those, then edit. Do not paste the current file over production.
+
+### F24. Role does not change after sign-up
+
+**Severity:** Medium. **Who:** someone who picked the wrong role, and every unapproved specialist. **How easy:** sign up, then sign in again. **Effort:** medium.
+
+**What could happen.** Account type is stored in `localStorage` (`adam-acct-type`), not on the user. `routeUser` checks `providers/{email}` first. If that document exists, the person is a specialist even if they also have a client document. If it does not, they are a client. The company panel is a third overlay that can sit on top of either. There is no “become a specialist” control inside the signed-in app; the only path is the logged-out application. A provider can open “myself as a client” (`startPersonalClient`, line 17659), which is a preview, not a second account. Password reset does not reveal whether an email exists: a reset for the test account and for a nonexistent `@cursor-agent.test` address both returned success. Providers cannot delete themselves (`delacc_provider`).
+
+**Fix.** Store the requested role on the user. After approval, send them to the matching home. Until approval, say “waiting for review” instead of client onboarding.
+
+### F25. A 404 while opening Classes
+
+**Severity:** Low. **Who:** clients on that tile. **How easy:** open Classes. **Effort:** small, once the URL is known.
+
+**What could happen.** The console logged one failed resource as the Classes tile opened. The URL was not captured. The class list itself rendered behind the tour (“Other available classes”, a CrossFit card). This is not the roster issue in F08.
+
+**Fix.** Reload Classes with the network log open and fix the missing asset.
+
+### F26. PR #1 is not on the live site
+
+**Severity:** Low. **Who:** visitors who were meant to see the coach card, videos, calendar, and articles. **How easy:** open the live homepage. **Effort:** small to merge, after F01 and F02.
+
+**What could happen.** `articles.html`, `sitemap.xml`, and `robots.txt` are 404. The branch `cursor/homepage-coaching-upgrades-db09` adds those, plus a coach card, local exercise clips, a Cairo calendar, and empty story frames. Booking there copies the request or opens WhatsApp only after `booking-config.js` is filled in. It does not fix roles, billing, dialogs, or rules.
+
+### F27. Library prose is behind the chrome
+
+**Severity:** Low. **Who:** clients using English. **How easy:** open an exercise or a recipe. **Effort:** large.
+
+**What could happen.** The `TEXT` table has 2,985 Arabic keys and 2,985 English keys, with none on only one side. Homepage, account type, and onboarding follow the toggle, and Arabic sets `dir=rtl` with no horizontal overflow at 1440px or 390px. Many exercise and food strings are still Arabic-first with a partial English line.
+
+**Fix.** Translate the strings that appear on an English client’s program. Do not block the security fixes on this.
+
+### F28. v6 is not the shipping app
+
+**Severity:** Low. **Who:** no one on adamxfit.com. **Effort:** small to ignore, large to adopt.
+
+**What could happen.** `index.html` does not load `adam-v6-*.js`. Those files include another copy of the Firebase api key. Treating them as the product will send fixes to the wrong place.
+
+**Fix.** Leave them out of the deploy, or delete them when you are sure nothing links to them.
+
+### F29. Shared custom exercises are readable by every account
+
+**Severity:** Low. **Who:** specialists who put private notes on a custom exercise. **How easy:** any signed-in user. **Effort:** small.
+
+**What could happen.** `myExercises` allows any signed-in read (`firestore.rules` lines 102–105). A sample document had `name`, `muscle`, `equipment`, and `notes`. That matches a shared library. It is a problem only if `notes` is about a client.
+
+**Fix.** Keep the shared library, and do not store client-specific notes on those documents.
+
+## What the unapproved roles would see
+
+Read from code, not from a signed-in specialist session.
+
+**Specialist, after a `providers` document exists and the email is verified.** The clients screen: their clients (query by `coachEmail` and `teamEmails`), adherence, chat inbox, squads, library hub, bookings if the specialty takes appointments, medical clearance if the specialty can clear, their own profile, and a subscription banner that does not lock them out. They do not see the admin panel unless `isAdminTeam` is set. Under the git rules they could also read every other coach’s clients. Under a correct ruleset they would see only their own.
+
+**Company, after `companies/{email}.active` is true.** A full-screen panel: store URL, add product, hide, delete, QR. Products with `active == true` are meant to show in the client store as links out. No specialist roster, no client programs, no in-app payment.
+
+**Admin, legacy coach or `isAdminTeam`.** The panel in `index.html` from line 426: daily report, payment details, welcome-mail and AI and push settings, public client count, price plans, provider price plans, payment requests, chat reports, complaints, store products and orders, challenges, rewards, social reports, success stories, homepage leads, provider and place applications, tips, and access lookup (extend or block). Several of those write collections that are missing from `firestore.rules` (complaints, challenges, rewards, directory, chat reports, companies). Live behavior for an admin was not tested.
+
+## Recommended fix order
+
+1. **F01.** Move the personal plan out of `plans` and stop any signed-in user from reading it. This is live now.
+2. **F02 and F23 together.** Export the live rules, commit them, and do not deploy the file that is in git. Keep ban flags admin-only. Limit providers to their own clients before you approve a second specialist.
+3. **F03.** Stop using email addresses as public document ids.
+4. **F04.** Stop clients from writing `coachEmail` themselves.
+5. **F08.** Hide class member emails from other clients.
+6. **F09.** Take the Apps Script URL off the public settings document and check tokens before returning files.
+7. **F06.** Hide the subscription tile while `FREE_MODE` is on. Add prices only after F01.
+8. **F07.** One dialog, and rebuild it when the language changes.
+9. **F05 and F24.** Company rules, a real approval, and a “waiting for review” screen instead of client onboarding. Reject the two TEST applications (`TEST Specialist Audit`, `TEST Company Audit Gym`) when you are done with them.
+10. **F10, F15, F16, F17, F18.** Payment checks, heading spacing, contrast, the skip-team chat, and DM delete. All small.
+11. **F11, F12, F13, F14, F19–F22.** Page weight, offline, SEO (the `?lang=` piece of PR #1), the directory, notifications, the extra AI function, and Storage.
+12. **F25–F29.** The classes 404, the rest of PR #1, library translation, and the unused v6 files.
+
+## Checks that held
+
+- One test client could not read the other test account’s `clients` or `progress` document.
+- Password reset returned success for both a real test address and a nonexistent `@cursor-agent.test` address, so the reset API did not reveal which one exists.
+- Chat lines are written into the page with `textContent`.
+- The class join rule only lets a user add or remove their own email, and only up to capacity.
+- No service-account file and no model API key are committed. The Firebase web api key is the normal public client config.
+- Homepage and onboarding did not overflow horizontally at 1440px or 390px, in either language.
+- Guest mode stays on the device and offers “Sign up to keep it”.
+
+## Accounts
+
+Emails only. Passwords are in the agent store file `test-accounts.txt`, not here.
+
+| Email | Role | What happened |
 |---|---|---|
-| Client | Account type “Client”, or email sign-up | Six-step onboarding, optional team, then the client home |
-| Specialist | Account type “Specialist”, application in `providerApplications` | After an admin creates `providers/{email}` and the email is verified: the clients dashboard |
-| Company | Account type “Company” (gym, club, or store) | After an admin creates `companies/{email}` with `active: true`: the company panel in `company-store.js` |
-| Admin | The legacy coach email, or `isAdminTeam` on a provider doc | Admin panel: payments, plans, applications, leads, access, store, stories |
-
-There is no in-app link that makes a specialist belong to a company. A company publishes products (`companyProducts`) that show up in the client store as links to the company’s own shop. Payment for those products is outside ADAM. A client links to a specialist on the team picker (`providerPublic`), stored on the client as `team`, `teamEmails`, and `coachEmail`. If none is chosen, chat still falls back to the platform coach.
-
-## Screenshots
-
-Homepage, English, desktop:
-
-![Homepage English](docs/audit-screenshots/home-en-desktop.png)
-
-Homepage, Arabic, desktop (RTL, no horizontal overflow):
-
-![Homepage Arabic](docs/audit-screenshots/home-ar-desktop.png)
-
-Account type, first visit. Headings use a global `h1 { letter-spacing: 6px }`, so the title wraps oddly:
-
-![Account type](docs/audit-screenshots/account-type.png)
-
-Client home on first entry. The check-in and the tour are both open, and the tour sits on top of the check-in:
-
-![Stacked dialogs](docs/audit-screenshots/client-modals.png)
-
-The same pair still covers Subscription, Store, and Chat after those tiles are opened:
-
-![Subscription behind the tour](docs/audit-screenshots/subscription-covered.png)
-
-![Store behind the tour](docs/audit-screenshots/store-covered.png)
-
-Phone width, after switching the app to Arabic. The dialogs stay in English, and the tour’s Skip / Let’s go row is cramped:
-
-![Mobile dialogs](docs/audit-screenshots/client-mobile-modals.png)
-
-Specialist sign-in (no provider document yet) is the client onboarding wizard, not a coach dashboard:
-
-![Specialist lands in onboarding](docs/audit-screenshots/onboarding-en.png)
-
-Company sign-in, Arabic, phone width. Same wizard. Layout itself is fine:
-
-![Company lands in onboarding](docs/audit-screenshots/onboarding-ar-mobile.png)
-
-The specialist application form does submit:
-
-![Application received](docs/audit-screenshots/application-received.png)
-
-On a phone the same heading wraps because of the 6px letter-spacing:
-
-![Application received on a phone](docs/audit-screenshots/application-received-mobile.png)
-
-## Client
-
-The client test account completed onboarding (name, Egypt mobile, gender, date of birth, weight, height, health consent, activity, goal) and skipped team selection so no real specialist was notified.
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Sign up / sign in (email) | Works | Auth account created. Login left the login card and opened onboarding. | Keep. |
-| Google sign-in | Not exercised | Button is on the login and sign-up cards. Popup sign-in was not run from this environment. | Click it once on a machine with a Google session. |
-| Email verification | Partly works | Banner: “Confirm your email — 3 days left”, with a resend countdown. The address is a `.test` domain, so the message cannot be received. New clients are not locked out for 3 days (`VERIFY_GRACE_DAYS`). | Expected for this inbox. Real inboxes should be checked separately. |
-| Onboarding, 6 steps | Works | Finished and routed to “Choose your team”. English desktop and Arabic phone both render. | Keep. |
-| Team picker | Works | Live roster loads (coaches and nutrition specialists, ratings, search, “Sort by nearest”). Skipped on purpose. | Keep. Do not treat a skipped team as “no coach” in chat: the inbox still shows the platform coach. |
-| Client home | Partly works | Greeting “Hi TEST”, tiles for profile, store, consult, chat, activity, class, progress, team, injury, complaints, medical library, calculators, subscription. The home itself is covered by two dialogs. | Open one dialog at a time. Dismiss both when the user leaves home. Re-render them when the language changes. |
-| Training / nutrition / rehab / activity | Partly works | Tabs are on the client screen. With no coach program yet, the home shows a rest day and 0% rings. Empty program is expected for a brand-new client. | Confirm a coach-assigned plan appears after a real assignment. Not visible in this pass. |
-| Store | Partly works | Category “All”, supplement cards behind the dialog. `storeProducts` is readable while signed in. Checkout was not submitted. | Dismiss the dialogs so the grid can be used. |
-| Chat | Partly works | Inbox shows “My team” (“your whole team + the AI assistant”) and a thread with the platform coach, “Start the conversation”. No message was sent. | Same dialog bug. Confirm an AI reply only in a thread that does not notify a real coach. |
-| Classes | Partly works | “Other available classes” and a CrossFit / cardio card are behind the dialog. The console logged one 404 while this tile opened; the URL was not captured. | Find the 404 in the network log and point it at a real asset. |
-| Consult, injury, complaints, medical library, calculators, progress | Partly works | Each tile opens real copy: consult form, body map, complaint form, reviewed medical articles (“Red flags…”), BMI/BMR/1RM/macros, InBody and check-ins. Nothing was submitted. | Usable once the dialogs are gone. |
-| Subscription | Broken | Screen text: “No active subscription. Payment methods are not set up yet — contact your team.” `settings/payment` is missing. `plans` has no price document. | Add price plans and the Vodafone Cash / InstaPay / bank details, or hide the tile until they exist. |
-| Guest mode | Works | “Try without an account” opens ADAM+ on this device only, with a “Sign up to keep it” path. | Say clearly that this data never reaches a coach. |
-| Delete account | Not exercised | The control exists. It was not used. | No change from this audit. |
-
-## Specialist
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Application | Works | Logged-out form, specialty “Coach”, details filled, result heading “Request received”. | Admin should reject the TEST application when this audit is done. |
-| Dashboard after sign-in | Broken | Sign-in opens client onboarding. There is no `providers/{email}` document, and a client cannot create one (write returned permission denied). | Approve from the admin panel, which writes `providers/{email}`. Until that exists the role does not exist at runtime. |
-| Email gate | Missing for this test | Code sends any provider with `emailVerified === false` to the verify screen, with no 3-day grace. This inbox cannot receive mail, so even an approval would stop at verification. | Use a real inbox for the next specialist test. |
-| Clients, programs, library, squads, bookings, adherence | Missing in this pass | Implemented for `currentProviderEmail` (clients filtered by `coachEmail` / `teamEmails`, libraries, squads, slots). Not opened, because the account never became a provider. | Re-test after approval and a verified email. |
-| Provider subscription | Missing in this pass | Screen and `providerPlans` exist. `providerPlans` returned an empty list to a signed-in user. | Same as client billing: there is nothing to buy. |
-
-## Company
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Application (gym) | Works | Logged-out form returned “Request received” on a phone-width screen. | Admin should reject the TEST gym application. |
-| Company panel | Broken | Sign-in, including in Arabic at 390px, opens client onboarding. `company-store.js` only opens when `companies/{email}.active === true`. A client write to that document was denied. The collection read is allowed (a missing doc returns “not found”, not “permission denied”). | Approval must create the company document. Then re-test add product, hide, delete, and the client store link. |
-| Specialist linked to a company | Missing | No field ties a provider to a company. Companies only publish `companyProducts`. | Decide if that link is required. It is not in the model today. |
-| `companyProducts` | Partly works | Signed-in list is allowed and currently empty. | Expected until a company is approved and adds products. |
-
-## Linking
-
-| Link | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Client → specialist | Works | Team picker reads public provider cards. Save writes `team` / `teamEmails` / `coachEmail` and notifies new members. This test used Skip, which only sets `onboarded: true` and does not notify. | Keep Skip for people who do not want a coach. The chat fallback still shows the platform coach, which is surprising after Skip. |
-| Specialist → client | Partly works in code | `fetchMyClientDocs` queries `coachEmail` and `teamEmails`. The git rules let any provider read and write every client. Production was not proven either way, because this account is not a provider. | Make the rules match the query: a provider may read only clients who list them. |
-| Specialist → company | Missing | See the company table. | Product decision. |
-| Company → client store | Missing until approval | Store merge of `companyProducts` where `active == true` is coded. The list is empty. | Re-test after approval. |
-
-## Payments and subscriptions
-
-Manual transfer only (Vodafone Cash, InstaPay, bank). No Stripe or Paymob. An admin is supposed to confirm a reference and flip the subscription on.
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Client price list | Missing | The only document in `plans` has `ownerKind`, `clientEmail`, `sessions`, `viewers`. It is a training plan, not a price. The admin UI filters those out with `!plan.ownerKind`, so the shop list is empty. | Put prices in their own collection. |
-| Payment instructions | Missing | `settings/payment` does not exist. The subscription screen says methods are not set up. | Create the document, or hide checkout. |
-| Provider price list | Missing | `providerPlans` list is empty. | Add plans or hide “My subscription” for specialists. |
-| Who can read `plans` | Broken | Any signed-in user can list it. Confirmed with the client test account. | Restrict training plans to `viewers` (or move them). See Security. |
-
-## Messaging, notifications, PWA
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Client chat shell | Partly works | Inbox renders. No message sent, so the AI function was not triggered. `settings/public` has `aiEnabled: true` and `pushEnabled: true`. | Send one message from a test client who has no real coach assigned, and confirm who gets notified. |
-| In-app notifications | Partly works | A query of `notifications` where `to` is the test user is allowed (0 rows). A minimal create was denied. The bell is on the page. | Confirm the create shape the app uses. The rules for this collection are not in git. |
-| Push | Partly works | `manifest.webmanifest`, 192 and 512 icons, and `push-sw.js` all return 200. After sign-in, `serviceWorker.getRegistrations()` was 0. Registration happens when the user turns notifications on. | Expected until opt-in. Try the button on a real phone. |
-| Installable app | Partly works | Manifest `display: standalone`, Arabic, RTL. Not installed in this pass. | Fine as a manifest. The dialogs will still cover the installed app. |
-
-## Library, bookings, admin, beta
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Exercise / food libraries | Not opened as a coach | Large local libraries ship in JS. Custom `myExercises` is readable by any signed-in user (name, muscle, equipment, notes). | Acceptable for a shared library. Do not store client-specific notes there. |
-| Medical library | Works for a client | Approved articles render, including a red-flag article. | Keep the “approved only” filter. |
-| Bookings | Partly works | Create of a booking whose client and provider are both the test account succeeded. The specialist calendar was not opened. A real slot was not taken. | Re-test as an approved specialist. |
-| Admin | Not tested | Screens exist for payment details, plans, provider applications, leads, access, store orders, stories, complaints, tips. These accounts are not admins. | The owner needs to approve or reject the two TEST applications from that panel. |
-| Explore / directory | Broken | `explore.html` is a beta page (HTTP 200). Publishing and reading `directory` / `directoryRequests` returned permission denied. The code comment says the lists stay “coming soon” until those rules are published. | Publish rules that allow a public read of approved listings and a create of one’s own request. |
-| Tasks, builder, analytics, reports | Missing | Flags in `adam-features.js` are `'soon'`. Pages return 200 and are titled beta. They run on sample data and do not talk to Firebase. | Leave them off the main nav until they use real data. |
-| v6 screens | Missing from the live app | Not referenced by `index.html`. | Do not treat that folder as the shipping product. |
-
-## Languages and layout
-
-The string table in `app.js` has 2,985 Arabic keys and 2,985 English keys, with no key present on only one side. Homepage copy, the account-type wizard, and onboarding follow the toggle. `documentElement.dir` becomes `rtl` for Arabic. Homepage and onboarding did not overflow at 1440px or 390px.
-
-| Feature | Status | Evidence | Suggested fix |
-|---|---|---|---|
-| Homepage EN / AR | Works | Screenshots above. Overflow 0. | Keep. |
-| `?lang=ar` / `?lang=en` | Broken on the live site | `app.js` on `main` reads only `localStorage`. A company-application URL with `?lang=ar` stayed English. PR #1 reads the query. | Merge that part of PR #1, or copy the few lines. |
-| Check-in and tour | Partly works | Both strings exist in `adam-plus.js`, but the open dialogs do not rebuild when the language changes. After a switch to Arabic they were still English. | Re-render on the language button. |
-| Headings | Broken on some screens | `style.css` sets `h1 { letter-spacing: 6px }`. The welcome hero overrides it. Account-type titles do not, so “Request received” wraps on a phone. | Remove the global tracking, or set `letter-spacing: 0` on `.at-h1`. |
-| Library prose | Partly works | Many exercise and recipe strings are Arabic first, with English filled in unevenly. The UI chrome is in better shape than the library body. | Translate the strings clients actually see on an English program. |
-
-## Security
-
-The Firebase web config in `firebase-config.js` is a normal client config (api key, project id, app id). No service-account JSON and no OpenAI key are in the repo. The function reads `OPENAI_API_KEY` from a secret. `settings/welcome` (where the code keeps a secret) is not readable by the test client. `settings/public` is world-readable and holds the push endpoint URL, a VAPID key, and the flags above. A VAPID public key is expected to be public. The URL should be treated as an unauthenticated trigger if that Apps Script does not check a token.
-
-Live rules are stricter than the file in git in several places, and looser in one important place.
-
-| Check | Live result | Git `firestore.rules` | Suggested fix |
-|---|---|---|---|
-| One test user reads another test user’s `progress` or `clients` doc | Denied | `progress` allows every signed-in user. `clients` allows every provider, not only the assigned one. | Do not deploy this file as-is. It would open progress to every account. |
-| `providers` list while logged out | Denied | `allow read: if true` | Keep production. The public cards already live in `providerPublic` (name, photo, specialties), which is world-readable on purpose. |
-| `plans` list while signed in | Allowed. One document, a training plan with `clientEmail` and `sessions`. Zero price plans. | Any signed-in user | Critical. Split prices from personal programs, and allow a program read only when the user’s email is in `viewers`. |
-| `settings/payment` | Missing, but the read itself is allowed | Any signed-in user | When the document is created, assume every client can see the account numbers. That may be intentional for a manual transfer. |
-| `settings/welcome` | Denied for a client | Any signed-in user, if this file were deployed | Keep the secret document admin-only. |
-| `providerApplications` create from the logged-out form | Succeeds | `allow create: if true` | Fine. Reads stay admin-only (a client list was denied). |
-| `companies` read / write | Read allowed, write denied for a client | No match, so the file would deny even the admin write the approval button performs | Add rules before relying on the company panel. |
-| `directory`, `directoryRequests` | Denied | Not in the file | The explore directory cannot work. |
-| `users` registry write | Denied | Not in the file | `upsertUserRegistry` fails quietly on every login. |
-| `notifications` create | Denied for a minimal document | Not in the file | Confirm the real payload. |
-| `myExercises`, `classes`, `storeProducts` | Any signed-in user can read | Same | Classes include a `members` list. That exposes member emails to every account. Restrict the member list. |
-
-`isCoach()` in the git file is “any `providers` document”, and that role can read and write every client, workout, nutrition plan, and chat. The app’s own comment says a non-admin should only query their clients. Those two are not the same rule. Production could not be checked with a real provider in this pass.
-
-## Pull request #1
-
-Not deployed. `articles.html`, `sitemap.xml`, and `robots.txt` are 404 on adamxfit.com. The branch adds `site-upgrades/` (coach card, eight local exercise clips, a Cairo-timezone calendar, three empty story frames, articles, canonical and hreflang tags). Booking on that branch copies the request or opens WhatsApp / email / Calendly only after `booking-config.js` is filled in. It does not write the existing `bookings` collection except on the signed-in team screen, where it fills the current form.
-
-It fits the live app as a homepage layer. It does not fix the role gap, the empty billing catalog, the stacked dialogs, or the rules drift. The `?lang=` lines in that branch are the one change that matches a bug found here.
-
-## What blocked the test accounts
-
-| Account | Auth created | Application | What stopped the role |
-|---|---|---|---|
-| Client `test.client.64c1@cursor-agent.test` | Yes | Not required | Nothing structural. Onboarding finished. Email confirmation cannot be completed because `.test` is not a real inbox. The 3-day grace left the app usable. |
-| Specialist `test.specialist.64c1@cursor-agent.test` | Yes | “Request received” | No admin approval, so no `providers` document. Sign-in is client onboarding. After approval the unverified email would stop on the verify screen, and this inbox cannot open that mail. |
-| Company `test.company.64c1@cursor-agent.test` | Yes | “Request received” (gym) | No admin approval, so no `companies` document. Sign-in is client onboarding, in Arabic as well as English. The company panel never appeared. |
-
-Please reject both pending applications in the admin panel when you are done with them. They are named `TEST Specialist Audit` and `TEST Company Audit Gym`.
-
-## Priority
-
-### Critical
-
-1. **Any signed-in user can read `plans`, and the only document is someone’s training plan** (`clientEmail`, sessions, viewers). There is no subscription price in that collection. Move personal programs to a collection whose rules check `viewers`, and put prices somewhere else.
-2. **Do not deploy the committed `firestore.rules` over production.** The file would let every signed-in user read every `progress` document, would make `providers` public, and would let every signed-in user read `settings`. Production is tighter than the file, except for `plans`.
-
-### High
-
-3. **Specialist and company never become those roles without an admin**, and this audit could not click Approve. Until `providers/{email}` or `companies/{email}` exists, both sign-ins are client onboarding. The company rules are missing from git entirely, so the approval write may also fail for the owner.
-4. **Billing is not set up.** No payment-details document, no price plans, and the subscription screen tells the client to contact the team.
-5. **The check-in and the welcome tour stack and never get out of the way.** They cover home, store, chat, classes, and subscription, on desktop and on a phone, and they stay English after an Arabic switch.
-6. **Class member emails are readable by any signed-in user**, because `classes` allows a full document read.
-
-### Medium
-
-7. Global `h1 { letter-spacing: 6px }` makes account-type titles wrap, especially on a phone.
-8. `?lang=` is ignored on the live app. PR #1 already has the fix.
-9. The public directory (`directory` / `directoryRequests`) is denied, so Explore stays “coming soon”.
-10. `users` and a simple `notifications` create are denied. Login still works because the registry write is swallowed. Push and the bell need a real-device check.
-11. Tasks, builder, analytics, and reports are sample-data betas. They should not be presented as live tools.
-12. Chat always offers the platform coach even after “continue without a team”.
-13. Git rules and live rules have drifted across `companies`, `companyProducts`, `complaints`, `squads`, `notifications`, `health`, and `providerPublic`. The repo is not a safe source for the next rules deploy.
-
-### Low
-
-14. Service worker is not registered until the user opts in. The manifest and icons are fine.
-15. Library body copy is less translated than the chrome. The chrome key set itself matches.
-16. The v6 scripts are unused by `index.html`.
-17. PR #1’s coach card, videos, calendar, stories, and articles are absent on the live site (`articles.html` is 404).
-18. One 404 fired while opening Classes. The URL was not captured.
-
-## Suggested order of work
-
-1. Lock down `plans` and stop deploying `firestore.rules` until it is reconciled with production.
-2. Reject the two TEST applications, then approve one real specialist and one company on a mailbox you can open, and re-test those dashboards.
-3. Either configure payment details and price plans, or hide the subscription tiles.
-4. Make the check-in and the tour a single dismissible layer that follows the language button.
-5. Merge the `?lang=` and SEO pieces from PR #1 only after the rules and billing items above are decided. That PR does not replace this list.
+| `test.client.64c1@cursor-agent.test` | Client | Onboarding finished. Team was skipped so no real specialist was notified. Email confirmation cannot be received; the 3-day grace left the app usable. |
+| `test.specialist.64c1@cursor-agent.test` | Specialist | Application accepted by the form. Sign-in is still client onboarding. No provider document. |
+| `test.company.64c1@cursor-agent.test` | Company (gym) | Application accepted by the form. Sign-in is still client onboarding. No company document. |
+
+An empty DM document exists between the client and specialist test accounts, with an audit flag and no messages. The client cannot delete it (F18).
