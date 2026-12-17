@@ -1,15 +1,16 @@
 /*
- * One map for the ADAM character drawings that already exist in the repo.
- * Drop a replacement file in place, or change a path here. Empty string hides that slot.
- * Slots: hero (already the homepage photo), onboarding, booking, articles, offline, coach.
+ * ADAM character slots. Paths must be files that already exist in adam-images/.
+ * An empty string hides that slot. Do not point these at generated art.
+ * hero, onboarding, coach, booking, articles, offline, empty
  */
 window.ADAM_CHARACTER = {
-  hero: 'assets/landing/adam-hero.jpg',
-  onboarding: 'assets/v6/adam-avatar.jpg',
-  booking: 'assets/v6/landing/role2-training.png',
-  articles: 'assets/landing/adam-hero.jpg',
-  offline: 'assets/v6/adam-avatar.jpg',
-  coach: 'assets/v6/adam-avatar.jpg'
+  hero: 'adam-images/ad-sec-main.jpg',
+  onboarding: 'adam-images/ad-sec-warmup.jpg',
+  coach: 'adam-images/ad-cat-strength.jpg',
+  booking: 'adam-images/ad-sec-cardio.jpg',
+  articles: 'adam-images/ad-sec-mobility.jpg',
+  offline: 'adam-images/ad-sec-flexibility.jpg',
+  empty: 'adam-images/ad-eq-bodyonly.jpg'
 };
 
 (function () {
@@ -27,6 +28,10 @@ window.ADAM_CHARACTER = {
       continue;
     }
     img.src = map[key];
+    img.decoding = 'async';
+    if (key !== 'hero') img.loading = 'lazy';
+    if (!img.getAttribute('width')) img.width = 96;
+    if (!img.getAttribute('height')) img.height = 96;
     if (en && img.getAttribute('data-alt-en')) img.alt = img.getAttribute('data-alt-en');
   }
 })();

@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="adam-plus.css?v=10" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="adam-explore.css"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=10"></noscript>
   <link rel="stylesheet" href="adam-colors.css?v=19">
-  <link rel="stylesheet" href="adam-hero.css?v=3">
+  <link rel="stylesheet" href="adam-hero.css?v=4">
   <link rel="stylesheet" href="adam-auth.css?v=5">
   <link rel="stylesheet" href="adam-responsive.css?v=2">
   <link rel="stylesheet" href="adam-fit.css?v=1">
@@ -111,7 +111,7 @@
            على ست شاشات حقيقية من التطبيق، ولونه بيتغيّر مع كل تخصص
            ومتزامن مع المحطة المنوّرة في الشريط فوق -->
       <!-- صورة ADAM الكبيرة من تصميم شاشة الهبوط -->
-      <div class="hero2-photo"><img src="assets/landing/adam-hero.jpg" alt="رياضي يؤدي تمرين الغطس على جهاز متوازي" width="764" height="860" fetchpriority="high"></div>
+      <div class="hero2-photo"><img data-adam-slot="hero" src="adam-images/ad-sec-main.jpg" alt="شخصية ADAM ترفع البار" data-alt-en="ADAM character lifting a barbell" width="640" height="640" fetchpriority="high" decoding="async"></div>
 
       <div class="hero2-phone" id="hero2-phone">
         <div class="hero2-phone-notch"></div>
@@ -222,7 +222,7 @@
     <section class="adam-up" id="adam-book-public" aria-labelledby="adam-book-heading">
       <p class="adam-kicker adam-i18n" data-ar="المواعيد" data-en="Appointments">المواعيد</p>
       <h2 id="adam-book-heading" class="welcome-section-title adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
-      <img class="adam-slot" data-adam-slot="booking" src="assets/v6/landing/role2-training.png" width="96" height="96" alt="شخصية ADAM مع ساعة التدريب" data-alt-en="ADAM character with a training stopwatch" decoding="async">
+      <img class="adam-slot" data-adam-slot="booking" src="adam-images/ad-sec-cardio.jpg" width="96" height="96" alt="شخصية ADAM على الدراجة" data-alt-en="ADAM character on a bike" decoding="async" loading="lazy">
       <div id="adam-book-mount-public"></div>
     </section>
 
@@ -828,7 +828,7 @@
 
     <div class="ob-head">
       <div class="auth-eyebrow">ADAM</div>
-      <img class="adam-slot" data-adam-slot="onboarding" src="assets/v6/adam-avatar.jpg" width="96" height="96" alt="شخصية ADAM" data-alt-en="ADAM character" decoding="async">
+      <img class="adam-slot" data-adam-slot="onboarding" src="adam-images/ad-sec-warmup.jpg" width="96" height="96" alt="شخصية ADAM في الإحماء" data-alt-en="ADAM character warming up" decoding="async" loading="lazy">
       <h2 data-t="onboarding_title">بيانات بسيطة عنك</h2>
       <p class="ob-lead" id="ob-lead" data-t="ob_lead">دقيقتان فقط، وسيبني فريقك برنامجك عليها</p>
       <div class="ob-progress">
@@ -1381,7 +1381,7 @@
 
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
   <div class="card hidden" id="load-error-screen">
-    <img class="adam-slot" data-adam-slot="offline" src="assets/v6/adam-avatar.jpg" width="96" height="96" alt="شخصية ADAM" data-alt-en="ADAM character" decoding="async">
+    <img class="adam-slot" data-adam-slot="offline" src="adam-images/ad-sec-flexibility.jpg" width="96" height="96" alt="شخصية ADAM في تمرين مرونة" data-alt-en="ADAM character stretching" decoding="async" loading="lazy">
     <h2 data-t="load_error_title">تعذّر تحميل بياناتك الآن</h2>
     <p class="hint-text" data-t="load_error_text">فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.</p>
     <button type="button" id="load-error-retry" data-t="load_error_retry">حاول مرة أخرى</button>
@@ -2238,7 +2238,7 @@
       </section>
       <section class="adam-up adam-inapp" id="adam-book-client" aria-labelledby="adam-book-client-heading">
         <h2 id="adam-book-client-heading" class="adam-h adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
-        <img class="adam-slot" data-adam-slot="booking" src="assets/v6/landing/role2-training.png" width="96" height="96" alt="شخصية ADAM مع ساعة التدريب" data-alt-en="ADAM character with a training stopwatch" decoding="async" loading="lazy">
+        <img class="adam-slot" data-adam-slot="booking" src="adam-images/ad-sec-cardio.jpg" width="96" height="96" alt="شخصية ADAM على الدراجة" data-alt-en="ADAM character on a bike" decoding="async" loading="lazy">
         <div id="adam-book-mount-client"></div>
       </section>
       <!-- حلقات ADAM: تمرين · أكل · ماية + السلسلة والمستوى -->
@@ -2945,7 +2945,7 @@
     </div>
   </div>
 
-  <script src="assets/adam/manifest.js?v=1"></script>
+  <script src="assets/adam/manifest.js?v=2"></script>
   <script type="module" src="app.js?v=93"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>

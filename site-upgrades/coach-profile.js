@@ -3,7 +3,7 @@
  * TODO (owner): fill the real name, photo, rating, and credentials, then set placeholder to false.
  * Do not invent a rating or certificates. Leave a field empty until you have the real value.
  * Photo: put the file in the repo and set `photo` to its path (jpg, webp, or png).
- * Until a real photo is set, the card shows the ADAM character (assets/adam/manifest.js, slot coach).
+ * Until a real photo is set, the card shows the ADAM character from adam-images (assets/adam/manifest.js, slot coach).
  * The old stand-in remains at assets/coach/coach-placeholder.svg if that file is missing.
  */
 window.ADAM_COACH_PROFILE = {
