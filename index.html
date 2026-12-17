@@ -1645,10 +1645,19 @@
       <input id="cl-name" data-t-ph="class_name">
       <div class="row">
         <select id="cl-sport"></select>
-        <input id="cl-time" data-t-ph="class_time">
+        <select id="cl-mode">
+          <option value="place" data-t="class_mode_place">في المكان</option>
+          <option value="online" data-t="class_mode_online">أونلاين</option>
+        </select>
       </div>
+      <div class="row">
+        <input id="cl-date" type="date" data-t-title="class_date_label">
+        <input id="cl-time" type="time" data-t-title="class_time">
+      </div>
+      <input id="cl-duration" type="number" min="0" step="5" inputmode="numeric" data-t-ph="class_duration_ph" placeholder="المدة بالدقائق">
       <input id="cl-coach" data-t-ph="class_coach_ph" placeholder="اسم المدرب">
       <input id="cl-place" data-t-ph="class_place_ph" placeholder="المكان (مثلًا: صالة ADAM – سموحة)">
+      <input id="cl-online" type="url" dir="ltr" inputmode="url" data-t-ph="class_online_ph" placeholder="رابط الجلسة الأونلاين (https)">
       <input id="cl-map" type="url" dir="ltr" inputmode="url" data-t-ph="class_map_ph" placeholder="رابط الموقع على خرائط Google (اختياري)">
       <button type="button" id="cl-locate-btn" class="mini-btn" data-t="class_use_my_location">استخدم موقعي الحالي</button>
       <div class="row">
@@ -2946,7 +2955,7 @@
   </div>
 
   <script src="assets/adam/manifest.js?v=2"></script>
-  <script type="module" src="app.js?v=95"></script>
+  <script type="module" src="app.js?v=96"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
