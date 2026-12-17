@@ -1,334 +1,471 @@
 rules_version = '2';
+// Least-privilege rules for ADAM.
+// Roles: client (owns their email), specialist (verified providers/{email}),
+// company (companies/{email}.active), admin (legacy owner or providers.isAdminTeam).
+// This file is NOT what production is running. Diff it against the Firebase
+// console before the first deploy. See docs/PRE-DEPLOY.md.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isSignedIn() {
-      return request.auth != null;
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
     }
 
-    function isLegacyCoach() {
-      return isSignedIn() && request.auth.token.email == 'dra3nany@gmail.com';
+    function email() {
+      return signedIn() ? request.auth.token.email.lower() : '';
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function legacyEmail() {
+      return 'dra3nany@gmail.com';
+    }
+
+    function isLegacy() {
+      return email() == legacyEmail();
+    }
+
+    function providerPath(addr) {
+      return /databases/$(database)/documents/providers/$(addr);
     }
 
     function isProvider() {
-      return isSignedIn()
-        && exists(/databases/$(database)/documents/providers/$(request.auth.token.email));
+      return verified() && exists(providerPath(email()));
     }
 
-    function isCoach() {
-      return isLegacyCoach() || isProvider();
+    function isAdmin() {
+      return isLegacy() || (isProvider() &&
+        get(providerPath(email())).data.get('isAdminTeam', false) == true);
     }
 
-    function isOwner(email) {
-      return isSignedIn() && request.auth.token.email == email;
+    function isCompany() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/companies/$(email())) &&
+        get(/databases/$(database)/documents/companies/$(email())).data.get('active', false) == true;
     }
 
-    // جديد: فريق إداري كامل الصلاحية — صاحب المنصة (isLegacyCoach) يقدر
-    // يمنح متخصصين موجودين صلاحية إدارية زيه بالظبط عن طريق حقل
-    // isAdminTeam على مستند المتخصص نفسه. isFullAdmin() هي القاعدة
-    // المستخدمة بدل isLegacyCoach() في كل حتة كانت مخصوصة لصاحب المنصة
-    // بس، عشان عضو الفريق الإداري يقدر يعمل كل حاجة زيه بالظبط
-    function isAdminTeamMember() {
-      return isProvider() &&
-        get(/databases/$(database)/documents/providers/$(request.auth.token.email)).data.get('isAdminTeam', false) == true;
+    function knownProvider(addr) {
+      return addr == legacyEmail() ||
+        (addr is string && addr.size() > 3 && addr.size() < 160 && exists(providerPath(addr)));
     }
 
-    function isFullAdmin() {
-      return isLegacyCoach() || isAdminTeamMember();
+    function coachOk(addr) {
+      return addr == '' || knownProvider(addr);
     }
 
-    // جديد: التخصصات الطبية بس (زي المحدد في providers.js) تقدر تكتب/تراجع
-    // المكتبة الطبية. بنقرأ حقل isMedical من مستند المتخصص نفسه (بيتحسب
-    // ويتحفظ تلقائي وقت ما يتضاف المتخصص من التطبيق) عشان أي تخصص طبي
-    // جديد يضاف يشتغل صح من غير ما نرجع نعدّل القاعدة دي تاني — والقائمة
-    // القديمة فضلة كـ fallback بس للمتخصصين اللي اتضافوا قبل التحديث ده
-    function isMedicalProvider() {
-      let providerDoc = get(/databases/$(database)/documents/providers/$(request.auth.token.email)).data;
-      return isProvider() &&
-        (providerDoc.get('isMedical', false) == true ||
-         providerDoc.specialty in ['rehab', 'physio', 'ortho', 'radiology', 'sports_medicine', 'pharmacist', 'psychologist']);
+    function teamListOk(list) {
+      return list is list && list.size() <= 8 &&
+        (list.size() < 1 || coachOk(list[0])) &&
+        (list.size() < 2 || coachOk(list[1])) &&
+        (list.size() < 3 || coachOk(list[2])) &&
+        (list.size() < 4 || coachOk(list[3])) &&
+        (list.size() < 5 || coachOk(list[4])) &&
+        (list.size() < 6 || coachOk(list[5])) &&
+        (list.size() < 7 || coachOk(list[6])) &&
+        (list.size() < 8 || coachOk(list[7]));
     }
 
-    match /clients/{email} {
-      allow read, write: if isCoach() || isOwner(email);
+    function onClient(addr) {
+      return isProvider() && (
+        resource.data.get('coachEmail', '') == email() ||
+        email() in resource.data.get('teamEmails', [])
+      );
     }
 
-    match /workouts/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isCoach();
+    function seesClient(addr) {
+      return isAdmin() || email() == addr || onClient(addr);
     }
 
-    match /rehab/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isCoach();
+    function ownerClientShape() {
+      return request.resource.data.get('accessOverride', {}) == resource.data.get('accessOverride', {})
+        && coachOk(request.resource.data.get('coachEmail', ''))
+        && teamListOk(request.resource.data.get('teamEmails', []));
     }
 
-    match /nutrition/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isCoach();
+    function pricePlan(data) {
+      return data.get('kind', '') == 'price' && !('ownerKind' in data);
     }
 
-    match /activity/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isOwner(email);
+    function planReader(data) {
+      return isAdmin()
+        || email() == data.get('clientEmail', '')
+        || email() == data.get('leadEmail', '')
+        || email() in data.get('viewers', []);
     }
 
-    // قياسات InBody وموعد القياس الجاي — العميل أو المدرب يقدروا يضيفوا/يعدّلوا
-    match /inbody/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isCoach() || isOwner(email);
+    match /clients/{addr} {
+      allow get: if seesClient(addr);
+      allow list: if isAdmin();
+      allow create: if (email() == addr && !request.resource.data.get('accessOverride', {}).get('blocked', false)
+          && request.resource.data.get('accessOverride', {}).get('until', '') == ''
+          && coachOk(request.resource.data.get('coachEmail', ''))
+          && teamListOk(request.resource.data.get('teamEmails', [])))
+        || isAdmin()
+        || (isProvider() && request.resource.data.get('coachEmail', '') == email());
+      allow update: if isAdmin()
+        || (email() == addr && ownerClientShape())
+        || (onClient(addr) && request.resource.data.get('accessOverride', {}) == resource.data.get('accessOverride', {}));
+      allow delete: if isAdmin() || email() == addr;
     }
 
-    // تقارير المتابعة الدورية (يومي/أسبوعي/شهري) من العميل لمدربه
-    match /checkins/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isCoach() || isOwner(email);
+    match /workouts/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || onClient(addr);
+    }
+    match /rehab/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || onClient(addr);
+    }
+    match /nutrition/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || onClient(addr);
+    }
+    match /physio/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || onClient(addr) || email() == addr;
+    }
+    match /activity/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr;
+    }
+    match /foodlog/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr;
+    }
+    match /progress/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr;
+    }
+    match /inbody/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr || onClient(addr);
+    }
+    match /checkins/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr || onClient(addr);
+    }
+    match /health/{addr} {
+      allow read: if seesClient(addr);
+      allow write: if isAdmin() || email() == addr;
     }
 
-    match /progress/{email} {
-      allow read:  if isSignedIn();
-      allow write: if isOwner(email);
+    // Personal programs live here, never in /plans.
+    match /seasonPlans/{id} {
+      allow read: if signedIn() && planReader(resource.data);
+      allow create, update: if isAdmin() || (isProvider() && request.resource.data.leadEmail == email())
+        || (isProvider() && request.resource.data.ownerKind == 'client' && onClient(request.resource.data.clientEmail));
+      allow delete: if isAdmin() || (isProvider() && resource.data.leadEmail == email());
     }
 
-    /*
-     * سجل أكل العميل — العميل هو اللي بيكتبه، والمدرب/المتخصص بيقراه
-     * عشان يتابع التزامه. محدش تاني بيقراه.
-     */
-    match /foodlog/{email} {
-      allow read:  if isCoach() || isOwner(email);
-      allow write: if isOwner(email);
+    // Prices only. A document with ownerKind is not a price and is not listed.
+    match /plans/{id} {
+      allow get: if isAdmin() || (signedIn() && pricePlan(resource.data)) || (signedIn() && planReader(resource.data));
+      allow list: if isAdmin() || (signedIn() && resource.data.kind == 'price');
+      allow write: if isAdmin() && request.resource.data.kind == 'price' && !('ownerKind' in request.resource.data);
     }
 
-    match /myExercises/{exerciseId} {
-      allow read:  if isSignedIn();
-      allow write: if isCoach();
+    match /providerPlans/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
     }
 
-    match /myFoods/{foodId} {
-      allow read:  if isSignedIn();
-      allow write: if isCoach();
+    match /providers/{addr} {
+      allow read: if signedIn();
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (email() == addr && isProvider()
+          && request.resource.data.get('isAdminTeam', false) == resource.data.get('isAdminTeam', false)
+          && request.resource.data.get('specialties', []).hasOnly(resource.data.get('specialties', []))
+          && request.resource.data.get('libraryAccess', {}) == resource.data.get('libraryAccess', {}));
+      allow delete: if isAdmin();
     }
 
-    // صور يرفعها أي مدرب/مختص لعناصر مكتبات التمارين/الأكل/التأهيل
-    // الجاهزة (exercise_<id> / food_<id> / rehab_<id>) — نفس صلاحيات
-    // myExercises/myFoods بالظبط
-    match /libraryImages/{itemId} {
-      allow read:  if isSignedIn();
-      allow write: if isCoach();
+    // Public cards. The id is pub_<hex>, never an email, and the body has no email.
+    match /providerPublic/{id} {
+      allow read: if id.matches('pub_[0-9a-f]+') && !resource.data.keys().hasAny(['email']);
+      allow create, update: if (isAdmin() || isProvider())
+        && id.matches('pub_[0-9a-f]+')
+        && !request.resource.data.keys().hasAny(['email']);
+      allow delete: if isAdmin() || isProvider();
     }
 
-    match /providers/{email} {
-      // جديد: القراءة بقت عامة (حتى من غير تسجيل دخول) عشان كروت
-      // "فريقك المتخصص" في الصفحة الرئيسية تقدر تعرض أسماء وتخصصات
-      // حقيقية قبل ما الزائر يسجّل — الحقول المعروضة (الاسم والتخصص)
-      // مش حساسة أصلًا وغرضها إنها تتعرض للعموم
-      allow read:  if true;
-      // isFullAdmin() (صاحب المنصة أو عضو فريق إداري) لازم يقدر يوقف/يمدّ
-      // وصول أي متخصص من لوحة التحكم، مش بس المتخصص نفسه. المتخصص
-      // نفسه (isOwner) يقدر يعدّل بياناته لكن مايقدرش يمنح نفسه
-      // isAdminTeam — لازم تفضل زي ما هي (أو false لو أول مرة)
-      // وكمان مايقدرش يعتمد تخصص لنفسه ولا يفتح مكتبة مقفولة عليه:
-      //  • specialties: يقدر يشيل منها بس (hasOnly = القائمة الجديدة
-      //    لازم تكون جزء من القديمة)، فالإضافة لازم تعدّي على صاحب
-      //    المنصة. طلب التخصص الجديد بيتكتب في pendingSpecialties وهي
-      //    مفتوحة له عادي
-      //  • libraryAccess: لازم تفضل زي ما هي بالظبط — فتح وقفل
-      //    المكتبات من صاحب المنصة بس
-      // المتخصص بيعدّل مستنده الموجود بس؛ إنشاء المستند من الأول
-      // بيعدّي على صاحب المنصة (الفرع الأول) زي ما هو
-      allow write: if isFullAdmin()
-        || (isOwner(email)
-            && exists(/databases/$(database)/documents/providers/$(email))
-            && request.resource.data.get('isAdminTeam', false) == resource.data.get('isAdminTeam', false)
-            && request.resource.data.get('specialties', []).hasOnly(resource.data.get('specialties', []))
-            && request.resource.data.get('libraryAccess', {}) == resource.data.get('libraryAccess', {}));
+    match /companies/{addr} {
+      allow get: if isAdmin() || email() == addr || (signedIn() && resource.data.get('active', false) == true);
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (email() == addr && request.resource.data.get('active', false) == resource.data.get('active', false));
+      allow delete: if isAdmin();
     }
 
-    // جديد: خطط الاشتراك والأسعار — أي حد مسجّل دخول يشوفها، وصاحب
-    // المنصة أو عضو الفريق الإداري (isFullAdmin) يقدر يعدّلها أو يضيف عروض
-    match /plans/{planId} {
-      allow read:  if isSignedIn();
-      allow write: if isFullAdmin();
+    match /companyProducts/{id} {
+      allow read: if signedIn() && (isAdmin() || isCompany() || resource.data.get('active', false) == true);
+      allow create: if isAdmin() || (isCompany() && request.resource.data.companyEmail == email());
+      allow update, delete: if isAdmin() || (isCompany() && resource.data.companyEmail == email());
     }
 
-    // جديد: بيانات استلام الدفع (فودافون كاش / إنستاباي / بنك) —
-    // صاحب المنصة أو عضو الفريق الإداري بس يعدّلها، وأي عميل مسجّل
-    // دخول يشوفها عشان يدفع
-    match /settings/{settingId} {
-      allow read:  if isSignedIn();
-      allow write: if isFullAdmin();
-    }
-
-    // جديد: الشات بين العميل وفريقه (مدرب/متخصص) والمساعد الذكي —
-    // مستند واحد لكل عميل فيه ملخص آخر رسالة، وتحته مجموعة فرعية
-    // للرسائل نفسها. أي عميل يشوف/يكتب في شاته هو بس، وأي متخصص
-    // (isCoach) يقدر يشوف ويرد على شات أي عميل
-    match /chats/{email} {
-      allow read, write: if isCoach() || isOwner(email);
-
-      match /messages/{messageId} {
-        allow read, write: if isCoach() || isOwner(email);
+    // Full class docs (may still hold a legacy members list) are for staff.
+    // Clients read classPublic, which must not carry emails.
+    match /classes/{id} {
+      allow read: if isAdmin() || isProvider();
+      allow write: if isAdmin() || isProvider();
+      match /members/{memberEmail} {
+        allow read: if isAdmin() || isProvider() || email() == memberEmail;
+        allow create: if email() == memberEmail || isAdmin() || isProvider();
+        allow delete: if email() == memberEmail || isAdmin() || isProvider();
       }
     }
 
-    match /classes/{classId} {
-      allow read:  if isSignedIn();
-      allow write: if isCoach();
-      // العميل يحجز مكانه أو يلغي حجزه بنفسه: يغيّر قائمة الأعضاء فقط،
-      // بإضافة بريده هو أو حذفه، والحجز لا يتجاوز عدد الأماكن إن وُجد
-      allow update: if isSignedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
-        && (
-          (
-            !(request.auth.token.email.lower() in resource.data.get('members', []))
-            && request.resource.data.members.size() == resource.data.get('members', []).size() + 1
-            && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().union([request.auth.token.email.lower()].toSet())
-            && (resource.data.get('capacity', 0) == 0 || request.resource.data.members.size() <= resource.data.get('capacity', 0))
-          ) || (
-            (request.auth.token.email.lower() in resource.data.get('members', []))
-            && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().difference([request.auth.token.email.lower()].toSet())
-          )
-        );
+    match /classPublic/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() || isProvider()
+        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount']));
+      allow delete: if isAdmin() || isProvider();
     }
 
-    // مواعيد الجلسات المتاحة للحجز (مساج، علاج طبيعي، تأهيل، كشف):
-    // المتخصص ينشئ مواعيده ويحذفها. العميل يرى المواعيد غير المحجوزة
-    // وموعده هو فقط، ويحجز موعدًا فارغًا باسمه أو يلغي حجزه هو
-    match /slots/{slotId} {
-      allow read: if isCoach()
-        || (isSignedIn() && (resource.data.bookedBy == '' || resource.data.bookedBy == request.auth.token.email.lower()));
-      allow create: if isCoach()
-        && request.resource.data.providerEmail == request.auth.token.email.lower()
-        && request.resource.data.bookedBy == '';
-      allow delete: if isFullAdmin()
-        || (isCoach() && resource.data.providerEmail == request.auth.token.email.lower());
-      allow update: if isFullAdmin()
-        || (isCoach() && resource.data.providerEmail == request.auth.token.email.lower()
-            && request.resource.data.providerEmail == resource.data.providerEmail)
-        || (isSignedIn()
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedBy', 'bookedName'])
-            && request.resource.data.bookedName is string
-            && request.resource.data.bookedName.size() <= 100
-            && ((resource.data.bookedBy == '' && request.resource.data.bookedBy == request.auth.token.email.lower())
-              || (resource.data.bookedBy == request.auth.token.email.lower() && request.resource.data.bookedBy == '')));
+    match /chats/{addr} {
+      allow read, write: if seesClient(addr);
+      match /messages/{mid} {
+        allow read, write: if seesClient(addr);
+      }
     }
 
-    match /injuryReports/{reportId} {
-      allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
-      allow create: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;
-      allow update: if isCoach();
+    match /dms/{id} {
+      allow read: if isAdmin() || email() == resource.data.clientEmail || email() == resource.data.providerEmail;
+      allow create: if email() == request.resource.data.clientEmail
+        && knownProvider(request.resource.data.providerEmail)
+        && id == email() + '__' + request.resource.data.providerEmail;
+      allow update: if isAdmin() || email() == resource.data.clientEmail || email() == resource.data.providerEmail;
+      allow delete: if isAdmin() || email() == resource.data.clientEmail || email() == resource.data.providerEmail;
+      match /messages/{mid} {
+        allow read, write: if isAdmin()
+          || email() == get(/databases/$(database)/documents/dms/$(id)).data.clientEmail
+          || email() == get(/databases/$(database)/documents/dms/$(id)).data.providerEmail;
+      }
     }
 
-    // جديد: ملاحظات استشارية حرة يكتبها متخصص عن عميل معيّن (للتخصصات
-    // اللي مالهاش برنامج تدريبي/تأهيلي/غذائي بيتحرر — زي الطبيب أو
-    // الصيدلي أو الأشعة أو النفسي أو المساج). معرّف المستند
-    // "clientEmail__providerEmail" يعني كل متخصص له ملاحظاته الخاصة
-    // عن نفس العميل. أي متخصص من الفريق (isCoach) يقدر يشوفها أو
-    // يشوف ملاحظات العميل اللي هو صاحبها، لكن التعديل/الإضافة بس
-    // لصاحب الملاحظة نفسه (المتخصص اللي كتبها)
-    match /consultNotes/{noteId} {
-      allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
-      allow create: if isCoach() && request.resource.data.providerEmail == request.auth.token.email;
-      allow update: if isCoach() && resource.data.providerEmail == request.auth.token.email;
+    match /notifications/{id} {
+      allow read: if isAdmin() || resource.data.to == email();
+      allow create: if signedIn() && request.resource.data.from == email() && request.resource.data.to is string && request.resource.data.to.size() < 160;
+      allow update: if isAdmin() || resource.data.to == email();
+      allow delete: if isAdmin() || resource.data.to == email();
     }
 
-    // جديد: طلبات استشارة يبعتها العميل لمتخصص من فريقه — العميل ينشئ
-    // طلبه هو بس ويشوف طلباته، وأي متخصص (isCoach) يشوف الطلبات ويحدّث
-    // حالتها لـ "تم الرد" لما يكتب ملاحظته. نفس منطق injuryReports بالظبط
-    match /consultRequests/{requestId} {
-      allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
-      allow create: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;
-      allow update: if isCoach();
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // قوالب التمرين اللي المدربين والمتخصصين بيحفظوها بنفسهم — أي مدرب
-    // يقرأ كل القوالب (فيستفيد من شغل باقي المتخصصين)، بس مايعدّلش ولا
-    // يمسح غير القالب اللي هو صاحبه. العميل مالوش دعوة بالمجموعة دي
-    match /myTemplates/{templateId} {
-      allow read:   if isCoach();
-      allow create: if isCoach() && request.resource.data.ownerEmail == request.auth.token.email;
-      allow update, delete: if isCoach() && resource.data.ownerEmail == request.auth.token.email;
+    match /settings/{id} {
+      allow read: if id == 'public' || (signedIn() && id == 'payment') || (signedIn() && id == 'tips') || isAdmin();
+      allow write: if isAdmin() && (id != 'public' || !request.resource.data.keys().hasAny(['url', 'secret']));
     }
 
-    match /providerReviews/{reviewId} {
-      allow read: if isSignedIn();
-      allow create, update: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;
+    match /publicStats/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
-    // المكتبة الطبية — يكتبها ويراجعها المتخصصين الطبيين بس،
-    // والعميل يشوف المقالات المعتمدة بس
-    match /medLibrary/{articleId} {
-      allow read:   if isSignedIn() && (resource.data.status == 'approved' || isMedicalProvider());
-      // isFullAdmin() مسموحله يحمّل محتوى مبدئي (مسودات) للمكتبة، لكن
-      // اللي يقدر يراجع/يعتمد المحتوى هو المتخصص الطبي بس (allow update)
-      allow create: if (isFullAdmin() || isMedicalProvider()) && request.resource.data.authorEmail == request.auth.token.email;
-      allow update: if isMedicalProvider();
+    match /leads/{id} {
+      allow create: if request.resource.data.email is string && request.resource.data.email.size() < 160;
+      allow read, update: if isAdmin();
     }
 
-    // جديد: الحجوزات — العميل بيطلب حجز مع المتخصص، والمتخصص (أو الكوتش)
-    // بيتابع حالة الحجز (مؤكد / تمت / ملغي). العميل يقدر بس يشوف/يلغي حجزه هو
-    match /bookings/{bookingId} {
-      allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
-      allow create: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;
-      allow update: if isCoach()
-        || (resource.data.clientEmail == request.auth.token.email
-            && request.resource.data.status == 'cancelled');
+    match /providerApplications/{id} {
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3
+        && request.resource.data.email.size() < 160;
+      allow read: if isAdmin() || (signedIn() && resource.data.email == email());
+      allow update: if isAdmin();
     }
 
-    // جديد: منتجات المتجر — أي حد مسجّل دخول يشوفها، والمدرب/صاحب المنصة
-    // بس يقدر يضيف/يعدّل/يمسح
-    match /storeProducts/{productId} {
-      allow read:  if isSignedIn();
-      allow write: if isCoach();
+    match /directory/{id} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow write: if isAdmin();
     }
 
-    // جديد: طلبات المتجر — العميل يشوف/ينشئ طلبه هو بس، والمدرب (isCoach)
-    // يشوف كل الطلبات ويحدّث حالتها (تأكيد / تسليم / إلغاء)
-    match /storeOrders/{orderId} {
-      allow read:   if isCoach() || resource.data.clientEmail == request.auth.token.email;
-      allow create: if isSignedIn() && request.resource.data.clientEmail == request.auth.token.email;
-      allow update: if isCoach();
+    match /directoryRequests/{id} {
+      allow create: if signedIn() && request.resource.data.ownerEmail == email() && request.resource.data.state == 'pending';
+      allow read: if isAdmin() || (signedIn() && resource.data.ownerEmail == email());
+      allow update: if isAdmin() || (signedIn() && resource.data.ownerEmail == email() && request.resource.data.state == 'pending');
+      allow delete: if isAdmin() || (signedIn() && resource.data.ownerEmail == email());
     }
 
-    // جديد: إحصائية عامة (عدد العملاء) بتتعرض في شريط الثقة بالصفحة
-    // الرئيسية — أي حد (حتى من غير تسجيل دخول) يقدر يقراها، وصاحب
-    // المنصة بس يقدر يحدّثها من لوحة التحكم
-    match /publicStats/{statId} {
-      allow read:  if true;
-      allow write: if isFullAdmin();
+    match /bookings/{id} {
+      allow read: if isAdmin() || resource.data.clientEmail == email() || (isProvider() && resource.data.providerEmail == email());
+      allow create: if signedIn() && request.resource.data.clientEmail == email() && request.resource.data.status == 'requested';
+      allow update: if isAdmin() || (isProvider() && resource.data.providerEmail == email())
+        || (resource.data.clientEmail == email() && request.resource.data.status == 'cancelled');
     }
 
-    // جديد: خطط اشتراك المتخصصين (كوتش/أخصائي) — ممكن تختلف السعر
-    // حسب التخصص. أي متخصص مسجّل دخول يشوف الخطط عشان يختار، وصاحب
-    // المنصة أو عضو الفريق الإداري بس يقدر يضيف/يعدّل/يمسح
-    match /providerPlans/{planId} {
-      allow read:  if isSignedIn();
-      allow write: if isFullAdmin();
+    match /slots/{id} {
+      allow read: if isAdmin() || isProvider() || (signedIn() && (resource.data.bookedBy == '' || resource.data.bookedBy == email()));
+      allow create: if isProvider() && request.resource.data.providerEmail == email() && request.resource.data.bookedBy == '';
+      allow delete: if isAdmin() || (isProvider() && resource.data.providerEmail == email());
+      allow update: if isAdmin() || (isProvider() && resource.data.providerEmail == email())
+        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedBy', 'bookedName'])
+          && ((resource.data.bookedBy == '' && request.resource.data.bookedBy == email())
+            || (resource.data.bookedBy == email() && request.resource.data.bookedBy == '')));
     }
 
-    // جديد: رسائل تواصل من زوار الصفحة الرئيسية قبل ما يسجّلوا — أي حد
-    // (حتى من غير تسجيل دخول) يقدر يبعت رسالة، وصاحب المنصة أو عضو
-    // الفريق الإداري بس يشوفها
-    match /leads/{leadId} {
-      allow create: if true;
-      // صاحب المنصة بيقرا الرسايل ويعلّمها "اتواصلت" أو "اتقبل كعميل"
-      allow read, update: if isFullAdmin();
+    match /storeProducts/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isProvider();
     }
 
-    // جديد: طلبات انضمام مدربين ومتخصصين من الصفحة الرئيسية — أي حد
-    // (حتى من غير تسجيل دخول) يقدر يقدّم طلب، وصاحب المنصة أو عضو
-    // الفريق الإداري بس يشوف الطلبات ويوافق/يرفض
-    match /providerApplications/{appId} {
-      allow create: if true;
-      allow read, update: if isFullAdmin();
+    match /storeOrders/{id} {
+      allow read: if isAdmin() || isProvider() || resource.data.clientEmail == email();
+      allow create: if signedIn() && request.resource.data.clientEmail == email()
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.reference is string
+        && request.resource.data.reference.size() > 0
+        && request.resource.data.reference.size() < 80
+        && request.resource.data.total is number;
+      allow update: if isAdmin() || isProvider();
     }
 
-    // جديد: قصص نجاح (صور قبل/بعد) للصفحة الرئيسية — الكوتش يشوف
-    // ويدير كل القصص (حتى المخفية)، وأي زائر تاني يشوف بس القصص
-    // المفعّلة واللي اتأكد إن العميل وافق على نشرها
-    match /successStories/{storyId} {
-      allow read:  if isCoach() || (resource.data.active == true && resource.data.consentConfirmed == true);
-      allow write: if isCoach();
+    match /complaints/{id} {
+      allow read: if isAdmin() || resource.data.clientEmail == email();
+      allow create: if signedIn() && request.resource.data.clientEmail == email();
+      allow update: if isAdmin();
+    }
+
+    match /chatReports/{id} {
+      allow create: if signedIn();
+      allow read, update: if isAdmin();
+    }
+
+    match /injuryReports/{id} {
+      allow read: if isAdmin() || resource.data.clientEmail == email() || (isProvider() && email() in resource.data.get('staff', []));
+      allow create: if signedIn() && request.resource.data.clientEmail == email();
+      allow update: if isAdmin() || isProvider();
+    }
+
+    match /consultRequests/{id} {
+      allow read: if isAdmin() || resource.data.clientEmail == email() || (isProvider() && resource.data.providerEmail == email());
+      allow create: if signedIn() && request.resource.data.clientEmail == email();
+      allow update: if isAdmin() || isProvider();
+    }
+
+    match /consultNotes/{id} {
+      allow read: if isAdmin() || resource.data.clientEmail == email() || isProvider();
+      allow create: if isProvider() && request.resource.data.providerEmail == email();
+      allow update: if isProvider() && resource.data.providerEmail == email();
+    }
+
+    match /myExercises/{id} {
+      allow read: if signedIn();
+      allow create, update: if isProvider() && !request.resource.data.get('notes', '').matches('.*@.*');
+      allow delete: if isAdmin() || isProvider();
+    }
+
+    match /myFoods/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isProvider();
+    }
+
+    match /libraryImages/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isProvider();
+    }
+
+    match /myTemplates/{id} {
+      allow read: if isProvider() || isAdmin();
+      allow create: if isProvider() && request.resource.data.ownerEmail == email();
+      allow update, delete: if isProvider() && resource.data.ownerEmail == email() || isAdmin();
+    }
+
+    match /medLibrary/{id} {
+      allow read: if signedIn() && (resource.data.status == 'approved' || isProvider());
+      allow create: if (isAdmin() || isProvider()) && request.resource.data.authorEmail == email();
+      allow update: if isProvider() || isAdmin();
+    }
+
+    match /providerReviews/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.clientEmail == email();
+    }
+
+    match /successStories/{id} {
+      allow read: if isAdmin() || isProvider() || (resource.data.active == true && resource.data.consentConfirmed == true);
+      allow write: if isAdmin() || isProvider();
+    }
+
+    match /squads/{id} {
+      allow read: if isAdmin() || (signedIn() && (
+        resource.data.coachEmail == email()
+        || email() in resource.data.get('members', [])
+        || email() in resource.data.get('staffEmails', [])
+      ));
+      allow create: if isAdmin() || (isProvider() && request.resource.data.coachEmail == email());
+      allow update, delete: if isAdmin() || (isProvider() && resource.data.coachEmail == email());
+      match /{sub}/{docId} {
+        allow read, write: if isAdmin() || isProvider()
+          || (signedIn() && email() in get(/databases/$(database)/documents/squads/$(id)).data.get('members', []));
+      }
+    }
+
+    match /friendships/{id} {
+      allow read: if signedIn() && email() in resource.data.get('members', []);
+      allow create: if signedIn() && email() in request.resource.data.get('members', []);
+      allow update, delete: if isAdmin() || (signedIn() && email() in resource.data.get('members', []));
+    }
+
+    match /cheers/{id} {
+      allow read: if signedIn() && (resource.data.to == email() || resource.data.from == email());
+      allow create: if signedIn() && request.resource.data.from == email();
+    }
+
+    match /stories/{id} {
+      allow read: if isAdmin() || resource.data.owner == email() || email() in resource.data.get('allow', []);
+      allow create: if signedIn() && request.resource.data.owner == email();
+      allow update, delete: if isAdmin() || resource.data.owner == email();
+    }
+
+    match /entries/{id} {
+      allow read: if isAdmin() || resource.data.email == email();
+      allow create: if signedIn() && request.resource.data.email == email();
+      allow update, delete: if isAdmin() || resource.data.email == email();
+    }
+
+    match /events/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin() || isProvider();
+      match /joins/{member} {
+        allow read: if signedIn();
+        allow write: if email() == member || isAdmin();
+      }
+    }
+
+    match /challenges/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /rewards/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /redemptions/{id} {
+      allow read: if isAdmin() || resource.data.email == email();
+      allow create: if signedIn() && request.resource.data.email == email();
+      allow update: if isAdmin();
+    }
+    match /reports/{id} {
+      allow create: if signedIn();
+      allow read, update: if isAdmin();
+    }
+    match /pushTokens/{id} {
+      allow read, write: if isAdmin() || id == email() || resource.data.email == email() || request.resource.data.email == email();
+    }
+    match /progressPhotos/{id} {
+      allow read: if isAdmin() || resource.data.email == email() || (isProvider() && resource.data.email != null && onClient(resource.data.email));
+      allow create: if signedIn() && request.resource.data.email == email();
+      allow delete: if isAdmin() || resource.data.email == email();
+    }
+    match /rehabPhotos/{id} {
+      allow read, write: if isAdmin() || isProvider() || resource.data.email == email();
     }
   }
 }

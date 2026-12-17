@@ -370,6 +370,27 @@
     <button type="button" id="show-signup-btn" class="link" data-t="show_signup">مستخدم جديد؟ اعمل حساب</button>
   </div>
 
+  <div class="card hidden" id="role-wait-screen">
+    <h2 id="role-wait-title">Request under review</h2>
+    <p id="role-wait-body"></p>
+    <div id="role-change-form" class="hidden">
+      <label class="auth-label" for="role-change-kind">Account</label>
+      <select id="role-change-kind">
+        <option value="coach">Specialist — coach</option>
+        <option value="nutritionist">Specialist — nutrition</option>
+        <option value="physio">Specialist — physio</option>
+        <option value="company_gym">Company — gym</option>
+        <option value="company_club">Company — club</option>
+        <option value="company_store">Company — store</option>
+      </select>
+      <label class="auth-label" for="role-change-name">Name</label>
+      <input id="role-change-name" maxlength="120">
+      <button type="button" id="role-change-send">Send request</button>
+      <p class="message" id="role-change-msg"></p>
+    </div>
+    <button type="button" id="role-wait-continue" class="secondary">Continue as a client</button>
+  </div>
+
   <div class="card hidden" id="signup-screen">
     <button type="button" id="signup-back-welcome-btn" class="link" data-t="back_to_welcome">‹ الرئيسية</button>
     <div class="auth-eyebrow" aria-hidden="true">ADAM</div>
@@ -1305,6 +1326,7 @@
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
     <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">هل لديك شكوى؟ أخبرنا ›</button>
+    <button type="button" class="secondary" id="open-role-change-btn">Change account type</button>
     <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>

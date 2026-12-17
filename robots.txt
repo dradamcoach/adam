@@ -1,5 +1,8 @@
 # TODO (owner): if the public site is not served at https://adamxfit.com, change the Sitemap line to match the live domain.
 User-agent: *
 Allow: /
+Disallow: /beta/
+Disallow: /adam-v6
+Disallow: /adam-notifications/
 
 Sitemap: https://adamxfit.com/sitemap.xml

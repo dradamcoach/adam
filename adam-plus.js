@@ -68,7 +68,17 @@ const real = {
   },
   async loadPlus(email) { const db = await this.db(); const F = this._F; const s = await F.getDoc(F.doc(db, 'checkins', email)); return (s.exists() && s.data().plus) || null; },
   async savePlus(email, plus) { const db = await this.db(); const F = this._F; await F.setDoc(F.doc(db, 'checkins', email), { plus: plus }, { merge: true }); },
-  async providers() { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.collection(db, 'providerPublic')); return s.docs.map((d) => Object.assign({ email: d.id }, d.data())).filter((p) => p.name); },
+  async providers() {
+    const db = await this.db(); const F = this._F;
+    const me = await this.email();
+    const name = me ? 'providers' : 'providerPublic';
+    const s = await F.getDocs(F.collection(db, name));
+    return s.docs.map((d) => {
+      const row = Object.assign({ publicId: d.id }, d.data());
+      row.email = name === 'providers' ? d.id : (String(d.id).indexOf('@') === -1 ? '' : d.id);
+      return row;
+    }).filter((p) => p.name);
+  },
   async listEvents() {
     const db = await this.db(); const F = this._F;
     const s = await F.getDocs(F.collection(db, 'events'));
@@ -2457,6 +2467,7 @@ function progDetail(el, pr) {
 /* ================================================================ سؤال اليوم (نافذة أول الدخول) */
 export async function quickCheck() {
   if (document.getElementById('ap-qc')) return;
+  if (document.body.classList.contains('tour-open')) return;
   try { if (sessionStorage.getItem('adam-qc-dismissed') === stamp()) return; } catch (e) { /* تجاهل */ }
   await loadState();
   if (!EMAIL) return;

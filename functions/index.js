@@ -18,6 +18,7 @@
  */
 
 const { onDocumentCreated } = require('firebase-functions/v2/firestore');
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const { logger } = require('firebase-functions');
 const admin = require('firebase-admin');
@@ -69,6 +70,12 @@ exports.onChatMessageCreated = onDocumentCreated(
     secrets: [OPENAI_API_KEY]
   },
   async function (event) {
+    // Off unless the owner sets settings/server.aiTrigger = true.
+    // The screen uses the callable aiReply instead, so this does not
+    // double-charge OpenAI by default.
+    const cfg = await db.collection('settings').doc('server').get();
+    if (!cfg.exists || cfg.get('aiTrigger') !== true) return;
+
     const snapshot = event.data;
     if (!snapshot) return;
 
@@ -154,3 +161,62 @@ exports.onChatMessageCreated = onDocumentCreated(
     }, { merge: true });
   }
 );
+
+function requireUser(request) {
+  if (!request.auth || !request.auth.token || !request.auth.token.email) {
+    throw new HttpsError('unauthenticated', 'Sign in required');
+  }
+  return request.auth.token.email.toLowerCase();
+}
+
+exports.aiReply = onCall({ secrets: [OPENAI_API_KEY] }, async function (request) {
+  const email = requireUser(request);
+  const asked = String((request.data && request.data.clientEmail) || email).toLowerCase();
+  if (asked !== email) throw new HttpsError('permission-denied', 'Own chat only');
+  const text = String((request.data && request.data.text) || '').slice(0, 2000);
+  if (!text) throw new HttpsError('invalid-argument', 'Empty message');
+  let key = '';
+  try { key = OPENAI_API_KEY.value(); } catch (error) { key = ''; }
+  if (!key) throw new HttpsError('failed-precondition', 'AI key is not set');
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({
+      model: OPENAI_MODEL,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: text }
+      ],
+      max_tokens: 300,
+      temperature: 0.6
+    })
+  });
+  if (!response.ok) throw new HttpsError('internal', 'AI request failed');
+  const data = await response.json();
+  const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim();
+  return { reply: reply };
+});
+
+exports.uploadUserFile = onCall(async function (request) {
+  const email = requireUser(request);
+  const client = String((request.data && request.data.client) || email).toLowerCase();
+  if (client !== email) throw new HttpsError('permission-denied', 'Own files only');
+  const mime = String((request.data && request.data.mime) || '');
+  if (!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf|audio\/)/.test(mime)) {
+    throw new HttpsError('invalid-argument', 'File type not allowed');
+  }
+  const b64 = String((request.data && request.data.data) || '');
+  const buf = Buffer.from(b64, 'base64');
+  if (!buf.length || buf.length > 8 * 1024 * 1024) throw new HttpsError('invalid-argument', 'File size');
+  const path = 'clients/' + email + '/files/' + Date.now() + '-' + String((request.data && request.data.name) || 'file').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 80);
+  await admin.storage().bucket().file(path).save(buf, { contentType: mime, resumable: false });
+  return { storagePath: path, name: request.data.name || 'file', mime: mime, size: buf.length };
+});
+
+exports.getUserFile = onCall(async function (request) {
+  const email = requireUser(request);
+  const path = String((request.data && request.data.storagePath) || '');
+  if (path.indexOf('clients/' + email + '/') !== 0) throw new HttpsError('permission-denied', 'Own files only');
+  const [buf] = await admin.storage().bucket().file(path).download();
+  return { data: buf.toString('base64'), mime: 'application/octet-stream' };
+});

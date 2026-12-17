@@ -71,7 +71,7 @@ body::before {
 
 h1 {
   font-size: 40px;
-  letter-spacing: 9px;
+  letter-spacing: 0;
   margin: 4px 0 2px;
   background: linear-gradient(100deg, #eafff3 0%, #5ef59c 38%, #2ee07a 55%, #38bdf8 100%);
   -webkit-background-clip: text;
@@ -474,7 +474,7 @@ body.tour-open { overflow: hidden; }
 }
 
 /* جوه البرنامج الهيدر بيصغر عشان المساحة تروح للمحتوى */
-body.on-client > h1 { font-size: 30px; letter-spacing: 7px; margin-top: 2px; }
+body.on-client > h1 { font-size: 30px; letter-spacing: 0; margin-top: 2px; }
 body.on-client > p { display: none; }
 
 @media (prefers-reduced-motion: reduce) {

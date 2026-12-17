@@ -1,0 +1,38 @@
+rules_version = '2';
+// Profile and upload files. Legacy data-URL photos stay in Firestore until
+// each account saves a new photo. Do not run a production migration from here.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function email() {
+      return request.auth.token.email.lower();
+    }
+    function isImage() {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+    function isFile() {
+      return request.resource.size < 15 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*|application/pdf|audio/.*');
+    }
+
+    match /users/{uid}/{path=**} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid && isImage();
+    }
+
+    match /clients/{addr}/{path=**} {
+      allow read: if signedIn() && (email() == addr
+        || firestore.get(/databases/(default)/documents/clients/$(addr)).data.coachEmail == email()
+        || email() in firestore.get(/databases/(default)/documents/clients/$(addr)).data.get('teamEmails', []));
+      allow write: if signedIn() && email() == addr && isFile();
+    }
+
+    match /providers/{addr}/{path=**} {
+      allow read: if true;
+      allow write: if signedIn() && email() == addr && isImage();
+    }
+  }
+}

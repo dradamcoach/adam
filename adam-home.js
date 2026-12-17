@@ -305,7 +305,7 @@
       var A = await import(FB_APP), F = await import(FB_FS);
       var db = F.getFirestore(A.getApp());
       var snap = await F.getDocs(F.collection(db, 'providerPublic'));
-      state.list = snap.docs.map(function (d) { var x = d.data(); x.email = d.id; return x; })
+      state.list = snap.docs.map(function (d) { var x = d.data(); x.publicId = d.id; x.email = String(d.id).indexOf('@') === -1 ? '' : d.id; return x; })
         .filter(function (p) { return p.name; }).slice(0, 60);
       state.loaded = true;
     } catch (e) { /* مفيش متخصصين = القسم مايظهرش */ }
@@ -327,6 +327,8 @@
     var intake = document.getElementById('client-intake-screen');
     if (intake && intake.offsetParent !== null) return;
     if (document.body.classList.contains('sheet-open') || document.body.classList.contains('focus-open')) return;
+    if (document.body.classList.contains('tour-open')) return;
+    try { if (localStorage.getItem('adam-tour-client-v1') !== '1') return; } catch (e) { return; }
     /* لو قفل «سؤال اليوم» النهارده مايرجعش تاني لحد بكرة */
     if (qcClosedToday()) { qcDone = true; return; }
     qcDone = true;
