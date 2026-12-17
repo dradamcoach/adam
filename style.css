@@ -10518,3 +10518,6 @@ body.sheet-open { overflow: hidden; }
   width: 96px;
   height: 96px;
 }
+img.icon-photo {
+  object-fit: contain;
+}
