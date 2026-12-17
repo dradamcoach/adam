@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="account-type.css?v=5">
   <link rel="stylesheet" href="adam-home.css?v=12">
@@ -222,6 +222,7 @@
     <section class="adam-up" id="adam-book-public" aria-labelledby="adam-book-heading">
       <p class="adam-kicker adam-i18n" data-ar="المواعيد" data-en="Appointments">المواعيد</p>
       <h2 id="adam-book-heading" class="welcome-section-title adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
+      <img class="adam-slot" data-adam-slot="booking" src="assets/v6/landing/role2-training.png" width="96" height="96" alt="شخصية ADAM مع ساعة التدريب" data-alt-en="ADAM character with a training stopwatch" decoding="async">
       <div id="adam-book-mount-public"></div>
     </section>
 
@@ -827,6 +828,7 @@
 
     <div class="ob-head">
       <div class="auth-eyebrow">ADAM</div>
+      <img class="adam-slot" data-adam-slot="onboarding" src="assets/v6/adam-avatar.jpg" width="96" height="96" alt="شخصية ADAM" data-alt-en="ADAM character" decoding="async">
       <h2 data-t="onboarding_title">بيانات بسيطة عنك</h2>
       <p class="ob-lead" id="ob-lead" data-t="ob_lead">دقيقتان فقط، وسيبني فريقك برنامجك عليها</p>
       <div class="ob-progress">
@@ -1379,6 +1381,7 @@
 
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
   <div class="card hidden" id="load-error-screen">
+    <img class="adam-slot" data-adam-slot="offline" src="assets/v6/adam-avatar.jpg" width="96" height="96" alt="شخصية ADAM" data-alt-en="ADAM character" decoding="async">
     <h2 data-t="load_error_title">تعذّر تحميل بياناتك الآن</h2>
     <p class="hint-text" data-t="load_error_text">فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.</p>
     <button type="button" id="load-error-retry" data-t="load_error_retry">حاول مرة أخرى</button>
@@ -2235,6 +2238,7 @@
       </section>
       <section class="adam-up adam-inapp" id="adam-book-client" aria-labelledby="adam-book-client-heading">
         <h2 id="adam-book-client-heading" class="adam-h adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
+        <img class="adam-slot" data-adam-slot="booking" src="assets/v6/landing/role2-training.png" width="96" height="96" alt="شخصية ADAM مع ساعة التدريب" data-alt-en="ADAM character with a training stopwatch" decoding="async" loading="lazy">
         <div id="adam-book-mount-client"></div>
       </section>
       <!-- حلقات ADAM: تمرين · أكل · ماية + السلسلة والمستوى -->
@@ -2941,6 +2945,7 @@
     </div>
   </div>
 
+  <script src="assets/adam/manifest.js?v=1"></script>
   <script type="module" src="app.js?v=93"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
