@@ -10513,3 +10513,8 @@ body.sheet-open { overflow: hidden; }
   border-radius: 20px;
   margin: 0 auto 12px;
 }
+.empty-art .adam-empty-photo,
+.state-fig .adam-empty-photo {
+  width: 96px;
+  height: 96px;
+}

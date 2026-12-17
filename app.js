@@ -8287,7 +8287,29 @@ onAuthStateChanged(auth, async function (user) {
 });
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
-function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
+function adamEmptyImg() {
+  var map = window.ADAM_CHARACTER || {};
+  if (!map.empty) return null;
+  var img = document.createElement('img');
+  img.className = 'adam-slot adam-empty-photo';
+  img.src = map.empty;
+  img.width = 96;
+  img.height = 96;
+  img.alt = '';
+  img.decoding = 'async';
+  img.loading = 'lazy';
+  img.setAttribute('data-adam-slot', 'empty');
+  return img;
+}
+function addFig(parent, name) {
+  const d = document.createElement('div');
+  d.className = 'state-art state-fig';
+  parent.appendChild(d);
+  var photo = adamEmptyImg();
+  if (photo) d.appendChild(photo);
+  else adamFigure(d, name);
+  return d;
+}
 const ADAM_ART = { barbell: 1, kettlebell: 1, scale: 1, stopwatch: 1, shoe: 1, pulse: 1, plate: 1, pitch: 1, firstaid: 1, trophy: 1 };
 function adamFigure(host, name) {
   if (ADAM_ART[name]) {
@@ -8308,7 +8330,12 @@ function showEmptyArt(anchorEl, name, id) {
     anchorEl.parentNode.insertBefore(h, anchorEl);
   }
   h.classList.remove('hidden');
-  if (!h.getAttribute('data-on')) { h.setAttribute('data-on', '1'); adamFigure(h, name); }
+  if (!h.getAttribute('data-on')) {
+    h.setAttribute('data-on', '1');
+    var photo = adamEmptyImg();
+    if (photo) h.appendChild(photo);
+    else adamFigure(h, name);
+  }
 }
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
