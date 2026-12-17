@@ -13643,6 +13643,13 @@ function iconSvg(key, cls) {
     img.src = UI_ADAM_CHAR[key] ? 'adam-icons/' + UI_ADAM_CHAR[key] + '.webp' : 'icons/' + UI_ICON_PHOTO[key] + '.webp';
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
     img.setAttribute('aria-hidden', 'true');
+    /* If an Adam drawing is missing, use the older icons/ set. Buttons keep their text label. */
+    img.addEventListener('error', function () {
+      if (UI_ADAM_CHAR[key] && img.getAttribute('data-icon-fallback') !== '1' && UI_ICON_PHOTO[key]) {
+        img.setAttribute('data-icon-fallback', '1');
+        img.src = 'icons/' + UI_ICON_PHOTO[key] + '.webp';
+      }
+    });
     return img;
   }
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
