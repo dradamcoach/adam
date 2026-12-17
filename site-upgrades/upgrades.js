@@ -143,6 +143,30 @@
     return '';
   }
 
+  function setMeta() {
+    var ar = lang() !== 'en';
+    if (document.body && document.getElementById('adam-coach-public')) {
+      document.title = ar
+        ? 'ADAM — تدريب وتأهيل وتغذية رياضية'
+        : 'ADAM — Training, rehab and nutrition';
+      var desc = ar
+        ? 'ADAM (adamxfit.com) — منصة تدريب وتغذية وتأهيل رياضي. برنامج من متخصص، مكتبة تمارين متحركة، وحجز مواعيد.'
+        : 'ADAM (adamxfit.com) — training, nutrition, and sports rehab. A program from a real specialist, a motion exercise library, and appointment booking.';
+      var description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', desc);
+      var ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', document.title);
+      var ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', desc);
+      document.documentElement.lang = ar ? 'ar' : 'en';
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      var jump = document.querySelector('.adam-jump');
+      if (jump) jump.setAttribute('aria-label', ar ? 'أقسام الصفحة' : 'On this page');
+      var foot = document.querySelector('.adam-foot nav');
+      if (foot) foot.setAttribute('aria-label', ar ? 'صفحات ADAM' : 'ADAM pages');
+    }
+  }
+
   function translateStatic() {
     document.querySelectorAll('.adam-i18n').forEach(function (node) {
       var ar = node.getAttribute('data-ar');
@@ -177,13 +201,13 @@
     var incomplete = base.placeholder !== false || !(base.nameAr || base.nameEn);
     if (!live && incomplete) {
       var badge = el('div', 'adam-badge');
-      badge.textContent = L('بيانات المدرب بانتظار الإكمال', 'Coach profile waiting to be filled in');
+      badge.textContent = L('ملف المدرب', 'Coach profile');
       copy.appendChild(badge);
     }
     var name = el('h3', 'adam-coach-name');
     var liveName = live && live.name && !looksLikeEmail(live.name) ? live.name : '';
     var configName = pick(base, 'name');
-    name.textContent = liveName || configName || L('اسم المدرب', 'Coach name');
+    name.textContent = liveName || configName || L('مدربك', 'Your coach');
     copy.appendChild(name);
     var role = el('p', 'adam-coach-role');
     role.textContent = pick(base, 'role') || L('مدرب اللياقة', 'Fitness coach');
@@ -200,7 +224,7 @@
       copy.appendChild(bioNode);
     } else if (!live) {
       var bioWait = el('p', 'adam-coach-bio');
-      bioWait.textContent = L('نبذة قصيرة عن المدرب تُكتب في ملف بيانات المدرب.', 'A short coach bio is added in the coach profile file.');
+      bioWait.textContent = L('الاسم والصورة والنبذة تظهر هنا فور إضافتها.', 'Name, photo, and bio appear here once they are added.');
       copy.appendChild(bioWait);
     }
     card.appendChild(copy);
@@ -218,7 +242,7 @@
       starNode.className += ' is-empty';
       starNode.textContent = '☆☆☆☆☆';
       starNode.setAttribute('aria-hidden', 'true');
-      ratingText.textContent = L('لم يُضف تقييم حقيقي بعد', 'No real rating has been added yet');
+      ratingText.textContent = L('التقييم يظهر بعد مراجعات حقيقية', 'Rating appears after real reviews');
     }
     rating.appendChild(starNode);
     rating.appendChild(ratingText);
@@ -241,9 +265,7 @@
     });
     if (!filled.length) {
       var empty = el('span', 'adam-chip is-empty');
-      empty.textContent = live
-        ? L('لا توجد مؤهلات مسجّلة بعد', 'No credentials on file yet')
-        : L('أضف الشهادات في ملف بيانات المدرب', 'Add credentials in the coach profile file');
+      empty.textContent = L('المؤهلات تُعرض هنا', 'Credentials appear here');
       chips.appendChild(empty);
     } else {
       filled.forEach(function (text) {
@@ -274,7 +296,7 @@
     var mount = document.getElementById(mountId);
     if (!mount) return;
     clear(mount);
-    var grid = el('div', 'adam-video-grid');
+    var grid = el('div', mountId === 'adam-video-mount-lib' ? 'adam-video-grid adam-rail' : 'adam-video-grid');
     (window.ADAM_VIDEO_CATALOG || []).forEach(function (item) {
       if (!item || !item.media) return;
       var card = el('article', 'adam-vcard');
@@ -324,13 +346,15 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     var sheet = el('div', 'adam-player-sheet');
+    var bar = el('div', 'adam-player-bar');
     var close = el('button', 'adam-player-x');
     close.type = 'button';
     close.id = 'adam-player-close';
     close.textContent = '×';
     close.setAttribute('aria-label', L('إغلاق', 'Close'));
     close.addEventListener('click', closePlayer);
-    sheet.appendChild(close);
+    bar.appendChild(close);
+    sheet.appendChild(bar);
     sheet.appendChild(el('div', 'adam-player-media'));
     var title = el('h3');
     title.id = 'adam-player-title';
@@ -436,7 +460,7 @@
     host.appendChild(head);
 
     var grid = el('div', 'adam-days');
-    L('ح ن ث ر خ ج س', 'Su Mo Tu We Th Fr Sa').split(' ').forEach(function (name) {
+    (lang() === 'en' ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت']).forEach(function (name) {
       var dow = el('div', 'adam-dow');
       dow.textContent = name;
       grid.appendChild(dow);
@@ -448,7 +472,7 @@
     for (var day = 1; day <= count; day++) {
       var dd = day < 10 ? '0' + day : String(day);
       var iso = state.ym + '-' + dd;
-      var button = el('button', 'adam-day' + (state.iso === iso ? ' adam-on' : ''));
+      var button = el('button', 'adam-day' + (iso === today ? ' adam-today' : '') + (state.iso === iso ? ' adam-on' : ''));
       button.type = 'button';
       button.textContent = String(day);
       button.setAttribute('aria-pressed', state.iso === iso ? 'true' : 'false');
@@ -518,8 +542,8 @@
     if (cfg.placeholder !== false) {
       var note = el('p', 'adam-note');
       note.textContent = L(
-        'المواعيد أدناه مثال قابل للتعديل، والإرسال لا يعمل حتى تُضبط الوجهة (واتساب أو بريد أو Calendly أو تقويم Google) في ملف الحجز.',
-        'The hours below are an editable example. Sending stays off until a WhatsApp number, email, Calendly link, or Google Calendar link is set in the booking file.'
+        'اختر اليوم والوقت. إرسال الطلب يُفعَّل عندما تُربط وجهة الحجز (واتساب أو بريد أو Calendly أو تقويم Google).',
+        'Choose a day and time. Sending turns on once a WhatsApp number, email, Calendly link, or Google Calendar link is connected.'
       );
       mount.appendChild(note);
     }
@@ -586,7 +610,7 @@
       var text = requestText(state);
       var dest = destination(text);
       if (!dest) {
-        status.textContent = L('الوجهة غير مضبوطة بعد. انسخ الطلب وأرسله بنفسك، أو أكمل ملف الحجز.', 'No destination is configured yet. Copy the request, or finish the booking file.');
+        status.textContent = L('نُسخ الطلب. وجهة الإرسال لم تُربط بعد، فيمكنك إرساله بنفسك.', 'Request copied. A send destination is not connected yet, so you can send it yourself.');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(function () {});
         }
@@ -653,15 +677,15 @@
       var card = el('article', 'adam-story');
       if (story.placeholder !== false) {
         var badge = el('div', 'adam-badge');
-        badge.textContent = L('نموذج فارغ ' + (index + 1) + ' — ليست نتيجة حقيقية', 'Empty template ' + (index + 1) + ' — not a real result');
+        badge.textContent = L('بانتظار قصة بموافقة صاحبها', 'Awaiting a consented story');
         card.appendChild(badge);
       }
       var title = el('h3');
-      title.textContent = pick(story, 'name') || L('اسم العميل', 'Client name');
+      title.textContent = pick(story, 'name') || L('العميل', 'Client');
       card.appendChild(title);
       var meta = el('p', 'adam-meta');
-      var duration = pick(story, 'duration') || L('المدة', 'Duration');
-      var result = pick(story, 'result') || L('النتيجة', 'Result');
+      var duration = pick(story, 'duration') || L('المدة تُضاف هنا', 'Duration goes here');
+      var result = pick(story, 'result') || L('النتيجة تُضاف هنا', 'Result goes here');
       meta.textContent = duration + ' · ' + result;
       card.appendChild(meta);
       var pair = el('div', 'adam-pair');
@@ -684,7 +708,7 @@
       });
       card.appendChild(pair);
       var quote = el('p', 'adam-quote');
-      quote.textContent = pick(story, 'quote') || L('اقتباس العميل يُكتب هنا بعد موافقته.', 'The client quote goes here after they agree to publish it.');
+      quote.textContent = pick(story, 'quote') || L('الاقتباس يُنشر بعد موافقة صاحبه.', 'The quote is published after the person agrees.');
       card.appendChild(quote);
       grid.appendChild(card);
     });
@@ -723,9 +747,11 @@
   function renderAll() {
     try {
       translateStatic();
+      setMeta();
       renderCoach('adam-coach-public-mount', 'public');
       renderCoach('adam-coach-client-mount', 'client');
       renderCoach('adam-coach-team-mount', 'team');
+      renderCoach('adam-coach-pick-mount', 'public');
       renderVideos('adam-video-mount');
       renderVideos('adam-video-mount-lib');
       renderPublicBooking('adam-book-mount-public');

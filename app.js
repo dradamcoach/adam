@@ -6395,8 +6395,16 @@ Object.keys(DRILL_EQUIPMENT).forEach(function (key) {
 });
 
 
-/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته */
-let lang = localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته.
+   ?lang=ar أو ?lang=en يثبت اللغة (لروابط hreflang). */
+let lang = (function () {
+  const fromQuery = (location.search.match(/[?&]lang=(ar|en)\b/) || [])[1];
+  if (fromQuery) {
+    try { localStorage.setItem('adam-lang', fromQuery); } catch (e) { /* private mode */ }
+    return fromQuery;
+  }
+  return localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+})();
 
 function t(key) {
   return (TEXT[lang] && TEXT[lang][key]) || key;
@@ -13532,7 +13540,7 @@ window.__adamFb = {
 let brandModP = null;
 function brandCall(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
-  if (!brandModP) brandModP = import('./adam-brand.js?v=3');
+  if (!brandModP) brandModP = import('./adam-brand.js?v=4');
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 
@@ -37300,7 +37308,8 @@ function paintNotifBell(screen) {
   }
   bell.classList.toggle('has-unread', n > 0);
   // الرقم كمان في عنوان الصفحة وعلى أيقونة التطبيق لو متثبّت
-  document.title = n ? ('(' + n + ') ADAM') : 'ADAM';
+  const pageTitle = lang === 'ar' ? 'ADAM — تدريب وتأهيل وتغذية رياضية' : 'ADAM — Training, rehab and nutrition';
+  document.title = n ? '(' + n + ') ' + pageTitle : pageTitle;
   try {
     if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
     else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});

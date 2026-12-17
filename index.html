@@ -6,6 +6,9 @@
   <title>ADAM — تدريب وتأهيل وتغذية رياضية | Training, rehab and nutrition</title>
   <meta name="description" content="ADAM (adamxfit.com) — منصة تدريب وتغذية وتأهيل رياضي. برنامج من متخصص، مكتبة تمارين متحركة، وحجز مواعيد. ابدأ مجانًا.">
   <link rel="canonical" href="https://adamxfit.com/">
+  <link rel="alternate" hreflang="ar" href="https://adamxfit.com/?lang=ar">
+  <link rel="alternate" hreflang="en" href="https://adamxfit.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://adamxfit.com/">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ADAM">
@@ -49,11 +52,11 @@
   <link rel="stylesheet" href="adam-auth.css?v=5">
   <link rel="stylesheet" href="adam-responsive.css?v=2">
   <link rel="stylesheet" href="adam-fit.css?v=1">
-  <link rel="stylesheet" href="site-upgrades/upgrades.css">
+  <link rel="stylesheet" href="site-upgrades/upgrades.css?v=2">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=92">
+  <link rel="modulepreload" href="app.js?v=93">
   <link rel="modulepreload" href="library/exercise-levels.js">
   <link rel="modulepreload" href="library/db-names-ar.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
@@ -141,6 +144,14 @@
         <span class="hero2-trust-item"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.6 9.6 17.4 19.5 6.8"></polyline></svg><span data-t="hero2_trust_3">محتوى مراجَع علميًا</span></span>
       </div>
     </div>
+
+    <nav class="adam-jump" aria-label="أقسام الصفحة">
+      <a class="adam-i18n" data-ar="المدرب" data-en="Coach" href="#adam-coach-public">المدرب</a>
+      <a class="adam-i18n" data-ar="التمارين" data-en="Exercises" href="#adam-video-section">التمارين</a>
+      <a class="adam-i18n" data-ar="الحجز" data-en="Book" href="#adam-book-public">الحجز</a>
+      <a class="adam-i18n" data-ar="القصص" data-en="Stories" href="#adam-stories-section">القصص</a>
+      <a class="adam-i18n" data-ar="البحث" data-en="Research" href="#adam-articles-section">البحث</a>
+    </nav>
 
     <section class="adam-up" id="adam-coach-public" aria-labelledby="adam-coach-heading">
       <p class="adam-kicker adam-i18n" data-ar="المدرب" data-en="The coach">المدرب</p>
@@ -323,6 +334,15 @@
         <button type="button" id="welcome-login-btn" class="link" data-t="welcome_login_link">سجّل دخول</button>
       </p>
     </div>
+
+    <footer class="adam-foot">
+      <nav aria-label="صفحات ADAM">
+        <a class="adam-i18n" data-ar="المقالات" data-en="Articles" href="articles.html">المقالات</a>
+        <a class="adam-i18n" data-ar="الخصوصية" data-en="Privacy" href="privacy.html">الخصوصية</a>
+        <a class="adam-i18n" data-ar="الشروط" data-en="Terms" href="terms.html">الشروط</a>
+        <a class="adam-i18n" data-ar="الدعم" data-en="Support" href="support.html">الدعم</a>
+      </nav>
+    </footer>
   </div>
 
   <!-- ============ الشريط السفلي: أربع أزرار زي الأبليكيشن ============ -->
@@ -1051,6 +1071,10 @@
     <div class="auth-eyebrow">ADAM</div>
     <h2 data-t="team_title">اختر فريقك</h2>
     <p class="or" data-t="team_hint">اضغط على أي متخصص تحب العمل معه، ويمكنك تغيير اختيارك في أي وقت لاحقًا</p>
+    <section class="adam-up" id="adam-coach-pick" aria-labelledby="adam-coach-pick-heading">
+      <h3 id="adam-coach-pick-heading" class="adam-h adam-i18n" data-ar="مدرب المنصة" data-en="Lead coach">مدرب المنصة</h3>
+      <div id="adam-coach-pick-mount"></div>
+    </section>
 
     <input id="team-search" type="search" data-t-ph="team_search_ph">
     <div class="team-near-row"><button type="button" class="secondary btn-ic" id="team-near-btn"><span class="glyph-slot" data-glyph="pin"></span><span data-t="near_btn">رتّب بالأقرب ليا</span></button><span class="hint-text" id="team-near-msg"></span></div>
@@ -2187,10 +2211,10 @@
         <h2 id="adam-coach-client-heading" class="adam-h adam-i18n" data-ar="مدربك" data-en="Your coach">مدربك</h2>
         <div id="adam-coach-client-mount"></div>
       </section>
-      <details class="adam-book-details adam-up">
-        <summary class="adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</summary>
+      <section class="adam-up adam-inapp" id="adam-book-client" aria-labelledby="adam-book-client-heading">
+        <h2 id="adam-book-client-heading" class="adam-h adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
         <div id="adam-book-mount-client"></div>
-      </details>
+      </section>
       <!-- حلقات ADAM: تمرين · أكل · ماية + السلسلة والمستوى -->
       <div class="first4 hidden" id="first4-card"></div>
       <div class="push-compat hidden" id="push-compat-home"></div>
@@ -2220,6 +2244,7 @@
       <div class="home-extra-links">
         <button type="button" class="link tour-replay" id="tour-replay-client"><span class="glyph-slot" data-glyph="compass"></span><span data-t="tour_replay">جولة سريعة في البرنامج</span></button>
         <a class="feedback-link" id="feedback-link" href="https://forms.gle/WBHT9jmdH14nnj756" target="_blank" rel="noopener"><span class="glyph-slot" data-glyph="mail"></span><span data-t="feedback_btn">أرسل رأيك في ADAM</span></a>
+        <a class="feedback-link adam-i18n" data-ar="مختصرات علمية" data-en="Research briefings" href="articles.html">مختصرات علمية</a>
       </div>
     </div>
 
@@ -2894,7 +2919,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=92"></script>
+  <script type="module" src="app.js?v=93"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
@@ -2912,12 +2937,12 @@
   <script src="adam-health-sync.js?v=2" defer></script>
   <script type="module" src="adam-scan.js?v=6"></script>
   <script type="module" src="adam-gympass.js?v=1"></script>
-  <script src="site-upgrades/coach-profile.js" defer></script>
-  <script src="site-upgrades/stories-data.js" defer></script>
-  <script src="site-upgrades/booking-config.js" defer></script>
-  <script src="site-upgrades/video-catalog.js" defer></script>
-  <script src="site-upgrades/articles-data.js" defer></script>
-  <script src="site-upgrades/upgrades.js" defer></script>
+  <script src="site-upgrades/coach-profile.js?v=2" defer></script>
+  <script src="site-upgrades/stories-data.js?v=2" defer></script>
+  <script src="site-upgrades/booking-config.js?v=2" defer></script>
+  <script src="site-upgrades/video-catalog.js?v=2" defer></script>
+  <script src="site-upgrades/articles-data.js?v=2" defer></script>
+  <script src="site-upgrades/upgrades.js?v=2" defer></script>
   <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
   <div id="boot-splash" role="status" aria-label="ADAM">

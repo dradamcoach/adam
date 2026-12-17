@@ -6,6 +6,9 @@
   <title>أدلة موجزة في التدريب | ADAM</title>
   <meta name="description" content="مقالتان قصيرتان من ADAM عن حجم تدريب المقاومة والبروتين، مع مراجع منشورة يمكن الرجوع إليها. معلومات عامة وليست برنامجًا شخصيًا.">
   <link rel="canonical" href="https://adamxfit.com/articles.html">
+  <link rel="alternate" hreflang="ar" href="https://adamxfit.com/articles.html?lang=ar">
+  <link rel="alternate" hreflang="en" href="https://adamxfit.com/articles.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://adamxfit.com/articles.html">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ADAM">
@@ -56,6 +59,12 @@
   <button type="button" class="adam-lang" id="article-lang">EN</button>
   <main class="card adam-article-page adam-up">
     <p><a href="index.html">ADAM</a></p>
+    <nav class="adam-jump" aria-label="صفحات ADAM">
+      <a href="index.html">ADAM</a>
+      <a class="adam-i18n" data-ar="الخصوصية" data-en="Privacy" href="privacy.html">الخصوصية</a>
+      <a class="adam-i18n" data-ar="الشروط" data-en="Terms" href="terms.html">الشروط</a>
+      <a class="adam-i18n" data-ar="الدعم" data-en="Support" href="support.html">الدعم</a>
+    </nav>
     <h1 class="adam-i18n" data-ar="أدلة موجزة في التدريب" data-en="Short briefings on training">أدلة موجزة في التدريب</h1>
     <p class="adam-note" data-lang="ar">هذه الصفحات معلومات عامة مبنية على مصادر منشورة. ليست تشخيصًا ولا برنامجًا شخصيًا، ولا تغني عن مدرب أو طبيب يعرف حالتك.</p>
     <p class="adam-note" data-lang="en" hidden>These pages are general notes based on published sources. They are not a diagnosis or a personal program, and they do not replace a coach or clinician who knows your situation.</p>
@@ -111,7 +120,8 @@
   <script>
     (function () {
       var button = document.getElementById('article-lang');
-      var english = false;
+      var query = (location.search.match(/[?&]lang=(ar|en)\b/) || [])[1];
+      var english = query ? query === 'en' : false;
       function paint() {
         document.documentElement.lang = english ? 'en' : 'ar';
         document.documentElement.dir = english ? 'ltr' : 'rtl';
