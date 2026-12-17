@@ -40,6 +40,7 @@ import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
+import { EXTRA_EXERCISES } from './library/exercise-extras.js';
 import { fushaAlt } from './library/ar-fusha.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
@@ -6758,7 +6759,10 @@ function matchLibraryExercise(englishName) {
   let best = null;
   let bestScore = 0;
 
-  EXERCISE_LIBRARY.forEach(function (exercise) {
+  /* بنطابق على المكتبة كلها (libraryData) مش على المكتبة الأساسية بس — البحث كان
+     محصور في exercise-library.js + الدريلات، فأي تمرين في الفهرس الموسّع أو في
+     قوالب التأهيل كان بيقع من المطابقة ويرجع صف بإيده من غير صورة. */
+  (libraryData || EXERCISE_LIBRARY).forEach(function (exercise) {
     const enName = (exercise.name && exercise.name.en) ? exercise.name.en : '';
     if (!enName) return;
     const candidate = normaliseName(enName);
@@ -10958,12 +10962,25 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
     return;
   }
 
+  /*
+   * المكتبة بقت محلية ومفيش فيها حقل images، فالمطابقة القديمة بـ findLibraryImage
+   * كانت بترجع فاضي دايمًا — يعني تمارين قالب التأهيل كانت بتتضاف من غير أي صورة.
+   * دلوقتي بنربط كل تمرين بصفه في المكتبة بالاسم الإنجليزي وناخد منه صورته
+   * (نفس libMediaUrl اللي بتستخدمها كروت المكتبة والبرنامج) ومعرّفه.
+   */
+  await ensureExtraLibrary();
   let matched = 0;
   template.phases.forEach(function (phase, phaseIndex) {
     phase.exercises.forEach(function (source, exIndex) {
-      const image = findLibraryImage(source.name.en);
-      if (image) {
-        coachRehab.phases[phaseIndex].exercises[exIndex].image = image;
+      const en = source.name && source.name.en;
+      const entry = en ? matchLibraryExercise(en) : null;
+      if (!entry) return;
+      const item = coachRehab.phases[phaseIndex].exercises[exIndex];
+      item.libId = entry.id;
+      const media = libMediaUrl(entry);
+      if (media) {
+        item.imageUrl = media;
+        item.image = '';
         matched++;
       }
     });
@@ -38317,7 +38334,8 @@ function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
   extraLibPromise = import('./library/exercises-index.js?v=f9').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
-    extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
+    // + التمارين اللي عندهم فن ADAM جاهز في media-adam وكانوا برّه المكتبة
+    extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow).concat(EXTRA_EXERCISES.map(expandIndexRow));
     trDict = null;
     // التمارين القديمة ممكن تكون اتجهّزت قبل ما رسومها توصل
     EXERCISE_LIBRARY.forEach(function (ex) { delete ex._media; delete ex._prepped; });
