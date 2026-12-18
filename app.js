@@ -8180,7 +8180,7 @@ async function wipeOwnAccount(email) {
   await killSub('inbody', 'scans');
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
   for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
-    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
+    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { if (!(n === 'reminders' && e && e.code === 'permission-denied')) failed++; } // reminders: القواعد بتمنع قراءتها، زي rehabPhotos
   }
   /* صور التأهيل: لو القاعدة لسه ماتنشرتش القراءة بتترفض والمستند أصلًا مايقدرش يكون اتكتب — ده مش فشل */
   try { const sn = await getDoc(doc(db, 'rehabPhotos', email)); if (sn.exists()) await kill(doc(db, 'rehabPhotos', email)); }
