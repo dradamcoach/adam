@@ -5,6 +5,8 @@
  * أُنشئ هذا الملف آليًا من library/exercises-unified.js، فلا تعدّله يدويًا.
  */
 export const EXERCISE_WEBP = {
+"ex_box_jump":"media-adam/adamclip_ex_box_jump.webp",
+"dr_toes_to_bar":"media-adam/adamclip_dr_toes_to_bar.webp",
 "ad_10_m_sprint_test":"gifs/10-m-sprint-test.webp",
 "ad_180_degree_cut":"gifs/180-degree-cut.webp",
 "ad_1rm_estimation_protocol":"gifs/1rm-estimation-protocol.webp",
@@ -1717,7 +1719,7 @@ export const EXERCISE_WEBP = {
 "db_zottman_preacher_curl":"gifs/dumbbell-zottman-preacher-curl.webp",
 "ad_bess_stance_test":"media-adam/ad_bess_stance_test.webp",
 "ad_shoulder_cars":"media-adam/ad_shoulder_cars.webp",
-"dr_box_jump":"media-adam/dr_box_jump.webp",
+"dr_box_jump":"media-adam/adamclip_dr_box_jump.webp",
 "dr_cone_box":"media-adam/dr_cone_box.webp",
 "dr_cone_zigzag":"media-adam/dr_cone_zigzag.webp",
 "dr_discs_react":"media-adam/dr_discs_react.webp",
@@ -1740,7 +1742,7 @@ export const EXERCISE_WEBP = {
 "dr_trk_triple_jump_hops":"media-adam/dr_trk_triple_jump_hops.webp",
 "ek_dumbbell_raise":"media-adam/ek_dumbbell_raise.webp",
 "ek_push_ups_close_and_wide_hand_versions":"media-adam/ek_push_ups_close_and_wide_hand_versions__close.webp",
-"rt_box_jump":"media-adam/rt_box_jump.webp",
+"rt_box_jump":"media-adam/adamclip_rt_box_jump.webp",
 "rt_daily_desk_mobility_routine":"media-adam/rt_daily_desk_mobility_routine.webp",
 "rt_daily_mobility_routine":"media-adam/rt_daily_mobility_routine.webp",
 "rt_dumbbell_forearm_rotation":"media-adam/rt_dumbbell_forearm_rotation.webp",
@@ -1761,7 +1763,7 @@ export const EXERCISE_WEBP = {
 "rt_side_lying_hip_adduction":"media-adam/rt_side_lying_hip_adduction.webp",
 "rt_sitting_break_routine":"media-adam/rt_sitting_break_routine.webp",
 "rt_slow_light_dumbbell_curl_3_4_s_lowering":"media-adam/rt_slow_light_dumbbell_curl_3_4_s_lowering.webp",
-"rt_split_squat":"media-adam/rt_split_squat.webp",
+"rt_split_squat":"media-adam/adamclip_rt_split_squat.webp",
 "rt_step_up_down":"media-adam/rt_step_up_down.webp",
 "rt_suitcase_carry":"media-adam/rt_suitcase_carry.webp",
 "rt_upper_back_strengthening":"media-adam/rt_upper_back_strengthening.webp",
