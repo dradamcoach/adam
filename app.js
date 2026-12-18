@@ -6396,8 +6396,16 @@ Object.keys(DRILL_EQUIPMENT).forEach(function (key) {
 });
 
 
-/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته */
-let lang = localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته.
+   ?lang=ar أو ?lang=en يثبت اللغة (لروابط hreflang). */
+let lang = (function () {
+  const fromQuery = (location.search.match(/[?&]lang=(ar|en)\b/) || [])[1];
+  if (fromQuery) {
+    try { localStorage.setItem('adam-lang', fromQuery); } catch (e) { /* private mode */ }
+    return fromQuery;
+  }
+  return localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+})();
 
 function t(key) {
   return (TEXT[lang] && TEXT[lang][key]) || key;
@@ -12662,6 +12670,18 @@ let libShown = LIB_PAGE;
 
 function resetLibPage() { libShown = LIB_PAGE; }
 
+function exCueLine(exercise) {
+  const raw = exercise && exercise.howTo;
+  let text = '';
+  if (!raw) return '';
+  if (typeof raw === 'string') text = raw;
+  else if (Array.isArray(raw)) text = String(raw[0] || '');
+  else if (typeof raw === 'object') text = (lang === 'en' ? (raw.en || raw.ar) : (raw.ar || raw.en)) || '';
+  text = String(text).replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+  return text.length > 140 ? text.slice(0, 137) + '…' : text;
+}
+
 function renderLibrary() {
   if (!libraryData) return;
 
@@ -12719,9 +12739,19 @@ function renderLibrary() {
     if (src) {
       const image = document.createElement('img');
       image.src = src;
-      image.alt = '';
+      image.alt = exerciseLibName(exercise);
+      image.decoding = 'async';
       image.loading = 'lazy';
       shot.appendChild(image);
+      if (String(src).indexOf('gifs/') !== -1) {
+        shot.classList.add('ex-motion');
+        const play = document.createElement('span');
+        play.className = 'ex-play';
+        play.tabIndex = 0;
+        play.setAttribute('role', 'button');
+        play.setAttribute('aria-label', (lang === 'ar' ? 'عرض ' : 'Play ') + exerciseLibName(exercise));
+        shot.appendChild(play);
+      }
       if (!libPhoto && exercise._media && !exercise._webp) shot.classList.add('drawn');
       if (!libPhoto && exercise._frames === 2) {
         const badge = document.createElement('span');
@@ -12774,6 +12804,13 @@ function renderLibrary() {
 
     body.appendChild(name);
     body.appendChild(meta);
+    const cueText = exCueLine(exercise);
+    if (cueText) {
+      const cue = document.createElement('p');
+      cue.className = 'ex-cue';
+      cue.textContent = cueText;
+      body.appendChild(cue);
+    }
 
     if (exercise.level) {
       const lvl = document.createElement('div');
@@ -13520,7 +13557,7 @@ window.__adamFb = {
 let brandModP = null;
 function brandCall(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
-  if (!brandModP) brandModP = import('./adam-brand.js?v=3');
+  if (!brandModP) brandModP = import('./adam-brand.js?v=4');
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 
@@ -17374,9 +17411,13 @@ async function loadClientConsultTeam() {
       email: member.email,
       specialty: (provider.specialty || member.specialty),
       name: provider.name || fallbackName,
-      photo: provider.photo || ''
+      photo: provider.photo || '',
+      bio: provider.bio || provider.bioAr || provider.bioEn || '',
+      certifications: provider.certifications || ''
     };
   });
+  const liveCoach = clientConsultTeam.filter(function (member) { return member.specialty === 'coach'; })[0];
+  if (liveCoach) document.dispatchEvent(new CustomEvent('adam-coach-live', { detail: liveCoach }));
 }
 
 function fillClientConsultProviders() {
@@ -25933,7 +25974,7 @@ async function loadWelcomeStories() {
     const beforeBox = document.createElement('div');
     const beforeImg = document.createElement('img');
     beforeImg.src = story.beforeImage;
-    beforeImg.alt = '';
+    beforeImg.alt = t('story_before_label') + (story.caption ? ' — ' + story.caption : '');
     beforeBox.appendChild(beforeImg);
     const beforeLabel = document.createElement('div');
     beforeLabel.className = 'story-image-label';
@@ -25944,7 +25985,7 @@ async function loadWelcomeStories() {
     const afterBox = document.createElement('div');
     const afterImg = document.createElement('img');
     afterImg.src = story.afterImage;
-    afterImg.alt = '';
+    afterImg.alt = t('story_after_label') + (story.caption ? ' — ' + story.caption : '');
     afterBox.appendChild(afterImg);
     const afterLabel = document.createElement('div');
     afterLabel.className = 'story-image-label';
@@ -34218,7 +34259,7 @@ async function loadTeamView() {
       if (provider.photo) {
         const photo = document.createElement('img');
         photo.src = provider.photo;
-        photo.alt = '';
+        photo.alt = shownName || specialtyName(specialty, lang);
         photo.className = 'team-member-photo';
         head.appendChild(photo);
       } else {
@@ -34265,6 +34306,17 @@ async function loadTeamView() {
       if (workTeam) card.appendChild(workTeam);
 
       const stats = ratingStatsFor(providerEmail);
+      if (specialty === 'coach') {
+        document.dispatchEvent(new CustomEvent('adam-coach-live', { detail: {
+          name: shownName || '',
+          photo: provider.photo || '',
+          bio: (typeof providerBioText === 'function' ? providerBioText(provider) : '') || '',
+          certifications: provider.certifications || '',
+          ratingAvg: stats.avg,
+          ratingCount: stats.count,
+          email: providerEmail
+        } }));
+      }
       const statsRow = document.createElement('div');
       statsRow.className = 'stars-display';
       statsRow.innerHTML = starsDisplayMarkup(stats.avg, stats.count);
@@ -34421,7 +34473,14 @@ async function loadTeamView() {
         const dateInput = document.createElement('input');
         dateInput.type = 'date';
         dateInput.placeholder = t('booking_date_ph');
+        const timeInput = document.createElement('input');
+        timeInput.type = 'hidden';
+        timeInput.setAttribute('data-adam-time', '');
+        const calHost = document.createElement('div');
+        calHost.className = 'adam-book-inline';
+        bookingForm.appendChild(calHost);
         bookingForm.appendChild(dateInput);
+        bookingForm.appendChild(timeInput);
 
         const noteInput = document.createElement('textarea');
         noteInput.rows = 2;
@@ -34449,6 +34508,10 @@ async function loadTeamView() {
           bookingMessage.textContent = t('saving');
           try {
             const id = 'booking_' + Date.now();
+            const pickedTime = timeInput.value || '';
+            const noteBits = [];
+            if (pickedTime) noteBits.push((lang === 'ar' ? 'الوقت: ' : 'Time: ') + pickedTime);
+            if (noteInput.value.trim()) noteBits.push(noteInput.value.trim());
             await setDoc(doc(db, 'bookings', id), {
               clientEmail: clientEmail,
               clientName: clientName,
@@ -34456,7 +34519,8 @@ async function loadTeamView() {
               specialty: specialty,
               sessionType: typeSelect.value,
               date: dateInput.value,
-              note: noteInput.value.trim(),
+              time: pickedTime,
+              note: noteBits.join(' — '),
               status: 'requested',
               createdAt: new Date().toISOString()
             });
@@ -37261,7 +37325,8 @@ function paintNotifBell(screen) {
   }
   bell.classList.toggle('has-unread', n > 0);
   // الرقم كمان في عنوان الصفحة وعلى أيقونة التطبيق لو متثبّت
-  document.title = n ? ('(' + n + ') ADAM') : 'ADAM';
+  const pageTitle = lang === 'ar' ? 'ADAM — تدريب وتأهيل وتغذية رياضية' : 'ADAM — Training, rehab and nutrition';
+  document.title = n ? '(' + n + ') ' + pageTitle : pageTitle;
   try {
     if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
     else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});

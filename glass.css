@@ -1664,7 +1664,8 @@ img.sq-zoomable { cursor: zoom-in; }
   body.on-welcome #welcome-screen > .welcome-audience-section,
   body.on-welcome #welcome-screen > .welcome-faq-section,
   body.on-welcome #welcome-screen > .welcome-lead-section,
-  body.on-welcome #welcome-screen > .welcome-provider-apply-section { grid-column: span 1; align-self: stretch; }
+  body.on-welcome #welcome-screen > .welcome-provider-apply-section,
+  body.on-welcome #welcome-screen > .adam-span-1 { grid-column: span 1; align-self: stretch; }
   body.on-welcome .hero2 { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 72px; padding: 14px 0 6px; }
   body.on-welcome .hero2 > .hero2-title { font-size: 50px; line-height: 1.22; letter-spacing: -1px; margin-bottom: 16px; text-wrap: balance; }
   body.on-welcome .hero2 > .hero2-sub { font-size: 19px; line-height: 1.8; max-width: 520px; margin-bottom: 26px; }
