@@ -253,7 +253,7 @@ function amOpen(opts) {
   host.amPill = setPill;
   host.amRestore = restore;
   host.amClose = shut;
-  host.querySelector('.am-min').addEventListener('click', () => {
+  const minimize = forceFloat => {
     host.classList.add('am-min');
     if (pill) return;
     pill = amEl('div', 'am-pill edge-dock', '<span class="am-pill-label dock-detail">' + amL('تحليل الفيديو', 'Video analysis') + '</span>');
@@ -265,12 +265,14 @@ function amOpen(opts) {
     close.addEventListener('click', shut);
     pill.append(resume, close);
     const local = document.querySelector('#training-video-entry');
-    const onTraining = local && local.getClientRects().length;
+    const onTraining = !forceFloat && local && local.getClientRects().length;
     (onTraining ? local : document.getElementById('site-mode-status')).appendChild(pill);
     window.ADAM_DOCK?.register(pill, 'analysis');
     setPill(status);
     resume.focus({preventScroll:true});
-  });
+  };
+  host.amMinimize = minimize;
+  host.querySelector('.am-min').addEventListener('click', () => minimize(false));
   host.querySelector('.am-x').addEventListener('click', shut);
   host.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   ['pointerdown', 'touchstart', 'click'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
@@ -865,4 +867,12 @@ function amInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
 
-window.ADAM_ANALYSIS = { close: () => document.querySelector('.am-host')?.amClose(), open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate, report: amReport, wire: amWire };
+window.ADAM_ANALYSIS = { close: opts => {
+    const host = document.querySelector('.am-host');
+    if (!host) return;
+    /* لو التحليل شغال فعلًا، التنقّل بيصغّره بدل ما يضيّع الشغل */
+    const run = host.querySelector('.am-run');
+    const running = !!(run && !run.hidden && !host.amCanceled);
+    if (opts && opts.soft && running) { host.amMinimize(true); return; }
+    host.amClose();
+  }, open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate, report: amReport, wire: amWire };

@@ -121,6 +121,24 @@ body.on-client #client-screen { padding-bottom: 16px; }
 #training-video-entry .am-ex-entry { justify-content: center; gap: 8px; min-height: 44px; }
 #training-video-entry .am-ex-entry .ui-icon { width: 20px; height: 20px; object-fit: contain; }
 #focus-mini.edge-dock:not([data-dock-edge]):not(.dock-dragging) { position: relative; inset: auto; width: 100%; }
+/* بره تبويب التمرين: المصغّر يفضل ظاهر فوق المحتوى وفوق شريط التنقل */
+body > #focus-mini.edge-dock:not([data-dock-edge]):not(.dock-dragging) {
+  position: fixed;
+  z-index: 90;
+  inset: auto auto calc(var(--appbar-space, 0px) + 12px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  width: min(calc(100vw - 24px), 420px);
+  justify-content: space-between;
+}
+body > #focus-mini.edge-dock[data-dock-edge],
+body > #focus-mini.edge-dock.dock-dragging {
+  inset: auto;
+  left: var(--dock-x, 0px);
+  top: var(--dock-y, 0px);
+  transform: none;
+  width: auto;
+}
 #focus-mini.edge-dock .fx-mini-go { white-space: normal; }
 
 /* Progress */

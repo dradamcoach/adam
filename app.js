@@ -7832,7 +7832,7 @@ function showScreen(screen) {
   if (accountPauseEmail && auth.currentUser && screen.id !== 'account-paused-screen') screen = document.getElementById('account-paused-screen');
   const shownId = (screen && screen.id) || '';
   if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
-  if (shownId && shownId !== lastShownScreenId && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close();
+  if (shownId && shownId !== lastShownScreenId && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close({ soft: true });
   if (shownId) lastShownScreenId = shownId;
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
@@ -13461,7 +13461,7 @@ const finishButton = document.getElementById('finish');
 const resetButton = document.getElementById('reset');
 
 function setClientMode(mode) {
-  if (mode !== clientMode && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close();
+  if (mode !== clientMode && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close({ soft: true });
   clientMode = mode;
   clientHomePanel.classList.toggle('hidden', mode !== 'home');
   clientTraining.classList.toggle('hidden', mode !== 'training');
@@ -13487,6 +13487,7 @@ function setClientMode(mode) {
   ensureOwnLinks();
   paintAppbar();
   if (!clientScreen.classList.contains('hidden')) navRecord(clientScreen, mode);
+  fxMiniSync();
   window.scrollTo(0, 0);
 }
 
@@ -19834,6 +19835,22 @@ function fxHideMini() {
   fx.mini = false;
   const m = document.getElementById('focus-mini');
   if (m) m.classList.add('hidden');
+  fxMiniSync();
+}
+
+/* المصغّر لازم يفضل مع العميل وهو بيتنقل بين التابات: جوه كارت التمرين
+   في تبويب التمرين، وطاير فوق المحتوى في باقي التابات. */
+function fxMiniSync() {
+  const mini = document.getElementById('focus-mini');
+  if (!mini) return;
+  const onTraining = !!(clientTraining && !clientTraining.classList.contains('hidden'));
+  if (fx.mini && !onTraining) {
+    if (mini.parentElement !== document.body) document.body.appendChild(mini);
+  } else if (mini.parentElement === document.body) {
+    const card = document.getElementById('sess-card');
+    if (card) card.appendChild(mini);
+  }
+  window.ADAM_DOCK?.refresh();
 }
 
 function fxMinimize() {
@@ -19845,6 +19862,7 @@ function fxMinimize() {
   fxPaintMini();
   const mini = document.getElementById('focus-mini');
   mini.classList.remove('hidden');
+  fxMiniSync();
   window.ADAM_DOCK?.register(mini, 'workout');
   window.ADAM_DOCK?.refresh();
 }

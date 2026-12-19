@@ -18,6 +18,25 @@
   function store(key, p) {
     try { if (p) localStorage.setItem(prefix + key, JSON.stringify(p)); else localStorage.removeItem(prefix + key); } catch (_) {}
   }
+  /* نفس حساب المدى اللي layout() بيستخدمه — عشان النسبة تتخزن على نفس
+     المسافة اللي هتتحسب بيها، والشريط ميتزحزحش لحظة ما نسيب. */
+  function rangeFor(el, edge) {
+    const vw = root.clientWidth, vh = window.innerHeight;
+    const appbar = document.getElementById('client-appbar');
+    const ab = appbar && !appbar.classList.contains('hidden') && appbar.getBoundingClientRect();
+    const below = ab && ab.height > 0 ? Math.max(0, vh - ab.top) : 0;
+    const css = getComputedStyle(document.body);
+    const safe = name => Number.parseFloat(css.getPropertyValue('--resolved-safe-' + name)) || 0;
+    const surface = name => Number.parseFloat(css.getPropertyValue('--occupied-' + name)) || 0;
+    const box = el.getBoundingClientRect();
+    const w = box.width, h = box.height;
+    const side = edge === 'left' || edge === 'right';
+    const near = (side ? safe('top') + surface('top') : safe('left')) + 6;
+    const far = side
+      ? Math.max(near, vh - Math.max(below, safe('bottom')) - surface('bottom') - h - 8)
+      : Math.max(near, vw - safe('right') - w - 6);
+    return { edge: edge, near: near, far: far, side: side };
+  }
   function layout() {
     pending = 0;
     if (!document.body) return;
@@ -47,6 +66,7 @@
       const near = (side ? safe('top') + surface.top : safe('left')) + 6;
       const far = side ? Math.max(near, vh - Math.max(below, safe('bottom')) - surface.bottom - h - 8) : Math.max(near, vw - safe('right') - w - 6);
       const size = side ? h : w;
+      entry.range = { edge: p.edge, near: near, far: far };
       let along = near + p.offset * (far - near);
       for (const [from, to] of occupied[p.edge]) {
         if (along + size + 6 <= from || along >= to + 6) continue;
@@ -105,14 +125,33 @@
     function finish(ev, save) {
       const p = entry.pointer;
       entry.pointer = null;
+      /* بنقيس مكان العنصر وهو لسه في وضع السحب — بعد ما نشيل الكلاس بيرجع
+         لمكانه الطبيعي في الصفحة والقياس يبقى غلط */
+      const box = p && p.moved && save ? el.getBoundingClientRect() : null;
       el.classList.remove('dock-dragging');
-      if (!p || !p.moved || !save) { refresh(); return; }
+      if (!box) { refresh(); return; }
       const vw = root.clientWidth, vh = innerHeight;
-      const x = bound(ev.clientX, 0, vw), y = bound(ev.clientY, 0, vh);
-      const d = [x, vw - x, y, vh - y];
+      const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+      const d = [cx, vw - cx, cy, vh - cy];
       const edge = edges[d.indexOf(Math.min(...d))];
       const side = edge === 'left' || edge === 'right';
-      commit({edge, offset: side ? y / vh : x / vw});
+      const g = rangeFor(el, edge);
+      const span = g.far - g.near;
+      const pos = side ? box.top : box.left;
+      const offset = span > 1 ? bound((pos - g.near) / span, 0, 1) : 0.5;
+      commit({ edge: edge, offset: offset });
+      /* شكل الحافة بيغيّر عرض/طول العنصر، فبنعيد ضبط النسبة على المكان
+         اللي المستخدم سابه فيه بالظبط */
+      requestAnimationFrame(() => {
+        const g2 = entry.range && entry.range.edge === edge ? entry.range : rangeFor(el, edge);
+        const span2 = g2.far - g2.near;
+        if (span2 <= 1) return;
+        const want = bound((pos - g2.near) / span2, 0, 1);
+        if (Math.abs(want - offset) < 0.002) return;
+        entry.position = { edge: edge, offset: want };
+        store(key, entry.position);
+        refresh();
+      });
     }
     handle.addEventListener('pointerup', e => finish(e, true));
     handle.addEventListener('pointercancel', e => finish(e, false));
@@ -122,7 +161,9 @@
     if (observer) observer.observe(el);
     refresh();
   }
+  const queued = (window.ADAM_DOCK && Array.isArray(window.ADAM_DOCK._queue)) ? window.ADAM_DOCK._queue.slice() : [];
   window.ADAM_DOCK = { register, refresh };
+  queued.forEach(item => { if (item) register(item[0], item[1]); });
   window.addEventListener('resize', refresh, {passive:true});
   if (window.visualViewport) window.visualViewport.addEventListener('resize', refresh, {passive:true});
   function start() {
