@@ -82,8 +82,8 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-detail-head b{font-size:15px;font-weight:800}
 .am-tbl tbody tr{cursor:pointer}
 /* قص شريط الاسم الإنجليزي المطبوع في أعلى صور المكتبة */
-.am-tile{overflow:hidden}
-.am-tile img{width:100%;height:136%!important;object-fit:cover!important;object-position:center 64%!important;margin-top:-17%!important;display:block}
+.am-tile{overflow:hidden;position:relative}
+.am-tile img{width:100%;height:100%!important;object-fit:cover!important;object-position:center 62%!important;margin:0!important;display:block;transform:scale(1.12);transform-origin:center 60%}
 /* الأوفرلاي على الفيديو */
 .am-vid{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;background:#0A0E0C}
 .am-vid video{display:block;width:100%;height:auto;border-radius:12px}
@@ -104,3 +104,4 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-st{white-space:nowrap;padding:0 6px;text-align:center}
 .am-sheet{padding-bottom:10px}
 .am-body{padding-bottom:14px}
+.am-cancel{margin-top:8px;font:inherit;font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#EAF2EC;cursor:pointer}
