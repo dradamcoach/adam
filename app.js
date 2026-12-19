@@ -20142,8 +20142,8 @@ function buildRestBox(box) {
   plus.textContent = t('rest_add15');
   plus.addEventListener('click', function () {
     if (!restTimer) return;
-    restTimer.left += 15; restTimer.total += 15; restTimer.said10 = false;
-    paintRestTimer();
+    restTimer.endAt += 15000; restTimer.total += 15; restTimer.said10 = false;
+    tickRestTimer();
   });
   const skip = document.createElement('button');
   skip.type = 'button';
@@ -20159,24 +20159,49 @@ function startRestTimer(exercise, setsLeft) {
   const box = document.getElementById('focus-rest');
   if (!box) return;
   const sec = parseRestSeconds(exercise && exercise.rest) || REST_DEFAULT_SEC;
-  restTimer = { total: sec, left: sec, interval: 0, said10: sec <= 12 };
+  /* الوقت يُحسب من ساعة الجهاز (endAt) لا بعدّ الثواني، لأن المتصفح يبطّئ
+     العدّاد عندما تُغلق الشاشة أو يذهب التطبيق إلى الخلفية */
+  restTimer = { total: sec, left: sec, endAt: Date.now() + sec * 1000, interval: 0, said10: sec <= 12 };
   buildRestBox(box);
   box.classList.remove('hidden');
   paintRestTimer();
   sayCue(setsLeft === 1 ? t('rest_cue_start_1') : fill('rest_cue_start', { n: setsLeft }), false);
-  restTimer.interval = setInterval(function () {
-    if (!restTimer) return;
-    restTimer.left -= 1;
-    if (!restTimer.said10 && restTimer.left === 10) { restTimer.said10 = true; sayCue(t('rest_cue_10'), false); }
-    if (restTimer.left <= 0) {
-      sayCue(t('rest_cue_go'), true);
-      try { if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch (e) { /* تجاهل */ }
-      stopRestTimer();
-      return;
-    }
-    paintRestTimer();
-  }, 1000);
+  restTimer.interval = setInterval(tickRestTimer, 500);
 }
+
+function tickRestTimer() {
+  if (!restTimer) return;
+  restTimer.left = Math.max(0, Math.ceil((restTimer.endAt - Date.now()) / 1000));
+  if (!restTimer.said10 && restTimer.left <= 10 && restTimer.left > 0) {
+    restTimer.said10 = true;
+    if (!document.hidden) sayCue(t('rest_cue_10'), false);
+  }
+  if (restTimer.left <= 0) {
+    const wasHidden = document.hidden;
+    sayCue(t('rest_cue_go'), true);
+    try { if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch (e) { /* تجاهل */ }
+    if (wasHidden) restDoneNotice();
+    stopRestTimer();
+    return;
+  }
+  paintRestTimer();
+}
+
+/* انتهاء الراحة والتطبيق في الخلفية: إشعار من النظام إذا كان العميل قد سمح بالإشعارات */
+function restDoneNotice() {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const opts = { body: t('rest_cue_go'), icon: './icon-192.png', tag: 'adam-rest', renotify: true, vibrate: [180, 80, 180] };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg) reg.showNotification('ADAM', opts); else new Notification('ADAM', opts);
+      }).catch(function () { /* تجاهل */ });
+    } else new Notification('ADAM', opts);
+  } catch (e) { /* تجاهل */ }
+}
+
+/* عند الرجوع للتطبيق: حدّث العدّاد فورًا بدل انتظار الثانية التالية */
+document.addEventListener('visibilitychange', function () { if (!document.hidden) tickRestTimer(); });
 
 /* ---------- بديل التمرين حسب الأداة المتاحة ---------- */
 

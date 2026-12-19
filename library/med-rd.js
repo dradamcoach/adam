@@ -53,6 +53,12 @@
  *    paper does not show that, and the entry says so.
  *  - 42866183 (heavy resistance training in concurrent programmes, PeerJ):
  *    abstract read in full via PubMed.
+ *
+ * SOURCE ACCESS LOG (drafting session, 2026-12-19, team requests of 2026-12-13):
+ *  - 41420424 (exercise and BDNF in neurodegenerative disease, J Geriatr
+ *    Psychiatry Neurol): abstract read in full via PubMed. The request
+ *    claimed resistance and cardio raise BDNF; the paper ranks them low, and
+ *    the entry says so.
  */
 
 export const MED_LIBRARY_RD = [
@@ -460,6 +466,50 @@ export const MED_LIBRARY_RD = [
       }
     ],
     reviewNote: 'The abstract was read in full. Findings are reported as the authors state them (low-to-moderate certainty, all within concurrent programmes). The practical bullet points (twice a week, low volume, spacing from key sessions) are general practice and are labelled as such; please check them against the team approach before approving.'
+  },
+  /* ============ 9) الرياضة وعامل BDNF في أمراض التنكس العصبي — للمدرب والطبيب ============ */
+  {
+    id: 'rd_exercise_bdnf_neuro',
+    status: 'draft',
+    audience: 'coach',
+    specialty: 'doctor',
+    category: 'education',
+    title: 'الرياضة وعامل BDNF لدى مرضى التنكس العصبي — ماذا تقول الأدلة الحديثة؟',
+    titleEn: 'Exercise and BDNF in neurodegenerative disease — what the latest evidence says',
+    body: 'عامل BDNF بروتين يساعد خلايا المخ على النمو والتواصل فيما بينها، ويُقاس كثيرًا في الدم مؤشرًا على أثر الرياضة في المخ. ويُشاع أن كل أنواع التمرين ترفعه، لكن الأدلة الحديثة أكثر تحفظًا.\n\n'
+      + 'جمع تحليل شبكي حديث (Tang وآخرون، 2026) 42 تجربة عشوائية شملت 1482 مريضًا بأمراض التنكس العصبي (مثل باركنسون والزهايمر)، وقارن أنواع التمرين المختلفة في أثرها على مستوى BDNF:\n'
+      + '- جاءت تمارين الإطالة والتدريب المتقطع عالي الشدة (HIIT) في مقدمة الترتيب، لكن أيًّا منهما لم يتفوق تفوقًا مؤكدًا إحصائيًا على عدم التمرين.\n'
+      + '- جاء التمرين الهوائي وحده وتمارين المقاومة وحدها والتمرين المدمج في مراتب أدنى من حيث رفع BDNF.\n'
+      + '- ارتبط أثر التمرين المدمج (هوائي + مقاومة) بطول مدة البرنامج، أي أنه يحتاج إلى استمرار حتى تظهر فائدته.\n\n'
+      + 'ما معنى ذلك عمليًا؟ مستوى BDNF في الدم مؤشر واحد فقط، ولا يعني ضعف ارتفاعه أن التمرين بلا فائدة. فتمارين المقاومة والتمرين الهوائي لهما فوائد مثبتة أخرى لهؤلاء المرضى، مثل القوة والتوازن والمشي والوقاية من السقوط. والرسالة الأمينة: لا نَعِد العميل بأن نوعًا معينًا من التمرين سيرفع BDNF أو يحمي المخ، بل نختار التمرين حسب حالته وأهدافه.\n\n'
+      + 'للمدرب عمليًا (ممارسة متعارف عليها، لا من هذه الدراسة وحدها):\n'
+      + '- لا يبدأ أي برنامج لمريض تنكس عصبي إلا بموافقة الطبيب المتابع.\n'
+      + '- برنامج متنوع ومستمر (إطالة + هوائي + مقاومة + توازن) أفضل من الاعتماد على نوع واحد.\n'
+      + '- التدريب المتقطع عالي الشدة يحتاج إلى تقييم الطبيب أولًا، خاصة مع أمراض القلب أو ضعف الاتزان.\n'
+      + '- راقب التعب والدوخة وخطر السقوط في كل جلسة، وابدأ بشدة منخفضة ثم تدرّج.\n\n'
+      + 'المصدر: Tang Z وآخرون، J Geriatr Psychiatry Neurol (2026) — https://pubmed.ncbi.nlm.nih.gov/41420424/',
+    bodyEn: 'BDNF is a protein that helps brain cells grow and connect, and it is often measured in blood as a marker of how exercise affects the brain. It is widely said that every kind of exercise raises it, but the latest evidence is more cautious.\n\n'
+      + 'A recent network meta-analysis (Tang et al., 2026) pooled 42 randomised trials with 1482 patients with neurodegenerative diseases (such as Parkinson\'s and Alzheimer\'s) and compared types of exercise for their effect on BDNF:\n'
+      + '- Stretching and high-intensity interval training (HIIT) ranked highest, but neither was statistically better than no exercise.\n'
+      + '- Aerobic training alone, resistance training alone and combined training ranked lower for raising BDNF.\n'
+      + '- The effect of combined training (aerobic + resistance) grew with programme length, so it needs to be kept up before a benefit shows.\n\n'
+      + 'What this means in practice: blood BDNF is only one marker, and a small rise does not mean exercise is useless. Resistance and aerobic training have other proven benefits for these patients, such as strength, balance, walking and fall prevention. The honest message: do not promise a client that a given type of exercise will raise BDNF or protect the brain; choose exercise by their condition and goals.\n\n'
+      + 'Practical points for coaches (established practice, not from this study alone):\n'
+      + '- Start no programme for a patient with a neurodegenerative disease without the supervising doctor\'s approval.\n'
+      + '- A varied, consistent programme (stretching + aerobic + resistance + balance) beats relying on one type.\n'
+      + '- HIIT needs a doctor\'s assessment first, especially with heart disease or poor balance.\n'
+      + '- Watch fatigue, dizziness and fall risk in every session; start at low intensity and progress gradually.\n\n'
+      + 'Source: Tang Z et al., J Geriatr Psychiatry Neurol (2026) — https://pubmed.ncbi.nlm.nih.gov/41420424/',
+    sources: [
+      {
+        title: 'Exercise-Induced Changes in Brain-Derived Neurotrophic Factor in Neurodegenerative Diseases: A Bayesian Network Meta-Analysis',
+        journal: 'Journal of Geriatric Psychiatry and Neurology', year: 2026,
+        url: 'https://pubmed.ncbi.nlm.nih.gov/41420424/',
+        doi: '10.1177/08919887251409415',
+        read: true
+      }
+    ],
+    reviewNote: 'The abstract was read in full. The team request said resistance and cardio training raise BDNF; in this paper (patients with neurodegenerative disease) resistance and aerobic training ranked low and no exercise type beat control significantly, so the text says so. The practical bullet points are general practice; a doctor should review before approval.'
   }
 ];
 

@@ -61,8 +61,14 @@ export const SUPPLEMENT_LIBRARY = [
     ar: 'بروتين نباتي (بازلاء/أرز)', en: 'Plant protein (pea / rice)',
     dose: { ar: '25–40 جم', en: '25–40 g' },
     when: { ar: 'مثل الواي', en: 'Same as whey' },
-    use: { ar: 'بديل للنباتيين ولمن لديه حساسية من الألبان', en: 'An option for vegetarians or anyone reacting to dairy' },
-    care: { ar: 'الخلطات (بازلاء + أرز) أفضل من نوع واحد لكي تكتمل الأحماض الأمينية.', en: 'Blends (pea + rice) beat a single source for a complete amino profile.' }
+    use: {
+      ar: 'بديل للنباتيين ولمن لديه حساسية من الألبان. مع تمارين المقاومة للمبتدئين، أعطى بروتين الصويا والبازلاء تحسنًا في الكتلة العضلية ودهون الجسم مقاربًا للواي (تحليل تجميعي لـ 5 دراسات، 2026). وفي من تجاوزوا الخمسين، كان أثر البروتين النباتي والحيواني متشابهًا على الكتلة العضلية وقوة القبضة ومعظم مؤشرات الدم (29 تجربة، معظمها صويا مقابل ألبان، 2026).',
+      en: 'An option for vegetarians or anyone reacting to dairy. With resistance training in beginners, soy and pea protein gave lean-mass and body-fat changes similar to whey (meta-analysis of 5 studies, 2026). In adults over 50, plant and animal protein had similar effects on lean mass, grip strength and most blood markers (29 trials, mostly soy versus dairy, 2026).'
+    },
+    care: {
+      ar: 'الخلطات (بازلاء + أرز) أفضل من نوع واحد لكي تكتمل الأحماض الأمينية. ملاحظة للأخصائي: معظم الأدلة على مساحيق معزولة (صويا وبازلاء) لا على أطعمة نباتية كاملة، وبروتين الشيا لم يُظهر فائدة في الدراسة الوحيدة المتاحة. المصادر: Callegari وآخرون، J Int Soc Sports Nutr 2026؛ Foscolou وآخرون، Clin Nutr ESPEN 2026.',
+      en: 'Blends (pea + rice) beat a single source for a complete amino profile. Note for the specialist: most evidence is on isolated powders (soy, pea), not whole plant foods, and chia protein showed no benefit in the only study available. Sources: Callegari et al., J Int Soc Sports Nutr 2026; Foscolou et al., Clin Nutr ESPEN 2026.'
+    }
   },
   {
     id: 'sup_mass_gainer', cat: 'protein', icon: '🍶', grade: 'limited',
@@ -281,7 +287,10 @@ export const SUPPLEMENT_LIBRARY = [
     ar: 'أشواجاندا', en: 'Ashwagandha',
     dose: { ar: '300–600 مجم', en: '300–600 mg' },
     when: { ar: 'ليلًا', en: 'At night' },
-    use: { ar: 'يساعد في التعامل مع الضغط النفسي وتحسين جودة النوم', en: 'Helps with stress load and sleep quality' },
+    use: {
+      ar: 'يساعد في التعامل مع الضغط النفسي وتحسين جودة النوم. أما القوة والحجم العضلي: فقد وجد تحليل تجميعي عام 2026 (3 تجارب، 161 مشاركًا مع تمارين مقاومة) زيادة صغيرة محتملة في القوة القصوى ومحيط الصدر، لكن الدليل ضعيف إلى ضعيف جدًا وغير ثابت إحصائيًا، ولم يُثبت أنه يحسّن نتائج التمرين فعلًا، ولا أثر واضح له على دهون الجسم (Lee وHeo، Nutrients 2026).',
+      en: 'Helps with stress load and sleep quality. For strength and muscle size: a 2026 meta-analysis (3 trials, 161 people doing resistance training) found a possible small gain in maximal strength and chest girth, but the evidence is low to very low certainty and statistically fragile; it does not establish a real training benefit, and showed no clear effect on body fat (Lee and Heo, Nutrients 2026).'
+    },
     care: {
       ar: 'تحذير: ممنوع تمامًا أثناء الحمل (قد يزيد خطر الإجهاض)، ولأي امرأة تخطط للحمل، وأثناء الرضاعة. ومن لديه مشكلة في الغدة الدرقية أو مرض مناعي أو مرض في الكبد، أو يتناول مهدئات أو أدوية نوم أو أدوية للغدة أو السكر أو الضغط أو مثبطات مناعة، فلا يبدأ إلا بموافقة الطبيب المتابع. ويُوقف قبل أي عملية بأسبوعين، ويُوقف فورًا مع مراجعة الطبيب إذا ظهر اصفرار في العين أو صار لون البول داكنًا.',
       en: 'Warning: not to be used at all in pregnancy (it may raise the risk of miscarriage), when trying to conceive, or while breastfeeding. Anyone with a thyroid condition, an autoimmune disease or liver disease, or taking sedatives, sleep medication, thyroid, diabetes or blood-pressure medication, or immunosuppressants, should only start with the supervising doctor\'s approval. Stop two weeks before any surgery, and stop at once and call the doctor if the eyes turn yellow or the urine turns dark.'
