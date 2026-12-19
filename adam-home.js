@@ -397,5 +397,9 @@ document.addEventListener('click', function (e) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
-/* تحليل التمرين من فيديو: تحميل الموديول (adam-analysis.js) */
-import("./adam-analysis.js?v=1").catch(function () {});
+/* تحليل التمرين من فيديو: تحميل الموديول بعد ما الصفحة تخلص (مش على أول رسم) */
+(function () {
+  function amBoot() { import("./adam-analysis.js?v=2").catch(function () {}); }
+  if (document.readyState === "complete") setTimeout(amBoot, 0);
+  else window.addEventListener("load", function () { setTimeout(amBoot, 0); });
+})();
