@@ -36,7 +36,7 @@
 .am-note p{margin:0;font-size:11.5px;line-height:1.8;color:rgba(243,245,244,.72)}
 /* الشريط والمداخل */
 .am-strip-wrap,.am-tile-wrap{margin:12px 0}
-.am-strip-card{background:#111814;border:1px solid #1E2A22;border-radius:18px;padding:12px}
+.am-strip-card{background:#111814!important;border:1px solid #1E2A22!important;border-radius:18px;padding:12px}
 .am-strip-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
 .am-strip-h b{font-size:14.5px;font-weight:800}
 .am-strip-h span{font-size:9.5px;font-weight:800;background:#C6FF00;color:#0A0E0C;padding:1px 8px;border-radius:999px}
@@ -44,13 +44,13 @@
 .am-tile{position:relative;padding:0;border:1px solid rgba(255,255,255,.09);border-radius:11px;overflow:hidden;background:#0b0f10;aspect-ratio:16/9;cursor:pointer}
 .am-tile img{width:100%;height:100%;object-fit:cover;display:block}
 .am-tile span{position:absolute;bottom:4px;inset-inline-start:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.62);padding:1px 7px;border-radius:999px;color:#fff}
-.am-cta{width:100%;margin-top:10px;min-height:44px;border:0;border-radius:13px;background:#C6FF00;color:#0A0E0C;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.am-tile-row{display:flex;align-items:center;gap:11px;width:100%;text-align:start;border:1px solid rgba(198,255,0,.42);border-radius:16px;padding:11px 12px;background:linear-gradient(150deg,rgba(30,42,24,.95),rgba(11,15,16,.95));color:inherit;font:inherit;cursor:pointer}
+.am-cta{width:100%;margin-top:10px;min-height:44px;border:0;border-radius:13px;background:#C6FF00!important;color:#0A0E0C!important;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.am-tile-row{display:flex;align-items:center;gap:11px;width:100%;max-width:100%;text-align:start;border:1px solid rgba(198,255,0,.42)!important;border-radius:16px;padding:10px 12px;background:linear-gradient(150deg,#1e2a18,#0b0f10)!important;color:#f3f5f4!important;font:inherit;cursor:pointer;box-shadow:none!important}
 .am-tile-row .am-ico{width:32px;height:32px;flex:0 0 auto;color:#C6FF00}
 .am-tile-row .am-ico svg{width:100%;height:100%}
 .am-tile-row .am-tx{flex:1 1 auto;min-width:0}
-.am-tile-row .am-tx b{display:block;font-size:13.5px;font-weight:800}
+.am-tile-row .am-tx b{display:block;font-size:13.5px;font-weight:800;color:#f3f5f4!important}
 .am-tile-row .am-tx small{display:block;font-size:11px;color:rgba(243,245,244,.62);margin-top:2px}
 .am-tile-row .am-go{flex:0 0 auto;background:#C6FF00;color:#0A0E0C;font-weight:800;border-radius:999px;padding:6px 13px;font-size:12px}
-.am-ex-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 10px;border-radius:12px;border:1px dashed rgba(198,255,0,.5);background:rgba(198,255,0,.07);color:#E8F2EA;font:inherit;font-size:11.5px;cursor:pointer;text-align:start}
+.am-ex-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 10px;border-radius:12px;border:1px dashed rgba(198,255,0,.5)!important;background:rgba(198,255,0,.07)!important;color:#E8F2EA!important;font:inherit;font-size:11.5px;cursor:pointer;text-align:start;box-shadow:none!important}
 .am-ex-entry svg{width:18px;height:18px;color:#C6FF00;flex:0 0 auto}
