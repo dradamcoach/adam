@@ -100,11 +100,6 @@ body.on-client #client-screen { padding-bottom: 16px; }
 .edge-dock:is([data-dock-edge="left"],[data-dock-edge="right"]) .am-resume { font-size: 11px; max-width: 46px; padding-inline: 2px; }
 .edge-dock:is([data-dock-edge="left"],[data-dock-edge="right"]) :is(.preview-exit,.cpv-exit,.fx-mini-go) { max-width: 44px; white-space: normal; font-size: 10px; padding-inline: 2px; }
 
-/* الدوك بيلزق في حرف إطار التطبيق من جوّه: الإطار نفسه بيسيب مساحة على الجهة
-   اللي فيها الدوك، فمفيش محتوى بيتغطى والإطار مش بيتزحزح من مكانه */
-.card.dock-clear-l { padding-left: max(16px, var(--dock-clear, 60px)) !important; }
-.card.dock-clear-r { padding-right: max(16px, var(--dock-clear, 60px)) !important; }
-
 /* Nutrition */
 #cnut-water, #water-beads { --sec: var(--brand); }
 #cnut-water { background: color-mix(in srgb, var(--brand) 5%, var(--surface)); }

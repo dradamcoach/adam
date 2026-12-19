@@ -103,7 +103,6 @@
   function layout() {
     pending = 0;
     if (!document.body) return;
-    const clear = { left: 0, right: 0 };
     const occupied = { left: [], right: [] };
     for (const [el, entry] of docks) {
       if (!el.isConnected) {
@@ -133,19 +132,15 @@
       }
       occupied[p.side].push([y, y + size]);
       place(el, hp.x, y);
-      clear[p.side] = Math.max(clear[p.side], Math.ceil(hp.w + GAP * 2));
     }
-    /* المحتوى بياخد مساحته جوّه الإطار نفسه — مش الشاشة بتتزحزح */
-    const fr = frameRect();
+    /* مفيش أي حجز مساحة: الدُّوّارة بتطفو فوق المحتوى والمحتوى ثابت في مكانه */
     for (const side of ['left', 'right']) document.body.style.setProperty('--occupied-' + side, '0px');
     const cards = document.querySelectorAll('.card');
     for (let i = 0; i < cards.length; i++) {
       const c = cards[i];
-      const l = c === fr.el && clear.left > 0, r = c === fr.el && clear.right > 0;
-      if (l !== c.classList.contains('dock-clear-l')) c.classList.toggle('dock-clear-l', l);
-      if (r !== c.classList.contains('dock-clear-r')) c.classList.toggle('dock-clear-r', r);
-      if (l || r) c.style.setProperty('--dock-clear', Math.max(clear.left, clear.right) + 'px');
-      else if (c.style.getPropertyValue('--dock-clear')) c.style.removeProperty('--dock-clear');
+      if (c.classList.contains('dock-clear-l')) c.classList.remove('dock-clear-l');
+      if (c.classList.contains('dock-clear-r')) c.classList.remove('dock-clear-r');
+      if (c.style.getPropertyValue('--dock-clear')) c.style.removeProperty('--dock-clear');
     }
     const appbar = document.getElementById('client-appbar');
     const ab = appbar && !appbar.classList.contains('hidden') && appbar.getBoundingClientRect();
