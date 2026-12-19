@@ -762,7 +762,7 @@ function renderMail() {
   $('ml-toggle-btn').textContent = ml.on ? L('أوقفه') : L('شغّله مرة أخرى');
   $('ml-toggle-btn').className = ml.on ? 'danger' : '';
   $('ml-stats').innerHTML = '';
-  [[L('اليوم'), ml.today], [L('آخر ٧ أيام'), ml.week], [L('أوقفوا رسائل البريد'), ml.unsubscribed]].forEach(([label, n]) => {
+  [[L('اليوم'), ml.today], [L('آخر 7 أيام'), ml.week], [L('أوقفوا رسائل البريد'), ml.unsubscribed]].forEach(([label, n]) => {
     const box = document.createElement('div');
     box.className = 'ml-stat';
     box.innerHTML = '<b></b><span></span>';
@@ -1046,7 +1046,7 @@ function renderInbox() {
     $('inbox').appendChild(li);
   });
   const o = state.outputs;
-  $('outputs').textContent = o ? (L('آخر ٧ أيام: ') + o.silentClientsMessaged + L(' رسالة لعملاء ساكتين (رجع ') + o.silentClientsReturned + ') · '
+  $('outputs').textContent = o ? (L('آخر 7 أيام: ') + o.silentClientsMessaged + L(' رسالة لعملاء ساكتين (رجع ') + o.silentClientsReturned + ') · '
     + o.postsPublished + L(' بوست · ') + o.programDraftsUsed + L(' مسودة برنامج · ') + o.reminderEmailsSent + L(' إيميل تذكير')) : '';
   $('inbox-card').classList.toggle('hidden', !state.pending);
 }

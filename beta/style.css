@@ -9305,11 +9305,13 @@ body.on-client {
 }
 .anim-badge .ui-icon { width: 12px; height: 12px; }
 .card .ex-quick-add {
-  position: absolute; top: 6px; inset-inline-end: 6px; z-index: 2;
-  width: 32px; height: 32px; min-width: 0; margin: 0; padding: 0;
-  border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+  width: auto; height: auto; min-width: 0; margin: 8px 0 0; padding: 8px 14px;
+  border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   background: var(--brand); color: #06240f; border: 0;
   box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2;
+  cursor: pointer;
 }
 .card .ex-quick-add .ui-icon { width: 18px; height: 18px; }
 .ex-level { font-size: 11px; margin-top: 4px; color: var(--muted); }

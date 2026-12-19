@@ -13,6 +13,7 @@ import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=4';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
+import { RECIPES_SOUPS } from './adam-plus-soups.js?v=1';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { createTests } from './adam-plus-tests.js';
@@ -20,7 +21,7 @@ import { createTools } from './adam-plus-tools.js';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
-const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA);
+const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS);
 import { foodArt } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=2';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
@@ -1973,8 +1974,8 @@ function viewSearch(body) {
 
 /* ================================================================ الوصفات */
 const R_BY_ID = {}; ALL_RECIPES.forEach((r) => { R_BY_ID[r.id] = r; });
-const R_MEALS = [['all', 'الكل', 'All'], ['breakfast', 'فطور', 'Breakfast'], ['lunch', 'غداء', 'Lunch'], ['dinner', 'عشاء', 'Dinner'], ['snack', 'وجبة خفيفة', 'Snack'], ['drink', 'مشروبات', 'Drinks'], ['fav', 'المفضلة', 'Favorites'], ['cart', 'المشتريات', 'Shopping']];
-const R_TAGS = [['protein', 'بروتين عالي', 'High protein'], ['lowcarb', 'قليل كارب', 'Low carb'], ['veg', 'نباتي', 'Vegetarian'], ['budget', 'اقتصادي', 'Budget'], ['quick', 'سريع', 'Quick'], ['airfry', 'إيرفراير', 'Air fryer'], ['detox', 'ديتوكس', 'Detox']];
+const R_MEALS = [['all', 'الكل', 'All'], ['breakfast', 'فطور', 'Breakfast'], ['lunch', 'غداء', 'Lunch'], ['dinner', 'عشاء', 'Dinner'], ['snack', 'وجبة خفيفة', 'Snack'], ['drink', 'مشروبات', 'Drinks'], ['soup', 'شوربات', 'Soups'], ['fav', 'المفضلة', 'Favorites'], ['cart', 'المشتريات', 'Shopping']];
+const R_TAGS = [['protein', 'بروتين عالي', 'High protein'], ['lowcarb', 'قليل كارب', 'Low carb'], ['veg', 'نباتي', 'Vegetarian'], ['budget', 'اقتصادي', 'Budget'], ['quick', 'سريع', 'Quick'], ['airfry', 'إيرفراير', 'Air fryer'], ['detox', 'ديتوكس', 'Detox'], ['light', 'قليل السعرات', 'Low calorie'], ['cream', 'كريمية', 'Creamy'], ['spicy', 'حار', 'Spicy']];
 const rIng = (r) => { const sw = (plus.rswap && plus.rswap[r.id]) || {}; return r.ing.map((it, i) => (sw[i] ? { id: sw[i].id, g: sw[i].g, swapped: true } : { id: it[0], g: it[1] })); };
 function rTotals(r) {
   const t = { kcal: 0, p: 0, c: 0, f: 0, g: 0 };
@@ -1983,19 +1984,20 @@ function rTotals(r) {
 }
 /* صور الوصفات الحقيقية (media-recipes)، والباقي يفضل برسمة أول مكوّن */
 const RECIPE_PHOTOS = new Set(['r_af_chicken_breast','r_af_chickpeas','r_af_eggplant','r_af_falafel','r_af_fish','r_af_halloumi','r_af_kofta','r_af_nuggets','r_af_shrimp','r_af_sweetpotato','r_af_veg','r_af_wedges','r_af_wings','r_avocado_toast','r_banana_pb','r_chicken_brown_rice','r_chicken_caesar','r_chicken_kofta_oven','r_chicken_potato_tray','r_chicken_shawarma_wrap','r_cod_spinach','r_cottage_veg','r_cucumber_yogurt','r_dates_pb','r_dr_ayran','r_dr_banana_oats','r_dr_chia_lemon','r_dr_coconut_lemon','r_dr_dates_milk','r_dr_green_avocado','r_dr_mango_lassi','r_dr_pomegranate','r_dr_protein_strawberry','r_dr_yansoon_ginger','r_dt_beet','r_dt_cucumber','r_dt_ginger_lemon','r_dt_green','r_dt_karkade','r_dt_orange','r_dt_strawberry','r_dt_watermelon','r_egg_almonds','r_egg_qarish_sandwich','r_energy_balls','r_fish_veg','r_foul_light','r_greek_bowl','r_hummus_plate','r_hummus_veg','r_koshari_light','r_lemon_chicken_veg','r_lentil_salad','r_lentil_stew','r_molokhia_chicken','r_mushroom_omelet','r_oat_pancakes','r_oats_banana','r_okra_meat','r_protein_smoothie','r_shakshouka_light','r_shrimp_quinoa','r_spinach_eggah','r_sweet_potato_tuna','r_tuna_bean_salad','r_tuna_pasta','r_veg_chicken_soup']);
-function rPhoto(r) { return r && RECIPE_PHOTOS.has(r.id) ? 'media-recipes/' + r.id + '.jpg' : ''; }
+function rPhoto(r) { return r && (RECIPE_PHOTOS.has(r.id) || r.meal === 'soup') ? 'media-recipes/' + r.id + '.jpg' : ''; }
 function rArt(r) { const ph = rPhoto(r); if (ph) return '<img class="ap-rphoto" src="' + ph + '" alt="" loading="lazy">'; try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; } }
 function viewRecipes(body) {
   if (sub.openRc) return viewRecipeDetail(body, R_BY_ID[sub.openRc]);
   const meal = sub.rmeal || 'all';
   if (meal === 'cart') return viewCart(body);
   const tag = sub.rtag || ''; const q = normAr(sub.rq || '');
-  let list = ALL_RECIPES.filter((r) => (meal === 'all' || (meal === 'fav' ? plus.fav[r.id] : r.meal === meal)) && (!tag || r.tags.indexOf(tag) !== -1));
+  let list = ALL_RECIPES.filter((r) => (meal === 'all' || (meal === 'fav' ? plus.fav[r.id] : r.meal === meal)) && (!tag || r.tags.indexOf(tag) !== -1) && (!(meal === 'soup' && sub.rs) || r.sub === sub.rs));
   const qf = q ? normAr(fushaQuery(sub.rq)) : ''; /* «فراخ» تجد «دجاج» */
   if (q) list = list.filter((r) => { const hay = normAr(r.ar) + ' ' + normAr(r.en) + ' ' + r.ing.map((i) => (FOOD_BY_ID[i[0]] ? normAr(FOOD_BY_ID[i[0]].ar) + ' ' + normAr(FOOD_BY_ID[i[0]].en) : '')).join(' '); return hay.indexOf(q) !== -1 || (qf && hay.indexOf(qf) !== -1); });
   let h = '<div class="ap-goalbox"><input id="ap-rq" type="text" maxlength="60" placeholder="' + esc(L('ابحث: دجاج، عدس، شوفان...', 'Search: chicken, lentils, oats...')) + '" value="' + esc(sub.rq || '') + '"></div>';
   h += chips(R_MEALS.map((m) => [m[0], L(m[1], m[2]) + (m[0] === 'cart' ? ' (' + Object.keys(plus.cart || {}).length + ')' : '')]), meal, 'rm');
   h += chips([['', L('كل الأنواع', 'All types')]].concat(R_TAGS.map((t) => [t[0], L(t[1], t[2])])), tag, 'rt');
+  if (meal === 'soup') h += chips([['', L('كل الأقسام', 'All sections')], ['egyptian', L('مصرية وعربية', 'Egyptian & Arabic')], ['chicken_meat', L('دجاج ولحوم', 'Chicken & Meat')], ['seafood', L('أسماك', 'Seafood')], ['vegetable', L('خضار', 'Vegetables')], ['international', L('عالمية', 'International')]], sub.rs || '', 'rs');
   h += '<div class="ap-note">' + list.length + esc(L(' وصفة', ' recipes')) + '</div>';
   if (meal === 'drink' || tag === 'detox') h += '<div class="ap-note">' + esc(L('مشروبات الديتوكس ماء منكّه وعصائر طبيعية تساعدك على شرب سوائل أكثر. لا يوجد مشروب يطرد السموم من الجسم، فهذا عمل الكبد والكلى. وإن كان لديك سكري أو ضغط أو حمل أو أمراض كلى فاستشر طبيبًا قبل أي نظام غذائي.', 'Detox drinks are flavored water and natural juices that help you drink more fluids. No drink flushes toxins; that is the job of your liver and kidneys. If you have diabetes, high blood pressure, pregnancy or kidney disease, ask your doctor before changing your diet.')) + '</div>';
   if (tag === 'airfry') h += '<div class="ap-note">' + esc(L('أزمنة الإيرفراير وحرارته تقريبية وتختلف من جهاز لآخر. تأكد من أن الدجاج واللحم نضجا من الداخل.', 'Air fryer times and temperatures are approximate and vary by model. Make sure chicken and meat are cooked through.')) + '</div>';
@@ -2005,6 +2007,7 @@ function viewRecipes(body) {
   const qi = $('#ap-rq', body); if (qi) qi.addEventListener('change', () => { sub.rq = qi.value; draw(); });
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => { sub.rmeal = b.dataset.rm; draw(); }));
   $$('[data-rt]', body).forEach((b) => b.addEventListener('click', () => { sub.rtag = b.dataset.rt; draw(); }));
+  $$('[data-rs]', body).forEach((b) => b.addEventListener('click', () => { sub.rs = b.dataset.rs; draw(); }));
   $$('[data-rc]', body).forEach((b) => b.addEventListener('click', () => { sub.openRc = b.dataset.rc; sub.srv = 0; draw(); }));
 }
 function swapOptions(r, i) {
@@ -2020,7 +2023,7 @@ function viewRecipeDetail(body, r) {
   if (!r) { sub.openRc = ''; return viewRecipes(body); }
   const sel = sub.srv || r.serv; const k = sel / r.serv; const t = rTotals(r);
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero ap-rhero' + (rPhoto(r) ? ' has-photo' : '') + '">' + (rPhoto(r) ? '<img class="ap-rcover" src="' + rPhoto(r) + '" alt="">' : '<span class="ap-fart big">' + rArt(r) + '</span>') + '<h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطور', 'Breakfast'], lunch: ['غداء', 'Lunch'], dinner: ['عشاء', 'Dinner'], snack: ['وجبة خفيفة', 'Snack'], drink: ['مشروبات', 'Drinks'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
+  h += '<div class="ap-hero ap-rhero' + (rPhoto(r) ? ' has-photo' : '') + '">' + (rPhoto(r) ? '<img class="ap-rcover" src="' + rPhoto(r) + '" alt="">' : '<span class="ap-fart big">' + rArt(r) + '</span>') + '<h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطور', 'Breakfast'], lunch: ['غداء', 'Lunch'], dinner: ['عشاء', 'Dinner'], snack: ['وجبة خفيفة', 'Snack'], drink: ['مشروبات', 'Drinks'], soup: ['شوربة', 'Soup'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
   h += '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div><small class="mu">' + esc(L('للحصة الواحدة', 'Per serving')) + '</small></div>';
   h += '<div class="ap-row"><b>' + esc(L('عدد الحصص', 'Servings')) + '</b><span class="ap-step2"><button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div>';
   h += '<div class="ap-sec"><b>' + esc(L('المكونات', 'Ingredients')) + '</b></div><div class="ap-card">';
@@ -2028,6 +2031,14 @@ function viewRecipeDetail(body, r) {
   const xs = (r.x && r.x[lang()]) || []; if (xs.length) h += '<div class="ap-food"><span class="mu">' + esc(xs.join('، ').replace(/، /g, lang() === 'en' ? ', ' : '، ')) + '</span></div>';
   h += '</div><div id="ap-swbox"></div>';
   h += '<div class="ap-sec"><b>' + esc(L('الطريقة', 'Method')) + '</b></div><div class="ap-card">' + r.st[lang()].map((s, i) => '<div class="ap-step"><div class="ap-wk">' + (i + 1) + '</div><div class="ap-st"><span class="ap-p">' + esc(s) + '</span></div></div>').join('') + '</div>';
+  if (r.allergens || r.prep_min || r.storage) {
+    h += '<div class="ap-sec"><b>' + esc(L('تفاصيل إضافية', 'More details')) + '</b></div><div class="ap-card">';
+    if (r.allergens && r.allergens.length) h += '<div class="ap-food"><span>' + esc(L('مسببات الحساسية', 'Allergens')) + '</span><em>' + esc(r.allergens.map((a) => ({ dairy: L('ألبان','Dairy'), gluten: L('قمح/جلوتين','Wheat/gluten'), gluten_traces: L('شوفان (آثار قمح)','Oats (wheat traces)'), egg: L('بيض','Egg'), soy: L('صويا','Soy'), fish: L('أسماك','Fish'), shellfish: L('قشريات','Crustaceans'), molluscs: L('رخويات','Molluscs'), celery: L('كرفس','Celery'), sesame: L('سمسم','Sesame') }[a] || a)).join(L('، ', ', '))) + '</em></div>';
+    if (r.prep_min) h += '<div class="ap-food"><span>' + esc(L('وقت التحضير / الطهي', 'Prep / cook')) + '</span><em>' + r.prep_min + ' / ' + r.cook_min + esc(L(' دقيقة', ' min')) + '</em></div>';
+    if (r.weight_basis === 'raw') h += '<div class="ap-food"><span>' + esc(L('الأوزان', 'Weights')) + '</span><em>' + esc(L('نيئة', 'Raw')) + '</em></div>';
+    if (r.storage) h += '<div class="ap-food"><span>' + esc(L('التخزين', 'Storage')) + '</span><em>' + esc(r.storage[lang()] || r.storage.ar) + '</em></div>';
+    h += '</div>';
+  }
   h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في أكلي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('أضفها إلى المشتريات', 'Add to shopping list')) + '</button><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('احذفها من المفضلة', 'Remove favorite') : L('أضفها إلى المفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
   body.innerHTML = h;
   $('#ap-back', body).addEventListener('click', () => { sub.openRc = ''; draw(); });
@@ -2517,3 +2528,4 @@ export async function openRecipe(id) {
   await open('recipes');
   if (R_BY_ID[id]) { sub.openRc = id; sub.srv = 0; draw(); }
 }
+

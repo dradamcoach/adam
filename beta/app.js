@@ -10858,12 +10858,13 @@ function renderLibrary() {
     quick.className = 'ex-quick-add';
     quick.title = t('quick_add');
     quick.setAttribute('aria-label', t('quick_add'));
-    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'
+      + '<span class="ex-quick-add-label">' + t('exs_add') + '</span>';
     quick.addEventListener('click', function (event) {
       event.stopPropagation();
       quickAddLibExercise(exercise);
     });
-    card.appendChild(quick);
+    body.appendChild(quick);
 
     card.addEventListener('click', function () {
       openExerciseSheet(exercise);

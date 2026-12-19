@@ -16,7 +16,261 @@
 
 const SITE = 'https://adamxfit.com/';
 const OFF_BASE = 'https://world.openfoodfacts.org';
+const OFF_LICENSE = 'https://opendatacommons.org/licenses/odbl/1-0/';
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'qr_code', 'code_128'];
+
+/* ------------------------------------------------------------ تطبيع الكود ومصادره */
+function digitsOf(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
+
+/* GTIN من لينك: GS1 Digital Link (/01/… أو ?01=…) أو ?gtin= أو مقطع رقمي في المسار */
+function gtinFromLink(text) {
+  const raw = String(text || '');
+  let m = raw.match(/(?:[/?&](?:01|gtin)[=/])(\d{8,14})(?=$|[/?#&])/i);
+  if (!m) m = raw.match(/[?&]gtin=(\d{8,14})/i);
+  if (!m) m = raw.match(/\/(\d{12,14})(?=$|[/?#])/);
+  return m ? m[1] : '';
+}
+
+/* أشكال الكود: البحث بالـEAN-13 الأول وبعدين UPC-12، والتخزين دايمًا EAN-13 */
+function gtinForms(input) {
+  let d = digitsOf(input);
+  if (d.length === 14 && d.charAt(0) === '0') d = d.slice(1);
+  if (d.length === 12) return { store: '0' + d, forms: ['0' + d, d] };
+  if (d.length === 13) return { store: d, forms: d.charAt(0) === '0' ? [d, d.slice(1)] : [d] };
+  if (d.length >= 6 && d.length <= 14) return { store: d, forms: [d] };
+  return null;
+}
+
+/* اسم مقترح من لينك منتج */
+function nameFromLink(text) {
+  try {
+    const u = new URL(String(text));
+    const parts = u.pathname.split('/').filter(Boolean);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const seg = parts[i].replace(/\.(html?|php|aspx?)$/i, '');
+      if (/^\d+$/.test(seg)) continue;
+      let words = seg;
+      try { words = decodeURIComponent(seg); } catch (e) { /* تجاهل */ }
+      words = words.replace(/[-_+]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (words.length >= 3 && /[A-Za-z\u0600-\u06FF]/.test(words)) return words.slice(0, 60);
+    }
+  } catch (e) { /* تجاهل */ }
+  return '';
+}
+
+/* عائلة Open * Facts: نفس الـv2 API بأربع قواعد */
+const OFF_SOURCES = [
+  { key: 'off', base: 'https://world.openfoodfacts.org', label: 'Open Food Facts' },
+  { key: 'obf', base: 'https://world.openbeautyfacts.org', label: 'Open Beauty Facts' },
+  { key: 'opf', base: 'https://world.openproductsfacts.org', label: 'Open Products Facts' },
+  { key: 'opff', base: 'https://world.openpetfoodfacts.org', label: 'Open Pet Food Facts' }
+];
+const OFF_FIELDS = 'code,product_name,product_name_ar,product_name_en,brands,nutriments,serving_quantity,image_url,product_type,quantity';
+const SEARCH_URL = 'https://search.openfoodfacts.org/search';
+const SHARED_COLLECTION = 'productBarcodes';
+const FB_VERSION = '10.12.2';
+
+/* صورة أخف للكارت (OFF بيوفّر نسخة 200px) */
+function smallImg(u) {
+  return String(u || '').replace(/\.(400|full)\.jpg$/i, '.200.jpg');
+}
+
+/* سجل منتج من أي مصدر ← شكل موحّد */
+function productFood(p, code, src) {
+  const n = p.nutriments || {};
+  let kcal = offNumber(n['energy-kcal_100g']);
+  const kj = offNumber(n.energy_100g);
+  if (kcal === null && kj !== null) kcal = kj / 4.184;
+  const protein = offNumber(n.proteins_100g);
+  const carbs = offNumber(n.carbohydrates_100g);
+  const fat = offNumber(n.fat_100g);
+  const nameAr = String(p.product_name_ar || '').trim();
+  const nameEn = String(p.product_name_en || '').trim();
+  const name = String((lang() === 'ar' ? (nameAr || p.product_name) : (nameEn || p.product_name)) || '').trim();
+  const brand = p.brands ? String(p.brands).split(',')[0].trim() : '';
+  const full = [name, brand].filter(Boolean).join(' · ');
+  const img = smallImg(safeHttps(p.image_url || ''));
+  const link = src.base + '/product/' + encodeURIComponent(code);
+  const complete = !(kcal === null || protein === null || carbs === null || fat === null);
+  return {
+    complete: complete,
+    name: full,
+    bare: name,
+    img: img,
+    link: link,
+    label: src.label,
+    food: {
+      name: full,
+      c: kcal === null ? 0 : kcal,
+      p: protein === null ? 0 : protein,
+      cb: carbs === null ? 0 : carbs,
+      f: fat === null ? 0 : fat,
+      serving: num(p.serving_quantity),
+      img: img,
+      link: link
+    }
+  };
+}
+
+/* نداء قاعدة واحدة. بيرجّع found / incomplete / empty / other / missing / service / timeout / network */
+async function fetchSource(src, code) {
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let timer;
+  let stage = 'network';
+  const run = async function () {
+    const r = await fetch(src.base + '/api/v2/product/' + encodeURIComponent(code) + '.json?fields=' + OFF_FIELDS, { signal: ctl ? ctl.signal : undefined });
+    stage = 'service';
+    let j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (j && j.status === 1 && j.product && typeof j.product === 'object') {
+      const pf = productFood(j.product, String(j.code || code), src);
+      return pf.complete ? { state: 'found', product: pf } : { state: pf.name ? 'incomplete' : 'empty', product: pf };
+    }
+    const verbose = String((j && j.status_verbose) || '').toLowerCase();
+    if (verbose.indexOf('different product type') >= 0) {
+      const m = verbose.match(/different product type:\s*([a-z_]+)/);
+      return { state: 'other', type: m ? m[1] : '' };
+    }
+    if (j && j.status === 0) return { state: 'missing' };
+    if (!r.ok && r.status !== 404) return { state: 'service' };
+    return { state: 'missing' };
+  };
+  try {
+    const timeout = new Promise(function (resolve) {
+      timer = setTimeout(function () { resolve({ state: 'timeout' }); if (ctl) ctl.abort(); }, 8000);
+    });
+    return await Promise.race([run(), timeout]);
+  } catch (e) {
+    return { state: stage };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ------------------------------------------------------------ قاعدة باركودات مشتركة */
+let fbDb = null;
+async function firestoreDb() {
+  if (fbDb !== null) return fbDb;
+  try {
+    const appMod = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-app.js');
+    const fsMod = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-firestore.js');
+    const apps = appMod.getApps ? appMod.getApps() : [];
+    fbDb = (apps && apps.length) ? fsMod.getFirestore(apps[0]) : false;
+  } catch (e) { fbDb = false; }
+  return fbDb;
+}
+
+async function sharedBarcode(code) {
+  const db = await firestoreDb();
+  if (!db) return null;
+  try {
+    const fsMod = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-firestore.js');
+    const snap = await fsMod.getDoc(fsMod.doc(db, SHARED_COLLECTION, String(code)));
+    if (!snap.exists()) return null;
+    const d = snap.data() || {};
+    const c = num(d.c100);
+    if (!(c > 0)) return null;
+    return {
+      name: String(d.name || '').slice(0, 120),
+      c: c,
+      p: num(d.p100),
+      cb: num(d.cb100),
+      f: num(d.f100),
+      serving: num(d.serving),
+      img: safeHttps(d.img || ''),
+      link: ''
+    };
+  } catch (e) { return null; }
+}
+
+async function saveSharedBarcode(code, food) {
+  const h = H();
+  if (!h || !h.isCoach || !h.isCoach()) return false;
+  const db = await firestoreDb();
+  if (!db) return false;
+  try {
+    const fsMod = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-firestore.js');
+    await fsMod.setDoc(fsMod.doc(db, SHARED_COLLECTION, String(code)), {
+      name: String(food.name || '').slice(0, 120),
+      c100: num(food.c),
+      p100: num(food.p),
+      cb100: num(food.cb),
+      f100: num(food.f),
+      serving: num(food.serving) || 0,
+      img: safeHttps(food.img || ''),
+      gtin: String(code),
+      src: 'manual',
+      by: String((h.self && h.self()) || '').slice(0, 120),
+      at: Date.now()
+    }, { merge: true });
+    return true;
+  } catch (e) { return false; }
+}
+
+/* البحث: قاعدة ADAM المشتركة ← Open Food Facts ← باقي العائلة */
+async function lookupBarcode(input) {
+  const n = gtinForms(input);
+  if (!n) return { state: 'missing', code: digitsOf(input) };
+  let incomplete = null;
+  let trouble = '';
+  for (let i = 0; i < n.forms.length; i++) {
+    const form = n.forms[i];
+    const shared = await sharedBarcode(form);
+    if (shared) return { state: 'found', src: 'shared', food: shared, code: form };
+    /* Open Food Facts الأول لوحده؛ وباقي العائلة بس لو مالقيش */
+    const results = [await fetchSource(OFF_SOURCES[0], form)];
+    if (results[0].state !== 'found') {
+      const rest = await Promise.all(OFF_SOURCES.slice(1).map(function (s2) { return fetchSource(s2, form); }));
+      for (let k = 0; k < rest.length; k++) results.push(rest[k]);
+    }
+    for (let k = 0; k < results.length; k++) {
+      const r = results[k];
+      if (r.state === 'found') return { state: 'found', src: 'off', label: r.product.label, food: r.product.food, code: form };
+      if ((r.state === 'incomplete' || r.state === 'empty') && !incomplete) {
+        incomplete = { state: r.state, name: r.product.bare, img: r.product.img, label: r.product.label, link: r.product.link, code: form };
+      }
+      if (r.state === 'service' || r.state === 'timeout' || r.state === 'network') trouble = r.state;
+    }
+    if (incomplete && incomplete.state === 'incomplete') break;
+  }
+  if (incomplete) return incomplete;
+  return { state: trouble || 'missing', code: n.store };
+}
+
+/* بحث بالاسم (Search-a-licious) — بيرجّع أكواد نروح نقراها بالباركود */
+async function searchProducts(term) {
+  let timer;
+  const failed = { ok: false, hits: [] };
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const run = async function () {
+    const url = SEARCH_URL + '?q=' + encodeURIComponent(term) + '&page_size=15&fields=code,product_name,brands,image_url';
+    const r = await fetch(url, { signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const hits = (j && j.hits) ? j.hits : [];
+    const list = hits.map(function (x) {
+      return {
+        code: String(x.code || ''),
+        name: String(x.product_name || ''),
+        brand: x.brands ? String(x.brands).replace(/^[a-z]{2}:/i, '') : '',
+        img: smallImg(safeHttps(x.image_url || ''))
+      };
+    }).filter(function (x) { return /^\d{6,14}$/.test(x.code); });
+    return { ok: true, hits: list };
+  };
+  try {
+    const timeout = new Promise(function (resolve) {
+      timer = setTimeout(function () { resolve(failed); if (ctl) ctl.abort(); }, 15000);
+    });
+    const out = await Promise.race([run(), timeout]);
+    return out || failed;
+  } catch (e) {
+    return failed;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const LOCAL_FOODS_KEY = 'adamscan:foods';
 const PENDING_KEY = 'adamscan:pending';
 
@@ -61,7 +315,23 @@ const TX = {
     log: 'سجّلها في أكلي',
     logged: 'تم التسجيل في أكل اليوم',
     need_client: 'التسجيل متاح من حساب العميل نفسه.',
-    off_credit: 'البيانات من Open Food Facts (قاعدة بيانات مفتوحة برخصة ODbL)',
+    off_credit: 'مصدر البيانات: ',
+    off_license: 'ترخيص قاعدة البيانات (ODbL)',
+    off_incomplete: 'المنتج موجود، لكن بياناته الغذائية غير مكتملة. اكتب القيم من ملصق العبوة.',
+    off_empty: 'قرينا الباركود، لكن المنتج مش متسجل بقيمه الغذائية في قواعد البيانات. اكتب القيم مرة واحدة، أو ابحث بالاسم.',
+    search_name: 'ابحث بالاسم',
+    search_ph: 'اسم المنتج',
+    search_go: 'ابحث',
+    search_busy: 'بندور…',
+    search_none: 'مفيش نتائج. جرّب اسم تاني.',
+    search_short: 'اكتب حرفين على الأقل.',
+    search_this: 'الرمز مش رقم منتج. تقدر تبحث بالاسم:',
+    shared: 'من قاعدة منتجات ADAM',
+    manual_show: 'اكتب القيم يدويًا',
+    search_fail: 'تعذّر البحث دلوقتي (الشبكة أو ضغط على قاعدة البيانات). جرّب تاني بعد لحظات.',
+    off_timeout: 'استغرق البحث وقتًا أطول من المتوقع. يمكنك إعادة المسح أو كتابة القيم من العبوة.',
+    off_network: 'تعذّر الاتصال بقاعدة بيانات المنتجات. تحقّق من الإنترنت أو اكتب القيم من العبوة.',
+    off_error: 'قاعدة بيانات المنتجات لم تستجب بشكل صحيح. جرّب لاحقًا أو اكتب القيم من العبوة.',
     off_open: 'صفحة المنتج',
     ours: 'من أصناف ADAM',
     mine: 'من أصنافك المحفوظة',
@@ -74,6 +344,8 @@ const TX = {
     save_coach: 'احفظه في أصناف المدرب بهذا الباركود',
     saved_coach: 'حُفظ في أصناف المدرب',
     need_name: 'اكتب اسم المنتج والسعرات أولًا.',
+    manual_calories_required: 'أدخل السعرات لكل 100 جم عشان تقدر تسجّل المنتج.',
+    required: 'مطلوب',
     recipe: 'وجبة من وصفات ADAM',
     servings: 'عدد الحصص',
     per_serving: 'للحصة الواحدة',
@@ -91,6 +363,21 @@ const TX = {
     sets_today: 'مجموعات اليوم',
     other_code: 'هذا الرمز ليس من ADAM. نصّه:',
     sign_in: 'سجّل الدخول لفتح هذا الرمز.',
+    pend_title: 'رمز ADAM',
+    pend_opening: 'جارٍ فتح الرمز…',
+    pend_signin_t: 'الرمز محتاج حسابك',
+    pend_signin_s: 'الرمز اللي مسحته بيفتح جوّه حسابك. سجّل الدخول وهيفتح على طول.',
+    pend_wait_t: 'بنحمّل حسابك…',
+    pend_wait_s: 'الرمز وصل. بنستنى حسابك يخلص تحميل وهيفتح لوحده.',
+    pend_fail_t: 'الرمز ما اتفتحش',
+    pend_fail_s: 'افتحه تاني. ولو لسه، سجّل الدخول في التطبيق الأول وبعدها امسحه.',
+    signin_btn: 'سجّل الدخول',
+    retry_btn: 'افتحه تاني',
+    machine_need_login: 'سجّل الدخول عشان تسجّل مجموعاتك على الجهاز.',
+    machine_pick_client: 'افتح ملف العميل من «عملائي» عشان تسجّل مجموعاته من الجهاز.',
+    machine_log_for: 'بتسجّل لـ',
+    machine_logged_for: 'سجّلت المجموعة لـ',
+    log_failed: 'تعذّر تسجيل المجموعة. جرّب تاني.',
     studio: 'رموز QR للطباعة',
     studio_sub: 'اطبع رمزًا لعلب الوجبات أو للأجهزة. مسح الرمز يسجّل الوجبة أو يفتح التمرين.',
     tab_recipe: 'وصفة',
@@ -151,7 +438,23 @@ const TX = {
     log: 'Log in my food',
     logged: 'Logged in today\'s food',
     need_client: 'Logging works from the client\'s own account.',
-    off_credit: 'Data from Open Food Facts (open database, ODbL licence)',
+    off_credit: 'Data source: ',
+    off_license: 'Open Database License (ODbL)',
+    off_incomplete: 'We found the product, but its nutrition facts are incomplete. Enter the values from the package.',
+    off_empty: 'We read the barcode, but this product has no nutrition values on record. Enter them once, or search by name.',
+    search_name: 'Search by name',
+    search_ph: 'Product name',
+    search_go: 'Search',
+    search_busy: 'Searching…',
+    search_none: 'No results. Try another name.',
+    search_short: 'Type at least two letters.',
+    search_this: 'This code is not a product number. You can search by name:',
+    shared: 'From the ADAM product database',
+    manual_show: 'Type the values myself',
+    search_fail: 'Search is unavailable right now (network or database load). Try again in a moment.',
+    off_timeout: 'The lookup took too long. Scan again or enter the values from the package.',
+    off_network: 'Could not connect to the product database. Check your connection or enter the values from the package.',
+    off_error: 'The product database did not respond correctly. Try again later or enter the values from the package.',
     off_open: 'Product page',
     ours: 'From ADAM foods',
     mine: 'From your saved foods',
@@ -164,6 +467,8 @@ const TX = {
     save_coach: 'Save to coach foods with this barcode',
     saved_coach: 'Saved to coach foods',
     need_name: 'Type the product name and calories first.',
+    manual_calories_required: 'Enter calories per 100 g to log this product.',
+    required: 'Required',
     recipe: 'Meal from ADAM recipes',
     servings: 'Servings',
     per_serving: 'Per serving',
@@ -181,6 +486,21 @@ const TX = {
     sets_today: 'Sets today',
     other_code: 'This code is not from ADAM. Its text:',
     sign_in: 'Sign in to open this code.',
+    pend_title: 'ADAM code',
+    pend_opening: 'Opening this code…',
+    pend_signin_t: 'This code needs your account',
+    pend_signin_s: 'The code you scanned opens inside your account. Sign in and it opens right away.',
+    pend_wait_t: 'Loading your account…',
+    pend_wait_s: 'The code is here. We are waiting for your account to finish loading and it opens on its own.',
+    pend_fail_t: 'The code did not open',
+    pend_fail_s: 'Try again. If it still does not open, sign in to the app first and scan it again.',
+    signin_btn: 'Sign in',
+    retry_btn: 'Try again',
+    machine_need_login: 'Sign in to log your sets on this machine.',
+    machine_pick_client: 'Open the client from My Clients to log their sets from this machine.',
+    machine_log_for: 'Logging for',
+    machine_logged_for: 'Set logged for',
+    log_failed: 'Could not log the set. Try again.',
     studio: 'QR codes to print',
     studio_sub: 'Print a code for meal boxes or machines. Scanning it logs the meal or opens the exercise.',
     tab_recipe: 'Recipe',
@@ -307,10 +627,16 @@ function css() {
     '#adam-scan .as-card{border:1px solid var(--line,rgba(255,255,255,.1));border-radius:16px;padding:12px;margin-top:10px;background:rgba(255,255,255,.03)}',
     '#adam-scan .as-card h3{margin:0 0 4px;font-size:16px}',
     '#adam-scan .as-kicker{font-size:12px;color:var(--brand,#22c55e);margin-bottom:4px}',
+    '#adam-scan .as-hero{display:block;width:100%;height:180px;object-fit:cover;object-position:center 30%;border-radius:14px;margin:0 0 10px;background:#0b1214}',
     '#adam-scan .as-img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#000}',
     '#adam-scan .as-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}',
     '#adam-scan .as-mac div{text-align:center;border-radius:10px;background:rgba(255,255,255,.05);padding:6px 2px;font-size:12px}',
     '#adam-scan .as-mac b{display:block;font-size:15px}',
+    '#adam-scan .as-btn.pri:disabled{background:#303638;border-color:#41494b;color:#b0b9bb;opacity:1;cursor:not-allowed}',
+    '#adam-scan .as-required{font-size:11px;font-weight:700;color:#f2c787;margin-inline-start:6px}',
+    '#adam-scan label + input[required]:invalid{border-color:#a37c48}',
+    '#adam-scan .as-manual-requirement{color:#f2c787;margin:8px 0;font-size:12px}',
+    '#adam-scan .as-manual-requirement[hidden]{display:none}',
     '#adam-scan .as-note{font-size:12px;opacity:.7;margin-top:8px}',
     '#adam-scan .as-note a{color:var(--brand,#22c55e)}',
     '#adam-scan .as-msg{font-size:13px;margin-top:8px;min-height:18px}',
@@ -327,13 +653,24 @@ function css() {
     '.as-inline-scan{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;cursor:pointer;margin-inline-end:6px}',
     '.as-inline-scan svg,.as-home-scan svg{width:18px;height:18px}',
     '#adam-v2 .av2-search{position:relative}',
-    '.as-home-scan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand,#22c55e);color:#04130a}',
-    '#adam-v2 .av2-search span{padding-inline-end:40px}'
+    /* الزر شفاف زي النسخة الإنجليزية: أيقونة بس من غير دايرة خضرا */
+    '.as-home-scan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;padding:0;border:0;cursor:pointer}',
+    /* النص بس هو اللي بياخد مساحة الأيقونة — القاعدة القديمة كانت بتضرب زر السكان كمان
+       (هو <span>) وتخلي عرض الأيقونة صفر، فكانت الدايرة الخضرا تظهر فاضية */
+    '#adam-v2 .av2-search span:not(.as-home-scan){padding-inline-end:40px}'
   ].join('\n');
   document.head.appendChild(st);
 }
 
 const ICON_SCAN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
+
+/* صور ADAM التوضيحية (media-adam/scan) */
+const ART = {
+  food: 'media-adam/scan/food-barcode.webp',
+  box: 'media-adam/scan/meal-box-qr.webp',
+  machine: 'media-adam/scan/gym-machine-qr.webp'
+};
+function hero(key) { return '<img class="as-hero" alt="" loading="lazy" decoding="async" src="' + ART[key] + '">'; }
 
 let root = null;
 let stream = null;
@@ -452,6 +789,7 @@ async function open(opts) {
   } catch (e) {
     stopCamera();
     const cam = body.querySelector('.as-cam');
+    if (cam) cam.insertAdjacentHTML('afterend', hero('food'));
     if (cam) cam.remove();
     body.querySelector('[data-as="hint"]').textContent = T('no_camera');
   }
@@ -486,9 +824,27 @@ async function handle(text) {
   const adam = parseAdam(raw);
   if (adam) return handleAdam(adam);
   if (/^\d{6,14}$/.test(raw)) return foodByBarcode(raw);
+  const gtin = gtinFromLink(raw);
+  if (gtin) return foodByBarcode(gtin);
+  const only = digitsOf(raw);
+  const bare = raw.replace(/[\s-]/g, '');
+  if (only && only.length >= 8 && only.length <= 14 && only === bare) return foodByBarcode(only);
+  return otherCode(raw);
+}
+
+/* رمز مش رقم منتج: بنورّي نصه، ولو فيه اسم معقول بنقترح بحث بالاسم */
+function otherCode(raw) {
   const body = shell(T('title'), '');
-  body.innerHTML = '<div class="as-card"><p>' + esc(T('other_code')) + '</p><p dir="ltr" style="word-break:break-all">' + esc(raw.slice(0, 500)) + '</p></div>' + againRow();
+  const guess = nameFromLink(raw) || (/^[^<>]{3,60}$/.test(raw) && /[A-Za-z\u0600-\u06FF]{3}/.test(raw) ? raw : '');
+  body.innerHTML = '<div class="as-card">' +
+      '<p>' + esc(T('other_code')) + '</p>' +
+      '<p dir="ltr" style="word-break:break-all">' + esc(raw.slice(0, 500)) + '</p>' +
+      (guess ? '<p class="as-hint">' + esc(T('search_this')) + ' «' + esc(guess) + '»</p>' +
+        '<div class="as-row"><button type="button" class="as-btn pri" data-as="byname">' + esc(T('search_name')) + '</button></div>' : '') +
+    '</div>' + againRow();
   wireAgain(body);
+  const b = body.querySelector('[data-as="byname"]');
+  if (b) b.addEventListener('click', function () { openSearch(body, guess); });
 }
 
 function againRow() {
@@ -547,51 +903,49 @@ function rememberLocal(code, food) {
   } catch (e) { /* تجاهل */ }
 }
 
-async function fetchOFF(code) {
-  const fields = 'code,product_name,product_name_ar,product_name_en,brands,nutriments,serving_quantity,image_front_small_url';
-  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const tm = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
-  try {
-    const r = await fetch(OFF_BASE + '/api/v2/product/' + encodeURIComponent(code) + '.json?fields=' + fields, { signal: ctl ? ctl.signal : undefined });
-    if (!r.ok) return null;
-    const j = await r.json();
-    if (!j || j.status !== 1 || !j.product) return null;
-    const p = j.product;
-    const n = p.nutriments || {};
-    let kcal = num(n['energy-kcal_100g']);
-    if (!kcal && n.energy_100g) kcal = num(n.energy_100g) / 4.184;
-    const name = (lang() === 'ar' ? (p.product_name_ar || p.product_name) : (p.product_name_en || p.product_name)) || p.product_name || '';
-    if (!name && !kcal) return null;
-    return {
-      name: [name, p.brands ? String(p.brands).split(',')[0] : ''].filter(Boolean).join(' · '),
-      c: kcal, p: num(n.proteins_100g), cb: num(n.carbohydrates_100g), f: num(n.fat_100g),
-      serving: num(p.serving_quantity),
-      img: safeHttps(p.image_front_small_url),
-      link: OFF_BASE + '/product/' + encodeURIComponent(code)
-    };
-  } catch (e) {
-    return null;
-  } finally {
-    clearTimeout(tm);
-  }
+function offNumber(value) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
+function offCredit(link) {
+  return '<div class="as-note">' + esc(T('off_credit')) +
+    '<a href="' + OFF_BASE + '" target="_blank" rel="noopener noreferrer">Open Food Facts</a> · ' +
+    '<a href="' + OFF_LICENSE + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_license')) + '</a>' +
+    '<span> · </span><a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_open')) + '</a></div>';
 }
 
 async function foodByBarcode(code) {
   const body = shell(T('title'), '<p class="as-hint">' + esc(T('loading')) + '</p>');
   const h = H();
+  const n = gtinForms(code) || { store: digitsOf(code) || String(code), forms: [String(code)] };
   let food = null;
   let src = '';
-  if (h) { food = await h.findBarcode(code); if (food) src = 'ours'; }
-  if (!food) { const mine = localFoods()[code]; if (mine) { food = mine; src = 'mine'; } }
-  if (!food) { food = await fetchOFF(code); if (food) src = 'off'; }
-  if (!root || root.classList.contains('hidden')) return;
-  if (!food) return manualFood(body, code);
-  showFood(body, code, food, src);
+  if (h && h.findBarcode) {
+    for (let i = 0; i < n.forms.length && !food; i++) {
+      try { food = await h.findBarcode(n.forms[i]); } catch (e) { food = null; }
+    }
+    if (food) src = 'ours';
+  }
+  if (!food) {
+    const local = localFoods();
+    for (let i = 0; i < n.forms.length && !food; i++) if (local[n.forms[i]]) { food = local[n.forms[i]]; src = 'mine'; }
+    if (!food && local[code]) { food = local[code]; src = 'mine'; }
+  }
+  let lookup = null;
+  if (!food) {
+    lookup = await lookupBarcode(code);
+    if (lookup.state === 'found') { food = lookup.food; src = lookup.src === 'shared' ? 'shared' : 'off'; }
+  }
+  if (!root || root.classList.contains('hidden') || !body.isConnected) return;
+  if (!food) return manualFood(body, n.store, lookup);
+  showFood(body, n.store, food, src);
 }
 
 function showFood(body, code, food, src) {
   const grams = food.serving > 0 ? r1(food.serving) : 100;
-  const kicker = src === 'ours' ? T('ours') : (src === 'mine' ? T('mine') : '');
+  const kicker = src === 'ours' ? T('ours') : (src === 'mine' ? T('mine') : (src === 'shared' ? T('shared') : ''));
   body.innerHTML =
     '<div class="as-card">' +
       (kicker ? '<div class="as-kicker">' + esc(kicker) + '</div>' : '') +
@@ -604,7 +958,7 @@ function showFood(body, code, food, src) {
       '<div data-as="sum"></div>' +
       '<div class="as-row"><button type="button" class="as-btn pri" data-as="log">' + esc(T('log')) + '</button></div>' +
       '<div class="as-msg" data-as="msg"></div>' +
-      (src === 'off' ? '<div class="as-note">' + esc(T('off_credit')) + ' · <a href="' + esc(food.link) + '" target="_blank" rel="noopener noreferrer">' + esc(T('off_open')) + '</a></div>' : '') +
+      (src === 'off' ? offCredit(food.link) : '') +
     '</div>' + againRow();
   const gi = body.querySelector('[data-as="grams"]');
   const sum = function () {
@@ -621,16 +975,19 @@ function showFood(body, code, food, src) {
   wireAgain(body);
 }
 
-function manualFood(body, code) {
+function manualFood(body, code, lookup) {
   const h = H();
-  const coach = h && h.isCoach();
-  body.innerHTML =
-    '<div class="as-card">' +
-      '<p>' + esc(T('not_found')) + '</p>' +
-      '<p class="as-hint" dir="ltr">' + esc(code) + '</p>' +
-      '<label>' + esc(T('name')) + '</label><input data-as="n" maxlength="120">' +
+  const coach = h && h.isCoach && h.isCoach();
+  const state = lookup && lookup.state;
+  const message = { empty: 'off_empty', incomplete: 'off_incomplete', timeout: 'off_timeout', network: 'off_network', service: 'off_error' }[state] || 'not_found';
+  const knownName = (state === 'incomplete' && lookup) ? String(lookup.name || '') : '';
+  const img = (lookup && lookup.img) ? safeHttps(lookup.img) : '';
+  const credit = (state === 'incomplete' || state === 'empty') && lookup && lookup.link ? offCredit(lookup.link) : '';
+  const collapsed = state === 'empty';
+  const fields =
+      '<label for="as-manual-name">' + esc(T('name')) + '<span class="as-required">' + esc(T('required')) + '</span></label><input id="as-manual-name" data-as="n" required maxlength="120" value="' + esc(knownName) + '">' +
       '<div class="as-grid2">' +
-        '<div><label>' + esc(T('kcal100')) + '</label><input type="number" inputmode="decimal" data-as="k"></div>' +
+        '<div><label for="as-manual-kcal">' + esc(T('kcal100')) + '<span class="as-required">' + esc(T('required')) + '</span></label><input id="as-manual-kcal" type="number" inputmode="decimal" required min="0" step="any" data-as="k" aria-describedby="as-manual-requirement"></div>' +
         '<div><label>' + esc(T('p100')) + '</label><input type="number" inputmode="decimal" data-as="p"></div>' +
         '<div><label>' + esc(T('c100')) + '</label><input type="number" inputmode="decimal" data-as="c"></div>' +
         '<div><label>' + esc(T('f100')) + '</label><input type="number" inputmode="decimal" data-as="f"></div>' +
@@ -638,17 +995,56 @@ function manualFood(body, code) {
       '<label>' + esc(T('amount')) + '</label><input type="number" inputmode="decimal" data-as="grams" value="100">' +
       mealSelect() +
       (coach ? '<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-as="savecoach" style="width:auto;min-height:0"> ' + esc(T('save_coach')) + '</label>' : '') +
-      '<div class="as-row"><button type="button" class="as-btn pri" data-as="log">' + esc(T('log')) + '</button></div>' +
-      '<div class="as-msg" data-as="msg"></div>' +
+      '<p id="as-manual-requirement" class="as-manual-requirement">' + esc(T('need_name')) + '</p>' +
+      '<div class="as-row"><button type="button" class="as-btn pri" data-as="log" disabled>' + esc(T('log')) + '</button></div>' +
+      '<div class="as-msg" data-as="msg"></div>';
+  body.innerHTML =
+    '<div class="as-card">' +
+      '<p role="status">' + esc(T(message)) + '</p>' +
+      '<p class="as-hint" dir="ltr">' + esc(code) + '</p>' +
+      (img ? '<img class="as-img" data-asimg="1" alt="" src="' + esc(img) + '">' : '') +
+      '<div class="as-row"><button type="button" class="as-btn pri" data-as="searchname">' + esc(T('search_name')) + '</button></div>' +
+      '<div data-as="manualfields"' + (collapsed ? ' hidden' : '') + '>' + fields + '</div>' +
+      (collapsed ? '<div class="as-row"><button type="button" class="as-btn" data-as="showform">' + esc(T('manual_show')) + '</button></div>' : '') +
+      credit +
     '</div>' + againRow();
-  body.querySelector('[data-as="log"]').addEventListener('click', async function () {
+  body.querySelectorAll('img[data-asimg]').forEach(function (im) {
+    im.addEventListener('error', function () { im.remove(); });
+  });
+  const fieldsBox = body.querySelector('[data-as="manualfields"]');
+  const showBtn = body.querySelector('[data-as="showform"]');
+  const nameInput = body.querySelector('[data-as="n"]');
+  const calorieInput = body.querySelector('[data-as="k"]');
+  const logBtn = body.querySelector('[data-as="log"]');
+  const requirement = body.querySelector('#as-manual-requirement');
+  const checkManual = function () {
+    const named = !!nameInput.value.trim();
+    logBtn.disabled = !named || !(num(calorieInput.value) > 0);
+    requirement.hidden = !logBtn.disabled;
+    requirement.textContent = T(named ? 'manual_calories_required' : 'need_name');
+  };
+  checkManual();
+  nameInput.addEventListener('input', checkManual);
+  calorieInput.addEventListener('input', checkManual);
+  body.querySelector('[data-as="searchname"]').addEventListener('click', function () {
+    openSearch(body, nameInput.value.trim() || knownName);
+  });
+  if (showBtn) showBtn.addEventListener('click', function () {
+    fieldsBox.hidden = false;
+    showBtn.parentNode.remove();
+    nameInput.focus();
+  });
+  logBtn.addEventListener('click', async function () {
     const v = function (k) { return body.querySelector('[data-as="' + k + '"]').value; };
-    const food = { name: String(v('n')).trim(), c: num(v('k')), p: num(v('p')), cb: num(v('c')), f: num(v('f')), serving: 0 };
+    const food = { name: String(v('n')).trim(), c: num(v('k')), p: num(v('p')), cb: num(v('c')), f: num(v('f')), serving: 0, img: img };
     const msg = body.querySelector('[data-as="msg"]');
     if (!food.name || food.c <= 0) { msg.textContent = T('need_name'); return; }
     rememberLocal(code, food);
     const sc = body.querySelector('[data-as="savecoach"]');
-    if (sc && sc.checked && h) { try { await h.saveBarcodeFood(code, food); } catch (e) { /* نكمل التسجيل */ } }
+    if (sc && sc.checked && h) {
+      try { await h.saveBarcodeFood(code, food); } catch (e) { /* نكمل التسجيل */ }
+      try { await saveSharedBarcode(code, food); } catch (e) { /* نكمل التسجيل */ }
+    }
     if (h && h.self()) {
       doLog(body, { name: food.name, grams: num(v('grams')) || 100, c100: food.c, p100: food.p, cb100: food.cb, f100: food.f, meal: v('meal'), barcode: code, src: 'manual' });
     } else {
@@ -657,6 +1053,46 @@ function manualFood(body, code) {
     }
   });
   wireAgain(body);
+}
+
+/* ---------- البحث بالاسم ---------- */
+function openSearch(body, q) {
+  const term0 = String(q || '').slice(0, 60);
+  body.innerHTML =
+    '<div class="as-card">' +
+      '<label for="as-search-q">' + esc(T('search_name')) + '</label>' +
+      '<div class="as-row"><input id="as-search-q" autocomplete="off" data-as="sq" value="' + esc(term0) + '" placeholder="' + esc(T('search_ph')) + '"><button type="button" class="as-btn pri" data-as="sgo">' + esc(T('search_go')) + '</button></div>' +
+      '<div data-as="sres"></div>' +
+      '<div class="as-msg" data-as="smsg"></div>' +
+    '</div>' + againRow();
+  wireAgain(body);
+  const input = body.querySelector('[data-as="sq"]');
+  const res = body.querySelector('[data-as="sres"]');
+  const msg = body.querySelector('[data-as="smsg"]');
+  const go = async function () {
+    const term = String(input.value || '').trim();
+    if (term.length < 2) { msg.textContent = T('search_short'); return; }
+    msg.textContent = T('search_busy');
+    res.innerHTML = '';
+    const found = await searchProducts(term);
+    if (!body.isConnected) return;
+    if (!found.ok) { msg.textContent = T('search_fail'); return; }
+    const hits = found.hits;
+    if (!hits.length) { msg.textContent = T('search_none'); return; }
+    msg.textContent = '';
+    res.innerHTML = hits.map(function (it, i) {
+      return '<button type="button" class="as-btn" data-hit="' + i + '" style="display:flex;width:100%;box-sizing:border-box;gap:10px;align-items:center;text-align:start;margin-bottom:6px">' +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:10px;flex:none">' : '') +
+        '<span style="flex:1;min-width:0"><b>' + esc(it.name || it.code) + '</b><br><span class="as-hint" dir="ltr">' + esc(it.code) + (it.brand ? ' · ' + esc(it.brand) : '') + '</span></span>' +
+        '</button>';
+    }).join('');
+    res.querySelectorAll('[data-hit]').forEach(function (b) {
+      b.addEventListener('click', function () { foodByBarcode(hits[Number(b.getAttribute('data-hit'))].code); });
+    });
+  };
+  body.querySelector('[data-as="sgo"]').addEventListener('click', go);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  if (term0.length >= 2) go();
 }
 
 /* ---------- رموز ADAM ---------- */
@@ -719,6 +1155,7 @@ function adamMeal(body, q) {
   if (k <= 0) throw new Error('gone');
   body.innerHTML =
     '<div class="as-card">' +
+      hero('box') +
       '<div class="as-kicker">' + esc(T('meal_box')) + '</div>' +
       '<h3>' + esc(name) + '</h3>' +
       '<div class="as-hint">' + r0(g) + ' ' + esc(T('g')) + '</div>' +
@@ -770,27 +1207,49 @@ async function adamMachine(body, libId) {
   const ex = await h.exercise(libId);
   if (!ex) throw new Error('gone');
   if (h.focusFor(libId)) { close(); return; }
+  /* مين هنسجّل له؟ العميل نفسه، أو العميل اللي المدرب فاتحه دلوقتي */
+  const tgt = (h.target ? h.target() : null) || (h.self() ? { self: true, name: '' } : null);
   const draw = function (note) {
+    const mine = !!(tgt && tgt.self);
+    const who = (tgt && !tgt.self) ? String(tgt.name || tgt.email || '') : '';
+    let logBox = '';
+    if (tgt) {
+      logBox =
+        (who ? '<div class="as-hint">' + esc(T('machine_log_for')) + ' ' + esc(who) + '</div>' : '') +
+        '<div class="as-grid2"><div><label>' + esc(T('weight')) + '</label><input type="number" inputmode="decimal" data-as="w"></div>' +
+        '<div><label>' + esc(T('reps')) + '</label><input type="number" inputmode="numeric" data-as="r"></div></div>' +
+        '<div class="as-row"><button type="button" class="as-btn pri" data-as="set">' + esc(T('log_set')) + '</button></div>' +
+        (mine ? '<div class="as-hint">' + esc(T('sets_today')) + ': ' + h.setsToday(libId) + '</div>' : '');
+    } else if (h.signedIn && h.signedIn()) {
+      logBox = '<div class="as-hint">' + esc(T('machine_pick_client')) + '</div>';
+    } else {
+      logBox = '<div class="as-hint">' + esc(T('machine_need_login')) + '</div>' +
+        '<div class="as-row"><button type="button" class="as-btn" data-as="signin">' + esc(T('signin_btn')) + '</button></div>';
+    }
     body.innerHTML =
       '<div class="as-card">' +
+        hero('machine') +
         '<div class="as-kicker">' + esc(T('machine')) + '</div>' +
         '<h3>' + esc(ex.name) + '</h3>' +
         '<div class="as-row"><button type="button" class="as-btn" data-as="watch">' + esc(T('watch')) + '</button></div>' +
-        (h.self() ?
-          '<div class="as-grid2"><div><label>' + esc(T('weight')) + '</label><input type="number" inputmode="decimal" data-as="w"></div>' +
-          '<div><label>' + esc(T('reps')) + '</label><input type="number" inputmode="numeric" data-as="r"></div></div>' +
-          '<div class="as-row"><button type="button" class="as-btn pri" data-as="set">' + esc(T('log_set')) + '</button></div>' +
-          '<div class="as-hint">' + esc(T('sets_today')) + ': ' + h.setsToday(libId) + '</div>' : '') +
+        logBox +
         '<div class="as-msg ok" data-as="msg">' + esc(note || '') + '</div>' +
       '</div>' + againRow();
     body.querySelector('[data-as="watch"]').addEventListener('click', function () { close(); h.openExercise(libId); });
+    const ib = body.querySelector('[data-as="signin"]');
+    if (ib) ib.addEventListener('click', function () { close(); if (h.signIn) h.signIn(); });
     const sb = body.querySelector('[data-as="set"]');
     if (sb) sb.addEventListener('click', function () {
       const w = body.querySelector('[data-as="w"]').value;
       const r = body.querySelector('[data-as="r"]').value;
       if (!w && !r) return;
-      h.logSet(libId, w, r);
-      draw(T('set_saved'));
+      const done = function (okSet) {
+        if (okSet === false) { draw(T('log_failed')); return; }
+        draw(who ? T('machine_logged_for') + ' ' + who : T('set_saved'));
+      };
+      const res = h.logSet(libId, w, r);
+      if (res && res.then) res.then(done, function () { draw(T('log_failed')); });
+      else done(res);
     });
     wireAgain(body);
   };
@@ -873,6 +1332,7 @@ async function openStudio() {
         '</div>';
     }
     body.innerHTML =
+      hero(tab === 'machine' ? 'machine' : 'box') +
       '<p class="as-hint">' + esc(T('studio_sub')) + '</p>' +
       '<div class="as-tabs">' +
         ['recipe', 'custom', 'machine'].map(function (k) { return '<button type="button" class="as-tab' + (k === tab ? ' on' : '') + '" data-tab="' + k + '">' + esc(T('tab_' + k)) + '</button>'; }).join('') +
@@ -1004,22 +1464,68 @@ function takePendingFromUrl() {
   } catch (e) { /* تجاهل */ }
 }
 
+function pendingCode() {
+  try { return sessionStorage.getItem(PENDING_KEY) || ''; } catch (e) { return ''; }
+}
+function clearPending() {
+  try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* تجاهل */ }
+}
+
+/* شاشة بسيطة بتقول للعميل إيه اللي بيحصل بدل ما يفضل مستني على الفاضي */
+function pendingSheet(title, sub, opts) {
+  const body = shell(T('pend_title'), '');
+  const o = opts || {};
+  body.innerHTML = '<div class="as-card">' +
+      '<div class="as-kicker">ADAM</div>' +
+      '<h3>' + esc(title) + '</h3>' +
+      '<p class="as-hint">' + esc(sub) + '</p>' +
+      '<div class="as-row">' +
+        (o.signin ? '<button type="button" class="as-btn pri" data-as="signin">' + esc(T('signin_btn')) + '</button>' : '') +
+        (o.retry ? '<button type="button" class="as-btn pri" data-as="retry">' + esc(T('retry_btn')) + '</button>' : '') +
+      '</div>' +
+    '</div>';
+  const ib = body.querySelector('[data-as="signin"]');
+  if (ib) ib.addEventListener('click', function () { const h = H(); close(); if (h && h.signIn) h.signIn(); });
+  const rb = body.querySelector('[data-as="retry"]');
+  if (rb) rb.addEventListener('click', function () { const c = pendingCode(); if (c) { close(); openPending(c); } });
+  return body;
+}
+
+function openPending(code) {
+  clearPending();
+  setTimeout(function () { handle(code); }, 600);
+}
+
 function watchPending() {
+  if (!pendingCode()) return;
   let tries = 0;
+  let shown = '';
   const iv = setInterval(function () {
+    const code = pendingCode();
+    if (!code) { clearInterval(iv); return; }
     tries++;
-    let pending = '';
-    try { pending = sessionStorage.getItem(PENDING_KEY) || ''; } catch (e) { pending = ''; }
-    if (!pending) { clearInterval(iv); return; }
     const h = H();
-    const ready = h && (h.self() || h.isCoach());
-    if (ready) {
+    const ready = h && (h.self() || h.isCoach() || (h.target && h.target()));
+    if (ready) { clearInterval(iv); openPending(code); return; }
+    const signed = !!(h && h.signedIn && h.signedIn());
+    if (tries > 400) {
       clearInterval(iv);
-      try { sessionStorage.removeItem(PENDING_KEY); } catch (e) { /* تجاهل */ }
-      /* ننتظر لحظة حتى تكتمل شاشة العميل */
-      setTimeout(function () { handle(pending); }, 900);
-    } else if (tries > 400) {
-      clearInterval(iv);
+      if (shown !== 'fail') { shown = 'fail'; pendingSheet(T('pend_fail_t'), T('pend_fail_s'), { retry: true }); }
+      return;
+    }
+    if (!signed && tries >= 3 && shown !== 'signin') {
+      shown = 'signin';
+      pendingSheet(T('pend_signin_t'), T('pend_signin_s'), { signin: true });
+      return;
+    }
+    if (signed && tries >= 3 && shown !== 'wait') {
+      shown = 'wait';
+      pendingSheet(T('pend_wait_t'), T('pend_wait_s'), {});
+      return;
+    }
+    if (tries === 1 && shown !== 'opening') {
+      shown = 'opening';
+      pendingSheet(T('pend_opening'), '', {});
     }
   }, 1500);
 }
@@ -1097,5 +1603,5 @@ function nutritionEditor(host, cur, save, onDone) {
   host.querySelector('[data-asn-act="close"]').addEventListener('click', function () { host.innerHTML = ''; });
 }
 
-window.ADAM_SCAN = { open: open, handle: handle, openStudio: openStudio, printLabels: printLabels, close: close, nutritionEditor: nutritionEditor, nutritionSummary: nutritionSummary };
+window.ADAM_SCAN = { open: open, handle: handle, openStudio: openStudio, printLabels: printLabels, close: close, nutritionEditor: nutritionEditor, nutritionSummary: nutritionSummary, lookup: lookupBarcode, search: searchProducts, gtin: gtinForms };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

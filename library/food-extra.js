@@ -155,8 +155,30 @@ export const FOOD_LIBRARY_EXTRA = [
   { id: 'protein_bar',       cat: 'supplement', ar: 'بروتين بار',             en: 'Protein bar',                 c: 350, p: 30,   cb: 35,   f: 10 },
   { id: 'whey_isolate',      cat: 'supplement', ar: 'واي أيزوليت',            en: 'Whey isolate',                c: 370, p: 88,   cb: 2,    f: 1 },
   { id: 'plant_protein',     cat: 'supplement', ar: 'بروتين نباتي',           en: 'Plant protein powder',        c: 380, p: 75,   cb: 8,    f: 6 },
-  { id: 'energy_gel',        cat: 'supplement', ar: 'جل طاقة',                en: 'Energy gel',                  c: 256, p: 0,    cb: 64,   f: 0 }
-
+  { id: 'energy_gel',        cat: 'supplement', ar: 'جل طاقة',                en: 'Energy gel',                  c: 256, p: 0,    cb: 64,   f: 0 },
+  /* ---------------- دفعة الشوربات (13 ديسمبر) ---------------- */
+  { id: 'chicken_breast_raw', cat: 'protein', ar: 'صدور دجاج (نيّة)', en: 'Chicken breast, raw', c: 120, p: 22.5, cb: 0, f: 2.6 },
+  { id: 'beef_lean_raw', cat: 'protein', ar: 'لحم بقري قليل الدهن (نيء)', en: 'Lean beef, raw', c: 150, p: 21, cb: 0, f: 7 },
+  { id: 'beef_mince_lean', cat: 'protein', ar: 'لحم مفروم قليل الدهون (نيء)', en: 'Lean minced beef, raw', c: 137, p: 21, cb: 0, f: 5 },
+  { id: 'fish_white_raw', cat: 'protein', ar: 'فيليه سمك أبيض (نيء)', en: 'White fish fillet, raw', c: 90, p: 18, cb: 0, f: 1.5 },
+  { id: 'lentils_yellow_dry', cat: 'carb', ar: 'عدس أصفر (جاف)', en: 'Yellow lentils, dry', c: 350, p: 24.5, cb: 60, f: 1.5 },
+  { id: 'pasta_dry', cat: 'carb', ar: 'مكرونة / لسان عصفور / نودلز (جافة)', en: 'Pasta, orzo or noodles, dry', c: 371, p: 12.5, cb: 75, f: 1.5 },
+  { id: 'freekeh_dry', cat: 'carb', ar: 'فريك (جاف)', en: 'Freekeh, dry', c: 350, p: 12, cb: 71, f: 2.4 },
+  { id: 'flour_white', cat: 'carb', ar: 'دقيق أبيض', en: 'Plain flour', c: 364, p: 10, cb: 76, f: 1 },
+  { id: 'bread_crumb', cat: 'carb', ar: 'بقسماط', en: 'Breadcrumbs', c: 395, p: 13, cb: 72, f: 5.5 },
+  { id: 'tortilla_baked', cat: 'carb', ar: 'تورتيلا مخبوزة (شرائح)', en: 'Baked tortilla strips', c: 380, p: 8, cb: 70, f: 8 },
+  { id: 'ramen_noodles_dry', cat: 'carb', ar: 'نودلز رامن (جافة)', en: 'Ramen noodles, dry', c: 440, p: 10, cb: 60, f: 17 },
+  { id: 'celery', cat: 'veg', ar: 'كرفس', en: 'Celery', c: 16, p: 0.7, cb: 3, f: 0.2 },
+  { id: 'ginger', cat: 'veg', ar: 'زنجبيل', en: 'Ginger', c: 80, p: 1.8, cb: 18, f: 0.8 },
+  { id: 'lemongrass', cat: 'veg', ar: 'عشبة الليمون', en: 'Lemongrass', c: 99, p: 1.8, cb: 25, f: 0.5 },
+  { id: 'tomato_paste', cat: 'veg', ar: 'معجون طماطم', en: 'Tomato paste', c: 82, p: 4.3, cb: 19, f: 0.5 },
+  { id: 'cheese_gruyere', cat: 'dairy', ar: 'جبن مبشور (جرويير)', en: 'Gruyère, grated', c: 413, p: 29, cb: 0.1, f: 32 },
+  { id: 'stock_chicken', cat: 'dish', ar: 'مرقة دجاج', en: 'Chicken stock', c: 8, p: 1, cb: 0.4, f: 0.2 },
+  { id: 'stock_veg', cat: 'dish', ar: 'مرقة خضار', en: 'Vegetable stock', c: 6, p: 0.3, cb: 0.9, f: 0.1 },
+  { id: 'stock_fish', cat: 'dish', ar: 'مرقة سمك', en: 'Fish stock', c: 8, p: 1.2, cb: 0.3, f: 0.2 },
+  { id: 'stock_beef', cat: 'dish', ar: 'مرقة لحم', en: 'Beef stock', c: 10, p: 1.5, cb: 0.5, f: 0.3 },
+  { id: 'soy_sauce', cat: 'dish', ar: 'صويا صوص (قليل الصوديوم)', en: 'Soy sauce, low sodium', c: 53, p: 8, cb: 4.9, f: 0.1 },
+  { id: 'fish_sauce', cat: 'dish', ar: 'صوص سمك', en: 'Fish sauce', c: 35, p: 5.1, cb: 3.6, f: 0 },
 ];
 
 /*
@@ -302,3 +324,4 @@ export const FOOD_SERVINGS_EXTRA = {
   plant_protein:     [['scoop', 33]],
   energy_gel:        [['piece', 40]]
 };
+

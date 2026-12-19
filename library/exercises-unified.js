@@ -298,8 +298,8 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_alternating_hang_clean",
-  "ar": "هانج كلين بالتبادل",
-  "en": "Alternating Hang Clean",
+  "ar": "هانج كلين بالبار",
+  "en": "Hang Clean",
   "cat": "athletic",
   "sub": "olympic",
   "pm": [
@@ -311,7 +311,7 @@ export const UNIFIED_EXERCISES = [
    "traps",
    "shoulders"
   ],
-  "eq": "dumbbell",
+  "eq": "barbell",
   "level": 3,
   "src": "index",
   "img": "adam",
@@ -828,10 +828,10 @@ export const UNIFIED_EXERCISES = [
   "sub": "power",
   "pm": [
    "traps",
-   "glutes"
+   "shoulders"
   ],
   "sm": [
-   "shoulders",
+   "glutes",
    "hamstrings",
    "middle back"
   ],
@@ -3234,7 +3234,7 @@ export const UNIFIED_EXERCISES = [
    "abdominals"
   ],
   "sm": [
-   "shoulders"
+   "lower back"
   ],
   "eq": "barbell",
   "level": 2,
@@ -4577,7 +4577,7 @@ export const UNIFIED_EXERCISES = [
   "sm": [
    "quadriceps"
   ],
-  "eq": "body only",
+  "eq": "dumbbell",
   "level": 2,
   "src": "index",
   "img": "adam",
@@ -4845,13 +4845,13 @@ export const UNIFIED_EXERCISES = [
   "id": "ad_smith_machine_hip_raise",
   "ar": "رفع الحوض بالسميث",
   "en": "Smith Machine Hip Raise",
-  "cat": "core",
-  "sub": "flexion",
+  "cat": "strength",
+  "sub": "glutes",
   "pm": [
-   "abdominals"
+   "glutes"
   ],
   "sm": [
-   "quadriceps"
+   "hamstrings"
   ],
   "eq": "smith machine",
   "level": 2,
@@ -5201,7 +5201,7 @@ export const UNIFIED_EXERCISES = [
   "sm": [
    "quadriceps"
   ],
-  "eq": "body only",
+  "eq": "suspension",
   "level": 2,
   "src": "index",
   "img": "adam",
@@ -8200,7 +8200,10 @@ export const UNIFIED_EXERCISES = [
   "pm": [
    "shoulders"
   ],
-  "sm": [],
+  "sm": [
+   "middle back",
+   "traps"
+  ],
   "eq": "dumbbell",
   "level": 1,
   "src": "index",
@@ -8219,7 +8222,10 @@ export const UNIFIED_EXERCISES = [
   "pm": [
    "shoulders"
   ],
-  "sm": [],
+  "sm": [
+   "middle back",
+   "traps"
+  ],
   "eq": "cable",
   "level": 1,
   "src": "index",
@@ -8934,7 +8940,10 @@ export const UNIFIED_EXERCISES = [
   "pm": [
    "shoulders"
   ],
-  "sm": [],
+  "sm": [
+   "chest",
+   "lats"
+  ],
   "eq": "bands",
   "level": 1,
   "src": "index",
@@ -12592,15 +12601,16 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_around_the_worlds",
-  "ar": "أراوند ذا وورلد بالدمبل",
-  "en": "Around The Worlds",
+  "ar": "رفرفة خلفية بالدمبل",
+  "en": "Dumbbell Rear Delt Fly",
   "cat": "strength",
-  "sub": "chest",
+  "sub": "shoulders",
   "pm": [
-   "chest"
+   "shoulders"
   ],
   "sm": [
-   "shoulders"
+   "middle back",
+   "traps"
   ],
   "eq": "dumbbell",
   "level": 2,
@@ -13305,8 +13315,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "barbell",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex1/ek_barbell_squat.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_barbell_back_squat.webp",
   "ids": [
    "ex_barbell_back_squat"
   ]
@@ -14235,12 +14245,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "بنش برس بالسلاسل",
   "en": "Bench Press with Chains",
   "cat": "strength",
-  "sub": "triceps",
+  "sub": "chest",
   "pm": [
-   "triceps"
+   "chest"
   ],
   "sm": [
-   "chest",
+   "triceps",
    "shoulders"
   ],
   "eq": "barbell",
@@ -14670,8 +14680,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 2,
   "src": "base+rehab",
-  "img": "svg",
-  "imgPath": "media/ex3/ex_bulgarian_split_squat.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_bulgarian_split_squat.webp",
   "ids": [
    "ex_bulgarian_split_squat",
    "rt_bulgarian_split_squat"
@@ -15304,8 +15314,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex3/ex_chinup.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_chinup.webp",
   "ids": [
    "ex_chinup"
   ]
@@ -16456,12 +16466,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "فلور برس بالدمبل",
   "en": "Dumbbell Floor Press",
   "cat": "strength",
-  "sub": "triceps",
+  "sub": "chest",
   "pm": [
-   "triceps"
+   "chest"
   ],
   "sm": [
-   "chest",
+   "triceps",
    "shoulders"
   ],
   "eq": "dumbbell",
@@ -16486,8 +16496,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_dumbbell_flyes.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_dumbbell_flyes.webp",
   "ids": [
    "ex_dumbbell_flyes"
   ]
@@ -16744,11 +16754,11 @@ export const UNIFIED_EXERCISES = [
   "cat": "strength",
   "sub": "back",
   "pm": [
-   "traps"
+   "middle back"
   ],
   "sm": [
-   "forearms",
-   "middle back"
+   "traps",
+   "forearms"
   ],
   "eq": "dumbbell",
   "level": 2,
@@ -17419,12 +17429,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "فلور برس",
   "en": "Floor Press",
   "cat": "strength",
-  "sub": "triceps",
+  "sub": "chest",
   "pm": [
-   "triceps"
+   "chest"
   ],
   "sm": [
-   "chest",
+   "triceps",
    "shoulders"
   ],
   "eq": "barbell",
@@ -17912,8 +17922,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "body only",
   "level": 2,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_hanging_leg_raise.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_hanging_leg_raise.webp",
   "ids": [
    "ex_hanging_leg_raise"
   ]
@@ -18014,13 +18024,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "رفع الركبة بالباند",
   "en": "Hip Flexion with Band",
   "cat": "strength",
-  "sub": "glutes",
+  "sub": "quads",
   "pm": [
-   "glutes",
-   "abductors"
+   "quadriceps"
   ],
   "sm": [
-   "quadriceps"
+   "abdominals"
   ],
   "eq": "bands",
   "level": 1,
@@ -19290,8 +19299,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "machine",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_leg_extension.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_leg_extension.webp",
   "ids": [
    "ex_leg_extension"
   ]
@@ -20310,7 +20319,7 @@ export const UNIFIED_EXERCISES = [
    "glutes",
    "calves"
   ],
-  "eq": "body only",
+  "eq": "machine",
   "level": 2,
   "src": "index",
   "img": "adam",
@@ -20513,8 +20522,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "dumbbell",
   "level": 1,
   "src": "base+rehab",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_one_arm_dumbbell_row.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_one_arm_dumbbell_row.webp",
   "ids": [
    "ex_one_arm_dumbbell_row",
    "rt_one_arm_dumbbell_row"
@@ -20936,12 +20945,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "بن برس",
   "en": "Pin Presses",
   "cat": "strength",
-  "sub": "triceps",
+  "sub": "chest",
   "pm": [
-   "triceps"
+   "chest"
   ],
   "sm": [
-   "chest",
+   "triceps",
    "shoulders"
   ],
   "eq": "barbell",
@@ -21482,12 +21491,12 @@ export const UNIFIED_EXERCISES = [
   "ar": "بنش برس بباند عكسي",
   "en": "Reverse Band Bench Press",
   "cat": "strength",
-  "sub": "triceps",
+  "sub": "chest",
   "pm": [
-   "triceps"
+   "chest"
   ],
   "sm": [
-   "chest",
+   "triceps",
    "shoulders"
   ],
   "eq": "barbell",
@@ -22097,8 +22106,8 @@ export const UNIFIED_EXERCISES = [
   "eq": "cable",
   "level": 1,
   "src": "base",
-  "img": "svg",
-  "imgPath": "media/ex4/ex_seated_cable_row.svg",
+  "img": "adam",
+  "imgPath": "media-adam/ex_seated_cable_row.webp",
   "ids": [
    "ex_seated_cable_row"
   ]
@@ -23384,13 +23393,13 @@ export const UNIFIED_EXERCISES = [
   "ar": "ليج برس بالسميث",
   "en": "Smith Machine Leg Press",
   "cat": "strength",
-  "sub": "chest",
+  "sub": "quads",
   "pm": [
-   "chest"
+   "quadriceps",
+   "glutes"
   ],
   "sm": [
-   "triceps",
-   "shoulders"
+   "hamstrings"
   ],
   "eq": "smith machine",
   "level": 2,
@@ -24390,7 +24399,6 @@ export const UNIFIED_EXERCISES = [
    "hamstrings"
   ],
   "sm": [
-   "hamstrings",
    "traps",
    "forearms"
   ],
@@ -28877,7 +28885,7 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ex_london_bridges",
-  "ar": "لندن بريدجز (عقلة بالتبادل)",
+  "ar": "لندن بريدجز",
   "en": "London Bridges",
   "cat": "strength",
   "sub": "",
@@ -28888,7 +28896,7 @@ export const UNIFIED_EXERCISES = [
    "biceps",
    "abdominals"
   ],
-  "eq": "pullup bar",
+  "eq": "rings",
   "level": 3,
   "src": "chatgpt-gif-2026-12",
   "img": "adam",
@@ -29023,7 +29031,7 @@ export const UNIFIED_EXERCISES = [
    "hamstrings",
    "lower back"
   ],
-  "eq": "bands",
+  "eq": "barbell",
   "level": 2,
   "src": "chatgpt-gif-2026-12",
   "img": "adam",
@@ -29046,7 +29054,7 @@ export const UNIFIED_EXERCISES = [
    "hamstrings",
    "calves"
   ],
-  "eq": "bands",
+  "eq": "barbell",
   "level": 2,
   "src": "chatgpt-gif-2026-12",
   "img": "adam",

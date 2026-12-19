@@ -7,8 +7,9 @@
  * يعمل عبر الجسر window.__adamSquad الذي يعرّفه app.js.
  * البيانات:
  *   squads/{id}.matches = [{ id, date, time, opponent, venue, comp, gf, ga, rpe, mins: {email: n}, note }]
- *   squads/{id}.availability = { email: { s: 'ok'|'mod'|'out', until, at, by } }
- *   squads/{id}/logs/{date}__{email}.wellness = { sleep, energy, soreness, stress, mood, at }  (1 الأسوأ ... 5 الأفضل)
+ *   squads/{id}/availability/{email} = { s: 'ok'|'mod'|'out', until, at, by }   (للجهاز الفني وصاحبها فقط)
+ *   squads/{id}/readiness/{date}__{email}.wellness = { sleep, energy, soreness, stress, mood, at }  (1 الأسوأ ... 5 الأفضل، للجهاز الفني وصاحبها فقط)
+ *   البيانات القديمة (squads/{id}.availability و logs/*.wellness) تُقرأ احتياطًا حتى ينقلها app.js
  *   injuryReports/{id}.rtp = مرحلة العودة للملعب، rtpAt، rtpBy
  *   squads/{id}.testWindows = [{ id, date, name }]  (نوافذ الاختبارات على خط الموسم)
  */
@@ -517,7 +518,12 @@
     { k: 'stress', ar: 'الضغط النفسي', en: 'Stress', lo: ['مرتفع جدًا', 'Very high'], hi: ['مرتاح', 'Relaxed'] },
     { k: 'mood', ar: 'المزاج', en: 'Mood', lo: ['سيئ جدًا', 'Very low'], hi: ['ممتاز', 'Great'] }
   ];
-  function wLog(email, stamp) { return B().logs().filter(function (l) { return l.email === email && l.date === (stamp || today()) && l.wellness; })[0] || null; }
+  function wLog(email, stamp) {
+    const d = stamp || today();
+    const pick = function (l) { return l.email === email && l.date === d && l.wellness; };
+    const rows = B().readiness ? B().readiness() : [];
+    return rows.filter(pick)[0] || B().logs().filter(pick)[0] || null;
+  }
   function wScore(w) { if (!w) return null; let s = 0; for (let i = 0; i < WQ.length; i++) { const v = num(w[WQ[i].k]); if (!v) return null; s += v; } return s; }
   function wBand(w) {
     const s = wScore(w);
@@ -530,7 +536,10 @@
   function wLowItems(w) { return WQ.filter(function (q) { return num(w[q.k]) <= 2; }).map(function (q) { return q[ar() ? 'ar' : 'en']; }); }
 
   const AV = { ok: ['متاح', 'Available'], mod: ['متاح بتعديل', 'Modified'], out: ['غير متاح', 'Unavailable'] };
-  function avOf(email) { const a = (sq().availability || {})[email]; return a && AV[a.s] ? a : { s: 'ok' }; }
+  function avOf(email) {
+    const a = (B().availability ? B().availability() : {})[email] || (sq().availability || {})[email];
+    return a && AV[a.s] ? a : { s: 'ok' };
+  }
   function avName(s) { return (AV[s] || AV.ok)[ar() ? 0 : 1]; }
 
   const RTP = [
@@ -559,7 +568,7 @@
   function buildForm(box, prev) {
     const vals = Object.assign({}, prev || {});
     box.appendChild(el('b', '', L('جاهزيتك صباح اليوم', 'Your readiness this morning')));
-    box.appendChild(el('p', 'hint-text', L('خمسة أسئلة في أقل من دقيقة، ويراها المدرب قبل التمرين.', 'Five quick questions; your coach sees them before training.')));
+    box.appendChild(el('p', 'hint-text', L('خمسة أسئلة في أقل من دقيقة، يراها الجهاز الفني وحده قبل التمرين ولا تظهر لزملائك.', 'Five quick questions. Only your coaching staff see them, not your teammates.')));
     WQ.forEach(function (q) {
       const row = el('div', 'sqp-q');
       row.appendChild(el('span', 'sqp-q-name', q[ar() ? 'ar' : 'en']));
@@ -581,7 +590,7 @@
       const w = {}; WQ.forEach(function (q) { w[q.k] = num(vals[q.k]); });
       w.at = new Date().toISOString();
       try {
-        await B().saveLog(today(), B().me(), { wellness: w });
+        await B().saveReadiness(today(), B().me(), w);
         B().msg(L('شكرًا، وصلت إجابتك للمدرب.', 'Thanks, your coach can see it.'));
         B().rerender();
       } catch (e) { B().msg(L('تعذّر الحفظ: ', 'Could not save: ') + (e && e.message || '')); }
@@ -646,9 +655,8 @@
   }
 
   async function saveAvailability(email, patch) {
-    const all = Object.assign({}, sq().availability || {});
-    all[email] = Object.assign({}, all[email] || {}, patch, { at: new Date().toISOString(), by: B().me() });
-    try { await B().saveSquad({ availability: all }); return true; }
+    const rec = Object.assign({}, avOf(email), patch, { at: new Date().toISOString(), by: B().me() });
+    try { await B().saveAvailability(email, rec); return true; }
     catch (e) { B().msg(L('تعذّر الحفظ: ', 'Could not save: ') + (e && e.message || '')); return false; }
   }
 

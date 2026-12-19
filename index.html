@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="glass.css?v=2">
-  <link rel="stylesheet" href="account-type.css?v=4">
+  <link rel="stylesheet" href="account-type.css?v=5">
   <link rel="stylesheet" href="adam-home.css?v=12">
   <!-- V5 (beta): new tools. Each can be switched off in adam-features.js -->
   <link rel="stylesheet" href="adam-explore.css" media="print" onload="this.media='all'">
@@ -22,10 +22,13 @@
   <link rel="stylesheet" href="adam-hero.css?v=3">
   <link rel="stylesheet" href="adam-auth.css?v=5">
   <link rel="stylesheet" href="adam-responsive.css?v=2">
+  <link rel="stylesheet" href="adam-fit.css?v=1">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=84">
+  <link rel="modulepreload" href="app.js?v=93">
+  <link rel="modulepreload" href="library/exercise-levels.js">
+  <link rel="modulepreload" href="library/db-names-ar.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js" crossorigin>
@@ -396,8 +399,10 @@
         <div class="wa-head-sub" id="chat-head-sub"></div>
       </div>
       <button type="button" id="chat-book-btn" class="wa-icon-btn hidden" aria-label="احجز استشارة" title="احجز استشارة"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></button>
+      <button type="button" id="chat-more-btn" class="wa-icon-btn" data-t-title="chat_more_btn" aria-label="menu"><svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
     </div>
     <p class="wa-ai-note" data-t="chat_ai_note">سيردّ عليك المساعد الذكي فورًا، وإن احتجت تفاصيل أكثر فسيرد عليك مدربك بنفسه</p>
+    <p class="hint-text hidden" id="chat-blocked-note" data-t="chat_blocked_note" style="margin:8px 12px;padding:8px 12px;border-radius:12px;background:rgba(255,107,107,.08);text-align:center;white-space:normal">حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.</p>
     <div class="chat-messages wa-body" id="chat-messages-list"></div>
     <div class="chat-typing hidden" id="chat-typing">
       <span></span><span></span><span></span>
@@ -524,6 +529,30 @@
     <h3 class="welcome-section-title" data-t="admin_payments_title">طلبات الدفع الجديدة</h3>
     <p class="hint-text" data-t="admin_payments_hint">طلبات العملاء والمتخصصين مع بعض</p>
     <div id="admin-payments-list"></div>
+
+    </div>
+
+    <div class="adm-section hidden" data-sec="chat_reports_title">
+    <h3 class="welcome-section-title" data-t="chat_reports_title">بلاغات المحادثات</h3>
+    <p class="hint-text" data-t="chat_reports_hint">بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إتمام المراجعة.</p>
+    <div id="admin-chat-reports-list"></div>
+    <p class="message" id="admin-chat-reports-msg"></p>
+
+    </div>
+
+    <div class="adm-section hidden" data-sec="admin_complaints_title">
+    <h3 class="welcome-section-title"><span data-t="admin_complaints_title">شكاوى العملاء</span></h3>
+    <p class="hint-text" data-t="admin_complaints_hint">راجع الشكوى واكتب الرد. يظهر الرد للعميل في «شكاويي» ويصله إشعار. يُمنع الرد على شكاوى الدفع والشكاوى الصحية بأي نص تلقائي.</p>
+    <div class="tabs calc-tabs" id="admin-complaints-filters">
+      <button type="button" class="tab active" data-filter="new" data-t="complaints_status_new">جديدة</button>
+      <button type="button" class="tab" data-filter="processing" data-t="complaints_status_processing">قيد المعالجة</button>
+      <button type="button" class="tab" data-filter="replied" data-t="complaints_status_replied">تم الرد</button>
+      <button type="button" class="tab" data-filter="closed" data-t="complaints_status_closed">مغلقة</button>
+      <button type="button" class="tab" data-filter="urgent" data-t="complaints_filter_urgent">مستعجل</button>
+      <button type="button" class="tab" data-filter="all" data-t="complaints_filter_all">الكل</button>
+    </div>
+    <div id="admin-complaints-list"></div>
+    <p class="message" id="admin-complaints-msg"></p>
 
     </div>
 
@@ -703,7 +732,13 @@
         <div class="ob-progress-fill" id="ob-progress-fill"></div>
       </div>
       <div class="ob-progress-note" id="ob-progress-note"></div>
+      <div class="ob-stepper hidden" id="ob-stepper">
+        <div class="ob-step-segs" id="ob-step-segs" aria-hidden="true"></div>
+        <div class="ob-step-count" id="ob-step-count"></div>
+        <div class="ob-step-title" id="ob-step-title"></div>
+      </div>
     </div>
+    <section class="ob-step" data-ob-step="1">
 
     <label class="file-pick" id="ob-photo-label">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
@@ -736,6 +771,9 @@
       <select id="ob-dob-year"></select>
     </div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="2">
     <div class="row">
       <div class="field-block">
         <label class="field-label field-label-icon">
@@ -758,6 +796,9 @@
     <select id="ob-body" class="visually-hidden-select"></select>
     <div class="body-types" id="ob-body-types"></div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="3">
     <!-- ====== الحالة الصحية: العميل اللي جاي مش رياضي بالضرورة ====== -->
     <div class="health-block" id="ob-health-block">
       <label class="field-label" data-t="ob_health_label">هل في صحتك شيء يجب أن يعرفه فريقك؟</label>
@@ -801,22 +842,21 @@
       <label class="field-label" data-t="ob_health_note_label">هل هناك شيء آخر تحب أن تخبر به فريقك؟</label>
       <textarea id="ob-health-note" rows="2" data-t-ph="ob_health_note_ph"></textarea>
 
-      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — مش بتتباع ولا بتروح لأي جهة تانية.</span></p>
+      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">تُحفظ هذه البيانات في حسابك، ولا يراها إلا فريقك المتابع لك، ولا تُباع لأي جهة.</span></p>
     </div>
 
-    <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
-    <label class="field-label" data-t="ob_source_label">عرفت ADAM منين؟</label>
-    <div class="src-row" id="ob-source-row"></div>
-    <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
+    <label class="rest">
+      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين حاليًا؟</span>
+    </label>
+    <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
 
-    <div class="ref-block" id="ob-ref-block">
-      <label class="field-label" data-t="ob_ref_label">من رشّح لك ADAM؟</label>
-      <p class="hint-text" data-t="ob_ref_hint">إن دلّك علينا أحد المدربين أو المتخصصين فاختره، ليأخذ حقه.</p>
-      <input id="ob-ref-search" type="search" data-t-ph="team_search_ph">
-      <div class="ref-row" id="ob-ref-row"></div>
-      <div class="ref-picked hidden" id="ob-ref-picked"></div>
-    </div>
+    <label class="rest health-consent">
+      <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع ليُعدّ برنامجي، ومع إدارة ADAM للدعم والتشغيل فقط. ويمكنني سحب موافقتي بحذف حسابي.</span>
+    </label>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="4">
     <label class="field-label" data-t="ob_activity_label">مستوى نشاطك</label>
     <select id="ob-activity" class="visually-hidden-select"></select>
     <div class="dial-wrap">
@@ -851,6 +891,9 @@
     <label class="field-label" data-t="ob_focus_label">على ماذا تريد أن تعمل؟ (اختر كل ما يهمك)</label>
     <div class="chips" id="ob-focus-chips"></div>
 
+    </section>
+
+    <section class="ob-step" data-ob-step="5">
     <h3 class="welcome-section-title" data-t="ob_schedule_title">جدولك اليومي</h3>
     <p class="or" data-t="ob_schedule_hint">لنضبط برنامجك على مواعيدك الحقيقية</p>
 
@@ -917,17 +960,30 @@
     <label class="field-label" data-t="ob_food_dislikes_label">أطعمة لا تحبها أو لا تأكلها</label>
     <div class="food-pref" id="ob-food-dislikes"></div>
 
-    <label class="rest">
-      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين حاليًا؟</span>
-    </label>
-    <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
+    </section>
 
-    <label class="rest health-consent">
-      <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع عشان يجهّز برنامجي، ومع إدارة ADAM للدعم والتشغيل بس. وأقدر أسحب موافقتي بحذف حسابي.</span>
-    </label>
+    <section class="ob-step" data-ob-step="6">
+    <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
+    <label class="field-label" data-t="ob_source_label">عرفت ADAM منين؟</label>
+    <div class="src-row" id="ob-source-row"></div>
+    <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
 
-    <button id="ob-next-btn" data-t="next_btn">التالي</button>
+    <div class="ref-block" id="ob-ref-block">
+      <label class="field-label" data-t="ob_ref_label">من رشّح لك ADAM؟</label>
+      <p class="hint-text" data-t="ob_ref_hint">إن دلّك علينا أحد المدربين أو المتخصصين فاختره، ليأخذ حقه.</p>
+      <input id="ob-ref-search" type="search" data-t-ph="team_search_ph">
+      <div class="ref-row" id="ob-ref-row"></div>
+      <div class="ref-picked hidden" id="ob-ref-picked"></div>
+    </div>
+
+    </section>
+
     <p class="message" id="onboarding-message"></p>
+    <div class="ob-foot" id="ob-foot">
+      <button type="button" id="ob-step-back" class="secondary hidden" data-t="ob_step_back">السابق</button>
+      <button type="button" id="ob-step-next" class="hidden" data-t="next_btn">التالي</button>
+      <button id="ob-next-btn" data-t="next_btn">التالي</button>
+    </div>
   </div>
 
   <div class="card hidden" id="team-screen">
@@ -948,6 +1004,9 @@
     <button type="button" id="team-skip-btn" class="link" data-t="team_skip">أكمل دون اختيار الآن</button>
     <p class="message" id="team-message"></p>
   </div>
+
+  <!-- «ابنِ تمرينك» (من v6): عضلة ثم رياضة ثم أدوات ثم تمرين جاهز. app.js بيرسم المحتوى -->
+  <div class="card hidden" id="build-screen"><div id="bw-body"></div></div>
 
   <div class="card hidden" id="injury-screen">
     <button id="injury-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
@@ -1145,9 +1204,19 @@
       </div>
     </div>
 
+    <!-- العميل يقدر يقفل ردود المساعد الذكي في شات فريقه، وبيتحفظ أول ما يغيّره -->
+    <div class="hidden" id="cp-ai-box">
+      <label class="switch-row">
+        <input type="checkbox" id="cp-ai-on">
+        <span data-t="cp_ai_label">اسمح للمساعد الذكي بالرد عليّ في المحادثة</span>
+      </label>
+      <p class="hint-text" data-t="cp_ai_hint">إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.</p>
+    </div>
+
     <button type="button" id="cp-save-btn" data-t="save_profile_btn">احفظ التعديلات</button>
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
+    <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">هل لديك شكوى؟ أخبرنا ›</button>
     <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>
@@ -1199,6 +1268,12 @@
   </div>
 
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
+  <div class="card hidden" id="load-error-screen">
+    <h2 data-t="load_error_title">تعذّر تحميل بياناتك الآن</h2>
+    <p class="hint-text" data-t="load_error_text">فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.</p>
+    <button type="button" id="load-error-retry" data-t="load_error_retry">حاول مرة أخرى</button>
+  </div>
+
   <div class="card hidden" id="verify-screen">
     <div class="verify-art" aria-hidden="true">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="m3.6 7 8.4 6 8.4-6"></path></svg>
@@ -1215,6 +1290,51 @@
   </div>
 
   <!-- ============ الإشعارات (العميل والمتخصص) ============ -->
+  <!-- ============ شكاويي (العميل) ============ -->
+  <div class="card hidden" id="complaints-screen">
+    <button type="button" id="complaints-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
+    <h2 data-t="complaints_title">شكاويي</h2>
+    <p class="hint-text" data-t="complaints_hint">إذا واجهت مشكلة في التمرين أو مع المدرب أو في الدفع، فاكتبها هنا. يقرأ فريق ADAM كل شكوى ويرد عليك في المكان نفسه.</p>
+
+    <!-- تأكيد الاستلام: بيظهر بس بعد ما الشكوى تتحفظ فعلًا -->
+    <div class="hint-banner hidden" id="cmp-ack" role="status">
+      <strong data-t="complaints_ack_title">وصلت شكواك</strong>
+      <span data-t="complaints_ack_body">استلمنا شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.</span>
+    </div>
+
+    <h3 class="welcome-section-title" data-t="complaints_new_title">شكوى جديدة</h3>
+
+    <label class="field-label" data-t="complaints_type_label">ما موضوع الشكوى؟</label>
+    <div class="tabs" id="cmp-type-tabs">
+      <button type="button" class="tab active" data-type="coach" data-t="complaints_type_coach">المدرب</button>
+      <button type="button" class="tab" data-type="workout" data-t="complaints_type_workout">التمرين</button>
+      <button type="button" class="tab" data-type="payment" data-t="complaints_type_payment">الدفع</button>
+      <button type="button" class="tab" data-type="other" data-t="complaints_type_other">شيء آخر</button>
+    </div>
+
+    <div class="hidden" id="cmp-about-box">
+      <label class="field-label" data-t="complaints_about_label">من من فريقك؟</label>
+      <select id="cmp-about"></select>
+    </div>
+
+    <p class="hint-text hidden" id="cmp-payment-hint" data-t="complaints_payment_hint">يراجع المسؤول شكاوى الدفع بنفسه. اكتب رقم العملية أو تاريخ التحويل إن توفر لتسريع الرد.</p>
+
+    <label class="switch-row">
+      <input type="checkbox" id="cmp-medical">
+      <span data-t="complaints_medical_label">هل تتضمن الشكوى تفاصيل طبية أو صحية؟</span>
+    </label>
+    <p class="hint-text" data-t="complaints_medical_hint">إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.</p>
+
+    <label class="field-label" data-t="complaints_text_label">اكتب شكواك</label>
+    <textarea id="cmp-text" rows="5" maxlength="2000" data-t-ph="complaints_text_ph"></textarea>
+
+    <button type="button" id="cmp-send-btn" data-t="complaints_send_btn">أرسل الشكوى</button>
+    <p class="message" id="cmp-form-msg"></p>
+
+    <h3 class="welcome-section-title" data-t="complaints_list_title">شكاويي</h3>
+    <ul class="injury-report-list" id="cmp-list"></ul>
+  </div>
+
   <div class="card hidden" id="notif-screen">
     <button type="button" id="notif-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
     <h2 data-t="notif_title">الإشعارات</h2>
@@ -1586,6 +1706,7 @@
           </div>
         </div>
       </div>
+      <p class="dial-total" id="coach-dial-total"></p>
 
       <!-- حصص اليوم: جيم الصبح + سباحة بالليل مثلًا -->
       <div class="session-box" id="coach-session-box"></div>
@@ -1671,6 +1792,25 @@
           <input id="rex-tempo" data-t-ph="ex_tempo">
         </div>
         <button id="rehab-add-btn" class="secondary" data-t="add_ex">+ إضافة تمرين</button>
+      </div>
+
+      <!-- صور التأهيل (من v6): صور متابعة للإصابة بالتاريخ، وكل صورة ممكن تترتبط بتمرين -->
+      <div class="add-box rp-box" id="rehab-photos-box">
+        <h3 data-t="rp_title">صور التأهيل</h3>
+        <p class="hint-text" data-t="rp_hint">صور متابعة للإصابة (تورّم، كدمة، الجرح…) بتاريخها، ويمكن ربط كل صورة بتمرين. تظهر في لوحة المتخصصين المتابعين للحالة.</p>
+        <label class="rp-drop" for="rp-file"><span class="rp-plus">+</span><span id="rp-drop-text" data-t="rp_pick">ارفع صورة من الكاميرا أو المعرض</span>
+          <input id="rp-file" type="file" accept="image/*" hidden></label>
+        <div class="rp-pending hidden" id="rp-pending"><img id="rp-pending-img" alt=""></div>
+        <label class="field-label" data-t="rp_caption">وصف الصورة</label>
+        <input id="rp-caption" maxlength="120" data-t-ph="rp_caption_ph">
+        <div class="row">
+          <div><label class="field-label" data-t="rp_date">التاريخ</label><input id="rp-date" type="date"></div>
+          <div><label class="field-label" data-t="rp_ex">التمرين المرتبط</label><select id="rp-ex"></select></div>
+        </div>
+        <button type="button" class="secondary" id="rp-add" data-t="rp_add">أضف الصورة</button>
+        <p class="message" id="rp-message"></p>
+        <div class="rp-count" id="rp-count"></div>
+        <ul class="rp-list" id="rp-list"></ul>
       </div>
 
       <button id="save-rehab-btn" data-t="save_rehab">حفظ برنامج التأهيل</button>
@@ -2289,7 +2429,10 @@
       <button type="button" class="tab" id="pgtab-photos" data-t="pgtab_photos">صور التقدم</button>
       <button type="button" class="tab" id="pgtab-watch" data-t="pgtab_watch">الساعة</button>
       <button type="button" class="tab" id="pgtab-tests" data-t="pgtab_tests">الاختبارات</button>
+      <button type="button" class="tab" id="pgtab-sessions" data-t="pgtab_sessions">جلسات التمرين</button>
     </div>
+
+    <div id="progress-sessions" class="hidden"></div>
 
     <div id="progress-tests" class="hidden">
       <div class="add-box">
@@ -2572,7 +2715,7 @@
       <ul class="picker-list" id="picker-list"></ul>
 
       <div class="picker-amount hidden" id="picker-amount">
-        <div class="pa-name" id="pa-name"></div>
+        <div class="pa-name" id="pa-pick-name"></div>
         <div class="pa-units" id="pa-units"></div>
         <div class="pa-step">
           <button type="button" class="pa-step-btn" id="pa-minus" aria-label="-">−</button>
@@ -2674,7 +2817,8 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=84"></script>
+  <script type="module" src="app.js?v=93"></script>
+  <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=2"></script>
@@ -2684,12 +2828,30 @@
   <script src="adam-v5.js?v=2"></script>
   <script src="adam-print.js?v=2"></script>
   <script src="adam-shopping.js?v=2"></script>
-  <script src="adam-restaurants.js?v=1" defer></script>
+  <script src="adam-restaurants.js?v=3" defer></script>
+  <script src="library/lib-lazy-images.js"></script>
   <script src="adam-home.js?v=25"></script>
-  <script src="squad-pro.js?v=2" defer></script>
+  <script src="squad-pro.js?v=3" defer></script>
   <script src="adam-health-sync.js?v=2" defer></script>
-  <script type="module" src="adam-scan.js?v=5"></script>
+  <script type="module" src="adam-scan.js?v=6"></script>
   <script type="module" src="adam-gympass.js?v=1"></script>
-  <script type="module" src="adam-plate.js?v=1"></script>
+  <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
+       ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
+  <div id="boot-splash" role="status" aria-label="ADAM">
+    <div class="bs-logo">ADAM</div>
+    <div class="bs-ring"></div>
+  </div>
+  <div id="route-loading" class="hidden" role="status" aria-live="polite">
+    <div class="bs-ring"></div>
+    <div class="rl-text" id="route-loading-text"></div>
+  </div>
+  <noscript><style>#boot-splash{display:none}</style></noscript>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById('boot-splash');
+      if (s && !s.classList.contains('done')) { s.classList.add('done'); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 450); }
+    }, 12000);
+  </script>
+  <script type="module" src="adam-plate.js?v=2"></script>
 </body>
-</html>
+      </html>

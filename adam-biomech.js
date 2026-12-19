@@ -47,12 +47,12 @@ export const JOINTS = [
     ],
     key: [
       ['كفة الدوارين (فوق الشوكة وتحت الشوكة والمدورة الصغرى وتحت الكتف) تثبّت رأس العضد داخل التجويف، ويجب أن تكون قوية ومتوازنة قبل الأوزان الثقيلة.', 'The rotator cuff (supraspinatus, infraspinatus, teres minor, subscapularis) centres the humeral head in the socket and must be strong and balanced before heavy loading.'],
-      ['رفع الذراع فوق الرأس يحتاج نسبة ٢ إلى ١: نحو درجتين من الكتف نفسه مقابل درجة واحدة من حركة اللوح (إيقاع الكتف واللوح).', 'Raising the arm overhead needs scapulohumeral rhythm: roughly 2 degrees at the shoulder per 1 degree of scapular rotation.'],
+      ['رفع الذراع فوق الرأس يحتاج نسبة 2 إلى 1: نحو درجتين من الكتف نفسه مقابل درجة واحدة من حركة اللوح (إيقاع الكتف واللوح).', 'Raising the arm overhead needs scapulohumeral rhythm: roughly 2 degrees at the shoulder per 1 degree of scapular rotation.'],
       ['الضغط فوق الرأس يحتاج حركة كافية في الصدر العلوي (الظهر الصدري) والكتف، وإن لم تتوفر يعوّض أسفل الظهر.', 'Overhead pressing needs enough thoracic and shoulder mobility; if missing, the lower back compensates.']
     ],
     err: [
       ['رفع الكتف نحو الأذن (shrugging) في الرفرفة الجانبية: تأخذ الترابيس العمل من الدالية.', 'Shrugging toward the ears in lateral raises: the traps take over from the deltoid.'],
-      ['فتح الكوع أكثر من اللازم في البنش (٩٠ درجة من الجسم): يزيد الضغط على مقدمة الكتف.', 'Flaring the elbows to 90 degrees in bench press raises stress on the front of the shoulder.'],
+      ['فتح الكوع أكثر من اللازم في البنش (90 درجة من الجسم): يزيد الضغط على مقدمة الكتف.', 'Flaring the elbows to 90 degrees in bench press raises stress on the front of the shoulder.'],
       ['نزول الذراع خلف خط الجسم بعمق في الديبس والبنش: يحمّل الكتف في أضعف وضع.', 'Letting the upper arm drop far behind the torso in dips/bench loads the shoulder in its weakest position.'],
       ['القوس الزائد في أسفل الظهر وقت الضغط فوق الرأس: تعويض عن نقص مدى الكتف.', 'Excessive lumbar arching in overhead pressing: compensation for limited shoulder range.']
     ],
@@ -130,7 +130,7 @@ export const JOINTS = [
   },
   {
     id: 'cervical', ar: 'الفقرات العنقية (الرقبة)', en: 'Cervical spine (neck)', area: 'neck',
-    type: ['٧ فقرات، مرنة جدًا وتحمل رأسًا ثقيلًا (٤ ـ ٥ كجم). يأتي الثبات من عضلات الرقبة العميقة.', 'Seven highly mobile vertebrae carrying a 4-5 kg head; stability comes from the deep neck flexors.'],
+    type: ['7 فقرات، مرنة جدًا وتحمل رأسًا ثقيلًا (4 ـ 5 كجم). يأتي الثبات من عضلات الرقبة العميقة.', 'Seven highly mobile vertebrae carrying a 4-5 kg head; stability comes from the deep neck flexors.'],
     mv: [
       ['flex', 'ثني (الذقن للصدر)', 'Flexion', 45, 'sag', ['scm', 'neck_flex']],
       ['ext', 'بسط (النظر للأعلى)', 'Extension', 45, 'sag', ['neck_ext', 'trap_u']],
@@ -143,7 +143,7 @@ export const JOINTS = [
   },
   {
     id: 'thoracic', ar: 'الفقرات الصدرية (منتصف الظهر)', en: 'Thoracic spine', area: 'low_back',
-    type: ['١٢ فقرة متصلة بالضلوع، فمرونتها أقل في الثني والبسط، لكنها أهم مكان للدوران.', 'Twelve vertebrae attached to the ribs: less flexion/extension but the main site of trunk rotation.'],
+    type: ['12 فقرة متصلة بالضلوع، فمرونتها أقل في الثني والبسط، لكنها أهم مكان للدوران.', 'Twelve vertebrae attached to the ribs: less flexion/extension but the main site of trunk rotation.'],
     mv: [
       ['flex', 'ثني', 'Flexion', 40, 'sag', ['rect_ab', 'obliques']],
       ['ext', 'بسط', 'Extension', 25, 'sag', ['erector', 'multifidus', 'trap_m']],
@@ -156,7 +156,7 @@ export const JOINTS = [
   },
   {
     id: 'lumbar', ar: 'الفقرات القطنية (أسفل الظهر)', en: 'Lumbar spine and pelvis', area: 'low_back',
-    type: ['٥ فقرات كبيرة تحمل وزن الجسم. تتحرك للثني والبسط أكثر من الدوران، ووظيفتها الأساسية الثبات لا المرونة.', 'Five large vertebrae bearing body weight: built for stability rather than rotation, with flexion/extension as the main motions.'],
+    type: ['5 فقرات كبيرة تحمل وزن الجسم. تتحرك للثني والبسط أكثر من الدوران، ووظيفتها الأساسية الثبات لا المرونة.', 'Five large vertebrae bearing body weight: built for stability rather than rotation, with flexion/extension as the main motions.'],
     mv: [
       ['flex', 'ثني', 'Flexion', 60, 'sag', ['rect_ab', 'obliques', 'psoas']],
       ['ext', 'بسط', 'Extension', 25, 'sag', ['erector', 'multifidus', 'quad_lumb']],
@@ -219,7 +219,7 @@ export const JOINTS = [
       ['الرباط الصليبي الأمامي (ACL) يمنع انزلاق الساق للأمام، والخلفي (PCL) يمنع انزلاقها للخلف.', 'ACL prevents the tibia sliding forward; PCL prevents it sliding back.'],
       ['الركبة تحت الحمل تتحرك مع اتجاه أصابع القدم، أي اجعل الركبة في اتجاه أصابع القدم الثاني.', 'Under load the knee should track in line with the toes (second toe).'],
       ['الهامسترينج تحمي الصليبي لأنها تمنع انزلاق الساق للأمام، لذلك تقويتها وقاية مهمة.', 'The hamstrings protect the ACL by resisting forward tibial glide, so strengthening them is a key preventive step.'],
-      ['الركبة المثنية ٩٠ درجة تتحمل قوى انضغاط قد تتجاوز عدة أضعاف وزن الجسم، لذلك التحكم أهم من العمق الزائد.', 'At 90° of flexion knee compression can exceed several times body weight, so control matters more than extra depth.']
+      ['الركبة المثنية 90 درجة تتحمل قوى انضغاط قد تتجاوز عدة أضعاف وزن الجسم، لذلك التحكم أهم من العمق الزائد.', 'At 90° of flexion knee compression can exceed several times body weight, so control matters more than extra depth.']
     ],
     err: [
       ['انهيار الركبة للداخل (valgus) في الهبوط والسكوات والجري.', 'Inward knee collapse (valgus) in landing, squatting and running.'],
@@ -292,8 +292,8 @@ export const PATTERNS = [
     mus: ['pec_maj', 'delt_a', 'triceps_b', 'serratus'],
     joints: [['shoulder', 'تقريب أفقي', 'Horizontal adduction'], ['elbow', 'بسط', 'Extension'], ['scapula', 'ثبات (تقريب خفيف للوح للخلف)', 'Stabilisation (slightly retracted)']],
     load: ['أصعب نقطة قرب الصدر عندما تكون الذراع طويلة، وفي الفلاي الحمل أكبر على الكتف بسبب ذراع عزم أطول.', 'The hardest point is near the chest; flys load the shoulder more because of a longer moment arm.'],
-    cues: [['اللوح مشدود للخلف ولتحت قبل النزول.', 'Set the shoulder blades back and down first.'], ['الكوع بزاوية نحو ٤٥ ـ ٧٥ درجة مع الجسم لا ٩٠.', 'Elbows at roughly 45-75 degrees from the torso, not 90.'], ['الرسغ فوق الكوع والبار على الكف لا على الأصابع.', 'Keep the wrist stacked over the elbow with the bar over the heel of the hand.']],
-    err: [['فتح الكوع زيادة (٩٠ درجة).', 'Elbows flared to 90 degrees.'], ['رفع الأكتاف للأمام (ظهور الكتف أمام).', 'Shoulders rolling forward.'], ['ارتداد البار على الصدر.', 'Bouncing the bar off the chest.'], ['حوض يرتفع من البنش بدل الدفع.', 'Hips lifting off the bench.']]
+    cues: [['اللوح مشدود للخلف ولتحت قبل النزول.', 'Set the shoulder blades back and down first.'], ['الكوع بزاوية نحو 45 ـ 75 درجة مع الجسم لا 90.', 'Elbows at roughly 45-75 degrees from the torso, not 90.'], ['الرسغ فوق الكوع والبار على الكف لا على الأصابع.', 'Keep the wrist stacked over the elbow with the bar over the heel of the hand.']],
+    err: [['فتح الكوع زيادة (90 درجة).', 'Elbows flared to 90 degrees.'], ['رفع الأكتاف للأمام (ظهور الكتف أمام).', 'Shoulders rolling forward.'], ['ارتداد البار على الصدر.', 'Bouncing the bar off the chest.'], ['حوض يرتفع من البنش بدل الدفع.', 'Hips lifting off the bench.']]
   },
   {
     id: 'vpush', ar: 'دفع رأسي (ضغط كتف وديبس)', en: 'Vertical push (overhead press, dips)', rx: /overhead|shoulder press|military|arnold|push press|jerk|\bdips?\b|handstand|pike push|landmine press/i,
@@ -323,8 +323,8 @@ export const PATTERNS = [
     id: 'curl', ar: 'ثني الكوع (باي)', en: 'Elbow flexion (biceps curls)', rx: /curl|hammer|preacher|concentration|zottman|spider/i,
     mus: ['biceps_b', 'brachialis', 'brachiorad'],
     joints: [['elbow', 'ثني ضد المقاومة', 'Flexion against resistance'], ['forearm', 'قلب (حسب القبضة)', 'Supination (grip dependent)']],
-    load: ['يكون العزم أكبر عندما يكون الساعد أفقيًا (نحو ٩٠ درجة)، لذلك يصبح التمرين أصعب في المنتصف.', 'The torque is greatest when the forearm is horizontal (about 90 degrees), so the middle of the range is the hardest.'],
-    cues: [['الكوع ثابت بجانب الجسم.', 'Elbows pinned near the sides.'], ['الرسغ محايد.', 'Neutral wrist.'], ['نزول بطيء ٢ ـ ٣ ثوانٍ.', 'Lower slowly over 2-3 seconds.']],
+    load: ['يكون العزم أكبر عندما يكون الساعد أفقيًا (نحو 90 درجة)، لذلك يصبح التمرين أصعب في المنتصف.', 'The torque is greatest when the forearm is horizontal (about 90 degrees), so the middle of the range is the hardest.'],
+    cues: [['الكوع ثابت بجانب الجسم.', 'Elbows pinned near the sides.'], ['الرسغ محايد.', 'Neutral wrist.'], ['نزول بطيء 2 ـ 3 ثوانٍ.', 'Lower slowly over 2-3 seconds.']],
     err: [['تأرجح الجذع.', 'Swinging the torso.'], ['الكوع يتحرك للأمام.', 'Elbows drifting forward.'], ['مدى جزئي في النزول.', 'Short range on the way down.']]
   },
   {
@@ -379,7 +379,7 @@ export const PATTERNS = [
     id: 'plyo', ar: 'القفز والبلايومترك', en: 'Jumping and plyometrics', rx: /jump|\bhop|bound|plyo|depth drop|box jump|burpee|pogo|broad jump|tuck/i,
     mus: ['glute_max', 'quads', 'gastroc', 'soleus', 'hams'],
     joints: [['hip', 'بسط انفجاري', 'Explosive extension'], ['knee', 'بسط انفجاري وامتصاص عند الهبوط', 'Explosive extension, absorption on landing'], ['ankle', 'ثني أخمصي سريع', 'Fast plantarflexion']],
-    load: ['الهبوط يحمّل المفاصل بقوى أعلى من القفز نفسه (٣ ـ ٧ أضعاف وزن الجسم)، لذلك تعلّم الهبوط أولًا.', 'Landing loads the joints more than jumping (roughly 3-7 times body weight), so learn landing first.'],
+    load: ['الهبوط يحمّل المفاصل بقوى أعلى من القفز نفسه (3 ـ 7 أضعاف وزن الجسم)، لذلك تعلّم الهبوط أولًا.', 'Landing loads the joints more than jumping (roughly 3-7 times body weight), so learn landing first.'],
     cues: [['اهبط بصوت هادئ وركبة مثنية في اتجاه أصابع القدم.', 'Land softly with bent knees tracking over the toes.'], ['الذراعان تساعدان في القفز.', 'Use the arms to help the jump.'], ['زمن تلامس قصير في الارتداد.', 'Short ground contact in reactive jumps.']],
     err: [['الهبوط بركبة مفرودة أو منهارة لداخل.', 'Landing with straight or inward-collapsing knees.'], ['الهبوط بصوت عالي.', 'Loud, stiff landings.'], ['قفز بدون إحماء.', 'Jumping without a warm-up.']]
   },
@@ -388,7 +388,7 @@ export const PATTERNS = [
     mus: ['glute_max', 'hams', 'quads', 'gastroc', 'soleus', 'psoas'],
     joints: [['hip', 'ثني وبسط سريع', 'Fast flexion and extension'], ['knee', 'ثني وبسط', 'Flexion and extension'], ['ankle', 'ثني أخمصي وارتداد', 'Plantarflexion and recoil']],
     load: ['في السبرنت تعمل الهامسترينج عملًا تمدديًا قويًا في نهاية مرحلة التأرجح، وهي أكثر مواضع الإصابة عند العدّائين.', 'In sprinting the hamstrings work eccentrically late in the swing phase, the most common injury site.'],
-    cues: [['ميل بسيط للجسم كله للأمام لا من الوسط.', 'Lean the whole body slightly, not from the waist.'], ['الدفع من الأرض لا شد الرجل للأمام.', 'Push the ground away rather than reaching forward.'], ['الذراعان بزاوية ٩٠ درجة وتتحركان للأمام وللخلف.', 'Arms at 90 degrees swinging forward and back.']],
+    cues: [['ميل بسيط للجسم كله للأمام لا من الوسط.', 'Lean the whole body slightly, not from the waist.'], ['الدفع من الأرض لا شد الرجل للأمام.', 'Push the ground away rather than reaching forward.'], ['الذراعان بزاوية 90 درجة وتتحركان للأمام وللخلف.', 'Arms at 90 degrees swinging forward and back.']],
     err: [['الخطوة الطويلة أمام الجسم (overstriding).', 'Over-striding ahead of the body.'], ['تدوير الجذع بزيادة.', 'Excess trunk rotation.'], ['الكعب هو أول ملامسة بقوة في السرعة العالية.', 'Heavy heel striking at high speed.']]
   },
   {
@@ -404,7 +404,7 @@ export const PATTERNS = [
     mus: ['core_all'],
     joints: [['hip', 'مدى حركة', 'Range of motion'], ['thoracic', 'مدى حركة', 'Range of motion'], ['shoulder', 'مدى حركة', 'Range of motion']],
     load: ['الهدف شد خفيف لا ألم، والمرونة الفعالة تأتي مع القوة في آخر المدى.', 'Aim for a mild stretch, not pain; usable mobility comes with strength at end range.'],
-    cues: [['تنفس عميق وبطيء.', 'Slow, deep breathing.'], ['شد ٢٠ ـ ٤٥ ثانية بدون ارتداد.', 'Hold 20-45 seconds without bouncing.']],
+    cues: [['تنفس عميق وبطيء.', 'Slow, deep breathing.'], ['شد 20 ـ 45 ثانية بدون ارتداد.', 'Hold 20-45 seconds without bouncing.']],
     err: [['الارتداد العنيف.', 'Aggressive bouncing.'], ['شد حتى الألم.', 'Stretching into pain.']]
   }
 ];
@@ -446,20 +446,20 @@ export const GAIT = [
   {
     id: 'gait', ar: 'دورة المشي والجري', en: 'The gait cycle',
     body: [
-      ['تنقسم دورة الخطوة إلى مرحلتين: الارتكاز (القدم على الأرض، نحو ٦٠٪ في المشي وأقل في الجري) والتأرجح (القدم في الهواء).', 'The gait cycle has a stance phase (foot on the ground, about 60% of walking and less in running) and a swing phase (foot in the air).'],
+      ['تنقسم دورة الخطوة إلى مرحلتين: الارتكاز (القدم على الأرض، نحو 60٪ في المشي وأقل في الجري) والتأرجح (القدم في الهواء).', 'The gait cycle has a stance phase (foot on the ground, about 60% of walking and less in running) and a swing phase (foot in the air).'],
       ['مراحل الارتكاز: ملامسة الأرض، الاستجابة للحمل (امتصاص الصدمة)، منتصف الارتكاز، ثم الدفع (toe-off).', 'Stance phases: initial contact, loading response (shock absorption), mid-stance, then push-off.'],
       ['مراحل التأرجح: أوائل التأرجح، ثم منتصفه، ثم أواخره، وفيها تكبح الهامسترينج الساق قبل الملامسة (عمل تمددي).', 'Swing phases: initial, mid and terminal swing, when the hamstrings brake the leg eccentrically before contact.'],
       ['في الجري لا توجد مرحلة "الدعم المزدوج" ويظهر زمن طيران، ويتضاعف الحمل على المفاصل.', 'Running has no double-support period and adds a flight phase, which multiplies joint loading.']
     ]
   },
   {
-    id: 'sprint', ar: 'مراحل السبرنت (مهم للـ٤٠٠ متر)', en: 'Sprint phases (400 m relevant)', hot: true,
+    id: 'sprint', ar: 'مراحل السبرنت (مهم للـ400 متر)', en: 'Sprint phases (400 m relevant)', hot: true,
     body: [
       ['البداية والانطلاق: دفع قوي من الأرض بزاوية جسم منخفضة، وزمن تلامس طويل نسبيًا لتوليد قوة أفقية.', 'Start and drive: powerful pushes with a low body angle and relatively long ground contacts to produce horizontal force.'],
-      ['التسارع: يرتفع الجذع تدريجيًا خلال ٣٠ ـ ٤٠ مترًا، ويزيد طول الخطوة ويتحسن ترددها.', 'Acceleration: the trunk rises gradually over 30-40 m while stride length grows.'],
-      ['أقصى سرعة: جذع مستقيم تقريبًا وزمن تلامس قصير جدًا (حوالي ٠٫٠٨ ـ ٠٫١٢ ثانية)، والدفع تحت مركز الجسم.', 'Maximum velocity: near-upright trunk and very short contacts (about 0.08-0.12 s), pushing beneath the centre of mass.'],
-      ['تحمّل السرعة (الثلث الأخير من الـ٤٠٠م): الإجهاد يقلل تردد الخطوة ويزيد زمن التلامس، وهنا تظهر أخطاء الأداء والإصابات.', 'Speed endurance (last third of a 400 m): fatigue lowers stride rate and lengthens contacts, where form breaks down and injuries appear.'],
-      ['خطوة الـ٤٠٠م مطلوب فيها اقتصاد في الطاقة: استرخاء الوجه والكتف والإيد، ومحافظة على الجذع مرتفع في المنحنى.', 'In a 400 m, economy matters: relax face, shoulders and hands, and keep the torso tall through the bend.']
+      ['التسارع: يرتفع الجذع تدريجيًا خلال 30 ـ 40 مترًا، ويزيد طول الخطوة ويتحسن ترددها.', 'Acceleration: the trunk rises gradually over 30-40 m while stride length grows.'],
+      ['أقصى سرعة: جذع مستقيم تقريبًا وزمن تلامس قصير جدًا (حوالي 0٫08 ـ 0٫12 ثانية)، والدفع تحت مركز الجسم.', 'Maximum velocity: near-upright trunk and very short contacts (about 0.08-0.12 s), pushing beneath the centre of mass.'],
+      ['تحمّل السرعة (الثلث الأخير من الـ400م): الإجهاد يقلل تردد الخطوة ويزيد زمن التلامس، وهنا تظهر أخطاء الأداء والإصابات.', 'Speed endurance (last third of a 400 m): fatigue lowers stride rate and lengthens contacts, where form breaks down and injuries appear.'],
+      ['خطوة الـ400م مطلوب فيها اقتصاد في الطاقة: استرخاء الوجه والكتف والإيد، ومحافظة على الجذع مرتفع في المنحنى.', 'In a 400 m, economy matters: relax face, shoulders and hands, and keep the torso tall through the bend.']
     ]
   },
   {
@@ -491,7 +491,7 @@ export const GAIT = [
 
 /* ---------- الوضعية والجسم ---------- */
 export const POSTURE = [
-  { id: 'neutral', ar: 'الوضعية المحايدة', en: 'Neutral posture', desc: ['خط وهمي يمر من الأذن إلى الكتف ثم الورك ثم الركبة ثم الكاحل. ويحافظ الظهر على انحناءاته الطبيعية (٣ منحنيات).', 'An imaginary line passes through the ear, shoulder, hip, knee and ankle, preserving the spine’s three natural curves.'], tight: [], weak: [], fix: [['تحرّك كل ساعة، ولا تكتفِ بتصحيح وضعية ثابتة.', 'Move every hour; no single posture is perfect for long.']] },
+  { id: 'neutral', ar: 'الوضعية المحايدة', en: 'Neutral posture', desc: ['خط وهمي يمر من الأذن إلى الكتف ثم الورك ثم الركبة ثم الكاحل. ويحافظ الظهر على انحناءاته الطبيعية (3 منحنيات).', 'An imaginary line passes through the ear, shoulder, hip, knee and ankle, preserving the spine’s three natural curves.'], tight: [], weak: [], fix: [['تحرّك كل ساعة، ولا تكتفِ بتصحيح وضعية ثابتة.', 'Move every hour; no single posture is perfect for long.']] },
   { id: 'fwdhead', ar: 'الرأس للأمام (Forward head)', en: 'Forward head posture', desc: ['يتقدّم الرأس أمام الكتف، ويزيد الحمل على أعلى الرقبة.', 'The head sits ahead of the shoulders, increasing load on the upper neck.'], tight: ['trap_u', 'lev_scap', 'neck_ext'], weak: ['neck_flex'], fix: [['تمرين ثني الرقبة العميقة (chin tuck)، وتقوية الظهر العلوي.', 'Chin tucks and upper-back strengthening.']] },
   { id: 'rounded', ar: 'الكتف المدور (Upper crossed)', en: 'Rounded shoulders (upper crossed)', desc: ['يتقدم الكتفان ويتحدّب أعلى الظهر بسبب شد الصدر وضعف أعلى الظهر.', 'Shoulders drift forward and the upper back rounds because of tight chest and weak upper-back muscles.'], tight: ['pec_min', 'pec_maj', 'trap_u'], weak: ['rhomb', 'trap_l', 'serratus', 'neck_flex'], fix: [['تمارين سحب (rows وface pull)، إطالة الصدر، وحركة الصدر العلوي.', 'Rows, face pulls, chest stretching and thoracic mobility.']] },
   { id: 'apt', ar: 'ميلان الحوض للأمام (Lower crossed)', en: 'Anterior pelvic tilt (lower crossed)', desc: ['يميل الحوض للأمام ويتقوس أسفل الظهر، وهو شائع مع الجلوس الطويل.', 'The pelvis tips forward and the lower back arches, common with long sitting.'], tight: ['psoas', 'rect_fem', 'erector'], weak: ['glute_max', 'rect_ab', 'hams'], fix: [['إطالة ثنية الورك، وتقوية الإليوية والبطن (hip thrust، dead bug).', 'Hip flexor stretches and glute/abs strengthening (hip thrusts, dead bugs).']] },
@@ -513,7 +513,7 @@ export const INJURIES = [
   { id: 'elbow', area: 'elbow', ar: 'كوع التنس/الجولف', en: 'Tennis / golfer’s elbow', mech: ['تحميل متكرر لأوتار الساعد.', 'Repetitive forearm tendon loading.'], risk: ['قبضة قوية ومتكررة، تكنيك رديء.', 'Heavy repetitive gripping, poor technique.'], prevent: ['تقوية الساعد التمددية وتنويع القبضة.', 'Eccentric forearm strengthening and varied grips.'] },
   { id: 'hipfai', area: 'hip', ar: 'ألم الأربية والورك', en: 'Hip / groin pain', mech: ['ثني عميق للورك أو حركة جانبية سريعة.', 'Deep hip flexion or fast lateral movement.'], risk: ['ضعف المقرّبات، تيبس.', 'Weak adductors and stiffness.'], prevent: ['تقوية المقرّبات (Copenhagen) ومرونة الورك.', 'Adductor strengthening (Copenhagen plank) and hip mobility.'] },
   { id: 'plantar', area: 'foot', ar: 'التهاب اللفافة الأخمصية', en: 'Plantar fasciitis', mech: ['حمل زائد على قوس القدم.', 'Excess loading of the foot arch.'], risk: ['سمانة مشدودة، وزن زايد، حذاء غير مناسب.', 'Tight calves, increased weight, unsuitable shoes.'], prevent: ['إطالة السمانة، تقوية القدم، وتدرج في الجري.', 'Calf stretching, foot strengthening and gradual running load.'] },
-  { id: 'neck', area: 'neck', ar: 'شد الرقبة', en: 'Neck strain', mech: ['وضعية ثابتة مع تقدم الرأس للأمام أمام الشاشة.', 'Sustained forward-head posture at screens.'], risk: ['ضعف قابضات الرقبة العميقة.', 'Weak deep neck flexors.'], prevent: ['chin tucks، وفواصل حركة كل ٤٥ دقيقة.', 'Chin tucks and movement breaks every 45 minutes.'] }
+  { id: 'neck', area: 'neck', ar: 'شد الرقبة', en: 'Neck strain', mech: ['وضعية ثابتة مع تقدم الرأس للأمام أمام الشاشة.', 'Sustained forward-head posture at screens.'], risk: ['ضعف قابضات الرقبة العميقة.', 'Weak deep neck flexors.'], prevent: ['chin tucks، وفواصل حركة كل 45 دقيقة.', 'Chin tucks and movement breaks every 45 minutes.'] }
 ];
 
 /* ---------- مبادئ الميكانيكا ---------- */

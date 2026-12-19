@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -23,10 +23,11 @@ import { DRILLS_LIBRARY, DRILL_CATEGORIES, DRILL_EQUIPMENT } from './drills-libr
 import { SPORT_TEMPLATES_EXTRA } from './library/templates-extra.js';
 import { REHAB_TEMPLATES_EXTRA } from './library/rehab-extra.js';
 import { FOOD_LIBRARY_EXTRA, FOOD_SERVINGS_EXTRA } from './library/food-extra.js';
-import { foodArt, foodDetails } from './food-art.js?v=3';
+import { foodArt, foodDetails, foodPhoto } from './food-art.js?v=3';
 import { NUTRITION_PROGRAMS_EXTRA } from './library/programs-extra.js';
 import { SUPPLEMENT_LIBRARY_EXTRA } from './library/supplements-extra.js';
 import { MED_LIBRARY_SEED_EXTRA } from './library/med-extra.js';
+import { EXERCISE_LEVELS } from './library/exercise-levels.js';
 import { MODALITIES_EXTRA, MODALITY_PROTOCOLS_EXTRA } from './library/modalities-extra.js';
 import { MODALITY_VALUES_EN } from './library/modalities-en.js';
 /* قوالب لكل رياضة لوحدها (مراحل الموسم) + أنواع التدريب + جلسات دريلز */
@@ -39,11 +40,14 @@ import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
+import { EXTRA_EXERCISES } from './library/exercise-extras.js';
 import { fushaAlt } from './library/ar-fusha.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from './library/hub-defs.js';
+/* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
+import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey } from './adam-progress.js';
 
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
@@ -68,18 +72,42 @@ function dropUndefined(value) {
   return out;
 }
 
+/* حماية المعاينة: في وضع «معاينة كعميل» ممنوع أي كتابة على مستند مش بتاع
+   حساب المستخدم نفسه. القرار من مسار المستند (ref.path) مش من متغير خارجي،
+   والقراءة والتنقل والشكل مابيتأثروش. «أنا كعميل» بيكتب على مستنداته هو
+   فبيعدي عادي. */
+function previewWriteBlocked(ref) {
+  if (!previewMode) return false;
+  var own = '';
+  try { own = String((auth && auth.currentUser && auth.currentUser.email) || '').toLowerCase(); } catch (e) { own = ''; }
+  var path = (ref && ref.path) ? String(ref.path) : '';
+  var segs = path.split('/');
+  var owner = (segs.length >= 2 ? segs[1] : '').toLowerCase();
+  if (own && owner === own) return false;
+  try { console.warn('[preview-guard] blocked write:', path); } catch (e) {}
+  return true;
+}
+
 function setDoc(ref, data, options) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
   return options === undefined
     ? fbSetDoc(ref, dropUndefined(data))
     : fbSetDoc(ref, dropUndefined(data), options);
 }
 
 function addDoc(ref, data) {
+  if (previewWriteBlocked(ref)) return Promise.resolve({ id: '', path: '' });
   return fbAddDoc(ref, dropUndefined(data));
 }
 
 function updateDoc(ref, data) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
   return fbUpdateDoc(ref, dropUndefined(data));
+}
+
+function deleteDoc(ref) {
+  if (previewWriteBlocked(ref)) return Promise.resolve();
+  return fbDeleteDoc(ref);
 }
 
 
@@ -102,7 +130,7 @@ const MED_LIBRARY_SEED = BASE_MED_LIBRARY_SEED.concat(MED_LIBRARY_SEED_EXTRA, ME
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app);
+const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 
 const LIBRARY_URL = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
 const IMAGE_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
@@ -118,6 +146,10 @@ const EXERCISE_IMAGE_MAX_SIDE = 360;
 const TEXT = {
   ar: {
     tagline: 'منصة التدريب والتأهيل والتغذية',
+    load_error_title: 'تعذّر تحميل بياناتك الآن',
+    load_error_text: 'فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.',
+    load_error_pending: 'جارٍ المحاولة...',
+    load_error_retry: 'حاول مرة أخرى',
     anat3d_title: 'التشريح ثلاثي الأبعاد',
     anat3d_close: 'إغلاق',
     biomech_title: 'مكتبة البيوميكانيك',
@@ -137,6 +169,8 @@ const TEXT = {
     bad_login: 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
     logout: 'تسجيل الخروج',
     delete_account_btn: 'حذف حسابي',
+    delete: 'حذف',
+    route_loading: 'بنحمّل بياناتك…',
     delacc_title: 'حذف حسابك نهائيًا',
     delacc_warn: "سيُحذف حسابك وجميع بياناتك (الخطط والمتابعة والمحادثات والتمارين وسجل الطعام والحجوزات والبلاغات). لا يمكن التراجع.",
     delacc_type: "اكتب بريدك الإلكتروني للتأكيد:",
@@ -273,6 +307,7 @@ const TEXT = {
     sq_remove_member: 'احذفه من الفريق',
     sq_add_members: 'أضف لاعبين',
     sq_add_btn: 'أضف',
+    sq_add_failed: 'تعذّر حفظ اللاعبين في الفريق، ولم يُضَف أحد.',
     sq_s_sessions: 'جلسات هذا الموسم',
     sq_s_reps: 'عدّة',
     sq_s_load7: 'حمل 7 أيام',
@@ -402,6 +437,10 @@ const TEXT = {
     saving: 'جاري الحفظ...',
     saved: 'تم حفظ البرنامج',
     problem: 'حدثت مشكلة: ',
+    problem_generic: 'حدثت مشكلة — جرّب تاني بعد شوية',
+    problem_network: 'مشكلة في الاتصال بالخدمة — جرّب تاني بعد شوية',
+    problem_missing: 'مش لاقيين البيانات المطلوبة',
+    problem_denied: 'مالكش صلاحية على الحاجة دي',
 
     library_title: 'مكتبة التمارين',
     search_ex: 'ابحث عن تمرين...',
@@ -412,6 +451,9 @@ const TEXT = {
     no_matches: 'لا توجد تمارين بهذه المواصفات',
     showing: 'يعرض {a} من {b} — ضيّق البحث',
     count_ex: '{n} تمرين',
+    dial_rest_short: 'راحة',
+    dial_week_total: '{n} تمرين في الأسبوع',
+    dial_week_empty: 'لا توجد تمارين في هذا الأسبوع بعد',
     added_ex: 'أُضيف: {name} — عدّل المجموعات والتكرار إن أردت',
 
     mylib_title: 'مكتبتي الخاصة',
@@ -427,6 +469,28 @@ const TEXT = {
     image_chosen: 'تغيير الصورة',
     image_too_big: 'الصورة كبيرة، اختر صورة أصغر من 3 ميجا',
     preparing_image: 'جاري تجهيز الصورة...',
+    rp_title: 'صور التأهيل',
+    rp_hint: 'صور متابعة للإصابة (تورّم، كدمة، الجرح…) بتاريخها، ويمكن ربط كل صورة بتمرين. تظهر في لوحة المتخصصين المتابعين للحالة.',
+    rp_pick: 'ارفع صورة من الكاميرا أو المعرض',
+    rp_pick_again: 'اختر صورة أخرى',
+    rp_caption: 'وصف الصورة',
+    rp_caption_ph: 'مثلًا: التورّم بعد الجلسة — الأسبوع الثالث',
+    rp_date: 'التاريخ',
+    rp_ex: 'التمرين المرتبط',
+    rp_ex_none: '— بلا تمرين —',
+    rp_add: 'أضف الصورة',
+    rp_count: 'صورة',
+    rp_empty: 'لا توجد صور تأهيل لهذا العميل بعد.',
+    rp_no_caption: 'بلا وصف',
+    rp_delete: 'احذف الصورة',
+    rp_delete_confirm: 'حذف هذه الصورة نهائيًا؟',
+    rp_deleted: 'حُذفت الصورة',
+    rp_not_image: 'الملف ليس صورة',
+    rp_ready: 'الصورة جاهزة — اكتب وصفًا ثم اضغط «أضف الصورة»',
+    rp_pick_first: 'اختر صورة أولًا',
+    rp_full: 'وصلت إلى الحد الأقصى ({n} صورة) — احذف صورة قديمة أولًا',
+    rp_added: 'أُضيفت الصورة',
+    rp_not_active: 'صور التأهيل لم تُفعَّل بعد على الخادم — ستعمل بعد تفعيلها من الإدارة.',
     image_failed: 'تعذّرت قراءة هذه الصورة، جرّب صورة أخرى',
     image_uploaded: 'أُضيفت الصورة',
     add_photo_short: 'أضف صورة',
@@ -627,6 +691,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'تقارير المتابعة',
     pgtab_appt: 'المواعيد',
+    pgtab_sessions: 'جلسات التمرين',
+    sess_title: 'سجل الجلسات',
+    sess_hint: 'تُحفظ كل جلسة تمرين بتاريخها ومدتها وحملها ومجموعاتها. يظهر هنا أي ألم سجّله العميل، ويمكنك كتابة ملاحظة على كل جلسة.',
+    sess_empty: 'لا توجد جلسات محفوظة بعد. ستظهر هنا عندما يُنهي العميل أول تمرين من التطبيق.',
+    sess_duration: 'المدة',
+    sess_volume: 'الحمل',
+    sess_sets: 'مجموعة',
+    sess_pain: 'ألم',
+    sess_note_ph: 'ملاحظتك على الجلسة (تظهر للعميل)',
+    sess_note_save: 'احفظ الملاحظة',
+    sess_note_saved: 'حُفظت الملاحظة',
     ib_add_title: 'تسجيل قياس جديد',
     ib_bodyfat: 'نسبة الدهون %',
     ib_muscle: 'الكتلة العضلية (كجم)',
@@ -702,6 +777,10 @@ const TEXT = {
     cb_schedule: 'جدولة',
     cp_full_edit: 'عدّل كل إجاباتك ›',
     cp_full_edit_hint: 'رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية',
+    cp_ai_label: 'اسمح للمساعد الذكي بالرد عليّ في المحادثة',
+    cp_ai_hint: 'إذا أوقفته، فستصل رسائلك إلى فريقك فقط ليرد عليك. يمكنك تفعيله مجددًا في أي وقت.',
+    cp_ai_off_saved: 'لن يرد عليك المساعد الذكي مجددًا، وسيتولى فريقك الرد',
+    cp_ai_on_saved: 'عاد المساعد الذكي للرد عليك في المحادثة',
     // ---- تأكيد الإيميل ----
     // ---- المكتبة الموسّعة ----
     cat_functional: 'وظيفي',
@@ -721,6 +800,7 @@ const TEXT = {
     lib_safe_only: 'مناسب للعميل',
     lib_credits_link: 'حقوق الصور',
     quick_add: 'إضافة سريعة',
+    quick_add_label: 'أضف للبرنامج',
     exs_close: 'إغلاق',
     exs_loading: 'جارٍ تحميل التفاصيل...',
     exs_animated: 'البداية والنهاية',
@@ -942,6 +1022,59 @@ const TEXT = {
     adm_tab_plans: 'الأسعار',
     adm_tab_provider_plans: 'خطط المتخصصين',
     adm_tab_payments: 'طلبات الدفع',
+    adm_tab_reports: 'البلاغات',
+    rep_none: "لا توجد بلاغات.",
+    rep_new: 'جديد',
+    rep_reviewed: 'تمت المراجعة',
+    rep_mark_reviewed: "سجّل إتمام المراجعة",
+    rep_from: 'من',
+    rep_about: 'المحادثة',
+    rep_messages: 'آخر الرسائل',
+    nav_complaints: 'شكاويي',
+    complaints_open_btn: "هل لديك شكوى؟ أخبرنا ›",
+    complaints_title: 'شكاويي',
+    complaints_hint: "إذا واجهت مشكلة في التمرين أو مع المدرب أو في الدفع، فاكتبها هنا. يقرأ فريق ADAM كل شكوى ويرد عليك في المكان نفسه.",
+    complaints_new_title: 'شكوى جديدة',
+    complaints_type_label: "ما موضوع الشكوى؟",
+    complaints_type_coach: 'المدرب',
+    complaints_type_workout: 'التمرين',
+    complaints_type_payment: 'الدفع',
+    complaints_type_other: "شيء آخر",
+    complaints_about_label: "من من فريقك؟",
+    complaints_about_none: "— اختر —",
+    complaints_about_prefix: 'بخصوص',
+    complaints_payment_hint: "يراجع المسؤول شكاوى الدفع بنفسه. اكتب رقم العملية أو تاريخ التحويل إن توفر لتسريع الرد.",
+    complaints_medical_label: "هل تتضمن الشكوى تفاصيل طبية أو صحية؟",
+    complaints_medical_hint: "إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.",
+    complaints_text_label: 'اكتب شكواك',
+    complaints_text_ph: "اشرح لنا ما حدث بالتفصيل...",
+    complaints_send_btn: "أرسل الشكوى",
+    complaints_need_text: "اكتب شكواك أولًا",
+    complaints_sent_msg: 'تم الإرسال',
+    complaints_ack_title: 'وصلت شكواك',
+    complaints_ack_body: "وصلت شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.",
+    complaints_list_title: 'شكاويي',
+    complaints_empty: "لا توجد شكاوى بعد. إذا واجهت مشكلة فاكتبها أعلاه.",
+    complaints_reply_title: 'رد فريق ADAM',
+    complaints_sent_on: "أُرسلت في",
+    complaints_status_new: 'جديدة',
+    complaints_status_processing: 'قيد المعالجة',
+    complaints_status_replied: 'تم الرد',
+    complaints_status_closed: 'مغلقة',
+    admin_complaints_title: "شكاوى العملاء",
+    admin_complaints_hint: "راجع الشكوى واكتب الرد. يظهر الرد للعميل في «شكاويي» ويصله إشعار. يُمنع الرد على شكاوى الدفع والشكاوى الصحية بأي نص تلقائي.",
+    adm_tab_complaints: "الشكاوى",
+    complaints_filter_urgent: 'مستعجل',
+    complaints_filter_all: 'الكل',
+    complaints_urgent_payment: 'دفع',
+    complaints_urgent_medical: 'صحي',
+    complaints_from: 'من',
+    complaints_reply_ph: 'اكتب ردك للعميل هنا...',
+    complaints_send_reply: 'حفظ الرد وإبلاغ العميل',
+    complaints_close_btn: 'إغلاق الشكوى',
+    complaints_reply_saved: "حُفظ الرد ووصل إشعار إلى العميل",
+    complaints_none: "لا توجد شكاوى ضمن هذا الفلتر",
+    complaints_need_reply: "اكتب الرد أولًا، لا تُغلق أي شكوى دون رد",
     adm_tab_store: 'المتجر',
     adm_tab_orders: 'طلبات المتجر',
     adm_tab_stories: 'قصص النجاح',
@@ -1296,6 +1429,17 @@ const TEXT = {
     body_endo_note: 'يزيد وزنك بسهولة وتحتاج إلى مجهود في التنشيف',
     ob_progress_note: 'أنهيت {done} من {total}',
     ob_progress_done: 'كل البيانات مكتملة — يمكنك المتابعة',
+    ob_step_count: 'الخطوة {n} من {total}',
+    ob_step_back: 'السابق',
+    ob_step_1: 'بياناتك الأساسية',
+    ob_step_2: 'جسمك',
+    ob_step_3: 'صحتك',
+    ob_step_4: 'رياضتك وهدفك',
+    ob_step_5: 'يومك ونومك وأكلك',
+    ob_step_6: 'كيف عرفتنا',
+    ob_step_need_basic: 'اكتب اسمك واختر نوعك وتاريخ ميلادك لنكمل.',
+    ob_step_need_body: 'اكتب وزنك وطولك لنكمل.',
+    ob_step_need_sport: 'اختر مستوى نشاطك وهدفك لنكمل.',
     onboarding_title: 'بيانات بسيطة عنك',
     choose_photo: 'اختر صورتك (اختياري)',
     ob_name_ph: 'اسمك',
@@ -1456,7 +1600,7 @@ const TEXT = {
     ob_first_meal_label: 'أول وجبة',
     ob_last_meal_label: 'آخر وجبة',
     ob_pain_question: 'هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين الآن؟',
-    ob_health_consent: 'أوافق إن بياناتي الصحية (الحالات والإصابات والحمل والدورة) تتحفظ وتتشارك مع فريقي المتابع عشان يجهّز برنامجي، ومع إدارة ADAM للدعم والتشغيل بس. وأقدر أسحب موافقتي بحذف حسابي.',
+    ob_health_consent: 'أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع ليُعدّ برنامجي، ومع إدارة ADAM للدعم والتشغيل فقط. ويمكنني سحب موافقتي بحذف حسابي.',
     ob_health_consent_needed: 'يجب أن توافق على استخدام بياناتك الصحية لنكمل.',
     ob_pain_note_ph: 'أخبرنا باختصار...',
     report_injury_btn: 'لديك ألم أو إصابة؟ بلّغ عنها',
@@ -1679,6 +1823,10 @@ const TEXT = {
     ph_functional_ph: "ما الذي لا يستطيع فعله؟ صعود السلم، الجري، رفع الذراع، النوم على الجنب...",
     ph_assess_history: "التقييمات السابقة",
     ph_pain_short: "ألم {n}/10",
+    ph_hist_worst: "أسوأ ألم {n}/10",
+    ph_hist_rom: "مدى الحركة",
+    ph_hist_mmt: "القوة",
+    ph_hist_tests: "الاختبارات",
     ph_pain_change: "الألم: {a} ← {b}",
     ph_side_none: "الجهة",
     ph_side_r: "يمين",
@@ -2340,6 +2488,39 @@ const TEXT = {
     own_title: 'تمريني الخاص',
     own_title_nut: 'طعامي الخاص',
     own_build: 'ابنِ تمرينك بنفسك',
+    bw_title_muscle: 'اختر العضلات',
+    bw_title_sport: 'اختر رياضتك',
+    bw_title_tools: 'ما الأدوات المتاحة لك؟',
+    bw_title_result: 'تمرينك جاهز',
+    bw_tap: 'اضغط على ما يناسبك',
+    bw_picked: 'مختارة',
+    bw_step_muscle: 'العضلة',
+    bw_step_sport: 'الرياضة',
+    bw_step_tools: 'الأدوات',
+    bw_male: 'ذكر',
+    bw_female: 'أنثى',
+    bw_sex_note: 'الاختيار لشكل الرسم فقط، والعضلات واحدة للجنسين.',
+    bw_sport_hint: 'نضيف تمارين تخدم رياضتك. يمكنك تخطي هذه الخطوة.',
+    bw_tools_hint: 'تمارين وزن الجسم متاحة دائمًا.',
+    bw_next_sport: 'التالي: الرياضة',
+    bw_next_tools: 'التالي: الأدوات',
+    bw_skip: 'تخطَّ',
+    bw_build: 'جهّز تمريني',
+    bw_back: 'رجوع',
+    bw_loading: 'جارٍ تجهيز التمارين…',
+    bw_result_hint: 'اخترنا {n} تمارين من مكتبة ADAM حسب اختياراتك.',
+    bw_day_note: 'يوجد برنامج من مدربك اليوم، لذلك سيُحفظ تمرينك يوم {day}.',
+    bw_replace_note: 'سيحل هذا التمرين محل تمرينك الخاص في هذا اليوم.',
+    bw_no_day: 'كل أيام الأسبوع فيها برنامج من مدربك، لذلك لا يوجد يوم فارغ لتمرين جديد.',
+    bw_none: 'لم نجد تمارين تناسب هذا الاختيار. أضف أداة أخرى أو عضلة أخرى.',
+    bw_start: 'احفظ وابدأ التمرين',
+    bw_save: 'احفظ التمرين',
+    bw_shuffle: 'اقترح تمارين أخرى',
+    bw_full_editor: 'تعديل مفصّل',
+    bw_saved: 'حُفظ تمرينك يوم {day}.',
+    bw_sec_warmup: 'إحماء',
+    bw_sec_main: 'التمرين الأساسي',
+    bw_workout_title: 'تمرين {muscles}',
     own_edit: 'عدّل تمريني',
     own_auto: 'جهّز لي جدولًا تلقائيًا',
     own_hint: 'لا يوجد برنامج من المدرب لهذا اليوم؟ اصنع تمرينك بنفسك.',
@@ -2350,7 +2531,7 @@ const TEXT = {
     ob_health_hint: 'اختر ما ينطبق عليك. هذا يغيّر برنامجك فعلًا — ولن يراه إلا فريقك المتابع.',
     ob_health_note_label: 'هل هناك شيء آخر تريد إخبار فريقك به؟',
     ob_health_note_ph: 'مثلًا: أُجري غسيلًا كلويًا يومين في الأسبوع',
-    ob_health_privacy: 'البيانات دي بتتحفظ عندك في حسابك، وبيشوفها فريقك المتابع معاك بس — ومش بتتباع لأي جهة.',
+    ob_health_privacy: 'تُحفظ هذه البيانات في حسابك، ولا يراها إلا فريقك المتابع لك، ولا تُباع لأي جهة.',
     ob_preg_label: 'حامل',
     ob_preg_week_label: 'في أي أسبوع؟',
     ob_postpartum_label: 'ولدت منذ فترة قريبة',
@@ -2628,6 +2809,8 @@ const TEXT = {
     admin_provider_apps_title: 'طلبات انضمام مدربين ومتخصصين',
     admin_provider_apps_hint: 'راجع بيانات كل طلب، وإن وافقت فاضغط "قبول" ليُضاف متخصصًا تلقائيًا بالبريد الإلكتروني والتخصص اللذين كتبهما',
     provider_apps_empty: 'لا توجد طلبات انضمام بعد',
+    notif_join_t: 'طلب انضمام جديد',
+    notif_join_b: '{name} ينتظر موافقتك في طلبات الانضمام',
     provider_app_status_pending: 'قيد المراجعة',
     provider_app_status_approved: 'تمت الموافقة عليه',
     provider_app_status_rejected: 'رُفض',
@@ -2665,10 +2848,34 @@ const TEXT = {
     open_chat_inbox_btn: 'المحادثات',
     chat_title: 'المحادثة',
     chat_ai_note: 'سيرد عليك المساعد الذكي فورًا، وإن احتجت إلى تفاصيل أكثر فسيدخل مدربك ليرد عليك بنفسه',
+    chat_more_btn: 'المزيد',
+    chat_blocked_note: "حظرت هذه المحادثة. رسائل الطرف الآخر مخفية.",
+    chat_report_btn: 'الإبلاغ عن المحادثة',
+    chat_block_btn: 'حظر',
+    chat_unblock_btn: 'إلغاء الحظر',
+    chat_report_title: 'الإبلاغ عن محتوى مسيء',
+    chat_report_reason: 'السبب',
+    chat_report_r_abuse: 'إساءة أو تحرش',
+    chat_report_r_spam: 'رسائل مزعجة أو إعلانات',
+    chat_report_r_inappropriate: 'محتوى غير لائق',
+    chat_report_r_other: "سبب آخر",
+    chat_report_details_ph: 'تفاصيل إضافية (اختياري)',
+    chat_report_send: 'إرسال البلاغ',
+    chat_report_sent: "وصل بلاغك، وسنراجعه.",
+    chat_report_hint: "ستصل آخر رسائل المحادثة إلى الإدارة مع البلاغ.",
+    chat_blocked_toast: 'تم الحظر.',
+    chat_unblocked_toast: "أُلغي الحظر.",
+    chat_cancel: 'إلغاء',
+    chat_report_err_perm: 'تعذّر إرسال البلاغ الآن. حاول لاحقًا.',
+    chat_reports_title: "بلاغات المحادثات",
+    chat_reports_hint: "بلاغات المستخدمين عن محادثات مسيئة. راجعها وسجّل إتمام المراجعة.",
     chat_input_ph: 'اكتب رسالتك...',
     chat_send_btn: 'إرسال',
     chat_inbox_title: 'المحادثات',
     chat_inbox_empty: 'لا توجد محادثات بعد',
+    chat_inbox_failed: 'تعذّر تحميل المحادثات دلوقتي — افتح الشاشة تاني أو جرّب بعد شوية',
+    load_error_slow: 'التحميل بياخد وقت أطول من المتوقع',
+    load_error_reload: 'إعادة تحميل التطبيق',
     chat_empty_note: 'أرسل أول رسالة وابدأ المحادثة',
     chat_sender_coach: 'مدربك',
     chat_sender_ai: 'المساعد الذكي',
@@ -2859,6 +3066,7 @@ const TEXT = {
     admin_access_block_btn: 'إيقاف الوصول',
     admin_access_unblock_btn: 'إلغاء الإيقاف',
     admin_access_clear_btn: 'إلغاء أي تمديد يدوي',
+    admin_access_saved: 'تم حفظ صلاحيات الوصول',
     admin_access_current_none: 'لا يوجد تمديد أو إيقاف يدوي حاليًا',
     admin_access_current_until: 'الوصول ممدد حتى {date}',
     admin_access_current_blocked: 'الوصول متوقف يدويًا',
@@ -3044,6 +3252,10 @@ const TEXT = {
 
   en: {
     tagline: 'Training, Rehab & Nutrition Platform',
+    load_error_title: 'We could not load your account',
+    load_error_text: 'We could not read your account details right now. Your account is fine. Please try again in a moment, and if it keeps happening, contact support.',
+    load_error_pending: 'Trying...',
+    load_error_retry: 'Try again',
     anat3d_title: '3D Anatomy',
     anat3d_close: 'Close',
     biomech_title: 'Biomechanics library',
@@ -3063,6 +3275,8 @@ const TEXT = {
     bad_login: 'Wrong email or password',
     logout: 'Sign out',
     delete_account_btn: 'Delete my account',
+    delete: 'Delete',
+    route_loading: 'Loading your data…',
     delacc_title: 'Delete your account permanently',
     delacc_warn: 'Your account and all your data (plans, check-ins, chat, workouts, food log, bookings, reports) will be erased. This cannot be undone.',
     delacc_type: 'Type your email to confirm:',
@@ -3199,6 +3413,7 @@ const TEXT = {
     sq_remove_member: 'Remove from squad',
     sq_add_members: 'Add players',
     sq_add_btn: 'Add',
+    sq_add_failed: 'Could not save the players to the squad, so nothing was added.',
     sq_s_sessions: 'sessions this season',
     sq_s_reps: 'reps',
     sq_s_load7: '7-day load',
@@ -3327,6 +3542,10 @@ const TEXT = {
     saving: 'Saving...',
     saved: 'Program saved',
     problem: 'Something went wrong: ',
+    problem_generic: 'Something went wrong — try again shortly',
+    problem_network: 'Could not reach the service — try again shortly',
+    problem_missing: 'We could not find that data',
+    problem_denied: 'You do not have access to that',
 
     library_title: 'Exercise Library',
     search_ex: 'Search exercises...',
@@ -3337,6 +3556,9 @@ const TEXT = {
     no_matches: 'No exercises match these filters',
     showing: 'Showing {a} of {b} — narrow your search',
     count_ex: '{n} exercises',
+    dial_rest_short: 'Rest',
+    dial_week_total: '{n} exercises this week',
+    dial_week_empty: 'No exercises this week yet',
     added_ex: 'Added: {name} — adjust sets and reps if you like',
 
     mylib_title: 'My Own Library',
@@ -3352,6 +3574,28 @@ const TEXT = {
     image_chosen: 'Change image',
     image_too_big: 'Image is too large — pick one under 3 MB',
     preparing_image: 'Preparing image...',
+    rp_title: 'Rehab photos',
+    rp_hint: 'Follow-up photos of the injury (swelling, bruising, the wound…) by date; each can be linked to an exercise. They show in the panel of the specialists following the case.',
+    rp_pick: 'Upload a photo from the camera or gallery',
+    rp_pick_again: 'Pick another photo',
+    rp_caption: 'Photo caption',
+    rp_caption_ph: 'e.g. Swelling after the session — week 3',
+    rp_date: 'Date',
+    rp_ex: 'Linked exercise',
+    rp_ex_none: '— No exercise —',
+    rp_add: 'Add photo',
+    rp_count: 'photos',
+    rp_empty: 'No rehab photos for this client yet.',
+    rp_no_caption: 'No caption',
+    rp_delete: 'Delete photo',
+    rp_delete_confirm: 'Delete this photo permanently?',
+    rp_deleted: 'Photo deleted',
+    rp_not_image: 'That file is not an image',
+    rp_ready: 'Photo ready — add a caption, then tap “Add photo”',
+    rp_pick_first: 'Pick a photo first',
+    rp_full: 'You reached the limit ({n} photos) — delete an old one first',
+    rp_added: 'Photo added',
+    rp_not_active: 'Rehab photos are not switched on yet on the server — they will work once an admin turns them on.',
     image_failed: "Couldn't read that image — try another one",
     image_uploaded: 'Photo added',
     add_photo_short: 'Add photo',
@@ -3552,6 +3796,17 @@ const TEXT = {
     pgtab_inbody: 'InBody',
     pgtab_checkins: 'Check-ins',
     pgtab_appt: 'Appointments',
+    pgtab_sessions: 'Workout sessions',
+    sess_title: 'Session log',
+    sess_hint: 'Every finished workout is saved with its date, duration, load and sets. Any pain the client logged shows here, and you can leave a note on each session.',
+    sess_empty: 'No sessions saved yet. They show up here once the client finishes a first workout in the app.',
+    sess_duration: 'Duration',
+    sess_volume: 'Load',
+    sess_sets: 'sets',
+    sess_pain: 'Pain',
+    sess_note_ph: 'Your note on this session (the client sees it)',
+    sess_note_save: 'Save note',
+    sess_note_saved: 'Note saved',
     ib_add_title: 'Log a new measurement',
     ib_bodyfat: 'Body fat %',
     ib_muscle: 'Muscle mass (kg)',
@@ -3627,6 +3882,10 @@ const TEXT = {
     cb_schedule: 'Their week',
     cp_full_edit: 'Edit all your answers ›',
     cp_full_edit_hint: 'Your sports, goals, weekly schedule, health and everything you were asked at the start',
+    cp_ai_label: 'Let the AI assistant reply to me in chat',
+    cp_ai_hint: 'If you turn it off, your messages go to your team only and they reply themselves. You can turn it back on any time.',
+    cp_ai_off_saved: 'The AI assistant will no longer reply. Your team will.',
+    cp_ai_on_saved: 'The AI assistant is replying in chat again',
     // ---- email verification ----
     // ---- expanded library ----
     cat_functional: 'Functional',
@@ -3646,6 +3905,7 @@ const TEXT = {
     lib_safe_only: 'Safe for this client',
     lib_credits_link: 'Image credits',
     quick_add: 'Quick add',
+    quick_add_label: 'Add to program',
     exs_close: 'Close',
     exs_loading: 'Loading details...',
     exs_animated: 'Start and end position',
@@ -3867,6 +4127,59 @@ const TEXT = {
     adm_tab_plans: 'Pricing',
     adm_tab_provider_plans: 'Provider plans',
     adm_tab_payments: 'Payment requests',
+    adm_tab_reports: 'Reports',
+    rep_none: 'No reports.',
+    rep_new: 'New',
+    rep_reviewed: 'Reviewed',
+    rep_mark_reviewed: 'Mark reviewed',
+    rep_from: 'From',
+    rep_about: 'Conversation',
+    rep_messages: 'Latest messages',
+    nav_complaints: 'My complaints',
+    complaints_open_btn: 'Have a complaint? Tell us ›',
+    complaints_title: 'My complaints',
+    complaints_hint: 'If something went wrong with your training, with your coach, or with a payment, write it here — the ADAM team reads every complaint and replies in this same place.',
+    complaints_new_title: 'New complaint',
+    complaints_type_label: 'What is the complaint about?',
+    complaints_type_coach: 'The coach',
+    complaints_type_workout: 'The workout',
+    complaints_type_payment: 'Payment',
+    complaints_type_other: 'Something else',
+    complaints_about_label: 'Who on your team?',
+    complaints_about_none: '— Choose —',
+    complaints_about_prefix: 'About',
+    complaints_payment_hint: 'Payment complaints are reviewed by the person in charge — add the transaction number or the transfer date if you have them, it speeds up the reply.',
+    complaints_medical_label: 'Does this complaint involve health or medical content?',
+    complaints_medical_hint: 'If yes, a qualified specialist reads it before any reply.',
+    complaints_text_label: 'Write your complaint',
+    complaints_text_ph: 'Tell us what happened, in detail...',
+    complaints_send_btn: 'Send complaint',
+    complaints_need_text: 'Write your complaint first',
+    complaints_sent_msg: 'Sent',
+    complaints_ack_title: "We've got your complaint",
+    complaints_ack_body: "We received it and the ADAM team has it now. We'll look into it and reply here in “My complaints” — you don't need to do anything else.",
+    complaints_list_title: 'My complaints',
+    complaints_empty: 'No complaints yet — if something goes wrong, write it above.',
+    complaints_reply_title: 'Reply from the ADAM team',
+    complaints_sent_on: 'Sent on',
+    complaints_status_new: 'New',
+    complaints_status_processing: 'In progress',
+    complaints_status_replied: 'Replied',
+    complaints_status_closed: 'Closed',
+    admin_complaints_title: 'Client complaints',
+    admin_complaints_hint: 'Review the complaint and write the reply — the client sees it in “My complaints” and gets a notification. Payment and health complaints must never get any automatic text.',
+    adm_tab_complaints: 'Complaints',
+    complaints_filter_urgent: 'Urgent',
+    complaints_filter_all: 'All',
+    complaints_urgent_payment: 'Payment',
+    complaints_urgent_medical: 'Health',
+    complaints_from: 'From',
+    complaints_reply_ph: 'Write your reply to the client here...',
+    complaints_send_reply: 'Save reply and notify the client',
+    complaints_close_btn: 'Close the complaint',
+    complaints_reply_saved: 'Reply saved and the client was notified',
+    complaints_none: 'No complaints in this filter',
+    complaints_need_reply: 'Write the reply first — no complaint is closed without one',
     adm_tab_store: 'Store',
     adm_tab_orders: 'Store orders',
     adm_tab_stories: 'Success stories',
@@ -4221,6 +4534,17 @@ const TEXT = {
     body_endo_note: 'Gains easily, needs more work to lean out',
     ob_progress_note: '{done} of {total} done',
     ob_progress_done: 'All set — you can continue',
+    ob_step_count: 'Step {n} of {total}',
+    ob_step_back: 'Back',
+    ob_step_1: 'Your details',
+    ob_step_2: 'Your body',
+    ob_step_3: 'Your health',
+    ob_step_4: 'Your sport and goal',
+    ob_step_5: 'Your day, sleep and meals',
+    ob_step_6: 'How you found us',
+    ob_step_need_basic: 'Enter your name, gender and date of birth to continue.',
+    ob_step_need_body: 'Enter your weight and height to continue.',
+    ob_step_need_sport: 'Pick your activity level and goal to continue.',
     onboarding_title: 'A few quick details',
     choose_photo: 'Choose your photo (optional)',
     ob_name_ph: 'Your name',
@@ -4604,6 +4928,10 @@ const TEXT = {
     ph_functional_ph: "What can’t they do? Stairs, running, lifting the arm, sleeping on the side...",
     ph_assess_history: "Previous assessments",
     ph_pain_short: "pain {n}/10",
+    ph_hist_worst: "worst pain {n}/10",
+    ph_hist_rom: "Range of motion",
+    ph_hist_mmt: "Strength",
+    ph_hist_tests: "Tests",
     ph_pain_change: "Pain: {a} → {b}",
     ph_side_none: "Side",
     ph_side_r: "Right",
@@ -5265,6 +5593,39 @@ const TEXT = {
     own_title: 'My own workout',
     own_title_nut: 'My own meal plan',
     own_build: 'Build your own workout',
+    bw_title_muscle: 'Pick the muscles',
+    bw_title_sport: 'Pick your sport',
+    bw_title_tools: 'What equipment do you have?',
+    bw_title_result: 'Your workout is ready',
+    bw_tap: 'Tap what fits you',
+    bw_picked: 'picked',
+    bw_step_muscle: 'Muscle',
+    bw_step_sport: 'Sport',
+    bw_step_tools: 'Equipment',
+    bw_male: 'Male',
+    bw_female: 'Female',
+    bw_sex_note: 'This only changes the figure. The muscles are the same for both.',
+    bw_sport_hint: 'We add exercises that help your sport. You can skip this step.',
+    bw_tools_hint: 'Bodyweight exercises are always included.',
+    bw_next_sport: 'Next: sport',
+    bw_next_tools: 'Next: equipment',
+    bw_skip: 'Skip',
+    bw_build: 'Build my workout',
+    bw_back: 'Back',
+    bw_loading: 'Picking exercises…',
+    bw_result_hint: 'We picked {n} exercises from the ADAM library for your choices.',
+    bw_day_note: 'Your coach has a plan for today, so this workout is saved for {day}.',
+    bw_replace_note: 'This replaces your own workout on that day.',
+    bw_no_day: 'Every day this week has a plan from your coach, so there is no free day for a new workout.',
+    bw_none: 'No exercises fit these choices. Add more equipment or another muscle.',
+    bw_start: 'Save and start',
+    bw_save: 'Save workout',
+    bw_shuffle: 'Suggest other exercises',
+    bw_full_editor: 'Detailed edit',
+    bw_saved: 'Workout saved for {day}.',
+    bw_sec_warmup: 'Warm-up',
+    bw_sec_main: 'Main workout',
+    bw_workout_title: '{muscles} workout',
     own_edit: 'Edit my workout',
     own_auto: 'Create a schedule for me',
     own_hint: 'No coach program for this day? Make your own workout.',
@@ -5553,6 +5914,8 @@ const TEXT = {
     admin_provider_apps_title: 'Coach & specialist applications',
     admin_provider_apps_hint: 'Review each application, and hit "Approve" to add them as a specialist automatically with the email and specialty they entered',
     provider_apps_empty: 'No applications yet',
+    notif_join_t: 'New join request',
+    notif_join_b: '{name} is waiting for your approval in Join requests',
     provider_app_status_pending: 'Under review',
     provider_app_status_approved: 'Approved',
     provider_app_status_rejected: 'Rejected',
@@ -5590,10 +5953,34 @@ const TEXT = {
     open_chat_inbox_btn: 'Chats',
     chat_title: 'Chat',
     chat_ai_note: 'The AI assistant replies right away, and your coach will jump in for anything that needs more detail',
+    chat_more_btn: 'More',
+    chat_blocked_note: 'You blocked this conversation. The other side\'s messages are hidden.',
+    chat_report_btn: 'Report conversation',
+    chat_block_btn: 'Block',
+    chat_unblock_btn: 'Unblock',
+    chat_report_title: 'Report abusive content',
+    chat_report_reason: 'Reason',
+    chat_report_r_abuse: 'Abuse or harassment',
+    chat_report_r_spam: 'Spam or ads',
+    chat_report_r_inappropriate: 'Inappropriate content',
+    chat_report_r_other: 'Other',
+    chat_report_details_ph: 'Additional details (optional)',
+    chat_report_send: 'Send report',
+    chat_report_sent: 'Your report was received. We will review it.',
+    chat_report_hint: 'The latest messages of the conversation are sent to the admins with the report.',
+    chat_blocked_toast: 'Blocked.',
+    chat_unblocked_toast: 'Unblocked.',
+    chat_cancel: 'Cancel',
+    chat_report_err_perm: 'The report could not be sent right now. Please try again later.',
+    chat_reports_title: 'Chat reports',
+    chat_reports_hint: 'User reports about abusive conversations. Review them and mark them reviewed.',
     chat_input_ph: 'Type your message...',
     chat_send_btn: 'Send',
     chat_inbox_title: 'Chats',
     chat_inbox_empty: 'No chats yet',
+    chat_inbox_failed: 'Could not load your chats right now — reopen the screen or try again shortly',
+    load_error_slow: 'Loading is taking longer than expected',
+    load_error_reload: 'Reload the app',
     chat_empty_note: 'Send the first message to start the conversation',
     chat_sender_coach: 'Your coach',
     chat_sender_ai: 'AI assistant',
@@ -5784,6 +6171,7 @@ const TEXT = {
     admin_access_block_btn: 'Pause access',
     admin_access_unblock_btn: 'Unpause access',
     admin_access_clear_btn: 'Clear manual extension',
+    admin_access_saved: 'Access permissions saved',
     admin_access_current_none: 'No manual extension or pause currently',
     admin_access_current_until: 'Access extended until {date}',
     admin_access_current_blocked: 'Access manually paused',
@@ -6189,7 +6577,14 @@ const BODY_PARTS = {
 };
 
 function bodyPartName(key) {
-  return (BODY_PARTS[key] && BODY_PARTS[key][lang]) || key || '';
+  const known = BODY_PARTS[key] && BODY_PARTS[key][lang];
+  if (known) return known;
+  /* مناطق خريطة الإصابة (من muscle-map) مش في BODY_PARTS؛
+     الخريطة بتنشر أسماءها على window.INJURY_REGION_LABELS */
+  const regions = (typeof window !== 'undefined' && window.INJURY_REGION_LABELS) || {};
+  const region = regions[key];
+  if (region) return (lang === 'en' ? (region.en || region.ar) : (region.ar || region.en)) || key || '';
+  return key || '';
 }
 
 /* شكل التمرين الموحّد — أي حقل ناقص بيتملي فاضي */
@@ -6364,7 +6759,10 @@ function matchLibraryExercise(englishName) {
   let best = null;
   let bestScore = 0;
 
-  EXERCISE_LIBRARY.forEach(function (exercise) {
+  /* بنطابق على المكتبة كلها (libraryData) مش على المكتبة الأساسية بس — البحث كان
+     محصور في exercise-library.js + الدريلات، فأي تمرين في الفهرس الموسّع أو في
+     قوالب التأهيل كان بيقع من المطابقة ويرجع صف بإيده من غير صورة. */
+  (libraryData || EXERCISE_LIBRARY).forEach(function (exercise) {
     const enName = (exercise.name && exercise.name.en) ? exercise.name.en : '';
     if (!enName) return;
     const candidate = normaliseName(enName);
@@ -6749,6 +7147,7 @@ async function openClientProfile() {
   try {
     const clientDoc = await getDoc(doc(db, 'clients', clientEmail));
     const data = clientDoc.exists() ? clientDoc.data() : {};
+    cpAiFill(data);
     cpName.value = data.name || '';
     cpWeight.value = data.weight || '';
     cpHeight.value = data.height || '';
@@ -6777,7 +7176,7 @@ async function openClientProfile() {
     }
     cpMessage.textContent = '';
   } catch (error) {
-    cpMessage.textContent = t('problem') + error.message;
+    cpMessage.textContent = problemText(error);
   }
 }
 
@@ -6831,6 +7230,7 @@ async function openProfileEditor() {
   showScreen(onboardingScreen);
   prefillOnboarding(data);
   applyOnboardingMode();
+  obResetSteps();
 }
 
 /* شكل الشاشة بيتغيّر حسب: تسجيل جديد ولا تعديل */
@@ -6839,6 +7239,7 @@ function applyOnboardingMode() {
   const next = document.getElementById('ob-next-btn');
   if (back) back.classList.toggle('hidden', !onboardingEditMode);
   if (next) next.textContent = onboardingEditMode ? t('save_profile_btn') : t('next_btn');
+  obRenderStep();
 }
 
 const cpFullEditBtn = document.getElementById('cp-full-edit-btn');
@@ -6893,11 +7294,41 @@ document.getElementById('cp-save-btn').addEventListener('click', async function 
     clientName = name;
     setStatusMessage(cpMessage, t('profile_saved'), 'success');
   } catch (error) {
-    cpMessage.textContent = t('problem') + error.message;
+    cpMessage.textContent = problemText(error);
   }
 });
 
 document.getElementById('open-client-profile-btn').addEventListener('click', openClientProfile);
+
+/* ---------- إيقاف ردود المساعد الذكي (اختيار العميل، من v6) ---------- */
+const cpAiBox = document.getElementById('cp-ai-box');
+const cpAiOn = document.getElementById('cp-ai-on');
+
+async function cpAiFill(data) {
+  if (!cpAiBox || !cpAiOn) return;
+  cpAiOn.checked = !(data && data.aiChatOff === true);
+  cpAiBox.classList.add('hidden');
+  /* لو الإدارة ما فعّلتش المساعد أصلًا مفيش داعي نعرض الاختيار */
+  if (!welcomeSettings) { try { await fetchWelcomeSettings(); } catch (e) { /* تجاهل */ } }
+  cpAiBox.classList.toggle('hidden', !aiChatAvailable());
+}
+
+if (cpAiOn) {
+  cpAiOn.addEventListener('change', async function () {
+    if (!clientEmail || previewMode) return;
+    const off = !cpAiOn.checked;
+    try {
+      await setDoc(doc(db, 'clients', clientEmail), { aiChatOff: off }, { merge: true });
+      if (clientRecord) clientRecord.aiChatOff = off;
+      else clientRecord = { aiChatOff: off };
+      if (off) aiQueue = [];
+      setStatusMessage(cpMessage, t(off ? 'cp_ai_off_saved' : 'cp_ai_on_saved'), 'success');
+    } catch (error) {
+      cpAiOn.checked = !cpAiOn.checked;
+      cpMessage.textContent = problemText(error);
+    }
+  });
+}
 
 document.getElementById('client-profile-back-btn').addEventListener('click', function () {
   showScreen(clientScreen);
@@ -7162,6 +7593,9 @@ let onboardingIsNewSignup = false;
  * في التسجيل هيتعدّل في التعديل لوحده، ومفيش حتة تنسى ورا التانية
  */
 let onboardingEditMode = false;
+/* خطوات الاستمارة — الدوال تحت عند «الاستمارة على خطوات» */
+const OB_STEP_COUNT = 6;
+let obStep = 1;
 let obPickedImage = '';
 let selectedTeam = {};
 let obFocus = [];
@@ -7277,14 +7711,81 @@ function navAfterRestore(el) {
   if (el && el.id === 'chat-inbox-screen' && typeof loadChatInbox === 'function') loadChatInbox();
 }
 
+/* شاشة البداية (من v6): ساتر ثابت لحد ما أول توجيه بعد معرفة حالة الدخول يخلص،
+   عشان المسجّل ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه.
+   سكريبت الأمان في index.html بيشيله لوحده بعد 12 ثانية لو حصل تأخير */
+function hideBootSplash() {
+  const splash = document.getElementById('boot-splash');
+  if (!splash || splash.classList.contains('done')) return;
+  splash.classList.add('done');
+  setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 450);
+}
+
+/* حالة انتظار التوجيه — بتظهر من أول routeUser لحد ما تخلص.
+   تحت ساتر البداية (z-index أقل)، فمش بتتشالش غير لما الساتر يمشي. */
+function showRouteLoading() {
+  const el = document.getElementById('route-loading');
+  if (!el) return;
+  const tx = document.getElementById('route-loading-text');
+  if (tx) tx.textContent = t('route_loading');
+  el.classList.remove('hidden');
+}
+function hideRouteLoading() {
+  const el = document.getElementById('route-loading');
+  if (el) el.classList.add('hidden');
+}
+
+/* لوحة ADAM+ بتتفتح كـ overlay فوق الشاشة. لو الشاشة اتغيّرت وهي مفتوحة،
+ * كانت بتفضل معلّقة فوق الشاشة الجديدة وكلاس ap-lock بيفضل على الـ body
+ * فبيمنع السكرول، ومفيش طريق للخروج غير زرار ✕.
+ * بنقفلها بأول تغيير شاشة حقيقي (مش كل إعادة رسم) عن طريق زرار الإغلاق نفسه
+ * عشان نعدّي على close() بتاعة adam-plus.js اللي بتوقف المشغّل والاختبارات والأدوات. */
+let lastShownScreenId = '';
+function closeAdamPlusPanel() {
+  const ov = document.getElementById('adam-plus');
+  if (ov && !ov.classList.contains('hidden')) {
+    const x = ov.querySelector('#ap-close');
+    if (x) x.click(); else ov.classList.add('hidden');
+  }
+  document.body.classList.remove('ap-lock');
+}
+
+/* أكواد الأخطاء التقنية (unavailable, deadline-exceeded...) مش مفروض تظهر للمستخدم.
+ * بنترجمها لرسالة مفهومة بدل ما نلزق error.message في الشاشة. */
+const PROBLEM_KINDS = {
+  'unavailable': 'network',
+  'deadline-exceeded': 'network',
+  'resource-exhausted': 'network',
+  'cancelled': 'network',
+  'internal': 'network',
+  'not-found': 'missing',
+  'permission-denied': 'denied',
+  'unauthenticated': 'denied'
+};
+function problemText(error) {
+  const raw = String((error && (error.code || error.message)) || '');
+  let kind = PROBLEM_KINDS[raw] || PROBLEM_KINDS[raw.split(':')[0]] || '';
+  if (!kind) {
+    for (const k in PROBLEM_KINDS) { if (raw.indexOf(k) !== -1) { kind = PROBLEM_KINDS[k]; break; } }
+  }
+  if (kind === 'network') return t('problem_network');
+  if (kind === 'missing') return t('problem_missing');
+  if (kind === 'denied') return t('problem_denied');
+  return t('problem_generic');
+}
+
 function showScreen(screen) {
+  const shownId = (screen && screen.id) || '';
+  if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
+  if (shownId) lastShownScreenId = shownId;
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('notif-screen'),
+   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
    document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
@@ -7632,6 +8133,30 @@ logoutButton.addEventListener('click', function () {
    ============================================================ */
 const delAccountButton = document.getElementById('delete-account-btn');
 
+/* المجتمع والتحديات: الحاجات اللي القواعد بتسمح للعميل يمسحها بنفسه.
+ * بنحاول فيها بأقصى جهد ومابنوقفش مسح الحساب عشانها: اللي يفضل
+ * بيتمسح من عندنا (طلب الحذف بيوصل للإدارة) */
+async function wipeOwnSocial(email, friendCode) {
+  const tryKill = async function (ref) { try { await deleteDoc(ref); } catch (e) { /* بيتمسح من عندنا */ } };
+  const killQuery = async function (q) {
+    try { const snap = await getDocs(q); for (const d of snap.docs) await tryKill(d.ref); } catch (e) { /* بيتمسح من عندنا */ }
+  };
+  if (friendCode) await tryKill(doc(db, 'friendCodes', friendCode));
+  await killQuery(query(collection(db, 'friendships'), where('members', 'array-contains', email)));
+  await killQuery(query(collection(db, 'cheers'), where('to', '==', email)));
+  await killQuery(query(collection(db, 'cheers'), where('from', '==', email)));
+  await killQuery(query(collection(db, 'stories'), where('owner', '==', email)));
+  await killQuery(query(collection(db, 'entries'), where('email', '==', email)));
+  await killQuery(query(collection(db, 'notifications'), where('to', '==', email)));
+  try {
+    const evs = await getDocs(collection(db, 'events'));
+    for (const ev of evs.docs) {
+      if (String(ev.data().organizerEmail || '').toLowerCase() === email) await tryKill(ev.ref);
+      else await tryKill(doc(db, 'events', ev.id, 'joins', email));
+    }
+  } catch (e) { /* بيتمسح من عندنا */ }
+}
+
 async function wipeOwnAccount(email) {
   let failed = 0;
   const kill = async function (ref) { try { await deleteDoc(ref); } catch (e) { failed++; } };
@@ -7647,12 +8172,19 @@ async function wipeOwnAccount(email) {
       for (const d of snap.docs) await kill(d.ref);
     } catch (e) { failed++; }
   };
+  // قبل مسح pub: نقرا كود الصحاب عشان نمسحه هو كمان
+  let friendCode = '';
+  try { const ps = await getDoc(doc(db, 'pub', email)); if (ps.exists()) friendCode = String(ps.data().code || ''); } catch (e) { /* مفيش */ }
+  await wipeOwnSocial(email, friendCode);
   await killSub('chats', 'messages');
   await killSub('inbody', 'scans');
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
   for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
-    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
+    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { if (!(n === 'reminders' && e && e.code === 'permission-denied')) failed++; } // reminders: القواعد بتمنع قراءتها، زي rehabPhotos
   }
+  /* صور التأهيل: لو القاعدة لسه ماتنشرتش القراءة بتترفض والمستند أصلًا مايقدرش يكون اتكتب — ده مش فشل */
+  try { const sn = await getDoc(doc(db, 'rehabPhotos', email)); if (sn.exists()) await kill(doc(db, 'rehabPhotos', email)); }
+  catch (e) { if (!(e && e.code === 'permission-denied')) failed++; }
   // مستند العميل (clients) آخر واحد وبس لو كل اللي قبله اتمسح: لو أي مسح فشل بنسيبه
   // موجود عشان الحساب ما يتحولش لحساب جديد من غير سجل، ونقدر نعيد المحاولة
   if (!failed) {
@@ -7700,8 +8232,14 @@ delAccountButton.addEventListener('click', function () {
       const tok = await user.getIdTokenResult(true);
       const authTime = new Date(tok.claims.auth_time ? tok.claims.auth_time * 1000 : tok.authTime).getTime();
       if (Date.now() - authTime > 4 * 60 * 1000) { msg.textContent = t('delacc_relogin'); cancel.disabled = false; return; }
+      // Strava: نلغي الربط قبل أي حاجة (ده على السيرفر، مش في الداتابيز)
+      try { await scriptCall('strava_disconnect'); } catch (e) { /* مش مربوط */ }
       const failed = await wipeOwnAccount(email);
       if (failed) { msg.textContent = t('delacc_partial'); cancel.disabled = false; return; }
+      // باقي اللي العميل مايقدرش يمسحه بنفسه (الملفات المرفوعة، المحادثات المباشرة،
+      // سجلات الفرق والجيم): السيرفر يرمي الملفات ويبلّغ الإدارة تمسح الباقي.
+      // لازم قبل مسح حساب الدخول عشان التوكن لسه شغال
+      try { await scriptCall('account_purge'); } catch (e) { /* الإدارة بتتابع */ }
       try {
         await user.delete();
       } catch (authError) {
@@ -7723,7 +8261,10 @@ delAccountButton.addEventListener('click', function () {
   });
 });
 
-onAuthStateChanged(auth, routeUser);
+onAuthStateChanged(auth, async function (user) {
+  showRouteLoading();
+  try { await routeUser(user); } finally { hideRouteLoading(); hideBootSplash(); }
+});
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
 function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
@@ -7751,8 +8292,76 @@ function showEmptyArt(anchorEl, name, id) {
 }
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
+/* شاشة «تعذّر التحميل»: فشل قراءة الحساب مش معناه حساب جديد، فبنوقف ونعرض إعادة محاولة
+   بدل ما نودّي العميل للتسجيل أو نسيبه على شاشة فاضية (من v6) */
+function showLoadError() {
+  showScreen(document.getElementById('load-error-screen'));
+  const b = document.getElementById('load-error-retry');
+  if (b) { b.disabled = false; b.textContent = t('load_error_retry'); }
+}
+var routeSeq = 0;
+var READ_RETRY_CODES = { 'unavailable': 1, 'deadline-exceeded': 1, 'read-timeout': 1, 'internal': 1 };
+function readWithRetry(make, tries) {
+  return make().catch(function (err) {
+    var code = (err && err.code) || (err && err.message) || '';
+    if (tries <= 1 || !READ_RETRY_CODES[code]) throw err;
+    return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return readWithRetry(make, tries - 1); });
+  });
+}
+function withReadTimeout(p, ms) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () { reject(new Error('read-timeout')); }, ms);
+    p.then(function (v) { clearTimeout(timer); resolve(v); }, function (e) { clearTimeout(timer); reject(e); });
+  });
+}
+const LOAD_ERROR_SLOW_MS = 60000;
+let loadErrorRetryBusy = false;
+let loadErrorSlowTimer = null;
+function resetLoadErrorSlowHint() {
+  if (loadErrorSlowTimer) { clearTimeout(loadErrorSlowTimer); loadErrorSlowTimer = null; }
+  const extra = document.getElementById('load-error-reload');
+  if (extra && extra.parentNode) extra.parentNode.removeChild(extra);
+}
+(function () {
+  const btn = document.getElementById('load-error-retry');
+  if (!btn) return;
+  btn.addEventListener('click', async function () {
+    const b = this;
+    if (b.disabled || loadErrorRetryBusy) return;
+    /* مفيش مستخدم محفوظ = إعادة تحميل كاملة أرحم من زرار ميت */
+    if (!auth.currentUser) { location.reload(); return; }
+    loadErrorRetryBusy = true;
+    b.disabled = true; b.textContent = t('load_error_pending');
+    /* المحاولة ممكن تعلق من غير حد أقصى. الزرار بيفضل شغال، وبعد ٦٠ ثانية
+       بنقول للمستخدم إنها بتاخد وقت وبنديله زرار إعادة تحميل يدوس عليه بنفسه —
+       مفيش reload تلقائي عشان الإقلاع نفسه بياخد حوالي ٥١ ثانية */
+    resetLoadErrorSlowHint();
+    loadErrorSlowTimer = setTimeout(function () {
+      if (!loadErrorRetryBusy) return;
+      const errScreen = document.getElementById('load-error-screen');
+      if (!errScreen || errScreen.classList.contains('hidden')) return;
+      b.textContent = t('load_error_slow');
+      if (document.getElementById('load-error-reload')) return;
+      const extra = document.createElement('button');
+      extra.type = 'button';
+      extra.id = 'load-error-reload';
+      extra.className = b.className;
+      extra.textContent = t('load_error_reload');
+      extra.addEventListener('click', function () { location.reload(); });
+      if (b.parentNode) b.parentNode.appendChild(extra);
+    }, LOAD_ERROR_SLOW_MS);
+    try { await routeUser(auth.currentUser); } finally {
+      loadErrorRetryBusy = false;
+      resetLoadErrorSlowHint();
+      const stillErr = document.getElementById('load-error-screen');
+      if (stillErr && !stillErr.classList.contains('hidden')) { b.disabled = false; b.textContent = t('load_error_retry'); }
+    }
+  });
+})();
+
 async function routeUser(user) {
   if (!user) {
+    routeSeq++;
     currentProviderEmail = '';
     currentProviderSpecialty = '';
     currentProviderSpecialties = [];
@@ -7764,18 +8373,28 @@ async function routeUser(user) {
   }
 
   const email = user.email.toLowerCase();
+  const mySeq = ++routeSeq;
   startNotifListener(email);
   upsertUserRegistry(user);
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
      النتيجة بتتحفظ سواء نجحت أو فشلت، عشان ماتطلعش أخطاء غير متعالجة لو المستخدم متخصص */
-  const clientRead = getDoc(doc(db, 'clients', email)).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
+  const clientRead = readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'clients', email)), 45000); }, 2).then(function (d) { return { d: d }; }, function (e) { return { e: e }; });
 
   let providerDoc = null;
+  let providerReadFailed = false;
+  let providerReadError = null;
   try {
-    providerDoc = await getDoc(doc(db, 'providers', email));
+    providerDoc = await readWithRetry(function () { return withReadTimeout(getDoc(doc(db, 'providers', email)), 45000); }, 2);
   } catch (error) {
     providerDoc = null;
+    providerReadFailed = true;
+    providerReadError = error;
+  }
+  if (mySeq !== routeSeq) return;
+  /* فشل قراءة المتخصص مش معناه «عميل جديد». الاستثناء: إيميل مش مؤكد ورفض صلاحية = مسار التأكيد */
+  if (providerReadFailed && !(providerReadError && providerReadError.code === 'permission-denied')) {
+    showLoadError(); return;
   }
 
   const providerData = (providerDoc && providerDoc.exists()) ? providerDoc.data() : null;
@@ -7829,6 +8448,7 @@ async function routeUser(user) {
   } else {
     let clientDoc = null;
     const clientRes = await clientRead;
+    if (mySeq !== routeSeq) return;
     if (clientRes.e) {
       const error = clientRes.e;
       clientDoc = null;
@@ -7837,6 +8457,9 @@ async function routeUser(user) {
         showVerifyScreen(user);
         return;
       }
+      /* أي فشل قراءة تاني = حالة مجهولة، مش حساب جديد */
+      showLoadError();
+      return;
     } else {
       clientDoc = clientRes.d;
     }
@@ -7862,6 +8485,7 @@ async function routeUser(user) {
       await loadClientHealth(email);
       showScreen(onboardingScreen);
       prefillOnboarding(clientData);
+      obResetSteps();
     } else if (isAccessBlocked(clientData)) {
       showAccessLocked('blocked', email);
     } else if (clientData.trialStartedAt && isTrialExpired(clientData) && !accessOverrideActive(clientData)) {
@@ -8023,7 +8647,7 @@ async function loadClients() {
   if (isFullAdminAccount()) hubLoadCustom().then(renderCoachTiles).catch(function () {});
   openProviderSubscriptionBtn.classList.toggle('hidden', isFullAdminAccount());
   refreshProviderSubBanner();
-  if (isFullAdminAccount()) { refreshLeadsBadge(); refreshPendingSpecsBadge(); }
+  if (isFullAdminAccount()) { refreshLeadsBadge(); refreshPendingSpecsBadge(); startJoinWatch(); }
 
   renderCoachTiles();
   provSocLoad().catch(function () {});
@@ -8096,7 +8720,7 @@ async function loadClients() {
     // لو كان في بحث مكتوب قبل ما القائمة تتحدّث، بيتطبّق على الكل
     paintClientsList();
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 }
 
@@ -8237,21 +8861,29 @@ async function loadAdherence() {
     const dates = lastDates(ADH_DAYS);
     const rows = [];
 
-    for (const clientDoc of mine) {
+    /* كل عميل: قراءاته الأربعة متوازية، والعملاء في دفعات صغيرة —
+       قبل كده كانوا 4 قراءات متتالية لكل عميل، يعني ~224 رحلة سيرفر متتالية
+       وسبينر دقيقة ونصف مع 56 عميل */
+    const buildAdhRow = async function (clientDoc) {
       const email = clientDoc.id;
-      let progressData = null;
-      let logData = null;
-      try { const d = await getDoc(doc(db, 'progress', email)); progressData = d.exists() ? d.data() : null; } catch (e) { progressData = null; }
-      try { const d = await getDoc(doc(db, 'foodlog', email)); logData = d.exists() ? d.data() : null; } catch (e) { logData = null; }
+      const snaps = await Promise.all([
+        getDoc(doc(db, 'progress', email)).catch(function () { return null; }),
+        getDoc(doc(db, 'foodlog', email)).catch(function () { return null; }),
+        loadHealthFor(email),
+        getDoc(doc(db, 'checkins', email)).catch(function () { return null; })
+      ]);
+      const progressSnap = snaps[0];
+      const logSnap = snaps[1];
+      const health = snaps[2];
+      const checkinSnap = snaps[3];
+      const progressData = progressSnap && progressSnap.exists() ? progressSnap.data() : null;
+      const logData = logSnap && logSnap.exists() ? logSnap.data() : null;
 
       const stats = adherenceFor(progressData, logData, dates);
-      /* الحالات الخاصة بتتعلّم في القايمة — المدرب بيتعامل معاها بشكل مختلف */
-      const health = await loadHealthFor(email);
       /* ADAM+: جاهزية يومية وألم من checkins/{email}.plus (قراءة بس، أي خطأ يتبلع) */
       let plusInfo = null;
       try {
-        const pd = await getDoc(doc(db, 'checkins', email));
-        const pl = pd.exists() ? (pd.data() || {}).plus : null;
+        const pl = checkinSnap && checkinSnap.exists() ? (checkinSnap.data() || {}).plus : null;
         if (pl && pl.checkins) {
           const cks = Object.keys(pl.checkins).sort();
           const recent = cks.filter(function (k) { return dates.indexOf(k) !== -1; });
@@ -8261,7 +8893,7 @@ async function loadAdherence() {
           plusInfo = { days: recent.length, last: last && last.score != null ? last.score : null, lastDate: cks.length ? cks[cks.length - 1] : '', pain: lastPain ? lastPain.level : null };
         }
       } catch (e) { plusInfo = null; }
-      rows.push({
+      return {
         email: email,
         name: clientDoc.data().name || email,
         sport: clientDoc.data().sport || '',
@@ -8269,7 +8901,13 @@ async function loadAdherence() {
         plusInfo: plusInfo,
         health: health,
         stats: stats
-      });
+      };
+    };
+
+    const ADH_CHUNK = 8;
+    for (let i = 0; i < mine.length; i += ADH_CHUNK) {
+      const batch = await Promise.all(mine.slice(i, i + ADH_CHUNK).map(buildAdhRow));
+      batch.forEach(function (row) { rows.push(row); });
     }
 
     /* الترتيب: اللي محتاج انتباه الأول، والأطول سكوت قبل غيره */
@@ -8288,7 +8926,7 @@ async function loadAdherence() {
     renderAdherence();
     refreshAdherenceBadge();
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -8513,6 +9151,8 @@ const ADMIN_SECTION_ICONS = {
   admin_plans_title:         'price',
   admin_provider_plans_title:'price',
   admin_payments_title:      'card',
+  chat_reports_title:        'shield',
+  admin_complaints_title:    'shield',
   store_admin_title:         'store',
   store_orders_title:        'box',
   stories_admin_title:       'star',
@@ -8566,14 +9206,13 @@ function renderAdminTabs() {
     cell.appendChild(label);
 
     // عدّاد الرسايل الجديدة بيتنقل على مربعه
-    if (key === 'admin_leads_title') {
-      const src = document.getElementById('admin-leads-badge');
-      if (src && !src.classList.contains('hidden') && src.textContent.trim()) {
-        const dot = document.createElement('span');
-        dot.className = 'home-tile-badge';
-        dot.textContent = src.textContent.trim();
-        cell.appendChild(dot);
-      }
+    const tileCount = key === 'admin_leads_title' ? leadsPendingCount
+      : (key === 'admin_provider_apps_title' ? joinPending.length : 0);
+    if (tileCount) {
+      const dot = document.createElement('span');
+      dot.className = 'home-tile-badge';
+      dot.textContent = String(tileCount);
+      cell.appendChild(dot);
     }
 
     cell.addEventListener('click', function () { showAdminSection(key); });
@@ -8591,6 +9230,8 @@ const ADMIN_TAB_SHORT = {
   admin_plans_title:         'adm_tab_plans',
   admin_provider_plans_title:'adm_tab_provider_plans',
   admin_payments_title:      'adm_tab_payments',
+  chat_reports_title:        'adm_tab_reports',
+  admin_complaints_title:    'adm_tab_complaints',
   store_admin_title:         'adm_tab_store',
   store_orders_title:        'adm_tab_orders',
   stories_admin_title:       'adm_tab_stories',
@@ -8795,7 +9436,7 @@ document.getElementById('add-client-btn').addEventListener('click', async functi
     emailInput.value = '';
     await loadClients();
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 });
 
@@ -9583,7 +10224,7 @@ async function loadCoachConsultNotes() {
     await renderCoachConsultRequests();
     consultMessage.textContent = '';
   } catch (error) {
-    consultMessage.textContent = t('problem') + error.message;
+    consultMessage.textContent = problemText(error);
   }
 }
 
@@ -9626,7 +10267,7 @@ consultSaveBtn.addEventListener('click', async function () {
 
     setStatusMessage(consultMessage, t('consult_saved_msg'), 'success');
   } catch (error) {
-    consultMessage.textContent = t('problem') + error.message;
+    consultMessage.textContent = problemText(error);
   }
 });
 
@@ -9700,6 +10341,7 @@ async function openCoachScreen(email, name, sport) {
 
     const rehabDoc = await getDoc(doc(db, 'rehab', email));
     coachRehab = normalizeRehab(rehabDoc.exists() ? rehabDoc.data() : null);
+    rehabPhotosLoad(email);
 
     const nutritionDoc = await getDoc(doc(db, 'nutrition', email));
     coachNutrition = normalizeNutrition(nutritionDoc.exists() ? nutritionDoc.data() : null);
@@ -9739,7 +10381,7 @@ async function openCoachScreen(email, name, sport) {
     coachMessage.textContent = '';
     setTimeout(function () { tourMaybe('program'); }, 900);
   } catch (error) {
-    coachMessage.textContent = (error && error.code === 'permission-denied') ? t('client_not_assigned') : t('problem') + error.message;
+    coachMessage.textContent = (error && error.code === 'permission-denied') ? t('client_not_assigned') : problemText(error);
   }
 }
 
@@ -9808,6 +10450,29 @@ function showCoachDays() {
     coachSession = 0;
     showCoachDay();
   });
+  coachDialCounts();
+}
+
+/* قرص الأسبوع (من v6): عدد تمارين كل يوم تحت اسمه، وإجمالي الأسبوع تحت القرص */
+function coachDialCounts() {
+  const ring = document.getElementById('coach-ring');
+  if (!ring || !Array.isArray(coachWeek)) return;
+  let total = 0;
+  Array.prototype.forEach.call(ring.querySelectorAll('.dial-day'), function (btn, index) {
+    const day = coachWeek[index];
+    if (!day) return;
+    const n = dayCount(day);
+    total += n;
+    const span = btn.querySelector('span');
+    if (!span) return;
+    const mark = document.createElement('small');
+    mark.className = 'dial-n' + (day.rest ? ' rest' : '');
+    mark.textContent = day.rest ? t('dial_rest_short') : String(n);
+    span.appendChild(mark);
+    btn.classList.toggle('dial-has-n', true);
+  });
+  const out = document.getElementById('coach-dial-total');
+  if (out) out.textContent = total ? fill('dial_week_total', { n: total }) : t('dial_week_empty');
 }
 
 /* الحاجة اللي المدرب بيعدّل فيها دلوقتي: اليوم نفسه (الحصة الأولى) أو حصة زيادة */
@@ -10159,7 +10824,7 @@ document.getElementById('save-btn').addEventListener('click', async function () 
     setStatusMessage(coachMessage, t('saved'), 'success');
     notifyProgramChange('workout', 'training');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -10297,12 +10962,25 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
     return;
   }
 
+  /*
+   * المكتبة بقت محلية ومفيش فيها حقل images، فالمطابقة القديمة بـ findLibraryImage
+   * كانت بترجع فاضي دايمًا — يعني تمارين قالب التأهيل كانت بتتضاف من غير أي صورة.
+   * دلوقتي بنربط كل تمرين بصفه في المكتبة بالاسم الإنجليزي وناخد منه صورته
+   * (نفس libMediaUrl اللي بتستخدمها كروت المكتبة والبرنامج) ومعرّفه.
+   */
+  await ensureExtraLibrary();
   let matched = 0;
   template.phases.forEach(function (phase, phaseIndex) {
     phase.exercises.forEach(function (source, exIndex) {
-      const image = findLibraryImage(source.name.en);
-      if (image) {
-        coachRehab.phases[phaseIndex].exercises[exIndex].image = image;
+      const en = source.name && source.name.en;
+      const entry = en ? matchLibraryExercise(en) : null;
+      if (!entry) return;
+      const item = coachRehab.phases[phaseIndex].exercises[exIndex];
+      item.libId = entry.id;
+      const media = libMediaUrl(entry);
+      if (media) {
+        item.imageUrl = media;
+        item.image = '';
         matched++;
       }
     });
@@ -10661,6 +11339,7 @@ function showRehab() {
   });
 
   fillPhasePickers();
+  renderRehabPhotos();
 }
 
 document.getElementById('add-phase-btn').addEventListener('click', function () {
@@ -10712,9 +11391,199 @@ document.getElementById('save-rehab-btn').addEventListener('click', async functi
     setStatusMessage(coachMessage, t('saved_rehab'), 'success');
     notifyProgramChange('rehab', 'rehab');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
+
+/* ---------- صور التأهيل (من v6) ----------
+ * مستند لوحده rehabPhotos/{email} = { entries: [...] } — مش جوه مستند rehab
+ * عشان العميل مايحمّلش الصور مع برنامجه، وعشان حد المستند (1 ميجا) يفضل بعيد.
+ * القاعدة لازم تتنشر في Firestore الأول؛ لحد ما تتنشر بيظهر تنبيه وماحدش بيتحفظ.
+ */
+const RP_MAX = 12;
+const RP_IMAGE_MAX_SIDE = 480;
+let rehabPhotos = [];
+let rehabPhotosEmail = '';
+let rehabPhotosBlocked = false;
+let rpPending = '';
+
+async function rehabPhotosLoad(email) {
+  rehabPhotos = [];
+  rehabPhotosEmail = email;
+  rehabPhotosBlocked = false;
+  rpPending = '';
+  try {
+    const snap = await getDoc(doc(db, 'rehabPhotos', email));
+    if (rehabPhotosEmail !== email) return;
+    rehabPhotos = snap.exists() && Array.isArray(snap.data().entries) ? snap.data().entries : [];
+  } catch (error) {
+    if (error && error.code === 'permission-denied') rehabPhotosBlocked = true;
+  }
+  renderRehabPhotos();
+}
+
+function rpExerciseNames() {
+  const names = [];
+  (coachRehab.phases || []).forEach(function (phase) {
+    (phase.exercises || []).forEach(function (ex) {
+      const n = ex && ex.name ? tr(ex.name) : '';
+      if (n && names.indexOf(n) === -1) names.push(n);
+    });
+  });
+  return names;
+}
+
+function rpSetMessage(text, kind) {
+  const m = document.getElementById('rp-message');
+  if (!m) return;
+  if (kind) setStatusMessage(m, text, kind); else m.textContent = text;
+}
+
+function renderRehabPhotos() {
+  const list = document.getElementById('rp-list');
+  if (!list) return;
+  const sel = document.getElementById('rp-ex');
+  const keep = sel.value;
+  sel.innerHTML = '';
+  const none = document.createElement('option');
+  none.value = '';
+  none.textContent = t('rp_ex_none');
+  sel.appendChild(none);
+  rpExerciseNames().forEach(function (n) {
+    const o = document.createElement('option');
+    o.value = n;
+    o.textContent = n;
+    sel.appendChild(o);
+  });
+  sel.value = keep;
+  const date = document.getElementById('rp-date');
+  if (!date.value) date.value = phToday();
+
+  const pend = document.getElementById('rp-pending');
+  pend.classList.toggle('hidden', !rpPending);
+  if (rpPending) document.getElementById('rp-pending-img').src = rpPending;
+  document.getElementById('rp-drop-text').textContent = rpPending ? t('rp_pick_again') : t('rp_pick');
+
+  if (rehabPhotosBlocked) rpSetMessage(t('rp_not_active'), 'warning');
+
+  const cnt = document.getElementById('rp-count');
+  cnt.innerHTML = '';
+  const cb = document.createElement('b');
+  cb.textContent = String(rehabPhotos.length);
+  const cs = document.createElement('span');
+  cs.textContent = t('rp_count');
+  cnt.appendChild(cb);
+  cnt.appendChild(cs);
+  list.innerHTML = '';
+  if (!rehabPhotos.length) {
+    const li = document.createElement('li');
+    li.className = 'section-empty';
+    li.textContent = t('rp_empty');
+    list.appendChild(li);
+    return;
+  }
+  rehabPhotos.forEach(function (p, i) {
+    const li = document.createElement('li');
+    li.className = 'rp-item';
+    const th = document.createElement('div');
+    th.className = 'rp-thumb';
+    const img = document.createElement('img');
+    img.src = p.src;
+    img.alt = p.caption || t('rp_title');
+    img.loading = 'lazy';
+    th.appendChild(img);
+    li.appendChild(th);
+    const meta = document.createElement('div');
+    meta.className = 'rp-meta';
+    const b = document.createElement('b');
+    b.textContent = p.caption || t('rp_no_caption');
+    meta.appendChild(b);
+    const sub = document.createElement('p');
+    sub.textContent = phDateText(p.date) + (p.ex ? ' · ' + p.ex : '');
+    meta.appendChild(sub);
+    li.appendChild(meta);
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'rp-del';
+    del.setAttribute('aria-label', t('rp_delete'));
+    del.title = t('rp_delete');
+    del.textContent = '×';
+    del.addEventListener('click', async function () {
+      if (!window.confirm(t('rp_delete_confirm'))) return;
+      const next = rehabPhotos.slice();
+      next.splice(i, 1);
+      if (await rpSave(next)) rpSetMessage(t('rp_deleted'), 'success');
+    });
+    li.appendChild(del);
+    list.appendChild(li);
+  });
+}
+
+async function rpSave(next) {
+  const email = rehabPhotosEmail;
+  if (!email) return false;
+  const data = { entries: next, updatedAt: new Date().toISOString(), updatedBy: authEmailLower() };
+  if (docTooBig(data, document.getElementById('rp-message'))) return false;
+  rpSetMessage(t('saving'));
+  try {
+    await setDoc(doc(db, 'rehabPhotos', email), data);
+    if (rehabPhotosEmail !== email) return false;
+    rehabPhotos = next;
+    rehabPhotosBlocked = false;
+    renderRehabPhotos();
+    return true;
+  } catch (error) {
+    if (error && error.code === 'permission-denied') {
+      rehabPhotosBlocked = true;
+      rpSetMessage(t('rp_not_active'), 'warning');
+    } else {
+      rpSetMessage(t('problem') + (error && error.message ? error.message : ''));
+    }
+    return false;
+  }
+}
+
+(function () {
+  const file = document.getElementById('rp-file');
+  if (!file) return;
+  file.addEventListener('change', async function () {
+    const f = file.files && file.files[0];
+    file.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { rpSetMessage(t('rp_not_image')); return; }
+    if (f.size > MAX_SOURCE_BYTES) { rpSetMessage(t('image_too_big')); return; }
+    rpSetMessage(t('preparing_image'));
+    try {
+      rpPending = await compressImage(f, RP_IMAGE_MAX_SIDE, 0.66);
+      rpSetMessage(t('rp_ready'));
+      renderRehabPhotos();
+    } catch (error) {
+      rpSetMessage(t('image_failed'));
+    }
+  });
+  document.getElementById('rp-add').addEventListener('click', async function () {
+    if (!rpPending) { rpSetMessage(t('rp_pick_first')); return; }
+    if (rehabPhotos.length >= RP_MAX) { rpSetMessage(fill('rp_full', { n: RP_MAX })); return; }
+    const cap = document.getElementById('rp-caption');
+    const entry = {
+      id: 'p' + Date.now(),
+      src: rpPending,
+      caption: cap.value.trim().slice(0, 120),
+      date: document.getElementById('rp-date').value || phToday(),
+      ex: document.getElementById('rp-ex').value || '',
+      by: authEmailLower(),
+      at: new Date().toISOString()
+    };
+    const next = [entry].concat(rehabPhotos).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    if (await rpSave(next)) {
+      rpPending = '';
+      cap.value = '';
+      document.getElementById('rp-ex').value = '';
+      renderRehabPhotos();
+      rpSetMessage(t('rp_added'), 'success');
+    }
+  });
+})();
 
 /* ---------- وجهة الإضافة (قسم في التمرين أو مرحلة في التأهيل) ---------- */
 
@@ -10991,7 +11860,7 @@ if (document.getElementById('my-template-save-btn')) {
       myTemplateName.value = '';
       myTemplateMessage.textContent = fill('template_saved', { name: name, count: built.count });
     } catch (error) {
-      myTemplateMessage.textContent = t('problem') + error.message;
+      myTemplateMessage.textContent = problemText(error);
     }
   });
 }
@@ -11008,7 +11877,7 @@ if (deleteMyTemplateBtn) {
       fillSportTemplatePicker();
       myTemplateMessage.textContent = fill('template_deleted', { name: templateTitle(tpl) });
     } catch (error) {
-      myTemplateMessage.textContent = t('problem') + error.message;
+      myTemplateMessage.textContent = problemText(error);
     }
   });
 }
@@ -11025,7 +11894,7 @@ coachSport.addEventListener('change', async function () {
       sport: currentClientSport
     });
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -11073,21 +11942,32 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
        */
       const match = (source.libId ? libraryEntryById(source.libId) : null)
         || matchLibraryExercise(source.en || source.name);
-      const libPhoto = match ? libraryImageFor('exercise_' + match.id) : '';
+      /*
+       * لو التمرين موجود في مكتبتنا، بنبنيه بنفس دالة المكتبة (buildLibExercise)
+       * عشان يطلع كارت كامل زي ما لو المدرب ضافه بإيده: صورة ADAM المتحركة،
+       * الاسم بلغة الواجهة، العضلات، طريقة الأداء والنصايح والأخطاء الشائعة.
+       * قبل كده كان بيتبني بإيده فيطلع بلا تفاصيل وبصورة من مكتبة تانية.
+       */
+      if (match) {
+        prepLibEntry(match);
+        coachTarget().sections[key].push(buildLibExercise(match, templateValues(source, match._type)));
+        return;
+      }
+      /* تمرين كتبه المدرب بإيده ومش في المكتبة — بيفضل زي ما هو */
       coachTarget().sections[key].push(makeExercise({
-        libId: match ? match.id : '',
-        name: match ? exerciseLibName(match) : (source.name || source.en),
+        libId: '',
+        name: source.name || source.en,
         sets: source.sets,
         reps: source.reps,
         rest: source.rest || '',
         load: source.load || '',
         rpe: source.rpe || '',
         tempo: source.tempo || '',
-        imageUrl: libPhoto,
-        image: libPhoto ? '' : ((match && match.images && match.images.length) ? match.images[0] : findLibraryImage(source.en || source.name)),
-        primaryMuscles: match ? musclesListText(match.primaryMuscles) : '',
-        secondaryMuscles: match ? musclesListText(match.secondaryMuscles) : '',
-        howTo: (match && match.howTo) ? (match.howTo[lang] || match.howTo.ar || match.howTo.en || '') : ''
+        imageUrl: '',
+        image: findLibraryImage(source.en || source.name),
+        primaryMuscles: '',
+        secondaryMuscles: '',
+        howTo: ''
       }));
     });
   });
@@ -11299,6 +12179,24 @@ function mergeRemoteLibrary(remote) {
 
   remoteLeftovers = merged;
   rebuildLibraryData();
+
+  // الأسماء العربية (مسودة معتمدة الأسلوب) لتمارين المكتبة الخارجية — ملف بيانات مستقل
+  import('./library/db-names-ar.js').then(function (mod) {
+    const names = mod.DB_NAMES_AR || {};
+    let touched = 0;
+    remoteLeftovers.forEach(function (ex) {
+      const n = names[ex.id];
+      if (!n) return;
+      ex.name = { ar: n[0], en: ex.name.en };
+      ex.howTo = { ar: n[1], en: (ex.howTo && ex.howTo.en) || '' };
+      delete ex._prepped; delete ex._nameN;
+      touched++;
+    });
+    if (touched) {
+      rebuildLibraryData();
+      if (typeof renderLibrary === 'function' && document.getElementById('library-screen') && !document.getElementById('library-screen').classList.contains('hidden')) renderLibrary();
+    }
+  }).catch(function () { /* الأسماء الإنجليزي بتفضل شغالة */ });
 
   /*
    * مرحلة تانية: التمارين العربية اللي اسمها الإنجليزي مش مطابق حرفيًا
@@ -11832,7 +12730,7 @@ function renderLibrary() {
         badge.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>';
         shot.appendChild(badge);
       }
-      if (libraryContext !== 'class') {
+      if (libraryContext !== 'class' && isFullAdminAccount()) {
         const editBadge = document.createElement('button');
         editBadge.type = 'button';
         editBadge.className = 'photo-edit-badge';
@@ -11846,11 +12744,16 @@ function renderLibrary() {
       }
     } else {
       shot.classList.add('no-photo');
-      shot.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg><span>' + t('add_photo_short') + '</span>';
-      shot.addEventListener('click', function (event) {
-        event.stopPropagation();
-        pickLibraryImage(libImageKey);
-      });
+      /* الصور بتتغيّر من حساب المالك/الأدمن بس — العميل يشوف الأيقونة من غير دعوة لتغييرها */
+      const canEditPhoto = isFullAdminAccount();
+      shot.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>'
+        + (canEditPhoto ? '<span>' + t('add_photo_short') + '</span>' : '');
+      if (canEditPhoto) {
+        shot.addEventListener('click', function (event) {
+          event.stopPropagation();
+          pickLibraryImage(libImageKey);
+        });
+      }
     }
 
     card.appendChild(shot);
@@ -11887,12 +12790,13 @@ function renderLibrary() {
     quick.className = 'ex-quick-add';
     quick.title = t('quick_add');
     quick.setAttribute('aria-label', t('quick_add'));
-    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+    quick.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'
+      + '<span class="ex-quick-add-label">' + t('quick_add_label') + '</span>';
     quick.addEventListener('click', function (event) {
       event.stopPropagation();
       quickAddLibExercise(exercise);
     });
-    card.appendChild(quick);
+    body.appendChild(quick);
 
     card.addEventListener('click', function () {
       openExerciseSheet(exercise);
@@ -12106,7 +13010,7 @@ async function loadMyLib() {
     myLibMessage.textContent = '';
     renderMyLib();
   } catch (error) {
-    myLibMessage.textContent = t('problem') + error.message;
+    myLibMessage.textContent = problemText(error);
   }
 }
 
@@ -12177,7 +13081,7 @@ function renderMyLib() {
         await deleteDoc(doc(db, 'myExercises', exercise.id));
         await loadMyLib();
       } catch (error) {
-        myLibMessage.textContent = t('problem') + error.message;
+        myLibMessage.textContent = problemText(error);
       }
     });
     item.appendChild(deleteButton);
@@ -12239,7 +13143,7 @@ document.getElementById('my-add-btn').addEventListener('click', async function (
     await loadMyLib();
     setStatusMessage(myLibMessage, t('mylib_saved'), 'success');
   } catch (error) {
-    myLibMessage.textContent = t('problem') + error.message;
+    myLibMessage.textContent = problemText(error);
   }
 });
 
@@ -12276,6 +13180,7 @@ let rehabSetsDoneToday = {};
 let rehabDoneToday = [];
 let rehabActualSetsToday = {};
 let progressHistory = [];
+let clientSessions = [];
 let clientMode = 'training';
 
 const clientTraining = document.getElementById('client-training');
@@ -12696,6 +13601,453 @@ function paintAppbar() {
 
 /* ---------- مربعات الرئيسية ---------- */
 
+function cmpErrText(error) {
+  if (error && error.code === 'permission-denied') return t('problem') + 'permission-denied';
+  return t('problem') + ((error && error.message) || '');
+}
+
+/* ============================================================
+   الشكاوى — جانب العميل
+   ------------------------------------------------------------
+   العميل بيبعت شكوته، وتتحفظ في complaints بحالة "جديدة"، وبيوصل
+   لصاحب المنصة إشعار في الجرس + إشعار موبايل. وبعدها بيشوفها في
+   "شكاويي" مع حالتها ورد الفريق.
+   بعد الإرسال العميل مالوش أي تعديل — ده متقيّد في القواعد نفسها
+   مش في الواجهة بس. والرد بيتبعت من الإدارة، ومفيش أي رد تلقائي.
+   ============================================================ */
+
+const complaintsScreen = document.getElementById('complaints-screen');
+const cmpTypeTabs = document.getElementById('cmp-type-tabs');
+const cmpAboutBox = document.getElementById('cmp-about-box');
+const cmpAbout = document.getElementById('cmp-about');
+const cmpPaymentHint = document.getElementById('cmp-payment-hint');
+const cmpMedical = document.getElementById('cmp-medical');
+const cmpText = document.getElementById('cmp-text');
+const cmpSendBtn = document.getElementById('cmp-send-btn');
+const cmpFormMsg = document.getElementById('cmp-form-msg');
+const cmpAck = document.getElementById('cmp-ack');
+const cmpList = document.getElementById('cmp-list');
+
+const COMPLAINT_TYPES = ['coach', 'workout', 'payment', 'other'];
+const COMPLAINT_STATUSES = ['new', 'processing', 'replied', 'closed'];
+
+let cmpType = 'coach';
+let cmpSending = false;
+let cmpTeamReady = false;
+
+function complaintTypeLabel(type) {
+  return t('complaints_type_' + (COMPLAINT_TYPES.indexOf(type) >= 0 ? type : 'other'));
+}
+
+function complaintStatusLabel(status) {
+  return t('complaints_status_' + (COMPLAINT_STATUSES.indexOf(status) >= 0 ? status : 'new'));
+}
+
+/* الشكوى عن المدرب = أي حد في فريق العميل، بنفس قايمة الاستشارة */
+async function fillComplaintAbout() {
+  if (!cmpAbout) return;
+  const keep = cmpAbout.value;
+  cmpAbout.innerHTML = '';
+  const none = document.createElement('option');
+  none.value = '';
+  none.textContent = t('complaints_about_none');
+  cmpAbout.appendChild(none);
+  try {
+    if (!cmpTeamReady) {
+      await loadClientConsultTeam();
+      cmpTeamReady = true;
+    }
+  } catch (error) {
+    /* القايمة فاضية مش مشكلة — الشكوى بتتبعت من غير اسم */
+  }
+  clientConsultTeam.forEach(function (member) {
+    const option = document.createElement('option');
+    option.value = member.email;
+    option.textContent = member.name + ' — ' + specialtyName(member.specialty, lang);
+    cmpAbout.appendChild(option);
+  });
+  cmpAbout.value = keep;
+}
+
+function complaintAboutName(email) {
+  const hit = clientConsultTeam.filter(function (member) { return member.email === email; })[0];
+  return hit ? hit.name : '';
+}
+
+function setComplaintType(type) {
+  cmpType = COMPLAINT_TYPES.indexOf(type) >= 0 ? type : 'coach';
+  cmpTypeTabs.querySelectorAll('.tab').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-type') === cmpType);
+  });
+  cmpAboutBox.classList.toggle('hidden', cmpType !== 'coach');
+  cmpPaymentHint.classList.toggle('hidden', cmpType !== 'payment');
+  if (cmpType === 'coach') fillComplaintAbout();
+}
+
+async function openComplaintsScreen() {
+  showScreen(complaintsScreen);
+  cmpAck.classList.add('hidden');
+  cmpFormMsg.textContent = '';
+  setComplaintType(cmpType);
+  await loadClientComplaints();
+}
+
+/* شكاوى العميل نفسه — الاستعلام لازم يكون مقيّد بإيميله زي الاستشارات */
+async function fetchMyComplaints() {
+  const snapshot = await getDocs(query(collection(db, 'complaints'), where('clientEmail', '==', clientEmail)));
+  return snapshot.docs
+    .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+    .filter(function (row) { return row.clientEmail === clientEmail; })
+    .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+}
+
+function complaintCard(row) {
+  const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+  const item = document.createElement('li');
+  item.className = 'injury-report-card ' + ((status === 'replied' || status === 'closed') ? 'status-done' : 'status-requested');
+  item.style.display = 'block';
+
+  const head = document.createElement('div');
+  head.className = 'client-name';
+  head.textContent = complaintTypeLabel(row.type) + ' — ' + complaintStatusLabel(status);
+  item.appendChild(head);
+
+  if (row.aboutName) {
+    const about = document.createElement('div');
+    about.className = 'client-email';
+    about.textContent = t('complaints_about_prefix') + ' ' + row.aboutName;
+    item.appendChild(about);
+  }
+
+  const body = document.createElement('p');
+  body.className = 'or';
+  body.style.whiteSpace = 'pre-wrap';
+  body.style.textAlign = 'start';
+  body.textContent = row.text || '';
+  item.appendChild(body);
+
+  if (row.reply) {
+    const replyTitle = document.createElement('div');
+    replyTitle.className = 'ex-name';
+    replyTitle.textContent = t('complaints_reply_title');
+    item.appendChild(replyTitle);
+    const reply = document.createElement('p');
+    reply.className = 'or';
+    reply.style.whiteSpace = 'pre-wrap';
+    reply.style.textAlign = 'start';
+    reply.textContent = row.reply;
+    item.appendChild(reply);
+  }
+
+  const when = consultDateText(row.createdAt);
+  if (when) {
+    const meta = document.createElement('div');
+    meta.className = 'ex-meta';
+    meta.textContent = t('complaints_sent_on') + ' ' + when;
+    item.appendChild(meta);
+  }
+
+  return item;
+}
+
+async function loadClientComplaints() {
+  if (!clientEmail || !cmpList) return;
+  cmpList.innerHTML = '';
+  try {
+    const rows = await fetchMyComplaints();
+    if (!rows.length) {
+      const empty = document.createElement('li');
+      empty.className = 'section-empty';
+      empty.textContent = t('complaints_empty');
+      cmpList.appendChild(empty);
+      return;
+    }
+    rows.forEach(function (row) { cmpList.appendChild(complaintCard(row)); });
+  } catch (error) {
+    const fail = document.createElement('li');
+    fail.className = 'message';
+    fail.textContent = cmpErrText(error);
+    cmpList.appendChild(fail);
+  }
+}
+
+cmpTypeTabs.querySelectorAll('.tab').forEach(function (btn) {
+  btn.addEventListener('click', function () { setComplaintType(btn.getAttribute('data-type')); });
+});
+
+document.getElementById('open-complaints-btn').addEventListener('click', function () {
+  openComplaintsScreen();
+});
+
+document.getElementById('complaints-back-btn').addEventListener('click', function () {
+  showScreen(clientScreen);
+});
+
+cmpSendBtn.addEventListener('click', async function () {
+  if (cmpSending) return;
+  const text = cmpText.value.trim();
+  if (!text) {
+    cmpFormMsg.textContent = t('complaints_need_text');
+    return;
+  }
+
+  /* الدفع أو أي كلام صحي = مستعجلة: نوع إشعار مختلف، وترتيب مختلف عند صاحب المنصة */
+  const escalated = (cmpType === 'payment') || (cmpMedical.checked === true);
+  const sentType = cmpType;
+  const aboutEmail = sentType === 'coach' ? String(cmpAbout.value || '') : '';
+  const aboutName = aboutEmail ? complaintAboutName(aboutEmail) : '';
+
+  cmpSending = true;
+  cmpSendBtn.disabled = true;
+  cmpFormMsg.textContent = t('saving');
+  try {
+    await setDoc(doc(db, 'complaints', 'cmp_' + Date.now()), {
+      clientEmail: clientEmail,
+      clientName: clientName || '',
+      type: sentType,
+      text: text,
+      status: 'new',
+      createdAt: new Date().toISOString(),
+      lang: lang,
+      medical: cmpMedical.checked === true,
+      aboutEmail: aboutEmail,
+      aboutName: aboutName
+    });
+
+    /* إشعار لصاحب المنصة — مش للعميل. الإيميل بيتبعت من Apps Script كمان */
+    notify(COACH_EMAIL, escalated ? 'complaint_urgent' : 'complaint', {
+      target: 'complaints_admin',
+      about: clientEmail,
+      aboutName: clientName || '',
+      params: function () {
+        return { name: clientName || clientEmail, type: complaintTypeLabel(sentType), text: text };
+      }
+    });
+
+    cmpText.value = '';
+    cmpMedical.checked = false;
+    await loadClientComplaints();
+    cmpAck.classList.remove('hidden');
+    setStatusMessage(cmpFormMsg, t('complaints_sent_msg'), 'success');
+  } catch (error) {
+    cmpFormMsg.textContent = cmpErrText(error);
+  } finally {
+    cmpSending = false;
+    cmpSendBtn.disabled = false;
+  }
+});
+
+/* ============================================================
+   الشكاوى — لوحة التحكم
+   ------------------------------------------------------------
+   الإدارة بس اللي بتقرا الشكاوى كلها. بتغيّر الحالة، وبتكتب الرد،
+   والرد بيظهر للعميل في "شكاويي" وبيوصله إشعار.
+   مفيش أي نص بيتبعت للعميل غير اللي صاحب المنصة بيكتبه بنفسه.
+   ============================================================ */
+
+let adminComplaintFilter = 'new';
+
+function complaintIsUrgent(row) {
+  return row.type === 'payment' || row.medical === true;
+}
+
+function paintComplaintFilters() {
+  const box = document.getElementById('admin-complaints-filters');
+  if (!box) return;
+  box.querySelectorAll('.tab').forEach(function (btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-filter') === adminComplaintFilter);
+  });
+}
+
+async function loadAdminComplaints() {
+  const box = document.getElementById('admin-complaints-list');
+  const msg = document.getElementById('admin-complaints-msg');
+  if (!box) return;
+  box.innerHTML = '';
+  msg.textContent = '';
+  paintComplaintFilters();
+  try {
+    const snap = await getDocs(collection(db, 'complaints'));
+    const rows = snap.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
+
+    const shown = rows.filter(function (row) {
+      const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+      if (adminComplaintFilter === 'all') return true;
+      if (adminComplaintFilter === 'urgent') return complaintIsUrgent(row) && status !== 'closed';
+      return status === adminComplaintFilter;
+    });
+
+    /* المستعجل الأول، وبعده الجديد، وبعده الأحدث */
+    shown.sort(function (a, b) {
+      const ua = complaintIsUrgent(a) ? 0 : 1, ub = complaintIsUrgent(b) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+      const na = (a.status || 'new') === 'new' ? 0 : 1, nb = (b.status || 'new') === 'new' ? 0 : 1;
+      if (na !== nb) return na - nb;
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+
+    if (!shown.length) {
+      msg.textContent = t('complaints_none');
+      return;
+    }
+    shown.forEach(function (row) { box.appendChild(adminComplaintCard(row, msg)); });
+  } catch (error) {
+    msg.textContent = cmpErrText(error);
+  }
+}
+
+function adminComplaintCard(row, msg) {
+  const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const head = document.createElement('p');
+  const strong = document.createElement('strong');
+  let title = complaintTypeLabel(row.type) + ' · ' + complaintStatusLabel(status);
+  if (complaintIsUrgent(row)) {
+    title = t(row.type === 'payment' ? 'complaints_urgent_payment' : 'complaints_urgent_medical') + ' · ' + title;
+  }
+  strong.textContent = title;
+  head.appendChild(strong);
+  card.appendChild(head);
+
+  const when = String(row.createdAt || '').slice(0, 16).replace('T', ' ');
+  const meta = document.createElement('p');
+  meta.className = 'hint-text';
+  meta.textContent = t('complaints_from') + ': ' + (row.clientName || '') + ' — ' + (row.clientEmail || '') + (when ? ' · ' + when : '');
+  card.appendChild(meta);
+
+  if (row.aboutName || row.aboutEmail) {
+    const about = document.createElement('p');
+    about.className = 'hint-text';
+    about.textContent = t('complaints_about_prefix') + ' ' + (row.aboutName || row.aboutEmail)
+      + (row.aboutName && row.aboutEmail ? ' (' + row.aboutEmail + ')' : '');
+    card.appendChild(about);
+  }
+
+  const body = document.createElement('p');
+  body.style.whiteSpace = 'pre-wrap';
+  body.textContent = row.text || '';
+  card.appendChild(body);
+
+  if (row.reply) {
+    const label = document.createElement('p');
+    label.className = 'hint-text';
+    const at = String(row.repliedAt || '').slice(0, 16).replace('T', ' ');
+    label.textContent = t('complaints_reply_title') + (at ? ' · ' + at : '');
+    card.appendChild(label);
+    const old = document.createElement('p');
+    old.style.whiteSpace = 'pre-wrap';
+    old.textContent = row.reply;
+    card.appendChild(old);
+  }
+
+  /* الحالة: بتتغيّر لوحدها، من غير ما تلمس أي حقل تاني */
+  const statusRow = document.createElement('div');
+  statusRow.className = 'row';
+  const statusSelect = document.createElement('select');
+  COMPLAINT_STATUSES.forEach(function (key) {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = complaintStatusLabel(key);
+    if (key === status) option.selected = true;
+    statusSelect.appendChild(option);
+  });
+  statusSelect.addEventListener('change', async function () {
+    try {
+      await updateDoc(doc(db, 'complaints', row.id), { status: statusSelect.value });
+      loadAdminComplaints();
+    } catch (error) {
+      msg.textContent = cmpErrText(error);
+    }
+  });
+  statusRow.appendChild(statusSelect);
+  card.appendChild(statusRow);
+
+  const replyBox = document.createElement('textarea');
+  replyBox.rows = 3;
+  replyBox.maxLength = 1500;
+  replyBox.value = row.reply || '';
+  replyBox.placeholder = t('complaints_reply_ph');
+  card.appendChild(replyBox);
+
+  const rowMsg = document.createElement('p');
+  rowMsg.className = 'message';
+  card.appendChild(rowMsg);
+
+  function replyPayload(reply) {
+    return {
+      reply: reply,
+      repliedAt: new Date().toISOString(),
+      repliedBy: String((auth.currentUser && auth.currentUser.email) || '')
+    };
+  }
+
+  const replyBtn = document.createElement('button');
+  replyBtn.type = 'button';
+  replyBtn.textContent = t('complaints_send_reply');
+  replyBtn.addEventListener('click', async function () {
+    const reply = replyBox.value.trim();
+    if (!reply) {
+      rowMsg.textContent = t('complaints_need_reply');
+      return;
+    }
+    replyBtn.disabled = true;
+    rowMsg.textContent = t('saving');
+    try {
+      const payload = replyPayload(reply);
+      payload.status = 'replied';
+      await updateDoc(doc(db, 'complaints', row.id), payload);
+      notify(row.clientEmail, 'complaint_reply', { target: 'complaints', about: '', aboutName: '' });
+      setStatusMessage(rowMsg, t('complaints_reply_saved'), 'success');
+      loadAdminComplaints();
+    } catch (error) {
+      replyBtn.disabled = false;
+      rowMsg.textContent = cmpErrText(error);
+    }
+  });
+  card.appendChild(replyBtn);
+
+  /*
+   * الإغلاق ممنوع من غير رد مكتوب — شكوى دفع أو صحية مايتقفلوش
+   * من غير كلام. ولو الرد اتكتب هنا ولسه ماتحفظش، بيتحفظ مع الإغلاق
+   */
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'secondary';
+  closeBtn.textContent = t('complaints_close_btn');
+  closeBtn.addEventListener('click', async function () {
+    const reply = replyBox.value.trim();
+    if (!reply) {
+      rowMsg.textContent = t('complaints_need_reply');
+      return;
+    }
+    closeBtn.disabled = true;
+    rowMsg.textContent = t('saving');
+    try {
+      const payload = { status: 'closed' };
+      const changed = reply !== String(row.reply || '');
+      if (changed) Object.assign(payload, replyPayload(reply));
+      await updateDoc(doc(db, 'complaints', row.id), payload);
+      if (changed) notify(row.clientEmail, 'complaint_reply', { target: 'complaints', about: '', aboutName: '' });
+      loadAdminComplaints();
+    } catch (error) {
+      closeBtn.disabled = false;
+      rowMsg.textContent = cmpErrText(error);
+    }
+  });
+  card.appendChild(closeBtn);
+
+  return card;
+}
+
+document.getElementById('admin-complaints-filters').querySelectorAll('.tab').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    adminComplaintFilter = btn.getAttribute('data-filter');
+    loadAdminComplaints();
+  });
+});
+
 const CLIENT_TILES = [
   { key: 'profile',  icon: 'profile',  labelKey: 'nav_profile',   btn: 'open-client-profile-btn' },
   { key: 'store',    icon: 'store',    labelKey: 'tab_store',     mode: 'store' },
@@ -12706,6 +14058,7 @@ const CLIENT_TILES = [
   { key: 'progress', icon: 'progress', labelKey: 'nav_progress',  btn: 'open-progress-btn' },
   { key: 'team',     icon: 'team',     labelKey: 'nav_team',      btn: 'view-team-btn' },
   { key: 'injury',   icon: 'injury',   labelKey: 'nav_injury',    btn: 'report-injury-btn' },
+  { key: 'complaints', icon: 'shield',  labelKey: 'nav_complaints', btn: 'open-complaints-btn' },
   { key: 'medlib',   icon: 'medlib',   labelKey: 'nav_medlib',    btn: 'open-medlib-btn' },
   { key: 'calc',     icon: 'calc',     labelKey: 'nav_calc',      btn: 'open-calc-btn' },
   { key: 'sub',      icon: 'card',     labelKey: 'nav_sub',       btn: 'open-subscription-btn' }
@@ -12933,6 +14286,13 @@ let squadMyLog = null;
 let squadSaveTimer = null;
 let squadTalk = [];
 let squadPlan = null;
+/* جاهزية اللاعبين وحالة توافرهم: مستندات منفصلة يقرؤها الجهاز الفني وصاحبها فقط،
+   ولا يراها زملاء الفريق (عكس سجلات logs التي يراها الفريق كله للوحة والمنافسة)
+   squads/{id}/readiness/{date}__{email} = { date, email, wellness }
+   squads/{id}/availability/{email} = { s, until, at, by } */
+let squadReady = [];
+let squadAvail = {};
+let squadReadyUnsub = null;
 
 function sqScreen() { return document.getElementById('squad-screen'); }
 function sqIsCoach() { return !!currentProviderEmail; }
@@ -13194,6 +14554,65 @@ async function sqLoadLogs(id) {
 
 function sqStopLive() {
   if (squadUnsub) { try { squadUnsub(); } catch (e) { /* تجاهل */ } squadUnsub = null; }
+  if (squadReadyUnsub) { try { squadReadyUnsub(); } catch (e) { /* تجاهل */ } squadReadyUnsub = null; }
+}
+
+/* الجهاز الفني يقرأ الكل، واللاعب يقرأ مستنداته فقط (القواعد ترفض غير ذلك) */
+async function sqLoadReadiness(sq) {
+  const me = sqMe();
+  const asStaff = async function () {
+    const r = await getDocs(collection(db, 'squads', sq.id, 'readiness'));
+    const a = await getDocs(collection(db, 'squads', sq.id, 'availability'));
+    const av = {};
+    a.docs.forEach(function (d) { av[d.id] = d.data(); });
+    return { ready: r.docs.map(function (d) { return d.data(); }), avail: av, staff: true };
+  };
+  const asPlayer = async function () {
+    const out = { ready: [], avail: {}, staff: false };
+    try {
+      const r = await getDocs(query(collection(db, 'squads', sq.id, 'readiness'), where('email', '==', me)));
+      out.ready = r.docs.map(function (d) { return d.data(); });
+    } catch (e) { /* تجاهل */ }
+    try {
+      const a = await getDoc(doc(db, 'squads', sq.id, 'availability', me));
+      if (a.exists()) out.avail[me] = a.data();
+    } catch (e) { /* تجاهل */ }
+    return out;
+  };
+  if (sqIsCoach()) { try { return await asStaff(); } catch (e) { /* ليس من الجهاز الفني لهذا الفريق */ } }
+  return asPlayer();
+}
+
+/* نقل البيانات القديمة: كانت الحالة داخل وثيقة الفريق والاستبيان داخل سجلات logs،
+   وكلاهما يقرؤه الزملاء. أول ما يفتح المدرب الفريق ننقلها للمسارات الخاصة ونحذف الأصل */
+async function sqMigrateReadiness(sq, logs) {
+  if (!sqCanEdit(sq)) return;
+  const old = sq.availability;
+  if (old && typeof old === 'object' && Object.keys(old).length) {
+    try {
+      for (const email of Object.keys(old)) {
+        if (!old[email] || squadAvail[email]) continue;
+        await setDoc(doc(db, 'squads', sq.id, 'availability', email), old[email]);
+        squadAvail[email] = old[email];
+      }
+      await updateDoc(doc(db, 'squads', sq.id), { availability: deleteField() });
+      delete sq.availability;
+    } catch (e) { console.warn('squad availability move:', e); }
+  }
+  for (const l of logs.filter(function (x) { return x && x.wellness && x.email && x.date; })) {
+    try {
+      const id = l.date + '__' + l.email;
+      if (!squadReady.some(function (r) { return r.date === l.date && r.email === l.email; })) {
+        const row = { date: l.date, email: l.email, wellness: l.wellness };
+        await setDoc(doc(db, 'squads', sq.id, 'readiness', id), row);
+        squadReady.push(row);
+      }
+      const rest = Object.keys(l).filter(function (k) { return ['date', 'email', 'wellness', 'name'].indexOf(k) === -1; });
+      if (rest.length) await updateDoc(doc(db, 'squads', sq.id, 'logs', id), { wellness: deleteField() });
+      else { await deleteDoc(doc(db, 'squads', sq.id, 'logs', id)); l.__moved = true; }
+      delete l.wellness;
+    } catch (e) { console.warn('squad wellness move:', e); }
+  }
 }
 
 /* ---------- شاشة الفرق (المدرب) ---------- */
@@ -13293,7 +14712,7 @@ document.getElementById('sq-create-btn').addEventListener('click', async functio
     renderSquadsList();
     openSquad(id, document.getElementById('squads-screen'));
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 });
 
@@ -13312,6 +14731,11 @@ async function openSquad(id, returnScreen) {
   squadCurrent = sq;
   squadTab = 'today';
   squadLogs = await sqLoadLogs(id);
+  const rd = await sqLoadReadiness(sq);
+  squadReady = rd.ready;
+  squadAvail = rd.avail;
+  if (rd.staff) await sqMigrateReadiness(sq, squadLogs);
+  squadLogs = squadLogs.filter(function (l) { return !l.__moved; });
   squadTalk = sqIsCoach() ? await sqLoadTalk(id) : [];
   squadPlan = await planFetch(planDocId('squad', id));
   /* لاعبين جداد اتضافوا؟ نحدّث مين يقدر يشوف المخطط */
@@ -13334,6 +14758,20 @@ function sqStartLive() {
       if (squadTab === 'today') renderSquadBoard();
     });
   } catch (error) { squadUnsub = null; }
+  /* الجهاز الفني: إجابات استبيان اليوم تصل فورًا */
+  if (sqIsCoach()) {
+    try {
+      const rq = query(collection(db, 'squads', squadCurrent.id, 'readiness'), where('date', '==', todayStamp));
+      let first = true;
+      squadReadyUnsub = onSnapshot(rq, function (snap) {
+        const todays = snap.docs.map(function (d) { return d.data(); });
+        squadReady = squadReady.filter(function (r) { return r.date !== todayStamp; }).concat(todays);
+        if (first) { first = false; return; }
+        if (squadTab === 'health') renderSquad();
+        else if (squadTab === 'today') renderSquadBoard();
+      }, function () { squadReadyUnsub = null; });
+    } catch (error) { squadReadyUnsub = null; }
+  }
 }
 
 document.getElementById('squad-back-btn').addEventListener('click', function () {
@@ -13399,6 +14837,19 @@ function renderSquad() {
 window.__adamSquad = {
   current: function () { return squadCurrent; },
   logs: function () { return squadLogs || []; },
+  readiness: function () { return squadReady || []; },
+  availability: function () { return squadAvail || {}; },
+  saveReadiness: async function (date, email, wellness) {
+    const sq = squadCurrent;
+    const row = { date: date, email: email, wellness: wellness };
+    await setDoc(doc(db, 'squads', sq.id, 'readiness', date + '__' + email), row);
+    squadReady = squadReady.filter(function (r) { return !(r.date === date && r.email === email); }).concat([row]);
+  },
+  saveAvailability: async function (email, rec) {
+    const sq = squadCurrent;
+    await setDoc(doc(db, 'squads', sq.id, 'availability', email), rec);
+    squadAvail[email] = rec;
+  },
   me: function () { return sqMe(); },
   isCoach: function () { return sqIsCoach(); },
   canEdit: function () { return !!squadCurrent && sqCanEdit(squadCurrent); },
@@ -13589,7 +15040,7 @@ function renderSquadAttendance(pane) {
         squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === date); }).concat([merged]);
         msg.textContent = sqL('حُفظ ✓', 'Saved ✓');
         return true;
-      } catch (error) { msg.textContent = t('problem') + error.message; return false; }
+      } catch (error) { msg.textContent = problemText(error); return false; }
     };
     save.addEventListener('click', doSave);
     rowsApi.push({ state: state, paint: paint, save: doSave });
@@ -13908,7 +15359,7 @@ async function sqSaveTestsData(list) {
     return true;
   } catch (error) {
     const m = document.getElementById('squad-msg');
-    if (m) m.textContent = t('problem') + error.message;
+    if (m) m.textContent = problemText(error);
     return false;
   }
 }
@@ -14019,7 +15470,7 @@ function renderSquadTests(pane) {
           const merged = Object.assign({}, ex || {}, row, { tests: Object.assign({}, (ex && ex.tests) || {}, row.tests) });
           squadLogs = squadLogs.filter(function (l) { return !(l.email === e && l.date === date); }).concat([merged]);
           n++;
-        } catch (error) { msg.textContent = t('problem') + error.message; return; }
+        } catch (error) { msg.textContent = problemText(error); return; }
       }
       msg.textContent = sqL('حُفظت ' + n + ' نتيجة ✓', n + ' saved ✓');
       renderSquad();
@@ -14166,7 +15617,7 @@ async function sqSaveGroupsData(patch) {
     return true;
   } catch (error) {
     const m = document.getElementById('squad-msg');
-    if (m) m.textContent = t('problem') + error.message;
+    if (m) m.textContent = problemText(error);
     return false;
   }
 }
@@ -14789,7 +16240,7 @@ async function sqSaveMyLog() {
     await setDoc(doc(db, 'squads', squadCurrent.id, 'logs', log.date + '__' + log.email), payload, { merge: true });
   } catch (error) {
     const msg = document.getElementById('squad-msg');
-    if (msg) msg.textContent = t('problem') + error.message;
+    if (msg) msg.textContent = problemText(error);
   }
 }
 
@@ -15144,7 +16595,7 @@ function renderSquadSeasonEditor(pane) {
       notify(sq.members || [], 'squad_session', { target: 'squad', about: sq.id, aboutName: sq.name, params: function () { return { name: sq.name }; } });
       renderSquadSeason();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
   });
   pane.append(add, save);
@@ -15234,6 +16685,11 @@ function renderSquadPlayers(pane) {
   const addBtn = document.createElement('button');
   addBtn.type = 'button'; addBtn.textContent = t('sq_add_btn');
   addBox.appendChild(addBtn);
+  const addMsg = document.createElement('p');
+  addMsg.className = 'sq-add-msg';
+  addMsg.setAttribute('role', 'alert');
+  addMsg.style.color = '#c0392b';
+  addBox.appendChild(addMsg);
   addBox.addEventListener('toggle', async function () {
     if (!addBox.open || pick.childNodes.length) return;
     try {
@@ -15254,7 +16710,13 @@ function renderSquadPlayers(pane) {
     const members = (sq.members || []).concat(picked.map(function (cb) { return cb.value; }));
     const names = Object.assign({}, sq.memberNames || {});
     picked.forEach(function (cb) { names[cb.value] = cb.getAttribute('data-name'); });
-    await setDoc(doc(db, 'squads', sq.id), { members: members, memberNames: names }, { merge: true });
+    addMsg.textContent = '';
+    try {
+      await setDoc(doc(db, 'squads', sq.id), { members: members, memberNames: names }, { merge: true });
+    } catch (e) {
+      addMsg.textContent = t('sq_add_failed') + ' (' + ((e && (e.code || e.message)) || 'error') + ')';
+      return;
+    }
     notify(picked.map(function (cb) { return cb.value; }), 'squad_joined', { target: 'squad', about: sq.id, aboutName: sq.name, params: function () { return { name: sq.name }; } });
     sq.members = members; sq.memberNames = names;
     renderSquad();
@@ -15314,7 +16776,7 @@ async function sqDecide(item, approve) {
     });
     renderSquad();
   } catch (error) {
-    document.getElementById('squad-msg').textContent = t('problem') + error.message;
+    document.getElementById('squad-msg').textContent = problemText(error);
   }
 }
 
@@ -15368,7 +16830,7 @@ function renderSquadTalk(pane) {
       document.getElementById('squad-msg').textContent = t(kind === 'suggest' ? 'sq_suggest_sent' : 'sq_note_sent');
       renderSquad();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
     send.disabled = false;
   });
@@ -15493,7 +16955,7 @@ function renderSquadStaff(pane) {
           await setDoc(doc(db, 'squads', sq.id), { staff: staff }, { merge: true });
           sq.staff = staff;
           renderSquad();
-        } catch (error) { document.getElementById('squad-msg').textContent = t('problem') + error.message; }
+        } catch (error) { document.getElementById('squad-msg').textContent = problemText(error); }
       }));
       const can = (sq.staffEditors || []).indexOf(m.email) !== -1;
       const tg = document.createElement('button');
@@ -15509,7 +16971,7 @@ function renderSquadStaff(pane) {
           await setDoc(doc(db, 'squads', sq.id), { staffEditors: list }, { merge: true });
           sq.staffEditors = list;
           renderSquad();
-        } catch (error) { document.getElementById('squad-msg').textContent = t('problem') + error.message; }
+        } catch (error) { document.getElementById('squad-msg').textContent = problemText(error); }
       });
       row.appendChild(tg);
     }
@@ -15608,7 +17070,7 @@ function sqLogForForm(email, playerName) {
       document.getElementById('squad-msg').textContent = t('sq_saved');
       renderSquad();
     } catch (error) {
-      document.getElementById('squad-msg').textContent = t('problem') + error.message;
+      document.getElementById('squad-msg').textContent = problemText(error);
     }
   });
   box.append(grid, save);
@@ -15730,7 +17192,7 @@ document.getElementById('coach-playlist-save').addEventListener('click', async f
     input.value = clean;
     msg.textContent = clean ? t('pl_saved') : t('pl_removed');
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 });
 
@@ -16039,7 +17501,7 @@ async function loadClientConsult() {
     await renderClientConsultRequests();
     clientConsultMessage.textContent = '';
   } catch (error) {
-    clientConsultMessage.textContent = t('problem') + error.message;
+    clientConsultMessage.textContent = problemText(error);
   }
 }
 
@@ -16073,7 +17535,7 @@ clientConsultSendBtn.addEventListener('click', async function () {
     await renderClientConsultRequests();
     setStatusMessage(clientConsultMessage, t('client_consult_sent_msg'), 'success');
   } catch (error) {
-    clientConsultMessage.textContent = t('problem') + error.message;
+    clientConsultMessage.textContent = problemText(error);
   }
 });
 
@@ -16252,6 +17714,9 @@ async function loadClient(email) {
       : [];
     progressHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().history))
       ? progressDoc.data().history : [];
+    clientSessions = (progressDoc.exists() && Array.isArray(progressDoc.data().sessions))
+      ? progressDoc.data().sessions : [];
+    sessionClockResume();
     engRehabHistory = (progressDoc.exists() && Array.isArray(progressDoc.data().rehabHistory))
       ? progressDoc.data().rehabHistory : [];
 
@@ -16326,7 +17791,7 @@ async function loadClient(email) {
     refreshClientConsultBadge();
     loadClientRetried = false;
   } catch (error) {
-    progress.textContent = t('problem') + error.message;
+    progress.textContent = problemText(error);
     console.error('loadClient:', error);
     /* أوقات أول قراية من Firestore بتفشل وقت فتح الصفحة؛ كانت بتسيب الرئيسية من غير اسم
        ولا برنامج. نجرب مرة كمان بعد ثانية ونص، ولو فشلت تاني نقول للعميل على الرئيسية */
@@ -16938,8 +18403,15 @@ function appendOwnBuilder(parent, kind) {
   const b1 = document.createElement('button');
   b1.type = 'button'; b1.className = 'own-wo-btn primary';
   b1.textContent = t(kind === 'nutrition' ? 'own_build_nut' : 'own_build');
-  b1.addEventListener('click', function () { openSelfBuilder(kind); });
+  b1.addEventListener('click', function () { if (kind === 'nutrition') openSelfBuilder(kind); else openBuildWorkout(); });
   row.appendChild(b1);
+  if (kind !== 'nutrition') {
+    const b2 = document.createElement('button');
+    b2.type = 'button'; b2.className = 'own-wo-btn';
+    b2.textContent = t('bw_full_editor');
+    b2.addEventListener('click', function () { openSelfBuilder('training'); });
+    row.appendChild(b2);
+  }
   box.appendChild(row);
   parent.appendChild(box);
 }
@@ -16956,7 +18428,7 @@ function ensureOwnLinks() {
       btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'own-link';
-      btn.addEventListener('click', function () { openSelfBuilder(x[1]); });
+      btn.addEventListener('click', function () { if (x[1] === 'training') openBuildWorkout(); else openSelfBuilder(x[1]); });
       const back = panel.querySelector(':scope > .cp-back-link');
       panel.insertBefore(btn, back ? back.nextSibling : panel.firstChild);
     }
@@ -17001,6 +18473,504 @@ function resetSelfMode() {
   document.body.classList.remove('self-build');
   const bb = document.getElementById('back-btn');
   if (bb) { bb.setAttribute('data-t', 'back_clients'); bb.textContent = t('back_clients'); }
+}
+
+/* ============================================================
+   «ابنِ تمرينك» (من v6): عضلة ← رياضة ← أدوات ← تمرين جاهز
+   العميل بيختار بالصور، وإحنا بنختار التمارين من مكتبة ADAM نفسها
+   ونحفظها كتمرينه الخاص (checkins/{email}.selfWeek) في يوم فاضي من
+   برنامج المدرب، وبعدها يبدأ التمرين مباشرة في وضع التركيز.
+   ============================================================ */
+const BW_MUSCLES = [
+  { id: 'chest', ar: 'الصدر', en: 'Chest', lib: ['chest'] },
+  { id: 'shoulders', ar: 'الكتف', en: 'Shoulders', lib: ['shoulders'] },
+  { id: 'biceps', ar: 'البايسبس', en: 'Biceps', lib: ['biceps'] },
+  { id: 'triceps', ar: 'الترايسبس', en: 'Triceps', lib: ['triceps'] },
+  { id: 'forearms', ar: 'الساعد', en: 'Forearms', lib: ['forearms'] },
+  { id: 'abdominals', ar: 'البطن', en: 'Abs', lib: ['abdominals'] },
+  { id: 'obliques', ar: 'عضلات الجانبين', en: 'Obliques', lib: ['abdominals'] },
+  { id: 'neck', ar: 'الرقبة', en: 'Neck', lib: ['neck'] },
+  { id: 'lats', ar: 'اللاتس', en: 'Lats', lib: ['lats'] },
+  { id: 'traps', ar: 'الترابيس', en: 'Traps', lib: ['traps'] },
+  { id: 'middleback', ar: 'منتصف الظهر', en: 'Mid back', lib: ['middle back'] },
+  { id: 'lowerback', ar: 'أسفل الظهر', en: 'Lower back', lib: ['lower back'] },
+  { id: 'glutes', ar: 'الأرداف', en: 'Glutes', lib: ['glutes', 'abductors'] },
+  { id: 'quadriceps', ar: 'الفخذ الأمامي', en: 'Front thigh', lib: ['quadriceps'] },
+  { id: 'hamstrings', ar: 'الفخذ الخلفي', en: 'Back thigh', lib: ['hamstrings'] },
+  { id: 'adductors', ar: 'الفخذ الداخلي', en: 'Inner thigh', lib: ['adductors'] },
+  { id: 'calves', ar: 'ربلة الساق', en: 'Calves', lib: ['calves'] },
+  { id: 'tibialis', ar: 'مقدمة الساق', en: 'Front shin', lib: ['calves'] }
+];
+
+/* الرياضة بتدّي أولوية لتمارين المكتبة اللي عليها نفس الوسم */
+const BW_SPORTS = [
+  ['general', 'لياقة عامة', 'General fitness', ''],
+  ['running', 'الجري', 'Running', 'running'],
+  ['trail_running', 'الجري في الطرق الوعرة', 'Trail running', 'running'],
+  ['marathon', 'الماراثون', 'Marathon', 'running'],
+  ['sprint', 'العدو السريع', 'Sprinting', 'running'],
+  ['walking', 'المشي', 'Walking', 'low_impact'],
+  ['cycling', 'الدراجات', 'Cycling', 'running'],
+  ['triathlon', 'الترايثلون', 'Triathlon', 'running'],
+  ['swimming', 'السباحة', 'Swimming', 'swimming'],
+  ['rowing', 'التجديف', 'Rowing', 'swimming'],
+  ['football', 'كرة القدم', 'Football', 'football'],
+  ['futsal', 'كرة القدم الخماسية', 'Futsal', 'football'],
+  ['basketball', 'كرة السلة', 'Basketball', 'football'],
+  ['handball', 'كرة اليد', 'Handball', 'football'],
+  ['volleyball', 'الكرة الطائرة', 'Volleyball', 'explosive'],
+  ['rugby', 'الرجبي', 'Rugby', 'football'],
+  ['hockey', 'الهوكي', 'Hockey', 'football'],
+  ['tennis', 'التنس', 'Tennis', 'racket'],
+  ['padel', 'البادل', 'Padel', 'racket'],
+  ['squash', 'الإسكواش', 'Squash', 'racket'],
+  ['badminton', 'الريشة الطائرة', 'Badminton', 'racket'],
+  ['table_tennis', 'تنس الطاولة', 'Table tennis', 'racket'],
+  ['boxing', 'الملاكمة', 'Boxing', 'combat'],
+  ['kickboxing', 'الكيك بوكسينج', 'Kickboxing', 'combat'],
+  ['mma', 'الفنون القتالية المختلطة', 'MMA', 'combat'],
+  ['muaythai', 'المواي تاي', 'Muay Thai', 'combat'],
+  ['judo', 'الجودو', 'Judo', 'combat'],
+  ['karate', 'الكاراتيه', 'Karate', 'combat'],
+  ['taekwondo', 'التايكوندو', 'Taekwondo', 'combat'],
+  ['wrestling', 'المصارعة', 'Wrestling', 'combat'],
+  ['bjj', 'الجوجيتسو البرازيلي', 'Brazilian jiu-jitsu', 'combat'],
+  ['fencing', 'المبارزة', 'Fencing', 'explosive'],
+  ['bodybuilding', 'كمال الأجسام', 'Bodybuilding', 'gym'],
+  ['powerlifting', 'رفع القوة', 'Powerlifting', 'gym'],
+  ['weightlifting', 'رفع الأثقال الأولمبي', 'Olympic weightlifting', 'explosive'],
+  ['crossfit', 'الكروس فيت', 'CrossFit', 'crossfit'],
+  ['hyrox', 'الهايروكس', 'HYROX', 'hyrox'],
+  ['calisthenics', 'الكاليسثنكس', 'Calisthenics', 'no_equipment'],
+  ['gymnastics', 'الجمباز', 'Gymnastics', 'explosive'],
+  ['yoga', 'اليوغا', 'Yoga', 'posture'],
+  ['pilates', 'البيلاتس', 'Pilates', 'posture'],
+  ['dance', 'الرقص', 'Dance', 'low_impact'],
+  ['climbing', 'التسلق', 'Climbing', 'grip'],
+  ['golf', 'الجولف', 'Golf', 'posture']
+].map(function (x) { return { id: x[0], ar: x[1], en: x[2], tag: x[3] }; });
+
+/* id الصورة ← قيمة equipment في المكتبة */
+const BW_TOOLS = [
+  ['body-only', 'وزن الجسم', 'Bodyweight', 'body only'],
+  ['dumbbell', 'دمبل', 'Dumbbells', 'dumbbell'],
+  ['barbell', 'بار حديد', 'Barbell', 'barbell'],
+  ['cable', 'كابل', 'Cable', 'cable'],
+  ['machine', 'أجهزة الصالة', 'Machines', 'machine'],
+  ['smith-machine', 'جهاز سميث', 'Smith machine', 'smith machine'],
+  ['bench', 'بنش', 'Bench', 'bench'],
+  ['bands', 'شريط مقاومة', 'Resistance band', 'bands'],
+  ['mini-band', 'شريط مقاومة صغير', 'Mini band', 'mini band'],
+  ['kettlebells', 'كيتل بيل', 'Kettlebell', 'kettlebells'],
+  ['medicine-ball', 'كرة طبية', 'Medicine ball', 'medicine ball'],
+  ['exercise-ball', 'كرة سويسرية', 'Exercise ball', 'exercise ball'],
+  ['e-z-curl-bar', 'بار متعرج', 'EZ bar', 'e-z curl bar'],
+  ['pullup-bar', 'عقلة', 'Pull-up bar', 'pullup bar'],
+  ['plate', 'قرص حديد', 'Weight plate', 'plate'],
+  ['landmine', 'لاند ماين', 'Landmine', 'landmine'],
+  ['box', 'صندوق قفز', 'Plyo box', 'box'],
+  ['step', 'درجة صعود', 'Step', 'step'],
+  ['wall', 'الحائط', 'Wall', 'wall'],
+  ['suspension', 'حبال تعليق', 'Suspension trainer', 'suspension'],
+  ['sled', 'زلاجة دفع', 'Sled', 'sled'],
+  ['sandbag', 'كيس رمل', 'Sandbag', 'sandbag'],
+  ['weight-vest', 'سترة أوزان', 'Weight vest', 'weight vest'],
+  ['bosu', 'كرة بوسو', 'BOSU', 'bosu'],
+  ['foam-roll', 'أسطوانة فوم', 'Foam roller', 'foam roll'],
+  ['cones', 'أقماع', 'Cones', 'cones'],
+  ['ladder', 'سلم رشاقة', 'Agility ladder', 'ladder'],
+  ['hurdles', 'حواجز', 'Hurdles', 'hurdles'],
+  ['jump-rope', 'حبل قفز', 'Jump rope', 'jump rope'],
+  ['battle-rope', 'حبال المعركة', 'Battle ropes', 'battle rope'],
+  ['bike', 'دراجة ثابتة', 'Exercise bike', 'bike'],
+  ['rower', 'جهاز تجديف', 'Rowing machine', 'rower'],
+  ['skierg', 'جهاز سكي إرج', 'SkiErg', 'skierg'],
+  ['treadmill', 'سير كهربائي', 'Treadmill', 'treadmill'],
+  ['balance-board', 'لوح اتزان', 'Balance board', 'balance board']
+].map(function (x) { return { id: x[0], ar: x[1], en: x[2], eq: x[3] }; });
+
+const BW_POOL_CATS = ['strength', 'core', 'athletic', 'plyometrics', 'conditioning', 'functional'];
+const bw = { step: 'muscle', sex: 'm', muscles: [], sport: '', tools: ['body-only'], seed: 0, plan: null, target: -1, msg: '' };
+
+function bwName(x) { return lang === 'en' ? x.en : x.ar; }
+
+function bwHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) / 4294967295;
+}
+
+/* اليوم اللي هيتحفظ فيه التمرين: اليوم المعروض لو المدرب سايبه فاضي، وإلا أقرب يوم فاضي */
+function bwTargetDay() {
+  const coach = clientWeekCoach || emptyWeek();
+  const order = [clientDay];
+  for (let k = 0; k < 7; k++) order.push((todayIndex + k) % 7);
+  for (let i = 0; i < order.length; i++) {
+    const d = order[i];
+    if (coach[d] && !dayHasPlan(coach[d])) return d;
+  }
+  return -1;
+}
+
+function bwAllowedEquipment() {
+  const set = { 'body only': true };
+  bw.tools.forEach(function (id) {
+    const tool = BW_TOOLS.filter(function (x) { return x.id === id; })[0];
+    if (tool) set[tool.eq] = true;
+  });
+  return set;
+}
+
+function bwScore(ex, sportTag, salt) {
+  let score = 0;
+  const tags = ex.tags || [];
+  if (sportTag && tags.indexOf(sportTag) !== -1) score += 3;
+  if (tags.indexOf('beginner_friendly') !== -1) score += 1;
+  if ((ex.level || 2) <= 2) score += 1;
+  if (ex.pattern === 'compound' || ex.pattern === 'push' || ex.pattern === 'pull' || ex.pattern === 'squat' || ex.pattern === 'hinge') score += 1;
+  /* صور ADAM المتحركة أولًا (نفس شخصية ADAM)، والرسمة البسيطة آخر اختيار */
+  if (EXERCISE_WEBP[ex.id]) score += 4;
+  else if (libMediaUrl(ex) || (ex.images && ex.images.length)) score += 0.5;
+  return score + bwHash(ex.id + '|' + salt) * 2.5;
+}
+
+function bwPlan() {
+  const allowed = bwAllowedEquipment();
+  const sport = BW_SPORTS.filter(function (x) { return x.id === bw.sport; })[0];
+  const sportTag = sport ? sport.tag : '';
+  const salt = todayStamp + '|' + bw.seed;
+  const used = {};
+  const all = (libraryData || []).filter(function (ex) {
+    return ex && ex.id && allowed[ex.equipment || 'other'] && !ex._rehab;
+  });
+  all.forEach(prepLibEntry);
+  const pool = all.filter(function (ex) { return BW_POOL_CATS.indexOf(ex.category || 'strength') !== -1; });
+  const perMuscle = bw.muscles.length <= 2 ? 3 : (bw.muscles.length <= 4 ? 2 : 1);
+  const main = [];
+  bw.muscles.forEach(function (id) {
+    const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+    if (!m) return;
+    const hits = pool.filter(function (ex) {
+      if (used[ex.id]) return false;
+      return (ex.primaryMuscles || []).some(function (pm) { return m.lib.indexOf(pm) !== -1; });
+    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); });
+    hits.slice(0, perMuscle).forEach(function (ex) { used[ex.id] = true; main.push(ex); });
+  });
+  /* تمرين رياضي واحد بيخدم الرياضة المختارة */
+  if (sportTag && main.length) {
+    const extra = all.filter(function (ex) {
+      return !used[ex.id] && ['athletic', 'plyometrics', 'speed', 'conditioning'].indexOf(ex.category) !== -1 && (ex.tags || []).indexOf(sportTag) !== -1;
+    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); })[0];
+    if (extra) { used[extra.id] = true; main.push(extra); }
+  }
+  const mainList = main.slice(0, 8);
+  const warm = all.filter(function (ex) {
+    if (used[ex.id] || ex.category !== 'warmup') return false;
+    const pm = ex.primaryMuscles || [];
+    const hitsMuscle = bw.muscles.some(function (id) {
+      const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+      return m && pm.some(function (p) { return m.lib.indexOf(p) !== -1; });
+    });
+    return hitsMuscle || (sportTag && (ex.tags || []).indexOf(sportTag) !== -1);
+  }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); }).slice(0, mainList.length ? 2 : 0);
+  return { warmup: warm, main: mainList };
+}
+
+function bwDayFromPlan(plan) {
+  const names = bw.muscles.map(function (id) {
+    const m = BW_MUSCLES.filter(function (x) { return x.id === id; })[0];
+    return m ? bwName(m) : '';
+  }).filter(Boolean).slice(0, 3);
+  const sections = blankSections();
+  sections.warmup = plan.warmup.map(function (ex) { return buildLibExercise(ex); });
+  sections.main = plan.main.map(function (ex) { return buildLibExercise(ex); });
+  return normalizeDay({ title: fill('bw_workout_title', { muscles: names.join(lang === 'ar' ? ' و' : ' & ') }), sections: sections });
+}
+
+function openBuildWorkout() {
+  if (!clientEmail && !previewMode) return;
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  bw.sex = (g === 'female' || g === 'f') ? 'f' : 'm';
+  bw.step = 'muscle';
+  bw.plan = null;
+  bw.msg = '';
+  if (!bw.sport && clientSport) {
+    const hit = BW_SPORTS.filter(function (x) { return x.id === String(clientSport).toLowerCase(); })[0];
+    if (hit) bw.sport = hit.id;
+  }
+  showScreen(document.getElementById('build-screen'));
+  renderBuildWorkout();
+  ensureExtraLibrary().then(function () { if (bw.step === 'result') { bw.plan = bwPlan(); renderBuildWorkout(); } });
+}
+
+function bwStepsBar() {
+  const order = ['muscle', 'sport', 'tools'];
+  const at = order.indexOf(bw.step === 'result' ? 'tools' : bw.step);
+  const bar = document.createElement('div');
+  bar.className = 'bw-steps';
+  order.forEach(function (id, i) {
+    const s = document.createElement('div');
+    s.className = 'bw-step' + (i === at && bw.step !== 'result' ? ' on' : '') + (i < at || bw.step === 'result' ? ' done' : '');
+    s.textContent = t('bw_step_' + id);
+    bar.appendChild(s);
+  });
+  return bar;
+}
+
+function bwTile(img, label, on, onClick, wide) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'bw-tile' + (on ? ' on' : '') + (wide ? ' bw-wide' : '');
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const im = document.createElement('img');
+  im.src = img; im.alt = ''; im.loading = 'lazy';
+  const lb = document.createElement('span');
+  lb.className = 'bw-lbl';
+  lb.textContent = label;
+  const chk = document.createElement('span');
+  chk.className = 'bw-chk';
+  chk.textContent = '✓';
+  b.append(im, lb, chk);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+function bwHead(titleKey, count) {
+  const head = document.createElement('div');
+  head.className = 'bw-head';
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'bw-back';
+  back.textContent = '‹ ' + t('bw_back');
+  back.addEventListener('click', function () {
+    if (bw.step === 'muscle') { showScreen(clientScreen); showClientDay(); return; }
+    bw.step = bw.step === 'result' ? 'tools' : (bw.step === 'tools' ? 'sport' : 'muscle');
+    renderBuildWorkout();
+  });
+  const txt = document.createElement('div');
+  txt.className = 'bw-hl';
+  const small = document.createElement('small');
+  small.textContent = t('bw_tap');
+  const h = document.createElement('h2');
+  h.textContent = t(titleKey);
+  txt.append(small, h);
+  head.append(back, txt);
+  if (count !== undefined) {
+    const c = document.createElement('span');
+    c.className = 'bw-count';
+    c.innerHTML = '<b></b> ';
+    c.querySelector('b').textContent = String(count);
+    c.appendChild(document.createTextNode(t('bw_picked')));
+    head.appendChild(c);
+  }
+  return head;
+}
+
+function bwCta(label, enabled, onClick, secondary) {
+  const row = document.createElement('div');
+  row.className = 'bw-cta';
+  if (secondary) row.appendChild(secondary);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'bw-next';
+  b.textContent = label;
+  b.disabled = !enabled;
+  b.addEventListener('click', onClick);
+  row.appendChild(b);
+  return row;
+}
+
+function renderBuildWorkout() {
+  const box = document.getElementById('bw-body');
+  if (!box) return;
+  box.innerHTML = '';
+  if (bw.step === 'muscle') {
+    box.appendChild(bwHead('bw_title_muscle', bw.muscles.length));
+    box.appendChild(bwStepsBar());
+    const sex = document.createElement('div');
+    sex.className = 'bw-sex';
+    [['m', 'bw_male'], ['f', 'bw_female']].forEach(function (x) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = bw.sex === x[0] ? 'on' : '';
+      b.textContent = t(x[1]);
+      b.addEventListener('click', function () { bw.sex = x[0]; renderBuildWorkout(); });
+      sex.appendChild(b);
+    });
+    box.appendChild(sex);
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_sex_note');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid bw-grid-mu';
+    BW_MUSCLES.forEach(function (m) {
+      const on = bw.muscles.indexOf(m.id) !== -1;
+      grid.appendChild(bwTile('assets/v6/mu/' + bw.sex + '-' + m.id + '.jpg', bwName(m), on, function () {
+        if (on) bw.muscles = bw.muscles.filter(function (x) { return x !== m.id; });
+        else bw.muscles.push(m.id);
+        renderBuildWorkout();
+      }, true));
+    });
+    box.appendChild(grid);
+    box.appendChild(bwCta(t('bw_next_sport'), bw.muscles.length > 0, function () { bw.step = 'sport'; renderBuildWorkout(); window.scrollTo(0, 0); }));
+    return;
+  }
+  if (bw.step === 'sport') {
+    box.appendChild(bwHead('bw_title_sport', bw.sport ? 1 : 0));
+    box.appendChild(bwStepsBar());
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_sport_hint');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid';
+    BW_SPORTS.forEach(function (sp) {
+      const on = bw.sport === sp.id;
+      grid.appendChild(bwTile('assets/v6/sp/' + sp.id + '.jpg', bwName(sp), on, function () {
+        bw.sport = on ? '' : sp.id;
+        renderBuildWorkout();
+      }));
+    });
+    box.appendChild(grid);
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'bw-skip';
+    skip.textContent = t('bw_skip');
+    skip.addEventListener('click', function () { bw.sport = ''; bw.step = 'tools'; renderBuildWorkout(); window.scrollTo(0, 0); });
+    box.appendChild(bwCta(t('bw_next_tools'), !!bw.sport, function () { bw.step = 'tools'; renderBuildWorkout(); window.scrollTo(0, 0); }, skip));
+    return;
+  }
+  if (bw.step === 'tools') {
+    box.appendChild(bwHead('bw_title_tools', bw.tools.length));
+    box.appendChild(bwStepsBar());
+    const note = document.createElement('p');
+    note.className = 'hint-text bw-note';
+    note.textContent = t('bw_tools_hint');
+    box.appendChild(note);
+    const grid = document.createElement('div');
+    grid.className = 'bw-grid';
+    BW_TOOLS.forEach(function (tool) {
+      const on = bw.tools.indexOf(tool.id) !== -1;
+      grid.appendChild(bwTile('assets/v6/eq/' + tool.id + '.jpg', bwName(tool), on, function () {
+        if (on) bw.tools = bw.tools.filter(function (x) { return x !== tool.id; });
+        else bw.tools.push(tool.id);
+        renderBuildWorkout();
+      }));
+    });
+    box.appendChild(grid);
+    box.appendChild(bwCta(t('bw_build'), true, function () {
+      bw.step = 'result'; bw.plan = null; bw.msg = '';
+      renderBuildWorkout();
+      window.scrollTo(0, 0);
+      ensureExtraLibrary().then(function () { bw.plan = bwPlan(); renderBuildWorkout(); });
+    }));
+    return;
+  }
+  /* النتيجة */
+  box.appendChild(bwHead('bw_title_result'));
+  box.appendChild(bwStepsBar());
+  if (!bw.plan) {
+    const wait = document.createElement('p');
+    wait.className = 'hint-text';
+    wait.textContent = t('bw_loading');
+    box.appendChild(wait);
+    return;
+  }
+  const items = bw.plan.warmup.length + bw.plan.main.length;
+  const target = bwTargetDay();
+  bw.target = target;
+  const hint = document.createElement('p');
+  hint.className = 'hint-text bw-note';
+  if (!bw.plan.main.length) hint.textContent = t('bw_none');
+  else if (target < 0) hint.textContent = t('bw_no_day');
+  else {
+    hint.textContent = fill('bw_result_hint', { n: items });
+    if (target !== clientDay) hint.textContent += ' ' + fill('bw_day_note', { day: days()[target] });
+    const sw = normalizeWeek(selfWeekData);
+    if (dayHasPlan(sw[target])) hint.textContent += ' ' + t('bw_replace_note');
+  }
+  box.appendChild(hint);
+  [['warmup', bw.plan.warmup], ['main', bw.plan.main]].forEach(function (pair) {
+    if (!pair[1].length) return;
+    const h = document.createElement('h3');
+    h.className = 'bw-sec';
+    h.textContent = t('bw_sec_' + pair[0]);
+    box.appendChild(h);
+    const list = document.createElement('div');
+    list.className = 'bw-list';
+    pair[1].forEach(function (ex) {
+      const built = buildLibExercise(ex);
+      const row = document.createElement('div');
+      row.className = 'bw-row';
+      const src = built.imageUrl || built.image || '';
+      if (src) {
+        const im = document.createElement('img');
+        im.src = src; im.alt = ''; im.loading = 'lazy';
+        im.addEventListener('error', function () { im.remove(); });
+        row.appendChild(im);
+      }
+      const tx = document.createElement('div');
+      tx.className = 'bw-rt';
+      const b = document.createElement('b');
+      b.textContent = built.name;
+      const sm = document.createElement('small');
+      sm.textContent = built.sets + ' × ' + (built.reps || built.duration || '') + (built.rest ? ' · ' + built.rest : '');
+      tx.append(b, sm);
+      row.appendChild(tx);
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+  });
+  const msg = document.createElement('p');
+  msg.className = 'message';
+  msg.id = 'bw-msg';
+  msg.textContent = bw.msg;
+  box.appendChild(msg);
+  const shuffle = document.createElement('button');
+  shuffle.type = 'button';
+  shuffle.className = 'bw-skip';
+  shuffle.textContent = t('bw_shuffle');
+  shuffle.addEventListener('click', function () { bw.seed += 1; bw.plan = bwPlan(); renderBuildWorkout(); });
+  const startsToday = target === todayIndex;
+  box.appendChild(bwCta(t(startsToday ? 'bw_start' : 'bw_save'), bw.plan.main.length > 0 && target >= 0, function () { saveBuiltWorkout(startsToday); }, shuffle));
+  const full = document.createElement('button');
+  full.type = 'button';
+  full.className = 'link-btn bw-full';
+  full.textContent = t('bw_full_editor');
+  full.addEventListener('click', function () { openSelfBuilder('training'); });
+  box.appendChild(full);
+}
+
+async function saveBuiltWorkout(start) {
+  const target = bw.target;
+  if (target < 0 || !bw.plan || !bw.plan.main.length) return;
+  const day = bwDayFromPlan(bw.plan);
+  const sw = normalizeWeek(selfWeekData);
+  sw[target] = day;
+  const msg = document.getElementById('bw-msg');
+  if (!previewMode) {
+    if (msg) msg.textContent = t('saving');
+    try {
+      await setDoc(doc(db, 'checkins', clientEmail), { selfWeek: sw }, { merge: true });
+    } catch (error) {
+      if (msg) msg.textContent = t('problem') + ((error && error.message) || '');
+      return;
+    }
+  }
+  selfWeekData = JSON.parse(JSON.stringify(sw));
+  applySelfProgram();
+  clientDay = target;
+  clientSession = 0;
+  showScreen(clientScreen);
+  setClientMode('training');
+  showClientDays();
+  showClientDay();
+  if (start) openFocus(0);
+  else {
+    const cm = document.getElementById('client-message');
+    if (cm) setStatusMessage(cm, fill('bw_saved', { day: days()[target] }), 'success');
+  }
 }
 
 async function openSelfBuilder(mode) {
@@ -17049,7 +19019,7 @@ async function persistSelf(showMsg) {
     if (showMsg) setStatusMessage(coachMessage, t('saved'), 'success');
     return true;
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
     return false;
   }
 }
@@ -17368,6 +19338,7 @@ function syncFocusToList(exKey, isDone) {
 function openFocus(startIndex) {
   const whole = clientWeek[clientDay];
   if (!whole || whole.rest) return;
+  sessionClockStart();
   focusList = buildFocusList(clientView(), clientPrefix());
   if (!focusList.length) return;
   focusIndex = Math.max(0, Math.min(focusList.length - 1, startIndex || 0));
@@ -17386,7 +19357,70 @@ function closeFocus() {
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* تجاهل */ }
   focusMode.classList.add('hidden');
   document.body.classList.remove('focus-open');
+  saveFocusSession();
   showClientDay();
+}
+
+/* ============================================================
+   سجل الجلسات + مؤقت الجلسة (من v6)
+   كل جلسة بتتحفظ في progress/{email}.sessions كسطر مستقل فيه التاريخ
+   والمدة وكل تمرين بمجموعاته، فبقى ممكن المدرب يشوف المدة والحمل.
+   ============================================================ */
+const SESSION_CLOCK_KEY = 'adam.sessionclock:';
+let sessionClockAt = 0;
+
+function sessionClockKey() { return SESSION_CLOCK_KEY + (clientEmail || ''); }
+
+function sessionClockResume() {
+  sessionClockAt = 0;
+  try {
+    const raw = localStorage.getItem(sessionClockKey());
+    if (!raw) return;
+    const at = Number(raw) || 0;
+    if (at && dateStamp(new Date(at)) === todayStamp) sessionClockAt = at;
+  } catch (e) { /* تجاهل */ }
+}
+
+/* بداية الجلسة بتتحفظ على الجهاز، فلو الصفحة اتعملها تحديث المؤقت بيكمل */
+function sessionClockStart() {
+  sessionClockResume();
+  if (sessionClockAt) return sessionClockAt;
+  sessionClockAt = Date.now();
+  try { localStorage.setItem(sessionClockKey(), String(sessionClockAt)); } catch (e) { /* تجاهل */ }
+  return sessionClockAt;
+}
+
+function sessionClockClear() {
+  sessionClockAt = 0;
+  try { localStorage.removeItem(sessionClockKey()); } catch (e) { /* تجاهل */ }
+}
+
+function saveFocusSession() {
+  if (!clientEmail || previewMode || !focusList || !focusList.length) return;
+  const rows = [];
+  focusList.forEach(function (row) {
+    const total = exerciseSetCount(row.exercise) || 1;
+    const done = setsDoneFor(setsDoneToday, row.key, total);
+    if (done <= 0) return;
+    const actual = (actualSetsToday[row.key] && actualSetsToday[row.key].length)
+      ? actualSetsToday[row.key] : defaultActualSets(row.exercise);
+    rows.push({ lib: row.exercise.libId || '', key: row.key, name: row.exercise.name || '', sets: actual.slice(0, done) });
+  });
+  if (!rows.length) return;
+  const view = clientView() || {};
+  const entry = makeSession({
+    date: todayStamp,
+    day: sessionDay,
+    session: clientSession,
+    title: view.title || '',
+    startedAt: sessionClockAt || Date.now(),
+    endedAt: Date.now(),
+    setsByExercise: rows,
+    src: 'app'
+  });
+  clientSessions = appendSession(clientSessions, entry);
+  sessionClockClear();
+  setDoc(doc(db, 'progress', clientEmail), { sessions: clientSessions }, { merge: true }).catch(function () { /* مش مشكلة */ });
 }
 
 document.getElementById('focus-close').addEventListener('click', closeFocus);
@@ -19523,7 +21557,7 @@ document.getElementById('save-nutrition-btn').addEventListener('click', async fu
     setStatusMessage(coachMessage, t('saved_nutrition'), 'success');
     notifyProgramChange('nutrition', 'nutrition');
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
   }
 });
 
@@ -19863,7 +21897,7 @@ async function loadMyFoods() {
     });
     foodMessage.classList.remove('is-count'); foodMessage.textContent = '';
   } catch (error) {
-    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = problemText(error);
   }
   renderFoodChips();
   renderFoodList();
@@ -20032,7 +22066,7 @@ document.getElementById('cf-add-btn').addEventListener('click', async function (
     await loadMyFoods();
     foodMessage.classList.remove('is-count'); setStatusMessage(foodMessage, t('food_saved'), 'success');
   } catch (error) {
-    foodMessage.classList.remove('is-count'); foodMessage.textContent = t('problem') + error.message;
+    foodMessage.classList.remove('is-count'); foodMessage.textContent = problemText(error);
   }
 });
 
@@ -20408,7 +22442,7 @@ function renderPickerList() {
 
 function pickFood(food) {
   pickerFood = food;
-  document.getElementById('pa-name').textContent = food[lang] || food.ar || food.en || '';
+  document.getElementById('pa-pick-name').textContent = food[lang] || food.ar || food.en || '';
 
   /* بنفتح على أول مقدار بيتي للصنف — مش على الجرام */
   const servings = foodServings(food);
@@ -20523,6 +22557,40 @@ function scanSelfEmail() {
   return (me && clientEmail && clientEmail === me && !coachPreviewOn) ? me : '';
 }
 
+/* مين هنسجّل له المجموعة اللي جاية من رمز جهاز؟
+   العميل نفسه، أو العميل اللي المدرب فاتحه دلوقتي في شاشة البرنامج */
+function scanTargetInfo() {
+  const me = authEmailLower();
+  if (currentProviderEmail && currentClient && coachScreen && !coachScreen.classList.contains('hidden')) {
+    return { email: String(currentClient).toLowerCase(), name: currentClientName || '', self: false };
+  }
+  if (clientEmail && me && clientEmail === me && !coachPreviewOn) {
+    return { email: clientEmail, name: clientName || '', self: true };
+  }
+  return null;
+}
+
+function scanSignedIn() {
+  try { return !!(auth && auth.currentUser); } catch (e) { return false; }
+}
+
+/* مجموعة من رمز جهاز لعميل المدرب: بنقرا مجموعات النهاردة وبنضيف عليها */
+async function scanLogSetFor(email, ex, weight, reps) {
+  const k = liftKey(ex);
+  if (!k || !email) return false;
+  const ref = doc(db, 'progress', email);
+  let cur = null;
+  try {
+    const snap = await getDoc(ref);
+    cur = (snap.exists() && snap.data().liftLast) || null;
+  } catch (e) { cur = null; }
+  const prev = (cur && cur[k] && cur[k].date === todayStamp && Array.isArray(cur[k].sets)) ? cur[k].sets : [];
+  const patch = {};
+  patch[k] = { date: todayStamp, sets: prev.concat([{ weight: String(weight || ''), reps: String(reps || '') }]) };
+  await setDoc(ref, { liftLast: patch }, { merge: true });
+  return true;
+}
+
 function scanGuessMeal() {
   const h = new Date().getHours();
   if (h < 11) return 'breakfast';
@@ -20534,6 +22602,9 @@ function scanGuessMeal() {
 window.__adamScan = {
   self: scanSelfEmail,
   isCoach: function () { return !!currentProviderEmail; },
+  signedIn: scanSignedIn,
+  target: scanTargetInfo,
+  signIn: function () { try { showScreen(loginScreen); } catch (e) { /* تجاهل */ } },
   lang: function () { return lang; },
   mealName: function (key) { return mealName(key); },
   guessMeal: scanGuessMeal,
@@ -20642,8 +22713,10 @@ window.__adamScan = {
   },
   /* تسجيل مجموعة سريعة على جهاز خارج البرنامج */
   logSet: function (libId, weight, reps) {
-    if (!scanSelfEmail()) return false;
+    const t = scanTargetInfo();
+    if (!t) return false;
     const ex = { libId: String(libId) };
+    if (!t.self) return scanLogSetFor(t.email, ex, weight, reps);
     const k = liftKey(ex);
     const prev = (liftLast[k] && liftLast[k].date === todayStamp && Array.isArray(liftLast[k].sets)) ? liftLast[k].sets : [];
     rememberLift(ex, prev.concat([{ weight: String(weight || ''), reps: String(reps || '') }]));
@@ -20817,10 +22890,12 @@ window.__adamPlate = {
           || String(food.en || '').toLowerCase().indexOf(q) !== -1;
     }).slice(0, 30).map(function (food) {
       const item = makeFoodItem(food, 100);
-      return { id: food.id || '', name: item.name, c100: item.c100, p100: item.p100, cb100: item.cb100, f100: item.f100 };
+      return { id: food.id || '', name: item.name, c100: item.c100, p100: item.p100, cb100: item.cb100, f100: item.f100, photo: foodPhoto(food) };
     });
   },
   totals: function (items) { return mealTotals(items || []); },
+  /* صورة الصنف من مكتبة ADAM (media-food)، أو نص فارغ */
+  foodPhoto: function (id) { return id ? foodPhoto({ id: String(id) }) : ''; },
   /* الكميات المؤكدة تدخل سجل أكل اليوم مرة واحدة (نعرفها بمعرّف الصورة) */
   addToLog: async function (plates) {
     const me = scanSelfEmail();
@@ -21417,7 +23492,7 @@ document.getElementById('act-add-btn').addEventListener('click', async function 
     renderActivity();
     setStatusMessage(actMessage, t('activity_saved'), 'success');
   } catch (error) {
-    actMessage.textContent = t('problem') + error.message;
+    actMessage.textContent = problemText(error);
   }
 });
 
@@ -21649,7 +23724,7 @@ async function loadClasses() {
     });
     classesMessage.textContent = '';
   } catch (error) {
-    classesMessage.textContent = t('problem') + error.message;
+    classesMessage.textContent = problemText(error);
   }
   renderClasses();
 }
@@ -21714,7 +23789,7 @@ function renderClasses() {
         await deleteDoc(doc(db, 'classes', cls.id));
         await loadClasses();
       } catch (error) {
-        classesMessage.textContent = t('problem') + error.message;
+        classesMessage.textContent = problemText(error);
       }
     });
     head.appendChild(remove);
@@ -21798,7 +23873,7 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       setStatusMessage(classesMessage, t('class_saved'), 'success');
     }
   } catch (error) {
-    classesMessage.textContent = t('problem') + error.message;
+    classesMessage.textContent = problemText(error);
   }
 });
 
@@ -21933,7 +24008,7 @@ document.getElementById('cl-member-add').addEventListener('click', async functio
     classDetailMessage.textContent = '';
     await refreshBoards();
   } catch (error) {
-    classDetailMessage.textContent = t('problem') + error.message;
+    classDetailMessage.textContent = problemText(error);
   }
 });
 
@@ -22086,7 +24161,7 @@ function renderClassMembers() {
         await saveCurrentClassDoc();
         await refreshBoards();
       } catch (error) {
-        classDetailMessage.textContent = t('problem') + error.message;
+        classDetailMessage.textContent = problemText(error);
       }
     });
     item.appendChild(remove);
@@ -22143,7 +24218,7 @@ function renderClassExercises(listEl, cls, allowEdit) {
           await saveCurrentClassDoc();
           renderClassExercises(listEl, cls, true);
         } catch (error) {
-          classDetailMessage.textContent = t('problem') + error.message;
+          classDetailMessage.textContent = problemText(error);
         }
       });
       item.appendChild(remove);
@@ -22162,7 +24237,7 @@ async function addExerciseToCurrentClass(exercise) {
     await saveCurrentClassDoc();
     setStatusMessage(libMessage, fill('added_class_ex', { name: exercise.name }), 'success');
   } catch (error) {
-    libMessage.textContent = t('problem') + error.message;
+    libMessage.textContent = problemText(error);
   }
 }
 
@@ -22531,6 +24606,7 @@ function refreshAll() {
   // التحميل الأولانية حتى لو المستخدم بدّل اللغة بعدين — لازم تتبنى تاني
   // هنا زي كل القوايم التانية فوق
   fillProviderPlanSpecialtySelect(newProviderPlanSpecialty);
+  if (!complaintsScreen.classList.contains('hidden')) { setComplaintType(cmpType); loadClientComplaints(); }
   fillPlanDurationSelect(newPlanDurationSelect, 1);
   fillPlanDurationSelect(newProviderPlanDurationSelect, 1);
   fillStoreCategoryFilter();
@@ -22817,7 +24893,7 @@ async function decidePendingSpecialty(provider, key, approve, messageEl) {
     loadProviders();
     refreshPendingSpecsBadge();
   } catch (error) {
-    if (messageEl) messageEl.textContent = t('problem') + error.message;
+    if (messageEl) messageEl.textContent = problemText(error);
   }
 }
 
@@ -23038,7 +25114,7 @@ async function loadProviders() {
                 lib: libraryLabel(key), name: provider.name || provider.email
               }), 'success');
             } catch (error) {
-              rowMsg.textContent = t('problem') + error.message;
+              rowMsg.textContent = problemText(error);
             }
           });
           libRow.appendChild(chip);
@@ -23064,7 +25140,7 @@ async function loadProviders() {
             paintAdvChip();
             setStatusMessage(rowMsg, fill(next ? 'adv_granted_msg' : 'adv_revoked_msg', { name: provider.name || provider.email }), 'success');
           } catch (error) {
-            rowMsg.textContent = t('problem') + error.message;
+            rowMsg.textContent = problemText(error);
           }
         });
         libRow.appendChild(advChip);
@@ -23100,7 +25176,7 @@ async function loadProviders() {
             setStatusMessage(adminRowMessage, t('saved'), 'success');
           } catch (error) {
             adminCheckbox.checked = !adminCheckbox.checked;
-            adminRowMessage.textContent = t('problem') + error.message;
+            adminRowMessage.textContent = problemText(error);
           }
         });
       }
@@ -23114,7 +25190,7 @@ async function loadProviders() {
 
     renderProviderGrid();
   } catch (error) {
-    providersMessage.textContent = t('problem') + error.message;
+    providersMessage.textContent = problemText(error);
   }
 }
 
@@ -23247,7 +25323,7 @@ document.getElementById('pv-add-btn').addEventListener('click', async function (
     setStatusMessage(providersMessage, t('provider_saved'), 'success');
     await loadProviders();
   } catch (error) {
-    providersMessage.textContent = t('problem') + error.message;
+    providersMessage.textContent = problemText(error);
   }
 });
 
@@ -23363,7 +25439,7 @@ document.getElementById('ph-save-btn').addEventListener('click', async function 
       setStatusMessage(providerHomeMessage, t('profile_saved'), 'success');
     }
   } catch (error) {
-    providerHomeMessage.textContent = t('problem') + error.message;
+    providerHomeMessage.textContent = problemText(error);
   }
 });
 
@@ -23988,7 +26064,7 @@ document.getElementById('lead-submit-btn').addEventListener('click', async funct
     leadMessageInput.value = '';
     if (leadInterestSelect) leadInterestSelect.value = '';
   } catch (error) {
-    leadMessageStatus.textContent = t('problem') + error.message;
+    leadMessageStatus.textContent = problemText(error);
   }
 });
 
@@ -24030,7 +26106,7 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
     paMessageInput.value = '';
     fillSpecialtyCheckboxes(paSpecialtyMulti, []);
   } catch (error) {
-    providerApplyStatus.textContent = t('problem') + error.message;
+    providerApplyStatus.textContent = problemText(error);
   }
 });
 
@@ -24863,7 +26939,7 @@ document.getElementById('signup-btn').addEventListener('click', async function (
     } else if (error.code === 'auth/email-already-in-use') {
       signupMessage.textContent = t('email_in_use');
     } else {
-      signupMessage.textContent = t('problem') + error.message;
+      signupMessage.textContent = problemText(error);
     }
   }
 });
@@ -25964,6 +28040,116 @@ function updateObProgress() {
 /* اسم مختصر لـfill عشان ما يتلخبطش مع متغيّر محلي اسمه fill */
 function fill_(key, vars) { return fill(key, vars); }
 
+/* ============ الاستمارة على خطوات (فكرة v6) ============ */
+/*
+ * العميل الجديد بيشوف الاستمارة 6 خطوات قصيرة بدل صفحة طويلة:
+ * عدّاد «الخطوة X من 6» وشريط مقسّم، وزر «التالي» ثابت تحت، وزر
+ * «السابق». الأسئلة نفسها ما اتغيّرتش. في وضع تعديل البيانات كل
+ * حاجة بتبان مرة واحدة زي الأول عشان التعديل السريع.
+ */
+function obStepsOn() { return !onboardingEditMode; }
+
+function obStepOf(el) {
+  const s = el && el.closest ? el.closest('.ob-step') : null;
+  return s ? Number(s.dataset.obStep) || 0 : 0;
+}
+
+function obRenderStep() {
+  const screen = document.getElementById('onboarding-screen');
+  if (!screen) return;
+  const on = obStepsOn();
+  screen.classList.toggle('ob-stepped', on);
+  screen.querySelectorAll('.ob-step').forEach(function (sec) {
+    sec.classList.toggle('hidden', on && Number(sec.dataset.obStep) !== obStep);
+  });
+  const stepper = document.getElementById('ob-stepper');
+  if (stepper) stepper.classList.toggle('hidden', !on);
+  const segs = document.getElementById('ob-step-segs');
+  if (segs) {
+    let h = '';
+    for (let i = 1; i <= OB_STEP_COUNT; i++) h += '<span class="' + (i <= obStep ? 'on' : '') + '"></span>';
+    segs.innerHTML = h;
+  }
+  const count = document.getElementById('ob-step-count');
+  if (count) count.textContent = fill('ob_step_count', { n: obStep, total: OB_STEP_COUNT });
+  const title = document.getElementById('ob-step-title');
+  if (title) title.textContent = t('ob_step_' + obStep);
+  const back = document.getElementById('ob-step-back');
+  const next = document.getElementById('ob-step-next');
+  const done = document.getElementById('ob-next-btn');
+  if (back) back.classList.toggle('hidden', !on || obStep === 1);
+  if (next) next.classList.toggle('hidden', !on || obStep === OB_STEP_COUNT);
+  if (done) done.classList.toggle('hidden', on && obStep < OB_STEP_COUNT);
+}
+
+function obGoStep(n, scroll) {
+  obStep = Math.max(1, Math.min(OB_STEP_COUNT, n));
+  obRenderStep();
+  if (scroll !== false) {
+    const screen = document.getElementById('onboarding-screen');
+    if (screen) window.scrollTo({ top: Math.max(0, screen.getBoundingClientRect().top + window.scrollY - 12), behavior: 'smooth' });
+  }
+}
+
+function obResetSteps() { obStep = 1; obRenderStep(); }
+
+/* بنراجع الخطوة الحالية بس قبل ما نعدّي — الباقي بيتراجع عند الحفظ */
+function obCheckStep(n) {
+  const msg = function (key) { onboardingMessage.textContent = t(key); };
+  if (n === 1) {
+    const name = obName.value.trim();
+    const dobOk = obDobDay.value && obDobMonth.value && obDobYear.value
+      && calcAge(Number(obDobDay.value), Number(obDobMonth.value), Number(obDobYear.value));
+    if (!name || !obGender.value || !dobOk) {
+      msg('ob_step_need_basic');
+      scrollToFirstMissing([[name, obName], [obGender.value, document.getElementById('ob-gender-rows')], [dobOk, obDobDay]]);
+      return false;
+    }
+    const phoneCheck = validatePhone(obPhoneCode.value, obPhone.value, true);
+    if (!phoneCheck.ok) {
+      onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
+      obPhone.classList.add('field-error');
+      obPhone.focus();
+      return false;
+    }
+    obPhone.classList.remove('field-error');
+  }
+  if (n === 2 && (!Number(obWeight.value) || !Number(obHeight.value))) {
+    msg('ob_step_need_body');
+    scrollToFirstMissing([[Number(obWeight.value), obWeight], [Number(obHeight.value), obHeight]]);
+    return false;
+  }
+  if (n === 3) {
+    const box = document.getElementById('ob-health-consent');
+    if (box && !box.checked) {
+      msg('ob_health_consent_needed');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.focus();
+      return false;
+    }
+  }
+  if (n === 4 && (!obActivity.value || !obGoal.value)) {
+    msg('ob_step_need_sport');
+    scrollToFirstMissing([[obActivity.value, document.getElementById('activity-dial')], [obGoal.value, document.getElementById('goal-ring')]]);
+    return false;
+  }
+  onboardingMessage.textContent = '';
+  return true;
+}
+
+(function () {
+  const next = document.getElementById('ob-step-next');
+  const back = document.getElementById('ob-step-back');
+  if (next) next.addEventListener('click', function () {
+    if (!obCheckStep(obStep)) return;
+    obGoStep(obStep + 1);
+  });
+  if (back) back.addEventListener('click', function () {
+    onboardingMessage.textContent = '';
+    obGoStep(obStep - 1);
+  });
+})();
+
 function prefillOnboarding(data) {
   renderBodyTypes();
   // نرسم الخلفية وشريط التقدّم من أول لحظة، مش بعد أول كتابة
@@ -26133,6 +28319,8 @@ function scrollToFirstMissing(pairs) {
     if (pairs[i][0]) continue;
     const el = pairs[i][1];
     if (!el) continue;
+    const st = obStepOf(el);
+    if (st && obStepsOn() && st !== obStep) obGoStep(st, false);
     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     el.classList.add('needs-fill');
     setTimeout(function () { el.classList.remove('needs-fill'); }, 2200);
@@ -26176,6 +28364,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
   const healthConsentBox = document.getElementById('ob-health-consent');
   if (!healthConsentBox.checked) {
     onboardingMessage.textContent = t('ob_health_consent_needed');
+    if (obStepsOn()) obGoStep(obStepOf(healthConsentBox), false);
     healthConsentBox.focus();
     return;
   }
@@ -26188,6 +28377,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
   if (!phoneCheck.ok) {
     onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
     obPhone.classList.add('field-error');
+    if (obStepsOn()) obGoStep(obStepOf(obPhone), false);
     obPhone.focus();
     return;
   }
@@ -26274,7 +28464,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
     showScreen(teamScreen);
     loadTeamPicker();
   } catch (error) {
-    onboardingMessage.textContent = t('problem') + error.message;
+    onboardingMessage.textContent = problemText(error);
   }
 });
 
@@ -26606,7 +28796,7 @@ if (cycLogBtn) {
       renderCycleCard();
       setStatusMessage(message, t('cycle_logged'), 'success');
     } catch (error) {
-      message.textContent = t('problem') + error.message;
+      message.textContent = problemText(error);
     }
   });
 }
@@ -26712,7 +28902,7 @@ async function loadClearanceRequests() {
     renderClearanceList();
     refreshClearanceBadge();
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -26903,7 +29093,7 @@ async function decideClearance(row, status, note, message) {
     refreshClearanceBadge();
     setStatusMessage(message, t('clr_saved'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 }
 
@@ -27279,7 +29469,7 @@ document.getElementById('ch-request-clearance').addEventListener('click', async 
     renderCoachHealth();
     setStatusMessage(message, t('clearance_sent'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 });
 
@@ -27643,7 +29833,7 @@ async function submitPaymentRequest(plan, method, reference, noteText, messageEl
     setStatusMessage(messageEl, t('payment_submitted_msg'), 'success');
     return true;
   } catch (error) {
-    messageEl.textContent = t('problem') + error.message;
+    messageEl.textContent = problemText(error);
     return false;
   }
 }
@@ -27811,6 +30001,7 @@ var chatThreadUnsub = null;     /* متابعة مستند المحادثة (ع�
 var chatThreadMeta = {};
 var chatLastMessages = [];
 let chatInboxRows = [];
+let chatInboxFailed = false;    /* القراءة نفسها فشلت — مش إن مفيش محادثات */
 let chatInboxPicking = false;   /* المدرب بيختار عميل يبدأ معاه محادثة جديدة */
 let chatMyClients = [];         /* [{email, name, photo}] للمدرب */
 const chatPhotoCache = {};
@@ -27967,6 +30158,7 @@ const CHAT_TICK_TWO = '<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6
 
 function renderChatMessages(messages) {
   chatLastMessages = messages;
+  if (chatIsBlocked(chatThread)) messages = messages.filter(function (m) { return chatIsMine(m); });
   const box = chatMessagesList;
   const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
   box.innerHTML = '';
@@ -28138,8 +30330,9 @@ function chatPaintHead() {
     chatHeadSub.textContent = th.sub || t('chat_private');
     chatAvatar(chatHeadAvatar, th.name, th.photo, 'dm');
   }
+  chatApplyBlockState();
   const aiNote = document.querySelector('#chat-screen [data-t="chat_ai_note"]');
-  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team');
+  if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team' || clientAiOff());
 }
 
 function openChat(th, returnScreen) {
@@ -28225,7 +30418,17 @@ let aiReplyPending = false;
 let aiQueue = [];
 
 function aiChatEnabled() {
+  return aiChatAvailable() && !clientAiOff();
+}
+
+/* الإدارة فاتحة المساعد الذكي أصلًا؟ (من غير ما نبص على اختيار العميل) */
+function aiChatAvailable() {
   return !!(welcomeSettings && welcomeSettings.url && welcomeSettings.aiEnabled);
+}
+
+/* العميل نفسه قفل ردود المساعد الذكي من ملفه */
+function clientAiOff() {
+  return !!(clientRecord && clientRecord.aiChatOff === true);
 }
 
 /* شوية سطور عن العميل عشان الرد يبقى ليه هو مش رد عام */
@@ -28364,6 +30567,136 @@ async function chatPost(payload, preview) {
   if (th.kind === 'team' && sender === 'client' && payload.text) requestAiReply(payload.text);
 }
 
+/* ============================================================
+   بلاغ وحظر في الشات (Apple 1.2)
+   - البلاغ: بيتسجل في chatReports ومعاه آخر رسائل المحادثة
+   - الحظر: بيخفي رسائل الطرف التاني ويقفل الكتابة. محفوظ على الجهاز ده
+   ============================================================ */
+function chatReportErrText(error) {
+  if (error && error.code === 'permission-denied') return t('chat_report_err_perm');
+  return t('problem') + ((error && error.message) || '');
+}
+const CHAT_BLOCK_KEY = 'adam_chat_blocked_v1';
+
+function chatThreadKey(th) {
+  if (!th) return '';
+  return [chatMe(), th.kind || 'team', th.id || th.clientEmail || '', th.providerEmail || ''].join('|');
+}
+function chatBlockedList() {
+  try { return JSON.parse(localStorage.getItem(CHAT_BLOCK_KEY) || '[]') || []; } catch (e) { return []; }
+}
+function chatIsBlocked(th) {
+  const k = chatThreadKey(th);
+  return !!k && chatBlockedList().indexOf(k) !== -1;
+}
+function chatSetBlocked(th, on) {
+  const k = chatThreadKey(th);
+  if (!k) return;
+  let list = chatBlockedList().filter(function (x) { return x !== k; });
+  if (on) list.push(k);
+  try { localStorage.setItem(CHAT_BLOCK_KEY, JSON.stringify(list)); } catch (e) { /* تجاهل */ }
+}
+function chatApplyBlockState() {
+  const blocked = chatIsBlocked(chatThread);
+  const note = document.getElementById('chat-blocked-note');
+  if (note) note.classList.toggle('hidden', !blocked);
+  const row = document.querySelector('#chat-screen .chat-input-row');
+  if (row) row.classList.toggle('hidden', blocked);
+}
+
+function chatOverlay(builder) {
+  const old = document.getElementById('chat-sheet-overlay');
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = 'chat-sheet-overlay';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+  const box = document.createElement('div');
+  box.className = 'card';
+  box.style.cssText = 'max-width:420px;width:100%';
+  ov.appendChild(box);
+  const close = function () { ov.remove(); };
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  builder(box, close);
+  document.body.appendChild(ov);
+}
+
+async function chatSendReport(reason, details) {
+  const th = chatThread;
+  if (!th) return;
+  const last = (chatLastMessages || []).slice(-15).map(function (m) {
+    return { sender: m.sender || '', senderEmail: m.senderEmail || '', text: String(m.text || '').slice(0, 500), createdAt: m.createdAt || '' };
+  });
+  await addDoc(collection(db, 'chatReports'), {
+    reporterEmail: chatMe(),
+    reporterRole: chatViewerIsCoach() ? 'provider' : 'client',
+    threadKind: th.kind || 'team',
+    threadId: th.id || th.clientEmail || '',
+    clientEmail: th.clientEmail || '',
+    providerEmail: th.providerEmail || '',
+    reason: reason,
+    details: String(details || '').slice(0, 1000),
+    messages: last,
+    status: 'new',
+    createdAt: new Date().toISOString()
+  });
+}
+
+function chatOpenReport() {
+  chatOverlay(function (box, close) {
+    const h = document.createElement('h3'); h.textContent = t('chat_report_title');
+    const lbl = document.createElement('label'); lbl.className = 'field-label'; lbl.textContent = t('chat_report_reason');
+    const sel = document.createElement('select');
+    ['abuse', 'spam', 'inappropriate', 'other'].forEach(function (k) {
+      const o = document.createElement('option'); o.value = k; o.textContent = t('chat_report_r_' + k); sel.appendChild(o);
+    });
+    const ta = document.createElement('textarea'); ta.rows = 3; ta.placeholder = t('chat_report_details_ph'); ta.maxLength = 1000;
+    const hint = document.createElement('p'); hint.className = 'hint-text'; hint.textContent = t('chat_report_hint');
+    const msg = document.createElement('p'); msg.className = 'message';
+    const send = document.createElement('button'); send.type = 'button'; send.textContent = t('chat_report_send');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('chat_cancel');
+    box.append(h, lbl, sel, ta, hint, msg, send, cancel);
+    cancel.addEventListener('click', close);
+    send.addEventListener('click', async function () {
+      send.disabled = true;
+      try {
+        await chatSendReport(sel.value, ta.value);
+        msg.textContent = t('chat_report_sent');
+        setTimeout(close, 1400);
+      } catch (error) {
+        send.disabled = false;
+        msg.textContent = chatReportErrText(error);
+      }
+    });
+  });
+}
+
+function chatOpenMenu() {
+  if (!chatThread) return;
+  chatOverlay(function (box, close) {
+    const rep = document.createElement('button'); rep.type = 'button'; rep.className = 'secondary'; rep.textContent = t('chat_report_btn');
+    const blocked = chatIsBlocked(chatThread);
+    const blk = document.createElement('button'); blk.type = 'button'; blk.className = blocked ? 'secondary' : 'delete'; blk.textContent = t(blocked ? 'chat_unblock_btn' : 'chat_block_btn');
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'link'; cancel.textContent = t('chat_cancel');
+    [rep, blk, cancel].forEach(function (b) { b.style.cssText = 'display:block;width:100%;margin-top:10px'; });
+    rep.style.marginTop = '0';
+    if (!blocked) { blk.className = 'secondary'; blk.style.color = '#ff6b6b'; blk.style.borderColor = 'rgba(255,107,107,.45)'; }
+    cancel.className = 'secondary';
+    box.append(rep, blk, cancel);
+    cancel.addEventListener('click', close);
+    rep.addEventListener('click', function () { close(); chatOpenReport(); });
+    blk.addEventListener('click', function () {
+      chatSetBlocked(chatThread, !blocked);
+      close();
+      chatApplyBlockState();
+      renderChatMessages(chatLastMessages || []);
+      chatMessage.textContent = t(blocked ? 'chat_unblocked_toast' : 'chat_blocked_toast');
+    });
+  });
+}
+document.getElementById('chat-more-btn').addEventListener('click', chatOpenMenu);
+
 async function sendChatMessage() {
   const text = chatInput.value.trim();
   if (!text || !chatThread) return;
@@ -28372,7 +30705,7 @@ async function sendChatMessage() {
   try {
     await chatPost({ text: text }, text);
   } catch (error) {
-    chatMessage.textContent = t('problem') + error.message;
+    chatMessage.textContent = problemText(error);
   }
 }
 
@@ -28382,7 +30715,7 @@ async function sendChatSticker(id) {
   try {
     await chatPost({ sticker: id }, t('chat_sticker_msg'));
   } catch (error) {
-    chatMessage.textContent = t('problem') + error.message;
+    chatMessage.textContent = problemText(error);
   }
 }
 
@@ -28610,12 +30943,18 @@ async function loadChatInbox() {
   loading.className = 'hint-text wa-loading';
   loading.textContent = t('loading');
   chatInboxList.appendChild(loading);
+  chatInboxFailed = false;
   const coach = chatViewerIsCoach();
   document.getElementById('chat-new-btn').classList.toggle('hidden', !coach);
   try {
-    chatInboxRows = coach ? await chatInboxRowsCoach() : await chatInboxRowsClient();
+    /* قراءة القائمة بتفشل أحيانًا أول مرة، وإعادة المحاولة واحدة بتوفر على المدرب
+       إنه يشوف «لا توجد محادثات بعد» وهو عنده محادثات فعلًا */
+    chatInboxRows = await readWithRetry(function () {
+      return coach ? chatInboxRowsCoach() : chatInboxRowsClient();
+    }, 2);
   } catch (error) {
     chatInboxRows = [];
+    chatInboxFailed = true;
   }
   paintChatInbox();
 }
@@ -28665,6 +31004,7 @@ function paintChatInbox() {
     return String(a.name).localeCompare(String(b.name), lang);
   });
 
+  chatInboxEmpty.textContent = (!rows.length && chatInboxFailed) ? t('chat_inbox_failed') : t('chat_inbox_empty');
   chatInboxEmpty.classList.toggle('hidden', rows.length > 0);
   rows.forEach(function (row) { chatInboxList.appendChild(chatInboxItem(row, false)); });
 }
@@ -28802,7 +31142,7 @@ async function loadSubscriptionScreen() {
 
     subscriptionMessage.textContent = '';
   } catch (error) {
-    subscriptionMessage.textContent = t('problem') + error.message;
+    subscriptionMessage.textContent = problemText(error);
   }
 }
 
@@ -28855,7 +31195,7 @@ async function submitProviderPaymentRequest(plan, method, reference, noteText, m
     setStatusMessage(messageEl, t('payment_submitted_msg'), 'success');
     return true;
   } catch (error) {
-    messageEl.textContent = t('problem') + error.message;
+    messageEl.textContent = problemText(error);
     return false;
   }
 }
@@ -28911,7 +31251,7 @@ async function loadProviderSubscriptionScreen() {
 
     providerSubscriptionMessage.textContent = '';
   } catch (error) {
-    providerSubscriptionMessage.textContent = t('problem') + error.message;
+    providerSubscriptionMessage.textContent = problemText(error);
   }
 }
 
@@ -29015,6 +31355,20 @@ document.getElementById('open-admin-panel-btn').addEventListener('click', functi
 const adminLeadsBadge = document.getElementById('admin-leads-badge');
 
 /*
+ * الرقم على زر لوحة التحكم = رسائل التواصل الجديدة + طلبات الانضمام
+ * التي لم يُبتّ فيها بعد
+ */
+var leadsPendingCount = 0;
+function paintAdminBadge() {
+  if (!adminLeadsBadge) return;
+  const total = leadsPendingCount + joinPending.length;
+  adminLeadsBadge.textContent = total ? String(total) : '';
+  adminLeadsBadge.classList.toggle('hidden', !total);
+  renderCoachTiles();
+  if (adminPanelScreen && !adminPanelScreen.classList.contains('hidden')) renderAdminTabs();
+}
+
+/*
  * عداد طلبات التخصص المستنية موافقتك — بيظهر على زرار "المتخصصين"
  * عشان ماتسيبش متخصص مستني أيام من غير ما تاخد بالك
  */
@@ -29051,11 +31405,8 @@ async function refreshLeadsBadge() {
       const data = item.data() || {};
       if (!data.contacted && !data.accepted) pending++;
     });
-    if (pending) {
-      adminLeadsBadge.textContent = pending;
-      adminLeadsBadge.classList.remove('hidden');
-    }
-    renderCoachTiles();
+    leadsPendingCount = pending;
+    paintAdminBadge();
   } catch (error) {
     // مش مشكلة لو فشل العداد — اللوحة نفسها بتعرض الرسايل عادي
   }
@@ -29204,7 +31555,64 @@ if (document.getElementById('daily-report-range-btn')) {
   });
 }
 
+async function loadChatReportsAdmin() {
+  const box = document.getElementById('admin-chat-reports-list');
+  const msg = document.getElementById('admin-chat-reports-msg');
+  if (!box) return;
+  box.innerHTML = '';
+  msg.textContent = '';
+  try {
+    const snap = await getDocs(collection(db, 'chatReports'));
+    const rows = snap.docs.map(function (d) { return { id: d.id, data: d.data() }; });
+    rows.sort(function (a, b) {
+      const na = a.data.status === 'new' ? 0 : 1, nb = b.data.status === 'new' ? 0 : 1;
+      if (na !== nb) return na - nb;
+      return String(b.data.createdAt || '').localeCompare(String(a.data.createdAt || ''));
+    });
+    if (!rows.length) { msg.textContent = t('rep_none'); return; }
+    rows.forEach(function (row) {
+      const r = row.data;
+      const card = document.createElement('div');
+      card.className = 'card';
+      const head = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = t('chat_report_r_' + (r.reason || 'other')) + ' · ' + t(r.status === 'new' ? 'rep_new' : 'rep_reviewed');
+      head.appendChild(strong);
+      const meta = document.createElement('p');
+      meta.className = 'hint-text';
+      meta.textContent = t('rep_from') + ': ' + (r.reporterEmail || '') + ' · ' + t('rep_about') + ': ' + [r.clientEmail, r.providerEmail].filter(Boolean).join(' ↔ ') + ' · ' + String(r.createdAt || '').slice(0, 16).replace('T', ' ');
+      card.append(head, meta);
+      if (r.details) { const d = document.createElement('p'); d.textContent = r.details; card.appendChild(d); }
+      if (Array.isArray(r.messages) && r.messages.length) {
+        const lbl = document.createElement('p'); lbl.className = 'hint-text'; lbl.textContent = t('rep_messages') + ':';
+        const ul = document.createElement('ul');
+        r.messages.forEach(function (m) {
+          const li = document.createElement('li');
+          li.textContent = (m.sender || '') + ': ' + (m.text || '');
+          ul.appendChild(li);
+        });
+        card.append(lbl, ul);
+      }
+      if (r.status === 'new') {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'secondary'; btn.textContent = t('rep_mark_reviewed');
+        btn.addEventListener('click', async function () {
+          btn.disabled = true;
+          try { await updateDoc(doc(db, 'chatReports', row.id), { status: 'reviewed', reviewedAt: new Date().toISOString(), reviewedBy: String((auth.currentUser && auth.currentUser.email) || '') }); loadChatReportsAdmin(); }
+          catch (error) { btn.disabled = false; msg.textContent = chatReportErrText(error); }
+        });
+        card.appendChild(btn);
+      }
+      box.appendChild(card);
+    });
+  } catch (error) {
+    msg.textContent = chatReportErrText(error);
+  }
+}
+
 async function loadAdminPanel() {
+  loadChatReportsAdmin();
+  loadAdminComplaints();
   loadDailyReport();
   loadSocialAdmin();
   loadChalAdmin();
@@ -29258,7 +31666,7 @@ document.getElementById('refresh-public-stats-btn').addEventListener('click', as
     }, { merge: true });
     setStatusMessage(publicStatsMessage, t('public_stats_updated'), 'success');
   } catch (error) {
-    publicStatsMessage.textContent = t('problem') + error.message;
+    publicStatsMessage.textContent = problemText(error);
   }
 });
 
@@ -29392,7 +31800,7 @@ document.getElementById('save-welcome-btn').addEventListener('click', async func
     welcomeSettings = publicPart;
     setStatusMessage(message, t('saved'), 'success');
   } catch (error) {
-    message.textContent = t('problem') + error.message;
+    message.textContent = problemText(error);
   }
 });
 
@@ -29407,7 +31815,7 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
     setStatusMessage(settingsMessage, t('saved'), 'success');
     await fetchPaymentSettings();
   } catch (error) {
-    settingsMessage.textContent = t('problem') + error.message;
+    settingsMessage.textContent = problemText(error);
   }
 });
 
@@ -29526,7 +31934,7 @@ async function renderAdminPlansList() {
         }, { merge: true });
         setStatusMessage(rowMessage, t('saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29536,7 +31944,7 @@ async function renderAdminPlansList() {
         await deleteDoc(doc(db, 'plans', plan.id));
         renderAdminPlansList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29574,7 +31982,7 @@ document.getElementById('add-plan-btn').addEventListener('click', async function
     setStatusMessage(plansAdminMessage, t('saved'), 'success');
     renderAdminPlansList();
   } catch (error) {
-    plansAdminMessage.textContent = t('problem') + error.message;
+    plansAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -29702,7 +32110,7 @@ async function renderAdminProviderPlansList() {
         }, { merge: true });
         setStatusMessage(rowMessage, t('provider_plan_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29712,7 +32120,7 @@ async function renderAdminProviderPlansList() {
         await deleteDoc(doc(db, 'providerPlans', plan.id));
         renderAdminProviderPlansList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29751,7 +32159,7 @@ document.getElementById('add-provider-plan-btn').addEventListener('click', async
     setStatusMessage(providerPlansAdminMessage, t('provider_plan_saved'), 'success');
     renderAdminProviderPlansList();
   } catch (error) {
-    providerPlansAdminMessage.textContent = t('problem') + error.message;
+    providerPlansAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -29837,7 +32245,7 @@ async function renderAdminPaymentsList() {
         setStatusMessage(rowMessage, t('payment_approved_msg'), 'success');
         renderAdminPaymentsList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29850,7 +32258,7 @@ async function renderAdminPaymentsList() {
         setStatusMessage(rowMessage, t('payment_rejected_admin_msg'), 'success');
         renderAdminPaymentsList();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -29890,7 +32298,7 @@ document.getElementById('access-lookup-btn').addEventListener('click', async fun
     accessMessage.textContent = '';
     renderAccessResultBox(email, collectionName, data);
   } catch (error) {
-    accessMessage.textContent = t('problem') + error.message;
+    accessMessage.textContent = problemText(error);
   }
 });
 
@@ -29958,7 +32366,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 
@@ -29973,7 +32381,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 
@@ -29988,7 +32396,7 @@ function renderAccessResultBox(email, collectionName, data) {
       const freshDoc = await getDoc(doc(db, collectionName, email));
       renderAccessResultBox(email, collectionName, freshDoc.data());
     } catch (error) {
-      accessMessage.textContent = t('problem') + error.message;
+      accessMessage.textContent = problemText(error);
     }
   });
 }
@@ -30012,6 +32420,9 @@ async function adminWipeAccount(email) {
   for (const n of names) {
     try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { failed++; }
   }
+  /* صور التأهيل: لو القاعدة لسه ماتنشرتش القراءة بتترفض والمستند أصلًا مايقدرش يكون اتكتب — ده مش فشل */
+  try { const sn = await getDoc(doc(db, 'rehabPhotos', email)); if (sn.exists()) await kill(doc(db, 'rehabPhotos', email)); }
+  catch (e) { if (!(e && e.code === 'permission-denied')) failed++; }
   return failed;
 }
 
@@ -30084,7 +32495,7 @@ async function renderRoleManageBox(email) {
           isMedical: specialtiesHaveFlag(specs, 'medical')
         }, { merge: true });
         refresh();
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
   } else {
     const down = mkBtn(ar ? 'رجّعه عميل' : 'Make client again');
@@ -30100,7 +32511,7 @@ async function renderRoleManageBox(email) {
         await deleteDoc(doc(db, 'providers', email));
         try { await deleteDoc(doc(db, 'providerPublic', email)); } catch (e) { /* عادي */ }
         refresh();
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
   }
 
@@ -30130,7 +32541,7 @@ async function renderRoleManageBox(email) {
         accessMessage.textContent = failed
           ? (ar ? 'حُذف الحساب، لكن ' + failed + ' عنصر (مثل سجل الطعام والنشاط) يحتاج إلى حذف يدوي من Firebase.' : 'Deleted; ' + failed + ' items need manual cleanup in Firebase.')
           : (ar ? 'حُذف الحساب وبياناته.' : 'Account deleted.');
-      } catch (error) { msg.textContent = t('problem') + error.message; }
+      } catch (error) { msg.textContent = problemText(error); }
     });
     delWrap.append(warn, inp, go);
   });
@@ -30275,7 +32686,7 @@ async function saveMedArticle(status) {
     resetMedForm();
     loadMedLibrary();
   } catch (error) {
-    medLibraryMessage.textContent = t('problem') + error.message;
+    medLibraryMessage.textContent = problemText(error);
   }
 }
 
@@ -30398,7 +32809,7 @@ function renderMedLibraryList() {
           if (bd) { bd.className = 'ml-badge ml-st-' + statusSelect.value; bd.textContent = medStatusName(statusSelect.value); }
           setStatusMessage(medLibraryMessage, t('status_update_saved'), 'success');
         } catch (error) {
-          medLibraryMessage.textContent = t('problem') + error.message;
+          medLibraryMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -30434,7 +32845,7 @@ async function loadMedLibrary() {
     medLibraryMessage.textContent = '';
   } catch (error) {
     medLibraryItems = [];
-    medLibraryMessage.textContent = t('problem') + error.message;
+    medLibraryMessage.textContent = problemText(error);
   }
   renderMedLibraryList();
 }
@@ -30511,7 +32922,7 @@ document.getElementById('seed-medlib-btn').addEventListener('click', async funct
     }
     clientsMessage.textContent = fill('seed_done', { n: added });
   } catch (error) {
-    clientsMessage.textContent = t('problem') + error.message;
+    clientsMessage.textContent = problemText(error);
   }
 });
 
@@ -30661,7 +33072,7 @@ async function loadTeamPicker(prefillTeam) {
     teamMessage.textContent = '';
     renderTeamPicker();
   } catch (error) {
-    teamMessage.textContent = t('problem') + error.message;
+    teamMessage.textContent = problemText(error);
   }
 }
 
@@ -30974,7 +33385,7 @@ document.getElementById('team-save-btn').addEventListener('click', async functio
     showScreen(clientScreen);
     loadClient(teamEditEmail);
   } catch (error) {
-    teamMessage.textContent = t('problem') + error.message;
+    teamMessage.textContent = problemText(error);
   }
 });
 
@@ -31111,37 +33522,146 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   injuryMessage.textContent = t('saving');
   try {
-    const id = 'injury_' + Date.now();
-    let staff = await injuryStaffFor(clientEmail);
-    if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
-    await setDoc(doc(db, 'injuryReports', id), {
-      clientEmail: clientEmail,
-      clientName: clientName,
-      staff: staff,
-      squadId: injurySquadCtx ? injurySquadCtx.id : '',
-      squadName: injurySquadCtx ? injurySquadCtx.name : '',
-      bodyParts: selectedInjuryParts.slice(),
-      description: injuryDesc.value.trim(),
-      scan: injuryScanImage,
-      files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
-      status: 'requested',
-      createdAt: new Date().toISOString()
-    });
+    const reportedParts = await writeInjuryReport(selectedInjuryParts, injuryDesc.value.trim());
     setStatusMessage(injuryMessage, t('injury_saved'), 'success');
-    const reportedParts = selectedInjuryParts.slice();
-    notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
-      target: 'client', about: clientEmail, aboutName: clientName || '',
-      params: function () {
-        return { name: clientName || clientEmail, parts: reportedParts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
-      }
-    });
+    notifyInjuryReport(reportedParts);
     resetInjuryForm();
     if (injuryFilesPicker) injuryFilesPicker.reset();
     loadInjuryHistory();
   } catch (error) {
-    injuryMessage.textContent = t('problem') + error.message;
+    injuryMessage.textContent = problemText(error);
   }
 });
+
+/* ---------------------------- خريطة الإصابة على الجسم (من v6) ----------------------------
+   الخريطة التفاعلية في injury-map/ وبتقرا نفس ملفات muscle-map. بتاخد مكان خريطة
+   شاشة الإصابة بس؛ رفع الأشعة والمرفقات والسجل والتوجيه للفريق فاضلين زي ما هم.
+   الخريطة القديمة فاضلة في الصفحة مخفية عشان المستمعين المربوطين بيها يفضلوا شغالين،
+   ولو مجلد الخريطة مش موجود النموذج القديم بيشتغل عادي. */
+var injuryMapInstance = null;
+var injuryMapPending = null;
+var injuryMapModule = null;
+var injuryMapLang = '';
+
+function injuryMapSex() {
+  const g = String((clientRecord && clientRecord.gender) || '').toLowerCase();
+  return (g === 'female' || g === 'f') ? 'female' : 'male';
+}
+
+function injuryMapHost() {
+  let host = document.getElementById('injury-map-root');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'injury-map-root';
+    injuryScreen.insertBefore(host, injuryScreen.firstChild);
+  }
+  return host;
+}
+
+function injuryMapCss() {
+  if (document.getElementById('injury-map-css')) return;
+  const link = document.createElement('link');
+  link.id = 'injury-map-css';
+  link.rel = 'stylesheet';
+  link.href = 'injury-map/injury-map.css';
+  document.head.appendChild(link);
+}
+
+function injuryMapHideLegacy() {
+  ['.body-maps', '#injury-parts-chips', '#injury-desc', '#injury-submit-btn', '#injury-back-btn', 'h2[data-t="injury_title"]', 'p.or', 'label[data-t="injury_desc_label"]'].forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      node.hidden = true;
+      node.style.display = 'none';
+    });
+  });
+}
+
+function injuryMapBack() {
+  const backToSquad = !!injurySquadCtx;
+  injurySquadCtx = null;
+  showScreen(backToSquad ? sqScreen() : clientScreen);
+}
+
+function notifyInjuryReport(parts) {
+  notify(teamEmailsOf(clientRecord).concat(injurySquadCtx ? injurySquadCtx.staff : []).filter(function (e, i, all) { return e && all.indexOf(e) === i; }), 'injury_new', {
+    target: 'client', about: clientEmail, aboutName: clientName || '',
+    params: function () {
+      return { name: clientName || clientEmail, parts: parts.map(bodyPartName).join(lang === 'ar' ? '، ' : ', ') };
+    }
+  });
+}
+
+async function writeInjuryReport(parts, description, extra) {
+  const id = 'injury_' + Date.now();
+  let staff = await injuryStaffFor(clientEmail);
+  if (injurySquadCtx) staff = staff.concat(injurySquadCtx.staff).filter(function (e, i, all) { return e && all.indexOf(e) === i; }).sort();
+  await setDoc(doc(db, 'injuryReports', id), Object.assign({
+    clientEmail: clientEmail,
+    clientName: clientName,
+    staff: staff,
+    squadId: injurySquadCtx ? injurySquadCtx.id : '',
+    squadName: injurySquadCtx ? injurySquadCtx.name : '',
+    bodyParts: parts.slice(),
+    description: description,
+    scan: injuryScanImage,
+    files: injuryFilesPicker ? injuryFilesPicker.refs() : [],
+    status: 'requested',
+    createdAt: new Date().toISOString()
+  }, extra || {}));
+  return parts.slice();
+}
+
+async function injuryMapSubmit(report) {
+  const parts = ((report && report.bodyParts) || []).slice();
+  const description = [report.summary, report.note].filter(Boolean).join('\n');
+  await writeInjuryReport(parts, description, {
+    injuryMap: {
+      regions: report.regions || [],
+      place: report.place || '',
+      placeLabel: report.placeLabel || {},
+      answers: report.answers || {},
+      summary: report.summary || '',
+      note: report.note || '',
+      clinicalDecision: null
+    }
+  });
+  notifyInjuryReport(parts);
+  resetInjuryForm();
+  if (injuryFilesPicker) injuryFilesPicker.reset();
+  loadInjuryHistory();
+}
+
+async function injuryMapLoad() {
+  let mod = injuryMapModule;
+  if (!mod) {
+    try { mod = await import('./injury-map/injury-map.js'); }
+    catch (error) { return; }
+    injuryMapModule = mod;
+  }
+  injuryMapCss();
+  injuryMapHideLegacy();
+  injuryMapLang = lang;
+  injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
+    lang: lang,
+    sex: injuryMapSex(),
+    onBack: injuryMapBack,
+    onSubmit: injuryMapSubmit
+  });
+  /* الخريطة ليها كارت خاص بيها، فنشيل كارت الشاشة عشان ما يبقاش كارت جوه كارت
+     وعشان قاعدة .card button ما تغيّرش شكل أزرارها */
+  if (injuryMapInstance) { injuryScreen.classList.remove('card'); injuryScreen.classList.add('inj-screen'); }
+}
+
+async function injuryMapAttach() {
+  if (injuryMapInstance && injuryMapLang !== lang) {
+    injuryMapInstance.close();
+    injuryMapInstance = null;
+  }
+  if (injuryMapInstance) { injuryMapInstance.open(); return; }
+  if (injuryMapPending) return injuryMapPending;
+  injuryMapPending = injuryMapLoad();
+  try { await injuryMapPending; } finally { injuryMapPending = null; }
+}
 
 /* بلاغ إصابة من جوه فريق (سكواد): بيوصل للمدرب الرئيسي والجهاز الفني للفريق كمان */
 let injurySquadCtx = null;
@@ -31267,7 +33787,7 @@ async function loadCoachInjuryReports() {
           setStatusMessage(coachInjuriesMessage, t('status_update_saved'), 'success');
           refreshInjuryBadge(currentClient);
         } catch (error) {
-          coachInjuriesMessage.textContent = t('problem') + error.message;
+          coachInjuriesMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -31276,7 +33796,7 @@ async function loadCoachInjuryReports() {
       coachInjuriesList.appendChild(item);
     });
   } catch (error) {
-    coachInjuriesMessage.textContent = t('problem') + error.message;
+    coachInjuriesMessage.textContent = problemText(error);
   }
 }
 
@@ -31401,7 +33921,7 @@ async function loadProviderBookings() {
           item.className = 'booking-card status-' + statusSelect.value;
           setStatusMessage(bookingsMessage, t('status_update_saved'), 'success');
         } catch (error) {
-          bookingsMessage.textContent = t('problem') + error.message;
+          bookingsMessage.textContent = problemText(error);
         }
       });
       statusRow.appendChild(statusSelect);
@@ -31410,7 +33930,7 @@ async function loadProviderBookings() {
       bookingsList.appendChild(item);
     });
   } catch (error) {
-    bookingsMessage.textContent = t('problem') + error.message;
+    bookingsMessage.textContent = problemText(error);
   }
 }
 
@@ -31641,7 +34161,7 @@ function buildSlotsPanel() {
       timeInput.value = '';
       loadProviderSlots();
     } catch (error) {
-      msg.textContent = t('problem') + error.message;
+      msg.textContent = problemText(error);
     }
     addBtn.disabled = false;
   });
@@ -31683,14 +34203,14 @@ async function loadProviderSlots() {
         del.addEventListener('click', async function () {
           if (!window.confirm(t('slot_delete_confirm'))) return;
           try { await deleteDoc(doc(db, 'slots', slot.id)); item.remove(); }
-          catch (error) { window.alert(t('problem') + error.message); }
+          catch (error) { window.alert(problemText(error)); }
         });
         item.appendChild(del);
       }
       list.appendChild(item);
     });
   } catch (error) {
-    list.innerHTML = '<p class="message">' + t('problem') + error.message + '</p>';
+    list.innerHTML = '<p class="message">' + problemText(error) + '</p>';
   }
 }
 
@@ -32074,7 +34594,7 @@ async function loadTeamView() {
           }, { merge: true });
           message.textContent = t('review_saved');
         } catch (error) {
-          message.textContent = t('problem') + error.message;
+          message.textContent = problemText(error);
         }
       });
 
@@ -32158,7 +34678,7 @@ async function loadTeamView() {
             });
             noteInput.value = '';
           } catch (error) {
-            bookingMessage.textContent = t('problem') + error.message;
+            bookingMessage.textContent = problemText(error);
           }
         });
 
@@ -32168,7 +34688,7 @@ async function loadTeamView() {
       teamViewList.appendChild(card);
     });
   } catch (error) {
-    teamViewList.innerHTML = '<p class="message">' + t('problem') + error.message + '</p>';
+    teamViewList.innerHTML = '<p class="message">' + problemText(error) + '</p>';
   }
 }
 
@@ -32540,6 +35060,7 @@ const PROGRESS_PANELS = {
   appt: document.getElementById('progress-appt'),
   photos: document.getElementById('progress-photos'),
   watch: document.getElementById('progress-watch'),
+  sessions: document.getElementById('progress-sessions'),
   tests: document.getElementById('progress-tests')
 };
 const PROGRESS_TABS = {
@@ -32548,6 +35069,7 @@ const PROGRESS_TABS = {
   appt: document.getElementById('pgtab-appt'),
   photos: document.getElementById('pgtab-photos'),
   watch: document.getElementById('pgtab-watch'),
+  sessions: document.getElementById('pgtab-sessions'),
   tests: document.getElementById('pgtab-tests')
 };
 
@@ -32597,6 +35119,105 @@ const apptCurrent = document.getElementById('appt-current');
 let inbodyEntries = [];
 let checkinEntries = [];
 let progressAppointment = null;
+let progressSessions = [];
+
+/* ---------- سجل الجلسات في شاشة المتابعة (من v6) ---------- */
+function sessionStatText(row) {
+  const parts = [];
+  if (row.dur) parts.push(t('sess_duration') + ': ' + formatClock(row.dur));
+  if (row.vol) parts.push(t('sess_volume') + ': ' + Math.round(row.vol).toLocaleString('en-US') + ' ' + (lang === 'ar' ? 'كجم' : 'kg'));
+  parts.push((Number(row.sets) || 0) + ' ' + t('sess_sets'));
+  return parts.join(' · ');
+}
+
+function sessionPainText(pain) {
+  if (!pain) return '';
+  const key = sessMuscleKey(pain.area);
+  const name = (MUSCLES[key] && (lang === 'en' ? MUSCLES[key].en : MUSCLES[key].ar)) || pain.area || '';
+  return t('sess_pain') + ': ' + (Number(pain.level) || 0) + '/10' + (name ? ' · ' + name : '') + (pain.note ? ' · ' + pain.note : '');
+}
+
+function renderSessionsPanel() {
+  const box = document.getElementById('progress-sessions');
+  if (!box) return;
+  box.innerHTML = '';
+  const intro = document.createElement('div');
+  intro.className = 'add-box';
+  const h = document.createElement('h3');
+  h.textContent = t('sess_title');
+  const hint = document.createElement('p');
+  hint.className = 'hint-text';
+  hint.textContent = t('sess_hint');
+  intro.append(h, hint);
+  box.appendChild(intro);
+
+  if (!progressSessions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'hint-text';
+    empty.textContent = t('sess_empty');
+    box.appendChild(empty);
+    return;
+  }
+
+  const canNote = progressTargetEmail !== clientEmail || !clientEmail;
+  progressSessions.slice(0, 20).forEach(function (row) {
+    const card = document.createElement('div');
+    card.className = 'add-box';
+    const title = document.createElement('h3');
+    title.textContent = row.date + (row.title ? ' — ' + row.title : '');
+    const stats = document.createElement('p');
+    stats.className = 'hint-text';
+    stats.textContent = sessionStatText(row);
+    card.append(title, stats);
+
+    if (row.pain) {
+      const pain = document.createElement('p');
+      pain.className = 'message error';
+      pain.textContent = sessionPainText(row.pain);
+      card.appendChild(pain);
+    }
+
+    if (!canNote) {
+      if (row.note) {
+        const n = document.createElement('p');
+        n.className = 'hint-text';
+        n.textContent = row.note;
+        card.appendChild(n);
+      }
+      box.appendChild(card);
+      return;
+    }
+    const note = document.createElement('textarea');
+    note.rows = 2;
+    note.placeholder = t('sess_note_ph');
+    note.value = row.note || '';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'secondary';
+    save.textContent = t('sess_note_save');
+    const msg = document.createElement('p');
+    msg.className = 'message';
+    save.addEventListener('click', async function () {
+      save.disabled = true;
+      try {
+        await saveSessionNote(row.id, note.value);
+        setStatusMessage(msg, t('sess_note_saved'), 'success');
+      } catch (error) {
+        msg.textContent = t('problem') + ((error && error.message) || '');
+      }
+      save.disabled = false;
+    });
+    card.append(note, save, msg);
+    box.appendChild(card);
+  });
+}
+
+async function saveSessionNote(id, text) {
+  const next = patchSession(progressSessions, id, { note: String(text || '').trim().slice(0, 500) });
+  await setDoc(doc(db, 'progress', progressTargetEmail), { sessions: next }, { merge: true });
+  progressSessions = next;
+  if (progressTargetEmail === clientEmail) clientSessions = next;
+}
 let ibPickedImage = '';
 
 const CI_PERIODS = [
@@ -32692,6 +35313,13 @@ async function loadProgressData() {
     checkinEntries = [];
   }
   renderCheckinList();
+  try {
+    const sessDoc = await getDoc(doc(db, 'progress', progressTargetEmail));
+    progressSessions = (sessDoc.exists() && Array.isArray(sessDoc.data().sessions)) ? sessDoc.data().sessions : [];
+  } catch (error) {
+    progressSessions = [];
+  }
+  renderSessionsPanel();
   loadProgressPhotos();
   loadWearables();
   loadTestResults(progressTargetEmail);
@@ -32823,7 +35451,7 @@ document.getElementById('ib-add-btn').addEventListener('click', async function (
     ibAnalyzeEntry(entry.id);
   } catch (error) {
     inbodyEntries.pop();
-    ibMessage.textContent = t('problem') + error.message;
+    ibMessage.textContent = problemText(error);
   }
 });
 
@@ -32889,7 +35517,7 @@ function renderInbodyList() {
         }
       } catch (error) {
         inbodyEntries = backup;
-        ibMessage.textContent = t('problem') + error.message;
+        ibMessage.textContent = problemText(error);
       }
     });
     top.appendChild(remove);
@@ -33001,7 +35629,7 @@ document.getElementById('ci-add-btn').addEventListener('click', async function (
     setStatusMessage(ciMessage, t('checkin_saved_msg'), 'success');
   } catch (error) {
     checkinEntries.pop();
-    ciMessage.textContent = t('problem') + error.message;
+    ciMessage.textContent = problemText(error);
   }
 });
 
@@ -33042,7 +35670,7 @@ function renderCheckinList() {
         renderCheckinList();
       } catch (error) {
         checkinEntries = backup;
-        ciMessage.textContent = t('problem') + error.message;
+        ciMessage.textContent = problemText(error);
       }
     });
     top.appendChild(remove);
@@ -33124,7 +35752,7 @@ document.getElementById('appt-save-btn').addEventListener('click', async functio
     setStatusMessage(apptMessage, t('appt_saved_msg'), 'success');
   } catch (error) {
     progressAppointment = previous;
-    apptMessage.textContent = t('problem') + error.message;
+    apptMessage.textContent = problemText(error);
   }
 });
 
@@ -33141,7 +35769,7 @@ document.getElementById('appt-clear-btn').addEventListener('click', async functi
     setStatusMessage(apptMessage, t('appt_cleared_msg'), 'success');
   } catch (error) {
     progressAppointment = previous;
-    apptMessage.textContent = t('problem') + error.message;
+    apptMessage.textContent = problemText(error);
   }
 });
 
@@ -33157,6 +35785,45 @@ function storeCategoryName(key) {
 
 // تصنيفات تظهر في فلتر المتجر فقط (منتجات الشركات قد تكون اشتراكًا أو غيره)
 const STORE_FILTER_CATEGORIES = STORE_CATEGORIES.concat(['membership', 'other']);
+
+// أغلفة أقسام المتجر بأسلوب ADAM (media-adam/store)
+const STORE_COVERS = {
+  supplements: 'media-adam/store/supplements.webp',
+  clothing: 'media-adam/store/clothing.webp',
+  membership: 'media-adam/store/membership.webp'
+};
+
+function renderStoreCovers() {
+  let row = document.getElementById('store-covers');
+  if (!row) {
+    row = document.createElement('div');
+    row.id = 'store-covers';
+    row.className = 'store-covers';
+    storeGrid.parentNode.insertBefore(row, storeGrid);
+  }
+  const active = storeCategoryFilter.value;
+  row.innerHTML = '';
+  Object.keys(STORE_COVERS).forEach(function (key) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'store-cover' + (active === key ? ' on' : '');
+    tile.setAttribute('aria-pressed', active === key ? 'true' : 'false');
+    const img = document.createElement('img');
+    img.src = STORE_COVERS[key];
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const label = document.createElement('span');
+    label.textContent = storeCategoryName(key);
+    tile.appendChild(img);
+    tile.appendChild(label);
+    tile.addEventListener('click', function () {
+      storeCategoryFilter.value = storeCategoryFilter.value === key ? '' : key;
+      renderStoreGrid();
+    });
+    row.appendChild(tile);
+  });
+}
 
 function storeProductName(product) {
   return (lang === 'ar' ? product.nameAr : product.nameEn) || product.nameAr || product.nameEn || '';
@@ -33230,12 +35897,15 @@ function renderStoreGrid() {
 
   storeGrid.innerHTML = '';
   storeEmptyMsg.classList.toggle('hidden', matches.length > 0);
+  renderStoreCovers();
 
   matches.forEach(function (product) {
     const card = document.createElement('div');
     card.className = 'ex-card';
 
-    const imageUrl = product.fromCompany ? safeHttps(product.imageUrl) : product.imageUrl;
+    const ownImage = product.fromCompany ? safeHttps(product.imageUrl) : product.imageUrl;
+    // منتج بلا صورة: يأخذ غلاف قسمه إن وُجد
+    const imageUrl = ownImage || STORE_COVERS[product.category] || '';
     if (imageUrl) {
       const shot = document.createElement('div');
       shot.className = 'ex-shot';
@@ -33243,7 +35913,7 @@ function renderStoreGrid() {
       image.src = imageUrl;
       image.alt = '';
       image.loading = 'lazy';
-      if (product.fromCompany) image.referrerPolicy = 'no-referrer';
+      if (product.fromCompany && ownImage) image.referrerPolicy = 'no-referrer';
       shot.appendChild(image);
       card.appendChild(shot);
     }
@@ -33434,7 +36104,7 @@ document.getElementById('store-submit-order-btn').addEventListener('click', asyn
     renderCart();
     await loadMyStoreOrders();
   } catch (error) {
-    storeOrderMessage.textContent = t('problem') + error.message;
+    storeOrderMessage.textContent = problemText(error);
   }
 });
 
@@ -33636,7 +36306,7 @@ async function loadStoreProductsAdmin() {
         storeProductsLoaded = false;
         setStatusMessage(rowMessage, t('product_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -33647,7 +36317,7 @@ async function loadStoreProductsAdmin() {
         storeProductsLoaded = false;
         loadStoreProductsAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -33687,7 +36357,7 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
     storeProductsLoaded = false;
     loadStoreProductsAdmin();
   } catch (error) {
-    productAdminMessage.textContent = t('problem') + error.message;
+    productAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -33706,7 +36376,7 @@ function storeOrderAdminStatusButtons(order, container, rowMessage) {
         setStatusMessage(rowMessage, t('saved'), 'success');
         loadStoreOrdersAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
     container.appendChild(btn);
@@ -33928,7 +36598,7 @@ async function loadStoriesAdmin() {
         await updateDoc(doc(db, 'successStories', story.id), { active: activeCheckbox.checked });
         setStatusMessage(rowMessage, t('story_saved'), 'success');
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -33938,7 +36608,7 @@ async function loadStoriesAdmin() {
         await deleteDoc(doc(db, 'successStories', story.id));
         loadStoriesAdmin();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -33970,7 +36640,7 @@ document.getElementById('add-story-btn').addEventListener('click', async functio
     clearPickedStoryImage('after');
     loadStoriesAdmin();
   } catch (error) {
-    storyAdminMessage.textContent = t('problem') + error.message;
+    storyAdminMessage.textContent = problemText(error);
   }
 });
 
@@ -34080,7 +36750,7 @@ async function loadLeadsAdmin() {
         setStatusMessage(rowMessage, t('saved'), 'success');
         refreshLeadsBadge();
       } catch (error) {
-        rowMessage.textContent = t('problem') + error.message;
+        rowMessage.textContent = problemText(error);
       }
     });
 
@@ -34126,7 +36796,7 @@ async function loadLeadsAdmin() {
           acceptBtn.textContent = t('lead_accepted_btn');
           refreshLeadsBadge();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
       card.appendChild(acceptBtn);
@@ -34256,7 +36926,7 @@ async function loadProviderApplicationsAdmin() {
           setStatusMessage(rowMessage, t('provider_app_approved_msg'), 'success');
           await loadProviderApplicationsAdmin();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
 
@@ -34266,7 +36936,7 @@ async function loadProviderApplicationsAdmin() {
           await updateDoc(doc(db, 'providerApplications', app.id), { status: 'rejected' });
           await loadProviderApplicationsAdmin();
         } catch (error) {
-          rowMessage.textContent = t('problem') + error.message;
+          rowMessage.textContent = problemText(error);
         }
       });
 
@@ -34703,7 +37373,79 @@ function notifyNewTeamMembers(before, after) {
 /* ---------- الجرس ---------- */
 
 function notifUnreadCount() {
-  return (notifItems || []).filter(function (item) { return !item.read; }).length;
+  return allNotifItems().filter(function (item) { return !item.read; }).length;
+}
+
+/* ---------- طلبات الانضمام في الجرس (للمدير فقط) ----------
+ * الزائر الذي يرسل الطلب لا يملك حسابًا، فلا يستطيع كتابة إشعار.
+ * لذلك يراقب حساب المدير طلبات الانضمام بنفسه، ويعرض كل طلب لم
+ * يُبتّ فيه كإشعار في الجرس حتى يوافق عليه أو يرفضه. حالة "مقروء"
+ * تُحفظ على هذا الجهاز فقط.
+ */
+var JOIN_SEEN_KEY = 'adam-join-seen';
+var joinPending = [];
+var joinUnsub = null;
+
+function joinSeenList() {
+  try { return JSON.parse(localStorage.getItem(JOIN_SEEN_KEY) || '[]') || []; } catch (e) { return []; }
+}
+
+function joinMarkSeen(appId) {
+  const list = joinSeenList();
+  if (list.indexOf(appId) !== -1) return;
+  list.push(appId);
+  try { localStorage.setItem(JOIN_SEEN_KEY, JSON.stringify(list.slice(-200))); } catch (e) { /* تجاهل */ }
+}
+
+function joinNotifItems() {
+  const seen = joinSeenList();
+  return joinPending.map(function (app) {
+    const name = String(app.name || app.email || '').slice(0, 60);
+    const text = {};
+    ['ar', 'en'].forEach(function (code) {
+      text[code] = withLang(code, function () {
+        return { t: t('notif_join_t'), b: notifClip(fill('notif_join_b', { name: name }), 160) };
+      });
+    });
+    return {
+      id: 'join_' + app.id, joinId: app.id, local: true, type: 'join_request',
+      target: 'join_admin', text: text, createdAt: app.createdAt || '',
+      read: seen.indexOf(app.id) !== -1
+    };
+  });
+}
+
+function allNotifItems() {
+  const extra = isFullAdminAccount() ? joinNotifItems() : [];
+  if (!extra.length) return notifItems || [];
+  return (notifItems || []).concat(extra).sort(function (a, b) {
+    return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+}
+
+function startJoinWatch() {
+  if (joinUnsub || !isFullAdminAccount()) return;
+  try {
+    joinUnsub = onSnapshot(collection(db, 'providerApplications'), function (snapshot) {
+      joinPending = snapshot.docs
+        .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+        .filter(function (app) { return app.status !== 'approved' && app.status !== 'rejected'; });
+      paintAdminBadge();
+      paintNotifBell();
+      const screen = document.getElementById('notif-screen');
+      if (screen && !screen.classList.contains('hidden')) renderNotifList();
+    }, function () { joinUnsub = null; });
+  } catch (error) {
+    joinUnsub = null;
+  }
+}
+
+function stopJoinWatch() {
+  if (joinUnsub) {
+    try { joinUnsub(); } catch (e) { /* تجاهل */ }
+  }
+  joinUnsub = null;
+  joinPending = [];
 }
 
 function paintNotifBell(screen) {
@@ -34765,6 +37507,7 @@ function stopNotifListener() {
   notifFor = '';
   notifItems = [];
   notifCleaned = false;
+  stopJoinWatch();
   paintNotifBell();
 }
 
@@ -34790,7 +37533,7 @@ var NOTIF_ICONS = {
   clearance_client: 'shield', clearance_team: 'shield',
   injury_new: 'injury', injury_status: 'injury',
   booking_new: 'classes', booking_status: 'classes',
-  team_joined: 'team',
+  team_joined: 'team', join_request: 'clients',
   squad_joined: 'team', squad_session: 'training', squad_staff: 'team', squad_note: 'chat', squad_suggest: 'consult', squad_decided: 'consult',
   lib_pending: 'medlib', lib_approved: 'medlib', lib_rejected: 'medlib', test_result: 'progress'
 };
@@ -34815,7 +37558,7 @@ function renderNotifList() {
   const list = document.getElementById('notif-list');
   if (!list) return;
   list.innerHTML = '';
-  const items = notifItems || [];
+  const items = allNotifItems();
   document.getElementById('notif-empty').classList.toggle('hidden', items.length > 0);
   document.getElementById('notif-mark-all').classList.toggle('hidden', !notifUnreadCount());
 
@@ -34862,6 +37605,7 @@ function renderNotifList() {
 function markNotifRead(item) {
   if (!item || item.read) return;
   item.read = true;
+  if (item.local) { joinMarkSeen(item.joinId); return; }
   updateDoc(doc(db, 'notifications', item.id), { read: true }).catch(function () {});
 }
 
@@ -34874,6 +37618,18 @@ function openNotif(item) {
 /* كل إشعار بيفتح المكان اللي يخصّه على طول */
 function goToNotifTarget(item) {
   const target = item.target || '';
+  if (target === 'join_admin' && isFullAdminAccount()) {
+    document.getElementById('open-admin-panel-btn').click();
+    showAdminSection('admin_provider_apps_title');
+    loadProviderApplicationsAdmin();
+    return;
+  }
+  if (target === 'complaints_admin' && isFullAdminAccount()) {
+    document.getElementById('open-admin-panel-btn').click();
+    showAdminSection('admin_complaints_title');
+    loadAdminComplaints();
+    return;
+  }
   try {
     if (currentProviderEmail) {
       if (target === 'chat' && item.about) { openChatTeam(item.about, chatInboxScreen, item.aboutName); return; }
@@ -34894,6 +37650,7 @@ function goToNotifTarget(item) {
     if (target === 'squad' && item.about) { openSquad(item.about, clientScreen); return; }
     if (target === 'injury') { document.getElementById('report-injury-btn').click(); return; }
     if (target === 'consult') { setClientMode('consult'); return; }
+    if (target === 'complaints') { openComplaintsScreen(); return; }
     if (target === 'training' || target === 'nutrition' || target === 'rehab' || target === 'physio') { goClientMode(target); return; }
     goClientMode('home');
     if (target === 'friends') { socTab = 'friends'; socLoad().then(openSocSheet); }
@@ -34922,7 +37679,7 @@ document.getElementById('notif-back-btn').addEventListener('click', function () 
 });
 
 document.getElementById('notif-mark-all').addEventListener('click', function () {
-  (notifItems || []).filter(function (item) { return !item.read; }).slice(0, 60).forEach(markNotifRead);
+  allNotifItems().filter(function (item) { return !item.read; }).slice(0, 60).forEach(markNotifRead);
   paintNotifBell();
   renderNotifList();
 });
@@ -35251,7 +38008,7 @@ async function loadTipsAdmin() {
       msg.textContent = '';
     } catch (error) {
       tipsBase = null;
-      msg.textContent = t('problem') + error.message;
+      msg.textContent = problemText(error);
       return;
     }
   }
@@ -35395,7 +38152,7 @@ async function saveTipsAdmin() {
     tipsLib = null;
     setStatusMessage(msg, t('tips_saved'), 'success');
   } catch (error) {
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
   renderTipsAdmin();
 }
@@ -35469,7 +38226,7 @@ document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (
       input.checked = !input.checked;
       prefs[input.dataset.remind] = input.checked;
       if (clientRecord) clientRecord.remind = prefs;
-      if (missBox) { missBox.textContent = t('problem') + error.message; missBox.classList.remove('hidden'); }
+      if (missBox) { missBox.textContent = problemText(error); missBox.classList.remove('hidden'); }
     }
   });
 });
@@ -35686,6 +38443,8 @@ function exMediaUpgrade(url) {
 
 function prepLibEntry(ex) {
   if (!ex || ex._prepped) return ex;
+  // المستوى من library/exercise-levels.js — بس للتمرين اللي لسه مالوش مستوى
+  if (!ex.level && EXERCISE_LEVELS[ex.id]) ex.level = EXERCISE_LEVELS[ex.id];
   const cat = ex.category || '';
   let group = LIB_GROUP_ORDER.indexOf(cat) !== -1 ? cat : (LEGACY_GROUP[cat] || cat || 'strength');
   const primary = ex.primaryMuscles || [];
@@ -35785,7 +38544,8 @@ function ensureExtraLibrary() {
   if (extraLibPromise) return extraLibPromise;
   extraLibPromise = import('./library/exercises-index.js?v=f9').then(function (mod) {
     extraLocalMedia = Object.assign({}, MEDIA_EXTRA, mod.LOCAL_MEDIA || {});
-    extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow);
+    // + التمارين اللي عندهم فن ADAM جاهز في media-adam وكانوا برّه المكتبة
+    extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow).concat(EXTRA_EXERCISES.map(expandIndexRow));
     trDict = null;
     // التمارين القديمة ممكن تكون اتجهّزت قبل ما رسومها توصل
     EXERCISE_LIBRARY.forEach(function (ex) { delete ex._media; delete ex._prepped; });
@@ -36845,7 +39605,7 @@ function advisorCustomTag(li, it, kind) {
       add.textContent = t('adv_added_mylib');
     } catch (error) {
       add.disabled = false;
-      add.textContent = t('problem') + error.message;
+      add.textContent = problemText(error);
     }
   });
   li.appendChild(add);
@@ -42456,10 +45216,32 @@ function renderPhAssess() {
       });
       if (old.painNow !== a.painNow) diffs.unshift(fill('ph_pain_change', { a: old.painNow, b: a.painNow }));
       if (diffs.length) card.appendChild(phEl('div', 'ph-hist-diff', diffs.join(' · ')));
+      phHistDetails(card, old);
       hist.appendChild(card);
     });
   }
   physioApplyAccess();
+}
+
+/* سجل التقييمات (من v6): كل تقييم قديم بتفاصيله كاملة — المكان، الألم، الحركة، القوة، الاختبارات، الوظيفي */
+function phHistDetails(card, old) {
+  const side = function (s) { const x = phSideText(s); return x ? ' (' + x + ')' : ''; };
+  const line = function (key, text) {
+    if (!text) return;
+    const p = phEl('p', 'ph-hist-line');
+    p.appendChild(phEl('span', 'ph-hist-k', t(key)));
+    p.appendChild(document.createTextNode(text));
+    card.appendChild(p);
+  };
+  const place = [old.area, fill('ph_hist_worst', { n: old.painWorst })].filter(Boolean).join(' · ');
+  card.appendChild(phEl('div', 'ph-hist-sub', place));
+  line('ph_hist_rom', (old.rom || []).filter(function (r) { return r.mv && r.deg !== ''; })
+    .map(function (r) { return phRomName(r.mv) + side(r.side) + ': ' + r.deg + '°'; }).join(' · '));
+  line('ph_hist_mmt', (old.strength || []).filter(function (r) { return r.muscle; })
+    .map(function (r) { return r.muscle + side(r.side) + (r.grade !== '' ? ' ' + r.grade + '/5' : ''); }).join(' · '));
+  line('ph_hist_tests', (old.tests || []).filter(function (r) { return r.name; })
+    .map(function (r) { return r.name + side(r.side) + (r.result ? ': ' + t(r.result === 'pos' ? 'ph_pos' : 'ph_neg') : ''); }).join(' · '));
+  if (old.functional) card.appendChild(phEl('p', 'ph-hist-func', old.functional));
 }
 
 function phAddLink(key, onClick) {
@@ -42667,7 +45449,7 @@ async function physioPersist(notifyClient) {
     if (notifyClient) notifyProgramChange('physio', 'physio');
     return true;
   } catch (error) {
-    coachMessage.textContent = t('problem') + error.message;
+    coachMessage.textContent = problemText(error);
     return false;
   }
 }
@@ -43981,7 +46763,7 @@ async function planSave() {
     return true;
   } catch (error) {
     msg.className = 'message error';
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
     return false;
   }
 }
@@ -45328,7 +48110,7 @@ async function planPushWeekToClient(w, n) {
     setStatusMessage(msg, fill('plan_pushed', { n: n + 1 }), 'success');
   } catch (error) {
     msg.className = 'message error';
-    msg.textContent = t('problem') + error.message;
+    msg.textContent = problemText(error);
   }
 }
 
@@ -46494,7 +49276,7 @@ function hubCustomActions(body, c) {
         hubPaintBadge();
         planSheetClose();
         if (!document.getElementById('hub-screen').classList.contains('hidden')) renderHub();
-      } catch (error) { window.alert(t('problem') + error.message); }
+      } catch (error) { window.alert(problemText(error)); }
     });
     row.appendChild(del);
   }
@@ -46511,7 +49293,7 @@ async function hubDecide(c, status) {
     planSheetClose();
     if (!document.getElementById('hub-screen').classList.contains('hidden')) renderHub();
     setStatusMessage(document.getElementById('hub-msg'), t(status === 'approved' ? 'hub_approved_msg' : 'hub_rejected_msg'), 'success');
-  } catch (error) { window.alert(t('problem') + error.message); }
+  } catch (error) { window.alert(problemText(error)); }
 }
 
 function renderHubApprovals(list) {
@@ -46653,7 +49435,7 @@ function openHubRecord(test) {
       note.value = '';
       paint();
       hubPaintHistory(hist, test, who.value);
-    } catch (error) { msg.className = 'message error'; msg.textContent = t('problem') + error.message; }
+    } catch (error) { msg.className = 'message error'; msg.textContent = problemText(error); }
   });
   form.append(lbl(t('hub_client'), who), lbl(fill('hub_value', { unit: test.unit || '' }), val), g, lbl(t('hub_date'), date), note, out, save, msg, hist);
   body.appendChild(form);
@@ -46979,7 +49761,7 @@ async function hubSubmit(kind, item, title, msg) {
     setStatusMessage(document.getElementById(kind === 'plan' ? 'plan-msg' : 'hub-msg'), t(owner ? 'hub_published' : 'hub_sent'), 'success');
     return true;
   } catch (error) {
-    if (msg) { msg.className = 'message error'; msg.textContent = t('problem') + error.message; }
+    if (msg) { msg.className = 'message error'; msg.textContent = problemText(error); }
     return false;
   }
 }

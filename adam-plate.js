@@ -142,6 +142,12 @@ function dayLabel(day) {
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(lang() === 'ar' ? 'ar-EG' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   } catch (e) { return day; }
 }
+/* صورة الصنف من مكتبة ADAM إن وُجدت (تختفي لو فشل تحميلها) */
+function fimg(id) {
+  const h = H();
+  const src = h && h.foodPhoto ? h.foodPhoto(id) : '';
+  return src ? '<img class="apl-fimg" src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+}
 function sortPlates(list) {
   const rank = { pending: 0, retake: 1, confirmed: 2 };
   return list.slice().sort(function (a, b) {
@@ -170,6 +176,8 @@ function css() {
     '.apl-chip.confirmed{color:var(--brand,#22c55e);background:rgba(34,197,94,.12)}',
     '.apl-chip.retake{color:#f87171;background:rgba(248,113,113,.12)}',
     '.apl-items{margin:4px 0 0;padding:0;list-style:none;opacity:.9}',
+    '.apl-items li{display:flex;align-items:center;gap:6px;margin:2px 0}',
+    '.apl-fimg{width:28px;height:28px;min-width:28px;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.06)}',
     '.apl-note{opacity:.75;margin-top:2px;word-break:break-word}',
     '.apl-actions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}',
     '.apl-actions button{width:auto;min-height:34px;padding:6px 14px;margin:0;font-size:13px}',
@@ -196,6 +204,8 @@ function css() {
     '#adam-plate .apl-res:empty{display:none}',
     '#adam-plate .apl-li{display:block;width:100%;margin:0;text-align:start;padding:9px 12px;border:0;border-radius:0;border-bottom:1px solid var(--line,rgba(255,255,255,.06));background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;min-height:0}',
     '#adam-plate .apl-li small{opacity:.6;margin-inline-start:6px}',
+    '#adam-plate .apl-li{display:flex;align-items:center;gap:8px}',
+    '#adam-plate .apl-fimg{width:36px;height:36px;min-width:36px}',
     '#adam-plate .apl-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}',
     '#adam-plate .apl-row .apl-n{flex:1;min-width:0;font-size:14px}',
     '#adam-plate .apl-row .apl-n small{display:block;opacity:.65;font-size:12px}',
@@ -345,7 +355,7 @@ function itemsHtml(p) {
   if (!Array.isArray(p.items) || !p.items.length) return '';
   const tot = p.total || (h ? h.totals(p.items) : { kcal: 0 });
   return '<ul class="apl-items">' + p.items.map(function (it) {
-    return '<li>' + esc(it.name) + ' · ' + Math.round(it.grams) + ' ' + esc(T('g')) + '</li>';
+    return '<li>' + fimg(it.foodId) + '<span>' + esc(it.name) + ' · ' + Math.round(it.grams) + ' ' + esc(T('g')) + '</span></li>';
   }).join('') + '</ul><div>' + esc(T('total')) + ': ' + Math.round(tot.kcal || 0) + ' ' + esc(T('kcal')) +
     ' · ' + esc(T('p')) + ' ' + Math.round(tot.protein || 0) + ' · ' + esc(T('c')) + ' ' + Math.round(tot.carbs || 0) + ' · ' + esc(T('f')) + ' ' + Math.round(tot.fat || 0) + '</div>';
 }
@@ -570,7 +580,7 @@ function openReview(p) {
       const r = document.createElement('div');
       r.className = 'apl-row';
       const m = h.totals([it]);
-      r.innerHTML = '<div class="apl-n">' + esc(it.name) + '<small>' + Math.round(m.kcal) + ' ' + esc(T('kcal')) + '</small></div>' +
+      r.innerHTML = fimg(it.foodId) + '<div class="apl-n">' + esc(it.name) + '<small>' + Math.round(m.kcal) + ' ' + esc(T('kcal')) + '</small></div>' +
         '<input type="number" inputmode="decimal" min="1" step="5" value="' + esc(it.grams) + '" aria-label="' + esc(T('grams')) + '"><span>' + esc(T('grams')) + '</span>' +
         '<button type="button" aria-label="' + esc(T('remove')) + '">×</button>';
       r.querySelector('input').addEventListener('input', function (e) {
@@ -594,7 +604,7 @@ function openReview(p) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'apl-li';
-      b.innerHTML = esc(f.name) + '<small>' + Math.round(f.c100) + ' ' + esc(T('kcal')) + ' / 100 ' + esc(T('g')) + '</small>';
+      b.innerHTML = fimg(f.id) + '<span>' + esc(f.name) + '</span><small>' + Math.round(f.c100) + ' ' + esc(T('kcal')) + ' / 100 ' + esc(T('g')) + '</small>';
       b.addEventListener('click', function () {
         rows.push({ name: f.name, foodId: f.id, grams: 100, c100: f.c100, p100: f.p100, cb100: f.cb100, f100: f.f100 });
         q.value = '';
