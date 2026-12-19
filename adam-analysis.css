@@ -54,3 +54,14 @@
 .am-tile-row .am-go{flex:0 0 auto;background:#C6FF00;color:#0A0E0C;font-weight:800;border-radius:999px;padding:6px 13px;font-size:12px}
 .am-ex-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 10px;border-radius:12px;border:1px dashed rgba(198,255,0,.5)!important;background:rgba(198,255,0,.07)!important;color:#E8F2EA!important;font:inherit;font-size:11.5px;cursor:pointer;text-align:start;box-shadow:none!important}
 .am-ex-entry svg{width:18px;height:18px;color:#C6FF00;flex:0 0 auto}
+
+/* أولوية أعلى من ستايلات الأزرار العامة في الموقع */
+body .am-tile-row,#adam-v2 .am-tile-row,.am-tile-wrap .am-tile-row{background:linear-gradient(150deg,#1e2a18,#0b0f10)!important;border:1px solid rgba(198,255,0,.42)!important;color:#f3f5f4!important;box-shadow:none!important}
+body .am-tile-row .am-tx b{color:#f3f5f4!important}
+body .am-tile-row .am-tx small{color:rgba(243,245,244,.62)!important}
+body .am-tile-row .am-go{background:#C6FF00!important;color:#0A0E0C!important}
+body .am-tile-row .am-ico{color:#C6FF00!important}
+body .am-ex-entry{background:rgba(198,255,0,.07)!important;border:1px dashed rgba(198,255,0,.5)!important;color:#E8F2EA!important;box-shadow:none!important}
+body .am-ex-entry svg{color:#C6FF00!important}
+body .am-strip-card{background:#111814!important;border:1px solid #1E2A22!important}
+body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
