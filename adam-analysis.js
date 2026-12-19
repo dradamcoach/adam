@@ -15,6 +15,8 @@ const AM_MAX_FRAMES = 360;     /* سقف 30 ثانية عند 12 إطار/ث */
 const AM_MAX_SEC = 30;         /* أطول جزء بيتحلل من الفيديو */
 const TORSO_M = 0.50;          /* طول الجذع (كتف ← ورك) بالمتر — أساس تحويل البكسل لمتر */
 const REP_MIN_ROM = 0.10;      /* أقل مدى بالمتر يتحسب عدّة */
+const REP_MIN_SEC = 0.8;       /* أقصر تكرار ممكن — أقل من كده يبقى اهتزاز مش تكرار */
+const EXT_MIN_GAP = 0.25;      /* أقل فرق زمني بين قمة وقاع */
 
 const AM_STRIP = [
   ['SHOULDER', 'كتف'], ['LEGS', 'رجل'], ['BACK', 'ضهر'],
@@ -131,6 +133,11 @@ function amMetrics(frames) {
   const clean = [];
   for (const e of ex) {
     const last = clean[clean.length - 1];
+    if (last && Math.abs(frames[e.i].t - frames[last.i].t) < EXT_MIN_GAP) {
+      /* قمتين قريبين أوي: واحد فيهم اهتزاز — نسيب الأوضح */
+      if (last.k === e.k) { if (e.k === 'bottom' ? y[e.i] < y[last.i] : y[e.i] > y[last.i]) clean[clean.length - 1] = e; }
+      continue;
+    }
     if (!last || last.k !== e.k) clean.push(e);
     else if (e.k === 'bottom' ? y[e.i] < y[last.i] : y[e.i] > y[last.i]) clean[clean.length - 1] = e;
   }
@@ -140,6 +147,7 @@ function amMetrics(frames) {
     if (b.k !== 'bottom') continue;
     const rom = Math.abs(y[a.i] - y[b.i]);
     if (rom < REP_MIN_ROM) continue;
+    if (frames[c.i].t - frames[a.i].t < REP_MIN_SEC) continue;   /* اهتزاز مش تكرار */
     const seg = frames.slice(a.i, c.i + 1);
     const tDown = frames[b.i].t - frames[a.i].t;
     const tUp = frames[c.i].t - frames[b.i].t;
@@ -242,15 +250,18 @@ async function amRun(host, file) {
   v.muted = true; v.playsInline = true;
   /* لازم الفيديو يكون في الصفحة وبأبعاد حقيقية — بره الكادر أو بـopacity:0 المحرك مش بيلقط جسم */
   v.className = 'am-runvid';
+  v.controls = false; v.disablePictureInPicture = true; v.setAttribute('controlslist', 'nodownload noplaybackrate');
   run.insertBefore(v, run.firstChild);
   amFreeUrls();
-  const url = URL.createObjectURL(file);
+  /* بعض المتصفحات بتدي الملف من غير نوع — وقتها لازم نحدد النوع وإلا الفيديو مش هيتفك */
+  const srcBlob = file.type ? file : new Blob([file], { type: 'video/mp4' });
+  const url = URL.createObjectURL(srcBlob);
   AM_URLS.push(url);
   v.src = url; v.muted = true; v.playsInline = true;
   await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 4000); });
   let rep;
   try {
-    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.textContent = 'بيحلّل… ' + Math.round(p * 100) + '%'; });
+    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'بيحلّل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>'; });
   } catch (e) {
     st.textContent = 'مش عارف أقرا الفيديو ده. جرّب فيديو تاني.';
     return;
@@ -300,7 +311,7 @@ function amReport(r) {
         <div><span>متوسط المدى</span><b>${amNum(r.romAvg * 100, 0)} سم</b></div>
         <div><span>سرعة الطلوع</span><b>${amNum(r.vUp, 2)} م/ث</b></div>
         <div><span>سرعة الهبوط</span><b>${amNum(r.vDown, 2)} م/ث</b></div>
-        <div><span>نزول السرعة</span><b>${amNum(drop, 1)}%</b></div>
+        <div><span>تغيّر السرعة</span><b>${rep.length > 1 ? (drop < 0 ? 'زادت ' : 'نزلت ') + amNum(Math.abs(drop), 1) + '%' : '—'}</b></div>
       </div>
     </div>
     <div class="am-card"><div class="am-h">التكرارات <span>دوس على تكرار تفتح تفاصيله</span></div><div class="am-chips">${chips}</div></div>
@@ -461,8 +472,7 @@ function amDrawFrame(cv, v, r) {
   /* الزوايا: الكوعين وميل خط الرسغين */
   const elL = amAngle3(f.pts[0], f.pts[2], f.pts[4]);
   const elR = amAngle3(f.pts[1], f.pts[3], f.pts[5]);
-  amTag(ctx, P[2][0] - 16, P[2][1] + 12, Math.round(elL) + '°');
-  amTag(ctx, P[3][0] + 16, P[3][1] + 12, Math.round(elR) + '°');
+  amTag(ctx, (P[2][0] + P[3][0]) / 2, Math.min(P[2][1], P[3][1]) + 30, 'كوع ' + Math.round((elL + elR) / 2) + '°');
   amTag(ctx, (P[4][0] + P[5][0]) / 2, (P[4][1] + P[5][1]) / 2 - 16, amNum(Math.abs(f.tilt), 1) + '°');
   /* المرحلة */
   const rep = amRepAt(r, v.currentTime);
