@@ -208,20 +208,41 @@ service cloud.firestore {
 
     // Full class docs (may still hold a legacy members list) are for staff.
     // Clients read classPublic, which must not carry emails.
+    function classIsOpen(id) {
+      let pub = get(/databases/$(database)/documents/classPublic/$(id)).data;
+      return pub.get('status', 'open') == 'open'
+        && (pub.get('capacity', 0) == 0 || pub.get('memberCount', 0) < pub.get('capacity', 0));
+    }
+
+    function classCountStep() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount'])
+        && request.resource.data.memberCount is int
+        && resource.data.memberCount is int
+        && request.resource.data.memberCount >= 0
+        && (request.resource.data.memberCount == resource.data.memberCount - 1
+          || (request.resource.data.memberCount == resource.data.memberCount + 1
+            && resource.data.get('status', 'open') == 'open'))
+        && (resource.data.get('capacity', 0) == 0
+          || request.resource.data.memberCount <= resource.data.capacity);
+    }
+
     match /classes/{id} {
       allow read: if isAdmin() || isProvider();
-      allow write: if isAdmin() || isProvider();
+      allow create: if isAdmin() || (isProvider() && request.resource.data.coachEmail == email());
+      allow update, delete: if isAdmin() || (isProvider()
+        && (resource.data.get('coachEmail', '') == '' || resource.data.coachEmail == email()));
       match /members/{memberEmail} {
         allow read: if isAdmin() || isProvider() || email() == memberEmail;
-        allow create: if email() == memberEmail || isAdmin() || isProvider();
+        allow create: if isAdmin() || isProvider()
+          || (email() == memberEmail && classIsOpen(id));
         allow delete: if email() == memberEmail || isAdmin() || isProvider();
       }
     }
 
     match /classPublic/{id} {
       allow read: if signedIn();
-      allow create, update: if isAdmin() || isProvider()
-        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount']));
+      allow create: if isAdmin() || isProvider();
+      allow update: if isAdmin() || isProvider() || (signedIn() && classCountStep());
       allow delete: if isAdmin() || isProvider();
     }
 

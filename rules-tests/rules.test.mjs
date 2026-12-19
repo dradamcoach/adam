@@ -79,6 +79,27 @@ test('a client cannot clear an admin ban flag', async () => {
   await assertFails(updateDoc(doc(db(CLIENT), 'clients', CLIENT), { accessOverride: { blocked: false } }));
 });
 
+test('a coach can create only their own class and a client cannot overfill it', async () => {
+  await assertSucceeds(setDoc(doc(db(COACH), 'classes', 'class_new'), {
+    name: 'TEST class', coachEmail: COACH, capacity: 2, status: 'open'
+  }));
+  await assertFails(setDoc(doc(db(COACH), 'classes', 'class_bad'), {
+    name: 'TEST', coachEmail: CLIENT, capacity: 2
+  }));
+  await assertSucceeds(setDoc(doc(db(COACH), 'classPublic', 'class_new'), {
+    name: 'TEST class', capacity: 2, memberCount: 0, status: 'open'
+  }));
+  await assertSucceeds(setDoc(doc(db(CLIENT), 'classes', 'class_new', 'members', CLIENT), { email: CLIENT }));
+  await assertSucceeds(updateDoc(doc(db(CLIENT), 'classPublic', 'class_new'), { memberCount: 1 }));
+  await assertFails(updateDoc(doc(db(CLIENT), 'classPublic', 'class_new'), { name: 'changed' }));
+  await assertFails(updateDoc(doc(db(CLIENT), 'classPublic', 'class_new'), { memberCount: 9 }));
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'classPublic', 'class_full'), { name: 'Full', capacity: 1, memberCount: 1, status: 'open' });
+  });
+  await assertFails(setDoc(doc(db(CLIENT), 'classes', 'class_full', 'members', CLIENT), { email: CLIENT }));
+  await assertSucceeds(updateDoc(doc(db(COACH), 'classes', 'class_1'), { name: 'CrossFit' }));
+});
+
 test('F08 a client cannot read the class roster document', async () => {
   await assertFails(getDoc(doc(db(CLIENT), 'classes', 'class_1')));
   await assertSucceeds(getDoc(doc(db(CLIENT), 'classPublic', 'class_1')));

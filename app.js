@@ -1328,7 +1328,24 @@ const TEXT = {
     back_classes: '‹ العودة إلى الكلاسات',
     add_class: 'إضافة كلاس',
     class_name: 'اسم الكلاس',
-    class_time: 'الموعد (مثلًا 6:00 م)',
+    class_time: 'الساعة بتوقيت القاهرة',
+    class_date_label: 'التاريخ',
+    class_duration_ph: 'المدة بالدقائق',
+    class_duration_label: '{n} دقيقة',
+    class_mode_place: 'في المكان',
+    class_mode_online: 'أونلاين',
+    class_online_ph: 'رابط الجلسة الأونلاين (https)',
+    class_online_open: 'افتح رابط الجلسة',
+    class_free: 'مجاني',
+    class_cancelled: 'أُلغي هذا الكلاس',
+    class_need_date: 'اختر تاريخ الكلاس',
+    class_need_online: 'أونلاين يحتاج رابطًا يبدأ بـ https',
+    class_cancel_class: 'إلغاء الكلاس',
+    class_cancel_class_confirm: 'هل تلغي هذا الكلاس؟ الحجوزات تبقى ظاهرة كملغاة.',
+    class_cancel_class_ok: 'أُلغي الكلاس',
+    class_admin_all: 'ترى كل الكلاسات لأن هذا حساب إدارة',
+    notif_t_class_book: 'حجز كلاس',
+    notif_b_class_book: '{name}',
     save_class: '+ حفظ الكلاس',
     class_coach_ph: 'اسم المدرب',
     class_place_ph: 'المكان (مثلًا: صالة ADAM – سموحة)',
@@ -4433,7 +4450,24 @@ const TEXT = {
     back_classes: '‹ Back to classes',
     add_class: 'Add a class',
     class_name: 'Class name',
-    class_time: 'Time (e.g. 6:00 PM)',
+    class_time: 'Time (Cairo)',
+    class_date_label: 'Date',
+    class_duration_ph: 'Duration in minutes',
+    class_duration_label: '{n} min',
+    class_mode_place: 'In person',
+    class_mode_online: 'Online',
+    class_online_ph: 'Online session link (https)',
+    class_online_open: 'Open the session link',
+    class_free: 'Free',
+    class_cancelled: 'This class was cancelled',
+    class_need_date: 'Choose the class date',
+    class_need_online: 'An online class needs a link that starts with https',
+    class_cancel_class: 'Cancel class',
+    class_cancel_class_confirm: 'Cancel this class? Bookings stay visible as cancelled.',
+    class_cancel_class_ok: 'Class cancelled',
+    class_admin_all: 'You see every class because this is an admin account',
+    notif_t_class_book: 'Class booking',
+    notif_b_class_book: '{name}',
     save_class: '+ Save class',
     class_coach_ph: 'Coach name',
     class_place_ph: 'Place (e.g. ADAM gym – Smouha)',
@@ -8750,7 +8784,25 @@ function providerTakesBookings() {
   return specialtiesHaveFlag(currentProviderSpecialties, 'books');
 }
 
+let classesPublishedOnce = false;
+function ensureClassesPublic() {
+  if (classesPublishedOnce) return;
+  classesPublishedOnce = true;
+  getDocs(collection(db, 'classes')).then(async function (snapshot) {
+    for (let i = 0; i < snapshot.docs.length; i++) {
+      const item = snapshot.docs[i];
+      const data = item.data();
+      data.id = item.id;
+      try {
+        const pub = await getDoc(doc(db, 'classPublic', item.id));
+        if (!pub.exists()) await publishClassPublic(data);
+      } catch (error) { /* النشر يُعاد عند فتح القائمة */ }
+    }
+  }).catch(function () { classesPublishedOnce = false; });
+}
+
 async function loadClients() {
+  ensureClassesPublic();
   const fullAccess = isFullCoachRole() || isFullAdminAccount();
   clientsAdminBox.classList.toggle('hidden', !fullAccess);
   // كل حساب (مدرب/صاحب منصة/فريق إداري) لازم يقدر يفتح ويعدّل بروفايله
@@ -23550,11 +23602,27 @@ function classInfoRow(box, icon, text) {
 
 /* صور الرياضات الجاهزة من مكتبة ADAM: تظهر للكلاس لو المدرب ما رفعش صورة خاصة بيه */
 function classSportPhotoList(sport) {
-  const id = String(sport || '').replace(/[^a-z0-9_]/gi, '');
-  const list = [];
-  if (id) list.push('assets/v6/sp/' + id + '.jpg');
-  list.push('assets/v6/sp/general.jpg');
+  const id = String(sport || '').replace(/[^a-z0-9_]/gi, '').toLowerCase();
+  const list = ['adam-images/ad-sec-main.jpg'];
+  if (id) list.unshift('adam-images/ad-sp-' + id + '.jpg');
   return list;
+}
+
+function classWhenLabel(cls) {
+  const date = String((cls && cls.date) || '');
+  const time = String((cls && cls.time) || '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const hm = /^\d{2}:\d{2}$/.test(time) ? time : '00:00';
+    const instant = new Date(date + 'T' + hm + ':00+02:00');
+    if (!isNaN(instant.getTime())) {
+      const opts = { timeZone: 'Africa/Cairo', weekday: 'short', day: 'numeric', month: 'short' };
+      if (/^\d{2}:\d{2}$/.test(time)) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
+      try {
+        return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', opts).format(instant);
+      } catch (error) { /* النص الخام يكفي */ }
+    }
+  }
+  return time;
 }
 
 function classPhotoEl(cls) {
@@ -23579,11 +23647,14 @@ function classInfoBox(cls) {
   const box = document.createElement('div');
   box.className = 'class-info';
 
-  classInfoRow(box, 'clock', cls.time || '');
-  classInfoRow(box, 'pin', cls.place || '');
+  if (cls.status === 'cancelled') classInfoRow(box, 'warning', t('class_cancelled'));
+  classInfoRow(box, 'clock', classWhenLabel(cls));
+  if (Number(cls.durationMin) > 0) classInfoRow(box, 'hourglass', fill('class_duration_label', { n: cls.durationMin }));
+  if (cls.mode === 'online') classInfoRow(box, 'phone', t('class_mode_online'));
+  else classInfoRow(box, 'pin', cls.place || '');
   if (cls.coachName) classInfoRow(box, 'profile', fill('class_coach_label', { name: cls.coachName }));
   const price = Number(cls.price);
-  if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
+  classInfoRow(box, 'price', price > 0 ? fill('class_price_label', { price: price }) : t('class_free'));
 
   const members = classSeatCount(cls);
   const cap = classCapacity(cls);
@@ -23608,6 +23679,20 @@ function classInfoBox(cls) {
     box.appendChild(count);
   }
 
+  const onlineUrl = cls.mode === 'online' ? safeMapUrl(cls.onlineUrl) : '';
+  if (onlineUrl) {
+    const link = document.createElement('a');
+    link.className = 'class-map-link';
+    link.href = onlineUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.appendChild(iconSvg('phone', 'ui-icon'));
+    const span = document.createElement('span');
+    span.textContent = t('class_online_open');
+    link.appendChild(span);
+    link.addEventListener('click', function (event) { event.stopPropagation(); });
+    box.appendChild(link);
+  }
   const mapUrl = safeMapUrl(cls.mapUrl);
   if (mapUrl) {
     const link = document.createElement('a');
@@ -23638,9 +23723,12 @@ function clearClassPhotoPick() {
 function resetClassForm() {
   editingClassId = '';
   clRemoveImage = false;
-  ['cl-name', 'cl-time', 'cl-place', 'cl-map', 'cl-price', 'cl-capacity'].forEach(function (id) {
-    document.getElementById(id).value = '';
+  ['cl-name', 'cl-date', 'cl-time', 'cl-duration', 'cl-place', 'cl-online', 'cl-map', 'cl-price', 'cl-capacity'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
   });
+  const mode = document.getElementById('cl-mode');
+  if (mode) mode.value = 'place';
   document.getElementById('cl-coach').value = (currentProviderData && currentProviderData.name) || '';
   clSport.value = '';
   clearClassPhotoPick();
@@ -23655,8 +23743,12 @@ function startEditClass(cls) {
   clPickedImage = '';
   document.getElementById('cl-name').value = cls.name || '';
   clSport.value = cls.sport || '';
-  document.getElementById('cl-time').value = cls.time || '';
+  document.getElementById('cl-mode').value = cls.mode === 'online' ? 'online' : 'place';
+  document.getElementById('cl-date').value = /^\d{4}-\d{2}-\d{2}$/.test(cls.date || '') ? cls.date : '';
+  document.getElementById('cl-time').value = /^\d{2}:\d{2}$/.test(cls.time || '') ? cls.time : '';
+  document.getElementById('cl-duration').value = Number(cls.durationMin) > 0 ? cls.durationMin : '';
   document.getElementById('cl-place').value = cls.place || '';
+  document.getElementById('cl-online').value = cls.onlineUrl || '';
   document.getElementById('cl-map').value = cls.mapUrl || '';
   document.getElementById('cl-coach').value = cls.coachName || '';
   document.getElementById('cl-price').value = Number(cls.price) > 0 ? cls.price : '';
@@ -23704,11 +23796,19 @@ function renderClasses() {
   classesList.innerHTML = '';
 
   if (!classes.length) {
+    showEmptyArt(classesList, 'pitch', 'classes-empty-art');
     const empty = document.createElement('p');
     empty.className = 'empty';
     empty.textContent = t('no_classes');
     classesList.appendChild(empty);
     return;
+  }
+  hideEmptyArt('classes-empty-art');
+  if (typeof isFullAdminAccount === 'function' && isFullAdminAccount()) {
+    const note = document.createElement('p');
+    note.className = 'hint-text';
+    note.textContent = t('class_admin_all');
+    classesList.appendChild(note);
   }
 
   classes.forEach(function (cls) {
@@ -23750,6 +23850,27 @@ function renderClasses() {
     });
     head.appendChild(edit);
 
+    if (cls.status !== 'cancelled') {
+      const cancelClass = document.createElement('button');
+      cancelClass.type = 'button';
+      cancelClass.className = 'mini-btn';
+      cancelClass.textContent = t('class_cancel_class');
+      cancelClass.addEventListener('click', async function (event) {
+        event.stopPropagation();
+        if (!confirm(t('class_cancel_class_confirm'))) return;
+        try {
+          await setDoc(doc(db, 'classes', cls.id), { status: 'cancelled' }, { merge: true });
+          cls.status = 'cancelled';
+          await publishClassPublic(cls);
+          await loadClasses();
+          setStatusMessage(classesMessage, t('class_cancel_class_ok'), 'success');
+        } catch (error) {
+          classesMessage.textContent = problemText(error);
+        }
+      });
+      head.appendChild(cancelClass);
+    }
+
     const remove = document.createElement('button');
     remove.className = 'delete';
     remove.innerHTML = DELETE_ICON_SVG;
@@ -23758,6 +23879,7 @@ function renderClasses() {
       if (!confirm(t('confirm_delete_class'))) return;
       try {
         await deleteDoc(doc(db, 'classes', cls.id));
+        try { await deleteDoc(doc(db, 'classPublic', cls.id)); } catch (error) { /* النسخة العامة تُمسح مع الحذف */ }
         await loadClasses();
       } catch (error) {
         classesMessage.textContent = problemText(error);
@@ -23801,25 +23923,47 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
     classesMessage.textContent = t('class_map_bad');
     return;
   }
+  const mode = document.getElementById('cl-mode').value === 'online' ? 'online' : 'place';
+  const onlineUrl = safeMapUrl(document.getElementById('cl-online').value);
+  if (onlineUrl === null || (mode === 'online' && !onlineUrl)) {
+    classesMessage.textContent = mode === 'online' ? t('class_need_online') : t('class_map_bad');
+    return;
+  }
+  const date = document.getElementById('cl-date').value;
+  if (!editingClassId && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    classesMessage.textContent = t('class_need_date');
+    return;
+  }
 
   const priceRaw = document.getElementById('cl-price').value.trim();
   const capRaw = document.getElementById('cl-capacity').value.trim();
+  const durRaw = document.getElementById('cl-duration').value.trim();
   const price = priceRaw ? Number(priceRaw) : 0;
   const capacity = capRaw ? parseInt(capRaw, 10) : 0;
-  if (!(price >= 0) || !(capacity >= 0) || (capRaw && String(capacity) !== capRaw)) {
+  const durationMin = durRaw ? parseInt(durRaw, 10) : 0;
+  if (!(price >= 0) || !(capacity >= 0) || !(durationMin >= 0) || (capRaw && String(capacity) !== capRaw)) {
     classesMessage.textContent = t('class_bad_number');
     return;
   }
 
+  const previous = editingClassId ? classById(editingClassId) : null;
+  let time = document.getElementById('cl-time').value;
+  if (!time && previous && previous.time && !/^\d{2}:\d{2}$/.test(previous.time)) time = previous.time;
+
   const fields = {
     name: name,
     sport: clSport.value || '',
-    time: document.getElementById('cl-time').value.trim(),
+    mode: mode,
+    date: date || (previous && previous.date) || '',
+    time: time,
+    durationMin: durationMin,
     place: document.getElementById('cl-place').value.trim(),
+    onlineUrl: onlineUrl,
     mapUrl: mapUrl,
     coachName: document.getElementById('cl-coach').value.trim(),
     price: price,
-    capacity: capacity
+    capacity: capacity,
+    status: (previous && previous.status === 'cancelled') ? 'cancelled' : 'open'
   };
 
   classesMessage.textContent = t('saving');
@@ -23829,6 +23973,7 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       if (clPickedImage) fields.image = clPickedImage;
       else if (clRemoveImage) fields.image = deleteField();
       await setDoc(doc(db, 'classes', editingClassId), fields, { merge: true });
+      await publishClassPublic(Object.assign({}, previous || {}, fields, { id: editingClassId }));
       resetClassForm();
       await loadClasses();
       setStatusMessage(classesMessage, t('class_updated'), 'success');
@@ -23836,9 +23981,11 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       const id = 'class_' + Date.now();
       fields.members = [];
       fields.exercises = [];
-      fields.coachEmail = currentProviderEmail || '';
+      fields.coachEmail = (currentProviderEmail || '').toLowerCase();
+      fields.status = 'open';
       if (clPickedImage) fields.image = clPickedImage;
       await setDoc(doc(db, 'classes', id), fields);
+      await publishClassPublic(Object.assign({ id: id }, fields));
       resetClassForm();
       await loadClasses();
       setStatusMessage(classesMessage, t('class_saved'), 'success');
@@ -24290,13 +24437,18 @@ async function publishClassPublic(cls) {
   const pub = {
     name: cls.name || '',
     sport: cls.sport || '',
+    mode: cls.mode === 'online' ? 'online' : 'place',
+    date: cls.date || '',
     time: cls.time || '',
+    durationMin: Number(cls.durationMin) || 0,
     place: cls.place || '',
     mapUrl: cls.mapUrl || '',
+    onlineUrl: cls.onlineUrl || '',
     coachName: cls.coachName || '',
     price: Number(cls.price) || 0,
     capacity: Number(cls.capacity) || 0,
     memberCount: classSeatCount(cls),
+    status: cls.status === 'cancelled' ? 'cancelled' : 'open',
     image: (typeof cls.image === 'string' && cls.image.indexOf('data:') !== 0) ? cls.image : '',
     exercises: Array.isArray(cls.exercises) ? cls.exercises : []
   };
@@ -24315,6 +24467,9 @@ async function publishClassPublic(cls) {
 
 async function bookClassSpot(cls, btn) {
   if (classBookingBlocked()) { showClientClasses(t('class_book_preview')); return; }
+  if (cls.status === 'cancelled') { showClientClasses(t('class_cancelled')); return; }
+  const cap = classCapacity(cls);
+  if (cap && classSeatCount(cls) >= cap) { showClientClasses(t('class_full')); return; }
   btn.disabled = true;
   btn.textContent = t('class_booking');
   try {
@@ -24343,6 +24498,11 @@ function classBookButton(cls) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'class-book-btn';
+  if (cls.status === 'cancelled') {
+    btn.disabled = true;
+    btn.textContent = t('class_cancelled');
+    return btn;
+  }
   const cap = classCapacity(cls);
   if (cap && classSeatCount(cls) >= cap) {
     btn.disabled = true;
@@ -24384,7 +24544,10 @@ async function showClientClasses(notice) {
   }
 
   myClasses = allClasses.filter(function (c) { return c.joined; });
-  const otherClasses = allClasses.filter(function (c) { return !c.joined; });
+  const otherClasses = allClasses.filter(function (c) { return !c.joined && c.status !== 'cancelled'; });
+
+  if (!myClasses.length && !otherClasses.length) showEmptyArt(box, 'pitch', 'client-classes-empty-art');
+  else hideEmptyArt('client-classes-empty-art');
 
   if (!myClasses.length) {
     const none = document.createElement('p');
