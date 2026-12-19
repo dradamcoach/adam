@@ -303,6 +303,45 @@ function amOpen(opts) {
   return host;
 }
 
+/* الرسم الحي: هيكل على الفيديو أثناء التحليل — كانفس فوق الفيديو مباشرة،
+   من غير أي أب جديد (الأب الجديد كان بيكسر تحميل الفيديو) */
+function amDrawSkel(cv, v, lm) {
+  if (!cv || !v) return;
+  const w = v.clientWidth, h = v.clientHeight;
+  if (!w || !h) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+  cv.style.top = v.offsetTop + 'px';
+  cv.style.left = v.offsetLeft + 'px';
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  /* lm = الـ33 نقطة كاملة من المحرك — بناخد المفاصل اللي بنقيس بيها بس */
+  if (!lm || !lm.length) return;
+  const vw = v.videoWidth || 1, vh = v.videoHeight || 1;
+  const va = vw / vh, ba = w / h;
+  let dw = w, dh = h, ox = 0, oy = 0;
+  if (va > ba) { dh = w / va; oy = (h - dh) / 2; } else { dw = h * va; ox = (w - dw) / 2; }
+  const J = {};
+  [[11,'ks'],[12,'ks2'],[13,'ke'],[14,'ke2'],[15,'kw'],[16,'kw2'],[23,'kh'],[24,'kh2'],[25,'kn'],[26,'kn2'],[27,'ka'],[28,'ka2']].forEach(([i,k]) => {
+    const p = lm[i]; if (p) J[k] = [ox + p.x * dw, oy + p.y * dh];
+  });
+  const SEG = [['ks','ks2'],['ks','kh'],['ks2','kh2'],['kh','kh2'],
+               ['ks','ke'],['ke','kw'],['ks2','ke2'],['ke2','kw2'],
+               ['kh','kn'],['kn','ka'],['kh2','kn2'],['kn2','ka2']];
+  ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(198,255,0,.9)';
+  ctx.beginPath();
+  SEG.forEach(([a,b]) => { if (J[a] && J[b]) { ctx.moveTo(J[a][0], J[a][1]); ctx.lineTo(J[b][0], J[b][1]); } });
+  ctx.stroke();
+  ctx.fillStyle = '#C6FF00';
+  Object.keys(J).forEach(k => { const p = J[k]; ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); ctx.fill(); });
+  /* خط البار = الوصلة بين الرسغين */
+  if (J.kw && J.kw2) { ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(J.kw[0], J.kw[1]); ctx.lineTo(J.kw2[0], J.kw2[1]); ctx.stroke(); }
+}
+
 async function amRun(host, file) {
   const run = host.querySelector('.am-run'), bar = run.querySelector('.am-bar i'), st = run.querySelector('.am-st');
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
@@ -313,7 +352,12 @@ async function amRun(host, file) {
   /* لازم الفيديو يكون في الصفحة وبأبعاد حقيقية — بره الكادر أو بـopacity:0 المحرك مش بيلقط جسم */
   v.className = 'am-runvid';
   v.controls = false; v.disablePictureInPicture = true; v.setAttribute('controlslist', 'nodownload noplaybackrate');
+  /* كل تحليل جديد بيبدأ نضيف: نشيل فيديو/كانفس التحليل اللي قبله */
+  run.querySelectorAll('.am-runvid,.am-runcv').forEach(n => n.remove());
   run.insertBefore(v, run.firstChild);
+  const cv = document.createElement('canvas');
+  cv.className = 'am-runcv';
+  run.appendChild(cv);
   amFreeUrls();
   /* منفرضش نوع: آيفون بيبعت .mov/HEVC ولو غيّرنا النوع المتصفح بيرفضه */
   const url = URL.createObjectURL(file);
@@ -330,7 +374,7 @@ async function amRun(host, file) {
   let rep;
   try {
     rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'جارٍ التحليل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
-      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); });
+      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts));
   } catch (e) {
     st.textContent = 'تعذّر قراءة هذا الفيديو. جرّب فيديو آخر.';
     return;
