@@ -25087,7 +25087,9 @@ function refreshAll() {
     else if (coachMode === 'injuries') loadCoachInjuryReports();
     else showCoachDay();
   }
-  if (!clientScreen.classList.contains('hidden')) {
+  /* شاشة العميل بتتعاد رسمها كمان لو اللغة اتغيّرت وهو على شاشة «تقدّمي» أو غيرها،
+     عشان لما يرجع لتمرينه ميلاقيش الأيام والكروت بلغة قديمة */
+  if (!clientScreen.classList.contains('hidden') || (clientEmail && !currentProviderEmail)) {
     renderAppbar();
     /* زرار «رجوع» و«صمّم تمرينك بنفسك» فوق الأقسام بيتكتبوا مرة واحدة وقت فتح القسم */
     try { ensureClientBackBars(); ensureOwnLinks(); } catch (e) { /* اختياري */ }
