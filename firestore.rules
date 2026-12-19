@@ -329,14 +329,16 @@ service cloud.firestore {
     }
 
     match /complaints/{id} {
-      allow read: if isAdmin() || resource.data.clientEmail == email();
-      allow create: if signedIn() && request.resource.data.clientEmail == email();
-      allow update: if isAdmin();
+      allow create: if signedIn() && request.resource.data.clientEmail == email()
+        && request.resource.data.status == 'new';
+      allow read: if isAdmin() || isProvider() || (signedIn() && resource.data.clientEmail == email());
+      allow update: if isAdmin() || isProvider();
     }
 
+    // Same as the console draft (adam-v6-compare/chatReports-rule.md).
     match /chatReports/{id} {
-      allow create: if signedIn();
-      allow read, update: if isAdmin();
+      allow create: if signedIn() && request.resource.data.reporterEmail == email();
+      allow read, update: if isAdmin() || isProvider();
     }
 
     match /injuryReports/{id} {
@@ -463,8 +465,11 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.email == email();
       allow delete: if isAdmin() || resource.data.email == email();
     }
-    match /rehabPhotos/{id} {
-      allow read, write: if isAdmin() || isProvider() || resource.data.email == email();
+    // Same as the console block (adam-v6-compare/coach-tools/rehabPhotos-rule.md).
+    match /rehabPhotos/{addr} {
+      allow read: if isAdmin() || isProvider() || email() == addr;
+      allow write: if isAdmin() || isProvider();
+      allow delete: if isAdmin() || isProvider() || email() == addr;
     }
   
     // =====================================================================
