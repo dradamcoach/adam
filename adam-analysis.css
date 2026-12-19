@@ -125,3 +125,14 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-pill:active,.am-pill.ready{opacity:1}
 .am-pill-n{font:800 12px Cairo,system-ui,sans-serif;direction:ltr}
 .am-pill.ready .am-pill-n{font-size:10px}
+/* شريط الوضع (شخصي/معاينة) — نسخة رفيعة في كل الأوضاع */
+#preview-bar,#coach-preview-bar{max-width:calc(100vw - 20px)!important;font-size:10.5px!important;padding:3px 10px!important;gap:6px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+#preview-bar .preview-note,#coach-preview-bar .cpv-note{font-size:10.5px!important;line-height:1.2!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:calc(100vw - 130px)}
+#preview-bar .preview-exit,#coach-preview-bar .cpv-exit{font-size:10px!important;padding:3px 9px!important;line-height:1.1!important}
+/* شريط الوضع كدُوّارة زي حبّة التحليل */
+#preview-bar.am-mchip,#coach-preview-bar.am-mchip{width:48px!important;height:48px!important;min-width:0!important;border-radius:50%!important;padding:0!important;left:12px!important;right:auto!important;transform:none!important;bottom:calc(env(safe-area-inset-bottom, 0px) + 104px)!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#C6FF00!important;color:#0A0E0C!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;font:800 10px Cairo,system-ui,sans-serif!important;opacity:.85;cursor:pointer}
+#preview-bar.am-mchip .preview-note,#preview-bar.am-mchip .preview-exit,#coach-preview-bar.am-mchip .cpv-note,#coach-preview-bar.am-mchip .cpv-exit{display:none!important}
+.am-mchip-lab{font:800 10.5px Cairo,system-ui,sans-serif;color:#0A0E0C;white-space:nowrap}
+.am-mpop{position:fixed;z-index:9620;max-width:calc(100vw - 24px);background:#111814;border:1px solid rgba(198,255,0,.35);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.am-mpop b{font:700 11px Cairo,system-ui,sans-serif;color:#EAF2EC}
+.am-mpop-x{font:800 10.5px Cairo,system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid rgba(198,255,0,.5);background:transparent;color:#C6FF00;cursor:pointer}
