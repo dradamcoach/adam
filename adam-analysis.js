@@ -570,7 +570,8 @@ function amDecorate() {
   if (coach && vis(coach) && !document.getElementById('am-tile-coach')) {
     const w = amEl('div', 'am-tile-wrap', amTile('coach')); w.id = 'am-tile-coach';
     const box = coach.closest('.card') || coach.parentNode;
-    box.insertBefore(w, box.firstChild.nextSibling || box.firstChild);
+    /* في آخر الكارت — مش بين شريط البحث وأيقونة المسح */
+    box.appendChild(w);
   }
   /* 4) المدخل في كل كارت تمرين */
   document.querySelectorAll('.exc-card').forEach(card => {
