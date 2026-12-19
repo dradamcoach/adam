@@ -20,10 +20,10 @@
 .am-ring{width:96px;height:96px;flex:0 0 auto;border-radius:50%;border:7px solid #C6FF00;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .am-ring b{font-size:26px;font-weight:800;line-height:1}
 .am-ring span{font-size:9px;color:rgba(243,245,244,.6);margin-top:2px}
-.am-kv{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
-.am-kv div{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:11px;color:rgba(243,245,244,.62);white-space:nowrap;min-width:0}
-.am-kv b{color:#fff;font-weight:700;white-space:nowrap}
-.am-kv span{overflow:hidden;text-overflow:ellipsis}
+.am-kv{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.am-kv div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:10.5px;color:rgba(243,245,244,.62);min-width:0}
+.am-kv b{color:#fff;font-weight:700;white-space:nowrap;font-size:12px}
+.am-kv span{white-space:nowrap;font-size:10px}
 .am-h{font-size:12.5px;font-weight:800;color:#C6FF00;margin-bottom:8px}
 .am-h span{color:rgba(243,245,244,.5);font-weight:400;font-size:10px;margin-inline-start:6px}
 .am-chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -68,7 +68,7 @@ body .am-strip-card{background:#111814!important;border:1px solid #1E2A22!import
 body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 /* شاشات التحليل: تبويبات، أعمدة سرعة، تفاصيل العدّة */
 .am-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;padding-bottom:2px}
-.am-tabs button{flex:0 0 auto;font:inherit;font-size:11px;padding:6px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(243,245,244,.75);cursor:pointer}
+.am-tabs button{flex:0 0 auto;font:inherit;font-size:10.5px;padding:5px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(243,245,244,.75);cursor:pointer}
 .am-tabs button.on{background:#C6FF00;border-color:transparent;color:#0A0E0C;font-weight:800}
 .am-bars{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:6px}
 .am-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
@@ -105,3 +105,14 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-sheet{padding-bottom:10px}
 .am-body{padding-bottom:14px}
 .am-cancel{margin-top:8px;font:inherit;font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#EAF2EC;cursor:pointer}
+/* شاشة التحليل: تصغير، شريط عائم، حفظ وتصدير */
+.am-head-btns{display:flex;align-items:center;gap:6px}
+.am-min{font:inherit;font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#EAF2EC;cursor:pointer}
+.am-host.am-min{display:none!important}
+.am-pill{position:fixed;left:10px;bottom:76px;z-index:9610;font:inherit;font-size:11.5px;font-weight:800;padding:11px 16px;border-radius:999px;border:0;background:#C6FF00;color:#0A0E0C;box-shadow:0 8px 22px rgba(0,0,0,.5);cursor:pointer}
+.am-acts{display:flex;flex-wrap:wrap;gap:8px}
+.am-act{flex:1 1 46%;font:inherit;font-size:11px;font-weight:700;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EAF2EC;cursor:pointer}
+.am-act.primary{background:#C6FF00;color:#0A0E0C;border-color:transparent}
+.am-act.off{opacity:.45;cursor:not-allowed}
+.am-actnote{margin-top:8px;font-size:10px;color:rgba(243,245,244,.6);min-height:12px}
+.am-savehint{font-size:9.5px;color:rgba(243,245,244,.5);margin-top:6px}
