@@ -169,7 +169,7 @@ function amMetrics(frames) {
 function amCss() {
   if (document.getElementById('am-css')) return;
   const l = document.createElement('link');
-  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=' + AM_VER;
+  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=2';
   document.head.appendChild(l);
 }
 
