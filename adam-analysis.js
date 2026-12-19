@@ -276,29 +276,30 @@ function amTile(where) {
 
 function amDecorate() {
   amCss();
+  const vis = e => !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length));
   /* 1) التايلة تحت شريط البحث والمسح */
   const search = document.querySelector('#adam-v2 .av2-search');
-  if (search && !document.getElementById('am-tile-home')) {
+  if (search && vis(search) && !document.getElementById('am-tile-home')) {
     const w = amEl('div', 'am-tile-wrap', amTile('client')); w.id = 'am-tile-home';
     search.parentNode.insertBefore(w, search.nextSibling);
   }
   /* 2) الشريط في الرئيسية */
   const home = document.getElementById('client-home');
-  if (home && !document.getElementById('am-strip')) {
+  if (home && vis(home) && !document.getElementById('am-strip')) {
     const w = amEl('div', 'am-strip-wrap', amStrip());
     const anchor = document.getElementById('am-tile-home') || home.firstChild;
     anchor.parentNode.insertBefore(w, anchor.nextSibling);
   }
   /* 3) تايلة المدرب */
   const coach = document.querySelector('#clients-search') || document.querySelector('#coach-screen');
-  if (coach && !document.getElementById('am-tile-coach')) {
+  if (coach && vis(coach) && !document.getElementById('am-tile-coach')) {
     const w = amEl('div', 'am-tile-wrap', amTile('coach')); w.id = 'am-tile-coach';
     const box = coach.closest('.card') || coach.parentNode;
     box.insertBefore(w, box.firstChild.nextSibling || box.firstChild);
   }
   /* 4) المدخل في كل كارت تمرين */
   document.querySelectorAll('.exc-card').forEach(card => {
-    if (card.querySelector('.am-ex-entry')) return;
+    if (card.querySelector('.am-ex-entry') || !vis(card)) return;
     const main = card.querySelector('.exc-main') || card.firstChild;
     const b = amEl('button', 'am-ex-entry', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><span>صوّر المجموعة وحلّلها</span>');
     b.type = 'button'; b.setAttribute('data-am-open', '1');
@@ -317,7 +318,7 @@ function amInit() {
   new MutationObserver(() => {
     if (amT) return;
     amT = setTimeout(() => { amT = 0; amDecorate(); }, 500);
-  }).observe(document.body, { childList: true, subtree: true });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
