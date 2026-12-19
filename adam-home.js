@@ -396,3 +396,6 @@ document.addEventListener('click', function (e) {
   window.__adamHome = { render: render, setList: function (l) { state.list = l; state.loaded = true; render(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* تحليل التمرين من فيديو: تحميل الموديول (adam-analysis.js) */
+import("./adam-analysis.js?v=1").catch(function () {});
