@@ -24,7 +24,7 @@
     ['physio', ['physio', 'massage'], 'العلاج الطبيعي', 'Physiotherapy'],
     ['rehab', ['rehab'], 'التأهيل', 'Rehabilitation'],
     ['psychologist', ['psychologist'], 'الدعم النفسي', 'Psychologists']
-  ];
+  ].filter(function (g) { return !(window.adamIosHidesSpec && window.adamIosHidesSpec(g[0])); });
   var SPEC = {
     ar: { coach: 'مدرب', nutritionist: 'أخصائي تغذية', doctor: 'طبيب', rehab: 'تأهيل رياضي', physio: 'علاج طبيعي', ortho: 'طبيب عظام', radiology: 'طبيب أشعة', sports_medicine: 'طب رياضي', pharmacist: 'صيدلي', massage: 'مساج رياضي', psychologist: 'أخصائي نفسي رياضي' },
     en: { coach: 'Coach', nutritionist: 'Nutritionist', doctor: 'Doctor', rehab: 'Sports rehab', physio: 'Physiotherapy', ortho: 'Orthopaedic doctor', radiology: 'Radiologist', sports_medicine: 'Sports medicine', pharmacist: 'Pharmacist', massage: 'Sports massage', psychologist: 'Sports psychologist' }
@@ -306,7 +306,10 @@
       var db = F.getFirestore(A.getApp());
       var snap = await F.getDocs(F.collection(db, 'providerPublic'));
       state.list = snap.docs.map(function (d) { var x = d.data(); x.email = d.id; return x; })
-        .filter(function (p) { return p.name; }).slice(0, 60);
+        .filter(function (p) { return p.name; })
+        /* داخل تطبيق iPhone لا يظهر المتخصص الطبي فقط (قاعدة أبل 5.1.1(ix)) */
+        .filter(function (p) { return !(window.adamIosHidesProvider && window.adamIosHidesProvider(specKeys(p))); })
+        .slice(0, 60);
       state.loaded = true;
     } catch (e) { /* مفيش متخصصين = القسم مايظهرش */ }
     state.loading = false;

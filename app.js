@@ -2840,7 +2840,7 @@ const TEXT = {
     faq_q2: 'هل يمكنني استخدامه إن كانت لدي إصابة حالية؟',
     faq_a2: 'نعم، من أهداف المنصة دعم حالات التأهيل من الإصابات. يمكنك تسجيل إصابتك ومتابعتها مع متخصص تأهيل مناسب لحالتك.',
     faq_q3: 'كيف أدفع؟',
-    faq_a3: 'بعد التجربة المجانية، بتختار خطة وتدفع بفودافون كاش أو إنستاباي أو تحويل بنكي، وفريقك بيأكد الاشتراك بعد استلام الدفع.',
+    faq_a3: 'بعد التجربة المجانية تختار خطة وتدفع بفودافون كاش أو إنستاباي أو تحويل بنكي، ويؤكد فريقك الاشتراك بعد استلام الدفع.',
     faq_q4: 'هل يمكنني إلغاء الاشتراك في أي وقت؟',
     faq_a4: 'أيوه، مفيش التزام طويل — تقدر توقف أو تتواصل مع فريقك في أي وقت. ولما الاشتراكات تبدأ، هنعلن شروط الإلغاء والاسترداد مع الأسعار قبل أي دفع.',
     faq_q5: 'هل بياناتي وتقييماتي الطبية آمنة؟',
@@ -6391,6 +6391,11 @@ const TEXT = {
     notif_b_test_result: 'Your coach recorded your {name} result — see your rating.'
   }
 };
+
+if (document.documentElement.classList.contains('ios-app')) {
+  TEXT.ar.hero2_sub = 'تمرين · تأهيل · تغذية';
+  TEXT.en.hero2_sub = 'Training · Rehab · Nutrition';
+}
 
 const MUSCLES = {
   'abdominals':  { ar: 'البطن',          en: 'Abdominals' },
@@ -25718,7 +25723,9 @@ function localiseReps(text) {
 
 /* ---------- صفحات التخصصات تحت الكاروسيل ---------- */
 
-const WELCOME_PILLAR_KEYS = ['training', 'rehab', 'nutrition', 'medical'];
+// داخل تطبيق iPhone لا تظهر الاستشارة الطبية (قاعدة أبل 5.1.1(ix))
+const IOS_APP = document.documentElement.classList.contains('ios-app');
+const WELCOME_PILLAR_KEYS = IOS_APP ? ['training', 'rehab', 'nutrition'] : ['training', 'rehab', 'nutrition', 'medical'];
 let currentWelcomePillar = 'training';
 
 /*
@@ -26002,7 +26009,8 @@ async function loadWelcomeTeamPreview() {
 
 /* ---------- أسئلة شائعة ---------- */
 
-const FAQ_KEYS = ['1', '2', '3', '4', '5'];
+// السؤال 3 عن طرق الدفع: لا يظهر داخل تطبيق iPhone (قاعدة أبل 3.1.1)
+const FAQ_KEYS = document.documentElement.classList.contains('ios-app') ? ['1', '2', '4', '5'] : ['1', '2', '3', '4', '5'];
 
 /*
  * ============ مكوّن الكروت المتراصّة (Deck) ============
@@ -26210,6 +26218,7 @@ function fillLeadInterestSelect() {
   none.textContent = t('lead_interest_ph');
   leadInterestSelect.appendChild(none);
   Object.keys(SPECIALTIES).forEach(function (key) {
+    if (window.adamIosHidesSpec && window.adamIosHidesSpec(key)) return;
     const option = document.createElement('option');
     option.value = key;
     option.textContent = specialtyName(key, lang);
@@ -26422,7 +26431,7 @@ const HERO_SLIDES = [
     titleKey: 'hero_slide6_title', subKey: 'hero_slide6_sub',
     rowsKey: 'hero_slide6_rows', footKey: 'hero_slide6_foot', pct: 85
   }
-];
+].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
 
 let heroSlideIndex = 0;
 let heroSlideTimer = null;
@@ -26462,7 +26471,7 @@ const BAND_NODES = [
   { key: 'progress',  pillar: 'training',  color: '#fbbf24', labelKey: 'role_progress',
     art: '<rect x="3" y="13" width="4.2" height="8.5" rx="1.6"/><rect x="9.9" y="9" width="4.2" height="12.5" rx="1.6"/>'
        + '<rect x="16.8" y="4.5" width="4.2" height="17" rx="1.6"/>' }
-];
+].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
 
 /* خلفية بطابع كل تخصص — أنماط SVG بسيطة بتتكرر ورا الهيرو كله */
 function specBackdrop(key, color) {
@@ -26765,7 +26774,7 @@ const TEAM_FIGURES = [
   { key: 'nutrition', c1: '#38bdf8', c2: '#0369a1', labelKey: 'role_nutrition', pillar: 'nutrition', photo: 'assets/team/nutrition.jpg' },
   { key: 'doctor',    c1: '#a78bfa', c2: '#6d28d9', labelKey: 'role_doctor',    pillar: 'medical', photo: 'assets/team/medical.jpg' },
   { key: 'psych',     c1: '#f472b6', c2: '#be185d', labelKey: 'role_psych',     pillar: 'medical', photo: 'assets/team/psych.jpg' }
-];
+].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
 
 /*
  * مشهد مرسوم لكل تخصص — بدل شخصية بلا ملامح، كل بطاقة بتوري
@@ -27013,6 +27022,9 @@ function setOrbitToProviders(providers) {
    * قبل كده، خمس مشاهد بتغطي كل التخصصات أصدق من عرض متخصص
    * أو اتنين وكأنهم "الفريق الكامل".
    */
+  if (providers && window.adamIosHidesProvider) {
+    providers = providers.filter(function (p) { return !window.adamIosHidesProvider(providerSpecialties(p)); });
+  }
   if (!providers || providers.length < ORBIT_REAL_TEAM_MIN) return false;
   orbitItems = providers.slice(0, 8).map(providerToOrbitItem);
   orbitIndex = 0;
@@ -27873,7 +27885,7 @@ function renderChosenSports() {
   });
 }
 
-const FOCUS_KEYS = ['training', 'nutrition', 'rehab', 'medical'];
+const FOCUS_KEYS = IOS_APP ? ['training', 'nutrition', 'rehab'] : ['training', 'nutrition', 'rehab', 'medical'];
 
 function focusName(key) {
   return t('focus_' + key);
@@ -33310,6 +33322,7 @@ function renderTeamPicker() {
   Object.keys(SPECIALTIES).forEach(function (specialty) {
     const list = bySpecialty[specialty];
     if (!list || !list.length) return;
+    if (window.adamIosHidesSpec && window.adamIosHidesSpec(specialty)) return;
     shown += list.length;
 
     const section = document.createElement('div');
@@ -34801,7 +34814,7 @@ async function loadTeamView() {
         }
       });
 
-      if (SPECIALTIES[specialty] && SPECIALTIES[specialty].books) {
+      if (SPECIALTIES[specialty] && SPECIALTIES[specialty].books && !(window.adamIosHidesSpec && window.adamIosHidesSpec(specialty))) {
         const bookBtn = document.createElement('button');
         bookBtn.type = 'button';
         bookBtn.className = 'book-session-btn';

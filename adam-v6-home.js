@@ -240,6 +240,7 @@
   }
   /* نفس فلتر قايمة المدربين: لا توجد سجلات تجربة ولا فريق إداري ولا حساب المنصة */
   function isRealProvider(p) {
+    if (window.adamIosHidesProvider && window.adamIosHidesProvider(specKeys(p))) return false;
     var email = String(p.email || p.id || '').toLowerCase();
     var name = String(p.name || '').trim();
     if (!name) return false;
@@ -680,7 +681,7 @@
     ['physio', ['physio', 'massage'], 'العلاج الطبيعي', 'Physiotherapy'],
     ['rehab', ['rehab'], 'التأهيل', 'Rehabilitation'],
     ['psychologist', ['psychologist'], 'الدعم النفسي', 'Psychologists']
-  ];
+  ].filter(function (g) { return !(window.adamIosHidesSpec && window.adamIosHidesSpec(g[0])); });
   var SPEC_LABEL = {
     coach: 'مدرب', nutritionist: 'أخصائي تغذية', doctor: 'طبيب', rehab: 'تأهيل رياضي', physio: 'علاج طبيعي',
     ortho: 'طبيب عظام', radiology: 'طبيب أشعة', sports_medicine: 'طب رياضي', pharmacist: 'صيدلي',
@@ -697,7 +698,7 @@
     ['sports_medicine', 'طب رياضي', 'Sports medicine', ['sports_medicine']],
     ['psychologist', 'دعم نفسي', 'Psychology', ['psychologist']],
     ['pharmacist', 'صيدلة', 'Pharmacy', ['pharmacist']]
-  ];
+  ].filter(function (g) { return !(window.adamIosHidesSpec && window.adamIosHidesSpec(g[0])); });
   var GICON = {
     coach: '<path d="M6 9v6M18 9v6M3 11v2M21 11v2M6 12h12"/>',
     nutritionist: '<path d="M12 7c-3-2-7 0-7 5 0 4 3 8 5 8 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5-4-7-7-5zM12 7c0-2 1-3 3-4"/>',

@@ -527,7 +527,7 @@
     { id: 'doctor', ar: 'طبيب', en: 'Doctor' },
     { id: 'psych', ar: 'نفسي', en: 'Psychologist' },
     { id: 'massage', ar: 'مساج', en: 'Massage' }
-  ];
+  ].filter(function (g) { return !(window.adamIosHidesSpec && window.adamIosHidesSpec(g.id)); });
   function people() {
     if (Array.isArray(S.form.people) && S.form.people.length) return S.form.people;
     return [];
