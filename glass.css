@@ -71,7 +71,7 @@ body::before {
 
 h1 {
   font-size: 40px;
-  letter-spacing: 9px;
+  letter-spacing: 0;
   margin: 4px 0 2px;
   background: linear-gradient(100deg, #eafff3 0%, #5ef59c 38%, #2ee07a 55%, #38bdf8 100%);
   -webkit-background-clip: text;
@@ -474,7 +474,7 @@ body.tour-open { overflow: hidden; }
 }
 
 /* جوه البرنامج الهيدر بيصغر عشان المساحة تروح للمحتوى */
-body.on-client > h1 { font-size: 30px; letter-spacing: 7px; margin-top: 2px; }
+body.on-client > h1 { font-size: 30px; letter-spacing: 0; margin-top: 2px; }
 body.on-client > p { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1664,7 +1664,8 @@ img.sq-zoomable { cursor: zoom-in; }
   body.on-welcome #welcome-screen > .welcome-audience-section,
   body.on-welcome #welcome-screen > .welcome-faq-section,
   body.on-welcome #welcome-screen > .welcome-lead-section,
-  body.on-welcome #welcome-screen > .welcome-provider-apply-section { grid-column: span 1; align-self: stretch; }
+  body.on-welcome #welcome-screen > .welcome-provider-apply-section,
+  body.on-welcome #welcome-screen > .adam-span-1 { grid-column: span 1; align-self: stretch; }
   body.on-welcome .hero2 { grid-template-columns: minmax(0, 1fr) 340px; column-gap: 72px; padding: 14px 0 6px; }
   body.on-welcome .hero2 > .hero2-title { font-size: 50px; line-height: 1.22; letter-spacing: -1px; margin-bottom: 16px; text-wrap: balance; }
   body.on-welcome .hero2 > .hero2-sub { font-size: 19px; line-height: 1.8; max-width: 520px; margin-bottom: 26px; }

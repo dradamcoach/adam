@@ -3,6 +3,9 @@
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
+  "storage": {
+    "rules": "storage.rules"
+  },
   "functions": [
     {
       "source": "functions",
@@ -22,6 +25,9 @@
     "firestore": {
       "port": 8080
     },
+    "storage": {
+      "port": 9199
+    },
     "functions": {
       "port": 5001
     },
@@ -36,7 +42,13 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/adam-v6*.js",
+      "**/adam-v6*.css",
+      "beta/**",
+      "[0-9]-*",
+      "rules-tests/**",
+      "docs/**"
     ],
     "rewrites": [
       {

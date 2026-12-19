@@ -4,12 +4,31 @@
  * الملف ده بيفضل صاحي في الموبايل حتى والبرنامج مقفول، وأول ما
  * جوجل توصّل إشعار بيظهره. ولما العميل يدوس عليه بيفتح البرنامج.
  *
- * مهم: الملف ده مابيخزّنش أي صفحات (مفيش cache) — عشان أي تحديث
- * ترفعه على GitHub يوصل للناس فورًا زي ما هو.
+ * الصفحات تتخزن بنمط الشبكة أولًا: أونلاين ياخد آخر نسخة،
+ * وأوفلاين يرجع آخر نسخة اتفتحَت. مش بنحبس نسخة قديمة والأونلاين شغال.
  */
 
-self.addEventListener('install', function () {
+var SHELL = ['./', './index.html', './style.css', './manifest.webmanifest', './icon-192.png'];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open('adam-shell-v1').then(function (cache) {
+    return cache.addAll(SHELL).catch(function () {});
+  }));
   self.skipWaiting();
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(fetch(req).then(function (res) {
+    var copy = res.clone();
+    caches.open('adam-shell-v1').then(function (cache) { cache.put(req, copy); }).catch(function () {});
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) { return hit || caches.match('./index.html'); });
+  }));
 });
 
 self.addEventListener('activate', function (event) {

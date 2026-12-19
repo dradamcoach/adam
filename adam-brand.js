@@ -174,7 +174,9 @@ function paintBrand() {
   var pw = document.getElementById('brand-powered'); if (pw) pw.remove();
   if (!current) {
     if (h1) h1.textContent = 'ADAM';
-    document.title = 'ADAM';
+    document.title = document.documentElement.lang === 'ar'
+      ? 'ADAM — تدريب وتأهيل وتغذية رياضية'
+      : 'ADAM — Training, rehab and nutrition';
     var at = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (at) at.setAttribute('content', 'ADAM');
     return;
   }

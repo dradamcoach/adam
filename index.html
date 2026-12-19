@@ -3,8 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ADAM</title>
-  <meta name="description" content="ADAM — منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين. ابدأ مجانًا أو جرّب دون حساب.">
+  <title>ADAM — تدريب وتأهيل وتغذية رياضية | Training, rehab and nutrition</title>
+  <meta name="description" content="ADAM (adamxfit.com) — منصة تدريب وتغذية وتأهيل رياضي. برنامج من متخصص، مكتبة تمارين متحركة، وحجز مواعيد. ابدأ مجانًا.">
+  <link rel="canonical" href="https://adamxfit.com/">
+  <link rel="alternate" hreflang="ar" href="https://adamxfit.com/?lang=ar">
+  <link rel="alternate" hreflang="en" href="https://adamxfit.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://adamxfit.com/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ADAM">
+  <meta property="og:title" content="ADAM — تدريب وتأهيل وتغذية رياضية">
+  <meta property="og:description" content="منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين، مكتبة تمارين، وحجز مواعيد.">
+  <meta property="og:url" content="https://adamxfit.com/">
+  <meta property="og:image" content="https://adamxfit.com/assets/landing/adam-hero.jpg">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ADAM — تدريب وتأهيل وتغذية رياضية">
+  <meta name="twitter:description" content="منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين، مكتبة تمارين، وحجز مواعيد.">
+  <meta name="twitter:image" content="https://adamxfit.com/assets/landing/adam-hero.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SportsActivityLocation", "LocalBusiness"],
+    "name": "ADAM",
+    "url": "https://adamxfit.com/",
+    "image": "https://adamxfit.com/assets/landing/adam-hero.jpg",
+    "description": "منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين.",
+    "areaServed": "EG",
+    "inLanguage": ["ar", "en"]
+  }
+  </script>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
@@ -23,10 +52,11 @@
   <link rel="stylesheet" href="adam-auth.css?v=5">
   <link rel="stylesheet" href="adam-responsive.css?v=2">
   <link rel="stylesheet" href="adam-fit.css?v=1">
+  <link rel="stylesheet" href="site-upgrades/upgrades.css?v=2">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=92">
+  <link rel="modulepreload" href="app.js?v=93">
   <link rel="modulepreload" href="library/exercise-levels.js">
   <link rel="modulepreload" href="library/db-names-ar.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
@@ -81,7 +111,7 @@
            على ست شاشات حقيقية من التطبيق، ولونه بيتغيّر مع كل تخصص
            ومتزامن مع المحطة المنوّرة في الشريط فوق -->
       <!-- صورة ADAM الكبيرة من تصميم شاشة الهبوط -->
-      <div class="hero2-photo" aria-hidden="true"><img src="assets/landing/adam-hero.jpg" alt="" width="764" height="860" fetchpriority="high"></div>
+      <div class="hero2-photo"><img src="assets/landing/adam-hero.jpg" alt="رياضي يؤدي تمرين الغطس على جهاز متوازي" width="764" height="860" fetchpriority="high"></div>
 
       <div class="hero2-phone" id="hero2-phone">
         <div class="hero2-phone-notch"></div>
@@ -114,6 +144,20 @@
         <span class="hero2-trust-item"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4.5 12.6 9.6 17.4 19.5 6.8"></polyline></svg><span data-t="hero2_trust_3">محتوى مراجَع علميًا</span></span>
       </div>
     </div>
+
+    <nav class="adam-jump" aria-label="أقسام الصفحة">
+      <a class="adam-i18n" data-ar="المدرب" data-en="Coach" href="#adam-coach-public">المدرب</a>
+      <a class="adam-i18n" data-ar="التمارين" data-en="Exercises" href="#adam-video-section">التمارين</a>
+      <a class="adam-i18n" data-ar="الحجز" data-en="Book" href="#adam-book-public">الحجز</a>
+      <a class="adam-i18n" data-ar="القصص" data-en="Stories" href="#adam-stories-section">القصص</a>
+      <a class="adam-i18n" data-ar="البحث" data-en="Research" href="#adam-articles-section">البحث</a>
+    </nav>
+
+    <section class="adam-up" id="adam-coach-public" aria-labelledby="adam-coach-heading">
+      <p class="adam-kicker adam-i18n" data-ar="المدرب" data-en="The coach">المدرب</p>
+      <h2 id="adam-coach-heading" class="welcome-section-title adam-i18n" data-ar="مدربك" data-en="Your coach">مدربك</h2>
+      <div id="adam-coach-public-mount"></div>
+    </section>
 
     <!-- ============ الفريق: صور بتحكي بدل كلام ============ -->
     <!-- شخصيات مرسومة بالـSVG، كل واحدة بتمثّل تخصص. رسم واضح إنه رسم،
@@ -167,6 +211,33 @@
         <div class="welcome-step-text" data-t="how_it_works_step3_text">تسجّل تقدمك أولًا بأول، ويعدّل فريقك البرنامج معك حسب ما تشعر به</div>
       </div>
     </div>
+
+    <section class="adam-up" id="adam-video-section" aria-labelledby="adam-video-heading">
+      <p class="adam-kicker adam-i18n" data-ar="المكتبة" data-en="Library">المكتبة</p>
+      <h2 id="adam-video-heading" class="welcome-section-title adam-i18n" data-ar="فيديو التمارين" data-en="Exercise videos">فيديو التمارين</h2>
+      <p class="adam-lead adam-i18n" data-ar="مقاطع متحركة من ملفات المكتبة نفسها: الاسم، العضلة، المستوى، وخطوة التنفيذ. اضغط الصورة للعرض." data-en="Motion files already in the library: name, muscle, level, and one coaching cue. Tap the picture to play.">مقاطع متحركة من ملفات المكتبة نفسها: الاسم، العضلة، المستوى، وخطوة التنفيذ. اضغط الصورة للعرض.</p>
+      <div id="adam-video-mount"></div>
+    </section>
+
+    <section class="adam-up" id="adam-book-public" aria-labelledby="adam-book-heading">
+      <p class="adam-kicker adam-i18n" data-ar="المواعيد" data-en="Appointments">المواعيد</p>
+      <h2 id="adam-book-heading" class="welcome-section-title adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
+      <div id="adam-book-mount-public"></div>
+    </section>
+
+    <section class="adam-up adam-span-1" id="adam-stories-section" aria-labelledby="adam-stories-heading">
+      <p class="adam-kicker adam-i18n" data-ar="النتائج" data-en="Results">النتائج</p>
+      <h2 id="adam-stories-heading" class="welcome-section-title adam-i18n" data-ar="قصص تحوّل" data-en="Transformations">قصص تحوّل</h2>
+      <p class="adam-lead adam-i18n" data-ar="القوالب فارغة حتى تُضاف قصص حقيقية بموافقة أصحابها. لا تُعرض هنا نتائج مخترعة." data-en="These templates stay empty until real stories are added with the person’s consent. Invented results are not shown.">القوالب فارغة حتى تُضاف قصص حقيقية بموافقة أصحابها. لا تُعرض هنا نتائج مخترعة.</p>
+      <div id="adam-stories-mount"></div>
+    </section>
+
+    <section class="adam-up adam-span-1" id="adam-articles-section" aria-labelledby="adam-articles-heading">
+      <p class="adam-kicker adam-i18n" data-ar="من البحث" data-en="From the research">من البحث</p>
+      <h2 id="adam-articles-heading" class="welcome-section-title adam-i18n" data-ar="مختصرات علمية" data-en="Research briefings">مختصرات علمية</h2>
+      <p class="adam-lead adam-i18n" data-ar="معلومات عامة مع مصادر منشورة. ليست برنامجًا شخصيًا." data-en="General notes with published sources. Not a personal program.">معلومات عامة مع مصادر منشورة. ليست برنامجًا شخصيًا.</p>
+      <div id="adam-articles-mount"></div>
+    </section>
 
     <div class="welcome-audience-section">
       <h3 class="welcome-section-title" data-t="welcome_audience_title">لمن يناسب هذا البرنامج؟</h3>
@@ -263,6 +334,15 @@
         <button type="button" id="welcome-login-btn" class="link" data-t="welcome_login_link">سجّل دخول</button>
       </p>
     </div>
+
+    <footer class="adam-foot">
+      <nav aria-label="صفحات ADAM">
+        <a class="adam-i18n" data-ar="المقالات" data-en="Articles" href="articles.html">المقالات</a>
+        <a class="adam-i18n" data-ar="الخصوصية" data-en="Privacy" href="privacy.html">الخصوصية</a>
+        <a class="adam-i18n" data-ar="الشروط" data-en="Terms" href="terms.html">الشروط</a>
+        <a class="adam-i18n" data-ar="الدعم" data-en="Support" href="support.html">الدعم</a>
+      </nav>
+    </footer>
   </div>
 
   <!-- ============ الشريط السفلي: أربع أزرار زي الأبليكيشن ============ -->
@@ -288,6 +368,27 @@
     <button id="login-btn" data-t="login_btn">دخول</button>
     <p class="message" id="login-message"></p>
     <button type="button" id="show-signup-btn" class="link" data-t="show_signup">مستخدم جديد؟ اعمل حساب</button>
+  </div>
+
+  <div class="card hidden" id="role-wait-screen">
+    <h2 id="role-wait-title">Request under review</h2>
+    <p id="role-wait-body"></p>
+    <div id="role-change-form" class="hidden">
+      <label class="auth-label" for="role-change-kind">Account</label>
+      <select id="role-change-kind">
+        <option value="coach">Specialist — coach</option>
+        <option value="nutritionist">Specialist — nutrition</option>
+        <option value="physio">Specialist — physio</option>
+        <option value="company_gym">Company — gym</option>
+        <option value="company_club">Company — club</option>
+        <option value="company_store">Company — store</option>
+      </select>
+      <label class="auth-label" for="role-change-name">Name</label>
+      <input id="role-change-name" maxlength="120">
+      <button type="button" id="role-change-send">Send request</button>
+      <p class="message" id="role-change-msg"></p>
+    </div>
+    <button type="button" id="role-wait-continue" class="secondary">Continue as a client</button>
   </div>
 
   <div class="card hidden" id="signup-screen">
@@ -991,6 +1092,10 @@
     <div class="auth-eyebrow">ADAM</div>
     <h2 data-t="team_title">اختر فريقك</h2>
     <p class="or" data-t="team_hint">اضغط على أي متخصص تحب العمل معه، ويمكنك تغيير اختيارك في أي وقت لاحقًا</p>
+    <section class="adam-up" id="adam-coach-pick" aria-labelledby="adam-coach-pick-heading">
+      <h3 id="adam-coach-pick-heading" class="adam-h adam-i18n" data-ar="مدرب المنصة" data-en="Lead coach">مدرب المنصة</h3>
+      <div id="adam-coach-pick-mount"></div>
+    </section>
 
     <input id="team-search" type="search" data-t-ph="team_search_ph">
     <div class="team-near-row"><button type="button" class="secondary btn-ic" id="team-near-btn"><span class="glyph-slot" data-glyph="pin"></span><span data-t="near_btn">رتّب بالأقرب ليا</span></button><span class="hint-text" id="team-near-msg"></span></div>
@@ -1124,6 +1229,10 @@
     <button id="team-view-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
     <h2 data-t="team_view_title">متخصصينك</h2>
     <p class="or" data-t="team_view_hint">قيّم أي متخصص تعمل معه</p>
+    <section class="adam-up" id="adam-coach-team" aria-labelledby="adam-coach-team-heading">
+      <h2 id="adam-coach-team-heading" class="adam-h adam-i18n" data-ar="مدربك" data-en="Your coach">مدربك</h2>
+      <div id="adam-coach-team-mount"></div>
+    </section>
     <button type="button" id="change-team-btn" class="secondary" data-t="change_team_btn">غيّر فريقك</button>
     <div id="team-view-list"></div>
   </div>
@@ -1217,6 +1326,7 @@
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
     <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">هل لديك شكوى؟ أخبرنا ›</button>
+    <button type="button" class="secondary" id="open-role-change-btn">Change account type</button>
     <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>
@@ -1989,6 +2099,11 @@
   <div class="card hidden" id="library-screen">
     <button id="lib-back-btn" class="link" data-t="back_program">‹ رجوع للبرنامج</button>
     <h2 data-t="library_title">مكتبة التمارين</h2>
+    <section class="adam-up" id="adam-video-library" aria-labelledby="adam-video-lib-heading">
+      <h3 id="adam-video-lib-heading" class="adam-h adam-i18n" data-ar="فيديو التمارين" data-en="Exercise videos">فيديو التمارين</h3>
+      <p class="adam-lead adam-i18n" data-ar="نفس ملفات المكتبة المتحركة، أوضح: عضلة، مستوى، وتعليم قصير." data-en="The same library motion files, with the muscle, level, and a short cue.">نفس ملفات المكتبة المتحركة، أوضح: عضلة، مستوى، وتعليم قصير.</p>
+      <div id="adam-video-mount-lib"></div>
+    </section>
     <input id="lib-search" data-t-ph="search_ex">
     <div class="chips" id="lib-chips"></div>
     <div class="chips lib-subchips hidden" id="lib-subchips"></div>
@@ -2114,6 +2229,14 @@
     <!-- ============ الرئيسية: ملخّص اليوم + كل الباقي كمربعات ============ -->
     <div id="client-home">
       <div class="home-hello" id="home-hello"></div>
+      <section class="adam-up adam-inapp" id="adam-coach-client" aria-labelledby="adam-coach-client-heading">
+        <h2 id="adam-coach-client-heading" class="adam-h adam-i18n" data-ar="مدربك" data-en="Your coach">مدربك</h2>
+        <div id="adam-coach-client-mount"></div>
+      </section>
+      <section class="adam-up adam-inapp" id="adam-book-client" aria-labelledby="adam-book-client-heading">
+        <h2 id="adam-book-client-heading" class="adam-h adam-i18n" data-ar="احجز موعدًا" data-en="Book a time">احجز موعدًا</h2>
+        <div id="adam-book-mount-client"></div>
+      </section>
       <!-- حلقات ADAM: تمرين · أكل · ماية + السلسلة والمستوى -->
       <div class="first4 hidden" id="first4-card"></div>
       <div class="push-compat hidden" id="push-compat-home"></div>
@@ -2143,6 +2266,7 @@
       <div class="home-extra-links">
         <button type="button" class="link tour-replay" id="tour-replay-client"><span class="glyph-slot" data-glyph="compass"></span><span data-t="tour_replay">جولة سريعة في البرنامج</span></button>
         <a class="feedback-link" id="feedback-link" href="https://forms.gle/WBHT9jmdH14nnj756" target="_blank" rel="noopener"><span class="glyph-slot" data-glyph="mail"></span><span data-t="feedback_btn">أرسل رأيك في ADAM</span></a>
+        <a class="feedback-link adam-i18n" data-ar="مختصرات علمية" data-en="Research briefings" href="articles.html">مختصرات علمية</a>
       </div>
     </div>
 
@@ -2817,7 +2941,7 @@
     </div>
   </div>
 
-  <script type="module" src="app.js?v=92"></script>
+  <script type="module" src="app.js?v=93"></script>
   <script src="adam-fit.js?v=1" defer></script>
   <script type="module" src="account-type.js?v=4"></script>
   <script src="adam-features.js"></script>
@@ -2835,6 +2959,12 @@
   <script src="adam-health-sync.js?v=2" defer></script>
   <script type="module" src="adam-scan.js?v=6"></script>
   <script type="module" src="adam-gympass.js?v=1"></script>
+  <script src="site-upgrades/coach-profile.js?v=2" defer></script>
+  <script src="site-upgrades/stories-data.js?v=2" defer></script>
+  <script src="site-upgrades/booking-config.js?v=2" defer></script>
+  <script src="site-upgrades/video-catalog.js?v=2" defer></script>
+  <script src="site-upgrades/articles-data.js?v=2" defer></script>
+  <script src="site-upgrades/upgrades.js?v=2" defer></script>
   <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
   <div id="boot-splash" role="status" aria-label="ADAM">

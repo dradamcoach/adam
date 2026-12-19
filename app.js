@@ -1,7 +1,9 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, increment, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
+import { BILLING } from './billing-config.js';
+import { PLATFORM } from './platform-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
@@ -6396,8 +6398,17 @@ Object.keys(DRILL_EQUIPMENT).forEach(function (key) {
 });
 
 
-/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته */
-let lang = localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+/* الموقع يفتح بالإنجليزي، ومن يختار العربي تُحفظ لغته.
+   ?lang=ar أو ?lang=en يثبت اللغة (لروابط hreflang). */
+let lang = (function () {
+  const fromQuery = (location.search.match(/[?&]lang=(ar|en)\b/) || [])[1];
+  if (fromQuery) {
+    try { localStorage.setItem('adam-lang', fromQuery); } catch (e) { /* private mode */ }
+    return fromQuery;
+  }
+  return localStorage.getItem('adam-lang') === 'ar' ? 'ar' : 'en';
+})();
+let tourState = null;
 
 function t(key) {
   return (TEXT[lang] && TEXT[lang][key]) || key;
@@ -6472,6 +6483,10 @@ const langButton = document.getElementById('lang-btn');
 function applyLanguage() {
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', lang === 'ar'
+    ? 'ADAM — منصة تدريب وتغذية وتأهيل رياضي. برنامج من متخصص، وحجز مواعيد. ابدأ مجانًا.'
+    : 'ADAM — training, rehab and nutrition with a real specialist. Start free.');
   langButton.textContent = (lang === 'ar') ? 'EN' : 'ع';
 
   document.querySelectorAll('[data-t]').forEach(function (node) {
@@ -6489,6 +6504,9 @@ function applyLanguage() {
   });
 
   refreshAll();
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./push-sw.js');
+  } catch (error) { /* offline shell is optional */ }
 }
 
 langButton.addEventListener('click', function () {
@@ -7781,10 +7799,16 @@ function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
    document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
-   document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
+   document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen'), document.getElementById('role-wait-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  if (screen && screen.id !== 'client-screen') {
+    if (typeof tourEnd === 'function') tourEnd();
+    const qc = document.getElementById('ap-qc');
+    if (qc) qc.remove();
+    document.body.classList.remove('ap-qc-lock');
+  }
   if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
@@ -7974,7 +7998,7 @@ function rehabHasContent(data) {
  * الكوتش ضايفه بنفسه فده اتفاق مباشر بينهم ومش خاضع للتجربة.
  */
 const TRIAL_DAYS = 30;
-const FREE_MODE = true;
+const FREE_MODE = !BILLING.enabled;
 
 function trialDaysLeft(clientData) {
   /* الموقع مجاني دلوقتي: مفيش تجربة 30 يوم ولا قفل. لما نفعّل الاشتراك بعدين نقفل المفتاح ده */
@@ -8359,6 +8383,72 @@ function resetLoadErrorSlowHint() {
   });
 })();
 
+async function readPendingRole(addr) {
+  try {
+    const snap = await getDocs(query(collection(db, 'providerApplications'), where('email', '==', addr)));
+    const row = snap.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+      .filter(function (item) { return item.status === 'pending'; })[0];
+    return row || null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function showRoleWait(app, allowContinue) {
+  const screen = document.getElementById('role-wait-screen');
+  const title = document.getElementById('role-wait-title');
+  const body = document.getElementById('role-wait-body');
+  const form = document.getElementById('role-change-form');
+  if (title) title.textContent = app
+    ? (lang === 'ar' ? 'طلبك قيد المراجعة' : 'Your request is being reviewed')
+    : (lang === 'ar' ? 'تغيير نوع الحساب' : 'Change account type');
+  if (body) {
+    const kind = (app && app.specialty) || '';
+    body.textContent = lang === 'ar'
+      ? 'لن يفتح حساب المتخصص أو الشركة قبل موافقة الإدارة. يمكنك المتابعة كعميل.'
+      : 'A specialist or company account stays closed until an admin approves it. You can continue as a client.';
+    if (kind) body.textContent += (lang === 'ar' ? ' النوع: ' : ' Type: ') + kind;
+  }
+  if (form) form.classList.toggle('hidden', !allowContinue);
+  const go = document.getElementById('role-wait-continue');
+  if (go) go.classList.toggle('hidden', false);
+  showScreen(screen);
+}
+
+document.getElementById('role-wait-continue').addEventListener('click', function () {
+  const addr = auth.currentUser && auth.currentUser.email ? auth.currentUser.email.toLowerCase() : '';
+  onboardingEmail = addr;
+  showScreen(onboardingScreen);
+  obResetSteps();
+});
+
+document.getElementById('role-change-send').addEventListener('click', async function () {
+  const msg = document.getElementById('role-change-msg');
+  const user = auth.currentUser;
+  if (!user || !user.email) return;
+  const addr = user.email.toLowerCase();
+  const kind = document.getElementById('role-change-kind').value;
+  const name = document.getElementById('role-change-name').value.trim() || addr;
+  msg.textContent = lang === 'ar' ? 'جارٍ الإرسال…' : 'Sending…';
+  try {
+    await setDoc(doc(db, 'providerApplications', 'app_' + Date.now()), {
+      name: name.slice(0, 120),
+      email: addr,
+      specialty: kind,
+      specialties: [kind],
+      status: 'pending',
+      message: 'Role change request',
+      createdAt: new Date().toISOString()
+    });
+    showRoleWait({ specialty: kind, status: 'pending' }, false);
+  } catch (error) {
+    msg.textContent = (error && error.message) || (lang === 'ar' ? 'تعذّر الإرسال' : 'Could not send');
+  }
+});
+
+const openRoleChangeBtn = document.getElementById('open-role-change-btn');
+if (openRoleChangeBtn) openRoleChangeBtn.addEventListener('click', function () { showRoleWait(null, true); });
+
 async function routeUser(user) {
   if (!user) {
     routeSeq++;
@@ -8478,6 +8568,11 @@ async function routeUser(user) {
     else renderVerifyBanner(null);
 
     if (!clientData || !clientData.onboarded) {
+      const pendingRole = await readPendingRole(email);
+      if (pendingRole) {
+        showRoleWait(pendingRole, false);
+        return;
+      }
       onboardingEmail = email;
       // مفيش مستند عميل خالص لسه = حساب اتعمل لوحده من صفحة التعريف، مش كوتش ضايفه
       onboardingIsNewSignup = !clientData;
@@ -12662,6 +12757,18 @@ let libShown = LIB_PAGE;
 
 function resetLibPage() { libShown = LIB_PAGE; }
 
+function exCueLine(exercise) {
+  const raw = exercise && exercise.howTo;
+  let text = '';
+  if (!raw) return '';
+  if (typeof raw === 'string') text = raw;
+  else if (Array.isArray(raw)) text = String(raw[0] || '');
+  else if (typeof raw === 'object') text = (lang === 'en' ? (raw.en || raw.ar) : (raw.ar || raw.en)) || '';
+  text = String(text).replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+  return text.length > 140 ? text.slice(0, 137) + '…' : text;
+}
+
 function renderLibrary() {
   if (!libraryData) return;
 
@@ -12719,9 +12826,19 @@ function renderLibrary() {
     if (src) {
       const image = document.createElement('img');
       image.src = src;
-      image.alt = '';
+      image.alt = exerciseLibName(exercise);
+      image.decoding = 'async';
       image.loading = 'lazy';
       shot.appendChild(image);
+      if (String(src).indexOf('gifs/') !== -1) {
+        shot.classList.add('ex-motion');
+        const play = document.createElement('span');
+        play.className = 'ex-play';
+        play.tabIndex = 0;
+        play.setAttribute('role', 'button');
+        play.setAttribute('aria-label', (lang === 'ar' ? 'عرض ' : 'Play ') + exerciseLibName(exercise));
+        shot.appendChild(play);
+      }
       if (!libPhoto && exercise._media && !exercise._webp) shot.classList.add('drawn');
       if (!libPhoto && exercise._frames === 2) {
         const badge = document.createElement('span');
@@ -12774,6 +12891,13 @@ function renderLibrary() {
 
     body.appendChild(name);
     body.appendChild(meta);
+    const cueText = exCueLine(exercise);
+    if (cueText) {
+      const cue = document.createElement('p');
+      cue.className = 'ex-cue';
+      cue.textContent = cueText;
+      body.appendChild(cue);
+    }
 
     if (exercise.level) {
       const lvl = document.createElement('div');
@@ -13520,7 +13644,7 @@ window.__adamFb = {
 let brandModP = null;
 function brandCall(fn) {
   const args = Array.prototype.slice.call(arguments, 1);
-  if (!brandModP) brandModP = import('./adam-brand.js?v=3');
+  if (!brandModP) brandModP = import('./adam-brand.js?v=4');
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 
@@ -14070,6 +14194,7 @@ function renderClientTiles() {
   CLIENT_TILES.forEach(function (tile) {
     // لو الزرار الأصلي مش موجود أو متخفي لحساب العميل ده، مانعرضش مربعه
     const origin = tile.btn ? document.getElementById(tile.btn) : null;
+    if (tile.key === 'sub' && !BILLING.enabled) return;
     if (tile.btn && (!origin || origin.classList.contains('nav-off'))) return;
 
     const cell = document.createElement('button');
@@ -17374,9 +17499,13 @@ async function loadClientConsultTeam() {
       email: member.email,
       specialty: (provider.specialty || member.specialty),
       name: provider.name || fallbackName,
-      photo: provider.photo || ''
+      photo: provider.photo || '',
+      bio: provider.bio || provider.bioAr || provider.bioEn || '',
+      certifications: provider.certifications || ''
     };
   });
+  const liveCoach = clientConsultTeam.filter(function (member) { return member.specialty === 'coach'; })[0];
+  if (liveCoach) document.dispatchEvent(new CustomEvent('adam-coach-live', { detail: liveCoach }));
 }
 
 function fillClientConsultProviders() {
@@ -17691,7 +17820,7 @@ async function loadClient(email) {
     clientName = (meData && meData.name) ? meData.name : '';
     // بيانات العميل الأساسية — الرئيسية والمساعد الذكي بيقروا منها
     clientRecord = meData;
-    brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || COACH_EMAIL).toLowerCase());
+    brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || '').toLowerCase());
     /* لغة العميل بتتحفظ عشان فريق الذكاء الاصطناعي يكتبله بلغته */
     if (!previewMode && clientRecord && clientRecord.lang !== lang) saveClientLang(email);
     clientActivity = (activityDoc.exists() && Array.isArray(activityDoc.data().entries))
@@ -23371,10 +23500,7 @@ function classInfoRow(box, icon, text) {
 function classSportPhotoList(sport) {
   const id = String(sport || '').replace(/[^a-z0-9_]/gi, '');
   const list = [];
-  if (id) {
-    list.push('adam-images/ad-sp-' + id + '.jpg');
-    list.push('assets/v6/sp/' + id + '.jpg');
-  }
+  if (id) list.push('assets/v6/sp/' + id + '.jpg');
   list.push('assets/v6/sp/general.jpg');
   return list;
 }
@@ -23407,7 +23533,7 @@ function classInfoBox(cls) {
   const price = Number(cls.price);
   if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
 
-  const members = Array.isArray(cls.members) ? cls.members.length : 0;
+  const members = classSeatCount(cls);
   const cap = classCapacity(cls);
   if (cap) {
     const book = document.createElement('div');
@@ -23513,6 +23639,9 @@ async function loadClasses() {
       return data;
     });
     classesMessage.textContent = '';
+    for (let i = 0; i < classes.length; i++) {
+      try { await publishClassPublic(classes[i]); } catch (error) { /* public card can wait */ }
+    }
   } catch (error) {
     classesMessage.textContent = problemText(error);
   }
@@ -24100,12 +24229,45 @@ function classBookingBlocked() {
   return previewMode && !personalMode;
 }
 
+function classSeatCount(cls) {
+  if (Array.isArray(cls.members)) return cls.members.length;
+  return Number(cls.memberCount) || 0;
+}
+
+async function publishClassPublic(cls) {
+  const pub = {
+    name: cls.name || '',
+    sport: cls.sport || '',
+    time: cls.time || '',
+    place: cls.place || '',
+    mapUrl: cls.mapUrl || '',
+    coachName: cls.coachName || '',
+    price: Number(cls.price) || 0,
+    capacity: Number(cls.capacity) || 0,
+    memberCount: classSeatCount(cls),
+    image: (typeof cls.image === 'string' && cls.image.indexOf('data:') !== 0) ? cls.image : '',
+    exercises: Array.isArray(cls.exercises) ? cls.exercises : []
+  };
+  await setDoc(doc(db, 'classPublic', cls.id), pub, { merge: true });
+  if (Array.isArray(cls.members) && cls.members.length) {
+    for (let i = 0; i < cls.members.length; i++) {
+      const member = String(cls.members[i] || '').toLowerCase();
+      if (!member) continue;
+      await setDoc(doc(db, 'classes', cls.id, 'members', member), { email: member }, { merge: true });
+    }
+    await updateDoc(doc(db, 'classes', cls.id), { members: deleteField(), memberCount: cls.members.length });
+    cls.memberCount = cls.members.length;
+    cls.members = null;
+  }
+}
+
 async function bookClassSpot(cls, btn) {
   if (classBookingBlocked()) { showClientClasses(t('class_book_preview')); return; }
   btn.disabled = true;
   btn.textContent = t('class_booking');
   try {
-    await updateDoc(doc(db, 'classes', cls.id), { members: arrayUnion(clientEmail) });
+    await setDoc(doc(db, 'classes', cls.id, 'members', clientEmail), { email: clientEmail, at: new Date().toISOString() });
+    await setDoc(doc(db, 'classPublic', cls.id), { memberCount: increment(1) }, { merge: true });
     showClientClasses(fill('class_booked_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_book_failed'));
@@ -24117,7 +24279,8 @@ async function cancelClassSpot(cls, btn) {
   if (!window.confirm(fill('class_cancel_confirm', { name: cls.name || '' }))) return;
   btn.disabled = true;
   try {
-    await updateDoc(doc(db, 'classes', cls.id), { members: arrayRemove(clientEmail) });
+    await deleteDoc(doc(db, 'classes', cls.id, 'members', clientEmail));
+    await setDoc(doc(db, 'classPublic', cls.id), { memberCount: increment(-1) }, { merge: true });
     showClientClasses(fill('class_cancel_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_cancel_failed'));
@@ -24129,7 +24292,7 @@ function classBookButton(cls) {
   btn.type = 'button';
   btn.className = 'class-book-btn';
   const cap = classCapacity(cls);
-  if (cap && cls.members.length >= cap) {
+  if (cap && classSeatCount(cls) >= cap) {
     btn.disabled = true;
     btn.textContent = t('class_full');
   } else {
@@ -24151,20 +24314,25 @@ async function showClientClasses(notice) {
 
   let allClasses = [];
   try {
-    const snapshot = await getDocs(collection(db, 'classes'));
-    allClasses = snapshot.docs.map(function (item) {
+    const snapshot = await getDocs(collection(db, 'classPublic'));
+    const rows = await Promise.all(snapshot.docs.map(async function (item) {
       const data = item.data();
       data.id = item.id;
-      if (!Array.isArray(data.members)) data.members = [];
       if (!Array.isArray(data.exercises)) data.exercises = [];
+      data.members = [];
+      try {
+        const mine = await getDoc(doc(db, 'classes', item.id, 'members', clientEmail));
+        data.joined = mine.exists();
+      } catch (error) { data.joined = false; }
       return data;
-    });
+    }));
+    allClasses = rows;
   } catch (error) {
     allClasses = [];
   }
 
-  myClasses = allClasses.filter(function (c) { return c.members.indexOf(clientEmail) !== -1; });
-  const otherClasses = allClasses.filter(function (c) { return c.members.indexOf(clientEmail) === -1; });
+  myClasses = allClasses.filter(function (c) { return c.joined; });
+  const otherClasses = allClasses.filter(function (c) { return !c.joined; });
 
   if (!myClasses.length) {
     const none = document.createElement('p');
@@ -24198,7 +24366,8 @@ async function showClientClasses(notice) {
       box.appendChild(cancelBtn);
 
       currentClass = cls;
-      progressCache = await loadProgressFor(cls.members);
+      progressCache = await loadProgressFor([clientEmail]);
+      cls.members = [clientEmail];
 
       const todayHead = document.createElement('h3');
       todayHead.textContent = t('today_board');
@@ -25529,7 +25698,10 @@ async function loadWelcomeTeamPreview() {
     /* الصفحة العامة بتقرا الكارت العام بس — مستند المتخصص نفسه مابقاش مفتوح للعامة */
     const snapshot = await getDocs(collection(db, 'providerPublic'));
     providers = snapshot.docs
-      .map(function (item) { return Object.assign({ email: item.id }, item.data()); })
+      .map(function (item) {
+        const data = item.data();
+        return Object.assign({ publicId: data.publicId || item.id, email: String(item.id).indexOf('@') === -1 ? '' : item.id }, data);
+      })
       .filter(function (p) { return p.name && providerSpecialties(p).length; })
       .slice(0, 8);
   } catch (error) {
@@ -25933,7 +26105,7 @@ async function loadWelcomeStories() {
     const beforeBox = document.createElement('div');
     const beforeImg = document.createElement('img');
     beforeImg.src = story.beforeImage;
-    beforeImg.alt = '';
+    beforeImg.alt = t('story_before_label') + (story.caption ? ' — ' + story.caption : '');
     beforeBox.appendChild(beforeImg);
     const beforeLabel = document.createElement('div');
     beforeLabel.className = 'story-image-label';
@@ -25944,7 +26116,7 @@ async function loadWelcomeStories() {
     const afterBox = document.createElement('div');
     const afterImg = document.createElement('img');
     afterImg.src = story.afterImage;
-    afterImg.alt = '';
+    afterImg.alt = t('story_after_label') + (story.caption ? ' — ' + story.caption : '');
     afterBox.appendChild(afterImg);
     const afterLabel = document.createElement('div');
     afterLabel.className = 'story-image-label';
@@ -29519,7 +29691,7 @@ let paymentSettings = null;
 
 async function fetchPlans() {
   try {
-    const snapshot = await getDocs(collection(db, 'plans'));
+    const snapshot = await getDocs(query(collection(db, 'plans'), where('kind', '==', 'price')));
     cachedPlans = snapshot.docs
       .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
       /* مخطط موسمي اتحفظ هنا بالغلط في نسخة قديمة — مش باقة اشتراك */
@@ -30213,7 +30385,24 @@ function aiChatEnabled() {
 
 /* الإدارة فاتحة المساعد الذكي أصلًا؟ (من غير ما نبص على اختيار العميل) */
 function aiChatAvailable() {
-  return !!(welcomeSettings && welcomeSettings.url && welcomeSettings.aiEnabled);
+  return PLATFORM.aiBackend === 'functions' && !!(welcomeSettings && welcomeSettings.aiEnabled);
+}
+
+async function callFunction(name, data) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('auth');
+  const token = await user.getIdToken();
+  const res = await fetch(PLATFORM.functionsOrigin + '/' + name, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    body: JSON.stringify({ data: data || {} })
+  });
+  const body = await res.json().catch(function () { return null; });
+  if (!res.ok || (body && body.error)) {
+    const message = body && body.error ? (body.error.message || body.error.status || 'error') : ('http ' + res.status);
+    throw new Error(message);
+  }
+  return (body && body.result) || {};
 }
 
 /* العميل نفسه قفل ردود المساعد الذكي من ملفه */
@@ -30261,26 +30450,16 @@ async function runAiQueue() {
 
   try {
     const user = auth.currentUser;
-    const idToken = user ? await user.getIdToken() : '';
-    if (!idToken) { aiFailed('not signed in'); return; }
+    if (!user) { aiFailed('not signed in'); return; }
 
-    const res = await fetch(conf.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'ai_chat',
-        idToken: idToken,
-        clientEmail: currentChatEmail,
-        text: batch,
-        lang: lang,
-        context: aiClientContext()
-      })
-    });
-    const data = await res.json().catch(function () { return null; });
+    const data = await callFunction('aiReply', {
+      clientEmail: currentChatEmail,
+      text: batch,
+      lang: lang
+    }).catch(function (error) { return { error: error && error.message }; });
 
-    if (!data || !data.ok || !data.reply) {
-      // السبب بييجي من السيرفر نفسه — بنطبعه زي ما هو عشان يبان
-      aiFailed((data && data.error) || ('http ' + res.status), data && data.build);
+    if (!data || !data.reply) {
+      aiFailed((data && data.error) || 'ai');
       return;
     }
 
@@ -30900,6 +31079,17 @@ function renderSubscriptionStatus(data) {
 }
 
 async function loadSubscriptionScreen() {
+  if (!BILLING.enabled) {
+    subscriptionStatusText.textContent = (BILLING.cta && (BILLING.cta[lang] || BILLING.cta.en)) || '';
+    subscriptionPaymentArea.innerHTML = '';
+    subscriptionMessage.textContent = '';
+    return;
+  }
+  if (!BILLING.plans.length) {
+    subscriptionStatusText.textContent = lang === 'ar'
+      ? 'الأسعار لم تُكتب بعد. لا تدفع أي مبلغ.'
+      : 'Prices have not been set yet. Do not send any payment.';
+  }
   subscriptionMessage.textContent = t('loading');
   subscriptionPaymentArea.innerHTML = '';
   try {
@@ -31064,7 +31254,7 @@ document.getElementById('provider-sub-banner-btn').addEventListener('click', fun
 // مالوش اشتراك فعّال (accessOverride) بيشوف رسالة تفكير بس، وبيفضل
 // يستخدم كل مميزات المنصة عادي
 async function refreshProviderSubBanner() {
-  if (isFullAdminAccount()) {
+  if (!BILLING.enabled || isFullAdminAccount()) {
     providerSubBanner.classList.add('hidden');
     return;
   }
@@ -31489,18 +31679,17 @@ async function fetchWelcomeSettings() {
   welcomeSettings = null;
   try {
     const snap = await getDoc(doc(db, 'settings', 'public'));
-    if (snap.exists() && snap.data().url) welcomeSettings = snap.data();
+    if (snap.exists()) welcomeSettings = snap.data();
   } catch (error) {
     welcomeSettings = null;
   }
-  if (welcomeSettings) return welcomeSettings;
-
-  // الرجوع للمستند القديم — الإدارة بس هي اللي القواعد بتسمحلها تقراه
-  try {
-    const legacy = await getDoc(doc(db, 'settings', 'welcome'));
-    if (legacy.exists() && legacy.data().url) welcomeSettings = legacy.data();
-  } catch (error) {
-    /* العميل العادي مالوش حق يقراه — طبيعي */
+  if (isFullAdminAccount()) {
+    try {
+      const server = await getDoc(doc(db, 'settings', 'server'));
+      if (server.exists()) {
+        welcomeSettings = Object.assign({}, welcomeSettings || {}, { url: server.data().url || '' });
+      }
+    } catch (error) { /* admin only */ }
   }
   return welcomeSettings;
 }
@@ -31519,8 +31708,8 @@ async function migrateWelcomeSettings() {
     if (!legacy.exists() || !legacy.data().url) return false;
 
     const data = legacy.data();
+    await setDoc(doc(db, 'settings', 'server'), { url: data.url || '' }, { merge: true });
     await setDoc(doc(db, 'settings', 'public'), {
-      url: data.url || '',
       enabled: !!data.enabled,
       aiEnabled: !!data.aiEnabled
     }, { merge: true });
@@ -31543,28 +31732,18 @@ async function fetchWelcomeSecret() {
 async function sendWelcomeMail(lead) {
   if (!lead || !lead.email) return false;
   const conf = welcomeSettings || await fetchWelcomeSettings();
-  if (!conf || !conf.enabled || !conf.url) return false;
-
+  if (!conf || !conf.enabled) return false;
   try {
-    /*
-     * text/plain عشان المتصفح ما يعملش preflight — Apps Script
-     * مابيردّش على OPTIONS، فالطلب كان هيفشل بدونها
-     */
-    await fetch(conf.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'welcome',
-        name: lead.name || '',
-        email: lead.email,
-        phone: lead.phone || '',
-        interest: lead.interest || '',
-        lang: lang
-      })
+    await callFunction('forwardScript', {
+      action: 'welcome',
+      name: lead.name || '',
+      email: lead.email,
+      phone: lead.phone || '',
+      interest: lead.interest || '',
+      lang: lang
     });
     return true;
   } catch (error) {
-    /* مفيش داعي نزعج الزائر — الرسالة محفوظة عندنا في كل الأحوال */
     return false;
   }
 }
@@ -31574,18 +31753,20 @@ document.getElementById('save-welcome-btn').addEventListener('click', async func
   message.textContent = t('saving');
   try {
     const publicPart = {
-      url: document.getElementById('settings-welcome-url').value.trim(),
       enabled: document.getElementById('settings-welcome-on').checked,
       aiEnabled: document.getElementById('settings-ai-on').checked,
       pushEnabled: document.getElementById('settings-push-on').checked,
-      // المفتاح العام بتاع Web Push — مش سر، بيتقرا من متصفح كل عميل
       vapidKey: document.getElementById('settings-vapid').value.trim()
+    };
+    const serverPart = {
+      url: document.getElementById('settings-welcome-url').value.trim()
     };
     // السر لوحده في مستند مقفول — مابيوصلش لمتصفح أي عميل
     const secretPart = {
       secret: document.getElementById('settings-welcome-secret').value.trim()
     };
     await setDoc(doc(db, 'settings', 'public'), publicPart, { merge: true });
+    await setDoc(doc(db, 'settings', 'server'), serverPart, { merge: true });
     await setDoc(doc(db, 'settings', 'welcome'), secretPart, { merge: true });
     welcomeSettings = publicPart;
     setStatusMessage(message, t('saved'), 'success');
@@ -31611,7 +31792,7 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
 
 async function fetchAllPlansForAdmin() {
   try {
-    const snapshot = await getDocs(collection(db, 'plans'));
+    const snapshot = await getDocs(query(collection(db, 'plans'), where('kind', '==', 'price')));
     return snapshot.docs
       .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
       .filter(function (plan) { return !plan.ownerKind; })
@@ -31763,6 +31944,7 @@ document.getElementById('add-plan-btn').addEventListener('click', async function
       offerLabelEn: document.getElementById('new-plan-offer-label').value.trim(),
       offerPrice: offerPriceValue === '' ? null : Number(offerPriceValue),
       active: true,
+      kind: 'price',
       order: Date.now()
     });
     ['new-plan-name-ar', 'new-plan-name-en', 'new-plan-price', 'new-plan-features-ar', 'new-plan-features-en', 'new-plan-offer-label', 'new-plan-offer-price'].forEach(function (id) {
@@ -34218,7 +34400,7 @@ async function loadTeamView() {
       if (provider.photo) {
         const photo = document.createElement('img');
         photo.src = provider.photo;
-        photo.alt = '';
+        photo.alt = shownName || specialtyName(specialty, lang);
         photo.className = 'team-member-photo';
         head.appendChild(photo);
       } else {
@@ -34265,6 +34447,17 @@ async function loadTeamView() {
       if (workTeam) card.appendChild(workTeam);
 
       const stats = ratingStatsFor(providerEmail);
+      if (specialty === 'coach') {
+        document.dispatchEvent(new CustomEvent('adam-coach-live', { detail: {
+          name: shownName || '',
+          photo: provider.photo || '',
+          bio: (typeof providerBioText === 'function' ? providerBioText(provider) : '') || '',
+          certifications: provider.certifications || '',
+          ratingAvg: stats.avg,
+          ratingCount: stats.count,
+          email: providerEmail
+        } }));
+      }
       const statsRow = document.createElement('div');
       statsRow.className = 'stars-display';
       statsRow.innerHTML = starsDisplayMarkup(stats.avg, stats.count);
@@ -34421,7 +34614,14 @@ async function loadTeamView() {
         const dateInput = document.createElement('input');
         dateInput.type = 'date';
         dateInput.placeholder = t('booking_date_ph');
+        const timeInput = document.createElement('input');
+        timeInput.type = 'hidden';
+        timeInput.setAttribute('data-adam-time', '');
+        const calHost = document.createElement('div');
+        calHost.className = 'adam-book-inline';
+        bookingForm.appendChild(calHost);
         bookingForm.appendChild(dateInput);
+        bookingForm.appendChild(timeInput);
 
         const noteInput = document.createElement('textarea');
         noteInput.rows = 2;
@@ -34449,6 +34649,10 @@ async function loadTeamView() {
           bookingMessage.textContent = t('saving');
           try {
             const id = 'booking_' + Date.now();
+            const pickedTime = timeInput.value || '';
+            const noteBits = [];
+            if (pickedTime) noteBits.push((lang === 'ar' ? 'الوقت: ' : 'Time: ') + pickedTime);
+            if (noteInput.value.trim()) noteBits.push(noteInput.value.trim());
             await setDoc(doc(db, 'bookings', id), {
               clientEmail: clientEmail,
               clientName: clientName,
@@ -34456,7 +34660,8 @@ async function loadTeamView() {
               specialty: specialty,
               sessionType: typeSelect.value,
               date: dateInput.value,
-              note: noteInput.value.trim(),
+              time: pickedTime,
+              note: noteBits.join(' — '),
               status: 'requested',
               createdAt: new Date().toISOString()
             });
@@ -37064,7 +37269,6 @@ function teamEmailsOf(data) {
   if (data && data.coachEmail) out.push(data.coachEmail);
   const team = (data && data.team) || {};
   Object.keys(team).forEach(function (key) { if (team[key]) out.push(team[key]); });
-  if (!out.length) out.push(COACH_EMAIL);
   return out;
 }
 
@@ -37261,7 +37465,8 @@ function paintNotifBell(screen) {
   }
   bell.classList.toggle('has-unread', n > 0);
   // الرقم كمان في عنوان الصفحة وعلى أيقونة التطبيق لو متثبّت
-  document.title = n ? ('(' + n + ') ADAM') : 'ADAM';
+  const pageTitle = lang === 'ar' ? 'ADAM — تدريب وتأهيل وتغذية رياضية' : 'ADAM — Training, rehab and nutrition';
+  document.title = n ? '(' + n + ') ' + pageTitle : pageTitle;
   try {
     if (n && navigator.setAppBadge) navigator.setAppBadge(n).catch(function () {});
     else if (!n && navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
@@ -37520,7 +37725,7 @@ function pushIsOnHere() {
 }
 
 function pushConfigured() {
-  return !!(welcomeSettings && welcomeSettings.url && welcomeSettings.pushEnabled && welcomeSettings.vapidKey);
+  return !!(welcomeSettings && welcomeSettings.pushEnabled && welcomeSettings.vapidKey);
 }
 
 async function renderPushBox() {
@@ -38044,12 +38249,7 @@ async function sendPush(id) {
     if (!pushConfigured()) return;
     const user = auth.currentUser;
     if (!user) return;
-    const idToken = await user.getIdToken();
-    await fetch(welcomeSettings.url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'push', idToken: idToken, id: id })
-    });
+    await callFunction('forwardScript', { action: 'push', id: id });
   } catch (error) { /* الإشعار موجود في الجرس في كل الأحوال */ }
 }
 
@@ -38060,6 +38260,9 @@ function saveClientLang(email) {
 
 // لغة إشعارات الموبايل بتمشي مع لغة البرنامج
 document.getElementById('lang-btn').addEventListener('click', function () {
+  try { if (tourState && typeof tourRender === 'function') tourRender(); } catch (error) { /* tour not ready */ }
+  const qc = document.getElementById('ap-qc');
+  if (qc) { qc.remove(); document.body.classList.remove('ap-qc-lock'); }
   if (clientEmail && !currentProviderEmail) saveClientLang(clientEmail);
   const me = notifMe();
   if (!me || !pushIsOnHere()) return;
@@ -39073,17 +39276,8 @@ let advisorInjuries = null;         /* بلاغات الإصابة للعميل 
 function advEl(id) { return document.getElementById(id); }
 
 async function advisorCall(action, extra) {
-  if (!welcomeSettings) await fetchWelcomeSettings();
-  if (!welcomeSettings || !welcomeSettings.url) throw new Error('Apps Script');
-  const user = auth.currentUser;
-  if (!user) throw new Error('auth');
-  const idToken = await user.getIdToken();
-  const res = await fetch(welcomeSettings.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action: action, idToken: idToken }, extra || {}))
-  });
-  return res.json();
+  if (!auth.currentUser) throw new Error('auth');
+  return callFunction('aiReply', Object.assign({ text: action }, extra || {}));
 }
 
 function advisorCheckAccess() {
@@ -39680,17 +39874,17 @@ const DRIVE_TYPES = /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf|audio\/
 const driveUrlCache = {};
 
 async function scriptCall(action, extra) {
-  if (!welcomeSettings) await fetchWelcomeSettings();
-  if (!welcomeSettings || !welcomeSettings.url) throw new Error(t('drv_not_ready'));
-  const user = auth.currentUser;
-  if (!user) throw new Error('auth');
-  const idToken = await user.getIdToken();
-  const res = await fetch(welcomeSettings.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action: action, idToken: idToken }, extra || {}))
-  });
-  return res.json();
+  if (PLATFORM.uploads !== 'functions') throw new Error(t('drv_not_ready'));
+  if (!auth.currentUser) throw new Error('auth');
+  if (action === 'file_upload') {
+    const saved = await callFunction('uploadUserFile', extra || {});
+    return { ok: true, filesApi: true, file: saved };
+  }
+  if (action === 'file_get') {
+    const got = await callFunction('getUserFile', extra || {});
+    return { ok: true, data: got.data, mime: got.mime || (extra && extra.mime) || '' };
+  }
+  throw new Error(t('drv_not_ready'));
 }
 
 function blobToBase64(blob) {
@@ -39724,18 +39918,20 @@ async function driveUpload(file, client, context, name) {
 }
 
 function driveBlobUrl(ref) {
-  if (driveUrlCache[ref.driveId]) return driveUrlCache[ref.driveId];
-  driveUrlCache[ref.driveId] = scriptCall('file_get', { id: ref.driveId }).then(function (res) {
+  const cacheKey = ref.storagePath || ref.driveId;
+  if (!cacheKey) return Promise.reject(new Error('file'));
+  if (driveUrlCache[cacheKey]) return driveUrlCache[cacheKey];
+  driveUrlCache[cacheKey] = scriptCall('file_get', { storagePath: ref.storagePath || '' }).then(function (res) {
     if (!res || !res.ok) throw new Error((res && res.error) || '—');
     const bin = atob(res.data);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([bytes], { type: res.mime || ref.mime }));
   }).catch(function (error) {
-    delete driveUrlCache[ref.driveId];
+    delete driveUrlCache[cacheKey];
     throw error;
   });
-  return driveUrlCache[ref.driveId];
+  return driveUrlCache[cacheKey];
 }
 
 function driveKind(ref) {
@@ -45546,7 +45742,6 @@ const TOURS = {
   ]
 };
 
-let tourState = null;
 
 function tourSeen(name) {
   try { return localStorage.getItem(TOUR_KEY + name + '-v1') === '1'; } catch (error) { return true; }
@@ -45575,6 +45770,7 @@ function tourMaybe(name) {
   if (window.__QA_NO_TOUR__ && !window.__QA_FORCE_TOUR__) return;
   if (!tourContextOk(name)) return;
   /* لو فيه نافذة/شيت مفتوح دلوقتي مانقاطعهوش */
+  if (document.getElementById('ap-qc') || document.body.classList.contains('ap-qc-lock')) return;
   if (document.querySelector('.picker:not(.hidden), .ex-sheet-overlay:not(.hidden), .focus:not(.hidden), .lightbox:not(.hidden)')) return;
   tourStart(name);
 }
@@ -49617,21 +49813,38 @@ function authEmailLower() {
   return String((auth.currentUser && auth.currentUser.email) || '').toLowerCase();
 }
 
+function providerPublicId(email) {
+  let h = 2166136261;
+  const s = String(email || '').toLowerCase();
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'pub_' + (h >>> 0).toString(16);
+}
+
 function providerPublicData(p) {
   const specs = providerSpecialties(p);
-  const photo = (typeof p.photo === 'string' && p.photo.length < 380000) ? p.photo : '';
+  const photo = (typeof p.photo === 'string' && p.photo.length < 120000) ? p.photo : '';
   return {
     name: String(p.name || '').slice(0, 80),
     photo: photo,
     specialties: specs,
     specialty: String(p.specialty || specs[0] || ''),
+    publicId: providerPublicId(p.email || ''),
     updatedAt: new Date().toISOString()
   };
 }
 
 async function syncProviderPublic(email, p) {
   if (!email || !p) return;
-  try { await setDoc(doc(db, 'providerPublic', email), providerPublicData(p)); } catch (error) { /* مش هيوقف الحفظ */ }
+  const id = providerPublicId(email);
+  try {
+    await setDoc(doc(db, 'providerPublic', id), providerPublicData(Object.assign({ email: email }, p)));
+    if (id !== email) {
+      try { await deleteDoc(doc(db, 'providerPublic', email)); } catch (error) { /* old email id may already be gone */ }
+    }
+  } catch (error) { /* مش هيوقف الحفظ */ }
 }
 
 /* الإدارة بتفتح قايمة المتخصصين = نحدّث الكروت اللي اتغيرت بس */
@@ -49646,9 +49859,9 @@ async function backfillProviderPublic(list) {
   for (let i = 0; i < list.length; i++) {
     const p = list[i];
     if (!p || !p.email || !p.name || !providerSpecialties(p).length) continue;
-    live[p.email] = true;
+    live[providerPublicId(p.email)] = true;
     const want = providerPublicData(p);
-    const have = existing[p.email];
+    const have = existing[providerPublicId(p.email)];
     const same = have && have.name === want.name && have.photo === want.photo
       && JSON.stringify(have.specialties || []) === JSON.stringify(want.specialties) && have.specialty === want.specialty;
     if (!same) await syncProviderPublic(p.email, p);
