@@ -14,13 +14,15 @@
     ['coach', 'مدرب'], ['nutrition', 'تغذية'], ['doctor', 'طبيب'],
     ['physio', 'علاج طبيعي'], ['rehab', 'تأهيل'], ['psych', 'نفسي'],
     ['massage', 'مساج']
-  ];
+  ].filter(function (g) { return !(window.adamIosHidesSpec && window.adamIosHidesSpec(g[0])); });
 
   /* المتخصصون الحقيقيون من مجموعة providers — مفيش أسماء مخترعة */
   function realRows() {
     var D = window.AdamCoach && window.AdamCoach.data;
     var list = (D && typeof D.providers === 'function') ? (D.providers() || []) : [];
-    return list.map(function (p) {
+    return list.filter(function (p) {
+      return !(window.adamIosHidesProvider && window.adamIosHidesProvider(p.specialties));
+    }).map(function (p) {
       return {
         name: String(p.name || p.email || ''),
         email: String(p.email || ''),
