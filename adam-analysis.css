@@ -8,7 +8,7 @@
 .am-intro .am-s{font-size:13px;color:rgba(243,245,244,.65);line-height:1.6}
 .am-pick{display:block;text-align:center;margin:16px 0 10px;min-height:48px;line-height:48px;border-radius:14px;background:#C6FF00;color:#0A0E0C;font-weight:800;font-size:15px;cursor:pointer}
 .am-hint{font-size:12px;color:rgba(243,245,244,.55);line-height:1.6}
-.am-run{margin:20px 0}
+.am-run{margin:20px 0;position:relative}
 .am-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
 .am-bar i{display:block;height:100%;width:0;background:#C6FF00;transition:width .2s}
 .am-st{font-size:12.5px;color:rgba(243,245,244,.65);margin-top:8px}
@@ -116,9 +116,7 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-act.off{opacity:.45;cursor:not-allowed}
 .am-actnote{margin-top:8px;font-size:10px;color:rgba(243,245,244,.6);min-height:12px}
 .am-savehint{font-size:9.5px;color:rgba(243,245,244,.5);margin-top:6px}
-.am-runwrap{position:relative;border-radius:12px;overflow:hidden;margin-bottom:8px;background:#000}
-.am-runwrap .am-runvid{margin:0;border-radius:0}
-.am-runcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.am-runcv{position:absolute;pointer-events:none;z-index:2;border-radius:12px}
 
 .am-pill-x{position:absolute;top:-4px;left:-4px;width:16px;height:16px;border-radius:50%;background:#0A0E0C;color:#C6FF00;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;line-height:1;border:1px solid rgba(198,255,0,.5)}
 
