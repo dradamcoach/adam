@@ -5,7 +5,14 @@
    ============================================================================ */
 const AM_VER = '1';
 const AM_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-const AM_MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task';
+const AM_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const AM_MOBILE = AM_IOS || /Android/i.test(navigator.userAgent);
+const AM_MODEL_DIR = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_';
+/* على الموبايل النسخة الخفيفة: 5.5 ميجا بدل 9.4 ميجا — فرق الذاكرة هو اللي بيقتل التاب في سافاري */
+const AM_MODEL = AM_MODEL_DIR + (AM_MOBILE ? 'lite' : 'full') + '/float16/1/pose_landmarker_' + (AM_MOBILE ? 'lite' : 'full') + '.task';
+const AM_FPS = 12;             /* كفاية لحساب التكرارات والزوايا، وبيقلل الشغل للنص */
+const AM_MAX_FRAMES = 360;     /* سقف 30 ثانية عند 12 إطار/ث */
+const AM_MAX_SEC = 30;         /* أطول جزء بيتحلل من الفيديو */
 const TORSO_M = 0.50;          /* طول الجذع (كتف ← ورك) بالمتر — أساس تحويل البكسل لمتر */
 const REP_MIN_ROM = 0.10;      /* أقل مدى بالمتر يتحسب عدّة */
 
@@ -19,6 +26,8 @@ const AM_PICK = {
 };
 
 let LM = null, LM_BUSY = null;
+const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
+function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
 
 const amEl = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const amNum = (v, d) => (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(d == null ? 1 : d);
@@ -42,8 +51,12 @@ async function amLib() {
       runningMode: 'VIDEO', numPoses: 1,
       minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5
     });
-    try { LM = await m.PoseLandmarker.createFromOptions(fs, opt('GPU')); }
-    catch (e) { LM = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
+    /* سافاري على iOS بيكسر التاب مع GPU delegate — CPU هو المسار الآمن هناك */
+    if (AM_IOS) { LM = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
+    else {
+      try { LM = await m.PoseLandmarker.createFromOptions(fs, opt('GPU')); }
+      catch (e) { LM = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
+    }
     return LM;
   })();
   return LM_BUSY;
@@ -62,10 +75,10 @@ function amSeek(v, t) {
 
 async function amAnalyse(video, onProgress) {
   const det = await amLib();
-  const dur = video.duration || 0;
-  const step = 1 / 30;
+  const dur = Math.min(video.duration || 0, AM_MAX_SEC);
+  const step = 1 / AM_FPS;
   const frames = [];
-  const n = Math.max(2, Math.min(900, Math.round(dur / step)));
+  const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
   for (let i = 0; i < n; i++) {
     await amSeek(video, Math.min(dur - 0.02, i * step));
     let out = null;
@@ -141,7 +154,7 @@ function amMetrics(frames) {
       tilt: Math.abs(frames[b.i].tilt),
       shoulder: Math.abs(frames[b.i].shoulderDeg),
       barShoulder: frames[b.i].barShoulder,
-      iBottom: b.i, iTop: a.i
+      iBottom: b.i, iTop: a.i, iStart: a.i, iEnd: c.i
     });
   }
   if (!reps.length) return { ok: false, reason: 'reps', frames: frames.length };
@@ -200,8 +213,9 @@ function amOpen(opts) {
      </div>
    </div>`;
   document.body.appendChild(host);
-  host.querySelector('.am-x').addEventListener('click', () => host.remove());
-  host.addEventListener('click', e => { if (e.target === host) host.remove(); });
+  const shut = () => { const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
+  host.querySelector('.am-x').addEventListener('click', shut);
+  host.addEventListener('click', e => { if (e.target === host) shut(); });
   const input = host.querySelector('input[type=file]');
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
@@ -216,7 +230,10 @@ async function amRun(host, file) {
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
   const v = document.createElement('video');
-  v.src = URL.createObjectURL(file); v.muted = true; v.playsInline = true;
+  amFreeUrls();
+  const url = URL.createObjectURL(file);
+  AM_URLS.push(url);
+  v.src = url; v.muted = true; v.playsInline = true;
   await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 4000); });
   let rep;
   try {
@@ -226,6 +243,7 @@ async function amRun(host, file) {
     return;
   }
   run.hidden = true; res.hidden = false;
+  rep.videoUrl = url; rep.videoDur = v.duration || 0;
   res.innerHTML = amReport(rep);
   amWire(res, rep);
 }
@@ -233,7 +251,7 @@ async function amRun(host, file) {
 function amReport(r) {
   if (!r.ok) {
     const why = r.reason === 'reps'
-      ? 'مفيش عدّة كاملة باينة في الفيديو. صوّر من الجانب والجسم كله في الكادر.'
+      ? 'مفيش تكرار كامل باين في الفيديو. صوّر من الجانب والجسم كله في الكادر.'
       : 'الفيديو قصير أو مش واضح. صوّر مجموعة كاملة من الجانب.';
     return `<div class="am-card am-bad"><b>مش هينفع أطلع نتيجة من الفيديو ده</b><p>${why}</p></div>`;
   }
@@ -248,51 +266,78 @@ function amReport(r) {
   const worst = rep.reduce((a, b) => b.vUp < a.vUp ? b : a);
   const drop = r.dropPct;
   const verdict = r.reliable
-    ? `التكنيك ثابت والمدى متساوي في ${rep.length} عدّات. السرعة ${drop < 0 ? 'زادت' : 'نزلت'} ${amNum(Math.abs(drop), 1)}% بس، يعني مفيش تعب واضح لسه في المجموعة.`
+    ? `التكنيك ثابت والمدى متساوي في ${rep.length} تكرارات. السرعة ${drop < 0 ? 'زادت' : 'نزلت'} ${amNum(Math.abs(drop), 1)}% بس، يعني مفيش تعب واضح لسه في المجموعة.`
     : `الأرقام مش ثابتة كفاية للحكم على المجموعة. صوّر من الجانب تاني والجسم كله في الكادر.`;
   return `
   <div class="am-tabs" id="am-tabs">
     <button type="button" class="on" data-am-tab="overview">نظرة عامة</button>
-    <button type="button" data-am-tab="reps">العدّات</button>
+    <button type="button" data-am-tab="reps">التكرارات</button>
+    <button type="button" data-am-tab="overlay">الأوفرلاي</button>
     <button type="button" data-am-tab="seen">اللي اتشاف</button>
     <button type="button" data-am-tab="how">إزاي اتقاس</button>
   </div>
 
   <div class="am-pane" data-am-pane="overview">
+    ${r.videoDur > AM_MAX_SEC + 0.5 ? `<div class="am-card am-note am-cut"><p>الفيديو أطول من 30 ثانية — بيتحلل أول 30 ثانية بس، عشان التحليل يمشي بسرعة على الموبايل.</p></div>` : ''}
     <div class="am-card am-score">
       <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? 'من 100' : 'محتاج مراجعة'}</span></div>
       <div class="am-kv">
-        <div><span>عدّات اتحللت</span><b>${rep.length}</b></div>
-        <div><span>عدّات بمدى كامل</span><b>${r.fullStretch}/${rep.length}</b></div>
+        <div><span>تكرارات اتحللت</span><b>${rep.length}</b></div>
+        <div><span>تكرارات بمدى كامل</span><b>${r.fullStretch}/${rep.length}</b></div>
         <div><span>متوسط المدى</span><b>${amNum(r.romAvg * 100, 0)} سم</b></div>
         <div><span>سرعة الطلوع</span><b>${amNum(r.vUp, 2)} م/ث</b></div>
         <div><span>سرعة الهبوط</span><b>${amNum(r.vDown, 2)} م/ث</b></div>
         <div><span>نزول السرعة</span><b>${amNum(drop, 1)}%</b></div>
       </div>
     </div>
-    <div class="am-card"><div class="am-h">العدّات <span>دوس على عدّة تفتح تفاصيلها</span></div><div class="am-chips">${chips}</div></div>
-    <div class="am-card"><div class="am-h">سرعة الطلوع لكل عدّة <span>م/ث</span></div><div class="am-bars">${bars}</div></div>
+    <div class="am-card"><div class="am-h">التكرارات <span>دوس على تكرار تفتح تفاصيله</span></div><div class="am-chips">${chips}</div></div>
+    <div class="am-card"><div class="am-h">سرعة الطلوع لكل تكرار <span>م/ث</span></div><div class="am-bars">${bars}</div></div>
     <div class="am-card am-note"><div class="am-h">القراءة</div><p>${verdict}</p></div>
   </div>
 
   <div class="am-pane" data-am-pane="reps" hidden>
-    <div class="am-card"><div class="am-h">جدول العدّات <span>دوس على صف يفتح تفاصيله</span></div>
-      <table class="am-tbl"><thead><tr><th>عدّة</th><th>طلوع</th><th>هبوط</th><th>زمن</th><th>مدى سم</th><th>ميل</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="am-card"><div class="am-h">جدول التكرارات <span>دوس على صف يفتح تفاصيله</span></div>
+      <table class="am-tbl"><thead><tr><th>تكرار</th><th>طلوع</th><th>هبوط</th><th>زمن الطلوع</th><th>مدى سم</th><th>ميل عن الأفقي</th></tr></thead><tbody>${rows}</tbody></table>
     </div>
-    <div class="am-card"><div class="am-h">أقوى وأضعف عدّة</div>
+    ${rep.length > 1 ? `<div class="am-card"><div class="am-h">أقوى وأضعف تكرار</div>
       <div class="am-kv" style="grid-template-columns:1fr">
-        <div><span>أقوى عدّة</span><b>عدّة ${best.n} · ${amNum(best.vUp, 2)} م/ث</b></div>
-        <div><span>أضعف عدّة</span><b>عدّة ${worst.n} · ${amNum(worst.vUp, 2)} م/ث</b></div>
+        <div><span>أقوى تكرار</span><b>تكرار ${best.n} · ${amNum(best.vUp, 2)} م/ث</b></div>
+        <div><span>أضعف تكرار</span><b>تكرار ${worst.n} · ${amNum(worst.vUp, 2)} م/ث</b></div>
         <div><span>الفرق بينهم</span><b>${amNum(Math.abs(best.vUp - worst.vUp), 2)} م/ث</b></div>
       </div>
+    </div>` : ''}
+  </div>
+
+  <div class="am-pane" data-am-pane="overlay" hidden>
+    <div class="am-card">
+      <div class="am-h">الأوفرلاي <span>الهيكل والمفاصل والزوايا على الفيديو نفسه</span></div>
+      <div class="am-vid"><video src="${r.videoUrl || ''}" muted playsinline preload="metadata"></video><canvas></canvas></div>
+      <div class="am-vidbar">
+        <button type="button" class="am-play" data-am-play="1">تشغيل</button>
+        <div class="am-live"><span>المرحلة</span><b data-am-live="phase">—</b></div>
+        <div class="am-live"><span>كوع</span><b data-am-live="elbow">—</b></div>
+        <div class="am-live"><span>ميل</span><b data-am-live="tilt">—</b></div>
+        <div class="am-live"><span>تكرار</span><b data-am-live="rep">—</b></div>
+      </div>
+      <div class="am-legend">
+        <span><b>1</b>كتف يسار</span><span><b>2</b>كتف يمين</span><span><b>3</b>كوع يسار</span><span><b>4</b>كوع يمين</span>
+        <span><b>5</b>رسغ يسار</span><span><b>6</b>رسغ يمين</span><span><b>7</b>حوض يسار</span><span><b>8</b>حوض يمين</span>
+      </div>
     </div>
+    <div class="am-card am-note"><div class="am-h">إيه اللي على الفيديو</div>
+      <ul class="am-list">
+        <li>الخط الأخضر الفاتح: الهيكل اللي اتقرا من الصورة — 8 مفاصل بس (من الكتف للحوض).</li>
+        <li>الأرقام على المفاصل زي مفتاح الأسماء اللي تحت الفيديو.</li>
+        <li>الأرقام اللي جنب الكوع هي زاوية الكوع في اللحظة دي، واللي جنب الرسغين ميل خط الرسغين.</li>
+        <li>المرحلة (هبوط / طلوع) محسوبة من اتجاه حركة الرسغين مش من الصوت ولا من العدّاد.</li>
+      </ul></div>
   </div>
 
   <div class="am-pane" data-am-pane="seen" hidden>
     <div class="am-card"><div class="am-h">أرقام من الفيديو مباشرة</div><ul class="am-list">
-      <li>${r.frames} إطار اتقرأ، ${rep.length} عدّات اتقسمت.</li>
-      <li>الكوع فوق: ${amNum(r.elbowBottom, 0)}° لـ ${amNum(r.elbowTop, 0)}° في كل العدّات.</li>
-      <li>ميل خط الرسغين: ${amNum(r.tiltAvg, 1)}° (تفاوت ${amNum(r.tiltSd, 1)}°).</li>
+      <li>${r.frames} إطار اتقرأ، ${rep.length} تكرارات اتقسمت.</li>
+      <li>الكوع فوق: ${amNum(r.elbowBottom, 0)}° لـ ${amNum(r.elbowTop, 0)}° في كل التكرارات.</li>
+      <li>ميل خط الرسغين عن الأفقي: ${amNum(r.tiltAvg, 1)}° (تفاوت ${amNum(r.tiltSd, 1)}°).</li>
       <li>مسافة الرسغين عن الكتف: ${amNum(r.barShoulderAvg * 100, 0)} سم.</li>
       <li>المدى: ${amNum(Math.min(...rep.map(x => x.rom)) * 100, 0)} لـ ${amNum(Math.max(...rep.map(x => x.rom)) * 100, 0)} سم.</li>
     </ul></div>
@@ -302,7 +347,7 @@ function amReport(r) {
 
   <div class="am-pane" data-am-pane="how" hidden>
     <div class="am-card am-note"><div class="am-h">إزاي اتقاس</div>
-      <p>المسافات محوّلة من بكسل لمتر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه. المدى الكامل محسوب على كوع ≥150°. العدّة بتتقسم من مسار الرسغين: أعلى نقطة لأقل نقطة.</p></div>
+      <p>المسافات محوّلة من بكسل لمتر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار (عن الأفقي) ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه. المدى الكامل محسوب على كوع ≥150°. التكرار بيتقسم من مسار الرسغين: أعلى نقطة لأقل نقطة.</p></div>
     <div class="am-card am-note"><div class="am-h">إيه اللي مش متقاس</div>
       <ul class="am-list">
         <li>البار نفسه مش بيتكشف كجسم — الميل والمسافة من الرسغين.</li>
@@ -318,19 +363,19 @@ function amRepDetailHtml(r, i) {
   const x = r.reps[i];
   const avg = r.reps.reduce((a, b) => a + b.vUp, 0) / r.reps.length;
   const diff = x.vUp - avg;
-  return `<div class="am-card am-detail-head"><b>عدّة ${x.n}</b><button type="button" class="am-x" data-am-close-rep="1">×</button></div>
+  return `<div class="am-card am-detail-head"><b>تكرار ${x.n}</b><button type="button" class="am-x" data-am-close-rep="1">×</button></div>
   <div class="am-card am-score">
     <div class="am-ring" style="border-color:#C6FF00"><b>${amNum(x.vUp, 2)}</b><span>م/ث طلوع</span></div>
     <div class="am-kv">
-      <div><span>ميل البار</span><b>${amNum(x.tilt, 1)}°</b></div>
+      <div><span>ميل البار عن الأفقي</span><b>${amNum(x.tilt, 1)}°</b></div>
       <div><span>زاوية الكوع</span><b>${amNum(x.elbowBottom, 0)}° لـ ${amNum(x.elbowTop, 0)}°</b></div>
-      <div><span>خط الكتف</span><b>${amNum(x.shoulder, 1)}°</b></div>
+      <div><span>خط الكتف عن الأفقي</span><b>${amNum(x.shoulder, 1)}°</b></div>
       <div><span>بار ← كتف</span><b>${amNum(x.barShoulder * 100, 0)} سم</b></div>
       <div><span>المدى</span><b>${amNum(x.rom * 100, 0)} سم</b></div>
       <div><span>فرق عن المتوسط</span><b>${diff >= 0 ? '+' : ''}${amNum(diff, 2)}</b></div>
     </div>
   </div>
-  <div class="am-card"><div class="am-h">مراحل العدّة <span>ثانية</span></div>
+  <div class="am-card"><div class="am-h">مراحل التكرار <span>ثانية</span></div>
     <div class="am-phases">
       <div style="flex:${Math.max(1, x.tDown)};background:#3E4C42">هبوط ${amNum(x.tDown, 2)}</div>
       <div style="flex:${Math.max(1, x.tUp)};background:#C6FF00;color:#0A0E0C">طلوع ${amNum(x.tUp, 2)}</div>
@@ -339,12 +384,122 @@ function amRepDetailHtml(r, i) {
 }
 
 
+
+/* ---------------------------------------------------------------- الأوفرلاي */
+const AM_NAMES = ['كتف يسار', 'كتف يمين', 'كوع يسار', 'كوع يمين', 'رسغ يسار', 'رسغ يمين', 'حوض يسار', 'حوض يمين'];
+const AM_EDGES = [[0, 1], [0, 2], [2, 4], [1, 3], [3, 5], [0, 6], [1, 7], [6, 7], [2, 3], [4, 5]];
+
+function amNearest(frames, t) {
+  if (!frames.length) return null;
+  let lo = 0, hi = frames.length - 1;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (frames[m].t < t) lo = m + 1; else hi = m; }
+  const a = frames[Math.max(0, lo - 1)], b = frames[lo];
+  return Math.abs(b.t - t) <= Math.abs(a.t - t) ? b : a;
+}
+function amRepAt(r, t) {
+  for (const x of r.reps) {
+    if (t >= r.allFrames[x.iStart].t && t <= r.allFrames[x.iEnd].t) return x;
+  }
+  return null;
+}
+function amTag(ctx, x, y, txt) {
+  ctx.font = '700 10px Cairo, system-ui, sans-serif';
+  const w = ctx.measureText(txt).width + 8, h = 14;
+  ctx.fillStyle = 'rgba(8,12,10,.82)';
+  ctx.beginPath();
+  const rr = 4, rx = x - w / 2, ry = y - h / 2;
+  ctx.moveTo(rx + rr, ry); ctx.lineTo(rx + w - rr, ry); ctx.quadraticCurveTo(rx + w, ry, rx + w, ry + rr);
+  ctx.lineTo(rx + w, ry + h - rr); ctx.quadraticCurveTo(rx + w, ry + h, rx + w - rr, ry + h);
+  ctx.lineTo(rx + rr, ry + h); ctx.quadraticCurveTo(rx, ry + h, rx, ry + h - rr);
+  ctx.lineTo(rx, ry + rr); ctx.quadraticCurveTo(rx, ry, rx + rr, ry);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#C6FF00'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(txt, x, y + 0.5);
+}
+
+function amDrawFrame(cv, v, r) {
+  const w = v.clientWidth || 320, h = v.clientHeight || Math.round(320 * (v.videoHeight && v.videoWidth ? v.videoHeight / v.videoWidth : 0.5625));
+  const dpr = 2;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const f = amNearest(r.allFrames, v.currentTime);
+  if (!f) return null;
+  const P = f.pts.map(p => [p[0] * w, p[1] * h]);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(198,255,0,.92)';
+  ctx.lineWidth = 2;
+  for (const [a, b] of AM_EDGES) {
+    ctx.beginPath(); ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); ctx.stroke();
+  }
+  for (let i = 0; i < P.length; i++) {
+    ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = '#C6FF00'; ctx.fill();
+    ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(8,12,10,.78)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(198,255,0,.85)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.font = '700 8px Cairo, system-ui, sans-serif';
+    ctx.fillStyle = '#C6FF00'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(i + 1), P[i][0], P[i][1] + 0.5);
+  }
+  /* الزوايا: الكوعين وميل خط الرسغين */
+  const elL = amAngle3(f.pts[0], f.pts[2], f.pts[4]);
+  const elR = amAngle3(f.pts[1], f.pts[3], f.pts[5]);
+  amTag(ctx, P[2][0] - 16, P[2][1] + 12, Math.round(elL) + '°');
+  amTag(ctx, P[3][0] + 16, P[3][1] + 12, Math.round(elR) + '°');
+  amTag(ctx, (P[4][0] + P[5][0]) / 2, (P[4][1] + P[5][1]) / 2 - 16, amNum(Math.abs(f.tilt), 1) + '°');
+  /* المرحلة */
+  const rep = amRepAt(r, v.currentTime);
+  const i2 = r.allFrames.indexOf(f);
+  const nxt = r.allFrames[Math.min(r.allFrames.length - 1, i2 + 3)];
+  const dy = nxt.yM - f.yM;
+  const phase = Math.abs(dy) < 0.004 ? 'ثبات' : (dy > 0 ? 'هبوط' : 'طلوع');
+  return { elbow: (elL + elR) / 2, tilt: Math.abs(f.tilt), phase, rep: rep ? rep.n : null };
+}
+function amAngle3(a, b, c) {
+  const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [c[0] - b[0], c[1] - b[1]];
+  const d = (v1[0] * v2[0] + v1[1] * v2[1]) / ((Math.hypot(v1[0], v1[1]) * Math.hypot(v2[0], v2[1])) || 1);
+  return Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI;
+}
+
+function amOverlay(pane, r) {
+  const v = pane.querySelector('.am-vid video'), cv = pane.querySelector('.am-vid canvas');
+  const btn = pane.querySelector('[data-am-play]');
+  const live = k => pane.querySelector('[data-am-live="' + k + '"]');
+  if (!v || !cv || !r.allFrames || !r.allFrames.length) return;
+  let raf = 0;
+  const tick = () => {
+    const s = amDrawFrame(cv, v, r);
+    if (s) {
+      live('phase').textContent = s.phase;
+      live('elbow').textContent = Math.round(s.elbow) + '°';
+      live('tilt').textContent = amNum(s.tilt, 1) + '°';
+      live('rep').textContent = s.rep ? (s.rep + ' من ' + r.reps.length) : '—';
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  start();
+  if (btn) btn.addEventListener('click', () => {
+    if (v.paused) { v.play(); btn.textContent = 'إيقاف مؤقت'; }
+    else { v.pause(); btn.textContent = 'تشغيل'; }
+  });
+  v.addEventListener('ended', () => { if (btn) btn.textContent = 'تشغيل'; });
+}
+
 function amWire(res, r) {
   const tabs = res.querySelector('#am-tabs');
   if (tabs) tabs.addEventListener('click', e => {
     const b = e.target.closest('[data-am-tab]'); if (!b) return;
     tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    res.querySelectorAll('.am-pane').forEach(p => { p.hidden = p.getAttribute('data-am-pane') !== b.getAttribute('data-am-tab'); });
+    res.querySelectorAll('.am-pane').forEach(p => {
+      const on = p.getAttribute('data-am-pane') === b.getAttribute('data-am-tab');
+      p.hidden = !on;
+      if (on && p.getAttribute('data-am-pane') === 'overlay') amOverlay(p, r);
+    });
   });
   const det = res.querySelector('#am-rep-detail');
   res.addEventListener('click', e => {
