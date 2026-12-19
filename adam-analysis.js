@@ -212,7 +212,7 @@ function amOpen(opts) {
   host.dir = 'rtl';
   host.innerHTML = `
    <div class="am-sheet" role="dialog" aria-modal="true">
-     <div class="am-head"><b>تحليل التمرين من فيديو</b><button type="button" class="am-x" aria-label="إغلاق">×</button></div>
+     <div class="am-head"><b>تحليل التمرين من فيديو</b><span class="am-head-btns"><button type="button" class="am-min" aria-label="تصغير">تصغير</button><button type="button" class="am-x" aria-label="إغلاق">×</button></span></div>
      <div class="am-body">
        <div class="am-intro">
          <div class="am-t">صوّر أدائك بكاميرا الموبايل</div>
@@ -226,7 +226,22 @@ function amOpen(opts) {
    </div>`;
   document.body.appendChild(host);
 
+  let pill = null;
+  const setPill = txt => { if (pill) pill.textContent = txt; };
+  host.querySelector('.am-min').addEventListener('click', () => {
+    host.classList.add('am-min');
+    if (!pill) {
+      pill = amEl('button', 'am-pill', 'التحليل جارٍ…');
+      pill.type = 'button';
+      pill.addEventListener('click', () => { host.classList.remove('am-min'); pill.remove(); pill = null; });
+      document.body.appendChild(pill);
+    }
+    setPill('التحليل جارٍ…');
+  });
+  host.amPill = setPill;
+
   const shut = () => {
+    if (pill) { pill.remove(); pill = null; }
  const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
   host.querySelector('.am-x').addEventListener('click', shut);
   ['pointerdown', 'touchstart', 'click'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
@@ -268,7 +283,8 @@ async function amRun(host, file) {
   });
   let rep;
   try {
-    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'جارٍ التحليل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>'; });
+    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'جارٍ التحليل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
+      if (host.amPill) host.amPill('التحليل جارٍ ' + Math.round(p * 100) + '%'); });
   } catch (e) {
     st.textContent = 'تعذّر قراءة هذا الفيديو. جرّب فيديو آخر.';
     return;
@@ -289,6 +305,7 @@ async function amRun(host, file) {
   }
   run.hidden = true; res.hidden = false;
   rep.videoUrl = url; rep.videoDur = v.duration || 0;
+  if (host.amPill) host.amPill('التحليل جاهز — اضغط للعرض');
   res.innerHTML = amReport(rep);
   amWire(res, rep);
 }
@@ -317,7 +334,7 @@ function amReport(r) {
   <div class="am-tabs" id="am-tabs">
     <button type="button" class="on" data-am-tab="overview">نظرة عامة</button>
     <button type="button" data-am-tab="reps">التكرارات</button>
-    <button type="button" data-am-tab="overlay">المخطط التوضيحي</button>
+    <button type="button" data-am-tab="overlay">المخطط</button>
     <button type="button" data-am-tab="seen">ما تم قياسه</button>
     <button type="button" data-am-tab="how">طريقة القياس</button>
   </div>
@@ -338,6 +355,15 @@ function amReport(r) {
     <div class="am-card"><div class="am-h">التكرارات <span>اضغط على التكرار لعرض تفاصيله</span></div><div class="am-chips">${chips}</div></div>
     <div class="am-card"><div class="am-h">سرعة الطلوع لكل تكرار <span>م/ث</span></div><div class="am-bars">${bars}</div></div>
     <div class="am-card am-note"><div class="am-h">القراءة</div><p>${verdict}</p></div>
+    <div class="am-card"><div class="am-h">حفظ وتصدير</div>
+      <div class="am-acts">
+        <button type="button" class="am-act primary" data-am-save="1">حفظ على هذا الجهاز</button>
+        <button type="button" class="am-act" data-am-image="1">تنزيل صورة التقرير</button>
+        <button type="button" class="am-act" data-am-video="1">تصدير فيديو</button>
+      </div>
+      <div class="am-savehint">الحفظ على هذا الجهاز فقط — ملخص التحليل، بدون فيديو.</div>
+      <div class="am-actnote" data-am-actnote="1"></div>
+    </div>
   </div>
 
   <div class="am-pane" data-am-pane="reps" hidden>
@@ -534,6 +560,107 @@ function amOverlay(pane, r) {
   v.addEventListener('ended', () => { if (btn) btn.textContent = 'تشغيل'; });
 }
 
+
+/* ---------------------------------------------------------------- الحفظ والتصدير */
+const AM_STORE = 'adam_analysis_saved';
+
+function amSaveResult(r) {
+  const item = {
+    at: new Date().toISOString(),
+    reps: r.reps.length,
+    score: r.reliable ? r.score : null,
+    vUp: +r.vUp.toFixed(2),
+    rom: Math.round(r.romAvg * 100),
+    tilt: +r.tiltAvg.toFixed(1),
+    elbowTop: Math.round(r.elbowTop),
+    frames: r.frames
+  };
+  try {
+    const raw = localStorage.getItem(AM_STORE);
+    const list = raw ? JSON.parse(raw) : [];
+    list.unshift(item);
+    localStorage.setItem(AM_STORE, JSON.stringify(list.slice(0, 30)));
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, msg: 'تعذّر الحفظ على هذا الجهاز — المساحة ممتلئة أو التخزين مقفول في المتصفح.' };
+  }
+}
+
+function amReportCanvas(r) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#0A0E0C'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#111814'; c.fillRect(60, 60, W - 120, H - 120);
+  c.strokeStyle = '#1E2A22'; c.lineWidth = 2; c.strokeRect(60, 60, W - 120, H - 120);
+  c.direction = 'rtl'; c.textAlign = 'right';
+  const rx = W - 110;
+  c.fillStyle = '#C6FF00'; c.font = '800 46px Cairo, system-ui, sans-serif';
+  c.fillText('تحليل التمرين من فيديو', rx, 160);
+  c.fillStyle = 'rgba(243,245,244,.6)'; c.font = '400 26px Cairo, system-ui, sans-serif';
+  c.fillText(new Date().toLocaleDateString('ar-EG'), rx, 205);
+  /* الدرجة */
+  const cx = W / 2, cy = 400, rad = 120;
+  c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.strokeStyle = 'rgba(198,255,0,.18)'; c.lineWidth = 18; c.stroke();
+  if (r.reliable) {
+    c.beginPath(); c.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (r.score / 100));
+    c.strokeStyle = '#C6FF00'; c.lineWidth = 18; c.lineCap = 'round'; c.stroke();
+  }
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '800 72px Cairo, system-ui, sans-serif';
+  c.fillText(r.reliable ? String(r.score) : '—', cx, cy + 26);
+  c.fillStyle = 'rgba(243,245,244,.6)'; c.font = '400 24px Cairo, system-ui, sans-serif';
+  c.fillText(r.reliable ? 'من 100' : 'يحتاج إلى مراجعة', cx, cy + 70);
+  /* الأرقام */
+  const rows = [
+    ['التكرارات', String(r.reps.length)],
+    ['متوسط المدى', Math.round(r.romAvg * 100) + ' سم'],
+    ['سرعة الطلوع', amNum(r.vUp, 2) + ' م/ث'],
+    ['سرعة الهبوط', amNum(r.vDown, 2) + ' م/ث'],
+    ['زاوية الكوع', Math.round(r.elbowBottom) + '° → ' + Math.round(r.elbowTop) + '°'],
+    ['ميل البار عن الأفقي', amNum(r.tiltAvg, 1) + '°'],
+    ['خط الكتف عن الأفقي', amNum(r.shoulderAvg, 1) + '°']
+  ];
+  let y = 620;
+  c.textAlign = 'right';
+  rows.forEach(([k, v]) => {
+    c.fillStyle = 'rgba(243,245,244,.6)'; c.font = '400 30px Cairo, system-ui, sans-serif';
+    c.fillText(k, W - 110, y);
+    c.fillStyle = '#fff'; c.font = '700 30px Cairo, system-ui, sans-serif';
+    c.textAlign = 'left'; c.fillText(v, 110, y); c.textAlign = 'right';
+    c.strokeStyle = 'rgba(255,255,255,.07)'; c.beginPath(); c.moveTo(110, y + 18); c.lineTo(W - 110, y + 18); c.stroke();
+    y += 78;
+  });
+  c.fillStyle = 'rgba(243,245,244,.45)'; c.font = '400 22px Cairo, system-ui, sans-serif';
+  c.textAlign = 'right';
+  c.fillText('القياس من خط الرسغين لا من البار نفسه · المسافات على أساس طول الجذع 0.50 م', W - 110, H - 120);
+  return cv;
+}
+
+async function amExportImage(r, note) {
+  const cv = amReportCanvas(r);
+  const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+  if (!blob) { note.textContent = 'تعذّر إنشاء الصورة.'; return; }
+  const file = new File([blob], 'adam-analysis.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'تحليل التمرين' }); note.textContent = 'تم فتح قائمة المشاركة — احفظ الصورة من هناك.'; return; }
+    catch (e) { /* المستخدم قفل */ }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'adam-analysis.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  note.textContent = 'تم تنزيل صورة التقرير.';
+}
+
+function amVideoSupported() {
+  try {
+    return !!(window.MediaRecorder && HTMLCanvasElement.prototype.captureStream &&
+      (MediaRecorder.isTypeSupported('video/mp4') || MediaRecorder.isTypeSupported('video/webm')));
+  } catch (e) { return false; }
+}
+
 function amWire(res, r) {
   const tabs = res.querySelector('#am-tabs');
   if (tabs) tabs.addEventListener('click', e => {
@@ -545,11 +672,25 @@ function amWire(res, r) {
       if (on && p.getAttribute('data-am-pane') === 'overlay') amOverlay(p, r);
     });
   });
+  const note = res.querySelector('[data-am-actnote]');
+  const vbtn = res.querySelector('[data-am-video]');
+  if (vbtn && !amVideoSupported()) {
+    vbtn.disabled = true;
+    vbtn.classList.add('off');
+    if (note) note.textContent = 'تصدير الفيديو غير مدعوم على هذا المتصفح — استخدم صورة التقرير أو سجّل الشاشة.';
+  }
   const det = res.querySelector('#am-rep-detail');
   res.addEventListener('click', e => {
     const t = e.target.closest('[data-am-rep]');
     if (t) { det.hidden = false; det.innerHTML = amRepDetailHtml(r, Number(t.getAttribute('data-am-rep'))); det.scrollIntoView({ block: 'start' }); return; }
-    if (e.target.closest('[data-am-close-rep]')) { det.hidden = true; det.innerHTML = ''; }
+    if (e.target.closest('[data-am-close-rep]')) { det.hidden = true; det.innerHTML = ''; return; }
+    if (e.target.closest('[data-am-save]')) {
+      const out = amSaveResult(r);
+      if (note) note.textContent = out.ok ? 'تم الحفظ على هذا الجهاز.' : out.msg;
+      return;
+    }
+    if (e.target.closest('[data-am-image]')) { if (note) note.textContent = 'جارٍ تجهيز الصورة…'; amExportImage(r, note || { textContent: '' }); return; }
+    if (e.target.closest('[data-am-video]')) { if (note) note.textContent = 'تصدير الفيديو غير مدعوم على هذا المتصفح بعد.'; return; }
   });
 }
 
