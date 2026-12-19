@@ -8159,6 +8159,20 @@ async function googleSignIn(messageEl) {
 
 document.getElementById('login-google-btn').addEventListener('click', function () { googleSignIn(loginMessage); });
 
+/* داخل تطبيق iPhone: جوجل ترفض صفحة الدخول داخل التطبيق، ووجود زر جوجل يُلزمنا أيضًا
+   بزر «تسجيل الدخول باستخدام Apple» (قاعدة أبل 4.8). لذلك نخفي زر جوجل هناك فقط،
+   ويبقى الدخول بالبريد وكلمة المرور. الموقع وتطبيق أندرويد كما هما. */
+(function hideGoogleInIosApp() {
+  const C = window.Capacitor;
+  const ios = !!(C && typeof C.getPlatform === 'function' && C.getPlatform() === 'ios');
+  if (!ios) return;
+  ['login-google-btn', 'signup-google-btn'].forEach(function (id) {
+    const b = document.getElementById(id);
+    if (!b || !b.parentElement) return;
+    b.parentElement.querySelectorAll('.google-btn, .google-hint, .or-sep').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
+  });
+})();
+
 logoutButton.addEventListener('click', function () {
   // لو كان بيعدّل بروفايله وخرج، الوضع ما يفضلش متعلّق لحد بعده
   onboardingEditMode = false;
