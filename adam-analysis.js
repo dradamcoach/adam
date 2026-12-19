@@ -228,11 +228,17 @@ function amOpen(opts) {
   document.body.appendChild(host);
 
   let pill = null;
-  const setPill = txt => { if (!pill) return; const x = pill.querySelector('.am-pill-x'); pill.textContent = txt; if (x) pill.appendChild(x); if (/جاهز/.test(txt)) pill.style.display = 'flex'; };
+  const setPill = txt => {
+    if (!pill) return;
+    const n = pill.querySelector('.am-pill-n');
+    if (n) n.textContent = txt; else pill.insertAdjacentHTML('afterbegin', '<b class="am-pill-n">' + txt + '</b>');
+    pill.classList.toggle('ready', /جاهز/.test(txt));
+    pill.style.display = 'flex';
+  };
   host.querySelector('.am-min').addEventListener('click', () => {
     host.classList.add('am-min');
     if (!pill) {
-      pill = amEl('button', 'am-pill', 'التحليل جارٍ…');
+      pill = amEl('button', 'am-pill', '<b class="am-pill-n">0%</b>');
       pill.type = 'button';
       const close = amEl('span', 'am-pill-x', '×');
       close.setAttribute('role', 'button');
@@ -276,7 +282,7 @@ function amOpen(opts) {
         if (!localStorage.getItem('adam_pill_pos')) pill.style.bottom = Math.max(above, 24) + 'px';
       } catch (e) {}
     }
-    setPill('التحليل جارٍ…');
+    setPill('0%');
   });
   host.amPill = setPill;
 
@@ -324,7 +330,7 @@ async function amRun(host, file) {
   let rep;
   try {
     rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'جارٍ التحليل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
-      if (host.amPill) host.amPill('التحليل جارٍ ' + Math.round(p * 100) + '%'); });
+      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); });
   } catch (e) {
     st.textContent = 'تعذّر قراءة هذا الفيديو. جرّب فيديو آخر.';
     return;
@@ -345,7 +351,7 @@ async function amRun(host, file) {
   }
   run.hidden = true; res.hidden = false;
   rep.videoUrl = url; rep.videoDur = v.duration || 0;
-  if (host.amPill) host.amPill('التحليل جاهز — اضغط للعرض');
+  if (host.amPill) host.amPill('جاهز');
   res.innerHTML = amReport(rep);
   amWire(res, rep);
 }
