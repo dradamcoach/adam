@@ -72,7 +72,7 @@
     if (!svg || svg.getAttribute('data-pi') === 'skip') return;
     var img = document.createElement('img');
     img.className = (svg.getAttribute('class') || 'ui-icon') + ' pi-img';
-    img.src = 'icons-t/' + name + '.webp';
+    img.src = (window.__PI_BASE || '') + 'icons-t/' + name + '.webp';
     img.alt = '';
     img.decoding = 'async';
     img.setAttribute('aria-hidden', 'true');

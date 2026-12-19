@@ -13764,13 +13764,13 @@ const UI_ICON_PHOTO = {home:'home-nav',training:'training-nav',nutrition:'nutrit
 function piImg(name, cls) {
   const img = document.createElement('img');
   img.className = (cls || 'ui-icon') + ' pi-img';
-  img.src = 'icons-t/' + name + '.webp';
+  img.src = (window.__PI_BASE || '') + 'icons-t/' + name + '.webp';
   img.alt = ''; img.decoding = 'async';
   img.setAttribute('aria-hidden', 'true');
   return img;
 }
 function piTag(name, cls) {
-  return '<img class="' + (cls || 'ui-icon') + ' pi-img" src="icons-t/' + name + '.webp" alt="" aria-hidden="true" decoding="async">';
+  return '<img class="' + (cls || 'ui-icon') + ' pi-img" src="' + (window.__PI_BASE || '') + 'icons-t/' + name + '.webp" alt="" aria-hidden="true" decoding="async">';
 }
 /* رسومات شخصية ADAM (adam-icons/*.webp) لمربعات وكروت الرئيسية، ولها الأولوية على icons/ */
 const UI_ADAM_CHAR = {profile:'profile',store:'store',consult:'consult',chat:'chat',activity:'activity',classes:'classes',progress:'progress',team:'team',clients:'team',injury:'injury',medlib:'medlib',calc:'calc',card:'card',training:'training',nutrition:'food',water:'water',rehab:'physio',gear:'gear',chart:'chart',trophy:'trophy',target:'target',run:'run',joint:'joint',pulse:'pulse',salad:'salad',bowl:'bowl'};
