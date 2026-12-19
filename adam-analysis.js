@@ -758,6 +758,35 @@ function amTile(where) {
     <span class="am-go">افتح</span></button>`;
 }
 
+
+/* شريط الوضع يتحول دُوّارة صغيرة زي حبّة التحليل */
+function amModeChip() {
+  const bar = document.getElementById('preview-bar') || document.getElementById('coach-preview-bar');
+  if (!bar || bar.classList.contains('am-mchip')) return;
+  const note = bar.querySelector('.preview-note, .cpv-note');
+  const exit = bar.querySelector('.preview-exit, .cpv-exit');
+  if (!note || !exit) return;
+  const full = note.textContent || '';
+  const short = /شخصي/.test(full) ? 'شخصي' : /معاينة/.test(full) ? 'معاينة' : /عميل/.test(full) ? 'عميل' : /مدرب/.test(full) ? 'مدرب' : 'وضع';
+  bar.classList.add('am-mchip');
+  const lab = amEl('span', 'am-mchip-lab', short);
+  bar.appendChild(lab);
+  let pop = null;
+  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  bar.addEventListener('click', ev => {
+    ev.stopPropagation();
+    if (pop) return closePop();
+    pop = amEl('div', 'am-mpop', `<b>${full}</b><button type="button" class="am-mpop-x">العودة إلى حساب العمل</button>`);
+    pop.dir = 'rtl';
+    document.body.appendChild(pop);
+    const r = bar.getBoundingClientRect();
+    pop.style.left = Math.max(8, r.left) + 'px';
+    pop.style.bottom = (window.innerHeight - r.top + 8) + 'px';
+    pop.querySelector('.am-mpop-x').addEventListener('click', e => { e.stopPropagation(); exit.click(); closePop(); });
+    setTimeout(() => document.addEventListener('click', closePop, { once: true }), 0);
+  });
+}
+
 function amDecorate() {
   amCss();
   const vis = e => !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length));
@@ -783,7 +812,9 @@ function amDecorate() {
     /* في آخر الكارت — مش بين شريط البحث وأيقونة المسح */
     box.appendChild(w);
   }
-  /* 4) المدخل في كل كارت تمرين */
+  /* 4) شريط الوضع → دُوّارة */
+  try { amModeChip(); } catch (e) {}
+  /* 5) المدخل في كل كارت تمرين */
   document.querySelectorAll('.exc-card').forEach(card => {
     if (card.querySelector('.am-ex-entry') || !vis(card)) return;
     const main = card.querySelector('.exc-main') || card.firstChild;
