@@ -28,6 +28,7 @@ const AM_PICK = {
 };
 
 let LM = null, LM_BUSY = null;
+let AM_ABORT = false;
 const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
 function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
 
@@ -82,6 +83,7 @@ async function amAnalyse(video, onProgress) {
   const frames = [];
   const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
   for (let i = 0; i < n; i++) {
+    if (AM_ABORT) break;
     await amSeek(video, Math.min(dur - 0.02, i * step));
     let out = null;
     try { out = det.detectForVideo(video, i * 33.4); } catch (e) { out = null; }
@@ -213,12 +215,12 @@ function amOpen(opts) {
      <div class="am-head"><b>تحليل التمرين من فيديو</b><button type="button" class="am-x" aria-label="إغلاق">×</button></div>
      <div class="am-body">
        <div class="am-intro">
-         <div class="am-t">صوّر عدّتك بكاميرا الموبايل</div>
-         <div class="am-s">التحليل بيحصل على جهازك. الفيديو مش بيترفع على أي سيرفر.</div>
-         <label class="am-pick"><input type="file" accept="video/*" capture="environment" hidden>اختار فيديو التمرين</label>
-         <div class="am-hint">أفضل نتيجة: الموبايل ثابت على حامل، الجسم كله في الكادر، وإضاءة واضحة.</div>
+         <div class="am-t">صوّر أدائك بكاميرا الموبايل</div>
+         <div class="am-s">يتم التحليل على جهازك. الفيديو لا يُرفع إلى أي سيرفر.</div>
+         <label class="am-pick"><input type="file" accept="video/*" hidden>اختر فيديو التمرين</label>
+         <div class="am-hint">أفضل نتيجة: ثبّت الهاتف على حامل، مع ظهور الجسم كاملًا في الكادر وإضاءة واضحة.</div>
        </div>
-       <div class="am-run" hidden><div class="am-bar"><i></i></div><div class="am-st">بيحلّل…</div></div>
+       <div class="am-run" hidden><div class="am-bar"><i></i></div><div class="am-st">جارٍ التحليل…</div><button type="button" class="am-cancel">إلغاء التحليل</button></div>
        <div class="am-res" hidden></div>
      </div>
    </div>`;
@@ -229,6 +231,8 @@ function amOpen(opts) {
   host.querySelector('.am-x').addEventListener('click', shut);
   ['pointerdown', 'touchstart', 'click'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
   host.addEventListener('click', e => e.stopPropagation());   /* القفل بالزرار × بس */
+  const cancel = host.querySelector('.am-cancel');
+  if (cancel) cancel.addEventListener('click', () => { AM_ABORT = true; });
   const input = host.querySelector('input[type=file]');
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
@@ -242,6 +246,7 @@ async function amRun(host, file) {
   const run = host.querySelector('.am-run'), bar = run.querySelector('.am-bar i'), st = run.querySelector('.am-st');
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
+  AM_ABORT = false;
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true;
   /* لازم الفيديو يكون في الصفحة وبأبعاد حقيقية — بره الكادر أو بـopacity:0 المحرك مش بيلقط جسم */
@@ -249,17 +254,37 @@ async function amRun(host, file) {
   v.controls = false; v.disablePictureInPicture = true; v.setAttribute('controlslist', 'nodownload noplaybackrate');
   run.insertBefore(v, run.firstChild);
   amFreeUrls();
-  /* بعض المتصفحات بتدي الملف من غير نوع — وقتها لازم نحدد النوع وإلا الفيديو مش هيتفك */
-  const srcBlob = file.type ? file : new Blob([file], { type: 'video/mp4' });
-  const url = URL.createObjectURL(srcBlob);
+  /* منفرضش نوع: آيفون بيبعت .mov/HEVC ولو غيّرنا النوع المتصفح بيرفضه */
+  const url = URL.createObjectURL(file);
   AM_URLS.push(url);
   v.src = url; v.muted = true; v.playsInline = true;
   await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 4000); });
+  st.innerHTML = 'جارٍ تجهيز الفيديو…';
+  await new Promise(r => {
+    if (v.readyState >= 2 && v.videoWidth) return r();
+    const f = () => { if (v.readyState >= 2 && v.videoWidth) r(); else setTimeout(f, 80); };
+    v.addEventListener('loadeddata', () => r(), { once: true });
+    f(); setTimeout(r, 6000);
+  });
   let rep;
   try {
-    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'بيحلّل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>'; });
+    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = 'جارٍ التحليل <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>'; });
   } catch (e) {
-    st.textContent = 'مش عارف أقرا الفيديو ده. جرّب فيديو تاني.';
+    st.textContent = 'تعذّر قراءة هذا الفيديو. جرّب فيديو آخر.';
+    return;
+  }
+  if (AM_ABORT) {
+    run.hidden = true; res.hidden = false;
+    res.innerHTML = '<div class="am-card am-bad"><b>تم إلغاء التحليل</b><p>يمكنك اختيار فيديو آخر في أي وقت.</p></div>';
+    return;
+  }
+  if (v.error || !v.videoWidth) {
+    run.hidden = true; res.hidden = false;
+    const code = v.error ? v.error.code : 0;
+    const why = code === 4 || !v.videoWidth
+      ? 'المتصفح مش قادر يقرا صيغة الفيديو ده. جرّب فيديو من الكاميرا مباشرة أو من معرض الصور، أو حوّله لـMP4 (H.264).'
+      : 'حصلت مشكلة في تحميل الفيديو. جرّب فيديو تاني.';
+    res.innerHTML = `<div class="am-card am-bad"><b>تعذّر استخراج نتيجة من هذا الفيديو</b><p>${why}</p></div>`;
     return;
   }
   run.hidden = true; res.hidden = false;
@@ -271,9 +296,9 @@ async function amRun(host, file) {
 function amReport(r) {
   if (!r.ok) {
     const why = r.reason === 'reps'
-      ? 'مفيش تكرار كامل باين في الفيديو. صوّر من الجانب والجسم كله في الكادر.'
-      : 'الفيديو قصير أو مش واضح. صوّر مجموعة كاملة من الجانب.';
-    return `<div class="am-card am-bad"><b>مش هينفع أطلع نتيجة من الفيديو ده</b><p>${why}</p></div>`;
+      ? 'لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.'
+      : 'الفيديو قصير أو غير واضح. صوّر مجموعة كاملة من الجانب.';
+    return `<div class="am-card am-bad"><b>تعذّر استخراج نتيجة من هذا الفيديو</b><p>${why}</p></div>`;
   }
   const rep = r.reps;
   const chips = rep.map((x, i) => `<button type="button" class="am-chip" data-am-rep="${i}"><b>${x.n}</b><span>${amNum(x.vUp, 2)}</span></button>`).join('');
@@ -286,23 +311,23 @@ function amReport(r) {
   const worst = rep.reduce((a, b) => b.vUp < a.vUp ? b : a);
   const drop = r.dropPct;
   const verdict = r.reliable
-    ? `التكنيك ثابت والمدى متساوي في ${rep.length} تكرارات. السرعة ${drop < 0 ? 'زادت' : 'نزلت'} ${amNum(Math.abs(drop), 1)}% بس، يعني مفيش تعب واضح لسه في المجموعة.`
-    : `الأرقام مش ثابتة كفاية للحكم على المجموعة. صوّر من الجانب تاني والجسم كله في الكادر.`;
+    ? `الأداء ثابت والمدى متساوٍ في ${rep.length} تكرارات. السرعة ${drop < 0 ? 'زادت' : 'نزلت'} ${amNum(Math.abs(drop), 1)}% بس، يعني مفيش تعب واضح لسه في المجموعة.`
+    : `الأرقام غير ثابتة بما يكفي للحكم على المجموعة. أعد التصوير من الجانب مع ظهور الجسم كاملًا.`;
   return `
   <div class="am-tabs" id="am-tabs">
     <button type="button" class="on" data-am-tab="overview">نظرة عامة</button>
     <button type="button" data-am-tab="reps">التكرارات</button>
-    <button type="button" data-am-tab="overlay">الأوفرلاي</button>
-    <button type="button" data-am-tab="seen">اللي اتشاف</button>
-    <button type="button" data-am-tab="how">إزاي اتقاس</button>
+    <button type="button" data-am-tab="overlay">المخطط التوضيحي</button>
+    <button type="button" data-am-tab="seen">ما تم قياسه</button>
+    <button type="button" data-am-tab="how">طريقة القياس</button>
   </div>
 
   <div class="am-pane" data-am-pane="overview">
-    ${r.videoDur > AM_MAX_SEC + 0.5 ? `<div class="am-card am-note am-cut"><p>الفيديو أطول من 30 ثانية — بيتحلل أول 30 ثانية بس، عشان التحليل يمشي بسرعة على الموبايل.</p></div>` : ''}
+    ${r.videoDur > AM_MAX_SEC + 0.5 ? `<div class="am-card am-note am-cut"><p>الفيديو أطول من 30 ثانية — يتم تحليل أول 30 ثانية فقط، لضمان سرعة التحليل على الهاتف.</p></div>` : ''}
     <div class="am-card am-score">
-      <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? 'من 100' : 'محتاج مراجعة'}</span></div>
+      <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? 'من 100' : 'يحتاج إلى مراجعة'}</span></div>
       <div class="am-kv">
-        <div><span>تكرارات اتحللت</span><b>${rep.length}</b></div>
+        <div><span>تكرارات تم تحليلها</span><b>${rep.length}</b></div>
         <div><span>تكرارات بمدى كامل</span><b>${r.fullStretch}/${rep.length}</b></div>
         <div><span>متوسط المدى</span><b>${amNum(r.romAvg * 100, 0)} سم</b></div>
         <div><span>سرعة الطلوع</span><b>${amNum(r.vUp, 2)} م/ث</b></div>
@@ -310,13 +335,13 @@ function amReport(r) {
         <div><span>تغيّر السرعة</span><b>${rep.length > 1 ? (drop < 0 ? 'زادت ' : 'نزلت ') + amNum(Math.abs(drop), 1) + '%' : '—'}</b></div>
       </div>
     </div>
-    <div class="am-card"><div class="am-h">التكرارات <span>دوس على تكرار تفتح تفاصيله</span></div><div class="am-chips">${chips}</div></div>
+    <div class="am-card"><div class="am-h">التكرارات <span>اضغط على التكرار لعرض تفاصيله</span></div><div class="am-chips">${chips}</div></div>
     <div class="am-card"><div class="am-h">سرعة الطلوع لكل تكرار <span>م/ث</span></div><div class="am-bars">${bars}</div></div>
     <div class="am-card am-note"><div class="am-h">القراءة</div><p>${verdict}</p></div>
   </div>
 
   <div class="am-pane" data-am-pane="reps" hidden>
-    <div class="am-card"><div class="am-h">جدول التكرارات <span>دوس على صف يفتح تفاصيله</span></div>
+    <div class="am-card"><div class="am-h">جدول التكرارات <span>اضغط على الصف لعرض تفاصيله</span></div>
       <table class="am-tbl"><thead><tr><th>تكرار</th><th>طلوع</th><th>هبوط</th><th>زمن الطلوع</th><th>مدى سم</th><th>ميل عن الأفقي</th></tr></thead><tbody>${rows}</tbody></table>
     </div>
     ${rep.length > 1 ? `<div class="am-card"><div class="am-h">أقوى وأضعف تكرار</div>
@@ -344,35 +369,35 @@ function amReport(r) {
         <span><b>5</b>رسغ يسار</span><span><b>6</b>رسغ يمين</span><span><b>7</b>حوض يسار</span><span><b>8</b>حوض يمين</span>
       </div>
     </div>
-    <div class="am-card am-note"><div class="am-h">إيه اللي على الفيديو</div>
+    <div class="am-card am-note"><div class="am-h">ما يظهر على الفيديو</div>
       <ul class="am-list">
-        <li>الخط الأخضر الفاتح: الهيكل اللي اتقرا من الصورة — 8 مفاصل بس (من الكتف للحوض).</li>
-        <li>الأرقام على المفاصل زي مفتاح الأسماء اللي تحت الفيديو.</li>
-        <li>الأرقام اللي جنب الكوع هي زاوية الكوع في اللحظة دي، واللي جنب الرسغين ميل خط الرسغين.</li>
-        <li>المرحلة (هبوط / طلوع) محسوبة من اتجاه حركة الرسغين مش من الصوت ولا من العدّاد.</li>
+        <li>الخط الأخضر الفاتح: الهيكل المستخرج من الصورة — 8 مفاصل فقط (من الكتف إلى الحوض).</li>
+        <li>الأرقام على المفاصل مطابقة لمفتاح الأسماء أسفل الفيديو.</li>
+        <li>الأرقام المجاورة للكوع تمثل زاوية الكوع في تلك اللحظة، والمجاورة للرسغين تمثل ميل خط الرسغين.</li>
+        <li>المرحلة (هبوط / طلوع) محسوبة من اتجاه حركة الرسغين، لا من الصوت ولا من العدّاد.</li>
       </ul></div>
   </div>
 
   <div class="am-pane" data-am-pane="seen" hidden>
-    <div class="am-card"><div class="am-h">أرقام من الفيديو مباشرة</div><ul class="am-list">
+    <div class="am-card"><div class="am-h">أرقام مستخرجة من الفيديو مباشرة</div><ul class="am-list">
       <li>${r.frames} إطار اتقرأ، ${rep.length} تكرارات اتقسمت.</li>
       <li>الكوع فوق: ${amNum(r.elbowBottom, 0)}° لـ ${amNum(r.elbowTop, 0)}° في كل التكرارات.</li>
       <li>ميل خط الرسغين عن الأفقي: ${amNum(r.tiltAvg, 1)}° (تفاوت ${amNum(r.tiltSd, 1)}°).</li>
       <li>مسافة الرسغين عن الكتف: ${amNum(r.barShoulderAvg * 100, 0)} سم.</li>
       <li>المدى: ${amNum(Math.min(...rep.map(x => x.rom)) * 100, 0)} لـ ${amNum(Math.max(...rep.map(x => x.rom)) * 100, 0)} سم.</li>
     </ul></div>
-    <div class="am-card am-note"><div class="am-h">اللي اتفسّر</div><p>${verdict}</p>
-      <p style="margin-top:6px;opacity:.7">دي قراءة من الأرقام، مش قياس مباشر للعضلة أو للإجهاد.</p></div>
+    <div class="am-card am-note"><div class="am-h">ما تم تفسيره</div><p>${verdict}</p>
+      <p style="margin-top:6px;opacity:.7">هذه قراءة من الأرقام، وليست قياسًا مباشرًا للعضلة أو للإجهاد.</p></div>
   </div>
 
   <div class="am-pane" data-am-pane="how" hidden>
-    <div class="am-card am-note"><div class="am-h">إزاي اتقاس</div>
-      <p>المسافات محوّلة من بكسل لمتر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار (عن الأفقي) ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه. المدى الكامل محسوب على كوع ≥150°. التكرار بيتقسم من مسار الرسغين: أعلى نقطة لأقل نقطة.</p></div>
-    <div class="am-card am-note"><div class="am-h">إيه اللي مش متقاس</div>
+    <div class="am-card am-note"><div class="am-h">طريقة القياس</div>
+      <p>المسافات محوّلة من بكسل إلى متر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار (عن الأفقي) ومسافة البار عن الكتف محسوبان من خط الرسغين لا من البار نفسه. المدى الكامل محسوب على كوع ≥150°. يُقسَّم التكرار من مسار الرسغين: من أعلى نقطة إلى أقل نقطة.</p></div>
+    <div class="am-card am-note"><div class="am-h">ما لا يتم قياسه</div>
       <ul class="am-list">
-        <li>البار نفسه مش بيتكشف كجسم — الميل والمسافة من الرسغين.</li>
-        <li>الإجهاد العضلي مش مقاس، السرعة مؤشر غير مباشر.</li>
-        <li>لو الكاميرا مش من الجانب، الزوايا تقل دقتها.</li>
+        <li>البار نفسه لا يُكتشف كجسم — الميل والمسافة محسوبان من الرسغين.</li>
+        <li>الإجهاد العضلي غير مقيس، والسرعة مؤشر غير مباشر.</li>
+        <li>إذا لم تكن الكاميرا من الجانب، تقل دقة الزوايا.</li>
       </ul></div>
   </div>
 
@@ -534,14 +559,14 @@ function amStrip() {
     <div class="am-strip-h"><b>حلّل تمرينك من فيديو</b><span>جديد</span></div>
     <div class="am-strip-g">${AM_STRIP.map(([k, ar]) =>
       `<button type="button" class="am-tile" data-am-open="1"><img src="media-adam/${AM_PICK[k]}" alt="" loading="lazy"><span>${ar}</span></button>`).join('')}</div>
-    <button type="button" class="am-cta" data-am-open="1">افتح الكاميرا وصوّر عدّتك</button>
+    <button type="button" class="am-cta" data-am-open="1">صوّر أو اختر فيديو</button>
   </section>`;
 }
 
 function amTile(where) {
   return `<button type="button" class="am-tile-row" data-am-open="1">
     <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></span>
-    <span class="am-tx"><b>${where === 'coach' ? 'حلّل تمرين عميل من فيديو' : 'حلّل تمرينك من فيديو'}</b><small>صوّر عدّتك، والتطبيق يعدّ ويقيس السرعة والزوايا</small></span>
+    <span class="am-tx"><b>${where === 'coach' ? 'حلّل تمرين عميل من فيديو' : 'حلّل تمرينك من فيديو'}</b><small>صوّر أدائك، والتطبيق يعدّ ويقيس السرعة والزوايا</small></span>
     <span class="am-go">افتح</span></button>`;
 }
 
