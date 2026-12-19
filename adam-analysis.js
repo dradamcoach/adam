@@ -566,7 +566,7 @@ function amStrip() {
 function amTile(where) {
   return `<button type="button" class="am-tile-row" data-am-open="1">
     <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></span>
-    <span class="am-tx"><b>${where === 'coach' ? 'حلّل تمرين عميل من فيديو' : 'حلّل تمرينك من فيديو'}</b><small>صوّر أدائك، والتطبيق يعدّ ويقيس السرعة والزوايا</small></span>
+    <span class="am-tx"><b>${where === 'coach' ? 'حلّل تمرين عميل من فيديو' : 'حلّل تمرينك من فيديو'}</b><small>صوّر أداءك ليقيس التطبيق السرعة والزوايا</small></span>
     <span class="am-go">افتح</span></button>`;
 }
 
@@ -586,9 +586,10 @@ function amDecorate() {
     const anchor = document.getElementById('am-tile-home') || home.firstChild;
     anchor.parentNode.insertBefore(w, anchor.nextSibling);
   }
-  /* 3) تايلة المدرب */
-  const coach = document.querySelector('#clients-search') || document.querySelector('#coach-screen');
-  if (coach && vis(coach) && !document.getElementById('am-tile-coach')) {
+  /* 3) تايلة المدرب — أول مرساة ظاهرة فعلاً (مش أول واحدة في الـDOM) */
+  const coach = [document.getElementById('clients-search'), document.getElementById('coach-screen')]
+    .filter(e => e && vis(e))[0];
+  if (coach && !document.getElementById('am-tile-coach')) {
     const w = amEl('div', 'am-tile-wrap', amTile('coach')); w.id = 'am-tile-coach';
     const box = coach.closest('.card') || coach.parentNode;
     /* في آخر الكارت — مش بين شريط البحث وأيقونة المسح */
