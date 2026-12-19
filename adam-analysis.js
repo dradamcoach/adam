@@ -801,7 +801,7 @@ function amStrip() {
 function amTile(where) {
   return `<button type="button" class="am-tile-row am-compact" data-am-open="1">
     <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></span>
-    <span class="am-tx"><b>${where === 'coach' ? amL('حلّل تمرين عميل من فيديو', 'Analyze a client\'s set from video') : amL('حلّل تمرينك من فيديو', 'Analyze your workout from video')}</b><small>${amL('صوّر أداءك ليقيس التطبيق السرعة والزوايا', 'Film your set to measure speed and angles')}</small></span>
+    <span class="am-tx"><b>${where === 'coach' ? amL('حلّل تمرين عميل من فيديو', 'Analyze a client\'s set from video') : amL('حلّل تمرينك من فيديو', 'Analyze your workout from video')}</b><small>${where === 'coach' ? amL('صوّر أداء عميلك ليقيس التطبيق السرعة والزوايا', 'Film your client\'s set to measure speed and angles') : amL('صوّر أداءك ليقيس التطبيق السرعة والزوايا', 'Film your set to measure speed and angles')}</small></span>
     <span class="am-go">${amL('افتح', 'Open')}</span></button>`;
 }
 
