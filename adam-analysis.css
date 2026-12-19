@@ -65,3 +65,21 @@ body .am-ex-entry{background:rgba(198,255,0,.07)!important;border:1px dashed rgb
 body .am-ex-entry svg{color:#C6FF00!important}
 body .am-strip-card{background:#111814!important;border:1px solid #1E2A22!important}
 body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
+/* شاشات التحليل: تبويبات، أعمدة سرعة، تفاصيل العدّة */
+.am-tabs{display:flex;gap:6px;overflow:auto;margin:10px 0 8px;padding-bottom:2px}
+.am-tabs button{flex:0 0 auto;font:inherit;font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(243,245,244,.75);cursor:pointer}
+.am-tabs button.on{background:#C6FF00;border-color:transparent;color:#0A0E0C;font-weight:800}
+.am-bars{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:6px}
+.am-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.am-bar-col b{font-size:9.5px;color:#fff}
+.am-bar-col i{display:block;width:20px;border-radius:5px 5px 0 0;background:#C6FF00}
+.am-bar-col span{font-size:9px;color:rgba(243,245,244,.5)}
+.am-phases{display:flex;gap:6px;margin-top:6px;font-size:10px;font-weight:700;color:#EAF2EC}
+.am-phases>div{flex:1;text-align:center;padding:8px 4px;border-radius:8px;white-space:nowrap;overflow:hidden}
+.am-rep-detail{margin-top:10px}
+.am-detail-head{display:flex;align-items:center;justify-content:space-between}
+.am-detail-head b{font-size:15px;font-weight:800}
+.am-tbl tbody tr{cursor:pointer}
+/* قص شريط الاسم الإنجليزي المطبوع في أعلى صور المكتبة */
+.am-tile{overflow:hidden}
+.am-tile img{width:100%;height:136%!important;object-fit:cover!important;object-position:center 64%!important;margin-top:-17%!important;display:block}
