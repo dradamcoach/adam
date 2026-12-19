@@ -220,3 +220,63 @@ exports.getUserFile = onCall(async function (request) {
   const [buf] = await admin.storage().bucket().file(path).download();
   return { data: buf.toString('base64'), mime: 'application/octet-stream' };
 });
+
+/*
+ * forwardScript: the browser's door to Apps Script once platform-config.js is
+ * 'functions'. The Apps Script URL stays on settings/server (admin only), and
+ * the caller's Firebase ID token is passed along so Apps Script keeps doing its
+ * own permission checks, exactly as when the browser posted to it directly.
+ * 'welcome' is sent by the public lead form, so it does not need a sign-in.
+ */
+const SCRIPT_ACTIONS = {
+  welcome: false,
+  push: true,
+  ai_chat: true,
+  adv_access: true,
+  adv_chat: true,
+  adv_applied: true,
+  brand_ai: true,
+  file_upload: true,
+  file_get: true,
+  account_purge: true,
+  chal_board: true,
+  chal_ideas: true,
+  ib_analyze: true,
+  ib_read: true,
+  strava_start: true,
+  strava_status: true,
+  strava_sync: true,
+  strava_disconnect: true
+};
+
+exports.forwardScript = onCall(async function (request) {
+  const data = Object.assign({}, request.data || {});
+  const action = String(data.action || '');
+  if (!Object.prototype.hasOwnProperty.call(SCRIPT_ACTIONS, action)) {
+    throw new HttpsError('invalid-argument', 'Unknown action');
+  }
+  delete data.idToken;
+  if (SCRIPT_ACTIONS[action]) {
+    requireUser(request);
+    const header = String((request.rawRequest && request.rawRequest.headers && request.rawRequest.headers.authorization) || '');
+    data.idToken = header.replace(/^Bearer\s+/i, '');
+  }
+  const snap = await db.doc('settings/server').get();
+  const url = snap.exists ? String(snap.get('url') || '') : '';
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+    throw new HttpsError('failed-precondition', 'Apps Script URL is not on settings/server');
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data),
+    redirect: 'follow'
+  });
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    if (!res.ok) throw new HttpsError('unavailable', 'Apps Script HTTP ' + res.status);
+    return { ok: true };
+  }
+});

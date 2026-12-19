@@ -259,7 +259,9 @@ service cloud.firestore {
 
     match /settings/{id} {
       allow read: if id == 'public' || (signedIn() && id == 'payment') || (signedIn() && id == 'tips') || isAdmin();
-      allow write: if isAdmin() && (id != 'public' || !request.resource.data.keys().hasAny(['url', 'secret']));
+      // 'url' may stay on settings/public while platform-config.js is 'appsscript'.
+      // After the switch to 'functions' and the url move, add 'url' back to this list.
+      allow write: if isAdmin() && (id != 'public' || !request.resource.data.keys().hasAny(['secret']));
     }
 
     match /publicStats/{id} {
@@ -401,10 +403,7 @@ service cloud.firestore {
       ));
       allow create: if isAdmin() || (isProvider() && request.resource.data.coachEmail == email());
       allow update, delete: if isAdmin() || (isProvider() && resource.data.coachEmail == email());
-      match /{sub}/{docId} {
-        allow read, write: if isAdmin() || isProvider()
-          || (signedIn() && email() in get(/databases/$(database)/documents/squads/$(id)).data.get('members', []));
-      }
+      // Sub-collections: see the squads blocks near the end of this file.
     }
 
     match /friendships/{id} {
@@ -466,6 +465,217 @@ service cloud.firestore {
     }
     match /rehabPhotos/{id} {
       allow read, write: if isAdmin() || isProvider() || resource.data.email == email();
+    }
+  
+    // =====================================================================
+    // Added on top of PR #3 (Dec 19). Each block below covers a collection the
+    // live site already uses that this file did not cover, so deploying the file
+    // would have blocked it. squads staff-only, testResults and the gym network
+    // follow the blocks published in the console on Dec 11-12; the rest follow
+    // how app.js reads and writes them. Still diff against the console first.
+    // =====================================================================
+
+    function isSignedIn() { return signedIn(); }
+    function me() { return email(); }
+    function isOwner(addr) { return signedIn() && email() == addr; }
+    function isFullAdmin() { return isAdmin(); }
+    function isCoach() { return isLegacy() || isProvider(); }
+    function clientData(addr) {
+      return get(/databases/$(database)/documents/clients/$(addr)).data;
+    }
+    function myClient(addr) {
+      return isFullAdmin() || (isProvider() && addr is string
+        && exists(/databases/$(database)/documents/clients/$(addr))
+        && (clientData(addr).get('coachEmail', '') == email()
+          || email() in clientData(addr).get('teamEmails', [])));
+    }
+    function squadStaff(squadId) {
+      let sq = get(/databases/$(database)/documents/squads/$(squadId)).data;
+      return isFullAdmin()
+        || (isCoach() && (sq.get('coachEmail', '') == email() || email() in sq.get('staffEmails', [])));
+    }
+    function squadMember(squadId) {
+      return signedIn() && email() in get(/databases/$(database)/documents/squads/$(squadId)).data.get('members', []);
+    }
+
+    // Squad sub-collections (replaces the open {sub} rule): staff see everything,
+    // players see team logs and talk only, and their own readiness/availability.
+    match /squads/{squadId}/talk/{talkId} {
+      allow read: if squadStaff(squadId) || squadMember(squadId);
+      allow create: if (squadStaff(squadId) || squadMember(squadId)) && request.resource.data.author == email();
+      allow update, delete: if squadStaff(squadId);
+    }
+    match /squads/{squadId}/logs/{logId} {
+      allow read: if squadStaff(squadId) || squadMember(squadId);
+      allow create, update, delete: if squadStaff(squadId);
+    }
+    match /squads/{squadId}/readiness/{rid} {
+      allow read: if squadStaff(squadId) || (signedIn() && resource.data.email == email());
+      allow create, update: if squadStaff(squadId)
+        || (signedIn()
+          && request.resource.data.email == email()
+          && rid == request.resource.data.date + '__' + email()
+          && request.resource.data.keys().hasOnly(['date', 'email', 'wellness'])
+          && squadMember(squadId));
+      allow delete: if squadStaff(squadId);
+    }
+    match /squads/{squadId}/availability/{addr} {
+      allow read: if squadStaff(squadId) || isOwner(addr);
+      allow write: if squadStaff(squadId);
+    }
+
+    match /testResults/{resultId} {
+      allow read: if isFullAdmin()
+        || (isCoach() && (resource.data.by == me() || myClient(resource.data.clientEmail)))
+        || (signedIn() && resource.data.clientEmail == me());
+      allow create: if isCoach() && request.resource.data.by == me()
+        && (isFullAdmin() || myClient(request.resource.data.clientEmail));
+    }
+
+    // Watch and phone health data: the client writes it, their coaches read it.
+    match /wearables/{addr} {
+      allow read: if isOwner(addr) || myClient(addr);
+      allow write: if isOwner(addr) || isFullAdmin();
+    }
+
+    // Rings / XP. The admin leaderboard reads every row.
+    match /engage/{addr} {
+      allow read: if isOwner(addr) || myClient(addr);
+      allow write: if isOwner(addr) || isFullAdmin();
+    }
+    match /bonus/{addr} {
+      allow read: if isOwner(addr) || isFullAdmin();
+      allow write: if isFullAdmin();
+      allow delete: if isOwner(addr);
+    }
+
+    // Friends: a friend code points to one email, the summary is readable only
+    // by the friends listed in viewers.
+    match /friendCodes/{code} {
+      allow get: if signedIn();
+      allow list: if isFullAdmin();
+      allow create: if signedIn() && request.resource.data.email == email()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'createdAt']);
+      allow update: if false;
+      allow delete: if isFullAdmin() || (signedIn() && resource.data.email == email());
+    }
+    match /pub/{addr} {
+      allow read: if isOwner(addr) || isFullAdmin()
+        || (signedIn() && email() in resource.data.get('viewers', []));
+      allow write: if isOwner(addr);
+    }
+    match /appConfig/{id} {
+      allow read: if signedIn();
+      allow write: if isFullAdmin();
+    }
+
+    // Shared library: specialists submit, the owner approves.
+    match /customLib/{id} {
+      allow read: if isFullAdmin()
+        || (signedIn() && resource.data.get('status', '') == 'approved')
+        || (signedIn() && resource.data.get('author', '') == email());
+      allow create: if isProvider() && request.resource.data.author == email()
+        && (request.resource.data.status == 'pending' || isFullAdmin());
+      allow update: if isFullAdmin();
+      allow delete: if isFullAdmin()
+        || (signedIn() && resource.data.author == email() && resource.data.get('status', '') != 'approved');
+    }
+
+    // Reminders are written by Apps Script; a client can read and delete their own.
+    match /reminders/{addr} {
+      allow read, delete: if isOwner(addr) || isFullAdmin();
+      allow create, update: if isFullAdmin();
+    }
+
+    // ===== شبكة الأندية الشريكة: gyms و gymPass و gymVisits =====
+    // Gym network, as drafted on Dec 12 (adam-gym-network). Not yet in the console.
+    function gpMonthKey() {
+      return string(request.time.year() * 100 + request.time.month());
+    }
+    function gpDayNum() {
+      return request.time.year() * 10000 + request.time.month() * 100 + request.time.day();
+    }
+    function gpGym(gymId) {
+      return get(/databases/$(database)/documents/gyms/$(gymId)).data;
+    }
+    function gpStaff(gymId) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/gyms/$(gymId))
+        && request.auth.token.email.lower() in gpGym(gymId).staff
+        && gpGym(gymId).get('active', true) == true;
+    }
+
+    // النادي: يكتبه الإداريون فقط، ويقرؤه موظفو النادي نفسه
+    match /gyms/{gymId} {
+      allow get: if isFullAdmin() || gpStaff(gymId);
+      allow list: if isFullAdmin()
+        || (request.auth != null && request.auth.token.email_verified == true
+            && request.auth.token.email.lower() in resource.data.staff);
+      allow write: if isFullAdmin();
+    }
+
+    // بطاقة العميل: الرقم نفسه سرّي (10 أحرف)، فمن يعرفه فقط يقرأ البطاقة
+    match /gymPass/{code} {
+      allow get: if request.auth != null;
+      allow list: if isFullAdmin();
+
+      allow create: if request.auth != null
+        && code.matches('^[A-HJKMNP-Z2-9]{10}$')
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'pub', 'keyAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.pub.keys().hasOnly(['x', 'y'])
+        && request.resource.data.pub.x is string && request.resource.data.pub.y is string;
+
+      // العميل: يغيّر اسمه المختصر ومفتاحه العام فقط
+      allow update: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'pub', 'keyAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.pub.keys().hasOnly(['x', 'y']);
+
+      // النادي: يزيد الرصيد المستخدم فقط، ومع زيارة جديدة في العملية نفسها
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'lastVisit'])
+        && !exists(/databases/$(database)/documents/gymVisits/$(request.resource.data.lastVisit))
+        && existsAfter(/databases/$(database)/documents/gymVisits/$(request.resource.data.lastVisit))
+        && getAfter(/databases/$(database)/documents/gymVisits/$(request.resource.data.lastVisit)).data.code == code
+        && gpStaff(getAfter(/databases/$(database)/documents/gymVisits/$(request.resource.data.lastVisit)).data.gymId)
+        && request.resource.data.used.diff(resource.data.get('used', {})).affectedKeys().hasOnly([gpMonthKey()])
+        && request.resource.data.used[gpMonthKey()]
+             == resource.data.get('used', {}).get(gpMonthKey(), 0)
+                + getAfter(/databases/$(database)/documents/gymVisits/$(request.resource.data.lastVisit)).data.credits
+        && request.resource.data.used[gpMonthKey()] <= resource.data.get('monthly', 0);
+
+      allow update, delete: if isFullAdmin();
+    }
+
+    // الزيارة: ينشئها موظف النادي فقط، ولا تُعدَّل ولا تُحذف إلا من الإدارة
+    match /gymVisits/{visitId} {
+      allow read: if isFullAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid)
+        || gpStaff(resource.data.gymId);
+
+      allow create: if gpStaff(request.resource.data.gymId)
+        && request.resource.data.keys().hasOnly(['gymId', 'gymName', 'code', 'uid', 'name', 'month', 'day', 'credits', 'by', 'at', 't', 'sig', 'pub'])
+        && visitId == request.resource.data.gymId + '__' + request.resource.data.code + '__' + string(request.resource.data.day)
+        && request.resource.data.day == gpDayNum()
+        && string(request.resource.data.month) == gpMonthKey()
+        && request.resource.data.at == request.time
+        && request.resource.data.by == request.auth.token.email.lower()
+        && request.resource.data.credits == gpGym(request.resource.data.gymId).get('credits', 1)
+        && exists(/databases/$(database)/documents/gymPass/$(request.resource.data.code))
+        && get(/databases/$(database)/documents/gymPass/$(request.resource.data.code)).data.get('active', true) == true
+        && request.resource.data.uid == get(/databases/$(database)/documents/gymPass/$(request.resource.data.code)).data.uid
+        && request.resource.data.pub == get(/databases/$(database)/documents/gymPass/$(request.resource.data.code)).data.pub
+        && request.resource.data.t is int
+        && request.resource.data.t * 30000 > request.time.toMillis() - 150000
+        && request.resource.data.t * 30000 < request.time.toMillis() + 150000
+        && request.resource.data.sig is string && request.resource.data.sig.size() < 130
+        && getAfter(/databases/$(database)/documents/gymPass/$(request.resource.data.code)).data.lastVisit == visitId;
+
+      allow update, delete: if isFullAdmin();
     }
   }
 }

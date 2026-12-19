@@ -1,16 +1,19 @@
 /*
- * Where chat AI and file uploads go.
- * 'functions' — Cloud Functions that check the Firebase sign-in token.
- *   The function name is public. The token is sent as Authorization, not
- *   stored in a world-readable settings document.
- * 'off' — do not call a backend. The coach still sees the chat message.
+ * How the site reaches Apps Script (welcome mail, phone push, chat AI,
+ * the specialist advisor, Drive files).
  *
- * The old Apps Script URL is not read by the client anymore. If a URL is
- * still in settings/public, delete that field in the console (see
- * docs/PRE-DEPLOY.md) so it stops being public.
+ * 'appsscript' — the browser posts to the Apps Script URL in settings/public.
+ *   This is how the live site works today. Keep it until the steps below are done.
+ * 'functions'  — the browser calls the forwardScript Cloud Function, which reads
+ *   the URL from settings/server, so the URL is no longer public.
+ *
+ * Before switching to 'functions' (docs/PRE-DEPLOY.md):
+ *   1. firebase deploy --only functions   (needs the Blaze plan)
+ *   2. copy settings/public.url to settings/server.url
+ *   3. switch this file to 'functions', merge, and check welcome mail + push once
+ *   4. only then delete url from settings/public
  */
 export const PLATFORM = {
-  aiBackend: 'functions',
-  uploads: 'functions',
+  backend: 'appsscript',
   functionsOrigin: 'https://us-central1-adam-32e6c.cloudfunctions.net'
 };

@@ -4,6 +4,7 @@ import { initializeFirestore, getFirestore, doc, getDoc, setDoc as fbSetDoc, add
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { BILLING } from './billing-config.js';
 import { PLATFORM } from './platform-config.js';
+const USE_FUNCTIONS = PLATFORM.backend === 'functions';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
@@ -30368,16 +30369,23 @@ function aiChatEnabled() {
 
 /* الإدارة فاتحة المساعد الذكي أصلًا؟ (من غير ما نبص على اختيار العميل) */
 function aiChatAvailable() {
-  return PLATFORM.aiBackend === 'functions' && !!(welcomeSettings && welcomeSettings.aiEnabled);
+  return !!(welcomeSettings && welcomeSettings.aiEnabled && (USE_FUNCTIONS || welcomeSettings.url));
 }
+
+/*
+ * USE_FUNCTIONS = false (the default in platform-config.js): the site talks to
+ * Apps Script directly, exactly like the live site does today.
+ * Switch platform-config.js to 'functions' only after forwardScript is deployed
+ * and settings/server.url holds the Apps Script URL.
+ */
 
 async function callFunction(name, data) {
   const user = auth.currentUser;
-  if (!user) throw new Error('auth');
-  const token = await user.getIdToken();
+  const headers = { 'Content-Type': 'application/json' };
+  if (user) headers.Authorization = 'Bearer ' + await user.getIdToken();
   const res = await fetch(PLATFORM.functionsOrigin + '/' + name, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+    headers: headers,
     body: JSON.stringify({ data: data || {} })
   });
   const body = await res.json().catch(function () { return null; });
@@ -30386,6 +30394,33 @@ async function callFunction(name, data) {
     throw new Error(message);
   }
   return (body && body.result) || {};
+}
+
+/*
+ * One door to Apps Script (welcome mail, push, chat AI, advisor, Drive files).
+ * Apps Script mode: POST to the URL in settings/public, as the live site does.
+ * Functions mode: the forwardScript function reads the URL from settings/server,
+ * so the URL never reaches the browser.
+ */
+async function scriptJson(payload, withToken, notReady) {
+  if (USE_FUNCTIONS) return callFunction('forwardScript', payload || {});
+  if (!welcomeSettings) await fetchWelcomeSettings();
+  if (!welcomeSettings || !welcomeSettings.url) throw new Error(notReady || 'Apps Script');
+  const body = Object.assign({}, payload || {});
+  if (withToken) {
+    const user = auth.currentUser;
+    if (!user) throw new Error('auth');
+    body.idToken = await user.getIdToken();
+  }
+  /* text/plain عشان المتصفح ما يعملش preflight — Apps Script مابيردّش على OPTIONS */
+  const res = await fetch(welcomeSettings.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(function () { return null; });
+  if (!data && !res.ok) return { ok: false, error: 'http ' + res.status };
+  return data;
 }
 
 /* العميل نفسه قفل ردود المساعد الذكي من ملفه */
@@ -30435,14 +30470,17 @@ async function runAiQueue() {
     const user = auth.currentUser;
     if (!user) { aiFailed('not signed in'); return; }
 
-    const data = await callFunction('aiReply', {
+    const data = await scriptJson({
+      action: 'ai_chat',
       clientEmail: currentChatEmail,
       text: batch,
-      lang: lang
-    }).catch(function (error) { return { error: error && error.message }; });
+      lang: lang,
+      context: aiClientContext()
+    }, true).catch(function (error) { return { ok: false, error: error && error.message }; });
 
-    if (!data || !data.reply) {
-      aiFailed((data && data.error) || 'ai');
+    if (!data || !data.ok || !data.reply) {
+      // السبب بييجي من السيرفر نفسه — بنطبعه زي ما هو عشان يبان
+      aiFailed((data && data.error) || 'ai', data && data.build);
       return;
     }
 
@@ -31666,11 +31704,18 @@ async function fetchWelcomeSettings() {
   } catch (error) {
     welcomeSettings = null;
   }
+  if (!USE_FUNCTIONS && !(welcomeSettings && welcomeSettings.url)) {
+    // الرجوع للمستند القديم — الإدارة بس هي اللي القواعد بتسمحلها تقراه
+    try {
+      const legacy = await getDoc(doc(db, 'settings', 'welcome'));
+      if (legacy.exists() && legacy.data().url) welcomeSettings = legacy.data();
+    } catch (error) { /* العميل العادي مالوش حق يقراه — طبيعي */ }
+  }
   if (isFullAdminAccount()) {
     try {
       const server = await getDoc(doc(db, 'settings', 'server'));
-      if (server.exists()) {
-        welcomeSettings = Object.assign({}, welcomeSettings || {}, { url: server.data().url || '' });
+      if (server.exists() && server.data().url) {
+        welcomeSettings = Object.assign({}, welcomeSettings || {}, { url: server.data().url });
       }
     } catch (error) { /* admin only */ }
   }
@@ -31692,10 +31737,9 @@ async function migrateWelcomeSettings() {
 
     const data = legacy.data();
     await setDoc(doc(db, 'settings', 'server'), { url: data.url || '' }, { merge: true });
-    await setDoc(doc(db, 'settings', 'public'), {
-      enabled: !!data.enabled,
-      aiEnabled: !!data.aiEnabled
-    }, { merge: true });
+    const pubPart = { enabled: !!data.enabled, aiEnabled: !!data.aiEnabled };
+    if (!USE_FUNCTIONS) pubPart.url = data.url || '';   /* the browser still needs it until functions are on */
+    await setDoc(doc(db, 'settings', 'public'), pubPart, { merge: true });
     return true;
   } catch (error) {
     return false;
@@ -31716,15 +31760,16 @@ async function sendWelcomeMail(lead) {
   if (!lead || !lead.email) return false;
   const conf = welcomeSettings || await fetchWelcomeSettings();
   if (!conf || !conf.enabled) return false;
+  if (!USE_FUNCTIONS && !conf.url) return false;
   try {
-    await callFunction('forwardScript', {
+    await scriptJson({
       action: 'welcome',
       name: lead.name || '',
       email: lead.email,
       phone: lead.phone || '',
       interest: lead.interest || '',
       lang: lang
-    });
+    }, false);
     return true;
   } catch (error) {
     return false;
@@ -31748,6 +31793,7 @@ document.getElementById('save-welcome-btn').addEventListener('click', async func
     const secretPart = {
       secret: document.getElementById('settings-welcome-secret').value.trim()
     };
+    if (!USE_FUNCTIONS) publicPart.url = serverPart.url;   /* the browser still calls Apps Script directly */
     await setDoc(doc(db, 'settings', 'public'), publicPart, { merge: true });
     await setDoc(doc(db, 'settings', 'server'), serverPart, { merge: true });
     await setDoc(doc(db, 'settings', 'welcome'), secretPart, { merge: true });
@@ -37708,7 +37754,7 @@ function pushIsOnHere() {
 }
 
 function pushConfigured() {
-  return !!(welcomeSettings && welcomeSettings.pushEnabled && welcomeSettings.vapidKey);
+  return !!(welcomeSettings && welcomeSettings.pushEnabled && welcomeSettings.vapidKey && (USE_FUNCTIONS || welcomeSettings.url));
 }
 
 async function renderPushBox() {
@@ -38232,7 +38278,7 @@ async function sendPush(id) {
     if (!pushConfigured()) return;
     const user = auth.currentUser;
     if (!user) return;
-    await callFunction('forwardScript', { action: 'push', id: id });
+    await scriptJson({ action: 'push', id: id }, true);
   } catch (error) { /* الإشعار موجود في الجرس في كل الأحوال */ }
 }
 
@@ -39259,7 +39305,7 @@ function advEl(id) { return document.getElementById(id); }
 
 async function advisorCall(action, extra) {
   if (!auth.currentUser) throw new Error('auth');
-  return callFunction('aiReply', Object.assign({ text: action }, extra || {}));
+  return scriptJson(Object.assign({ action: action }, extra || {}), true);
 }
 
 function advisorCheckAccess() {
@@ -39856,17 +39902,14 @@ const DRIVE_TYPES = /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf|audio\/
 const driveUrlCache = {};
 
 async function scriptCall(action, extra) {
-  if (PLATFORM.uploads !== 'functions') throw new Error(t('drv_not_ready'));
   if (!auth.currentUser) throw new Error('auth');
-  if (action === 'file_upload') {
-    const saved = await callFunction('uploadUserFile', extra || {});
-    return { ok: true, filesApi: true, file: saved };
-  }
-  if (action === 'file_get') {
+  /* Files saved to Cloud Storage (storagePath) come back through getUserFile.
+     Everything else, uploads and the Drive files that exist today, goes to Apps Script. */
+  if (action === 'file_get' && extra && extra.storagePath) {
     const got = await callFunction('getUserFile', extra || {});
     return { ok: true, data: got.data, mime: got.mime || (extra && extra.mime) || '' };
   }
-  throw new Error(t('drv_not_ready'));
+  return scriptJson(Object.assign({ action: action }, extra || {}), true, t('drv_not_ready'));
 }
 
 function blobToBase64(blob) {
@@ -39903,7 +39946,7 @@ function driveBlobUrl(ref) {
   const cacheKey = ref.storagePath || ref.driveId;
   if (!cacheKey) return Promise.reject(new Error('file'));
   if (driveUrlCache[cacheKey]) return driveUrlCache[cacheKey];
-  driveUrlCache[cacheKey] = scriptCall('file_get', { storagePath: ref.storagePath || '' }).then(function (res) {
+  driveUrlCache[cacheKey] = scriptCall('file_get', ref.storagePath ? { storagePath: ref.storagePath } : { id: ref.driveId }).then(function (res) {
     if (!res || !res.ok) throw new Error((res && res.error) || '—');
     const bin = atob(res.data);
     const bytes = new Uint8Array(bin.length);

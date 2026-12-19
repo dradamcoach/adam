@@ -17,15 +17,22 @@ Production Firestore rules are not the file that used to be in git, and they are
 
 In the console, move that document to `seasonPlans` or delete it if it is stale. Do not leave `ownerKind` inside `plans`.
 
-## 3. Remove the public script URL
+## 3. Apps Script: keep it working, then hide its URL
 
-`settings/public` is world-readable and today includes the Apps Script `url`.
+`platform-config.js` ships with `backend: 'appsscript'`. In that mode the site
+talks to Apps Script exactly as the live site does today (welcome mail, phone
+push, chat AI, the specialist advisor, Drive files, Strava, InBody reading,
+challenge boards, account purge). Merging this branch does not change that.
 
-1. Copy that URL into `settings/server` as field `url` (admin-only in the new rules).
-2. Delete the `url` field from `settings/public`.
-3. Leave `vapidKey`, `aiEnabled`, `pushEnabled`, and `enabled` on `settings/public`.
+To hide the URL later:
 
-The client no longer reads or calls that URL. Chat AI, file upload, welcome mail, and push go through Cloud Functions, which check the Firebase sign-in token. The function reads `settings/server.url` only for welcome mail and push, and it does not forward the client's token to the script.
+1. `firebase deploy --only functions` (Blaze plan). This adds `forwardScript`,
+   which reads `settings/server.url` and passes the caller's sign-in token to
+   Apps Script, so the script keeps its own checks.
+2. Copy the URL from `settings/public` into `settings/server` as field `url`.
+3. Switch `platform-config.js` to `backend: 'functions'`, bump `app.js?v=` in
+   `index.html`, merge, then send one welcome mail and one push to yourself.
+4. Only after both arrive, delete `url` from `settings/public`.
 
 ## 4. Prices
 
@@ -39,9 +46,9 @@ firebase functions:secrets:set OPENAI_API_KEY
 firebase deploy --only functions
 ```
 
-Then push this branch to GitHub so GitHub Pages updates the site. Deploy rules and functions before the site, or clients will call functions that are not there yet and see “the coach will reply”.
+Rules must be live before this branch is merged: classes (`classPublic`, `classes/{id}/members`) and the `pub_<hex>` specialist cards only work under the new rules. Functions can wait, because `platform-config.js` keeps Apps Script in use until you switch it (step 3).
 
-The automatic OpenAI trigger on every chat message stays off unless you set `settings/server.aiTrigger` to `true`. Leave it unset. The callable `aiReply` is the only AI path.
+Chat AI keeps using Apps Script (`ai_chat`) in both modes. `aiReply` (OpenAI) is deployed but not called by the page. The automatic OpenAI trigger stays off unless you set `settings/server.aiTrigger` to `true`. Leave it unset.
 
 ## 6. Republish public cards and classes
 
@@ -61,4 +68,4 @@ Reject the audit applications named `TEST Specialist Audit` and `TEST Company Au
 - Functions: `firebase functions:delete aiReply uploadUserFile getUserFile forwardScript` only if you need the new callables gone. Do not delete `onChatMessageCreated` if you still want the old trigger; it no-ops unless `aiTrigger` is true.
 - Site: revert the GitHub Pages branch to the previous commit.
 
-Existing photos stored as data URLs keep working. New uploads go through `uploadUserFile` into Cloud Storage. There is no production photo migration in this change.
+Existing photos stored as data URLs keep working. Uploads still go to Drive through Apps Script in both modes, because `uploadUserFile` only accepts a person's own files and coaches upload for their clients. `getUserFile` serves any file that already has a `storagePath`.
