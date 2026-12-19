@@ -40,7 +40,7 @@ html[dir="ltr"] .at-back svg { transform: scaleX(-1); }
 
 .at-body { flex: 1; padding: 26px 0 10px; }
 .at-kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--brand, #22c55e); }
-.at-h1 { margin: 8px 0 0; font-size: 27px; line-height: 1.35; font-weight: 700; color: var(--ink, #eef3f9); }
+.at-h1 { margin: 8px 0 0; font-size: 27px; line-height: 1.35; font-weight: 700; color: var(--ink, #eef3f9); letter-spacing: normal; text-shadow: none; }
 .at-sub { margin: 9px 0 0; font-size: 14px; line-height: 1.75; color: var(--muted, #8fa3bd); }
 
 .at-choices { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }

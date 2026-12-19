@@ -410,7 +410,7 @@
     h += '<div class="v6-sec"><h2>' + L('بياناتك', 'Your details') + '</h2></div>' +
       '<div class="v6p-card">' +
       '<label class="v6p-field"><span>' + L('الاسم', 'Name') + '</span><input class="v6p-input" data-me="name" maxlength="40" value="' + esc(p.name) + '"></label>' +
-      '<label class="v6p-field"><span>' + L('رقم التليفون (اختياري)', 'Phone (optional)') + '</span><input class="v6p-input" data-me="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" value="' + esc(p.phone) + '"></label>' +
+      '<label class="v6p-field"><span>' + L('رقم الهاتف (اختياري)', 'Phone (optional)') + '</span><input class="v6p-input" data-me="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" value="' + esc(p.phone) + '"></label>' +
       '<div class="v6p-two">' +
         '<label class="v6p-field"><span>' + L('السن', 'Age') + '</span><input class="v6p-input" data-me="age" type="number" min="10" max="90" value="' + (p.age || '') + '"></label>' +
         '<label class="v6p-field"><span>' + L('الطول (سم)', 'Height (cm)') + '</span><input class="v6p-input" data-me="height" type="number" min="120" max="220" value="' + (p.height || '') + '"></label>' +
@@ -3650,7 +3650,7 @@
         (rate ? '<small style="color:var(--v6-mut)">' + L('التصنيف: ', 'Rating: ') + esc(rate) + '</small>' : '') +
         '<p class="v6p-hint">' + L('(المسافة بالمتر − 504.9) ÷ 44.73 — معادلة كوبر.', '(distance m − 504.9) / 44.73 — Cooper formula.') + '</p></div>';
     }
-    h += '<p class="v6p-hint" style="margin-top:10px">' + L('النتايج تقديرية بمعادلات منشورة، مش تقييم طبي. لو عندك مرض قلب أو ضغط أو إصابة، استشر دكتورك قبل أي اختبار مجهود أقصى.',
+    h += '<p class="v6p-hint" style="margin-top:10px">' + L('النتائج تقديرية بمعادلات منشورة، وليست تقييمًا طبيًا. إذا كان لديك مرض في القلب أو ارتفاع في الضغط أو إصابة، فاستشر طبيبك قبل أي اختبار بمجهود أقصى.',
       'Results are estimates from published formulas, not a medical assessment. With a heart, blood-pressure or injury issue, ask your doctor before a maximal-effort test.') + '</p>';
     h += '<div style="height:96px"></div>';
     return body(h);
