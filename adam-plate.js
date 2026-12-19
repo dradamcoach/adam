@@ -161,11 +161,13 @@ function css() {
   const st = document.createElement('style');
   st.id = 'adam-plate-css';
   st.textContent = [
-    '.apl-card{margin:12px 0}',
+    '.apl-card{margin:12px 0;min-width:0}',
     '.apl-card h3{display:flex;align-items:center;gap:8px}',
-    '.apl-card h3 svg{width:20px;height:20px}',
-    '.apl-take{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}',
-    '.apl-take svg{width:20px;height:20px}',
+    '.apl-card h3 svg,.apl-card h3 .ui-icon{inline-size:20px;block-size:20px;flex:none}',
+    '#apl-client-card .apl-take{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;margin:0;border:1px solid var(--brand);border-radius:12px;background:var(--brand);color:#06130a;font-weight:800}',
+    '#apl-client-card .apl-take .ui-icon{inline-size:22px;block-size:22px;flex:none;filter:brightness(.2)}',
+    '#apl-client-card .hint-text{margin:6px 0 12px;line-height:1.7;overflow-wrap:anywhere}',
+    '#apl-client-card .apl-empty{color:var(--muted);font-size:.82rem;margin:0}',
     '.apl-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}',
     '.apl-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:14px;padding:10px;background:rgba(255,255,255,.03);text-align:start}',
     '.apl-thumb{width:72px;height:72px;min-width:72px;border-radius:12px;object-fit:cover;background:#0b0d0e}',
@@ -423,13 +425,14 @@ function clientCard() {
 }
 
 function renderClient() {
+  css();
   const card = clientCard();
   if (!card) return;
   card.setAttribute('data-lang', lang());
   card.innerHTML =
     '<h3>' + ICON_PLATE + '<span>' + esc(T('card_title')) + '</span></h3>' +
     '<p class="hint-text">' + esc(T('card_hint')) + '</p>' +
-    '<button type="button" class="apl-take">' + ICON_CAM + '<span>' + esc(T('take')) + '</span></button>' +
+    '<button type="button" class="apl-take"><img class="ui-icon" src="icons-t/camera.webp" alt="" aria-hidden="true"><span>' + esc(T('take')) + '</span></button>' +
     '<div class="apl-list"></div>';
   card.querySelector('.apl-take').addEventListener('click', function () { pickPhoto(openSend); });
   const list = card.querySelector('.apl-list');

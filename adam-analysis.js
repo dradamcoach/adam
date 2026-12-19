@@ -1,7 +1,7 @@
 /* ============================================================================
    ADAM — تحليل التمرين من فيديو
    كل الحساب بيحصل على جهاز العميل. الفيديو مش بيترفع على أي سيرفر.
-   الموديول بيدخل نفسه في الواجهة: الشريط، تايلة المدخل، والمدخل في كل تمرين.
+   الموديول بيدخل نفسه في الواجهة: الشريط، تايلة المدخل، ومدخل واحد في شاشة التمرين.
    ============================================================================ */
 const AM_VER = '1';
 const AM_CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
@@ -28,7 +28,6 @@ const AM_PICK = {
 };
 
 let LM = null, LM_BUSY = null;
-let AM_ABORT = false;
 const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
 function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
 
@@ -79,15 +78,16 @@ function amSeek(v, t) {
   });
 }
 
-async function amAnalyse(video, onProgress, onFrame) {
+async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) {
   const det = await amLib();
   const dur = Math.min(video.duration || 0, AM_MAX_SEC);
   const step = 1 / AM_FPS;
   const frames = [];
   const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
   for (let i = 0; i < n; i++) {
-    if (AM_ABORT) break;
-    await amSeek(video, Math.min(dur - 0.02, i * step));
+    if (shouldAbort()) break;
+    await amSeek(video, Math.max(0, Math.min(dur - 0.02, i * step)));
+    if (shouldAbort()) break;
     let out = null;
     try { out = det.detectForVideo(video, i * 33.4); } catch (e) { out = null; }
     const pts = out && out.landmarks && out.landmarks[0];
@@ -204,14 +204,14 @@ function amMetrics(frames) {
 function amCss() {
   if (document.getElementById('am-css')) return;
   const l = document.createElement('link');
-  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=5';
+  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=6';
   document.head.appendChild(l);
 }
 
 function amOpen(opts) {
   amCss();
   const existing = document.querySelector('.am-host');
-  if (existing) return existing;   /* شاشة واحدة بس — مفيش تراكم شاشات فوق بعض */
+  if (existing) { existing.amRestore(); return existing; }
   const host = amEl('div', 'am-host');
   host.dir = amEN() ? 'ltr' : 'rtl';
   host.innerHTML = `
@@ -231,72 +231,52 @@ function amOpen(opts) {
   document.body.appendChild(host);
 
   let pill = null;
-  const setPill = txt => {
-    if (!pill) return;
-    const n = pill.querySelector('.am-pill-n');
-    if (n) n.textContent = txt; else pill.insertAdjacentHTML('afterbegin', '<b class="am-pill-n">' + txt + '</b>');
-    pill.classList.toggle('ready', /جاهز|Ready/.test(txt));
-    pill.style.display = 'flex';
+  let status = amL('متوقف', 'Paused');
+  const restore = () => {
+    host.classList.remove('am-min');
+    if (pill) { pill.remove(); pill = null; window.ADAM_DOCK?.refresh(); }
   };
+  const setPill = txt => {
+    status = txt;
+    if (!pill) return;
+    pill.querySelector('.am-pill-n').textContent = status;
+  };
+  const shut = () => {
+    if (pill) { pill.remove(); pill = null; window.ADAM_DOCK?.refresh(); }
+    host.amCanceled = true;
+    host.querySelectorAll('video').forEach(v => {
+      try { v.pause(); v.removeAttribute('src'); v.load(); } catch (_) {}
+    });
+    amFreeUrls();
+    host.remove();
+  };
+  host.amPill = setPill;
+  host.amRestore = restore;
+  host.amClose = shut;
   host.querySelector('.am-min').addEventListener('click', () => {
     host.classList.add('am-min');
-    if (!pill) {
-      pill = amEl('button', 'am-pill', '<b class="am-pill-n">0%</b>');
-      pill.type = 'button';
-      const close = amEl('span', 'am-pill-x', '×');
-      close.setAttribute('role', 'button');
-      close.addEventListener('click', ev => { ev.stopPropagation(); pill.style.display = 'none'; });
-      pill.appendChild(close);
-      /* سحب بالإصبع + مكان محفوظ */
-      try { const sv = localStorage.getItem('adam_pill_pos'); if (sv) { const q = JSON.parse(sv); pill.style.left = q.l + 'px'; pill.style.top = q.t + 'px'; pill.style.right = 'auto'; pill.style.bottom = 'auto'; } } catch (e) {}
-      let drag = null;
-      pill.addEventListener('pointerdown', ev => {
-        if (ev.target === close) return;
-        const r = pill.getBoundingClientRect();
-        drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, moved: false };
-        pill.setPointerCapture(ev.pointerId);
-      });
-      pill.addEventListener('pointermove', ev => {
-        if (!drag) return;
-        const x = Math.max(4, Math.min(window.innerWidth - pill.offsetWidth - 4, ev.clientX - drag.dx));
-        const y = Math.max(4, Math.min(window.innerHeight - pill.offsetHeight - 4, ev.clientY - drag.dy));
-        drag.moved = true;
-        pill.style.left = x + 'px'; pill.style.top = y + 'px'; pill.style.right = 'auto'; pill.style.bottom = 'auto';
-      });
-      pill.addEventListener('pointerup', () => {
-        if (drag && drag.moved) {
-          const r = pill.getBoundingClientRect();
-          try { localStorage.setItem('adam_pill_pos', JSON.stringify({ l: Math.round(r.left), t: Math.round(r.top) })); } catch (e) {}
-        }
-        drag = null;
-      });
-      pill.addEventListener('click', () => { if (drag && drag.moved) return; host.classList.remove('am-min'); pill.remove(); pill = null; });
-      document.body.appendChild(pill);
-      /* نحسب ارتفاع أي شريط ثابت تحت ونقف فوقه بمسافة 12px */
-      try {
-        let topMost = window.innerHeight;
-        document.querySelectorAll('body > *').forEach(el => {
-          const cs = getComputedStyle(el);
-          if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
-          const r = el.getBoundingClientRect();
-          if (r.height > 0 && r.height < window.innerHeight * 0.4 && r.top > window.innerHeight * 0.6 && r.top < topMost) topMost = r.top;
-        });
-        const above = window.innerHeight - topMost + 12;
-        if (!localStorage.getItem('adam_pill_pos')) pill.style.bottom = Math.max(above, 24) + 'px';
-      } catch (e) {}
-    }
-    setPill('0%');
+    if (pill) return;
+    pill = amEl('div', 'am-pill edge-dock', '<span class="am-pill-label dock-detail">' + amL('تحليل الفيديو', 'Video analysis') + '</span>');
+    const resume = amEl('button', 'am-resume', '<b class="am-pill-n" dir="auto"></b>');
+    resume.type = 'button'; resume.setAttribute('aria-label', amL('ارجع لتحليل الفيديو', 'Resume video analysis'));
+    resume.addEventListener('click', restore);
+    const close = amEl('button', 'am-pill-x', '×');
+    close.type = 'button'; close.setAttribute('aria-label', amL('إغلاق تحليل الفيديو', 'Close video analysis'));
+    close.addEventListener('click', shut);
+    pill.append(resume, close);
+    const local = document.querySelector('#training-video-entry');
+    const onTraining = local && local.getClientRects().length;
+    (onTraining ? local : document.getElementById('site-mode-status')).appendChild(pill);
+    window.ADAM_DOCK?.register(pill, 'analysis');
+    setPill(status);
+    resume.focus({preventScroll:true});
   });
-  host.amPill = setPill;
-
-  const shut = () => {
-    if (pill) { pill.remove(); pill = null; }
- const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
   host.querySelector('.am-x').addEventListener('click', shut);
+  host.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   ['pointerdown', 'touchstart', 'click'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
   host.addEventListener('click', e => e.stopPropagation());   /* القفل بالزرار × بس */
   const cancel = host.querySelector('.am-cancel');
-  if (cancel) cancel.addEventListener('click', () => { AM_ABORT = true; });
+  if (cancel) cancel.addEventListener('click', () => { host.amCanceled = true; });
   const input = host.querySelector('input[type=file]');
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
@@ -349,7 +329,8 @@ async function amRun(host, file) {
   const run = host.querySelector('.am-run'), bar = run.querySelector('.am-bar i'), st = run.querySelector('.am-st');
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
-  AM_ABORT = false;
+  host.amCanceled = false;
+  host.amPill(amL('جارٍ التجهيز', 'Preparing'));
   const v = document.createElement('video');
   v.muted = true; v.playsInline = true;
   /* لازم الفيديو يكون في الصفحة وبأبعاد حقيقية — بره الكادر أو بـopacity:0 المحرك مش بيلقط جسم */
@@ -370,24 +351,38 @@ async function amRun(host, file) {
   st.innerHTML = amL('جارٍ تجهيز الفيديو…', 'Preparing the video…');
   await new Promise(r => {
     if (v.readyState >= 2 && v.videoWidth) return r();
-    const f = () => { if (v.readyState >= 2 && v.videoWidth) r(); else setTimeout(f, 80); };
+    const deadline = Date.now() + 6000;
+    const f = () => { if (!host.isConnected || host.amCanceled || Date.now() >= deadline || (v.readyState >= 2 && v.videoWidth)) r(); else setTimeout(f, 80); };
     v.addEventListener('loadeddata', () => r(), { once: true });
     f(); setTimeout(r, 6000);
   });
+  if (!host.isConnected) return;
   let rep;
   try {
-    rep = await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = amL('جارٍ التحليل', 'Analyzing') + ' <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
-      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts));
+    rep = host.amCanceled ? null : await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = amL('جارٍ التحليل', 'Analyzing') + ' <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
+      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts), () => host.amCanceled || !host.isConnected);
   } catch (e) {
-    st.textContent = amL('تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.', 'Could not read this video. Try another one.');
+    if (host.isConnected) {
+      host.amPill(amL('تعذّر', 'Failed'));
+      st.textContent = amL('تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.', 'Could not read this video. Try another one.');
+      intro.hidden = false;
+      host.querySelector('input[type=file]').value = '';
+    }
     return;
   }
-  if (AM_ABORT) {
+  if (!host.isConnected) return;
+  if (host.amCanceled) {
+    host.amPill(amL('ملغي', 'Canceled'));
+    intro.hidden = false;
+    host.querySelector('input[type=file]').value = '';
     run.hidden = true; res.hidden = false;
     res.innerHTML = '<div class="am-card am-bad"><b>' + amL('تم إلغاء التحليل', 'Analysis canceled') + '</b><p>' + amL('يمكنك اختيار فيديو آخر في أي وقت.', 'You can choose another video any time.') + '</p></div>';
     return;
   }
   if (v.error || !v.videoWidth) {
+    host.amPill(amL('تعذّر', 'Failed'));
+    intro.hidden = false;
+    host.querySelector('input[type=file]').value = '';
     run.hidden = true; res.hidden = false;
     const code = v.error ? v.error.code : 0;
     const why = code === 4 || !v.videoWidth
@@ -808,36 +803,6 @@ function amTile(where) {
 }
 
 
-/* شريط الوضع يتحول دُوّارة صغيرة زي حبّة التحليل */
-function amModeChip() {
-  const bar = document.getElementById('preview-bar') || document.getElementById('coach-preview-bar');
-  if (!bar || bar.classList.contains('am-mchip')) return;
-  const note = bar.querySelector('.preview-note, .cpv-note');
-  const exit = bar.querySelector('.preview-exit, .cpv-exit');
-  if (!note || !exit) return;
-  const full = note.textContent || '';
-  const short = amEN()
-    ? (/personal/i.test(full) ? 'Personal' : /preview/i.test(full) ? 'Preview' : /client/i.test(full) ? 'Client' : /coach/i.test(full) ? 'Coach' : 'Mode')
-    : (/شخصي/.test(full) ? 'شخصي' : /معاينة/.test(full) ? 'معاينة' : /عميل/.test(full) ? 'عميل' : /مدرب/.test(full) ? 'مدرب' : 'وضع');
-  bar.classList.add('am-mchip');
-  const lab = amEl('span', 'am-mchip-lab', short);
-  bar.appendChild(lab);
-  let pop = null;
-  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
-  bar.addEventListener('click', ev => {
-    ev.stopPropagation();
-    if (pop) return closePop();
-    pop = amEl('div', 'am-mpop', `<b>${full}</b><button type="button" class="am-mpop-x">${amL('العودة إلى حساب العمل', 'Back to work account')}</button>`);
-    pop.dir = amEN() ? 'ltr' : 'rtl';
-    document.body.appendChild(pop);
-    const r = bar.getBoundingClientRect();
-    pop.style.left = Math.max(8, r.left) + 'px';
-    pop.style.bottom = (window.innerHeight - r.top + 8) + 'px';
-    pop.querySelector('.am-mpop-x').addEventListener('click', e => { e.stopPropagation(); exit.click(); closePop(); });
-    setTimeout(() => document.addEventListener('click', closePop, { once: true }), 0);
-  });
-}
-
 function amDecorate() {
   amCss();
   const vis = e => !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length));
@@ -862,15 +827,22 @@ function amDecorate() {
     /* في آخر الكارت — مش بين شريط البحث وأيقونة المسح */
     box.appendChild(w);
   }
-  /* 4) شريط الوضع → دُوّارة */
-  try { amModeChip(); } catch (e) {}
-  /* 5) المدخل في كل كارت تمرين */
-  document.querySelectorAll('.exc-card').forEach(card => {
-    if (card.querySelector('.am-ex-entry') || !vis(card)) return;
-    const main = card.querySelector('.exc-main') || card.firstChild;
-    const b = amEl('button', 'am-ex-entry', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><span>' + amL('صوّر المجموعة وحلّلها', 'Film this set and analyze it') + '</span>');
+  const entry = document.getElementById('training-video-entry');
+  const hasWorkout = document.querySelector('#client-sections .exc-card');
+  const current = entry && entry.querySelector('.am-ex-entry');
+  if (entry && !hasWorkout && current) current.remove();
+  if (entry && hasWorkout && !current) {
+    const b = amEl('button', 'am-ex-entry', '<img class="ui-icon" src="icons-t/camera.webp" alt="" aria-hidden="true"><span>' + amL('صوّر مجموعة وحلّلها', 'Film a set and analyze it') + '</span>');
     b.type = 'button'; b.setAttribute('data-lang', lng); b.setAttribute('data-am-open', '1');
-    if (main && main.nextSibling) card.insertBefore(b, main.nextSibling); else card.appendChild(b);
+    entry.prepend(b);
+  }
+  /* الاحتفاظ بمدخل تمارين التأهيل كما كان، دون تكراره في تمرين اليوم. */
+  document.querySelectorAll('#client-rehab .exc-card').forEach(card => {
+    if (card.querySelector('.am-ex-entry') || !vis(card)) return;
+    const b = amEl('button', 'am-ex-entry', '<img class="ui-icon" src="icons-t/camera.webp" alt="" aria-hidden="true"><span>' + amL('صوّر المجموعة وحلّلها', 'Film this set and analyze it') + '</span>');
+    b.type = 'button'; b.setAttribute('data-lang', lng); b.setAttribute('data-am-open', '1');
+    const main = card.querySelector('.exc-main');
+    if (main) main.after(b); else card.append(b);
   });
 }
 
@@ -893,4 +865,4 @@ function amInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
 
-window.ADAM_ANALYSIS = { open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate, report: amReport, wire: amWire };
+window.ADAM_ANALYSIS = { close: () => document.querySelector('.am-host')?.amClose(), open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate, report: amReport, wire: amWire };

@@ -109,7 +109,6 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-head-btns{display:flex;align-items:center;gap:6px}
 .am-min{font:inherit;font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#EAF2EC;cursor:pointer}
 .am-host.am-min{display:none!important}
-.am-pill{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 104px);z-index:9610;width:48px;height:48px;border-radius:50%;border:0;background:#C6FF00;color:#0A0E0C;display:flex;align-items:center;justify-content:center;font:800 12px Cairo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);opacity:.75;touch-action:none;cursor:pointer;transition:opacity .15s}
 .am-acts{display:flex;flex-wrap:wrap;gap:8px}
 .am-act{flex:1 1 46%;font:inherit;font-size:11px;font-weight:700;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EAF2EC;cursor:pointer}
 .am-act.primary{background:#C6FF00;color:#0A0E0C;border-color:transparent}
@@ -118,22 +117,7 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-savehint{font-size:9.5px;color:rgba(243,245,244,.5);margin-top:6px}
 .am-runcv{position:absolute;pointer-events:none;z-index:2;border-radius:12px}
 
-.am-pill-x{position:absolute;top:-4px;left:-4px;width:16px;height:16px;border-radius:50%;background:#0A0E0C;color:#C6FF00;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;line-height:1;border:1px solid rgba(198,255,0,.5)}
 
-.am-pill:active,.am-pill.ready{opacity:1}
-.am-pill-n{font:800 12px Cairo,system-ui,sans-serif;direction:ltr}
-.am-pill.ready .am-pill-n{font-size:10px}
-/* شريط الوضع (شخصي/معاينة) — نسخة رفيعة في كل الأوضاع */
-#preview-bar,#coach-preview-bar{max-width:calc(100vw - 20px)!important;font-size:10.5px!important;padding:3px 10px!important;gap:6px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
-#preview-bar .preview-note,#coach-preview-bar .cpv-note{font-size:10.5px!important;line-height:1.2!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:calc(100vw - 130px)}
-#preview-bar .preview-exit,#coach-preview-bar .cpv-exit{font-size:10px!important;padding:3px 9px!important;line-height:1.1!important}
-/* شريط الوضع كدُوّارة زي حبّة التحليل */
-#preview-bar.am-mchip,#coach-preview-bar.am-mchip{width:48px!important;height:48px!important;min-width:0!important;border-radius:50%!important;padding:0!important;left:12px!important;right:auto!important;transform:none!important;bottom:calc(env(safe-area-inset-bottom, 0px) + 104px)!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#C6FF00!important;color:#0A0E0C!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;font:800 10px Cairo,system-ui,sans-serif!important;opacity:.85;cursor:pointer}
-#preview-bar.am-mchip .preview-note,#preview-bar.am-mchip .preview-exit,#coach-preview-bar.am-mchip .cpv-note,#coach-preview-bar.am-mchip .cpv-exit{display:none!important}
-.am-mchip-lab{font:800 10.5px Cairo,system-ui,sans-serif;color:#0A0E0C;white-space:nowrap}
-.am-mpop{position:fixed;z-index:9620;max-width:calc(100vw - 24px);background:#111814;border:1px solid rgba(198,255,0,.35);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
-.am-mpop b{font:700 11px Cairo,system-ui,sans-serif;color:#EAF2EC}
-.am-mpop-x{font:800 10.5px Cairo,system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid rgba(198,255,0,.5);background:transparent;color:#C6FF00;cursor:pointer}
 /* المدخل الصغير تحت البحث (طلب أحمد 19 ديسمبر): سطر واحد صغير بدل الشريط الكبير */
 .am-tile-wrap.am-tile-top{margin:8px 0 6px}
 body .am-tile-row.am-compact{padding:7px 10px!important;gap:9px;border-radius:13px;min-height:0}
@@ -142,3 +126,6 @@ body .am-tile-row.am-compact .am-tx b{font-size:12.5px;line-height:1.3}
 body .am-tile-row.am-compact .am-tx small{font-size:10px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body .am-tile-row.am-compact .am-go{padding:4px 11px;font-size:11px}
 #adam-v2 > .am-tile-wrap.am-tile-top,#client-home > .am-tile-wrap.am-tile-top{order:1}
+
+.am-pill .am-pill-n{white-space:nowrap}
+.am-ex-entry .ui-icon{width:20px;height:20px;object-fit:contain}

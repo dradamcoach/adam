@@ -145,7 +145,6 @@ const EXERCISE_IMAGE_MAX_SIDE = 360;
 
 const TEXT = {
   ar: {
-    tagline: 'منصة التدريب والتأهيل والتغذية',
     load_error_title: 'تعذّر تحميل بياناتك الآن',
     load_error_text: 'فشلت قراءة بياناتك مؤقتًا، وحسابك سليم ولا يحتاج إلى أي إصلاح. حاول مرة أخرى بعد قليل، وإذا استمرت المشكلة فتواصل مع الدعم.',
     load_error_pending: 'جارٍ المحاولة...',
@@ -2685,7 +2684,10 @@ const TEXT = {
     fuel_summary: 'أكلت {a} · الخطة {b} · الهدف {c}',
     week_streak_note: 'أنهيت {a} من {b} أيام هذا الأسبوع',
     week_streak_empty: 'لا توجد أيام تمرين هذا الأسبوع بعد',
-    start_session_btn: '▶ ابدأ التمرين',
+    start_session_btn: 'ابدأ التمرين',
+    ib_date_label: 'تاريخ القياس',
+    set_number: 'المجموعة {n}',
+    water_cup_number: 'الكوب {n}',
     focus_close: 'أغلق',
     focus_prev: '‹ السابق',
     focus_next: 'التالي ›',
@@ -3271,7 +3273,6 @@ const TEXT = {
   },
 
   en: {
-    tagline: 'Training, Rehab & Nutrition Platform',
     load_error_title: 'We could not load your account',
     load_error_text: 'We could not read your account details right now. Your account is fine. Please try again in a moment, and if it keeps happening, contact support.',
     load_error_pending: 'Trying...',
@@ -5810,7 +5811,10 @@ const TEXT = {
     fuel_summary: 'Eaten {a} · Plan {b} · Goal {c}',
     week_streak_note: '{a} of {b} days done this week',
     week_streak_empty: 'No training days this week yet',
-    start_session_btn: '▶ Start workout',
+    start_session_btn: 'Start workout',
+    ib_date_label: 'Measurement date',
+    set_number: 'Set {n}',
+    water_cup_number: 'Cup {n}',
     focus_close: 'Close',
     focus_prev: '‹ Previous',
     focus_next: 'Next ›',
@@ -7828,6 +7832,7 @@ function showScreen(screen) {
   if (accountPauseEmail && auth.currentUser && screen.id !== 'account-paused-screen') screen = document.getElementById('account-paused-screen');
   const shownId = (screen && screen.id) || '';
   if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
+  if (shownId && shownId !== lastShownScreenId && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close();
   if (shownId) lastShownScreenId = shownId;
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
@@ -7845,12 +7850,17 @@ function showScreen(screen) {
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
-  // الشريط السفلي بتاع العميل بيبان على شاشته بس.
-  // بندوّر عليه هنا مش بمتغيّر فوق، لأن showScreen بتشتغل قبل ما
-  // تعريفات عناصر شاشة العميل توصل لدورها في التحميل
+  // شريط العميل يفضل ظاهر في متابعته هو، من غير إظهاره للمدرب على متابعة العميل.
   const appbarEl = document.getElementById('client-appbar');
-  if (appbarEl) appbarEl.classList.toggle('hidden', screen !== clientScreen);
+  const isOwnProgress = screen === progressScreen && progressReturnScreen === clientScreen &&
+    !!clientEmail && progressTargetEmail === clientEmail;
   document.body.classList.toggle('on-client', screen === clientScreen);
+  document.body.classList.toggle('on-progress', screen === progressScreen);
+  if (appbarEl) {
+    appbarEl.classList.toggle('hidden', screen !== clientScreen && !isOwnProgress);
+    if (screen === clientScreen || isOwnProgress) paintAppbar(isOwnProgress ? 'progress' : clientMode);
+  }
+  window.ADAM_DOCK?.refresh();
   document.body.classList.toggle('on-welcome', screen === welcomeScreen);
   if (screen === welcomeScreen) updateStickyCta();
   // نقفل الاشتراك اللحظي أول ما نسيب شاشة الكلاس عشان الاستهلاك
@@ -13451,6 +13461,7 @@ const finishButton = document.getElementById('finish');
 const resetButton = document.getElementById('reset');
 
 function setClientMode(mode) {
+  if (mode !== clientMode && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close();
   clientMode = mode;
   clientHomePanel.classList.toggle('hidden', mode !== 'home');
   clientTraining.classList.toggle('hidden', mode !== 'training');
@@ -13692,21 +13703,22 @@ function enterCoachPreview(email) {
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'coach-preview-bar';
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:10px;background:#7c3aed;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4)';
+    bar.className = 'preview-bar coach-preview-bar';
     const note = document.createElement('span');
-    note.className = 'cpv-note';
+    note.className = 'cpv-note dock-detail';
     bar.appendChild(note);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cpv-exit';
-    btn.style.cssText = 'width:auto;margin:0;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:12px;cursor:pointer';
     btn.addEventListener('click', exitCoachPreview);
     bar.appendChild(btn);
-    document.body.appendChild(bar);
+    document.getElementById('site-mode-status').appendChild(bar);
   }
   bar.querySelector('.cpv-note').textContent = t('cpv_note');
   bar.querySelector('.cpv-exit').textContent = t('cpv_exit');
   bar.style.display = 'flex';
+  window.ADAM_DOCK?.register(bar, 'coach-preview');
+  window.ADAM_DOCK?.refresh();
   showScreen(clientsScreen);
   loadClients();
 }
@@ -13811,13 +13823,19 @@ const APPBAR_ITEMS = [
 ];
 
 function goClientMode(mode) {
+  const fromProgress = !progressScreen.classList.contains('hidden') && progressReturnScreen === clientScreen;
+  if (fromProgress && mode === 'progress') return;
   // بنعدّي على زراير الشريط القديم عشان كل التحميل المربوط بيها
   // يشتغل زي ما هو — مفيش منطق مكرر
-  if (mode === 'home') { setClientMode('home'); return; }
-  if (mode === 'physio') { setClientMode('physio'); showClientPhysio(); return; }
-  if (mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (pb) pb.click(); return; }
-  const btn = { training: ctabTraining, nutrition: ctabNutrition, rehab: ctabRehab }[mode];
-  if (btn) btn.click();
+  if (mode === 'home') setClientMode('home');
+  else if (mode === 'physio') { setClientMode('physio'); showClientPhysio(); }
+  else if (mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (pb) pb.click(); }
+  else {
+    const btn = { training: ctabTraining, nutrition: ctabNutrition, rehab: ctabRehab }[mode];
+    if (btn) btn.click();
+  }
+  // بدّل القسم وهو مخفي، وبعدين افتحه عشان زر الرجوع يتسجل للقسم المختار مرة واحدة.
+  if (fromProgress) showScreen(clientScreen);
 }
 
 function renderAppbar() {
@@ -13843,10 +13861,13 @@ function renderAppbar() {
   paintAppbar();
 }
 
-function paintAppbar() {
+function paintAppbar(mode) {
   if (!clientAppbar) return;
   clientAppbar.querySelectorAll('.appbar-btn').forEach(function (btn) {
-    btn.classList.toggle('on', btn.getAttribute('data-mode') === clientMode);
+    const activeMode = mode || (document.body.classList.contains('on-progress') ? 'progress' : clientMode);
+    const selected = btn.getAttribute('data-mode') === activeMode;
+    btn.classList.toggle('on', selected);
+    if (selected) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });
 }
 
@@ -17825,28 +17846,26 @@ function touchClientActivity(email) {
    بنحدّث "آخر دخول" */
 function paintPreviewBar() {
   let bar = document.getElementById('preview-bar');
-  /* مساحة زيادة تحت عشان الشريط مايغطّيش آخر حاجة في الصفحة */
-  document.body.classList.toggle('has-preview-bar', !!previewMode);
   if (!previewMode) { if (bar) bar.style.display = 'none'; return; }
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'preview-bar';
     bar.className = 'preview-bar';
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(20,20,24,.94);color:#fff;font-size:12px;white-space:nowrap';
     const note = document.createElement('span');
-    note.className = 'preview-note';
+    note.className = 'preview-note dock-detail';
     bar.appendChild(note);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'preview-exit';
-    btn.style.cssText = 'width:auto;margin:0;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:12px';
     btn.addEventListener('click', function () { showScreen(clientsScreen); });
     bar.appendChild(btn);
-    document.body.appendChild(bar);
+    document.getElementById('site-mode-status').appendChild(bar);
   }
   bar.querySelector('.preview-note').textContent = t(personalMode ? 'personal_note' : 'preview_note');
   bar.querySelector('.preview-exit').textContent = t(personalMode ? 'personal_exit' : 'preview_exit');
   bar.style.display = 'flex';
+  window.ADAM_DOCK?.register(bar, 'client-preview');
+  window.ADAM_DOCK?.refresh();
 }
 
 function demoExercise(libId, ar, en, sets, reps, rest) {
@@ -18564,13 +18583,15 @@ function setsDoneFor(store, key, total) {
 function renderBeads(box, total, doneCount, onChange, big) {
   box.innerHTML = '';
   box.classList.toggle('beads-lg', !!big);
+  const water = box.id === 'water-beads';
   for (let i = 0; i < total; i++) {
     const bead = document.createElement('button');
     bead.type = 'button';
     bead.className = 'bead';
     if (i < doneCount) bead.classList.add('on');
-    if (i === doneCount) bead.classList.add('next');
-    bead.setAttribute('aria-label', String(i + 1));
+    if (!water && i === doneCount) bead.classList.add('next');
+    bead.setAttribute('aria-label', fill(water ? 'water_cup_number' : 'set_number', { n: i + 1 }));
+    bead.setAttribute('aria-pressed', String(i < doneCount));
     const inner = document.createElement('span');
     inner.textContent = i + 1;
     bead.appendChild(inner);
@@ -18602,7 +18623,7 @@ function renderSessStats(day) {
   const items = [
     { icon: SESS_STAT_ICONS.ex,   value: total,           label: t('sess_stat_ex') },
     { icon: SESS_STAT_ICONS.sets, value: daySetCount(day), label: t('sess_stat_sets') },
-    { icon: SESS_STAT_ICONS.time, value: '~' + minutes,   label: t('sess_stat_min') }
+    { icon: SESS_STAT_ICONS.time, value: '≈' + minutes,   label: t('sess_stat_min') }
   ];
 
   items.forEach(function (item) {
@@ -18616,6 +18637,7 @@ function renderSessStats(day) {
     pill.appendChild(icon);
 
     const value = document.createElement('strong');
+    value.dir = 'ltr';
     value.textContent = item.value;
     pill.appendChild(value);
 
@@ -19333,24 +19355,50 @@ function syncCardCheck(item) {
   if (check) check.classList.toggle('on', item.classList.contains('done'));
 }
 
+/* كارت اليوم يفضّل رسمة ADAM المطابقة لنفس الحركة، من غير تغيير وسائط الشرح. */
+const CLIENT_WARMUP_ART = {
+  ex_arm_circles: 'ex3/ex_arm_circles',
+  ex_band_pull_apart: 'ex3/ex_band_pull_apart',
+  rt_band_pull_apart: 'ex3/ex_band_pull_apart'
+};
+function clientWorkoutArt(exercise) {
+  const isArms = /^دوائر الذراعين$|^arm circles$/i.test(exercise.name || '');
+  const isBand = /^فتح الشريط المطاطي للجانبين$|^band pull[ -]apart$/i.test(exercise.name || '');
+  const id = exercise.libId || (isArms ? 'ex_arm_circles' : isBand ? 'ex_band_pull_apart' : '');
+  const entry = id && libraryEntryById(id);
+  const path = CLIENT_WARMUP_ART[id] || (entry && entry.m) || (MEDIA_EXTRA[id] && MEDIA_EXTRA[id][0]);
+  if (typeof path === 'string' && /^ex[1-7]\/[a-z0-9_-]+$/i.test(path)) return 'media/' + path + '.svg';
+  const stored = [exercise.imageUrl, exercise.image].find(value => typeof value === 'string' && /^media\/ex[1-7]\/[a-z0-9_-]+\.svg$/i.test(value));
+  return stored || '';
+}
+
+function workoutCardFallback(sectionKey, isWorkout) {
+  if (!isWorkout) return exerciseFallbackArt(sectionKey);
+  const glyph = document.createElement('span');
+  glyph.className = 'exc-fallback workout-glyph';
+  glyph.innerHTML = sectionIconSvg(sectionKey);
+  return glyph;
+}
+
 /* كارت تمرين واحد في شاشة العميل */
-function clientExerciseCard(exercise, sectionKey, order) {
+function clientExerciseCard(exercise, sectionKey, order, isWorkout) {
   const row = document.createElement('div');
   row.className = 'exc-main';
 
   const media = document.createElement('div');
   media.className = 'exc-media';
 
-  const src = thumbSrc(exercise);
+  const previewSrc = thumbSrc(exercise);
+  const src = isWorkout ? clientWorkoutArt(exercise) : previewSrc;
   if (src) {
     const thumb = document.createElement('img');
-    thumb.className = 'exc-photo';
+    thumb.className = isWorkout ? 'exc-photo adam-exercise-art' : 'exc-photo';
     thumb.src = src;
     thumb.alt = '';
     thumb.loading = 'lazy';
     thumb.addEventListener('error', function () {
       thumb.remove();
-      media.insertBefore(exerciseFallbackArt(sectionKey), media.firstChild);
+      media.insertBefore(workoutCardFallback(sectionKey, isWorkout), media.firstChild);
     });
     thumb.addEventListener('click', function (event) {
       event.stopPropagation();
@@ -19358,7 +19406,7 @@ function clientExerciseCard(exercise, sectionKey, order) {
     });
     media.appendChild(thumb);
   } else {
-    media.appendChild(exerciseFallbackArt(sectionKey));
+    media.appendChild(workoutCardFallback(sectionKey, isWorkout));
   }
 
   const num = document.createElement('span');
@@ -19406,11 +19454,11 @@ function clientExerciseCard(exercise, sectionKey, order) {
 
   info.appendChild(chips);
 
-  if (!src && exerciseHasAnatomyDetail(exercise)) {
+  if (!src && (previewSrc || exerciseHasAnatomyDetail(exercise))) {
     const detailBtn = document.createElement('button');
     detailBtn.type = 'button';
     detailBtn.className = 'link anatomy-detail-btn';
-    detailBtn.textContent = t('anatomy_section_title');
+    detailBtn.textContent = previewSrc ? (lang === 'ar' ? 'عرض الحركة' : 'Show exercise') : t('anatomy_section_title');
     detailBtn.addEventListener('click', function (event) {
       event.stopPropagation();
       openPreview(exercise);
@@ -19611,7 +19659,7 @@ function openFocus(startIndex) {
   if (!focusList.length) return;
   focusIndex = Math.max(0, Math.min(focusList.length - 1, startIndex || 0));
   document.getElementById('focus-log-box').classList.add('hidden');
-  document.getElementById('focus-log-toggle').textContent = t('log_actual_btn');
+  document.getElementById('focus-log-label').textContent = t('log_actual_btn');
   fxHideMini();
   focusMode.classList.remove('hidden');
   document.body.classList.add('focus-open');
@@ -19707,7 +19755,7 @@ document.getElementById('focus-next').addEventListener('click', function () {
 document.getElementById('focus-log-toggle').addEventListener('click', function () {
   const box = document.getElementById('focus-log-box');
   const open = box.classList.toggle('hidden');
-  this.textContent = open ? t('log_actual_btn') : t('hide_actual_btn');
+  document.getElementById('focus-log-label').textContent = open ? t('log_actual_btn') : t('hide_actual_btn');
   if (!open) renderFocusLogBox();
 });
 
@@ -19795,7 +19843,10 @@ function fxMinimize() {
   document.body.classList.remove('focus-open');
   showClientDay();
   fxPaintMini();
-  document.getElementById('focus-mini').classList.remove('hidden');
+  const mini = document.getElementById('focus-mini');
+  mini.classList.remove('hidden');
+  window.ADAM_DOCK?.register(mini, 'workout');
+  window.ADAM_DOCK?.refresh();
 }
 
 function fxExpand() {
@@ -20758,9 +20809,10 @@ function showClientDay() {
   const multi = hasManySessions(wholeDay) && !wholeDay.rest;
   renderClientSessionTabs(wholeDay, isToday);
 
-  dayName.textContent = multi
+  const sessionTitle = multi
     ? sessionLabel(day, clientSession) + (day.time ? ' · ' + prettyTime(day.time) : '')
     : (tr(day.title) || (clientDay === todayIndex ? t('today_workout') : days()[clientDay]));
+  dayName.textContent = sessionTitle.replace(/تقسييم(?=\s+علوي)/g, 'تقسيم');
   clientSections.innerHTML = '';
 
   let tplLine = document.getElementById('client-tpl-line');
@@ -20841,7 +20893,7 @@ function showClientDay() {
         item.className = 'exc-card';
         item.style.setProperty('--sec', tint[0]);
         item.dataset.key = exKey;
-        item.appendChild(clientExerciseCard(exercise, key, order));
+        item.appendChild(clientExerciseCard(exercise, key, order, true));
 
         if (isToday && doneToday.indexOf(exKey) !== -1) {
           item.classList.add('done');
@@ -20851,8 +20903,11 @@ function showClientDay() {
           /* السبحة: خرزة لكل مجموعة — الدوس عليها بيقفل المجموعة */
           const totalSets = exerciseSetCount(exercise) || 1;
           const beadsBox = document.createElement('div');
-          beadsBox.className = 'beads';
-          item.appendChild(beadsBox);
+          beadsBox.className = 'beads workout-set-beads';
+          const hint = document.createElement('div');
+          hint.className = 'workout-set-hint';
+          hint.textContent = lang === 'ar' ? 'المجموعات: اضغط على رقم المجموعة بعد ما تخلّصها' : 'Sets: tap a number after completing that set';
+          item.append(hint, beadsBox);
 
           function paintBeads() {
             const n = setsDoneFor(setsDoneToday, exKey, totalSets);
@@ -20886,7 +20941,7 @@ function showClientDay() {
           logBtn.className = 'log-actual-btn';
           const logBtnIcon = document.createElement('span');
           logBtnIcon.className = 'inline-icon';
-          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"></path><line x1="14" y1="7" x2="17" y2="10"></line></svg>';
+          logBtnIcon.innerHTML = piTag('log-entry');
           const logBtnLabel = document.createElement('span');
           logBtnLabel.textContent = t('log_actual_btn');
           logBtn.appendChild(logBtnIcon);
@@ -21125,7 +21180,7 @@ function showClientRehab() {
           logBtn.className = 'log-actual-btn';
           const logBtnIcon = document.createElement('span');
           logBtnIcon.className = 'inline-icon';
-          logBtnIcon.innerHTML = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"></path><line x1="14" y1="7" x2="17" y2="10"></line></svg>';
+          logBtnIcon.innerHTML = piTag('log-entry');
           const logBtnLabel = document.createElement('span');
           logBtnLabel.textContent = t('log_actual_btn');
           logBtn.appendChild(logBtnIcon);
@@ -23253,7 +23308,7 @@ window.__adamPlate = {
 function portionText(item) {
   const grams = Math.round(Number(item.grams) || 0);
   if (item && item.unit && item.qty) {
-    return tidyNumber(item.qty) + ' ' + unitName(item.unit) + ' · ' + grams + t('fuel_g');
+    return [tidyNumber(item.qty) + ' ' + unitName(item.unit), grams + t('fuel_g')];
   }
 
   /*
@@ -23266,10 +23321,10 @@ function portionText(item) {
     const row = servings.list[0];
     const qty = Math.round((grams / row[1]) * 4) / 4;
     if (qty >= 0.25 && qty <= 8) {
-      return '≈ ' + tidyNumber(qty) + ' ' + unitName(row[0]) + ' · ' + grams + t('fuel_g');
+      return ['≈ ' + tidyNumber(qty) + ' ' + unitName(row[0]), grams + t('fuel_g')];
     }
   }
-  return grams + t('fuel_g');
+  return [grams + t('fuel_g')];
 }
 
 function loggedFoodRow(item, opts) {
@@ -23301,12 +23356,16 @@ function loggedFoodRow(item, opts) {
   const m = itemMacros(item);
   const macros = document.createElement('div');
   macros.className = 'food-macros';
-  macros.textContent =
-    portionText(item) + ' · ' +
-    Math.round(m.kcal) + ' ' + t('t_kcal') + ' · ' +
-    t('t_protein') + ' ' + m.protein.toFixed(1) + ' · ' +
-    t('t_carbs') + ' ' + m.carbs.toFixed(1) + ' · ' +
-    t('t_fat') + ' ' + m.fat.toFixed(1);
+  portionText(item).concat([
+    Math.round(m.kcal) + ' ' + t('t_kcal'),
+    t('t_protein') + ' ' + m.protein.toFixed(1),
+    t('t_carbs') + ' ' + m.carbs.toFixed(1),
+    t('t_fat') + ' ' + m.fat.toFixed(1)
+  ]).forEach(function (fact) {
+    const part = document.createElement('bdi');
+    part.textContent = fact;
+    macros.appendChild(part);
+  });
   info.appendChild(macros);
   li.appendChild(info);
 
@@ -35391,6 +35450,7 @@ function showProgressTab(key) {
   Object.keys(PROGRESS_PANELS).forEach(function (k) {
     PROGRESS_PANELS[k].classList.toggle('hidden', k !== key);
     PROGRESS_TABS[k].classList.toggle('active', k === key);
+    PROGRESS_TABS[k].setAttribute('aria-pressed', String(k === key));
   });
 }
 
@@ -35401,6 +35461,17 @@ Object.keys(PROGRESS_TABS).forEach(function (key) {
 });
 
 const ibDateInput = document.getElementById('ib-date');
+function paintIbDate() {
+  const display = document.getElementById('ib-date-display');
+  const iso = ibDateInput.value;
+  display.textContent = iso ? iso.split('-').reverse().join('/') : 'DD/MM/YYYY';
+}
+function setIbDate(value) {
+  ibDateInput.value = value;
+  paintIbDate();
+}
+ibDateInput.addEventListener('input', paintIbDate);
+ibDateInput.addEventListener('change', paintIbDate);
 const ibWeightInput = document.getElementById('ib-weight');
 const ibBodyfatInput = document.getElementById('ib-bodyfat');
 const ibMuscleInput = document.getElementById('ib-muscle');
@@ -35494,7 +35565,7 @@ function renderProgressSummary() {
     empty.textContent = progressSessions.length
       ? sqL('لا توجد جلسات في هذه الفترة. اختر فترة أطول أو أنهِ تمرينًا جديدًا.', 'No sessions in this period. Pick a longer one or finish a new workout.')
       : sqL('أنهِ أول تمرين من التطبيق ليظهر تقدّمك هنا.', 'Finish your first workout in the app to see your progress here.');
-    adamEmptyArt(empty, 'progress');
+    adamEmptyArt(empty, 'progress-cutout');
     box.appendChild(empty);
     return;
   }
@@ -35820,7 +35891,8 @@ async function openProgress(email, returnScreen, showLabel) {
   clearIbPickedImage();
 
   fillCheckinSelects();
-  if (!ibDateInput.value) ibDateInput.value = dateStamp(new Date());
+  if (!ibDateInput.value) setIbDate(dateStamp(new Date()));
+  else paintIbDate();
 
   showScreen(progressScreen);
   showProgressTab('inbody');
@@ -35990,7 +36062,7 @@ document.getElementById('ib-add-btn').addEventListener('click', async function (
     ibNotesInput.value = '';
     clearIbPickedImage();
     ibClearAi();
-    ibDateInput.value = dateStamp(new Date());
+    setIbDate(dateStamp(new Date()));
     renderInbodyList();
     setStatusMessage(ibMessage, t('ib_saved_msg'), 'success');
     /* المحلّل بيشتغل لوحده بعد الحفظ */
@@ -45086,7 +45158,7 @@ function ibExtraChips(extra) {
         setStatusMessage(ibMessage, t('ib_ai_not_sheet') + (v.notes ? ' — ' + v.notes : ''), 'warning');
       } else {
         const put = function (el, val) { if (val !== null && val !== undefined && val !== '') el.value = val; };
-        if (v.date) ibDateInput.value = v.date;
+        if (v.date) setIbDate(v.date);
         put(ibWeightInput, v.weight);
         put(ibBodyfatInput, v.bodyFat);
         put(ibMuscleInput, v.muscleMass);
@@ -50517,29 +50589,3 @@ async function backfillTeamEmails(docs) {
     try { await updateDoc(doc(db, 'clients', docs[i].id), { teamEmails: want }); } catch (error) { /* نكمّل */ }
   }
 }
-
-/* ---------- شريط التمرين المصغّر قابل للسحب في أي مكان بالشاشة ---------- */
-(function () {
-  function init() {
-    var el = document.getElementById('focus-mini');
-    if (!el || el.getAttribute('data-drag')) return;
-    el.setAttribute('data-drag', '1');
-    el.style.touchAction = 'none';
-    var drag = null;
-    el.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button, a, input')) return;
-      var r = el.getBoundingClientRect();
-      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
-      try { el.setPointerCapture(e.pointerId); } catch (er) {}
-    });
-    el.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var x = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, e.clientX - drag.dx));
-      var y = Math.max(4, Math.min(window.innerHeight - 56, e.clientY - drag.dy));
-      el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transform = 'none';
-    });
-    function end() { drag = null; }
-    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();
