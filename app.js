@@ -27022,6 +27022,9 @@ function setOrbitToProviders(providers) {
    * قبل كده، خمس مشاهد بتغطي كل التخصصات أصدق من عرض متخصص
    * أو اتنين وكأنهم "الفريق الكامل".
    */
+  if (providers && window.adamIosHidesProvider) {
+    providers = providers.filter(function (p) { return !window.adamIosHidesProvider(providerSpecialties(p)); });
+  }
   if (!providers || providers.length < ORBIT_REAL_TEAM_MIN) return false;
   orbitItems = providers.slice(0, 8).map(providerToOrbitItem);
   orbitIndex = 0;
