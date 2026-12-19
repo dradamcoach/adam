@@ -76,7 +76,7 @@ function amSeek(v, t) {
   });
 }
 
-async function amAnalyse(video, onProgress) {
+async function amAnalyse(video, onProgress, onFrame) {
   const det = await amLib();
   const dur = Math.min(video.duration || 0, AM_MAX_SEC);
   const step = 1 / AM_FPS;
@@ -107,6 +107,7 @@ async function amAnalyse(video, onProgress) {
         pts: [11, 12, 13, 14, 15, 16, 23, 24].map(i => [pts[i].x, pts[i].y])
       });
     }
+    if (onFrame) { try { onFrame(pts || null); } catch (e) {} }
     if (onProgress && i % 5 === 0) onProgress(i / n);
   }
   if (onProgress) onProgress(1);
@@ -227,14 +228,53 @@ function amOpen(opts) {
   document.body.appendChild(host);
 
   let pill = null;
-  const setPill = txt => { if (pill) pill.textContent = txt; };
+  const setPill = txt => { if (!pill) return; const x = pill.querySelector('.am-pill-x'); pill.textContent = txt; if (x) pill.appendChild(x); if (/جاهز/.test(txt)) pill.style.display = 'flex'; };
   host.querySelector('.am-min').addEventListener('click', () => {
     host.classList.add('am-min');
     if (!pill) {
       pill = amEl('button', 'am-pill', 'التحليل جارٍ…');
       pill.type = 'button';
-      pill.addEventListener('click', () => { host.classList.remove('am-min'); pill.remove(); pill = null; });
+      const close = amEl('span', 'am-pill-x', '×');
+      close.setAttribute('role', 'button');
+      close.addEventListener('click', ev => { ev.stopPropagation(); pill.style.display = 'none'; });
+      pill.appendChild(close);
+      /* سحب بالإصبع + مكان محفوظ */
+      try { const sv = localStorage.getItem('adam_pill_pos'); if (sv) { const q = JSON.parse(sv); pill.style.left = q.l + 'px'; pill.style.top = q.t + 'px'; pill.style.right = 'auto'; pill.style.bottom = 'auto'; } } catch (e) {}
+      let drag = null;
+      pill.addEventListener('pointerdown', ev => {
+        if (ev.target === close) return;
+        const r = pill.getBoundingClientRect();
+        drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, moved: false };
+        pill.setPointerCapture(ev.pointerId);
+      });
+      pill.addEventListener('pointermove', ev => {
+        if (!drag) return;
+        const x = Math.max(4, Math.min(window.innerWidth - pill.offsetWidth - 4, ev.clientX - drag.dx));
+        const y = Math.max(4, Math.min(window.innerHeight - pill.offsetHeight - 4, ev.clientY - drag.dy));
+        drag.moved = true;
+        pill.style.left = x + 'px'; pill.style.top = y + 'px'; pill.style.right = 'auto'; pill.style.bottom = 'auto';
+      });
+      pill.addEventListener('pointerup', () => {
+        if (drag && drag.moved) {
+          const r = pill.getBoundingClientRect();
+          try { localStorage.setItem('adam_pill_pos', JSON.stringify({ l: Math.round(r.left), t: Math.round(r.top) })); } catch (e) {}
+        }
+        drag = null;
+      });
+      pill.addEventListener('click', () => { if (drag && drag.moved) return; host.classList.remove('am-min'); pill.remove(); pill = null; });
       document.body.appendChild(pill);
+      /* نحسب ارتفاع أي شريط ثابت تحت ونقف فوقه بمسافة 12px */
+      try {
+        let topMost = window.innerHeight;
+        document.querySelectorAll('body > *').forEach(el => {
+          const cs = getComputedStyle(el);
+          if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.height < window.innerHeight * 0.4 && r.top > window.innerHeight * 0.6 && r.top < topMost) topMost = r.top;
+        });
+        const above = window.innerHeight - topMost + 12;
+        if (!localStorage.getItem('adam_pill_pos')) pill.style.bottom = Math.max(above, 24) + 'px';
+      } catch (e) {}
     }
     setPill('التحليل جارٍ…');
   });
@@ -534,6 +574,7 @@ function amAngle3(a, b, c) {
   const d = (v1[0] * v2[0] + v1[1] * v2[1]) / ((Math.hypot(v1[0], v1[1]) * Math.hypot(v2[0], v2[1])) || 1);
   return Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI;
 }
+
 
 function amOverlay(pane, r) {
   const v = pane.querySelector('.am-vid video'), cv = pane.querySelector('.am-vid canvas');
