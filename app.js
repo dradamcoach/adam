@@ -8291,7 +8291,29 @@ onAuthStateChanged(auth, async function (user) {
 });
 
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
-function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
+function adamEmptyImg() {
+  var map = window.ADAM_CHARACTER || {};
+  if (!map.empty) return null;
+  var img = document.createElement('img');
+  img.className = 'adam-slot adam-empty-photo';
+  img.src = map.empty;
+  img.width = 96;
+  img.height = 96;
+  img.alt = '';
+  img.decoding = 'async';
+  img.loading = 'lazy';
+  img.setAttribute('data-adam-slot', 'empty');
+  return img;
+}
+function addFig(parent, name) {
+  const d = document.createElement('div');
+  d.className = 'state-art state-fig';
+  parent.appendChild(d);
+  var photo = adamEmptyImg();
+  if (photo) d.appendChild(photo);
+  else adamFigure(d, name);
+  return d;
+}
 const ADAM_ART = { barbell: 1, kettlebell: 1, scale: 1, stopwatch: 1, shoe: 1, pulse: 1, plate: 1, pitch: 1, firstaid: 1, trophy: 1 };
 function adamFigure(host, name) {
   if (ADAM_ART[name]) {
@@ -8312,7 +8334,12 @@ function showEmptyArt(anchorEl, name, id) {
     anchorEl.parentNode.insertBefore(h, anchorEl);
   }
   h.classList.remove('hidden');
-  if (!h.getAttribute('data-on')) { h.setAttribute('data-on', '1'); adamFigure(h, name); }
+  if (!h.getAttribute('data-on')) {
+    h.setAttribute('data-on', '1');
+    var photo = adamEmptyImg();
+    if (photo) h.appendChild(photo);
+    else adamFigure(h, name);
+  }
 }
 function hideEmptyArt(id) { const h = document.getElementById(id); if (h) h.classList.add('hidden'); }
 
@@ -13648,20 +13675,45 @@ function brandCall(fn) {
   return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
 }
 
-/* صور الأيقونات الجديدة (icons/*.webp) للمربعات والكروت بس. الأيقونات الصغيرة
-   جوه الزراير والشريط السفلي بتفضل مرسومة عشان بتاخد لون الحالة */
+/* adam-icons للمربعات والشريط والأزرار لما يكون للرمز ملف. icons/ احتياطي للمربعات، والخط يتبقى لما مفيش ملف. */
 const UI_ICON_PHOTO = {home:'home-nav',training:'training-nav',nutrition:'nutrition-nav',rehab:'rehab-nav',store:'store-nav',profile:'profile-nav',consult:'consult-nav',activity:'activity-nav',classes:'clients',chat:'chat',injury:'injury',team:'team',medlib:'medical-library',card:'payment-card',calc:'calculator',progress:'progress',water:'water',clients:'clients',shield:'shield-safety',gear:'settings-gear',mail:'mail',chart:'chart',price:'price-tag',box:'package-orders',star:'star',lock:'lock',instagram:'instagram',facebook:'facebook',tiktok:'tiktok',whatsapp:'whatsapp',youtube:'youtube',google:'google',search:'search',friend:'clients',sparkle:'sparkle-advisor',sleep_solid:'sleep-solid-night',sleep_broken:'sleep-broken',sleep_short:'sleep-short',sleep_shifts:'sleep-shifts',drop:'water',glucose:'glucose',pulse:'pulse',heart:'heart',lungs:'lungs',ovary:'ovary',thyroid:'thyroid',kidney:'kidney',liver:'liver',spine:'spine',joint:'joint',bone:'bone',stomach:'stomach',toe:'toe',bolt:'energy-bolt',pregnant:'pregnant',baby:'baby',seedling:'seedling-growth',star:'star',moon:'sleep-solid-night',warning:'warning',pill:'pill-supplements',check:'check',trash:'delete',save:'save',gift:'gift',graduate:'graduate-education',refresh:'sleep-shifts',down:'arrow-down',sunrise:'sunrise',plate:'plate',cup:'cup',flame:'flame',run:'run',yoga:'yoga',meat:'meat-protein',bowl:'bowl',milk:'milk',apple:'nutrition-nav',salad:'salad',nut:'nut',target:'target',trophy:'trophy',phone:'phone',close:'remove-image',ban:'ban-not-allowed',doctor_kit:'doctor-kit',brain:'brain'};
 /* رسومات شخصية ADAM (adam-icons/*.webp) لمربعات وكروت الرئيسية، ولها الأولوية على icons/ */
-const UI_ADAM_CHAR = {profile:'profile',store:'store',consult:'consult',chat:'chat',activity:'activity',classes:'classes',progress:'progress',team:'team',clients:'team',injury:'injury',medlib:'medlib',calc:'calc',card:'card',training:'training',nutrition:'food',water:'water',rehab:'physio',gear:'gear',chart:'chart',trophy:'trophy',target:'target',run:'run',joint:'joint',pulse:'pulse',salad:'salad',bowl:'bowl'};
+const UI_ADAM_CHAR = {profile:'profile',store:'store',consult:'consult',chat:'chat',activity:'activity',classes:'classes',progress:'progress',team:'team',clients:'team',injury:'injury',medlib:'medlib',calc:'calc',card:'card',training:'training',nutrition:'food',water:'water',rehab:'physio',physio:'physio',gear:'gear',chart:'chart',trophy:'trophy',target:'target',run:'run',joint:'joint',pulse:'pulse',salad:'salad',bowl:'bowl',clipboard:'clipboard',hourglass:'hourglass',music:'music',mylib:'mylib',notebook:'notebook',stretch:'stretch',walk:'walk'};
 function iconSvg(key, cls) {
-  if (/\bhome-(tile|card)-icon\b/.test(cls || '') && (UI_ADAM_CHAR[key] || UI_ICON_PHOTO[key])) {
+  const clsName = cls || 'ui-icon';
+  const adam = UI_ADAM_CHAR[key];
+  const legacy = UI_ICON_PHOTO[key];
+  const tile = /\bhome-(tile|card)-icon\b/.test(clsName);
+  const bar = /\bappbar-icon\b/.test(clsName);
+  const button = /\bui-icon\b/.test(clsName);
+  const useAdam = !!adam && (tile || bar || button);
+  const useLegacy = !useAdam && !!legacy && tile;
+  if (useAdam || useLegacy) {
     const img = document.createElement('img');
-    img.className = cls + ' icon-photo';
-    img.src = UI_ADAM_CHAR[key] ? 'adam-icons/' + UI_ADAM_CHAR[key] + '.webp' : 'icons/' + UI_ICON_PHOTO[key] + '.webp';
-    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.className = clsName + ' icon-photo';
+    img.src = useAdam ? 'adam-icons/' + adam + '.webp' : 'icons/' + legacy + '.webp';
+    const size = bar ? 23 : (tile ? 46 : 26);
+    img.width = size;
+    img.height = size;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
     img.setAttribute('aria-hidden', 'true');
+    /* Missing adam-icons file falls back to icons/, then to the line icon. The button text stays the name. */
+    img.addEventListener('error', function () {
+      if (useAdam && img.getAttribute('data-icon-fallback') !== '1' && legacy) {
+        img.setAttribute('data-icon-fallback', '1');
+        img.src = 'icons/' + legacy + '.webp';
+        return;
+      }
+      const svg = iconSvgShape(key, clsName);
+      if (img.parentNode) img.parentNode.replaceChild(svg, img);
+    });
     return img;
   }
+  return iconSvgShape(key, clsName);
+}
+function iconSvgShape(key, cls) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('fill', 'none');
