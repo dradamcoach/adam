@@ -196,6 +196,8 @@ function amCss() {
 
 function amOpen(opts) {
   amCss();
+  const existing = document.querySelector('.am-host');
+  if (existing) return existing;   /* شاشة واحدة بس — مفيش تراكم شاشات فوق بعض */
   const host = amEl('div', 'am-host');
   host.dir = 'rtl';
   host.innerHTML = `
@@ -213,9 +215,16 @@ function amOpen(opts) {
      </div>
    </div>`;
   document.body.appendChild(host);
-  const shut = () => { const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
+  /* لو الموقع أعاد رسم الصفحة ومسح الشاشة، نرجّعها على طول */
+  const guard = new MutationObserver(() => {
+    if (!host.isConnected && host.dataset.amDone !== '1') document.body.appendChild(host);
+  });
+  guard.observe(document.body, { childList: true });
+  const shut = () => {
+    try { guard.disconnect(); } catch (e) {}
+    host.dataset.amDone = '1'; const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
   host.querySelector('.am-x').addEventListener('click', shut);
-  host.addEventListener('click', e => { if (e.target === host) shut(); });
+  host.addEventListener('click', e => { e.stopPropagation(); if (e.target === host) shut(); });
   const input = host.querySelector('input[type=file]');
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
@@ -230,6 +239,10 @@ async function amRun(host, file) {
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
   const v = document.createElement('video');
+  v.muted = true; v.playsInline = true;
+  /* لازم الفيديو يكون في الصفحة وبأبعاد حقيقية — بره الكادر أو بـopacity:0 المحرك مش بيلقط جسم */
+  v.className = 'am-runvid';
+  run.insertBefore(v, run.firstChild);
   amFreeUrls();
   const url = URL.createObjectURL(file);
   AM_URLS.push(url);
@@ -560,6 +573,7 @@ function amDecorate() {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('.am-host')) return;   /* أي دوسة جوه الشاشة مالهاش علاقة بالفتح */
   const t = e.target.closest && e.target.closest('[data-am-open]');
   if (t) { e.preventDefault(); amOpen({}); }
 });
