@@ -1,0 +1,56 @@
+/* ADAM — تحليل التمرين من فيديو (واجهة) */
+.am-host{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.am-sheet{width:100%;max-width:480px;max-height:94vh;overflow:auto;background:#0b0f10;color:#f3f5f4;border-radius:22px 22px 0 0;border:1px solid rgba(255,255,255,.09);padding:14px 16px 24px;box-sizing:border-box}
+.am-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.am-head b{font-size:16px}
+.am-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:18px;cursor:pointer}
+.am-intro .am-t{font-size:18px;font-weight:800;margin-bottom:4px}
+.am-intro .am-s{font-size:13px;color:rgba(243,245,244,.65);line-height:1.6}
+.am-pick{display:block;text-align:center;margin:16px 0 10px;min-height:48px;line-height:48px;border-radius:14px;background:#C6FF00;color:#0A0E0C;font-weight:800;font-size:15px;cursor:pointer}
+.am-hint{font-size:12px;color:rgba(243,245,244,.55);line-height:1.6}
+.am-run{margin:20px 0}
+.am-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.am-bar i{display:block;height:100%;width:0;background:#C6FF00;transition:width .2s}
+.am-st{font-size:12.5px;color:rgba(243,245,244,.65);margin-top:8px}
+.am-card{background:#111814;border:1px solid #1E2A22;border-radius:16px;padding:12px;margin-top:10px}
+.am-card.am-bad{border-color:rgba(255,120,120,.45);background:rgba(255,80,80,.08)}
+.am-card.am-bad b{display:block;font-size:14px;margin-bottom:6px}
+.am-card.am-bad p{margin:0;font-size:12.5px;color:rgba(243,245,244,.75);line-height:1.6}
+.am-score{display:flex;align-items:center;gap:14px}
+.am-ring{width:96px;height:96px;flex:0 0 auto;border-radius:50%;border:7px solid #C6FF00;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.am-ring b{font-size:26px;font-weight:800;line-height:1}
+.am-ring span{font-size:9px;color:rgba(243,245,244,.6);margin-top:2px}
+.am-kv{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.am-kv div{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:rgba(243,245,244,.62)}
+.am-kv b{color:#fff;font-weight:700}
+.am-h{font-size:12.5px;font-weight:800;color:#C6FF00;margin-bottom:8px}
+.am-h span{color:rgba(243,245,244,.5);font-weight:400;font-size:10px;margin-inline-start:6px}
+.am-chips{display:flex;gap:6px;flex-wrap:wrap}
+.am-chip{width:52px;text-align:center;border:1px solid rgba(198,255,0,.35);border-radius:10px;padding:5px 0;background:rgba(198,255,0,.06)}
+.am-chip b{display:block;font-size:13px}
+.am-chip span{font-size:9.5px;color:rgba(243,245,244,.6)}
+.am-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.am-tbl th{color:rgba(243,245,244,.55);font-weight:400;text-align:right;padding:4px 3px;border-bottom:1px solid rgba(255,255,255,.08)}
+.am-tbl td{padding:5px 3px;border-bottom:1px solid rgba(255,255,255,.05)}
+.am-list{margin:0;padding-inline-start:16px;font-size:11.5px;line-height:1.9;color:#D7E2D9}
+.am-note p{margin:0;font-size:11.5px;line-height:1.8;color:rgba(243,245,244,.72)}
+/* الشريط والمداخل */
+.am-strip-wrap,.am-tile-wrap{margin:12px 0}
+.am-strip-card{background:#111814;border:1px solid #1E2A22;border-radius:18px;padding:12px}
+.am-strip-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.am-strip-h b{font-size:14.5px;font-weight:800}
+.am-strip-h span{font-size:9.5px;font-weight:800;background:#C6FF00;color:#0A0E0C;padding:1px 8px;border-radius:999px}
+.am-strip-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.am-tile{position:relative;padding:0;border:1px solid rgba(255,255,255,.09);border-radius:11px;overflow:hidden;background:#0b0f10;aspect-ratio:16/9;cursor:pointer}
+.am-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.am-tile span{position:absolute;bottom:4px;inset-inline-start:6px;font-size:10px;font-weight:700;background:rgba(0,0,0,.62);padding:1px 7px;border-radius:999px;color:#fff}
+.am-cta{width:100%;margin-top:10px;min-height:44px;border:0;border-radius:13px;background:#C6FF00;color:#0A0E0C;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.am-tile-row{display:flex;align-items:center;gap:11px;width:100%;text-align:start;border:1px solid rgba(198,255,0,.42);border-radius:16px;padding:11px 12px;background:linear-gradient(150deg,rgba(30,42,24,.95),rgba(11,15,16,.95));color:inherit;font:inherit;cursor:pointer}
+.am-tile-row .am-ico{width:32px;height:32px;flex:0 0 auto;color:#C6FF00}
+.am-tile-row .am-ico svg{width:100%;height:100%}
+.am-tile-row .am-tx{flex:1 1 auto;min-width:0}
+.am-tile-row .am-tx b{display:block;font-size:13.5px;font-weight:800}
+.am-tile-row .am-tx small{display:block;font-size:11px;color:rgba(243,245,244,.62);margin-top:2px}
+.am-tile-row .am-go{flex:0 0 auto;background:#C6FF00;color:#0A0E0C;font-weight:800;border-radius:999px;padding:6px 13px;font-size:12px}
+.am-ex-entry{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 10px;border-radius:12px;border:1px dashed rgba(198,255,0,.5);background:rgba(198,255,0,.07);color:#E8F2EA;font:inherit;font-size:11.5px;cursor:pointer;text-align:start}
+.am-ex-entry svg{width:18px;height:18px;color:#C6FF00;flex:0 0 auto}
