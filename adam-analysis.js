@@ -24,6 +24,7 @@ const amEl = (t, c, h) => { const e = document.createElement(t); if (c) e.classN
 const amNum = (v, d) => (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(d == null ? 1 : d);
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const norm90 = a => ((a + 90) % 180 + 180) % 180 - 90;
 const angDeg = (a, b, c) => {
   const v1 = Math.atan2(a.y - b.y, a.x - b.x), v2 = Math.atan2(c.y - b.y, c.x - b.x);
   let d = Math.abs(v1 - v2) * 180 / Math.PI; if (d > 180) d = 360 - d; return d;
@@ -82,10 +83,11 @@ async function amAnalyse(video, onProgress) {
         wx: (wl.x + wr.x) / 2,
         yM: ((wl.y + wr.y) / 2 - hip.y) * mPerUnit,
         elbow: (angDeg(pts[11], pts[13], pts[15]) + angDeg(pts[12], pts[14], pts[16])) / 2,
-        shoulderDeg: Math.atan2(pts[12].y - pts[11].y, pts[12].x - pts[11].x) * 180 / Math.PI,
-        tilt: Math.atan2(wr.y - wl.y, wr.x - wl.x) * 180 / Math.PI,
+        shoulderDeg: norm90(Math.atan2(pts[12].y - pts[11].y, pts[12].x - pts[11].x) * 180 / Math.PI),
+        tilt: norm90(Math.atan2(wr.y - wl.y, wr.x - wl.x) * 180 / Math.PI),
         barShoulder: Math.abs(((wl.y + wr.y) / 2) - sh.y) * mPerUnit,
-        vis: Math.min(pts[11].visibility ?? 1, pts[15].visibility ?? 1, pts[23].visibility ?? 1)
+        vis: Math.min(pts[11].visibility ?? 1, pts[15].visibility ?? 1, pts[23].visibility ?? 1),
+        pts: [11, 12, 13, 14, 15, 16, 23, 24].map(i => [pts[i].x, pts[i].y])
       });
     }
     if (onProgress && i % 5 === 0) onProgress(i / n);
@@ -152,8 +154,14 @@ function amMetrics(frames) {
   const levelC = Math.max(0, 100 - Math.min(40, sd(tilts) * 8));
   const score = Math.round(0.4 * rangeC + 0.3 * tempoC + 0.3 * levelC);
   const drop = reps.length > 1 ? (reps[0].vUp - reps[reps.length - 1].vUp) / reps[0].vUp * 100 : 0;
+  reps.forEach(rp => {
+    const seg = frames.slice(rp.iTop, rp.iBottom + 1);
+    rp.curve = seg.map(f => f.yM);
+    rp.ptsBottom = frames[rp.iBottom].pts;
+    rp.phaseDown = rp.tDown; rp.phaseUp = rp.tUp;
+  });
   return {
-    ok: true, frames: frames.length, reps, score,
+    ok: true, frames: frames.length, reps, score, allFrames: frames,
     components: { range: Math.round(rangeC), tempo: Math.round(tempoC), level: Math.round(levelC) },
     romAvg: mean(roms), romCV, vDown: mean(reps.map(r => r.vDown)), vUp: mean(vups),
     vFirst: reps[0].vUp, vLast: reps[reps.length - 1].vUp, dropPct: drop,
@@ -219,6 +227,7 @@ async function amRun(host, file) {
   }
   run.hidden = true; res.hidden = false;
   res.innerHTML = amReport(rep);
+  amWire(res, rep);
 }
 
 function amReport(r) {
@@ -228,33 +237,121 @@ function amReport(r) {
       : 'الفيديو قصير أو مش واضح. صوّر مجموعة كاملة من الجانب.';
     return `<div class="am-card am-bad"><b>مش هينفع أطلع نتيجة من الفيديو ده</b><p>${why}</p></div>`;
   }
-  const chips = r.reps.map(x => `<div class="am-chip"><b>${x.n}</b><span>${amNum(x.vUp, 2)}</span></div>`).join('');
-  const rows = r.reps.map(x => `<tr><td>${x.n}</td><td>${amNum(x.vUp, 2)}</td><td>${amNum(x.rom * 100, 0)}</td><td>${amNum(x.elbowBottom, 0)}°</td><td>${amNum(x.tilt, 1)}°</td></tr>`).join('');
+  const rep = r.reps;
+  const chips = rep.map((x, i) => `<button type="button" class="am-chip" data-am-rep="${i}"><b>${x.n}</b><span>${amNum(x.vUp, 2)}</span></button>`).join('');
+  const bars = rep.map((x, i) => {
+    const h = Math.max(6, Math.round((x.vUp / Math.max(...rep.map(y => y.vUp))) * 52));
+    return `<div class="am-bar-col"><b>${amNum(x.vUp, 2)}</b><i style="height:${h}px"></i><span>${x.n}</span></div>`;
+  }).join('');
+  const rows = rep.map((x, i) => `<tr data-am-rep="${i}"><td>${x.n}</td><td>${amNum(x.vUp, 2)}</td><td>${amNum(x.vDown, 2)}</td><td>${amNum(x.tUp, 2)}</td><td>${amNum(x.rom * 100, 0)}</td><td>${amNum(x.tilt, 1)}°</td></tr>`).join('');
+  const best = rep.reduce((a, b) => b.vUp > a.vUp ? b : a);
+  const worst = rep.reduce((a, b) => b.vUp < a.vUp ? b : a);
+  const drop = r.dropPct;
+  const verdict = r.reliable
+    ? `التكنيك ثابت والمدى متساوي في ${rep.length} عدّات. السرعة ${drop < 0 ? 'زادت' : 'نزلت'} ${amNum(Math.abs(drop), 1)}% بس، يعني مفيش تعب واضح لسه في المجموعة.`
+    : `الأرقام مش ثابتة كفاية للحكم على المجموعة. صوّر من الجانب تاني والجسم كله في الكادر.`;
   return `
-  <div class="am-card am-score">
-    <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? 'من 100' : 'محتاج مراجعة'}</span></div>
-    <div class="am-kv">
-      <div><span>عدّات اتحللت</span><b>${r.reps.length}</b></div>
-      <div><span>عدّات بمدى كامل</span><b>${r.fullStretch}/${r.reps.length}</b></div>
-      <div><span>متوسط المدى</span><b>${amNum(r.romAvg * 100, 0)} سم</b></div>
-      <div><span>سرعة الطلوع</span><b>${amNum(r.vUp, 2)} م/ث</b></div>
-      <div><span>سرعة الهبوط</span><b>${amNum(r.vDown, 2)} م/ث</b></div>
-      <div><span>نزول السرعة</span><b>${amNum(r.dropPct, 1)}%</b></div>
+  <div class="am-tabs" id="am-tabs">
+    <button type="button" class="on" data-am-tab="overview">نظرة عامة</button>
+    <button type="button" data-am-tab="reps">العدّات</button>
+    <button type="button" data-am-tab="seen">اللي اتشاف</button>
+    <button type="button" data-am-tab="how">إزاي اتقاس</button>
+  </div>
+
+  <div class="am-pane" data-am-pane="overview">
+    <div class="am-card am-score">
+      <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? 'من 100' : 'محتاج مراجعة'}</span></div>
+      <div class="am-kv">
+        <div><span>عدّات اتحللت</span><b>${rep.length}</b></div>
+        <div><span>عدّات بمدى كامل</span><b>${r.fullStretch}/${rep.length}</b></div>
+        <div><span>متوسط المدى</span><b>${amNum(r.romAvg * 100, 0)} سم</b></div>
+        <div><span>سرعة الطلوع</span><b>${amNum(r.vUp, 2)} م/ث</b></div>
+        <div><span>سرعة الهبوط</span><b>${amNum(r.vDown, 2)} م/ث</b></div>
+        <div><span>نزول السرعة</span><b>${amNum(drop, 1)}%</b></div>
+      </div>
+    </div>
+    <div class="am-card"><div class="am-h">العدّات <span>دوس على عدّة تفتح تفاصيلها</span></div><div class="am-chips">${chips}</div></div>
+    <div class="am-card"><div class="am-h">سرعة الطلوع لكل عدّة <span>م/ث</span></div><div class="am-bars">${bars}</div></div>
+    <div class="am-card am-note"><div class="am-h">القراءة</div><p>${verdict}</p></div>
+  </div>
+
+  <div class="am-pane" data-am-pane="reps" hidden>
+    <div class="am-card"><div class="am-h">جدول العدّات <span>دوس على صف يفتح تفاصيله</span></div>
+      <table class="am-tbl"><thead><tr><th>عدّة</th><th>طلوع</th><th>هبوط</th><th>زمن</th><th>مدى سم</th><th>ميل</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="am-card"><div class="am-h">أقوى وأضعف عدّة</div>
+      <div class="am-kv" style="grid-template-columns:1fr">
+        <div><span>أقوى عدّة</span><b>عدّة ${best.n} · ${amNum(best.vUp, 2)} م/ث</b></div>
+        <div><span>أضعف عدّة</span><b>عدّة ${worst.n} · ${amNum(worst.vUp, 2)} م/ث</b></div>
+        <div><span>الفرق بينهم</span><b>${amNum(Math.abs(best.vUp - worst.vUp), 2)} م/ث</b></div>
+      </div>
     </div>
   </div>
-  <div class="am-card"><div class="am-h">العدّات <span>الرقم فوق السرعة</span></div><div class="am-chips">${chips}</div></div>
-  <div class="am-card"><div class="am-h">جدول العدّات</div>
-    <table class="am-tbl"><thead><tr><th>عدّة</th><th>سرعة م/ث</th><th>مدى سم</th><th>كوع أقل</th><th>ميل</th></tr></thead><tbody>${rows}</tbody></table>
+
+  <div class="am-pane" data-am-pane="seen" hidden>
+    <div class="am-card"><div class="am-h">أرقام من الفيديو مباشرة</div><ul class="am-list">
+      <li>${r.frames} إطار اتقرأ، ${rep.length} عدّات اتقسمت.</li>
+      <li>الكوع فوق: ${amNum(r.elbowBottom, 0)}° لـ ${amNum(r.elbowTop, 0)}° في كل العدّات.</li>
+      <li>ميل خط الرسغين: ${amNum(r.tiltAvg, 1)}° (تفاوت ${amNum(r.tiltSd, 1)}°).</li>
+      <li>مسافة الرسغين عن الكتف: ${amNum(r.barShoulderAvg * 100, 0)} سم.</li>
+      <li>المدى: ${amNum(Math.min(...rep.map(x => x.rom)) * 100, 0)} لـ ${amNum(Math.max(...rep.map(x => x.rom)) * 100, 0)} سم.</li>
+    </ul></div>
+    <div class="am-card am-note"><div class="am-h">اللي اتفسّر</div><p>${verdict}</p>
+      <p style="margin-top:6px;opacity:.7">دي قراءة من الأرقام، مش قياس مباشر للعضلة أو للإجهاد.</p></div>
   </div>
-  <div class="am-card"><div class="am-h">اللي اتشاف</div><ul class="am-list">
-    <li>${r.frames} إطار اتقرأ، ${r.reps.length} عدّات اتقسمت.</li>
-    <li>الكوع: ${amNum(r.elbowBottom, 0)}° لـ ${amNum(r.elbowTop, 0)}°.</li>
-    <li>ميل خط الرسغين: ${amNum(r.tiltAvg, 1)}°.</li>
-    <li>مسافة الرسغين عن الكتف: ${amNum(r.barShoulderAvg * 100, 0)} سم.</li>
-  </ul></div>
-  <div class="am-card am-note"><div class="am-h">إزاي اتقاس</div>
-    <p>المسافات محوّلة من بكسل لمتر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه. المدى الكامل محسوب على كوع ≥150°.</p>
-  </div>`;
+
+  <div class="am-pane" data-am-pane="how" hidden>
+    <div class="am-card am-note"><div class="am-h">إزاي اتقاس</div>
+      <p>المسافات محوّلة من بكسل لمتر على أساس طول الجذع ${TORSO_M} م. السرعة ±10%. ميل البار ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه. المدى الكامل محسوب على كوع ≥150°. العدّة بتتقسم من مسار الرسغين: أعلى نقطة لأقل نقطة.</p></div>
+    <div class="am-card am-note"><div class="am-h">إيه اللي مش متقاس</div>
+      <ul class="am-list">
+        <li>البار نفسه مش بيتكشف كجسم — الميل والمسافة من الرسغين.</li>
+        <li>الإجهاد العضلي مش مقاس، السرعة مؤشر غير مباشر.</li>
+        <li>لو الكاميرا مش من الجانب، الزوايا تقل دقتها.</li>
+      </ul></div>
+  </div>
+
+  <div class="am-rep-detail" id="am-rep-detail" hidden></div>`;
+}
+
+function amRepDetailHtml(r, i) {
+  const x = r.reps[i];
+  const avg = r.reps.reduce((a, b) => a + b.vUp, 0) / r.reps.length;
+  const diff = x.vUp - avg;
+  return `<div class="am-card am-detail-head"><b>عدّة ${x.n}</b><button type="button" class="am-x" data-am-close-rep="1">×</button></div>
+  <div class="am-card am-score">
+    <div class="am-ring" style="border-color:#C6FF00"><b>${amNum(x.vUp, 2)}</b><span>م/ث طلوع</span></div>
+    <div class="am-kv">
+      <div><span>ميل البار</span><b>${amNum(x.tilt, 1)}°</b></div>
+      <div><span>زاوية الكوع</span><b>${amNum(x.elbowBottom, 0)}° لـ ${amNum(x.elbowTop, 0)}°</b></div>
+      <div><span>خط الكتف</span><b>${amNum(x.shoulder, 1)}°</b></div>
+      <div><span>بار ← كتف</span><b>${amNum(x.barShoulder * 100, 0)} سم</b></div>
+      <div><span>المدى</span><b>${amNum(x.rom * 100, 0)} سم</b></div>
+      <div><span>فرق عن المتوسط</span><b>${diff >= 0 ? '+' : ''}${amNum(diff, 2)}</b></div>
+    </div>
+  </div>
+  <div class="am-card"><div class="am-h">مراحل العدّة <span>ثانية</span></div>
+    <div class="am-phases">
+      <div style="flex:${Math.max(1, x.tDown)};background:#3E4C42">هبوط ${amNum(x.tDown, 2)}</div>
+      <div style="flex:${Math.max(1, x.tUp)};background:#C6FF00;color:#0A0E0C">طلوع ${amNum(x.tUp, 2)}</div>
+    </div></div>
+  <div class="am-card am-note"><p>ميل البار ومسافة البار عن الكتف مقاسين من خط الرسغين مش من البار نفسه.</p></div>`;
+}
+
+
+function amWire(res, r) {
+  const tabs = res.querySelector('#am-tabs');
+  if (tabs) tabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-am-tab]'); if (!b) return;
+    tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    res.querySelectorAll('.am-pane').forEach(p => { p.hidden = p.getAttribute('data-am-pane') !== b.getAttribute('data-am-tab'); });
+  });
+  const det = res.querySelector('#am-rep-detail');
+  res.addEventListener('click', e => {
+    const t = e.target.closest('[data-am-rep]');
+    if (t) { det.hidden = false; det.innerHTML = amRepDetailHtml(r, Number(t.getAttribute('data-am-rep'))); det.scrollIntoView({ block: 'start' }); return; }
+    if (e.target.closest('[data-am-close-rep]')) { det.hidden = true; det.innerHTML = ''; }
+  });
 }
 
 /* ---------------------------------------------------------------- المداخل */
@@ -323,4 +420,4 @@ function amInit() {
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
 
-window.ADAM_ANALYSIS = { open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate };
+window.ADAM_ANALYSIS = { open: amOpen, analyse: amAnalyse, metrics: amMetrics, decorate: amDecorate, report: amReport, wire: amWire };
