@@ -414,7 +414,7 @@
     h += '<div class="v6-sec"><h2>' + L('بياناتك', 'Your details') + '</h2></div>' +
       '<div class="v6p-card">' +
       '<label class="v6p-field"><span>' + L('الاسم', 'Name') + '</span><input class="v6p-input" data-me="name" maxlength="40" value="' + esc(p.name) + '"></label>' +
-      '<label class="v6p-field"><span>' + L('رقم التليفون (اختياري)', 'Phone (optional)') + '</span><input class="v6p-input" data-me="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" value="' + esc(p.phone) + '"></label>' +
+      '<label class="v6p-field"><span>' + L('رقم الهاتف (اختياري)', 'Phone (optional)') + '</span><input class="v6p-input" data-me="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" value="' + esc(p.phone) + '"></label>' +
       '<div class="v6p-two">' +
         '<label class="v6p-field"><span>' + L('السن', 'Age') + '</span><input class="v6p-input" data-me="age" type="number" min="10" max="90" value="' + (p.age || '') + '"></label>' +
         '<label class="v6p-field"><span>' + L('الطول (سم)', 'Height (cm)') + '</span><input class="v6p-input" data-me="height" type="number" min="120" max="220" value="' + (p.height || '') + '"></label>' +

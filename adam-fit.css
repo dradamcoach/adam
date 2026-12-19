@@ -96,3 +96,7 @@ body.fit-scrolling-down .notif-bell {
 }
 /* مسافة الأمان أعلى الشاشة (النوتش) عندما يغطي الموقع الشاشة كلها */
 .lang-toggle, .notif-bell { top: calc(12px + env(safe-area-inset-top, 0px)); }
+
+/* iPhone: الصفحة كانت تتحرك يمينًا ويسارًا بضع نقاط داخل التطبيق.
+   body عليه overflow-x: hidden، لكن Safari يحتاج القص على html أيضًا. clip لا يكسر position: sticky. */
+html { overflow-x: clip; }

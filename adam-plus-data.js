@@ -67,7 +67,7 @@ function steps(list) {
 }
 
 const REHAB_NOTE = {
-  ar: 'ده إرشاد عام بمراحل مبسطة، مش تشخيص ولا بديل عن متخصص. لو الوجع شديد أو بيزيد، أو فيه تنميل أو ضعف أو تورم واضح أو وجع بالليل، اكشف عند طبيب أو أخصائي قبل ما تكمل.',
+  ar: 'هذا إرشاد عام بمراحل مبسطة، وليس تشخيصًا ولا بديلًا عن المتخصص. إذا كان الألم شديدًا أو يزداد، أو صاحبه تنميل أو ضعف أو تورم واضح أو ألم ليلي، فراجع طبيبًا أو أخصائيًا قبل أن تكمل.',
   en: 'This is general guidance in simple phases, not a diagnosis or a substitute for a specialist. If pain is severe or worsening, or you have numbness, weakness, obvious swelling or night pain, see a doctor or specialist before continuing.'
 };
 

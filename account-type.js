@@ -267,7 +267,7 @@ function detailQuestions() {
 
 function body() {
   if (st.step === 'role') {
-    return '<h1 class="at-h1">' + esc(T('role_h')) + '</h1><p class="at-sub">' + esc(T('role_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('role_h')) + '</h1><p class="at-sub">' + esc(T('role_s')) + '</p>' +
       '<div class="at-choices">' +
       choice('role', 'client', T('role_client'), T('role_client_d'), svg(ICONS.client), st.role === 'client') +
       choice('role', 'specialist', T('role_specialist'), T('role_specialist_d'), svg(ICONS.specialist), st.role === 'specialist') +
@@ -275,13 +275,13 @@ function body() {
       '</div>';
   }
   if (st.step === 'spec') {
-    return '<h1 class="at-h1">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s')) + '</p>' +
       '<div class="at-choices at-grid">' + Object.keys(SPECIALTIES).map(function (k) {
         return choice('spec', k, SPECIALTIES[k][lang()] || SPECIALTIES[k].ar, '', specialtyIconSvg(k), st.specs.indexOf(k) !== -1);
       }).join('') + '</div>';
   }
   if (st.step === 'comp') {
-    return '<h1 class="at-h1">' + esc(T('comp_h')) + '</h1><p class="at-sub">' + esc(T('comp_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('comp_h')) + '</h1><p class="at-sub">' + esc(T('comp_s')) + '</p>' +
       '<div class="at-choices">' +
       ['gym', 'club', 'store'].map(function (k) {
         return choice('comp', k, T('comp_' + k), T('comp_' + k + '_d'), svg(ICONS[k]), st.comp === k);
@@ -289,18 +289,18 @@ function body() {
   }
   if (st.step === 'form') {
     if (st.role === 'specialist') {
-      return '<h1 class="at-h1">' + esc(T('form_spec_h')) + '</h1><p class="at-sub">' + esc(T('form_spec_s')) + '</p>' +
+      return '<h1 class="at-h1" id="at-title">' + esc(T('form_spec_h')) + '</h1><p class="at-sub">' + esc(T('form_spec_s')) + '</p>' +
         '<div class="at-fields">' + field('name', T('f_name'), 'text', true) + field('email', T('f_email'), 'email', true) +
         field('contact', T('f_contact'), 'tel', true) + field('about', T('f_about'), 'text', false, true) + '</div>';
     }
-    return '<h1 class="at-h1">' + esc(T('form_comp_h')) + '</h1><p class="at-sub">' + esc(T('form_comp_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('form_comp_h')) + '</h1><p class="at-sub">' + esc(T('form_comp_s')) + '</p>' +
       '<div class="at-fields">' + field('place', T('f_place'), 'text', true) + field('owner', T('f_owner'), 'text', true) +
       field('email', T('f_email'), 'email', true) + field('contact', T('f_contact'), 'tel', true) +
       field('address', T('f_address'), 'text', true) + field('services', T('f_services'), 'text', false, true) + '</div>';
   }
   if (st.step === 'details') {
     const sp = st.role === 'specialist';
-    return '<h1 class="at-h1">' + esc(T(sp ? 'det_spec_h' : 'det_comp_h')) + '</h1><p class="at-sub">' + esc(T(sp ? 'det_spec_s' : 'det_comp_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T(sp ? 'det_spec_h' : 'det_comp_h')) + '</h1><p class="at-sub">' + esc(T(sp ? 'det_spec_s' : 'det_comp_s')) + '</p>' +
       '<div class="at-fields">' + detailQuestions().map(function (q) {
         if (q[1] === 'select') return selectField(q[0], T('f_' + q[0]), q[3], q[2]);
         const label = q[0] === 'license' && !q[2] ? T('f_license_opt') : T('f_' + q[0]);
@@ -309,7 +309,7 @@ function body() {
   }
   // done
   return '<div class="at-done"><span class="at-done-icon">' + svg('<polyline points="5 12.5 10 17.5 19 7"></polyline>') + '</span>' +
-    '<h1 class="at-h1">' + esc(T('done_h')) + '</h1><p class="at-sub">' + esc(T('done_s')) + '</p></div>';
+    '<h1 class="at-h1" id="at-title">' + esc(T('done_h')) + '</h1><p class="at-sub">' + esc(T('done_s')) + '</p></div>';
 }
 
 function canNext() {
@@ -330,11 +330,11 @@ function render() {
     '<div class="at-panel" role="dialog" aria-modal="true" aria-labelledby="at-title">' +
       '<div class="at-top">' +
         (st.step !== 'role' && !done ? '<button type="button" class="at-back" data-at-act="back" aria-label="' + esc(T('back')) + '">' + svg(ICONS.back) + '</button>' : '<span class="at-back-space"></span>') +
-        (done ? '<span></span>' : '<span class="at-stepno">' + esc(T('step', { n: info.n, m: info.m })) + '</span>') +
+        (done || info.m < 2 ? '<span></span>' : '<span class="at-stepno">' + esc(T('step', { n: info.n, m: info.m })) + '</span>') +
         '<button type="button" class="at-lang" data-at-act="lang">' + esc(T('lang')) + '</button>' +
       '</div>' +
       (done ? '' : '<div class="at-progress">' + bars + '</div>') +
-      '<div class="at-body" id="at-title-wrap"><span class="at-kicker">' + esc(T('kicker')) + '</span>' + body().replace('<h1 class="at-h1">', '<h1 class="at-h1" id="at-title">') + '</div>' +
+      '<div class="at-body" id="at-title-wrap"><span class="at-kicker">' + esc(T('kicker')) + '</span>' + body().replace('<h1 class="at-h1" id="at-title">', '<h1 class="at-h1" id="at-title">') + '</div>' +
       '<div class="at-foot">' +
         '<p class="at-msg" aria-live="polite">' + esc(st.msg) + '</p>' +
         '<button type="button" class="at-btn" data-at-act="next"' + (canNext() && !st.busy ? '' : ' disabled') + '>' + esc(nextLabel) + '</button>' +
