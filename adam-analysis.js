@@ -32,6 +32,9 @@ let AM_ABORT = false;
 const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
 function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
 
+/* لغة الواجهة: مداخل التحليل تتبع لغة التطبيق */
+const amEN = () => document.documentElement.lang === 'en' || document.documentElement.dir === 'ltr';
+const amL = (ar, en) => amEN() ? en : ar;
 const amEl = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const amNum = (v, d) => (v == null || !isFinite(v)) ? '—' : Number(v).toFixed(d == null ? 1 : d);
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -201,7 +204,7 @@ function amMetrics(frames) {
 function amCss() {
   if (document.getElementById('am-css')) return;
   const l = document.createElement('link');
-  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=2';
+  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=4';
   document.head.appendChild(l);
 }
 
@@ -796,10 +799,10 @@ function amStrip() {
 }
 
 function amTile(where) {
-  return `<button type="button" class="am-tile-row" data-am-open="1">
+  return `<button type="button" class="am-tile-row am-compact" data-am-open="1">
     <span class="am-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></span>
-    <span class="am-tx"><b>${where === 'coach' ? 'حلّل تمرين عميل من فيديو' : 'حلّل تمرينك من فيديو'}</b><small>صوّر أداءك ليقيس التطبيق السرعة والزوايا</small></span>
-    <span class="am-go">افتح</span></button>`;
+    <span class="am-tx"><b>${where === 'coach' ? amL('حلّل تمرين عميل من فيديو', 'Analyze a client\'s set from video') : amL('حلّل تمرينك من فيديو', 'Analyze your workout from video')}</b><small>${where === 'coach' ? amL('صوّر أداء عميلك ليقيس التطبيق السرعة والزوايا', 'Film your client\'s set to measure speed and angles') : amL('صوّر أداءك ليقيس التطبيق السرعة والزوايا', 'Film your set to measure speed and angles')}</small></span>
+    <span class="am-go">${amL('افتح', 'Open')}</span></button>`;
 }
 
 
@@ -834,24 +837,23 @@ function amModeChip() {
 function amDecorate() {
   amCss();
   const vis = e => !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length));
-  /* 1) التايلة تحت شريط البحث والمسح */
+  /* لو اللغة اتغيرت، المداخل تتبني من جديد باللغة الجديدة */
+  const lng = amEN() ? 'en' : 'ar';
+  ['am-tile-home', 'am-tile-coach'].forEach(id => { const o = document.getElementById(id); if (o && o.getAttribute('data-lang') !== lng) o.remove(); });
+  document.querySelectorAll('.am-ex-entry').forEach(b => { if (b.getAttribute('data-lang') !== lng) b.remove(); });
+  /* الشريط الكبير القديم (6 صور) اتشال من الرئيسية — كفاية تايلة صغيرة واحدة */
+  const oldStrip = document.getElementById('am-strip'); if (oldStrip && oldStrip.parentNode) oldStrip.parentNode.remove();
+  /* 1) التايلة الصغيرة تحت شريط البحث على طول */
   const search = document.querySelector('#adam-v2 .av2-search');
   if (search && vis(search) && !document.getElementById('am-tile-home')) {
-    const w = amEl('div', 'am-tile-wrap', amTile('client')); w.id = 'am-tile-home';
+    const w = amEl('div', 'am-tile-wrap am-tile-top', amTile('client')); w.id = 'am-tile-home'; w.setAttribute('data-lang', lng);
     search.parentNode.insertBefore(w, search.nextSibling);
-  }
-  /* 2) الشريط في الرئيسية */
-  const home = document.getElementById('client-home');
-  if (home && vis(home) && !document.getElementById('am-strip')) {
-    const w = amEl('div', 'am-strip-wrap', amStrip());
-    const anchor = document.getElementById('am-tile-home') || home.firstChild;
-    anchor.parentNode.insertBefore(w, anchor.nextSibling);
   }
   /* 3) تايلة المدرب — أول مرساة ظاهرة فعلاً (مش أول واحدة في الـDOM) */
   const coach = [document.getElementById('clients-search'), document.getElementById('coach-screen')]
     .filter(e => e && vis(e))[0];
   if (coach && !document.getElementById('am-tile-coach')) {
-    const w = amEl('div', 'am-tile-wrap', amTile('coach')); w.id = 'am-tile-coach';
+    const w = amEl('div', 'am-tile-wrap', amTile('coach')); w.id = 'am-tile-coach'; w.setAttribute('data-lang', lng);
     const box = coach.closest('.card') || coach.parentNode;
     /* في آخر الكارت — مش بين شريط البحث وأيقونة المسح */
     box.appendChild(w);
@@ -862,8 +864,8 @@ function amDecorate() {
   document.querySelectorAll('.exc-card').forEach(card => {
     if (card.querySelector('.am-ex-entry') || !vis(card)) return;
     const main = card.querySelector('.exc-main') || card.firstChild;
-    const b = amEl('button', 'am-ex-entry', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><span>صوّر المجموعة وحلّلها</span>');
-    b.type = 'button'; b.setAttribute('data-am-open', '1');
+    const b = amEl('button', 'am-ex-entry', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg><span>' + amL('صوّر المجموعة وحلّلها', 'Film this set and analyze it') + '</span>');
+    b.type = 'button'; b.setAttribute('data-lang', lng); b.setAttribute('data-am-open', '1');
     if (main && main.nextSibling) card.insertBefore(b, main.nextSibling); else card.appendChild(b);
   });
 }
@@ -881,6 +883,8 @@ function amInit() {
     if (amT) return;
     amT = setTimeout(() => { amT = 0; amDecorate(); }, 500);
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+  /* تغيير اللغة: نعيد بناء المداخل بالنص الجديد */
+  new MutationObserver(() => { setTimeout(amDecorate, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
