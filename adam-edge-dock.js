@@ -21,27 +21,26 @@
     const css = getComputedStyle(document.body);
     return Number.parseFloat(css.getPropertyValue('--resolved-safe-' + name)) || 0;
   }
-  /* عمود التطبيق: بنقيسه من max-width المحسوب للكارت الظاهر، مش من مكانه
-     الفعلي — عشان مساحة الدوك اللي بنحجزها متسببش حلقة تتحرك فيها الأعمدة */
-  function columnMax() {
-    let best = 0;
+  /* إطار التطبيق: الكارت الكبير اللي جواه الشاشات. كل حسابات المكان بتتم
+     منه — مش من عرض الشاشة — عشان الدوك يفضل جوّه الإطار على أي مقاس */
+  function frameEl() {
+    let best = null, area = 0;
     const cards = document.querySelectorAll('.card');
     for (let i = 0; i < cards.length; i++) {
       const c = cards[i];
       if (c.classList.contains('hidden')) continue;
       const r = c.getBoundingClientRect();
       if (r.width < 220 || r.height < 140) continue;
-      const mw = Number.parseFloat(getComputedStyle(c).maxWidth);
-      if (Number.isFinite(mw) && mw > 200) best = Math.max(best, mw);
+      if (r.width * r.height > area) { area = r.width * r.height; best = c; }
     }
     return best;
   }
-  function stageRect() {
+  function frameRect() {
     const vw = root.clientWidth || window.innerWidth;
-    const col = columnMax();
-    const w = col && col < vw ? col : vw;
-    const left = Math.round((vw - w) / 2);
-    return { left: left, right: left + w, vw: vw };
+    const el = frameEl();
+    if (!el) return { left: 0, right: vw, top: 0, bottom: window.innerHeight, el: null };
+    const r = el.getBoundingClientRect();
+    return { left: Math.max(0, r.left), right: Math.min(vw, r.right), top: r.top, bottom: r.bottom, el: el };
   }
   function read(key) {
     try {
@@ -59,27 +58,23 @@
   /* المدى الرأسي: من تحت الـsafe area لفوق شريط التنقل */
   function vRange(el) {
     const vh = window.innerHeight;
+    const fr = frameRect();
     const appbar = document.getElementById('client-appbar');
     const ab = appbar && !appbar.classList.contains('hidden') && appbar.getBoundingClientRect();
     const below = ab && ab.height > 0 ? Math.max(0, vh - ab.top) : 0;
     const h = el.getBoundingClientRect().height || 48;
-    const top = safePx('top') + GAP;
-    const bottom = Math.max(top, vh - Math.max(below, safePx('bottom')) - h - GAP);
+    const top = Math.max(safePx('top'), Math.max(0, fr.top)) + GAP;
+    const limit = Math.min(vh - Math.max(below, safePx('bottom')), fr.bottom > fr.top ? fr.bottom : vh);
+    const bottom = Math.max(top, limit - h - GAP);
     return { top: top, bottom: bottom, h: h };
   }
-  /* أفقياً: بره عمود التطبيق لو فيه مساحة (كمبيوتر)، وإلا جوّه الشاشة عند الحرف */
+  /* أفقياً: جوّه إطار التطبيق، ٦px من حرفه الداخلي */
   function hPlace(el, side) {
-    const st = stageRect();
+    const fr = frameRect();
+    const vw = root.clientWidth || window.innerWidth;
     const w = el.getBoundingClientRect().width || 48;
-    const gutter = side === 'left' ? st.left : st.vw - st.right;
-    if (gutter >= w + GAP) {
-      return { x: side === 'left' ? st.left - w - GAP : st.right + GAP, outside: true, w: w, stage: st };
-    }
-    const safe = side === 'left' ? safePx('left') : safePx('right');
-    const x = side === 'left'
-      ? Math.max(GAP, safe + GAP)
-      : Math.min(st.vw - w - GAP, st.vw - safe - GAP - w);
-    return { x: Math.max(0, x), outside: false, w: w, stage: st };
+    const x = side === 'left' ? fr.left + GAP : fr.right - w - GAP;
+    return { x: clamp(x, 0, Math.max(0, vw - w)), w: w, frame: fr };
   }
   /* بنحط المكان، وبعدين بنقيس النتيجة الفعلية ونصلّح أي فرق — كده لو فيه
      أب بـtransform بقى هو المرجع بتاع position:fixed، العنصر يفضل جوّه الشاشة */
@@ -108,7 +103,7 @@
   function layout() {
     pending = 0;
     if (!document.body) return;
-    const surface = { left: 0, right: 0 };
+    const clear = { left: 0, right: 0 };
     const occupied = { left: [], right: [] };
     for (const [el, entry] of docks) {
       if (!el.isConnected) {
@@ -127,7 +122,7 @@
       if (!box.width || !box.height) continue;
       const vr = vRange(el);
       const hp = hPlace(el, p.side);
-      entry.range = { side: p.side, top: vr.top, bottom: vr.bottom, outside: hp.outside };
+      entry.range = { side: p.side, top: vr.top, bottom: vr.bottom };
       let y = vr.top + p.y * (vr.bottom - vr.top);
       const size = box.height;
       for (const [from, to] of occupied[p.side]) {
@@ -138,9 +133,20 @@
       }
       occupied[p.side].push([y, y + size]);
       place(el, hp.x, y);
-      if (!hp.outside) surface[p.side] = Math.max(surface[p.side], Math.ceil(hp.w + GAP * 2));
+      clear[p.side] = Math.max(clear[p.side], Math.ceil(hp.w + GAP * 2));
     }
-    for (const side of ['left', 'right']) document.body.style.setProperty('--occupied-' + side, surface[side] + 'px');
+    /* المحتوى بياخد مساحته جوّه الإطار نفسه — مش الشاشة بتتزحزح */
+    const fr = frameRect();
+    for (const side of ['left', 'right']) document.body.style.setProperty('--occupied-' + side, '0px');
+    const cards = document.querySelectorAll('.card');
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i];
+      const l = c === fr.el && clear.left > 0, r = c === fr.el && clear.right > 0;
+      if (l !== c.classList.contains('dock-clear-l')) c.classList.toggle('dock-clear-l', l);
+      if (r !== c.classList.contains('dock-clear-r')) c.classList.toggle('dock-clear-r', r);
+      if (l || r) c.style.setProperty('--dock-clear', Math.max(clear.left, clear.right) + 'px');
+      else if (c.style.getPropertyValue('--dock-clear')) c.style.removeProperty('--dock-clear');
+    }
     const appbar = document.getElementById('client-appbar');
     const ab = appbar && !appbar.classList.contains('hidden') && appbar.getBoundingClientRect();
     document.body.style.setProperty('--appbar-space', Math.ceil(ab && ab.height > 0 ? Math.max(0, window.innerHeight - ab.top) : 0) + 'px');
@@ -203,11 +209,11 @@
       const box = p && p.moved && save ? el.getBoundingClientRect() : null;
       el.classList.remove('dock-dragging');
       if (!box) { refresh(); return; }
-      const st = stageRect();
+      const fr = frameRect();
       /* الجهة بتتحدد من مكان الصباع مش من مركز العنصر — عشان الشريط
          العريض يقدر يتسحب للحرف التاني زي أي عنصر تاني */
       const cx = ev && Number.isFinite(ev.clientX) ? ev.clientX : box.left + box.width / 2;
-      const side = cx < (st.left + st.right) / 2 ? 'left' : 'right';
+      const side = cx < (fr.left + fr.right) / 2 ? 'left' : 'right';
       const vr = vRange(el);
       const span = vr.bottom - vr.top;
       const offset = span > 1 ? clamp((box.top - vr.top) / span, 0, 1) : 0.5;
