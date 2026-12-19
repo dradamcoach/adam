@@ -14,7 +14,7 @@ const AM_STRIP = [
   ['CHEST', 'بنش'], ['BICEPS', 'باي'], ['TRICEPS', 'تراي']
 ];
 const AM_PICK = {
-  SHOULDER: 'SHOULDER-0570.webp', LEGS: 'LEGS-0204.webp', BACK: 'BACK-0108.webp',
+  SHOULDER: 'SHOULDER-0652.webp', LEGS: 'LEGS-0204.webp', BACK: 'BACK-0108.webp',
   CHEST: 'CHEST-0003.webp', BICEPS: 'BICEPS-0433.webp', TRICEPS: 'TRICEPS-0564.webp'
 };
 
