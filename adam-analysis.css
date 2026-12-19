@@ -109,7 +109,7 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-head-btns{display:flex;align-items:center;gap:6px}
 .am-min{font:inherit;font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#EAF2EC;cursor:pointer}
 .am-host.am-min{display:none!important}
-.am-pill{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 104px);z-index:9610;display:flex;align-items:center;gap:8px;touch-action:none;font:inherit;font-size:11.5px;font-weight:800;padding:11px 16px;border-radius:999px;border:0;background:#C6FF00;color:#0A0E0C;box-shadow:0 8px 22px rgba(0,0,0,.5);cursor:pointer}
+.am-pill{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom, 0px) + 104px);z-index:9610;width:48px;height:48px;border-radius:50%;border:0;background:#C6FF00;color:#0A0E0C;display:flex;align-items:center;justify-content:center;font:800 12px Cairo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);opacity:.75;touch-action:none;cursor:pointer;transition:opacity .15s}
 .am-acts{display:flex;flex-wrap:wrap;gap:8px}
 .am-act{flex:1 1 46%;font:inherit;font-size:11px;font-weight:700;padding:11px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#EAF2EC;cursor:pointer}
 .am-act.primary{background:#C6FF00;color:#0A0E0C;border-color:transparent}
@@ -120,4 +120,8 @@ body .am-cta{background:#C6FF00!important;color:#0A0E0C!important}
 .am-runwrap .am-runvid{margin:0;border-radius:0}
 .am-runcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-.am-pill-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:rgba(10,14,12,.18);font-size:12px;font-weight:800;line-height:1}
+.am-pill-x{position:absolute;top:-4px;left:-4px;width:16px;height:16px;border-radius:50%;background:#0A0E0C;color:#C6FF00;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;line-height:1;border:1px solid rgba(198,255,0,.5)}
+
+.am-pill:active,.am-pill.ready{opacity:1}
+.am-pill-n{font:800 12px Cairo,system-ui,sans-serif;direction:ltr}
+.am-pill.ready .am-pill-n{font-size:10px}
