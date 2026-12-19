@@ -129,3 +129,18 @@ body .am-tile-row.am-compact .am-go{padding:4px 11px;font-size:11px}
 
 .am-pill .am-pill-n{white-space:nowrap}
 .am-ex-entry .ui-icon{width:20px;height:20px;object-fit:contain}
+
+/* ---------- دُوّارة الوضع (شكل آدم المعتمد) + سحب من نظام الدوك ---------- */
+#preview-bar.am-mchip,#coach-preview-bar.am-mchip{width:48px!important;height:48px!important;min-width:0!important;border-radius:50%!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#C6FF00!important;color:#0A0E0C!important;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;font:800 10px Cairo,system-ui,sans-serif!important;opacity:.9;cursor:pointer;overflow:visible!important;gap:0!important;flex-wrap:nowrap!important}
+#preview-bar.am-mchip .preview-note,#preview-bar.am-mchip .preview-exit,#coach-preview-bar.am-mchip .cpv-note,#coach-preview-bar.am-mchip .cpv-exit{display:none!important}
+/* مكانها الافتراضي: شمال فوق شريط التنقل، لحد ما حد يسحبها */
+#preview-bar.am-mchip:not([data-dock-edge]):not(.dock-dragging),#coach-preview-bar.am-mchip:not([data-dock-edge]):not(.dock-dragging){position:fixed!important;left:12px!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important;transform:none!important;margin:0!important;z-index:95!important}
+/* لما تتسحب، الدوك هو اللي بيحدد المكان — والشكل يفضل دُوّارة */
+#preview-bar.am-mchip[data-dock-edge],#preview-bar.am-mchip.dock-dragging,#coach-preview-bar.am-mchip[data-dock-edge],#coach-preview-bar.am-mchip.dock-dragging{position:fixed!important;left:var(--dock-x,0px)!important;top:var(--dock-y,0px)!important;right:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:none!important;flex-direction:row!important;z-index:95!important}
+/* مقبض الدوك بيغطي الدُوّارة: السحب من أي حتة فيها، من غير أيقونة زيادة */
+#preview-bar.am-mchip .dock-handle,#coach-preview-bar.am-mchip .dock-handle{position:absolute!important;inset:0!important;width:48px!important;height:48px!important;min-width:0!important;min-height:0!important;border:0!important;border-radius:50%!important;background:transparent!important;padding:0!important;margin:0!important;opacity:0;box-shadow:none!important}
+#preview-bar.am-mchip .dock-reset,#coach-preview-bar.am-mchip .dock-reset{display:none!important}
+.am-mchip-lab{font:800 10.5px Cairo,system-ui,sans-serif;color:#0A0E0C;white-space:nowrap}
+.am-mpop{position:fixed;z-index:9620;max-width:calc(100vw - 24px);background:#111814;border:1px solid rgba(198,255,0,.35);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.am-mpop b{font:700 11px Cairo,system-ui,sans-serif;color:#EAF2EC}
+.am-mpop-x{font:800 10.5px Cairo,system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid rgba(198,255,0,.5);background:transparent;color:#C6FF00;cursor:pointer}

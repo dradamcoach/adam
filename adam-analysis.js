@@ -78,18 +78,21 @@ function amSeek(v, t) {
   });
 }
 
+let AM_TS = 0;   /* المحرك بيفضل عايش بين التحليلات — توقيت الفريمات لازم يزيد دايمًا */
 async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) {
   const det = await amLib();
   const dur = Math.min(video.duration || 0, AM_MAX_SEC);
   const step = 1 / AM_FPS;
   const frames = [];
   const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
+  const t0 = AM_TS;
+  AM_TS += n * 33.4 + 1000;
   for (let i = 0; i < n; i++) {
     if (shouldAbort()) break;
     await amSeek(video, Math.max(0, Math.min(dur - 0.02, i * step)));
     if (shouldAbort()) break;
     let out = null;
-    try { out = det.detectForVideo(video, i * 33.4); } catch (e) { out = null; }
+    try { out = det.detectForVideo(video, t0 + i * 33.4); } catch (e) { out = null; }
     const pts = out && out.landmarks && out.landmarks[0];
     if (pts) {
       const sh = mid(pts[11], pts[12]), hip = mid(pts[23], pts[24]);
@@ -204,7 +207,7 @@ function amMetrics(frames) {
 function amCss() {
   if (document.getElementById('am-css')) return;
   const l = document.createElement('link');
-  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=6';
+  l.id = 'am-css'; l.rel = 'stylesheet'; l.href = 'adam-analysis.css?v=21';
   document.head.appendChild(l);
 }
 
@@ -327,7 +330,16 @@ function amDrawSkel(cv, v, lm) {
     ctx.beginPath(); ctx.moveTo(J.kw[0], J.kw[1]); ctx.lineTo(J.kw2[0], J.kw2[1]); ctx.stroke(); }
 }
 
+let AM_RUNNING = false;
 async function amRun(host, file) {
+  /* تحليل واحد في المرة: تحليلين مع بعض بيكسروا المحرك (توقيت الفريمات) */
+  if (AM_RUNNING) return;
+  AM_RUNNING = true;
+  try { return await amRunOne(host, file); }
+  finally { AM_RUNNING = false; }
+}
+
+async function amRunOne(host, file) {
   const run = host.querySelector('.am-run'), bar = run.querySelector('.am-bar i'), st = run.querySelector('.am-st');
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
@@ -805,6 +817,56 @@ function amTile(where) {
 }
 
 
+/* ---------- دُوّارة الوضع: نفس شكل آدم المعتمد، ومسجّلة في الدوك للسحب ---------- */
+function amModeChip() {
+  const bar = document.getElementById('preview-bar') || document.getElementById('coach-preview-bar');
+  if (!bar) return;
+  const note = bar.querySelector('.preview-note, .cpv-note');
+  const exit = bar.querySelector('.preview-exit, .cpv-exit');
+  if (!note || !exit) return;
+  const full = (note.textContent || '').trim();
+  const short = /شخصي|personal/i.test(full) ? amL('شخصي', 'Personal')
+    : /معاينة|preview/i.test(full) ? amL('معاينة', 'Preview')
+    : /عميل|client/i.test(full) ? amL('عميل', 'Client')
+    : /مدرب|coach/i.test(full) ? amL('مدرب', 'Coach') : amL('وضع', 'Mode');
+  if (!bar.classList.contains('am-mchip')) bar.classList.add('am-mchip');
+  let lab = bar.querySelector('.am-mchip-lab');
+  if (!lab) { lab = amEl('span', 'am-mchip-lab', short); bar.appendChild(lab); }
+  else if (lab.textContent !== short) lab.textContent = short;
+  if (bar.dataset.amChipWired === '1') return;
+  bar.dataset.amChipWired = '1';
+  let dx = 0, dy = 0, moved = false, pop = null;
+  const closePop = () => { if (pop) { pop.remove(); pop = null; } };
+  bar.addEventListener('pointerdown', ev => { dx = ev.clientX; dy = ev.clientY; moved = false; }, true);
+  bar.addEventListener('pointermove', ev => {
+    if (Math.hypot(ev.clientX - dx, ev.clientY - dy) > 6) moved = true;
+  }, true);
+  bar.addEventListener('click', ev => {
+    ev.stopPropagation(); ev.preventDefault();
+    /* لو الحركة كانت سحب للدوك، مش دوسة */
+    if (moved) { moved = false; return; }
+    if (pop) return closePop();
+    pop = amEl('div', 'am-mpop', '');
+    pop.dir = amEN() ? 'ltr' : 'rtl';
+    const b = document.createElement('b');
+    b.textContent = (note.textContent || '').trim();
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'am-mpop-x';
+    x.textContent = (exit.textContent || '').trim();
+    pop.append(b, x);
+    document.body.appendChild(pop);
+    const r = bar.getBoundingClientRect();
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let left = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8);
+    let top = r.top - ph - 8;
+    if (top < 8) top = r.bottom + 8;
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+    x.addEventListener('click', e => { e.stopPropagation(); exit.click(); closePop(); });
+    setTimeout(() => document.addEventListener('click', closePop, { once: true }), 0);
+  });
+}
+
 function amDecorate() {
   amCss();
   const vis = e => !!(e && (e.offsetWidth || e.offsetHeight || e.getClientRects().length));
@@ -846,6 +908,8 @@ function amDecorate() {
     const main = card.querySelector('.exc-main');
     if (main) main.after(b); else card.append(b);
   });
+  /* 4) دُوّارة الوضع */
+  try { amModeChip(); } catch (e) {}
 }
 
 document.addEventListener('click', e => {
