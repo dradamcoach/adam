@@ -1104,6 +1104,7 @@ const TEXT = {
     nav_profile: 'بروفايلي',
     nav_chat: 'المحادثة',
     nav_progress: 'متابعتي',
+    nav_progress_tab: 'تقدّمي',
     nav_team: 'فريقي',
     nav_injury: 'بلّغ إصابة',
     nav_medlib: 'المكتبة الطبية',
@@ -4227,6 +4228,7 @@ const TEXT = {
     nav_profile: 'My profile',
     nav_chat: 'Chat',
     nav_progress: 'My progress',
+    nav_progress_tab: 'Progress',
     nav_team: 'My team',
     nav_injury: 'Report injury',
     nav_medlib: 'Medical library',
@@ -8422,7 +8424,21 @@ onAuthStateChanged(auth, async function (user) {
 /* رسمات الشاشات الفاضية (مكتبة hairline — MIT). بتتحمّل لما الشاشة الفاضية تظهر بس، فمفيش أثر على سرعة الفتح */
 function addFig(parent, name) { const d = document.createElement('div'); d.className = 'state-art state-fig'; parent.appendChild(d); adamFigure(d, name); return d; }
 const ADAM_ART = { barbell: 1, kettlebell: 1, scale: 1, stopwatch: 1, shoe: 1, pulse: 1, plate: 1, pitch: 1, firstaid: 1, trophy: 1 };
+/* شخصية ADAM (adam-icons/*.webp) مكان الرسمات الخطية في الشاشات الفاضية — من تصميم v6.
+   القفل والخزنة والموبايل بيفضلوا رسمات خطية لأنها شاشات تنبيه مش شاشات فاضية */
+const ADAM_CHAR_ART = { barbell: 'training', kettlebell: 'training', plate: 'food', firstaid: 'injury', trophy: 'trophy', pitch: 'team', basket: 'store', cabinet: 'team', stopwatch: 'hourglass', shoe: 'run', pulse: 'pulse', scale: 'progress', rest: 'stretch', physio: 'physio' };
 function adamFigure(host, name) {
+  if (ADAM_CHAR_ART[name]) {
+    const im = document.createElement('img');
+    im.className = 'adam-char-art';
+    im.src = 'adam-icons/' + ADAM_CHAR_ART[name] + '.webp';
+    im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    im.setAttribute('aria-hidden', 'true');
+    im.onerror = function () { im.remove(); };
+    host.classList.add('has-char-art');
+    host.appendChild(im);
+    return;
+  }
   if (ADAM_ART[name]) {
     import('./adam-art.js').then(function (m) { if (host.isConnected) m.art(name, host); }).catch(function () { /* من غير رسمة: الكلام لوحده كفاية */ });
     return;
@@ -13730,7 +13746,9 @@ const APPBAR_ITEMS = [
   { mode: 'training',  icon: 'training',  labelKey: 'tab_training' },
   { mode: 'nutrition', icon: 'nutrition', labelKey: 'tab_nutrition' },
   { mode: 'rehab',     icon: 'rehab',     labelKey: 'tab_rehab' },
-  { mode: 'physio',    icon: 'physio',    labelKey: 'tab_physio' }
+  { mode: 'physio',    icon: 'physio',    labelKey: 'tab_physio' },
+  /* «تقدّمي» من تصميم v6: بيفتح شاشة المتابعة الموجودة (قياسات وصور وتقارير) */
+  { mode: 'progress',  icon: 'progress',  labelKey: 'nav_progress_tab' }
 ];
 
 function goClientMode(mode) {
@@ -13738,6 +13756,7 @@ function goClientMode(mode) {
   // يشتغل زي ما هو — مفيش منطق مكرر
   if (mode === 'home') { setClientMode('home'); return; }
   if (mode === 'physio') { setClientMode('physio'); showClientPhysio(); return; }
+  if (mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (pb) pb.click(); return; }
   const btn = { training: ctabTraining, nutrition: ctabNutrition, rehab: ctabRehab }[mode];
   if (btn) btn.click();
 }
@@ -13749,6 +13768,7 @@ function renderAppbar() {
     // التأهيل والتغذية بيظهروا بس لو العميل عنده برنامج منهم
     const source = { nutrition: ctabNutrition, rehab: ctabRehab, physio: document.getElementById('ctab-physio') }[item.mode];
     if (source && source.classList.contains('hidden')) return;
+    if (item.mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (!pb || pb.classList.contains('nav-off')) return; }
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'appbar-btn';
@@ -14430,7 +14450,22 @@ function renderClientHome() {
    renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck, renderTipCard].forEach(function (fn) {
     try { fn(); } catch (error) { console.warn('home:', fn.name, error); }
   });
+  /* شكل v6 (adam-home-look.js): التحية والصورة، مربعات الصور، رسمة آدم في الفراغ */
+  try { if (window.adamHomeLook) window.adamHomeLook(); } catch (error) { console.warn('home-look:', error); }
 }
+
+/* اللي يحتاجه adam-home-look.js من التطبيق — قراية بس، وكل فتح بيعدّي على نفس دوال التطبيق */
+window.__adamHomeApi = {
+  ctx: function () {
+    const rec = clientRecord || {};
+    return { name: clientName || rec.name || '', photo: rec.photo || '', female: rec.gender === 'female' || rec.gender === 'f', lang: lang, t: t };
+  },
+  mode: function (mode) {
+    if (mode === 'rehab' || mode === 'nutrition' || mode === 'training' || mode === 'physio') { goClientMode(mode); return; }
+    setClientMode(mode); runModeLoader(mode);
+  },
+  build: function () { openBuildWorkout(); }
+};
 
 
 /* ============================================================
@@ -20704,7 +20739,7 @@ function showClientDay() {
   resetButton.classList.toggle('hidden', !isToday || day.rest || total === 0);
 
   if (day.rest) {
-    clientSections.appendChild(clientStateCard('rest', t('rest_title'), t('rest_msg')));
+    clientSections.appendChild(clientStateCard('rest', t('rest_title'), t('rest_msg'), 'rest'));
   } else if (total === 0) {
     clientSections.appendChild(clientStateCard('empty', t('no_plan_title'), t('no_plan'), 'barbell'));
     appendOwnWorkout(clientSections);
@@ -45698,7 +45733,7 @@ function showClientPhysio() {
   const p = clientPhysio;
   box.appendChild(phEl('h2', '', t('ph_client_title')));
   if (!physioHasContent(p)) {
-    box.appendChild(clientStateCard('empty', t('ph_client_empty_title'), t('ph_client_empty')));
+    box.appendChild(clientStateCard('empty', t('ph_client_empty_title'), t('ph_client_empty'), 'physio'));
     return;
   }
   if (p.diagnosis || p.goals) {
