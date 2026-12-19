@@ -1132,6 +1132,7 @@
     <button id="client-profile-back-btn" class="link" data-t="back_to_client">‹ رجوع</button>
     <h2 data-t="client_profile_title">بروفايلك</h2>
     <p class="or" data-t="client_profile_hint">عدّل بياناتك في أي وقت، وسيرى فريقك آخر تحديث تلقائيًا</p>
+    <button type="button" class="secondary hidden" id="client-account-open" data-t="account_settings">إعدادات الحساب</button>
 
     <label class="file-pick" id="cp-photo-label">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
@@ -1266,6 +1267,58 @@
     <p class="message" id="bookings-message"></p>
     <ul class="injury-report-list" id="bookings-list"></ul>
   </div>
+
+  <div class="card hidden" id="client-account-screen">
+    <button type="button" class="link" id="client-account-back" data-t="back_to_client">‹ رجوع</button>
+    <h2 data-t="account_settings">إعدادات الحساب</h2>
+    <p class="hint-text" data-t="pause_options_hint"></p>
+    <div class="add-box account-action">
+      <button type="button" id="client-account-pause" class="secondary" data-t="pause_button" aria-describedby="account-pause-hint">إيقاف مؤقت</button>
+      <p class="hint-text" id="account-pause-hint" data-t="pause_button_hint"></p>
+    </div>
+    <div class="add-box account-action">
+      <button type="button" id="client-account-delete" class="delete" data-t="pause_delete_button" aria-describedby="account-delete-hint">حذف نهائي</button>
+      <p class="hint-text" id="account-delete-hint" data-t="pause_delete_hint"></p>
+    </div>
+  </div>
+
+  <div class="card hidden" id="account-paused-screen">
+    <div class="account-paused-art" aria-hidden="true"><img src="assets/landing/adam-account-paused.webp" alt="" width="920" height="920" loading="lazy" decoding="async"></div>
+    <div class="auth-eyebrow">ADAM</div>
+    <h2 id="account-paused-title" tabindex="-1" data-t="pause_done_title">حسابك موقوف مؤقتًا</h2>
+    <p class="hint-text" data-t="pause_done_text"></p>
+    <button type="button" id="account-pause-resume" data-t="pause_resume">رجّع حسابي</button>
+    <p class="message" id="account-pause-resume-status" role="status"></p>
+  </div>
+
+  <dialog class="card" id="account-pause-dialog" aria-labelledby="account-pause-title">
+    <h2 id="account-pause-title" data-t="pause_title">توقف حسابك مؤقتًا؟</h2>
+    <ul>
+      <li data-t="pause_kept"></li>
+      <li data-t="pause_notifications"></li>
+      <li data-t="pause_trial"></li>
+      <li data-t="pause_return"></li>
+    </ul>
+    <p class="message" id="account-pause-status" role="status"></p>
+    <button type="button" id="account-pause-confirm" data-t="pause_confirm">أكّد الإيقاف</button>
+    <button type="button" id="account-pause-cancel" class="secondary" data-t="delacc_cancel" autofocus>إلغاء</button>
+  </dialog>
+
+  <style>
+    #client-account-screen .account-action { margin-block: 14px; }
+    #client-account-screen .account-action .hint-text { margin-block: 6px 0; }
+    #account-paused-screen { text-align: center; }
+    .account-paused-art { width: 100%; max-width: 320px; aspect-ratio: 1; margin: 0 auto 12px; }
+    .account-paused-art img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 16px; border: 1px solid rgba(52, 211, 153, .24); }
+    #account-paused-title:focus { outline: none; }
+    #account-pause-dialog { position: fixed; inset: 0; margin: auto; width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; color: inherit; background: var(--card, #101314); }
+    #account-pause-dialog::backdrop { background: rgba(0,0,0,.72); }
+    #account-pause-dialog ul { margin: 12px 0; padding-inline-start: 20px; list-style: disc; }
+    #account-pause-dialog ul > li { margin-block: 8px; padding: 0; border: 0; background: none; box-shadow: none; display: list-item; font-size: .94rem; line-height: 1.65; }
+    .card li.adh-card.state-paused { border-inline-start-color: #64748b; }
+    #account-pause-dialog .message:empty, #account-pause-resume-status:empty { display: none; }
+    .adh-pill.paused { color: #cbd5e1; background: rgba(148,163,184,.12); border: 1px solid rgba(148,163,184,.24); }
+  </style>
 
   <!-- ============ تأكيد الإيميل (للحسابات الجديدة) ============ -->
   <div class="card hidden" id="load-error-screen">

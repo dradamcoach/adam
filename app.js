@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, doc, getDoc, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -171,6 +171,24 @@ const TEXT = {
     delete_account_btn: 'حذف حسابي',
     delete: 'حذف',
     route_loading: 'بنحمّل بياناتك…',
+    account_settings: "إعدادات الحساب",
+    pause_options_hint: "اختار بين إيقاف الحساب مؤقتًا أو حذفه نهائيًا.",
+    pause_button: "إيقاف مؤقت",
+    pause_button_hint: "بياناتك بتفضل محفوظة وتقدر ترجع في أي وقت.",
+    pause_delete_button: "حذف نهائي",
+    pause_delete_hint: "بيحذف حسابك وبياناتك. القرار ده ملوش رجوع.",
+    pause_title: "توقف حسابك مؤقتًا؟",
+    pause_kept: "برامجك ومحادثاتك وتمارينك وسجلاتك بتفضل محفوظة. حجوزاتك الحالية مش بتتلغي.",
+    pause_notifications: "إشعارات ADAM اللي بتوصلك في الجرس بتتحفظ، وهتلاقيها لما ترجع.",
+    pause_trial: "لو عندك تجربة مجانية، مدتها بتكمّل أثناء الإيقاف.",
+    pause_return: "علشان ترجع، سجّل دخول بنفس الحساب واضغط «رجّع حسابي».",
+    pause_confirm: "أكّد الإيقاف",
+    pause_done_title: "حسابك موقوف مؤقتًا",
+    pause_done_text: "بياناتك محفوظة. اضغط «رجّع حسابي» لما تكون جاهز تكمل.",
+    pause_resume: "رجّع حسابي",
+    pause_status_pending: "جارٍ حفظ التغيير…",
+    pause_status_failed: "ماقدرناش نحفظ التغيير. راجع الاتصال وحاول تاني.",
+    adh_state_paused: "موقوف مؤقتًا",
     delacc_title: 'حذف حسابك نهائيًا',
     delacc_warn: "سيُحذف حسابك وجميع بياناتك (الخطط والمتابعة والمحادثات والتمارين وسجل الطعام والحجوزات والبلاغات). لا يمكن التراجع.",
     delacc_type: "اكتب بريدك الإلكتروني للتأكيد:",
@@ -3277,6 +3295,24 @@ const TEXT = {
     delete_account_btn: 'Delete my account',
     delete: 'Delete',
     route_loading: 'Loading your data…',
+    account_settings: "Account settings",
+    pause_options_hint: "Choose whether to pause or permanently delete your account.",
+    pause_button: "Pause temporarily",
+    pause_button_hint: "Your data stays saved. You can come back whenever you want.",
+    pause_delete_button: "Delete permanently",
+    pause_delete_hint: "Deletes your account and data. This cannot be undone.",
+    pause_title: "Pause your account?",
+    pause_kept: "Your plans, chats, workouts and records stay saved. Existing bookings won’t be cancelled.",
+    pause_notifications: "New ADAM notifications are saved in the app. You can find them in the bell when you return.",
+    pause_trial: "If you’re on a free trial, its time keeps running while your account is paused.",
+    pause_return: "To come back, sign in with the same account and tap “Reactivate my account”.",
+    pause_confirm: "Confirm pause",
+    pause_done_title: "Your account is paused",
+    pause_done_text: "Your data is saved. Tap “Reactivate my account” when you’re ready to continue.",
+    pause_resume: "Reactivate my account",
+    pause_status_pending: "Saving the change…",
+    pause_status_failed: "We couldn’t save the change. Check your connection and try again.",
+    adh_state_paused: "Paused",
     delacc_title: 'Delete your account permanently',
     delacc_warn: 'Your account and all your data (plans, check-ins, chat, workouts, food log, bookings, reports) will be erased. This cannot be undone.',
     delacc_type: 'Type your email to confirm:',
@@ -7626,7 +7662,11 @@ var navIdx = -1;
 var navRestoring = false;
 var navSkipPop = 0;
 var navLastAt = 0;
-var NAV_AUTH_SCREENS = ['welcome-screen', 'login-screen', 'signup-screen'];
+var accountPauseEmail = '';
+var accountPauseWatch = null;
+var accountPausePending = false;
+var accountPauseAvailable = false;
+var NAV_AUTH_SCREENS = ['welcome-screen', 'login-screen', 'signup-screen', 'account-paused-screen'];
 
 function navState(key, screenId, mode) {
   return { adamNav: 1, key: key, screen: screenId, mode: mode || '', i: navIdx };
@@ -7684,8 +7724,9 @@ window.addEventListener('popstate', function (event) {
   const st = event.state;
   if (navSkipPop > 0) { navSkipPop -= 1; return; }
   if (!st || !st.adamNav) return;
+  if (accountPauseEmail) return;
   const el = document.getElementById(st.screen);
-  if (!el) return;
+  if (!el || st.screen === 'account-paused-screen' || (st.screen === 'client-account-screen' && !accountPauseAvailable)) return;
   const signedIn = !!(typeof auth !== 'undefined' && auth && auth.currentUser);
   const isAuthScreen = NAV_AUTH_SCREENS.indexOf(st.screen) !== -1;
   /* بعد الدخول مانرجعش لشاشة الدخول، وبعد الخروج مانفتحش شاشة جوه الحساب */
@@ -7775,12 +7816,13 @@ function problemText(error) {
 }
 
 function showScreen(screen) {
+  if (accountPauseEmail && auth.currentUser && screen.id !== 'account-paused-screen') screen = document.getElementById('account-paused-screen');
   const shownId = (screen && screen.id) || '';
   if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
   if (shownId) lastShownScreenId = shownId;
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
+   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('client-account-screen'), document.getElementById('account-paused-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
    document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
@@ -7790,7 +7832,7 @@ function showScreen(screen) {
   paintNotifBell(screen);
   logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
   const delAccBtn = document.getElementById('delete-account-btn');
-  if (delAccBtn) delAccBtn.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen || screen === signupScreen || screen.id === 'load-error-screen' || !(auth && auth.currentUser));
+  if (delAccBtn) delAccBtn.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen || screen === signupScreen || screen.id === 'load-error-screen' || screen.id === 'client-account-screen' || !(auth && auth.currentUser));
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
@@ -8203,10 +8245,17 @@ delAccountButton.addEventListener('click', function () {
   ov.id = 'delacc-overlay';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:var(--bg,#060709);display:flex;align-items:center;justify-content:center;padding:16px';
   const box = document.createElement('div');
   box.className = 'card';
-  box.style.cssText = 'max-width:420px;width:100%';
+  box.style.cssText = 'max-width:420px;width:100%;max-height:calc(100% - 8px);overflow:auto';
+  const art = document.createElement('div');
+  art.className = 'account-paused-art';
+  art.setAttribute('aria-hidden', 'true');
+  const artImg = document.createElement('img');
+  artImg.src = 'assets/landing/adam-account-deleted.webp';
+  artImg.alt = ''; artImg.width = 920; artImg.height = 920; artImg.decoding = 'async';
+  art.appendChild(artImg);
   const h = document.createElement('h3'); h.textContent = t('delacc_title');
   const warn = document.createElement('p'); warn.className = 'hint-text'; warn.textContent = t('delacc_warn');
   const lbl = document.createElement('label'); lbl.className = 'field-label'; lbl.textContent = t('delacc_type') + ' ' + email;
@@ -8214,7 +8263,7 @@ delAccountButton.addEventListener('click', function () {
   const msg = document.createElement('p'); msg.className = 'message';
   const go = document.createElement('button'); go.type = 'button'; go.className = 'delete'; go.textContent = t('delacc_confirm'); go.disabled = true;
   const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('delacc_cancel');
-  box.append(h, warn, lbl, inp, msg, go, cancel);
+  box.append(art, h, warn, lbl, inp, msg, go, cancel);
   ov.appendChild(box);
   document.body.appendChild(ov);
   inp.focus();
@@ -8260,6 +8309,91 @@ delAccountButton.addEventListener('click', function () {
     }
   });
 });
+
+/* Account pause changes only the state flag on the existing client. */
+function paintAccountPaused(email) {
+  accountPauseEmail = email;
+  document.getElementById('account-pause-dialog').close();
+  stopNotifListener();
+  const resume = document.getElementById('account-pause-resume');
+  resume.disabled = false;
+  document.getElementById('account-pause-resume-status').textContent = '';
+  showScreen(document.getElementById('account-paused-screen'));
+  document.getElementById('account-paused-title').focus();
+}
+
+function clearAccountPauseWatch() {
+  if (accountPauseWatch) accountPauseWatch();
+  accountPauseWatch = null;
+}
+
+function watchOwnAccountPause(email, seq) {
+  clearAccountPauseWatch();
+  accountPauseWatch = onSnapshot(doc(db, 'clients', email), function (snap) {
+    if (seq !== routeSeq || accountPausePending || snap.metadata.hasPendingWrites || snap.metadata.fromCache || !snap.exists()) return;
+    if (snap.data().accountPaused === true) {
+      if (accountPauseEmail !== email) paintAccountPaused(email);
+    } else if (accountPauseEmail === email) {
+      accountPauseEmail = '';
+      routeUser(auth.currentUser);
+    }
+  }, function () { /* Re-read on the next sign-in if the live listener is unavailable. */ });
+}
+
+const accountPauseDialog = document.getElementById('account-pause-dialog');
+const accountPauseConfirm = document.getElementById('account-pause-confirm');
+const accountPauseCancel = document.getElementById('account-pause-cancel');
+const accountPauseStatus = document.getElementById('account-pause-status');
+const accountPauseResume = document.getElementById('account-pause-resume');
+const accountPauseResumeStatus = document.getElementById('account-pause-resume-status');
+
+document.getElementById('client-account-open').addEventListener('click', function () {
+  if (accountPauseAvailable && !accountPauseEmail && !previewMode) showScreen(document.getElementById('client-account-screen'));
+});
+document.getElementById('client-account-back').addEventListener('click', function () { showScreen(clientProfileScreen); });
+document.getElementById('client-account-delete').addEventListener('click', function () { delAccountButton.click(); });
+document.getElementById('client-account-pause').addEventListener('click', function () {
+  if (!accountPauseAvailable || accountPausePending || !auth.currentUser || accountPauseEmail || previewMode || accountPauseDialog.open) return;
+  accountPauseStatus.textContent = '';
+  accountPauseDialog.showModal();
+});
+accountPauseCancel.addEventListener('click', function () { if (!accountPausePending) accountPauseDialog.close(); });
+accountPauseDialog.addEventListener('cancel', function (event) { if (accountPausePending) event.preventDefault(); });
+
+async function changeOwnAccountPause(paused) {
+  const user = auth.currentUser;
+  if (!user || !user.email || !accountPauseAvailable || currentProviderEmail || previewMode || accountPausePending) return;
+  const email = user.email.toLowerCase();
+  if (paused ? (!accountPauseDialog.open || accountPauseEmail) : accountPauseEmail !== email) return;
+  const msg = paused ? accountPauseStatus : accountPauseResumeStatus;
+  const btn = paused ? accountPauseConfirm : accountPauseResume;
+  accountPausePending = true;
+  btn.disabled = true;
+  accountPauseCancel.disabled = true;
+  msg.textContent = t('pause_status_pending');
+  try {
+    if (navigator.onLine === false) throw new Error('offline');
+    await updateDoc(doc(db, 'clients', email), { accountPaused: paused });
+  } catch (error) {
+    msg.textContent = t('pause_status_failed');
+    return;
+  } finally {
+    accountPausePending = false;
+    btn.disabled = false;
+    accountPauseCancel.disabled = false;
+  }
+  if (auth.currentUser !== user) return;
+  msg.textContent = '';
+  if (paused) {
+    paintAccountPaused(email);
+  } else {
+    accountPauseEmail = '';
+    showRouteLoading();
+    try { await routeUser(user); } finally { hideRouteLoading(); }
+  }
+}
+accountPauseConfirm.addEventListener('click', function () { changeOwnAccountPause(true); });
+accountPauseResume.addEventListener('click', function () { changeOwnAccountPause(false); });
 
 onAuthStateChanged(auth, async function (user) {
   showRouteLoading();
@@ -8360,8 +8494,13 @@ function resetLoadErrorSlowHint() {
 })();
 
 async function routeUser(user) {
+  clearAccountPauseWatch();
+  accountPauseAvailable = false;
+  document.getElementById('client-account-open').classList.add('hidden');
   if (!user) {
     routeSeq++;
+    accountPauseEmail = '';
+    accountPauseDialog.close();
     currentProviderEmail = '';
     currentProviderSpecialty = '';
     currentProviderSpecialties = [];
@@ -8374,7 +8513,7 @@ async function routeUser(user) {
 
   const email = user.email.toLowerCase();
   const mySeq = ++routeSeq;
-  startNotifListener(email);
+  if (accountPauseEmail !== email) accountPauseEmail = '';
   upsertUserRegistry(user);
 
   /* قراءة مستند العميل بتبدأ دلوقتي بالتوازي مع قراءة المتخصص (بدل ما تستنى لحد ما الأولى تخلص) = أسرع في الدخول.
@@ -8423,6 +8562,7 @@ async function routeUser(user) {
   if (isLegacyCoach || loginSpecs.indexOf('coach') !== -1) {
     currentProviderEmail = email;
     currentProviderSpecialty = 'coach';
+    startNotifListener(email);
     currentProviderSpecialties = isLegacyCoach ? ['coach'] : loginSpecs;
     currentProviderData = providerData;
     brandCall('apply', email);
@@ -8440,6 +8580,7 @@ async function routeUser(user) {
     currentProviderEmail = email;
     currentProviderSpecialties = loginSpecs;
     currentProviderSpecialty = loginSpecs[0] || '';
+    startNotifListener(email);
     currentProviderData = providerData;
     brandCall('apply', email);
     showScreen(clientsScreen);
@@ -8474,6 +8615,17 @@ async function routeUser(user) {
       showVerifyScreen(user);
       return;
     }
+    accountPauseAvailable = !!(clientData && clientData.onboarded && !providerReadFailed);
+    document.getElementById('client-account-open').classList.toggle('hidden', !accountPauseAvailable);
+    if (accountPauseAvailable) {
+      watchOwnAccountPause(email, mySeq);
+      if (clientData.accountPaused === true) {
+        paintAccountPaused(email);
+        return;
+      }
+    }
+    accountPauseEmail = '';
+    startNotifListener(email);
     if (verifyPending(user, clientData)) verifySoftStart(user);
     else renderVerifyBanner(null);
 
@@ -8816,7 +8968,7 @@ function adherenceFor(progressData, logData, dates) {
   };
 }
 
-const ADH_STATE_ORDER = { silent: 0, slipping: 1, active: 2 };
+const ADH_STATE_ORDER = { silent: 0, slipping: 1, active: 2, paused: 3 };
 
 async function loadAdherence() {
   const listBox = document.getElementById('adh-list');
@@ -8880,6 +9032,7 @@ async function loadAdherence() {
       const logData = logSnap && logSnap.exists() ? logSnap.data() : null;
 
       const stats = adherenceFor(progressData, logData, dates);
+      if (clientDoc.data().accountPaused === true) stats.state = 'paused';
       /* ADAM+: جاهزية يومية وألم من checkins/{email}.plus (قراءة بس، أي خطأ يتبلع) */
       let plusInfo = null;
       try {
@@ -8931,7 +9084,7 @@ async function loadAdherence() {
 }
 
 function adhNeedsAttention(row) {
-  return row.stats.state !== 'active' || row.waiting > 0;
+  return row.stats.state !== 'paused' && (row.stats.state !== 'active' || row.waiting > 0);
 }
 
 const ADH_FILTERS = ['attention', 'all', 'active'];
@@ -19467,16 +19620,26 @@ function fxToast(msg) {
 
 /* تنبيه: رسالة جوه التطبيق + اهتزاز + إشعار نظام لو الصفحة في الخلفية والإذن متاح */
 function fxNotify(msg) {
+  if (accountPauseEmail) return;
+  const user = auth.currentUser;
   fxToast(msg);
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
   try {
-    if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+    if (user && user.email && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
       const opts = { body: msg, icon: './icon-192.png', tag: 'adam-fx' };
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistration().then(function (reg) {
-          if (reg) reg.showNotification('ADAM', opts); else new Notification('ADAM', opts);
-        }).catch(function () {});
-      } else new Notification('ADAM', opts);
+      const allowed = currentProviderEmail ? Promise.resolve(true) :
+        getDocFromServer(doc(db, 'clients', user.email.toLowerCase())).then(function (snapshot) {
+          return !snapshot.exists() || snapshot.data().accountPaused !== true;
+        });
+      allowed.then(function (ok) {
+        if (!ok || accountPauseEmail || auth.currentUser !== user) return;
+        function send(reg) {
+          if (accountPauseEmail || auth.currentUser !== user) return;
+          return reg ? reg.showNotification('ADAM', opts) : new Notification('ADAM', opts);
+        }
+        if ('serviceWorker' in navigator) return navigator.serviceWorker.getRegistration().then(send);
+        return send(null);
+      }).catch(function () { /* حالة الإيقاف مش معروفة: التنبيه الخارجي مش لازم */ });
     }
   } catch (e) {}
 }
@@ -19488,6 +19651,7 @@ function fxAskPermission() {
 }
 
 function fxBeep() {
+  if (accountPauseEmail) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
@@ -37484,7 +37648,7 @@ function paintNotifBell(screen) {
    * القايمة جوه الدالة مش فوق — الدالة دي بتشتغل من showScreen وقت
    * التحميل، قبل ما أي متغيّر متعرّف تحت ياخد قيمته
    */
-  const hiddenOn = ['welcome-screen', 'login-screen', 'signup-screen', 'verify-screen', 'onboarding-screen', 'notif-screen', 'trial-ended-screen'];
+  const hiddenOn = ['welcome-screen', 'login-screen', 'signup-screen', 'verify-screen', 'onboarding-screen', 'notif-screen', 'trial-ended-screen', 'account-paused-screen'];
   bell.classList.toggle('hidden', !signedIn || hiddenOn.indexOf(id) !== -1);
   bell.setAttribute('aria-label', t('notif_title'));
 
@@ -38262,13 +38426,14 @@ document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (
  * من غير ما حد يعرف ليه
  */
 function refreshPushSilently() {
+  const user = auth.currentUser;
   setTimeout(async function () {
     try {
-      if (!pushIsOnHere()) return;
+      if (!user || auth.currentUser !== user || accountPauseEmail || !pushIsOnHere()) return;
       if (!welcomeSettings) await fetchWelcomeSettings();
       if (!pushConfigured()) return;
       const token = await getPushToken(welcomeSettings.vapidKey);
-      if (token) await savePushToken(token);
+      if (token && auth.currentUser === user && !accountPauseEmail) await savePushToken(token);
     } catch (error) { /* المرة الجاية */ }
   }, 4000);
 }
