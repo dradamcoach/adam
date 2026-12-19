@@ -310,7 +310,7 @@
   function summaryHtml(h, coach) {
     var days = (h && h.days) || {};
     var keys = Object.keys(days).sort();
-    if (!keys.length) return '<p class="hint-text">' + esc(L('لا توجد بيانات بعد. افتح تطبيق ساعتك ليرسل بياناته، ثم اضغط «زامن الآن».', 'No data yet. Open your watch app so it sends its data, then tap “Sync now”.')) + '</p>';
+    if (!keys.length) return '<p class="hint-text has-adam-empty"><img class="adam-empty-img" alt="" loading="lazy" src="adam-icons/walk.webp">' + esc(L('لا توجد بيانات بعد. افتح تطبيق ساعتك ليرسل بياناته، ثم اضغط «زامن الآن».', 'No data yet. Open your watch app so it sends its data, then tap “Sync now”.')) + '</p>';
     var todayKey = dayKey(new Date());
     var shownKey = days[todayKey] ? todayKey : keys[keys.length - 1];
     var d = days[shownKey] || {};
