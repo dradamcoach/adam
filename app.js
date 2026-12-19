@@ -19831,10 +19831,54 @@ function fxBeep() {
 }
 
 /* ---------- تصغير / تكبير ---------- */
+/* حالة التصغير بتتحفظ على الجهاز، فلو عمل refresh أو قفل وفتح تاني
+   بيرجع يلاقي التمرين المصغّر زي ما سابه. */
+const MINI_KEY = 'adam-mini-workout-v1';
+let fxRestoreTried = false;
+function fxMiniSave() {
+  try {
+    const entry = focusEntry();
+    if (!entry) return;
+    localStorage.setItem(MINI_KEY, JSON.stringify({
+      mini: 1, email: clientEmail || '', day: clientDay, session: clientSession, key: entry.key
+    }));
+  } catch (e) {}
+}
+function fxMiniForget() {
+  try { localStorage.removeItem(MINI_KEY); } catch (e) {}
+}
+function fxRestoreMini() {
+  if (fxRestoreTried || fx.mini) return;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(MINI_KEY)); } catch (e) {}
+  if (!saved || !saved.mini) { fxRestoreTried = true; return; }
+  if (!clientEmail || saved.email !== clientEmail) { fxRestoreTried = true; return; }
+  const whole = clientWeek[clientDay];
+  if (!whole || whole.rest) return;                 /* البيانات لسه مجتش */
+  if (saved.day !== clientDay || saved.session !== clientSession) { fxRestoreTried = true; fxMiniForget(); return; }
+  const list = buildFocusList(clientView(), clientPrefix());
+  if (!list.length) return;
+  fxRestoreTried = true;
+  const idx = list.findIndex(function (item) { return item.key === saved.key; });
+  if (idx < 0) { fxMiniForget(); return; }
+  focusList = list;
+  focusIndex = idx;
+  fx.mini = true;
+  fxPaintMini();
+  const mini = document.getElementById('focus-mini');
+  if (!mini) return;
+  mini.classList.remove('hidden');
+  fxMiniSave();
+  fxMiniSync();
+  window.ADAM_DOCK?.register(mini, 'workout');
+  window.ADAM_DOCK?.refresh();
+}
+
 function fxHideMini() {
   fx.mini = false;
   const m = document.getElementById('focus-mini');
   if (m) m.classList.add('hidden');
+  fxMiniForget();
   fxMiniSync();
 }
 
@@ -19846,9 +19890,13 @@ function fxMiniSync() {
   const onTraining = !!(clientTraining && !clientTraining.classList.contains('hidden'));
   if (fx.mini && !onTraining) {
     if (mini.parentElement !== document.body) document.body.appendChild(mini);
-  } else if (mini.parentElement === document.body) {
-    const card = document.getElementById('sess-card');
-    if (card) card.appendChild(mini);
+    document.body.classList.add('mini-floating');
+  } else {
+    document.body.classList.remove('mini-floating');
+    if (mini.parentElement === document.body) {
+      const card = document.getElementById('sess-card');
+      if (card) card.appendChild(mini);
+    }
   }
   window.ADAM_DOCK?.refresh();
 }
@@ -19862,6 +19910,7 @@ function fxMinimize() {
   fxPaintMini();
   const mini = document.getElementById('focus-mini');
   mini.classList.remove('hidden');
+  fxMiniSave();
   fxMiniSync();
   window.ADAM_DOCK?.register(mini, 'workout');
   window.ADAM_DOCK?.refresh();
@@ -20045,6 +20094,19 @@ function fxRenderMusic() {
 function fxWire() {
   const q = function (id) { return document.getElementById(id); };
   q('focus-min').addEventListener('click', fxMinimize);
+  const quickMin = q('fx-quick-min');
+  if (quickMin) quickMin.addEventListener('click', function () {
+    /* تصغير من غير ما يدخل الجلسة: بيفتح على أول تمرين لسه مخلصش وبعدين يصغّر */
+    const list = buildFocusList(clientView(), clientPrefix());
+    if (!list.length) return;
+    let start = 0;
+    for (let i = 0; i < list.length; i++) {
+      const total = exerciseSetCount(list[i].exercise) || 1;
+      if (setsDoneFor(setsDoneToday, list[i].key, total) < total) { start = i; break; }
+    }
+    openFocus(start);
+    fxMinimize();
+  });
   q('fx-mini-go').addEventListener('click', fxExpand);
   q('fx-timer-btn').addEventListener('click', function () {
     const p = q('fx-timer');
@@ -20864,10 +20926,13 @@ function showClientDay() {
 
   const startBtn = document.getElementById('start-session-btn');
   if (startBtn) startBtn.classList.toggle('hidden', !isToday || !!day.rest || dayCount(day) === 0);
+  const quickMinBtn = document.getElementById('fx-quick-min');
+  if (quickMinBtn) quickMinBtn.classList.toggle('hidden', !isToday || !!day.rest || dayCount(day) === 0 || fx.mini);
 
   const total = dayCount(day);
   renderPickSessionBtn(wholeDay, isToday);
   finishButton.textContent = t('finish_workout');
+  fxRestoreMini();
   finishButton.classList.toggle('hidden', !isToday || day.rest || total === 0);
   resetButton.classList.toggle('hidden', !isToday || day.rest || total === 0);
 

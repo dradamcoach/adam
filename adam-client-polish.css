@@ -140,6 +140,22 @@ body > #focus-mini.edge-dock.dock-dragging {
   width: auto;
 }
 #focus-mini.edge-dock .fx-mini-go { white-space: normal; }
+#fx-quick-min {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+#fx-quick-min svg { width: 18px; height: 18px; color: var(--brand); }
+/* المحتوى ياخد مساحة تحتيه وهو طاير فوق الشاشة */
+body.mini-floating #client-screen { padding-bottom: calc(var(--appbar-space, 0px) + 76px); }
 
 /* Progress */
 #progress-tabs { display: flex; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-inline: contain; padding: 4px; gap: 5px; scrollbar-width: thin; scrollbar-color: var(--muted) var(--field); }
