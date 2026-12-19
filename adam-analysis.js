@@ -223,16 +223,12 @@ function amOpen(opts) {
      </div>
    </div>`;
   document.body.appendChild(host);
-  /* لو الموقع أعاد رسم الصفحة ومسح الشاشة، نرجّعها على طول */
-  const guard = new MutationObserver(() => {
-    if (!host.isConnected && host.dataset.amDone !== '1') document.body.appendChild(host);
-  });
-  guard.observe(document.body, { childList: true });
+
   const shut = () => {
-    try { guard.disconnect(); } catch (e) {}
-    host.dataset.amDone = '1'; const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
+ const v = host.querySelector('.am-vid video'); if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} } amFreeUrls(); host.remove(); };
   host.querySelector('.am-x').addEventListener('click', shut);
-  host.addEventListener('click', e => { e.stopPropagation(); if (e.target === host) shut(); });
+  ['pointerdown', 'touchstart', 'click'].forEach(ev => host.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  host.addEventListener('click', e => e.stopPropagation());   /* القفل بالزرار × بس */
   const input = host.querySelector('input[type=file]');
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
