@@ -49,6 +49,8 @@
   .hero2 > .hero2-photo {
     order: -2;
     height: 380px;
+    /* الهواتف الأقصر: نصغّر الصورة قليلًا كي يظهر الزران دون تمرير */
+    height: clamp(240px, calc(100svh - 500px), 380px);
     margin-bottom: 0;
   }
   .hero2 > .hero2-title {

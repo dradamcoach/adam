@@ -348,7 +348,8 @@ async function viewEvents(body) {
   let h = '<div class="ap-row"><b>' + esc(L('اصعد مع الناس', 'Go out with people')) + '</b><button type="button" class="ap-btn small" id="ap-newev">+ ' + esc(L('نظّم طلعة', 'Organise')) + '</button></div>';
   h += chips([['', L('الكل', 'All')]].concat(EVENT_TYPES.map((t) => [t[0], L(t[1], t[2])])), f.type, 'evtype');
   h += '<div class="ap-two"><select id="ap-evgov" class="ap-select">' + govOptions(f.gov, true) + '</select><select id="ap-evsport" class="ap-select">' + sportOptions(f.sport, true) + '</select></div>';
-  if (err) h += '<div class="ap-warn">' + esc(L('الطلعات غير مفعّلة على هذا الحساب بعد. ستعمل بمجرد ضبط الصلاحيات.', 'Events are not enabled for this account yet. They will work once permissions are set up.')) + '</div>';
+  if (err && !EMAIL) h += '<div class="ap-warn">' + esc(L('سجّل حسابك مجانًا لتشاهد الطلعات القريبة منك وتنضم إليها.', 'Sign up for free to see events near you and join them.')) + '</div>';
+  else if (err) h += '<div class="ap-warn">' + esc(L('الطلعات غير مفعّلة على هذا الحساب بعد. ستعمل بمجرد ضبط الصلاحيات.', 'Events are not enabled for this account yet. They will work once permissions are set up.')) + '</div>';
   h += list.length ? '<div class="ap-list">' + list.map(evCard).join('') + '</div>' : '<div class="ap-empty"><p>' + esc(L('لا توجد طلعات قادمة بهذه الفلاتر. كن أول من ينظّم!', 'No upcoming events for these filters. Be the first to organise one!')) + '</p></div>';
   body.innerHTML = h;
   $('#ap-newev', body).addEventListener('click', () => { sub.evForm = true; draw(); });
@@ -1431,7 +1432,8 @@ function dockUpdate() {
 /* ================================================================ الأغاني */
 function viewMusic(body) {
   const link = musicLinkNow(); const coach = plClean(coachLink());
-  let h = guestBanner();
+  /* شريط الزائر تضيفه دالة العرض العامة فوق كل تبويب، فلا نكرره هنا */
+  let h = '';
   h += '<div class="ap-sec"><b>' + esc(L('أغاني التمرين', 'Workout music')) + '</b></div><div class="ap-card"><p class="ap-p">' + esc(L('الصق رابط قائمة أغانٍ من Spotify أو يوتيوب أو أنغامي أو SoundCloud، وستعمل في مشغّل صغير يمكنك تحريكه في الشاشة وتركه يعمل أثناء التنقل أو التمرين.', 'Paste a playlist link from Spotify, YouTube, Anghami or SoundCloud. It plays in a small player you can drag around and leave running while you browse or train.')) + '</p>';
   h += '<div class="apd-in" style="margin:10px 0"><input id="mu-link" type="url" inputmode="url" placeholder="https://" value="' + esc((plus.music && plus.music.link) || '') + '"><button type="button" id="mu-save">' + esc(L('احفظ وشغّل', 'Save and play')) + '</button></div>';
   h += '<div class="ap-actions">' + (link ? '<button type="button" class="ap-btn" id="mu-play">' + esc(L('شغّل المشغّل', 'Open player')) + '</button>' : '') + (coach && coach !== link ? '<button type="button" class="ap-btn ghost" id="mu-coach">' + esc(L('استخدم قائمة مدربك', 'Use my coach playlist')) + '</button>' : '') + (plus.music && plus.music.link ? '<button type="button" class="ap-btn ghost danger" id="mu-clear">' + esc(L('احذف الرابط', 'Remove link')) + '</button>' : '') + '</div></div>';
