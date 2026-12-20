@@ -43,9 +43,11 @@ const TX = {
     card_title: 'بطاقة ADAM للأندية',
     card_hint: 'اعرض هذا الرمز لموظف الاستقبال. يتغيّر الرمز كل 30 ثانية، لذلك لا تنفع لقطة الشاشة.',
     refresh_in: 'يتجدد بعد {s} ث',
-    balance: 'رصيدك هذا الشهر',
+    balance: 'رصيد نقاط التمرين',
     of: 'من',
-    no_plan: 'لم يُفعَّل رصيد زيارات لحسابك بعد.',
+    no_plan: 'لا توجد نقاط تمرين في حسابك بعد.',
+    pts_monthly: 'من اشتراكك الشهري: {n}',
+    pts_bought: 'مشتراة: {n}',
     pending: 'بطاقتك جاهزة، وستعمل في الأندية الشريكة فور تفعيل الشبكة.',
     device_note: 'البطاقة مرتبطة بهذا الجهاز. فتحها من جهاز آخر يوقف الجهاز السابق.',
     my_visits: 'زياراتي الأخيرة',
@@ -65,22 +67,22 @@ const TX = {
     desk_today: 'زيارات اليوم',
     desk_checking: 'جارٍ التحقق...',
     ok_title: 'أهلًا {name}',
-    ok_sub: 'سُجّلت الزيارة وخُصم {c} من الرصيد. المتبقي: {left}.',
+    ok_sub: 'سُجّلت الزيارة وخُصمت {c} نقطة. المتبقي: {left} نقطة.',
     already: 'الزيارة مسجّلة اليوم بالفعل في هذا النادي. لم يُخصم شيء.',
     expired: 'الرمز قديم. اطلب من العميل فتح البطاقة من التطبيق مباشرة، لا من صورة.',
     forged: 'البطاقة غير صالحة. قد تكون من جهاز قديم أو صورة. اطلب من العميل فتحها من جديد.',
     unknown: 'لا توجد بطاقة بهذا الرقم.',
     stopped: 'هذه البطاقة موقوفة. يمكن للعميل التواصل مع ADAM.',
-    no_credit: 'رصيد العميل لهذا الشهر لا يكفي لهذه الزيارة ({left} متبقٍ، والزيارة بـ {c}).',
+    no_credit: 'نقاط العميل لا تكفي لهذه الزيارة ({left} متبقية، والزيارة بـ {c} نقطة).',
     bad_code: 'هذا ليس رمز بطاقة ADAM.',
     save_fail: 'تعذّر تسجيل الزيارة. تأكد من الاتصال وحاول مرة أخرى.',
     scan_next: 'امسح البطاقة التالية',
     not_desk: 'هذه بطاقة عضوية ADAM للأندية الشريكة. يمسحها موظف الاستقبال في النادي.',
-    credits_word: 'زيارة',
+    credits_word: 'نقطة',
     tier1: 'عادي', tier2: 'مميز', tier3: 'فاخر',
     // الإدارة
     adm_entry_title: 'شبكة الأندية الشريكة',
-    adm_entry_sub: 'أضف الأندية وموظفي الاستقبال، وحدّد رصيد زيارات كل عميل.',
+    adm_entry_sub: 'أضف الأندية وموظفي الاستقبال، وحدّد نقاط كل عميل.',
     adm_entry_btn: 'إدارة الأندية',
     adm_title: 'إدارة شبكة الأندية',
     adm_gyms: 'الأندية',
@@ -94,7 +96,7 @@ const TX = {
     adm_area: 'الحي أو المنطقة',
     adm_city: 'المدينة',
     adm_tier: 'الفئة',
-    adm_credits: 'رصيد الزيارة الواحدة',
+    adm_credits: 'نقاط الزيارة الواحدة',
     adm_staff: 'بريد موظفي الاستقبال (سطر لكل بريد)',
     adm_active_lbl: 'النادي نشط ويستقبل العملاء',
     adm_save: 'حفظ',
@@ -104,17 +106,18 @@ const TX = {
     adm_need_name: 'اكتب اسم النادي بالعربية.',
     adm_bad_email: 'بريد غير صالح: {e}',
     adm_desk_link: 'رابط الاستقبال: adamxfit.com/?gymdesk=1',
-    adm_member: 'رصيد العميل',
+    adm_member: 'نقاط العميل',
     adm_member_hint: 'اكتب بريد العميل أو رقم بطاقته.',
     adm_find: 'بحث',
     adm_no_card: 'لم يفتح العميل بطاقته بعد. اطلب منه فتح «بطاقة ADAM للأندية» من ملفه مرة واحدة.',
     adm_not_found: 'لم نجد عميلًا بهذا البريد أو الرقم.',
-    adm_monthly: 'رصيد الزيارات الشهري',
+    adm_monthly: 'نقاط الاشتراك الشهرية',
+    adm_bought: 'نقاط مشتراة: {n}',
     adm_used: 'المستخدم هذا الشهر: {n}',
     adm_pass_on: 'البطاقة مفعّلة',
     adm_month: 'زيارات هذا الشهر',
     adm_month_none: 'لا زيارات هذا الشهر.',
-    adm_visits_n: '{n} زيارة، {c} رصيد',
+    adm_visits_n: '{n} زيارة، {c} نقطة',
     adm_load_fail: 'تعذّر التحميل. تأكد من صلاحيات الإدارة وتفعيل قواعد الشبكة.'
   },
   en: {
@@ -124,9 +127,11 @@ const TX = {
     card_title: 'ADAM gym pass',
     card_hint: 'Show this code at the front desk. It changes every 30 seconds, so a screenshot will not work.',
     refresh_in: 'Refreshes in {s}s',
-    balance: 'Your credits this month',
+    balance: 'Training points',
     of: 'of',
-    no_plan: 'No visit credits are active on your account yet.',
+    no_plan: 'No training points on your account yet.',
+    pts_monthly: 'From your monthly plan: {n}',
+    pts_bought: 'Bought: {n}',
     pending: 'Your pass is ready and will work at partner gyms once the network opens.',
     device_note: 'The pass is tied to this device. Opening it on another device turns off the old one.',
     my_visits: 'Recent visits',
@@ -145,21 +150,21 @@ const TX = {
     desk_today: 'Today\'s visits',
     desk_checking: 'Checking...',
     ok_title: 'Welcome, {name}',
-    ok_sub: 'Visit logged and {c} credit(s) used. Left: {left}.',
+    ok_sub: 'Visit logged and {c} points used. Left: {left} points.',
     already: 'This visit is already logged today at this gym. Nothing was charged.',
     expired: 'This code is old. Ask the member to open the pass in the app, not a picture.',
     forged: 'This pass is not valid. It may be from an old device or a picture. Ask the member to open it again.',
     unknown: 'No pass with this number.',
     stopped: 'This pass is paused. The member can contact ADAM.',
-    no_credit: 'Not enough credits this month ({left} left, this visit costs {c}).',
+    no_credit: 'Not enough points ({left} left, this visit costs {c} points).',
     bad_code: 'This is not an ADAM pass code.',
     save_fail: 'Could not log the visit. Check the connection and try again.',
     scan_next: 'Scan the next pass',
     not_desk: 'This is an ADAM pass for partner gyms. The gym front desk scans it.',
-    credits_word: 'credit(s)',
+    credits_word: 'points',
     tier1: 'Standard', tier2: 'Premium', tier3: 'Luxury',
     adm_entry_title: 'Partner gym network',
-    adm_entry_sub: 'Add gyms and front-desk staff, and set each client\'s visit credits.',
+    adm_entry_sub: 'Add gyms and front-desk staff, and set each client\'s points.',
     adm_entry_btn: 'Manage gyms',
     adm_title: 'Gym network admin',
     adm_gyms: 'Gyms',
@@ -173,7 +178,7 @@ const TX = {
     adm_area: 'Area',
     adm_city: 'City',
     adm_tier: 'Tier',
-    adm_credits: 'Credits per visit',
+    adm_credits: 'Points per visit',
     adm_staff: 'Front-desk emails (one per line)',
     adm_active_lbl: 'Gym is active and accepting clients',
     adm_save: 'Save',
@@ -183,17 +188,18 @@ const TX = {
     adm_need_name: 'Enter the gym\'s Arabic name.',
     adm_bad_email: 'Invalid email: {e}',
     adm_desk_link: 'Front-desk link: adamxfit.com/?gymdesk=1',
-    adm_member: 'Client credits',
+    adm_member: 'Client points',
     adm_member_hint: 'Enter the client\'s email or pass number.',
     adm_find: 'Find',
     adm_no_card: 'This client has not opened their pass yet. Ask them to open the ADAM gym pass from their profile once.',
     adm_not_found: 'No client found with that email or number.',
-    adm_monthly: 'Monthly visit credits',
+    adm_monthly: 'Monthly plan points',
+    adm_bought: 'Bought points: {n}',
     adm_used: 'Used this month: {n}',
     adm_pass_on: 'Pass is active',
     adm_month: 'Visits this month',
     adm_month_none: 'No visits this month.',
-    adm_visits_n: '{n} visits, {c} credits',
+    adm_visits_n: '{n} visits, {c} points',
     adm_load_fail: 'Could not load. Check admin access and that the network rules are live.'
   }
 };
@@ -241,6 +247,16 @@ function signedText(code, t) { return 'g.' + code + '.' + t.toString(36); }
 /* يوم وشهر بتوقيت UTC، لأن قواعد Firestore تحسبهما من request.time بتوقيت UTC */
 function dayNum(ms) { const d = new Date(ms); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
 function monthNum(ms) { const d = new Date(ms); return d.getUTCFullYear() * 100 + (d.getUTCMonth() + 1); }
+/* نقاط التمرين: نقاط الاشتراك الشهري (لا تُرحَّل) + نقاط مشتراة pts (تنتهي في ptsExp). يُصرف الشهري أولًا. */
+function balanceOf(pd, nowMs) {
+  const month = String(monthNum(nowMs));
+  const monthly = Math.max(0, Number(pd && pd.monthly) || 0);
+  const used = pd && pd.used ? Number(pd.used[month]) || 0 : 0;
+  const monthlyLeft = Math.max(0, monthly - used);
+  const exp = Number(pd && pd.ptsExp) || 0;
+  const pts = (exp && exp < nowMs) ? 0 : Math.max(0, Math.floor(Number(pd && pd.pts) || 0));
+  return { monthly: monthly, used: used, monthlyLeft: monthlyLeft, pts: pts, total: monthlyLeft + pts };
+}
 function shortName(full) {
   const parts = String(full || '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return '';
@@ -485,11 +501,10 @@ async function openCard() {
   try { st = await prepareMember(); } catch (e) { st = { err: 'error' }; }
   if (st.err) { body.innerHTML = '<div class="ag-result info"><p>' + esc(T(st.err)) + '</p></div>'; return; }
 
-  const month = String(monthNum(Date.now()));
-  const monthly = st.pass && Number(st.pass.monthly) > 0 ? Number(st.pass.monthly) : 0;
-  const used = st.pass && st.pass.used ? Number(st.pass.used[month]) || 0 : 0;
+  const bal = balanceOf(st.pass, Date.now());
   const balance = !st.live ? '<p class="ag-note">' + esc(T('pending')) + '</p>'
-    : monthly ? '<div class="ag-bal"><span>' + esc(T('balance')) + '</span><span><b>' + Math.max(0, monthly - used) + '</b> ' + esc(T('of')) + ' ' + monthly + '</span></div>'
+    : (bal.monthly || bal.pts) ? '<div class="ag-bal"><span>' + esc(T('balance')) + '</span><span><b>' + bal.total + '</b> ' + esc(T('credits_word')) + '</span></div>' +
+      '<p class="ag-note">' + esc(T('pts_monthly', { n: bal.monthlyLeft })) + ' · ' + esc(T('pts_bought', { n: bal.pts })) + '</p>'
     : '<p class="ag-note">' + esc(T('no_plan')) + '</p>';
   const visits = !st.live ? '' :
     '<div class="ag-card"><b style="font-size:14px">' + esc(T('my_visits')) + '</b>' +
@@ -621,9 +636,10 @@ async function checkIn(a, body) {
     if (!res) { const v = await verifyPass(pass, pd.pub, now); if (v !== 'ok') res = v; }
     const cost = Math.max(1, Math.round(Number(gym.credits) || 1));
     const month = monthNum(now), day = dayNum(now);
-    const monthly = Number(pd && pd.monthly) || 0;
-    const used = pd && pd.used ? Number(pd.used[String(month)]) || 0 : 0;
-    const leftNow = Math.max(0, monthly - used);
+    const bal = balanceOf(pd, now);
+    const leftNow = bal.total;
+    const fromMonthly = Math.min(cost, bal.monthlyLeft);
+    const fromPts = cost - fromMonthly;
     if (!res) {
       const vref = doc(f.db, 'gymVisits', gym.id + '__' + pass.code + '__' + day);
       const vs = await getDoc(vref);
@@ -634,7 +650,8 @@ async function checkIn(a, body) {
         /* نحفظ الرمز الموقّع والمفتاح العام مع الزيارة، لتتمكن الإدارة لاحقًا من التحقق من كل زيارة */
         b.set(vref, { gymId: gym.id, gymName: gymName(gym), code: pass.code, uid: pd.uid, name: pd.name || '', month: month, day: day, credits: cost, by: myEmail(), at: serverTimestamp(), t: pass.t, sig: pass.sig, pub: pd.pub });
         const upd = { lastVisit: vref.id };
-        upd['used.' + month] = increment(cost);
+        if (fromMonthly > 0) upd['used.' + month] = increment(fromMonthly);
+        if (fromPts > 0) upd.pts = increment(-fromPts);
         b.update(pref, upd);
         try { await b.commit(); } catch (e) { body.innerHTML = resultHtml('bad', '✕', '', T('save_fail')); return 'save_fail'; }
         body.innerHTML = resultHtml('ok', '✓', T('ok_title', { name: pd.name || '' }), T('ok_sub', { c: cost, left: leftNow - cost }));
@@ -719,7 +736,7 @@ function editGym(g) {
     field('ag-nar', T('adm_name_ar'), n.ar) + field('ag-nen', T('adm_name_en'), n.en) +
     field('ag-area', T('adm_area'), g.area) + field('ag-city', T('adm_city'), g.city) +
     '<label class="ag-f"><span>' + esc(T('adm_tier')) + '</span><select id="ag-tier">' + [1, 2, 3].map(function (k) { return '<option value="' + k + '"' + (k === tier ? ' selected' : '') + '>' + esc(T('tier' + k)) + '</option>'; }).join('') + '</select></label>' +
-    field('ag-cr', T('adm_credits'), g.credits || tier, 'number') +
+    field('ag-cr', T('adm_credits'), g.credits || tier * 10, 'number') +
     '<label class="ag-f"><span>' + esc(T('adm_staff')) + '</span><textarea id="ag-staff" rows="3" dir="ltr">' + esc((g.staff || []).join('\n')) + '</textarea></label>' +
     '<label class="ag-chk"><input id="ag-act" type="checkbox"' + (g.active === false ? '' : ' checked') + '> ' + esc(T('adm_active_lbl')) + '</label>' +
     '<p class="ag-msg" id="ag-gmsg"></p>' +
@@ -727,7 +744,7 @@ function editGym(g) {
   const sel = body.querySelector('#ag-tier');
   const cr = body.querySelector('#ag-cr');
   cr.min = '1'; cr.step = '1';
-  sel.addEventListener('change', function () { cr.value = sel.value; });
+  sel.addEventListener('change', function () { cr.value = String(Number(sel.value) * 10); });
   body.querySelector('#ag-gback').addEventListener('click', openAdmin);
   body.querySelector('#ag-gsave').addEventListener('click', async function () {
     const msg = body.querySelector('#ag-gmsg');
@@ -778,7 +795,8 @@ async function findMember() {
     const p = ps.data();
     const used = (p.used && p.used[String(monthNum(Date.now()))]) || 0;
     out.innerHTML = '<div class="ag-li"><span><b>' + esc(p.name || '') + '</b></span><span dir="ltr">' + esc(code) + '</span></div>' +
-      field('ag-mon', T('adm_monthly'), p.monthly == null ? 8 : p.monthly, 'number') +
+      field('ag-mon', T('adm_monthly'), p.monthly == null ? 80 : p.monthly, 'number') +
+      '<p class="ag-note">' + esc(T('adm_bought', { n: balanceOf(p, Date.now()).pts })) + '</p>' +
       '<p class="ag-note">' + esc(T('adm_used', { n: used })) + '</p>' +
       '<label class="ag-chk"><input id="ag-pon" type="checkbox"' + (p.active === false ? '' : ' checked') + '> ' + esc(T('adm_pass_on')) + '</label>' +
       '<p class="ag-msg" id="ag-mmsg"></p><button type="button" class="ag-btn pri" id="ag-msave">' + esc(T('adm_save')) + '</button>';
@@ -860,7 +878,7 @@ function init() {
 window.ADAM_GYM = {
   openCard: openCard, openDesk: openDesk, openAdmin: openAdmin, checkIn: checkIn, close: close,
   /* للاختبار */
-  _t: { parsePass: parsePass, verifyPass: verifyPass, sign: sign, makeKeys: makeKeys, passUrl: passUrl, windowOf: windowOf, newCode: newCode, validCode: validCode, dayNum: dayNum, monthNum: monthNum, shortName: shortName }
+  _t: { balanceOf: balanceOf, parsePass: parsePass, verifyPass: verifyPass, sign: sign, makeKeys: makeKeys, passUrl: passUrl, windowOf: windowOf, newCode: newCode, validCode: validCode, dayNum: dayNum, monthNum: monthNum, shortName: shortName }
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
