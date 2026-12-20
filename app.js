@@ -1,13 +1,13 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
-import { intakeBits } from './client-intake.js?v=3';
+import { intakeBits } from './client-intake.js?v=4';
 import { companyCategoryName, safeHttps } from './company-store.js?v=8';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
@@ -7411,6 +7411,7 @@ const obPhoneCode = document.getElementById('ob-phone-code');
 const obGoal = document.getElementById('ob-goal');
 const obFocusChips = document.getElementById('ob-focus-chips');
 const obWorkNature = document.getElementById('ob-work-nature');
+const obActivityRows = document.getElementById('ob-activity-rows');
 const obWorkNatureRows = document.getElementById('ob-work-nature-rows');
 const obTrainingDays = document.getElementById('ob-training-days');
 const obTrainingDaysRows = document.getElementById('ob-training-days-rows');
@@ -13837,6 +13838,132 @@ function piImg(name, cls) {
 }
 function piTag(name, cls) {
   return '<img class="' + (cls || 'ui-icon') + ' pi-img" src="' + (window.__PI_BASE || '') + 'icons-t/' + name + '.webp" alt="" aria-hidden="true" decoding="async">';
+}
+
+/* ============================================================
+   صور آدم في الـonboarding — كل مربع صورة آدم مش أيقونة رمزية
+   الملفات في adam-onb/ ومحدش بيلمس icons-t/ (المكتبة الطبية بتستخدمها)
+   ============================================================ */
+const ONB_ART = {
+  cond: {
+    diabetes_t1: 'cond-diabetes_t1', diabetes_t2: 'cond-diabetes_t2', hypertension: 'cond-hypertension',
+    heart: 'cond-heart', asthma: 'cond-asthma', thyroid: 'cond-thyroid', anemia: 'cond-anemia',
+    kidney: 'cond-kidney', liver: 'cond-liver', disc: 'cond-disc', arthritis: 'cond-arthritis',
+    osteoporosis: 'cond-osteoporosis', ibs: 'cond-ibs', gout: 'cond-gout', epilepsy: 'cond-epilepsy',
+    chest_pain: 'cond-chest_pain', faint_dizzy: 'cond-faint_dizzy', supervised: 'cond-supervised',
+    obesity: 'cond-obesity', eating: 'cond-eating', postpartum: 'cond-postpartum', pcos: 'cond-pcos'
+  },
+  act: {
+    sedentary: 'act-sedentary', light: 'act-light', moderate: 'act-moderate',
+    active: 'act-active', very_active: 'act-very_active'
+  },
+  sleep: { solid: 'sleep-solid', broken: 'sleep-broken', short: 'sleep-short', shifts: 'sleep-shifts' },
+  /* عدد ساعات النوم: من أقل من ٥ لآخر من ٩ */
+  sleepHours: {
+    lt5: 'hours-lt5', '5_6': 'hours-5_6', '6_7': 'hours-6_7',
+    '7_8': 'hours-7_8', '8_9': 'hours-8_9', gt9: 'hours-gt9'
+  },
+  /* على كام مرة بيتقطع النوم */
+  sleepBlocks: { '1': 'blocks-1', '2': 'blocks-2', '3plus': 'blocks-3plus' },
+  work: { desk: 'work-desk', physical: 'work-physical', shift: 'work-shift', student: 'work-student', other: 'work-other' },
+  body: { ecto: 'body-ecto', meso: 'body-meso', endo: 'body-endo' },
+  /* أطباق فيها أكل حقيقي — من فوق على ترابيزة غامقة */
+  meals: { '1': 'meal-1', '2': 'meal-2', '3': 'meal-3', '4': 'meal-4', '5': 'meal-5', '6': 'meal-6' },
+  /* مكان التمرين */
+  place: { gym: 'place-gym', home: 'place-home', outdoor: 'place-outdoor', multi: 'place-multi' },
+  /* مستوى الخبرة */
+  level: { beginner: 'level-beginner', intermediate: 'level-intermediate', advanced: 'level-advanced' },
+  /* طريقة التواصل */
+  contact: { whatsapp: 'contact-whatsapp', call: 'contact-call', app: 'contact-app' },
+  /* صور صغيرة جنب حقول مش اختيارات */
+  field: { mealtime: 'mealtime', foodLike: 'food-like', foodDislike: 'food-dislike' }
+};
+
+/* صورة آدم الصغيرة جنب حقل مش اختيارات (مواعيد الأكل، الأطعمة) */
+function mountFieldArt() {
+  document.querySelectorAll('[data-onb-field]').forEach(function (slot) {
+    if (slot.dataset.onbDone === '1') return;
+    var key = slot.getAttribute('data-onb-field');
+    var name = ONB_ART.field && ONB_ART.field[key];
+    if (!name) return;
+    slot.dataset.onbDone = '1';
+    var img = new Image();
+    img.className = 'field-art';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onload = function () { slot.classList.add('has-art'); };
+    img.onerror = function () { slot.remove(); };
+    img.src = onbArtUrl(name);
+    slot.appendChild(img);
+  });
+}
+
+function onbArtUrl(name) {
+  return (window.__PI_BASE || '') + 'adam-onb/' + name + '.webp';
+}
+
+function onbTag(name) {
+  return '<img class="onb-art" src="' + onbArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+}
+
+/* أعمدة الصف: أكتر عمود بيخلّي آخر صف أكبر — عشان مفيش مربع لوحده في الآخر */
+/* بنقيس عرض الحاوية نفسها مش الشاشة، عشان الشكل يفضل صح جوه أي عمود أو كارت */
+function onbMaxCols(width) {
+  const w = width || 360;
+  if (w < 430) return 4;
+  if (w < 640) return 5;
+  if (w < 900) return 6;
+  return 8;
+}
+
+function onbCols(n, width) {
+  if (!n || n < 2) return 1;
+  const maxc = Math.min(onbMaxCols(width), n);
+  let best = 1;
+  let bestScore = -1;
+  for (let c = 2; c <= maxc; c++) {
+    const last = n % c === 0 ? c : n % c;
+    if (last > bestScore) { bestScore = last; best = c; }
+  }
+  return best;
+}
+
+/* بيحوّل أي حاوية لمربعات متساوية متوسّطة */
+function applyOnbGrid(el, n) {
+  if (!el) return;
+  el.classList.add('onb-grid');
+  const width = el.clientWidth || (el.parentElement && el.parentElement.clientWidth) || 360;
+  el.style.setProperty('--onb-cols', String(onbCols(n, width)));
+}
+
+/* الشبكة بتتحسب كل رندر، ودي بتعيد الحساب لو الشاشة اتلفّت */
+let onbResizeTimer = 0;
+window.addEventListener('resize', function () {
+  clearTimeout(onbResizeTimer);
+  onbResizeTimer = setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.onb-grid'), function (el) {
+      applyOnbGrid(el, el.children.length);
+    });
+  }, 150);
+});
+
+/* شعارات البراند الأصلية — من adam-icons.js بدل أيقونات icons-t */
+function brandIconEl(key) {
+  const glyph = (window.ADAM_ICONS || {})[key];
+  if (!glyph) return iconSvg(SOURCE_ICONS[key] || 'sparkle', 'ui-icon');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.7');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('class', 'onb-brand');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = glyph;
+  return svg;
 }
 /* رسومات شخصية ADAM (adam-icons/*.webp) لمربعات وكروت الرئيسية، ولها الأولوية على icons/ */
 const UI_ADAM_CHAR = {profile:'profile',store:'store',consult:'consult',chat:'chat',activity:'activity',classes:'classes',progress:'progress',team:'team',clients:'team',injury:'injury',medlib:'medlib',calc:'calc',card:'card',training:'training',nutrition:'food',water:'water',rehab:'physio',gear:'gear',chart:'chart',trophy:'trophy',target:'target',run:'run',joint:'joint',pulse:'pulse',salad:'salad',bowl:'bowl'};
@@ -25196,7 +25323,7 @@ function refreshAll() {
   if (!clearanceScreen.classList.contains('hidden') && clearanceRows.length) renderClearanceList();
   if (!providersScreen.classList.contains('hidden')) { fillSpecialtySelect(); loadProviders(); }
   if (!providerHomeScreen.classList.contains('hidden') && currentProviderData) showProviderHome(currentProviderData);
-  if (!onboardingScreen.classList.contains('hidden')) { fillGenderSelect(); fillDobSelects(); fillActivitySelect(); fillSportSelect(obSport, true); fillGoalSelect(); renderGenderRows(); renderActivityTiles(); renderSportGroupDial(); renderSportRows(); renderGoalTiles(); renderFocusChips(); fillWorkNatureSelect(); renderWorkNatureRows(); fillTrainingDaysSelect(); renderTrainingDaysRows(); renderScheduleRows(); renderChosenSports(); renderSourceRow(); fillSleepQualitySelect(); fillSleepExtraSelects(); applyOnboardingMode(); fillMealsPerDaySelect(); renderMealsPerDayRows(); }
+  if (!onboardingScreen.classList.contains('hidden')) { fillGenderSelect(); fillDobSelects(); fillActivitySelect(); fillSportSelect(obSport, true); fillGoalSelect(); renderGenderRows(); renderActivityTiles(); renderSportGroupDial(); renderSportRows(); renderGoalTiles(); renderFocusChips(); fillWorkNatureSelect(); renderWorkNatureRows(); fillTrainingDaysSelect(); renderTrainingDaysRows(); renderScheduleRows(); renderChosenSports(); renderSourceRow(); fillSleepQualitySelect(); fillSleepExtraSelects(); applyOnboardingMode(); fillMealsPerDaySelect(); renderMealsPerDayRows(); mountFieldArt(); }
   if (!teamScreen.classList.contains('hidden')) loadTeamPicker(selectedTeam);
   if (!injuryScreen.classList.contains('hidden')) { refreshHotspots(); loadInjuryHistory(); }
   if (!teamViewScreen.classList.contains('hidden')) loadTeamView();
@@ -27468,7 +27595,7 @@ document.getElementById('signup-btn').addEventListener('click', async function (
 
 const CHECK_ICON = '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 12 9 17 20 6"></polyline></svg>';
 
-function renderChoiceRows(container, keys, iconMap, labelFn, currentValue, onPick) {
+function renderChoiceRows(container, keys, iconMap, labelFn, currentValue, onPick, opts) {
   if (!container) return;
   container.innerHTML = '';
   keys.forEach(function (key) {
@@ -27501,6 +27628,9 @@ function renderChoiceRows(container, keys, iconMap, labelFn, currentValue, onPic
     });
     container.appendChild(row);
   });
+
+  /* opts.grid: نفس القايمة بشكل مربعات آدم المتساوية */
+  if (opts && opts.grid) applyOnbGrid(container, keys.length);
 }
 
 /* دائرة اختيار — بنفس فكرة دائرة أيام الأسبوع: حلقة من أيقونات دائرية
@@ -27594,11 +27724,11 @@ function fillGenderSelect() {
 const WORK_NATURE_KEYS = ['desk', 'physical', 'shift', 'student', 'other'];
 
 const WORK_NATURE_ICONS = {
-  desk: piTag('briefcase'),
-  physical: piTag('work-nature-physical'),
-  shift: piTag('sleep-shifts'),
-  student: piTag('graduate-education'),
-  other: piTag('more')
+  desk: onbTag(ONB_ART.work.desk),
+  physical: onbTag(ONB_ART.work.physical),
+  shift: onbTag(ONB_ART.work.shift),
+  student: onbTag(ONB_ART.work.student),
+  other: onbTag(ONB_ART.work.other)
 };
 
 function workNatureName(key) {
@@ -27609,7 +27739,7 @@ function renderWorkNatureRows() {
   renderChoiceRows(obWorkNatureRows, WORK_NATURE_KEYS, WORK_NATURE_ICONS, workNatureName, obWorkNature.value, function (key) {
     obWorkNature.value = key;
     renderWorkNatureRows();
-  });
+  }, { grid: true });
 }
 
 function fillWorkNatureSelect() {
@@ -27644,8 +27774,9 @@ const TRAINING_DAYS_ICONS = TRAINING_DAYS_KEYS.reduce(function (map, key) {
   return map;
 }, {});
 
+/* أطباق فيها أكل حقيقي بدل الرقم — والرقم باقي fallback لو الصورة مش موجودة */
 const MEALS_PER_DAY_ICONS = MEALS_PER_DAY_KEYS.reduce(function (map, key) {
-  map[key] = numChoiceIcon(key);
+  map[key] = ONB_ART.meals[key] ? onbTag(ONB_ART.meals[key]) : numChoiceIcon(key);
   return map;
 }, {});
 
@@ -27656,10 +27787,10 @@ const MEALS_PER_DAY_ICONS = MEALS_PER_DAY_KEYS.reduce(function (map, key) {
 const SLEEP_QUALITY_KEYS = ['solid', 'broken', 'short', 'shifts'];
 
 const SLEEP_QUALITY_ICONS = {
-  solid:  'sleep_solid',
-  broken: 'sleep_broken',
-  short:  'sleep_short',
-  shifts: 'sleep_shifts'
+  solid:  onbTag(ONB_ART.sleep.solid),
+  broken: onbTag(ONB_ART.sleep.broken),
+  short:  onbTag(ONB_ART.sleep.short),
+  shifts: onbTag(ONB_ART.sleep.shifts)
 };
 
 /*
@@ -27676,22 +27807,27 @@ function sleepBlocksName(key) { return t('sleep_b_' + key); }
 function renderSleepHoursRows() {
   if (!obSleepHoursRows) return;
   const icons = {};
-  SLEEP_HOURS_KEYS.forEach(function (k) { icons[k] = 'sleep_short'; });
+  SLEEP_HOURS_KEYS.forEach(function (k) {
+    icons[k] = ONB_ART.sleepHours[k] ? onbTag(ONB_ART.sleepHours[k]) : piTag('sleep_short');
+  });
   renderChoiceRows(obSleepHoursRows, SLEEP_HOURS_KEYS, icons, sleepHoursName, obSleepHours.value, function (key) {
     obSleepHours.value = key;
     renderSleepHoursRows();
     updateObProgress();
-  });
+  }, { grid: true });
 }
 
 function renderSleepBlocksRows() {
   if (!obSleepBlocksRows) return;
-  const icons = { '1': 'sleep_solid', '2': 'sleep_broken', '3plus': 'sleep_shifts' };
+  const icons = {};
+  SLEEP_BLOCKS_KEYS.forEach(function (k) {
+    icons[k] = ONB_ART.sleepBlocks[k] ? onbTag(ONB_ART.sleepBlocks[k]) : piTag('sleep_broken');
+  });
   renderChoiceRows(obSleepBlocksRows, SLEEP_BLOCKS_KEYS, icons, sleepBlocksName, obSleepBlocks.value, function (key) {
     obSleepBlocks.value = key;
     renderSleepBlocksRows();
     updateObProgress();
-  });
+  }, { grid: true });
 }
 
 function fillSleepExtraSelects() {
@@ -27723,7 +27859,7 @@ function renderSleepQualityRows() {
     obSleepQuality.value = key;
     renderSleepQualityRows();
     updateObProgress();
-  });
+  }, { grid: true });
 }
 
 function fillSleepQualitySelect() {
@@ -27780,7 +27916,7 @@ function renderMealsPerDayRows() {
   renderChoiceRows(obMealsPerDayRows, MEALS_PER_DAY_KEYS, MEALS_PER_DAY_ICONS, mealsPerDayName, obMealsPerDay.value, function (key) {
     obMealsPerDay.value = key;
     renderMealsPerDayRows();
-  });
+  }, { grid: true });
 }
 
 function fillMealsPerDaySelect() {
@@ -27863,11 +27999,11 @@ function calcAge(day, month, year) {
 const ACTIVITY_LEVELS = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 
 const ACTIVITY_ICONS = {
-  sedentary: piTag('bed'),
-  light: piTag('walk'),
-  moderate: piTag('run-2'),
-  active: piTag('run'),
-  very_active: piTag('energy-bolt')
+  sedentary: onbTag(ONB_ART.act.sedentary),
+  light: onbTag(ONB_ART.act.light),
+  moderate: onbTag(ONB_ART.act.moderate),
+  active: onbTag(ONB_ART.act.active),
+  very_active: onbTag(ONB_ART.act.very_active)
 };
 
 function activityName(key) {
@@ -27875,10 +28011,10 @@ function activityName(key) {
 }
 
 function renderActivityTiles() {
-  renderChoiceDial('activity-ring', 'activity-center', ACTIVITY_LEVELS, ACTIVITY_ICONS, activityName, obActivity.value, t('pick_activity'), function (key) {
+  renderChoiceRows(obActivityRows, ACTIVITY_LEVELS, ACTIVITY_ICONS, activityName, obActivity.value, function (key) {
     obActivity.value = key;
     renderActivityTiles();
-  });
+  }, { grid: true });
 }
 
 function fillActivitySelect() {
@@ -28490,7 +28626,10 @@ function renderBodyTypes() {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'body-type' + (active ? ' active' : '');
-    card.innerHTML = bodyTypeArt(type.w, active)
+    const art = ONB_ART.body[type.id];
+    card.innerHTML = (art
+        ? '<img class="body-art" src="' + onbArtUrl(art) + '" alt="" loading="lazy" decoding="async">'
+        : bodyTypeArt(type.w, active))
       + '<span class="body-type-name">' + t(type.labelKey) + '</span>'
       + '<span class="body-type-note">' + t(type.noteKey) + '</span>';
     card.addEventListener('click', function () {
@@ -28650,7 +28789,7 @@ function obCheckStep(n) {
   }
   if (n === 4 && (!obActivity.value || !obGoal.value)) {
     msg('ob_step_need_sport');
-    scrollToFirstMissing([[obActivity.value, document.getElementById('activity-dial')], [obGoal.value, document.getElementById('goal-ring')]]);
+    scrollToFirstMissing([[obActivity.value, document.getElementById('ob-activity-rows')], [obGoal.value, document.getElementById('goal-ring')]]);
     return false;
   }
   onboardingMessage.textContent = '';
@@ -28717,7 +28856,7 @@ function prefillOnboarding(data) {
   const srcOther = document.getElementById('ob-source-other');
   if (srcOther) srcOther.value = (data && data.heardFromNote) || '';
   renderSourceRow();
-  loadReferrerOptions().then(renderReferrerRow);
+  loadReferrerChosen(obReferrer).then(renderReferrerRow);
   obDobDay.value = (data && data.dob && data.dob.day) || '';
   obDobMonth.value = (data && data.dob && data.dob.month) || '';
   obDobYear.value = (data && data.dob && data.dob.year) || '';
@@ -28786,6 +28925,7 @@ function prefillOnboarding(data) {
   obPainNote.classList.toggle('hidden', !obPainFlag.checked);
 
   resetObPhoto(data && data.photo);
+  mountFieldArt();
 
   onboardingMessage.textContent = '';
 }
@@ -28875,7 +29015,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       [dobDay && dobMonth && dobYear, obDobDay],
       [weight, obWeight],
       [height, obHeight],
-      [activity, document.getElementById('activity-dial')],
+      [activity, document.getElementById('ob-activity-rows')],
       [goal, document.getElementById('goal-ring')]
     ]);
     return;
@@ -29130,8 +29270,19 @@ const HEALTH_ICON_KEYS = {
 };
 
 /* بنستعمل المفتاح لو عرفناه، وإلا بنرجع لأيقونة عامة */
-function healthIconEl(item, cls) {
+function healthIconEl(item, cls, photo) {
   const key = (item && (item.key || item.id)) || '';
+  /* photo=true في الـonboarding بس: صورة آدم مكان أيقونة الحالة */
+  if (photo && ONB_ART.cond[key]) {
+    const img = document.createElement('img');
+    img.className = 'onb-art';
+    img.src = onbArtUrl(ONB_ART.cond[key]);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
+  }
   return iconSvg(HEALTH_ICON_KEYS[key] || 'pulse', cls || 'ui-icon');
 }
 
@@ -29171,7 +29322,7 @@ function renderHealthChips() {
 
     const icon = document.createElement('span');
     icon.className = 'hc-icon';
-    icon.appendChild(healthIconEl(Object.assign({ key: key }, item)));
+    icon.appendChild(healthIconEl(Object.assign({ key: key }, item), 'ui-icon', true));
     chip.appendChild(icon);
 
     const label = document.createElement('span');
@@ -29188,6 +29339,8 @@ function renderHealthChips() {
 
     box.appendChild(chip);
   });
+
+  applyOnbGrid(box, box.children.length);
 }
 
 function renderPregnancyBox() {
@@ -29656,7 +29809,7 @@ const SOURCE_ICONS = {
   tiktok:    'tiktok',
   whatsapp:  'whatsapp',
   youtube:   'youtube',
-  google:    'search',
+  google:    'google',
   friend:    'friend',
   gym:       'training',
   other:     'sparkle'
@@ -29676,14 +29829,13 @@ function renderSourceRow() {
   SOURCE_KEYS.forEach(function (key) {
     const chip = document.createElement('button');
     chip.type = 'button';
-    chip.className = 'src-chip' + (obSource === key ? ' selected' : '');
+    chip.className = 'onb-tile' + (obSource === key ? ' active' : '');
     chip.setAttribute('data-key', key);
-    const icon = document.createElement('span');
-    icon.className = 'src-chip-icon';
-    icon.appendChild(iconSvg(SOURCE_ICONS[key] || 'sparkle', 'ui-icon'));
+    /* الشعار الرسمي بلونه — من غير حلقة ليموني */
+    chip.appendChild(brandIconEl(key));
     const label = document.createElement('span');
+    label.className = 'onb-name';
     label.textContent = sourceName(key);
-    chip.appendChild(icon);
     chip.appendChild(label);
     chip.addEventListener('click', function () {
       obSource = (obSource === key) ? '' : key;
@@ -29692,21 +29844,87 @@ function renderSourceRow() {
     });
     row.appendChild(chip);
   });
+  applyOnbGrid(row, SOURCE_KEYS.length);
   if (other) other.classList.toggle('hidden', obSource !== 'other');
 }
 
 let obReferrer = '';
 let refProviders = [];
+let refChosen = null;
+let refSearchSeq = 0;
 
-async function loadReferrerOptions() {
-  if (refProviders.length) return refProviders;
+/*
+ * «من رشّح لك» — بحث بالاسم بدل تحميل كل المتخصصين.
+ * بنقرا الكارت العام (providerPublic) بس: هو اللي فيه الاسم والصورة
+ * والتخصصات، ومقروء لغير المسجلين، ومفهوش أي بيانات دفع.
+ * النتيجة: متخصصين حقيقيين بس (لهم اسم وتخصص)، ومن غير تكرار.
+ */
+function refProviderFromDoc(item) {
+  return Object.assign({ email: item.id }, item.data());
+}
+
+function refIsReal(p) {
+  if (!p || !p.name) return false;
+  if (!providerSpecialties(p).length) return false;
+  try { if (hideTestProviderFromMe(p)) return false; } catch (e) { /* تجاهل */ }
+  return true;
+}
+
+function refDedupe(list) {
+  const seen = {};
+  const out = [];
+  list.forEach(function (p) {
+    let key = '';
+    try { key = mailBase(p.email || ''); } catch (e) { key = String(p.email || '').toLowerCase(); }
+    if (!key) key = String(p.name || '').toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push(p);
+  });
+  return out;
+}
+
+async function searchReferrerProviders(term) {
+  const q = String(term || '').trim();
+  if (q.length < 2) return [];
+  let list = [];
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
-    refProviders = snapshot.docs.map(providerFromDoc).filter(function (p) { return !hideTestProviderFromMe(p); });
+    const snapshot = await getDocs(query(
+      collection(db, 'providerPublic'),
+      where('name', '>=', q),
+      where('name', '<=', q + '\uf8ff'),
+      orderBy('name'),
+      limit(8)
+    ));
+    list = snapshot.docs.map(refProviderFromDoc);
   } catch (error) {
-    refProviders = [];
+    list = [];
   }
-  return refProviders;
+  /* لو البحث الحرفي ملقاش حاجة (حالة الأحرف)، دورة واحدة على الكارت العام
+     كله — صغير بطبيعته — بمقارنة مش بتفرّق بين الكابيتال والسمول */
+  if (!list.length) {
+    try {
+      const snapshot = await getDocs(query(collection(db, 'providerPublic'), limit(100)));
+      const low = q.toLowerCase();
+      list = snapshot.docs.map(refProviderFromDoc).filter(function (p) {
+        return String(p.name || '').toLowerCase().indexOf(low) !== -1;
+      });
+    } catch (error) {
+      list = [];
+    }
+  }
+  return refDedupe(list.filter(refIsReal)).slice(0, 8);
+}
+
+/* المتخصص اللي اترشّح قبل كده: بنجيب كارت واحد بالـid بدل ما نحمّل الكل */
+async function loadReferrerChosen(email) {
+  if (!email) { refChosen = null; return; }
+  try {
+    const snap = await getDoc(doc(db, 'providerPublic', email));
+    refChosen = snap.exists() ? Object.assign({ email: snap.id }, snap.data()) : { email: email, name: email };
+  } catch (error) {
+    refChosen = { email: email, name: email };
+  }
 }
 
 function renderReferrerRow() {
@@ -29715,38 +29933,61 @@ function renderReferrerRow() {
   const search = document.getElementById('ob-ref-search');
   if (!row || !picked) return;
 
-  const term = ((search && search.value) || '').trim().toLowerCase();
+  const term = ((search && search.value) || '').trim();
   row.innerHTML = '';
 
-  const matches = refProviders.filter(function (provider) {
-    if (!term) return true;
-    return String(provider.name || '').toLowerCase().indexOf(term) !== -1;
-  }).slice(0, 12);
+  const matches = term.length < 2 ? [] : refProviders;
 
-  matches.forEach(function (provider) {
+  /* الأسماء الأولى بتتكرر (محمد / محمد) — لو اتكرر الاسم المختصر بنضيف
+     الجزء التاني عشان الاختيار يبان مين مين */
+  const baseLabels = matches.map(function (p) { return providerShortName(p); });
+  const labelCount = {};
+  baseLabels.forEach(function (l) { labelCount[l] = (labelCount[l] || 0) + 1; });
+
+  matches.forEach(function (provider, idx) {
     const pick = document.createElement('button');
     pick.type = 'button';
     pick.className = 'avatar-pick ref-pick' + (obReferrer === provider.email ? ' selected' : '');
     pick.appendChild(providerAvatar(provider));
     const name = document.createElement('span');
     name.className = 'ap-name';
-    name.textContent = providerShortName(provider);
+    let label = baseLabels[idx];
+    if (labelCount[label] > 1) {
+      const parts = nameParts(provider && provider.name);
+      label = parts.slice(0, 2).join(' ') || label;
+    }
+    name.textContent = label;
     pick.appendChild(name);
     pick.addEventListener('click', function () {
       const key = provider.email || provider.id || '';
       obReferrer = (obReferrer === key) ? '' : key;
+      refChosen = obReferrer ? provider : null;
       renderReferrerRow();
     });
     row.appendChild(pick);
   });
 
-  const chosen = refProviders.filter(function (p) { return p.email === obReferrer; })[0];
+  const chosen = refProviders.filter(function (p) { return p.email === obReferrer; })[0]
+    || (refChosen && refChosen.email === obReferrer ? refChosen : null);
   picked.classList.toggle('hidden', !chosen);
   picked.textContent = chosen ? fill('ob_ref_picked', { name: chosen.name || chosen.email }) : '';
 }
 
 const obRefSearch = document.getElementById('ob-ref-search');
-if (obRefSearch) obRefSearch.addEventListener('input', renderReferrerRow);
+let refSearchTimer = 0;
+if (obRefSearch) {
+  obRefSearch.addEventListener('input', function () {
+    clearTimeout(refSearchTimer);
+    const seq = ++refSearchSeq;
+    refSearchTimer = setTimeout(function () {
+      searchReferrerProviders(obRefSearch.value).then(function (list) {
+        if (seq !== refSearchSeq) return;   /* رد قديم اتأخر — منكتبوش فوق الأحدث */
+        refProviders = list;
+        renderReferrerRow();
+      });
+    }, 250);
+  });
+}
 
 
 /* ---------- شاشة المدرب: كارت الحالة والبوابة الطبية ---------- */

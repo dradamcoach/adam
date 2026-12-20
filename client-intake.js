@@ -124,6 +124,24 @@ export function intakeBits(data, l) {
   return out;
 }
 
+/* صور آدم في الاستبيان — نفس مجلد adam-onb/ ونفس منطق app.js */
+const CI_ART = {
+  place: { gym: 'place-gym', home: 'place-home', outdoor: 'place-outdoor', mixed: 'place-multi' },
+  level: { beginner: 'level-beginner', intermediate: 'level-intermediate', advanced: 'level-advanced' },
+  contact: { whatsapp: 'contact-whatsapp', call: 'contact-call', app: 'contact-app' }
+};
+
+function ciArtUrl(name) {
+  return (window.__PI_BASE || '') + 'adam-onb/' + name + '.webp';
+}
+
+function ciArt(group, key) {
+  const m = CI_ART[group];
+  const name = m && m[key];
+  if (!name) return '';
+  return '<img class="ci-art" src="' + ciArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+}
+
 const st = { place: '', equip: '', level: '', contact: '', safety: {}, meds: '', emerg: '', msg: '', busy: false, done: false, waitDoctor: false };
 let root = null;
 let me = '';
@@ -137,9 +155,14 @@ function readInputs() {
 }
 
 function opts(group, keys, prefix, cur) {
-  return '<div class="ci-opts" role="group">' + keys.map(function (k) {
+  const hasArt = !!CI_ART[group];
+  return '<div class="ci-opts" role="group"' + (hasArt ? ' data-ci-n="' + keys.length + '"' : '') + '>' + keys.map(function (k) {
     const on = cur === k;
-    return '<button type="button" class="ci-opt' + (on ? ' on' : '') + '" data-ci-group="' + group + '" data-val="' + k + '" aria-pressed="' + on + '">' + esc(T(prefix + k)) + '</button>';
+    const img = ciArt(group, k);
+    const inner = img
+      ? img + '<span class="ci-opt-label">' + esc(T(prefix + k)) + '</span>'
+      : esc(T(prefix + k));
+    return '<button type="button" class="ci-opt' + (img ? ' ci-opt-art' : '') + (on ? ' on' : '') + '" data-ci-group="' + group + '" data-val="' + k + '" aria-pressed="' + on + '">' + inner + '</button>';
   }).join('') + '</div>';
 }
 

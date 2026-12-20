@@ -82,6 +82,8 @@ const TX = {
     have_account: 'لدي حساب بالفعل، تسجيل الدخول',
     browse: 'تصفح الموقع أولًا',
     need_fields: 'أكمل الحقول المطلوبة',
+    need_choice: 'اختر أحد الخيارات للمتابعة',
+    back_home: 'الرجوع للرئيسية',
     bad_email: 'اكتب بريدًا إلكترونيًا صحيحًا',
     failed: 'تعذّر إرسال الطلب، حاول مرة أخرى.',
     done_h: 'وصل طلبك',
@@ -152,6 +154,8 @@ const TX = {
     have_account: 'I already have an account, log in',
     browse: 'Browse the site first',
     need_fields: 'Fill in the required fields',
+    need_choice: 'Choose an option to continue',
+    back_home: 'Back to home',
     bad_email: 'Enter a valid email',
     failed: 'Could not send the request, please try again.',
     done_h: 'Request received',
@@ -329,7 +333,9 @@ function render() {
   root.innerHTML =
     '<div class="at-panel" role="dialog" aria-modal="true" aria-labelledby="at-title">' +
       '<div class="at-top">' +
-        (st.step !== 'role' && !done ? '<button type="button" class="at-back" data-at-act="back" aria-label="' + esc(T('back')) + '">' + svg(ICONS.back) + '</button>' : '<span class="at-back-space"></span>') +
+        (st.step === 'role' && !done
+          ? '<button type="button" class="at-back" data-at-act="backhome" aria-label="' + esc(T('back_home')) + '">' + svg(ICONS.back) + '</button>'
+          : (st.step !== 'role' && !done ? '<button type="button" class="at-back" data-at-act="back" aria-label="' + esc(T('back')) + '">' + svg(ICONS.back) + '</button>' : '<span class="at-back-space"></span>')) +
         (done || info.m < 2 ? '<span></span>' : '<span class="at-stepno">' + esc(T('step', { n: info.n, m: info.m })) + '</span>') +
         '<button type="button" class="at-lang" data-at-act="lang">' + esc(T('lang')) + '</button>' +
       '</div>' +
@@ -337,7 +343,7 @@ function render() {
       '<div class="at-body" id="at-title-wrap"><span class="at-kicker">' + esc(T('kicker')) + '</span>' + body().replace('<h1 class="at-h1" id="at-title">', '<h1 class="at-h1" id="at-title">') + '</div>' +
       '<div class="at-foot">' +
         '<p class="at-msg" aria-live="polite">' + esc(st.msg) + '</p>' +
-        '<button type="button" class="at-btn" data-at-act="next"' + (canNext() && !st.busy ? '' : ' disabled') + '>' + esc(nextLabel) + '</button>' +
+        '<button type="button" class="at-btn" data-at-act="next"' + (st.busy ? ' disabled' : (canNext() ? '' : ' aria-disabled="true"')) + '>' + esc(nextLabel) + '</button>' +
         (st.step === 'role' ? '<button type="button" class="at-link" data-at-act="login">' + esc(T('have_account')) + '</button>' +
           '<button type="button" class="at-link at-link-quiet" data-at-act="browse">' + esc(T('browse')) + '</button>' : '') +
       '</div>' +
@@ -463,6 +469,7 @@ function onClick(e) {
     return;
   }
   if (a === 'login') { markSeen('login'); close(); clickIfExists(['hero2-login-btn', 'welcome-login-btn']); return; }
+  if (a === 'backhome') { close(); return; }
   if (a === 'browse') { markSeen('browse'); close(); return; }
   if (a === 'back') {
     if (st.step === 'details') { readForm(); st.step = 'form'; }
@@ -473,7 +480,9 @@ function onClick(e) {
     return;
   }
   if (a === 'next') {
-    if (st.busy || !canNext()) return;
+    if (st.busy) return;
+    /* مفيش اختيار؟ نفس الرسالة اللي التدفق بيستخدمها في الحقول الناقصة */
+    if (!canNext()) { st.msg = T('need_choice'); render(); return; }
     if (st.step === 'role') {
       if (st.role === 'client') { markSeen('client'); close(); clickIfExists(['hero2-start-btn', 'welcome-start-btn']); return; }
       st.step = st.role === 'specialist' ? 'spec' : 'comp';
