@@ -30915,6 +30915,117 @@ function openChatThread(email, returnScreen, name) {
    هو بتاع مين قبل ما يرد — فحد تاني ما يقدرش يستهلك الحصة
    ============================================================ */
 
+/* ============================================================
+   موافقة صريحة قبل إرسال أي بيانات إلى Gemini (قاعدة أبل 5.1.2(i)
+   وسياسة الخصوصية). تُطلب مرة واحدة لكل حساب على كل جهاز.
+   الرفض يوقف الإرسال فقط، ولا يغيّر أي شيء آخر.
+   ============================================================ */
+const AI_CONSENT_PREFIX = 'adam-ai-consent-v1:';
+let aiConsentDeclinedThisVisit = false;
+let aiConsentOpen = null;
+
+function aiConsentKey() {
+  const u = auth && auth.currentUser;
+  return AI_CONSENT_PREFIX + ((u && (u.email || u.uid)) || 'guest');
+}
+
+function aiConsentGiven() {
+  try { return localStorage.getItem(aiConsentKey()) === 'yes'; } catch (e) { return false; }
+}
+
+function aiConsentTexts() {
+  const ar = lang !== 'en';
+  return ar ? {
+    title: 'استخدام الذكاء الاصطناعي',
+    body: 'بعض أدوات ADAM تستعين بنموذج Gemini من Google. قبل أن نرسل إليه أي بيانات نحتاج موافقتك:',
+    items: [
+      'المساعد في المحادثة: نص رسالتك واسمك الأول وهدفك ورياضتك وأيام تمرينك.',
+      'قراءة ورقة InBody وتحليلها: صورة الورقة والأرقام مع العمر والجنس والهدف، دون الاسم أو البريد.',
+      'مستشار البرامج للمتخصص: بيانات العميل الصحية والتدريبية، دون اسم أو بريد أو هاتف أو صورة.'
+    ],
+    note: 'لا نرسل بيانات الساعة وتطبيقات الصحة، والاقتراحات يراجعها فريقك. يمكنك إيقاف المساعد في أي وقت من ملفك.',
+    privacy: 'التفاصيل في سياسة الخصوصية',
+    yes: 'أوافق',
+    no: 'ليس الآن'
+  } : {
+    title: 'Using AI',
+    body: 'Some ADAM tools use Google’s Gemini model. Before we send it any data, we need your permission:',
+    items: [
+      'Chat assistant: your message text, first name, goal, sport and training days.',
+      'InBody sheet reading and analysis: the sheet photo and numbers with age, sex and goal, without name or email.',
+      'Specialist program advisor: the client’s health and training data, without name, email, phone or photo.'
+    ],
+    note: 'We never send watch or health-app data, and your team reviews every suggestion. You can turn the assistant off any time in your profile.',
+    privacy: 'Details in the privacy policy',
+    yes: 'I agree',
+    no: 'Not now'
+  };
+}
+
+/* يرجّع true إذا وافق المستخدم (الآن أو من قبل). force: اسأل حتى لو رفض في هذه الزيارة */
+function askAiConsent(force) {
+  if (aiConsentGiven()) return Promise.resolve(true);
+  if (aiConsentDeclinedThisVisit && !force) return Promise.resolve(false);
+  if (aiConsentOpen) return aiConsentOpen;
+  aiConsentOpen = new Promise(function (resolve) {
+    const tx = aiConsentTexts();
+    const wrap = document.createElement('div');
+    wrap.className = 'ai-consent-wrap';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(3,8,16,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+    const box = document.createElement('div');
+    box.style.cssText = 'width:100%;max-width:460px;background:#0f1a2b;color:#eef3f9;border:1px solid #23324a;border-radius:18px;padding:20px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-height:85vh;overflow:auto';
+    box.dir = lang === 'en' ? 'ltr' : 'rtl';
+    const h = document.createElement('h3');
+    h.id = 'ai-consent-title';
+    h.textContent = tx.title;
+    h.style.cssText = 'margin:0 0 8px;font-size:19px;letter-spacing:normal;color:#eef3f9';
+    wrap.setAttribute('aria-labelledby', 'ai-consent-title');
+    const p = document.createElement('p');
+    p.textContent = tx.body;
+    p.style.cssText = 'margin:0 0 8px;font-size:14px;line-height:1.7;color:#c9d4e3';
+    const ul = document.createElement('ul');
+    ul.style.cssText = 'margin:0 0 8px;padding-inline-start:20px;font-size:13.5px;line-height:1.7;color:#c9d4e3';
+    tx.items.forEach(function (it) { const li = document.createElement('li'); li.textContent = it; ul.appendChild(li); });
+    const note = document.createElement('p');
+    note.textContent = tx.note;
+    note.style.cssText = 'margin:0 0 6px;font-size:13px;line-height:1.7;color:#9fb0c6';
+    const link = document.createElement('a');
+    link.href = 'privacy.html#' + (lang === 'en' ? 'en-ai' : 'ar-ai');
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = tx.privacy;
+    link.style.cssText = 'display:inline-block;margin-bottom:14px;font-size:13px;color:#22c55e';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:10px';
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.textContent = tx.yes;
+    yes.style.cssText = 'flex:1;margin:0';
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'secondary';
+    no.textContent = tx.no;
+    no.style.cssText = 'flex:1;margin:0';
+    row.append(yes, no);
+    box.append(h, p, ul, note, link, row);
+    wrap.appendChild(box);
+    function done(ok) {
+      if (ok) { try { localStorage.setItem(aiConsentKey(), 'yes'); } catch (e) { /* تصفح خاص */ } }
+      else aiConsentDeclinedThisVisit = true;
+      wrap.remove();
+      aiConsentOpen = null;
+      resolve(ok);
+    }
+    yes.addEventListener('click', function () { done(true); });
+    no.addEventListener('click', function () { done(false); });
+    document.body.appendChild(wrap);
+    yes.focus();
+  });
+  return aiConsentOpen;
+}
+
 let aiReplyPending = false;
 /*
  * الرسايل اللي العميل بعتها والمساعد لسه بيرد على اللي قبلها.
@@ -30962,6 +31073,10 @@ function aiTyping(on) {
 function requestAiReply(text) {
   if (!aiChatEnabled()) return;
   if (chatViewerIsCoach()) return;
+  if (!aiConsentGiven()) {
+    askAiConsent().then(function (ok) { if (ok) requestAiReply(text); });
+    return;
+  }
   aiQueue.push(text);
   if (aiReplyPending) return;
   runAiQueue();
@@ -40286,6 +40401,7 @@ async function advisorPayload(domain) {
 async function advisorSend(text) {
   text = String(text || '').trim();
   if (!text || advisorBusy) return;
+  if (!(await askAiConsent(true))) return;
   const domain = advisorDomain;
   const thread = advisorThreads[domain];
   const input = advEl('advisor-input');
@@ -45278,6 +45394,7 @@ function ibExtraChips(extra) {
     const file = input.files && input.files[0];
     if (!file) return;
     if (file.size > MAX_SOURCE_BYTES) { ibMessage.textContent = t('image_too_big'); return; }
+    if (!(await askAiConsent(true))) { ibMessage.textContent = lang === 'en' ? 'You can type the numbers yourself below.' : 'يمكنك كتابة الأرقام بنفسك في الحقول التالية.'; return; }
     btn.disabled = true;
     ibMessage.textContent = t('ib_ai_reading');
     try {
@@ -45314,9 +45431,10 @@ function ibExtraChips(extra) {
   });
 })();
 
-async function ibAnalyzeEntry(entryId) {
+async function ibAnalyzeEntry(entryId, askedByTap) {
   const target = progressTargetEmail;
   if (!target || ibAnalyzing[entryId]) return;
+  if (!(await askAiConsent(!!askedByTap))) return;
   ibAnalyzing[entryId] = 'busy';
   renderInbodyList();
   try {
@@ -45365,7 +45483,7 @@ function ibAnalysisBlock(entry) {
     btn.type = 'button';
     btn.className = 'secondary ib-analyze-btn';
     btn.textContent = state === 'failed' ? t('ib_ai_retry') : t('ib_ai_analyze_btn');
-    btn.addEventListener('click', function () { delete ibAnalyzing[entry.id]; ibAnalyzeEntry(entry.id); });
+    btn.addEventListener('click', function () { delete ibAnalyzing[entry.id]; ibAnalyzeEntry(entry.id, true); });
     box.classList.add('empty');
     if (state === 'failed') box.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: t('ib_ai_failed_analyze') }));
     box.appendChild(btn);
