@@ -24,3 +24,8 @@ html.ios-app .c-banner:has([data-c-go="c-trial"]) { display: none !important; }
 
 /* قاعدة أبل 5.1.1(ix): بلا طبيب ولا دعم نفسي تصبح محطات الشريط في الصفحة الأولى أربعًا بدل ست */
 html.ios-app .hero-band-nodes { grid-template-columns: repeat(4, 1fr); }
+
+/* لوحة الجيم والنادي والمتجر: الأسعار ونماذج إدخالها تُعدَّل من الموقع فقط */
+html.ios-app .cs-price,
+html.ios-app .cs-price-form { display: none !important; }
+html.ios-app .cs-ios-note { display: block !important; }
