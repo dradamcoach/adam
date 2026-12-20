@@ -26106,7 +26106,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=19').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=20').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -27187,7 +27187,11 @@ function updateStickyCta() {
   const heroBtn = document.getElementById('hero2-start-btn');
   if (!heroBtn) return;
   const past = heroBtn.getBoundingClientRect().bottom < 0;
-  welcomeStickyCta.classList.toggle('hidden', !past);
+  /* في آخر الصفحة يظهر زرا «ابدأ مجانًا» و«جرّب دون حساب» نفسهما، فنخفي الشريط الثابت كي لا يغطيهما */
+  const endBtn = document.getElementById('welcome-start-btn');
+  const er = endBtn ? endBtn.getBoundingClientRect() : null;
+  const endInView = !!(er && er.height && er.top < window.innerHeight && er.bottom > 0);
+  welcomeStickyCta.classList.toggle('hidden', !past || endInView);
 }
 
 window.addEventListener('scroll', updateStickyCta, { passive: true });
