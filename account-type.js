@@ -80,7 +80,6 @@ const TX = {
     sending: 'جارٍ الإرسال…',
     back: 'رجوع',
     have_account: 'لدي حساب بالفعل، تسجيل الدخول',
-    browse: 'تصفح الموقع أولًا',
     need_fields: 'أكمل الحقول المطلوبة',
     need_choice: 'اختر أحد الخيارات للمتابعة',
     back_home: 'الرجوع للرئيسية',
@@ -88,7 +87,6 @@ const TX = {
     failed: 'تعذّر إرسال الطلب، حاول مرة أخرى.',
     done_h: 'وصل طلبك',
     done_s: 'سنراجعه ونتواصل معك قريبًا على البريد أو الهاتف الذي كتبته.',
-    done_btn: 'تصفح الموقع',
     owner: 'المسؤول',
     lang: 'EN'
   },
@@ -152,7 +150,6 @@ const TX = {
     sending: 'Sending…',
     back: 'Back',
     have_account: 'I already have an account, log in',
-    browse: 'Browse the site first',
     need_fields: 'Fill in the required fields',
     need_choice: 'Choose an option to continue',
     back_home: 'Back to home',
@@ -160,7 +157,6 @@ const TX = {
     failed: 'Could not send the request, please try again.',
     done_h: 'Request received',
     done_s: 'We will review it and contact you soon by the email or phone you entered.',
-    done_btn: 'Browse the site',
     owner: 'Contact',
     lang: 'العربية'
   }
@@ -329,7 +325,9 @@ function render() {
   const done = st.step === 'done';
   let bars = '';
   for (let i = 1; i <= info.m; i++) bars += '<i class="' + (i <= info.n ? 'on' : '') + '"></i>';
-  const nextLabel = done ? T('done_btn') : (st.step === 'details' ? (st.busy ? T('sending') : T('send')) : T('next'));
+  /* زرار شاشة «وصل طلبك» بيستخدم نفس سترينج «الرجوع للرئيسية» اللي آدم وافق عليه —
+     مفيش سترينج جديد ومفيش «تصفح الموقع». */
+  const nextLabel = done ? T('back_home') : (st.step === 'details' ? (st.busy ? T('sending') : T('send')) : T('next'));
   root.innerHTML =
     '<div class="at-panel" role="dialog" aria-modal="true" aria-labelledby="at-title">' +
       '<div class="at-top">' +
@@ -344,14 +342,19 @@ function render() {
       '<div class="at-foot">' +
         '<p class="at-msg" aria-live="polite">' + esc(st.msg) + '</p>' +
         '<button type="button" class="at-btn" data-at-act="next"' + (st.busy ? ' disabled' : (canNext() ? '' : ' aria-disabled="true"')) + '>' + esc(nextLabel) + '</button>' +
-        (st.step === 'role' ? '<button type="button" class="at-link" data-at-act="login">' + esc(T('have_account')) + '</button>' +
-          '<button type="button" class="at-link at-link-quiet" data-at-act="browse">' + esc(T('browse')) + '</button>' : '') +
+        (st.step === 'role' ? '<button type="button" class="at-link" data-at-act="login">' + esc(T('have_account')) + '</button>' : '') +
       '</div>' +
     '</div>';
 }
 
 function readForm() {
   root.querySelectorAll('[data-at-field]').forEach(function (el) { st.form[el.getAttribute('data-at-field')] = el.value; });
+}
+
+/* فتح شاشة التسجيل مباشرة (من غير ما «ندوس» زرار ابدأ مجانًا، عشان ما نرجعش نفتح شاشة نوع الحساب) */
+function adamOpenSignup() {
+  if (typeof window.adamStartSignup === 'function') { window.adamStartSignup(); return; }
+  clickIfExists(['hero2-start-btn', 'welcome-start-btn']);
 }
 
 function close() {
@@ -470,7 +473,6 @@ function onClick(e) {
   }
   if (a === 'login') { markSeen('login'); close(); clickIfExists(['hero2-login-btn', 'welcome-login-btn']); return; }
   if (a === 'backhome') { close(); return; }
-  if (a === 'browse') { markSeen('browse'); close(); return; }
   if (a === 'back') {
     if (st.step === 'details') { readForm(); st.step = 'form'; }
     else if (st.step === 'form') { readForm(); st.step = st.role === 'specialist' ? 'spec' : 'comp'; }
@@ -484,7 +486,7 @@ function onClick(e) {
     /* مفيش اختيار؟ نفس الرسالة اللي التدفق بيستخدمها في الحقول الناقصة */
     if (!canNext()) { st.msg = T('need_choice'); render(); return; }
     if (st.step === 'role') {
-      if (st.role === 'client') { markSeen('client'); close(); clickIfExists(['hero2-start-btn', 'welcome-start-btn']); return; }
+      if (st.role === 'client') { markSeen('client'); close(); adamOpenSignup(); return; }
       st.step = st.role === 'specialist' ? 'spec' : 'comp';
     } else if (st.step === 'spec' || st.step === 'comp') {
       st.step = 'form';
@@ -517,12 +519,14 @@ function open() {
 function boot() {
   if (!getApps().length) { setTimeout(boot, 150); return; }
   const forced = /[?&]pick=1\b/.test(location.search);
-  if (seen() && !forced) return;
+  if (forced) { open(); }
   onAuthStateChanged(getAuth(getApp()), function (user) {
     if (user) { close(); return; }
-    if (seen() && !forced) return;
-    open();
+    /* مفيش فتح أوتوماتيك: الشاشة تفتح بس من زرار أو من ?pick=1 */
   });
 }
+
+/* نقطة الدخول للأزرار برّه الملف (ابدأ مجانًا في صفحة الهبوط) */
+window.ADAM_ACCT_TYPE = { open: open, close: close };
 
 boot();

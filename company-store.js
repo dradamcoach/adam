@@ -50,9 +50,11 @@ const TX = {
     minimize: 'تصفح الموقع',
     open_panel: 'لوحة الشركة',
     logout: 'تسجيل الخروج',
+    close_panel: 'إغلاق اللوحة',
     egp: 'جنيه',
     lang: 'EN',
-    k_gym: 'لوحة الجيم', k_club: 'لوحة النادي الرياضي', k_store: 'لوحة المتجر',
+    k_gym: 'لوحة الجيم', k_club: 'لوحة النادي الرياضي', k_store: 'لوحة المتجر', k_unknown: 'شركتك',
+    sub_unknown: 'أضف صور شركتك وفروعها ومواعيدها، والخدمات والعروض التي تقدمها.',
     sub_place: 'أضف صور مكانك وفروعك ومواعيدها، واشتراكاتك وأسعارها، والخدمات التي تقدمها.',
     sub_store: 'أضف صور متجرك وفروعه ومواعيدها، ومنتجاتك، والخدمات والعروض التي تقدمها.',
     info_h: 'عن المكان', i_about: 'نبذة قصيرة', i_phone: 'رقم الهاتف', i_whatsapp: 'رقم واتساب', save_info: 'حفظ',
@@ -90,9 +92,11 @@ const TX = {
     minimize: 'Browse the site',
     open_panel: 'Company panel',
     logout: 'Log out',
+    close_panel: 'Close panel',
     egp: 'EGP',
     lang: 'العربية',
-    k_gym: 'Gym dashboard', k_club: 'Sports club dashboard', k_store: 'Store dashboard',
+    k_gym: 'Gym dashboard', k_club: 'Sports club dashboard', k_store: 'Store dashboard', k_unknown: 'Your company',
+    sub_unknown: 'Add your company photos, branches and their hours, and the services and offers you provide.',
     sub_place: 'Add photos of your place, your branches and their hours, your memberships and prices, and the services you offer.',
     sub_store: 'Add photos of your store, its branches and their hours, your products, and the services and offers you have.',
     info_h: 'About the place', i_about: 'Short description', i_phone: 'Phone number', i_whatsapp: 'WhatsApp number', save_info: 'Save',
@@ -127,13 +131,21 @@ export function safeHttps(u) {
 }
 
 const st = { company: null, products: [], branches: [], photos: [], plans: [], services: [], form: {}, msg: '', linkMsg: '', secMsg: {}, busy: false, confirmDel: '', min: false, nutOpen: '', notActive: false };
-const KIND_ICON = { gym: 'training', club: 'trophy', store: 'store' };
+const KIND_ICON = { gym: 'training', club: 'trophy', store: 'store', unknown: 'store' };
 const PLACE_COLLS = ['companyBranches', 'companyPhotos', 'companyPlans', 'companyServices'];
 const MAX_PHOTOS = 8;
 function kind() { const k = st.company && st.company.kind; return k === 'gym' || k === 'club' ? k : 'store'; }
+/* الكلمة اللي بتظهر للشركة نفسها: نوعها لو معروف، و«شركتك» لو النوع ناقص أو غريب.
+   منفصلة عن kind() عشان kind() بيستخدم في اختيار الحقول وبيتخزّن مع الشركة. */
+function displayKind() {
+  const k = st.company && st.company.kind;
+  return k === 'gym' || k === 'club' || k === 'store' ? k : 'unknown';
+}
 let me = '';
+/* هل الحساب ده ليه دور تاني (عميل/متخصص)؟ لو أيوه، لوحة الشركة ليها مخرج
+   بيرجّعه لتطبيقه. لو ده متجر لوحده، مفيش مخرج لأنه مفيهوش حاجة يرجعلها. */
+let otherRole = false;
 let root = null;
-let fab = null;
 
 function db() { return getFirestore(getApp()); }
 
@@ -327,6 +339,7 @@ function render() {
   if (!root) return;
   const c = st.company || {};
   const k = kind();
+  const dk = displayKind();
   if (!('storeUrl' in st.form)) st.form.storeUrl = c.storeUrl || '';
   const cats = COMPANY_PRODUCT_CATEGORIES.map(function (x) {
     return '<option value="' + x + '"' + ((st.form.cat || 'supplements') === x ? ' selected' : '') + '>' + esc(companyCategoryName(x, lang())) + '</option>';
@@ -337,19 +350,19 @@ function render() {
   root.innerHTML =
     '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title">' +
       '<div class="at-top">' +
-        '<button type="button" class="at-lang" data-cs-act="logout">' + esc(T('logout')) + '</button><span></span>' +
+        (otherRole ? '<button type="button" class="at-back" data-cs-act="close" aria-label="' + esc(T('close_panel')) + '" title="' + esc(T('close_panel')) + '">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '</button>' : '') + '<span></span>' +
+        '<button type="button" class="at-lang" data-cs-act="logout">' + esc(T('logout')) + '</button>' +
         '<button type="button" class="at-lang" data-cs-act="lang">' + esc(T('lang')) + '</button>' +
       '</div>' +
       '<div class="at-body">' +
-        '<div class="cs-hero"><img class="cs-hero-ico" src="adam-icons/' + KIND_ICON[k] + '.webp" alt="" aria-hidden="true"><div>' +
-          '<span class="at-kicker">' + esc(T('k_' + k)) + '</span>' +
+        '<div class="cs-hero">' + (dk === 'unknown' ? '' : '<img class="cs-hero-ico" src="adam-icons/' + KIND_ICON[dk] + '.webp" alt="" aria-hidden="true">') + '<div>' +
+          '<span class="at-kicker">' + esc(T('k_' + dk)) + '</span>' +
           '<h1 class="at-h1" id="cs-title">' + esc(c.name || '') + '</h1></div></div>' +
-        '<p class="at-sub">' + esc(T(kind() === 'store' ? 'sub_store' : 'sub_place')) + '</p>' +
+        '<p class="at-sub">' + esc(T(dk === 'unknown' ? 'sub_unknown' : (dk === 'store' ? 'sub_store' : 'sub_place'))) + '</p>' +
         (st.notActive ? '<p class="at-msg cs-warn">' + esc(T('not_active')) + '</p>' : '') +
         sections.map(function (x) { return '<section class="cs-sec">' + x + '</section>'; }).join('') +
-      '</div>' +
-      '<div class="at-foot">' +
-        '<button type="button" class="at-link at-link-quiet" data-cs-act="min">' + esc(T('minimize')) + '</button>' +
       '</div>' +
     '</div>';
   mountNut();
@@ -657,7 +670,7 @@ async function onClick(e) {
   if (a === 'pickphoto') { readForm(); const f = root && root.querySelector('[data-cs-file]'); if (f) f.click(); return; }
   if (a === 'lang') { readForm(); const l = document.getElementById('lang-btn'); if (l) l.click(); render(); return; }
   if (a === 'logout') { try { await signOut(getAuth(getApp())); } catch (err) { /* تجاهل */ } return; }
-  if (a === 'min') { readForm(); minimize(); return; }
+  if (a === 'close') { readForm(); minimize(); return; }
   if (a === 'add') { if (!st.busy) addProduct(); return; }
   if (a === 'savelink') { saveLink(); return; }
   const p = st.products.filter(function (x) { return x.id === id; })[0];
@@ -692,8 +705,19 @@ async function onClick(e) {
   render();
 }
 
+/* مين يفتح على لوحة الشركة؟
+   صاحب متجر لوحده بس. أي حساب عنده دور تاني (عميل أو متخصص) بيفتح على
+   تطبيقه، واللوحة بتبقى زرار عائم. الدالة صافية عشان تتختبر لوحدها. */
+function landingMode(hasCompany, hasClient, hasProvider) {
+  if (!hasCompany) return 'none';
+  /* بنفتح اللوحة بس لما نتأكد إن مفيش دور تاني للاكونت.
+     أي شك — القراية فشلت أو الشبكة قطعت (null) — بنصغّرها.
+     الأحسن صاحب متجر يدوس زرار، من إن عميل يتقفل قدامه التطبيق. */
+  if (hasClient === false && hasProvider === false) return 'open';
+  return 'min';
+}
+
 function open() {
-  if (fab) { fab.remove(); fab = null; }
   if (root) return;
   const at = document.getElementById('account-type-screen');
   if (at) at.remove();
@@ -707,21 +731,15 @@ function open() {
   render();
 }
 
+/* الزرار العائم اتشال خلاص: التبديل بقى من حبّة الأدوار فوق.
+   الدالة دي بتقفل اللوحة وترجّع المستخدم لتطبيقه. */
 function minimize() {
   if (root) { root.remove(); root = null; }
   document.documentElement.classList.remove('at-open');
-  if (fab) return;
-  fab = document.createElement('button');
-  fab.type = 'button';
-  fab.className = 'cs-fab';
-  fab.textContent = T('open_panel');
-  fab.addEventListener('click', open);
-  document.body.appendChild(fab);
 }
 
 function closeAll() {
   if (root) { root.remove(); root = null; }
-  if (fab) { fab.remove(); fab = null; }
   document.documentElement.classList.remove('at-open');
 }
 
@@ -729,6 +747,7 @@ async function check(user) {
   me = '';
   st.company = null; st.products = []; st.branches = []; st.photos = []; st.plans = []; st.services = []; st.form = {}; st.msg = ''; st.linkMsg = ''; st.secMsg = {}; st.confirmDel = ''; st.notActive = false;
   closeAll();
+  otherRole = false;
   if (!user || !user.email) return;
   const email = user.email.toLowerCase();
   try {
@@ -737,7 +756,19 @@ async function check(user) {
     me = email;
     st.company = snap.data();
     await Promise.all([loadProducts(), loadPlace()]);
-    open();
+    /* الحساب ده ممكن يكون عنده متجر ومعه حساب عميل أو متخصص في نفس الوقت
+       (زي dr.enany@yahoo.com: عميل ببرنامج، وعنده متجر تجربة معتمد).
+       اللوحة كانت بتفتح فوق التطبيق على طول ومفيش مخرج واضح. دلوقتي:
+       صاحب متجر لوحده بيفتح على لوحته زي الأول، وأي حساب ليه دور تاني
+       بيفتح على تطبيقه والمتجر بيبقى زرار عائم يفتحه وقت ما يحب. */
+    let hasClient = null;
+    let hasProvider = null;
+    try { hasClient = (await getDoc(doc(db(), 'clients', email))).exists(); } catch (e) { hasClient = null; /* القراية فشلت — منعرفش */ }
+    if (hasClient === false) {
+      try { hasProvider = (await getDoc(doc(db(), 'providers', email))).exists(); } catch (e) { hasProvider = null; /* منعرفش */ }
+    }
+    otherRole = (hasClient === true || hasProvider === true);
+    if (landingMode(true, hasClient, hasProvider) === 'open') open(); else minimize();
   } catch (e) { /* ليس حساب شركة، أو الصلاحية غير منشورة بعد */ }
 }
 
@@ -747,3 +778,13 @@ function boot() {
 }
 
 boot();
+
+/* ===== واجهة صغيرة لحبّة الأدوار (adam-role-pill.js) =====
+   بتعرفنا اللوحة مفتوحة ولا لأ، وتفتحها وتقفلها من غير ما تعرف تفاصيلها. */
+window.ADAM_COMPANY = {
+  isOpen: function () { return !!root; },
+  ready: function () { return !!me; },
+  name: function () { return (st.company && st.company.name) || ''; },
+  open: open,
+  close: minimize
+};

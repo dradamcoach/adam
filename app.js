@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -1316,9 +1316,9 @@ const TEXT = {
     report_new_consults: 'طلبات استشارة',
     report_new_orders: 'طلبات متجر',
     report_total_clients: 'إجمالي العملاء',
-    report_alert_injuries: '{n} بلاغ إصابة لم يُرد عليه بعد',
+    report_alert_injuries: '{n} بلاغ إصابة لسه من غير رد، من أول اليوم الأول',
     report_alert_leads: '{n} رسالة تواصل جديدة بانتظار الرد',
-    report_alert_consults: '{n} طلب استشارة بانتظار الرد',
+    report_alert_consults: '{n} طلب استشارة لسه بانتظار الرد، من أول اليوم الأول',
     report_alert_payments: '{n} دفعة بانتظار مراجعتك',
     report_alert_orders: '{n} طلب متجر جديد',
     report_all_clear: 'لا يوجد شيء بانتظارك — كل شيء على ما يرام',
@@ -2503,6 +2503,7 @@ const TEXT = {
     other_classes_title: 'حصص أخرى متاحة',
     no_members: 'لا يوجد أعضاء بعد',
     members_count: '{n} عضو',
+    members_count_one: 'عضو واحد',
     today_board: 'لوحة اليوم',
     week_board: 'ترتيب الأسبوع',
     live_on: 'التحديث اللحظي يعمل',
@@ -4443,9 +4444,9 @@ const TEXT = {
     report_new_consults: 'Consult requests',
     report_new_orders: 'Store orders',
     report_total_clients: 'Total clients',
-    report_alert_injuries: '{n} injury report(s) with no reply yet',
+    report_alert_injuries: '{n} injury report(s) still waiting for a reply, all time',
     report_alert_leads: '{n} new contact message(s) waiting',
-    report_alert_consults: '{n} consult request(s) waiting',
+    report_alert_consults: '{n} consult request(s) still waiting, all time',
     report_alert_payments: '{n} payment(s) waiting for review',
     report_alert_orders: '{n} new store order(s)',
     report_all_clear: 'Nothing waiting on you — all clear',
@@ -5630,6 +5631,7 @@ const TEXT = {
     other_classes_title: 'Other available classes',
     no_members: 'No members yet',
     members_count: '{n} members',
+    members_count_one: '1 member',
     today_board: "Today's board",
     week_board: 'This week',
     live_on: 'Live updates on',
@@ -7862,6 +7864,51 @@ function problemText(error) {
 
 /* تبديل اللغة والصفحة الرئيسية مخفية يترك بطاقاتها (الأسئلة الشائعة…) باللغة القديمة؛ نعيد رسمها عند ظهورها */
 var welcomeLangDirty = false;
+
+/* شاشة بيت حساب الشركة: خلفية هادية تحت لوحة الشركة بدل صفحة التسويق */
+function companyHomeScreen() {
+  let el = document.getElementById('company-home-screen');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'company-home-screen';
+    el.className = 'card hidden';
+    const h = document.createElement('h2');
+    h.className = 'cs-home-title';
+    h.textContent = t('store_admin_title');
+    el.appendChild(h);
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+
+/* ===== خروج للمدرب والإدارة =====
+   الاتنين مالهمش شاشة إعدادات حساب، وكان زرار الخروج الوحيد في التطبيق
+   اتنقل جوّه شاشة العميل. بنضيف صف خروج لكل واحد فيهم في آخر شاشته،
+   بنفس ستايل لينكات حساب العميل، ومن غير حذف حساب. */
+const LOGOUT_ON_SCREENS = ['account-paused-screen', 'trial-ended-screen', 'load-error-screen',
+  'provider-home-screen', 'subscription-screen', 'squads-screen', 'squad-screen', 'plan-screen', 'hub-screen'];
+
+function ensureRoleLogout(screenEl, id) {
+  if (!screenEl || document.getElementById(id)) return;
+  var box = document.createElement('div');
+  box.className = 'add-box account-action';
+  box.id = id;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'link';
+  b.setAttribute('data-t', 'logout');
+  b.textContent = t('logout');
+  b.addEventListener('click', function () {
+    onboardingEditMode = false;
+    stopNotifListener();
+    brandCall('reset');
+    signOut(auth);
+  });
+  box.appendChild(b);
+  screenEl.appendChild(box);
+}
+
 function showScreen(screen) {
   if (accountPauseEmail && auth.currentUser && screen.id !== 'account-paused-screen') screen = document.getElementById('account-paused-screen');
   const shownId = (screen && screen.id) || '';
@@ -7871,10 +7918,19 @@ function showScreen(screen) {
   [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
    // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
    document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('client-account-screen'), document.getElementById('account-paused-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
-   document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen')].forEach(function (s) {
+   document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen'), document.getElementById('company-home-screen')].forEach(function (s) {
     if (s) s.classList.add('hidden');
   });
   screen.classList.remove('hidden');
+  /* صف خروج للمدرب (شاشة عملائي) وللإدارة (لوحة التحكم) — كل واحد في شاشته */
+  if (screen && screen.id === 'admin-panel-screen') ensureRoleLogout(screen, 'admin-logout');
+  if (screen && screen.id === 'clients-screen') {
+    try { if (!isFullAdminAccount()) ensureRoleLogout(screen, 'coach-logout'); } catch (e) { /* قبل ما الحساب يتحمّل */ }
+  }
+  /* فخ تسجيل الخروج: #logout-btn بقى جوّه شاشة حساب العميل بس، فالشاشات دي
+     كانت بتسيب المسجّل محبوس من غير أي طريقة يخرج. كل واحدة بتاخد صف خروج
+     في آخرها (ensureRoleLogout بتتخطى لو موجود، فمفيش تكرار). */
+  if (screen && LOGOUT_ON_SCREENS.indexOf(screen.id) !== -1) ensureRoleLogout(screen, screen.id + '-logout');
   if (screen === welcomeScreen && welcomeLangDirty) {
     welcomeLangDirty = false;
     [function () { renderWelcomePillarDetail(currentWelcomePillar); }, renderWelcomeFaq, renderAudienceDeck, fillProviderApplySpecialtySelect]
@@ -7883,9 +7939,10 @@ function showScreen(screen) {
   if (screen && screen.id === 'injury-screen') injuryMapAttach();
   if (previewMode && screen !== clientScreen) { previewMode = false; personalMode = false; paintPreviewBar(); }
   paintNotifBell(screen);
-  logoutButton.classList.toggle('hidden', screen === loginScreen || screen === signupScreen || screen === welcomeScreen);
+  /* تسجيل الخروج وحذف الحساب اتنقلوا جوّه شاشة إعدادات الحساب نفسها،
+     فمش محتاجين toggle هنا — الشاشة اللي بتظهر وبتختفي هي اللي بتحكم فيهم. */
   const delAccBtn = document.getElementById('delete-account-btn');
-  if (delAccBtn) delAccBtn.classList.toggle('hidden', screen === loginScreen || screen === welcomeScreen || screen === signupScreen || screen.id === 'load-error-screen' || screen.id === 'client-account-screen' || !(auth && auth.currentUser));
+  if (delAccBtn) delAccBtn.classList.toggle('hidden', !(auth && auth.currentUser));
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
@@ -7895,10 +7952,10 @@ function showScreen(screen) {
     !!clientEmail && progressTargetEmail === clientEmail;
   document.body.classList.toggle('on-client', screen === clientScreen);
   document.body.classList.toggle('on-progress', screen === progressScreen);
-  if (appbarEl) {
-    appbarEl.classList.toggle('hidden', screen !== clientScreen && !isOwnProgress);
-    if (screen === clientScreen || isOwnProgress) paintAppbar(isOwnProgress ? 'progress' : clientMode);
-  }
+  if (appbarEl) syncAppbar(screen, isOwnProgress);
+  /* جارد الـlayout (adam-layout-guard.js) بيتنادى مع كل شاشة — مش بس لما الـbody يتغيّر،
+     لأن الشاشات بتتبدّل بكلاس hidden ومش كل تبديل بيزوّد عقدة في الـbody. */
+  try { if (window.ADAM_LAYOUT_GUARD && window.ADAM_LAYOUT_GUARD.apply) window.ADAM_LAYOUT_GUARD.apply(); } catch (e) { /* الملف مش محمّل */ }
   window.ADAM_DOCK?.refresh();
   document.body.classList.toggle('on-welcome', screen === welcomeScreen);
   if (screen === welcomeScreen) updateStickyCta();
@@ -8116,7 +8173,11 @@ document.getElementById('login-btn').addEventListener('click', async function ()
     await signInWithEmailAndPassword(auth, email, password);
     loginMessage.textContent = '';
   } catch (error) {
-    loginMessage.textContent = t('bad_login');
+    const code = (error && error.code) || '';
+    if (code === 'auth/too-many-requests') loginMessage.textContent = t('reset_wait');
+    else if (code === 'auth/network-request-failed') loginMessage.textContent = t('problem_network');
+    else if (code === 'auth/invalid-email') loginMessage.textContent = t('bad_email');
+    else loginMessage.textContent = t('bad_login');
   }
 });
 
@@ -8510,6 +8571,18 @@ const ADAM_CHAR_ART = { barbell: 'training', kettlebell: 'training', plate: 'foo
 /* رسمة ADAM فوق جملة «فاضي» القصيرة (من معرض الصور: مكتبتي، الدفتر، الملاحظات) */
 function adamEmptyArt(p, icon) { try { const im = document.createElement('img'); im.className = 'adam-empty-img'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = 'adam-icons/' + icon + '.webp'; im.onerror = () => im.remove(); p.classList.add('has-adam-empty'); p.prepend(im); } catch (e) { /* اختياري */ } }
 function adamFigure(host, name) {
+  /* شخصية ADAM في وضع الإصابة (شال على الدراع) — راجل/ست، من الأصول الجديدة assets/v6/injured-* */
+  if (name === 'adambody') {
+    const body = document.createElement('img');
+    body.className = 'adam-char-art adam-injured';
+    body.src = 'assets/v6/injured-' + (injuryMapSex() === 'female' ? 'f' : 'm') + '-896.jpg';
+    body.alt = ''; body.loading = 'lazy'; body.decoding = 'async';
+    body.setAttribute('aria-hidden', 'true');
+    body.onerror = function () { body.remove(); };
+    host.classList.add('has-char-art');
+    host.appendChild(body);
+    return;
+  }
   if (ADAM_CHAR_ART[name]) {
     const im = document.createElement('img');
     im.className = 'adam-char-art';
@@ -8755,7 +8828,9 @@ async function routeUser(user) {
         isCompany = !!(cs && cs.exists() && cs.data().active === true);
       } catch (e) { isCompany = false; }
       if (mySeq !== routeSeq) return;
-      if (isCompany) { showScreen(welcomeScreen); return; }
+      /* حساب الشركة مش عميل ومش زائر: بيفتح على شاشته هو، مش على صفحة التسويق.
+         لوحة الشركة نفسها (company-store.js) بتفتح فوقها أوتوماتيك. */
+      if (isCompany) { showScreen(companyHomeScreen()); return; }
     }
 
     if (!clientData || !clientData.onboarded) {
@@ -12327,11 +12402,18 @@ const libImageInput = document.getElementById('lib-image-input');
 
 async function ensureLibraryImagesLoaded() {
   if (libraryImagesLoaded) return;
+  const cachedImages = libCacheGet('libraryImages');
+  if (cachedImages) {
+    Object.keys(cachedImages).forEach(function (k) { libraryImagesMap[k] = cachedImages[k]; });
+    libraryImagesLoaded = true;
+    return;
+  }
   try {
     const snapshot = await getDocs(collection(db, 'libraryImages'));
     snapshot.forEach(function (docSnap) {
       libraryImagesMap[docSnap.id] = docSnap.data();
     });
+    libCacheSet('libraryImages', libraryImagesMap);
     libraryImagesLoaded = true;
   } catch (error) {
     // هيفضل يعرض المكتبة من غير صور لو فشل التحميل
@@ -12390,6 +12472,7 @@ if (libImageInput) {
         updatedAt: new Date().toISOString(),
         updatedBy: authEmailLower()
       }, { merge: true });
+      libCacheDrop('libraryImages');
       libraryImagesMap[key] = { photo: compressed };
       setLibraryImageMessage(t('image_uploaded'));
       refreshLibraryImageViews();
@@ -13320,9 +13403,41 @@ function fillMyLibSelects() {
   if (keepEquip) myEquip.value = keepEquip;
 }
 
+/* كاش المكتبة: تمارين المكتبة وصورها كولكشنز كبيرة، وكانت بتتقرا كاملة كل مرة.
+   بنخزنها على الجهاز ٢٤ ساعة، وبنمسح الكاش مع أي كتابة عشان المدرب ميشوفش
+   نسخة قديمة على جهازه. لو التخزين ممنوع أو اتملى، بنكمل من غير كاش. */
+var LIB_CACHE_TTL = 24 * 3600 * 1000;
+function libCacheKey(key) { return 'adam_lib_' + key; }
+function libCacheGet(key) {
+  try {
+    var raw = localStorage.getItem(libCacheKey(key));
+    if (!raw) return null;
+    var box = JSON.parse(raw);
+    if (!box || !box.t || (Date.now() - box.t) > LIB_CACHE_TTL) return null;
+    return box.v;
+  } catch (e) { return null; }
+}
+function libCacheSet(key, value) {
+  try {
+    var raw = JSON.stringify({ t: Date.now(), v: value });
+    if (raw.length > 3500000) return;   /* localStorage حوالي ٥ ميجا للموقع كله */
+    localStorage.setItem(libCacheKey(key), raw);
+  } catch (e) { /* ممتلئ أو ممنوع */ }
+}
+function libCacheDrop(key) {
+  try { localStorage.removeItem(libCacheKey(key)); } catch (e) { /* تجاهل */ }
+}
+
 async function loadMyLib() {
   myLibList.innerHTML = '';
   myLibMessage.textContent = t('loading');
+  const cachedLib = libCacheGet('myExercises');
+  if (cachedLib) {
+    myLibData = cachedLib;
+    myLibMessage.textContent = '';
+    renderMyLib();
+    return;
+  }
   try {
     const snapshot = await getDocs(collection(db, 'myExercises'));
     myLibData = snapshot.docs.map(function (item) {
@@ -13330,6 +13445,7 @@ async function loadMyLib() {
       data.id = item.id;
       return data;
     });
+    libCacheSet('myExercises', myLibData);
     myLibMessage.textContent = '';
     renderMyLib();
   } catch (error) {
@@ -13403,6 +13519,7 @@ function renderMyLib() {
       if (!confirm(t('confirm_delete'))) return;
       try {
         await deleteDoc(doc(db, 'myExercises', exercise.id));
+        libCacheDrop('myExercises');
         await loadMyLib();
       } catch (error) {
         myLibMessage.textContent = problemText(error);
@@ -13464,6 +13581,7 @@ document.getElementById('my-add-btn').addEventListener('click', async function (
     myOrigin.value = '';
     myInsertion.value = '';
     clearPickedImage();
+    libCacheDrop('myExercises');
     await loadMyLib();
     setStatusMessage(myLibMessage, t('mylib_saved'), 'success');
   } catch (error) {
@@ -14075,6 +14193,124 @@ function paintAppbar(mode) {
     const selected = btn.getAttribute('data-mode') === activeMode;
     btn.classList.toggle('on', selected);
     if (selected) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+}
+
+/* ============================================================
+   الشريط السفلي في كل الشاشات — لكل دور
+   ------------------------------------------------------------
+   قبل كده showScreen() كانت تخفي #client-appbar على أي شاشة غير
+   شاشة العميل الرئيسية (ومتابعته هو). آدم طلب إن الشريط يفضل موجود
+   في كل الشاشات ولكل دور، فبقى فيه شريط لكل دور: عميل، مدرب/متخصص،
+   إدارة، وشركة. الشاشات اللي قبل الدخول (دخول/تسجيل/استبيان…) لسه
+   من غير شريط لأن مفيش دور بعد.
+   ============================================================ */
+
+const PROVIDER_APPBAR_ITEMS = [
+  { key: 'clients', icon: 'clients', labelKey: 'tile_clients', screenId: 'clients-screen',
+    go: function () { showScreen(clientsScreen); loadClients(); } },
+  { key: 'classes', icon: 'classes', labelKey: 'classes_title', screenId: 'classes-screen',
+    go: function () { showScreen(classesScreen); fillSportSelect(clSport, true); resetClassForm(); loadClasses(); } },
+  { key: 'library', icon: 'medlib', labelKey: 'library_title', screenId: 'library-screen',
+    go: function () { showScreen(libraryScreen); loadLibrary(); } },
+  { key: 'chat', icon: 'chat', labelKey: 'nav_chat', screenId: 'chat-inbox-screen',
+    go: function () { openChatInbox(); } }
+];
+
+const ADMIN_APPBAR_ITEMS = PROVIDER_APPBAR_ITEMS.concat([
+  { key: 'admin', icon: 'gear', labelKey: 'admin_panel_title', screenId: 'admin-panel-screen',
+    go: function () { showScreen(adminPanelScreen); renderAdminTabs(); } }
+]);
+
+const COMPANY_APPBAR_ITEMS = [
+  { key: 'panel', icon: 'store', label: 'لوحة الشركة', labelKey: 'store_admin_title', screenId: '',
+    go: function () { if (window.ADAM_COMPANY && window.ADAM_COMPANY.open) window.ADAM_COMPANY.open(); } },
+  { key: 'chat', icon: 'chat', labelKey: 'nav_chat', screenId: 'chat-inbox-screen',
+    go: function () { openChatInbox(); } }
+];
+
+/* الشاشات اللي قبل الدخول — مفيش دور فيها فمفيش شريط.
+   دالة مش ثابت: showScreen بتشتغل قبل ما تعريفات الملف توصل */
+function appbarOffScreens() {
+  return ['welcome-screen', 'login-screen', 'signup-screen', 'account-type-screen', 'onboarding-screen',
+    'team-screen', 'verify-screen', 'load-error-screen', 'account-paused-screen', 'trial-ended-screen',
+    'company-home-screen'];
+}
+
+function appbarRole() {
+  try {
+    if (currentProviderEmail) return isFullAdminAccount() ? 'admin' : 'provider';
+    if (clientEmail) return 'client';
+    /* حساب الشركة: اللوحة مفتوحة (company-store.js هو اللي يعرف) أو شاشة الشركة ظاهرة.
+       .cs-fab كان بيتفحص هنا قبل كده، والزرار العائم نفسه اتشال فبقى الفحص ميت. */
+    if (window.ADAM_COMPANY && typeof window.ADAM_COMPANY.isOpen === 'function' && window.ADAM_COMPANY.isOpen()) return 'company';
+    const csScreen = document.getElementById('company-store-screen');
+    if (csScreen && !csScreen.classList.contains('hidden')) return 'company';
+  } catch (e) { /* قبل ما المتغيرات تتعرّف */ }
+  return '';
+}
+
+function renderRoleAppbar(role) {
+  if (!clientAppbar) return;
+  if (role === 'client') { renderAppbar(); return; }
+  const items = role === 'admin' ? ADMIN_APPBAR_ITEMS : (role === 'company' ? COMPANY_APPBAR_ITEMS : PROVIDER_APPBAR_ITEMS);
+  clientAppbar.innerHTML = '';
+  items.forEach(function (item) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'appbar-btn';
+    btn.setAttribute('data-role-item', item.key);
+    btn.setAttribute('data-screen-id', item.screenId || '');
+    btn.appendChild(iconSvg(item.icon, 'appbar-icon'));
+    const label = document.createElement('span');
+    label.className = 'appbar-label';
+    label.textContent = item.label || t(item.labelKey);
+    btn.appendChild(label);
+    btn.addEventListener('click', function () { item.go(); });
+    clientAppbar.appendChild(btn);
+  });
+}
+
+function paintRoleAppbar(screenId) {
+  if (!clientAppbar) return;
+  clientAppbar.querySelectorAll('.appbar-btn').forEach(function (btn) {
+    const on = !!screenId && btn.getAttribute('data-screen-id') === screenId;
+    btn.classList.toggle('on', on);
+    if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+}
+
+/* بيتنادى من showScreen بدل سطر الإخفاء القديم */
+function syncAppbar(screen, isOwnProgress) {
+  /* بالـ id مش بالمتغيّر: showScreen بتشتغل قبل ما تعريفات الشريط توصل (نفس سبب باقي الشاشات فوق) */
+  const bar = document.getElementById('client-appbar');
+  if (!bar) return;
+  const id = (screen && screen.id) || '';
+  const role = appbarOffScreens().indexOf(id) === -1 ? appbarRole() : '';
+  if (!role) {
+    bar.classList.add('hidden');
+    document.body.classList.remove('has-appbar');
+    document.body.style.setProperty('--appbar-space', '0px');
+    return;
+  }
+  renderRoleAppbar(role);
+  bar.classList.remove('hidden');
+  document.body.classList.add('has-appbar');
+  if (role === 'client') {
+    paintAppbar(isOwnProgress ? 'progress' : clientMode);
+    if (!isOwnProgress && id !== 'client-screen') {
+      bar.querySelectorAll('.appbar-btn').forEach(function (btn) {
+        btn.classList.remove('on');
+        btn.removeAttribute('aria-current');
+      });
+    }
+  } else {
+    paintRoleAppbar(id);
+  }
+  /* مساحة الشريط معروفة للعناصر العائمة (FAB، شريط التمرين المصغّر) عشان مفيش حاجة تغطيه */
+  requestAnimationFrame(function () {
+    const h = bar.getBoundingClientRect().height;
+    if (h) document.body.style.setProperty('--appbar-space', Math.round(h + 12) + 'px');
   });
 }
 
@@ -19088,6 +19324,9 @@ const BW_TOOLS = [
 
 const BW_POOL_CATS = ['strength', 'core', 'athletic', 'plyometrics', 'conditioning', 'functional'];
 const bw = { step: 'muscle', sex: 'm', muscles: [], sport: '', tools: ['body-only'], seed: 0, plan: null, target: -1, msg: '' };
+/* التمارين اللي اتعرّضت في الخطة الحالية — «اقترح تمارين أخرى» بيستبعدها،
+   فالبذرة الجديدة بتغيّر القايمة فعلًا بدل ما ترجّع نفس التمارين. */
+let bwExclude = null;
 
 function bwName(x) { return lang === 'en' ? x.en : x.ar; }
 
@@ -19128,7 +19367,15 @@ function bwScore(ex, sportTag, salt) {
   /* صور ADAM المتحركة أولًا (نفس شخصية ADAM)، والرسمة البسيطة آخر اختيار */
   if (EXERCISE_WEBP[ex.id]) score += 4;
   else if (libMediaUrl(ex) || (ex.images && ex.images.length)) score += 0.5;
-  return score + bwHash(ex.id + '|' + salt) * 2.5;
+  return score + bwHash(ex.id + '|' + salt) * 6;
+}
+
+/* نفس bwScore، بس اللي اتعرّض في الخطة السابقة بيروح لآخر الترتيب بدل ما يتشال خالص.
+   كده «اقترح تمارين أخرى» بيجيب حاجات جديدة فعلًا، ومن غير ما يرجّع برنامج ناقص
+   لما العضلة دي مفيهاش غير تمرينين أو تلاتة أصلًا. */
+function bwPick(ex, sportTag, salt) {
+  const s = bwScore(ex, sportTag, salt);
+  return (bwExclude && bwExclude.has(ex.id)) ? s - 1000 : s;
 }
 
 function bwPlan() {
@@ -19150,17 +19397,17 @@ function bwPlan() {
     const hits = pool.filter(function (ex) {
       if (used[ex.id]) return false;
       return (ex.primaryMuscles || []).some(function (pm) { return m.lib.indexOf(pm) !== -1; });
-    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); });
+    }).sort(function (a, b) { return bwPick(b, sportTag, salt) - bwPick(a, sportTag, salt); });
     hits.slice(0, perMuscle).forEach(function (ex) { used[ex.id] = true; main.push(ex); });
   });
   /* تمرين رياضي واحد بيخدم الرياضة المختارة */
   if (sportTag && main.length) {
     const extra = all.filter(function (ex) {
       return !used[ex.id] && ['athletic', 'plyometrics', 'speed', 'conditioning'].indexOf(ex.category) !== -1 && (ex.tags || []).indexOf(sportTag) !== -1;
-    }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); })[0];
+    }).sort(function (a, b) { return bwPick(b, sportTag, salt) - bwPick(a, sportTag, salt); })[0];
     if (extra) { used[extra.id] = true; main.push(extra); }
   }
-  const mainList = main.slice(0, 8);
+  const mainList = main.slice(0, 12);
   const warm = all.filter(function (ex) {
     if (used[ex.id] || ex.category !== 'warmup') return false;
     const pm = ex.primaryMuscles || [];
@@ -19169,7 +19416,9 @@ function bwPlan() {
       return m && pm.some(function (p) { return m.lib.indexOf(p) !== -1; });
     });
     return hitsMuscle || (sportTag && (ex.tags || []).indexOf(sportTag) !== -1);
-  }).sort(function (a, b) { return bwScore(b, sportTag, salt) - bwScore(a, sportTag, salt); }).slice(0, mainList.length ? 2 : 0);
+  }).sort(function (a, b) { return bwPick(b, sportTag, salt) - bwPick(a, sportTag, salt); }).slice(0, mainList.length ? 2 : 0);
+  /* اللي اتعرض دلوقتي بيتسجّل، عشان «اقترح تمارين أخرى» يستبعده في المرة الجاية */
+  bwExclude = new Set(mainList.concat(warm).map(function (ex) { return ex.id; }));
   return { warmup: warm, main: mainList };
 }
 
@@ -21355,7 +21604,7 @@ function showClientRehab() {
     clientRehabTitle.textContent = '';
     clientRehabAbout.classList.add('hidden');
     clientRehabPhases.innerHTML = '';
-    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL('لا يوجد برنامج تأهيل لك بعد. إن كانت لديك إصابة أو ألم، فأبلغ فريقك وسيجهّزون لك برنامجًا يناسب حالتك.', 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'firstaid');
+    const emptyCard = clientStateCard('empty', t('no_rehab_title'), sqL('لا يوجد برنامج تأهيل لك بعد. إن كانت لديك إصابة أو ألم، فأبلغ فريقك وسيجهّزون لك برنامجًا يناسب حالتك.', 'No rehab program yet. If you have an injury or pain, tell your team and they will set one up for you.'), 'adambody');
     const injBtn = document.createElement('button');
     injBtn.type = 'button'; injBtn.className = 'state-action';
     injBtn.textContent = sqL('🩹 بلّغ عن إصابة', '🩹 Report an injury');
@@ -24290,7 +24539,7 @@ function classInfoBox(cls) {
   } else {
     const count = document.createElement('div');
     count.className = 'class-count';
-    count.textContent = fill('members_count', { n: members });
+    count.textContent = members === 1 ? t('members_count_one') : fill('members_count', { n: members });
     box.appendChild(count);
   }
 
@@ -25282,7 +25531,7 @@ function refreshAll() {
   }
   if (!calculatorsScreen.classList.contains('hidden')) fillCalcSelects();
   /* الشريط السفلي بيفضل ظاهر فوق شاشة «تقدّمي» كمان، فنعيد كتابته بأي شاشة هو ظاهر عليها */
-  { const ab = document.getElementById('client-appbar'); if (ab && !ab.classList.contains('hidden') && clientScreen.classList.contains('hidden')) { try { renderAppbar(); } catch (e) { /* اختياري */ } } }
+  { const ab = document.getElementById('client-appbar'); if (ab && !ab.classList.contains('hidden') && clientScreen.classList.contains('hidden')) { try { renderRoleAppbar(appbarRole()); } catch (e) { /* اختياري */ } } }
   if (!progressScreen.classList.contains('hidden')) {
     fillCheckinSelects();
     /* ملخص «تقدّمي» والقوائم مبنية بنص ثابت وقت الرسم، فنعيد رسمها باللغة الجديدة */
@@ -30497,7 +30746,9 @@ function isLegacyCoachAccount() {
 /* حسابات التجربة (اسم يبدأ بـ TEST أو Audit أو تجربة) لا تظهر للمستخدمين الحقيقيين في قوائم المتخصصين.
    يراها المدير، وحسابات التجربة من نفس البريد (مثل name+client يرى name+physio) */
 function isTestProviderName(name) {
-  return /^\s*(test|audit|تجربة|تجربه)(?=$|[\s\d_.\-])/i.test(String(name || ''));
+  /* الكلمة تبدأ عند حد: بداية الاسم أو مسافة أو رقم أو _ . -
+     كده T2TEST بتتمسك (قبلها رقم 2) لكن Contest وLatest لأ */
+  return /(^|[\s\d_.\-])(test|audit|تجرب)/i.test(String(name || ''));
 }
 function mailBase(email) {
   const e = String(email || '').toLowerCase(); const at = e.indexOf('@');
@@ -31086,7 +31337,7 @@ function startChatListener(th) {
   if (!th) return;
   const opened = th;
   try {
-    chatUnsub = onSnapshot(query(chatMsgsRef(th), orderBy('createdAt')), function (snapshot) {
+    chatUnsub = onSnapshot(query(chatMsgsRef(th), orderBy('createdAt'), limitToLast(CHAT_PAGE)), function (snapshot) {
       if (chatThread !== opened) return;
       const messages = snapshot.docs.map(function (item) { return item.data(); })
         .sort(function (a, b) { return String(a.createdAt || '').localeCompare(String(b.createdAt || '')); });
@@ -34405,7 +34656,7 @@ async function loadInjuryHistory() {
       const empty = document.createElement('li');
       empty.textContent = t('no_injury_reports');
       empty.style.flexDirection = 'column';
-      addFig(empty, 'firstaid');
+      addFig(empty, 'adambody');
       injuryHistoryList.appendChild(empty);
       return;
     }
@@ -38396,6 +38647,9 @@ var notifChatLast = {};
 var teamBeforeEdit = {};
 var NOTIF_CHAT_GAP = 3 * 60 * 1000;
 var NOTIF_KEEP_DAYS = 45;
+var NOTIF_PAGE = 50;
+var CHAT_PAGE = 50;
+var notifUnreadTotal = null;
 var FB_MESSAGING_URL = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
 
@@ -38544,7 +38798,9 @@ function notifyNewTeamMembers(before, after) {
 /* ---------- الجرس ---------- */
 
 function notifUnreadCount() {
-  return allNotifItems().filter(function (item) { return !item.read; }).length;
+  const loaded = allNotifItems().filter(function (item) { return !item.read; }).length;
+  if (notifUnreadTotal === null) return loaded;
+  return Math.max(loaded, notifUnreadTotal);
 }
 
 /* ---------- طلبات الانضمام في الجرس (للمدير فقط) ----------
@@ -38654,20 +38910,65 @@ function startNotifListener(email) {
   if (notifFor === email && notifUnsub) return;
   stopNotifListener();
   notifFor = email;
+  /* آخر ٥٠ إشعار بس — بدل قراءة كل إشعارات العميل من أول يوم.
+     محتاج فهرس مركّب: notifications (to ASC, createdAt DESC, __name__ DESC)،
+     scope: Collection — ده اللي فايربيز نفسه بيقترحه للاستعلام ده بالظبط. من غير الفهرس
+     فايربيز بيرفض الاستعلام، والـfallback بيرجع للاستعلام القديم غير المحدود
+     = نفس القراءات القديمة، يعني مفيش توفير. الفهرس شرط تشغيل مش اختياري. */
+  const paint = function (snapshot) {
+    notifItems = snapshot.docs
+      .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+      .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+    paintNotifBell();
+    const screen = document.getElementById('notif-screen');
+    if (screen && !screen.classList.contains('hidden')) renderNotifList();
+    cleanOldNotifs();
+  };
+  const attach = function (q, allowFallback) {
+    try {
+      notifUnsub = onSnapshot(q, paint, function (err) {
+        if (allowFallback && err && (err.code === 'failed-precondition' || err.code === 'invalid-argument')) {
+          attach(query(collection(db, 'notifications'), where('to', '==', email)), false);
+          return;
+        }
+        /* القواعد لسه ما اتنشرتش، أو خطأ تاني — الجرس يفضل فاضي */
+      });
+    } catch (error) {
+      notifUnsub = null;
+    }
+  };
+  attach(query(
+    collection(db, 'notifications'),
+    where('to', '==', email),
+    orderBy('createdAt', 'desc'),
+    limit(NOTIF_PAGE)
+  ), true);
+  refreshNotifCount(email);
+}
+
+/* عدّاد الجرس الحقيقي: استعلام تجميعي (aggregation) على غير المقروء كله،
+   مش على الـ٥٠ اللي اتحمّلوا. التجميع بيحسب لكل ١٠٠٠ مستند قراءة واحدة،
+   والفلترين هنا متساويين (to + read) فمش محتاج فهرس مركّب. */
+var notifCountTimer = null;
+/* «تحديد الكل» بينادي refreshNotifCount لكل إشعار — بنلمّها في نداء واحد
+   بعد ٨٠٠ مللي هدوء بدل ٦٠ نداء تجميعي ورا بعض. */
+function refreshNotifCountSoon(email) {
+  if (notifCountTimer) clearTimeout(notifCountTimer);
+  notifCountTimer = setTimeout(function () { notifCountTimer = null; refreshNotifCount(email); }, 800);
+}
+
+async function refreshNotifCount(email) {
+  if (!email) return;
   try {
-    const q = query(collection(db, 'notifications'), where('to', '==', email));
-    notifUnsub = onSnapshot(q, function (snapshot) {
-      notifItems = snapshot.docs
-        .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
-        .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
-      paintNotifBell();
-      const screen = document.getElementById('notif-screen');
-      if (screen && !screen.classList.contains('hidden')) renderNotifList();
-      cleanOldNotifs();
-    }, function () { /* القواعد لسه ما اتنشرتش — الجرس يفضل فاضي */ });
-  } catch (error) {
-    notifUnsub = null;
-  }
+    const snap = await getCountFromServer(query(
+      collection(db, 'notifications'),
+      where('to', '==', email),
+      where('read', '==', false)
+    ));
+    if (email !== notifFor) return;   /* اتأخر — الحساب اتغيّر، الرقم ده مش بتاعه */
+    notifUnreadTotal = snap.data().count;
+    paintNotifBell();
+  } catch (error) { notifUnreadTotal = null; }
 }
 
 function stopNotifListener() {
@@ -38677,6 +38978,8 @@ function stopNotifListener() {
   notifUnsub = null;
   notifFor = '';
   notifItems = [];
+  notifUnreadTotal = null;   /* عدّاد الحساب اللي فات مايفضلش على الحساب اللي بعده */
+  if (notifCountTimer) { clearTimeout(notifCountTimer); notifCountTimer = null; }
   notifCleaned = false;
   stopJoinWatch();
   paintNotifBell();
@@ -38688,7 +38991,8 @@ function cleanOldNotifs() {
   notifCleaned = true;
   const cutoff = new Date(Date.now() - NOTIF_KEEP_DAYS * 86400000).toISOString();
   (notifItems || [])
-    .filter(function (item) { return item.read && String(item.createdAt || '') < cutoff; })
+    /* إشعار مالوش createdAt مش بيتلمس — مش هنمسح حاجة إحنا مش فاهمين تاريخها */
+    .filter(function (item) { return item.read && item.createdAt && String(item.createdAt) < cutoff; })
     .slice(0, 30)
     .forEach(function (item) {
       deleteDoc(doc(db, 'notifications', item.id)).catch(function () {});
@@ -38777,7 +39081,7 @@ function markNotifRead(item) {
   if (!item || item.read) return;
   item.read = true;
   if (item.local) { joinMarkSeen(item.joinId); return; }
-  updateDoc(doc(db, 'notifications', item.id), { read: true }).catch(function () {});
+  updateDoc(doc(db, 'notifications', item.id), { read: true }).then(function () { refreshNotifCountSoon(notifFor); }).catch(function () {});
 }
 
 function openNotif(item) {
@@ -38849,11 +39153,39 @@ document.getElementById('notif-back-btn').addEventListener('click', function () 
   else showScreen(currentProviderEmail ? clientsScreen : clientScreen);
 });
 
-document.getElementById('notif-mark-all').addEventListener('click', function () {
+document.getElementById('notif-mark-all').addEventListener('click', async function () {
   allNotifItems().filter(function (item) { return !item.read; }).slice(0, 60).forEach(markNotifRead);
   paintNotifBell();
   renderNotifList();
+  /* المحمّل بس هو اللي اتعلّم فوق. لو فيه غير مقروء أقدم من الـ٥٠ المحمّلين،
+     العدّاد هيفضل فوق الصفر للأبد — فبنجيب صفحة محدودة منهم ونعلّمها.
+     بيشتغل على الضغطة بس، وبحد أقصى ١٠٠ مستند (= ١٠٠ كتابة في أسوأ حالة). */
+  await markAllUnreadOnServer(notifFor);
 });
+
+async function markAllUnreadOnServer(email) {
+  if (!email) return;
+  /* اللي على الشاشة اتعلم خلاص (markNotifRead). بنستنى لحظة عشان كتاباتهم
+     توصل للسيرفر قبل ما نسأل عنه، وبنستثني الـids بتاعتهم من الدفعة التانية —
+     من غير كده ممكن نكتب على نفس المستند مرتين. */
+  await new Promise(function (r) { setTimeout(r, 600); });
+  const handled = {};
+  (notifItems || []).forEach(function (n) { handled[n.id] = true; });
+  try {
+    const snap = await getDocs(query(
+      collection(db, 'notifications'),
+      where('to', '==', email),
+      where('read', '==', false),
+      limit(100)
+    ));
+    let wrote = 0;
+    for (const d of snap.docs) {
+      if (handled[d.id]) continue;
+      try { await updateDoc(doc(db, 'notifications', d.id), { read: true }); wrote++; } catch (e) { /* واحد فشل مش مشكلة */ }
+    }
+    if (wrote) refreshNotifCount(email);
+  } catch (error) { /* الفهرس أو الصلاحية — العدّاد هيفضل على المحمّل */ }
+}
 
 /* ============================================================
    إشعارات الموبايل (والبرنامج مقفول)
@@ -40774,6 +41106,7 @@ function advisorCustomTag(li, it, kind) {
         await loadMyFoods();
       } else {
         await setDoc(doc(db, 'myExercises', 'ex_' + Date.now()), { createdBy: authEmailLower(), name: it.name, muscle: '', equipment: '', notes: '', howTo: it.howTo || '', goal: '', primaryMuscles: '', secondaryMuscles: '', origin: '', insertion: '', imageUrl: '' });
+        libCacheDrop('myExercises');
       }
       add.textContent = t('adv_added_mylib');
     } catch (error) {

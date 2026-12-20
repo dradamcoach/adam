@@ -10657,3 +10657,223 @@ body.sheet-open { overflow: hidden; }
   object-fit: cover;
   display: block;
 }
+/* ============================================================
+   NAV-FIX — الشريط السفلي في كل الشاشات
+   يُضاف في آخر style.css
+   ------------------------------------------------------------
+   الشريط نفسه (.appbar) مش بيتغيّر شكله. اللي بيتغيّر إن العناصر
+   العائمة بتحترم مساحته: --appbar-space بيتحسب في app.js
+   (syncAppbar) وبيتحط على body مع كلاس has-appbar.
+   ============================================================ */
+body.has-appbar .cs-fab,
+body .cs-fab {
+  /* الزرار العائم بتاع الشركة يقف فوق الشريط دايمًا، ومش بيغطي أيقوناته.
+     --appbar-space بيبقى 0px على أي شاشة مفيهاش شريط، فأول ما الشريط يظهر
+     الزرار كان بيلزق في الأيقونات. الحد الأدنى 76px (ارتفاع الشريط + مسافة)
+     بيمنع ده مهما كانت القيمة اللي واصلة من JS. */
+  bottom: calc(max(var(--appbar-space, 0px), 76px) + 16px);
+}
+/* شريط التمرين المصغّر وأشرطة المعاينة وهي مش مثبّتة على حرف */
+body.has-appbar .edge-dock:not([data-dock-edge]):not(.dock-dragging) {
+  bottom: calc(var(--appbar-space, 80px) + 12px);
+}
+body.has-appbar #preview-bar.am-mchip:not([data-dock-edge]):not(.dock-dragging),
+body.has-appbar #coach-preview-bar:not([data-dock-edge]):not(.dock-dragging) {
+  bottom: calc(var(--appbar-space, 80px) + 12px) !important;
+}
+/* محرّر رسالة المحادثة: يقف فوق الشريط بدل ما يتغطى بيه */
+body.has-appbar #chat-screen .wa-composer,
+body.has-appbar #chat-screen .chat-composer {
+  padding-bottom: calc(var(--appbar-space, 80px) + 8px);
+}
+/* حساب الشركة بيفتح على الصفحة الرئيسية، والزرار الثابت بتاعها لازم يقف فوق الشريط */
+body.has-appbar #welcome-sticky-cta {
+  bottom: calc(var(--appbar-space, 80px) + 10px);
+}
+/* الشريط لازم يغطي اللي تحته: نفس الزجاج بس مش شفاف لدرجة إن النص يبان من وراه */
+body.has-appbar .appbar {
+  background: rgba(9, 12, 14, 0.985);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.6);
+}
+/* وآخر عنصر في الصفحة يقدر يتزحلق فوق الشريط بدل ما يتغطى */
+body.has-appbar {
+  padding-bottom: calc(var(--appbar-space, 80px) + 6px);
+}
+/* شاشة بيت حساب الشركة */
+#company-home-screen:not(.hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+}
+#company-home-screen .cs-home-title {
+  font-family: Cairo, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted, #9aa6b2);
+}
+
+/* ---- bar above every overlay; overlays pad around it ---- */
+body.has-appbar .appbar { z-index: 100001; }
+
+body.has-appbar #adam-explore,
+body.has-appbar .fd-overlay,
+body.has-appbar .ds-overlay,
+body.has-appbar .brand-ov,
+body.has-appbar .ap,
+body.has-appbar #ap-qc,
+body.has-appbar #lightbox,
+body.has-appbar .ex-sheet-overlay,
+body.has-appbar #bio-overlay,
+body.has-appbar #anat-overlay,
+body.has-appbar .focus,
+body.has-appbar .picker,
+body.has-appbar .soc-menu,
+body.has-appbar #adam-gym,
+body.has-appbar #adam-plate,
+body.has-appbar #adam-rest,
+body.has-appbar #adam-scan,
+body.has-appbar .wd-sheet,
+body.has-appbar .ash-ov,
+body.has-appbar #route-loading {
+  padding-bottom: calc(var(--appbar-space, 80px) + 14px);
+  box-sizing: border-box;
+}
+
+/* ===== استثناءات معتمدة: ثلاث شاشات لازم تفضل فوق الشريط =====
+   الشريط بقى z-index 100001، والثلاثة دول كانوا تحته (410 / 400 / 99999)
+   فكان الشريط بيغطّي آخرهم. رفعناهم فوقه بدل ما نخفي الشريط. */
+#story-view, .eng-celebrate { z-index: 100002 !important; }
+
+/* ============================================================
+   1) زرار رجوع واحد لكل الشاشات — سهم، مش كلمة
+   الشاشات كانت بتكتب «‹ رجوع» و«‹ رجوع لقائمة العملاء» و«‹ رجوع للبرنامج»
+   وكل واحدة بشكل مختلف. بقى كنترول واحد: دايرة 44px، سهم جوّاها،
+   في نفس المكان في كل شاشة (أول عنصر في الكارت).
+   السهم بيشاور يمين في العربي، وبيتقليب في الإنجليزي.
+   ============================================================ */
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: transparent;
+  font-size: 0 !important;
+  line-height: 0;
+  text-indent: -9999px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-back::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--text, #f3f5f4);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
+}
+.nav-back:active { background: rgba(255, 255, 255, .14); }
+.nav-back.hidden { display: none !important; }
+html[dir="ltr"] .nav-back::before { transform: scaleX(-1); }
+
+/* ============================================================
+   2) صف الحاسبات: سبع تبويبات كانت بتتزحلق أفقيًا وآخرها مايتوصلش
+   ليه. بقت شبكة 3×3 — كل السبع ظاهرين مرة واحدة على 390.
+   ============================================================ */
+.calc-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  overflow: visible;
+  flex-wrap: nowrap;
+  padding: 8px;
+}
+.calc-tabs .tab {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.25;
+  font-size: 12.5px;
+  padding: 10px 6px;
+  border-radius: 12px;
+}
+
+/* ============================================================
+   3) مساحة للتنفّس — نفس الشاشات ونفس المحتوى ونفس الألوان،
+   بس مسافات أوسع وأهداف لمس أكبر. مفيش تبسيط ومفيش حذف.
+   ============================================================ */
+.card {
+  padding: 26px 20px 30px;
+}
+.card h2 {
+  margin-block: 10px 18px;
+  line-height: 1.35;
+}
+.card > p.hint-text {
+  line-height: 1.75;
+  margin-block: 0 14px;
+}
+.add-box {
+  padding: 18px;
+  margin-top: 14px;
+}
+.add-box > * + * {
+  margin-top: 12px;
+}
+.home-tiles {
+  gap: 14px;
+}
+.tabs {
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.card ul > li {
+  margin-block: 4px;
+}
+/* أهداف لمس 44px — أي حاجة صغيرة في الكارت تبقى قابلة للضغط بإصبع */
+.card button,
+.card .tab,
+.card input,
+.card select,
+.card textarea {
+  min-height: 44px;
+}
+.card button.link:not(.nav-back) {
+  min-height: 40px;
+  padding-block: 6px;
+}
+
+/* شخصية ADAM في وضع الإصابة: الكارت بياخد الجسم الكامل 896×1200 (مش القص المربع، عشان الراس متتقصّش)
+   الكلاس ده بيتحط على الصورة دي بس — مفيش أي رسمة تانية في التطبيق شايلة adam-injured */
+img.adam-char-art.adam-injured {
+  height: 230px;
+  max-width: 100%;
+}
+
+/* شاشة نوع الحساب (account-type.js) بتتفتح فوق كل حاجة وقت أول دخول.
+   الشريط السفلي كان بيطلع فوقها لأن body.has-appbar .appbar بياخد z-index 100001.
+   ما دمنا في شاشة نوع الحساب مفيش دور لسه، فالشريط بيتخفي خالص. */
+html.at-open .appbar {
+  display: none !important;
+}
+
+/* شاشة البداية لازم تبقى فوق كل حاجة، فوق الشريط السفلي كمان (100001) —
+   الشريط مش بيتحسب لها وقت الإقلاع، لكن لو ظهر بثانية كان بيطلع فوقها. */
+#boot-splash {
+  z-index: 100004 !important;
+}

@@ -532,7 +532,7 @@
     overlay = document.createElement('div');
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(8,14,22,.78);display:flex;flex-direction:column;direction:' + (rtl ? 'rtl' : 'ltr') + ';font-family:Tahoma,Arial,sans-serif';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(8,14,22,.78);display:flex;flex-direction:column;direction:' + (rtl ? 'rtl' : 'ltr') + ';font-family:Tahoma,Arial,sans-serif';
     var bar = document.createElement('div');
     bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#101a26;color:#fff;border-bottom:1px solid #26354a';
     var mk = function (label, fn, primary) {

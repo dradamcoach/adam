@@ -30,6 +30,13 @@ const AM_PICK = {
 let LM = null, LM_BUSY = null;
 const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
 function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
+/* تحرير رابط واحد بالذات: مسارات الإلغاء والخطأ لازم تسيب الـblob،
+   مش تستنى تحليل تاني يمشي على القايمة كلها */
+function amDropUrl(url) {
+  const i = AM_URLS.indexOf(url);
+  if (i !== -1) AM_URLS.splice(i, 1);
+  try { URL.revokeObjectURL(url); } catch (e) {}
+}
 
 /* لغة الواجهة: مداخل التحليل تتبع لغة التطبيق */
 const amEN = () => document.documentElement.lang === 'en' || document.documentElement.dir === 'ltr';
@@ -87,6 +94,27 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
   const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
   const t0 = AM_TS;
   AM_TS += n * 33.4 + 1000;
+  /* ===== فحص ظهور الجسم (٧٠٪) — قبل الديكود الكامل وقبل أي حساب تكرارات =====
+     لو الجسم مش في الكادر، الرسالة لازم تقول «الجسم مش باين» مش «مفيش تكرارات».
+     بنعيّن ٦ لحظات موزّعة على الفيديو، ولو ولا واحدة فيهم فيها جسم بنوقف هنا
+     من غير ما نفكّ الفيديو كله. */
+  let probeSeen = 0, probeHit = 0;
+  {
+    const probeN = 6;
+    for (let k = 0; k < probeN; k++) {
+      if (shouldAbort()) break;
+      const at = Math.max(0, Math.min(dur - 0.02, (dur * (k + 0.5)) / probeN));
+      await amSeek(video, at);
+      let o = null;
+      try { o = det.detectForVideo(video, t0 + k * 33.4); } catch (e) { o = null; }
+      const p = o && o.landmarks && o.landmarks[0];
+      probeSeen++;
+      if (p && (p[11]?.visibility ?? 1) > 0.3 && (p[23]?.visibility ?? 1) > 0.3) probeHit++;
+    }
+    if (!shouldAbort() && probeSeen && probeHit / probeSeen < 0.7) {
+      return { ok: false, reason: 'body', frames: probeSeen, sampled: probeSeen };
+    }
+  }
   for (let i = 0; i < n; i++) {
     if (shouldAbort()) break;
     await amSeek(video, Math.max(0, Math.min(dur - 0.02, i * step)));
@@ -117,7 +145,7 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
     if (onProgress && i % 5 === 0) onProgress(i / n);
   }
   if (onProgress) onProgress(1);
-  return amMetrics(frames);
+  return amMetrics(frames, n);
 }
 
 function amSmooth(a, k) {
@@ -130,7 +158,10 @@ function amSmooth(a, k) {
   return out;
 }
 
-function amMetrics(frames) {
+function amMetrics(frames, sampled) {
+  /* الجسم مش باين: أقل من ٧٠٪ من اللقطات فيها جسم. الفحص ده قبل أي كلام عن
+     التكرارات، عشان الفيديو اللي مفيهوش جسم ما يقولش «مفيش تكرارات». */
+  if (sampled && frames.length / sampled < 0.7) return { ok: false, reason: 'body', frames: frames.length, sampled };
   if (frames.length < 10) return { ok: false, reason: 'footage', frames: frames.length };
   const y = amSmooth(frames.map(f => f.yM), 2);
   /* نقاط التحول: أعلى وأقل نقطة في مسار الرسغ */
@@ -370,12 +401,13 @@ async function amRunOne(host, file) {
     v.addEventListener('loadeddata', () => r(), { once: true });
     f(); setTimeout(r, 6000);
   });
-  if (!host.isConnected) return;
+  if (!host.isConnected) { amDropUrl(url); return; }
   let rep;
   try {
     rep = host.amCanceled ? null : await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = amL('جارٍ التحليل', 'Analyzing') + ' <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
       if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts), () => host.amCanceled || !host.isConnected);
   } catch (e) {
+    amDropUrl(url);
     if (host.isConnected) {
       host.amPill(amL('تعذّر', 'Failed'));
       st.textContent = amL('تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.', 'Could not read this video. Try another one.');
@@ -384,8 +416,9 @@ async function amRunOne(host, file) {
     }
     return;
   }
-  if (!host.isConnected) return;
+  if (!host.isConnected) { amDropUrl(url); return; }
   if (host.amCanceled) {
+    amDropUrl(url);
     host.amPill(amL('ملغي', 'Canceled'));
     intro.hidden = false;
     host.querySelector('input[type=file]').value = '';
@@ -394,6 +427,7 @@ async function amRunOne(host, file) {
     return;
   }
   if (v.error || !v.videoWidth) {
+    amDropUrl(url);
     host.amPill(amL('تعذّر', 'Failed'));
     intro.hidden = false;
     host.querySelector('input[type=file]').value = '';
@@ -414,9 +448,11 @@ async function amRunOne(host, file) {
 
 function amReport(r) {
   if (!r.ok) {
-    const why = r.reason === 'reps'
-      ? amL('لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.', 'No clear full rep in this video. Film from the side with your whole body in frame.')
-      : amL('الفيديو قصير أو غير واضح. صوّر مجموعة كاملة من الجانب.', 'The video is too short or unclear. Film a full set from the side.');
+    const why = r.reason === 'body'
+      ? amL('الجسم مش باين في الفيديو. قرّب الكاميرا وخلّي جسمك كامل في الكادر، وصوّر من الجانب في نور كافي.', 'Your body is not visible in the video. Move the camera closer so your whole body is in frame, film from the side, in good light.')
+      : (r.reason === 'reps'
+        ? amL('لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.', 'No clear full rep in this video. Film from the side with your whole body in frame.')
+        : amL('الفيديو قصير أو غير واضح. صوّر مجموعة كاملة من الجانب.', 'The video is too short or unclear. Film a full set from the side.'));
     return `<div class="am-card am-bad"><b>${amL('تعذّر استخراج نتيجة من هذا الفيديو', 'Could not get a result from this video')}</b><p>${why}</p></div>`;
   }
   const rep = r.reps;
