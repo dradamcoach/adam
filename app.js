@@ -1203,7 +1203,7 @@ const TEXT = {
     my_food: 'أصنافي',
     all_foods: 'كل الأصناف',
     all_supps: 'كل المكملات',
-    hero2_badge: 'مجاني بالكامل — سجّل ببريدك الإلكتروني وابدأ',
+    hero2_badge: 'تجربة مجانية 30 يومًا — سجّل ببريدك الإلكتروني وابدأ',
     team_strip_title: 'فريق كامل يساندك',
     orbit_rating_line: '{avg} من {n} تقييم',
     faq_badge: 'سؤال شائع',
@@ -2850,7 +2850,7 @@ const TEXT = {
     faq_q5: 'هل بياناتي وتقييماتي الطبية آمنة؟',
     faq_a5: 'بياناتك وأي تقييم أو تقرير طبي بتضيفه بيبقى متاح ليك وللمتخصصين المتابعين حالتك، ولإدارة ADAM للدعم والتشغيل بس.',
     welcome_cta_title: 'هل أنت جاهز للبدء؟',
-    welcome_cta_note: 'مجاني بالكامل — سجّل ببريدك الإلكتروني وابدأ',
+    welcome_cta_note: 'تجربة مجانية 30 يومًا — سجّل ببريدك الإلكتروني وابدأ',
     welcome_start_btn: 'ابدأ مجانًا',
     welcome_guest_btn: 'جرّب دون حساب',
     welcome_guest_note: 'تصفّح وجرّب وبياناتك على جهازك — والبريد الإلكتروني لاحقًا إن أردت',
@@ -4330,7 +4330,7 @@ const TEXT = {
     my_food: 'mine',
     all_foods: 'All foods',
     all_supps: 'All supplements',
-    hero2_badge: 'Completely free — sign up with your email and start',
+    hero2_badge: '30-day free trial — sign up with your email and start',
     team_strip_title: 'A full team behind you',
     orbit_rating_line: '{avg} from {n} reviews',
     faq_badge: 'Common question',
@@ -5977,7 +5977,7 @@ const TEXT = {
     faq_q5: 'Is my data and medical information safe?',
     faq_a5: 'Your data and any medical assessment or report you add is available to you and the specialists following your case, and to ADAM administrators for support and operations only.',
     welcome_cta_title: 'Ready to start?',
-    welcome_cta_note: 'Completely free — sign up with your email and start',
+    welcome_cta_note: '30-day free trial — sign up with your email and start',
     welcome_start_btn: 'Start for free',
     welcome_guest_btn: 'Try without an account',
     welcome_guest_note: 'Browse and try it, your data stays on your device — add an email later if you like',
@@ -29085,6 +29085,8 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       painFlag: obPainFlag.checked,
       painNote: obPainFlag.checked ? obPainNote.value.trim() : '',
       healthConsentAt: obHealthConsentPrev || new Date().toISOString(),
+      /* موافقة الشروط والخصوصية من شاشة «حساب جديد» (adam-consent.js) */
+      ...(function () { const c = window.__adamConsent && window.__adamConsent.get(); return c ? { termsConsentAt: c.at, termsVersion: c.v } : {}; })(),
       photo: obPickedImage
     };
     // تجربة مجانية 30 يوم — بس لحساب اتعمل لوحده من صفحة التعريف
