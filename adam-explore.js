@@ -64,6 +64,9 @@
       cmp_r_kind: 'النوع', cmp_r_place: 'المكان', cmp_r_format: 'الطريقة', cmp_r_lang: 'اللغات', cmp_r_spec: 'التخصصات', cmp_r_serv: 'الخدمات', cmp_r_trust: 'حالة المراجعة',
       cmp_back: 'رجوع للمقارنة',
       d_contact: 'التواصل', d_creds: 'المستندات', d_cred_ok: 'تمت مراجعته',
+      d_branches: 'الفروع', d_plans: 'الاشتراكات', d_photos: 'صور المكان', ph_loading: 'جارٍ تحميل الصور…', ph_none: 'لم يُضف المكان صورًا بعد.',
+      br_soon: 'يفتح قريبًا', br_map: 'الموقع على الخريطة', br_hours: 'المواعيد', br_count1: 'فرع واحد', br_count2: 'فرعان', br_countN: 'فروع', br_countM: 'فرعًا',
+      cur: 'جنيه', plans_from: 'اشتراكات تبدأ من', m1: 'شهر واحد', m2: 'شهران', mN: 'أشهر', mM: 'شهرًا', all_branches: 'كل الفروع',
       d_about: 'نبذة', d_kind: 'النوع', d_place: 'المكان', d_format: 'الطريقة', d_lang: 'اللغات', d_spec: 'التخصصات', d_serv: 'الخدمات', d_trust: 'حالة المراجعة',
       d_sample: 'قائمة تجريبية — الاسم والبيانات مُختلقة لتجربة الشاشة.',
       copy: 'انسخ الرابط', copied: 'نُسخ الرابط', copy_fail: 'تعذّر نسخ الرابط — انسخه من هنا:',
@@ -105,6 +108,9 @@
       cmp_r_kind: 'Type', cmp_r_place: 'Location', cmp_r_format: 'Format', cmp_r_lang: 'Languages', cmp_r_spec: 'Specialties', cmp_r_serv: 'Services', cmp_r_trust: 'Review status',
       cmp_back: 'Back to comparison',
       d_contact: 'Contact', d_creds: 'Credentials', d_cred_ok: 'reviewed',
+      d_branches: 'Branches', d_plans: 'Memberships', d_photos: 'Photos of the place', ph_loading: 'Loading photos…', ph_none: 'No photos added yet.',
+      br_soon: 'Opening soon', br_map: 'Location on the map', br_hours: 'Hours', br_count1: '1 branch', br_count2: '2 branches', br_countN: 'branches', br_countM: 'branches',
+      cur: 'EGP', plans_from: 'Memberships from', m1: '1 month', m2: '2 months', mN: 'months', mM: 'months', all_branches: 'All branches',
       d_about: 'About', d_kind: 'Type', d_place: 'Location', d_format: 'Format', d_lang: 'Languages', d_spec: 'Specialties', d_serv: 'Services', d_trust: 'Review status',
       d_sample: 'Sample listing — the name and details are invented to try out the screen.',
       copy: 'Copy link', copied: 'Link copied', copy_fail: 'Could not copy the link — copy it from here:',
@@ -194,6 +200,8 @@
     var parts = [it.name.ar, it.name.en, it.headline.ar, it.headline.en, it.about.ar, it.about.en];
     it.specs.forEach(function (k) { var sp = D.SPECIALTIES[k]; if (sp) parts.push(sp.ar, sp.en); });
     it.services.forEach(function (s) { parts.push(s.ar, s.en); });
+    (it.branches || []).forEach(function (b) { parts.push(b.name, b.area, b.address); });
+    (it.plans || []).forEach(function (pl) { parts.push(pl.name); });
     it.cities.forEach(function (c) { var ci = D.CITIES[c[0]]; if (ci) parts.push(ci.ar, ci.en); parts.push(c[1][0], c[1][1]); });
     parts.push(tx('s_' + it.kind), TX.ar['s_' + it.kind], TX.en['s_' + it.kind]);
     it._h = norm(parts.join(' ')); it._hl = 1;
@@ -383,8 +391,72 @@
   }
   function placeText(it) {
     if (!it.cities.length) return tx('m_online_only');
-    var c = it.cities[0], ci = D.CITIES[c[0]];
-    return c[1][lang() === 'en' ? 1 : 0] + (ci ? (lang() === 'en' ? ', ' : '، ') + ci[lang()] : '');
+    var c = it.cities[0], ci = D.CITIES[c[0]], lab = c[1][lang() === 'en' ? 1 : 0];
+    var txt = lab + (ci && ci[lang()] !== lab ? (lang() === 'en' ? ', ' : '، ') + ci[lang()] : '');
+    if (it.place && it.cities.length > 1) txt += (lang() === 'en' ? ' +' : ' +') + String(it.cities.length - 1);
+    return txt;
+  }
+  function branchCount(n) {
+    if (lang() === 'en') return n === 1 ? tx('br_count1') : n + ' ' + tx('br_countN');
+    if (n === 1) return tx('br_count1'); if (n === 2) return tx('br_count2');
+    return n + ' ' + (n <= 10 ? tx('br_countN') : tx('br_countM'));
+  }
+  function monthsText(n) {
+    if (!(n > 0)) return '';
+    if (n === 1) return tx('m1'); if (n === 2) return tx('m2');
+    return n + ' ' + (lang() === 'en' || n <= 10 ? tx('mN') : tx('mM'));
+  }
+  function priceHtml(v, sep) { return '<span class="ax-price">' + (sep ? ' · ' : '') + num(Math.round(v * 100) / 100) + ' ' + esc(tx('cur')) + '</span>'; }
+  function minPlan(it) {
+    var ps = (it.plans || []).filter(function (p) { return p.price > 0; });
+    return ps.length ? Math.min.apply(null, ps.map(function (p) { return p.price; })) : 0;
+  }
+  function placeMetaHtml(it) {
+    var h = '<li>' + icon('building-store') + '<span>' + esc(branchCount((it.branches || []).length)) + '</span></li>';
+    var mp = minPlan(it);
+    if (mp) h += '<li class="ax-price-li">' + icon('barbell') + '<span>' + esc(tx('plans_from')) + ' ' + priceHtml(mp) + '</span></li>';
+    return h;
+  }
+  function branchesHtml(it) {
+    return '<ul class="ax-ul ax-brs">' + it.branches.map(function (b) {
+      var bits = [];
+      var where = [b.area, b.address].filter(Boolean).join(lang() === 'en' ? ', ' : '، ');
+      if (where) bits.push(esc(where));
+      if (b.hours) bits.push(esc(tx('br_hours') + ': ' + b.hours));
+      var links = [];
+      if (b.phone) links.push('<a class="ax-ltr" href="tel:' + esc(String(b.phone).replace(/[^\d+]/g, '')) + '">' + esc(b.phone) + '</a>');
+      if (b.mapUrl && /^https:\/\//i.test(b.mapUrl)) links.push('<a href="' + esc(b.mapUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(tx('br_map')) + '</a>');
+      return '<li><strong>' + esc(b.name) + '</strong>' + (b.status === 'soon' ? ' <span class="ax-badge ax-soonb">' + esc(tx('br_soon')) + '</span>' : '') +
+        (bits.length ? '<span class="ax-sub">' + bits.join(' · ') + '</span>' : '') + (links.length ? '<span class="ax-sub">' + links.join(' · ') + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function plansHtml(it) {
+    return '<ul class="ax-ul ax-plans">' + it.plans.map(function (p) {
+      var sub = [monthsText(p.months), p.branch].filter(Boolean).map(esc);
+      return '<li><strong>' + esc(p.name) + '</strong>' + (p.price > 0 ? priceHtml(p.price, true) : '') +
+        (sub.length ? '<span class="ax-sub">' + sub.join(' · ') + '</span>' : '') + (p.perks ? '<span class="ax-sub">' + esc(p.perks) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function servicesHtml(it) {
+    return '<ul class="ax-ul">' + it.services.map(function (s) {
+      return '<li>' + esc(L(s)) + (s.price > 0 ? priceHtml(s.price, true) : '') + (s.branch ? '<span class="ax-sub">' + esc(s.branch) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  function galleryFill(it) {
+    var g = els.sheet && els.sheet.querySelector('.ax-gal[data-gal="' + it.id.replace(/"/g, '') + '"]');
+    if (!g || !it._photos) return;
+    if (!it._photos.length) { g.innerHTML = '<p class="ax-note">' + esc(tx('ph_none')) + '</p>'; return; }
+    g.innerHTML = it._photos.map(function (ph) {
+      return '<figure class="ax-ph"><img src="' + esc(ph.src) + '" alt="' + esc(ph.caption || L(it.name)) + '" loading="lazy" decoding="async">' + (ph.caption ? '<figcaption>' + esc(ph.caption) + '</figcaption>' : '') + '</figure>';
+    }).join('');
+  }
+  function loadGallery(it) {
+    var real = window.ADAM_EXPLORE_REAL;
+    if (it._photos) { galleryFill(it); return; }
+    if (it._phLoading || !real || typeof real.photos !== 'function') { if (!real || typeof real.photos !== 'function') { it._photos = []; galleryFill(it); } return; }
+    it._phLoading = true;
+    Promise.resolve(real.photos(it.id)).then(function (arr) { it._photos = Array.isArray(arr) ? arr : []; }, function () { it._photos = []; })
+      .then(function () { it._phLoading = false; galleryFill(it); });
   }
   function formatText(it) {
     var o = it.modes.indexOf('online') > -1, p = it.modes.indexOf('inperson') > -1;
@@ -405,7 +477,7 @@
       '<div class="ax-cn"><h2 class="ax-name"><button type="button" class="ax-open" data-open="' + esc(it.id) + '">' + esc(nm) + '</button></h2>' +
       '<div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span>' + (D.isSample ? '<span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span>' : '') + '</div></div>' + actsHtml(it, nm, fav, inC) + '</div>' +
       '<p class="ax-hl">' + esc(L(it.headline)) + '</p>' +
-      '<ul class="ax-meta"><li>' + icon('map-pin') + '<span>' + esc(placeText(it)) + '</span></li><li>' + icon(it.modes.length > 1 ? 'world' : (it.modes[0] === 'online' ? 'device-laptop' : 'users')) + '<span>' + esc(formatText(it)) + '</span></li><li>' + icon('language') + '<span>' + esc(langText(it)) + '</span></li></ul>' +
+      '<ul class="ax-meta"><li>' + icon('map-pin') + '<span>' + esc(placeText(it)) + '</span></li>' + (it.place ? placeMetaHtml(it) : '<li>' + icon(it.modes.length > 1 ? 'world' : (it.modes[0] === 'online' ? 'device-laptop' : 'users')) + '<span>' + esc(formatText(it)) + '</span></li><li>' + icon('language') + '<span>' + esc(langText(it)) + '</span></li>') + '</ul>' +
       '<div class="ax-cf">' + trustHtml(it) + '</div></article>';
   }
   function skeleton() {
@@ -499,15 +571,21 @@
     return '<div class="ax-sh-h">' +
         (sheet.from === 'compare' ? '<button type="button" class="ax-btn ax-quiet" data-act="to-compare">' + icon('arrow-left', 'ax-flip') + esc(tx('cmp_back')) + '</button>' : '<span></span>') +
         '<button type="button" class="ax-ib" data-act="sheet-close" aria-label="' + esc(tx('close')) + '">' + icon('x') + '</button></div>' +
-      '<div class="ax-sh-b"><div class="ax-ch" style="--c:' + KIND_HUE[it.kind] + '"><span class="ax-tile">' + icon(KIND_ICON[it.kind]) + '</span><div class="ax-cn"><h2 id="ax-sh-t" class="ax-name ax-lg">' + esc(nm) + '</h2><div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span><span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span></div></div></div>' +
-      '<p class="ax-hl ax-lg">' + esc(L(it.headline)) + '</p>' +
+      '<div class="ax-sh-b"><div class="ax-ch" style="--c:' + KIND_HUE[it.kind] + '"><span class="ax-tile">' + icon(KIND_ICON[it.kind]) + '</span><div class="ax-cn"><h2 id="ax-sh-t" class="ax-name ax-lg">' + esc(nm) + '</h2><div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span>' + (D.isSample ? '<span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span>' : '') + '</div></div></div>' +
+      (L(it.headline) && !(it.place && L(it.about)) ? '<p class="ax-hl ax-lg">' + esc(L(it.headline)) + '</p>' : '') +
       '<dl class="ax-dl">' +
-        row(tx('d_about'), esc(L(it.about))) +
-        row(tx('d_place'), esc(placeText(it))) +
-        row(tx('d_format'), esc(formatText(it))) +
-        row(tx('d_lang'), esc(langText(it))) +
-        row(tx('d_spec'), chipsOf(specLabels(it))) +
-        row(tx('d_serv'), '<ul class="ax-ul">' + it.services.map(function (s) { return '<li>' + esc(L(s)) + '</li>'; }).join('') + '</ul>') +
+        (L(it.about) || !it.place ? row(tx('d_about'), esc(L(it.about))) : '') +
+        (it.place
+          ? row(tx('d_branches'), branchesHtml(it)) +
+            row(tx('d_photos'), '<div class="ax-gal" data-gal="' + esc(it.id) + '"><p class="ax-note">' + esc(tx('ph_loading')) + '</p></div>') +
+            (it.plans && it.plans.length ? '<div class="ax-price-li">' + row(tx('d_plans'), plansHtml(it)) + '</div>' : '') +
+            (it.services.length ? row(tx('d_serv'), servicesHtml(it)) : '') +
+            (it.specs.length ? row(tx('d_spec'), chipsOf(specLabels(it))) : '')
+          : row(tx('d_place'), esc(placeText(it))) +
+            row(tx('d_format'), esc(formatText(it))) +
+            row(tx('d_lang'), esc(langText(it))) +
+            row(tx('d_spec'), chipsOf(specLabels(it))) +
+            row(tx('d_serv'), servicesHtml(it))) +
         (it.contact ? row(tx('d_contact'), contactHtml(it.contact)) : '') +
         (it.credentials && it.credentials.length ? row(tx('d_creds'), '<ul class="ax-ul">' + it.credentials.map(function (c) { return '<li>' + esc(c.title + (c.issuer ? ' — ' + c.issuer : '') + (c.verified ? ' · ' + tx('d_cred_ok') : '')) + '</li>'; }).join('') + '</ul>') : '') +
         row(tx('d_trust'), trustHtml(it) + '<p class="ax-note">' + esc(it.trust === 'checked' ? tx(isPerson(it.kind) ? 't_explain_checked_p' : 't_explain_checked_o') : tx(isPerson(it.kind) ? 't_explain_reviewed' : 't_explain_reviewed_o')) + '</p>') +
@@ -553,6 +631,7 @@
       var it = byId(sheet.id);
       if (!it) { closeSheet(); return; }
       els.sheet.className = 'ax-sheet'; els.sheet.innerHTML = detailHtml(it);
+      if (it.place) loadGallery(it);
     } else {
       els.sheet.className = 'ax-sheet ax-wide'; els.sheet.innerHTML = compareHtml();
     }
