@@ -1,0 +1,57 @@
+name: Code scan (Semgrep)
+
+# Part of the ADAM guard: scans the code for common security and quality
+# problems on every pull request, every push to main and once a week.
+# Findings are listed in the run summary; the run fails only on ERROR ones.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan
+        run: |
+          semgrep scan --config p/default --metrics=off \
+            --exclude 'node_modules' --exclude '*.min.js' \
+            --json --output semgrep.json || true
+      - name: Summarize
+        run: |
+          python3 - <<'PY'
+          import json, os, collections
+          data = json.load(open('semgrep.json'))
+          res = data.get('results', [])
+          sev = collections.Counter(r['extra'].get('severity', '?') for r in res)
+          rows = collections.Counter(
+              (r['extra'].get('severity', '?'), r['check_id'].split('.')[-1], r['path']) for r in res)
+          out = ['## Semgrep', '',
+                 f"Findings: {len(res)} (ERROR {sev.get('ERROR',0)}, WARNING {sev.get('WARNING',0)}, INFO {sev.get('INFO',0)})", '']
+          if rows:
+              out += ['| Severity | Rule | File | Count |', '|---|---|---|---|']
+              for (s, rule, path), n in sorted(rows.items()):
+                  out.append(f'| {s} | {rule} | {path} | {n} |')
+          errs = data.get('errors', [])
+          if errs:
+              out += ['', f'Scan warnings: {len(errs)} (files skipped or not parsed).']
+          open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('\n'.join(out) + '\n')
+          print('\n'.join(out))
+          if sev.get('ERROR', 0):
+              raise SystemExit(f"{sev['ERROR']} ERROR finding(s)")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semgrep-results
+          path: semgrep.json
