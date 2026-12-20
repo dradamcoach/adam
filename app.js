@@ -88,7 +88,30 @@ function previewWriteBlocked(ref) {
   return true;
 }
 
+/*
+ * ذاكرة قصيرة لقراءات المجموعات شبه الثابتة (المتخصصون، بطاقاتهم العامة، الباقات):
+ * كل فتح لشاشة كان يعيد قراءة المجموعة كاملة من Firestore، وهذا ما يستهلك الحد
+ * اليومي المجاني. الآن تُقرأ مرة كل 5 دقائق لكل جلسة، وتُمسح فور أي كتابة في
+ * المجموعة نفسها من هذا الملف، فتظهر التعديلات مباشرة لمن كتبها.
+ */
+const READ_CACHE_MS = 5 * 60 * 1000;
+const READ_CACHE_COLLECTIONS = ['providers', 'providerPublic', 'plans'];
+const readCache = new Map();
+function getDocsCached(name) {
+  const hit = readCache.get(name);
+  if (hit && Date.now() - hit.at < READ_CACHE_MS) return hit.promise;
+  const promise = getDocs(collection(db, name));
+  readCache.set(name, { at: Date.now(), promise: promise });
+  promise.catch(function () { if (readCache.get(name) && readCache.get(name).promise === promise) readCache.delete(name); });
+  return promise;
+}
+function dropReadCache(ref) {
+  const top = String((ref && ref.path) || '').split('/')[0];
+  if (READ_CACHE_COLLECTIONS.indexOf(top) !== -1) readCache.delete(top);
+}
+
 function setDoc(ref, data, options) {
+  dropReadCache(ref);
   if (previewWriteBlocked(ref)) return Promise.resolve();
   return options === undefined
     ? fbSetDoc(ref, dropUndefined(data))
@@ -96,16 +119,19 @@ function setDoc(ref, data, options) {
 }
 
 function addDoc(ref, data) {
+  dropReadCache(ref);
   if (previewWriteBlocked(ref)) return Promise.resolve({ id: '', path: '' });
   return fbAddDoc(ref, dropUndefined(data));
 }
 
 function updateDoc(ref, data) {
+  dropReadCache(ref);
   if (previewWriteBlocked(ref)) return Promise.resolve();
   return fbUpdateDoc(ref, dropUndefined(data));
 }
 
 function deleteDoc(ref) {
+  dropReadCache(ref);
   if (previewWriteBlocked(ref)) return Promise.resolve();
   return fbDeleteDoc(ref);
 }
@@ -13800,7 +13826,7 @@ window.__adamFb = {
     await setDoc(doc(db, 'providers', String(email).toLowerCase()), payload, { merge: true });
   },
   listCoaches: async function () {
-    const snap = await getDocs(collection(db, 'providers'));
+    const snap = await getDocsCached('providers');
     const out = [];
     snap.docs.forEach(function (d) {
       const v = d.data() || {};
@@ -17341,7 +17367,7 @@ function renderSquadStaff(pane) {
     if (!addBox.open || pick.childNodes.length) return;
     const have = sqLeadAndStaff(sq);
     try {
-      const snap = await getDocs(collection(db, 'providers'));
+      const snap = await getDocsCached('providers');
       snap.docs.map(function (d) { return Object.assign({ email: d.id.toLowerCase() }, d.data()); })
         .filter(function (p) { return have.indexOf(p.email) === -1 && p.status !== 'blocked'; })
         .sort(function (a, b) { return String(a.name || a.email).localeCompare(String(b.name || b.email), lang); })
@@ -25426,7 +25452,7 @@ async function loadProviders() {
   providersList.innerHTML = '';
   providersMessage.textContent = t('loading');
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
+    const snapshot = await getDocsCached('providers');
     providers = snapshot.docs.map(providerFromDoc);
     backfillProviderPublic(providers).catch(function () {});
 
@@ -26252,7 +26278,7 @@ async function loadWelcomeTeamPreview() {
   let providers = [];
   try {
     /* الصفحة العامة بتقرا الكارت العام بس — مستند المتخصص نفسه مابقاش مفتوح للعامة */
-    const snapshot = await getDocs(collection(db, 'providerPublic'));
+    const snapshot = await getDocsCached('providerPublic');
     providers = snapshot.docs
       .map(function (item) { return Object.assign({ email: item.id }, item.data()); })
       .filter(function (p) { return p.name && providerSpecialties(p).length && !hideTestProviderFromMe(p); })
@@ -29701,7 +29727,7 @@ let refProviders = [];
 async function loadReferrerOptions() {
   if (refProviders.length) return refProviders;
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
+    const snapshot = await getDocsCached('providers');
     refProviders = snapshot.docs.map(providerFromDoc).filter(function (p) { return !hideTestProviderFromMe(p); });
   } catch (error) {
     refProviders = [];
@@ -30265,7 +30291,7 @@ let paymentSettings = null;
 
 async function fetchPlans() {
   try {
-    const snapshot = await getDocs(collection(db, 'plans'));
+    const snapshot = await getDocsCached('plans');
     cachedPlans = snapshot.docs
       .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
       /* مخطط موسمي اتحفظ هنا بالغلط في نسخة قديمة — مش باقة اشتراك */
@@ -32031,7 +32057,7 @@ async function refreshPendingSpecsBadge() {
   pendingSpecsBadge.textContent = '';
   if (!isFullAdminAccount()) return;
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
+    const snapshot = await getDocsCached('providers');
     let pending = 0;
     snapshot.forEach(function (item) {
       pending += providerPendingSpecialties(item.data()).length;
@@ -32472,7 +32498,7 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
 
 async function fetchAllPlansForAdmin() {
   try {
-    const snapshot = await getDocs(collection(db, 'plans'));
+    const snapshot = await getDocsCached('plans');
     return snapshot.docs
       .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
       .filter(function (plan) { return !plan.ownerKind; })
@@ -32819,7 +32845,7 @@ async function renderAdminPaymentsList() {
   let pending = [];
   try {
     const clientsSnapshot = await getDocs(collection(db, 'clients'));
-    const providersSnapshot = await getDocs(collection(db, 'providers'));
+    const providersSnapshot = await getDocsCached('providers');
     const pendingClients = clientsSnapshot.docs
       .map(function (item) { return Object.assign({ email: item.id, collectionName: 'clients' }, item.data()); })
       .filter(function (c) { return c.pendingPayment && c.pendingPayment.status === 'submitted'; });
@@ -33711,7 +33737,7 @@ async function loadTeamPicker(prefillTeam) {
   teamBeforeEdit = Object.assign({}, prefillTeam || {});
 
   try {
-    const snapshot = await getDocs(collection(db, 'providers'));
+    const snapshot = await getDocsCached('providers');
     teamProviders = snapshot.docs.map(providerFromDoc).filter(function (p) { return !hideTestProviderFromMe(p); });
 
     await fetchAllProviderReviews();
@@ -49510,7 +49536,7 @@ async function openDirectoryMigration(host) {
     : 'Only name and specialties are copied — no email, phone or credentials. Pages are created hidden; you can publish them one by one or all.'));
   let rows = [];
   try {
-    const snap = await getDocs(collection(db, 'providers'));
+    const snap = await getDocsCached('providers');
     rows = snap.docs.map(providerFromDoc).filter(function (p) { return p.status !== 'blocked' && providerSpecialties(p).length && (p.name || '').trim(); });
   } catch (e) { host.appendChild(planEl('p', 'message', e.message)); return; }
   const list = planEl('div', 'dir-adm');
@@ -50751,7 +50777,7 @@ async function backfillProviderPublic(list) {
   if (!isFullAdminAccount() || !Array.isArray(list)) return;
   const existing = {};
   try {
-    const snap = await getDocs(collection(db, 'providerPublic'));
+    const snap = await getDocsCached('providerPublic');
     snap.docs.forEach(function (d) { existing[d.id] = d.data(); });
   } catch (error) { return; }
   const live = {};
