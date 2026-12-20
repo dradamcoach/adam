@@ -433,7 +433,7 @@ async function openNearby() {
   const body = shell(T('near_title'), '<p class="ap-note">…</p>');
   let list, st;
   try { [list, st] = await Promise.all([loadBranches(false), myPass().catch(function () { return { err: 'error' }; })]); }
-  catch (e) { body.innerHTML = '<p class="ap-note">' + esc(T('load_fail')) + '</p>'; return; }
+  catch (e) { body.innerHTML = '<p class="ap-note">' + esc(T(e && e.code === 'permission-denied' ? 'no_network' : 'load_fail')) + '</p>'; return; }
   const balTxt = st && !st.err ? T('balance', { n: num(st.bal.total) }) : '';
   const govs = GOVS.ar.filter(function (g) { return list.some(function (b) { return b.governorate === g; }); });
   body.innerHTML =
@@ -629,9 +629,18 @@ async function openBuy(o, st, onBack) {
 }
 
 /* ------------------------------------------------------------ مدخل العميل */
+/* المدخل يظهر للعميل فقط بعد أن يُضاف مكان واحد على الأقل إلى الشبكة (نتيجة محفوظة ساعة) */
+let networkReady = null;
+function checkNetwork() {
+  if (networkReady !== null || !F()) return;
+  networkReady = false;
+  loadBranches(false).then(function (l) { networkReady = l.length > 0; if (networkReady) decorate(); }).catch(function () { networkReady = false; });
+}
 function decorate() {
   const scr = document.getElementById('client-profile-screen');
   if (!scr) return;
+  checkNetwork();
+  if (!networkReady) return;
   let box = document.getElementById('ap-entry');
   if (!box) {
     box = document.createElement('div');
