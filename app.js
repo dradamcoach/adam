@@ -8688,7 +8688,7 @@ async function routeUser(user) {
     accountPauseEmail = '';
     startNotifListener(email);
     if (verifyPending(user, clientData)) verifySoftStart(user);
-    else renderVerifyBanner(null);
+    else renderVerifyBanner(user);
 
     /* حساب الشركة (جيم / نادٍ / متجر) ليس عميلًا: لا يظهر له استبيان العميل.
        لوحة الشركة (company-store.js) تفتح فوق الصفحة الرئيسية */
@@ -37766,13 +37766,13 @@ function verifySoftStart(user) {
 function renderVerifyBanner(user) {
   const box = document.getElementById('verify-banner');
   if (!box) return;
-  const show = !!(user && user.emailVerified === false && verifyDaysLeft(user) > 0);
+  const show = !!(user && user.emailVerified === false);
   box.classList.toggle('hidden', !show);
   if (!show) return;
   const n = verifyDaysLeft(user);
   box.innerHTML = '';
   const title = document.createElement('strong');
-  title.textContent = fill('vb_title', { n: n, w: lang === 'ar' ? (n >= 3 && n <= 10 ? 'أيام' : 'يوم') : (n === 1 ? 'day' : 'days') });
+  title.textContent = n > 0 ? fill('vb_title', { n: n, w: lang === 'ar' ? (n >= 3 && n <= 10 ? 'أيام' : 'يوم') : (n === 1 ? 'day' : 'days') }) : t('verify_title');
   const text = document.createElement('p');
   const parts = t('vb_text').split('{email}');
   text.appendChild(document.createTextNode(parts[0] || ''));
@@ -37805,7 +37805,7 @@ function renderVerifyBanner(user) {
         const okMsg = document.createElement('strong');
         okMsg.textContent = t('vb_ok');
         box.appendChild(okMsg);
-        setTimeout(function () { box.classList.add('hidden'); }, 2500);
+        setTimeout(function () { location.reload(); }, 1500);
         return;
       }
       msg.textContent = t('verify_not_yet');
