@@ -6980,7 +6980,17 @@ const CATEGORY_KEYS = {
   'hyrox': 'cat_hyrox',
   'agility': 'cat_agility',
   'conditioning': 'cat_conditioning',
-  'track': 'cat_track'
+  'track': 'cat_track',
+  /* أنواع الكتالوج الموحّد (library/exercises-unified.js) — الترجمة موجودة أصلًا */
+  'core': 'cat_core',
+  'rehab': 'cat_rehab',
+  'athletic': 'cat_athletic',
+  'mobility': 'cat_mobility',
+  'warmup': 'cat_warmup',
+  'testing': 'cat_testing',
+  'tactical': 'cat_tactical',
+  'speed': 'cat_speed',
+  'functional': 'cat_functional'
 };
 
 function categoryName(key) {
@@ -10010,6 +10020,8 @@ function libraryEntryById(id) {
   for (let i = 0; i < list.length; i++) {
     if (list[i] && list[i].id === id) return list[i];
   }
+  /* معرّف قديم (فهرس/تفاصيل) لتمرين بقى في الكتالوج الموحّد — بنلاقيه بالـalias */
+  if (unifiedById && unifiedById.has(id)) return unifiedById.get(id);
   return null;
 }
 
@@ -11394,7 +11406,15 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   // نحمّل المكتبة (لو مش محمّلة) وندوّر على صورة لكل تمرين بالاسم الإنجليزي
   coachMessage.textContent = t('matching_images');
   try {
-    if (!libraryData) {
+    /* الكتالوج الموحّد الأول — من غير شرط، لأن libraryData بيبدأ
+       ب EXERCISE_LIBRARY فكان الشرط بيمنع تحميل الموحّد خالص.
+       الدالة cached بـunifiedState فمفيش تكلفة لو محمّل. */
+    const okUnified = await loadUnifiedLibrary();
+    if (okUnified) {
+      await loadCautionIndex();
+      applyUnifiedCautions();
+    }
+    if (!okUnified && !libraryData) {
       const response = await fetch(LIBRARY_URL);
       libraryData = await response.json();
     }
@@ -11409,13 +11429,25 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
    * دلوقتي بنربط كل تمرين بصفه في المكتبة بالاسم الإنجليزي وناخد منه صورته
    * (نفس libMediaUrl اللي بتستخدمها كروت المكتبة والبرنامج) ومعرّفه.
    */
+  if (!libraryData) await loadUnifiedLibrary();
+  /* لو الكتالوج مش موجود خالص، منسيبش المطابقة تقول «٠ من N» —
+     ده بيوهم إن التمارين مش في المكتبة وهي أصلًا مش متاحة. */
+  if (!libraryData) {
+    coachMessage.textContent = lang === 'en'
+      ? 'The exercise library is not available right now — the template was added without images or links. Try again in a moment.'
+      : 'مكتبة التمارين مش متاحة دلوقتي — القالب اتضاف من غير صور ولا ربط. جرّب تاني بعد لحظة.';
+    return;
+  }
   await ensureExtraLibrary();
   let matched = 0;
+  let totalEx = 0;
+  const unmatched = [];
   template.phases.forEach(function (phase, phaseIndex) {
     phase.exercises.forEach(function (source, exIndex) {
       const en = source.name && source.name.en;
+      totalEx++;
       const entry = en ? matchLibraryExercise(en) : null;
-      if (!entry) return;
+      if (!entry) { unmatched.push(en || '—'); return; }
       const item = coachRehab.phases[phaseIndex].exercises[exIndex];
       item.libId = entry.id;
       const media = libMediaUrl(entry);
@@ -11428,9 +11460,14 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   });
 
   showRehab();
-  coachMessage.textContent = matched
-    ? fill('images_matched', { n: matched }) + ' — ' + t('template_loaded')
-    : t('template_loaded');
+  /* مفيش تمرين بيسيب فاضي من غير سبب: بنقول كام اتطابق من كام،
+     ولو فيه تمارين مالها تطابق في المكتبة بنسمّيها. */
+  const base = fill('images_matched', { n: matched }) + ' — ' + t('template_loaded');
+  coachMessage.textContent = unmatched.length
+    ? base + ' · ' + (lang === 'en'
+        ? (totalEx - unmatched.length) + '/' + totalEx + ' exercises matched, ' + unmatched.length + ' with no catalogue match: ' + unmatched.slice(0, 3).join(', ')
+        : (totalEx - unmatched.length) + '/' + totalEx + ' تمرين اتطابق، و' + unmatched.length + ' مالهمش تطابق في المكتبة: ' + unmatched.slice(0, 3).join('، '))
+    : base;
 });
 
 function fillBodyParts() {
@@ -12755,6 +12792,184 @@ function writeRemoteLibraryCache(remote) {
   }
 }
 
+/* ===== الكتالوج الموحّد (library/exercises-unified.js) =====
+   الملف ده هو المكتبة الجديدة: ١٣٥٧ تمرين بأسماء عربي وإنجليزي وصور ADAM،
+   ومولّد من مكتبة الموقع + الفهرس + الدريلات + التأهيل. قبل كده كانت الشاشة
+   بتقرا exercise-library.js (١٠٢) + فهرس موسّع + free-exercise-db الأجنبي. */
+const UNIFIED_LIBRARY_URL = 'library/exercises-unified.js?v=2';
+let unifiedState = 'idle';
+let unifiedRetried = false;
+/* الكتالوج الموحّد بعد التحويل + خريطة المعرّفات (الأساسية والقديمة) */
+let unifiedList = null;
+let unifiedById = null;
+let cautionIndex = null;
+
+function unifiedToLib(u) {
+  if (!u || !u.id) return null;
+  const ar = u.ar || u.en || u.id;
+  const en = u.en || u.ar || u.id;
+  const out = {
+    id: u.id,
+    name: { ar: ar, en: en },
+    category: u.cat || 'strength',
+    equipment: u.eq || 'other',
+    primaryMuscles: (u.pm || []).slice(),
+    secondaryMuscles: (u.sm || []).slice(),
+    level: u.level || 2,
+    subcategory: u.sub || '',
+    images: u.imgPath ? [u.imgPath] : [],
+    /* المعرّفات القديمة للتمرين نفسه (ids) — برامج العملاء المحفوظة
+       و EXERCISE_DETAILS لسه بتنادي بالـid القديم، فبنحتفظ بيهم للربط. */
+    _aliasIds: (u.ids || []).slice(),
+    _unified: 1
+  };
+  /* المسار جاهز في الكتالوج (media/ex7/xxx.svg). لو مفيش مسار بنسيب _media
+     فاضية عشان libMediaUrl تجرّب صور ADAM المتحركة (EXERCISE_WEBP) بعدها. */
+  if (u.imgPath) out._media = u.imgPath;
+  return out;
+}
+
+function buildUnifiedIdMap(list) {
+  const map = new Map();
+  (list || []).forEach(function (ex) {
+    if (!ex || !ex.id) return;
+    map.set(ex.id, ex);
+  });
+  (list || []).forEach(function (ex) {
+    if (!ex) return;
+    (ex._aliasIds || []).forEach(function (alias) {
+      if (alias && !map.has(alias)) map.set(alias, ex);
+    });
+  });
+  return map;
+}
+
+/* تحذيرات الإصابات (cautions) مش موجودة في الكتالوج الموحّد، لكنها موجودة
+   في الفهرس الموسّع والتمارين الأصلية. بنجمعها بالـid والـalias والاسم
+   الإنجليزي ونحطّها على تمارين الكتالوج عشان فلتر العميل وبانر التحذير
+   مايفضلوش فاضيين. */
+function buildCautionIndex(rows) {
+  const map = new Map();
+  (rows || []).forEach(function (ex) {
+    if (!ex) return;
+    const ca = ex.cautions || ex.ca || [];
+    if (!ca.length) return;
+    if (ex.id) map.set(ex.id, ca);
+    const nm = ex.name || ex.n;
+    const en = nm && (typeof nm === 'object' ? nm.en : nm);
+    if (en) map.set('n:' + normaliseName(en), ca);
+  });
+  cautionIndex = map;
+  return map;
+}
+
+/* تحذيرات الإصابات من ملف الفهرس مباشرة — من غير ما نحمّل المكتبة القديمة
+   كلها ولا نستدعي ensureExtraLibrary لما الكتالوج الموحّد ناجح. */
+let cautionPromise = null;
+function loadCautionIndex() {
+  if (cautionIndex) return Promise.resolve(cautionIndex);
+  if (cautionPromise) return cautionPromise;
+  cautionPromise = import('./library/exercises-index.js?v=f9').then(function (mod) {
+    return buildCautionIndex(mod.EXERCISE_INDEX || []);
+  }).catch(function () {
+    cautionPromise = null;
+    return cautionIndex || new Map();
+  });
+  return cautionPromise;
+}
+
+/* تمارين التأهيل في الكتالوج الموحّد مالهاش _rehab (مصدرها القوالب).
+   بنربطها بالاسم الإنجليزي، واللي مالوش تطابق بنسيبه من غير علامة
+   ونسجّله في التقرير بدل ما نخمّن. */
+let rehabLinkReport = { linked: 0, unmatched: [] };
+function linkUnifiedRehab() {
+  if (!unifiedList) return rehabLinkReport;
+  const byName = new Map();
+  rehabLibEntries().forEach(function (entry) {
+    const en = entry && entry.name && entry.name.en;
+    if (en) byName.set(normaliseName(en), entry._rehab);
+  });
+  let linked = 0;
+  const unmatched = [];
+  unifiedList.forEach(function (ex) {
+    if (!ex || ex.category !== 'rehab') return;
+    const en = ex.name && ex.name.en;
+    const hit = en ? byName.get(normaliseName(en)) : null;
+    if (hit) { ex._rehab = hit; linked++; }
+    else {
+      /* تمرين تأهيلي من غير تفاصيل في القوالب: العلامة بتتحط عشان يفضل
+         في قسم التأهيل وميظهرش كتمرين عادي، لكن من غير تفاصيل مخترعة. */
+      ex._rehab = {};
+      unmatched.push(en || ex.id);
+    }
+  });
+  rehabLinkReport = { linked: linked, unmatched: unmatched };
+  return rehabLinkReport;
+}
+
+function applyUnifiedCautions() {
+  if (!unifiedList || !unifiedList.length) return 0;
+  const map = cautionIndex || buildCautionIndex();
+  let hit = 0;
+  unifiedList.forEach(function (ex) {
+    if ((ex.cautions || []).length) { hit++; return; }
+    let ca = map.get(ex.id);
+    if (!ca) {
+      const ids = ex._aliasIds || [];
+      for (let i = 0; i < ids.length; i++) { ca = map.get(ids[i]); if (ca) break; }
+    }
+    if (!ca) {
+      const en = ex.name && ex.name.en;
+      if (en) ca = map.get('n:' + normaliseName(en));
+    }
+    if (ca && ca.length) { ex.cautions = ca.slice(); hit++; }
+  });
+  return hit;
+}
+
+async function loadUnifiedLibrary() {
+  if (unifiedState !== 'idle') return unifiedState === 'done';
+  unifiedState = 'loading';
+  try {
+    const response = await fetch(UNIFIED_LIBRARY_URL);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const text = await response.text();
+    const m = text.match(/UNIFIED_EXERCISES\s*=\s*(\[[\s\S]*?\]);/);
+    if (!m) throw new Error('shape');
+    const arr = JSON.parse(m[1]);
+    if (!Array.isArray(arr) || !arr.length) throw new Error('empty');
+    const mapped = arr.map(unifiedToLib).filter(Boolean);
+    if (!mapped.length) throw new Error('map');
+    unifiedList = mapped;
+    unifiedById = buildUnifiedIdMap(mapped);
+    linkUnifiedRehab();
+    if (cautionIndex) applyUnifiedCautions();
+    libraryData = unifiedList;
+    unifiedState = 'done';
+    if (!libraryScreen.classList.contains('hidden')) {
+      rebuildLibraryFilters();
+      renderLibrary();
+    }
+    return true;
+  } catch (error) {
+    /* فشل التحميل أو الشكل: بنرجع للمكتبة القديمة زي ما هي،
+       ومحاولة تانية واحدة بعد ٣ ثواني — شبكة الموبايل بتقطع وترجع. */
+    unifiedState = 'failed';
+    if (!unifiedRetried) {
+      unifiedRetried = true;
+      setTimeout(function () {
+        unifiedState = 'idle';
+        if (!libraryScreen.classList.contains('hidden')) {
+          loadUnifiedLibrary().then(function (ok) {
+            if (ok) { rebuildLibraryFilters(); renderLibrary(); }
+          });
+        }
+      }, 3000);
+    }
+    return false;
+  }
+}
+
 async function ensureRemoteLibrary() {
   if (remoteLibraryState !== 'idle') return;
   remoteLibraryState = 'loading';
@@ -12796,6 +13011,19 @@ function loadLibrary() {
   ensureLibraryImagesLoaded().then(function () {
     if (!libraryScreen.classList.contains('hidden')) renderLibrary();
   });
+  /* الكتالوج الموحّد الأول. لو نجح، مش بنحمّل الفهرس القديم ولا free-exercise-db،
+     لأن الاتنين كانوا بيضيفوا نسخ مكررة أجنبية فوق المكتبة العربية. */
+  loadUnifiedLibrary().then(function (ok) {
+    if (ok) {
+      /* تحذيرات الإصابات بتيجي من ملف الفهرس مباشرة — مش بنحمّل المكتبة
+         القديمة كلها ولا بنستدعي ensureExtraLibrary. */
+      loadCautionIndex().then(function () {
+        applyUnifiedCautions();
+        if (!libraryScreen.classList.contains('hidden')) { rebuildLibraryFilters(); renderLibrary(); }
+      });
+      if (!libraryScreen.classList.contains('hidden')) { rebuildLibraryFilters(); renderLibrary(); }
+      return;
+    }
   // الفهرس الموسّع (+٧٠٠ تمرين بالعربي ورسومهم) — أول ما يوصل نعيد الرسم
   ensureExtraLibrary().then(function () {
     if (!libraryScreen.classList.contains('hidden')) {
@@ -12805,6 +13033,7 @@ function loadLibrary() {
   });
   // وبعدين نضم المكتبة الكبيرة بصورها فوقها
   ensureRemoteLibrary();
+  });
 }
 
 function rebuildLibraryFilters() {
@@ -39993,11 +40222,19 @@ function libQueryTokens(term) {
 function libMediaUrl(ex) {
   if (!ex) return '';
   if (ex._media !== undefined) return ex._media;
+  /* الصور والرسوم مسجّلة بالـid القديم في مصادر قديمة — بنجرّب الـaliases */
+  const aliasIds = (ex && ex._aliasIds) || [];
+  let webp = EXERCISE_WEBP[ex.id];
+  let localMedia = extraLocalMedia[ex.id];
+  for (let i = 0; i < aliasIds.length && (!webp || !localMedia); i++) {
+    if (!webp) webp = EXERCISE_WEBP[aliasIds[i]];
+    if (!localMedia) localMedia = extraLocalMedia[aliasIds[i]];
+  }
   // صورة التمرين المتحركة (WebP) أولًا لو موجودة، والرسمة للي لسه ملوش صورة
-  if (EXERCISE_WEBP[ex.id]) { ex._frames = 0; ex._webp = true; ex._media = EXERCISE_WEBP[ex.id]; return ex._media; }
+  if (webp) { ex._frames = 0; ex._webp = true; ex._media = webp; return ex._media; }
   let path = ex.m || '';
-  if (!path && extraLocalMedia[ex.id]) path = extraLocalMedia[ex.id][0];
-  ex._frames = ex.f || (extraLocalMedia[ex.id] ? extraLocalMedia[ex.id][1] : 0);
+  if (!path && localMedia) path = localMedia[0];
+  ex._frames = ex.f || (localMedia ? localMedia[1] : 0);
   ex._media = path ? ('media/' + path + '.svg') : '';
   return ex._media;
 }
@@ -40005,7 +40242,14 @@ function libMediaUrl(ex) {
 // البرامج المحفوظة قبل كده فيها مسار الرسمة — نعرض الصورة المتحركة مكانها لو موجودة
 function exMediaUpgrade(url) {
   const m = /^media\/(?:[^/]+\/)*([^/.]+)\.svg$/.exec(url || '');
-  return (m && EXERCISE_WEBP[m[1]]) || url;
+  if (!m) return url;
+  if (EXERCISE_WEBP[m[1]]) return EXERCISE_WEBP[m[1]];
+  /* المسار المحفوظ ممكن يكون بالـid القديم — نشوف التمرين الأساسي */
+  if (unifiedById && unifiedById.has(m[1])) {
+    const primary = unifiedById.get(m[1]);
+    if (primary && EXERCISE_WEBP[primary.id]) return EXERCISE_WEBP[primary.id];
+  }
+  return url;
 }
 
 function prepLibEntry(ex) {
@@ -40094,6 +40338,10 @@ function baseLibrary() {
 }
 
 function rebuildLibraryData() {
+  /* الكتالوج الموحّد هو المكتبة. من غير السطر ده أي مكان بينادي
+     ensureExtraLibrary/ensureRemoteLibrary (البيلدر، المستشار، القوالب)
+     بيعيد بناء المكتبة القديمة ويكتب فوق الموحّد بصمت. */
+  if (unifiedList) { libraryData = unifiedList; return; }
   const base = baseLibrary();
   const names = {};
   base.forEach(function (ex) {
@@ -40114,6 +40362,8 @@ function ensureExtraLibrary() {
     // + التمارين اللي عندهم فن ADAM جاهز في media-adam وكانوا برّه المكتبة
     extraLib = (mod.EXERCISE_INDEX || []).map(expandIndexRow).concat(EXTRA_EXERCISES.map(expandIndexRow));
     trDict = null;
+    /* الفهرس جه — خريطة التحذيرات القديمة بقت ناقصة، فبنبنيها من جديد */
+    cautionIndex = null;
     // التمارين القديمة ممكن تكون اتجهّزت قبل ما رسومها توصل
     EXERCISE_LIBRARY.forEach(function (ex) { delete ex._media; delete ex._prepped; });
     rebuildLibraryData();
@@ -40142,7 +40392,12 @@ function ensureExerciseDetails() {
 /* الخطوات والنصايح والأخطاء بلغة الواجهة — من أي طبقة جه التمرين */
 function libDetailsOf(ex) {
   const pick = function (v) { return (v && typeof v === 'object') ? (v[lang] || v.ar || v.en || '') : (v || ''); };
-  const d = extraDetails && extraDetails[ex.id];
+  /* التفاصيل مسجّلة بالـid القديم في حالات كتير (٣٧ صف) — بنجرّب
+     الـaliases قبل ما نرجع لتفاصيل التمرين نفسه. */
+  let d = extraDetails && extraDetails[ex.id];
+  if (!d && extraDetails && ex && ex._aliasIds) {
+    for (let i = 0; i < ex._aliasIds.length && !d; i++) d = extraDetails[ex._aliasIds[i]];
+  }
   if (d) {
     const ar = lang === 'ar';
     return { howTo: ar ? d[0] : d[1], cues: (ar ? d[2] : d[3]) || [], mistakes: (ar ? d[4] : d[5]) || [], benefit: '' };
