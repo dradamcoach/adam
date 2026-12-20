@@ -7903,10 +7903,61 @@ function ensureRoleLogout(screenEl, id) {
     onboardingEditMode = false;
     stopNotifListener();
     brandCall('reset');
+    closeSessionOverlays();
     signOut(auth);
   });
   box.appendChild(b);
   screenEl.appendChild(box);
+}
+
+/* ===== تنظيف الشيتات عند تغيير الجلسة =====
+   الشيتات بتفتح بـ body.focus-open (وبتحبس السكرول)، وبتتقفل من زرار الإغلاق بتاعها
+   أو من كلاس hidden. مفيش حاجة كانت بتنضّفها لما الجلسة تتغيّر، فشيت مفتوح كان
+   بيفضل مفتوح فوق الحساب الجاي بعد تسجيل خروج ودخول — والصفحة تفضل معمّلة dim.
+   الدالة دي بتتنادى مع كل تغيير جلسة: خروج، دخول، تبديل حساب. */
+function closeSessionOverlays() {
+  /* الحاويات اللي بتفتح بـ focus-open أو sheet-open. القايمة الصريحة دي مغطّية
+     من index.html ومن app.js (كل عنصر بيتعمل عليه remove('hidden') مع قفل body)،
+     وفيها حاويات بتتعمل وقت الحاجة زي #day-summary و#ex-sheet. */
+  const SHEET_IDS = ['focus-mode', 'focus-mini', 'adam-plus', 'food-picker', 'safety-sheet',
+    'provider-sheet', 'eng-sheet', 'soc-sheet', 'story-sheet', 'story-view', 'chal-sheet',
+    'pts-sheet', 'plan-sheet', 'adam-role-sheet', 'ex-sheet', 'anat-overlay', 'bio-overlay',
+    'lightbox', 'day-summary', 'adam-story'];
+  /* مستثنيين بقصد: #ap-qc (شيت التشيك-إن اليومي) و#tour — مالهمش علاقة بالجلسة،
+     وبيتقفلوا بمنطقهم الخاص. */
+  const KEEP = { tour: 1 };
+  try {
+    SHEET_IDS.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    /* طبقة زيادة: أي حاوية تانية بتاخد id بآخر -sheet أو -overlay (زي شيتات
+       بتتعمل ديناميكيًا) بتتقفل كمان، من غير ما نلمس اللي في KEEP. */
+    /* أبناء body بس: في شيتات جوّانية جوه بانلات (#ax-sheet و#axb-sheet و#axt-sheet
+       في Explore وBuilder وTasks) مش بتفتح بنفسها، ولو أخدت hidden كانت هتفضل مخفية
+       للأبد بعد أول تغيير جلسة. */
+    /* الستوري: نقفله بدالته الأول لو موجودة، وبعدها نتأكد إنه مخفي ومفيش clip متبقي */
+    try { if (typeof storyClose === 'function') storyClose(); } catch (e) { /* الدالة مش متاحة */ }
+    const st = document.getElementById('adam-story');
+    if (st) { st.classList.add('hidden'); st.style.clipPath = ''; }
+    const extra = document.querySelectorAll('body > [id$="-sheet"], body > [id$="-overlay"], body > .ex-sheet-overlay');
+    for (let i = 0; i < extra.length; i++) {
+      const el = extra[i];
+      if (!el) continue;
+      /* استثناء بالـid، واستثناء أي حاجة جوّه شيت التشيك-إن أو التور */
+      if (el.id && KEEP[el.id]) continue;
+      if (el.closest && el.closest('#ap-qc, #tour')) continue;
+      el.classList.add('hidden');
+    }
+    /* شيت التشيك-إن: بيتشال خالص. quickCheck() بتبدأ بـ«لو النود موجود ارجع»، فمودال
+       قديم متبقي كان بيمنع تشيك-إن الجلسة الجديدة ويظهر بمحتوى الحساب القديم. */
+    const qc = document.getElementById('ap-qc');
+    if (qc) qc.remove();
+    document.body.classList.remove('focus-open', 'sheet-open', 'story-open', 'ap-qc-lock', 'mini-floating', 'fd-lock');
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.documentElement.style.overflow = '';
+  } catch (e) { /* أفضل جهد — ما نكسرش الخروج نفسه */ }
 }
 
 function showScreen(screen) {
@@ -8326,6 +8377,7 @@ logoutButton.addEventListener('click', function () {
   onboardingEditMode = false;
   stopNotifListener();
   brandCall('reset');
+  closeSessionOverlays();
   signOut(auth);
 });
 
@@ -8558,6 +8610,9 @@ accountPauseConfirm.addEventListener('click', function () { changeOwnAccountPaus
 accountPauseResume.addEventListener('click', function () { changeOwnAccountPause(false); });
 
 onAuthStateChanged(auth, async function (user) {
+  /* أي تغيير في الجلسة (خروج، دخول، تبديل حساب) بيقفل أي شيت مفتوح
+     وبيشيل focus-open وكلاس الحبس، قبل ما الشاشة الجديدة تترسم. */
+  closeSessionOverlays();
   showRouteLoading();
   try { await routeUser(user); } finally { hideRouteLoading(); hideBootSplash(); }
 });
