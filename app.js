@@ -8204,6 +8204,35 @@ document.getElementById('login-google-btn').addEventListener('click', function (
   });
 })();
 
+/* زر الرجوع في هاتف أندرويد داخل التطبيق: يغلق النافذة المفتوحة أولًا، ومن شاشة
+   التسجيل أو الدخول يعود إلى الرئيسية، وإلا يرجع خطوة، وفي أول شاشة يُصغّر التطبيق.
+   الموقع وتطبيق iPhone لا يتأثران. */
+(function androidBackButton() {
+  const C = window.Capacitor;
+  if (!C || typeof C.getPlatform !== 'function' || C.getPlatform() !== 'android') return;
+  const App = C.Plugins && C.Plugins.App;
+  if (!App || typeof App.addListener !== 'function') return;
+  function shown(e) {
+    if (!e) return false;
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden';
+  }
+  App.addListener('backButton', function () {
+    const closers = document.querySelectorAll('#ap-qc-x, #ap-close, [aria-label="close"], [aria-label="Close"], [aria-label="إغلاق"]');
+    for (let i = closers.length - 1; i >= 0; i--) {
+      if (shown(closers[i])) { closers[i].click(); return; }
+    }
+    const authBack = ['signup-back-welcome-btn', 'login-back-welcome-btn'];
+    for (let j = 0; j < authBack.length; j++) {
+      const b = document.getElementById(authBack[j]);
+      if (shown(b)) { b.click(); return; }
+    }
+    if (typeof navCanGoBack === 'function' && navCanGoBack()) { history.back(); return; }
+    if (typeof App.minimizeApp === 'function') App.minimizeApp();
+    else if (typeof App.exitApp === 'function') App.exitApp();
+  });
+})();
+
 logoutButton.addEventListener('click', function () {
   // لو كان بيعدّل بروفايله وخرج، الوضع ما يفضلش متعلّق لحد بعده
   onboardingEditMode = false;
