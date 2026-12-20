@@ -14161,6 +14161,10 @@ function goClientMode(mode) {
   }
   // بدّل القسم وهو مخفي، وبعدين افتحه عشان زر الرجوع يتسجل للقسم المختار مرة واحدة.
   if (fromProgress) showScreen(clientScreen);
+  /* تاب من الشريط لازم يرجّعك لشاشة العميل. من الشات أو الإشعارات الشاشة دي
+     بتكون مخفية، وsetClientMode مش بتعرضها — فالضغط على «الرئيسية» كان بيسيب
+     الصفحة فاضية (كل الشاشات hidden) لحد ما تعمل reload. */
+  if (mode !== 'progress' && clientScreen.classList.contains('hidden')) showScreen(clientScreen);
 }
 
 function renderAppbar() {
@@ -14286,7 +14290,11 @@ function syncAppbar(screen, isOwnProgress) {
   const bar = document.getElementById('client-appbar');
   if (!bar) return;
   const id = (screen && screen.id) || '';
-  const role = appbarOffScreens().indexOf(id) === -1 ? appbarRole() : '';
+  let role = appbarOffScreens().indexOf(id) === -1 ? appbarRole() : '';
+  /* شاشة العميل الرئيسية عندها شريط عميل مهما كان appbarRole بيرجّع إيه:
+     appbarRole بتقرا clientEmail، وبتتنادى قبل ما بيانات العميل توصل، فكان
+     الشريط بيختفي على شاشة العميل (باج ظهر على اللايف بعد رفعة v116). */
+  if (!role && id === 'client-screen') role = 'client';
   if (!role) {
     bar.classList.add('hidden');
     document.body.classList.remove('has-appbar');
