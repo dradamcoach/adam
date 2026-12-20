@@ -1,7 +1,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
+import { firebaseConfig, COACH_EMAIL, APP_CHECK_SITE_KEY } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
@@ -129,6 +130,18 @@ const SPORT_TEMPLATES = BASE_SPORT_TEMPLATES.concat(SPORT_TEMPLATES_EXTRA, SPORT
 const MED_LIBRARY_SEED = BASE_MED_LIBRARY_SEED.concat(MED_LIBRARY_SEED_EXTRA, MED_LIBRARY_RD);
 
 const app = initializeApp(firebaseConfig);
+/*
+ * Firebase App Check: يثبت أن الطلبات تأتي من موقع ADAM نفسه لا من برنامج آلي.
+ * لا يعمل حتى يوضع مفتاح reCAPTCHA Enterprise في firebase-config.js.
+ * التفعيل على مرحلتين: مراقبة فقط في لوحة Firebase، ثم الإلزام بعد التأكد.
+ */
+if (APP_CHECK_SITE_KEY) {
+  try {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  } catch (error) {
+    console.warn('App Check', error);
+  }
+}
 const auth = getAuth(app);
 const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
 

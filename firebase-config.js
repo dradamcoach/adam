@@ -9,3 +9,7 @@ export const firebaseConfig = {
   appId: "1:89470349596:web:c36ef927f7a1224824cad9",
   measurementId: "G-TYJZ75BSXG"
 };
+
+// مفتاح موقع reCAPTCHA Enterprise لـ Firebase App Check (عام بطبيعته).
+// فارغ = App Check متوقف. يُنشأ من Firebase Console > App Check > Apps > Web.
+export const APP_CHECK_SITE_KEY = '';
