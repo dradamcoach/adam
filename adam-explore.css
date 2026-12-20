@@ -243,3 +243,14 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 [dir=rtl] .axe .ax-flip.ax-rev { transform: none; }
 
 .ax-sheet #ax-sh-t:focus, .ax-sheet:focus { outline: none; }
+
+/* صفحات الجيمات والنوادي والمتاجر: الفروع والصور والاشتراكات */
+.ax-sub { display: block; color: var(--axmuted); font-size: .92em; margin-block-start: 2px; }
+.ax-brs li, .ax-plans li { margin-block-end: 10px; }
+.ax-badge.ax-soonb { background: transparent; border: 1px solid var(--axline2); color: var(--axink2); font-size: .8em; }
+.ax-price { font-weight: 700; color: var(--axink); white-space: nowrap; }
+.ax-gal { display: flex; gap: 10px; overflow-x: auto; padding-block-end: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.ax-ph { flex: 0 0 auto; margin: 0; inline-size: 220px; scroll-snap-align: start; }
+.ax-ph img { display: block; inline-size: 220px; block-size: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--axline); background: var(--axs2); }
+.ax-ph figcaption { color: var(--axmuted); font-size: .88em; margin-block-start: 4px; }
+@media (max-width: 520px) { .ax-ph, .ax-ph img { inline-size: 180px; } .ax-ph img { block-size: 124px; } }
