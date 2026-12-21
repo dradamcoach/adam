@@ -350,6 +350,7 @@ async function startJourney(j) {
 
 /* ================================================================ الطلعات */
 let evCache = null;
+let evCacheFor = '';
 const typeName = (id) => { const x = EVENT_TYPES.find((t) => t[0] === id); return x ? L(x[1], x[2]) : id; };
 const govName = (id) => { const g = GOV_BY_ID[id]; return g ? L(g[1], g[2]) : ''; };
 const sportOptions = (cur, withAll) => '<option value="">' + esc(withAll ? L('كل الرياضات', 'All sports') : L('اختر الرياضة', 'Choose sport')) + '</option>' + Object.keys(SPORT_GROUPS).map((g) => '<optgroup label="' + esc(nameOf(SPORT_GROUPS[g])) + '">' + SPORTS.filter((s) => s.group === g).map((s) => '<option value="' + s.id + '"' + (cur === s.id ? ' selected' : '') + '>' + esc(nameOf(s)) + '</option>').join('') + '</optgroup>').join('');
@@ -370,18 +371,23 @@ async function viewEvents(body) {
   if (sub.evOpen) return viewEventDetail(body);
   body.innerHTML = '<div class="ap-load">' + esc(L('جاري تحميل الطلعات...', 'Loading events...')) + '</div>';
   let err = false;
-  if (!evCache) { try { evCache = await fb().listEvents(); } catch (e) { err = true; evCache = []; } }
+  /* القائمة تُحفظ لنفس الحساب فقط، والخطأ لا يُحفظ: كان الخطأ يبقى بعد تسجيل الدخول فلا تظهر الطلعات أبدًا */
+  if (evCache && evCacheFor !== EMAIL) evCache = null;
+  let evList = evCache;
+  if (!evList) { try { evList = await fb().listEvents(); evCache = evList; evCacheFor = EMAIL; } catch (e) { err = true; evList = []; } }
   const today = stamp();
   const f = sub.evf || { type: '', gov: '', sport: '' };
-  const list = evCache.filter((e) => e.date && e.date >= today && (!f.type || e.type === f.type) && (!f.gov || e.gov === f.gov) && (!f.sport || e.sport === f.sport)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const list = evList.filter((e) => e.date && e.date >= today && (!f.type || e.type === f.type) && (!f.gov || e.gov === f.gov) && (!f.sport || e.sport === f.sport)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
   let h = '<div class="ap-row"><b>' + esc(L('اصعد مع الناس', 'Go out with people')) + '</b><button type="button" class="ap-btn small" id="ap-newev">+ ' + esc(L('نظّم طلعة', 'Organise')) + '</button></div>';
   h += chips([['', L('الكل', 'All')]].concat(EVENT_TYPES.map((t) => [t[0], L(t[1], t[2])])), f.type, 'evtype');
   h += '<div class="ap-two"><select id="ap-evgov" class="ap-select">' + govOptions(f.gov, true) + '</select><select id="ap-evsport" class="ap-select">' + sportOptions(f.sport, true) + '</select></div>';
   if (err && !EMAIL) h += '<div class="ap-warn">' + esc(L('سجّل حسابك مجانًا لتشاهد الطلعات القريبة منك وتنضم إليها.', 'Sign up for free to see events near you and join them.')) + '</div>';
-  else if (err) h += '<div class="ap-warn">' + esc(L('الطلعات غير مفعّلة على هذا الحساب بعد. ستعمل بمجرد ضبط الصلاحيات.', 'Events are not enabled for this account yet. They will work once permissions are set up.')) + '</div>';
+  else if (err) h += '<div class="ap-warn">' + esc(L('تعذّر تحميل الطلعات الآن. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.', 'Could not load events right now. Check your connection and try again.')) + ' <button type="button" class="ap-btn small" id="ap-evretry">' + esc(L('حاول مرة أخرى', 'Try again')) + '</button></div>';
   h += list.length ? '<div class="ap-list">' + list.map(evCard).join('') + '</div>' : '<div class="ap-empty"><p>' + esc(L('لا توجد طلعات قادمة بهذه الفلاتر. كن أول من ينظّم!', 'No upcoming events for these filters. Be the first to organise one!')) + '</p></div>';
   body.innerHTML = h;
   $('#ap-newev', body).addEventListener('click', () => { sub.evForm = true; draw(); });
+  const evRetry = $('#ap-evretry', body);
+  if (evRetry) evRetry.addEventListener('click', () => { evCache = null; draw(); });
   $$('[data-evtype]', body).forEach((b) => b.addEventListener('click', () => { sub.evf = Object.assign({}, f, { type: b.dataset.evtype }); draw(); }));
   $('#ap-evgov', body).addEventListener('change', (e) => { sub.evf = Object.assign({}, f, { gov: e.target.value }); draw(); });
   $('#ap-evsport', body).addEventListener('change', (e) => { sub.evf = Object.assign({}, f, { sport: e.target.value }); draw(); });
@@ -406,7 +412,7 @@ function viewEventForm(body) {
     if (!ev.title || !ev.date || !ev.gov) { toast(L('اكتب العنوان والتاريخ واختر المحافظة', 'Enter a title, date and governorate')); return; }
     if (!EMAIL) { toast(L('سجّل دخول الأول', 'Please sign in first')); return; }
     ev.organizerEmail = EMAIL; ev.organizerName = (plus.name || EMAIL.split('@')[0]); ev.createdAt = new Date().toISOString();
-    try { ev.id = await fb().createEvent(ev); try { await fb().join(ev.id, EMAIL, ev.organizerName); ev.joinCount = 1; } catch (e) { ev.joinCount = 0; } evCache = (evCache || []).concat([ev]); sub.evDraft = null; sub.evForm = false; toast(L('اتنشرت الطلعة', 'Event published')); draw(); }
+    try { ev.id = await fb().createEvent(ev); try { await fb().join(ev.id, EMAIL, ev.organizerName); ev.joinCount = 1; } catch (e) { ev.joinCount = 0; } evCache = (evCache || []).concat([ev]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; toast(L('اتنشرت الطلعة', 'Event published')); draw(); }
     catch (e) { toast(L('تعذّر نشر الطلعة. الصلاحيات غير مفعّلة بعد.', 'Could not publish. Permissions are not enabled yet.')); }
   });
 }
@@ -433,7 +439,7 @@ async function viewEventDetail(body) {
     const text = ev.title + ' — ' + fmtDate(ev.date) + (ev.time ? ' ' + ev.time : '') + (ev.place ? ' — ' + ev.place : '') + ' (ADAM)';
     try { if (navigator.share) await navigator.share({ title: ev.title, text: text, url: location.origin }); else { await navigator.clipboard.writeText(text + ' ' + location.origin); toast(L('اتنسخ الرابط', 'Copied')); } } catch (e) { /* ألغى */ }
   });
-  const del = $('#ap-del', body); if (del) del.addEventListener('click', async () => { if (!window.confirm(L('تمسح الطلعة؟', 'Delete this event?'))) return; try { await fb().deleteEvent(ev.id); evCache = evCache.filter((x) => x.id !== ev.id); sub.evOpen = ''; draw(); } catch (e) { toast(L('تعذّر الحذف', 'Could not delete')); } });
+  const del = $('#ap-del', body); if (del) del.addEventListener('click', async () => { if (!window.confirm(L('تمسح الطلعة؟', 'Delete this event?'))) return; try { await fb().deleteEvent(ev.id); evCache = (evCache || []).filter((x) => x.id !== ev.id); sub.evOpen = ''; draw(); } catch (e) { toast(L('تعذّر الحذف', 'Could not delete')); } });
 }
 
 /* ================================================================ سؤال اليوم */
