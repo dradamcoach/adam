@@ -9977,16 +9977,16 @@ Object.assign(TEXT.ar, {
   ti_copied: 'نُسخ الرابط. أرسله إلى عميلك.',
   ti_share_text: 'انضم إلى فريقي على ADAM لأتابع برنامجك:',
   tj_title: 'دعوة للانضمام إلى فريقك',
-  tj_body: '{name} ({spec}) يدعوك لإضافته إلى فريقك على ADAM.',
-  tj_access: 'بعد الإضافة سيرى برنامجك وتقدّمك وبياناتك الصحية ليتابعك، ويمكنك التواصل معه من داخل التطبيق.',
-  tj_replace: 'سيحل محل {old} في خانة «{spec}» في فريقك.',
-  tj_yes: 'أضفه إلى فريقي',
+  tj_body: 'دعوة من {name} ({spec}) للانضمام إلى فريقك على ADAM.',
+  tj_access: 'بعد الإضافة يستطيع هذا المتخصص رؤية برنامجك وتقدّمك وبياناتك الصحية ليتابعك، ويمكنك مراسلته من داخل التطبيق.',
+  tj_replace: 'يحلّ هذا المتخصص محل {old} في خانة «{spec}» في فريقك.',
+  tj_yes: 'أضف إلى فريقي',
   tj_no: 'ليس الآن',
-  tj_done: 'أُضيف {name} إلى فريقك.',
+  tj_done: 'أصبح {name} في فريقك.',
   tj_already: '{name} في فريقك بالفعل.',
   tj_failed: 'تعذّرت الإضافة الآن. حاول مرة أخرى لاحقًا.',
-  notif_t_team_join: '{name} انضم إلى عملائك',
-  notif_b_team_join: 'قبل دعوتك وأضافك إلى فريقه بصفتك {spec}.'
+  notif_t_team_join: 'عميل جديد: {name}',
+  notif_b_team_join: 'قُبلت دعوتك، وأصبحت في فريق هذا العميل بصفتك {spec}.'
 });
 Object.assign(TEXT.en, {
   no_clients_invite: 'No clients yet. Share the invite link above with your client, and they will appear here once they accept.',
@@ -10006,7 +10006,7 @@ Object.assign(TEXT.en, {
   tj_done: '{name} was added to your team.',
   tj_already: '{name} is already on your team.',
   tj_failed: 'Could not add them right now. Please try again later.',
-  notif_t_team_join: '{name} joined your clients',
+  notif_t_team_join: 'New client: {name}',
   notif_b_team_join: 'Accepted your invite and added you to their team as {spec}.'
 });
 
@@ -10069,7 +10069,9 @@ function teamInviteStyle() {
     '#team-join-sheet .tj-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#1e2a30;flex:0 0 56px}' +
     '#team-join-sheet h3{margin:0;font-size:17px}#team-join-sheet p{margin:8px 0;font-size:14px;line-height:1.75}' +
     '#team-join-sheet .tj-note{opacity:.8;font-size:13px}' +
-    '#team-join-sheet .tj-btns{display:flex;gap:10px;margin-top:14px}#team-join-sheet .tj-btns button{flex:1}';
+    '#team-join-sheet .tj-btns{display:flex;gap:10px;margin-top:14px}#team-join-sheet .tj-btns button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
+    '#team-join-sheet .tj-btns .primary{background:#22c55e;color:#06210f;border:0}#team-join-sheet .tj-btns .secondary{background:transparent;color:#eef2f3;border:1px solid rgba(255,255,255,.22)}' +
+    '#team-join-sheet .tj-btns button:disabled{opacity:.6}';
   document.head.appendChild(st);
 }
 
