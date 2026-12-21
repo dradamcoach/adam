@@ -14,6 +14,7 @@ import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as 
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
 import { MED_LIBRARY_SEED as BASE_MED_LIBRARY_SEED } from './med-library-seed.js';
 import { EXERCISE_LIBRARY as BASE_EXERCISES } from './exercise-library.js';
+import { JOINTS as INJURY_JOINTS } from './injury-map/injury-map-data.js';
 import { DRILLS_LIBRARY, DRILL_CATEGORIES, DRILL_EQUIPMENT } from './drills-library.js';
 /*
  * الإضافات الجديدة — كل مكتبة ليها ملف "extra" جنب الأصلي، والأصلي
@@ -1650,6 +1651,9 @@ const TEXT = {
     ob_pain_note_ph: 'أخبرنا باختصار...',
     report_injury_btn: 'لديك ألم أو إصابة؟ بلّغ عنها',
     injury_title: 'بلّغ عن إصابة أو ألم',
+    injury_map_loading: 'بنجهّز خريطة الجسم…',
+    injury_state_requested: 'قيد المراجعة',
+    injury_state_updated: 'تم التحديث',
     injury_hint: 'اضغط على مكان الألم في الرسم (يمكنك اختيار أكثر من مكان)',
     body_front: 'من الأمام',
     body_back: 'من الخلف',
@@ -4786,6 +4790,9 @@ const TEXT = {
     ob_pain_note_ph: 'Tell us briefly...',
     report_injury_btn: 'In pain or injured? Report it',
     injury_title: 'Report an injury or pain',
+    injury_map_loading: 'Loading the body map…',
+    injury_state_requested: 'Under review',
+    injury_state_updated: 'Updated',
     injury_hint: 'Tap where it hurts on the diagram (you can pick more than one spot)',
     body_front: 'Front',
     body_back: 'Back',
@@ -6674,6 +6681,36 @@ const BODY_PARTS = {
   'other':     { ar: 'أخرى',         en: 'Other' }
 };
 
+/* أسماء مناطق الخريطة للجميع — المدرب مابيحمّلش موديول الخريطة، فكان بيشوف
+   الـids بالإنجليزي (chest-upper، deltoid-front). بنحمّل نفس ملف المناطق
+   اللي الموديول بيقراه، مرة واحدة. */
+var injuryRegionLabelsPromise = null;
+function ensureRegionLabels() {
+  if (typeof window !== 'undefined' && window.INJURY_REGION_LABELS && Object.keys(window.INJURY_REGION_LABELS).length) return Promise.resolve(window.INJURY_REGION_LABELS);
+  if (injuryRegionLabelsPromise) return injuryRegionLabelsPromise;
+  injuryRegionLabelsPromise = fetch('muscle-map/regions.json').then(function (r) { return r.json(); }).then(function (data) {
+    var out = {};
+    ['muscles', 'deep'].forEach(function (k) {
+      (data[k] || []).forEach(function (row) {
+        if (row && (row.id || row.svg_id) && (row.label_ar || row.label_en)) {
+          out[row.svg_id || row.id] = { ar: row.label_ar || row.label_en, en: row.label_en || row.label_ar };
+        }
+      });
+    });
+    var groups = data.groups_on_map || {};
+    Object.keys(groups).forEach(function (id) {
+      var g = groups[id];
+      if (g && (g.label_ar || g.label_en)) out[id] = { ar: g.label_ar || g.label_en, en: g.label_en || g.label_ar };
+    });
+    Object.keys(INJURY_JOINTS || {}).forEach(function (id) {
+      out[id] = { ar: INJURY_JOINTS[id].ar || INJURY_JOINTS[id].en, en: INJURY_JOINTS[id].en || INJURY_JOINTS[id].ar };
+    });
+    window.INJURY_REGION_LABELS = Object.assign(window.INJURY_REGION_LABELS || {}, out);
+    return window.INJURY_REGION_LABELS;
+  }).catch(function () { return {}; });
+  return injuryRegionLabelsPromise;
+}
+
 function bodyPartName(key) {
   const known = BODY_PARTS[key] && BODY_PARTS[key][lang];
   if (known) return known;
@@ -7987,6 +8024,8 @@ function closeSessionOverlays() {
 }
 
 function showScreen(screen) {
+  /* حارس الصلاحية لازم يكون قبل أي إظهار/إخفاء: لوحة التحكم للأدمن بس. */
+  if (screen && screen.id === 'admin-panel-screen' && !isFullAdminAccount() && !isOwnerEmailNow()) screen = document.getElementById('client-screen');
   if (accountPauseEmail && auth.currentUser && screen.id !== 'account-paused-screen') screen = document.getElementById('account-paused-screen');
   const shownId = (screen && screen.id) || '';
   if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
@@ -14803,7 +14842,8 @@ document.getElementById('open-complaints-btn').addEventListener('click', functio
 });
 
 document.getElementById('complaints-back-btn').addEventListener('click', function () {
-  showScreen(clientScreen);
+  /* الرجوع لمكان اللي جاء منه: البروفايل اللي فيه زرار الشكاوى */
+  showScreen(clientProfileScreen);
 });
 
 cmpSendBtn.addEventListener('click', async function () {
@@ -15452,12 +15492,33 @@ function sqSessHead(it, prev) {
   return h;
 }
 
+/* alias صريح للـ١١ id الميت اللي في القوالب (٦١ إشارة) — id قديم → id موجود
+   في الكتالوج الموحّد، متأكد بالاسم الإنجليزي لكل واحد. */
+const TEMPLATE_LIB_ALIAS = {
+  ad_a_skip: 'dr_trk_a_skip',
+  ad_b_skip: 'dr_trk_b_skip',
+  ad_strides: 'dr_trk_stride',
+  ad_butt_kicks: 'dr_trk_butt_kicks',
+  ad_hill_sprint: 'dr_trk_hill_sprint',
+  ad_wicket_run: 'dr_trk_wicket_run',
+  dr_burpee: 'ex_burpees',
+  dr_shuttle_run: 'ex_shuttle_run',
+  dr_box_jump: 'ex_box_jump',
+  dr_kb_swing: 'ex_kettlebell_swing',
+  dr_battle_ropes: 'ex_battle_ropes'
+};
+
 function sqTemplateItems(tpl) {
   const out = [];
   if (!tpl) return out;
   SECTION_KEYS.forEach(function (sec) {
     (tpl.sections[sec] || []).forEach(function (src) {
-      const entry = src.libId ? libraryEntryById(src.libId) : matchLibraryExercise(src.en || src.name);
+      /* libId لو موجود: بنحلّه بالـid، ولو مش موجود بنجرّبه على alias صريح.
+         مفيش مطابقة بالاسم التقريبي لحاجة ليها libId — عشان مانجيبش تمرين غلط.
+         القوالب اللي مالهاش libId أصلاً (sports.js) بتفضل على مطابقة الاسم. */
+      const entry = src.libId
+        ? (libraryEntryById(src.libId) || libraryEntryById(TEMPLATE_LIB_ALIAS[src.libId] || '') || null)
+        : matchLibraryExercise(src.en || src.name);
       if (entry) prepLibEntry(entry);
       out.push({
         sec: sec,
@@ -26689,7 +26750,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=20').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=21').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -31040,6 +31101,15 @@ function starsDisplayMarkup(avg, count, starsOnly) {
 
 /* ============================ الاشتراكات والأسعار ============================ */
 
+/* صاحب المنصة من الـauth مباشرة — متاح قبل ما بيانات المتخصص تتحمّل،
+   عشان الحارس مايقفلش اللوحة على آدم في أول لحظة بعد الرفع. */
+function isOwnerEmailNow() {
+  try {
+    const email = String((auth && auth.currentUser && auth.currentUser.email) || '').toLowerCase();
+    return !!email && email === String(COACH_EMAIL || '').toLowerCase();
+  } catch (e) { return false; }
+}
+
 function isLegacyCoachAccount() {
   return !!currentProviderEmail && currentProviderEmail.toLowerCase() === COACH_EMAIL.toLowerCase();
 }
@@ -32842,6 +32912,7 @@ const accessResultBox = document.getElementById('access-result-box');
 const accessMessage = document.getElementById('access-message');
 
 document.getElementById('open-admin-panel-btn').addEventListener('click', function () {
+  if (!isFullAdminAccount()) return;
   showScreen(adminPanelScreen);
   renderAdminTabs();
   loadAdminPanel();
@@ -34991,6 +35062,8 @@ document.querySelectorAll('#injury-screen .hotspot').forEach(function (node) {
 });
 
 function resetInjuryForm() {
+  /* الشاشة الجديدة بتشيل عناصر النموذج القديم، فبنخرج بدري */
+  if (!injuryDesc || !injuryDesc.isConnected) return;
   selectedInjuryParts = [];
   injuryDesc.value = '';
   injuryScanImage = '';
@@ -35033,6 +35106,7 @@ document.getElementById('injury-scan-remove').addEventListener('click', function
 });
 
 async function loadInjuryHistory() {
+  if (!injuryHistoryList || !injuryHistoryList.isConnected) return;
   injuryHistoryList.innerHTML = '';
   try {
     /* العميل مايقدرش يقرا كل البلاغات — بلاغاته هو بس */
@@ -35142,6 +35216,95 @@ function injuryMapHideLegacy() {
   });
 }
 
+/* ---------- مسار الشاشة الجديدة لوحده ----------
+   قبل كده: showScreen بترسم الشاشة القديمة، وبعدين injuryMapAttach بتحمّل الموديول
+   (import شبكة) وبعدها injuryMapHideLegacy بتخفي بعض العناصر — فالقديمة بتظهر لحظة،
+   ورفع الأشعة/المرفقات/البلاغات السابقة مكانتش بتختفي خالص.
+   دلوقتي: بنخفي القديمة قبل أول رسم، وبعد نجاح تركيب الخريطة بنشيل عناصرها من
+   الصفحة، ولو الموديول فشل بنرجّع القديمة زي ما كانت. */
+var INJURY_LEGACY_SELECTORS = ['.body-maps', '#injury-parts-chips', '#injury-desc', '#injury-submit-btn', 'h2[data-t="injury_title"]', 'p.or', 'label[data-t="injury_desc_label"]', '#injury-scan-label', '#injury-scan-box', '#injury-files-box', '#injury-history-list', 'h3[data-t="injury_history"]', '#injury-message'];
+/* زرار الرجوع بيتشال بعد التركيب بس — عشان لو النت بطيء يبقى فيه مخرج */
+var INJURY_BACK_SELECTOR = ['#injury-back-btn'];
+
+function injuryMapSkeleton(on) {
+  var sk = document.getElementById('injury-map-skeleton');
+  if (!on) { if (sk && sk.parentNode) sk.parentNode.removeChild(sk); return; }
+  if (sk) return;
+  sk = document.createElement('div');
+  sk.id = 'injury-map-skeleton';
+  sk.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  sk.style.cssText = 'padding:48px 16px;text-align:center;opacity:.75;font-size:15px';
+  sk.textContent = t('injury_map_loading');
+  injuryScreen.insertBefore(sk, injuryScreen.firstChild);
+}
+
+function injuryMapRemoveLegacy() {
+  INJURY_LEGACY_SELECTORS.concat(INJURY_BACK_SELECTOR).forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    });
+  });
+}
+
+function injuryMapRestoreLegacy() {
+  INJURY_LEGACY_SELECTORS.forEach(function (sel) {
+    Array.prototype.forEach.call(injuryScreen.querySelectorAll(sel), function (node) {
+      node.hidden = false;
+      node.style.display = '';
+    });
+  });
+}
+
+/* بلاغات العميل السابقة — مكانها بقى جوه الشاشة الجديدة بعد ما شيلنا القديمة.
+   بياناتها من injuryReports زي ما هي، ومحدودة ببلاغات صاحب الحساب. */
+async function injuryHistoryBlockRender() {
+  var host = document.getElementById('injury-history-new');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'injury-history-new';
+    host.style.cssText = 'margin:18px 16px 32px';
+    injuryScreen.appendChild(host);
+  }
+  host.innerHTML = '';
+  if (!clientEmail) return;
+  try {
+    var snap = await getDocs(query(collection(db, 'injuryReports'), where('clientEmail', '==', clientEmail)));
+    var mine = snap.docs
+      .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
+      .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
+    if (!mine.length) return;
+    var head = document.createElement('h3');
+    head.textContent = t('injury_history');
+    head.style.cssText = 'font-size:15px;margin:0 0 10px;opacity:.85';
+    host.appendChild(head);
+    mine.slice(0, 10).forEach(function (report) {
+      var row = document.createElement('div');
+      row.className = 'card';
+      row.style.cssText = 'padding:10px 12px;margin-bottom:8px;font-size:14px';
+      var parts = (report.bodyParts || []).map(bodyPartName).filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
+      var when = String(report.createdAt || '').slice(0, 10);
+      var state = report.status === 'requested' ? t('injury_state_requested') : t('injury_state_updated');
+      row.textContent = [parts || '—', when, state].filter(Boolean).join(' · ');
+      host.appendChild(row);
+    });
+  } catch (e) { /* البلاغات مكملة للحالة الأساسية — مش بنوقف الشاشة */ }
+}
+
+/* الباب الوحيد للشاشة: القديمة متترسمش أصلاً */
+function openInjuryScreen(ctx) {
+  injurySquadCtx = ctx || null;
+  /* المسار الجديد مابيرفعش أشعة ولا مرفقات — نضمن إن بلاغ قديم في نفس الجلسة
+     مش هينقل صورته لبلاغ جديد */
+  injuryScanImage = '';
+  if (injuryFilesPicker) injuryFilesPicker.reset();
+  injuryMapHideLegacy();
+  injuryMapSkeleton(true);
+  showScreen(injuryScreen);
+  resetInjuryForm();
+  ensureRegionLabels();
+  injuryHistoryBlockRender();
+}
+
 function injuryMapBack() {
   const backToSquad = !!injurySquadCtx;
   injurySquadCtx = null;
@@ -35195,27 +35358,57 @@ async function injuryMapSubmit(report) {
   resetInjuryForm();
   if (injuryFilesPicker) injuryFilesPicker.reset();
   loadInjuryHistory();
+  injuryHistoryBlockRender();
 }
 
 async function injuryMapLoad() {
   let mod = injuryMapModule;
   if (!mod) {
     try { mod = await import('./injury-map/injury-map.js'); }
-    catch (error) { return; }
+    catch (error) {
+      injuryMapSkeleton(false);
+      injuryMapRestoreLegacy();
+      return;
+    }
     injuryMapModule = mod;
   }
   injuryMapCss();
   injuryMapHideLegacy();
   injuryMapLang = lang;
-  injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
-    lang: lang,
-    sex: injuryMapSex(),
-    onBack: injuryMapBack,
-    onSubmit: injuryMapSubmit
-  });
+  try {
+    injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
+      lang: lang,
+      sex: injuryMapSex(),
+      onBack: injuryMapBack,
+      onSubmit: injuryMapSubmit
+    });
+  } catch (e) {
+    /* التركيب نفسه فشل: نرجّع القديمة بدل شاشة فاضية */
+    injuryMapInstance = null;
+    injuryMapSkeleton(false);
+    injuryMapRestoreLegacy();
+    return;
+  }
   /* الخريطة ليها كارت خاص بيها، فنشيل كارت الشاشة عشان ما يبقاش كارت جوه كارت
      وعشان قاعدة .card button ما تغيّرش شكل أزرارها */
-  if (injuryMapInstance) { injuryScreen.classList.remove('card'); injuryScreen.classList.add('inj-screen'); }
+  if (!injuryMapInstance) {
+    injuryMapSkeleton(false);
+    injuryMapRestoreLegacy();
+    return;
+  }
+  injuryScreen.classList.remove('card');
+  injuryScreen.classList.add('inj-screen');
+  /* مابنشيلش السكيلتون ولا القديمة غير لما الخريطة تخلص تحميل أصولها —
+     mountInjuryMap بترجع قبل ما الصور والأوفرلايز تتحمّل. */
+  var ready = injuryMapInstance.ready || Promise.resolve();
+  ready.then(function () {
+    injuryMapSkeleton(false);
+    injuryMapRemoveLegacy();
+  }).catch(function () {
+    injuryMapInstance = null;
+    injuryMapSkeleton(false);
+    injuryMapRestoreLegacy();
+  });
 }
 
 async function injuryMapAttach() {
@@ -35223,7 +35416,7 @@ async function injuryMapAttach() {
     injuryMapInstance.close();
     injuryMapInstance = null;
   }
-  if (injuryMapInstance) { injuryMapInstance.open(); return; }
+  if (injuryMapInstance) { injuryMapSkeleton(false); injuryMapInstance.open(); return; }
   if (injuryMapPending) return injuryMapPending;
   injuryMapPending = injuryMapLoad();
   try { await injuryMapPending; } finally { injuryMapPending = null; }
@@ -35232,16 +35425,10 @@ async function injuryMapAttach() {
 /* بلاغ إصابة من جوه فريق (سكواد): بيوصل للمدرب الرئيسي والجهاز الفني للفريق كمان */
 let injurySquadCtx = null;
 function openInjuryFromSquad(sq) {
-  injurySquadCtx = sq ? { id: sq.id, name: sq.name || '', staff: sqLeadAndStaff(sq).map(function (e) { return String(e).toLowerCase(); }) } : null;
-  showScreen(injuryScreen);
-  resetInjuryForm();
-  loadInjuryHistory();
+  openInjuryScreen(sq ? { id: sq.id, name: sq.name || '', staff: sqLeadAndStaff(sq).map(function (e) { return String(e).toLowerCase(); }) } : null);
 }
 document.getElementById('report-injury-btn').addEventListener('click', function () {
-  injurySquadCtx = null;
-  showScreen(injuryScreen);
-  resetInjuryForm();
-  loadInjuryHistory();
+  openInjuryScreen(null);
 });
 
 document.getElementById('injury-back-btn').addEventListener('click', function () {
@@ -35253,6 +35440,7 @@ document.getElementById('injury-back-btn').addEventListener('click', function ()
 /* ============================ بلاغات الإصابة — شاشة المدرب ============================ */
 
 async function fetchClientInjuryReports(email) {
+  await ensureRegionLabels();
   const snapshot = await fetchStaffInjuryReports();
   return snapshot.docs
     .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
