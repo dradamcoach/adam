@@ -3083,7 +3083,7 @@ const TEXT = {
     provider_subscription_title: 'اشتراكك كمتخصص',
     provider_sub_banner_text: 'اشتراكك كمتخصص غير مفعّل بعد — سيظل البرنامج يعمل كالمعتاد، لكن يُفضَّل أن تفعّله لتدعم استمرارية المنصة',
     provider_sub_banner_btn: 'اشترك الآن',
-    provider_no_plans: 'لا توجد خطط اشتراك متاحة لتخصصك بعد — تواصل مع صاحب المنصة',
+    provider_no_plans: 'لا توجد خطط اشتراك لتخصصك حاليًا، وحسابك يعمل كاملًا دون اشتراك.',
     subscription_title: 'اشتراكك',
     subscription_status_trial: 'تجربة مجانية — متبقٍّ {n} يوم',
     subscription_status_active: 'اشتراك فعّال حتى {date}',
@@ -6222,7 +6222,7 @@ const TEXT = {
     provider_subscription_title: 'Your subscription as a specialist',
     provider_sub_banner_text: "Your specialist subscription isn't active yet — the app will keep working normally, but activating it helps support the platform",
     provider_sub_banner_btn: 'Subscribe now',
-    provider_no_plans: 'No subscription plans are available for your specialty yet — contact the platform owner',
+    provider_no_plans: 'There are no subscription plans for your specialty right now, and your account works fully without one.',
     subscription_title: 'Your subscription',
     subscription_status_trial: 'Free trial — {n} days left',
     subscription_status_active: 'Active subscription until {date}',
@@ -10206,7 +10206,7 @@ async function teamInviteMaybe(email) {
     } catch (error) { oldName = oldEmail; }
   }
   /* ننتظر حتى تُغلق الجولة التعريفية وورقة سؤال اليوم: طبقة واحدة في المرة */
-  for (let i = 0; i < 40 && teamInviteOverlayBusy(); i++) {
+  for (let i = 0; i < 400 && teamInviteOverlayBusy(); i++) {
     await new Promise(function (r) { setTimeout(r, 1500); });
     if (clientEmail !== email) return;
   }
@@ -33213,6 +33213,14 @@ async function refreshProviderSubBanner() {
     const providerDoc = await getDoc(doc(db, 'providers', currentProviderEmail));
     const data = providerDoc.exists() ? providerDoc.data() : {};
     if (isAccessBlocked(data) || accessOverrideActive(data)) {
+      providerSubBanner.classList.add('hidden');
+      return;
+    }
+    /* لا ندعو المتخصص إلى «اشترك الآن» قبل وجود خطة لتخصصه: كان الزر يفتح شاشة «لا توجد خطط» */
+    const specs = providerSpecialties(data);
+    let hasPlan = false;
+    for (let i = 0; i < specs.length && !hasPlan; i++) hasPlan = (await fetchProviderPlans(specs[i])).length > 0;
+    if (!hasPlan) {
       providerSubBanner.classList.add('hidden');
       return;
     }

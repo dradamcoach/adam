@@ -1336,6 +1336,20 @@ body > p {
   padding: 0;
   margin: 0;
   accent-color: var(--brand);
+  /* قاعدة .card input العامة كانت تعطي المربع خلفية وإطارًا وارتفاع 44px فيظهر مربعًا رماديًا حتى وهو مختار */
+  -webkit-appearance: checkbox;
+  appearance: auto;
+  min-height: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+
+.specialty-check:has(input:checked),
+#provider-home-screen .specialty-check:has(input:checked) {
+  border-color: var(--brand);
+  background-color: rgba(34, 197, 94, 0.14);
 }
 
 .preview-box {
@@ -4713,6 +4727,8 @@ body.on-welcome .welcome-team-section {
   position: relative;
   height: 176px;
   margin: 4px 0 0;
+  /* الصور تأخذ z-index حتى 100؛ بدون هذا كانت الصورة الأمامية تطفو فوق لوحة ADAM+ (z-index 75) */
+  isolation: isolate;
 }
 
 /* الكشاف اللي ورا الشخصية اللي قدام — بيتلوّن بلونها */
