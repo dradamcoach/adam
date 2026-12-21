@@ -17533,7 +17533,7 @@ function paymentInstructionLines() {
   if (paymentSettings) {
     if (paymentSettings.vodafoneNumber) lines.push(t('payment_method_vodafone') + ': ' + paymentSettings.vodafoneNumber);
     if (paymentSettings.instapayHandle) lines.push(t('payment_method_instapay') + ': ' + paymentSettings.instapayHandle);
-    if (paymentSettings.bankDetails) lines.push(t('payment_method_bank') + ': ' + paymentSettings.bankDetails);
+    /* بيانات البنك مش للعميل — مكانها settings/paymentPrivate */
   }
   return lines;
 }
@@ -17628,8 +17628,7 @@ function buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn) {
     const methodSelect = document.createElement('select');
     [
       ['vodafone_cash', 'payment_method_vodafone'],
-      ['instapay', 'payment_method_instapay'],
-      ['bank_transfer', 'payment_method_bank']
+      ['instapay', 'payment_method_instapay']
     ].forEach(function (pair) {
       const option = document.createElement('option');
       option.value = pair[0];
@@ -18450,7 +18449,14 @@ async function loadAdminPanel() {
   const settingsBank = document.getElementById('settings-bank');
   settingsVodafone.value = (paymentSettings && paymentSettings.vodafoneNumber) || '';
   settingsInstapay.value = (paymentSettings && paymentSettings.instapayHandle) || '';
-  settingsBank.value = (paymentSettings && paymentSettings.bankDetails) || '';
+  try {
+    const privSnap = await getDoc(doc(db, 'settings', 'paymentPrivate'));
+    settingsBank.value = (privSnap.exists() && privSnap.data().bankDetails) || '';
+    settingsBank.disabled = false;
+  } catch (errRead) {
+    settingsBank.value = '';
+    settingsBank.disabled = true;
+  }
   settingsMessage.textContent = '';
 
   const moved = await migrateWelcomeSettings();
@@ -18636,9 +18642,12 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
   try {
     await setDoc(doc(db, 'settings', 'payment'), {
       vodafoneNumber: document.getElementById('settings-vodafone').value.trim(),
-      instapayHandle: document.getElementById('settings-instapay').value.trim(),
-      bankDetails: document.getElementById('settings-bank').value.trim()
+      instapayHandle: document.getElementById('settings-instapay').value.trim()
     }, { merge: true });
+    /* بيانات البنك في مستند منفصل للمالك بس */
+    try {
+      await setDoc(doc(db, 'settings', 'paymentPrivate'), { bankDetails: document.getElementById('settings-bank').value.trim() }, { merge: true });
+    } catch (errPriv) { /* القاعدة ممكن تكون لسه مش منشورة */ }
     setStatusMessage(settingsMessage, t('saved'), 'success');
     await fetchPaymentSettings();
   } catch (error) {
@@ -21798,8 +21807,7 @@ function fillStorePayMethodSelect() {
   storePayMethod.innerHTML = '';
   [
     ['vodafone_cash', 'payment_method_vodafone'],
-    ['instapay', 'payment_method_instapay'],
-    ['bank_transfer', 'payment_method_bank']
+    ['instapay', 'payment_method_instapay']
   ].forEach(function (pair) {
     const option = document.createElement('option');
     option.value = pair[0];
