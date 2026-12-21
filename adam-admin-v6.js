@@ -871,9 +871,14 @@
     clear(main);
     var sec = secHead(main, 'بيانات استلام الدفع', 'التي تظهر للعميل في خطوات الدفع (فودافون كاش / إنستاباي / تحويل بنكي)');
     var cur = await DB.one('settings', 'payment');
+    /* بيانات البنك في مستند منفصل للمالك بس — مش في المستند العام.
+       لو قراءته فشلت، الخانة بتتقفل والكتابة عليه بتتوقف عشان ما نمسحش المحفوظ. */
+    var privOk = true;
+    var priv = await DB.one('settings', 'paymentPrivate').catch(function () { privOk = false; return null; });
     var vod = input((cur && cur.vodafoneNumber) || '', 'رقم فودافون كاش', 'tel');
     var insta = input((cur && cur.instapayHandle) || '', 'عنوان إنستاباي');
-    var bank = textarea((cur && cur.bankDetails) || '', 'تفاصيل الحساب البنكي', 2);
+    var bank = textarea((priv && priv.bankDetails) || '', 'تفاصيل الحساب البنكي', 2);
+    if (!privOk) { bank.value = ''; bank.disabled = true; bank.placeholder = 'تعذّرت قراءة بيانات البنك دلوقتي — الحفظ هيتخطاها.'; }
     var msg = el('p', 'adm-note');
     var card = el('div', 'adm-card');
     card.appendChild(field('فودافون كاش', vod));
@@ -881,8 +886,19 @@
     card.appendChild(field('تحويل بنكي', bank));
     var save = btn('حفظ البيانات', 'pri', act(null, async function () {
       msg.className = 'adm-note'; msg.textContent = 'جارٍ الحفظ…';
-      await DB.set('settings', 'payment', { vodafoneNumber: vod.value.trim(), instapayHandle: insta.value.trim(), bankDetails: bank.value.trim() }, true);
-      msg.className = 'adm-note ok'; msg.textContent = 'تم الحفظ.';
+      try {
+        await DB.set('settings', 'payment', { vodafoneNumber: vod.value.trim(), instapayHandle: insta.value.trim() }, true);
+      } catch (errPub) {
+        msg.className = 'adm-note'; msg.textContent = 'تعذّر حفظ بيانات الدفع العامة.'; return;
+      }
+      if (privOk) {
+        try {
+          await DB.set('settings', 'paymentPrivate', { bankDetails: bank.value.trim() }, true);
+        } catch (errPriv) {
+          msg.className = 'adm-note'; msg.textContent = 'اتحفظت فودافون وإنستاباي، وبيانات البنك مش اتحفظت.'; return;
+        }
+      }
+      msg.className = 'adm-note ok'; msg.textContent = privOk ? 'تم الحفظ.' : 'اتحفظت فودافون وإنستاباي. بيانات البنك اتخطّت.';
     }));
     save.classList.add('wide');
     card.appendChild(save);

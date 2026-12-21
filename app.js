@@ -3089,6 +3089,14 @@ const TEXT = {
     payment_method_vodafone: 'فودافون كاش',
     payment_method_instapay: 'إنستاباي',
     payment_method_bank: 'تحويل بنكي',
+    payment_bad_vodafone: 'رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01.',
+    payment_bad_instapay: 'اكتب عنوان إنستاباي قبل الحفظ.',
+    payment_confirm_preview: 'ده اللي العميل هيشوفه: {lines} — تحفظ؟',
+    payment_confirm_yes: 'تأكيد الحفظ',
+    payment_confirm_no: 'إلغاء',
+    payment_bank_locked: 'تعذّرت قراءة بيانات البنك دلوقتي — الخانة مقفولة عشان ما نمسحش المحفوظ.',
+    payment_bank_failed: 'اتحفظت فودافون وإنستاباي، وبيانات البنك مش اتحفظت.',
+    payment_saved_payment_only: 'اتحفظت فودافون وإنستاباي. بيانات البنك مالمسنهاش.',
     payment_reference_ph: 'رقم العملية / المرجع',
     payment_note_ph: 'أي ملاحظة (اختياري)',
     submit_payment_btn: 'أرسل تأكيد الدفع',
@@ -6217,6 +6225,14 @@ const TEXT = {
     payment_method_vodafone: 'Vodafone Cash',
     payment_method_instapay: 'InstaPay',
     payment_method_bank: 'Bank transfer',
+    payment_bad_vodafone: 'Vodafone Cash must be 11 digits starting with 01.',
+    payment_bad_instapay: 'Add the InstaPay handle before saving.',
+    payment_confirm_preview: 'This is what clients will see: {lines} — save it?',
+    payment_confirm_yes: 'Confirm save',
+    payment_confirm_no: 'Cancel',
+    payment_bank_locked: 'Could not read the bank details just now — the field is locked so nothing gets wiped.',
+    payment_bank_failed: 'Vodafone and InstaPay saved; the bank details were not saved.',
+    payment_saved_payment_only: 'Vodafone and InstaPay saved. Bank details untouched.',
     payment_reference_ph: 'Transaction / reference number',
     payment_note_ph: 'Any note (optional)',
     submit_payment_btn: 'Send payment confirmation',
@@ -31103,6 +31119,23 @@ async function fetchPaymentSettings() {
   return paymentSettings;
 }
 
+/* بيانات البنك في مستند منفصل مقروء للمالك بس */
+let paymentPrivateSettings = null;
+/* لو القراءة فشلت (صلاحية أو شبكة) مش بنعتبر إن مفيش بيانات —
+   عشان الحفظ مايمسحش اللي محفوظ. */
+let paymentPrivateOk = false;
+async function fetchPaymentPrivate() {
+  try {
+    const docSnap = await getDoc(doc(db, 'settings', 'paymentPrivate'));
+    paymentPrivateSettings = docSnap.exists() ? docSnap.data() : null;
+    paymentPrivateOk = true;
+  } catch (error) {
+    paymentPrivateSettings = null;
+    paymentPrivateOk = false;
+  }
+  return paymentPrivateSettings;
+}
+
 function planName(plan) {
   return (lang === 'ar' ? plan.nameAr : plan.nameEn) || plan.nameAr || plan.nameEn || '';
 }
@@ -31155,10 +31188,11 @@ function fillPlanDurationSelect(select, selectedMonths) {
 
 function paymentInstructionLines() {
   const lines = [];
+  /* بيانات البنك مابتظهرش للعميل خالص — مكانها مستند settings/paymentPrivate
+     اللي بيتقري للمالك بس (قاعدة Firestore). العميل بيشوف فودافون كاش وإنستاباي. */
   if (paymentSettings) {
     if (paymentSettings.vodafoneNumber) lines.push(t('payment_method_vodafone') + ': ' + paymentSettings.vodafoneNumber);
     if (paymentSettings.instapayHandle) lines.push(t('payment_method_instapay') + ': ' + paymentSettings.instapayHandle);
-    if (paymentSettings.bankDetails) lines.push(t('payment_method_bank') + ': ' + paymentSettings.bankDetails);
   }
   return lines;
 }
@@ -31253,8 +31287,7 @@ function buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn) {
     const methodSelect = document.createElement('select');
     [
       ['vodafone_cash', 'payment_method_vodafone'],
-      ['instapay', 'payment_method_instapay'],
-      ['bank_transfer', 'payment_method_bank']
+      ['instapay', 'payment_method_instapay']
     ].forEach(function (pair) {
       const option = document.createElement('option');
       option.value = pair[0];
@@ -33090,7 +33123,17 @@ async function loadAdminPanel() {
   const settingsBank = document.getElementById('settings-bank');
   settingsVodafone.value = (paymentSettings && paymentSettings.vodafoneNumber) || '';
   settingsInstapay.value = (paymentSettings && paymentSettings.instapayHandle) || '';
-  settingsBank.value = (paymentSettings && paymentSettings.bankDetails) || '';
+  await fetchPaymentPrivate();
+  if (paymentPrivateOk) {
+    settingsBank.value = (paymentPrivateSettings && paymentPrivateSettings.bankDetails) || '';
+    settingsBank.disabled = false;
+    settingsBank.placeholder = '';
+  } else {
+    /* مقفول بدل ما يبان فاضي ونكتب فوقه سلسلة فاضية */
+    settingsBank.value = '';
+    settingsBank.disabled = true;
+    settingsBank.placeholder = t('payment_bank_locked');
+  }
   settingsMessage.textContent = '';
 
   const moved = await migrateWelcomeSettings();
@@ -33272,19 +33315,74 @@ document.getElementById('save-welcome-btn').addEventListener('click', async func
 });
 
 document.getElementById('save-settings-btn').addEventListener('click', async function () {
-  settingsMessage.textContent = t('saving');
-  try {
-    await setDoc(doc(db, 'settings', 'payment'), {
-      vodafoneNumber: document.getElementById('settings-vodafone').value.trim(),
-      instapayHandle: document.getElementById('settings-instapay').value.trim(),
-      bankDetails: document.getElementById('settings-bank').value.trim()
-    }, { merge: true });
-    setStatusMessage(settingsMessage, t('saved'), 'success');
-    await fetchPaymentSettings();
-  } catch (error) {
-    settingsMessage.textContent = problemText(error);
+  const vodafoneRaw = document.getElementById('settings-vodafone').value.trim();
+  const instapay = document.getElementById('settings-instapay').value.trim();
+  const bank = document.getElementById('settings-bank').value.trim();
+  /* الرقم ممكن يتكتب +20 أو بمسافات — بننضفه قبل الفحص */
+  const vodafone = vodafoneRaw.replace(/[\s\-()]/g, '').replace(/^\+?20/, '0');
+  /* الفحص على الخانات اللي فيها قيمة بس — المالك ممكن يكون عنده طريقة دفع واحدة */
+  if (vodafone && !/^01\d{9}$/.test(vodafone)) {
+    settingsMessage.textContent = t('payment_bad_vodafone');
+    return;
   }
+  const preview = [
+    vodafone ? (t('payment_method_vodafone') + ': ' + vodafone) : '',
+    instapay ? (t('payment_method_instapay') + ': ' + instapay) : ''
+  ].filter(Boolean).join(' / ');
+  /* تأكيد جوّه الشاشة، مش dialog بيوقف الصفحة */
+  showSettingsConfirm(fill('payment_confirm_preview', { lines: preview || t('no_payment_settings') }), async function () {
+    settingsMessage.textContent = t('saving');
+    try {
+      await setDoc(doc(db, 'settings', 'payment'), {
+        vodafoneNumber: vodafone,
+        instapayHandle: instapay
+      }, { merge: true });
+    } catch (error) {
+      settingsMessage.textContent = problemText(error);
+      return;
+    }
+    /* بيانات البنك في مستند منفصل — ومابنكتبهاش خالص لو قراءته فشلت */
+    if (paymentPrivateOk) {
+      try {
+        await setDoc(doc(db, 'settings', 'paymentPrivate'), { bankDetails: bank }, { merge: true });
+        setStatusMessage(settingsMessage, t('saved'), 'success');
+      } catch (error) {
+        setStatusMessage(settingsMessage, t('payment_bank_failed'), 'error');
+      }
+    } else {
+      setStatusMessage(settingsMessage, t('payment_saved_payment_only'), 'success');
+    }
+    await fetchPaymentSettings();
+    await fetchPaymentPrivate();
+  });
 });
+
+/* تأكيد جوّه الشاشة — بيظهر تحت خانة الحفظ ويختفي لوحده */
+function showSettingsConfirm(text, onYes) {
+  const host = settingsMessage && settingsMessage.parentNode;
+  if (!host) { onYes(); return; }
+  const old = document.getElementById('settings-confirm');
+  if (old) old.remove();
+  const box = document.createElement('div');
+  box.id = 'settings-confirm';
+  box.className = 'settings-confirm';
+  const p = document.createElement('p');
+  p.className = 'or';
+  p.textContent = text;
+  const yes = document.createElement('button');
+  yes.type = 'button';
+  yes.textContent = t('payment_confirm_yes');
+  yes.addEventListener('click', function () { box.remove(); onYes(); });
+  const no = document.createElement('button');
+  no.type = 'button';
+  no.className = 'secondary';
+  no.textContent = t('payment_confirm_no');
+  no.addEventListener('click', function () { box.remove(); });
+  box.appendChild(p);
+  box.appendChild(yes);
+  box.appendChild(no);
+  host.insertBefore(box, settingsMessage.nextSibling);
+}
 
 async function fetchAllPlansForAdmin() {
   try {
@@ -37765,8 +37863,7 @@ function fillStorePayMethodSelect() {
   storePayMethod.innerHTML = '';
   [
     ['vodafone_cash', 'payment_method_vodafone'],
-    ['instapay', 'payment_method_instapay'],
-    ['bank_transfer', 'payment_method_bank']
+    ['instapay', 'payment_method_instapay']
   ].forEach(function (pair) {
     const option = document.createElement('option');
     option.value = pair[0];
