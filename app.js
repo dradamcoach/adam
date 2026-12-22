@@ -59,6 +59,9 @@ import { initTour, tourMaybe } from './features/tour.js?v=1';
 import { glyph, glyphKey, glyphEl, glyphChip, glyphImage, hydrateGlyphs, CHAL_GLYPHS, REWARD_GLYPHS, renderGlyphPick } from './features/glyphs.js?v=1';
 import { initStory, wireStoryCard, storyCardPaint, storyClose } from './features/story.js?v=1';
 import { initRestTimer, sayCue, startRestTimer, stopRestTimer } from './features/rest-timer.js?v=1';
+import { dropUndefined, dateStamp, todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, MAX_DAY_SESSIONS, normalizeTplTag, normalizeSession, emptyWeek, normalizeWeek, dayCount, emptyRehab, normalizeRehab, lastDates, daysAgo, adherenceFor, blankMeals, normalizeNutritionDay, emptyNutrition, normalizeNutrition, itemMacros, mealTotals, dayTotals, nutritionDayCount, nutritionHasContent, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, splitStoredPhone, blankHealth, PH_MANUAL, physioBlank, phNum, phClip, normalizePhysio, planFromTemplate, planEmpty, planNewWeek, planWeeksFlat, planAddDays, planLocate, planNormalizeGroups, planToTemplate } from './features/shapes.js?v=1';
+import { BODY_PARTS, ADMIN_TAB_SHORT, COACH_TILES, EXERCISE_IMAGE_ALIASES, APPBAR_ITEMS, CLIENT_TILES, TEMPLATE_LIB_ALIAS, SQ_TEST_TEMPLATES, BW_MUSCLES, BW_SPORTS, BW_TOOLS, ENG_LEVELS, ENG_BADGES, CHAL_TEMPLATES, REWARD_SEEDS } from './features/lists.js?v=1';
+import { SECTION_ICON_SVG_PATHS, MEAL_ICON_SVG_PATHS, SPORT_GROUP_STYLE, ADMIN_SECTION_ICONS, CATEGORY_ICON_PATHS, UI_ICONS, ONB_ART, ringArcMarkup, specBackdrop, teamFigureSvg, bodyTypeArt, SOURCE_ICONS, starIconSvg, starPickerMarkup, ENG_RINGS, engRingsSvg } from './features/art.js?v=1';
 
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
@@ -68,20 +71,6 @@ import { initRestTimer, sayCue, startRestTimer, stopRestTimer } from './features
    بدل ما نلاحق كل حقل على حدة، بنشيل أي undefined من أي بيانات
    رايحة للداتابيز. الحقل الفاضي بيتشال، والباقي بيتكتب عادي.
    ============================================================ */
-function dropUndefined(value) {
-  if (Array.isArray(value)) {
-    return value.filter(function (item) { return item !== undefined; }).map(dropUndefined);
-  }
-  // بنسيب التواريخ وأي كائن مش عادي زي ما هو
-  if (!value || typeof value !== 'object' || value instanceof Date) return value;
-  if (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null) return value;
-  const out = {};
-  Object.keys(value).forEach(function (key) {
-    if (value[key] === undefined) return;
-    out[key] = dropUndefined(value[key]);
-  });
-  return out;
-}
 
 /* حماية المعاينة: في وضع «معاينة كعميل» ممنوع أي كتابة على مستند مش بتاع
    حساب المستخدم نفسه. القرار من مسار المستند (ref.path) مش من متغير خارجي،
@@ -330,40 +319,7 @@ applyLanguage();
 const today = new Date().toDateString();
 const todayIndex = (new Date().getDay() + 1) % 7;
 
-/* تاريخ بصيغة YYYY-MM-DD — بنستخدمه لسجل الالتزام الأسبوعي */
-function dateStamp(date) {
-  return date.getFullYear() + '-'
-    + String(date.getMonth() + 1).padStart(2, '0') + '-'
-    + String(date.getDate()).padStart(2, '0');
-}
-const todayStamp = dateStamp(new Date());
-
-const SECTION_KEYS = ['warmup', 'main', 'cardio', 'mobility', 'flexibility'];
-const MEAL_KEYS = ['breakfast', 'lunch', 'dinner', 'snack'];
 const MEAL_ICONS = { breakfast: 'sunrise', lunch: 'plate', dinner: 'moon', snack: 'cup' };
-const SECTION_ICONS = {
-  warmup: 'flame',
-  main: 'training',
-  cardio: 'run',
-  mobility: 'refresh',
-  flexibility: 'yoga'
-};
-
-// أيقونات SVG بديلة (لاستخدامها في عناصر الصفحة، مش جوه <option>)
-const SECTION_ICON_SVG_PATHS = {
-  warmup: '<path d="M12 3c-1 3-4 4-4 8a4 4 0 0 0 8 0c0-1.5-.7-2.5-1.5-3.5.3 1.5-.5 2.5-1.5 2.5-1.2 0-1.5-1-1-2C13 6 13 4.5 12 3z"></path>',
-  main: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>',
-  cardio: '<path d="M3 12h3.5l2-6 3 12 2-9 1.5 3H21"></path>',
-  mobility: '<path d="M4 12a8 8 0 0 1 8-8c2.5 0 4.7 1.2 6 3"></path><path d="M20 12a8 8 0 0 1-8 8c-2.5 0-4.7-1.2-6-3"></path><path d="M18 4v3h-3"></path><path d="M6 20v-3h3"></path>',
-  flexibility: '<circle cx="12" cy="5" r="2"></circle><path d="M12 7v6"></path><path d="M12 9l-5-2"></path><path d="M12 9l5-2"></path><path d="M12 13l-3 6"></path><path d="M12 13l3 6"></path>'
-};
-
-const MEAL_ICON_SVG_PATHS = {
-  breakfast: '<circle cx="12" cy="15" r="4"></circle><line x1="12" y1="3" x2="12" y2="6"></line><line x1="4" y1="15" x2="2" y2="15"></line><line x1="22" y1="15" x2="20" y2="15"></line><line x1="5.5" y1="8.5" x2="7" y2="10"></line><line x1="18.5" y1="8.5" x2="17" y2="10"></line><line x1="3" y1="20" x2="21" y2="20"></line>',
-  lunch: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle>',
-  dinner: '<path d="M18 13a7 7 0 1 1-7-9 6 6 0 0 0 7 9z"></path>',
-  snack: '<path d="M6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"></path><path d="M6 8l-1-3h14l-1 3"></path><line x1="12" y1="11" x2="12" y2="17"></line>'
-};
 
 function sectionIconSvg(key) {
   return '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (SECTION_ICON_SVG_PATHS[key] || '') + '</svg>';
@@ -385,21 +341,6 @@ function setIconLabel(el, svgMarkup, text) {
 function sectionName(key) {
   return t('sec_' + key);
 }
-
-const BODY_PARTS = {
-  '':          { ar: '— اختر المنطقة —', en: '— Choose area —' },
-  'shoulder':  { ar: 'الكتف',        en: 'Shoulder' },
-  'neck':      { ar: 'الرقبة',       en: 'Neck' },
-  'back':      { ar: 'الظهر',        en: 'Back' },
-  'lower_back':{ ar: 'أسفل الظهر',   en: 'Lower back' },
-  'elbow':     { ar: 'الكوع',        en: 'Elbow' },
-  'wrist':     { ar: 'الرسغ',        en: 'Wrist' },
-  'hip':       { ar: 'الورك',        en: 'Hip' },
-  'knee':      { ar: 'الركبة',       en: 'Knee' },
-  'ankle':     { ar: 'الكاحل',       en: 'Ankle' },
-  'foot':      { ar: 'القدم',        en: 'Foot' },
-  'other':     { ar: 'أخرى',         en: 'Other' }
-};
 
 /* أسماء مناطق الخريطة للجميع — المدرب مابيحمّلش موديول الخريطة، فكان بيشوف
    الـids بالإنجليزي (chest-upper، deltoid-front). بنحمّل نفس ملف المناطق
@@ -442,73 +383,9 @@ function bodyPartName(key) {
   return key || '';
 }
 
-/* شكل التمرين الموحّد — أي حقل ناقص بيتملي فاضي */
-function makeExercise(data) {
-  return {
-    name: data.name || '',
-    // معرّف التمرين في المكتبة (لو اتضاف منها) — بنستخدمه عشان نعرض
-    // الاسم بلغة الواجهة الحالية بدل ما يفضل مخزّن بلغة واحدة للأبد
-    libId: data.libId || '',
-    sets: data.sets || 3,
-    reps: data.reps || '12',
-    rest: data.rest || '',
-    load: data.load || '',
-    rpe: data.rpe || '',
-    tempo: data.tempo || '',
-    image: data.image || '',
-    imageUrl: data.imageUrl || '',
-    /* تفاصيل تشريحية اختيارية — بتتعرض للمدرب والعميل لو اتملت، وبتفضل
-       فاضية من غير ما تعطل أي برنامج قديم لو محدش دخلها */
-    goal: data.goal || '',
-    primaryMuscles: data.primaryMuscles || '',
-    secondaryMuscles: data.secondaryMuscles || '',
-    origin: data.origin || '',
-    insertion: data.insertion || '',
-    /* شرح طريقة أداء التمرين — بيتملي تلقائي لما تضيف من مكتبة التمارين،
-       وتقدر تكتبه بنفسك لأي تمرين تضيفه من "مكتبتي" */
-    howTo: data.howTo || '',
-    /* ملحوظة خاصة بالتأهيل: مدى إفادة التمرين ده للإصابة تحديدًا */
-    injuryBenefit: data.injuryBenefit || '',
-    /* تفاصيل كل مجموعة لوحدها — اختياري. مصفوفة، عنصر لكل مجموعة:
-       { weight, reps, rest, tempo }. لو فاضية، بيتعرض التمرين بالشكل
-       التقليدي (sets × reps) عشان أي برنامج قديم يفضل شغال زي ما هو. */
-    setDetails: Array.isArray(data.setDetails) ? data.setDetails : [],
-    /* جديد — كلها اختيارية وفاضية في أي برنامج قديم:
-       نوع الوصفة (وزن وعدات / وقت / مسافة…)، المدة، المسافة،
-       RIR، منطقة الشدة للكارديو، ونصايح الأداء للعميل (سطر لكل نصيحة) */
-    exType: data.exType || '',
-    duration: data.duration || '',
-    distance: data.distance || '',
-    rir: data.rir || '',
-    zone: data.zone || '',
-    cues: data.cues || '',
-    i18n: (data.i18n && typeof data.i18n === 'object') ? data.i18n : null
-  };
-}
-
 /* بترجع true لو أي حقل من حقول التفاصيل التشريحية متملي */
 function exerciseHasAnatomyDetail(exercise) {
   return !!(exercise && (exercise.goal || exercise.primaryMuscles || exercise.secondaryMuscles || exercise.origin || exercise.insertion || exercise.injuryBenefit || exercise.howTo || exercise.cues));
-}
-
-/* رقم من نص — بيرجع صفر لو مش قابل للتحويل، عشان حسابات الحمل الإجمالي متتعطلش */
-function parseNum(value) {
-  const n = parseFloat(value);
-  return isNaN(n) ? 0 : n;
-}
-
-/* الحمل الإجمالي لتمرين واحد = مجموع (وزن × تكرار) لكل مجموعة */
-function exerciseVolume(exercise) {
-  if (exercise.setDetails && exercise.setDetails.length) {
-    return exercise.setDetails.reduce(function (total, set) {
-      return total + parseNum(set.weight) * parseNum(set.reps);
-    }, 0);
-  }
-  const weight = parseNum(exercise.load);
-  const reps = parseNum(exercise.reps);
-  const sets = parseNum(exercise.sets);
-  if (weight && reps && sets) return weight * reps * sets;
-  return 0;
 }
 
 /* نص وصف المجموعات — تفصيلي لو متوفر، وإلا الشكل التقليدي sets × reps */
@@ -533,27 +410,6 @@ function setsSummaryRaw(exercise) {
   if (type === 'time' && exercise.duration) return exercise.sets + ' × ' + exercise.duration;
   if (type === 'distance' && exercise.distance) return exercise.sets + ' × ' + exercise.distance;
   return exercise.sets + ' × ' + exercise.reps;
-}
-
-/*
- * بدل ما نخمّن مسارات صور القوالب، بندوّر على التمرين بالاسم داخل
- * المكتبة الحقيقية وقت التحميل. لو لقيناه بنجيب صورته، ولو لأ بيفضل
- * من غير صورة — فمستحيل تظهر صورة مكسورة.
- */
-function normaliseName(text) {
-  return String(text || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .split(' ')
-    // توحيد المفرد والجمع: raises -> raise ، slides -> slide
-    .map(function (word) {
-      // توحيد المفرد والجمع: raises -> raise ، slides -> slide
-      if (word.length > 3 && word.slice(-1) === 's') return word.slice(0, -1);
-      return word;
-    })
-    .join(' ');
 }
 
 function findLibraryImage(englishName) {
@@ -654,24 +510,6 @@ function sportName(id) {
 function sportGroupName(key) {
   return (SPORT_GROUPS[key] && SPORT_GROUPS[key][lang]) || key;
 }
-
-/*
- * أيقونة ولون مميز لكل نوع رياضة — زي تصنيف أنواع التمرين في تطبيق
- * Apple Fitness (كل نوع نشاط له أيقونة ولون خاص بيه)
- */
-const SPORT_GROUP_STYLE = {
-  none:      { color: '#8e8e93', path: '<circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"></path>' },
-  endurance: { color: '#ff9f0a', path: '<path d="M3 12h3.5l2-6 3 12 2-9 1.5 3H21"></path>' },
-  team:      { color: '#0a84ff', path: '<circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M15.5 14c2.5.3 4.5 2.3 4.5 6"></path>' },
-  racket:    { color: '#ffd60a', path: '<circle cx="9.5" cy="9.5" r="5.5"></circle><line x1="13.5" y1="13.5" x2="19.5" y2="19.5"></line>' },
-  combat:    { color: '#ff453a', path: '<circle cx="12" cy="12" r="8"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line>' },
-  strength:  { color: '#ff375f', path: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>' },
-  athletics: { color: '#30d158', path: '<circle cx="12" cy="15" r="4.5"></circle><path d="M9.5 11 7 4h3l2 6"></path><path d="M14.5 11 17 4h-3l-2 6"></path>' },
-  water:     { color: '#64d2ff', path: '<path d="M3 15c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path><path d="M3 10c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path>' },
-  gymnastic: { color: '#bf5af2', path: '<circle cx="12" cy="5" r="2"></circle><path d="M12 7v6"></path><path d="M12 9l-5-2"></path><path d="M12 9l5-2"></path><path d="M12 13l-3 6"></path><path d="M12 13l3 6"></path>' },
-  winter:    { color: '#5e5ce6', path: '<line x1="12" y1="3" x2="12" y2="21"></line><line x1="4.5" y1="7.5" x2="19.5" y2="16.5"></line><line x1="19.5" y1="7.5" x2="4.5" y2="16.5"></line>' },
-  other:     { color: '#a2845e', path: '<path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"></path>' }
-};
 
 function sportGroupStyle(group) {
   return SPORT_GROUP_STYLE[group] || SPORT_GROUP_STYLE.other;
@@ -1817,72 +1655,6 @@ function showScreen(screen) {
 
 /* ---------- شكل البيانات + تحويل البرامج القديمة ---------- */
 
-function blankSections() {
-  const sections = {};
-  SECTION_KEYS.forEach(function (key) {
-    sections[key] = [];
-  });
-  return sections;
-}
-
-/*
- * البرامج القديمة كانت بتحفظ day.exercises كقائمة واحدة.
- * الشكل الجديد بيقسمها لأقسام، فبنحوّل القديم تلقائيًا:
- * كل التمارين القديمة بتروح لقسم "التمرين الأساسي".
- */
-function normalizeDay(day) {
-  const clean = {
-    title: (day && day.title) || '',
-    rest: !!(day && day.rest),
-    sections: blankSections()
-  };
-
-  if (day && day.sections) {
-    SECTION_KEYS.forEach(function (key) {
-      if (Array.isArray(day.sections[key])) clean.sections[key] = day.sections[key];
-    });
-  } else if (day && Array.isArray(day.exercises)) {
-    clean.sections.main = day.exercises;
-  }
-
-  /*
-   * أكتر من حصة في اليوم (جيم الصبح + سباحة بالليل):
-   * الحصة الأولى هي اليوم نفسه (title/sections) عشان البرامج القديمة
-   * تفضل شغالة زي ما هي، والحصص الزيادة في extraSessions
-   */
-  if (day && day.time) clean.time = String(day.time);
-  if (day && day.sport) clean.sport = String(day.sport);
-  if (day && day.tpl && day.tpl.id) clean.tpl = normalizeTplTag(day.tpl);
-  if (day && Array.isArray(day.extraSessions) && day.extraSessions.length) {
-    clean.extraSessions = day.extraSessions.slice(0, MAX_DAY_SESSIONS - 1).map(normalizeSession);
-  }
-
-  return clean;
-}
-
-const MAX_DAY_SESSIONS = 3;
-
-/* اسم القالب اللي اتحمّل على اليوم — بيتحفظ بس لو المدرب اختار يعرضه للعميل */
-function normalizeTplTag(t0) {
-  return { id: String(t0.id || '').slice(0, 80), ar: String(t0.ar || '').slice(0, 120), en: String(t0.en || '').slice(0, 120), origin: ['intl', 'local', 'coach'].indexOf(t0.origin) !== -1 ? t0.origin : 'local' };
-}
-
-function normalizeSession(session) {
-  const clean = {
-    title: (session && session.title) || '',
-    time: (session && session.time) || '',
-    sport: (session && session.sport) || '',
-    sections: blankSections()
-  };
-  if (session && session.tpl && session.tpl.id) clean.tpl = normalizeTplTag(session.tpl);
-  if (session && session.sections) {
-    SECTION_KEYS.forEach(function (key) {
-      if (Array.isArray(session.sections[key])) clean.sections[key] = session.sections[key];
-    });
-  }
-  return clean;
-}
-
 /*
  * كل حصص اليوم كقايمة، كل واحدة شكلها زي يوم عادي { title, sections, time, sport }.
  * الحصة الأولى نسخة خفيفة من اليوم (نفس مصفوفات التمارين) من غير extraSessions،
@@ -1908,63 +1680,8 @@ function sessionLabel(session, index) {
   return (session && (tr(session.title) || (session.sport ? sportName(session.sport) : ''))) || fill('session_n', { n: index + 1 });
 }
 
-function emptyWeek() {
-  return [0, 1, 2, 3, 4, 5, 6].map(function () {
-    return normalizeDay(null);
-  });
-}
-
-function normalizeWeek(week) {
-  const out = emptyWeek();
-  if (Array.isArray(week)) {
-    for (let i = 0; i < 7; i++) {
-      out[i] = normalizeDay(week[i]);
-    }
-  }
-  return out;
-}
-
-function dayCount(day) {
-  let total = 0;
-  SECTION_KEYS.forEach(function (key) {
-    total += (day.sections[key] || []).length;
-  });
-  (day.extraSessions || []).forEach(function (session) { total += dayCount(session); });
-  return total;
-}
-
 function dayHasPlan(day) {
   return day.rest || dayCount(day) > 0;
-}
-
-function emptyRehab() {
-  return { bodyPart: '', injury: '', about: '', currentPhase: 0, modalities: [], phases: [] };
-}
-
-function normalizeRehab(data) {
-  const clean = emptyRehab();
-  if (!data) return clean;
-
-  clean.bodyPart = data.bodyPart || '';
-  clean.injury = data.injury || '';
-  clean.about = data.about || '';
-  clean.currentPhase = Number(data.currentPhase) || 0;
-  /* جلسات الأجهزة المضافة للعميل — جنب مراحل التأهيل في نفس المستند */
-  clean.modalities = Array.isArray(data.modalities) ? data.modalities : [];
-
-  if (Array.isArray(data.phases)) {
-    clean.phases = data.phases.map(function (phase) {
-      return {
-        name: (phase && phase.name) || '',
-        goal: (phase && phase.goal) || '',
-        criteria: (phase && phase.criteria) || '',
-        exercises: (phase && Array.isArray(phase.exercises)) ? phase.exercises : []
-      };
-    });
-  }
-
-  if (clean.currentPhase >= clean.phases.length) clean.currentPhase = 0;
-  return clean;
 }
 
 function rehabHasContent(data) {
@@ -3075,76 +2792,8 @@ function filterMyClients(docs) {
 }
 
 const ADH_DAYS = 7;
-const ADH_SILENT_DAYS = 3;   /* ساكت أكتر من كده = محتاج تكلّمه */
 let adhRows = [];
 let adhFilter = 'attention';
-
-/* تواريخ آخر ٧ أيام (النهاردة آخرهم) */
-function lastDates(count) {
-  const out = [];
-  const base = new Date();
-  base.setHours(12, 0, 0, 0);
-  for (let i = count - 1; i >= 0; i--) {
-    const d = new Date(base);
-    d.setDate(base.getDate() - i);
-    out.push(dateStamp(d));
-  }
-  return out;
-}
-
-function daysAgo(stamp) {
-  if (!stamp) return null;
-  const parts = String(stamp).split('-');
-  if (parts.length !== 3) return null;
-  const then = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0, 0);
-  const now = new Date();
-  now.setHours(12, 0, 0, 0);
-  return Math.round((now - then) / 86400000);
-}
-
-/*
- * حساب التزام عميل واحد على آخر ٧ أيام.
- * بنعتمد على اللي العميل سجّله فعلًا — مش على اللي المدرب كتبه —
- * عشان الرقم يبقى واقع مش نية
- */
-function adherenceFor(progressData, logData, dates) {
-  const history = (progressData && Array.isArray(progressData.history)) ? progressData.history : [];
-  const days = (logData && logData.days) ? logData.days : {};
-
-  let trained = 0;
-  let logged = 0;
-  let waterSum = 0;
-  let waterDays = 0;
-  let last = null;
-
-  dates.forEach(function (stamp) {
-    const didTrain = history.indexOf(stamp) !== -1;
-    const entry = days[stamp];
-    const didLog = !!(entry && ((entry.eaten && entry.eaten.length) || (entry.extra && entry.extra.length)));
-
-    if (didTrain) trained += 1;
-    if (didLog) logged += 1;
-    if (entry && Number(entry.water) > 0) { waterSum += Number(entry.water); waterDays += 1; }
-    if (didTrain || didLog || (entry && Number(entry.water) > 0)) last = stamp;
-  });
-
-  const silence = last ? daysAgo(last) : null;
-  const score = Math.round(((trained + logged) / (dates.length * 2)) * 100);
-
-  let state = 'active';
-  if (silence === null || silence > ADH_SILENT_DAYS) state = 'silent';
-  else if (score < 50) state = 'slipping';
-
-  return {
-    trained: trained,
-    logged: logged,
-    water: waterDays ? Math.round(waterSum / waterDays) : 0,
-    lastStamp: last,
-    silence: silence,
-    score: score,
-    state: state
-  };
-}
 
 const ADH_STATE_ORDER = { silent: 0, slipping: 1, active: 2, paused: 3 };
 
@@ -3491,28 +3140,6 @@ document.getElementById('adherence-back-btn').addEventListener('click', function
    قسمه لوحده. نفس المحتوى، بس الشاشة بتقول حاجة واحدة في المرة
    ============================================================ */
 
-const ADMIN_SECTION_ICONS = {
-  daily_report_title:        'progress',
-  payment_settings_title:    'card',
-  welcome_mail_title:        'mail',
-  public_stats_title:        'chart',
-  admin_plans_title:         'price',
-  admin_provider_plans_title:'price',
-  admin_payments_title:      'card',
-  chat_reports_title:        'shield',
-  admin_complaints_title:    'shield',
-  store_admin_title:         'store',
-  store_orders_title:        'box',
-  stories_admin_title:       'star',
-  social_admin_title:        'team',
-  chal_admin_title:          'trophy',
-  rewards_admin_title:       'gift',
-  admin_leads_title:         'chat',
-  admin_provider_apps_title: 'clients',
-  admin_access_title:        'lock',
-  tips_admin_title:          'sparkle'
-};
-
 let adminSection = 'daily_report_title';
 
 function adminSections() {
@@ -3569,53 +3196,9 @@ function renderAdminTabs() {
   showAdminSection(adminSection);
 }
 
-/* أسماء قصيرة للمربعات — العناوين الأصلية طويلة على مربع */
-const ADMIN_TAB_SHORT = {
-  daily_report_title:        'adm_tab_report',
-  payment_settings_title:    'adm_tab_payment',
-  welcome_mail_title:        'adm_tab_welcome',
-  public_stats_title:        'adm_tab_stats',
-  admin_plans_title:         'adm_tab_plans',
-  admin_provider_plans_title:'adm_tab_provider_plans',
-  admin_payments_title:      'adm_tab_payments',
-  chat_reports_title:        'adm_tab_reports',
-  admin_complaints_title:    'adm_tab_complaints',
-  store_admin_title:         'adm_tab_store',
-  store_orders_title:        'adm_tab_orders',
-  stories_admin_title:       'adm_tab_stories',
-  social_admin_title:        'adm_tab_social',
-  chal_admin_title:          'adm_tab_chal',
-  rewards_admin_title:       'adm_tab_rewards',
-  admin_leads_title:         'adm_tab_leads',
-  admin_provider_apps_title: 'adm_tab_apps',
-  admin_access_title:        'adm_tab_access',
-  tips_admin_title:          'adm_tab_tips'
-};
-
 function adminTabLabel(key) {
   return t(ADMIN_TAB_SHORT[key] || key);
 }
-
-const COACH_TILES = [
-  { key: 'clients',   icon: 'clients',   labelKey: 'tile_clients',   scroll: 'clients-list' },
-  { key: 'adherence', icon: 'progress',  labelKey: 'open_adherence_btn',        btn: 'open-adherence-btn',  badge: 'adherence-badge' },
-  { key: 'chats',     icon: 'chat',      labelKey: 'open_chat_inbox_btn',       btn: 'open-chat-inbox-btn' },
-  { key: 'squads',    icon: 'team',      labelKey: 'sq_title',                  btn: 'open-squads-btn' },
-  { key: 'hub',       icon: 'medlib',    labelKey: 'hub_title',                 btn: 'open-hub-btn',        badge: 'hub-badge' },
-  { key: 'clearance', icon: 'shield',    labelKey: 'open_clearance_btn',        btn: 'open-clearance-btn',  badge: 'clearance-badge' },
-  { key: 'bookings',  icon: 'classes',   labelKey: 'open_bookings_btn',         btn: 'open-bookings-btn' },
-  { key: 'myprofile', icon: 'profile',   labelKey: 'open_my_profile_btn',       btn: 'open-my-profile-btn' },
-  { key: 'mysub',     icon: 'card',      labelKey: 'open_provider_subscription_btn', btn: 'open-provider-subscription-btn' },
-  { key: 'admin',     icon: 'gear',      labelKey: 'open_admin_btn',            btn: 'open-admin-panel-btn', badge: 'admin-leads-badge' },
-  { key: 'brand',     icon: 'profile',   labelKey: 'tile_brand',                action: 'openBrand' },
-  { key: 'dirreq',    icon: 'medlib',    labelKey: 'tile_dirreq',               action: 'openDirReq' },
-  { key: 'diradm',    icon: 'gear',      labelKey: 'tile_diradm',               adminOnly: true, action: 'openDirAdm' },
-  { key: 'brandadm',  icon: 'gear',      labelKey: 'tile_brand_admin',          adminOnly: true, action: 'openBrandAdmin' },
-  { key: 'feedback',  icon: 'chat',      labelKey: 'tile_feedback',             action: 'openFeedback' },
-  { key: 'previewcoach', icon: 'team',   labelKey: 'tile_preview_coach',        adminOnly: true, action: 'startCoachPreview' },
-  { key: 'personal',  icon: 'profile',   labelKey: 'tile_personal',             action: 'startPersonalClient' },
-  { key: 'preview',   icon: 'profile',   labelKey: 'tile_preview',              action: 'startClientPreview' }
-];
 
 function renderCoachTiles() {
   const box = document.getElementById('coach-tiles');
@@ -7005,37 +6588,6 @@ function mergeRemoteLibrary(remote) {
 }
 
 /*
- * أسماء بديلة عشان التمرين ياخد صورته من المكتبة الكبيرة.
- * المفتاح = الاسم الإنجليزي عندنا، القيمة = اسمه في المكتبة الكبيرة.
- * التمارين اللي مش موجودة أصلًا هناك (زي Bird Dog و Wall Sit و
- * Hollow Body Hold) سايبينها من غير بديل — أحسن ما نحطّ لها صورة
- * لحركة تانية تغلّط المدرب أو العميل.
- */
-const EXERCISE_IMAGE_ALIASES = {
-  'Overhead Barbell Press': ['Standing Military Press', 'Seated Barbell Military Press'],
-  'Barbell Back Squat': ['Barbell Squat', 'Barbell Full Squat'],
-  'Bulgarian Split Squat': ['Split Squat with Dumbbells', 'Split Squats'],
-  'Cable Woodchopper': ['Standing Cable Wood Chop'],
-  'Ab Wheel Rollout': ['Barbell Ab Rollout - On Knees', 'Barbell Ab Rollout'],
-  'Rowing Machine': ['Rowing, Stationary'],
-  'Stair Climber': ['Stairmaster'],
-  'Cross-Body Shoulder Stretch': ['Shoulder Stretch'],
-  'Cat-Cow': ['Cat Stretch'],
-  "Farmer's Carry": ["Farmer's Walk"],
-  'Cable Pull-Through': ['Pull Through'],
-  'Band Lateral Walk': ['Monster Walk'],
-  'Seated Machine Shoulder Press': ['Machine Shoulder (Military) Press'],
-  'Standing Machine Calf Raise': ['Smith Machine Calf Raise', 'Rocking Standing Calf Raise'],
-  'Battle Ropes': ['Battling Ropes'],
-  'Nordic Hamstring Curl': ['Natural Glute Ham Raise', 'Glute Ham Raise'],
-  'Copenhagen Plank': ['Side Bridge'],
-  'Interval Running': ['Running, Treadmill'],
-  'Sprint Intervals': ['Wind Sprints'],
-  'Shuttle Run': ['Single-Cone Sprint Drill'],
-  'Adductor Stretch': ['Adductor/Groin', 'Adductor']
-};
-
-/*
  * المكتبة الكبيرة (876 تمرين بصورهم) بتتحمّل من مصدر خارجي على النت.
  * المصدر ده ممكن يرفض الطلب لو اتفتح كتير من نفس الشبكة (429) أو لو
  * النت واقع — ووقتها كانت التمارين بتظهر من غير صور خالص. عشان كده
@@ -7418,17 +6970,6 @@ function rebuildLibraryFilters() {
   }
   libEquip.value = keepEquip;
 }
-
-const CATEGORY_ICON_PATHS = {
-  '': '<rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect>',
-  'strength': '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>',
-  'stretching': '<circle cx="12" cy="4.5" r="2"></circle><line x1="12" y1="6.5" x2="12" y2="13"></line><line x1="12" y1="8.5" x2="6" y2="6"></line><line x1="12" y1="8.5" x2="18" y2="6"></line><line x1="12" y1="13" x2="7" y2="20"></line><line x1="12" y1="13" x2="17" y2="20"></line>',
-  'cardio': '<circle cx="15" cy="4.5" r="2"></circle><line x1="14" y1="6.5" x2="10" y2="11"></line><line x1="10" y1="11" x2="13" y2="14"></line><line x1="13" y1="14" x2="11" y2="20"></line><line x1="10" y1="11" x2="5" y2="9"></line><line x1="13" y1="14" x2="18" y2="16"></line><line x1="14" y1="6.5" x2="18" y2="8"></line>',
-  'plyometrics': '<path d="M13 2 5 13h6l-1 9 9-12h-6z"></path>',
-  'powerlifting': '<path d="M5 15c0-4.5 2.5-8 6-8 2 0 3.5 1.5 3.5 3.5 0 1.2-.5 2.2-1.3 2.9 2.5.3 4.3 2.3 4.3 5.1 0 1.4-.5 2.5-1.5 2.5H8c-1.7 0-3-1.3-3-3v-3z"></path>',
-  'strongman': '<path d="M4.5 16.5 6 11l4-2.5 4.5 1L18 6l3 5-2 8.5H5z"></path>',
-  'olympic weightlifting': '<line x1="4" y1="12" x2="20" y2="12"></line><rect x="2" y="8" width="3" height="8" rx="1"></rect><rect x="19" y="8" width="3" height="8" rx="1"></rect><rect x="5.5" y="9.5" width="2.5" height="5" rx="0.8"></rect><rect x="16" y="9.5" width="2.5" height="5" rx="0.8"></rect>'
-};
 
 const CATEGORY_ICON_DEFAULT = '<circle cx="12" cy="12" r="8"></circle>';
 
@@ -8328,103 +7869,6 @@ ctabConsult.addEventListener('click', function () {
    في الصفحة عشان كل الربط القديم يفضل شغال من غير ما نلمسه
    ============================================================ */
 
-/* أيقونات مرسومة — مش إيموچي كيبورد. كل واحدة جواها مسارها بس،
-   والـsvg نفسه بيتبني في iconSvg() */
-const UI_ICONS = {
-  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  water:     '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
-  clients:   '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
-  shield:    '<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z"/><polyline points="9 12 11 14 15 9.5"/>',
-  gear:      '<circle cx="12" cy="12" r="3"/><path d="M19 12c0 .4 0 .8-.1 1.2l2 1.6-2 3.4-2.3-.9c-.6.5-1.3.9-2 1.2L14 21h-4l-.6-2.5c-.7-.3-1.4-.7-2-1.2l-2.3.9-2-3.4 2-1.6C5 12.8 5 12.4 5 12s0-.8.1-1.2l-2-1.6 2-3.4 2.3.9c.6-.5 1.3-.9 2-1.2L10 3h4l.6 2.5c.7.3 1.4.7 2 1.2l2.3-.9 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/>',
-  mail:      '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/>',
-  chart:     '<path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="11" rx="1"/><rect x="15.5" y="14" width="3.5" height="4" rx="1"/>',
-  pin:       '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  price:     '<path d="M20.5 12.6 12.4 20.7a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.8-1.8l6-.5a2 2 0 0 1 1.6.6l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="8.4" cy="8.4" r="1.5"/>',
-  box:       '<path d="M3.5 7.5 12 3.6l8.5 3.9v9L12 20.4 3.5 16.4z"/><path d="M3.5 7.5 12 11.4l8.5-3.9"/><line x1="12" y1="11.4" x2="12" y2="20.4"/>',
-  star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
-  lock:      '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.4" r="1.4"/>',
-  /* شعارات السوشيال بشكلها المعروف — مرسومة، مش إيموچي كيبورد */
-  instagram: '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none"/>',
-  facebook:  '<path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.25-1.5 1.5-1.5h1.6V4.3c-.3 0-1.25-.13-2.35-.13-2.32 0-3.9 1.42-3.9 4.02v2.2H7.8v3h2.65V21"/>',
-  tiktok:    '<path d="M14.2 3.2v10.9a3.4 3.4 0 1 1-3.4-3.4c.34 0 .67.05.98.15"/><path d="M14.2 3.2c.35 2.4 2.1 4.1 4.6 4.35"/>',
-  whatsapp:  '<path d="M3.6 20.4 5 16.5a7.7 7.7 0 1 1 2.9 2.85z"/><path d="M9.1 9c.3 1.4 1 2.6 2 3.6s2.2 1.7 3.6 2"/><path d="M9.1 9c-.2-.5-.6-.9-1.1-.8-.6.1-1.2.7-1.3 1.4"/><path d="M14.7 14.6c.5.2.9.6.8 1.1-.1.6-.7 1.2-1.4 1.3"/>',
-  youtube:   '<rect x="2.6" y="5.4" width="18.8" height="13.2" rx="4"/><path d="M10.4 9.3 15.4 12l-5 2.7z"/>',
-  search:    '<circle cx="10.8" cy="10.8" r="6.4"/><line x1="15.6" y1="15.6" x2="20.5" y2="20.5"/>',
-  friend:    '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
-  sparkle:   '<path d="M12 3.4 13.7 9l5.6 1.7-5.6 1.7L12 18l-1.7-5.6L4.7 10.7 10.3 9z"/><path d="M18.4 3.2 19 5l1.8.6-1.8.6-.6 1.8-.6-1.8L16 5.6 17.8 5z"/>',
-  /* حالات النوم */
-  sleep_solid:  '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>',
-  sleep_broken: '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/><line x1="3.2" y1="20.8" x2="20.8" y2="3.2" stroke-width="2.2"/>',
-  sleep_short:  '<circle cx="12" cy="13" r="7.8"/><path d="M12 9v4.2l2.8 1.7"/><path d="M9.2 2.6h5.6"/>',
-  sleep_shifts: '<path d="M4.2 11.4a7.8 7.8 0 0 1 13.2-4.6l2.4 2.2"/><path d="M19.8 12.6a7.8 7.8 0 0 1-13.2 4.6L4.2 15"/><path d="M20 5.2v4h-4"/><path d="M4 18.8v-4h4"/>',
-  /* ===== الحالات الصحية: أيقونات طبية مرسومة بدل الإيموچي ===== */
-  drop:      '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
-  glucose:   '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/><path d="M9.4 13.4h5.2"/><path d="M12 10.8v5.2"/>',
-  pulse:     '<path d="M3 12.2h3.6l2-5.4 3.2 10.8 2.2-7 1.6 3.4H21"/>',
-  heart:     '<path d="M12 20.5s-7.5-4.6-7.5-9.7A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8c0 5.1-7.5 9.7-7.5 9.7z"/>',
-  lungs:     '<path d="M12 3.5v9"/><path d="M12 9.5c-1.2-1-2.6-1.4-3.8-.5C6.6 10.1 5 13 5 16.2c0 2.5 1 4.3 2.7 4.3 1.6 0 2.6-1 3.1-2.6"/><path d="M12 9.5c1.2-1 2.6-1.4 3.8-.5C17.4 10.1 19 13 19 16.2c0 2.5-1 4.3-2.7 4.3-1.6 0-2.6-1-3.1-2.6"/>',
-  ovary:     '<circle cx="8.6" cy="14.2" r="4.4"/><circle cx="8.6" cy="14.2" r="1.5"/><path d="M11.6 11 19 3.6"/><path d="M15.4 3.6H19v3.6"/>',
-  thyroid:   '<path d="M7.6 8.2c-1 3.2.4 6.6 2.6 7.8 1.2.6 2.4.6 3.6 0 2.2-1.2 3.6-4.6 2.6-7.8"/><path d="M6.4 6.4h11.2"/><path d="M12 16.6v4"/>',
-  kidney:    '<path d="M9.6 3.8c2.6 0 4.4 2.2 4.4 5.2 0 2.4-1.2 3.4-1.2 5.4 0 2.4 1.8 3.2 1.8 5"/><path d="M9.6 3.8C6.4 3.8 4 7 4 11.4S6.4 20 9.6 20c1.8 0 3.2-1 4-2.6"/>',
-  liver:     '<path d="M4 8.4c3.4-2.6 9-3.4 13.4-2.2 2 .6 2.8 2 2.4 4-.6 3.2-3 6.8-6.4 8.4-2.6 1.2-5 .4-6.8-1.6C4.6 14.8 3.6 11.4 4 8.4z"/><path d="M9.4 6.6c.6 3.4 1.6 6.6 3.4 9.4"/>',
-  spine:     '<path d="M12 3v18"/><path d="M8.8 5.4h6.4"/><path d="M8.8 9.2h6.4"/><path d="M8.8 13h6.4"/><path d="M8.8 16.8h6.4"/>',
-  joint:     '<circle cx="7.4" cy="7.4" r="3"/><circle cx="16.6" cy="16.6" r="3"/><path d="M9.5 9.5l5 5"/>',
-  bone:      '<path d="M6.4 17.6 17 7"/><circle cx="4.9" cy="19.1" r="2.1"/><circle cx="7.4" cy="20" r="2.1"/><circle cx="19.1" cy="4.9" r="2.1"/><circle cx="16.6" cy="4" r="2.1"/>',
-  stomach:   '<path d="M8.6 3.6v5.2c0 2 1.2 3 2.8 3.4 3 .8 5.2 2.4 5.2 5 0 2.6-2.2 4.4-5 4.4-2.6 0-4.6-1.4-5.2-3.6"/><path d="M6.6 3.6h4"/>',
-  toe:       '<path d="M6 20.4c-1-2.4-1.4-5-1.4-7.4C4.6 8 7.6 4 12 4s7.4 4 7.4 9c0 2.4-.4 5-1.4 7.4z"/><circle cx="16.4" cy="8.6" r="1.6"/>',
-  bolt:      '<path d="M13.4 2.6 5.6 13.4h5.2l-1.2 8 7.8-10.8h-5.2z"/>',
-  pregnant:  '<circle cx="11.4" cy="4.4" r="2.4"/><path d="M11.4 8c-1.8 0-3 1.4-3 3.4V21"/><path d="M11.4 10.4c2.6 0 4.6 1.8 4.6 4.2s-2 4.2-4.6 4.2"/>',
-  baby:      '<path d="M7.4 9.6h9.2c0 4.6-2 8.4-4.6 8.4S7.4 14.2 7.4 9.6z"/><path d="M12 9.6V6.4a2.6 2.6 0 0 1 2.6-2.6"/><path d="M9 21h6"/>',
-  seedling:  '<path d="M12 20.4v-7"/><path d="M12 13.4c0-3-2.2-5.4-5.2-5.4 0 3 2.2 5.4 5.2 5.4z"/><path d="M12 13.4c0-3.4 2.4-6 5.6-6 0 3.4-2.4 6-5.6 6z"/>',
-  star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
-  moon:      '<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>',
-  warning:   '<path d="M12 3.6 21.4 20H2.6L12 3.6z"/><line x1="12" y1="9.6" x2="12" y2="14.2"/><line x1="12" y1="16.8" x2="12" y2="16.82"/>',
-  pill:      '<rect x="3.2" y="9" width="17.6" height="6" rx="3" transform="rotate(-38 12 12)"/><line x1="12" y1="8" x2="12" y2="16" transform="rotate(-38 12 12)"/>',
-  check:     '<polyline points="4.5 12.6 9.6 17.4 19.5 6.8"/>',
-  trash:     '<path d="M4.6 6.6h14.8"/><path d="M9.2 6.6V4.8h5.6v1.8"/><path d="M6.4 6.6 7.3 20h9.4l.9-13.4"/><line x1="10.2" y1="10" x2="10.5" y2="16.8"/><line x1="13.8" y1="10" x2="13.5" y2="16.8"/>',
-  save:      '<path d="M5 4.5h11L19.5 8v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5z"/><path d="M8 4.5v5h7v-5"/><rect x="8" y="13" width="8" height="6.5"/>',
-  gift:      '<rect x="3.4" y="8.4" width="17.2" height="4.2" rx="1"/><path d="M5 12.6V20h14v-7.4"/><line x1="12" y1="8.4" x2="12" y2="20"/><path d="M12 8.4C10.8 5.6 9.4 4 7.8 4a2.2 2.2 0 0 0 0 4.4z"/><path d="M12 8.4C13.2 5.6 14.6 4 16.2 4a2.2 2.2 0 0 1 0 4.4z"/>',
-  graduate:  '<path d="M2.6 8.8 12 4.6l9.4 4.2L12 13z"/><path d="M6.6 10.6v4.6c0 1.6 2.4 2.8 5.4 2.8s5.4-1.2 5.4-2.8v-4.6"/><line x1="21.4" y1="8.8" x2="21.4" y2="14"/>',
-  refresh:   '<path d="M4.2 11.4a7.8 7.8 0 0 1 13.2-4.6l2.4 2.2"/><path d="M19.8 12.6a7.8 7.8 0 0 1-13.2 4.6L4.2 15"/><path d="M20 5.2v4h-4"/><path d="M4 18.8v-4h4"/>',
-  down:      '<line x1="12" y1="4.5" x2="12" y2="18"/><polyline points="6.5 12.5 12 18.5 17.5 12.5"/>',
-  /* ===== الوجبات وأقسام التمرين وتصنيفات الأكل ===== */
-  sunrise:   '<circle cx="12" cy="14.6" r="3.6"/><path d="M12 6.6V3.4"/><path d="M5.6 8.2 3.9 6.5"/><path d="M18.4 8.2l1.7-1.7"/><path d="M2.6 18.8h18.8"/>',
-  plate:     '<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3.4"/>',
-  cup:       '<path d="M6.4 6.4h11.2l-1 13.2H7.4z"/><path d="M6.4 10.4h11.2"/>',
-  flame:     '<path d="M12 21c3.6 0 6.2-2.4 6.2-5.8 0-4.2-4-5.6-3.4-10.2-2.2.9-4.4 3-4.4 5.6 0 1.4-.9 2.2-1.8 1.4-.6-.5-.9-1.4-.9-2.2-1.2 1.4-2 3.3-2 5.4C5.7 18.6 8.4 21 12 21z"/>',
-  run:       '<circle cx="14.6" cy="4.8" r="2.1"/><path d="M8 21l2.8-5.2-2.4-2.8.9-4.6 3.9-1.4 3 2.7 3.2.9"/><path d="M10.8 15.8 15 17l1.6 4"/><path d="M8.6 9.6 5 10.8"/>',
-  yoga:      '<circle cx="12" cy="4.6" r="2.1"/><path d="M12 8v5"/><path d="M4.6 10.4 12 13l7.4-2.6"/><path d="M12 13 8 20"/><path d="M12 13l4 7"/>',
-  meat:      '<path d="M8.8 4.2c3.6 0 6.6 2.8 6.6 6.4 0 2.6-1.6 4.2-1.6 6.2 0 1.6 1 2.4 1 3.6"/><path d="M8.8 4.2C5.4 4.2 3 7.2 3 11.2s2.4 7.2 5.8 7.2c1.8 0 3.2-1 4-2.4"/>',
-  bowl:      '<path d="M3.4 11.4h17.2c0 4.6-3.8 8.2-8.6 8.2S3.4 16 3.4 11.4z"/><path d="M8.4 8.4c0-1.6 1.6-2 1.6-3.4M12 8.4c0-1.6 1.6-2 1.6-3.4M15.6 8.4c0-1.6 1.6-2 1.6-3.4"/>',
-  milk:      '<path d="M9 3h6v3.4l2 3.4V21H7V9.8l2-3.4z"/><path d="M7 12.6h10"/>',
-  apple:     '<path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"/><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"/>',
-  salad:     '<path d="M3.6 12.6h16.8c0 4.2-3.8 7.4-8.4 7.4S3.6 16.8 3.6 12.6z"/><circle cx="9" cy="8.6" r="2.4"/><circle cx="14.4" cy="9.4" r="2"/>',
-  nut:       '<path d="M12 3.6c4 0 7 3.4 7 7.6S16 20 12 20s-7-4.6-7-8.8 3-7.6 7-7.6z"/><path d="M12 5.6v13"/><path d="M8.4 9.2c1.6 1.2 2.6 2.6 3.6 4.4M15.6 9.2c-1.6 1.2-2.6 2.6-3.6 4.4"/>',
-  target:    '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.2"/>',
-  trophy:    '<path d="M7.6 4h8.8v4.6c0 2.6-2 4.6-4.4 4.6S7.6 11.2 7.6 8.6z"/><path d="M7.6 5.4H4.8v1.4c0 1.8 1.2 3 2.8 3.2M16.4 5.4h2.8v1.4c0 1.8-1.2 3-2.8 3.2"/><path d="M12 13.2V17"/><path d="M8.4 20h7.2"/>',
-  phone:     '<path d="M6.2 3.6h3l1.6 4-2 1.6a12.4 12.4 0 0 0 6 6l1.6-2 4 1.6v3a2 2 0 0 1-2.2 2C10.6 19.4 4.6 13.4 4.2 5.8a2 2 0 0 1 2-2.2z"/>',
-  close:     '<line x1="6.2" y1="6.2" x2="17.8" y2="17.8"/><line x1="17.8" y1="6.2" x2="6.2" y2="17.8"/>',
-  ban:       '<circle cx="12" cy="12" r="8.4"/><line x1="6.1" y1="17.9" x2="17.9" y2="6.1"/>',
-  doctor_kit: '<path d="M8 3v5.4a4 4 0 0 0 8 0V3"/><path d="M6.2 3h2.4M15.4 3h2.4"/><path d="M12 12.4v2.3a4.3 4.3 0 0 0 8.6 0v-1"/><circle cx="20.6" cy="9.6" r="2.2"/>',
-  brain:      '<path d="M9 4.5c-2 0-3.5 1.5-3.5 3.3 0 .6.2 1.1.4 1.6-1 .5-1.7 1.6-1.7 2.8 0 1 .5 1.9 1.3 2.4-.2.4-.3.9-.3 1.4 0 2 1.7 3.5 3.7 3.3"/><path d="M9 4.5c0-1.3 1.1-2.5 2.5-2.5S14 3.2 14 4.5"/><path d="M15 4.5c2 0 3.5 1.5 3.5 3.3 0 .6-.2 1.1-.4 1.6 1 .5 1.7 1.6 1.7 2.8 0 1-.5 1.9-1.3 2.4.2.4.3.9.3 1.4 0 2-1.7 3.5-3.7 3.3"/><line x1="12" y1="4.5" x2="12" y2="19.5"/>'
-};
-
 /* ---------- معاينة كمدرب (للمالك): واجهة المدرب العادي بدون صلاحيات الإدارة ---------- */
 async function startCoachPreview() {
   if (!isFullAdminAccount()) return;
@@ -8559,40 +8003,6 @@ function piTag(name, cls) {
    صور آدم في الـonboarding — كل مربع صورة آدم مش أيقونة رمزية
    الملفات في adam-onb/ ومحدش بيلمس icons-t/ (المكتبة الطبية بتستخدمها)
    ============================================================ */
-const ONB_ART = {
-  cond: {
-    diabetes_t1: 'cond-diabetes_t1', diabetes_t2: 'cond-diabetes_t2', hypertension: 'cond-hypertension',
-    heart: 'cond-heart', asthma: 'cond-asthma', thyroid: 'cond-thyroid', anemia: 'cond-anemia',
-    kidney: 'cond-kidney', liver: 'cond-liver', disc: 'cond-disc', arthritis: 'cond-arthritis',
-    osteoporosis: 'cond-osteoporosis', ibs: 'cond-ibs', gout: 'cond-gout', epilepsy: 'cond-epilepsy',
-    chest_pain: 'cond-chest_pain', faint_dizzy: 'cond-faint_dizzy', supervised: 'cond-supervised',
-    obesity: 'cond-obesity', eating: 'cond-eating', postpartum: 'cond-postpartum', pcos: 'cond-pcos'
-  },
-  act: {
-    sedentary: 'act-sedentary', light: 'act-light', moderate: 'act-moderate',
-    active: 'act-active', very_active: 'act-very_active'
-  },
-  sleep: { solid: 'sleep-solid', broken: 'sleep-broken', short: 'sleep-short', shifts: 'sleep-shifts' },
-  /* عدد ساعات النوم: من أقل من ٥ لآخر من ٩ */
-  sleepHours: {
-    lt5: 'hours-lt5', '5_6': 'hours-5_6', '6_7': 'hours-6_7',
-    '7_8': 'hours-7_8', '8_9': 'hours-8_9', gt9: 'hours-gt9'
-  },
-  /* على كام مرة بيتقطع النوم */
-  sleepBlocks: { '1': 'blocks-1', '2': 'blocks-2', '3plus': 'blocks-3plus' },
-  work: { desk: 'work-desk', physical: 'work-physical', shift: 'work-shift', student: 'work-student', other: 'work-other' },
-  body: { ecto: 'body-ecto', meso: 'body-meso', endo: 'body-endo' },
-  /* أطباق فيها أكل حقيقي — من فوق على ترابيزة غامقة */
-  meals: { '1': 'meal-1', '2': 'meal-2', '3': 'meal-3', '4': 'meal-4', '5': 'meal-5', '6': 'meal-6' },
-  /* مكان التمرين */
-  place: { gym: 'place-gym', home: 'place-home', outdoor: 'place-outdoor', multi: 'place-multi' },
-  /* مستوى الخبرة */
-  level: { beginner: 'level-beginner', intermediate: 'level-intermediate', advanced: 'level-advanced' },
-  /* طريقة التواصل */
-  contact: { whatsapp: 'contact-whatsapp', call: 'contact-call', app: 'contact-app' },
-  /* صور صغيرة جنب حقول مش اختيارات */
-  field: { mealtime: 'mealtime', foodLike: 'food-like', foodDislike: 'food-dislike' }
-};
 
 /* صورة آدم الصغيرة جنب حقل مش اختيارات (مواعيد الأكل، الأطعمة) */
 function mountFieldArt() {
@@ -8707,16 +8117,6 @@ function iconSvg(key, cls) {
 }
 
 /* ---------- الشريط السفلي ---------- */
-
-const APPBAR_ITEMS = [
-  { mode: 'home',      icon: 'home',      labelKey: 'nav_home' },
-  { mode: 'training',  icon: 'training',  labelKey: 'tab_training' },
-  { mode: 'nutrition', icon: 'nutrition', labelKey: 'tab_nutrition' },
-  { mode: 'rehab',     icon: 'rehab',     labelKey: 'tab_rehab' },
-  { mode: 'physio',    icon: 'physio',    labelKey: 'tab_physio' },
-  /* «تقدّمي» من تصميم v6: بيفتح شاشة المتابعة الموجودة (قياسات وصور وتقارير) */
-  { mode: 'progress',  icon: 'progress',  labelKey: 'nav_progress_tab' }
-];
 
 function goClientMode(mode) {
   const fromProgress = !progressScreen.classList.contains('hidden') && progressReturnScreen === clientScreen;
@@ -9343,22 +8743,6 @@ document.getElementById('admin-complaints-filters').querySelectorAll('.tab').for
   });
 });
 
-const CLIENT_TILES = [
-  { key: 'profile',  icon: 'profile',  labelKey: 'nav_profile',   btn: 'open-client-profile-btn' },
-  { key: 'store',    icon: 'store',    labelKey: 'tab_store',     mode: 'store' },
-  { key: 'consult',  icon: 'consult',  labelKey: 'tab_consult',   mode: 'consult', badge: 'ctab-consult-badge' },
-  { key: 'chat',     icon: 'chat',     labelKey: 'nav_chat',      btn: 'open-chat-btn' },
-  { key: 'activity', icon: 'activity', labelKey: 'tab_activity',  mode: 'activity' },
-  { key: 'classes',  icon: 'classes',  labelKey: 'tab_classes',   mode: 'classes' },
-  { key: 'progress', icon: 'progress', labelKey: 'nav_progress',  btn: 'open-progress-btn' },
-  { key: 'team',     icon: 'team',     labelKey: 'nav_team',      btn: 'view-team-btn' },
-  { key: 'injury',   icon: 'injury',   labelKey: 'nav_injury',    btn: 'report-injury-btn' },
-  { key: 'complaints', icon: 'shield',  labelKey: 'nav_complaints', btn: 'open-complaints-btn' },
-  { key: 'medlib',   icon: 'medlib',   labelKey: 'nav_medlib',    btn: 'open-medlib-btn' },
-  { key: 'calc',     icon: 'calc',     labelKey: 'nav_calc',      btn: 'open-calc-btn' },
-  { key: 'sub',      icon: 'card',     labelKey: 'nav_sub',       btn: 'open-subscription-btn' }
-];
-
 function renderClientTiles() {
   if (!homeTiles) return;
   homeTiles.innerHTML = '';
@@ -9723,22 +9107,6 @@ function sqSessHead(it, prev) {
   if (it.sess.title) { const tt = document.createElement('span'); tt.className = 'sq-sess-title'; tt.textContent = it.sess.title; h.appendChild(tt); }
   return h;
 }
-
-/* alias صريح للـ١١ id الميت اللي في القوالب (٦١ إشارة) — id قديم → id موجود
-   في الكتالوج الموحّد، متأكد بالاسم الإنجليزي لكل واحد. */
-const TEMPLATE_LIB_ALIAS = {
-  ad_a_skip: 'dr_trk_a_skip',
-  ad_b_skip: 'dr_trk_b_skip',
-  ad_strides: 'dr_trk_stride',
-  ad_butt_kicks: 'dr_trk_butt_kicks',
-  ad_hill_sprint: 'dr_trk_hill_sprint',
-  ad_wicket_run: 'dr_trk_wicket_run',
-  dr_burpee: 'ex_burpees',
-  dr_shuttle_run: 'ex_shuttle_run',
-  dr_box_jump: 'ex_box_jump',
-  dr_kb_swing: 'ex_kettlebell_swing',
-  dr_battle_ropes: 'ex_battle_ropes'
-};
 
 function sqTemplateItems(tpl) {
   const out = [];
@@ -10623,20 +9991,6 @@ function renderSquadReports(pane) {
    squads/{id}.tests: [{ id, name, unit, better: 'high'|'low', min, max }]
    النتيجة بتتخزن في سجل اللاعب: logs/{date}__{email}.tests = { testId: value }
    ============================================================ */
-const SQ_TEST_TEMPLATES = [
-  { name: { ar: 'عدو 30 متر', en: '30 m sprint' }, unit: 's', better: 'low', min: 3.6, max: 5.6 },
-  { name: { ar: 'عدو 60 متر', en: '60 m sprint' }, unit: 's', better: 'low', min: 6.8, max: 9.5 },
-  { name: { ar: 'عدو 400 متر', en: '400 m run' }, unit: 's', better: 'low', min: 48, max: 85 },
-  { name: { ar: 'جري كوبر 12 دقيقة', en: 'Cooper 12-min run' }, unit: 'm', better: 'high', min: 1600, max: 3200 },
-  { name: { ar: 'الوثب العريض من الثبات', en: 'Standing long jump' }, unit: 'cm', better: 'high', min: 150, max: 300 },
-  { name: { ar: 'الوثب العمودي', en: 'Vertical jump' }, unit: 'cm', better: 'high', min: 25, max: 75 },
-  { name: { ar: 'ضغط (دقيقة)', en: 'Push-ups (1 min)' }, unit: 'reps', better: 'high', min: 10, max: 70 },
-  { name: { ar: 'بطن (دقيقة)', en: 'Sit-ups (1 min)' }, unit: 'reps', better: 'high', min: 15, max: 60 },
-  { name: { ar: 'بلانك', en: 'Plank' }, unit: 's', better: 'high', min: 30, max: 240 },
-  { name: { ar: 'سكوات 1RM', en: 'Back squat 1RM' }, unit: 'kg', better: 'high', min: 40, max: 220 },
-  { name: { ar: 'اختبار بيب (مستوى)', en: 'Beep test (level)' }, unit: 'lvl', better: 'high', min: 4, max: 14 },
-  { name: { ar: 'ظهر الاستطالة (Sit & reach)', en: 'Sit & reach' }, unit: 'cm', better: 'high', min: -5, max: 35 }
-];
 const SQ_TEST_LEVELS = [
   { ar: 'ضعيف', en: 'Weak', color: '#ff5a5f' }, { ar: 'مقبول', en: 'Fair', color: '#ff9f43' }, { ar: 'جيد', en: 'Good', color: '#ffc94a' },
   { ar: 'جيد جداً', en: 'Very good', color: '#8ddb5c' }, { ar: 'ممتاز', en: 'Excellent', color: '#2ee07a' }
@@ -13814,115 +13168,6 @@ function resetSelfMode() {
    ونحفظها كتمرينه الخاص (checkins/{email}.selfWeek) في يوم فاضي من
    برنامج المدرب، وبعدها يبدأ التمرين مباشرة في وضع التركيز.
    ============================================================ */
-const BW_MUSCLES = [
-  { id: 'chest', ar: 'الصدر', en: 'Chest', lib: ['chest'] },
-  { id: 'shoulders', ar: 'الكتف', en: 'Shoulders', lib: ['shoulders'] },
-  { id: 'biceps', ar: 'البايسبس', en: 'Biceps', lib: ['biceps'] },
-  { id: 'triceps', ar: 'الترايسبس', en: 'Triceps', lib: ['triceps'] },
-  { id: 'forearms', ar: 'الساعد', en: 'Forearms', lib: ['forearms'] },
-  { id: 'abdominals', ar: 'البطن', en: 'Abs', lib: ['abdominals'] },
-  { id: 'obliques', ar: 'عضلات الجانبين', en: 'Obliques', lib: ['abdominals'] },
-  { id: 'neck', ar: 'الرقبة', en: 'Neck', lib: ['neck'] },
-  { id: 'lats', ar: 'اللاتس', en: 'Lats', lib: ['lats'] },
-  { id: 'traps', ar: 'الترابيس', en: 'Traps', lib: ['traps'] },
-  { id: 'middleback', ar: 'منتصف الظهر', en: 'Mid back', lib: ['middle back'] },
-  { id: 'lowerback', ar: 'أسفل الظهر', en: 'Lower back', lib: ['lower back'] },
-  { id: 'glutes', ar: 'الأرداف', en: 'Glutes', lib: ['glutes', 'abductors'] },
-  { id: 'quadriceps', ar: 'الفخذ الأمامي', en: 'Front thigh', lib: ['quadriceps'] },
-  { id: 'hamstrings', ar: 'الفخذ الخلفي', en: 'Back thigh', lib: ['hamstrings'] },
-  { id: 'adductors', ar: 'الفخذ الداخلي', en: 'Inner thigh', lib: ['adductors'] },
-  { id: 'calves', ar: 'ربلة الساق', en: 'Calves', lib: ['calves'] },
-  { id: 'tibialis', ar: 'مقدمة الساق', en: 'Front shin', lib: ['calves'] }
-];
-
-/* الرياضة بتدّي أولوية لتمارين المكتبة اللي عليها نفس الوسم */
-const BW_SPORTS = [
-  ['general', 'لياقة عامة', 'General fitness', ''],
-  ['running', 'الجري', 'Running', 'running'],
-  ['trail_running', 'الجري في الطرق الوعرة', 'Trail running', 'running'],
-  ['marathon', 'الماراثون', 'Marathon', 'running'],
-  ['sprint', 'العدو السريع', 'Sprinting', 'running'],
-  ['walking', 'المشي', 'Walking', 'low_impact'],
-  ['cycling', 'الدراجات', 'Cycling', 'running'],
-  ['triathlon', 'الترايثلون', 'Triathlon', 'running'],
-  ['swimming', 'السباحة', 'Swimming', 'swimming'],
-  ['rowing', 'التجديف', 'Rowing', 'swimming'],
-  ['football', 'كرة القدم', 'Football', 'football'],
-  ['futsal', 'كرة القدم الخماسية', 'Futsal', 'football'],
-  ['basketball', 'كرة السلة', 'Basketball', 'football'],
-  ['handball', 'كرة اليد', 'Handball', 'football'],
-  ['volleyball', 'الكرة الطائرة', 'Volleyball', 'explosive'],
-  ['rugby', 'الرجبي', 'Rugby', 'football'],
-  ['hockey', 'الهوكي', 'Hockey', 'football'],
-  ['tennis', 'التنس', 'Tennis', 'racket'],
-  ['padel', 'البادل', 'Padel', 'racket'],
-  ['squash', 'الإسكواش', 'Squash', 'racket'],
-  ['badminton', 'الريشة الطائرة', 'Badminton', 'racket'],
-  ['table_tennis', 'تنس الطاولة', 'Table tennis', 'racket'],
-  ['boxing', 'الملاكمة', 'Boxing', 'combat'],
-  ['kickboxing', 'الكيك بوكسينج', 'Kickboxing', 'combat'],
-  ['mma', 'الفنون القتالية المختلطة', 'MMA', 'combat'],
-  ['muaythai', 'المواي تاي', 'Muay Thai', 'combat'],
-  ['judo', 'الجودو', 'Judo', 'combat'],
-  ['karate', 'الكاراتيه', 'Karate', 'combat'],
-  ['taekwondo', 'التايكوندو', 'Taekwondo', 'combat'],
-  ['wrestling', 'المصارعة', 'Wrestling', 'combat'],
-  ['bjj', 'الجوجيتسو البرازيلي', 'Brazilian jiu-jitsu', 'combat'],
-  ['fencing', 'المبارزة', 'Fencing', 'explosive'],
-  ['bodybuilding', 'كمال الأجسام', 'Bodybuilding', 'gym'],
-  ['powerlifting', 'رفع القوة', 'Powerlifting', 'gym'],
-  ['weightlifting', 'رفع الأثقال الأولمبي', 'Olympic weightlifting', 'explosive'],
-  ['crossfit', 'الكروس فيت', 'CrossFit', 'crossfit'],
-  ['hyrox', 'الهايروكس', 'HYROX', 'hyrox'],
-  ['calisthenics', 'الكاليسثنكس', 'Calisthenics', 'no_equipment'],
-  ['gymnastics', 'الجمباز', 'Gymnastics', 'explosive'],
-  ['yoga', 'اليوغا', 'Yoga', 'posture'],
-  ['pilates', 'البيلاتس', 'Pilates', 'posture'],
-  ['dance', 'الرقص', 'Dance', 'low_impact'],
-  ['climbing', 'التسلق', 'Climbing', 'grip'],
-  ['golf', 'الجولف', 'Golf', 'posture']
-].map(function (x) { return { id: x[0], ar: x[1], en: x[2], tag: x[3] }; });
-
-/* id الصورة ← قيمة equipment في المكتبة */
-const BW_TOOLS = [
-  ['body-only', 'وزن الجسم', 'Bodyweight', 'body only'],
-  ['dumbbell', 'دمبل', 'Dumbbells', 'dumbbell'],
-  ['barbell', 'بار حديد', 'Barbell', 'barbell'],
-  ['cable', 'كابل', 'Cable', 'cable'],
-  ['machine', 'أجهزة الصالة', 'Machines', 'machine'],
-  ['smith-machine', 'جهاز سميث', 'Smith machine', 'smith machine'],
-  ['bench', 'بنش', 'Bench', 'bench'],
-  ['bands', 'شريط مقاومة', 'Resistance band', 'bands'],
-  ['mini-band', 'شريط مقاومة صغير', 'Mini band', 'mini band'],
-  ['kettlebells', 'كيتل بيل', 'Kettlebell', 'kettlebells'],
-  ['medicine-ball', 'كرة طبية', 'Medicine ball', 'medicine ball'],
-  ['exercise-ball', 'كرة سويسرية', 'Exercise ball', 'exercise ball'],
-  ['e-z-curl-bar', 'بار متعرج', 'EZ bar', 'e-z curl bar'],
-  ['pullup-bar', 'عقلة', 'Pull-up bar', 'pullup bar'],
-  ['plate', 'قرص حديد', 'Weight plate', 'plate'],
-  ['landmine', 'لاند ماين', 'Landmine', 'landmine'],
-  ['box', 'صندوق قفز', 'Plyo box', 'box'],
-  ['step', 'درجة صعود', 'Step', 'step'],
-  ['wall', 'الحائط', 'Wall', 'wall'],
-  ['suspension', 'حبال تعليق', 'Suspension trainer', 'suspension'],
-  ['sled', 'زلاجة دفع', 'Sled', 'sled'],
-  ['sandbag', 'كيس رمل', 'Sandbag', 'sandbag'],
-  ['weight-vest', 'سترة أوزان', 'Weight vest', 'weight vest'],
-  ['bosu', 'كرة بوسو', 'BOSU', 'bosu'],
-  ['foam-roll', 'أسطوانة فوم', 'Foam roller', 'foam roll'],
-  ['cones', 'أقماع', 'Cones', 'cones'],
-  ['ladder', 'سلم رشاقة', 'Agility ladder', 'ladder'],
-  ['hurdles', 'حواجز', 'Hurdles', 'hurdles'],
-  ['jump-rope', 'حبل قفز', 'Jump rope', 'jump rope'],
-  ['battle-rope', 'حبال المعركة', 'Battle ropes', 'battle rope'],
-  ['bike', 'دراجة ثابتة', 'Exercise bike', 'bike'],
-  ['rower', 'جهاز تجديف', 'Rowing machine', 'rower'],
-  ['skierg', 'جهاز سكي إرج', 'SkiErg', 'skierg'],
-  ['treadmill', 'سير كهربائي', 'Treadmill', 'treadmill'],
-  ['balance-board', 'لوح اتزان', 'Balance board', 'balance board'],
-  ['assault-bike', 'دراجة هوائية', 'Air bike', 'assault bike'],
-  ['wall-ball', 'كرة حائط', 'Wall ball', 'wall ball']
-].map(function (x) { return { id: x[0], ar: x[1], en: x[2], eq: x[3] }; });
 
 const BW_POOL_CATS = ['strength', 'core', 'athletic', 'plyometrics', 'conditioning', 'functional'];
 const bw = { step: 'muscle', sex: 'm', muscles: [], sport: '', tools: ['body-only'], seed: 0, plan: null, target: -1, msg: '' };
@@ -16250,67 +15495,6 @@ function foodCategoryIcon(key) {
   return FOOD_CATEGORY_ICONS[key] || 'plate';
 }
 
-function blankMeals() {
-  const meals = {};
-  MEAL_KEYS.forEach(function (key) { meals[key] = []; });
-  return meals;
-}
-
-function normalizeNutritionDay(day) {
-  const clean = { meals: blankMeals() };
-  if (day && day.meals) {
-    MEAL_KEYS.forEach(function (key) {
-      if (Array.isArray(day.meals[key])) clean.meals[key] = day.meals[key];
-    });
-  }
-  return clean;
-}
-
-function emptyNutrition() {
-  return {
-    targets: { kcal: 0, protein: 0, carbs: 0, fat: 0 },
-    supplements: [],
-    week: [0, 1, 2, 3, 4, 5, 6].map(function () { return normalizeNutritionDay(null); })
-  };
-}
-
-function normalizeNutrition(data) {
-  const clean = emptyNutrition();
-  if (!data) return clean;
-
-  if (data.targets) {
-    clean.targets.kcal = Number(data.targets.kcal) || 0;
-    clean.targets.protein = Number(data.targets.protein) || 0;
-    clean.targets.carbs = Number(data.targets.carbs) || 0;
-    clean.targets.fat = Number(data.targets.fat) || 0;
-  }
-
-  if (Array.isArray(data.week)) {
-    for (let i = 0; i < 7; i++) clean.week[i] = normalizeNutritionDay(data.week[i]);
-  }
-
-  // اسم البرنامج الجاهز اللي اتطبّق (لو فيه) — عشان العميل والمدرب يعرفوه
-  if (data.program && typeof data.program === 'object' && data.program.id) {
-    clean.program = { id: String(data.program.id).slice(0, 60), ar: String(data.program.ar || '').slice(0, 120), en: String(data.program.en || '').slice(0, 120), origin: data.program.origin === 'intl' ? 'intl' : 'eg' };
-  }
-
-  // خطة المكملات — بتتحفظ جنب الوجبات في نفس المستند
-  if (Array.isArray(data.supplements)) {
-    clean.supplements = data.supplements.filter(function (item) {
-      return item && typeof item === 'object';
-    }).map(function (item) {
-      return {
-        supId: item.supId || '',
-        name: item.name || '',
-        dose: item.dose || '',
-        when: item.when || '',
-        note: item.note || ''
-      };
-    });
-  }
-  return clean;
-}
-
 /* عنصر أكل داخل وجبة — بنحفظ قيم الـ100جم وقت الإضافة عشان تعديل
    المكتبة بعدين ميغيّرش خطط قديمة من غير ما تاخد بالك */
 function makeFoodItem(food, grams) {
@@ -16343,55 +15527,6 @@ function foodDisplayName(item) {
     if (found) return found[lang] || found.ar || found.en || item.name || '';
   }
   return (item && item.name) || '';
-}
-
-function itemMacros(item) {
-  const factor = (Number(item.grams) || 0) / 100;
-  return {
-    kcal: (item.c100 || 0) * factor,
-    protein: (item.p100 || 0) * factor,
-    carbs: (item.cb100 || 0) * factor,
-    fat: (item.f100 || 0) * factor
-  };
-}
-
-function mealTotals(list) {
-  const total = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
-  list.forEach(function (item) {
-    const m = itemMacros(item);
-    total.kcal += m.kcal;
-    total.protein += m.protein;
-    total.carbs += m.carbs;
-    total.fat += m.fat;
-  });
-  return total;
-}
-
-function dayTotals(day) {
-  const total = { kcal: 0, protein: 0, carbs: 0, fat: 0 };
-  MEAL_KEYS.forEach(function (key) {
-    const m = mealTotals(day.meals[key]);
-    total.kcal += m.kcal;
-    total.protein += m.protein;
-    total.carbs += m.carbs;
-    total.fat += m.fat;
-  });
-  return total;
-}
-
-function nutritionDayCount(day) {
-  let n = 0;
-  MEAL_KEYS.forEach(function (key) { n += day.meals[key].length; });
-  return n;
-}
-
-function nutritionHasContent(data) {
-  if (!data) return false;
-  if (data.targets && (data.targets.kcal || data.targets.protein)) return true;
-  // خطة مكملات لوحدها من غير وجبات لسه محتوى — لازم تبويب التغذية
-  // يفضل ظاهر للعميل عشان يشوفها
-  if (Array.isArray(data.supplements) && data.supplements.length) return true;
-  return data.week.some(function (day) { return nutritionDayCount(day) > 0; });
 }
 
 function nutritionDescribe(day, index) {
@@ -18646,13 +17781,6 @@ function computeActivityRings() {
     exerciseRatio: exerciseRatio, activeDays: activeDays,
     standRatio: standRatio, loggedThisWeek: loggedThisWeek
   };
-}
-
-function ringArcMarkup(cx, cy, r, color, ratio) {
-  const circumference = 2 * Math.PI * r;
-  const offset = circumference * (1 - Math.min(Math.max(ratio, 0), 1));
-  return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="10" opacity="0.18"></circle>'
-    + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + offset + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"></circle>';
 }
 
 function renderActivityRings() {
@@ -21638,56 +20766,6 @@ const BAND_NODES = [
        + '<rect x="16.8" y="4.5" width="4.2" height="17" rx="1.6"/>' }
 ].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
 
-/* خلفية بطابع كل تخصص — أنماط SVG بسيطة بتتكرر ورا الهيرو كله */
-function specBackdrop(key, color) {
-  const c = color;
-  if (key === 'training') {
-    // ألياف عضلية: خيوط متموّجة متوازية
-    return '<pattern id="bgpat" width="54" height="30" patternUnits="userSpaceOnUse">'
-      + '<path d="M0 7 Q13 0 27 7 T54 7" fill="none" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/>'
-      + '<path d="M0 16 Q13 9 27 16 T54 16" fill="none" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/>'
-      + '<path d="M0 25 Q13 18 27 25 T54 25" fill="none" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/>'
-      + '</pattern>';
-  }
-  if (key === 'rehab') {
-    // مفصل ودعامة: أقواس متكررة
-    return '<pattern id="bgpat" width="40" height="34" patternUnits="userSpaceOnUse">'
-      + '<path d="M6 30a14 14 0 0 1 28 0" fill="none" stroke="' + c + '" stroke-width="2.2"/>'
-      + '<path d="M12 30a8 8 0 0 1 16 0" fill="none" stroke="' + c + '" stroke-width="2.2"/>'
-      + '<circle cx="20" cy="30" r="2.4" fill="' + c + '"/>'
-      + '</pattern>';
-  }
-  if (key === 'nutrition') {
-    // حبوب وبذور
-    return '<pattern id="bgpat" width="34" height="34" patternUnits="userSpaceOnUse">'
-      + '<ellipse cx="9" cy="9" rx="5" ry="3.2" fill="' + c + '" transform="rotate(-28 9 9)"/>'
-      + '<ellipse cx="25" cy="22" rx="5" ry="3.2" fill="' + c + '" transform="rotate(22 25 22)"/>'
-      + '<circle cx="26" cy="7" r="2.4" fill="' + c + '"/><circle cx="8" cy="26" r="2.4" fill="' + c + '"/>'
-      + '</pattern>';
-  }
-  if (key === 'medical') {
-    // نبض قلب
-    return '<pattern id="bgpat" width="70" height="30" patternUnits="userSpaceOnUse">'
-      + '<path d="M0 18h14l4-11 6 22 5-13h9l4 6h28" fill="none" stroke="' + c + '" stroke-width="2.2" '
-      +   'stroke-linecap="round" stroke-linejoin="round"/>'
-      + '</pattern>';
-  }
-  if (key === 'psych') {
-    // موجات تركيز متحدة المركز
-    return '<pattern id="bgpat" width="52" height="52" patternUnits="userSpaceOnUse">'
-      + '<circle cx="26" cy="26" r="7" fill="none" stroke="' + c + '" stroke-width="2"/>'
-      + '<circle cx="26" cy="26" r="14" fill="none" stroke="' + c + '" stroke-width="1.7"/>'
-      + '<circle cx="26" cy="26" r="21" fill="none" stroke="' + c + '" stroke-width="1.4"/>'
-      + '</pattern>';
-  }
-  // progress — أعمدة صاعدة
-  return '<pattern id="bgpat" width="36" height="34" patternUnits="userSpaceOnUse">'
-    + '<rect x="3" y="20" width="6" height="12" rx="2" fill="' + c + '"/>'
-    + '<rect x="14" y="13" width="6" height="19" rx="2" fill="' + c + '"/>'
-    + '<rect x="25" y="6" width="6" height="26" rx="2" fill="' + c + '"/>'
-    + '</pattern>';
-}
-
 /* بيغيّر خلفية الهيرو حسب التخصص النشط */
 function setHeroBackdrop(key, color) {
   const layer = document.getElementById('hero-bg');
@@ -21944,99 +21022,6 @@ const TEAM_FIGURES = [
   { key: 'doctor',    c1: '#a78bfa', c2: '#6d28d9', labelKey: 'role_doctor',    pillar: 'medical', photo: 'assets/team/medical.jpg' },
   { key: 'psych',     c1: '#f472b6', c2: '#be185d', labelKey: 'role_psych',     pillar: 'medical', photo: 'assets/team/psych.jpg' }
 ].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
-
-/*
- * مشهد مرسوم لكل تخصص — بدل شخصية بلا ملامح، كل بطاقة بتوري
- * أدوات الشغل نفسها: دمبل وبرنامج، ركبة بدعامة، طبق بماكروز،
- * سماعة وتقرير، رأس بموجات تركيز. الصورة بتحكي التخصص من غير كلام.
- */
-function sceneArt(key, c1, c2) {
-  if (key === 'coach') {
-    return ''
-      + '<rect x="18" y="26" width="46" height="60" rx="7" fill="#0b1220" opacity=".85"/>'
-      + '<rect x="25" y="36" width="32" height="4" rx="2" fill="' + c1 + '" opacity=".95"/>'
-      + '<rect x="25" y="46" width="24" height="3.5" rx="1.75" fill="#fff" opacity=".32"/>'
-      + '<rect x="25" y="55" width="30" height="3.5" rx="1.75" fill="#fff" opacity=".32"/>'
-      + '<rect x="25" y="64" width="20" height="3.5" rx="1.75" fill="#fff" opacity=".32"/>'
-      + '<g transform="translate(58 52) rotate(-20)">'
-      +   '<rect x="0" y="12" width="9" height="22" rx="3.5" fill="' + c1 + '"/>'
-      +   '<rect x="37" y="12" width="9" height="22" rx="3.5" fill="' + c1 + '"/>'
-      +   '<rect x="7" y="18" width="32" height="10" rx="4" fill="' + c2 + '"/>'
-      + '</g>';
-  }
-  if (key === 'rehab') {
-    return ''
-      + '<path d="M44 20c7 0 11 5 11 12v14c0 4 3 6 6 8 6 3 9 8 9 15v13" stroke="' + c2 + '" stroke-width="9" fill="none" stroke-linecap="round"/>'
-      + '<circle cx="55" cy="54" r="17" fill="' + c1 + '" opacity=".28"/>'
-      + '<circle cx="55" cy="54" r="10" fill="' + c1 + '"/>'
-      + '<rect x="30" y="44" width="50" height="7" rx="3.5" fill="#0b1220" opacity=".8"/>'
-      + '<rect x="30" y="58" width="50" height="7" rx="3.5" fill="#0b1220" opacity=".8"/>'
-      + '<path d="M22 86h64" stroke="' + c1 + '" stroke-width="4" stroke-linecap="round" opacity=".5"/>';
-  }
-  if (key === 'nutrition') {
-    return ''
-      + '<circle cx="54" cy="54" r="32" fill="#0b1220" opacity=".85"/>'
-      + '<circle cx="54" cy="54" r="32" fill="none" stroke="' + c1 + '" stroke-width="3" opacity=".6"/>'
-      + '<path d="M54 22a32 32 0 0 1 27.7 48L54 54z" fill="' + c1 + '"/>'
-      + '<path d="M81.7 70A32 32 0 0 1 26 68l28-14z" fill="' + c2 + '" opacity=".9"/>'
-      + '<circle cx="54" cy="54" r="10" fill="#0b1220"/>'
-      + '<rect x="20" y="86" width="68" height="5" rx="2.5" fill="' + c1 + '" opacity=".45"/>';
-  }
-  if (key === 'doctor') {
-    return ''
-      + '<rect x="24" y="20" width="48" height="62" rx="7" fill="#0b1220" opacity=".85"/>'
-      + '<rect x="32" y="32" width="26" height="4" rx="2" fill="' + c1 + '" opacity=".9"/>'
-      + '<path d="M32 52h8l4-9 6 18 4-9h10" stroke="' + c1 + '" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-      + '<rect x="32" y="68" width="30" height="3.5" rx="1.75" fill="#fff" opacity=".3"/>'
-      + '<path d="M72 34v14a11 11 0 0 0 22 0V34" stroke="' + c2 + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
-      + '<circle cx="83" cy="62" r="7" fill="' + c1 + '"/>';
-  }
-  // psych — رأس بموجات تركيز
-  return ''
-    + '<path d="M54 22a26 26 0 0 1 26 26c0 9-5 15-9 19-3 3-5 5-5 9v6H42v-6c0-4-2-6-5-9-4-4-9-10-9-19a26 26 0 0 1 26-26z" fill="#0b1220" opacity=".85"/>'
-    + '<path d="M54 22a26 26 0 0 1 26 26c0 9-5 15-9 19-3 3-5 5-5 9v6H42v-6c0-4-2-6-5-9-4-4-9-10-9-19a26 26 0 0 1 26-26z" fill="none" stroke="' + c1 + '" stroke-width="3" opacity=".7"/>'
-    + '<path d="M40 52c4-7 8 7 12 0s8 7 12 0" stroke="' + c1 + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
-    + '<rect x="43" y="84" width="22" height="5" rx="2.5" fill="' + c2 + '"/>'
-    + '<circle cx="82" cy="34" r="5" fill="' + c1 + '" opacity=".8"/>'
-    + '<circle cx="92" cy="22" r="3" fill="' + c1 + '" opacity=".5"/>';
-}
-
-/*
- * البطاقة: لو المتخصص عنده صورة حقيقية بتتعرض هي، وغير كده بيتعرض
- * المشهد المرسوم. يعني أول ما فريقك يرفع صوره، الكاروسيل بيبقى
- * فريقك الحقيقي بدل الرسم من غير ما نغيّر أي حاجة.
- */
-function teamFigureSvg(figure) {
-  const id = 'tf-' + figure.key;
-
-  if (figure.photo) {
-    return ''
-      + '<svg class="team-fig-svg" viewBox="0 0 108 108" role="img" aria-hidden="true">'
-      +   '<defs>'
-      +     '<clipPath id="clip-' + id + '"><rect x="4" y="4" width="100" height="100" rx="26"/></clipPath>'
-      +     '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">'
-      +       '<stop offset="0" stop-color="' + figure.c1 + '"/><stop offset="1" stop-color="' + figure.c2 + '"/>'
-      +     '</linearGradient>'
-      +   '</defs>'
-      +   '<image href="' + figure.photo + '" x="4" y="4" width="100" height="100" '
-      +     'preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-' + id + ')"/>'
-      +   '<rect x="4" y="4" width="100" height="100" rx="26" fill="none" '
-      +     'stroke="url(#' + id + ')" stroke-width="3"/>'
-      + '</svg>';
-  }
-
-  return ''
-    + '<svg class="team-fig-svg" viewBox="0 0 108 108" role="img" aria-hidden="true">'
-    +   '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">'
-    +     '<stop offset="0" stop-color="' + figure.c1 + '"/>'
-    +     '<stop offset="1" stop-color="' + figure.c2 + '"/>'
-    +   '</linearGradient></defs>'
-    +   '<rect x="4" y="4" width="100" height="100" rx="26" fill="url(#' + id + ')" opacity="0.14"/>'
-    +   '<rect x="4" y="4" width="100" height="100" rx="26" fill="none" '
-    +     'stroke="url(#' + id + ')" stroke-width="2.5" opacity="0.6"/>'
-    +   '<g transform="translate(0 2)">' + sceneArt(figure.key, figure.c1, figure.c2) + '</g>'
-    + '</svg>';
-}
 
 /*
  * ============ الكاروسيل الدائري ============
@@ -23102,124 +22087,6 @@ function resetObPhoto(existingPhoto) {
   }
 }
 
-const PHONE_COUNTRY_CODES = [
-  { code: '+20', ar: 'مصر', en: 'Egypt' },
-  { code: '+966', ar: 'السعودية', en: 'Saudi Arabia' },
-  { code: '+971', ar: 'الإمارات', en: 'UAE' },
-  { code: '+974', ar: 'قطر', en: 'Qatar' },
-  { code: '+973', ar: 'البحرين', en: 'Bahrain' },
-  { code: '+965', ar: 'الكويت', en: 'Kuwait' },
-  { code: '+968', ar: 'عمان', en: 'Oman' },
-  { code: '+962', ar: 'الأردن', en: 'Jordan' },
-  { code: '+961', ar: 'لبنان', en: 'Lebanon' },
-  { code: '+963', ar: 'سوريا', en: 'Syria' },
-  { code: '+964', ar: 'العراق', en: 'Iraq' },
-  { code: '+970', ar: 'فلسطين', en: 'Palestine' },
-  { code: '+218', ar: 'ليبيا', en: 'Libya' },
-  { code: '+216', ar: 'تونس', en: 'Tunisia' },
-  { code: '+213', ar: 'الجزائر', en: 'Algeria' },
-  { code: '+212', ar: 'المغرب', en: 'Morocco' },
-  { code: '+249', ar: 'السودان', en: 'Sudan' },
-  { code: '+1', ar: 'أمريكا / كندا', en: 'USA / Canada' },
-  { code: '+44', ar: 'بريطانيا', en: 'UK' },
-  { code: '+33', ar: 'فرنسا', en: 'France' },
-  { code: '+49', ar: 'ألمانيا', en: 'Germany' },
-  { code: '+39', ar: 'إيطاليا', en: 'Italy' },
-  { code: '+34', ar: 'إسبانيا', en: 'Spain' },
-  { code: '+31', ar: 'هولندا', en: 'Netherlands' },
-  { code: '+90', ar: 'تركيا', en: 'Turkey' },
-  { code: '+7', ar: 'روسيا', en: 'Russia' },
-  { code: '+86', ar: 'الصين', en: 'China' },
-  { code: '+91', ar: 'الهند', en: 'India' },
-  { code: '+92', ar: 'باكستان', en: 'Pakistan' },
-  { code: '+61', ar: 'أستراليا', en: 'Australia' }
-];
-
-/*
- * التحقق من رقم الموبايل
- * =======================
- * قبل كده كان الرقم بيتحفظ زي ما هو، فممكن العميل يزوّد رقم أو ينقّص
- * رقم أو يكتب حروف من غير ما حد ياخد باله — وساعتها المدرب مايعرفش
- * يوصله. دلوقتي بنتأكد من عدد الأرقام حسب الدولة نفسها.
- *
- * min/max = عدد الأرقام المطلوب بعد كود الدولة (من غير الصفر اللي في
- * أول الرقم المحلي — بنشيله تلقائي لأن الناس بتكتبه بالعادة).
- * الدول اللي مش في الجدول بيتطبق عليها المدى العام (7–13 رقم).
- */
-const PHONE_RULES = {
-  '+20':  { min: 10, max: 10, starts: ['10', '11', '12', '15'], example: '10 1234 5678' },
-  '+966': { min: 9,  max: 9,  starts: ['5'],  example: '5X XXX XXXX' },
-  '+971': { min: 9,  max: 9,  starts: ['5'],  example: '5X XXX XXXX' },
-  '+974': { min: 8,  max: 8,  starts: [],     example: 'XXXX XXXX' },
-  '+973': { min: 8,  max: 8,  starts: [],     example: 'XXXX XXXX' },
-  '+965': { min: 8,  max: 8,  starts: [],     example: 'XXXX XXXX' },
-  '+968': { min: 8,  max: 8,  starts: [],     example: 'XXXX XXXX' },
-  '+962': { min: 9,  max: 9,  starts: ['7'],  example: '7X XXX XXXX' },
-  '+961': { min: 7,  max: 8,  starts: [],     example: 'XX XXX XXX' },
-  '+963': { min: 9,  max: 9,  starts: ['9'],  example: '9XX XXX XXX' },
-  '+964': { min: 10, max: 10, starts: ['7'],  example: '7XX XXX XXXX' },
-  '+970': { min: 9,  max: 9,  starts: ['5'],  example: '5X XXX XXXX' },
-  '+218': { min: 9,  max: 9,  starts: ['9'],  example: '9X XXX XXXX' },
-  '+216': { min: 8,  max: 8,  starts: [],     example: 'XX XXX XXX' },
-  '+213': { min: 9,  max: 9,  starts: ['5', '6', '7'], example: '5XX XXX XXX' },
-  '+212': { min: 9,  max: 9,  starts: ['6', '7'], example: '6XX XXX XXX' },
-  '+249': { min: 9,  max: 9,  starts: ['9', '1'], example: '9XX XXX XXX' },
-  '+1':   { min: 10, max: 10, starts: [],     example: 'XXX XXX XXXX' },
-  '+44':  { min: 10, max: 10, starts: ['7'],  example: '7XXX XXXXXX' },
-  '+90':  { min: 10, max: 10, starts: ['5'],  example: '5XX XXX XXXX' },
-  '+91':  { min: 10, max: 10, starts: ['6', '7', '8', '9'], example: 'XXXXX XXXXX' }
-};
-
-const PHONE_RULE_DEFAULT = { min: 7, max: 13, starts: [], example: '' };
-
-// بنشيل أي مسافات أو شرط أو أقواس، وبنحوّل الأرقام العربية (٠١٢) لإنجليزية
-function normalisePhoneDigits(raw) {
-  const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
-  return String(raw || '')
-    .split('')
-    .map(function (ch) {
-      const arabicIndex = arabicDigits.indexOf(ch);
-      return arabicIndex !== -1 ? String(arabicIndex) : ch;
-    })
-    .join('')
-    .replace(/[^0-9]/g, '');
-}
-
-/*
- * بترجع { ok, digits, error } — error مفتاح ترجمة عشان الرسالة تطلع
- * بلغة الواجهة. required = false معناها إن الرقم الفاضي مقبول.
- */
-function validatePhone(code, raw, required) {
-  const rule = PHONE_RULES[code] || PHONE_RULE_DEFAULT;
-  let digits = normalisePhoneDigits(raw);
-
-  if (!digits) {
-    return required
-      ? { ok: false, digits: '', error: 'phone_required' }
-      : { ok: true, digits: '' };
-  }
-
-  // الناس بتكتب الصفر اللي في أول الرقم المحلي (010...) — بنشيله
-  while (digits.length > rule.min && digits.charAt(0) === '0') {
-    digits = digits.slice(1);
-  }
-
-  // ولو كتب كود الدولة جوه الخانة كمان (2010...) بنشيله هو كمان
-  const bareCode = code.replace('+', '');
-  if (digits.length > rule.max && digits.indexOf(bareCode) === 0) {
-    digits = digits.slice(bareCode.length).replace(/^0+/, '');
-  }
-
-  if (digits.length < rule.min) return { ok: false, digits: digits, error: 'phone_too_short' };
-  if (digits.length > rule.max) return { ok: false, digits: digits, error: 'phone_too_long' };
-
-  if (rule.starts.length && !rule.starts.some(function (p) { return digits.indexOf(p) === 0; })) {
-    return { ok: false, digits: digits, error: 'phone_bad_start' };
-  }
-
-  return { ok: true, digits: digits };
-}
-
 function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
 }
@@ -23291,17 +22158,6 @@ attachPhoneValidation(
   true
 );
 
-/* بتفصل كود الدولة عن رقم الهاتف المخزّن (لو كان متسجل قبل كده بالشكل الجديد) */
-function splitStoredPhone(stored) {
-  if (!stored) return { code: '+20', number: '' };
-  const match = PHONE_COUNTRY_CODES
-    .slice()
-    .sort(function (a, b) { return b.code.length - a.code.length; })
-    .filter(function (item) { return stored.indexOf(item.code) === 0; })[0];
-  if (!match) return { code: '+20', number: stored };
-  return { code: match.code, number: stored.slice(match.code.length).trim() };
-}
-
 /* ============ أنواع الجسم (Somatotypes) ============ */
 /*
  * ده مفهوم معروف في التدريب: الناس بتختلف في استجابتها للتمرين
@@ -23314,32 +22170,6 @@ const BODY_TYPES = [
   { id: 'meso', labelKey: 'body_meso', noteKey: 'body_meso_note', w: 1 },
   { id: 'endo', labelKey: 'body_endo', noteKey: 'body_endo_note', w: 1.3 }
 ];
-
-/* شكل الجسم: نفس الرسمة بعرض مختلف لكل نوع */
-function bodyTypeArt(scale, active) {
-  const c = active ? '#22c55e' : '#64748b';
-  const s = scale;
-  const cx = 40;
-  const shoulder = 15 * s;
-  const waist = 9.5 * s;
-  const hip = 12 * s;
-  return '<svg viewBox="0 0 80 104" aria-hidden="true">'
-    + '<circle cx="' + cx + '" cy="16" r="9" fill="' + c + '"/>'
-    // الجذع: كتف عريض ← وسط ← حوض
-    + '<path d="M' + (cx - shoulder) + ' 30 '
-    +   'Q' + cx + ' 26 ' + (cx + shoulder) + ' 30 '
-    +   'L' + (cx + waist) + ' 58 '
-    +   'L' + (cx + hip) + ' 74 '
-    +   'L' + (cx - hip) + ' 74 '
-    +   'L' + (cx - waist) + ' 58 Z" fill="' + c + '"/>'
-    // الرجلين
-    + '<rect x="' + (cx - hip + 1) + '" y="74" width="' + (hip - 2.5) + '" height="26" rx="' + (hip / 3) + '" fill="' + c + '"/>'
-    + '<rect x="' + (cx + 1.5) + '" y="74" width="' + (hip - 2.5) + '" height="26" rx="' + (hip / 3) + '" fill="' + c + '"/>'
-    // الدراعين
-    + '<rect x="' + (cx - shoulder - 5.5) + '" y="31" width="5" height="30" rx="2.5" fill="' + c + '" opacity=".85"/>'
-    + '<rect x="' + (cx + shoulder + 0.5) + '" y="31" width="5" height="30" rx="2.5" fill="' + c + '" opacity=".85"/>'
-    + '</svg>';
-}
 
 function renderBodyTypes() {
   const box = document.getElementById('ob-body-types');
@@ -23891,17 +22721,6 @@ let clientHealth = null;
 let obConditions = [];
 let obPregnant = false;
 let obPostpartum = false;
-
-function blankHealth() {
-  return {
-    conditions: [],
-    pregnancy: { active: false, week: 0 },
-    postpartum: false,
-    cycle: { track: false, lastPeriod: '', length: 28 },
-    note: '',
-    clearance: { status: 'none', by: '', at: '', note: '' }
-  };
-}
 
 function normalizeHealth(data) {
   const clean = blankHealth();
@@ -24554,18 +23373,6 @@ document.getElementById('clearance-back-btn').addEventListener('click', function
 
 const SOURCE_KEYS = ['instagram', 'facebook', 'tiktok', 'whatsapp', 'youtube', 'google', 'friend', 'gym', 'other'];
 
-const SOURCE_ICONS = {
-  instagram: 'instagram',
-  facebook:  'facebook',
-  tiktok:    'tiktok',
-  whatsapp:  'whatsapp',
-  youtube:   'youtube',
-  google:    'google',
-  friend:    'friend',
-  gym:       'training',
-  other:     'sparkle'
-};
-
 function sourceName(key) {
   return t('src_' + key);
 }
@@ -25162,10 +23969,6 @@ function healthPayloadFromForm() {
 /* ============================ التقييمات والريفيوهات ============================ */
 
 let allProviderReviews = [];
-
-function starIconSvg(filled) {
-  return '<svg class="ui-icon star-icon" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"></path></svg>';
-}
 
 async function fetchAllProviderReviews() {
   try {
@@ -30306,14 +29109,6 @@ document.getElementById('bookings-back-btn').addEventListener('click', function 
 });
 
 /* ============================ فريق العميل والتقييمات ============================ */
-
-function starPickerMarkup(currentRating) {
-  let html = '';
-  for (let i = 1; i <= 5; i++) {
-    html += '<button type="button" class="star-btn' + (i <= currentRating ? ' filled' : '') + '" data-value="' + i + '">' + starIconSvg(i <= currentRating) + '</button>';
-  }
-  return html;
-}
 
 function wireStarPicker(container, onChange) {
   let current = Number(container.getAttribute('data-rating')) || 0;
@@ -37136,44 +35931,7 @@ async function stravaSync(force) {
    غيّر البرنامج النهارده النجوم القديمة ماتضيعش.
    ============================================================ */
 
-const ENG_RINGS = [
-  { bit: 1, key: 't', color: '#22c55e' },
-  { bit: 2, key: 'f', color: '#f59e0b' },
-  { bit: 4, key: 'w', color: '#38bdf8' }
-];
 const ENG_REST = 8;
-const ENG_LEVELS = [
-  { id: 'start',    xp: 0,    color: '#94a3b8', icon: 'sprout' },
-  { id: 'bronze',   xp: 150,  color: '#d97706', icon: 'medal' },
-  { id: 'silver',   xp: 500,  color: '#cbd5e1', icon: 'medal' },
-  { id: 'gold',     xp: 1200, color: '#facc15', icon: 'medal' },
-  { id: 'platinum', xp: 2500, color: '#67e8f9', icon: 'hexgem' },
-  { id: 'diamond',  xp: 5000, color: '#a78bfa', icon: 'gem' },
-  { id: 'legend',   xp: 9000, color: '#22c55e', icon: 'crown' }
-];
-function engAtLeast(field, n) { return function (s) { return (s[field] || 0) >= n; }; }
-const ENG_BADGES = [
-  { id: 'first_star',   icon: 'star', ok: engAtLeast('stars', 1) },
-  { id: 'streak_3',     icon: 'flame', ok: engAtLeast('best', 3) },
-  { id: 'streak_7',     icon: 'flame', ok: engAtLeast('best', 7) },
-  { id: 'streak_14',    icon: 'flame', ok: engAtLeast('best', 14) },
-  { id: 'streak_30',    icon: 'comet', ok: engAtLeast('best', 30) },
-  { id: 'streak_60',    icon: 'flame', ok: engAtLeast('best', 60) },
-  { id: 'streak_100',   icon: 'hundred', ok: engAtLeast('best', 100) },
-  { id: 'perfect_week', icon: 'trophy', ok: engAtLeast('perfectWeeks', 1) },
-  { id: 'stars_25',     icon: 'star', ok: engAtLeast('stars', 25) },
-  { id: 'stars_100',    icon: 'sparkle', ok: engAtLeast('stars', 100) },
-  { id: 'train_10',     icon: 'arm', ok: engAtLeast('trainDays', 10) },
-  { id: 'train_50',     icon: 'dumbbell', ok: engAtLeast('trainDays', 50) },
-  { id: 'train_100',    icon: 'arm', ok: engAtLeast('trainDays', 100) },
-  { id: 'food_30',      icon: 'bowl', ok: engAtLeast('foodDays', 30) },
-  { id: 'water_30',     icon: 'drop', ok: engAtLeast('waterDays', 30) },
-  { id: 'comeback',     icon: 'rebound', ok: engAtLeast('comebacks', 1) },
-  { id: 'km_10',        icon: 'steps', ok: engAtLeast('km', 10) },
-  { id: 'km_50',        icon: 'run', ok: engAtLeast('km', 50) },
-  { id: 'km_100',       icon: 'route', ok: engAtLeast('km', 100) },
-  { id: 'km_250',       icon: 'rocket', ok: engAtLeast('km', 250) }
-];
 const ENG_FIRST_DAYS = 60;      /* أول مرة: بنحسب له اللي عمله قبل كده */
 const ENG_MIN_RECOMPUTE = 7;
 const ENG_KEEP_DAYS = 400;
@@ -37553,20 +36311,6 @@ async function engSave() {
 }
 
 /* ---------- كارت الرئيسية ---------- */
-
-function engRingsSvg(frac, avail, size) {
-  const radii = [44, 33, 22];
-  let html = '<svg class="eng-svg" viewBox="0 0 100 100" width="' + size + '" height="' + size + '" aria-hidden="true">';
-  ENG_RINGS.forEach(function (ring, i) {
-    if (!(avail & ring.bit)) return;
-    const r = radii[i];
-    const len = 2 * Math.PI * r;
-    const f = Math.max(0, Math.min(1, frac[ring.bit] || 0));
-    html += '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + ring.color + '" stroke-opacity=".18" stroke-width="9"/>';
-    html += '<circle class="eng-arc" cx="50" cy="50" r="' + r + '" fill="none" stroke="' + ring.color + '" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="' + len.toFixed(1) + '" stroke-dashoffset="' + (len * (1 - f)).toFixed(1) + '"/>';
-  });
-  return html + '</svg>';
-}
 
 function engRingsLeft(today) {
   const names = [];
@@ -39573,35 +38317,6 @@ async function loadSocialAdmin() {
 
 const CHAL_METRICS = ['stars', 'train_days', 'active_days', 'water_days', 'food_days', 'km', 'xp', 'sport'];
 
-/* مسابقات جاهزة — صاحب المنصة بيختار واحدة وبيعدّل لو حب */
-const CHAL_TEMPLATES = [
-  { id: 'stars_week',   emoji: 'star', metric: 'stars',       target: 5,  days: 7,  bonusXp: 100 },
-  { id: 'perfect_week', emoji: 'trophy', metric: 'stars',       target: 7,  days: 7,  bonusXp: 200 },
-  { id: 'water_week',   emoji: 'drop', metric: 'water_days',  target: 7,  days: 7,  bonusXp: 70 },
-  { id: 'train_week',   emoji: 'dumbbell', metric: 'train_days',  target: 4,  days: 7,  bonusXp: 80 },
-  { id: 'food_week',    emoji: 'bowl', metric: 'food_days',   target: 6,  days: 7,  bonusXp: 80 },
-  { id: 'xp_race',      emoji: 'bolt', metric: 'xp',          target: 250, days: 7, bonusXp: 100 },
-  { id: 'km_week',      emoji: 'steps', metric: 'km',          target: 10, days: 7,  bonusXp: 80 },
-  { id: 'km_month',     emoji: 'run', metric: 'km',          target: 50, days: 30, bonusXp: 250 },
-  { id: 'fire_month',   emoji: 'flame', metric: 'active_days', target: 25, days: 30, bonusXp: 400 },
-  { id: 'teams_week',   emoji: 'flag', metric: 'stars',       target: 5,  days: 7,  bonusXp: 120, teams: true },
-  { id: 'sport_month',  emoji: 'ball', metric: 'sport',       target: 8,  days: 30, bonusXp: 200 },
-  { id: 'ramadan',      emoji: 'moon', metric: 'active_days', target: 25, days: 30, bonusXp: 500 },
-  { id: 'summer',       emoji: 'sun', metric: 'train_days',  target: 16, days: 30, bonusXp: 300 },
-  { id: 'fresh_start',  emoji: 'target', metric: 'stars',       target: 20, days: 30, bonusXp: 300 }
-];
-
-/* جوايز مقترحة للمتجر — صاحب المنصة بيعدّلها */
-const REWARD_SEEDS = [
-  { emoji: 'calendar', cost: 600,  ar: 'أسبوع اشتراك مجاني',            en: 'A free subscription week' },
-  { emoji: 'tag', cost: 900,  ar: 'خصم 20% على التجديد',            en: '20% off your renewal' },
-  { emoji: 'bowl', cost: 1200, ar: 'استشارة تغذية مجانية',           en: 'A free nutrition consultation' },
-  { emoji: 'target', cost: 1500, ar: 'جلسة تقييم مع الكوتش',           en: 'An assessment session with the coach' },
-  { emoji: 'bottle', cost: 1000, ar: 'زجاجة ماية ADAM',                en: 'An ADAM water bottle' },
-  { emoji: 'shirt', cost: 2000, ar: 'تي شيرت ADAM',                   en: 'An ADAM T-shirt' },
-  { emoji: 'star', cost: 2500, ar: 'بطل الشهر على صفحة ADAM',        en: 'Champion of the month on ADAM\'s page' }
-];
-
 let chalList = [];
 let chalJoined = {};
 let chalBoards = {};
@@ -40869,57 +39584,10 @@ const PH_TESTS = ['Lachman', 'Anterior drawer', 'Posterior drawer', 'McMurray', 
   'Clarke (patellar grind)', 'Neer', 'Hawkins-Kennedy', 'Empty can (Jobe)', 'Drop arm', 'Speed', 'Yergason', 'Apprehension',
   'O’Brien', 'Spurling', 'Distraction (cervical)', 'SLR', 'Slump', 'FABER', 'FADIR', 'Thomas', 'Ober', 'Trendelenburg',
   'Thompson', 'Anterior drawer (ankle)', 'Talar tilt', 'Phalen', 'Tinel', 'Finkelstein', 'Cozen', 'Mill'];
-const PH_MANUAL = ['massage', 'mobilization', 'stretching', 'mfr', 'neural', 'dry_needling', 'taping', 'cupping', 'exercise'];
 
 let coachPhysio = physioBlank();
 let clientPhysio = physioBlank();
 let phSessionDraft = null;
-
-function physioBlank() {
-  return { diagnosis: '', goals: '', totalSessions: 0, perWeek: 0, assessments: [], modalities: [], sessions: [], homeEx: [] };
-}
-
-function phNum(v, min, max) {
-  const n = Number(v);
-  if (!isFinite(n)) return 0;
-  return Math.max(min, Math.min(max, Math.round(n)));
-}
-
-function phClip(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
-
-function normalizePhysio(d) {
-  const out = physioBlank();
-  if (!d || typeof d !== 'object') return out;
-  out.diagnosis = phClip(d.diagnosis, 200);
-  out.goals = phClip(d.goals, 600);
-  out.totalSessions = phNum(d.totalSessions, 0, 200);
-  out.perWeek = phNum(d.perWeek, 0, 14);
-  out.assessments = (Array.isArray(d.assessments) ? d.assessments : []).slice(0, 20).map(function (a) {
-    return {
-      id: phClip(a.id, 30) || ('a' + Date.now()), date: phClip(a.date, 10),
-      painNow: phNum(a.painNow, 0, 10), painWorst: phNum(a.painWorst, 0, 10), area: phClip(a.area, 120),
-      rom: (Array.isArray(a.rom) ? a.rom : []).slice(0, 30).map(function (r) { return { mv: phClip(r.mv, 20), side: phClip(r.side, 2), deg: r.deg === '' || r.deg == null ? '' : phNum(r.deg, -30, 200) }; }),
-      strength: (Array.isArray(a.strength) ? a.strength : []).slice(0, 30).map(function (r) { return { muscle: phClip(r.muscle, 60), side: phClip(r.side, 2), grade: phClip(r.grade, 2) }; }),
-      tests: (Array.isArray(a.tests) ? a.tests : []).slice(0, 30).map(function (r) { return { name: phClip(r.name, 60), side: phClip(r.side, 2), result: r.result === 'pos' || r.result === 'neg' ? r.result : '' }; }),
-      functional: phClip(a.functional, 600)
-    };
-  });
-  out.modalities = Array.isArray(d.modalities) ? d.modalities.slice(0, 20) : [];
-  out.sessions = (Array.isArray(d.sessions) ? d.sessions : []).slice(0, 200).map(function (x) {
-    return {
-      id: phClip(x.id, 30), date: phClip(x.date, 10),
-      modalities: (Array.isArray(x.modalities) ? x.modalities : []).slice(0, 10).map(function (m) { return phClip(m, 60); }),
-      manual: (Array.isArray(x.manual) ? x.manual : []).filter(function (k) { return PH_MANUAL.indexOf(k) !== -1; }),
-      painBefore: x.painBefore === '' || x.painBefore == null ? '' : phNum(x.painBefore, 0, 10),
-      painAfter: x.painAfter === '' || x.painAfter == null ? '' : phNum(x.painAfter, 0, 10),
-      notes: phClip(x.notes, 400), by: phClip(x.by, 160)
-    };
-  });
-  out.homeEx = (Array.isArray(d.homeEx) ? d.homeEx : []).slice(0, 20).map(function (x) {
-    return { id: phClip(x.id, 30), name: phClip(x.name, 80), sets: phNum(x.sets, 0, 20), reps: phClip(x.reps, 12), hold: phNum(x.hold, 0, 600), times: phNum(x.times, 0, 10), note: phClip(x.note, 160) };
-  });
-  return out;
-}
 
 function physioHasContent(p) {
   return !!(p && (p.homeEx.length || p.sessions.length || p.totalSessions || p.goals || p.diagnosis));
@@ -41835,42 +40503,6 @@ function planLoadLevel(n) {
 
 /* ---------- البناء من القالب ---------- */
 
-function planFromTemplate(tpl, start) {
-  const periods = (tpl.periods || []).map(function (p) {
-    return {
-      type: p.type, goal: p.goal || '', components: (p.components || []).slice(),
-      blocks: (p.blocks || []).map(function (b) {
-        let prev = 0;
-        return {
-          name: b.name || '', goal: b.goal || '', components: (b.components || []).slice(),
-          weeks: (b.loads || []).map(function (load, i) {
-            let type = (b.weekTypes && b.weekTypes[i]) || '';
-            if (!type) type = (prev && load <= prev - 2) ? 'deload' : 'load';
-            prev = load;
-            const days = (b.weekDays && b.weekDays[i]) ? b.weekDays[i] : (b.pattern || []);
-            return { load: load, type: type, note: '', days: days.slice(0, 7) };
-          })
-        };
-      })
-    };
-  });
-  return {
-    title: tpl.title || '', sport: tpl.sport || '', goal: tpl.goal || '',
-    components: (tpl.components || []).slice(), templateId: tpl.id, level: tpl.level || '',
-    start: start || todayStamp,
-    periods: periods,
-    sessions: JSON.parse(JSON.stringify(tpl.sessions || {}))
-  };
-}
-
-function planEmpty(start) {
-  return {
-    title: '', sport: '', goal: '', components: [], templateId: '', start: start || todayStamp,
-    periods: [{ type: 'gpp', goal: '', components: [], blocks: [{ name: '', goal: '', components: [], weeks: [planNewWeek()] }] }],
-    sessions: {}
-  };
-}
-
 /* بداية الأسبوع: السبت للفرق، والعميل يختار (الافتراضي السبت) — الرقم هنا هو getDay بتاع جافاسكريبت */
 function planWeekStartDay() {
   if (!planCtx || planCtx.kind !== 'client') return 6;
@@ -41890,44 +40522,6 @@ function planAlignStart(plan) {
 function planAlignedCheck(plan) {
   if (!plan || !plan.start) return false;
   return ((planAddDays(plan.start, 0).getDay() - planWeekStartDay() + 7) % 7) !== 0;
-}
-
-function planNewWeek() {
-  return { load: 5, type: 'load', note: '', days: ['', '', '', '', '', '', ''] };
-}
-
-/* كل الأسابيع في صف واحد، ومع كل أسبوع الفترة والبلوك بتوعه */
-function planWeeksFlat(plan) {
-  const out = [];
-  (plan.periods || []).forEach(function (p, pi) {
-    (p.blocks || []).forEach(function (b, bi) {
-      (b.weeks || []).forEach(function (w, wi) {
-        out.push({ week: w, period: p, block: b, pi: pi, bi: bi, wi: wi, n: out.length });
-      });
-    });
-  });
-  return out;
-}
-
-function planAddDays(stamp, n) {
-  const parts = String(stamp).split('-').map(Number);
-  const d = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-
-/* النهارده فين في الموسم؟ */
-function planLocate(plan, stamp) {
-  if (!plan || !plan.start) return null;
-  const diff = daysAgo(plan.start) - (stamp ? daysAgo(stamp) : 0);
-  const flat = planWeeksFlat(plan);
-  if (diff < 0) return { before: true, days: -diff, flat: flat };
-  const wn = Math.floor(diff / 7);
-  if (wn >= flat.length) return { after: true, flat: flat };
-  const entry = flat[wn];
-  const slot = diff % 7;
-  const key = entry.week.days[slot] || '';
-  return { entry: entry, slot: slot, key: key, session: key ? plan.sessions[key] || null : null, flat: flat, total: flat.length };
 }
 
 /* ---------- وصف التمرين في سطر ---------- */
@@ -42970,22 +41564,6 @@ function planGroupSummary(s, letter) {
   if (g.transition) parts.push((ar ? 'انتقال ' : 'move ') + g.transition);
   if (g.rest) parts.push((ar ? 'راحة بين الجولات ' : 'rest ') + g.rest);
   return letter + ' · ' + parts.join(' · ');
-}
-/* بعد أي تغيير: عناصر المجموعة الواحدة تتجمّع ورا بعض (بترتيب أول ظهور) */
-function planNormalizeGroups(s) {
-  if (!s.groups) s.groups = {};
-  const used = {};
-  s.items.forEach(function (it) { if (it.grp && s.groups[it.grp]) used[it.grp] = true; else delete it.grp; });
-  Object.keys(s.groups).forEach(function (k) { if (!used[k]) delete s.groups[k]; });
-  const out = [];
-  const done = {};
-  s.items.forEach(function (it) {
-    if (!it.grp) { out.push(it); return; }
-    if (done[it.grp]) return;
-    done[it.grp] = true;
-    s.items.filter(function (x) { return x.grp === it.grp; }).forEach(function (x) { out.push(x); });
-  });
-  s.items = out;
 }
 
 function planGroupsEditor(s, key) {
@@ -45154,31 +43732,6 @@ async function hubSubmit(kind, item, title, msg) {
 /* ---------- المخطط: «احفظ كقالب» + القوالب المضافة ---------- */
 
 var PLAN_CUSTOM_CACHE = null;
-
-function planToTemplate(plan, title) {
-  const firstWeek = ((plan.periods[0] || {}).blocks || [])[0];
-  const perWeek = firstWeek && firstWeek.weeks[0] ? firstWeek.weeks[0].days.filter(Boolean).length : 0;
-  return {
-    sport: plan.sport || '', level: plan.level || 'intermediate',
-    title: title, goal: plan.goal || '', components: (plan.components || []).slice(),
-    sessionsPerWeek: perWeek,
-    periods: (plan.periods || []).map(function (p) {
-      return {
-        type: p.type, goal: p.goal || '', components: (p.components || []).slice(),
-        blocks: (p.blocks || []).map(function (b) {
-          return {
-            name: b.name || '', goal: b.goal || '', components: (b.components || []).slice(),
-            loads: b.weeks.map(function (w) { return Number(w.load) || 0; }),
-            weekTypes: b.weeks.map(function (w) { return w.type || 'load'; }),
-            pattern: ((b.weeks[0] || {}).days || ['', '', '', '', '', '', '']).slice(0, 7),
-            weekDays: b.weeks.map(function (w) { return (w.days || []).slice(0, 7); })
-          };
-        })
-      };
-    }),
-    sessions: JSON.parse(JSON.stringify(plan.sessions || {}))
-  };
-}
 
 async function planSaveAsTemplate() {
   if (!planCurrent) return;
