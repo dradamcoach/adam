@@ -11,7 +11,7 @@ import { UNIFIED_EXERCISES } from './library/exercises-unified.js?v=2';
 import { EXERCISE_WEBP } from './library/exercise-webp.js';
 import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js';
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
-import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=5';
+import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=6';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
@@ -1122,7 +1122,7 @@ function libThumb(id) { if (!id || !libEx) return ''; return exPic(libEx.find((x
 function stretchSteps(rt) {
   const out = []; const hold = rt.hold || 40;
   rt.moves.forEach((k, i) => {
-    const m = ALL_MOVES[k]; const nm = nameOf(m); const img = libThumb(m.lib);
+    const m = ALL_MOVES[k]; const nm = nameOf(m); const img = m.img || libThumb(m.lib);
     out.push({ kind: 'rest', dur: i === 0 ? 10 : 5, name: nm, label: L('استعد', 'Get ready'), cue: pick(m.cue), img: img });
     if (m.sides) {
       out.push({ kind: 'work', dur: Math.round(hold / 2), name: nm, label: L('الجانب الأيمن', 'Right side'), cue: pick(m.cue), img: img });
@@ -1525,7 +1525,7 @@ async function viewStretchDetail(body, r) {
   if (!r) { sub.openR = ''; return viewStretch(body); }
   await loadLib();
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(L(r.ar, r.en)) + '</b><span>' + esc(pick(r.sub)) + '</span></div><div class="ap-card">';
-  r.moves.forEach((k, i) => { const m = ALL_MOVES[k]; const img = libThumb(m.lib); h += '<div class="ap-ex ap-exrow">' + (img ? '<img class="ap-th" alt="" loading="lazy" src="' + esc(img) + '">' : '<span class="ap-th ap-num">' + (i + 1) + '</span>') + '<span class="ap-exn"><b>' + esc(nameOf(m)) + (m.sides ? ' <small>(' + esc(L('الجانبين', 'both sides')) + ')</small>' : '') + '</b><small>' + esc(pick(m.cue)) + '</small></span></div>'; });
+  r.moves.forEach((k, i) => { const m = ALL_MOVES[k]; const img = m.img || libThumb(m.lib); h += '<div class="ap-ex ap-exrow">' + (img ? '<img class="ap-th" alt="" loading="lazy" src="' + esc(img) + '">' : '<span class="ap-th ap-num">' + (i + 1) + '</span>') + '<span class="ap-exn"><b>' + esc(nameOf(m)) + (m.sides ? ' <small>(' + esc(L('الجانبين', 'both sides')) + ')</small>' : '') + '</b><small>' + esc(pick(m.cue)) + '</small></span></div>'; });
   h += '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-rgo">' + esc(L('ابدأ بالتايمر', 'Start with timer')) + '</button></div>';
   body.innerHTML = h;
   $('#ap-back', body).addEventListener('click', () => { sub.openR = ''; draw(); });

@@ -102,7 +102,7 @@ export const TENMIN = [
 ];
 
 /* ============================================================ روتين الإطالة */
-/* lib = معرّف التمرين في مكتبة ADAM (لو فيه صورة بتتعرض). sides = بيتعمل على الجنبين */
+/* lib = معرّف التمرين في مكتبة ADAM (لو فيه صورة بتتعرض). img = صورة ADAM مباشرة بدل المكتبة. sides = بيتعمل على الجانبين */
 export const STRETCH_MOVES = {
   neck: { lib: 'ad_levator_scapulae_stretch', sides: true, ar: 'ميل الرقبة', en: 'Neck side tilt', area: { ar: 'رقبة', en: 'Neck' },
     cue: { ar: 'أمِل أذنك نحو كتفك برفق، وكتفك الآخر للأسفل.', en: 'Tilt your ear toward your shoulder gently. Keep the other shoulder down.' } },
@@ -132,7 +132,7 @@ export const STRETCH_MOVES = {
     cue: { ar: 'اجلس وكعبا قدميك متلاصقان وساعد ركبتيك على النزول للأسفل برفق.', en: 'Sit with the soles of your feet together and let your knees drop gently.' } },
   hipflex: { lib: 'ex_hip_flexor_stretch', sides: true, ar: 'تمدد الحوض الأمامي', en: 'Kneeling hip flexor stretch', area: { ar: 'حوض', en: 'Hip flexors' },
     cue: { ar: 'ركبة على الأرض والأخرى أمامك، وادفع حوضك للأمام برفق.', en: 'One knee down, other foot forward, gently push your hips forward.' } },
-  glute: { sides: true, ar: 'تمدد المؤخرة (رقم 4)', en: 'Figure-4 glute stretch', area: { ar: 'مؤخرة', en: 'Glutes' },
+  glute: { img: 'media-rehab/area-hip.jpg', sides: true, ar: 'تمدد المؤخرة (رقم 4)', en: 'Figure-4 glute stretch', area: { ar: 'مؤخرة', en: 'Glutes' },
     cue: { ar: 'وأنت مستلقٍ: ضع كاحل رجل على ركبة الأخرى واسحب الفخذ نحو صدرك.', en: 'Lying down: cross one ankle over the opposite knee and pull the thigh toward your chest.' } },
   calf: { lib: 'wg_wall_calf_stretch', sides: true, ar: 'تمدد السمانة', en: 'Wall calf stretch', area: { ar: 'سمانة', en: 'Calves' },
     cue: { ar: 'يدك على الحائط ورجل للخلف وكعبها على الأرض، ومِل للأمام.', en: 'Hands on a wall, one leg back with the heel down, lean forward.' } }

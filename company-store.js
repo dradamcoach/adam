@@ -25,6 +25,10 @@ export const COMPANY_PRODUCT_CATEGORIES = ['supplements', 'equipment', 'clothing
 
 const TX = {
   ar: {
+    ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
+    ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
+    ov_n_branches: 'فروع', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
+    ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
     sub: 'أضف منتجاتك أو اشتراكاتك لتظهر للعملاء في متجر ADAM، ويُكمل العميل الشراء من متجرك.',
     store_h: 'رابط متجرك الإلكتروني',
@@ -67,6 +71,10 @@ const TX = {
     not_active: 'الفروع والصور والاشتراكات والخدمات لم تُفعَّل بعد على الخادم، وستعمل بعد تفعيلها من الإدارة.'
   },
   en: {
+    ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
+    ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
+    ov_n_branches: 'Branches', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
+    ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
     sub: 'Add your products or memberships so clients see them in the ADAM store and buy from your own store.',
     store_h: 'Your online store link',
@@ -224,6 +232,31 @@ function rowActs(coll, id, toggle) {
 }
 function statusLabel(v) { return T(v === 'soon' ? 'st_soon' : v === 'closed' ? 'st_closed' : 'st_open'); }
 
+/* مراجعة 20 ديسمبر B12: نظرة سريعة فوق اللوحة بدل استمارة طويلة من غير ملخص */
+function overviewSection(c) {
+  const placeKind = kind() !== 'store';
+  const shownProducts = st.products.filter(function (p) { return p.active !== false; }).length;
+  const shownPlans = st.plans.filter(function (p) { return p.active !== false; }).length;
+  const steps = [
+    { k: 'ov_info', ok: !!String(c.about || '').trim(), to: 'info' },
+    { k: 'ov_branch', ok: st.branches.length > 0, to: 'branches' },
+    { k: 'ov_photo', ok: st.photos.length > 0, to: 'photos' }
+  ].concat(placeKind
+    ? [{ k: 'ov_plan', ok: shownPlans > 0, to: 'plans' }, { k: 'ov_service', ok: st.services.length > 0, to: 'services' }]
+    : [{ k: 'ov_product', ok: shownProducts > 0, to: 'products' }, { k: 'ov_link', ok: !!String(c.storeUrl || '').trim(), to: 'link' }]);
+  const done = steps.filter(function (x) { return x.ok; }).length;
+  const nums = [[st.branches.length, 'ov_n_branches'], [st.photos.length, 'ov_n_photos']]
+    .concat(placeKind ? [[shownPlans, 'ov_n_plans'], [st.services.length, 'ov_n_services']] : [[shownProducts, 'ov_n_products'], [st.services.length, 'ov_n_services']]);
+  return h2('chart', T('ov_h')) +
+    '<div class="cs-ov-nums">' + nums.map(function (n) { return '<div class="cs-ov-num"><b>' + esc(n[0]) + '</b><small>' + esc(T(n[1])) + '</small></div>'; }).join('') + '</div>' +
+    '<p class="at-sub cs-ov-line">' + esc(done === steps.length ? T('ov_done') : T('ov_steps').replace('{a}', done).replace('{b}', steps.length)) + '</p>' +
+    '<div class="cs-ov-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + steps.length + '" aria-valuenow="' + done + '"><span style="width:' + Math.round(done * 100 / steps.length) + '%"></span></div>' +
+    (done === steps.length ? '' : '<ul class="cs-ov-steps">' + steps.map(function (x) {
+      return '<li class="' + (x.ok ? 'cs-ov-ok' : '') + '"><span class="cs-ov-dot" aria-hidden="true">' + (x.ok ? '✓' : '') + '</span><span>' + esc(T(x.k)) + '</span>' +
+        (x.ok ? '' : '<button type="button" class="ci-opt cs-ov-go" data-cs-act="ovgo" data-to="' + x.to + '">' + esc(T('ov_go')) + '</button>') + '</li>';
+    }).join('') + '</ul>');
+}
+
 function infoSection(c) {
   ['about', 'phone', 'whatsapp'].forEach(function (k) { if (!(('i_' + k) in st.form)) st.form['i_' + k] = c[k] || ''; });
   return h2('profile', T('info_h')) +
@@ -246,7 +279,7 @@ function photosSection() {
     '<div class="at-fields">' + (st.branches.length ? branchSelect('ph_branch', T('ph_branch')) : '') + field('ph_caption', T('ph_caption'), 'text', ' maxlength="80"') + '</div>' +
     '<input type="file" accept="image/*" class="cs-file" data-cs-file="1" hidden>' +
     '<button type="button" class="ci-opt cs-save-link" data-cs-act="pickphoto">' + esc(T('ph_add')) + '</button>' +
-    '<p class="at-hint">' + esc(T('ph_hint')) + '</p>' + secMsg('photo');
+    '<p class="at-hint">' + esc(T(st.branches.length ? 'ph_hint' : 'ph_hint_nob')) + '</p>' + secMsg('photo');
 }
 
 function branchesSection() {
@@ -344,9 +377,10 @@ function render() {
   const cats = COMPANY_PRODUCT_CATEGORIES.map(function (x) {
     return '<option value="' + x + '"' + ((st.form.cat || 'supplements') === x ? ' selected' : '') + '>' + esc(companyCategoryName(x, lang())) + '</option>';
   }).join('');
+  /* الترتيب: الفروع قبل الصور، لأن الصور تُربط بالفرع */
   const sections = k === 'store'
-    ? [infoSection(c), photosSection(), branchesSection(), productsSection(cats), servicesSection(), storeLinkSection()]
-    : [infoSection(c), photosSection(), branchesSection(), plansSection(), servicesSection(), productsSection(cats), storeLinkSection()];
+    ? [['overview', overviewSection(c)], ['info', infoSection(c)], ['branches', branchesSection()], ['photos', photosSection()], ['products', productsSection(cats)], ['services', servicesSection()], ['link', storeLinkSection()]]
+    : [['overview', overviewSection(c)], ['info', infoSection(c)], ['branches', branchesSection()], ['photos', photosSection()], ['plans', plansSection()], ['services', servicesSection()], ['products', productsSection(cats)], ['link', storeLinkSection()]];
   root.innerHTML =
     '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title">' +
       '<div class="at-top">' +
@@ -362,7 +396,7 @@ function render() {
           '<h1 class="at-h1" id="cs-title">' + esc(c.name || '') + '</h1></div></div>' +
         '<p class="at-sub">' + esc(T(dk === 'unknown' ? 'sub_unknown' : (dk === 'store' ? 'sub_store' : 'sub_place'))) + '</p>' +
         (st.notActive ? '<p class="at-msg cs-warn">' + esc(T('not_active')) + '</p>' : '') +
-        sections.map(function (x) { return '<section class="cs-sec">' + x + '</section>'; }).join('') +
+        sections.map(function (x) { return '<section class="cs-sec' + (x[0] === 'overview' ? ' cs-ov' : '') + '" id="cs-sec-' + x[0] + '">' + x[1] + '</section>'; }).join('') +
       '</div>' +
     '</div>';
   mountNut();
@@ -660,6 +694,7 @@ async function onClick(e) {
   const id = b.getAttribute('data-id');
   const coll = b.getAttribute('data-coll');
   if (a !== 'del' && a !== 'delx') st.confirmDel = '';
+  if (a === 'ovgo') { const sec = root && root.querySelector('#cs-sec-' + b.getAttribute('data-to')); if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = sec.querySelector('input, textarea, select'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) { /* اختياري */ } }, 350); } return; }
   if (a === 'saveinfo') { saveInfo(); return; }
   if (a === 'addbranch') { addBranch(); return; }
   if (a === 'addplan') { addPlan(); return; }

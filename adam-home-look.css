@@ -142,3 +142,6 @@ button.primary img.pi-img,
 .appbar-btn img.appbar-icon { opacity: .55; transition: opacity .15s; }
 .appbar-btn.on img.appbar-icon { opacity: 1; filter: drop-shadow(0 0 6px rgba(34,197,94,.55)); }
 .tab:not(.active) img.pi-img { opacity: .65; }
+
+/* مراجعة 20 ديسمبر B15: الملصقات الصغيرة على أطراف كروت الرئيسية كانت تغطي الكارت وتصعب قراءتها */
+.home-card .home-card-sticker { display: none !important; }

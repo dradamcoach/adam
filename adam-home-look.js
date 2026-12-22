@@ -17,14 +17,14 @@
   };
   /* key: ما يفتحه · btn: زرار الشاشة القديمة · show: شرط الظهور · img: صورة ADAM */
   var TILES = [
-    { key: 'injury', btn: 'report-injury-btn', dup: 'injury', img: 'lowerback', pos: 'center 30%' },
-    { key: 'rehab', tab: 'ctab-rehab', mode: 'rehab', img: 'hamstrings', pos: 'center 40%' },
-    { key: 'physio', tab: 'ctab-physio', mode: 'physio', img: 'shoulders', pos: 'center 18%' },
-    { key: 'build', build: true, img: 'chest', pos: 'center 35%' },
+    { key: 'injury', btn: 'report-injury-btn', dup: 'injury', img: 'v6:injured-{g}-896.jpg', pos: 'center 22%' },
+    { key: 'rehab', tab: 'ctab-rehab', mode: 'rehab', img: 'rh:area-knee.jpg', pos: 'center 30%' },
+    { key: 'physio', tab: 'ctab-physio', mode: 'physio', img: 'v6:landing/role2-rehab-B.png', pos: 'center 20%' },
+    { key: 'build', build: true, img: 'sp:bodybuilding', pos: 'center 30%' },
     { key: 'classes', mode: 'classes', dup: 'classes', img: 'sp:crossfit', pos: 'center 40%' },
-    { key: 'medlib', btn: 'open-medlib-btn', dup: 'medlib', img: 'abdominals', pos: 'center 40%' },
+    { key: 'medlib', btn: 'open-medlib-btn', dup: 'medlib', img: 'v6:landing/role2-medical.png', pos: 'center 20%' },
     { key: 'calc', btn: 'open-calc-btn', dup: 'calc', img: 'sp:weightlifting', pos: 'center 40%' },
-    { key: 'team', btn: 'view-team-btn', dup: 'team', img: 'char:team', pos: 'center 30%' }
+    { key: 'team', btn: 'view-team-btn', dup: 'team', img: 'v6:landing/role2-training.png', pos: 'center 20%' }
   ];
   /* الشاشات الفاضية: العنصر اللي فيه الكلام ← رسمة آدم */
   var EMPTY = [
@@ -36,6 +36,9 @@
   function visible(el) { return !!el && !el.classList.contains('hidden') && !el.classList.contains('nav-off'); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function imgSrc(t, female) {
+    /* كل المربعات بصور شخصية ADAM ثلاثية الأبعاد (نفس الأسلوب) */
+    if (t.img.indexOf('v6:') === 0) return 'assets/v6/' + t.img.slice(3).replace('{g}', female ? 'f' : 'm');
+    if (t.img.indexOf('rh:') === 0) return 'media-rehab/' + t.img.slice(3);
     if (t.img.indexOf('sp:') === 0) return 'assets/v6/sp/' + t.img.slice(3) + '.jpg';
     if (t.img.indexOf('char:') === 0) return 'adam-icons/' + t.img.slice(5) + '.webp';
     return IMG + (female ? 'f-' : 'm-') + t.img + '.jpg';
