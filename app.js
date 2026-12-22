@@ -4249,6 +4249,18 @@ function openPreview(exercise) {
 function thumbSrc(exercise) {
   if (!exercise) return '';
   if (exercise.imageUrl) return exMediaUpgrade(exercise.imageUrl);
+  /* صور ADAM المتحركة قبل صورة المكتبة الأجنبية (free-exercise-db) */
+  const adamId = exercise.libId || '';
+  let adamWebp = adamId ? (EXERCISE_WEBP[adamId] || '') : '';
+  if (!adamWebp && adamId) {
+    const libEntry = libraryEntryById(adamId);
+    if (libEntry) {
+      adamWebp = EXERCISE_WEBP[libEntry.id] || '';
+      const libAliases = libEntry._aliasIds || [];
+      for (let i = 0; i < libAliases.length && !adamWebp; i++) adamWebp = EXERCISE_WEBP[libAliases[i]] || '';
+    }
+  }
+  if (adamWebp) return adamWebp;
   if (exercise.image) return IMAGE_BASE + exercise.image;
 
   /*
@@ -7079,7 +7091,8 @@ function unifiedToLib(u) {
   };
   /* المسار جاهز في الكتالوج (media/ex7/xxx.svg). لو مفيش مسار بنسيب _media
      فاضية عشان libMediaUrl تجرّب صور ADAM المتحركة (EXERCISE_WEBP) بعدها. */
-  if (u.imgPath) out._media = u.imgPath;
+  const hasAdamArt = !!EXERCISE_WEBP[u.id] || (u.ids || []).some(function (a) { return !!EXERCISE_WEBP[a]; });
+  if (u.imgPath && !hasAdamArt) out._media = u.imgPath;
   return out;
 }
 
@@ -14391,6 +14404,14 @@ function clientWorkoutArt(exercise) {
   const isBand = /^فتح الشريط المطاطي للجانبين$|^band pull[ -]apart$/i.test(exercise.name || '');
   const id = exercise.libId || (isArms ? 'ex_arm_circles' : isBand ? 'ex_band_pull_apart' : '');
   const entry = id && libraryEntryById(id);
+  /* صور ADAM المتحركة الأول (بالـid أو أي معرّف قديم)، وبعدها الرسمة القديمة */
+  let webp = id ? (EXERCISE_WEBP[id] || '') : '';
+  if (!webp && entry) {
+    webp = EXERCISE_WEBP[entry.id] || '';
+    const aliasIds = entry._aliasIds || [];
+    for (let i = 0; i < aliasIds.length && !webp; i++) webp = EXERCISE_WEBP[aliasIds[i]] || '';
+  }
+  if (webp) return webp;
   const path = CLIENT_WARMUP_ART[id] || (entry && entry.m) || (MEDIA_EXTRA[id] && MEDIA_EXTRA[id][0]);
   if (typeof path === 'string' && /^ex[1-7]\/[a-z0-9_-]+$/i.test(path)) return 'media/' + path + '.svg';
   const stored = [exercise.imageUrl, exercise.image].find(value => typeof value === 'string' && /^media\/ex[1-7]\/[a-z0-9_-]+\.svg$/i.test(value));
