@@ -169,8 +169,15 @@ const app = initializeApp(firebaseConfig);
  * الإلزام غير مفعّل في لوحة Firebase؛ هذا للمراقبة فقط حتى نتأكد من الأرقام.
  */
 const APP_CHECK_SITE_KEY = '6LfK-0wuAAAAAFII4qndWqRWBtdD4baLS3mKhHf_';
+/* 22 ديسمبر: التهيئة معطّلة. reCAPTCHA Enterprise بيرجّع 403 للمفتاح، والـSDK بيدخل
+ * «ممنوع المحاولة ٢٤ ساعة» وكل طلب مصادقة يستنى توكن مش بيجي — فالدخول يعلّق على
+ * «جاري الدخول...». الإلزام غير مفعّل في لوحة Firebase (مراقبة فقط)، فالإيقاف مش
+ * بيقلل حماية فعلية. للتشغيل تاني: خلّي APP_CHECK_ENABLED = true. */
+const APP_CHECK_ENABLED = false;
 try {
-  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  if (APP_CHECK_ENABLED) {
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  }
 } catch (error) {
   console.warn('App Check', error);
 }
