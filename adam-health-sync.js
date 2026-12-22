@@ -378,7 +378,12 @@
     try {
       if (act === 'connect') await connect();
       else if (act === 'sync') await sync(true);
-      else if (act === 'install') { await safe(call('openHealthConnectSettings')); }
+      else if (act === 'install') {
+        /* إن لم يكن Health Connect مثبتًا (أندرويد 13 وما قبله) فلا توجد إعدادات لفتحها: نفتح صفحته في متجر Google Play */
+        var opened = state.reason && /install|update|not.?available|unavailable/i.test(state.reason) ? null : await safe(call('openHealthConnectSettings'));
+        if (opened === null) window.open('https://play.google.com/store/apps/details?id=com.google.android.apps.healthdata', '_blank');
+        setTimeout(function () { checkAvailable().then(render); }, 1500);
+      }
       else if (act === 'delete') {
         var ok = window.confirm(L('سيُحذف كل ما زامنه ADAM من ' + sourceName() + ' من حسابك. البيانات في ' + sourceName() + ' نفسه لن تتأثر. هل تريد المتابعة؟',
           'Everything ADAM synced from ' + sourceName() + ' will be deleted from your account. Data in ' + sourceName() + ' itself is not affected. Continue?'));
@@ -476,6 +481,31 @@
     v.classList.remove('hidden');
   }
   window.__adamHealthView = view;
+
+  /* تنبيه المدرب في قائمة «يحتاجون إلى انتباه»: آخر 3 أيام مسجلة (تنتهي اليوم أو
+     أمس) كلها نوم أقل من 85٪ من المعتاد، أو كلها نبض راحة أعلى من المعتاد بـ5
+     نبضات أو أكثر. المعتاد = متوسط الأيام الـ14 التي قبلها، بشرط 4 أيام على الأقل. */
+  function flag(health) {
+    var days = (health && health.days) || {};
+    var today = dayKey(new Date()), yest = dayKey(addDays(new Date(), -1));
+    var keys = Object.keys(days).sort();
+    var end = days[today] ? today : (days[yest] ? yest : null);
+    if (!end) return [];
+    var endDate = new Date(end + 'T12:00:00');
+    var last3 = [0, 1, 2].map(function (i) { return dayKey(addDays(endDate, -i)); });
+    var baseKeys = keys.filter(function (k) { return k < last3[2]; }).slice(-14);
+    function base(f) {
+      var v = baseKeys.map(function (k) { return days[k][f]; }).filter(function (x) { return typeof x === 'number'; });
+      return v.length >= 4 ? v.reduce(function (a, c) { return a + c; }, 0) / v.length : null;
+    }
+    function all(f, test) { return last3.every(function (k) { var v = days[k] && days[k][f]; return typeof v === 'number' && test(v); }); }
+    var out = [];
+    var bs = base('sleepMin'), br = base('rhr');
+    if (bs && all('sleepMin', function (v) { return v < bs * 0.85; })) out.push(L('نوم أقل من المعتاد 3 أيام متتالية', 'less sleep than usual for 3 days'));
+    if (br && all('rhr', function (v) { return v >= br + 5; })) out.push(L('نبض الراحة أعلى من المعتاد 3 أيام متتالية', 'resting heart rate above usual for 3 days'));
+    return out;
+  }
+  window.__adamHealthFlag = flag;
   if (!NATIVE) return;
 
   window.ADAM_HEALTH = {

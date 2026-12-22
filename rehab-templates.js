@@ -105,7 +105,7 @@ export const REHAB_TEMPLATES = [
           { name: { ar: 'حمل فوق الرأس ثابت', en: 'Overhead carry / hold' }, sets: 3, reps: '30 ثانية',
             goal: { ar: 'اختبار وبناء ثبات الكتف تحت حمل مستمر فوق الرأس', en: 'Test and build shoulder stability under sustained overhead load' },
             primaryMuscles: { ar: 'الدالية، الكفة المدورة (كمثبّتات)، عضلات الجذع', en: 'Deltoid, rotator cuff (as stabilizers), core' },
-            injuryBenefit: { ar: 'اختبار وظيفي نهائي إن الكتف بقى جاهز للعودة الكاملة للنشاط', en: 'A final functional test that the shoulder is ready for a full return to activity' } }
+            injuryBenefit: { ar: 'اختبار وظيفي نهائي يؤكد أن الكتف أصبح جاهزًا للعودة الكاملة للنشاط', en: 'A final functional test that the shoulder is ready for a full return to activity' } }
         ] }
     ]
   },
@@ -462,7 +462,7 @@ export const REHAB_TEMPLATES = [
     phases: [
       { name: { ar: 'ما بعد الجراحة مباشرة', en: 'Early post-op' },
         goal: { ar: 'بسط كامل، تفعيل الفخذ، تقليل التورم', en: 'Full extension, quad activation, reduce swelling' },
-        criteria: { ar: 'بسط كامل + رفع رجل مفرودة بدون تأخر', en: 'Full extension + straight leg raise without lag' },
+        criteria: { ar: 'بسط كامل + رفع الرجل ممدودة دون تأخر', en: 'Full extension + straight leg raise without lag' },
         exercises: [
           { name: { ar: 'شد الفخذ الأمامي', en: 'Quad set' }, sets: 5, reps: '10 ثوانٍ' },
           { name: { ar: 'رفع الرجل ممدودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
@@ -586,13 +586,13 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'ankle',
     name: { ar: 'التهاب وتر أخيل', en: 'Achilles tendinopathy' },
     about: {
-      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح أول الصبح وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومهم لا توقف النشاط تمامًا.',
+      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح في الصباح الباكر وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومن المهم ألا توقف النشاط تمامًا.',
       en: 'Pain and stiffness in the Achilles tendon, most noticeable first thing in the morning and at the start of activity. Common after a rapid increase in running volume.\n\nThe mainstay is progressive loading: isometric → heavy slow calf raises → plyometrics. Complete rest is not the answer.'
     },
     phases: [
       { name: { ar: 'إيزومتري', en: 'Isometric' },
         goal: { ar: 'تقليل الألم بتحميل ثابت', en: 'Reduce pain with static loading' },
-        criteria: { ar: 'تيبّس الصبح أقل بشكل ملحوظ', en: 'Noticeably less morning stiffness' },
+        criteria: { ar: 'تيبّس الصباح أقل بشكل ملحوظ', en: 'Noticeably less morning stiffness' },
         exercises: [
           { name: { ar: 'ثبات رفع السمانة', en: 'Calf raise hold' }, sets: 5, reps: '45 ثانية' }
         ] },
@@ -631,8 +631,8 @@ export const REHAB_TEMPLATES = [
     },
     phases: [
       { name: { ar: 'تقليل الألم', en: 'Reduce pain' },
-        goal: { ar: 'تخفيف ألم أول الصبح', en: 'Ease first-step morning pain' },
-        criteria: { ar: 'خطوات الصبح أقل ألمًا', en: 'Less painful morning steps' },
+        goal: { ar: 'تخفيف ألم الصباح الباكر', en: 'Ease first-step morning pain' },
+        criteria: { ar: 'خطوات الصباح أقل ألمًا', en: 'Less painful morning steps' },
         exercises: [
           { name: { ar: 'تدحرج كرة تحت القدم', en: 'Ball roll under foot' }, sets: 3, reps: '60 ثانية' },
           { name: { ar: 'إطالة اللفافة الأخمصية', en: 'Plantar fascia stretch' }, sets: 3, reps: '30 ثانية' },
@@ -708,7 +708,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد عضلة السمانة', en: 'Calf strain' },
     about: {
-      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. يحس المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل يجب أن يشمل رفع السمانة بالركبة مفرودة (للتوأمية) وبالركبة مثنية (للنعلية) لكي يغطي العضلتين.',
+      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. يشعر المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل يجب أن يشمل رفع السمانة بالركبة ممدودة (للتوأمية) وبالركبة مثنية (للنعلية) لكي يغطي العضلتين.',
       en: 'Common in running, jumping, and stop-start sports. Often felt as a sudden strike or pull at the back of the leg.\n\nRehab must include calf raises with the knee straight (gastrocnemius) and bent (soleus) to cover both muscles.'
     },
     phases: [
@@ -851,7 +851,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'lower_back',
     name: { ar: 'خلل المفصل العجزي الحرقفي', en: 'Sacroiliac (SI) joint dysfunction' },
     about: {
-      ar: 'ألم غالبًا على جانب واحد من أسفل الظهر قريب من عظمة الحوض، ويزيد مع الوقوف الطويل على رجل واحدة أو صعود السلم. التأهيل يركز على استقرار الحوض والعضلات المحيطة بيه.',
+      ar: 'ألم غالبًا على جانب واحد من أسفل الظهر قريب من عظمة الحوض، ويزيد مع الوقوف الطويل على رجل واحدة أو صعود السلم. التأهيل يركز على استقرار الحوض والعضلات المحيطة به.',
       en: 'Pain usually on one side of the lower back near the pelvis, often worsened by prolonged single-leg standing or climbing stairs. Rehab focuses on pelvic stability and the surrounding musculature.'
     },
     phases: [

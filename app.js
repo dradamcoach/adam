@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken as getAppCheckToken } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
@@ -49,16 +49,18 @@ import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from './library/plan-presets
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES, TRACK_DISTANCES, SWIM_DISTANCES } from './library/plan-defs.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from './library/hub-defs.js';
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
-import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js';
+import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=4';
-import { EN } from './i18n/en.js?v=2';
+import { AR } from './i18n/ar.js?v=6';
+import { EN } from './i18n/en.js?v=3';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=1';
 import { glyph, glyphKey, glyphEl, glyphChip, glyphImage, hydrateGlyphs, CHAL_GLYPHS, REWARD_GLYPHS, renderGlyphPick } from './features/glyphs.js?v=1';
 import { initStory, wireStoryCard, storyCardPaint, storyClose } from './features/story.js?v=1';
 import { initRestTimer, sayCue, startRestTimer, stopRestTimer } from './features/rest-timer.js?v=1';
+import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } from './features/load.js?v=1';
+import { offlineCacheSettings, initOffline } from './features/offline.js?v=1';
 
 /* ============================================================
    حارس الكتابة في قاعدة البيانات
@@ -174,20 +176,34 @@ const app = initializeApp(firebaseConfig);
  * الإلزام غير مفعّل في لوحة Firebase؛ هذا للمراقبة فقط حتى نتأكد من الأرقام.
  */
 const APP_CHECK_SITE_KEY = '6LfK-0wuAAAAAFII4qndWqRWBtdD4baLS3mKhHf_';
-/* 22 ديسمبر: التهيئة معطّلة. reCAPTCHA Enterprise بيرجّع 403 للمفتاح، والـSDK بيدخل
- * «ممنوع المحاولة ٢٤ ساعة» وكل طلب مصادقة يستنى توكن مش بيجي — فالدخول يعلّق على
- * «جاري الدخول...». الإلزام غير مفعّل في لوحة Firebase (مراقبة فقط)، فالإيقاف مش
- * بيقلل حماية فعلية. للتشغيل تاني: خلّي APP_CHECK_ENABLED = true. */
-const APP_CHECK_ENABLED = false;
+/* 22 ديسمبر: اتعطّلت للكل بعد رفض 403 عطّل الدخول. دلوقتي تجربة على جهاز بعينه بس:
+ * افتح الموقع بـ ?appcheck=1 للتشغيل على الجهاز ده، و ?appcheck=0 للإيقاف.
+ * ماتشغّلهاش للكل قبل ما التجربة تنجح على كمبيوتر وآيفون وأندرويد. */
+const APP_CHECK_PARAM = new URLSearchParams(location.search).get('appcheck');
+let APP_CHECK_ENABLED = false;
+try {
+  if (APP_CHECK_PARAM === '1') localStorage.setItem('adam_appcheck', '1');
+  if (APP_CHECK_PARAM === '0') localStorage.removeItem('adam_appcheck');
+  APP_CHECK_ENABLED = localStorage.getItem('adam_appcheck') === '1';
+} catch (error) {}
 try {
   if (APP_CHECK_ENABLED) {
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    const appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    if (APP_CHECK_PARAM === '1') {
+      // نتيجة التجربة تظهر على الشاشة علشان تتشاف من الموبايل
+      Promise.race([
+        getAppCheckToken(appCheck).then(function () { return 'نجح فحص الحماية على هذا الجهاز.'; }),
+        new Promise(function (resolve) { setTimeout(function () { resolve('لم يصل رد فحص الحماية خلال 20 ثانية.'); }, 20000); })
+      ]).catch(function (error) { return 'فشل فحص الحماية: ' + ((error && error.code) || 'غير معروف'); })
+        .then(function (message) { alert(message); });
+    }
   }
 } catch (error) {
   console.warn('App Check', error);
 }
 const auth = getAuth(app);
-const db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+const db = initializeFirestore(app, Object.assign({ experimentalAutoDetectLongPolling: true }, offlineCacheSettings()));
+initOffline(auth, db);
 
 const LIBRARY_URL = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
 const IMAGE_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
@@ -3200,7 +3216,10 @@ async function loadAdherence() {
         getDoc(doc(db, 'progress', email)).catch(function () { return null; }),
         getDoc(doc(db, 'foodlog', email)).catch(function () { return null; }),
         loadHealthFor(email),
-        getDoc(doc(db, 'checkins', email)).catch(function () { return null; })
+        getDoc(doc(db, 'checkins', email)).catch(function () { return null; }),
+        /* تنبيه الساعة: قراءة واحدة زيادة لكل عميل، بالتوازي مع الباقي */
+        typeof window.__adamHealthFlag === 'function' ? getDoc(doc(db, 'wearables', email)).catch(function () { return null; }) : null,
+        getDoc(doc(db, 'workouts', email)).catch(function () { return null; })
       ]);
       const progressSnap = snaps[0];
       const logSnap = snaps[1];
@@ -3224,8 +3243,30 @@ async function loadAdherence() {
           plusInfo = { days: recent.length, last: last && last.score != null ? last.score : null, lastDate: cks.length ? cks[cks.length - 1] : '', pain: lastPain ? lastPain.level : null };
         }
       } catch (e) { plusInfo = null; }
+      /* بيانات الساعة (adam-health-sync.js): نوم أقل أو نبض راحة أعلى من المعتاد 3 أيام متتالية */
+      let watchFlags = null;
+      try {
+        const wd = snaps[4];
+        const wh = wd && wd.exists() ? (wd.data() || {}).health : null;
+        if (wh && typeof window.__adamHealthFlag === 'function') watchFlags = window.__adamHealthFlag(wh);
+      } catch (e) { watchFlags = null; }
+      const plan = snaps[5] && snaps[5].exists() ? snaps[5].data() : {};
+      const checkins = checkinSnap && checkinSnap.exists() ? checkinSnap.data() : {};
+      const follow = stats.state === 'paused' ? [] : followUp({
+        today: todayStamp,
+        createdAt: clientDoc.data().createdAt,
+        planFrom: plan.updatedAt,
+        week: plan.week,
+        history: progressData && progressData.history,
+        loadLog: progressData && progressData.loadLog,
+        foodDays: logData && logData.days,
+        checkinDates: (Array.isArray(checkins.entries) ? checkins.entries.map(function (x) { return x && x.date; }) : [])
+          .concat(Object.keys((checkins.plus && checkins.plus.checkins) || {}))
+      });
       return {
+        follow: follow,
         email: email,
+        watch: watchFlags,
         name: clientDoc.data().name || email,
         sport: clientDoc.data().sport || '',
         waiting: waiting[email] || 0,
@@ -3246,6 +3287,7 @@ async function loadAdherence() {
       const order = ADH_STATE_ORDER[a.stats.state] - ADH_STATE_ORDER[b.stats.state];
       if (order !== 0) return order;
       if (b.waiting !== a.waiting) return b.waiting - a.waiting;
+      if (b.follow.length !== a.follow.length) return b.follow.length - a.follow.length;
       const sa = a.stats.silence === null ? 999 : a.stats.silence;
       const sb = b.stats.silence === null ? 999 : b.stats.silence;
       if (sb !== sa) return sb - sa;
@@ -3262,7 +3304,7 @@ async function loadAdherence() {
 }
 
 function adhNeedsAttention(row) {
-  return row.stats.state !== 'paused' && (row.stats.state !== 'active' || row.waiting > 0);
+  return row.stats.state !== 'paused' && (row.stats.state !== 'active' || row.waiting > 0 || !!(row.watch && row.watch.length) || row.follow.length > 0);
 }
 
 const ADH_FILTERS = ['attention', 'all', 'active'];
@@ -3386,6 +3428,13 @@ function adherenceCard(row) {
     item.appendChild(flag);
   }
 
+  if (row.watch && row.watch.length) {
+    const wf = document.createElement('div');
+    wf.className = 'adh-health';
+    wf.textContent = (lang === 'en' ? 'Watch: ' : 'الساعة: ') + row.watch.join(' · ');
+    item.appendChild(wf);
+  }
+
   const sub = document.createElement('div');
   sub.className = 'adh-sub';
   if (row.stats.silence === null) {
@@ -3405,6 +3454,8 @@ function adherenceCard(row) {
       : t('adh_waiting');
     item.appendChild(flag);
   }
+
+  if (row.follow.length) item.appendChild(followUpEl(row.follow));
 
   if (row.plusInfo) {
     const en = document.documentElement.lang === 'en';
@@ -11551,6 +11602,7 @@ async function sqSaveMyLog() {
     const payload = Object.assign({}, log);
     SQ_COACH_FIELDS.forEach(function (k) { delete payload[k]; });
     if (payload.coachOnly && (payload.total > 1 || payload.doneCount > 0)) payload.coachOnly = false;
+    mirrorSquadLog(clientEmail, squadCurrent.id, log);
     await setDoc(doc(db, 'squads', squadCurrent.id, 'logs', log.date + '__' + log.email), payload, { merge: true });
   } catch (error) {
     const msg = document.getElementById('squad-msg');
@@ -14774,12 +14826,19 @@ function saveFocusSession() {
   });
   if (!rows.length) return;
   const view = clientView() || {};
+  /* قفل وضع التمرين وفتحه تاني = نفس الحصة، مش حصة جديدة بنفس المجموعات */
+  const prior = clientSessions.filter(function (s) { return s && s.date === todayStamp && s.day === sessionDay && s.session === clientSession; })[0];
+  const startedAt = sessionClockAt || Date.now();
   const entry = makeSession({
+    id: prior && prior.id,
+    durationSec: (prior ? Number(prior.dur) || 0 : 0) + Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
+    pain: prior && prior.pain,
+    note: prior && prior.note,
     date: todayStamp,
     day: sessionDay,
     session: clientSession,
     title: view.title || '',
-    startedAt: sessionClockAt || Date.now(),
+    startedAt: prior && prior.start ? Date.parse(prior.start) : startedAt,
     endedAt: Date.now(),
     setsByExercise: rows,
     src: 'app'
@@ -20804,7 +20863,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=24').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=25').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -30327,9 +30386,18 @@ async function loadTeamView() {
     // حد في specialties بتاعته — coachEmail لو مش محفوظ (عملاء قدام)
     // بيرجع لصاحب المنصة الافتراضي زي ما بقية الكود بيعمل
     const coachEmail = (clientData.coachEmail || COACH_EMAIL).toLowerCase();
+    // المدرب ممكن يكون محفوظ كمان في team.coach (لما العميل يختاره من شاشة
+    // اختيار الفريق)، فبنشيل أي تكرار لنفس التخصص ونفس الإيميل علشان
+    // الكارت ميظهرش مرتين
+    const seenMembers = {};
     const members = [{ specialty: 'coach', email: coachEmail }].concat(
-      pickedSpecialties.map(function (specialty) { return { specialty: specialty, email: team[specialty] }; })
-    );
+      pickedSpecialties.map(function (specialty) { return { specialty: specialty, email: String(team[specialty]).toLowerCase() }; })
+    ).filter(function (member) {
+      const key = member.specialty + '|' + member.email;
+      if (seenMembers[key]) return false;
+      seenMembers[key] = true;
+      return true;
+    });
 
     await fetchAllProviderReviews();
 
@@ -31007,6 +31075,7 @@ const PROGRESS_PANELS = {
   photos: document.getElementById('progress-photos'),
   watch: document.getElementById('progress-watch'),
   sessions: document.getElementById('progress-sessions'),
+  load: document.getElementById('progress-load'),
   tests: document.getElementById('progress-tests')
 };
 const PROGRESS_TABS = {
@@ -31016,6 +31085,7 @@ const PROGRESS_TABS = {
   photos: document.getElementById('pgtab-photos'),
   watch: document.getElementById('pgtab-watch'),
   sessions: document.getElementById('pgtab-sessions'),
+  load: document.getElementById('pgtab-load'),
   tests: document.getElementById('pgtab-tests')
 };
 
@@ -31302,6 +31372,7 @@ function showWorkoutDone(entry) {
   ok.textContent = sqL('تم', 'Done');
   ok.addEventListener('click', close);
   row.append(go, ok);
+  if (clientEmail) card.appendChild(loadAskBox(clientEmail, entry));
   card.appendChild(row);
   wrap.appendChild(card);
   wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
@@ -31507,8 +31578,10 @@ async function loadProgressData() {
   try {
     const sessDoc = await getDoc(doc(db, 'progress', progressTargetEmail));
     progressSessions = (sessDoc.exists() && Array.isArray(sessDoc.data().sessions)) ? sessDoc.data().sessions : [];
+    showLoad(progressTargetEmail, sessDoc.exists() ? sessDoc.data() : {});
   } catch (error) {
     progressSessions = [];
+    showLoad(progressTargetEmail, {});
   }
   renderSessionsPanel();
   loadProgressPhotos();
@@ -34876,7 +34949,7 @@ function ensureExtraLibrary() {
 function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('./library/exercises-details.js?v=f9').then(function (mod) {
+  extraDetailsPromise = import('./library/exercises-details.js?v=f10').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
@@ -41744,6 +41817,14 @@ function providerMapRow(provider, href) {
 
 
 /* الجولة التعريفية في features/tour.js */
+initLoad({
+  getLang: function () { return lang; },
+  ownEmail: function () { return clientEmail; },
+  removeKey: function () { return deleteField(); },
+  /* من غير await: بدون إنترنت الوعد مابيخلصش لحد ما الاتصال يرجع */
+  save: function (email, patch) { setDoc(doc(db, 'progress', email), patch, { merge: true }).catch(function (error) { console.warn('loadLog', error); }); }
+});
+
 initTour({ t, TEXT, getLang: function () { return lang; } });
 
 

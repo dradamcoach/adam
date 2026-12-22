@@ -323,7 +323,7 @@ const TX = {
     search_ph: 'اسم المنتج',
     search_go: 'ابحث',
     search_busy: 'بندور…',
-    search_none: 'مفيش نتائج. جرّب اسم تاني.',
+    search_none: 'لا توجد نتائج. جرّب اسمًا آخر.',
     search_short: 'اكتب حرفين على الأقل.',
     search_this: 'هذا الرمز ليس رقم منتج. يمكنك البحث بالاسم:',
     shared: 'من قاعدة منتجات ADAM',
@@ -366,18 +366,18 @@ const TX = {
     pend_title: 'رمز ADAM',
     pend_opening: 'جارٍ فتح الرمز…',
     pend_signin_t: 'الرمز محتاج حسابك',
-    pend_signin_s: 'الرمز اللي مسحته بيفتح جوّه حسابك. سجّل الدخول وهيفتح على طول.',
+    pend_signin_s: 'الرمز الذي مسحته يُفتح داخل حسابك. سجّل الدخول وسيُفتح مباشرة.',
     pend_wait_t: 'بنحمّل حسابك…',
     pend_wait_s: 'الرمز وصل. بنستنى حسابك يخلص تحميل وهيفتح لوحده.',
     pend_fail_t: 'الرمز ما اتفتحش',
-    pend_fail_s: 'افتحه تاني. ولو لسه، سجّل الدخول في التطبيق الأول وبعدها امسحه.',
+    pend_fail_s: 'افتحه مرة أخرى. وإن لم يُفتح، فسجّل الدخول في التطبيق أولًا ثم امسحه.',
     signin_btn: 'سجّل الدخول',
-    retry_btn: 'افتحه تاني',
+    retry_btn: 'افتحه مرة أخرى',
     machine_need_login: 'سجّل الدخول لتسجّل مجموعاتك على الجهاز.',
     machine_pick_client: 'افتح ملف العميل من «عملائي» لتسجّل مجموعاته من الجهاز.',
     machine_log_for: 'بتسجّل لـ',
     machine_logged_for: 'سجّلت المجموعة لـ',
-    log_failed: 'تعذّر تسجيل المجموعة. جرّب تاني.',
+    log_failed: 'تعذّر تسجيل المجموعة. حاول مرة أخرى.',
     studio: 'رموز QR للطباعة',
     studio_sub: 'اطبع رمزًا لعلب الوجبات أو للأجهزة. مسح الرمز يسجّل الوجبة أو يفتح التمرين.',
     tab_recipe: 'وصفة',
@@ -538,7 +538,7 @@ function esc(s) {
 function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
 function r1(n) { return Math.round(num(n) * 10) / 10; }
 function r0(n) { return Math.round(num(n)); }
-function plusMod() { return import('./adam-plus.js?v=24'); }
+function plusMod() { return import('./adam-plus.js?v=25'); }
 function safeHttps(u) {
   try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; }
 }

@@ -362,7 +362,7 @@ export const SPORT_TEMPLATES = [
     ar: 'ألعاب القوى — مرحلة المنافسات والتايبر',
     en: 'Athletics — Competition & taper',
     note: {
-      ar: 'تقليل الحجم الكلي مع الحفاظ على الشدة قبل السباق مباشرة، بحيث الجسم يوصل للمنافسة مستريح وقادر على أعلى أداء.',
+      ar: 'تقليل الحجم الكلي مع الحفاظ على الشدة قبل السباق مباشرة، بحيث يصل الجسم إلى المنافسة مرتاحًا وقادرًا على أعلى أداء.',
       en: 'Cut total volume while keeping intensity high right before competition, so the athlete arrives fresh and at peak power.'
     },
     sections: {
@@ -692,7 +692,7 @@ export const SPORT_TEMPLATES = [
     ar: 'مبتدئ — جسم كامل (أول ٦ أسابيع)',
     en: 'Beginner — Full body (first 6 weeks)',
     note: {
-      ar: 'للمبتدئ خالص: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، ٣ أيام في الأسبوع، التركيز على الأداء الصح ليس الوزن.',
+      ar: 'للمبتدئ تمامًا: حركات أساسية بأوزان خفيفة وتكرارات متوسطة، 3 أيام في الأسبوع، والتركيز على الأداء الصحيح لا على الوزن.',
       en: 'For a true beginner: basic movements, light loads, moderate reps, three days a week — focus on form, not load.'
     },
     sections: {
@@ -709,7 +709,7 @@ export const SPORT_TEMPLATES = [
     ar: 'تنشيف — دائرة كاملة (Circuit)',
     en: 'Fat loss — Full-body circuit',
     note: {
-      ar: 'دايرة من ٥ تمارين متتالية براحة قصيرة، ٣–٤ لفّات. الهدف صرف طاقة أعلى مع الحفاظ على العضلة.',
+      ar: 'دائرة من 5 تمارين متتالية براحة قصيرة، من 3 إلى 4 جولات. الهدف حرق طاقة أعلى مع الحفاظ على العضلات.',
       en: 'Five exercises back to back with short rest, 3–4 rounds. The aim is higher energy expenditure while holding on to muscle.'
     },
     sections: {

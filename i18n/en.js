@@ -570,6 +570,7 @@ export const EN = {
     pgtab_checkins: 'Check-ins',
     pgtab_appt: 'Appointments',
     pgtab_sessions: 'Workout sessions',
+    pgtab_load: 'Training load',
     sess_title: 'Session log',
     sess_hint: 'Every finished workout is saved with its date, duration, load and sets. Any pain the client logged shows here, and you can leave a note on each session.',
     sess_empty: 'No sessions saved yet. They show up here once the client finishes a first workout in the app.',

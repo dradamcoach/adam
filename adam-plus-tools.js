@@ -35,7 +35,7 @@ export function createTools(c) {
   function viewMenu(body) {
     let h = '<div class="ap-sec"><b>' + esc(L('أدوات المدرب واللاعب', 'Coach and athlete tools')) + '</b></div><div class="ap-grid2">';
     TOOLS.forEach((t) => { h += '<button type="button" class="ap-card" data-apt="' + t[0] + '" style="text-align:start;cursor:pointer"><b>' + esc(t[1]) + '</b><small class="mu" style="display:block;margin-top:4px">' + esc(t[2]) + '</small></button>'; });
-    h += '</div><div class="ap-note">' + esc(L('كل الأدوات بتشتغل على جهازك. الفيديو مبيتبعتش لأي مكان.', 'All tools run on your device. Videos are never uploaded.')) + '</div>';
+    h += '</div><div class="ap-note">' + esc(L('كل الأدوات تعمل على جهازك، ولا يُرسل الفيديو إلى أي مكان.', 'All tools run on your device. Videos are never uploaded.')) + '</div>';
     body.innerHTML = h;
     $$('[data-apt]', body).forEach((b) => b.addEventListener('click', () => { S.sec = b.dataset.apt; c.draw(); }));
   }
@@ -85,10 +85,10 @@ export function createTools(c) {
     const a = rows[0], b = rows[1];
     if (a.r >= rng[1]) return { k: 'up', w: r1(a.w + inc), txt: L('طلّعت الحد الأعلى. جرّب ' + r1(a.w + inc) + ' كجم وابدأ من ' + rng[0] + ' تكرار.', 'You hit the top of the range. Try ' + r1(a.w + inc) + ' kg and start from ' + rng[0] + ' reps.') };
     if (a.r < rng[0]) {
-      if (b && b.r < rng[0] && b.w >= a.w) { const w = r1(Math.round(a.w * 0.9 / 2.5) * 2.5); return { k: 'down', w: w, txt: L('تحت الحد الأدنى مرتين ورا بعض. خفّف لـ ' + w + ' كجم وارجع تبني.', 'Below range twice in a row. Drop to ' + w + ' kg and build back.') }; }
+      if (b && b.r < rng[0] && b.w >= a.w) { const w = r1(Math.round(a.w * 0.9 / 2.5) * 2.5); return { k: 'down', w: w, txt: L('تحت الحد الأدنى مرتين متتاليتين. خفّف إلى ' + w + ' كجم وارجع تبني.', 'Below range twice in a row. Drop to ' + w + ' kg and build back.') }; }
       return { k: 'same', w: a.w, txt: L('تحت الحد الأدنى. ثبّت ' + a.w + ' كجم واستهدف ' + rng[0] + ' تكرار.', 'Below the range. Hold ' + a.w + ' kg and aim for ' + rng[0] + ' reps.') };
     }
-    return { k: 'same', w: a.w, txt: L('جوه النطاق. ثبّت ' + a.w + ' كجم وحاول تزوّد تكرار في كل مجموعة.', 'Inside the range. Hold ' + a.w + ' kg and add a rep per set.') };
+    return { k: 'same', w: a.w, txt: L('داخل النطاق. ثبّت ' + a.w + ' كجم وحاول تزوّد تكرار في كل مجموعة.', 'Inside the range. Hold ' + a.w + ' kg and add a rep per set.') };
   }
   function weeklySets() {
     const out = {}; MUSCLES.forEach((m) => { out[m[0]] = 0; });
@@ -110,7 +110,7 @@ export function createTools(c) {
     h += '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-ladd">' + esc(L('سجّل', 'Log')) + '</button></div><div id="apt-lmsg"></div></div>';
     if (st.ex) {
       const adv = liftAdvice(st.ex, rng, inc);
-      if (adv) h += '<div class="ap-note"><b>' + esc(L('اقتراح الجلسة الجاية: ', 'Next session: ')) + '</b>' + esc(adv.txt) + '</div>';
+      if (adv) h += '<div class="ap-note"><b>' + esc(L('اقتراح الجلسة القادمة: ', 'Next session: ')) + '</b>' + esc(adv.txt) + '</div>';
       const best = lifts().filter((x) => x.ex === st.ex).reduce((m, x) => Math.max(m, e1rm(x.w, x.r)), 0);
       if (best) h += '<p class="ap-p mu">' + esc(L('أفضل 1RM تقديري: ', 'Best estimated 1RM: ') + r1(best) + ' kg') + '</p>';
     }
@@ -277,17 +277,17 @@ export function createTools(c) {
   function viewVideo(body) {
     css();
     if (!V.panes.length) V.panes = [{ id: 0, shapes: [] }];
-    let h = back() + '<div class="ap-sec"><b>' + esc(L('تحليل الفيديو', 'Video analysis')) + '</b></div><div class="ap-note">' + esc(L('اختار فيديو من جهازك. بيتفتح هنا بس ومبيترفعش.', 'Pick a video from your device. It opens here only and is never uploaded.')) + '</div>';
+    let h = back() + '<div class="ap-sec"><b>' + esc(L('تحليل الفيديو', 'Video analysis')) + '</b></div><div class="ap-note">' + esc(L('اختر فيديو من جهازك. يُفتح هنا فقط ولا يُرفع.', 'Pick a video from your device. It opens here only and is never uploaded.')) + '</div>';
     h += '<div class="ap-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية (3 نقط)', 'Angle (3 points)')]].map((t) => '<button type="button" class="' + (V.tool === t[0] ? 'on' : '') + '" data-vt="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>';
     h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على هذه اللقطة فقط', 'Draw on this frame only')) + '</button></div>';
     h += '<div id="apt-vpanes"></div>';
     h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/وقّف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
-    h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو تاني للمقارنة', '+ Add second video to compare') : L('شيل الفيديو التاني', 'Remove second video')) + '</button><button type="button" class="ap-btn ghost" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button></div>';
+    h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو آخر للمقارنة', '+ Add second video to compare') : L('احذف الفيديو الثاني', 'Remove second video')) + '</button><button type="button" class="ap-btn ghost" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button></div>';
     body.innerHTML = h; wireBack(body);
     const box = $('#apt-vpanes', body);
     V.panes.forEach((pn, idx) => {
       const wrap = document.createElement('div');
-      wrap.innerHTML = '<div class="ap-card" style="padding:8px"><div class="ap-row"><b>' + (V.panes.length > 1 ? (idx ? 'B' : 'A') : '') + '</b><label class="ap-btn small ghost" style="margin:0">' + esc(L('اختار فيديو', 'Choose video')) + '<input type="file" accept="video/*" hidden></label></div><div class="apt-vp"' + (pn.url ? '' : ' style="min-height:120px"') + '></div></div>';
+      wrap.innerHTML = '<div class="ap-card" style="padding:8px"><div class="ap-row"><b>' + (V.panes.length > 1 ? (idx ? 'B' : 'A') : '') + '</b><label class="ap-btn small ghost" style="margin:0">' + esc(L('اختر فيديو', 'Choose video')) + '<input type="file" accept="video/*" hidden></label></div><div class="apt-vp"' + (pn.url ? '' : ' style="min-height:120px"') + '></div></div>';
       box.appendChild(wrap);
       const vp = $('.apt-vp', wrap), fi = $('input', wrap);
       if (pn.url) {

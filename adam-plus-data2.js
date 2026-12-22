@@ -127,7 +127,7 @@ export const STRETCH_MOVES = {
   quad: { lib: 'wg_standing_quad_stretch', sides: true, ar: 'تمدد الفخذ الأمامي', en: 'Standing quad stretch', area: { ar: 'فخذ أمامي', en: 'Quads' },
     cue: { ar: 'أمسك كعب قدمك وقرّبه من مؤخرتك وركبتاك متجاورتان. استند على حائط إذا احتجت.', en: 'Hold your ankle toward your glute with knees together. Use a wall for balance.' } },
   hamstring: { lib: 'ex_hamstring_stretch', sides: true, ar: 'تمدد الفخذ الخلفي', en: 'Hamstring stretch', area: { ar: 'فخذ خلفي', en: 'Hamstrings' },
-    cue: { ar: 'رجل مفرودة أمامك ومِل بجسمك للأمام وظهرك مستقيم حتى تشعر بشد.', en: 'Extend one leg forward and hinge forward with a flat back until you feel a pull.' } },
+    cue: { ar: 'مدّ رجلًا أمامك ومِل بجسمك للأمام وظهرك مستقيم حتى تشعر بشد.', en: 'Extend one leg forward and hinge forward with a flat back until you feel a pull.' } },
   butterfly: { lib: 'wg_butterfly_stretch', ar: 'الفراشة (باطن الفخذ)', en: 'Butterfly stretch', area: { ar: 'باطن الفخذ', en: 'Inner thighs' },
     cue: { ar: 'اجلس وكعبا قدميك متلاصقان وساعد ركبتيك على النزول للأسفل برفق.', en: 'Sit with the soles of your feet together and let your knees drop gently.' } },
   hipflex: { lib: 'ex_hip_flexor_stretch', sides: true, ar: 'تمدد الحوض الأمامي', en: 'Kneeling hip flexor stretch', area: { ar: 'حوض', en: 'Hip flexors' },
