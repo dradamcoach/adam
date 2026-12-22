@@ -2883,6 +2883,13 @@ const TEXT = {
     provider_apply_message_ph: 'خبرتك أو شهاداتك (اختياري)',
     provider_apply_submitted_msg: 'وصل طلبك — سنراجعه ونرد عليك قريبًا',
     need_provider_apply_fields: 'اكتب اسمك وبريدك الإلكتروني واختر تخصصك',
+    pa_license_no_ph: 'رقم القيد أو الترخيص المهني',
+    pa_license_body_ph: 'جهة الترخيص (مثل نقابة الأطباء أو نقابة العلاج الطبيعي)',
+    pa_license_hint: 'رقم القيد مطلوب للتخصصات الطبية والعلاج الطبيعي، وسنتحقق منه قبل تفعيل حسابك',
+    pa_need_license: 'اكتب رقم القيد أو الترخيص المهني، فهو مطلوب لتخصصك',
+    pa_license_line: 'رقم القيد: {n}',
+    pa_license_missing: 'لا يوجد رقم قيد أو ترخيص، وهو مطلوب للتخصصات الطبية',
+    pa_license_confirm: 'هذا الطلب لتخصص طبي بلا رقم قيد. هل تريد الموافقة رغم ذلك؟',
     admin_provider_apps_title: 'طلبات انضمام مدربين ومتخصصين',
     admin_provider_apps_hint: 'راجع بيانات كل طلب، وإن وافقت فاضغط "قبول" ليُضاف متخصصًا تلقائيًا بالبريد الإلكتروني والتخصص اللذين كتبهما',
     provider_apps_empty: 'لا توجد طلبات انضمام بعد',
@@ -6035,6 +6042,13 @@ const TEXT = {
     provider_apply_message_ph: 'Your experience or certifications (optional)',
     provider_apply_submitted_msg: "Your application was sent — we'll review it and get back to you soon",
     need_provider_apply_fields: 'Enter your name, email and pick your specialty',
+    pa_license_no_ph: 'License or registration number',
+    pa_license_body_ph: 'Licensing body (e.g. medical or physiotherapy syndicate)',
+    pa_license_hint: 'A registration number is required for medical and physiotherapy specialties. We check it before your account is activated',
+    pa_need_license: 'Enter your license or registration number. It is required for your specialty',
+    pa_license_line: 'Registration no.: {n}',
+    pa_license_missing: 'No registration number. It is required for medical specialties',
+    pa_license_confirm: 'This is a medical specialty with no registration number. Approve anyway?',
     admin_provider_apps_title: 'Coach & specialist applications',
     admin_provider_apps_hint: 'Review each application, and hit "Approve" to add them as a specialist automatically with the email and specialty they entered',
     provider_apps_empty: 'No applications yet',
@@ -27822,6 +27836,8 @@ const paNameInput = document.getElementById('pa-name');
 const paEmailInput = document.getElementById('pa-email');
 const paContactInput = document.getElementById('pa-contact');
 const paMessageInput = document.getElementById('pa-message');
+const paLicenseNoInput = document.getElementById('pa-license-no');
+const paLicenseBodyInput = document.getElementById('pa-license-body');
 const providerApplyStatus = document.getElementById('provider-apply-status');
 
 document.getElementById('provider-apply-submit-btn').addEventListener('click', async function () {
@@ -27831,6 +27847,13 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
   const specialties = readSpecialtyCheckboxes(paSpecialtyMulti);
   if (!name || !email || !specialties.length) {
     providerApplyStatus.textContent = t('need_provider_apply_fields');
+    return;
+  }
+  // البند L2: المتخصص الطبي لازم يكتب رقم القيد عشان نتحقق منه قبل التفعيل
+  const licenseNumber = paLicenseNoInput ? paLicenseNoInput.value.trim().slice(0, 60) : '';
+  const licenseBody = paLicenseBodyInput ? paLicenseBodyInput.value.trim().slice(0, 80) : '';
+  if (!licenseNumber && specialtiesHaveFlag(specialties, 'medical')) {
+    providerApplyStatus.textContent = t('pa_need_license');
     return;
   }
 
@@ -27844,10 +27867,14 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
       specialty: specialties[0],
       specialties: specialties,
       message: paMessageInput.value.trim(),
+      licenseNumber: licenseNumber,
+      licenseBody: licenseBody,
       status: 'pending',
       createdAt: new Date().toISOString()
     });
     setStatusMessage(providerApplyStatus, t('provider_apply_submitted_msg'), 'success');
+    if (paLicenseNoInput) paLicenseNoInput.value = '';
+    if (paLicenseBodyInput) paLicenseBodyInput.value = '';
     paNameInput.value = '';
     paEmailInput.value = '';
     paContactInput.value = '';
@@ -39442,6 +39469,21 @@ async function loadProviderApplicationsAdmin() {
       card.appendChild(message);
     }
 
+    // البند L2: رقم القيد يظهر للمراجعة، وتحذير لو التخصص طبي من غير رقم
+    const appNeedsLicense = !companyKind && specialtiesHaveFlag(providerSpecialties(app), 'medical');
+    if (app.licenseNumber) {
+      const licenseLine = document.createElement('div');
+      licenseLine.className = 'ex-meta';
+      licenseLine.textContent = fill('pa_license_line', { n: app.licenseNumber }) + (app.licenseBody ? (' · ' + app.licenseBody) : '');
+      card.appendChild(licenseLine);
+    } else if (appNeedsLicense) {
+      const licenseWarn = document.createElement('div');
+      licenseWarn.className = 'ex-meta';
+      licenseWarn.style.color = 'var(--danger, #c0392b)';
+      licenseWarn.textContent = t('pa_license_missing');
+      card.appendChild(licenseWarn);
+    }
+
     const statusLine = document.createElement('div');
     statusLine.className = 'ex-meta';
     statusLine.textContent = providerAppStatusLabel(app.status);
@@ -39466,6 +39508,7 @@ async function loadProviderApplicationsAdmin() {
       actionsRow.appendChild(rejectBtn);
 
       approveBtn.addEventListener('click', async function () {
+        if (appNeedsLicense && !app.licenseNumber && !window.confirm(t('pa_license_confirm'))) return;
         rowMessage.textContent = t('saving');
         try {
           if (companyKind) {
