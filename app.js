@@ -30500,9 +30500,18 @@ async function loadTeamView() {
     // حد في specialties بتاعته — coachEmail لو مش محفوظ (عملاء قدام)
     // بيرجع لصاحب المنصة الافتراضي زي ما بقية الكود بيعمل
     const coachEmail = (clientData.coachEmail || COACH_EMAIL).toLowerCase();
+    // المدرب ممكن يكون محفوظ كمان في team.coach (لما العميل يختاره من شاشة
+    // اختيار الفريق)، فبنشيل أي تكرار لنفس التخصص ونفس الإيميل علشان
+    // الكارت ميظهرش مرتين
+    const seenMembers = {};
     const members = [{ specialty: 'coach', email: coachEmail }].concat(
-      pickedSpecialties.map(function (specialty) { return { specialty: specialty, email: team[specialty] }; })
-    );
+      pickedSpecialties.map(function (specialty) { return { specialty: specialty, email: String(team[specialty]).toLowerCase() }; })
+    ).filter(function (member) {
+      const key = member.specialty + '|' + member.email;
+      if (seenMembers[key]) return false;
+      seenMembers[key] = true;
+      return true;
+    });
 
     await fetchAllProviderReviews();
 
