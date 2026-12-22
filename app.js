@@ -866,6 +866,14 @@ const obGenderRows = document.getElementById('ob-gender-rows');
 const obDobDay = document.getElementById('ob-dob-day');
 const obDobMonth = document.getElementById('ob-dob-month');
 const obDobYear = document.getElementById('ob-dob-year');
+[obDobDay, obDobMonth, obDobYear].forEach(function (el) { if (el) el.addEventListener('change', function () { obGuardianToggle(); }); });
+/* البند P5: خانة موافقة ولي الأمر تظهر بس لو العمر من 13 لـ 17 */
+function obGuardianToggle() {
+  const row = document.getElementById('ob-guardian-row');
+  if (!row) return;
+  const age = calcAge(Number(obDobDay.value), Number(obDobMonth.value), Number(obDobYear.value));
+  row.classList.toggle('hidden', !(age >= 13 && age < 18));
+}
 const obWeight = document.getElementById('ob-weight');
 const obHeight = document.getElementById('ob-height');
 const obActivity = document.getElementById('ob-activity');
@@ -18834,7 +18842,16 @@ function renderActivity() {
   });
 }
 
+/* البند C3: المستند حده 1 ميجابايت — بنحتفظ بالأحدث بس لو السجل كبر جدًا */
+function keepNewestEntries(list, max) {
+  if (!Array.isArray(list) || list.length <= max) return list;
+  return list.slice().sort(function (a, b) {
+    return String((a && (a.date || a.createdAt)) || '').localeCompare(String((b && (b.date || b.createdAt)) || ''));
+  }).slice(-max);
+}
+
 async function saveActivity() {
+  clientActivity = keepNewestEntries(clientActivity, 1500);
   await setDoc(doc(db, 'activity', clientEmail), { entries: clientActivity });
   engRefreshSoon();
 }
@@ -21490,6 +21507,8 @@ const paNameInput = document.getElementById('pa-name');
 const paEmailInput = document.getElementById('pa-email');
 const paContactInput = document.getElementById('pa-contact');
 const paMessageInput = document.getElementById('pa-message');
+const paLicenseNoInput = document.getElementById('pa-license-no');
+const paLicenseBodyInput = document.getElementById('pa-license-body');
 const providerApplyStatus = document.getElementById('provider-apply-status');
 
 document.getElementById('provider-apply-submit-btn').addEventListener('click', async function () {
@@ -21499,6 +21518,13 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
   const specialties = readSpecialtyCheckboxes(paSpecialtyMulti);
   if (!name || !email || !specialties.length) {
     providerApplyStatus.textContent = t('need_provider_apply_fields');
+    return;
+  }
+  // البند L2: المتخصص الطبي لازم يكتب رقم القيد عشان نتحقق منه قبل التفعيل
+  const licenseNumber = paLicenseNoInput ? paLicenseNoInput.value.trim().slice(0, 60) : '';
+  const licenseBody = paLicenseBodyInput ? paLicenseBodyInput.value.trim().slice(0, 80) : '';
+  if (!licenseNumber && specialtiesHaveFlag(specialties, 'medical')) {
+    providerApplyStatus.textContent = t('pa_need_license');
     return;
   }
 
@@ -21512,10 +21538,14 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
       specialty: specialties[0],
       specialties: specialties,
       message: paMessageInput.value.trim(),
+      licenseNumber: licenseNumber,
+      licenseBody: licenseBody,
       status: 'pending',
       createdAt: new Date().toISOString()
     });
     setStatusMessage(providerApplyStatus, t('provider_apply_submitted_msg'), 'success');
+    if (paLicenseNoInput) paLicenseNoInput.value = '';
+    if (paLicenseBodyInput) paLicenseBodyInput.value = '';
     paNameInput.value = '';
     paEmailInput.value = '';
     paContactInput.value = '';
@@ -23540,6 +23570,13 @@ function obCheckStep(n) {
       scrollToFirstMissing([[name, obName], [obGender.value, document.getElementById('ob-gender-rows')], [dobOk, obDobDay]]);
       return false;
     }
+    // البند P5: الشروط تمنع من هم دون 13، ومن 13 إلى 17 بموافقة ولي الأمر
+    if (dobOk < 13) { msg('ob_under_13'); return false; }
+    if (dobOk < 18 && !(document.getElementById('ob-guardian') || {}).checked) {
+      msg('ob_need_guardian');
+      obGuardianToggle();
+      return false;
+    }
     const phoneCheck = validatePhone(obPhoneCode.value, obPhone.value, true);
     if (!phoneCheck.ok) {
       onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
@@ -23828,6 +23865,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       gender: gender,
       dob: { day: dobDay, month: dobMonth, year: dobYear },
       age: age,
+      guardianConsent: age < 18 ? !!(document.getElementById('ob-guardian') || {}).checked : false,
       weight: weight,
       height: height,
       activity: activity,
@@ -31610,6 +31648,7 @@ async function saveInbodyDoc() {
       /* تفضل الصورة جوه القياس زي الأول — مفيش حاجة تضيع */
     }
   }
+  inbodyEntries = keepNewestEntries(inbodyEntries, 400);
   await setDoc(doc(db, 'inbody', email), {
     entries: inbodyEntries,
     nextAppointment: progressAppointment
@@ -31617,6 +31656,7 @@ async function saveInbodyDoc() {
 }
 
 async function saveCheckinsDoc() {
+  checkinEntries = keepNewestEntries(checkinEntries, 600);
   await setDoc(doc(db, 'checkins', progressTargetEmail), { entries: checkinEntries }, { merge: true });
 }
 
@@ -33110,6 +33150,21 @@ async function loadProviderApplicationsAdmin() {
       card.appendChild(message);
     }
 
+    // البند L2: رقم القيد يظهر للمراجعة، وتحذير لو التخصص طبي من غير رقم
+    const appNeedsLicense = !companyKind && specialtiesHaveFlag(providerSpecialties(app), 'medical');
+    if (app.licenseNumber) {
+      const licenseLine = document.createElement('div');
+      licenseLine.className = 'ex-meta';
+      licenseLine.textContent = fill('pa_license_line', { n: app.licenseNumber }) + (app.licenseBody ? (' · ' + app.licenseBody) : '');
+      card.appendChild(licenseLine);
+    } else if (appNeedsLicense) {
+      const licenseWarn = document.createElement('div');
+      licenseWarn.className = 'ex-meta';
+      licenseWarn.style.color = 'var(--danger, #c0392b)';
+      licenseWarn.textContent = t('pa_license_missing');
+      card.appendChild(licenseWarn);
+    }
+
     const statusLine = document.createElement('div');
     statusLine.className = 'ex-meta';
     statusLine.textContent = providerAppStatusLabel(app.status);
@@ -33134,6 +33189,7 @@ async function loadProviderApplicationsAdmin() {
       actionsRow.appendChild(rejectBtn);
 
       approveBtn.addEventListener('click', async function () {
+        if (appNeedsLicense && !app.licenseNumber && !window.confirm(t('pa_license_confirm'))) return;
         rowMessage.textContent = t('saving');
         try {
           if (companyKind) {
