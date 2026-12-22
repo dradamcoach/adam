@@ -51,7 +51,7 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=2';
+import { AR } from './i18n/ar.js?v=3';
 import { EN } from './i18n/en.js?v=2';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 
@@ -5687,7 +5687,7 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   if (!libraryData) {
     coachMessage.textContent = lang === 'en'
       ? 'The exercise library is not available right now — the template was added without images or links. Try again in a moment.'
-      : 'مكتبة التمارين مش متاحة دلوقتي — القالب اتضاف من غير صور ولا ربط. جرّب تاني بعد لحظة.';
+      : 'مكتبة التمارين غير متاحة الآن — أُضيف القالب دون صور أو ربط. حاول مرة أخرى بعد لحظة.';
     return;
   }
   await ensureExtraLibrary();
@@ -5718,7 +5718,7 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   coachMessage.textContent = unmatched.length
     ? base + ' · ' + (lang === 'en'
         ? (totalEx - unmatched.length) + '/' + totalEx + ' exercises matched, ' + unmatched.length + ' with no catalogue match: ' + unmatched.slice(0, 3).join(', ')
-        : (totalEx - unmatched.length) + '/' + totalEx + ' تمرين اتطابق، و' + unmatched.length + ' مالهمش تطابق في المكتبة: ' + unmatched.slice(0, 3).join('، '))
+        : (totalEx - unmatched.length) + '/' + totalEx + ' تمرين اتطابق، و' + unmatched.length + ' ليس لها تطابق في المكتبة: ' + unmatched.slice(0, 3).join('، '))
     : base;
 });
 
@@ -30336,7 +30336,7 @@ async function bookSlot(slot, onDone) {
     try { dropReadCache(doc(db, 'slots', slot.id)); } catch (cacheError) { /* الكاش مش أساسي */ }
   } catch (error) {
     const taken = error && /slot-taken/.test(String(error.message || ''));
-    onDone(taken ? (lang === 'ar' ? 'الموعد ده اتحجز قبلك — اختار موعد تاني.' : 'Someone booked this time first — pick another.') : t('slot_book_failed'), 'error');
+    onDone(taken ? (lang === 'ar' ? 'حُجز هذا الموعد قبلك — اختر موعدًا آخر.' : 'Someone booked this time first — pick another.') : t('slot_book_failed'), 'error');
     return;
   }
   try {
