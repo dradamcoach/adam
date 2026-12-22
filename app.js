@@ -51,7 +51,7 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=2';
+import { AR } from './i18n/ar.js?v=3';
 import { EN } from './i18n/en.js?v=2';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 
@@ -20975,7 +20975,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=22').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=23').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -44929,7 +44929,7 @@ async function openDirectoryRequest() {
   if (!me) return;
   const body = planSheetOpen(ar ? 'طلب إدراج صفحتي في الدليل' : 'Request a directory listing');
   const intro = planEl('p', 'hint-text', ar
-    ? 'الإدراج اختياري. بعد ما تبعت الطلب الإدارة بتراجعه وبتوافق أو ترفض. مفيش حاجة بتظهر للزوار إلا بعد الموافقة، ومفيش إيميلك ولا بيانات عملائك بتظهر أبدًا.'
+    ? 'الإدراج اختياري. بعد إرسال الطلب تراجعه الإدارة فتوافق عليه أو ترفضه. لا يظهر شيء للزوار قبل الموافقة، ولا يظهر بريدك الإلكتروني ولا بيانات عملائك أبدًا.'
     : 'Listing is optional. After you send it, the admin reviews it. Nothing is shown to visitors until approved, and your email / client data is never shown.');
   body.appendChild(intro);
   const f = { action: 'add', kind: currentProviderSpecialty === 'coach' || !currentProviderSpecialty ? 'coach' : 'specialist', nameAr: '', nameEn: '', headAr: '', headEn: '', descAr: '', descEn: '', city: '', areaAr: '', areaEn: '', modes: ['inperson'], langs: [lang], specialties: (currentProviderSpecialties || []).slice(), services: '', phone: '', whatsapp: '', showContact: false, credentials: [], ownerEmail: me };
@@ -44949,7 +44949,10 @@ async function openDirectoryRequest() {
     s.addEventListener('change', function () { f[key] = s.value; });
     return s;
   };
-  field(ar ? 'نوع الصفحة' : 'Listing type', sel(DIR_KINDS, 'kind'));
+  /* حسابات المتخصصين: مدرب أو أخصائي أو عيادة فقط؛ الجيم والنادي والمتجر لها لوحة الشركات */
+  const dirKinds = isFullAdminAccount() ? DIR_KINDS : DIR_KINDS.filter(function (k) { return ['coach', 'specialist', 'clinic'].indexOf(k[0]) !== -1; });
+  if (!dirKinds.some(function (k) { return k[0] === f.kind; })) f.kind = dirKinds[0][0];
+  field(ar ? 'نوع الصفحة' : 'Listing type', sel(dirKinds, 'kind'));
   field(ar ? 'الطلب' : 'Request', sel([['add', 'إضافة صفحة جديدة', 'Add a new listing'], ['update', 'تعديل صفحتي المنشورة', 'Update my listing'], ['remove', 'إزالة صفحتي من الدليل', 'Remove my listing']], 'action'));
   field(ar ? 'الاسم (عربي)' : 'Name (Arabic)', txt('nameAr'));
   field(ar ? 'الاسم (إنجليزي)' : 'Name (English)', txt('nameEn'));
@@ -44984,8 +44987,8 @@ async function openDirectoryRequest() {
   const showL = document.createElement('label');
   const showCb = document.createElement('input');
   showCb.type = 'checkbox';
-  showL.append(showCb, document.createTextNode(' ' + (ar ? 'أوافق أعرض الأرقام دي للزوار' : 'I agree to show these numbers to visitors')));
-  const ph = document.createElement('input'); ph.type = 'tel'; ph.placeholder = ar ? 'تليفون' : 'Phone'; ph.setAttribute('dir', 'ltr');
+  showL.append(showCb, document.createTextNode(' ' + (ar ? 'أوافق على عرض هذه الأرقام للزوار' : 'I agree to show these numbers to visitors')));
+  const ph = document.createElement('input'); ph.type = 'tel'; ph.placeholder = ar ? 'رقم الهاتف' : 'Phone'; ph.setAttribute('dir', 'ltr');
   const wa = document.createElement('input'); wa.type = 'tel'; wa.placeholder = 'WhatsApp'; wa.setAttribute('dir', 'ltr');
   ph.addEventListener('input', function () { f.phone = ph.value; });
   wa.addEventListener('input', function () { f.whatsapp = wa.value; });
@@ -45017,7 +45020,7 @@ async function openDirectoryRequest() {
     });
   };
   const addCred = document.createElement('button');
-  addCred.type = 'button'; addCred.className = 'secondary'; addCred.textContent = ar ? '+ أضف مستند' : '+ Add credential';
+  addCred.type = 'button'; addCred.className = 'secondary'; addCred.textContent = ar ? '+ أضف مستندًا' : '+ Add credential';
   addCred.addEventListener('click', function () { if (f.credentials.length >= 10) return; f.credentials.push({ type: 'certificate', title: '', issuer: '', show: false }); paintCreds(); });
   credBox.append(credList, addCred);
   body.appendChild(credBox);
@@ -45033,7 +45036,8 @@ async function openDirectoryRequest() {
       msg.textContent = ar ? 'أُرسل الطلب. ستظهر حالته بالأسفل عندما تراجعه الإدارة.' : 'Request sent. Its status will show below once reviewed.';
       loadMine();
     } catch (error) {
-      msg.textContent = (ar ? 'لم يُرسل: ' : 'Not sent: ') + error.message + (/permission/i.test(error.message) ? (ar ? ' — غالبًا لم تُنشر قواعد الدليل بعد.' : ' — the directory rules are probably not published yet.') : '');
+      console.error('directory request:', error);
+      msg.textContent = ar ? 'تعذّر إرسال الطلب الآن. حاول مرة أخرى بعد قليل.' : 'Could not send the request right now. Please try again shortly.';
     }
     send.disabled = false;
   });

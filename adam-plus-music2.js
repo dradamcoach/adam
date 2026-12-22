@@ -1,6 +1,6 @@
 // ADAM+ — ready-made public playlists (links only; ADAM stores no songs). Played through the existing embed player.
 const P = (id, mood, ar, en, url) => ({ id, mood, ar, en, url });
-export const MUSIC_MOODS = [['all', 'الكل', 'All'], ['gym', 'جيم', 'Gym'], ['cardio', 'كارديو وجري', 'Cardio and running'], ['hiit', 'HIIT وتاباتا', 'HIIT and Tabata'], ['arabic', 'عربي', 'Arabic'], ['cf', 'كروس فيت وهايروكس', 'CrossFit and HYROX'], ['stations', 'محطات وتايمر', 'Stations and timers'], ['classes', 'كلاسات (زومبا وبيلاتس وسبينينج)', 'Classes (Zumba, Pilates, spin)'], ['combat', 'ملاكمة وقتال', 'Boxing and combat'], ['team', 'كرة قدم ورياضات جماعية', 'Football and team sports'], ['swim', 'سباحة', 'Swimming'], ['calm', 'هادي وإطالة', 'Calm and stretch']];
+export const MUSIC_MOODS = [['all', 'الكل', 'All'], ['gym', 'جيم', 'Gym'], ['cardio', 'كارديو وجري', 'Cardio and running'], ['hiit', 'HIIT وتاباتا', 'HIIT and Tabata'], ['arabic', 'عربي', 'Arabic'], ['cf', 'كروس فيت وهايروكس', 'CrossFit and HYROX'], ['stations', 'محطات وتايمر', 'Stations and timers'], ['classes', 'كلاسات (زومبا وبيلاتس وسبينينج)', 'Classes (Zumba, Pilates, spin)'], ['combat', 'ملاكمة وقتال', 'Boxing and combat'], ['team', 'كرة قدم ورياضات جماعية', 'Football and team sports'], ['swim', 'سباحة', 'Swimming'], ['calm', 'هادئة للإطالة', 'Calm and stretch']];
 export const MUSIC_LISTS = [
   P('g1', 'gym', 'تمرين جيم — ميكس 2026', 'Gym workout mix 2026', 'https://open.spotify.com/playlist/5NyCbEWoj5Hh83yQq0kkrv'),
   P('g2', 'gym', 'حماس الجيم', 'Gym motivation', 'https://open.spotify.com/playlist/3RaOzRaubXciTfQ2C3XOX7'),
@@ -48,6 +48,6 @@ export const MUSIC_LISTS = [
   P('w2', 'swim', 'سباحة وتمرين', 'Swimming / workout', 'https://open.spotify.com/playlist/2y3A9P3ZfH9xkoA2T1yeyA'),
   P('w3', 'swim', 'موسيقى للسباحة', 'Music for swimming', 'https://open.spotify.com/playlist/1NZf9RVD8AjMJaQ5avSYje'),
   P('m1', 'calm', 'موسيقى يوغا هادية', 'Calm yoga instrumental', 'https://open.spotify.com/playlist/2eEC8WWBmTeuYUVYGIY1CY'),
-  P('m2', 'calm', 'بيانو هادي لليوغا', 'Calming piano for yoga', 'https://open.spotify.com/playlist/05skHMBcxy5CkUOgvc7TgO'),
+  P('m2', 'calm', 'بيانو هادئ لليوغا', 'Calming piano for yoga', 'https://open.spotify.com/playlist/05skHMBcxy5CkUOgvc7TgO'),
   P('m3', 'calm', 'استرخاء وإطالة', 'Relaxing instrumentals', 'https://open.spotify.com/playlist/4YP8gV7MekzjbpIc4wga7J')
 ];

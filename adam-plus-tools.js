@@ -68,7 +68,7 @@ export function createTools(c) {
       let x = '<p class="ap-p"><b>' + esc(L('على كل جنب: ', 'Each side: ')) + '</b>' + r.side + ' ' + st.unit + '</p><div style="text-align:center;margin:8px 0;direction:ltr">';
       r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) x += '<span class="apt-pl" style="height:' + Math.round(24 + pn[0] * (st.unit === 'kg' ? 2.2 : 1)) + 'px;background:' + (PCOL[pn[0]] || '#3ef0b0') + '"></span>'; });
       x += '</div><p class="ap-p">' + r.plates.map((pn) => pn[1] + ' × ' + pn[0]).join(' + ') + '</p>';
-      if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('مش هيظبط بالأطباق دي بالظبط، ناقص ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + st.unit) + '</div>';
+      if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + st.unit) + '</div>';
       o.innerHTML = x;
     };
     inp.addEventListener('input', paint); paint();
@@ -117,7 +117,7 @@ export function createTools(c) {
     const ws = weeklySets();
     h += '<div class="ap-sec"><b>' + esc(L('مجموعات آخر 7 أيام لكل عضلة', 'Sets per muscle, last 7 days')) + '</b></div><div class="ap-card">';
     MUSCLES.forEach((m) => { const n = ws[m[0]]; const col = n === 0 ? 'rgba(255,255,255,.18)' : n < 10 ? '#f5c542' : n <= 20 ? '#3ef0b0' : '#e5484d'; h += '<div class="apt-mu"><span>' + esc(L(m[1], m[2])) + '</span><div class="apt-bar"><i style="width:' + Math.min(100, n / 20 * 100) + '%;background:' + col + '"></i></div><b>' + n + '</b></div>'; });
-    h += '<div class="ap-note">' + esc(L('أخضر = 10 لـ 20 مجموعة في الأسبوع، وده النطاق الشائع للتضخم. مش قاعدة ثابتة، المهم تتناسب مع مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
+    h += '<div class="ap-note">' + esc(L('الأخضر = من 10 إلى 20 مجموعة في الأسبوع، وهو النطاق الشائع للتضخم. هذه ليست قاعدة ثابتة، والمهم أن تناسب مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
     const rec = lifts().slice(0, 6);
     if (!rec.length) h = '<div class="ap-art" data-art="barbell"></div>' + h;
     if (rec.length) h += '<div class="ap-sec"><b>' + esc(L('آخر التسجيلات', 'Recent entries')) + '</b></div><div class="ap-card">' + rec.map((x, i) => '<div class="ap-food"><span>' + esc(x.ex) + ' <small class="mu">' + esc(x.d) + '</small></span><em>' + x.w + ' kg × ' + x.s + ' × ' + x.r + '</em><button type="button" class="ap-x" data-ldel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>').join('') + '</div>';
@@ -172,10 +172,10 @@ export function createTools(c) {
       R.nextKm++;
     }
   }
-  function onErr(e) { R.err = e && e.code === 1 ? L('لازم تسمح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('مش قادر أقرا الموقع. اطلع مكان مفتوح وجرب تاني.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; stopWatch(); lock.off(); c.draw(); }
+  function onErr(e) { R.err = e && e.code === 1 ? L('لازم تسمح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; stopWatch(); lock.off(); c.draw(); }
   function stopWatch() { if (R.watch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(R.watch); } catch (e) { /* ignore */ } } R.watch = null; clearInterval(R.tick); R.tick = null; }
   function runStart() {
-    if (!navigator.geolocation) { R.err = L('المتصفح مش بيدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
+    if (!navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
     R.err = ''; R.st = 'run'; R.t0 = Date.now(); R.acc = 0; R.pts = []; R.dist = 0; R.splits = []; R.lastSplitAt = 0; R.nextKm = 1;
     R.watch = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
     lock.on(); R.tick = setInterval(runPaint, 1000); c.draw();
@@ -209,7 +209,7 @@ export function createTools(c) {
     const sec = runSec(), km = R.dist / 1000;
     let cur = 0; const n = R.pts.length;
     if (n > 3) { let j = n - 1; while (j > 0 && (R.pts[n - 1].t - R.pts[j].t) < 30000) j--; const dd = hav(R.pts[j], R.pts[n - 1]), tt = (R.pts[n - 1].t - R.pts[j].t) / 1000; if (dd > 10 && tt > 5) cur = tt / (dd / 1000); }
-    o.innerHTML = '<div class="apt-kpi"><div><b>' + km.toFixed(2) + '</b><small>km</small></div><div><b>' + mmss(sec) + '</b><small>' + esc(L('الوقت', 'Time')) + '</small></div><div><b>' + pstr(paceOf(sec, km)) + '</b><small>' + esc(L('بيس متوسط /كم', 'Avg pace /km')) + '</small></div></div>' + (cur ? '<p class="ap-p mu" style="text-align:center">' + esc(L('البيس دلوقتي: ', 'Current pace: ') + pstr(cur) + ' /km') + '</p>' : '') + (R.splits.length ? '<div class="ap-card">' + R.splits.map((x, i) => '<div class="ap-food"><span>' + esc(L('كيلو ', 'Km ')) + (i + 1) + '</span><em>' + mmss(x) + '</em></div>').join('') + '</div>' : '') + (R.pts.length > 1 ? routeSvg(R.pts.map((q) => [q.lat, q.lon]), 320, 200) : '');
+    o.innerHTML = '<div class="apt-kpi"><div><b>' + km.toFixed(2) + '</b><small>km</small></div><div><b>' + mmss(sec) + '</b><small>' + esc(L('الوقت', 'Time')) + '</small></div><div><b>' + pstr(paceOf(sec, km)) + '</b><small>' + esc(L('بيس متوسط /كم', 'Avg pace /km')) + '</small></div></div>' + (cur ? '<p class="ap-p mu" style="text-align:center">' + esc(L('الإيقاع الآن: ', 'Current pace: ') + pstr(cur) + ' /km') + '</p>' : '') + (R.splits.length ? '<div class="ap-card">' + R.splits.map((x, i) => '<div class="ap-food"><span>' + esc(L('كيلو ', 'Km ')) + (i + 1) + '</span><em>' + mmss(x) + '</em></div>').join('') + '</div>' : '') + (R.pts.length > 1 ? routeSvg(R.pts.map((q) => [q.lat, q.lon]), 320, 200) : '');
   }
   /* race predictor (Riegel: T2 = T1 x (D2/D1)^1.06) and pace table */
   const RACES = [[1, '1K'], [3, '3K'], [5, '5K'], [10, '10K'], [21.0975, 'Half'], [42.195, 'Marathon']];
@@ -218,7 +218,7 @@ export function createTools(c) {
     let h = back() + (R.st === 'idle' ? '<div class="ap-art" data-art="shoe"></div>' : '') + '<div class="ap-sec"><b>' + esc(L('تتبع الجري GPS', 'GPS run tracker')) + '</b></div><div class="ap-card">';
     if (R.err) h += '<div class="ap-note" style="color:#e5484d">' + esc(R.err) + '</div>';
     if (R.st === 'idle') {
-      h += '<p class="ap-p">' + esc(L('الـGPS بيشتغل والشاشة مفتوحة بس (قيد المتصفحات). سيب الصفحة مفتوحة وقت الجري، وطلّع الموبايل في الجيب من غير ما تقفل التطبيق. لو عايز تتبع بالخلفية استخدم ساعتك وارفع الملف من ملفي.', 'GPS works while the screen is on (a browser limit). Keep the page open while you run. For background tracking use your watch and import the file.')) + '</p>';
+      h += '<p class="ap-p">' + esc(L('لا يعمل الـGPS إلا والشاشة مفتوحة (قيد في المتصفحات). اترك الصفحة مفتوحة أثناء الجري، وضع الهاتف في جيبك دون إغلاق التطبيق. وإن أردت التتبع في الخلفية فاستخدم ساعتك وارفع الملف من «ملفي».', 'GPS works while the screen is on (a browser limit). Keep the page open while you run. For background tracking use your watch and import the file.')) + '</p>';
       h += '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-rs">' + esc(L('ابدأ الجري', 'Start run')) + '</button></div>';
     } else {
       h += '<div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('وقف مؤقت', 'Pause') : L('كمّل', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
@@ -238,7 +238,7 @@ export function createTools(c) {
       const d = num($('#apt-pd', body).value), t = num($('#apt-pm', body).value) * 60 + (num($('#apt-ps', body).value) || 0), o = $('#apt-po', body);
       if (!(d > 0 && t > 0)) { o.innerHTML = ''; return; }
       let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('بيس /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('بيس /ميل', 'pace /mile')) + '</small></div></div>';
-      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel وبتفترض تدريب كافي للمسافة. كل ما المسافة أطول عن اللي جريتها، الدقة بتقل.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
+      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي جريتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
       o.innerHTML = x;
     };
     ['#apt-pd', '#apt-pm', '#apt-ps'].forEach((s) => $(s, body).addEventListener('input', pc)); pc();
@@ -279,7 +279,7 @@ export function createTools(c) {
     if (!V.panes.length) V.panes = [{ id: 0, shapes: [] }];
     let h = back() + '<div class="ap-sec"><b>' + esc(L('تحليل الفيديو', 'Video analysis')) + '</b></div><div class="ap-note">' + esc(L('اختار فيديو من جهازك. بيتفتح هنا بس ومبيترفعش.', 'Pick a video from your device. It opens here only and is never uploaded.')) + '</div>';
     h += '<div class="ap-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية (3 نقط)', 'Angle (3 points)')]].map((t) => '<button type="button" class="' + (V.tool === t[0] ? 'on' : '') + '" data-vt="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>';
-    h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على اللقطة دي بس', 'Draw on this frame only')) + '</button></div>';
+    h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على هذه اللقطة فقط', 'Draw on this frame only')) + '</button></div>';
     h += '<div id="apt-vpanes"></div>';
     h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/وقّف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
     h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو تاني للمقارنة', '+ Add second video to compare') : L('شيل الفيديو التاني', 'Remove second video')) + '</button><button type="button" class="ap-btn ghost" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button></div>';
@@ -411,7 +411,7 @@ export function createTools(c) {
     h += '<canvas class="apt-cv" id="apt-bcv" style="aspect-ratio:' + (B.type === 'pitch' ? '68 / 98' : '1 / 1.1') + '"></canvas>';
     h += '<div class="ap-chips">' + Object.keys(FORM).map((f) => '<button type="button" data-bf="' + f + '">' + f + '</button>').join('') + '<button type="button" id="apt-bundo">' + esc(L('تراجع', 'Undo')) + '</button><button type="button" id="apt-bclr">' + esc(L('امسح الكل', 'Clear all')) + '</button></div>';
     h += '<div class="ap-card"><label>' + esc(L('اسم التمرين / الخطة', 'Drill / play name')) + '<input id="apt-bn" type="text" maxlength="40" value="' + esc(B.name) + '"></label><div class="ap-actions"><button type="button" class="ap-btn" id="apt-bs">' + esc(L('احفظ', 'Save')) + '</button><button type="button" class="ap-btn ghost" id="apt-be">' + esc(L('صدّر صورة', 'Export image')) + '</button></div></div>';
-    if (p.boards.length) h += '<div class="ap-sec"><b>' + esc(L('اللي حفظته', 'Saved boards')) + '</b></div><div class="ap-card">' + p.boards.map((b, i) => '<div class="ap-food"><span>' + esc(b.name) + ' <small class="mu">' + esc(b.d) + '</small></span><button type="button" class="ap-btn small ghost" data-bld="' + i + '">' + esc(L('افتح', 'Open')) + '</button><button type="button" class="ap-x" data-bdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>').join('') + '</div>';
+    if (p.boards.length) h += '<div class="ap-sec"><b>' + esc(L('ما حفظته', 'Saved boards')) + '</b></div><div class="ap-card">' + p.boards.map((b, i) => '<div class="ap-food"><span>' + esc(b.name) + ' <small class="mu">' + esc(b.d) + '</small></span><button type="button" class="ap-btn small ghost" data-bld="' + i + '">' + esc(L('افتح', 'Open')) + '</button><button type="button" class="ap-x" data-bdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>').join('') + '</div>';
     body.innerHTML = h; wireBack(body);
     const cv = $('#apt-bcv', body); B.cv = cv; boardWire(cv);
     requestAnimationFrame(boardDraw); try { new ResizeObserver(boardDraw).observe(cv); } catch (e) { /* ignore */ }

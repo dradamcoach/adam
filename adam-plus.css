@@ -334,3 +334,8 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-th.ap-fart:has(.ap-rphoto){background:#12171b}
 .ap-rhero.has-photo{padding-top:0;overflow:hidden}
 .ap-rhero .ap-rcover{display:block;width:calc(100% + 36px);margin:0 -18px 12px;aspect-ratio:16/9;max-height:300px;object-fit:cover;object-position:50% 78%;border-radius:0}
+
+/* مربعات الاختيار داخل النماذج (مثل «هل يحدث شيء من هذه؟» في تأهيلي): قاعدة .ap-form label/input
+   كانت تجعل السطر كتلة وتعطي المربع خلفية رمادية، فيلتصق النص بالمربع ولا يظهر التحديد */
+.ap-form label.ap-task { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 4px; font-size: 13px; color: #cdd6de; }
+.ap-form .ap-task input[type=checkbox] { -webkit-appearance: checkbox; appearance: auto; background: none; border: 0; border-radius: 0; box-shadow: none; flex: none; }

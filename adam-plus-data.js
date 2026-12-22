@@ -22,7 +22,7 @@ export const EVENT_TYPES = [
   ['workout', 'تمرين جماعي', 'Group workout'],
   ['class', 'كلاس', 'Class'],
   ['match', 'مباراة / بطولة', 'Match / tournament'],
-  ['hike', 'رحلة / طلعة', 'Trip / hike'],
+  ['hike', 'رحلة', 'Trip / hike'],
   ['other', 'أخرى', 'Other']
 ];
 
@@ -74,38 +74,38 @@ const REHAB_NOTE = {
 export const JOURNEYS = [
   /* ------------------------------ جري ------------------------------ */
   { id: 'r5k', goal: 'run', sport: 'running', level: 'beginner', weeks: 6, color: C.green, big: '5K', spec: 'coach',
-    title: { ar: 'اجري أول 5 كم', en: 'Run your first 5K' }, sub: { ar: 'للمبتدئين · 3 مرات في الأسبوع', en: 'For beginners · 3 runs a week' },
+    title: { ar: 'اجرِ أول 5 كم', en: 'Run your first 5K' }, sub: { ar: 'للمبتدئين · 3 مرات في الأسبوع', en: 'For beginners · 3 runs a week' },
     steps: steps([
-      [1, 'جري ومشي بالتبادل', 'Run/walk intervals', [['اسخن بمشي سريع 5 دقايق', 'Warm up with 5 minutes of brisk walking'], ['اجري دقيقة وامشي دقيقتين، كرر 8 مرات', 'Run 1 min, walk 2 min, repeat 8 times'], ['3 مرات في الأسبوع بينها يوم راحة', '3 sessions with a rest day between']]],
-      [2, 'نزود الجري', 'Longer run intervals', [['اجري دقيقتين وامشي دقيقتين، كرر 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تقدر تتكلم فيها', 'Keep a pace where you can still talk']]],
-      [3, 'أربع دقايق جري', 'Four-minute runs', [['اجري 4 دقايق وامشي دقيقتين، كرر 4 مرات', 'Run 4 min, walk 2 min, repeat 4 times'], ['اشرب مياه قبل وبعد الجري', 'Drink water before and after']]],
-      [4, 'ست دقايق جري', 'Six-minute runs', [['اجري 6 دقايق وامشي دقيقتين، كرر 3 مرات', 'Run 6 min, walk 2 min, repeat 3 times'], ['اهتم بحذاء مريح وخطوات قصيرة', 'Wear comfortable shoes and keep strides short']]],
-      [5, 'عشر دقايق جري', 'Ten-minute runs', [['اجري 10 دقايق وامشي دقيقتين، كرر مرتين', 'Run 10 min, walk 2 min, repeat twice'], ['جري واحد أطول: 15 دقيقة متواصلة', 'One longer run: 15 minutes continuous']]],
-      [6, 'جاهز لـ 5 كم', 'Ready for 5K', [['جريتين من 20 إلى 25 دقيقة متواصلة', 'Two runs of 20 to 25 continuous minutes'], ['الجري الأخير: جرب 5 كم بالسرعة اللي تناسبك', 'Final run: try 5 km at your own comfortable pace']]]
+      [1, 'جري ومشي بالتبادل', 'Run/walk intervals', [['سخّن بمشي سريع 5 دقائق', 'Warm up with 5 minutes of brisk walking'], ['اجرِ دقيقة وامشِ دقيقتين، وكرر ذلك 8 مرات', 'Run 1 min, walk 2 min, repeat 8 times'], ['3 مرات في الأسبوع بينها يوم راحة', '3 sessions with a rest day between']]],
+      [2, 'نزود الجري', 'Longer run intervals', [['اجرِ دقيقتين وامشِ دقيقتين، وكرر ذلك 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تقدر تتكلم فيها', 'Keep a pace where you can still talk']]],
+      [3, 'أربع دقائق جري', 'Four-minute runs', [['اجرِ 4 دقائق وامشِ دقيقتين، وكرر ذلك 4 مرات', 'Run 4 min, walk 2 min, repeat 4 times'], ['اشرب مياه قبل وبعد الجري', 'Drink water before and after']]],
+      [4, 'ست دقائق جري', 'Six-minute runs', [['اجرِ 6 دقائق وامشِ دقيقتين، وكرر ذلك 3 مرات', 'Run 6 min, walk 2 min, repeat 3 times'], ['اهتم بحذاء مريح وخطوات قصيرة', 'Wear comfortable shoes and keep strides short']]],
+      [5, 'عشر دقائق جري', 'Ten-minute runs', [['اجرِ 10 دقائق وامشِ دقيقتين، وكرر ذلك مرتين', 'Run 10 min, walk 2 min, repeat twice'], ['جري واحد أطول: 15 دقيقة متواصلة', 'One longer run: 15 minutes continuous']]],
+      [6, 'جاهز لـ 5 كم', 'Ready for 5K', [['جريتين من 20 إلى 25 دقيقة متواصلة', 'Two runs of 20 to 25 continuous minutes'], ['الجري الأخير: جرّب 5 كم بالسرعة التي تناسبك', 'Final run: try 5 km at your own comfortable pace']]]
     ]) },
   { id: 'r10k', goal: 'run', sport: 'running', level: 'intermediate', weeks: 10, color: C.blue, big: '10K', spec: 'coach',
-    title: { ar: 'اجري 10 كم', en: 'Run 10K' }, sub: { ar: 'لو بتجري 5 كم بالفعل · ينتهي بسباق', en: 'If you can already run 5K · ends with a race' },
+    title: { ar: 'اجرِ 10 كم', en: 'Run 10K' }, sub: { ar: 'لو بتجري 5 كم بالفعل · ينتهي بسباق', en: 'If you can already run 5K · ends with a race' },
     steps: steps([
       [1, 'قاعدة الجري', 'Build the base', [['3 جريات سهلة: 25 إلى 30 دقيقة', '3 easy runs of 25 to 30 minutes'], ['جري طويل 6 كم في آخر الأسبوع', 'Long run of 6 km at the weekend']]],
       [2, 'زيادة خفيفة', 'Small increase', [['جريتين سهلتين و جري طويل 7 كم', 'Two easy runs and a 7 km long run'], ['تمرين قوة خفيف للرجلين مرة', 'One light leg-strength session']]],
       [3, 'أول سرعات', 'First speed work', [['4 تكرارات: 2 دقيقة أسرع وبعدها دقيقتين سهل', '4 reps: 2 min faster, 2 min easy'], ['جري طويل 8 كم', 'Long run of 8 km']]],
       [4, 'أسبوع تخفيف', 'Recovery week', [['قلل المسافة للنص تقريبًا', 'Cut distance by about half'], ['نوم كفاية وإطالات خفيفة', 'Sleep well and stretch gently']]],
       [5, 'جري طويل أطول', 'Longer long run', [['جري طويل 9 كم', 'Long run of 9 km'], ['جريتين سهلتين 30 دقيقة', 'Two easy 30-minute runs']]],
-      [6, 'سرعة وتحمل', 'Speed and endurance', [['5 تكرارات: 3 دقايق سرعة متوسطة', '5 reps: 3 min at moderate speed'], ['جري طويل 10 كم', 'Long run of 10 km']]],
+      [6, 'سرعة وتحمل', 'Speed and endurance', [['5 تكرارات: 3 دقائق بسرعة متوسطة', '5 reps: 3 min at moderate speed'], ['جري طويل 10 كم', 'Long run of 10 km']]],
       [7, 'سرعة السباق', 'Race pace', [['20 دقيقة بسرعة السباق المتوقعة', '20 minutes at expected race pace'], ['جري سهل ومريح الباقي', 'Easy runs for the rest']]],
       [8, 'أقوى أسبوع', 'Peak week', [['جري طويل 10 كم بهدوء', 'Easy 10 km long run'], ['تدريب سرعة خفيف مرة', 'One light speed session']]],
       [9, 'تخفيف قبل السباق', 'Taper', [['قلل الحجم 30% وحافظ على الراحة', 'Reduce volume by 30% and rest well'], ['جهز الحذاء والملابس', 'Prepare shoes and clothes']]],
       [10, 'يوم السباق', 'Race week', [['جريتين قصيرتين سهلتين', 'Two short easy runs'], ['السباق: ابدأ بهدوء وزود في النص الثاني', 'Race: start easy and push in the second half']]]
     ]) },
   { id: 'r21k', goal: 'run', sport: 'marathon', level: 'advanced', weeks: 12, color: C.purple, big: '21K', spec: 'coach',
-    title: { ar: 'اجري نصف ماراثون', en: 'Run a half marathon' }, sub: { ar: 'لو بتجري 10 كم · 12 أسبوع', en: 'If you can run 10K · 12 weeks' },
+    title: { ar: 'اجرِ نصف ماراثون', en: 'Run a half marathon' }, sub: { ar: 'لو بتجري 10 كم · 12 أسبوع', en: 'If you can run 10K · 12 weeks' },
     steps: steps([
       [1, 'تثبيت الأساس', 'Settle the base', [['3 جريات سهلة، جري طويل 10 كم', '3 easy runs, long run 10 km']]],
       [2, 'زيادة تدريجية', 'Gradual build', [['جري طويل 12 كم', 'Long run 12 km'], ['جري سرعة خفيف مرة', 'One light tempo run']]],
       [3, 'تمرين عتبة', 'Threshold work', [['20 دقيقة بسرعة قوية ومريحة', '20 min at comfortably hard pace'], ['جري طويل 13 كم', 'Long run 13 km']]],
       [4, 'أسبوع تخفيف', 'Recovery week', [['قلل المسافة الكلية 30%', 'Cut total distance by 30%']]],
       [5, 'جري طويل 15 كم', 'Long run 15 km', [['اشرب وكل أثناء الجري الطويل', 'Practice fuelling and drinking on long runs']]],
-      [6, 'تكرارات تحمل', 'Endurance reps', [['3 × 8 دقايق بسرعة السباق', '3 x 8 min at race pace'], ['جري طويل 16 كم', 'Long run 16 km']]],
+      [6, 'تكرارات تحمل', 'Endurance reps', [['3 × 8 دقائق بسرعة السباق', '3 x 8 min at race pace'], ['جري طويل 16 كم', 'Long run 16 km']]],
       [7, 'أسبوع تخفيف', 'Recovery week', [['راحة وإطالات ونوم', 'Rest, stretching and sleep']]],
       [8, 'جري طويل 18 كم', 'Long run 18 km', [['بسرعة سهلة وثابتة', 'At steady easy pace']]],
       [9, 'جري سرعة السباق', 'Race-pace long run', [['10 كم من الجري الطويل بسرعة السباق', '10 km of the long run at race pace']]],
@@ -120,7 +120,7 @@ export const JOURNEYS = [
       [2, 'انطلاق', 'Acceleration', [['6 انطلاقات 30 متر مع راحة كاملة', '6 starts of 30 m with full rest'], ['تمرين قوة: سكوات وقفز', 'Strength: squats and jumps']]],
       [3, 'سرعة قصوى', 'Top speed', [['4 جريات 40 متر بجهد 95%', '4 runs of 40 m at 95% effort']]],
       [4, 'تخفيف', 'Recovery week', [['حجم أقل وإطالات وفوم رولر', 'Lower volume, stretching and foam rolling']]],
-      [5, 'تحمل السرعة', 'Speed endurance', [['3 جريات 80 متر مع راحة 4 دقايق', '3 runs of 80 m with 4 min rest']]],
+      [5, 'تحمل السرعة', 'Speed endurance', [['3 جريات لمسافة 80 مترًا مع راحة 4 دقائق', '3 runs of 80 m with 4 min rest']]],
       [6, 'اختبار', 'Test', [['اختبار 60 متر وسجل الزمن', 'Test a 60 m sprint and record the time']]]
     ]) },
   /* ------------------------------ قوة وبناء ------------------------------ */
@@ -147,7 +147,7 @@ export const JOURNEYS = [
   { id: 'home6', goal: 'fitness', sport: 'calisthenics', level: 'beginner', weeks: 6, color: C.teal, big: 'HOME', spec: 'coach', plan: { goal: 'fitness', days: 3, equip: 'home' },
     title: { ar: 'تمرين في البيت', en: 'Home workout' }, sub: { ar: 'من غير أجهزة · 6 أسابيع', en: 'No equipment · 6 weeks' },
     steps: steps([
-      [1, 'أساسيات', 'Basics', [['ضغط (على الركبة لو محتاج) وسكوات ولانجز', 'Push-ups (on knees if needed), squats and lunges'], ['3 أيام أسبوعيًا', '3 days a week']]],
+      [1, 'أساسيات', 'Basics', [['ضغط (على الركبتين إن احتجت) وسكوات ولانجز', 'Push-ups (on knees if needed), squats and lunges'], ['3 أيام أسبوعيًا', '3 days a week']]],
       [2, 'عدد أكتر', 'More reps', [['زود 2 تكرار في كل تمرين', 'Add 2 reps to each exercise']]],
       [3, 'ثبات الجسم', 'Core control', [['أضف بلانك وجسر الجلوتس', 'Add plank and glute bridge']]],
       [4, 'دوائر', 'Circuits', [['3 دوائر من 5 تمارين بدون راحة طويلة', '3 circuits of 5 exercises with short rest']]],
@@ -169,7 +169,7 @@ export const JOURNEYS = [
   { id: 'fatloss8', goal: 'fat', sport: 'general', level: 'beginner', weeks: 8, color: C.teal, big: '5kg', spec: 'nutritionist', plan: { goal: 'fat', days: 4 }, program: 'cut_light',
     title: { ar: 'اخسّ دهون بأمان', en: 'Lose fat safely' }, sub: { ar: 'تمرين + أكل · 8 أسابيع', en: 'Training + food · 8 weeks' },
     steps: steps([
-      [1, 'ابدأ بعجز بسيط', 'Start with a small deficit', [['اتبع خطة أكل بعجز هادي', 'Follow a gentle-deficit eating plan'], ['مشي 8 آلاف خطوة يوميًا', '8,000 steps a day']]],
+      [1, 'ابدأ بعجز بسيط', 'Start with a small deficit', [['اتبع خطة طعام بعجز معتدل في السعرات', 'Follow a gentle-deficit eating plan'], ['مشي 8 آلاف خطوة يوميًا', '8,000 steps a day']]],
       [2, 'بروتين وتمرين قوة', 'Protein and strength', [['3 أيام قوة لحماية العضل', '3 strength days to protect muscle'], ['شرب مياه كفاية', 'Drink enough water']]],
       [3, 'ثبّت الروتين', 'Hold the routine', [['وزّن نفسك مرة أسبوعيًا بنفس الظروف', 'Weigh yourself weekly under the same conditions']]],
       [4, 'مراجعة', 'Review', [['قس الخصر وقارن الصور', 'Measure waist and compare photos']]],
@@ -219,14 +219,14 @@ export const JOURNEYS = [
       [3, 'الهوك والدفاع', 'Hook and defense', [['ضيف الهوك وحركة الرأس', 'Add hook and head movement']]],
       [4, 'كومبو', 'Combinations', [['5 جولات كومبو على الكيس', '5 bag rounds of combos']]],
       [5, 'لياقة', 'Conditioning', [['نط الحبل 5 جولات', 'Skipping rope, 5 rounds']]],
-      [6, 'جولات كاملة', 'Full rounds', [['6 جولات 3 دقايق على الكيس', '6 x 3-min bag rounds']]]
+      [6, 'جولات كاملة', 'Full rounds', [['6 جولات مدة كل منها 3 دقائق على الكيس', '6 x 3-min bag rounds']]]
     ]) },
   { id: 'cf6', goal: 'performance', sport: 'crossfit', level: 'beginner', weeks: 6, color: C.purple, big: 'CF', spec: 'coach',
     title: { ar: 'مقدمة كروسفت', en: 'CrossFit intro' }, sub: { ar: 'حركات أساسية بأمان · 6 أسابيع', en: 'Fundamental movements safely · 6 weeks' },
     steps: steps([
       [1, 'حركات الجسم', 'Bodyweight movements', [['سكوات وضغط وسحب بالشريط', 'Squats, push-ups and banded pulls']]],
       [2, 'تحميل خفيف', 'Light loading', [['ديدليفت وبرس بأوزان خفيفة جدًا', 'Deadlift and press with very light loads']]],
-      [3, 'دوائر قصيرة', 'Short circuits', [['AMRAP 8 دقايق', '8-minute AMRAP']]],
+      [3, 'دوائر قصيرة', 'Short circuits', [['AMRAP لمدة 8 دقائق', '8-minute AMRAP']]],
       [4, 'تخفيف', 'Recovery week', [['حجم أقل وتحرك مرن', 'Lower volume and mobility']]],
       [5, 'نفس أطول', 'More capacity', [['AMRAP 12 دقيقة', '12-minute AMRAP']]],
       [6, 'اختبار', 'Benchmark', [['اختبر دورة وقارنها بالأسبوع الثالث', 'Repeat a circuit and compare to week 3']]]
@@ -234,17 +234,17 @@ export const JOURNEYS = [
   { id: 'yoga30', goal: 'fitness', sport: 'yoga', level: 'beginner', weeks: 4, color: C.teal, big: '30', spec: 'coach',
     title: { ar: 'يوجا 30 يوم', en: '30 days of yoga' }, sub: { ar: 'مرونة وهدوء · 4 أسابيع', en: 'Flexibility and calm · 4 weeks' },
     steps: steps([
-      [1, 'تنفس وإطالة', 'Breath and stretch', [['10 دقايق يوميًا', '10 minutes daily']]],
+      [1, 'تنفس وإطالة', 'Breath and stretch', [['10 دقائق يوميًا', '10 minutes daily']]],
       [2, 'وضعيات أساسية', 'Foundational poses', [['15 دقيقة، وضعيات الوقوف', '15 minutes of standing poses']]],
       [3, 'توازن وثبات', 'Balance and core', [['20 دقيقة مع توازن', '20 minutes including balance']]],
       [4, 'روتين كامل', 'Full routine', [['30 دقيقة روتين كامل', 'A full 30-minute routine']]]
     ]) },
   /* ------------------------------ تأهيل (مراحل عامة) ------------------------------ */
   { id: 'rehab_knee', goal: 'rehab', injury: 'knee', level: 'beginner', weeks: 12, color: C.purple, big: 'KNEE', spec: 'rehab', note: REHAB_NOTE,
-    title: { ar: 'ارجع بعد وجع الركبة', en: 'Return after knee pain' }, sub: { ar: 'مع متخصص التأهيل · مراحل عامة', en: 'With a rehab specialist · general phases' },
+    title: { ar: 'العودة بعد ألم الركبة', en: 'Return after knee pain' }, sub: { ar: 'مع متخصص التأهيل · مراحل عامة', en: 'With a rehab specialist · general phases' },
     steps: steps([
-      [1, 'تهدئة وحماية', 'Calm and protect', [['قلل الأنشطة اللي بتزود الوجع', 'Reduce activities that increase pain'], ['حركة خفيفة بدون وجع', 'Gentle pain-free movement']]],
-      [2, 'مدى الحركة', 'Range of motion', [['ثني ومد الركبة بدون وجع', 'Pain-free bending and straightening']]],
+      [1, 'تهدئة وحماية', 'Calm and protect', [['قلّل الأنشطة التي تزيد الألم', 'Reduce activities that increase pain'], ['حركة خفيفة دون ألم', 'Gentle pain-free movement']]],
+      [2, 'مدى الحركة', 'Range of motion', [['ثني الركبة ومدّها دون ألم', 'Pain-free bending and straightening']]],
       [3, 'تنشيط العضلات', 'Muscle activation', [['شد الفخذ الأمامي ورفع الساق مستقيمة', 'Quad sets and straight-leg raises']]],
       [4, 'تقوية أولية', 'Early strengthening', [['جسر الجلوتس وجلسة حائط خفيفة', 'Glute bridges and light wall sits']]],
       [6, 'تقوية', 'Strengthening', [['سكوات جزئي وخطوة على سلمة', 'Partial squats and step-ups']]],
@@ -253,7 +253,7 @@ export const JOURNEYS = [
       [12, 'العودة للرياضة', 'Return to sport', [['حدّد مع متخصصك معايير العودة للملعب', 'Agree return-to-sport criteria with your specialist']]]
     ]) },
   { id: 'rehab_shoulder', goal: 'rehab', injury: 'shoulder', level: 'beginner', weeks: 8, color: C.purple, big: 'SHLD', spec: 'rehab', note: REHAB_NOTE,
-    title: { ar: 'ارجع بعد وجع الكتف', en: 'Return after shoulder pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
+    title: { ar: 'العودة بعد ألم الكتف', en: 'Return after shoulder pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
     steps: steps([
       [1, 'تهدئة', 'Calm', [['تجنب الحركات فوق الراس المؤلمة', 'Avoid painful overhead movement'], ['حركة البندول الخفيفة', 'Gentle pendulum swings']]],
       [2, 'حركة سلبية', 'Gentle range', [['رفع الذراع بمساعدة الذراع الثانية', 'Assisted arm raises with the other arm']]],
@@ -263,7 +263,7 @@ export const JOURNEYS = [
       [8, 'عودة تدريجية', 'Gradual return', [['ارجع للتمرين بحمل أقل وزود تدريجيًا', 'Return with lighter loads and progress slowly']]]
     ]) },
   { id: 'rehab_back', goal: 'rehab', injury: 'low_back', level: 'beginner', weeks: 6, color: C.purple, big: 'BACK', spec: 'rehab', note: REHAB_NOTE,
-    title: { ar: 'ارجع بعد وجع أسفل الظهر', en: 'Return after lower back pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
+    title: { ar: 'العودة بعد ألم أسفل الظهر', en: 'Return after lower back pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
     steps: steps([
       [1, 'حركة خفيفة', 'Keep gently moving', [['مشي قصير متكرر', 'Short frequent walks'], ['تجنب الراحة الطويلة جدًا', 'Avoid long bed rest']]],
       [2, 'مرونة', 'Mobility', [['حركة الحوض وقطة جمل', 'Pelvic tilts and cat-camel']]],
@@ -280,19 +280,19 @@ export const JOURNEYS = [
       [3, 'تقوية', 'Strength', [['رفع الكعب وشريط المقاومة', 'Calf raises and band resistance']]],
       [4, 'توازن', 'Balance', [['وقفة على رجل واحدة 30 ثانية', 'Single-leg stance for 30 seconds']]],
       [5, 'حركة جانبية', 'Side-to-side', [['خطوات جانبية بالشريط', 'Banded side steps']]],
-      [6, 'عودة', 'Return', [['جري خفيف على سطح مستوي لو مفيش وجع', 'Easy jogging on flat ground if pain-free']]]
+      [6, 'عودة', 'Return', [['جري خفيف على سطح مستوٍ إن لم يكن هناك ألم', 'Easy jogging on flat ground if pain-free']]]
     ]) },
   { id: 'rehab_neck', goal: 'rehab', injury: 'neck', level: 'beginner', weeks: 4, color: C.purple, big: 'NECK', spec: 'rehab', note: REHAB_NOTE,
-    title: { ar: 'الرقبة والوضعية', en: 'Neck and posture' }, sub: { ar: 'لمن يقعد كتير · 4 أسابيع', en: 'For long sitting hours · 4 weeks' },
+    title: { ar: 'الرقبة والوضعية', en: 'Neck and posture' }, sub: { ar: 'لمن يجلس كثيرًا · 4 أسابيع', en: 'For long sitting hours · 4 weeks' },
     steps: steps([
       [1, 'وعي بالوضعية', 'Posture awareness', [['كل ساعة قوم وحرك رقبتك وكتفك', 'Every hour stand and move neck and shoulders']]],
       [2, 'إطالة', 'Stretching', [['إطالة الرقبة والصدر', 'Neck and chest stretches']]],
       [3, 'تقوية', 'Strengthening', [['سحب الذقن للخلف وتجديف بالشريط', 'Chin tucks and band rows']]],
-      [4, 'عادة يومية', 'Daily habit', [['روتين 5 دقايق يوميًا', 'A 5-minute daily routine']]]
+      [4, 'عادة يومية', 'Daily habit', [['روتين 5 دقائق يوميًا', 'A 5-minute daily routine']]]
     ]) },
   /* ------------------------------ نظام أكل ------------------------------ */
   { id: 'diet_cut', goal: 'nutrition', diet: 'cut', level: 'beginner', weeks: 4, color: C.teal, big: 'CUT', spec: 'nutritionist', program: 'cut_light',
-    title: { ar: 'تنشيف هادي', en: 'Gentle cutting' }, sub: { ar: 'أكل مصري عادي · 4 أسابيع', en: 'Everyday Egyptian food · 4 weeks' },
+    title: { ar: 'تنشيف معتدل', en: 'Gentle cutting' }, sub: { ar: 'أكل مصري عادي · 4 أسابيع', en: 'Everyday Egyptian food · 4 weeks' },
     steps: steps([
       [1, 'ابدأ الخطة', 'Start the plan', [['اتبع خطة الأكل وسجل وجباتك', 'Follow the plan and log meals']]],
       [2, 'بروتين', 'Protein', [['بروتين في كل وجبة رئيسية', 'Protein in every main meal']]],
@@ -300,7 +300,7 @@ export const JOURNEYS = [
       [4, 'ثبات', 'Consistency', [['حافظ على العادات وخطط للشهر الجاي', 'Keep the habits and plan next month']]]
     ]) },
   { id: 'diet_bulk', goal: 'nutrition', diet: 'bulk', level: 'beginner', weeks: 8, color: C.brown, big: 'BULK', spec: 'nutritionist', program: 'bulk',
-    title: { ar: 'تضخيم نضيف', en: 'Lean bulking' }, sub: { ar: 'زيادة وزن تدريجية · 8 أسابيع', en: 'Gradual weight gain · 8 weeks' },
+    title: { ar: 'تضخيم نظيف', en: 'Lean bulking' }, sub: { ar: 'زيادة وزن تدريجية · 8 أسابيع', en: 'Gradual weight gain · 8 weeks' },
     steps: steps([
       [1, 'فائض بسيط', 'Small surplus', [['اتبع خطة التضخيم وسجل الأكل', 'Follow the bulking plan and log meals']]],
       [3, 'قياس', 'Check', [['وزن أسبوعي، زيادة 0.25 إلى 0.5 كجم', 'Weekly weight, gain 0.25 to 0.5 kg']]],
@@ -324,9 +324,9 @@ export const JOURNEYS = [
       [4, 'ثبات', 'Consistency', [['حافظ على الروتين', 'Keep the routine']]]
     ]) },
   { id: 'diet_ramadan', goal: 'nutrition', diet: 'ramadan', level: 'beginner', weeks: 4, color: C.gold, big: 'RMD', spec: 'nutritionist', program: 'ramadan',
-    title: { ar: 'تغذية وتمرين في رمضان', en: 'Ramadan nutrition and training' }, sub: { ar: 'فطار وسحور وتمرين خفيف', en: 'Iftar, suhoor and light training' },
+    title: { ar: 'تغذية وتمرين في رمضان', en: 'Ramadan nutrition and training' }, sub: { ar: 'إفطار وسحور وتمرين خفيف', en: 'Iftar, suhoor and light training' },
     steps: steps([
-      [1, 'فطار متوازن', 'Balanced iftar', [['ابدأ بتمر ومياه ثم وجبة متوازنة', 'Start with dates and water then a balanced meal']]],
+      [1, 'إفطار متوازن', 'Balanced iftar', [['ابدأ بتمر ومياه ثم وجبة متوازنة', 'Start with dates and water then a balanced meal']]],
       [2, 'سحور', 'Suhoor', [['بروتين وكارب بطيء وسوائل', 'Protein, slow carbs and fluids']]],
       [3, 'تمرين خفيف', 'Light training', [['تمرين بعد الفطار بساعة تقريبًا', 'Train about an hour after iftar']]],
       [4, 'نوم', 'Sleep', [['حاول تنام 7 ساعات مقسمة', 'Aim for 7 hours of sleep, split if needed']]]

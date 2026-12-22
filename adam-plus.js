@@ -150,9 +150,9 @@ async function loadState() {
 
 /* ---------------------------------------------------------------- الإطار */
 const TABS = [
-  ['me', 'ملفي', 'My profile'], ['journeys', 'الرحلات', 'Journeys'], ['events', 'الطلعات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
-  ['chal', 'تحديات', 'Challenges'], ['plan', 'خطتي', 'My plan'], ['lib', 'المكتبة', 'Library'], ['food', 'أكلي', 'My food'],
-  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'محطات وجروب', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'أغاني', 'Music'], ['rehab', 'تأهيلي', 'My rehab'],
+  ['me', 'ملفي', 'My profile'], ['journeys', 'الرحلات', 'Journeys'], ['events', 'الفعاليات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
+  ['chal', 'تحديات', 'Challenges'], ['plan', 'خطتي', 'My plan'], ['lib', 'المكتبة', 'Library'], ['food', 'طعامي', 'My food'],
+  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'موسيقى', 'Music'], ['rehab', 'تأهيلي', 'My rehab'],
   ['biomech', 'ميكانيكا', 'Mechanics'], ['search', 'بحث', 'Search']
 ];
 let curTab = 'journeys';
@@ -258,7 +258,7 @@ function viewJourneys(body) {
   const facets = [['all', L('الكل', 'All')], ['goal', L('هدف', 'Goal')], ['sport', L('رياضة', 'Sport')], ['injury', L('إصابة', 'Injury')], ['diet', L('نظام أكل', 'Diet')]];
   let h = '';
   if (active) h += activeJourneyBlock(plus.journey, active);
-  h += '<div class="ap-goalbox"><input id="ap-goal" type="text" maxlength="80" placeholder="' + esc(L('اكتب هدفك: اجري 10 كم، ابني عضل، ارجع بعد إصابة...', 'Type your goal: run 10K, build muscle, return after injury...')) + '" value="' + esc(plus.goal || '') + '"><button type="button" id="ap-goal-go">' + esc(L('اقترح', 'Suggest')) + '</button></div><div id="ap-goal-res"></div>';
+  h += '<div class="ap-goalbox"><input id="ap-goal" type="text" maxlength="80" placeholder="' + esc(L('اكتب هدفك: اجرِ 10 كم، ابنِ عضلات، عُد بعد إصابة...', 'Type your goal: run 10K, build muscle, return after injury...')) + '" value="' + esc(plus.goal || '') + '"><button type="button" id="ap-goal-go">' + esc(L('اقترح', 'Suggest')) + '</button></div><div id="ap-goal-res"></div>';
   h += chips(facets, sub.facet || 'all', 'facet');
   const f = sub.facet || 'all';
   if (f === 'goal') h += chips(GOALS.map((g) => [g[0], L(g[1], g[2])]), sub.val, 'val');
@@ -369,7 +369,7 @@ function evCard(ev) {
 async function viewEvents(body) {
   if (sub.evForm) return viewEventForm(body);
   if (sub.evOpen) return viewEventDetail(body);
-  body.innerHTML = '<div class="ap-load">' + esc(L('جاري تحميل الطلعات...', 'Loading events...')) + '</div>';
+  body.innerHTML = '<div class="ap-load">' + esc(L('جارٍ تحميل الفعاليات...', 'Loading events...')) + '</div>';
   let err = false;
   /* القائمة تُحفظ لنفس الحساب فقط، والخطأ لا يُحفظ: كان الخطأ يبقى بعد تسجيل الدخول فلا تظهر الطلعات أبدًا */
   if (evCache && evCacheFor !== EMAIL) evCache = null;
@@ -378,12 +378,12 @@ async function viewEvents(body) {
   const today = stamp();
   const f = sub.evf || { type: '', gov: '', sport: '' };
   const list = evList.filter((e) => e.date && e.date >= today && (!f.type || e.type === f.type) && (!f.gov || e.gov === f.gov) && (!f.sport || e.sport === f.sport)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-  let h = '<div class="ap-row"><b>' + esc(L('اصعد مع الناس', 'Go out with people')) + '</b><button type="button" class="ap-btn small" id="ap-newev">+ ' + esc(L('نظّم طلعة', 'Organise')) + '</button></div>';
+  let h = '<div class="ap-row"><b>' + esc(L('شارك الناس نشاطك', 'Go out with people')) + '</b><button type="button" class="ap-btn small" id="ap-newev">+ ' + esc(L('نظّم فعالية', 'Organise')) + '</button></div>';
   h += chips([['', L('الكل', 'All')]].concat(EVENT_TYPES.map((t) => [t[0], L(t[1], t[2])])), f.type, 'evtype');
   h += '<div class="ap-two"><select id="ap-evgov" class="ap-select">' + govOptions(f.gov, true) + '</select><select id="ap-evsport" class="ap-select">' + sportOptions(f.sport, true) + '</select></div>';
-  if (err && !EMAIL) h += '<div class="ap-warn">' + esc(L('سجّل حسابك مجانًا لتشاهد الطلعات القريبة منك وتنضم إليها.', 'Sign up for free to see events near you and join them.')) + '</div>';
-  else if (err) h += '<div class="ap-warn">' + esc(L('تعذّر تحميل الطلعات الآن. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.', 'Could not load events right now. Check your connection and try again.')) + ' <button type="button" class="ap-btn small" id="ap-evretry">' + esc(L('حاول مرة أخرى', 'Try again')) + '</button></div>';
-  h += list.length ? '<div class="ap-list">' + list.map(evCard).join('') + '</div>' : '<div class="ap-empty"><p>' + esc(L('لا توجد طلعات قادمة بهذه الفلاتر. كن أول من ينظّم!', 'No upcoming events for these filters. Be the first to organise one!')) + '</p></div>';
+  if (err && !EMAIL) h += '<div class="ap-warn">' + esc(L('سجّل حسابك مجانًا لتشاهد الفعاليات القريبة منك وتنضم إليها.', 'Sign up for free to see events near you and join them.')) + '</div>';
+  else if (err) h += '<div class="ap-warn">' + esc(L('تعذّر تحميل الفعاليات الآن. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.', 'Could not load events right now. Check your connection and try again.')) + ' <button type="button" class="ap-btn small" id="ap-evretry">' + esc(L('حاول مرة أخرى', 'Try again')) + '</button></div>';
+  h += list.length ? '<div class="ap-list">' + list.map(evCard).join('') + '</div>' : '<div class="ap-empty"><p>' + esc(L('لا توجد فعاليات قادمة بهذه الفلاتر. كن أول من ينظّم فعالية!', 'No upcoming events for these filters. Be the first to organise one!')) + '</p></div>';
   body.innerHTML = h;
   $('#ap-newev', body).addEventListener('click', () => { sub.evForm = true; draw(); });
   const evRetry = $('#ap-evretry', body);
@@ -395,7 +395,7 @@ async function viewEvents(body) {
 }
 function viewEventForm(body) {
   const d = sub.evDraft || {};
-  let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(L('نظّم طلعة', 'Organise an event')) + '</b></div><div class="ap-card ap-form">';
+  let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(L('نظّم فعالية', 'Organise an event')) + '</b></div><div class="ap-card ap-form">';
   h += '<label>' + esc(L('العنوان', 'Title')) + '<input id="ef-title" maxlength="80" value="' + esc(d.title || '') + '"></label>';
   h += '<label>' + esc(L('النوع', 'Type')) + '<select id="ef-type">' + EVENT_TYPES.map((t) => '<option value="' + t[0] + '"' + (d.type === t[0] ? ' selected' : '') + '>' + esc(L(t[1], t[2])) + '</option>').join('') + '</select></label>';
   h += '<label>' + esc(L('الرياضة', 'Sport')) + '<select id="ef-sport">' + sportOptions(d.sport, false) + '</select></label>';
@@ -403,7 +403,7 @@ function viewEventForm(body) {
   h += '<label>' + esc(L('المكان', 'Place')) + '<input id="ef-place" maxlength="100" value="' + esc(d.place || '') + '"></label>';
   h += '<div class="ap-two"><label>' + esc(L('التاريخ', 'Date')) + '<input id="ef-date" type="date" min="' + stamp() + '" value="' + esc(d.date || '') + '"></label><label>' + esc(L('الساعة', 'Time')) + '<input id="ef-time" type="time" value="' + esc(d.time || '') + '"></label></div>';
   h += '<label>' + esc(L('تفاصيل (اختياري)', 'Details (optional)')) + '<textarea id="ef-desc" rows="3" maxlength="400">' + esc(d.desc || '') + '</textarea></label>';
-  h += '<button type="button" class="ap-btn" id="ef-save">' + esc(L('انشر الطلعة', 'Publish')) + '</button><p class="ap-note">' + esc(L('تظهر الطلعة لكل مستخدمي ADAM. لا تكتب بيانات شخصية حساسة.', 'The event is visible to all ADAM users. Do not post sensitive personal data.')) + '</p></div>';
+  h += '<button type="button" class="ap-btn" id="ef-save">' + esc(L('انشر الفعالية', 'Publish')) + '</button><p class="ap-note">' + esc(L('تظهر الفعالية لكل مستخدمي ADAM. لا تكتب بيانات شخصية حساسة.', 'The event is visible to all ADAM users. Do not post sensitive personal data.')) + '</p></div>';
   body.innerHTML = h;
   $('#ap-back', body).addEventListener('click', () => { sub.evForm = false; draw(); });
   $('#ef-save', body).addEventListener('click', async () => {
@@ -412,8 +412,8 @@ function viewEventForm(body) {
     if (!ev.title || !ev.date || !ev.gov) { toast(L('اكتب العنوان والتاريخ واختر المحافظة', 'Enter a title, date and governorate')); return; }
     if (!EMAIL) { toast(L('سجّل دخول الأول', 'Please sign in first')); return; }
     ev.organizerEmail = EMAIL; ev.organizerName = (plus.name || EMAIL.split('@')[0]); ev.createdAt = new Date().toISOString();
-    try { ev.id = await fb().createEvent(ev); try { await fb().join(ev.id, EMAIL, ev.organizerName); ev.joinCount = 1; } catch (e) { ev.joinCount = 0; } evCache = (evCache || []).concat([ev]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; toast(L('اتنشرت الطلعة', 'Event published')); draw(); }
-    catch (e) { toast(L('تعذّر نشر الطلعة. الصلاحيات غير مفعّلة بعد.', 'Could not publish. Permissions are not enabled yet.')); }
+    try { ev.id = await fb().createEvent(ev); try { await fb().join(ev.id, EMAIL, ev.organizerName); ev.joinCount = 1; } catch (e) { ev.joinCount = 0; } evCache = (evCache || []).concat([ev]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; toast(L('نُشرت الفعالية', 'Event published')); draw(); }
+    catch (e) { toast(L('تعذّر نشر الفعالية الآن. حاول مرة أخرى بعد قليل.', 'Could not publish. Permissions are not enabled yet.')); }
   });
 }
 async function viewEventDetail(body) {
@@ -427,7 +427,7 @@ async function viewEventDetail(body) {
   h += '<div class="ap-hero" style="background:linear-gradient(150deg,' + (EV_COL[ev.type] || EV_COL.other) + ',#0a1013 85%)"><span class="ap-big">' + esc(String((ev.date || '').slice(8, 10))) + '</span><em class="ap-tag">' + esc(typeName(ev.type)) + '</em><h2>' + esc(ev.title) + '</h2><p>' + esc(fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + '</p><div class="ap-meta"><i>' + esc(govName(ev.gov)) + '</i>' + (ev.place ? '<i>' + esc(ev.place) + '</i>' : '') + (ev.sport && SPORT_BY_ID[ev.sport] ? '<i>' + esc(nameOf(SPORT_BY_ID[ev.sport])) + '</i>' : '') + '</div></div>';
   if (ev.desc) h += '<div class="ap-card"><p class="ap-p">' + esc(ev.desc) + '</p></div>';
   h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('المشتركين', 'Joined')) + '</b><span>' + joined.length + '</span></div><small class="mu">' + esc(L('المنظّم: ', 'Organiser: ') + (ev.organizerName || '')) + '</small></div>';
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-join">' + esc(me ? L('الغي الانضمام', 'Leave') : L('انضم', 'Join')) + '</button><button type="button" class="ap-btn ghost" id="ap-share">' + esc(L('شارك', 'Share')) + '</button>' + (mine ? '<button type="button" class="ap-btn danger" id="ap-del">' + esc(L('احذف الطلعة', 'Delete')) + '</button>' : '') + '</div>';
+  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-join">' + esc(me ? L('الغي الانضمام', 'Leave') : L('انضم', 'Join')) + '</button><button type="button" class="ap-btn ghost" id="ap-share">' + esc(L('شارك', 'Share')) + '</button>' + (mine ? '<button type="button" class="ap-btn danger" id="ap-del">' + esc(L('احذف الفعالية', 'Delete')) + '</button>' : '') + '</div>';
   body.innerHTML = h;
   $('#ap-back', body).addEventListener('click', () => { sub.evOpen = ''; draw(); });
   $('#ap-join', body).addEventListener('click', async () => {
@@ -439,7 +439,7 @@ async function viewEventDetail(body) {
     const text = ev.title + ' — ' + fmtDate(ev.date) + (ev.time ? ' ' + ev.time : '') + (ev.place ? ' — ' + ev.place : '') + ' (ADAM)';
     try { if (navigator.share) await navigator.share({ title: ev.title, text: text, url: location.origin }); else { await navigator.clipboard.writeText(text + ' ' + location.origin); toast(L('اتنسخ الرابط', 'Copied')); } } catch (e) { /* ألغى */ }
   });
-  const del = $('#ap-del', body); if (del) del.addEventListener('click', async () => { if (!window.confirm(L('تمسح الطلعة؟', 'Delete this event?'))) return; try { await fb().deleteEvent(ev.id); evCache = (evCache || []).filter((x) => x.id !== ev.id); sub.evOpen = ''; draw(); } catch (e) { toast(L('تعذّر الحذف', 'Could not delete')); } });
+  const del = $('#ap-del', body); if (del) del.addEventListener('click', async () => { if (!window.confirm(L('هل تحذف هذه الفعالية؟', 'Delete this event?'))) return; try { await fb().deleteEvent(ev.id); evCache = (evCache || []).filter((x) => x.id !== ev.id); sub.evOpen = ''; draw(); } catch (e) { toast(L('تعذّر الحذف', 'Could not delete')); } });
 }
 
 /* ================================================================ سؤال اليوم */
@@ -481,7 +481,7 @@ const HABITS = [
   ['stretch', 'إطالة 10 دقائق', '10 minutes of stretching'],
   ['veg', 'خضار في وجبتين', 'Vegetables in two meals'],
   ['nosugar', 'دون سكريات ولا مشروبات غازية', 'No sweets or soft drinks'],
-  ['outside', 'مشي برّه ١٥ دقيقة', '15-minute walk outside'],
+  ['outside', 'مشي في الهواء الطلق ١٥ دقيقة', '15-minute walk outside'],
   ['screens', 'دون هاتف قبل النوم بنصف ساعة', 'No phone 30 minutes before bed'],
   ['protein', 'بروتين في كل وجبة', 'Protein at every meal']
 ];
@@ -662,7 +662,7 @@ function planTrain(el) {
   h += '<div class="ap-sec"><b>' + esc(L('أنشئ جدول تمرينك في 3 خطوات', 'Build your training in 3 steps')) + '</b></div><div class="ap-card ap-form">';
   h += '<div class="ap-q"><b>' + esc(L('1. هدفك', '1. Your goal')) + '</b>' + chips([['muscle', L('زيادة عضل', 'Build muscle')], ['fat', L('حرق دهون', 'Fat loss')], ['strength', L('قوة', 'Strength')], ['fitness', L('لياقة عامة', 'General fitness')]], d.goal, 'tg') + '</div>';
   h += '<div class="ap-q"><b>' + esc(L('2. عدد أيام التمرين', '2. Days per week')) + '</b>' + chips([2, 3, 4, 5, 6].map((n) => [n, String(n)]), d.days, 'td') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('3. المعدات', '3. Equipment')) + '</b>' + chips([['gym', L('جيم', 'Gym')], ['home', L('بيت (دمبل وشرايط)', 'Home (dumbbells, bands)')], ['bodyweight', L('وزن الجسم', 'Bodyweight')]], d.equip, 'te') + '</div>';
+  h += '<div class="ap-q"><b>' + esc(L('3. المعدات', '3. Equipment')) + '</b>' + chips([['gym', L('جيم', 'Gym')], ['home', L('المنزل (دمبل وأحزمة مطاطية)', 'Home (dumbbells, bands)')], ['bodyweight', L('وزن الجسم', 'Bodyweight')]], d.equip, 'te') + '</div>';
   h += '<button type="button" class="ap-btn" id="ap-gen">' + esc(L('جهّز لي الجدول', 'Create my schedule')) + '</button></div>';
   h += '<div class="ap-sec"><b>' + esc(L('أو اعمل تمرينك بنفسك', 'Or build your own workout')) + '</b></div><div class="ap-card"><div class="ap-note" style="margin:0 0 10px">' + esc(L('اختر الأيام وأضف التمارين التي تحبها من المكتبة، وحدّد المجموعات والتكرارات.', 'Pick your days, add exercises from the library, and set sets and reps.')) + '</div><button type="button" class="ap-btn ghost" id="ap-own">' + esc(L('ابنِ جدولي بنفسي', 'Build my own schedule')) + '</button></div>';
   el.innerHTML = h;
@@ -906,7 +906,7 @@ function guessGrams(q, f) {
 const foodToday = () => (plus.foodq[stamp()] = plus.foodq[stamp()] || []);
 function viewFood(body) {
   const tab = sub.ftab || 'log';
-  body.innerHTML = chips([['log', L('سجل أكلي', 'Food log')], ['fast', L('الصيام', 'Fasting')]], tab, 'ftab') + '<div id="ap-food-in"></div>';
+  body.innerHTML = chips([['log', L('سجل طعامي', 'Food log')], ['fast', L('الصيام', 'Fasting')]], tab, 'ftab') + '<div id="ap-food-in"></div>';
   $$('[data-ftab]', body).forEach((b) => b.addEventListener('click', () => { sub.ftab = b.dataset.ftab; draw(); }));
   const el = $('#ap-food-in', body);
   if (tab === 'fast') fastView(el); else logView(el);
@@ -1352,7 +1352,7 @@ function viewPlayer(body) {
     $('#ap-pend', body).addEventListener('click', () => { stopPlayer(); draw(); });
     return;
   }
-  body.innerHTML = '<div class="ap-player"><div class="ap-ptop"><span class="ap-pbtns"><button type="button" class="ap-chip on" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></span><span class="mu" id="ap-pcount"></span><span class="ap-pbtns"><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('أغاني', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></span></div><div id="ap-php" class="ap-php"></div><div class="ap-pimg" id="ap-pimg"></div><div class="ap-plabel" id="ap-plabel"></div><div class="ap-pname" id="ap-pname"></div><div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b></div><p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><small class="mu" id="ap-pnext"></small><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('خلّصت السيت', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطّي', 'Skip')) + '</button></div></div>';
+  body.innerHTML = '<div class="ap-player"><div class="ap-ptop"><span class="ap-pbtns"><button type="button" class="ap-chip on" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></span><span class="mu" id="ap-pcount"></span><span class="ap-pbtns"><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('موسيقى', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></span></div><div id="ap-php" class="ap-php"></div><div class="ap-pimg" id="ap-pimg"></div><div class="ap-plabel" id="ap-plabel"></div><div class="ap-pname" id="ap-pname"></div><div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b></div><p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><small class="mu" id="ap-pnext"></small><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('خلّصت السيت', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطّي', 'Skip')) + '</button></div></div>';
   paintPlayer(); updPlayer();
   $('#ap-pmin', body).addEventListener('click', minimizePlayer);
   $('#ap-pclose', body).addEventListener('click', () => { if (window.confirm(L('تنهي التمرين؟', 'End the session?'))) { stopPlayer(); draw(); } });
@@ -1448,7 +1448,7 @@ function dockRender() {
   else if (ch) ch.remove();
   if (showPill) {
     $('#apd-pp', d).textContent = PL.paused ? L('كمّل', 'Resume') : L('إيقاف', 'Pause');
-    $('#apd-mus', d).textContent = L('أغاني', 'Music'); $('#apd-mus', d).classList.toggle('on', musicOn !== 'none');
+    $('#apd-mus', d).textContent = L('موسيقى', 'Music'); $('#apd-mus', d).classList.toggle('on', musicOn !== 'none');
     $('#apd-open', d).textContent = L('فتح', 'Open');
     const fin = PL.finished; const man = !fin && PL.steps[PL.i].manual;
     $('#apd-pp', d).style.display = (fin || man) ? 'none' : ''; $('#apd-done', d).style.display = man ? '' : 'none'; $('#apd-done', d).textContent = PL.steps[PL.i] && PL.steps[PL.i].up ? L('خلّصت', 'Finished') : L('خلّصت السيت', 'Set done');
@@ -1474,7 +1474,7 @@ function viewMusic(body) {
   h += '<div class="ap-actions">' + (link ? '<button type="button" class="ap-btn" id="mu-play">' + esc(L('شغّل المشغّل', 'Open player')) + '</button>' : '') + (coach && coach !== link ? '<button type="button" class="ap-btn ghost" id="mu-coach">' + esc(L('استخدم قائمة مدربك', 'Use my coach playlist')) + '</button>' : '') + (plus.music && plus.music.link ? '<button type="button" class="ap-btn ghost danger" id="mu-clear">' + esc(L('احذف الرابط', 'Remove link')) + '</button>' : '') + '</div></div>';
   const mood = sub.mmood || 'all';
   h += '<div class="ap-sec"><b>' + esc(L('قوائم جاهزة', 'Ready playlists')) + '</b><span>' + esc(L('اضغط على قائمة لتعمل فورًا', 'tap one to play')) + '</span></div><div class="ap-card">' + chips(MUSIC_MOODS.map((m) => [m[0], L(m[1], m[2])]), mood, 'mmood');
-  h += MUSIC_LISTS.filter((x) => mood === 'all' || x.mood === mood).map((x) => '<div class="ap-row" style="margin-top:8px"><b>' + esc(L(x.ar, x.en)) + '</b><span class="mu">' + esc(x.url.indexOf('youtube') !== -1 ? 'YouTube' : 'Spotify') + '</span><button type="button" class="ap-btn small' + (link === x.url ? '' : ' ghost') + '" data-mplay="' + esc(x.id) + '">' + esc(link === x.url ? L('شغّال', 'Playing') : L('شغّل', 'Play')) + '</button></div>').join('');
+  h += MUSIC_LISTS.filter((x) => mood === 'all' || x.mood === mood).map((x) => '<div class="ap-row" style="margin-top:8px"><b>' + esc(L(x.ar, x.en)) + '</b><span class="mu">' + esc(x.url.indexOf('youtube') !== -1 ? 'YouTube' : 'Spotify') + '</span><button type="button" class="ap-btn small' + (link === x.url ? '' : ' ghost') + '" data-mplay="' + esc(x.id) + '">' + esc(link === x.url ? L('قيد التشغيل', 'Playing') : L('شغّل', 'Play')) + '</button></div>').join('');
   h += '<div class="ap-note">' + esc(L('هذه القوائم عامة من أصحابها، وقد يحذفها صاحبها أو يغيرها. إن لم تعمل قائمة فجرّب غيرها أو الصق رابطك. سبوتيفاي دون تسجيل دخول يشغّل مقاطع قصيرة.', 'These are public playlists owned by others and may change or disappear. If one does not play, try another or paste your own link. Spotify without sign-in plays short previews.')) + '</div></div>';
   h += '<div class="ap-sec"><b>' + esc(L('أحضر رابط قائمة', 'Get a playlist link')) + '</b></div><div class="ap-card"><div class="ap-chips"><a class="ap-chip" target="_blank" rel="noopener" href="https://open.spotify.com/">Spotify</a><a class="ap-chip" target="_blank" rel="noopener" href="https://music.youtube.com/">YouTube Music</a><a class="ap-chip" target="_blank" rel="noopener" href="https://play.anghami.com/">Anghami</a><a class="ap-chip" target="_blank" rel="noopener" href="https://soundcloud.com/">SoundCloud</a></div>';
   h += '<div class="ap-step"><div class="ap-wk">1</div><div class="ap-st"><span class="ap-p">' + esc(L('افتح التطبيق واختر قائمة تمرين.', 'Open the app and pick a workout playlist.')) + '</span></div></div>';
@@ -1934,10 +1934,10 @@ export async function openBio(exId) {
 
 /* ================================================================ بحث شامل */
 const GS_SEC = [
-  ['journeys', 'الرحلات', 'Journeys', 'رحلة هدف خطة journey plan'], ['events', 'الطلعات', 'Events', 'طلعة فعالية ماراثون سباق event race'], ['today', 'سؤال اليوم', 'Daily check-in', 'جاهزية نوم checkin readiness'],
+  ['journeys', 'الرحلات', 'Journeys', 'رحلة هدف خطة journey plan'], ['events', 'الفعاليات', 'Events', 'طلعة الطلعات فعالية ماراثون سباق event race'], ['today', 'سؤال اليوم', 'Daily check-in', 'جاهزية نوم checkin readiness'],
   ['chal', 'التحديات', 'Challenges', 'تحدي 30 يوم challenge'], ['plan', 'خطتي (تمرين وتغذية)', 'My plan', 'جدول تمرين برنامج plan workout'], ['lib', 'المكتبة (تمارين وقوالب وأكل)', 'Library', 'تمارين مكتبة قوالب library exercises templates'],
-  ['food', 'أكلي', 'My food', 'اكل سعرات تسجيل food calories log'], ['recipes', 'الوصفات', 'Recipes', 'وصفات اكل صحي recipe'], ['stretch', 'الإطالة', 'Stretch', 'اطاله مرونه stretching flexibility'],
-  ['circ', 'محطات وجروب', 'Circuits and group', 'محطات كروس فيت تاباتا tabata emom amrap circuit group class'], ['music', 'الأغاني', 'Music', 'موسيقى اغاني music playlist spotify'],
+  ['food', 'طعامي', 'My food', 'اكل اكلي طعام سعرات تسجيل food calories log'], ['recipes', 'الوصفات', 'Recipes', 'وصفات اكل صحي recipe'], ['stretch', 'الإطالة', 'Stretch', 'اطاله مرونه stretching flexibility'],
+  ['circ', 'المحطات والمجموعات', 'Circuits and group', 'محطات جروب مجموعات كروس فيت تاباتا tabata emom amrap circuit group class'], ['music', 'الموسيقى', 'Music', 'موسيقى اغاني music playlist spotify'],
   ['rehab', 'تأهيلي', 'My rehab', 'تاهيل الم ألم اصابه rehab pain injury'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics', 'بيوميكانيكس بيوميكانيك biomechanics مفاصل حركة'], ['me', 'ملفي وبياناتي', 'My profile', 'بيانات وزن طول ساعه بلوتوث صوت profile watch bluetooth'],
   ['anat', 'التشريح ثلاثي الأبعاد', '3D anatomy', 'عضلات عظام اربطه تشريح anatomy muscles bones'], ['medlib', 'المكتبة الطبية', 'Medical library', 'مقالات طبيه صحه medical articles'],
   ['fast', 'الصيام المتقطع', 'Fasting', 'صيام fasting intermittent'], ['nutri', 'برامج التغذية', 'Nutrition programs', 'تغذيه دايت nutrition diet'], ['tpl', 'قوالب التمرين', 'Workout templates', 'قوالب تمرين templates'],
@@ -2076,7 +2076,7 @@ function viewRecipeDetail(body, r) {
     if (r.storage) h += '<div class="ap-food"><span>' + esc(L('التخزين', 'Storage')) + '</span><em>' + esc(r.storage[lang()] || r.storage.ar) + '</em></div>';
     h += '</div>';
   }
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في أكلي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('أضفها إلى المشتريات', 'Add to shopping list')) + '</button><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('احذفها من المفضلة', 'Remove favorite') : L('أضفها إلى المفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
+  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في طعامي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('أضفها إلى المشتريات', 'Add to shopping list')) + '</button><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('احذفها من المفضلة', 'Remove favorite') : L('أضفها إلى المفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
   body.innerHTML = h;
   $('#ap-back', body).addEventListener('click', () => { sub.openRc = ''; draw(); });
   $('#ap-sminus', body).addEventListener('click', () => { sub.srv = Math.max(1, sel - 1); draw(); });
@@ -2088,7 +2088,7 @@ function viewRecipeDetail(body, r) {
     const x = $('#ap-swx', box); if (x) x.addEventListener('click', () => { box.innerHTML = ''; });
     $$('[data-so]', box).forEach((s) => s.addEventListener('click', () => { const o = opts[Number(s.dataset.so)]; plus.rswap = plus.rswap || {}; plus.rswap[r.id] = plus.rswap[r.id] || {}; plus.rswap[r.id][i] = { id: o.id, g: o.g }; persist(); draw(); }));
   }));
-  $('#ap-rlog', body).addEventListener('click', () => { foodToday().push({ id: 'recipe:' + r.id, name: nameOf(r), g: Math.round(t.g), kcal: t.kcal, p: t.p }); persist(); toast(L('اتسجلت في أكلي', 'Logged in My food')); });
+  $('#ap-rlog', body).addEventListener('click', () => { foodToday().push({ id: 'recipe:' + r.id, name: nameOf(r), g: Math.round(t.g), kcal: t.kcal, p: t.p }); persist(); toast(L('سُجّلت في طعامي', 'Logged in My food')); });
   $('#ap-rcart', body).addEventListener('click', () => { plus.cart = plus.cart || {}; rIng(r).forEach((it) => { const c = plus.cart[it.id] || { g: 0, done: 0 }; c.g += it.g * k; c.done = 0; plus.cart[it.id] = c; }); persist(); toast(L('اتضافت للمشتريات', 'Added to the shopping list')); });
   $('#ap-rfav', body).addEventListener('click', () => { if (plus.fav[r.id]) delete plus.fav[r.id]; else plus.fav[r.id] = 1; persist(); draw(); });
   $('#ap-rshare', body).addEventListener('click', async () => {
@@ -2223,7 +2223,7 @@ function viewMe(body) {
   h += '</div>';
   h += '<div class="ap-sec"><b>' + esc(L('الصوت والاهتزاز', 'Sound and vibration')) + '</b></div><div class="ap-card">';
   h += '<div class="ap-q"><b>' + esc(L('أثناء التمرين', 'During workouts')) + '</b>' + chips([['chime', L('نغمة', 'Chime')], ['voice', L('نغمة وصوت (أحسنت)', 'Chime and voice (Nice work)')], ['off', L('صامت', 'Muted')]], c.snd, 'mesn') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('الاهتزاز', 'Vibration')) + '</b>' + chips([['1', L('شغّال', 'On')], ['0', L('مقفول', 'Off')]], c.vib === false ? '0' : '1', 'mevb') + '<small class="mu">' + esc(L('الاهتزاز يعمل على أندرويد، ويمنعه المتصفح على آيفون.', 'Vibration works on Android. iPhone browsers block it.')) + '</small></div>';
+  h += '<div class="ap-q"><b>' + esc(L('الاهتزاز', 'Vibration')) + '</b>' + chips([['1', L('مفعّل', 'On')], ['0', L('متوقف', 'Off')]], c.vib === false ? '0' : '1', 'mevb') + '<small class="mu">' + esc(L('الاهتزاز يعمل على أندرويد، ويمنعه المتصفح على آيفون.', 'Vibration works on Android. iPhone browsers block it.')) + '</small></div>';
   h += '<div class="ap-q"><b>' + esc(L('راحة بين المجموعات', 'Rest between sets')) + '</b>' + chips([30, 45, 60, 90, 120].map((n) => [n, n + L(' ث', 's')]), c.rest, 'mers') + '</div>';
   h += '<div class="ap-q"><b>' + esc(L('إحماء قبل كل تمرين', 'Warm-up before every workout')) + '</b>' + chips([['1', L('نعم', 'Yes')], ['0', L('لا', 'No')]], c.warm ? '1' : '0', 'mewm') + '</div>';
   h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="me-test">' + esc(L('جرّب الصوت', 'Test sound')) + '</button></div></div>';
