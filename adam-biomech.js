@@ -227,7 +227,7 @@ export const JOINTS = [
       ['مدّ الركبة بقوة إلى آخرها بحمل كبير في جهاز الفخذ الأمامي.', 'Forced, heavy end-range knee extension on machines.']
     ],
     inj: [
-      ['قطع الرباط الصليبي الأمامي', 'ACL tear', 'غالبًا غير احتكاكي: هبوط أو تغيير اتجاه سريع بركبة مفرودة ومنهارة للداخل.', 'Usually non-contact: landing or cutting with an extended, inward-collapsing knee.'],
+      ['قطع الرباط الصليبي الأمامي', 'ACL tear', 'غالبًا غير احتكاكي: هبوط أو تغيير اتجاه سريع بركبة ممدودة ومنهارة للداخل.', 'Usually non-contact: landing or cutting with an extended, inward-collapsing knee.'],
       ['متلازمة الركبة الرضفية الفخذية (Runner’s knee)', 'Patellofemoral pain', 'زيادة حمل الجري/السكوات مع ضعف الإليوية والفخذ وانهيار الركبة.', 'Sudden load increase in running/squats with weak glutes/quads and knee valgus.'],
       ['تمزق الغضروف الهلالي', 'Meniscus tear', 'دوران مع ثقل على ركبة مثنية.', 'Twisting on a flexed, weight-bearing knee.'],
       ['التهاب وتر الرضفة (ركبة القافز)', 'Patellar tendinopathy', 'قفز وهبوط متكرر بدون راحة كافية.', 'Repetitive jumping and landing without enough recovery.']
@@ -276,7 +276,7 @@ export const PATTERNS = [
     mus: ['glute_max', 'quads', 'glute_med', 'adductors', 'hams'],
     joints: [['hip', 'ثني ثم بسط مع ثبات الحوض', 'Flexion then extension with pelvic control'], ['knee', 'ثني ثم بسط', 'Flexion then extension'], ['ankle', 'ثني ظهري ثم أخمصي', 'Dorsiflexion then plantarflexion']],
     load: ['الحمل على الرجل الأمامية أعلى، وتثبيت الحوض بالإليوية الوسطى هو التحدي الحقيقي.', 'The front leg carries most load, and pelvic control by the gluteus medius is the real challenge.'],
-    cues: [['خطوة طويلة بما يكفي كي لا تتجاوز الركبة الأمامية أصابع القدم كثيرًا.', 'A long enough stride so the front knee does not travel far past the toes.'], ['الجذع مستقيم والحوض مستوي.', 'Upright torso and level pelvis.'], ['انزل عموديًا لا للأمام.', 'Lower straight down, not forward.']],
+    cues: [['خطوة طويلة بما يكفي كي لا تتجاوز الركبة الأمامية أصابع القدم كثيرًا.', 'A long enough stride so the front knee does not travel far past the toes.'], ['الجذع مستقيم والحوض مستوٍ.', 'Upright torso and level pelvis.'], ['انزل عموديًا لا للأمام.', 'Lower straight down, not forward.']],
     err: [['الركبة الأمامية تميل للداخل.', 'Front knee collapsing in.'], ['الحوض يميل لجانب (ضعف الإليوية الوسطى).', 'Pelvic drop to one side (weak glute medius).'], ['خطوة قصيرة جدًا تحمل الركبة زيادة.', 'A stride that is too short overloads the knee.']]
   },
   {
@@ -292,7 +292,7 @@ export const PATTERNS = [
     mus: ['pec_maj', 'delt_a', 'triceps_b', 'serratus'],
     joints: [['shoulder', 'تقريب أفقي', 'Horizontal adduction'], ['elbow', 'بسط', 'Extension'], ['scapula', 'ثبات (تقريب خفيف للوح للخلف)', 'Stabilisation (slightly retracted)']],
     load: ['أصعب نقطة قرب الصدر عندما تكون الذراع طويلة، وفي الفلاي الحمل أكبر على الكتف بسبب ذراع عزم أطول.', 'The hardest point is near the chest; flys load the shoulder more because of a longer moment arm.'],
-    cues: [['اللوح مشدود للخلف ولتحت قبل النزول.', 'Set the shoulder blades back and down first.'], ['الكوع بزاوية نحو 45 ـ 75 درجة مع الجسم لا 90.', 'Elbows at roughly 45-75 degrees from the torso, not 90.'], ['الرسغ فوق الكوع والبار على الكف لا على الأصابع.', 'Keep the wrist stacked over the elbow with the bar over the heel of the hand.']],
+    cues: [['اللوح مشدود للخلف وللأسفل قبل النزول.', 'Set the shoulder blades back and down first.'], ['الكوع بزاوية نحو 45 ـ 75 درجة مع الجسم لا 90.', 'Elbows at roughly 45-75 degrees from the torso, not 90.'], ['الرسغ فوق الكوع والبار على الكف لا على الأصابع.', 'Keep the wrist stacked over the elbow with the bar over the heel of the hand.']],
     err: [['فتح الكوع زيادة (90 درجة).', 'Elbows flared to 90 degrees.'], ['رفع الأكتاف للأمام (ظهور الكتف أمام).', 'Shoulders rolling forward.'], ['ارتداد البار على الصدر.', 'Bouncing the bar off the chest.'], ['حوض يرتفع من البنش بدل الدفع.', 'Hips lifting off the bench.']]
   },
   {
@@ -308,7 +308,7 @@ export const PATTERNS = [
     mus: ['rhomb', 'trap_m', 'lat', 'delt_p', 'biceps_b', 'erector'],
     joints: [['scapula', 'تقريب للخلف', 'Retraction'], ['shoulder', 'بسط ودوران خارجي حسب التمرين', 'Extension and external rotation depending on the lift'], ['elbow', 'ثني', 'Flexion']],
     load: ['الحمل عالٍ على أسفل الظهر في الرو المنحني لأن الجذع يعمل على الثبات ضد الجاذبية.', 'The lower back works isometrically against gravity in bent-over rows.'],
-    cues: [['ابدأ الشد بتحريك اللوح للخلف لا بثني الكوع فقط.', 'Start the pull by moving the shoulder blades back, not just bending the elbows.'], ['ظهر محايد وجذع ثابت.', 'Neutral spine with a steady torso.'], ['الكوع ماشي ناحية الورك.', 'Drive the elbow toward the hip.']],
+    cues: [['ابدأ الشد بتحريك اللوح للخلف لا بثني الكوع فقط.', 'Start the pull by moving the shoulder blades back, not just bending the elbows.'], ['ظهر محايد وجذع ثابت.', 'Neutral spine with a steady torso.'], ['الكوع يتجه نحو الورك.', 'Drive the elbow toward the hip.']],
     err: [['تأرجح الجذع لتحريك الوزن.', 'Rocking the torso to move the weight.'], ['رفع الكتف لأذنك.', 'Shrugging toward the ears.'], ['تقويس الظهر.', 'Rounding the back.']]
   },
   {
@@ -381,7 +381,7 @@ export const PATTERNS = [
     joints: [['hip', 'بسط انفجاري', 'Explosive extension'], ['knee', 'بسط انفجاري وامتصاص عند الهبوط', 'Explosive extension, absorption on landing'], ['ankle', 'ثني أخمصي سريع', 'Fast plantarflexion']],
     load: ['الهبوط يحمّل المفاصل بقوى أعلى من القفز نفسه (3 ـ 7 أضعاف وزن الجسم)، لذلك تعلّم الهبوط أولًا.', 'Landing loads the joints more than jumping (roughly 3-7 times body weight), so learn landing first.'],
     cues: [['اهبط بصوت هادئ وركبة مثنية في اتجاه أصابع القدم.', 'Land softly with bent knees tracking over the toes.'], ['الذراعان تساعدان في القفز.', 'Use the arms to help the jump.'], ['زمن تلامس قصير في الارتداد.', 'Short ground contact in reactive jumps.']],
-    err: [['الهبوط بركبة مفرودة أو منهارة لداخل.', 'Landing with straight or inward-collapsing knees.'], ['الهبوط بصوت عالي.', 'Loud, stiff landings.'], ['قفز بدون إحماء.', 'Jumping without a warm-up.']]
+    err: [['الهبوط بركبة ممدودة أو منهارة للداخل.', 'Landing with straight or inward-collapsing knees.'], ['الهبوط بصوت عالي.', 'Loud, stiff landings.'], ['قفز بدون إحماء.', 'Jumping without a warm-up.']]
   },
   {
     id: 'run', ar: 'الجري والسرعة', en: 'Running and speed', rx: /\b(sprint|sprints|run|running|jog|shuttle|stride|strides|acceleration|a-?skip|high knees?|butt kicks?|fartlek|intervals?|tempo|hill|sled)\b/i,
@@ -503,7 +503,7 @@ export const POSTURE = [
 /* ---------- آليات الإصابة ---------- */
 export const INJURIES = [
   { id: 'hamstring', area: 'hamstring', ar: 'شد الهامسترينج', en: 'Hamstring strain', mech: ['عمل تمددي قوي في أواخر التأرجح أثناء السبرنت، أو إطالة سريعة للرجل.', 'Strong eccentric work in late swing during sprinting, or a fast stretch of the leg.'], risk: ['إحماء ناقص، تعب، إصابة سابقة، ضعف نوردك.', 'Poor warm-up, fatigue, previous strain, weak eccentric hamstring strength.'], prevent: ['تمارين نوردك والRDL، إحماء سرعة تدريجي، وزيادة حجم السبرنت تدريجيًا.', 'Nordic curls and RDLs, a gradual speed warm-up and progressive sprint volume.'] },
-  { id: 'acl', area: 'knee', ar: 'قطع الرباط الصليبي', en: 'ACL injury', mech: ['هبوط أو تغيير اتجاه بركبة شبه مفرودة ومنهارة للداخل.', 'Landing or cutting with a nearly straight, inward-collapsing knee.'], risk: ['ضعف الهامسترينج والإليوية، نمط هبوط مرتفع، تعب.', 'Weak hamstrings/glutes, stiff landing patterns, fatigue.'], prevent: ['برامج وقاية عصبية عضلية (FIFA 11+)، وتدريب الهبوط، وتقوية الورك.', 'Neuromuscular prevention programmes (e.g. FIFA 11+), landing training, hip strength.'] },
+  { id: 'acl', area: 'knee', ar: 'قطع الرباط الصليبي', en: 'ACL injury', mech: ['هبوط أو تغيير اتجاه بركبة شبه ممدودة ومنهارة للداخل.', 'Landing or cutting with a nearly straight, inward-collapsing knee.'], risk: ['ضعف الهامسترينج والإليوية، نمط هبوط مرتفع، تعب.', 'Weak hamstrings/glutes, stiff landing patterns, fatigue.'], prevent: ['برامج وقاية عصبية عضلية (FIFA 11+)، وتدريب الهبوط، وتقوية الورك.', 'Neuromuscular prevention programmes (e.g. FIFA 11+), landing training, hip strength.'] },
   { id: 'pfps', area: 'knee', ar: 'ألم الركبة الأمامي', en: 'Patellofemoral pain', mech: ['حمل متكرر على الرضفة مع انهيار الركبة وضعف الإليوية.', 'Repeated patellar load with knee valgus and weak glutes.'], risk: ['زيادة مفاجئة في الجري أو السكوات.', 'Sudden increases in running or squatting.'], prevent: ['تقوية الورك والفخذ، وتدرج في الحمل.', 'Hip/quad strengthening and gradual load progression.'] },
   { id: 'achilles', area: 'ankle', ar: 'وتر أخيل', en: 'Achilles tendinopathy', mech: ['حمل متكرر على الوتر مع قفز وجري.', 'Repetitive tendon loading with running and jumping.'], risk: ['قفزة سريعة في الحجم، سمانة ضعيفة.', 'Rapid volume jumps and weak calves.'], prevent: ['رفع السمانة التمددي البطيء، مع زيادة تدريجية.', 'Slow/eccentric calf raises and gradual progression.'] },
   { id: 'ankle', area: 'ankle', ar: 'التواء الكاحل', en: 'Ankle sprain', mech: ['انقلاب القدم للداخل أثناء الهبوط أو تغيير الاتجاه.', 'Foot rolling inward on landing or cutting.'], risk: ['التواء سابق وضعف توازن.', 'Previous sprain and poor balance.'], prevent: ['تدريب التوازن على رجل واحدة، وتقوية الشظوية.', 'Single-leg balance training and peroneal strengthening.'] },

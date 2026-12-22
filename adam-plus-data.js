@@ -134,7 +134,7 @@ export const JOURNEYS = [
       [5, 'شدة أعلى', 'Higher intensity', [['اقترب من الفشل في آخر مجموعة', 'Take the last set close to failure']]],
       [6, 'كمل بثبات', 'Stay consistent', [['حافظ على الأيام الأربعة والأكل', 'Keep the four days and the eating plan']]],
       [7, 'تخفيف خفيف', 'Light deload', [['خفف الأوزان 20% وارتاح', 'Reduce weights by 20% and recover']]],
-      [8, 'القياس النهائي', 'Final check', [['قياسات وصور نهائية ومقارنة', 'Final measurements, photos and comparison'], ['خطط للدورة الجاية', 'Plan the next block']]]
+      [8, 'القياس النهائي', 'Final check', [['قياسات وصور نهائية ومقارنة', 'Final measurements, photos and comparison'], ['خطط للدورة القادمة', 'Plan the next block']]]
     ]) },
   { id: 'strength4', goal: 'fitness', sport: 'general', level: 'beginner', weeks: 4, color: C.slate, big: '4w', spec: 'coach', plan: { goal: 'fitness', days: 3 },
     title: { ar: 'ابدأ لياقتك', en: 'Start your fitness' }, sub: { ar: 'للمبتدئين · 3 أيام أسبوعيًا', en: 'For beginners · 3 days a week' },
@@ -142,7 +142,7 @@ export const JOURNEYS = [
       [1, 'تعوّد الحركة', 'Learn the moves', [['3 أيام جسم كامل بأوزان خفيفة', '3 full-body days with light weights'], ['مشي 20 دقيقة في أيام الراحة', '20-minute walks on rest days']]],
       [2, 'ثبّت العادة', 'Lock in the habit', [['نفس الأيام والمواعيد', 'Same days and times'], ['زود تكرار أو وزن بسيط', 'Add a small amount of reps or weight']]],
       [3, 'قوة أكتر', 'More strength', [['أضف تمرين سحب وتمرين دفع', 'Add one pull and one push exercise']]],
-      [4, 'قياس التقدم', 'Measure progress', [['اختبار: عدد الضغط والسكوات في دقيقة', 'Test: push-ups and squats in one minute'], ['اختار رحلتك الجاية', 'Pick your next journey']]]
+      [4, 'قياس التقدم', 'Measure progress', [['اختبار: عدد الضغط والسكوات في دقيقة', 'Test: push-ups and squats in one minute'], ['اختر رحلتك القادمة', 'Pick your next journey']]]
     ]) },
   { id: 'home6', goal: 'fitness', sport: 'calisthenics', level: 'beginner', weeks: 6, color: C.teal, big: 'HOME', spec: 'coach', plan: { goal: 'fitness', days: 3, equip: 'home' },
     title: { ar: 'تمرين في البيت', en: 'Home workout' }, sub: { ar: 'من غير أجهزة · 6 أسابيع', en: 'No equipment · 6 weeks' },
@@ -159,7 +159,7 @@ export const JOURNEYS = [
     steps: steps([
       [1, 'تعليق', 'Hangs', [['تعليق على العقلة 3 × 20 ثانية', 'Dead hang 3 x 20 s'], ['تجديف بالدمبل أو الكابل', 'Rows with dumbbells or cable']]],
       [2, 'سحب بمساعدة', 'Assisted pulls', [['عقلة بشريط مطاط أو جهاز', 'Band or machine assisted pull-ups'], ['3 × 6', '3 x 6']]],
-      [3, 'نزول بطيء', 'Negatives', [['اطلع بالقفز وانزل في 5 ثواني', 'Jump up, lower in 5 seconds'], ['3 × 5', '3 x 5']]],
+      [3, 'نزول بطيء', 'Negatives', [['اصعد بالقفز وانزل في 5 ثوانٍ', 'Jump up, lower in 5 seconds'], ['3 × 5', '3 x 5']]],
       [4, 'تخفيف', 'Light week', [['تمارين الظهر بحمل أخف', 'Lighter back work']]],
       [5, 'مساعدة أقل', 'Less assistance', [['قلل المساعدة تدريجيًا', 'Reduce assistance step by step']]],
       [6, 'نصف العقلة', 'Partial reps', [['اسحب لنصف المدى بدون مساعدة', 'Partial range reps unassisted']]],

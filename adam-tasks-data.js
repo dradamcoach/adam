@@ -64,7 +64,7 @@
       { k: 'adjust',  t: T('عدّل برنامج كريم بعد الأسبوع الماضي', 'Adjust Karim’s program after the missed week'), cat: 'programs', pri: 'normal', due: 0, a: T('تم التعديل', 'Adjusted') },
       { k: 'swap',    t: T('طلب تبديل تمرين من نور', 'Exercise-swap request from Nour'), cat: 'programs', pri: 'normal', due: 0, a: T('قرّر', 'Decide'),
         dec: [D('approve', 'وافق على التبديل', 'Approve the swap'), D('decline', 'ارفض مع ملاحظة', 'Decline with a note', true)] },
-      { k: 'adh',     t: T('راجع التزام الفريق الأسبوع ده', 'Review the squad’s adherence this week'), cat: 'clients', pri: 'normal', due: 1, a: T('تمت المراجعة', 'Reviewed') },
+      { k: 'adh',     t: T('راجع التزام الفريق هذا الأسبوع', 'Review the squad’s adherence this week'), cat: 'clients', pri: 'normal', due: 1, a: T('تمت المراجعة', 'Reviewed') },
       { k: 'page',    t: T('أرسل صفحتك للمراجعة قبل النشر', 'Submit your page for review before publishing'), cat: 'profile', pri: 'normal', due: 3, a: T('تم', 'Done'), n: T('الشهادات اختيارية حاليًا — يمكنك إضافتها لاحقًا.', 'Certificates are optional for now — you can add them later.') },
       { k: 'drills',  t: T('أضف 5 تمارين إلى مكتبة التدريبات الخاصة بك', 'Add 5 exercises to your drills library'), cat: 'programs', pri: 'low', due: null, opt: true, a: T('تم', 'Done') },
       { k: 'tpl',     t: T('جهّز قالب خطة الشهر الجاي', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }

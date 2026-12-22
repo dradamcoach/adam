@@ -162,7 +162,7 @@
     reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 3 7M4 5v6h6"/></svg>';
     const translateButtons = () => {
       handle.title = translate('اسحب لتغيير المكان، أو استخدم الأسهم', 'Drag to move, or use the arrow keys');
-      reset.title = translate('رجّع لمكانه الأصلي', 'Reset position');
+      reset.title = translate('أعِده إلى مكانه الأصلي', 'Reset position');
       handle.setAttribute('aria-label', handle.title); reset.setAttribute('aria-label', reset.title);
     };
     translateButtons(); entry.translate = translateButtons;

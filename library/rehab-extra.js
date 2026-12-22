@@ -670,7 +670,7 @@ export const REHAB_TEMPLATES_EXTRA = [
         ] },
       { name: { ar: 'تحكم الجذع', en: 'Trunk control' },
         goal: { ar: 'تفعيل عضلات الجذع والألوية بدون استفزاز أعراض الرجل', en: 'Activate trunk and glute muscles without provoking leg symptoms' },
-        criteria: { ar: 'مشي 20 دقيقة وجلوس 30 دقيقة دون زيادة أعراض الرجل + رفع الرجل مفرودة أفضل بوضوح من البداية', en: '20-minute walk and 30-minute sit without increasing leg symptoms + straight leg raise clearly improved from baseline' },
+        criteria: { ar: 'مشي 20 دقيقة وجلوس 30 دقيقة دون زيادة أعراض الرجل + رفع الرجل ممدودة أفضل بوضوح من البداية', en: '20-minute walk and 30-minute sit without increasing leg symptoms + straight leg raise clearly improved from baseline' },
         exercises: [
           { name: { ar: 'الكلب الطائر', en: 'Bird dog' }, sets: 3, reps: '8 لكل جهة',
             goal: { ar: 'ثبات الجذع مع حركة الأطراف', en: 'Trunk stability with limb movement' },
@@ -891,7 +891,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     phases: [
       { name: { ar: 'تفعيل وحركة', en: 'Activate and move' },
         goal: { ar: 'تفعيل الفخذ الأمامي وتحسين مدى الركبة', en: 'Activate the quadriceps and improve knee range' },
-        criteria: { ar: 'رفع الرجل مفرودة دون تأخر في فرد الركبة + مشي 10 دقائق بألم أقل من 4/10 يهدأ خلال 24 ساعة', en: 'Straight leg raise without extensor lag + 10-minute walk with pain under 4/10 settling within 24 hours' },
+        criteria: { ar: 'رفع الرجل ممدودة دون تأخر في فرد الركبة + مشي 10 دقائق بألم أقل من 4/10 يهدأ خلال 24 ساعة', en: 'Straight leg raise without extensor lag + 10-minute walk with pain under 4/10 settling within 24 hours' },
         exercises: [
           { name: { ar: 'شد الفخذ الأمامي ثابت', en: 'Quad set' }, sets: 3, reps: '10 × 5 ثوانٍ',
             goal: { ar: 'تفعيل الفخذ الأمامي', en: 'Activate the quadriceps' },
@@ -1240,7 +1240,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'hip',
     name: { ar: 'التهاب وتر العضلة الخلفية العلوي', en: 'Proximal hamstring tendinopathy' },
     about: {
-      ar: 'ألم عميق في أسفل الإلية عند عظمة الجلوس، يزيد مع الجلوس الطويل خصوصًا على أسطح صلبة، والجري السريع أو الجري صعودًا، والانحناء للأمام برجل مفرودة. شائع لدى العدّائين.\n\nيعتمد التأهيل على تقليل ضغط الوتر (تقليل الجلوس الطويل على أسطح صلبة وتجنّب إطالة أوتار الركبة القوية)، وتحميل إيزومتري في مدى ثني ورك قليل، ثم تحميل تدريجي مع زيادة ثني الورك، ثم الجري والسرعة.\n\nيُحوَّل إلى الطبيب فورًا: إذا حدث صوت "طقة" مفاجئ مع كدمة خلف الفخذ وضعف في ثني الركبة (شك في انفصال الوتر — يحتاج إلى تقييم عاجل). وكذلك إذا وُجد تنميل أو ألم ممتد على الرجل (شك في تهيّج العصب الوركي)، أو عدم تحسّن بعد 3 شهور.',
+      ar: 'ألم عميق في أسفل الإلية عند عظمة الجلوس، يزيد مع الجلوس الطويل خصوصًا على أسطح صلبة، والجري السريع أو الجري صعودًا، والانحناء للأمام برجل ممدودة. شائع لدى العدّائين.\n\nيعتمد التأهيل على تقليل ضغط الوتر (تقليل الجلوس الطويل على أسطح صلبة وتجنّب إطالة أوتار الركبة القوية)، وتحميل إيزومتري في مدى ثني ورك قليل، ثم تحميل تدريجي مع زيادة ثني الورك، ثم الجري والسرعة.\n\nيُحوَّل إلى الطبيب فورًا: إذا حدث صوت "طقة" مفاجئ مع كدمة خلف الفخذ وضعف في ثني الركبة (شك في انفصال الوتر — يحتاج إلى تقييم عاجل). وكذلك إذا وُجد تنميل أو ألم ممتد على الرجل (شك في تهيّج العصب الوركي)، أو عدم تحسّن بعد 3 شهور.',
       en: 'Deep pain low in the buttock at the sitting bone, worse with prolonged sitting especially on hard surfaces, sprinting or uphill running, and bending forward with straight legs. Common in runners.\n\nRehab relies on reducing tendon compression (limiting long sitting on hard surfaces and avoiding strong hamstring stretching), isometric loading in low hip flexion, then progressive loading into greater hip flexion, then running and speed.\n\nRefer urgently if there was a sudden "pop" with bruising at the back of the thigh and weakness bending the knee (possible tendon avulsion — needs urgent assessment). Also refer if there is numbness or pain running down the leg (possible sciatic nerve irritation), or no improvement after 3 months.'
     },
     phases: [
