@@ -1508,9 +1508,6 @@ const TEXT = {
     ob_step_5: 'يومك ونومك وأكلك',
     ob_step_6: 'كيف عرفتنا',
     ob_step_need_basic: 'اكتب اسمك واختر نوعك وتاريخ ميلادك لنكمل.',
-    ob_guardian_label: 'عمري أقل من 18 عامًا، وولي أمري يعلم بتسجيلي ويوافق عليه',
-    ob_under_13: 'عذرًا، لا يمكن التسجيل في ADAM لمن هم دون 13 عامًا.',
-    ob_need_guardian: 'لأن عمرك أقل من 18 عامًا، نحتاج تأكيد موافقة ولي أمرك.',
     ob_step_need_body: 'اكتب وزنك وطولك لنكمل.',
     ob_step_need_sport: 'اختر مستوى نشاطك وهدفك لنكمل.',
     onboarding_title: 'بيانات بسيطة عنك',
@@ -2850,7 +2847,7 @@ const TEXT = {
     welcome_program_line_3: 'سحب أرضي — 4×10',
     welcome_program_line_4: 'كتف دمبل — 3×12',
     trust_item_real_team: 'فريق متخصصين حقيقي خلفك، وليس خوارزمية فقط',
-    trust_item_private: 'بياناتك ومتابعتك خاصة بك وبفريقك فقط',
+    trust_item_private: 'بياناتك ومتابعتك خاصة بيك وبفريقك بس',
     trust_item_medical: 'محتوى تأهيلي مبني على أساس علمي، ومراجَع قبل نشره',
     trust_stat_clients: '+{n} عميل يتابعون برنامجهم الآن',
     how_it_works_title: 'كيف يعمل؟',
@@ -2886,13 +2883,6 @@ const TEXT = {
     provider_apply_message_ph: 'خبرتك أو شهاداتك (اختياري)',
     provider_apply_submitted_msg: 'وصل طلبك — سنراجعه ونرد عليك قريبًا',
     need_provider_apply_fields: 'اكتب اسمك وبريدك الإلكتروني واختر تخصصك',
-    pa_license_no_ph: 'رقم القيد أو الترخيص المهني',
-    pa_license_body_ph: 'جهة الترخيص (مثل نقابة الأطباء أو نقابة العلاج الطبيعي)',
-    pa_license_hint: 'رقم القيد مطلوب للتخصصات الطبية والعلاج الطبيعي، وسنتحقق منه قبل تفعيل حسابك',
-    pa_need_license: 'اكتب رقم القيد أو الترخيص المهني، فهو مطلوب لتخصصك',
-    pa_license_line: 'رقم القيد: {n}',
-    pa_license_missing: 'لا يوجد رقم قيد أو ترخيص، وهو مطلوب للتخصصات الطبية',
-    pa_license_confirm: 'هذا الطلب لتخصص طبي بلا رقم قيد. هل تريد الموافقة رغم ذلك؟',
     admin_provider_apps_title: 'طلبات انضمام مدربين ومتخصصين',
     admin_provider_apps_hint: 'راجع بيانات كل طلب، وإن وافقت فاضغط "قبول" ليُضاف متخصصًا تلقائيًا بالبريد الإلكتروني والتخصص اللذين كتبهما',
     provider_apps_empty: 'لا توجد طلبات انضمام بعد',
@@ -2913,7 +2903,7 @@ const TEXT = {
     faq_q4: 'هل يمكنني إلغاء الاشتراك في أي وقت؟',
     faq_a4: 'أيوه، مفيش التزام طويل — تقدر توقف أو تتواصل مع فريقك في أي وقت. ولما الاشتراكات تبدأ، هنعلن شروط الإلغاء والاسترداد مع الأسعار قبل أي دفع.',
     faq_q5: 'هل بياناتي وتقييماتي الطبية آمنة؟',
-    faq_a5: 'بياناتك وأي تقييم أو تقرير طبي تضيفه متاحة لك وللمتخصصين الذين يتابعون حالتك، ولإدارة ADAM للدعم والتشغيل فقط.',
+    faq_a5: 'بياناتك وأي تقييم أو تقرير طبي بتضيفه بيبقى متاح ليك وللمتخصصين المتابعين حالتك، ولإدارة ADAM للدعم والتشغيل بس.',
     welcome_cta_title: 'هل أنت جاهز للبدء؟',
     welcome_cta_note: 'تجربة مجانية 30 يومًا — سجّل ببريدك الإلكتروني وابدأ',
     welcome_start_btn: 'ابدأ مجانًا',
@@ -2960,7 +2950,7 @@ const TEXT = {
     chat_send_btn: 'إرسال',
     chat_inbox_title: 'المحادثات',
     chat_inbox_empty: 'لا توجد محادثات بعد',
-    chat_inbox_failed: 'تعذّر تحميل المحادثات الآن. افتح الشاشة مرة أخرى أو حاول بعد قليل',
+    chat_inbox_failed: 'تعذّر تحميل المحادثات دلوقتي — افتح الشاشة تاني أو جرّب بعد شوية',
     load_error_slow: 'التحميل بياخد وقت أطول من المتوقع',
     load_error_reload: 'إعادة تحميل التطبيق',
     chat_empty_note: 'أرسل أول رسالة وابدأ المحادثة',
@@ -3129,11 +3119,11 @@ const TEXT = {
     payment_method_bank: 'تحويل بنكي',
     payment_bad_vodafone: 'رقم فودافون كاش لازم يكون ١١ رقم ويبدأ بـ 01.',
     payment_bad_instapay: 'اكتب عنوان إنستاباي قبل الحفظ.',
-    payment_confirm_preview: 'هذا ما سيراه العميل: {lines}. هل تحفظ؟',
+    payment_confirm_preview: 'ده اللي العميل هيشوفه: {lines} — تحفظ؟',
     payment_confirm_yes: 'تأكيد الحفظ',
     payment_confirm_no: 'إلغاء',
-    payment_bank_locked: 'تعذّرت قراءة بيانات البنك الآن، لذلك أُغلقت الخانة حتى لا تُمسح البيانات المحفوظة.',
-    payment_bank_failed: 'حُفظت بيانات فودافون كاش وإنستاباي، ولم تُحفظ بيانات البنك.',
+    payment_bank_locked: 'تعذّرت قراءة بيانات البنك دلوقتي — الخانة مقفولة عشان ما نمسحش المحفوظ.',
+    payment_bank_failed: 'اتحفظت فودافون وإنستاباي، وبيانات البنك مش اتحفظت.',
     payment_saved_payment_only: 'اتحفظت فودافون وإنستاباي. بيانات البنك مالمسنهاش.',
     payment_reference_ph: 'رقم العملية / المرجع',
     payment_note_ph: 'أي ملاحظة (اختياري)',
@@ -3185,7 +3175,7 @@ const TEXT = {
     story_before_image: 'صورة قبل',
     story_after_image: 'صورة بعد',
     story_caption_ph: 'وصف مختصر (اختياري) — مثل "3 أشهر تدريب"',
-    story_consent_label: 'وافق العميل كتابيًا على نشر هذه الصور في الصفحة الرئيسية',
+    story_consent_label: 'العميل وافق كتابيًا إن الصور دي تتنشر في الصفحة الرئيسية',
     admin_add_story_btn: 'إضافة القصة',
     story_saved: 'حُفظت القصة',
     need_story_fields: 'أضف صورة قبل وصورة بعد، وأكّد أن العميل وافق على النشر',
@@ -4670,9 +4660,6 @@ const TEXT = {
     ob_step_5: 'Your day, sleep and meals',
     ob_step_6: 'How you found us',
     ob_step_need_basic: 'Enter your name, gender and date of birth to continue.',
-    ob_guardian_label: 'I am under 18, and my parent or guardian knows about and agrees to my sign-up',
-    ob_under_13: 'Sorry, ADAM is not available for anyone under 13.',
-    ob_need_guardian: 'Because you are under 18, we need confirmation that your parent or guardian agrees.',
     ob_step_need_body: 'Enter your weight and height to continue.',
     ob_step_need_sport: 'Pick your activity level and goal to continue.',
     onboarding_title: 'A few quick details',
@@ -6048,13 +6035,6 @@ const TEXT = {
     provider_apply_message_ph: 'Your experience or certifications (optional)',
     provider_apply_submitted_msg: "Your application was sent — we'll review it and get back to you soon",
     need_provider_apply_fields: 'Enter your name, email and pick your specialty',
-    pa_license_no_ph: 'License or registration number',
-    pa_license_body_ph: 'Licensing body (e.g. medical or physiotherapy syndicate)',
-    pa_license_hint: 'A registration number is required for medical and physiotherapy specialties. We check it before your account is activated',
-    pa_need_license: 'Enter your license or registration number. It is required for your specialty',
-    pa_license_line: 'Registration no.: {n}',
-    pa_license_missing: 'No registration number. It is required for medical specialties',
-    pa_license_confirm: 'This is a medical specialty with no registration number. Approve anyway?',
     admin_provider_apps_title: 'Coach & specialist applications',
     admin_provider_apps_hint: 'Review each application, and hit "Approve" to add them as a specialist automatically with the email and specialty they entered',
     provider_apps_empty: 'No applications yet',
@@ -7217,15 +7197,7 @@ const obGender = document.getElementById('ob-gender');
 const obGenderRows = document.getElementById('ob-gender-rows');
 const obDobDay = document.getElementById('ob-dob-day');
 const obDobMonth = document.getElementById('ob-dob-month');
-[obDobDay, obDobMonth, obDobYear].forEach(function (el) { if (el) el.addEventListener('change', function () { obGuardianToggle(); }); });
 const obDobYear = document.getElementById('ob-dob-year');
-/* البند P5: خانة موافقة ولي الأمر تظهر بس لو العمر من 13 لـ 17 */
-function obGuardianToggle() {
-  const row = document.getElementById('ob-guardian-row');
-  if (!row) return;
-  const age = calcAge(Number(obDobDay.value), Number(obDobMonth.value), Number(obDobYear.value));
-  row.classList.toggle('hidden', !(age >= 13 && age < 18));
-}
 const obWeight = document.getElementById('ob-weight');
 const obHeight = document.getElementById('ob-height');
 const obActivity = document.getElementById('ob-activity');
@@ -25194,16 +25166,7 @@ function renderActivity() {
   });
 }
 
-/* البند C3: المستند حده 1 ميجابايت — بنحتفظ بالأحدث بس لو السجل كبر جدًا */
-function keepNewestEntries(list, max) {
-  if (!Array.isArray(list) || list.length <= max) return list;
-  return list.slice().sort(function (a, b) {
-    return String((a && (a.date || a.createdAt)) || '').localeCompare(String((b && (b.date || b.createdAt)) || ''));
-  }).slice(-max);
-}
-
 async function saveActivity() {
-  clientActivity = keepNewestEntries(clientActivity, 1500);
   await setDoc(doc(db, 'activity', clientEmail), { entries: clientActivity });
   engRefreshSoon();
 }
@@ -27859,8 +27822,6 @@ const paNameInput = document.getElementById('pa-name');
 const paEmailInput = document.getElementById('pa-email');
 const paContactInput = document.getElementById('pa-contact');
 const paMessageInput = document.getElementById('pa-message');
-const paLicenseNoInput = document.getElementById('pa-license-no');
-const paLicenseBodyInput = document.getElementById('pa-license-body');
 const providerApplyStatus = document.getElementById('provider-apply-status');
 
 document.getElementById('provider-apply-submit-btn').addEventListener('click', async function () {
@@ -27870,13 +27831,6 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
   const specialties = readSpecialtyCheckboxes(paSpecialtyMulti);
   if (!name || !email || !specialties.length) {
     providerApplyStatus.textContent = t('need_provider_apply_fields');
-    return;
-  }
-  // البند L2: المتخصص الطبي لازم يكتب رقم القيد عشان نتحقق منه قبل التفعيل
-  const licenseNumber = paLicenseNoInput ? paLicenseNoInput.value.trim().slice(0, 60) : '';
-  const licenseBody = paLicenseBodyInput ? paLicenseBodyInput.value.trim().slice(0, 80) : '';
-  if (!licenseNumber && specialtiesHaveFlag(specialties, 'medical')) {
-    providerApplyStatus.textContent = t('pa_need_license');
     return;
   }
 
@@ -27890,14 +27844,10 @@ document.getElementById('provider-apply-submit-btn').addEventListener('click', a
       specialty: specialties[0],
       specialties: specialties,
       message: paMessageInput.value.trim(),
-      licenseNumber: licenseNumber,
-      licenseBody: licenseBody,
       status: 'pending',
       createdAt: new Date().toISOString()
     });
     setStatusMessage(providerApplyStatus, t('provider_apply_submitted_msg'), 'success');
-    if (paLicenseNoInput) paLicenseNoInput.value = '';
-    if (paLicenseBodyInput) paLicenseBodyInput.value = '';
     paNameInput.value = '';
     paEmailInput.value = '';
     paContactInput.value = '';
@@ -29922,13 +29872,6 @@ function obCheckStep(n) {
       scrollToFirstMissing([[name, obName], [obGender.value, document.getElementById('ob-gender-rows')], [dobOk, obDobDay]]);
       return false;
     }
-    // البند P5: الشروط تمنع من هم دون 13، ومن 13 إلى 17 بموافقة ولي الأمر
-    if (dobOk < 13) { msg('ob_under_13'); return false; }
-    if (dobOk < 18 && !(document.getElementById('ob-guardian') || {}).checked) {
-      msg('ob_need_guardian');
-      obGuardianToggle();
-      return false;
-    }
     const phoneCheck = validatePhone(obPhoneCode.value, obPhone.value, true);
     if (!phoneCheck.ok) {
       onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
@@ -30217,7 +30160,6 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       gender: gender,
       dob: { day: dobDay, month: dobMonth, year: dobYear },
       age: age,
-      guardianConsent: age < 18 ? !!(document.getElementById('ob-guardian') || {}).checked : false,
       weight: weight,
       height: height,
       activity: activity,
@@ -38000,7 +37942,6 @@ async function saveInbodyDoc() {
       /* تفضل الصورة جوه القياس زي الأول — مفيش حاجة تضيع */
     }
   }
-  inbodyEntries = keepNewestEntries(inbodyEntries, 400);
   await setDoc(doc(db, 'inbody', email), {
     entries: inbodyEntries,
     nextAppointment: progressAppointment
@@ -38008,7 +37949,6 @@ async function saveInbodyDoc() {
 }
 
 async function saveCheckinsDoc() {
-  checkinEntries = keepNewestEntries(checkinEntries, 600);
   await setDoc(doc(db, 'checkins', progressTargetEmail), { entries: checkinEntries }, { merge: true });
 }
 
@@ -39502,21 +39442,6 @@ async function loadProviderApplicationsAdmin() {
       card.appendChild(message);
     }
 
-    // البند L2: رقم القيد يظهر للمراجعة، وتحذير لو التخصص طبي من غير رقم
-    const appNeedsLicense = !companyKind && specialtiesHaveFlag(providerSpecialties(app), 'medical');
-    if (app.licenseNumber) {
-      const licenseLine = document.createElement('div');
-      licenseLine.className = 'ex-meta';
-      licenseLine.textContent = fill('pa_license_line', { n: app.licenseNumber }) + (app.licenseBody ? (' · ' + app.licenseBody) : '');
-      card.appendChild(licenseLine);
-    } else if (appNeedsLicense) {
-      const licenseWarn = document.createElement('div');
-      licenseWarn.className = 'ex-meta';
-      licenseWarn.style.color = 'var(--danger, #c0392b)';
-      licenseWarn.textContent = t('pa_license_missing');
-      card.appendChild(licenseWarn);
-    }
-
     const statusLine = document.createElement('div');
     statusLine.className = 'ex-meta';
     statusLine.textContent = providerAppStatusLabel(app.status);
@@ -39541,7 +39466,6 @@ async function loadProviderApplicationsAdmin() {
       actionsRow.appendChild(rejectBtn);
 
       approveBtn.addEventListener('click', async function () {
-        if (appNeedsLicense && !app.licenseNumber && !window.confirm(t('pa_license_confirm'))) return;
         rowMessage.textContent = t('saving');
         try {
           if (companyKind) {

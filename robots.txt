@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /beta/
-Sitemap: https://adamxfit.com/sitemap.xml
