@@ -16021,6 +16021,7 @@ function showClientDay() {
         item.className = 'exc-card';
         item.style.setProperty('--sec', tint[0]);
         item.dataset.key = exKey;
+        item.dataset.eq = (exercise.eq || []).join(',');
         item.appendChild(clientExerciseCard(exercise, key, order, true));
 
         if (isToday && doneToday.indexOf(exKey) !== -1) {
@@ -16255,6 +16256,7 @@ function showClientRehab() {
         const item = document.createElement('li');
         item.className = 'exc-card';
         item.style.setProperty('--sec', sectionTint('mobility')[0]);
+        item.dataset.eq = (exercise.eq || []).join(',');
         item.appendChild(clientExerciseCard(exercise, 'mobility', exIndex + 1));
 
         if (isCurrentPhase && rehabDoneToday.indexOf(rehabExKey) !== -1) {

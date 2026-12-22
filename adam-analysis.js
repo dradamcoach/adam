@@ -17,6 +17,7 @@ const TORSO_M = 0.50;          /* طول الجذع (كتف ← ورك) بالم
 const REP_MIN_ROM = 0.10;      /* أقل مدى بالمتر يتحسب عدّة */
 const REP_MIN_SEC = 0.8;       /* أقصر تكرار ممكن — أقل من كده يبقى اهتزاز مش تكرار */
 const EXT_MIN_GAP = 0.25;      /* أقل فرق زمني بين قمة وقاع */
+const AM_MIN_SWING = 0.05;     /* أقل حركة بين قمة وقاع تتحسب (٥ سم) — تحت كده اهتزاز */
 
 const AM_STRIP = [
   ['SHOULDER', 'كتف'], ['LEGS', 'أرجل'], ['BACK', 'ظهر'],
@@ -86,68 +87,14 @@ function amSeek(v, t) {
 let AM_TS = 0;   /* عدّاد واحد لكل نداءات الكشف: لازم يزيد دايمًا، وممنوع يرجع لورا */
 const AM_RATE_MAX = 1.6;   /* أقصى تسريع للتشغيل — أسرع من كده الكشف مايلحقش اللقطات */
 
-/* التشغيل مرة واحدة وأخذ لقطة كل ١/١٢ ثانية، بدل seek لكل فريم.
-   الـseek كان ~٢٢٥ مللي للفريم: ٦٧ ثانية في فيديو ٢٥ ثانية لوحده. */
-function amSample(video, dur, want, onSample, shouldAbort) {
-  const step = 1 / AM_FPS;
-  const now = () => (window.performance ? performance.now() : Date.now());
-  return new Promise(resolve => {
-    let done = false, nextAt = 0, ticks = 0, detectMs = 0;
-    const fin = () => {
-      if (done) return;
-      done = true; clearTimeout(wd);
-      try { video.pause(); } catch (e) {}
-      resolve();
-    };
-    const tick = () => {
-      if (done) return;
-      if (shouldAbort()) return fin();
-      const t = video.currentTime || 0;
-      if (t + 0.001 >= nextAt) {
-        const d0 = now();
-        onSample(t);
-        detectMs += now() - d0;
-        ticks++;
-        nextAt = t + step;
-        /* بعد ١٢ لقطة نعرف سرعة الكشف، فنظبط سرعة التشغيل عليها بدل ما نسبقه */
-        if (ticks === 12) {
-          const avg = detectMs / ticks;
-          const rate = Math.min(AM_RATE_MAX, Math.max(1, 900 / (AM_FPS * Math.max(1, avg))));
-          try { video.playbackRate = rate; } catch (e) {}
-        }
-        if (ticks >= want) return fin();
-      }
-      if (video.ended || t >= dur - 0.02) return fin();
-      schedule();
-    };
-    /* مؤقّت قصير بيدفع اللقطات: مستقل عن رسم الصفحة، فمش بيتأثر لما المتصفح
-       يخفّض الفريمات أو التاب يبقى في الخلفية. اللقطة نفسها بتتقاس بساعة الفيديو. */
-    const schedule = () => setTimeout(tick, 4);
-    /* لو التشغيل نفسه اترفض (سياسة autoplay في متصفح غريب) نرجع لطريقة الـseek */
-    const seekRun = async () => {
-      for (let i = 0; i < want; i++) {
-        if (done || shouldAbort()) break;
-        await amSeek(video, Math.min(Math.max(0, dur - 0.02), i * step));
-        onSample(video.currentTime || 0);
-      }
-      fin();
-    };
-    const wd = setTimeout(fin, Math.max(10000, dur * 2500 + 10000));
-    video.addEventListener('ended', fin, { once: true });
-    try { video.currentTime = 0; } catch (e) {}
-    const p = video.play();
-    if (p && p.then) p.then(schedule).catch(seekRun); else schedule();
-  });
-}
-
 async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) {
   const det = await amLib();
   const dur = Math.min(video.duration || 0, AM_MAX_SEC);
-  const frames = [];
+  const grid = [];
   const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur * AM_FPS)));
   const nextTs = () => (AM_TS += 33.4);   /* توقيت واحد متزايد للفحص والتحليل مع بعض */
   let errs = 0, samples = 0, bodyFail = false, engineFail = false, checked = false;
-  const take = t => {
+  const take = (t, slot) => {
     let out = null;
     try { out = det.detectForVideo(video, nextTs()); } catch (e) { errs++; out = null; }
     const pts = out && out.landmarks && out.landmarks[0];
@@ -156,7 +103,7 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
       const torso = dist(sh, hip) || 0.001;
       const mPerUnit = TORSO_M / torso;
       const wl = pts[15], wr = pts[16];
-      frames.push({
+      const frame = {
         t,
         sh, hip, torso,
         wy: (wl.y + wr.y) / 2,
@@ -168,25 +115,34 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
         barShoulder: Math.abs(((wl.y + wr.y) / 2) - sh.y) * mPerUnit,
         vis: Math.min(pts[11].visibility ?? 1, pts[15].visibility ?? 1, pts[23].visibility ?? 1),
         pts: [11, 12, 13, 14, 15, 16, 23, 24].map(i => [pts[i].x, pts[i].y])
-      });
+      };
+      if (slot != null && grid[slot] == null) grid[slot] = frame; else frames.push(frame);
     }
     if (onFrame) { try { onFrame(pts || null); } catch (e) {} }
     samples++;
     /* وقفة بدري بعد ثانيتين: لو مفيش جسم خالص أو المحرك بيرمي، منكملش الفيديو كله */
     if (!checked && t >= 2) {
       checked = true;
-      if (!frames.length) { if (errs) engineFail = true; else bodyFail = true; }
+      if (!frames.length && !grid.filter(Boolean).length) { if (errs) engineFail = true; else bodyFail = true; }
     }
-    if (onProgress && samples % 5 === 0) onProgress(Math.min(1, t / Math.max(0.001, dur)));
     return pts;
   };
   try {
-    await amSample(video, dur, n, t => { take(t); }, () => shouldAbort() || bodyFail || engineFail);
+    /* كل نقطة في الشبكة بتتاخد بـseek لتوقيتها بالظبط: نفس الفيديو = نفس الفريمات = نفس الرقم */
+    for (let i = 0; i < n; i++) {
+      if (shouldAbort() || bodyFail || engineFail) break;
+      const at = Math.min(Math.max(0, dur - 0.02), i / AM_FPS);
+      await amSeek(video, at);
+      take(at, i);
+      if (onProgress) onProgress((i + 1) / n);
+    }
   } finally { try { det.close(); } catch (e) {} }
   if (onProgress) onProgress(1);
-  if (engineFail) return { ok: false, reason: 'engine', frames: frames.length, sampled: samples };
-  if (bodyFail) return { ok: false, reason: 'body', frames: frames.length, sampled: samples };
-  return amMetrics(frames, samples, errs);
+  const all = grid.filter(Boolean).concat(frames);
+  all.sort((a, b) => a.t - b.t);
+  if (engineFail) return { ok: false, reason: 'engine', frames: all.length, sampled: samples };
+  if (bodyFail) return { ok: false, reason: 'body', frames: all.length, sampled: samples };
+  return amMetrics(all, n, errs);
 }
 
 function amSmooth(a, k) {
@@ -206,7 +162,7 @@ function amMetrics(frames, sampled, errs) {
      التكرارات، عشان الفيديو اللي مفيهوش جسم ما يقولش «مفيش تكرارات». */
   if (sampled && frames.length / sampled < 0.7) return { ok: false, reason: 'body', frames: frames.length, sampled };
   if (frames.length < 10) return { ok: false, reason: 'footage', frames: frames.length };
-  const y = amSmooth(frames.map(f => f.yM), 2);
+  const y = amSmooth(frames.map(f => f.yM), Math.max(2, Math.round(AM_FPS * 0.25)));
   /* نقاط التحول: أعلى وأقل نقطة في مسار الرسغ */
   const ex = [];
   for (let i = 1; i < y.length - 1; i++) {
@@ -221,7 +177,14 @@ function amMetrics(frames, sampled, errs) {
       if (last.k === e.k) { if (e.k === 'bottom' ? y[e.i] < y[last.i] : y[e.i] > y[last.i]) clean[clean.length - 1] = e; }
       continue;
     }
-    if (!last || last.k !== e.k) clean.push(e);
+    if (!last || last.k !== e.k) {
+      /* لازم فرق واضح عن النقطة اللي قبلها، وإلا يبقى ده اهتزاز مش نص حركة */
+      if (last && Math.abs(y[e.i] - y[last.i]) < AM_MIN_SWING) {
+        if (e.k === 'bottom' ? y[e.i] < y[last.i] : y[e.i] > y[last.i]) clean[clean.length - 1] = e;
+        continue;
+      }
+      clean.push(e);
+    }
     else if (e.k === 'bottom' ? y[e.i] < y[last.i] : y[e.i] > y[last.i]) clean[clean.length - 1] = e;
   }
   const reps = [];
@@ -249,6 +212,17 @@ function amMetrics(frames, sampled, errs) {
     });
   }
   if (!reps.length) return { ok: false, reason: 'reps', frames: frames.length };
+  /* فلتر الشواذ: تكرار سرعته أقل من ٥٥٪ أو أكتر من ١.٩× متوسط المجموعة بيتشال
+     قبل السكور والقراءة، عشان رقم شاذ واحد ما يقلبش الحكم */
+  if (reps.length >= 4) {
+    const sorted = reps.map(r => r.vUp).sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    const keep = reps.filter(r => r.vUp >= med * 0.55 && r.vUp <= med * 1.9);
+    if (keep.length >= 2 && keep.length < reps.length) {
+      reps.length = 0;
+      keep.forEach((r, i) => { r.n = i + 1; reps.push(r); });
+    }
+  }
   const roms = reps.map(r => r.rom), vups = reps.map(r => r.vUp), tilts = reps.map(r => r.tilt);
   const mean = a => a.reduce((x, s) => x + s, 0) / a.length;
   const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
@@ -257,7 +231,10 @@ function amMetrics(frames, sampled, errs) {
   const tempoC = Math.max(0, 100 - Math.min(40, tempoCV * 150));
   const levelC = Math.max(0, 100 - Math.min(40, sd(tilts) * 8));
   const score = Math.round(0.4 * rangeC + 0.3 * tempoC + 0.3 * levelC);
-  const drop = reps.length > 1 ? (reps[0].vUp - reps[reps.length - 1].vUp) / reps[0].vUp * 100 : 0;
+  /* أول تكرار فيه تجهيز وضبط قبل ما الحركة تستقر، فالتغيّر بيتحسب من التاني لآخر تكرار
+     لما يكون فيه ٣ تكرارات أو أكتر. لو تكرارين بس، مفيش أساس نتجاهل واحد منهم. */
+  const dFrom = reps.length >= 3 ? 1 : 0;
+  const drop = reps.length > 1 ? (reps[dFrom].vUp - reps[reps.length - 1].vUp) / reps[dFrom].vUp * 100 : 0;
   reps.forEach(rp => {
     const seg = frames.slice(rp.iTop, rp.iBottom + 1);
     rp.curve = seg.map(f => f.yM);
@@ -268,7 +245,7 @@ function amMetrics(frames, sampled, errs) {
     ok: true, frames: frames.length, reps, score, allFrames: frames,
     components: { range: Math.round(rangeC), tempo: Math.round(tempoC), level: Math.round(levelC) },
     romAvg: mean(roms), romCV, vDown: mean(reps.map(r => r.vDown)), vUp: mean(vups),
-    vFirst: reps[0].vUp, vLast: reps[reps.length - 1].vUp, dropPct: drop,
+    vFirst: reps[dFrom].vUp, vLast: reps[reps.length - 1].vUp, dropPct: drop,
     tiltAvg: mean(tilts), tiltSd: sd(tilts), elbowTop: mean(reps.map(r => r.elbowTop)),
     elbowBottom: mean(reps.map(r => r.elbowBottom)),
     shoulderAvg: mean(reps.map(r => r.shoulder)), barShoulderAvg: mean(reps.map(r => r.barShoulder)),
@@ -287,6 +264,7 @@ function amCss() {
 
 function amOpen(opts) {
   amCss();
+  opts = opts || {};
   const existing = document.querySelector('.am-host');
   if (existing) { existing.amRestore(); return existing; }
   const host = amEl('div', 'am-host');
@@ -360,7 +338,7 @@ function amOpen(opts) {
   input.addEventListener('change', async () => {
     const f = input.files && input.files[0];
     if (!f) return;
-    await amRun(host, f);
+    await amRun(host, f, opts);
   });
   return host;
 }
@@ -404,16 +382,45 @@ function amDrawSkel(cv, v, lm) {
     ctx.beginPath(); ctx.moveTo(J.kw[0], J.kw[1]); ctx.lineTo(J.kw2[0], J.kw2[1]); ctx.stroke(); }
 }
 
+/* بصمة الملف: نفس الفيديو → نفس النتيجة المخزنة، من غير إعادة حساب */
+async function amFileHash(file) {
+  try {
+    const buf = await file.arrayBuffer();
+    const d = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {
+    return 'f:' + file.size + ':' + (file.lastModified || 0);
+  }
+}
+function amCacheGet(h) {
+  try { const raw = localStorage.getItem('adam-am:' + h); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+function amCachePut(h, rep) {
+  try {
+    const copy = Object.assign({}, rep);
+    delete copy.videoUrl;
+    delete copy.allFrames;   /* مش محتاجينها للعرض، وبس بتكبّر التخزين */
+    if (Array.isArray(copy.reps)) {
+      copy.reps = copy.reps.map(r => {
+        const o = Object.assign({}, r);
+        delete o.curve;
+        return o;
+      });
+    }
+    localStorage.setItem('adam-am:' + h, JSON.stringify(copy));
+  } catch (e) { /* التخزين ممتلئ أو ممنوع — نكمل من غير كاش */ }
+}
+
 let AM_RUNNING = false;
-async function amRun(host, file) {
+async function amRun(host, file, opts) {
   /* تحليل واحد في المرة: تحليلين مع بعض بيكسروا المحرك (توقيت الفريمات) */
   if (AM_RUNNING) return;
   AM_RUNNING = true;
-  try { return await amRunOne(host, file); }
+  try { return await amRunOne(host, file, opts); }
   finally { AM_RUNNING = false; }
 }
 
-async function amRunOne(host, file) {
+async function amRunOne(host, file, opts) {
   const run = host.querySelector('.am-run'), bar = run.querySelector('.am-bar i'), st = run.querySelector('.am-st');
   const res = host.querySelector('.am-res'), intro = host.querySelector('.am-intro');
   intro.hidden = true; run.hidden = false; res.hidden = true;
@@ -446,9 +453,11 @@ async function amRunOne(host, file) {
   });
   if (!host.isConnected) { amDropUrl(url); return; }
   let rep;
+  const hash = await amFileHash(file);
+  const cached = amCacheGet(hash);
   try {
-    rep = host.amCanceled ? null : await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = amL('جارٍ التحليل', 'Analyzing') + ' <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
-      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts), () => host.amCanceled || !host.isConnected);
+    rep = host.amCanceled ? null : (cached || await amAnalyse(v, p => { bar.style.width = Math.round(p * 100) + '%'; st.innerHTML = amL('جارٍ التحليل', 'Analyzing') + ' <bdi dir="ltr">' + Math.round(p * 100) + '%</bdi>';
+      if (host.amPill) host.amPill(Math.round(p * 100) + '%'); }, pts => amDrawSkel(cv, v, pts), () => host.amCanceled || !host.isConnected));
   } catch (e) {
     amDropUrl(url);
     if (host.isConnected) {
@@ -486,6 +495,8 @@ async function amRunOne(host, file) {
   }
   run.hidden = true; res.hidden = false;
   rep.videoUrl = url; rep.videoDur = v.duration || 0;
+  rep.eq = (opts && opts.eq) ? String(opts.eq).split(',').filter(Boolean) : amEquipFor(opts && opts.ex);
+  if (!cached) amCachePut(hash, rep);
   if (host.amPill) host.amPill(amL('جاهز', 'Ready'));
   res.innerHTML = amReport(rep);
   amWire(res, rep);
@@ -513,11 +524,14 @@ function amReport(r) {
   const worst = rep.reduce((a, b) => b.vUp < a.vUp ? b : a);
   const drop = r.dropPct;
   const verdict = r.reliable
-    ? (amEN() ? `Steady performance with an even range over ${rep.length} reps. Speed ${drop < 0 ? 'rose' : 'dropped'} only ${amNum(Math.abs(drop), 1)}%, so there is no clear fatigue in this set yet.` : `الأداء ثابت والمدى متساوٍ في ${rep.length} تكرارات. ${drop < 0 ? 'زادت' : 'انخفضت'} السرعة ${amNum(Math.abs(drop), 1)}% فقط، أي لا يظهر تعب واضح في المجموعة بعد.`)
-    : amL('الأرقام غير ثابتة بما يكفي للحكم على المجموعة. أعد التصوير من الجانب مع ظهور الجسم كاملًا.', 'The numbers are not steady enough to judge this set. Film again from the side with your whole body in frame.');
+    ? (drop >= 15
+      ? amL('انخفضت سرعة الصعود ' + amNum(drop, 1) + '% في آخر المجموعة، وده مؤشر تعب.', 'Lifting speed dropped ' + amNum(drop, 1) + '% late in the set, which points to fatigue.')
+      : amL('الأداء ثابت والمدى متساوٍ في ' + rep.length + ' تكرارات، و' + (drop < -15 ? 'زادت السرعة ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' بس') : 'السرعة شبه ثابتة') + '، ومفيش تعب واضح في المجموعة.', 'Steady performance and even range across ' + rep.length + ' reps, with ' + (drop < -15 ? 'speed up ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' only') : 'speed almost unchanged') + ', and no clear fatigue in the set.'))
+    : amL('التحليل مش قادر يقرأ الحركة من الفيديو ده بشكل موثوق. جرّب فيديو تاني بنفس إرشاد التصوير اللي تحت.', 'The analysis could not read this movement reliably from this video. Try another video using the filming guidance below.');
   return `
   <div class="am-tabs" id="am-tabs">
     <button type="button" class="on" data-am-tab="overview">${amL('نظرة عامة', 'Overview')}</button>
+    <button type="button" data-am-tab="advice">${amL('التوصيات', 'Advice')}</button>
     <button type="button" data-am-tab="reps">${amL('التكرارات', 'Reps')}</button>
     <button type="button" data-am-tab="overlay">${amL('المخطط', 'Overlay')}</button>
     <button type="button" data-am-tab="seen">${amL('ما تم قياسه', 'What was measured')}</button>
@@ -528,9 +542,10 @@ function amReport(r) {
     ${r.videoDur > AM_MAX_SEC + 0.5 ? `<div class="am-card am-note am-cut"><p>${amL('الفيديو أطول من 30 ثانية، فيُحلَّل أول 30 ثانية فقط لضمان سرعة التحليل على الهاتف.', 'The video is longer than 30 seconds, so only the first 30 seconds are analyzed to keep it fast on the phone.')}</p></div>` : ''}
     <div class="am-card am-score">
       <div class="am-ring"><b>${r.reliable ? r.score : '—'}</b><span>${r.reliable ? amL('من 100', 'out of 100') : amL('يحتاج إلى مراجعة', 'Needs review')}</span></div>
+      <div class="am-review-chip">${amL('مراجعة المختص', 'Specialist review')}</div>
       <div class="am-kv">
         <div><span>${amL('تكرارات تم تحليلها', 'Reps analyzed')}</span><b>${rep.length}</b></div>
-        <div><span>${amL('تكرارات بمدى كامل', 'Full-range reps')}</span><b>${r.fullStretch}/${rep.length}</b></div>
+        <div><span>${amL('تكرارات بمدى كامل', 'Full-range reps')}</span><b>${amL(r.fullStretch + ' من ' + rep.length, r.fullStretch + ' of ' + rep.length)}</b></div>
         <div><span>${amL('متوسط المدى', 'Average range')}</span><b>${amNum(r.romAvg * 100, 0)} ${AM_U.cm()}</b></div>
         <div><span>${amL('سرعة الصعود', 'Lifting speed')}</span><b>${amNum(r.vUp, 2)} ${AM_U.ms()}</b></div>
         <div><span>${amL('سرعة الهبوط', 'Lowering speed')}</span><b>${amNum(r.vDown, 2)} ${AM_U.ms()}</b></div>
@@ -549,6 +564,13 @@ function amReport(r) {
       <div class="am-savehint">${amL('يُحفظ ملخص التحليل على هذا الجهاز فقط، دون الفيديو.', 'Only the analysis summary is saved, on this device, without the video.')}</div>
       <div class="am-actnote" data-am-actnote="1"></div>
     </div>
+  </div>
+
+  <div class="am-pane" data-am-pane="advice" hidden>
+    ${r.reliable ? amAdviceHtml(r) : amNotReadableHtml()}
+    ${amGuideHtml()}
+    ${amEquipHtml(r.eq)}
+    ${r.reliable ? amTriageHtml() : ''}
   </div>
 
   <div class="am-pane" data-am-pane="reps" hidden>
@@ -869,6 +891,14 @@ function amWire(res, r) {
   }
   const det = res.querySelector('#am-rep-detail');
   res.addEventListener('click', e => {
+    const pk = e.target.closest('[data-am-pain-k]');
+    if (pk) {
+      const out = res.querySelector('[data-am-triage-out]');
+      if (out) { out.hidden = false; out.innerHTML = amTriageCard(pk.getAttribute('data-am-pain-k'), r); }
+      return;
+    }
+    const go = e.target.closest('[data-am-go]');
+    if (go) { amTriageGo(go.getAttribute('data-am-go')); return; }
     const t = e.target.closest('[data-am-rep]');
     if (t) { det.hidden = false; det.innerHTML = amRepDetailHtml(r, Number(t.getAttribute('data-am-rep'))); det.scrollIntoView({ block: 'start' }); return; }
     if (e.target.closest('[data-am-close-rep]')) { det.hidden = true; det.innerHTML = ''; return; }
@@ -978,6 +1008,11 @@ function amDecorate() {
     box.appendChild(w);
   }
   const entry = document.getElementById('training-video-entry');
+  /* اسم التمرين جوه الكارت: بنستخدمه ندور بيه على أدوات التمرين في مكتبة التطبيق */
+  document.querySelectorAll('.exc-card').forEach(card => {
+    const nm = card.querySelector('.exc-name');
+    if (nm && nm.textContent) card.setAttribute('data-am-ex', nm.textContent.trim());
+  });
   const hasWorkout = document.querySelector('#client-sections .exc-card');
   const current = entry && entry.querySelector('.am-ex-entry');
   if (entry && !hasWorkout && current) current.remove();
@@ -1001,7 +1036,11 @@ function amDecorate() {
 document.addEventListener('click', e => {
   if (e.target.closest && e.target.closest('.am-host')) return;   /* أي دوسة جوه الشاشة مالهاش علاقة بالفتح */
   const t = e.target.closest && e.target.closest('[data-am-open]');
-  if (t) { e.preventDefault(); amOpen({}); }
+  if (t) {
+    e.preventDefault();
+    const card = t.closest('.exc-card');
+    amOpen({ ex: card ? card.getAttribute('data-am-ex') : null, eq: card ? card.getAttribute('data-eq') : null });
+  }
 });
 
 let amT = 0;
@@ -1016,6 +1055,270 @@ function amInit() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', amInit);
 else amInit();
+
+
+/* ============================================================================
+   طبقة التوصيات: المحرك بيقيس، ومش بيشخّص. كل رقم هنا جاي من تحليل حقيقي.
+   كل دالة مستقلة — تشيلها تشيل الجزء بتاعها من غير ما تكسر الباقي.
+   ============================================================================ */
+function amAdviceCss() {
+  if (document.getElementById('am-adv-css')) return;
+  const st = document.createElement('style');
+  st.id = 'am-adv-css';
+  st.textContent = [
+    '.am-host .am-sheet{max-height:calc(100dvh - 8px)}',
+    '.am-host .am-find{margin-top:10px;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 12px}',
+    '.am-host .am-find.am-top{border-color:rgba(198,255,0,.6)}',
+    '.am-host .am-find-top{display:flex;gap:12px;align-items:center;width:100%;box-sizing:border-box}',
+    '.am-host .am-pose{width:108px;height:150px;flex:0 0 108px;display:block}',
+    '.am-host .am-find-txt{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:5px}',
+    '.am-host .am-find-txt b{font-size:13px;line-height:1.4;white-space:normal;color:#fff}',
+    '.am-host .am-find-txt span{font-size:10.5px;line-height:1.5;white-space:normal;color:rgba(243,245,244,.62)}',
+    '.am-host .am-adv-row{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}',
+    '.am-host .am-adv-row:last-child{border-bottom:0}',
+    '.am-host .am-adv-row span{font-size:10px;color:rgba(243,245,244,.5);white-space:normal}',
+    '.am-host .am-adv-row b{font-size:12.5px;font-weight:500;line-height:1.55;white-space:normal;color:#fff}',
+    '.am-host .am-eq-row{display:flex;gap:10px;overflow-x:auto;padding:2px 0 6px}',
+    '.am-host .am-eq{flex:0 0 76px;text-align:center;font-size:10.5px;color:rgba(243,245,244,.7)}',
+    '.am-host .am-eq img{width:64px;height:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 5px}',
+    '.am-host .am-review-chip{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:rgba(198,255,0,.12);color:#C6FF00;font-size:9.5px}',
+    '.am-host .am-triage-q{font-size:12px;margin:2px 0 8px;color:rgba(243,245,244,.75)}',
+    '.am-host .am-triage-out{margin-top:10px}',
+    '.am-host .am-triage-card{border:1px solid rgba(198,255,0,.5);border-radius:16px;padding:12px}',
+    '.am-host .am-triage-card .am-tr-said{font-size:10.5px;color:rgba(243,245,244,.6);margin-bottom:6px}',
+    '.am-host .am-triage-card .am-tr-head{display:block;font-size:14px;color:#C6FF00;line-height:1.4}',
+    '.am-host .am-triage-card p{font-size:11.5px;line-height:1.6;margin:6px 0 0;color:rgba(243,245,244,.8)}',
+    '.am-host .am-spec{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}',
+    '.am-host .am-spec-line{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:rgba(243,245,244,.55)}',
+    '.am-host .am-step{flex-direction:row;align-items:flex-start;gap:10px}',
+    '.am-host .am-step span{flex:0 0 16px;font-size:11px;color:#C6FF00;font-weight:700}',
+    '.am-host .am-step b{flex:1 1 auto}',
+    '.am-host .am-chips[data-am-pain]{display:flex;flex-direction:column;gap:8px}',
+    '.am-host .am-chips[data-am-pain] .am-chip{width:100%;justify-content:flex-start;text-align:right;padding:10px 12px;font-size:12px}',
+    '.am-host .am-spec>span{font-size:10.5px;color:rgba(243,245,244,.55);display:block;margin-bottom:6px}',
+    '.am-host .am-spec-btns{display:flex;gap:8px;flex-wrap:wrap}',
+    '.am-host .am-spec-btns .am-chip{flex:1 1 auto;min-width:0}',
+    '.am-host .am-spec-note{font-size:10px;color:rgba(243,245,244,.45);margin-top:8px}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+
+/* رسم هيكل من نفس نقاط الفريم اللي فيها الملاحظة، والمفصل المتأثر واضح بقوس زاوية */
+function amPoseSvg(pts, joint) {
+  if (!pts || pts.length < 8) return '';
+  const X = x => 8 + x * 84, Y = y => 8 + y * 124;
+  const P = pts.map(p => [X(p[0]), Y(p[1])]);
+  const SEG = [[0,1],[0,2],[2,4],[1,3],[3,5],[0,6],[1,7],[6,7]];
+  const lines = SEG.map(([a,b]) => `<line x1="${P[a][0].toFixed(1)}" y1="${P[a][1].toFixed(1)}" x2="${P[b][0].toFixed(1)}" y2="${P[b][1].toFixed(1)}" stroke="rgba(255,255,255,.28)" stroke-width="2.4" stroke-linecap="round" />`).join('');
+  const dots = P.map((p,i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===joint?3.4:1.9}" fill="${i===joint?'#C6FF00':'rgba(255,255,255,.5)'}" />`).join('');
+  let arc = '';
+  const NB = { 2: [0, 4], 3: [1, 5], 4: [2, 6], 6: [0, 7] };
+  if (NB[joint]) {
+    const [ia, ic] = NB[joint];
+    const p = P[joint], a = P[ia], c = P[ic];
+    const r = 17;
+    const a1 = Math.atan2(a[1]-p[1], a[0]-p[0]), a2 = Math.atan2(c[1]-p[1], c[0]-p[0]);
+    const p1 = [p[0]+Math.cos(a1)*r, p[1]+Math.sin(a1)*r];
+    const p2 = [p[0]+Math.cos(a2)*r, p[1]+Math.sin(a2)*r];
+    let d = Math.abs(a1-a2); if (d > Math.PI) d = 2*Math.PI - d;
+    const sweep = (Math.sin(a2-a1) > 0) ? 0 : 1;
+    if (d < 3.0) arc = `<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 0 ${sweep} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="#C6FF00" stroke-width="2.2" stroke-linecap="round" />`;
+  }
+  return `<svg class="am-pose" viewBox="0 0 100 140" aria-hidden="true">${lines}${arc}${dots}</svg>`;
+}
+
+/* ملاحظات مبنية على أرقام المحرك فقط — من غير أي تشخيص، ومرتبة بالأهم */
+function amFindings(r) {
+  const out = [];
+  if (!r || !r.ok || !r.reps || !r.reps.length) return out;
+  const reps = r.reps;
+  const worstRom = reps.reduce((a, b) => b.rom < a.rom ? b : a);
+  const worstTilt = reps.reduce((a, b) => b.tilt > a.tilt ? b : a);
+  if (r.elbowTop < 150) out.push({
+    key: 'elbow', w: 3, kind: 'deg', rep: reps.reduce((a, b) => b.elbowTop < a.elbowTop ? b : a), joint: 2,
+    ar: 'الكوع مش بيتمدد كامل', en: 'Elbow does not fully extend',
+    arD: 'أقل زاوية كوع', enD: 'Lowest elbow angle', val: Math.round(r.elbowTop) + '°',
+    see: 'الكوع بيقف عند ' + Math.round(r.elbowTop) + '° في ' + (r.fullStretch === 0 ? 'كل التكرارات' : 'آخر التكرار') + '.',
+    mean: (r.fullStretch === 0
+      ? 'يعني مفيش ولا تكرار خد المدى الكامل، وده بيقلل الشغل على العضلة في المجموعة كلها.'
+      : 'يعني مش بتاخد المدى الكامل في آخر الحركة، وده بيقلل الشغل على العضلة.'),
+    seeEn: 'The elbow stops at ' + Math.round(r.elbowTop) + '° on ' + (r.fullStretch === 0 ? 'every rep' : 'the last rep') + '.',
+    meanEn: (r.fullStretch === 0
+      ? 'No rep reached the full range, so the muscle does less work across the whole set.'
+      : 'You are not getting the full range at the end of the movement, so the muscle does less work.')
+  });
+  if (r.tiltAvg > 8) out.push({
+    key: 'tilt', w: 2.5, kind: 'deg', rep: worstTilt, joint: 4,
+    ar: 'البار مايل عن الأفقي', en: 'Bar is tilted',
+    arD: 'أكبر ميل', enD: 'Largest tilt', val: Math.round(r.tiltAvg) + '°',
+    see: 'البار مايل ' + Math.round(r.tiltAvg) + '° عن الأفقي، وأقصى ميل في التكرار ' + worstTilt.n + '.',
+    mean: 'يعني الوزن مش متوازن، وجانب من جسمك شايل أكتر من التاني.',
+    seeEn: 'The bar is ' + Math.round(r.tiltAvg) + '° off horizontal; the largest tilt is on rep ' + worstTilt.n + '.',
+    meanEn: 'The load is not balanced, so one side of your body carries more than the other.'
+  });
+  if (r.romCV > 0.15) out.push({
+    key: 'range', w: 2, kind: 'pct', rep: worstRom, joint: 6,
+    ar: 'المدى بيتغيّر بين التكرارات', en: 'Range changes between reps',
+    arD: 'فرق المدى بين التكرارات', enD: 'Range difference between reps', val: Math.round(r.romCV * 100) + '%',
+    see: 'المدى بيتغيّر ' + Math.round(r.romCV * 100) + '% بين التكرارات، وأقل مدى في التكرار ' + worstRom.n + '.',
+    mean: 'يعني مش بتكرر نفس الحركة بنفس الطول كل مرة.',
+    seeEn: 'Range varies by ' + Math.round(r.romCV * 100) + '% between reps; the smallest range is on rep ' + worstRom.n + '.',
+    meanEn: 'You are not repeating the same movement length every rep.'
+  });
+  if (r.dropPct >= 15 && reps.length > 1) out.push({
+    key: 'tempo', w: 1.5, kind: 'pct', rep: reps[reps.length - 1], joint: 4,
+    ar: 'سرعة الصعود قلّت آخر المجموعة', en: 'Lifting speed drops late in the set',
+    arD: 'انخفاض السرعة', enD: 'Speed drop', val: Math.abs(r.dropPct).toFixed(1) + '%',
+    see: 'سرعة الصعود قلّت ' + r.dropPct.toFixed(1) + '% في آخر المجموعة.',
+    mean: 'ده مؤشر تعب في آخر المجموعة.',
+    seeEn: 'Lifting speed dropped ' + Math.abs(r.dropPct).toFixed(1) + '% late in the set.',
+    meanEn: 'That points to fatigue late in the set.'
+  });
+  return out.sort((a, b) => b.w - a.w).slice(0, 3);
+}
+
+function amAdviceHtml(r) {
+  amAdviceCss();
+  const f = amFindings(r);
+  const cards = f.map((x, i) => `
+    <div class="am-card am-find${i === 0 ? ' am-top' : ''}">
+      <div class="am-find-top">
+        ${amPoseSvg(x.rep && x.rep.ptsBottom, x.joint)}
+        <div class="am-find-txt">
+          <b>${amL(x.ar, x.en)}</b>
+          <span>${amL(x.see, x.seeEn)}</span>
+          <span>${amL(x.mean, x.meanEn)}</span>
+          <span>${amL('تكرار', 'Rep')} ${x.rep.n} · ${amL('فريم', 'Frame')} ${x.rep.iBottom != null ? x.rep.iBottom : '—'} · ${amL('القياس', 'measure')}: ${x.val}</span>
+        </div>
+      </div>
+      <div class="am-spec-line">${amL('ارجع لمتخصص', 'See a specialist')}</div>
+    </div>`).join('');
+  const none = `<div class="am-card am-note"><p>${amL('مفيش ملاحظة رقمية واضحة في المجموعة دي. كل القياسات جوه المدى الطبيعي للحركة.', 'No clear numeric finding in this set. All measured values are inside the normal range for this movement.')}</p></div>`;
+  return `<div class="am-card am-note"><p>${amL('التحليل بيقيس الحركة من الفيديو، ومش بيشخّص. الأرقام دي بتتحدد آليًا، ومحتاجة مراجعة المختص.', 'This analysis measures movement from video; it does not diagnose. These numbers are generated automatically and need specialist review.')}</p></div>
+    ${f.length ? cards : none}`;
+}
+
+function amNotReadableHtml() {
+  return `<div class="am-card am-note"><div class="am-h">${amL('التحليل مش قادر يقرأ الحركة من الفيديو ده', 'The analysis could not read this movement')}</div>
+    <p>${amL('مفيش توصيات في الحالة دي. جرّب فيديو تاني بنفس إرشاد التصوير اللي تحت.', 'No recommendations for this clip. Try another video using the filming guidance below.')}</p></div>`;
+}
+
+/* التحويل الثابت للمتخصص — جزء من كل كارت، ومش بيوعد إن التحليل بديل عن الكشف */
+function amSpecialistRow() {
+  return `<div class="am-spec"><span>${amL('ارجع لمتخصص', 'See a specialist')}</span>
+    <div class="am-spec-btns">
+      <button type="button" class="am-chip" data-am-go="rehab"><span>${amL('تأهيل', 'Rehab')}</span></button>
+      <button type="button" class="am-chip" data-am-go="physio"><span>${amL('علاج طبيعي', 'Physio')}</span></button>
+      <button type="button" class="am-chip" data-am-go="ortho"><span>${amL('كشف عضم', 'Ortho')}</span></button>
+    </div></div>`;
+}
+
+/* إرشاد التصوير + خطوات التنفيذ */
+function amGuideHtml() {
+  const rows = [
+    ['الزاوية', 'Angle', 'من الجنب لمعظم التمارين، ومن قدام للتمارين اللي محتاجة تشوف العرض (بنش، قرفصاء بمقاس).', 'Side view for most lifts; front view for movements where width matters (bench, wide stance).'],
+    ['المسافة', 'Distance', '٣–٤ متر، والكاميرا في مستوى نص جسمك تقريبًا.', '3–4 m, camera at about mid-body height.'],
+    ['الإضاءة', 'Light', 'نور من قدام أو من الجنب، من غير شباك وراك.', 'Light from the front or the side, no window behind you.'],
+    ['الكادر', 'Frame', 'الجسم كامل من الراس للرجلين، وسيب مساحة فوق وتحت.', 'Whole body head to feet, with space above and below.']
+  ];
+  const steps = [
+    'ثبّت وضع البداية قبل أول تكرار.',
+    'انزل بتحكم، من غير ما تسيب الجسم ينهار.',
+    'كمّل المدى للآخر من غير ما تقفل المفصل بعنف.',
+    'نفس الإيقاع كل تكرار، والتنفس مع الحركة.'
+  ];
+  const stepsEn = [
+    'Set your start position before the first rep.',
+    'Lower under control, without letting the body collapse.',
+    'Complete the range without slamming the joint shut.',
+    'Same rhythm every rep, breathing with the movement.'
+  ];
+  return `<div class="am-card"><div class="am-h">${amL('أفضل استخدام للكاميرا', 'Best way to film')}</div>
+      ${rows.map(([ar, en, arD, enD]) => `<div class="am-adv-row"><span>${amL(ar, en)}</span><b>${amL(arD, enD)}</b></div>`).join('')}
+    </div>
+    <div class="am-card"><div class="am-h">${amL('تنفيذ التمرين في ٤ خطوات', 'The lift in four steps')}</div>
+      ${steps.map((s, i) => `<div class="am-adv-row am-step"><span>${i + 1}</span><b>${amL(s, stepsEn[i])}</b></div>`).join('')}
+    </div>`;
+}
+
+/* أدوات التمرين: من مكتبة التطبيق لو الاسم متاح. لو مفيش، الجزء ده مايظهرش */
+function amEquipFor(name) {
+  try {
+    const lib = window.ADAM_LIB_BY_NAME;
+    if (!name || !lib) return null;
+    const hit = lib[name.trim()];
+    return hit && hit.eq && hit.eq.length ? hit.eq : null;
+  } catch (e) { return null; }
+}
+
+/* الأدوات: صور المكتبة الموجودة نفسها */
+function amEquipHtml(eq) {
+  if (!eq || !eq.length) return '';
+  amAdviceCss();
+  const items = eq.map(k => {
+    const url = 'adam-images/ad-eq-' + String(k).toLowerCase().replace(/[^a-z0-9_]/g, '') + '.jpg';
+    return `<div class="am-eq"><img src="${url}" alt="" loading="lazy" onerror="this.parentNode.remove()"><span>${amEquipName(k)}</span></div>`;
+  }).join('');
+  return `<div class="am-card"><div class="am-h">${amL('الأدوات اللي التمرين محتاجها', 'Equipment this lift needs')}</div><div class="am-eq-row">${items}</div></div>`;
+}
+function amEquipName(k) {
+  const M = { barbell: 'بار', dumbbell: 'دمبل', bench: 'بنش', plate: 'قرص', kettlebell: 'كيتل بل', bands: 'أستيك', machine: 'جهاز', cable: 'كابل', ezcurlbar: 'بار متعرج', bodyonly: 'وزن الجسم', smithmachine: 'سميث', pullupbar: 'عقلة', box: 'بوكس', medicineball: 'كورة طبية', step: 'ستيب', mat: 'مات' };
+  return M[k] || k;
+}
+
+/* الترياج: سؤال ألم واحد → كارت واحد. المحرك مابيشخّصش. */
+const AM_TRIAGE = [
+  { k: 'none', ar: 'مفيش ألم', en: 'No pain' },
+  { k: 'mild', ar: 'ألم خفيف أثناء الحركة', en: 'Mild pain during the movement' },
+  { k: 'strong', ar: 'ألم قوي أو مستمر', en: 'Strong or persistent pain' },
+  { k: 'impact', ar: 'ألم بعد خبطة أو إصابة', en: 'Pain after an impact or injury' },
+  { k: 'old', ar: 'ألم مستمر من إصابة قديمة', en: 'Ongoing pain from an old injury' }
+];
+function amTriageHtml() {
+  amAdviceCss();
+  return `<div class="am-card am-triage" data-am-triage="1">
+    <div class="am-h">${amL('سؤال واحد قبل القرار', 'One question before you decide')}</div>
+    <p class="am-triage-q">${amL('حسّيت بأي ألم أثناء المجموعة دي؟', 'Did you feel any pain during this set?')}</p>
+    <div class="am-chips" data-am-pain>
+      ${AM_TRIAGE.map(x => `<button type="button" class="am-chip" data-am-pain-k="${x.k}"><span>${amL(x.ar, x.en)}</span></button>`).join('')}
+    </div>
+    <div class="am-triage-out" data-am-triage-out hidden></div>
+  </div>`;
+}
+function amTriageCard(kind, r) {
+  amAdviceCss();
+  const steady = !!(r && r.ok && r.reliable);
+  const map = {
+    none: steady
+      ? { t: 'كمّل عادي', e: 'Carry on', d: 'الأرقام ثابتة ومفيش ألم. كمّل نفس البرنامج، وأعد التصوير كل أسبوع للمقارنة.', de: 'The numbers are steady and there is no pain. Keep the same program and film again each week to compare.', cta: null }
+      : { t: 'كمّل عادي', e: 'Carry on', d: 'مفيش ألم، بس الأرقام مش ثابتة كفاية. صوّر تاني من الجنب مع الجسم كامل.', de: 'No pain, but the numbers are not steady enough. Film again from the side with your whole body in frame.', cta: null },
+    mild: { t: 'كلّم المدرب', e: 'Talk to your coach', d: 'المدرب يراجع التمرين والحمل قبل ما تكمّل.', de: 'Your coach reviews the exercise and the load before you carry on.', cta: 'coach' },
+    strong: { t: 'علاج طبيعي', e: 'Physiotherapy', d: 'ابدأ بتقييم عند مختص علاج طبيعي.', de: 'Start with an assessment by a physiotherapist.', cta: 'physio' },
+    impact: { t: 'كشف عضم', e: 'Orthopedic review', d: 'ابدأ بتقييم عند طبيب عظام.', de: 'Start with an assessment by an orthopedic doctor.', cta: 'ortho' },
+    old: { t: 'تأهيل', e: 'Rehab', d: 'ابدأ بتقييم عند أخصائي تأهيل.', de: 'Start with an assessment by a rehab specialist.', cta: 'rehab' }
+  };
+  const c = map[kind] || map.none;
+  const ans = AM_TRIAGE.find(x => x.k === kind);
+  const said = ans ? amL(ans.ar, ans.en) : '';
+  const head = kind === 'none'
+    ? amL('مفيش ألم', 'No pain')
+    : amL('تحويل لمختص: ' + c.t, 'Referral: ' + c.e);
+  const cta = c.cta === 'coach' ? `<button type="button" class="am-act primary" data-am-go="coach">${amL('افتح المحادثة مع المدرب', 'Open the chat with your coach')}</button>` : '';
+  const spec = kind === 'none' ? '' : amSpecialistRow();
+  return `<div class="am-triage-card">${said ? `<div class="am-tr-said">${amL('إجابتك', 'Your answer')}: ${said}</div>` : ''}
+    <b class="am-tr-head">${head}</b><p>${amL(c.d, c.de)}</p>
+    <div class="am-review-chip">${amL('مراجعة المختص', 'Specialist review')}</div>${cta}${spec}
+    <p class="am-spec-note">${amL('التحليل مش بديل عن الكشف. المختص هو اللي يحدد الموعد ونوع الجلسة.', 'This analysis is not a substitute for an examination. The specialist sets the appointment and session type.')}</p></div>`;
+}
+
+/* التحويل: بيستخدم المسارات الموجودة في التطبيق، ومابيعملش حجز مؤكد */
+function amTriageGo(kind) {
+  try {
+    if (kind === 'coach' && typeof window.openChatTeam === 'function') { window.openChatTeam('', 'client-home'); return; }
+    /* شاشة المختصين الموجودة: loadTeamView هي اللي بتبني كروت المختصين والحجز */
+    if (typeof window.loadTeamView === 'function') { window.loadTeamView(kind); return; }
+  } catch (e) {}
+}
 
 window.ADAM_ANALYSIS = { close: opts => {
     const host = document.querySelector('.am-host');
