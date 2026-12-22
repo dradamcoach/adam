@@ -1496,6 +1496,9 @@ const TEXT = {
     ob_step_5: 'يومك ونومك وأكلك',
     ob_step_6: 'كيف عرفتنا',
     ob_step_need_basic: 'اكتب اسمك واختر نوعك وتاريخ ميلادك لنكمل.',
+    ob_guardian_label: 'عمري أقل من 18 عامًا، وولي أمري يعلم بتسجيلي ويوافق عليه',
+    ob_under_13: 'عذرًا، لا يمكن التسجيل في ADAM لمن هم دون 13 عامًا.',
+    ob_need_guardian: 'لأن عمرك أقل من 18 عامًا، نحتاج تأكيد موافقة ولي أمرك.',
     ob_step_need_body: 'اكتب وزنك وطولك لنكمل.',
     ob_step_need_sport: 'اختر مستوى نشاطك وهدفك لنكمل.',
     onboarding_title: 'بيانات بسيطة عنك',
@@ -4635,6 +4638,9 @@ const TEXT = {
     ob_step_5: 'Your day, sleep and meals',
     ob_step_6: 'How you found us',
     ob_step_need_basic: 'Enter your name, gender and date of birth to continue.',
+    ob_guardian_label: 'I am under 18, and my parent or guardian knows about and agrees to my sign-up',
+    ob_under_13: 'Sorry, ADAM is not available for anyone under 13.',
+    ob_need_guardian: 'Because you are under 18, we need confirmation that your parent or guardian agrees.',
     ob_step_need_body: 'Enter your weight and height to continue.',
     ob_step_need_sport: 'Pick your activity level and goal to continue.',
     onboarding_title: 'A few quick details',
@@ -7169,7 +7175,15 @@ const obGender = document.getElementById('ob-gender');
 const obGenderRows = document.getElementById('ob-gender-rows');
 const obDobDay = document.getElementById('ob-dob-day');
 const obDobMonth = document.getElementById('ob-dob-month');
+[obDobDay, obDobMonth, obDobYear].forEach(function (el) { if (el) el.addEventListener('change', function () { obGuardianToggle(); }); });
 const obDobYear = document.getElementById('ob-dob-year');
+/* البند P5: خانة موافقة ولي الأمر تظهر بس لو العمر من 13 لـ 17 */
+function obGuardianToggle() {
+  const row = document.getElementById('ob-guardian-row');
+  if (!row) return;
+  const age = calcAge(Number(obDobDay.value), Number(obDobMonth.value), Number(obDobYear.value));
+  row.classList.toggle('hidden', !(age >= 13 && age < 18));
+}
 const obWeight = document.getElementById('ob-weight');
 const obHeight = document.getElementById('ob-height');
 const obActivity = document.getElementById('ob-activity');
@@ -29775,6 +29789,13 @@ function obCheckStep(n) {
       scrollToFirstMissing([[name, obName], [obGender.value, document.getElementById('ob-gender-rows')], [dobOk, obDobDay]]);
       return false;
     }
+    // البند P5: الشروط تمنع من هم دون 13، ومن 13 إلى 17 بموافقة ولي الأمر
+    if (dobOk < 13) { msg('ob_under_13'); return false; }
+    if (dobOk < 18 && !(document.getElementById('ob-guardian') || {}).checked) {
+      msg('ob_need_guardian');
+      obGuardianToggle();
+      return false;
+    }
     const phoneCheck = validatePhone(obPhoneCode.value, obPhone.value, true);
     if (!phoneCheck.ok) {
       onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phoneCheck.error);
@@ -30063,6 +30084,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       gender: gender,
       dob: { day: dobDay, month: dobMonth, year: dobYear },
       age: age,
+      guardianConsent: age < 18 ? !!(document.getElementById('ob-guardian') || {}).checked : false,
       weight: weight,
       height: height,
       activity: activity,
