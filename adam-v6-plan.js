@@ -3344,7 +3344,7 @@
      جسر البيانات الحقيقي (نفس مصادر app.js)
      seasonPlans/<c__email> · myExercises
      ============================================================ */
-  var FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
   function fb() {
     return Promise.all([
       import(FB + 'firebase-app.js'), import(FB + 'firebase-firestore.js'), import(FB + 'firebase-auth.js')

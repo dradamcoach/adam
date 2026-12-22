@@ -8,9 +8,9 @@
    بيانات حقيقية من Firestore — نفس مجموعات التطبيق القديم ونفس شكل الاستعلامات.
    ============================================================ */
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
-import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import * as F from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import * as F from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 var MOCK = window.__ADAM_SOC_MOCK || null;
 var db = null, auth = null;

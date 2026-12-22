@@ -147,9 +147,9 @@
      البيانات: نفس المستندات اللي التابات القديمة كانت بتقراها
      ============================================================ */
   var FB = {
-    app: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js',
-    fs: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js',
-    auth: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'
+    app: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js',
+    fs: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js',
+    auth: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'
   };
   var fbx = null;
   function fb() {

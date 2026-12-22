@@ -1,15 +1,15 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
 import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
-import { intakeBits } from './client-intake.js?v=4';
-import { companyCategoryName, safeHttps } from './company-store.js?v=8';
+import { intakeBits } from './client-intake.js?v=5';
+import { companyCategoryName, safeHttps } from './company-store.js?v=9';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -51,7 +51,7 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=3';
+import { AR } from './i18n/ar.js?v=4';
 import { EN } from './i18n/en.js?v=2';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
@@ -5689,7 +5689,7 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   if (!libraryData) {
     coachMessage.textContent = lang === 'en'
       ? 'The exercise library is not available right now — the template was added without images or links. Try again in a moment.'
-      : 'مكتبة التمارين مش متاحة دلوقتي — القالب اتضاف من غير صور ولا ربط. جرّب تاني بعد لحظة.';
+      : 'مكتبة التمارين غير متاحة الآن — أُضيف القالب دون صور أو ربط. حاول مرة أخرى بعد لحظة.';
     return;
   }
   await ensureExtraLibrary();
@@ -5720,7 +5720,7 @@ document.getElementById('apply-template-btn').addEventListener('click', async fu
   coachMessage.textContent = unmatched.length
     ? base + ' · ' + (lang === 'en'
         ? (totalEx - unmatched.length) + '/' + totalEx + ' exercises matched, ' + unmatched.length + ' with no catalogue match: ' + unmatched.slice(0, 3).join(', ')
-        : (totalEx - unmatched.length) + '/' + totalEx + ' تمرين اتطابق، و' + unmatched.length + ' مالهمش تطابق في المكتبة: ' + unmatched.slice(0, 3).join('، '))
+        : (totalEx - unmatched.length) + '/' + totalEx + ' تمرينًا متطابقًا، و' + unmatched.length + ' ليس لها تطابق في المكتبة: ' + unmatched.slice(0, 3).join('، '))
     : base;
 });
 
@@ -20977,7 +20977,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=23').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=24').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -30338,7 +30338,7 @@ async function bookSlot(slot, onDone) {
     try { dropReadCache(doc(db, 'slots', slot.id)); } catch (cacheError) { /* الكاش مش أساسي */ }
   } catch (error) {
     const taken = error && /slot-taken/.test(String(error.message || ''));
-    onDone(taken ? (lang === 'ar' ? 'الموعد ده اتحجز قبلك — اختار موعد تاني.' : 'Someone booked this time first — pick another.') : t('slot_book_failed'), 'error');
+    onDone(taken ? (lang === 'ar' ? 'حُجز هذا الموعد قبلك — اختر موعدًا آخر.' : 'Someone booked this time first — pick another.') : t('slot_book_failed'), 'error');
     return;
   }
   try {
@@ -33612,7 +33612,7 @@ var NOTIF_KEEP_DAYS = 45;
 var NOTIF_PAGE = 50;
 var CHAT_PAGE = 50;
 var notifUnreadTotal = null;
-var FB_MESSAGING_URL = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
+var FB_MESSAGING_URL = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js';
 
 
 function notifMe() {
