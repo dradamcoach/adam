@@ -42,10 +42,21 @@ jobs:
           python3 - <<'PY'
           import json, os, collections
           data = json.load(open('/tmp/semgrep.json'))
+          # Checked by hand and safe: these still show below but never fail the run.
+          # react-insecure-request: test scripts talk to Chrome on 127.0.0.1 inside CI.
+          # detected-hockeyapp: a file list line with an image name and its hash.
+          KNOWN = {
+              ('react-insecure-request', 'tools/android-cdp-tour.mjs'),
+              ('react-insecure-request', 'tools/android-walkthrough.mjs'),
+              ('detected-hockeyapp', 'MANIFEST.sha256.tsv'),
+          }
+          known = lambda r: (r['check_id'].split('.')[-1], r['path']) in KNOWN
           res = data.get('results', [])
           sev = collections.Counter(r['extra'].get('severity', '?') for r in res)
+          blocking = sum(1 for r in res if r['extra'].get('severity') == 'ERROR' and not known(r))
           rows = collections.Counter(
-              (r['extra'].get('severity', '?'), r['check_id'].split('.')[-1], r['path']) for r in res)
+              (r['extra'].get('severity', '?') + (' (known safe)' if known(r) else ''),
+               r['check_id'].split('.')[-1], r['path']) for r in res)
           scope = 'new in this pull request' if os.environ.get('BASE') else 'whole repo'
           out = ['## Semgrep', '', f'Scope: {scope}', '',
                  f"Findings: {len(res)} (ERROR {sev.get('ERROR',0)}, WARNING {sev.get('WARNING',0)}, INFO {sev.get('INFO',0)})", '']
@@ -58,8 +69,8 @@ jobs:
               out += ['', f'Scan warnings: {len(errs)} (files skipped or not parsed).']
           open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('\n'.join(out) + '\n')
           print('\n'.join(out))
-          if sev.get('ERROR', 0):
-              raise SystemExit(f"{sev['ERROR']} ERROR finding(s)")
+          if blocking:
+              raise SystemExit(f"{blocking} ERROR finding(s)")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
