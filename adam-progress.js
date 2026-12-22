@@ -167,27 +167,28 @@ export function dateStamp(date) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 }
 
-/* مجموعات تمرين واحد في الجلسة: [[كجم، عدة], ...] */
+/* مجموعات تمرين واحد في الجلسة: [{w: كجم, r: عدة}, ...]
+   كانت [[كجم، عدة]] وFirestore بيرفض مصفوفة جوه مصفوفة، فالسجل ماكانش بيتحفظ أبدًا */
 export function compactSets(rows) {
   if (!Array.isArray(rows)) return [];
   return rows.map(function (row) {
-    return [num(row && row.weight), num(row && row.reps)];
-  }).filter(function (pair) { return pair[0] > 0 || pair[1] > 0; });
+    return { w: num(row && row.weight), r: num(row && row.reps) };
+  }).filter(function (set) { return set.w > 0 || set.r > 0; });
 }
 
 export function exerciseVolume(rows) {
   if (!Array.isArray(rows)) return 0;
   return Math.round(rows.reduce(function (sum, pair) {
-    if (!Array.isArray(pair)) return sum;
-    return sum + num(pair[0]) * num(pair[1]);
+    if (!pair) return sum;
+    return sum + num(pair.w) * num(pair.r);
   }, 0));
 }
 
 export function topWeight(rows) {
   if (!Array.isArray(rows)) return 0;
   return rows.reduce(function (top, pair) {
-    if (!Array.isArray(pair)) return top;
-    return Math.max(top, num(pair[0]));
+    if (!pair) return top;
+    return Math.max(top, num(pair.w));
   }, 0);
 }
 
