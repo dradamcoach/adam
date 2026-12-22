@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken as getAppCheckToken } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
@@ -176,14 +176,27 @@ const app = initializeApp(firebaseConfig);
  * الإلزام غير مفعّل في لوحة Firebase؛ هذا للمراقبة فقط حتى نتأكد من الأرقام.
  */
 const APP_CHECK_SITE_KEY = '6LfK-0wuAAAAAFII4qndWqRWBtdD4baLS3mKhHf_';
-/* 22 ديسمبر: التهيئة معطّلة. reCAPTCHA Enterprise بيرجّع 403 للمفتاح، والـSDK بيدخل
- * «ممنوع المحاولة ٢٤ ساعة» وكل طلب مصادقة يستنى توكن مش بيجي — فالدخول يعلّق على
- * «جاري الدخول...». الإلزام غير مفعّل في لوحة Firebase (مراقبة فقط)، فالإيقاف مش
- * بيقلل حماية فعلية. للتشغيل تاني: خلّي APP_CHECK_ENABLED = true. */
-const APP_CHECK_ENABLED = false;
+/* 22 ديسمبر: اتعطّلت للكل بعد رفض 403 عطّل الدخول. دلوقتي تجربة على جهاز بعينه بس:
+ * افتح الموقع بـ ?appcheck=1 للتشغيل على الجهاز ده، و ?appcheck=0 للإيقاف.
+ * ماتشغّلهاش للكل قبل ما التجربة تنجح على كمبيوتر وآيفون وأندرويد. */
+const APP_CHECK_PARAM = new URLSearchParams(location.search).get('appcheck');
+let APP_CHECK_ENABLED = false;
+try {
+  if (APP_CHECK_PARAM === '1') localStorage.setItem('adam_appcheck', '1');
+  if (APP_CHECK_PARAM === '0') localStorage.removeItem('adam_appcheck');
+  APP_CHECK_ENABLED = localStorage.getItem('adam_appcheck') === '1';
+} catch (error) {}
 try {
   if (APP_CHECK_ENABLED) {
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    const appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    if (APP_CHECK_PARAM === '1') {
+      // نتيجة التجربة تظهر على الشاشة علشان تتشاف من الموبايل
+      Promise.race([
+        getAppCheckToken(appCheck).then(function () { return 'نجح فحص الحماية على هذا الجهاز.'; }),
+        new Promise(function (resolve) { setTimeout(function () { resolve('لم يصل رد فحص الحماية خلال 20 ثانية.'); }, 20000); })
+      ]).catch(function (error) { return 'فشل فحص الحماية: ' + ((error && error.code) || 'غير معروف'); })
+        .then(function (message) { alert(message); });
+    }
   }
 } catch (error) {
   console.warn('App Check', error);
