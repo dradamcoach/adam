@@ -2813,6 +2813,7 @@ function providerTakesBookings() {
 async function loadClients() {
   const fullAccess = isFullCoachRole() || isFullAdminAccount();
   clientsAdminBox.classList.toggle('hidden', !fullAccess);
+  teamInvitePaint();
   // كل حساب (مدرب/صاحب منصة/فريق إداري) لازم يقدر يفتح ويعدّل بروفايله
   // الشخصي (صورة، نبذة، شهادات) — مبقاش في داعي نخفي الزرار ده عن حد
   openMyProfileBtn.classList.remove('hidden');
@@ -2853,7 +2854,7 @@ async function loadClients() {
       clientsAll = [];
       renderClientsChips();
       paintClientsList();
-      clientsMessage.textContent = t('no_clients');
+      clientsMessage.textContent = t(clientsAdminBox.classList.contains('hidden') ? 'no_clients_invite' : 'no_clients');
       showEmptyArt(clientsMessage, 'cabinet', 'clients-empty-art');
       return;
     }
@@ -3014,7 +3015,7 @@ async function loadAdherence() {
     const mine = filterMyClients(snapshot.docs);
 
     if (!mine.length) {
-      message.textContent = t('no_clients');
+      message.textContent = t((isFullCoachRole() || isFullAdminAccount()) ? 'no_clients' : 'no_clients_invite');
       return;
     }
 
@@ -3651,6 +3652,355 @@ document.getElementById('add-client-btn').addEventListener('click', async functi
     clientsMessage.textContent = problemText(error);
   }
 });
+
+/* ============================================================
+   دعوة العميل إلى فريق المتخصص
+   كان المتخصص (غير المدرب والإدارة) يرى «أضف عميلًا بالأسفل» ولا يجد
+   شيئًا تحتها، ولا طريق له إلى أول عميل. الآن يشارك رابط دعوة:
+   يفتحه العميل ويسجّل دخوله، فيُسأل هل يضيف هذا المتخصص إلى فريقه.
+   الموافقة من العميل نفسه وتُكتب في مستنده هو (الفريق فقط)، فلا
+   تحتاج إلى تغيير قواعد Firestore.
+   ============================================================ */
+Object.assign(TEXT.ar, {
+  no_clients_invite: 'لا يوجد عملاء بعد. شارك رابط الدعوة أعلاه مع عميلك، وسيظهر هنا فور موافقته.',
+  ti_title: 'ادعُ عملاءك',
+  ti_body: 'أرسل هذا الرابط إلى عميلك. عندما يفتحه ويسجّل الدخول أو ينشئ حسابًا، نسأله هل يضيفك إلى فريقه.',
+  ti_as: 'ادعُه بصفتك:',
+  ti_copy: 'انسخ رابط الدعوة',
+  ti_share: 'مشاركة',
+  ti_copied: 'نُسخ الرابط. أرسله إلى عميلك.',
+  ti_share_text: 'انضم إلى فريقي على ADAM لأتابع برنامجك:',
+  tj_title: 'دعوة للانضمام إلى فريقك',
+  tj_body: 'دعوة من {name} ({spec}) للانضمام إلى فريقك على ADAM.',
+  tj_access: 'بعد الإضافة يستطيع هذا المتخصص رؤية برنامجك وتقدّمك وبياناتك الصحية ليتابعك، ويمكنك مراسلته من داخل التطبيق.',
+  tj_replace: 'يحلّ هذا المتخصص محل {old} في خانة «{spec}» في فريقك.',
+  tj_yes: 'أضف إلى فريقي',
+  tj_no: 'ليس الآن',
+  tj_done: 'أصبح {name} في فريقك.',
+  tj_already: '{name} في فريقك بالفعل.',
+  tj_failed: 'تعذّرت الإضافة الآن. حاول مرة أخرى لاحقًا.',
+  notif_t_team_join: 'عميل جديد: {name}',
+  notif_b_team_join: 'قُبلت دعوتك، وأصبحت في فريق هذا العميل بصفتك {spec}.'
+});
+Object.assign(TEXT.en, {
+  no_clients_invite: 'No clients yet. Share the invite link above with your client, and they will appear here once they accept.',
+  ti_title: 'Invite your clients',
+  ti_body: 'Send this link to your client. When they open it and sign in or create an account, we ask whether they want to add you to their team.',
+  ti_as: 'Invite them as:',
+  ti_copy: 'Copy invite link',
+  ti_share: 'Share',
+  ti_copied: 'Link copied. Send it to your client.',
+  ti_share_text: 'Join my team on ADAM so I can follow your program:',
+  tj_title: 'Invitation to join your team',
+  tj_body: '{name} ({spec}) invites you to add them to your team on ADAM.',
+  tj_access: 'Once added, they will see your program, progress and health details to follow you, and you can message them in the app.',
+  tj_replace: 'They will replace {old} as your {spec}.',
+  tj_yes: 'Add to my team',
+  tj_no: 'Not now',
+  tj_done: '{name} was added to your team.',
+  tj_already: '{name} is already on your team.',
+  tj_failed: 'Could not add them right now. Please try again later.',
+  notif_t_team_join: 'New client: {name}',
+  notif_b_team_join: 'Accepted your invite and added you to their team as {spec}.'
+});
+
+const TEAM_INVITE_KEY = 'adamTeamInvite';
+const TEAM_INVITE_DAYS = 30;
+let teamInviteSpec = '';
+
+/* الرابط يُقرأ مرة واحدة عند فتح الصفحة ويُحذف من شريط العنوان */
+(function teamInviteCapture() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const raw = String(params.get('join') || '').trim().toLowerCase();
+    if (!raw) return;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw) && raw.length <= 160) {
+      const as = String(params.get('as') || '').trim();
+      localStorage.setItem(TEAM_INVITE_KEY, JSON.stringify({ email: raw, as: SPECIALTIES[as] ? as : '', at: Date.now() }));
+    }
+    params.delete('join');
+    params.delete('as');
+    const rest = params.toString();
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  } catch (error) { /* الدعوة اختيارية */ }
+})();
+
+function teamInviteRead() {
+  try {
+    const v = JSON.parse(localStorage.getItem(TEAM_INVITE_KEY) || 'null');
+    if (!v || !v.email) return null;
+    if (Date.now() - Number(v.at || 0) > TEAM_INVITE_DAYS * 86400000) { teamInviteClear(); return null; }
+    return v;
+  } catch (error) { return null; }
+}
+
+function teamInviteClear() {
+  try { localStorage.removeItem(TEAM_INVITE_KEY); } catch (error) { /* تجاهل */ }
+}
+
+function teamInviteLink(spec) {
+  const base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)
+    ? location.origin + '/'
+    : 'https://adamxfit.com/';
+  return base + '?join=' + encodeURIComponent(String(currentProviderEmail || '').toLowerCase()) + (spec ? '&as=' + encodeURIComponent(spec) : '');
+}
+
+function teamInviteStyle() {
+  if (document.getElementById('team-invite-style')) return;
+  const st = document.createElement('style');
+  st.id = 'team-invite-style';
+  st.textContent =
+    '.ti-card{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.06);border-radius:16px;padding:14px 16px;margin:10px 0 14px;text-align:start}' +
+    '.ti-card h4{margin:0 0 6px;font-size:16px}.ti-card p{margin:0 0 10px;font-size:13.5px;line-height:1.7;opacity:.9}' +
+    '.ti-specs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}' +
+    '.ti-chip{border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}' +
+    '.ti-chip.on{border-color:#22c55e;background:rgba(34,197,94,.18)}' +
+    '.ti-row{display:flex;gap:8px;flex-wrap:wrap}.ti-row button{flex:1 1 140px}' +
+    '.ti-msg{min-height:1.2em;margin-top:8px;font-size:13px;color:#22c55e}' +
+    '#team-join-sheet{position:fixed;inset:0;z-index:100002;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}' +
+    '#team-join-sheet .tj-box{width:min(520px,100%);background:#11181c;color:#eef2f3;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.4);text-align:start}' +
+    '#team-join-sheet .tj-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}' +
+    '#team-join-sheet .tj-photo{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#1e2a30;flex:0 0 56px}' +
+    '#team-join-sheet h3{margin:0;font-size:17px}#team-join-sheet p{margin:8px 0;font-size:14px;line-height:1.75}' +
+    '#team-join-sheet .tj-note{opacity:.8;font-size:13px}' +
+    '#team-join-sheet .tj-btns{display:flex;gap:10px;margin-top:14px}#team-join-sheet .tj-btns button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
+    '#team-join-sheet .tj-btns .primary{background:#22c55e;color:#06210f;border:0}#team-join-sheet .tj-btns .secondary{background:transparent;color:#eef2f3;border:1px solid rgba(255,255,255,.22)}' +
+    '#team-join-sheet .tj-btns button:disabled{opacity:.6}';
+  document.head.appendChild(st);
+}
+
+/* بطاقة الدعوة في شاشة «عملائي» — لكل متخصص ما عدا الإدارة الكاملة */
+function teamInvitePaint() {
+  const listEl = document.getElementById('clients-list');
+  if (!listEl || !listEl.parentNode) return;
+  let card = document.getElementById('team-invite-card');
+  const specs = currentProviderSpecialties.filter(function (k) {
+    return SPECIALTIES[k] && !(window.adamIosHidesSpec && window.adamIosHidesSpec(k));
+  });
+  if (isFullAdminAccount() || previewMode || !currentProviderEmail || !specs.length) {
+    if (card) card.classList.add('hidden');
+    return;
+  }
+  teamInviteStyle();
+  if (specs.indexOf(teamInviteSpec) === -1) teamInviteSpec = specs[0];
+  if (!card) {
+    card = document.createElement('div');
+    card.id = 'team-invite-card';
+    card.className = 'ti-card';
+    const search = document.getElementById('clients-search');
+    listEl.parentNode.insertBefore(card, search && search.parentNode === listEl.parentNode ? search : listEl);
+  }
+  card.classList.remove('hidden');
+  card.innerHTML = '';
+  const h = document.createElement('h4');
+  h.textContent = t('ti_title');
+  card.appendChild(h);
+  const p = document.createElement('p');
+  p.textContent = t('ti_body');
+  card.appendChild(p);
+  if (specs.length > 1) {
+    const row = document.createElement('div');
+    row.className = 'ti-specs';
+    const lab = document.createElement('span');
+    lab.textContent = t('ti_as');
+    row.appendChild(lab);
+    specs.forEach(function (k) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ti-chip' + (k === teamInviteSpec ? ' on' : '');
+      b.textContent = specialtyName(k, lang);
+      b.addEventListener('click', function () { teamInviteSpec = k; teamInvitePaint(); });
+      row.appendChild(b);
+    });
+    card.appendChild(row);
+  }
+  const btns = document.createElement('div');
+  btns.className = 'ti-row';
+  const msg = document.createElement('div');
+  msg.className = 'ti-msg';
+  msg.setAttribute('role', 'status');
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'primary';
+  copyBtn.textContent = t('ti_copy');
+  copyBtn.addEventListener('click', async function () {
+    const link = teamInviteLink(teamInviteSpec);
+    let ok = false;
+    try { await navigator.clipboard.writeText(link); ok = true; } catch (error) { ok = false; }
+    if (!ok) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = link;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        ok = document.execCommand('copy');
+        area.remove();
+      } catch (error) { ok = false; }
+    }
+    msg.textContent = ok ? t('ti_copied') : link;
+  });
+  btns.appendChild(copyBtn);
+  if (navigator.share) {
+    const shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'secondary';
+    shareBtn.textContent = t('ti_share');
+    shareBtn.addEventListener('click', function () {
+      navigator.share({ title: 'ADAM', text: t('ti_share_text'), url: teamInviteLink(teamInviteSpec) }).catch(function () {});
+    });
+    btns.appendChild(shareBtn);
+  }
+  card.appendChild(btns);
+  card.appendChild(msg);
+}
+
+function teamInviteOverlayBusy() {
+  const busy = ['#tour', '#ap-qc', '.ap-qc', '.am-host', '#adam-role-sheet', '#story-view', '#wd-sheet'];
+  return busy.some(function (sel) {
+    const el = document.querySelector(sel);
+    if (!el || el.classList.contains('hidden')) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
+  });
+}
+
+/* عند فتح شاشة العميل: لو في دعوة محفوظة نسأله مرة واحدة */
+async function teamInviteMaybe(email) {
+  const inv = teamInviteRead();
+  if (!inv || previewMode || !email) return;
+  const me = String(email).toLowerCase();
+  if (inv.email === me) { teamInviteClear(); return; }
+  let pub = null;
+  try {
+    const snap = await getDoc(doc(db, 'providerPublic', inv.email));
+    pub = snap.exists() ? snap.data() : null;
+  } catch (error) { return; }
+  if (!pub) { teamInviteClear(); return; }
+  const specs = providerSpecialties(pub).filter(function (k) { return !!SPECIALTIES[k]; });
+  if (!specs.length) { teamInviteClear(); return; }
+  const spec = specs.indexOf(inv.as) !== -1 ? inv.as : specs[0];
+  if (window.adamIosHidesSpec && window.adamIosHidesSpec(spec)) { teamInviteClear(); return; }
+  const name = String(pub.name || inv.email).slice(0, 80);
+  const record = clientRecord || {};
+  const team = Object.assign({}, record.team || {});
+  const curCoach = String(record.coachEmail || '').toLowerCase();
+  const already = spec === 'coach' ? curCoach === inv.email : String(team[spec] || '').toLowerCase() === inv.email;
+  if (already) {
+    teamInviteClear();
+    setStatusMessage(progress, fill('tj_already', { name: name }), 'success');
+    return;
+  }
+  let oldEmail = spec === 'coach' ? curCoach : String(team[spec] || '').toLowerCase();
+  if (spec === 'coach' && oldEmail === String(COACH_EMAIL).toLowerCase()) oldEmail = '';
+  let oldName = '';
+  if (oldEmail) {
+    try {
+      const o = await getDoc(doc(db, 'providerPublic', oldEmail));
+      oldName = (o.exists() && o.data().name) || oldEmail;
+    } catch (error) { oldName = oldEmail; }
+  }
+  /* ننتظر حتى تُغلق الجولة التعريفية وورقة سؤال اليوم: طبقة واحدة في المرة */
+  for (let i = 0; i < 400 && teamInviteOverlayBusy(); i++) {
+    await new Promise(function (r) { setTimeout(r, 1500); });
+    if (clientEmail !== email) return;
+  }
+  if (clientEmail !== email || document.getElementById('team-join-sheet')) return;
+  teamInviteStyle();
+  const specLabel = specialtyName(spec, lang);
+  const sheet = document.createElement('div');
+  sheet.id = 'team-join-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'tj-title');
+  const box = document.createElement('div');
+  box.className = 'tj-box';
+  const head = document.createElement('div');
+  head.className = 'tj-head';
+  const ph = document.createElement('img');
+  ph.className = 'tj-photo';
+  ph.alt = '';
+  if (/^(data:image\/|https:\/\/)/.test(String(pub.photo || ''))) ph.src = pub.photo;
+  else ph.src = (window.__PI_BASE || '') + 'icons-t/team.webp';
+  ph.addEventListener('error', function () { ph.style.visibility = 'hidden'; });
+  head.appendChild(ph);
+  const ht = document.createElement('h3');
+  ht.id = 'tj-title';
+  ht.textContent = t('tj_title');
+  head.appendChild(ht);
+  box.appendChild(head);
+  const b1 = document.createElement('p');
+  b1.textContent = fill('tj_body', { name: name, spec: specLabel });
+  box.appendChild(b1);
+  if (oldEmail) {
+    const b2 = document.createElement('p');
+    b2.textContent = fill('tj_replace', { old: oldName, spec: specLabel });
+    box.appendChild(b2);
+  }
+  const b3 = document.createElement('p');
+  b3.className = 'tj-note';
+  b3.textContent = t('tj_access');
+  box.appendChild(b3);
+  const msg = document.createElement('p');
+  msg.className = 'tj-note';
+  msg.setAttribute('role', 'status');
+  box.appendChild(msg);
+  const btns = document.createElement('div');
+  btns.className = 'tj-btns';
+  const yes = document.createElement('button');
+  yes.type = 'button';
+  yes.className = 'primary';
+  yes.textContent = t('tj_yes');
+  const no = document.createElement('button');
+  no.type = 'button';
+  no.className = 'secondary';
+  no.textContent = t('tj_no');
+  btns.appendChild(yes);
+  btns.appendChild(no);
+  box.appendChild(btns);
+  sheet.appendChild(box);
+  function close() { sheet.remove(); }
+  no.addEventListener('click', function () { teamInviteClear(); close(); });
+  yes.addEventListener('click', async function () {
+    yes.disabled = true; no.disabled = true;
+    msg.textContent = t('saving');
+    try {
+      const fresh = await getDoc(doc(db, 'clients', me));
+      const data = fresh.exists() ? fresh.data() : {};
+      const nextTeam = Object.assign({}, data.team || {});
+      const payload = {};
+      if (spec === 'coach') {
+        payload.coachEmail = inv.email;
+        nextTeam.coach = inv.email;
+      } else {
+        nextTeam[spec] = inv.email;
+      }
+      payload['team.' + spec] = inv.email;
+      const all = teamListOf(nextTeam);
+      const coachNow = String(payload.coachEmail || data.coachEmail || '').toLowerCase();
+      if (coachNow && all.indexOf(coachNow) === -1) all.push(coachNow);
+      payload.teamEmails = all.sort();
+      await updateDoc(doc(db, 'clients', me), payload);
+      clientRecord = Object.assign({}, clientRecord || {}, { team: nextTeam, teamEmails: payload.teamEmails }, payload.coachEmail ? { coachEmail: payload.coachEmail } : {});
+      delete clientRecord['team.' + spec];
+      teamInviteClear();
+      notify(inv.email, 'team_join', {
+        target: 'client', about: me, aboutName: clientName || '',
+        params: function () { return { name: clientName || me, spec: specialtyName(spec, lang) }; }
+      });
+      close();
+      setStatusMessage(progress, fill('tj_done', { name: name }), 'success');
+      loadClientConsultTeam().then(fillClientConsultProviders).catch(function () {});
+    } catch (error) {
+      yes.disabled = false; no.disabled = false;
+      msg.textContent = t('tj_failed');
+      console.error('team invite:', error);
+    }
+  });
+  document.body.appendChild(sheet);
+  yes.focus();
+}
 
 /* ============================ معاينة الصورة ============================ */
 
@@ -12584,6 +12934,7 @@ async function loadClient(email) {
     renderAppbar();
     setClientMode('home');
     setTimeout(function () { tourMaybe('client'); }, 1200);
+    setTimeout(function () { teamInviteMaybe(email).catch(function () {}); }, 2500);
 
     renderSafetyBanner();
     renderCycleCard();
@@ -20456,7 +20807,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=21').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=22').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
@@ -26558,6 +26909,14 @@ async function refreshProviderSubBanner() {
     const providerDoc = await getDoc(doc(db, 'providers', currentProviderEmail));
     const data = providerDoc.exists() ? providerDoc.data() : {};
     if (isAccessBlocked(data) || accessOverrideActive(data)) {
+      providerSubBanner.classList.add('hidden');
+      return;
+    }
+    /* لا ندعو المتخصص إلى «اشترك الآن» قبل وجود خطة لتخصصه: كان الزر يفتح شاشة «لا توجد خطط» */
+    const specs = providerSpecialties(data);
+    let hasPlan = false;
+    for (let i = 0; i < specs.length && !hasPlan; i++) hasPlan = (await fetchProviderPlans(specs[i])).length > 0;
+    if (!hasPlan) {
       providerSubBanner.classList.add('hidden');
       return;
     }

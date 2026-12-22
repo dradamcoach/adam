@@ -2900,7 +2900,7 @@ export const AR = {
     provider_subscription_title: 'اشتراكك كمتخصص',
     provider_sub_banner_text: 'اشتراكك كمتخصص غير مفعّل بعد — سيظل البرنامج يعمل كالمعتاد، لكن يُفضَّل أن تفعّله لتدعم استمرارية المنصة',
     provider_sub_banner_btn: 'اشترك الآن',
-    provider_no_plans: 'لا توجد خطط اشتراك متاحة لتخصصك بعد — تواصل مع صاحب المنصة',
+    provider_no_plans: 'لا توجد خطط اشتراك لتخصصك حاليًا، وحسابك يعمل كاملًا دون اشتراك.',
     subscription_title: 'اشتراكك',
     subscription_status_trial: 'تجربة مجانية — متبقٍّ {n} يوم',
     subscription_status_active: 'اشتراك فعّال حتى {date}',

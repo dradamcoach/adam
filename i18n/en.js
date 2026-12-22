@@ -2899,7 +2899,7 @@ export const EN = {
     provider_subscription_title: 'Your subscription as a specialist',
     provider_sub_banner_text: "Your specialist subscription isn't active yet — the app will keep working normally, but activating it helps support the platform",
     provider_sub_banner_btn: 'Subscribe now',
-    provider_no_plans: 'No subscription plans are available for your specialty yet — contact the platform owner',
+    provider_no_plans: 'There are no subscription plans for your specialty right now, and your account works fully without one.',
     subscription_title: 'Your subscription',
     subscription_status_trial: 'Free trial — {n} days left',
     subscription_status_active: 'Active subscription until {date}',
