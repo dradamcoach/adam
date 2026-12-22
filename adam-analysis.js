@@ -27,7 +27,7 @@ const AM_PICK = {
   CHEST: 'CHEST-0003.webp', BICEPS: 'BICEPS-0433.webp', TRICEPS: 'TRICEPS-0564.webp'
 };
 
-let LM = null, LM_BUSY = null;
+let LM_BUSY = null;
 const AM_URLS = [];   /* objectURLs مفتوحة — بتتحرر لما الشاشة تتقفل */
 function amFreeUrls() { while (AM_URLS.length) { try { URL.revokeObjectURL(AM_URLS.pop()); } catch (e) {} } }
 /* تحرير رابط واحد بالذات: مسارات الإلغاء والخطأ لازم تسيب الـblob،
@@ -53,7 +53,8 @@ const angDeg = (a, b, c) => {
 
 /* ---------------------------------------------------------------- المكتبة */
 async function amLib() {
-  if (LM) return LM;
+  /* landmarker جديد لكل تحليل: التوقيت يبدأ من صفر دايمًا، وجراف اتكسر في تحليل
+     قديم مايورّثش الخطأ للي بعده. الموديل والـwasm بيتكاشوا في المتصفح. */
   if (LM_BUSY) return LM_BUSY;
   LM_BUSY = (async () => {
     const m = await import(AM_CDN + '/vision_bundle.mjs');
@@ -64,14 +65,11 @@ async function amLib() {
       minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5
     });
     /* سافاري على iOS بيكسر التاب مع GPU delegate — CPU هو المسار الآمن هناك */
-    if (AM_IOS) { LM = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
-    else {
-      try { LM = await m.PoseLandmarker.createFromOptions(fs, opt('GPU')); }
-      catch (e) { LM = await m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
-    }
-    return LM;
+    if (AM_IOS) return m.PoseLandmarker.createFromOptions(fs, opt('CPU'));
+    try { return await m.PoseLandmarker.createFromOptions(fs, opt('GPU')); }
+    catch (e) { return m.PoseLandmarker.createFromOptions(fs, opt('CPU')); }
   })();
-  return LM_BUSY;
+  try { return await LM_BUSY; } finally { LM_BUSY = null; }
 }
 
 /* ---------------------------------------------------------------- التحليل */
@@ -85,42 +83,73 @@ function amSeek(v, t) {
   });
 }
 
-let AM_TS = 0;   /* المحرك بيفضل عايش بين التحليلات — توقيت الفريمات لازم يزيد دايمًا */
+let AM_TS = 0;   /* عدّاد واحد لكل نداءات الكشف: لازم يزيد دايمًا، وممنوع يرجع لورا */
+const AM_RATE_MAX = 1.6;   /* أقصى تسريع للتشغيل — أسرع من كده الكشف مايلحقش اللقطات */
+
+/* التشغيل مرة واحدة وأخذ لقطة كل ١/١٢ ثانية، بدل seek لكل فريم.
+   الـseek كان ~٢٢٥ مللي للفريم: ٦٧ ثانية في فيديو ٢٥ ثانية لوحده. */
+function amSample(video, dur, want, onSample, shouldAbort) {
+  const step = 1 / AM_FPS;
+  const now = () => (window.performance ? performance.now() : Date.now());
+  return new Promise(resolve => {
+    let done = false, nextAt = 0, ticks = 0, detectMs = 0;
+    const fin = () => {
+      if (done) return;
+      done = true; clearTimeout(wd);
+      try { video.pause(); } catch (e) {}
+      resolve();
+    };
+    const tick = () => {
+      if (done) return;
+      if (shouldAbort()) return fin();
+      const t = video.currentTime || 0;
+      if (t + 0.001 >= nextAt) {
+        const d0 = now();
+        onSample(t);
+        detectMs += now() - d0;
+        ticks++;
+        nextAt = t + step;
+        /* بعد ١٢ لقطة نعرف سرعة الكشف، فنظبط سرعة التشغيل عليها بدل ما نسبقه */
+        if (ticks === 12) {
+          const avg = detectMs / ticks;
+          const rate = Math.min(AM_RATE_MAX, Math.max(1, 900 / (AM_FPS * Math.max(1, avg))));
+          try { video.playbackRate = rate; } catch (e) {}
+        }
+        if (ticks >= want) return fin();
+      }
+      if (video.ended || t >= dur - 0.02) return fin();
+      schedule();
+    };
+    /* مؤقّت قصير بيدفع اللقطات: مستقل عن رسم الصفحة، فمش بيتأثر لما المتصفح
+       يخفّض الفريمات أو التاب يبقى في الخلفية. اللقطة نفسها بتتقاس بساعة الفيديو. */
+    const schedule = () => setTimeout(tick, 4);
+    /* لو التشغيل نفسه اترفض (سياسة autoplay في متصفح غريب) نرجع لطريقة الـseek */
+    const seekRun = async () => {
+      for (let i = 0; i < want; i++) {
+        if (done || shouldAbort()) break;
+        await amSeek(video, Math.min(Math.max(0, dur - 0.02), i * step));
+        onSample(video.currentTime || 0);
+      }
+      fin();
+    };
+    const wd = setTimeout(fin, Math.max(10000, dur * 2500 + 10000));
+    video.addEventListener('ended', fin, { once: true });
+    try { video.currentTime = 0; } catch (e) {}
+    const p = video.play();
+    if (p && p.then) p.then(schedule).catch(seekRun); else schedule();
+  });
+}
+
 async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) {
   const det = await amLib();
   const dur = Math.min(video.duration || 0, AM_MAX_SEC);
-  const step = 1 / AM_FPS;
   const frames = [];
-  const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur / step)));
-  const t0 = AM_TS;
-  AM_TS += n * 33.4 + 1000;
-  /* ===== فحص ظهور الجسم (٧٠٪) — قبل الديكود الكامل وقبل أي حساب تكرارات =====
-     لو الجسم مش في الكادر، الرسالة لازم تقول «الجسم مش باين» مش «مفيش تكرارات».
-     بنعيّن ٦ لحظات موزّعة على الفيديو، ولو ولا واحدة فيهم فيها جسم بنوقف هنا
-     من غير ما نفكّ الفيديو كله. */
-  let probeSeen = 0, probeHit = 0;
-  {
-    const probeN = 6;
-    for (let k = 0; k < probeN; k++) {
-      if (shouldAbort()) break;
-      const at = Math.max(0, Math.min(dur - 0.02, (dur * (k + 0.5)) / probeN));
-      await amSeek(video, at);
-      let o = null;
-      try { o = det.detectForVideo(video, t0 + k * 33.4); } catch (e) { o = null; }
-      const p = o && o.landmarks && o.landmarks[0];
-      probeSeen++;
-      if (p && (p[11]?.visibility ?? 1) > 0.3 && (p[23]?.visibility ?? 1) > 0.3) probeHit++;
-    }
-    if (!shouldAbort() && probeSeen && probeHit / probeSeen < 0.7) {
-      return { ok: false, reason: 'body', frames: probeSeen, sampled: probeSeen };
-    }
-  }
-  for (let i = 0; i < n; i++) {
-    if (shouldAbort()) break;
-    await amSeek(video, Math.max(0, Math.min(dur - 0.02, i * step)));
-    if (shouldAbort()) break;
+  const n = Math.max(2, Math.min(AM_MAX_FRAMES, Math.round(dur * AM_FPS)));
+  const nextTs = () => (AM_TS += 33.4);   /* توقيت واحد متزايد للفحص والتحليل مع بعض */
+  let errs = 0, samples = 0, bodyFail = false, engineFail = false, checked = false;
+  const take = t => {
     let out = null;
-    try { out = det.detectForVideo(video, t0 + i * 33.4); } catch (e) { out = null; }
+    try { out = det.detectForVideo(video, nextTs()); } catch (e) { errs++; out = null; }
     const pts = out && out.landmarks && out.landmarks[0];
     if (pts) {
       const sh = mid(pts[11], pts[12]), hip = mid(pts[23], pts[24]);
@@ -128,7 +157,7 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
       const mPerUnit = TORSO_M / torso;
       const wl = pts[15], wr = pts[16];
       frames.push({
-        t: i * step,
+        t,
         sh, hip, torso,
         wy: (wl.y + wr.y) / 2,
         wx: (wl.x + wr.x) / 2,
@@ -142,10 +171,22 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
       });
     }
     if (onFrame) { try { onFrame(pts || null); } catch (e) {} }
-    if (onProgress && i % 5 === 0) onProgress(i / n);
-  }
+    samples++;
+    /* وقفة بدري بعد ثانيتين: لو مفيش جسم خالص أو المحرك بيرمي، منكملش الفيديو كله */
+    if (!checked && t >= 2) {
+      checked = true;
+      if (!frames.length) { if (errs) engineFail = true; else bodyFail = true; }
+    }
+    if (onProgress && samples % 5 === 0) onProgress(Math.min(1, t / Math.max(0.001, dur)));
+    return pts;
+  };
+  try {
+    await amSample(video, dur, n, t => { take(t); }, () => shouldAbort() || bodyFail || engineFail);
+  } finally { try { det.close(); } catch (e) {} }
   if (onProgress) onProgress(1);
-  return amMetrics(frames, n);
+  if (engineFail) return { ok: false, reason: 'engine', frames: frames.length, sampled: samples };
+  if (bodyFail) return { ok: false, reason: 'body', frames: frames.length, sampled: samples };
+  return amMetrics(frames, samples, errs);
 }
 
 function amSmooth(a, k) {
@@ -158,7 +199,9 @@ function amSmooth(a, k) {
   return out;
 }
 
-function amMetrics(frames, sampled) {
+function amMetrics(frames, sampled, errs) {
+  /* المحرك بيرمي: صفر فريمات مع أخطاء كشف — مش مشكلة في التصوير ولا في الصيغة */
+  if (!frames.length && errs) return { ok: false, reason: 'engine', frames: 0, sampled };
   /* الجسم مش باين: أقل من ٧٠٪ من اللقطات فيها جسم. الفحص ده قبل أي كلام عن
      التكرارات، عشان الفيديو اللي مفيهوش جسم ما يقولش «مفيش تكرارات». */
   if (sampled && frames.length / sampled < 0.7) return { ok: false, reason: 'body', frames: frames.length, sampled };
@@ -410,8 +453,10 @@ async function amRunOne(host, file) {
     amDropUrl(url);
     if (host.isConnected) {
       host.amPill(amL('تعذّر', 'Failed'));
-      st.textContent = amL('تعذّرت قراءة هذا الفيديو. جرّب فيديو آخر.', 'Could not read this video. Try another one.');
+      st.textContent = amL('تعذّر تشغيل التحليل.', 'The analysis could not run.');
       intro.hidden = false;
+      run.hidden = true; res.hidden = false;
+      res.innerHTML = '<div class="am-card am-bad"><b>' + amL('تعذّر تشغيل التحليل', 'The analysis could not run') + '</b><p>' + amL('حصلت مشكلة داخلية في المحرك، مش في تصويرك ولا في صيغة الفيديو. جرّب تاني؛ ولو تكررت، ابعت الفيديو للفريق.', 'Something failed inside the analysis engine, not in your filming or the video format. Try again; if it repeats, send the video to the team.') + '</p></div>';
       host.querySelector('input[type=file]').value = '';
     }
     return;
@@ -448,7 +493,9 @@ async function amRunOne(host, file) {
 
 function amReport(r) {
   if (!r.ok) {
-    const why = r.reason === 'body'
+    const why = r.reason === 'engine'
+      ? amL('تعذّر تشغيل محرك التحليل على هذا الجهاز. ده مش خطأ في تصويرك ولا في صيغة الفيديو. جرّب تاني؛ ولو تكرر، ابعت الفيديو للفريق.', 'The analysis engine could not run on this device. This is not a problem with your filming or the video format. Try again; if it repeats, send the video to the team.')
+      : r.reason === 'body'
       ? amL('الجسم مش باين في الفيديو. قرّب الكاميرا وخلّي جسمك كامل في الكادر، وصوّر من الجانب في نور كافي.', 'Your body is not visible in the video. Move the camera closer so your whole body is in frame, film from the side, in good light.')
       : (r.reason === 'reps'
         ? amL('لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.', 'No clear full rep in this video. Film from the side with your whole body in frame.')
