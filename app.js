@@ -25194,7 +25194,16 @@ function renderActivity() {
   });
 }
 
+/* البند C3: المستند حده 1 ميجابايت — بنحتفظ بالأحدث بس لو السجل كبر جدًا */
+function keepNewestEntries(list, max) {
+  if (!Array.isArray(list) || list.length <= max) return list;
+  return list.slice().sort(function (a, b) {
+    return String((a && (a.date || a.createdAt)) || '').localeCompare(String((b && (b.date || b.createdAt)) || ''));
+  }).slice(-max);
+}
+
 async function saveActivity() {
+  clientActivity = keepNewestEntries(clientActivity, 1500);
   await setDoc(doc(db, 'activity', clientEmail), { entries: clientActivity });
   engRefreshSoon();
 }
@@ -37991,6 +38000,7 @@ async function saveInbodyDoc() {
       /* تفضل الصورة جوه القياس زي الأول — مفيش حاجة تضيع */
     }
   }
+  inbodyEntries = keepNewestEntries(inbodyEntries, 400);
   await setDoc(doc(db, 'inbody', email), {
     entries: inbodyEntries,
     nextAppointment: progressAppointment
@@ -37998,6 +38008,7 @@ async function saveInbodyDoc() {
 }
 
 async function saveCheckinsDoc() {
+  checkinEntries = keepNewestEntries(checkinEntries, 600);
   await setDoc(doc(db, 'checkins', progressTargetEmail), { entries: checkinEntries }, { merge: true });
 }
 
