@@ -20,8 +20,18 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ADAM</title>
+  <title>ADAM | تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين</title>
   <meta name="description" content="ADAM — منصة تدريب وتغذية وتأهيل رياضي مع مدربين متخصصين. ابدأ مجانًا أو جرّب دون حساب.">
+  <link rel="canonical" href="https://adamxfit.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ADAM">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:url" content="https://adamxfit.com/">
+  <meta property="og:title" content="ADAM | تدريب وتغذية وتأهيل رياضي">
+  <meta property="og:description" content="برنامج تمرين وتغذية وتأهيل مع مدربين ومتخصصين، ومتابعة يومية من موبايلك.">
+  <meta property="og:image" content="https://adamxfit.com/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ADAM","url":"https://adamxfit.com/","logo":"https://adamxfit.com/icon-512.png","areaServed":"EG"}</script>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
@@ -47,7 +57,7 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=128">
+  <link rel="modulepreload" href="app.js?v=130">
   <link rel="modulepreload" href="library/exercise-levels.js">
   <link rel="modulepreload" href="library/db-names-ar.js">
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js" crossorigin>
@@ -244,6 +254,9 @@
         <input id="pa-contact" data-t-ph="provider_apply_contact_ph">
         <label class="field-label" data-t="your_specialties_label">تخصصاتك (يمكنك اختيار أكثر من تخصص)</label>
         <div class="specialty-multi" id="pa-specialty-multi"></div>
+        <input id="pa-license-no" data-t-ph="pa_license_no_ph" maxlength="60">
+        <input id="pa-license-body" data-t-ph="pa_license_body_ph" maxlength="80">
+        <p class="welcome-lead-sub" data-t="pa_license_hint">رقم القيد مطلوب للتخصصات الطبية والعلاج الطبيعي، وسنتحقق منه قبل تفعيل حسابك</p>
         <textarea id="pa-message" rows="2" data-t-ph="provider_apply_message_ph"></textarea>
         <button type="button" id="provider-apply-submit-btn" data-t="lead_submit_btn">أرسل</button>
         <p class="message" id="provider-apply-status"></p>
@@ -793,6 +806,7 @@
       <select id="ob-dob-month"></select>
       <select id="ob-dob-year"></select>
     </div>
+    <label class="adam-consent-row hidden" id="ob-guardian-row"><input type="checkbox" id="ob-guardian"> <span data-t="ob_guardian_label">عمري أقل من 18 عامًا، وولي أمري يعلم بتسجيلي ويوافق عليه</span></label>
 
     </section>
 
@@ -2930,7 +2944,7 @@
     };
   </script>
   <script src="adam-icons.js?v=1"></script>
-  <script type="module" src="app.js?v=128"></script>
+  <script type="module" src="app.js?v=130"></script>
   <script type="module" src="adam-role-pill.js?v=1"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>
