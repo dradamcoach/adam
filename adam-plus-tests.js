@@ -230,7 +230,7 @@ export function createTests(c) {
   const p = (txt) => '<p class="ap-p">' + esc(txt) + '</p>';
   const inp = (id, label, val, w, step) => '<label class="ap-p" style="display:block;margin:6px 0">' + esc(label) + ' <input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val === undefined ? '' : val) + '" style="width:' + (w || 100) + 'px"></label>';
   function menuHtml() {
-    let h = '<div class="ap-sec"><b>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</b><span>' + esc(L('اختار اختبار وسجّل نتيجتك وقارن بعدين', 'pick a test, log it, compare later')) + '</span></div>';
+    let h = '<div class="ap-sec"><b>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</b><span>' + esc(L('اختر اختبارًا وسجّل نتيجتك وقارنها لاحقًا', 'pick a test, log it, compare later')) + '</span></div>';
     h += '<div class="ap-chips">' + TEST_CATS.concat([['custom', 'اختباراتي', 'My tests']]).map((x) => '<button type="button" class="' + (x[0] === UI.cat ? 'on' : '') + '" data-tcat="' + x[0] + '">' + esc(L(x[1], x[2])) + '</button>').join('') + '</div>';
     if (UI.cat === 'mil' || UI.cat === 'all') {
       h += '<div class="ap-sec"><b>' + esc(L('بطاريات عسكرية وشرطية', 'Military & police batteries')) + '</b></div>';
@@ -240,7 +240,7 @@ export function createTests(c) {
       h += '<div class="ap-note">' + esc(L('تُسجَّل الأحداث هنا لكل اختبار على حدة. لا توجد جداول درجات، لأن المعايير تختلف حسب الجهة والسن والنوع وتتغير؛ راجع المعيار الرسمي الحالي لجهتك.', 'Each event is logged on its own. There are no scoring tables on purpose: standards differ by institution, age and sex and change over time, so check your institution\'s current official standard.')) + '</div>';
     }
     if (UI.cat === 'custom') {
-      h += '<div class="ap-card"><b>' + esc(L('اعمل اختبار بتاعك', 'Create your own test')) + '</b>' + p(L('اكتب اسم الاختبار والوحدة (مثلاً: ثانية، كجم، سم، عدّة) وحدد الأحسن الأكبر ولا الأصغر. بعدها تسجّل نتايجه وتقارنها.', 'Name your test, give a unit (e.g. s, kg, cm, reps) and say whether higher or lower is better. Then log and compare results.')) +
+      h += '<div class="ap-card"><b>' + esc(L('أنشئ اختبارك الخاص', 'Create your own test')) + '</b>' + p(L('اكتب اسم الاختبار والوحدة (مثلاً: ثانية، كجم، سم، عدّة) وحدد الأحسن الأكبر ولا الأصغر. بعدها تسجّل نتايجه وتقارنها.', 'Name your test, give a unit (e.g. s, kg, cm, reps) and say whether higher or lower is better. Then log and compare results.')) +
         '<input id="tt-cname" type="text" maxlength="40" placeholder="' + esc(L('اسم الاختبار', 'Test name')) + '" style="width:90%;margin:4px 0"><br><input id="tt-cunit" type="text" maxlength="12" placeholder="' + esc(L('الوحدة', 'Unit')) + '" style="width:110px"> ' +
         '<select id="tt-chi"><option value="1">' + esc(L('الأكبر أحسن', 'Higher is better')) + '</option><option value="0">' + esc(L('الأصغر أحسن (زمن)', 'Lower is better (time)')) + '</option></select>' +
         '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-cadd">' + esc(L('أضف الاختبار', 'Add test')) + '</button></div></div>';

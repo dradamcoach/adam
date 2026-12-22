@@ -33,7 +33,7 @@ export const TESTS = [
   t('p505', 'speed', 'اختبار 505 للرشاقة', '505 agility test', 'watch', { u: 'sec', hi: 0, dec: 2 }, 'اجرِ 10 م، ثم استدر عند خط الـ15 م، واجرِ 5 م عائدًا. يقيس الاختبار تغيير الاتجاه.', 'Run 10 m, turn at the 15 m line and sprint 5 m back. Measures change of direction.'),
   t('sh10x4', 'speed', 'جري 10×4 متر', '10×4 m shuttle run', 'watch', { u: 'sec', hi: 0, dec: 1 }, 'ذهاب وإياب 10 مرات بين خطين على بعد 4 متر.', 'Ten runs between two lines 4 m apart.'),
   /* ---- power ---- */
-  t('vjump', 'power', 'وثب عمودي', 'Vertical jump', 'val', { u: 'cm' }, 'علّم أعلى نقطة توصلها واقف، وبعدين أعلى نقطة بعد القفز. الفرق = القفزة. أحسن محاولة من 3.', 'Mark your standing reach, then your reach at the top of a jump. The difference is the jump. Best of 3.'),
+  t('vjump', 'power', 'وثب عمودي', 'Vertical jump', 'val', { u: 'cm' }, 'علّم أعلى نقطة تصل إليها وأنت واقف، ثم أعلى نقطة بعد القفز. الفرق هو ارتفاع القفزة. تُحتسب أفضل محاولة من 3.', 'Mark your standing reach, then your reach at the top of a jump. The difference is the jump. Best of 3.'),
   t('slj', 'power', 'وثب طويل من الثبات', 'Standing long jump', 'val', { u: 'cm' }, 'اقفز لأبعد مسافة بالقدمين من غير جري. قِس من الخط لأقرب كعب. أحسن محاولة من 3.', 'Jump as far as you can with two feet, no run-up. Measure from the line to the nearest heel. Best of 3.'),
   t('medball', 'power', 'رمي كرة طبية', 'Medicine-ball throw', 'val', { u: 'm' }, 'ارمي الكرة الطبية (عادة 3 كجم للخلف فوق الرأس) لأبعد مسافة. اكتب المسافة بالمتر.', 'Throw a medicine ball (often 3 kg, overhead backward) as far as you can. Enter metres.'),
   /* ---- strength & muscular endurance ---- */
