@@ -8,9 +8,9 @@
  * لو الزائر اختار مرة، مابنرجعش نسأله (adam-acct-type في localStorage).
  * ?pick=1 في الرابط بيظهرها تاني للتجربة.
  */
-import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { SPECIALTIES, specialtyIconSvg } from './providers.js';
 
 const SEEN_KEY = 'adam-acct-type';

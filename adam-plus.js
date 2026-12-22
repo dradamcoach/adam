@@ -27,9 +27,9 @@ import { foodArt } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=2';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
 
-const FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-const FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-const FB_AUTH = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const FB_APP = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+const FB_FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const FB_AUTH = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
 /* ---------------------------------------------------------------- أدوات */
 const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');

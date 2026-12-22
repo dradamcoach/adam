@@ -68,7 +68,7 @@ const OFF_SOURCES = [
 const OFF_FIELDS = 'code,product_name,product_name_ar,product_name_en,brands,nutriments,serving_quantity,image_url,product_type,quantity';
 const SEARCH_URL = 'https://search.openfoodfacts.org/search';
 const SHARED_COLLECTION = 'productBarcodes';
-const FB_VERSION = '10.12.2';
+const FB_VERSION = '10.14.1';
 
 /* صورة أخف للكارت (OFF بيوفّر نسخة 200px) */
 function smallImg(u) {
@@ -538,7 +538,7 @@ function esc(s) {
 function num(v) { const n = Number(v); return isFinite(n) ? n : 0; }
 function r1(n) { return Math.round(num(n) * 10) / 10; }
 function r0(n) { return Math.round(num(n)); }
-function plusMod() { return import('./adam-plus.js?v=22'); }
+function plusMod() { return import('./adam-plus.js?v=23'); }
 function safeHttps(u) {
   try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; }
 }

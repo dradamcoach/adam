@@ -152,9 +152,9 @@
 
   /* ---------------- بيانات Firebase ---------------- */
   var SDK = {
-    app: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js',
-    fs: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js',
-    auth: 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'
+    app: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js',
+    fs: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js',
+    auth: 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'
   };
   var FB = { ready: null, F: null, db: null, auth: null };
   function init() {

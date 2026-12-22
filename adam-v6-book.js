@@ -2627,9 +2627,9 @@
 (function () {
   'use strict';
 
-  var FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-  var FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  var FB_APP = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+  var FB_FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
   var SPORTS = [], GROUPS = [], SESSIONS = null, STATUSES = null;
   var watcher = null, watchedId = '';

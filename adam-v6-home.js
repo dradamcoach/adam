@@ -17,9 +17,9 @@
 
   var SCREENS = window.ADAMV6_SCREENS = window.ADAMV6_SCREENS || {};
   var BASE = window.ADAMV6_HOME_BASE || '';   /* في الديمو بنحطّه على adamxfit.com عشان الصور الحقيقية */
-  var FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-  var FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  var FB_APP = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+  var FB_FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
   /* ---------------- أدوات صغيرة ---------------- */
   /* أي رقم عربي-هندي جاي من البيانات (عناوين تمارين من المكتبة) بيتحوّل لاتيني هنا،

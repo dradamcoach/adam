@@ -20,9 +20,9 @@
   'use strict';
 
   var S = window.ADAMV6_SCREENS = window.ADAMV6_SCREENS || {};
-  var FB_APP = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-  var FB_FS = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  var FB_APP = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+  var FB_FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+  var FB_AUTH = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
   var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
