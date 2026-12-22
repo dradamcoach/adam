@@ -51,8 +51,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=1';
-import { EN } from './i18n/en.js?v=1';
+import { AR } from './i18n/ar.js?v=2';
+import { EN } from './i18n/en.js?v=2';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 
 /* ============================================================
@@ -1775,6 +1775,8 @@ function showScreen(screen) {
      فمش محتاجين toggle هنا — الشاشة اللي بتظهر وبتختفي هي اللي بتحكم فيهم. */
   const delAccBtn = document.getElementById('delete-account-btn');
   if (delAccBtn) delAccBtn.classList.toggle('hidden', !(auth && auth.currentUser));
+  const expDataBtn = document.getElementById('export-data-btn');
+  if (expDataBtn) expDataBtn.classList.toggle('hidden', !(auth && auth.currentUser));
   // الزرار الثابت تحت بيظهر بعد ما زرار الهيرو يعدّي بس — قبل كده
   // بيبقى تكرار لزرار ظاهر قدام عين الزائر أصلًا
   welcomeStickyCta.classList.add('hidden');
@@ -2275,6 +2277,82 @@ async function wipeOwnAccount(email) {
   }
   return failed;
 }
+
+/* ============================================================
+   تنزيل نسخة من بيانات العميل (حق الاطلاع على البيانات، البند F6)
+   ------------------------------------------------------------
+   يقرأ نفس المستندات التي يحذفها «حذف حسابي» ويحفظها في ملف JSON
+   على جهاز العميل. لا يغيّر أي شيء في قاعدة البيانات.
+   ============================================================ */
+const exportDataButton = document.getElementById('export-data-btn');
+
+function exportPlain(v) {
+  if (v === null || v === undefined) return v;
+  if (typeof v.toDate === 'function') { try { return v.toDate().toISOString(); } catch (e) { return String(v); } }
+  if (Array.isArray(v)) return v.map(exportPlain);
+  if (typeof v === 'object') {
+    if (typeof v.path === 'string' && typeof v.id === 'string' && v.firestore) return v.path;
+    const o = {};
+    Object.keys(v).forEach(function (k) { o[k] = exportPlain(v[k]); });
+    return o;
+  }
+  return v;
+}
+
+async function collectOwnData(email) {
+  const out = { exportedAt: new Date().toISOString(), email: email, documents: {}, lists: {}, notRead: [] };
+  for (const n of ['clients', 'health', 'physio', 'wearables', 'engage', 'progressPhotos', 'rehabPhotos', 'pub', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
+    try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) out.documents[n] = exportPlain(sn.data()); }
+    catch (e) { out.notRead.push(n); }
+  }
+  const addList = async function (name, q) {
+    try {
+      const snap = await getDocs(q);
+      if (snap.size) out.lists[name] = (out.lists[name] || []).concat(snap.docs.map(function (d) { return Object.assign({ id: d.id }, exportPlain(d.data())); }));
+    } catch (e) { out.notRead.push(name); }
+  };
+  await addList('chats/messages', collection(db, 'chats', email, 'messages'));
+  await addList('inbody/scans', collection(db, 'inbody', email, 'scans'));
+  for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) {
+    await addList(col, query(collection(db, col), where('clientEmail', '==', email)));
+  }
+  await addList('stories', query(collection(db, 'stories'), where('owner', '==', email)));
+  await addList('entries', query(collection(db, 'entries'), where('email', '==', email)));
+  await addList('notifications', query(collection(db, 'notifications'), where('to', '==', email)));
+  await addList('cheers', query(collection(db, 'cheers'), where('from', '==', email)));
+  await addList('cheers', query(collection(db, 'cheers'), where('to', '==', email)));
+  await addList('friendships', query(collection(db, 'friendships'), where('members', 'array-contains', email)));
+  return out;
+}
+
+if (exportDataButton) exportDataButton.addEventListener('click', async function () {
+  const user = auth.currentUser;
+  if (!user || !user.email || exportDataButton.disabled) return;
+  const email = user.email.toLowerCase();
+  const label = exportDataButton.textContent;
+  exportDataButton.disabled = true;
+  exportDataButton.textContent = t('export_data_working');
+  try {
+    const data = await collectOwnData(email);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const file = new File([blob], 'adam-my-data-' + new Date().toISOString().slice(0, 10) + '.json', { type: 'application/json' });
+    let shared = false;
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); shared = true; }
+    } catch (error) { if (error && error.name === 'AbortError') shared = true; }
+    if (!shared) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    exportDataButton.textContent = data.notRead.length ? t('export_data_partial') : t('export_data_done');
+  } catch (e) {
+    exportDataButton.textContent = t('export_data_failed');
+  }
+  setTimeout(function () { exportDataButton.textContent = label; exportDataButton.disabled = false; }, 6000);
+});
 
 delAccountButton.addEventListener('click', function () {
   const user = auth.currentUser;
