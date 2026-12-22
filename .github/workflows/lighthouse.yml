@@ -1,0 +1,33 @@
+name: Lighthouse (site speed)
+
+# Measures a local copy of the site on a phone profile, on every branch that
+# changes the site. Reports are saved with the run.
+on:
+  push:
+    paths: ['**.html', '**.js', '**.css', '.github/lighthouserc.json', '.github/workflows/lighthouse.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: .github/lighthouserc.json
+          uploadArtifacts: true
+      - name: Print the scores on the run page
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs"), d = ".lighthouseci";
+            for (const f of fs.readdirSync(d).filter((n) => /^lhr-.*\.json$/.test(n))) {
+              const r = JSON.parse(fs.readFileSync(d + "/" + f)), a = r.audits;
+              const s = Object.values(r.categories).map((c) => c.id + "=" + Math.round(c.score * 100));
+              const t = ["first-contentful-paint", "largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift", "total-byte-weight"].map((k) => k + "=" + a[k].displayValue);
+              console.log("::notice title=Lighthouse::" + s.concat(t).join(" | "));
+            }'
