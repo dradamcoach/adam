@@ -127,6 +127,7 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
     }
     return pts;
   };
+  let taken = 0;
   try {
     /* كل نقطة في الشبكة بتتاخد بـseek لتوقيتها بالظبط: نفس الفيديو = نفس الفريمات = نفس الرقم */
     for (let i = 0; i < n; i++) {
@@ -134,6 +135,7 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
       const at = Math.min(Math.max(0, dur - 0.02), i / AM_FPS);
       await amSeek(video, at);
       take(at, i);
+      taken++;
       if (onProgress) onProgress((i + 1) / n);
     }
   } finally { try { det.close(); } catch (e) {} }
@@ -142,6 +144,8 @@ async function amAnalyse(video, onProgress, onFrame, shouldAbort = () => false) 
   all.sort((a, b) => a.t - b.t);
   if (engineFail) return { ok: false, reason: 'engine', frames: all.length, sampled: samples };
   if (bodyFail) return { ok: false, reason: 'body', frames: all.length, sampled: samples };
+  /* اتقطعنا في النص (اتقفل الشيت أو الفيديو وقف): ممنوع نطلع رقم من جزء من الفيديو */
+  if (taken < n) return { ok: false, reason: 'partial', frames: all.length, sampled: samples, taken, needed: n };
   return amMetrics(all, n, errs);
 }
 
@@ -496,7 +500,7 @@ async function amRunOne(host, file, opts) {
   run.hidden = true; res.hidden = false;
   rep.videoUrl = url; rep.videoDur = v.duration || 0;
   rep.eq = (opts && opts.eq) ? String(opts.eq).split(',').filter(Boolean) : amEquipFor(opts && opts.ex);
-  if (!cached) amCachePut(hash, rep);
+  if (!cached && rep.ok && rep.reliable) amCachePut(hash, rep);
   if (host.amPill) host.amPill(amL('جاهز', 'Ready'));
   res.innerHTML = amReport(rep);
   amWire(res, rep);
@@ -508,7 +512,9 @@ function amReport(r) {
       ? amL('تعذّر تشغيل محرك التحليل على هذا الجهاز. ده مش خطأ في تصويرك ولا في صيغة الفيديو. جرّب تاني؛ ولو تكرر، ابعت الفيديو للفريق.', 'The analysis engine could not run on this device. This is not a problem with your filming or the video format. Try again; if it repeats, send the video to the team.')
       : r.reason === 'body'
       ? amL('الجسم مش باين في الفيديو. قرّب الكاميرا وخلّي جسمك كامل في الكادر، وصوّر من الجانب في نور كافي.', 'Your body is not visible in the video. Move the camera closer so your whole body is in frame, film from the side, in good light.')
-      : (r.reason === 'reps'
+      : (r.reason === 'partial'
+        ? amL('التحليل ماقدرش يقرأ الفيديو كله، فالرقم اللي كان هيطلع مش كامل. صوّر المجموعة تاني من الجانب، وخلي الفيديو مشغّل لحد ما التحليل يخلص.', 'The analysis could not read the whole video, so any number from it would be incomplete. Film the set again from the side and keep the video open until the analysis finishes.')
+        : r.reason === 'reps'
         ? amL('لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.', 'No clear full rep in this video. Film from the side with your whole body in frame.')
         : amL('الفيديو قصير أو غير واضح. صوّر مجموعة كاملة من الجانب.', 'The video is too short or unclear. Film a full set from the side.'));
     return `<div class="am-card am-bad"><b>${amL('تعذّر استخراج نتيجة من هذا الفيديو', 'Could not get a result from this video')}</b><p>${why}</p></div>`;
