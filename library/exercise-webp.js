@@ -1774,4 +1774,5 @@ export const EXERCISE_WEBP = {
 "rt_wrist_flexion_extension":"media-adam/rt_wrist_flexion_extension.webp",
 "rt_wrist_flexion_extension_in_comfortable_range":"media-adam/rt_wrist_flexion_extension_in_comfortable_range.webp",
 "rt_supported_single_leg_stand":"media-adam/rt_supported_single_leg_stand.webp",
+"ex_childs_pose":"media-adam/ad_childs_pose_stretch.webp",
 };

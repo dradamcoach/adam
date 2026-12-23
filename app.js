@@ -41,7 +41,7 @@ import { NUTRITION_PROGRAMS_SPORTS } from './library/programs-sports.js';
 import { MED_LIBRARY_RD, TEMPLATES_MED_RD } from './library/med-rd.js';
 /* رسومات التمارين اللي كانت ناقصة (tools/mannequin.js) */
 import { MEDIA_EXTRA } from './library/media-extra.js';
-import { EXERCISE_WEBP } from './library/exercise-webp.js';
+import { EXERCISE_WEBP } from './library/exercise-webp.js?v=2';
 import { EXTRA_EXERCISES } from './library/exercise-extras.js';
 import { fushaAlt } from './library/ar-fusha.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from './library/chat-stickers.js';
@@ -18535,7 +18535,7 @@ document.getElementById('welcome-login-btn').addEventListener('click', function 
 });
 
 function adamOpenGuest() {
-  import('./adam-plus.js?v=26').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('./adam-plus.js?v=27').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 ['welcome-guest-btn', 'welcome-sticky-guest-btn'].forEach(function (id) {
   var gb = document.getElementById(id);
