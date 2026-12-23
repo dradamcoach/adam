@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initAdminInbox().
  */
-import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
@@ -395,6 +395,76 @@ function providerAppStatusLabel(status) {
   return t('provider_app_status_pending');
 }
 
+/*
+ * إيقاف شركة معتمدة أو إعادة تفعيلها من «طلبات الانضمام».
+ * الإيقاف: companies/{email}.active = false (يختفي دور «متجر» ولوحتها)
+ * + إخفاء كل منتجاتها في companyProducts. إعادة التفعيل ترجع الشركة
+ * بس، والمنتجات تظهرها الشركة بنفسها من لوحتها.
+ */
+function companyToggleRow(email, rowMessage) {
+  const box = document.createElement('div');
+  const state = document.createElement('div');
+  state.className = 'ex-meta';
+  box.appendChild(state);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'secondary';
+  btn.disabled = true;
+  box.appendChild(btn);
+  let active = null;
+  let armed = false;
+
+  function paint() {
+    if (active === null) { state.textContent = t('co_toggle_missing'); btn.classList.add('hidden'); return; }
+    btn.classList.remove('hidden');
+    btn.disabled = false;
+    state.textContent = t(active ? 'co_toggle_active' : 'co_toggle_stopped');
+    btn.textContent = t(active ? 'co_toggle_stop_btn' : 'co_toggle_resume_btn');
+  }
+
+  getDoc(doc(db, 'companies', email)).then(function (snap) {
+    active = snap.exists() ? snap.data().active === true : null;
+    paint();
+  }).catch(function (error) {
+    rowMessage.textContent = problemText(error);
+  });
+
+  btn.addEventListener('click', async function () {
+    if (active && !armed) {
+      armed = true;
+      setStatusMessage(rowMessage, t('co_toggle_confirm'), 'error');
+      setTimeout(function () { armed = false; }, 8000);
+      return;
+    }
+    armed = false;
+    btn.disabled = true;
+    rowMessage.textContent = t('saving');
+    try {
+      if (active) {
+        await updateDoc(doc(db, 'companies', email), { active: false, stoppedAt: new Date().toISOString() });
+        const prods = await getDocs(query(collection(db, 'companyProducts'), where('companyEmail', '==', email)));
+        let hidden = 0;
+        for (const p of prods.docs) {
+          if (p.data().active === false) continue;
+          await updateDoc(p.ref, { active: false });
+          hidden++;
+        }
+        active = false;
+        setStatusMessage(rowMessage, fill('co_toggle_stopped_msg', { n: hidden }), 'success');
+      } else {
+        await updateDoc(doc(db, 'companies', email), { active: true, resumedAt: new Date().toISOString() });
+        active = true;
+        setStatusMessage(rowMessage, t('co_toggle_resumed_msg'), 'success');
+      }
+    } catch (error) {
+      rowMessage.textContent = problemText(error);
+    }
+    paint();
+  });
+
+  return box;
+}
+
 export async function loadProviderApplicationsAdmin() {
   adminProviderAppsList.innerHTML = '';
   let apps = [];
@@ -533,6 +603,11 @@ export async function loadProviderApplicationsAdmin() {
       });
 
       card.appendChild(actionsRow);
+    }
+
+    // شركة تمت الموافقة عليها: المدير يقدر يوقفها (تختفي لوحتها ودورها ومنتجاتها) أو يرجّعها
+    if (companyKind && app.status === 'approved') {
+      card.appendChild(companyToggleRow(String(app.email || '').toLowerCase(), rowMessage));
     }
 
     card.appendChild(rowMessage);

@@ -51,8 +51,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=7';
-import { EN } from './i18n/en.js?v=3';
+import { AR } from './i18n/ar.js?v=8';
+import { EN } from './i18n/en.js?v=4';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=1';
@@ -66,7 +66,7 @@ import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } 
 import { offlineCacheSettings, initOffline } from './features/offline.js?v=1';
 import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=1';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=1';
-import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=1';
+import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=2';
 import { initShareCard, engShare } from './features/share-card.js?v=1';
 import { initRewardsAdmin, loadRewardsAdmin } from './features/rewards-admin.js?v=1';
 
@@ -41358,6 +41358,7 @@ async function loadCompanyPlaces() {
       const cs = await getDoc(doc(db, 'companies', em));
       if (cs.exists()) {
         const cd = cs.data();
+        if (cd.active === false) continue; // شركة أوقفها المدير
         about = String(cd.about || '').slice(0, 300);
         if (cd.phone || cd.whatsapp) contact = { phone: String(cd.phone || ''), whatsapp: String(cd.whatsapp || '') };
       }

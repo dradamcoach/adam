@@ -155,15 +155,19 @@ function openSheet() {
       (isCur ? '<span class="arp-cur-tag">✓ ' + T('current') + '</span>'
              : (key === 'client' && otherCount > 0 ? '<span class="arp-badge">' + otherCount + '</span>'
                                                     : '<span class="arp-open-tag">' + T('open') + '</span>'));
-    if (!isCur) row.addEventListener('click', function () { switchTo(key); });
+    row.addEventListener('click', function () { if (isCur) closeSheet(); else switchTo(key); });
     card.appendChild(row);
   });
   sheet.appendChild(card);
   sheet.addEventListener('click', function (ev) { if (ev.target === sheet) closeSheet(); });
   document.body.appendChild(sheet);
+  document.addEventListener('keydown', onSheetKey);
 }
 
+function onSheetKey(ev) { if (ev.key === 'Escape') closeSheet(); }
+
 function closeSheet() {
+  document.removeEventListener('keydown', onSheetKey);
   if (sheet) { sheet.remove(); sheet = null; }
 }
 
