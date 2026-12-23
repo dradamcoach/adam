@@ -2109,7 +2109,7 @@ delAccountButton.addEventListener('click', function () {
   ov.id = 'delacc-overlay';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:var(--bg,#060709);display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:var(--bg,#060709);display:flex;align-items:center;justify-content:center;padding:16px';
   const box = document.createElement('div');
   box.className = 'card';
   box.style.cssText = 'max-width:420px;width:100%;max-height:calc(100% - 8px);overflow:auto';
@@ -25150,7 +25150,7 @@ function chatOverlay(builder) {
   ov.id = 'chat-sheet-overlay';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px';
   const box = document.createElement('div');
   box.className = 'card';
   box.style.cssText = 'max-width:420px;width:100%';
