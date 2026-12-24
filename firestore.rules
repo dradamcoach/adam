@@ -175,16 +175,49 @@ service cloud.firestore {
       }
     }
 
+    function classIsOpen(id) {
+      let pub = get(/databases/$(database)/documents/classPublic/$(id)).data;
+      return pub.get('status', 'open') == 'open'
+        && (pub.get('capacity', 0) == 0 || pub.get('memberCount', 0) < pub.get('capacity', 0));
+    }
+
+    function classCountStep() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberCount'])
+        && request.resource.data.memberCount is int
+        && resource.data.memberCount is int
+        && request.resource.data.memberCount >= 0
+        && (request.resource.data.memberCount == resource.data.memberCount - 1
+          || (request.resource.data.memberCount == resource.data.memberCount + 1
+            && resource.data.get('status', 'open') == 'open'))
+        && (resource.data.get('capacity', 0) == 0
+          || request.resource.data.memberCount <= resource.data.capacity);
+    }
+
+    function classCoachEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function ownsClass() {
+      return resource.data.get('coachEmail', '') == ''
+        || resource.data.coachEmail == classCoachEmail()
+        || resource.data.coachEmail == request.auth.token.email;
+    }
+
     match /classes/{classId} {
+      // Signed-in clients still read class docs so the current client class tab,
+      // booking, and progress boards keep working. Public cards also live in classPublic.
       allow read:  if isSignedIn();
-      allow write: if isCoach();
+      allow create: if isFullAdmin()
+        || (isCoach() && request.resource.data.coachEmail == classCoachEmail());
+      allow update, delete: if isFullAdmin() || (isCoach() && ownsClass());
       // العميل يحجز مكانه أو يلغي حجزه بنفسه: يغيّر قائمة الأعضاء فقط،
       // بإضافة بريده هو أو حذفه، والحجز لا يتجاوز عدد الأماكن إن وُجد
       allow update: if isSignedIn()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
         && (
           (
-            !(request.auth.token.email.lower() in resource.data.get('members', []))
+            resource.data.get('status', 'open') != 'cancelled'
+            && !(request.auth.token.email.lower() in resource.data.get('members', []))
             && request.resource.data.members.size() == resource.data.get('members', []).size() + 1
             && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().union([request.auth.token.email.lower()].toSet())
             && (resource.data.get('capacity', 0) == 0 || request.resource.data.members.size() <= resource.data.get('capacity', 0))
@@ -193,6 +226,24 @@ service cloud.firestore {
             && request.resource.data.members.toSet() == resource.data.get('members', []).toSet().difference([request.auth.token.email.lower()].toSet())
           )
         );
+
+      match /members/{memberEmail} {
+        allow read: if isCoach() || isOwner(memberEmail)
+          || (isSignedIn() && memberEmail == request.auth.token.email.lower());
+        allow create: if isCoach()
+          || (isSignedIn()
+            && (memberEmail == request.auth.token.email || memberEmail == request.auth.token.email.lower())
+            && (!exists(/databases/$(database)/documents/classPublic/$(classId)) || classIsOpen(classId)));
+        allow delete: if isCoach() || isOwner(memberEmail)
+          || (isSignedIn() && memberEmail == request.auth.token.email.lower());
+      }
+    }
+
+    match /classPublic/{id} {
+      allow read: if isSignedIn();
+      allow create: if isCoach();
+      allow update: if isCoach() || (isSignedIn() && classCountStep());
+      allow delete: if isCoach();
     }
 
     // مواعيد الجلسات المتاحة للحجز (مساج، علاج طبيعي، تأهيل، كشف):

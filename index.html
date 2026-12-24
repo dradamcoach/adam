@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="account-type.css?v=11">
   <link rel="stylesheet" href="adam-home.css?v=12">
@@ -58,9 +58,9 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=152">
-  <link rel="modulepreload" href="i18n/ar.js?v=8">
-  <link rel="modulepreload" href="i18n/en.js?v=4">
+  <link rel="modulepreload" href="app.js?v=153">
+  <link rel="modulepreload" href="i18n/ar.js?v=9">
+  <link rel="modulepreload" href="i18n/en.js?v=5">
   <link rel="modulepreload" href="i18n/body-terms.js?v=1">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=1">
@@ -1660,10 +1660,19 @@
       <input id="cl-name" data-t-ph="class_name">
       <div class="row">
         <select id="cl-sport"></select>
-        <input id="cl-time" data-t-ph="class_time">
+        <select id="cl-mode">
+          <option value="place" data-t="class_mode_place">في المكان</option>
+          <option value="online" data-t="class_mode_online">أونلاين</option>
+        </select>
       </div>
+      <div class="row">
+        <input id="cl-date" type="date" data-t-title="class_date_label">
+        <input id="cl-time" type="time" data-t-title="class_time">
+      </div>
+      <input id="cl-duration" type="number" min="0" step="5" inputmode="numeric" data-t-ph="class_duration_ph" placeholder="المدة بالدقائق">
       <input id="cl-coach" data-t-ph="class_coach_ph" placeholder="اسم المدرب">
       <input id="cl-place" data-t-ph="class_place_ph" placeholder="المكان (مثلًا: صالة ADAM – سموحة)">
+      <input id="cl-online" type="url" dir="ltr" inputmode="url" data-t-ph="class_online_ph" placeholder="رابط الجلسة الأونلاين (https)">
       <input id="cl-map" type="url" dir="ltr" inputmode="url" data-t-ph="class_map_ph" placeholder="رابط الموقع على خرائط Google (اختياري)">
       <button type="button" id="cl-locate-btn" class="mini-btn" data-t="class_use_my_location">استخدم موقعي الحالي</button>
       <div class="row">
@@ -2975,7 +2984,7 @@
   </script>
   <script src="adam-errors.js?v=1"></script>
   <script src="adam-icons.js?v=1"></script>
-  <script type="module" src="app.js?v=152"></script>
+  <script type="module" src="app.js?v=153"></script>
   <script type="module" src="adam-role-pill.js?v=3"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

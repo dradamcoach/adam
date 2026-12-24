@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider, getToken as getAppCheckToken } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js';
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { initializeFirestore, getFirestore, limitToLast, getCountFromServer, doc, getDoc, getDocFromServer, setDoc as fbSetDoc, addDoc as fbAddDoc, updateDoc as fbUpdateDoc, deleteDoc as fbDeleteDoc, deleteField, arrayUnion, arrayRemove, collection, getDocs, onSnapshot, query, where, orderBy, limit, runTransaction, increment } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { REHAB_TEMPLATES as BASE_REHAB_TEMPLATES } from './rehab-templates.js';
 import { FOOD_LIBRARY as BASE_FOOD_LIBRARY, FOOD_CATEGORIES, FOOD_UNITS, FOOD_SERVINGS as BASE_FOOD_SERVINGS, CAT_PORTIONS } from './food-library.js';
@@ -51,8 +51,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=8';
-import { EN } from './i18n/en.js?v=4';
+import { AR } from './i18n/ar.js?v=9';
+import { EN } from './i18n/en.js?v=5';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=1';
@@ -2703,7 +2703,25 @@ function providerTakesBookings() {
   return specialtiesHaveFlag(currentProviderSpecialties, 'books');
 }
 
+let classesPublishedOnce = false;
+function ensureClassesPublic() {
+  if (classesPublishedOnce) return;
+  classesPublishedOnce = true;
+  getDocs(collection(db, 'classes')).then(async function (snapshot) {
+    for (let i = 0; i < snapshot.docs.length; i++) {
+      const item = snapshot.docs[i];
+      const data = item.data();
+      data.id = item.id;
+      try {
+        const pub = await getDoc(doc(db, 'classPublic', item.id));
+        if (!pub.exists()) await publishClassPublic(data);
+      } catch (error) { /* النشر يُعاد عند فتح القائمة */ }
+    }
+  }).catch(function () { classesPublishedOnce = false; });
+}
+
 async function loadClients() {
+  ensureClassesPublic();
   const fullAccess = isFullCoachRole() || isFullAdminAccount();
   clientsAdminBox.classList.toggle('hidden', !fullAccess);
   teamInvitePaint();
@@ -16607,6 +16625,112 @@ function classCapacity(cls) {
   return n > 0 ? n : 0;
 }
 
+function classSeatCount(cls) {
+  if (Array.isArray(cls && cls.members)) return cls.members.length;
+  return Number(cls && cls.memberCount) || 0;
+}
+
+function classWhenLabel(cls) {
+  const date = String((cls && cls.date) || '');
+  const time = String((cls && cls.time) || '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const hm = /^\d{2}:\d{2}$/.test(time) ? time : '00:00';
+    const instant = new Date(date + 'T' + hm + ':00+02:00');
+    if (!isNaN(instant.getTime())) {
+      const opts = { timeZone: 'Africa/Cairo', weekday: 'short', day: 'numeric', month: 'short' };
+      if (/^\d{2}:\d{2}$/.test(time)) { opts.hour = '2-digit'; opts.minute = '2-digit'; }
+      try {
+        return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', opts).format(instant);
+      } catch (error) { /* النص الخام يكفي */ }
+    }
+  }
+  return time;
+}
+
+function classPublicPayload(cls) {
+  return {
+    name: cls.name || '',
+    sport: cls.sport || '',
+    mode: cls.mode === 'online' ? 'online' : 'place',
+    date: cls.date || '',
+    time: cls.time || '',
+    durationMin: Number(cls.durationMin) || 0,
+    place: cls.place || '',
+    mapUrl: cls.mapUrl || '',
+    onlineUrl: cls.onlineUrl || '',
+    coachName: cls.coachName || '',
+    price: Number(cls.price) || 0,
+    capacity: Number(cls.capacity) || 0,
+    memberCount: classSeatCount(cls),
+    status: cls.status === 'cancelled' ? 'cancelled' : 'open',
+    image: (typeof cls.image === 'string' && cls.image.indexOf('data:') !== 0) ? cls.image : '',
+    exercises: Array.isArray(cls.exercises) ? cls.exercises : []
+  };
+}
+
+async function publishClassPublic(cls) {
+  if (!cls || !cls.id) return;
+  await setDoc(doc(db, 'classPublic', cls.id), classPublicPayload(cls), { merge: true });
+  if (Array.isArray(cls.members)) await syncClassMemberDocs(cls);
+}
+
+async function syncClassMemberDocs(cls) {
+  if (!cls || !cls.id || !Array.isArray(cls.members)) return;
+  const wanted = {};
+  cls.members.forEach(function (email) {
+    const id = String(email || '').trim();
+    if (id) wanted[id] = true;
+  });
+  try {
+    const snap = await getDocs(collection(db, 'classes', cls.id, 'members'));
+    for (let i = 0; i < snap.docs.length; i++) {
+      const item = snap.docs[i];
+      if (!wanted[item.id]) {
+        try { await deleteDoc(item.ref); } catch (error) { /* العضو اتشال من القائمة */ }
+      }
+    }
+  } catch (error) { /* المجموعة الفرعية اختيارية لحد ما القواعد تتراجع */ }
+  const ids = Object.keys(wanted);
+  for (let i = 0; i < ids.length; i++) {
+    try {
+      await setDoc(doc(db, 'classes', cls.id, 'members', ids[i]), { email: ids[i] }, { merge: true });
+    } catch (error) { /* الحجز الأساسي لسه على قائمة الأعضاء */ }
+  }
+}
+
+async function unpublishClassPublic(id) {
+  if (!id) return;
+  try { await deleteDoc(doc(db, 'classPublic', id)); } catch (error) { /* النسخة العامة تُمسح مع الحذف */ }
+  try {
+    const snap = await getDocs(collection(db, 'classes', id, 'members'));
+    for (let i = 0; i < snap.docs.length; i++) {
+      try { await deleteDoc(snap.docs[i].ref); } catch (error) { /* عضو قديم */ }
+    }
+  } catch (error) { /* مفيش أعضاء فرعيين */ }
+}
+
+function showClassEmptyArt(anchorEl, id) {
+  if (!anchorEl || !anchorEl.parentNode) return;
+  let img = document.getElementById(id);
+  if (!img) {
+    img = document.createElement('img');
+    img.id = id;
+    img.className = 'class-empty-art';
+    img.src = 'adam-images/ad-sec-main.jpg';
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onerror = function () { img.remove(); };
+    anchorEl.parentNode.insertBefore(img, anchorEl);
+  }
+  img.classList.remove('hidden');
+}
+
+function hideClassEmptyArt(id) {
+  const img = document.getElementById(id);
+  if (img) img.classList.add('hidden');
+}
+
 // بنقبل روابط https بس، عشان رابط زي javascript: ما يتنفذش عند الضغط
 function safeMapUrl(value) {
   const v = String(value || '').trim();
@@ -16661,13 +16785,16 @@ function classInfoBox(cls) {
   const box = document.createElement('div');
   box.className = 'class-info';
 
-  classInfoRow(box, 'clock', cls.time || '');
-  classInfoRow(box, 'pin', cls.place || '');
+  if (cls.status === 'cancelled') classInfoRow(box, 'warning', t('class_cancelled'));
+  classInfoRow(box, 'clock', classWhenLabel(cls));
+  if (Number(cls.durationMin) > 0) classInfoRow(box, 'clock', fill('class_duration_label', { n: cls.durationMin }));
+  if (cls.mode === 'online') classInfoRow(box, 'phone', t('class_mode_online'));
+  else classInfoRow(box, 'pin', cls.place || '');
   if (cls.coachName) classInfoRow(box, 'profile', fill('class_coach_label', { name: cls.coachName }));
   const price = Number(cls.price);
-  if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
+  classInfoRow(box, 'price', price > 0 ? fill('class_price_label', { price: price }) : t('class_free'));
 
-  const members = Array.isArray(cls.members) ? cls.members.length : 0;
+  const members = classSeatCount(cls);
   const cap = classCapacity(cls);
   if (cap) {
     const book = document.createElement('div');
@@ -16688,6 +16815,21 @@ function classInfoBox(cls) {
     count.className = 'class-count';
     count.textContent = members === 1 ? t('members_count_one') : fill('members_count', { n: members });
     box.appendChild(count);
+  }
+
+  const onlineUrl = cls.mode === 'online' ? safeMapUrl(cls.onlineUrl) : '';
+  if (onlineUrl) {
+    const link = document.createElement('a');
+    link.className = 'class-map-link';
+    link.href = onlineUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.appendChild(iconSvg('phone', 'ui-icon'));
+    const span = document.createElement('span');
+    span.textContent = t('class_online_open');
+    link.appendChild(span);
+    link.addEventListener('click', function (event) { event.stopPropagation(); });
+    box.appendChild(link);
   }
 
   const mapUrl = safeMapUrl(cls.mapUrl);
@@ -16720,9 +16862,12 @@ function clearClassPhotoPick() {
 function resetClassForm() {
   editingClassId = '';
   clRemoveImage = false;
-  ['cl-name', 'cl-time', 'cl-place', 'cl-map', 'cl-price', 'cl-capacity'].forEach(function (id) {
-    document.getElementById(id).value = '';
+  ['cl-name', 'cl-date', 'cl-time', 'cl-duration', 'cl-place', 'cl-online', 'cl-map', 'cl-price', 'cl-capacity'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
   });
+  const mode = document.getElementById('cl-mode');
+  if (mode) mode.value = 'place';
   document.getElementById('cl-coach').value = (currentProviderData && currentProviderData.name) || '';
   clSport.value = '';
   clearClassPhotoPick();
@@ -16737,8 +16882,12 @@ function startEditClass(cls) {
   clPickedImage = '';
   document.getElementById('cl-name').value = cls.name || '';
   clSport.value = cls.sport || '';
-  document.getElementById('cl-time').value = cls.time || '';
+  document.getElementById('cl-mode').value = cls.mode === 'online' ? 'online' : 'place';
+  document.getElementById('cl-date').value = /^\d{4}-\d{2}-\d{2}$/.test(cls.date || '') ? cls.date : '';
+  document.getElementById('cl-time').value = /^\d{2}:\d{2}$/.test(cls.time || '') ? cls.time : '';
+  document.getElementById('cl-duration').value = Number(cls.durationMin) > 0 ? cls.durationMin : '';
   document.getElementById('cl-place').value = cls.place || '';
+  document.getElementById('cl-online').value = cls.onlineUrl || '';
   document.getElementById('cl-map').value = cls.mapUrl || '';
   document.getElementById('cl-coach').value = cls.coachName || '';
   document.getElementById('cl-price').value = Number(cls.price) > 0 ? cls.price : '';
@@ -16770,6 +16919,7 @@ async function loadClasses() {
       data.id = item.id;
       if (!Array.isArray(data.members)) data.members = [];
       if (!Array.isArray(data.exercises)) data.exercises = [];
+      if (data.status !== 'cancelled') data.status = data.status || 'open';
       return data;
     });
     classesMessage.textContent = '';
@@ -16783,11 +16933,19 @@ function renderClasses() {
   classesList.innerHTML = '';
 
   if (!classes.length) {
+    showClassEmptyArt(classesList, 'classes-empty-art');
     const empty = document.createElement('p');
     empty.className = 'empty';
     empty.textContent = t('no_classes');
     classesList.appendChild(empty);
     return;
+  }
+  hideClassEmptyArt('classes-empty-art');
+  if (typeof isFullAdminAccount === 'function' && isFullAdminAccount()) {
+    const note = document.createElement('p');
+    note.className = 'hint-text';
+    note.textContent = t('class_admin_all');
+    classesList.appendChild(note);
   }
 
   classes.forEach(function (cls) {
@@ -16829,6 +16987,27 @@ function renderClasses() {
     });
     head.appendChild(edit);
 
+    if (cls.status !== 'cancelled') {
+      const cancelClass = document.createElement('button');
+      cancelClass.type = 'button';
+      cancelClass.className = 'mini-btn class-cancel-class-btn';
+      cancelClass.textContent = t('class_cancel_class');
+      cancelClass.addEventListener('click', async function (event) {
+        event.stopPropagation();
+        if (!confirm(t('class_cancel_class_confirm'))) return;
+        try {
+          await setDoc(doc(db, 'classes', cls.id), { status: 'cancelled' }, { merge: true });
+          cls.status = 'cancelled';
+          await publishClassPublic(cls);
+          await loadClasses();
+          setStatusMessage(classesMessage, t('class_cancel_class_ok'), 'success');
+        } catch (error) {
+          classesMessage.textContent = problemText(error);
+        }
+      });
+      head.appendChild(cancelClass);
+    }
+
     const remove = document.createElement('button');
     remove.className = 'delete';
     remove.innerHTML = DELETE_ICON_SVG;
@@ -16837,6 +17016,7 @@ function renderClasses() {
       if (!confirm(t('confirm_delete_class'))) return;
       try {
         await deleteDoc(doc(db, 'classes', cls.id));
+        await unpublishClassPublic(cls.id);
         await loadClasses();
       } catch (error) {
         classesMessage.textContent = problemText(error);
@@ -16880,25 +17060,47 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
     classesMessage.textContent = t('class_map_bad');
     return;
   }
+  const mode = document.getElementById('cl-mode').value === 'online' ? 'online' : 'place';
+  const onlineUrl = safeMapUrl(document.getElementById('cl-online').value);
+  if (onlineUrl === null || (mode === 'online' && !onlineUrl)) {
+    classesMessage.textContent = mode === 'online' ? t('class_need_online') : t('class_map_bad');
+    return;
+  }
+  const date = document.getElementById('cl-date').value;
+  if (!editingClassId && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    classesMessage.textContent = t('class_need_date');
+    return;
+  }
 
   const priceRaw = document.getElementById('cl-price').value.trim();
   const capRaw = document.getElementById('cl-capacity').value.trim();
+  const durRaw = document.getElementById('cl-duration').value.trim();
   const price = priceRaw ? Number(priceRaw) : 0;
   const capacity = capRaw ? parseInt(capRaw, 10) : 0;
-  if (!(price >= 0) || !(capacity >= 0) || (capRaw && String(capacity) !== capRaw)) {
+  const durationMin = durRaw ? parseInt(durRaw, 10) : 0;
+  if (!(price >= 0) || !(capacity >= 0) || !(durationMin >= 0) || (capRaw && String(capacity) !== capRaw)) {
     classesMessage.textContent = t('class_bad_number');
     return;
   }
 
+  const previous = editingClassId ? classById(editingClassId) : null;
+  let time = document.getElementById('cl-time').value;
+  if (!time && previous && previous.time && !/^\d{2}:\d{2}$/.test(previous.time)) time = previous.time;
+
   const fields = {
     name: name,
     sport: clSport.value || '',
-    time: document.getElementById('cl-time').value.trim(),
+    mode: mode,
+    date: date || (previous && previous.date) || '',
+    time: time,
+    durationMin: durationMin,
     place: document.getElementById('cl-place').value.trim(),
+    onlineUrl: onlineUrl,
     mapUrl: mapUrl,
     coachName: document.getElementById('cl-coach').value.trim(),
     price: price,
-    capacity: capacity
+    capacity: capacity,
+    status: (previous && previous.status === 'cancelled') ? 'cancelled' : 'open'
   };
 
   classesMessage.textContent = t('saving');
@@ -16907,7 +17109,9 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
     if (editingClassId) {
       if (clPickedImage) fields.image = clPickedImage;
       else if (clRemoveImage) fields.image = deleteField();
+      if (previous && !previous.coachEmail) fields.coachEmail = (currentProviderEmail || '').toLowerCase();
       await setDoc(doc(db, 'classes', editingClassId), fields, { merge: true });
+      await publishClassPublic(Object.assign({}, previous || {}, fields, { id: editingClassId, members: (previous && previous.members) || [] }));
       resetClassForm();
       await loadClasses();
       setStatusMessage(classesMessage, t('class_updated'), 'success');
@@ -16915,9 +17119,11 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       const id = 'class_' + Date.now();
       fields.members = [];
       fields.exercises = [];
-      fields.coachEmail = currentProviderEmail || '';
+      fields.coachEmail = (currentProviderEmail || '').toLowerCase();
+      fields.status = 'open';
       if (clPickedImage) fields.image = clPickedImage;
       await setDoc(doc(db, 'classes', id), fields);
+      await publishClassPublic(Object.assign({ id: id }, fields));
       resetClassForm();
       await loadClasses();
       setStatusMessage(classesMessage, t('class_saved'), 'success');
@@ -17224,13 +17430,27 @@ function renderClassMembers() {
 
 async function saveCurrentClassDoc() {
   if (!currentClass) return;
-  await setDoc(doc(db, 'classes', currentClass.id), {
+  const payload = {
     name: currentClass.name,
     sport: currentClass.sport || '',
     time: currentClass.time || '',
+    date: currentClass.date || '',
+    durationMin: Number(currentClass.durationMin) || 0,
+    mode: currentClass.mode === 'online' ? 'online' : 'place',
+    place: currentClass.place || '',
+    mapUrl: currentClass.mapUrl || '',
+    onlineUrl: currentClass.onlineUrl || '',
+    coachName: currentClass.coachName || '',
+    price: Number(currentClass.price) || 0,
+    capacity: classCapacity(currentClass),
+    status: currentClass.status === 'cancelled' ? 'cancelled' : 'open',
     members: currentClass.members,
     exercises: currentClass.exercises || []
-  });
+  };
+  if (currentClass.coachEmail) payload.coachEmail = currentClass.coachEmail;
+  if (currentClass.image) payload.image = currentClass.image;
+  await setDoc(doc(db, 'classes', currentClass.id), payload, { merge: true });
+  await publishClassPublic(currentClass);
 }
 
 function renderClassExercises(listEl, cls, allowEdit) {
@@ -17362,10 +17582,19 @@ function classBookingBlocked() {
 
 async function bookClassSpot(cls, btn) {
   if (classBookingBlocked()) { showClientClasses(t('class_book_preview')); return; }
+  if (cls.status === 'cancelled') { showClientClasses(t('class_cancelled')); return; }
+  const cap = classCapacity(cls);
+  if (cap && classSeatCount(cls) >= cap) { showClientClasses(t('class_full')); return; }
   btn.disabled = true;
   btn.textContent = t('class_booking');
   try {
     await updateDoc(doc(db, 'classes', cls.id), { members: arrayUnion(clientEmail) });
+    try {
+      await setDoc(doc(db, 'classes', cls.id, 'members', clientEmail), { email: clientEmail, at: new Date().toISOString() });
+    } catch (memberError) { /* القائمة الأساسية تكفي لو المستند الفرعي اترفض */ }
+    try {
+      await setDoc(doc(db, 'classPublic', cls.id), { memberCount: increment(1) }, { merge: true });
+    } catch (publicError) { /* البطاقة العامة تتحدث عند نشر المدرب */ }
     /* المدرب لازم يعرف إن حد حجز مكانه في الكلاس */
     if (cls.coachEmail) {
       notify(cls.coachEmail, 'class_booking_new', {
@@ -17385,6 +17614,8 @@ async function cancelClassSpot(cls, btn) {
   btn.disabled = true;
   try {
     await updateDoc(doc(db, 'classes', cls.id), { members: arrayRemove(clientEmail) });
+    try { await deleteDoc(doc(db, 'classes', cls.id, 'members', clientEmail)); } catch (memberError) { /* القائمة الأساسية تكفي */ }
+    try { await setDoc(doc(db, 'classPublic', cls.id), { memberCount: increment(-1) }, { merge: true }); } catch (publicError) { /* البطاقة العامة تتحدث لاحقًا */ }
     showClientClasses(fill('class_cancel_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_cancel_failed'));
@@ -17395,8 +17626,13 @@ function classBookButton(cls) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'class-book-btn';
+  if (cls.status === 'cancelled') {
+    btn.disabled = true;
+    btn.textContent = t('class_cancelled');
+    return btn;
+  }
   const cap = classCapacity(cls);
-  if (cap && cls.members.length >= cap) {
+  if (cap && classSeatCount(cls) >= cap) {
     btn.disabled = true;
     btn.textContent = t('class_full');
   } else {
@@ -17431,7 +17667,10 @@ async function showClientClasses(notice) {
   }
 
   myClasses = allClasses.filter(function (c) { return c.members.indexOf(clientEmail) !== -1; });
-  const otherClasses = allClasses.filter(function (c) { return c.members.indexOf(clientEmail) === -1; });
+  const otherClasses = allClasses.filter(function (c) { return c.members.indexOf(clientEmail) === -1 && c.status !== 'cancelled'; });
+
+  if (!myClasses.length && !otherClasses.length) showClassEmptyArt(box, 'client-classes-empty-art');
+  else hideClassEmptyArt('client-classes-empty-art');
 
   if (!myClasses.length) {
     const none = document.createElement('p');

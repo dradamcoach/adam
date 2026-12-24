@@ -17,7 +17,7 @@
  * الشرح الكامل خطوة بخطوة موجود في ملف AI_CHAT_SETUP.md
  */
 
-const { onDocumentCreated } = require('firebase-functions/v2/firestore');
+const { onDocumentCreated, onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { defineSecret } = require('firebase-functions/params');
 const { logger } = require('firebase-functions');
 const admin = require('firebase-admin');
@@ -154,3 +154,68 @@ exports.onChatMessageCreated = onDocumentCreated(
     }, { merge: true });
   }
 );
+
+function classPublicFrom(cls) {
+  const image = (typeof cls.image === 'string' && cls.image.indexOf('data:') !== 0) ? cls.image : '';
+  return {
+    name: cls.name || '',
+    sport: cls.sport || '',
+    mode: cls.mode === 'online' ? 'online' : 'place',
+    date: cls.date || '',
+    time: cls.time || '',
+    durationMin: Number(cls.durationMin) || 0,
+    place: cls.place || '',
+    mapUrl: cls.mapUrl || '',
+    onlineUrl: cls.onlineUrl || '',
+    coachName: cls.coachName || '',
+    price: Number(cls.price) || 0,
+    capacity: Number(cls.capacity) || 0,
+    memberCount: Number(cls.memberCount) || 0,
+    status: cls.status === 'cancelled' ? 'cancelled' : 'open',
+    image: image,
+    exercises: Array.isArray(cls.exercises) ? cls.exercises : []
+  };
+}
+
+// Copies a class to the client-visible card. Runs only after functions are deployed.
+exports.onClassWritten = onDocumentWritten('classes/{classId}', async function (event) {
+  const id = event.params.classId;
+  if (!event.data.after.exists) {
+    const members = await db.collection('classes').doc(id).collection('members').get();
+    const batch = db.batch();
+    members.forEach(function (item) { batch.delete(item.ref); });
+    batch.delete(db.collection('classPublic').doc(id));
+    await batch.commit();
+    return;
+  }
+  const cls = event.data.after.data() || {};
+  const seats = Array.isArray(cls.members) ? cls.members.length : (Number(cls.memberCount) || 0);
+  await db.collection('classPublic').doc(id).set(Object.assign(classPublicFrom(cls), { memberCount: seats }), { merge: true });
+});
+
+// Booking notice for the coach and the member. Runs only after this function is deployed.
+exports.onClassMemberCreated = onDocumentCreated('classes/{classId}/members/{memberEmail}', async function (event) {
+  const memberEmail = String(event.params.memberEmail || '').toLowerCase();
+  const clsSnap = await db.collection('classes').doc(event.params.classId).get();
+  const cls = clsSnap.exists ? clsSnap.data() : {};
+  const coach = String(cls.coachEmail || '').toLowerCase();
+  const name = cls.name || '';
+  const when = [cls.date, cls.time].filter(Boolean).join(' ');
+  const text = {
+    ar: { t: 'حجز كلاس', b: (name + (when ? ' — ' + when : '')).slice(0, 160) },
+    en: { t: 'Class booking', b: (name + (when ? ' — ' + when : '')).slice(0, 160) }
+  };
+  const createdAt = new Date().toISOString();
+  const writes = [];
+  if (coach && coach !== memberEmail) {
+    writes.push(db.collection('notifications').add({
+      to: coach, from: memberEmail, type: 'class_book', text: text,
+      target: 'classes', about: event.params.classId, aboutName: name, createdAt: createdAt, read: false
+    }));
+  }
+  writes.push(db.collection('notifications').add({
+    to: memberEmail, from: coach || memberEmail, type: 'class_book', text: text,
+    target: 'classes', about: event.params.classId, aboutName: name, createdAt: createdAt, read: false
+  }));
+  await Promise.all(writes);
+});
