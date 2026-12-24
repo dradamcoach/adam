@@ -2878,6 +2878,27 @@ body > p {
   margin: 4px 0 12px;
 }
 
+#class-detail-screen {
+  opacity: 1;
+  filter: none;
+}
+
+.class-empty-art {
+  display: block;
+  width: min(220px, 70%);
+  margin: 10px auto 8px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.class-empty-art.hidden {
+  display: none;
+}
+
+.class-cancel-class-btn {
+  flex: 0 0 auto;
+}
+
 #cl-locate-btn {
   margin: 2px 0 8px;
 }
