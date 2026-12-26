@@ -31,7 +31,9 @@
       seen[key] = 1; sent++;
       var app = document.querySelector('script[src^="app.js?v="]');
       var ua = /(Edg|SamsungBrowser|CriOS|Chrome|Firefox|Safari)/.exec(navigator.userAgent);
+      var id = ''; while (id.length < 32) id += Math.floor(Math.random() * 16).toString(16);
       var body = {
+        event_id: id, // مطلوب في GlitchTip، وبدونه يُرفض التنبيه
         platform: 'javascript', level: 'error',
         release: app ? 'app.js-' + app.getAttribute('src').split('v=')[1] : undefined,
         tags: { browser: ua ? ua[1] : 'other', page: location.pathname.split('/').pop() || 'index' },
