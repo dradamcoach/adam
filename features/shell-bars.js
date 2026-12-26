@@ -1,0 +1,546 @@
+/*
+ * البراند والشرايط السفلية وملخّص اليوم.
+ * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
+ * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindShellBars() (الدوال get*() بترجّع القيمة الحالية من app.js).
+ */
+import { doc, getDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { COACH_EMAIL } from '../firebase-config.js';
+import { APPBAR_ITEMS } from './lists.js?v=1';
+import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=1';
+
+let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
+
+export function bindShellBars(deps) {
+  ({ renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport } = deps);
+}
+
+let ADMIN_APPBAR_ITEMS;
+export function runShellBars1() {
+/* ---------- البراند (adam-brand.js) ---------- */
+window.__adamFb = {
+  getBrand: async function (email) {
+    const d = await getDoc(doc(db, 'providers', String(email).toLowerCase()));
+    if (!d.exists()) return null;
+    const v = d.data();
+    return { brand: v.brand || null, admin: v.brandAdmin || null };
+  },
+  setBrand: async function (email, brand, admin) {
+    const payload = { email: String(email).toLowerCase() };
+    payload.brand = brand ? brand : deleteField();
+    if (admin) payload.brandAdmin = admin;
+    await setDoc(doc(db, 'providers', String(email).toLowerCase()), payload, { merge: true });
+  },
+  listCoaches: async function () {
+    const snap = await getDocsCached('providers');
+    const out = [];
+    snap.docs.forEach(function (d) {
+      const v = d.data() || {};
+      const specs = (typeof providerSpecialties === 'function') ? providerSpecialties(v) : [];
+      if (!specs.length) return;
+      out.push({ email: d.id, name: v.name || '', brandName: (v.brand && (v.brand.name_ar || v.brand.name_en)) || '' });
+    });
+    return out;
+  },
+  /* موظف التصميم الذكي: بيشتغل من Apps Script (action: brand_ai). لو لسه مش متضاف بيرجع خطأ والواجهة بتتعامل معاه */
+  aiBrand: function (payload) { return advisorCall('brand_ai', payload); },
+  askTeam: async function (text, name) {
+    const made = await notify(COACH_EMAIL, 'brand_help', { target: 'brand_help', params: function () { return { name: name || readCurrentProviderEmail() || '', text: String(text).slice(0, 110) }; } });
+    if (!made) throw new Error('send');
+  }
+};
+window.addEventListener('resize', function () {
+  clearTimeout(onbResizeTimer);
+  onbResizeTimer = setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('.onb-grid'), function (el) {
+      applyOnbGrid(el, el.children.length);
+    });
+  }, 150);
+});
+ADMIN_APPBAR_ITEMS = PROVIDER_APPBAR_ITEMS.concat([
+  { key: 'admin', icon: 'gear', labelKey: 'admin_panel_title', screenId: 'admin-panel-screen',
+    go: function () { showScreen(adminPanelScreen); renderAdminTabs(); } }
+]);
+}
+
+let brandModP = null;
+
+export function brandCall(fn) {
+  const args = Array.prototype.slice.call(arguments, 1);
+  if (!brandModP) brandModP = import('../adam-brand.js?v=3');
+  return brandModP.then(function (m) { return m[fn].apply(null, args); }).catch(function () { /* البراند اختياري */ });
+}
+
+/* صور الأيقونات الجديدة (icons/*.webp) للمربعات والكروت بس. الأيقونات الصغيرة
+   جوه الزراير والشريط السفلي بتفضل مرسومة عشان بتاخد لون الحالة */
+const UI_ICON_PHOTO = {home:'home-nav',training:'training-nav',nutrition:'nutrition-nav',rehab:'rehab-nav',store:'store-nav',profile:'profile-nav',consult:'consult-nav',activity:'activity-nav',classes:'clients',chat:'chat',injury:'injury',team:'team',medlib:'medical-library',card:'payment-card',calc:'calculator',progress:'progress',water:'water',clients:'clients',shield:'shield-safety',gear:'settings-gear',mail:'mail',chart:'chart',price:'price-tag',box:'package-orders',star:'star',lock:'lock',instagram:'instagram',facebook:'facebook',tiktok:'tiktok',whatsapp:'whatsapp',youtube:'youtube',google:'google',search:'search',friend:'clients',sparkle:'sparkle-advisor',sleep_solid:'sleep-solid-night',sleep_broken:'sleep-broken',sleep_short:'sleep-short',sleep_shifts:'sleep-shifts',drop:'water',glucose:'glucose',pulse:'pulse',heart:'heart',lungs:'lungs',ovary:'ovary',thyroid:'thyroid',kidney:'kidney',liver:'liver',spine:'spine',joint:'joint',bone:'bone',stomach:'stomach',toe:'toe',bolt:'energy-bolt',pregnant:'pregnant',baby:'baby',seedling:'seedling-growth',star:'star',moon:'sleep-solid-night',warning:'warning',pill:'pill-supplements',check:'check',trash:'delete',save:'save',gift:'gift',graduate:'graduate-education',refresh:'sleep-shifts',down:'arrow-down',sunrise:'sunrise',plate:'plate',cup:'cup',flame:'flame',run:'run',yoga:'yoga',meat:'meat-protein',bowl:'bowl',milk:'milk',apple:'nutrition-nav',salad:'salad',nut:'nut',target:'target',trophy:'trophy',phone:'phone',close:'remove-image',ban:'ban-not-allowed',doctor_kit:'doctor-kit',brain:'brain'};
+
+function piImg(name, cls) {
+  const img = document.createElement('img');
+  img.className = (cls || 'ui-icon') + ' pi-img';
+  img.src = (window.__PI_BASE || '') + 'icons-t/' + name + '.webp';
+  img.alt = ''; img.decoding = 'async';
+  img.setAttribute('aria-hidden', 'true');
+  return img;
+}
+
+export function piTag(name, cls) {
+  return '<img class="' + (cls || 'ui-icon') + ' pi-img" src="' + (window.__PI_BASE || '') + 'icons-t/' + name + '.webp" alt="" aria-hidden="true" decoding="async">';
+}
+
+/* ============================================================
+   صور آدم في الـonboarding — كل مربع صورة آدم مش أيقونة رمزية
+   الملفات في adam-onb/ ومحدش بيلمس icons-t/ (المكتبة الطبية بتستخدمها)
+   ============================================================ */
+
+/* صورة آدم الصغيرة جنب حقل مش اختيارات (مواعيد الأكل، الأطعمة) */
+export function mountFieldArt() {
+  document.querySelectorAll('[data-onb-field]').forEach(function (slot) {
+    if (slot.dataset.onbDone === '1') return;
+    var key = slot.getAttribute('data-onb-field');
+    var name = ONB_ART.field && ONB_ART.field[key];
+    if (!name) return;
+    slot.dataset.onbDone = '1';
+    var img = new Image();
+    img.className = 'field-art';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onload = function () { slot.classList.add('has-art'); };
+    img.onerror = function () { slot.remove(); };
+    img.src = onbArtUrl(name);
+    slot.appendChild(img);
+  });
+}
+
+export function onbArtUrl(name) {
+  return (window.__PI_BASE || '') + 'adam-onb/' + name + '.webp';
+}
+
+export function onbTag(name) {
+  return '<img class="onb-art" src="' + onbArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+}
+
+/* أعمدة الصف: أكتر عمود بيخلّي آخر صف أكبر — عشان مفيش مربع لوحده في الآخر */
+/* بنقيس عرض الحاوية نفسها مش الشاشة، عشان الشكل يفضل صح جوه أي عمود أو كارت */
+function onbMaxCols(width) {
+  const w = width || 360;
+  if (w < 430) return 4;
+  if (w < 640) return 5;
+  if (w < 900) return 6;
+  return 8;
+}
+
+function onbCols(n, width) {
+  if (!n || n < 2) return 1;
+  const maxc = Math.min(onbMaxCols(width), n);
+  let best = 1;
+  let bestScore = -1;
+  for (let c = 2; c <= maxc; c++) {
+    const last = n % c === 0 ? c : n % c;
+    if (last > bestScore) { bestScore = last; best = c; }
+  }
+  return best;
+}
+
+/* بيحوّل أي حاوية لمربعات متساوية متوسّطة */
+export function applyOnbGrid(el, n) {
+  if (!el) return;
+  el.classList.add('onb-grid');
+  const width = el.clientWidth || (el.parentElement && el.parentElement.clientWidth) || 360;
+  el.style.setProperty('--onb-cols', String(onbCols(n, width)));
+}
+
+/* الشبكة بتتحسب كل رندر، ودي بتعيد الحساب لو الشاشة اتلفّت */
+let onbResizeTimer = 0;
+
+/* شعارات البراند الأصلية — من adam-icons.js بدل أيقونات icons-t */
+export function brandIconEl(key) {
+  const glyph = (window.ADAM_ICONS || {})[key];
+  if (!glyph) return iconSvg(SOURCE_ICONS[key] || 'sparkle', 'ui-icon');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.7');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('class', 'onb-brand');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = glyph;
+  return svg;
+}
+
+/* رسومات شخصية ADAM (adam-icons/*.webp) لمربعات وكروت الرئيسية، ولها الأولوية على icons/ */
+const UI_ADAM_CHAR = {profile:'profile',store:'store',consult:'consult',chat:'chat',activity:'activity',classes:'classes',progress:'progress',team:'team',clients:'team',injury:'injury',medlib:'medlib',calc:'calc',card:'card',training:'training',nutrition:'food',water:'water',rehab:'physio',gear:'gear',chart:'chart',trophy:'trophy',target:'target',run:'run',joint:'joint',pulse:'pulse',salad:'salad',bowl:'bowl'};
+
+export function iconSvg(key, cls) {
+  if (/\bhome-(tile|card)-icon\b/.test(cls || '') && (UI_ADAM_CHAR[key] || UI_ICON_PHOTO[key])) {
+    const img = document.createElement('img');
+    img.className = cls + ' icon-photo';
+    img.src = UI_ADAM_CHAR[key] ? 'adam-icons/' + UI_ADAM_CHAR[key] + '.webp' : 'icons/' + UI_ICON_PHOTO[key] + '.webp';
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
+  }
+  /* أيقونات أحمد المصممة (icons-t/ = نفس صور icons/ بخلفية شفافة) مكان الأيقونات الخطية في كل التطبيق */
+  if (UI_ICON_PHOTO[key] || key === 'physio') return piImg(UI_ICON_PHOTO[key] || 'tab-physio', cls || 'ui-icon');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.7');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', cls || 'ui-icon');
+  svg.innerHTML = UI_ICONS[key] || UI_ICONS.home;
+  return svg;
+}
+
+/* ---------- الشريط السفلي ---------- */
+
+export function goClientMode(mode) {
+  const fromProgress = !progressScreen.classList.contains('hidden') && getProgressReturnScreen() === clientScreen;
+  if (fromProgress && mode === 'progress') return;
+  // بنعدّي على زراير الشريط القديم عشان كل التحميل المربوط بيها
+  // يشتغل زي ما هو — مفيش منطق مكرر
+  if (mode === 'home') setClientMode('home');
+  else if (mode === 'physio') { setClientMode('physio'); showClientPhysio(); }
+  else if (mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (pb) pb.click(); }
+  else {
+    const btn = { training: getCtabTraining(), nutrition: ctabNutrition, rehab: getCtabRehab() }[mode];
+    if (btn) btn.click();
+  }
+  // بدّل القسم وهو مخفي، وبعدين افتحه عشان زر الرجوع يتسجل للقسم المختار مرة واحدة.
+  if (fromProgress) showScreen(clientScreen);
+  /* تاب من الشريط لازم يرجّعك لشاشة العميل. من الشات أو الإشعارات الشاشة دي
+     بتكون مخفية، وsetClientMode مش بتعرضها — فالضغط على «الرئيسية» كان بيسيب
+     الصفحة فاضية (كل الشاشات hidden) لحد ما تعمل reload. */
+  if (mode !== 'progress' && clientScreen.classList.contains('hidden')) showScreen(clientScreen);
+}
+
+export function renderAppbar() {
+  if (!getClientAppbar()) return;
+  getClientAppbar().innerHTML = '';
+  APPBAR_ITEMS.forEach(function (item) {
+    // التأهيل والتغذية بيظهروا بس لو العميل عنده برنامج منهم
+    const source = { nutrition: ctabNutrition, rehab: getCtabRehab(), physio: document.getElementById('ctab-physio') }[item.mode];
+    if (source && source.classList.contains('hidden')) return;
+    if (item.mode === 'progress') { const pb = document.getElementById('open-progress-btn'); if (!pb || pb.classList.contains('nav-off')) return; }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'appbar-btn';
+    btn.setAttribute('data-mode', item.mode);
+    btn.appendChild(iconSvg(item.icon, 'appbar-icon'));
+    const label = document.createElement('span');
+    label.className = 'appbar-label';
+    label.textContent = t(item.labelKey);
+    btn.appendChild(label);
+    btn.addEventListener('click', function () { goClientMode(item.mode); });
+    getClientAppbar().appendChild(btn);
+  });
+  paintAppbar();
+}
+
+export function paintAppbar(mode) {
+  if (!getClientAppbar()) return;
+  getClientAppbar().querySelectorAll('.appbar-btn').forEach(function (btn) {
+    const activeMode = mode || (document.body.classList.contains('on-progress') ? 'progress' : getClientMode());
+    const selected = btn.getAttribute('data-mode') === activeMode;
+    btn.classList.toggle('on', selected);
+    if (selected) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+}
+
+/* ============================================================
+   الشريط السفلي في كل الشاشات — لكل دور
+   ------------------------------------------------------------
+   قبل كده showScreen() كانت تخفي #client-appbar على أي شاشة غير
+   شاشة العميل الرئيسية (ومتابعته هو). آدم طلب إن الشريط يفضل موجود
+   في كل الشاشات ولكل دور، فبقى فيه شريط لكل دور: عميل، مدرب/متخصص،
+   إدارة، وشركة. الشاشات اللي قبل الدخول (دخول/تسجيل/استبيان…) لسه
+   من غير شريط لأن مفيش دور بعد.
+   ============================================================ */
+
+const PROVIDER_APPBAR_ITEMS = [
+  { key: 'clients', icon: 'clients', labelKey: 'tile_clients', screenId: 'clients-screen',
+    go: function () { showScreen(clientsScreen); loadClients(); } },
+  { key: 'classes', icon: 'classes', labelKey: 'classes_title', screenId: 'classes-screen',
+    go: function () { showScreen(classesScreen); fillSportSelect(getClSport(), true); resetClassForm(); loadClasses(); } },
+  { key: 'library', icon: 'medlib', labelKey: 'library_title', screenId: 'library-screen',
+    go: function () { showScreen(libraryScreen); loadLibrary(); } },
+  { key: 'chat', icon: 'chat', labelKey: 'nav_chat', screenId: 'chat-inbox-screen',
+    go: function () { openChatInbox(); } }
+];
+
+const COMPANY_APPBAR_ITEMS = [
+  { key: 'panel', icon: 'store', label: 'لوحة الشركة', labelKey: 'store_admin_title', screenId: '',
+    go: function () { if (window.ADAM_COMPANY && window.ADAM_COMPANY.open) window.ADAM_COMPANY.open(); } },
+  { key: 'chat', icon: 'chat', labelKey: 'nav_chat', screenId: 'chat-inbox-screen',
+    go: function () { openChatInbox(); } }
+];
+
+/* الشاشات اللي قبل الدخول — مفيش دور فيها فمفيش شريط.
+   دالة مش ثابت: showScreen بتشتغل قبل ما تعريفات الملف توصل */
+function appbarOffScreens() {
+  return ['welcome-screen', 'login-screen', 'signup-screen', 'account-type-screen', 'onboarding-screen',
+    'team-screen', 'verify-screen', 'load-error-screen', 'account-paused-screen', 'trial-ended-screen',
+    'company-home-screen'];
+}
+
+export function appbarRole() {
+  try {
+    if (readCurrentProviderEmail()) return isFullAdminAccount() ? 'admin' : 'provider';
+    if (readClientEmail()) return 'client';
+    /* حساب الشركة: اللوحة مفتوحة (company-store.js هو اللي يعرف) أو شاشة الشركة ظاهرة.
+       .cs-fab كان بيتفحص هنا قبل كده، والزرار العائم نفسه اتشال فبقى الفحص ميت. */
+    if (window.ADAM_COMPANY && typeof window.ADAM_COMPANY.isOpen === 'function' && window.ADAM_COMPANY.isOpen()) return 'company';
+    const csScreen = document.getElementById('company-store-screen');
+    if (csScreen && !csScreen.classList.contains('hidden')) return 'company';
+  } catch (e) { /* قبل ما المتغيرات تتعرّف */ }
+  return '';
+}
+
+export function renderRoleAppbar(role) {
+  if (!getClientAppbar()) return;
+  if (role === 'client') { renderAppbar(); return; }
+  const items = role === 'admin' ? ADMIN_APPBAR_ITEMS : (role === 'company' ? COMPANY_APPBAR_ITEMS : PROVIDER_APPBAR_ITEMS);
+  getClientAppbar().innerHTML = '';
+  items.forEach(function (item) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'appbar-btn';
+    btn.setAttribute('data-role-item', item.key);
+    btn.setAttribute('data-screen-id', item.screenId || '');
+    btn.appendChild(iconSvg(item.icon, 'appbar-icon'));
+    const label = document.createElement('span');
+    label.className = 'appbar-label';
+    label.textContent = item.label || t(item.labelKey);
+    btn.appendChild(label);
+    btn.addEventListener('click', function () { item.go(); });
+    getClientAppbar().appendChild(btn);
+  });
+}
+
+function paintRoleAppbar(screenId) {
+  if (!getClientAppbar()) return;
+  getClientAppbar().querySelectorAll('.appbar-btn').forEach(function (btn) {
+    const on = !!screenId && btn.getAttribute('data-screen-id') === screenId;
+    btn.classList.toggle('on', on);
+    if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+  });
+}
+
+/* بيتنادى من showScreen بدل سطر الإخفاء القديم */
+export function syncAppbar(screen, isOwnProgress) {
+  /* بالـ id مش بالمتغيّر: showScreen بتشتغل قبل ما تعريفات الشريط توصل (نفس سبب باقي الشاشات فوق) */
+  const bar = document.getElementById('client-appbar');
+  if (!bar) return;
+  const id = (screen && screen.id) || '';
+  let role = appbarOffScreens().indexOf(id) === -1 ? appbarRole() : '';
+  /* شاشة العميل الرئيسية عندها شريط عميل مهما كان appbarRole بيرجّع إيه:
+     appbarRole بتقرا clientEmail، وبتتنادى قبل ما بيانات العميل توصل، فكان
+     الشريط بيختفي على شاشة العميل (باج ظهر على اللايف بعد رفعة v116). */
+  if (!role && id === 'client-screen') role = 'client';
+  if (!role) {
+    bar.classList.add('hidden');
+    document.body.classList.remove('has-appbar');
+    document.body.style.setProperty('--appbar-space', '0px');
+    return;
+  }
+  renderRoleAppbar(role);
+  bar.classList.remove('hidden');
+  document.body.classList.add('has-appbar');
+  if (role === 'client') {
+    paintAppbar(isOwnProgress ? 'progress' : getClientMode());
+    if (!isOwnProgress && id !== 'client-screen') {
+      bar.querySelectorAll('.appbar-btn').forEach(function (btn) {
+        btn.classList.remove('on');
+        btn.removeAttribute('aria-current');
+      });
+    }
+  } else {
+    paintRoleAppbar(id);
+  }
+  /* مساحة الشريط معروفة للعناصر العائمة (FAB، شريط التمرين المصغّر) عشان مفيش حاجة تغطيه */
+  requestAnimationFrame(function () {
+    const h = bar.getBoundingClientRect().height;
+    if (h) document.body.style.setProperty('--appbar-space', Math.round(h + 12) + 'px');
+  });
+}
+
+/* ---------- مربعات الرئيسية ---------- */
+
+export function cmpErrText(error) {
+  if (error && error.code === 'permission-denied') return t('problem') + 'permission-denied';
+  return t('problem') + ((error && error.message) || '');
+}
+
+/* ---------- ملخّص اليوم ---------- */
+
+export function homeCard(icon, title, value, note, onClick, tint, sticker) {
+  const box = document.createElement('button');
+  box.type = 'button';
+  box.className = 'home-card' + (tint ? ' hc-' + tint : '');
+  box.appendChild(iconSvg(icon, 'home-card-icon'));
+  const text = document.createElement('div');
+  text.className = 'home-card-text';
+  const t1 = document.createElement('span');
+  t1.className = 'home-card-title';
+  t1.textContent = title;
+  const t2 = document.createElement('strong');
+  t2.className = 'home-card-value';
+  t2.textContent = value;
+  text.appendChild(t1);
+  text.appendChild(t2);
+  if (note) {
+    const t3 = document.createElement('span');
+    t3.className = 'home-card-note';
+    t3.textContent = note;
+    text.appendChild(t3);
+  }
+  box.appendChild(text);
+  /* ملصق صغير على طرف الكارت حسب حالة اليوم (stickers/*.webp) */
+  if (sticker) {
+    /* الأيقونة صورة بلا كتابة، والكلمة تحتها نص يتبع لغة الموقع */
+    const st = document.createElement('span');
+    st.className = 'home-card-sticker';
+    st.setAttribute('aria-hidden', 'true');
+    const stImg = document.createElement('img');
+    stImg.src = 'stickers/' + sticker + '-icon.webp';
+    stImg.alt = ''; stImg.decoding = 'async';
+    st.appendChild(stImg);
+    const stLabel = document.createElement('span');
+    stLabel.className = 'home-card-sticker-label';
+    stLabel.textContent = t('stk_' + sticker);
+    st.appendChild(stLabel);
+    box.appendChild(st);
+  }
+  box.addEventListener('click', onClick);
+  return box;
+}
+
+function renderHomeSummary() {
+  if (!getHomeCards()) return;
+
+  if (getHomeHello()) {
+    const name = (readClientName() || '').split(' ')[0];
+    getHomeHello().textContent = name ? fill('home_hello_named', { name: name }) : t('home_hello');
+  }
+
+  getHomeCards().innerHTML = '';
+
+  /* تمرين النهاردة */
+  const day = getClientWeek() && getClientWeek()[todayIndex];
+  const sets = day ? daySetCount(day) : 0;
+  if (sets > 0) {
+    const done = Object.keys(getSetsDoneToday() || {}).reduce(function (sum, key) {
+      return sum + (Number(getSetsDoneToday()[key]) || 0);
+    }, 0);
+    getHomeCards().appendChild(homeCard(
+      'training',
+      t('home_today_training'),
+      fill('home_sets_of', { done: done, total: sets }),
+      dayMinutes(day) ? fill('home_minutes', { n: dayMinutes(day) }) : '',
+      function () { goClientMode('training'); },
+      'train',
+      done >= sets ? 'done' : (done > 0 ? 'fire' : 'train')
+    ));
+  } else {
+    getHomeCards().appendChild(homeCard(
+      'training', t('home_today_training'), t('home_rest_day'), '',
+      function () { goClientMode('training'); }, 'train', 'rest'
+    ));
+  }
+
+  /* الأكل والمية */
+  if (!ctabNutrition.classList.contains('hidden')) {
+    // eatenTotals بتاخد يوم البرنامج (اللي فيه الوجبات)، مش يوم السجل
+    const planDay = getClientNutrition() && getClientNutrition().week && getClientNutrition().week[todayIndex];
+    const totals = eatenTotals(planDay);
+    const target = Math.round((getClientNutrition() && getClientNutrition().targets && getClientNutrition().targets.kcal) || 0);
+    getHomeCards().appendChild(homeCard(
+      'nutrition',
+      t('home_today_food'),
+      target ? fill('home_kcal_of', { done: Math.round(totals.kcal), total: target })
+             : fill('home_kcal_only', { n: Math.round(totals.kcal) }),
+      '',
+      function () { goClientMode('nutrition'); },
+      'food',
+      totals.kcal <= 0 ? 'eat' : (target && totals.kcal >= target * 0.9 ? 'bravo' : '')
+    ));
+
+    const goal = waterGoal();
+    const drunk = logDay().water || 0;
+    if (goal) {
+      const waterCard = homeCard(
+        'water', t('home_today_water'),
+        fill('home_water_of', { done: drunk, total: goal }), '',
+        function () { goClientMode('nutrition'); }, 'water',
+        drunk >= goal ? 'done' : 'water'
+      );
+      /* زرار +1 كوباية من الرئيسية على طول (من غير ما يفتح شاشة الأكل) */
+      if (drunk < goal) {
+        const plus = document.createElement('span');
+        plus.className = 'home-water-plus';
+        plus.setAttribute('role', 'button');
+        plus.setAttribute('tabindex', '0');
+        plus.setAttribute('aria-label', t('home_water_add'));
+        plus.textContent = '+1';
+        const addCup = function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          const today = logDay();
+          today.water = Math.min(goal, (Number(today.water) || 0) + 1);
+          saveFoodLog();
+          renderHomeSummary();
+          if (typeof renderWaterCard === 'function') renderWaterCard();
+        };
+        plus.addEventListener('click', addCup);
+        plus.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') addCup(event);
+        });
+        waterCard.appendChild(plus);
+      }
+      getHomeCards().appendChild(waterCard);
+    }
+  }
+
+  /* التأهيل (كارت الرئيسية بس لو فيه برنامج فعلاً — التبويب نفسه ظاهر دايمًا) */
+  if (!getCtabRehab().classList.contains('hidden') && rehabHasContent(getClientRehab())) {
+    getHomeCards().appendChild(homeCard(
+      'rehab', t('home_today_rehab'), t('home_open_rehab'), '',
+      function () { goClientMode('rehab'); }, 'rehab'
+    ));
+  }
+
+  /* العلاج الطبيعي */
+  const physioCard = physioHomeCard();
+  if (physioCard) getHomeCards().appendChild(physioCard);
+}
+
+export function renderClientHome() {
+  /* كل جزء لوحده: لو جزء وقع ميوقفش الباقي (التحية والاسم كانوا بيقعوا معاه) */
+  [renderFirst4, renderPushCompatHome, renderSquadHome, renderEngCard, renderSocBar,
+   renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck, renderTipCard].forEach(function (fn) {
+    try { fn(); } catch (error) { console.warn('home:', fn.name, error); }
+  });
+  /* شكل v6 (adam-home-look.js): التحية والصورة، مربعات الصور، رسمة آدم في الفراغ */
+  try { if (window.adamHomeLook) window.adamHomeLook(); } catch (error) { console.warn('home-look:', error); }
+}
+
+export function runShellBars2() {
+/* اللي يحتاجه adam-home-look.js من التطبيق — قراية بس، وكل فتح بيعدّي على نفس دوال التطبيق */
+window.__adamHomeApi = {
+  ctx: function () {
+    const rec = getClientRecord() || {};
+    return { name: readClientName() || rec.name || '', photo: rec.photo || '', female: rec.gender === 'female' || rec.gender === 'f', lang: readLang(), t: t };
+  },
+  mode: function (mode) {
+    if (mode === 'rehab' || mode === 'nutrition' || mode === 'training' || mode === 'physio') { goClientMode(mode); return; }
+    setClientMode(mode); runModeLoader(mode);
+  },
+  build: function () { openBuildWorkout(); }
+};
+}
