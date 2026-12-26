@@ -7,8 +7,13 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#060b17",
-  "theme_color": "#060b17",
+  "background_color": "#060709",
+  "theme_color": "#060709",
+  "shortcuts": [
+    { "name": "تمرين اليوم", "url": "./?go=training", "icons": [{ "src": "assets/v6/tabs/training-m.webp", "sizes": "112x112", "type": "image/webp" }] },
+    { "name": "التغذية", "url": "./?go=nutrition", "icons": [{ "src": "assets/v6/tabs/nutrition-m.webp", "sizes": "112x112", "type": "image/webp" }] },
+    { "name": "تحاليلي", "url": "./?go=labs", "icons": [{ "src": "assets/v6/tabs/role-doctor.webp", "sizes": "112x112", "type": "image/webp" }] }
+  ],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

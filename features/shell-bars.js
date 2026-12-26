@@ -753,6 +753,20 @@ export function renderClientHome() {
   try { if (window.adamHomeLook) window.adamHomeLook(); } catch (error) { console.warn('home-look:', error); }
   /* بيانات العميل بتوصل بعد أول إظهار للشاشة */
   paintTopbarAvatar();
+  openShortcut();
+}
+
+/* اختصارات أيقونة التطبيق (manifest shortcuts): ?go=training|nutrition|labs */
+let shortcutDone = false;
+function openShortcut() {
+  if (shortcutDone) return;
+  const go = new URLSearchParams(location.search).get('go');
+  if (!go || !readClientName()) return;
+  shortcutDone = true;
+  setTimeout(function () {
+    if (go === 'training' || go === 'nutrition') goClientMode(go);
+    else if (go === 'labs' && window.adamOpenLabs) window.adamOpenLabs();
+  }, 600);
 }
 
 export function runShellBars2() {
