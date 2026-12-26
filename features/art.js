@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js ومابتلمسش الصفحة ولا الداتابيز.
  */
+import { greenHex } from './green.js?v=1';
 
 const SECTION_ICONS = {
   warmup: 'flame',
@@ -13,6 +14,7 @@ const SECTION_ICONS = {
 };
 
 // أيقونات SVG بديلة (لاستخدامها في عناصر الصفحة، مش جوه <option>)
+
 export const SECTION_ICON_SVG_PATHS = {
   warmup: '<path d="M12 3c-1 3-4 4-4 8a4 4 0 0 0 8 0c0-1.5-.7-2.5-1.5-3.5.3 1.5-.5 2.5-1.5 2.5-1.2 0-1.5-1-1-2C13 6 13 4.5 12 3z"></path>',
   main: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>',
@@ -39,7 +41,7 @@ export const SPORT_GROUP_STYLE = {
   racket:    { color: '#ffd60a', path: '<circle cx="9.5" cy="9.5" r="5.5"></circle><line x1="13.5" y1="13.5" x2="19.5" y2="19.5"></line>' },
   combat:    { color: '#ff453a', path: '<circle cx="12" cy="12" r="8"></circle><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line>' },
   strength:  { color: '#ff375f', path: '<rect x="2" y="9" width="3" height="6" rx="1"></rect><rect x="19" y="9" width="3" height="6" rx="1"></rect><line x1="5" y1="12" x2="19" y2="12"></line><rect x="6" y="7" width="2.5" height="10" rx="1"></rect><rect x="15.5" y="7" width="2.5" height="10" rx="1"></rect>' },
-  athletics: { color: '#30d158', path: '<circle cx="12" cy="15" r="4.5"></circle><path d="M9.5 11 7 4h3l2 6"></path><path d="M14.5 11 17 4h-3l-2 6"></path>' },
+  athletics: { color: 'var(--adam-green)', path: '<circle cx="12" cy="15" r="4.5"></circle><path d="M9.5 11 7 4h3l2 6"></path><path d="M14.5 11 17 4h-3l-2 6"></path>' },
   water:     { color: '#64d2ff', path: '<path d="M3 15c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path><path d="M3 10c1.5-2 3.5-2 5 0s3.5 2 5 0 3.5-2 5 0 3.5 2 5 0"></path>' },
   gymnastic: { color: '#bf5af2', path: '<circle cx="12" cy="5" r="2"></circle><path d="M12 7v6"></path><path d="M12 9l-5-2"></path><path d="M12 9l5-2"></path><path d="M12 13l-3 6"></path><path d="M12 13l3 6"></path>' },
   winter:    { color: '#5e5ce6', path: '<line x1="12" y1="3" x2="12" y2="21"></line><line x1="4.5" y1="7.5" x2="19.5" y2="16.5"></line><line x1="19.5" y1="7.5" x2="4.5" y2="16.5"></line>' },
@@ -82,30 +84,30 @@ export const CATEGORY_ICON_PATHS = {
 /* أيقونات مرسومة — مش إيموچي كيبورد. كل واحدة جواها مسارها بس،
    والـsvg نفسه بيتبني في iconSvg() */
 export const UI_ICONS = {
-  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#2ee07a)"/>',
+  home:      '<path d="M4 11.5 12 4l8 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M10 20v-5h4v5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  training:  '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  nutrition: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  rehab:     '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  store:     '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13a2.5 2.5 0 0 0 5 0" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  profile:   '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  consult:   '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  activity:  '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M6.5 12H9l1.5-3 3 6 1.5-3h2.5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  classes:   '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16.5 11a2.4 2.4 0 1 0-.5-4.7M17 14c2.2.4 3.5 2.2 3.5 5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  chat:      '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  injury:    '<path d="M5 8h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M12 11.5v5M9.5 14h5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  team:      '<path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><path d="M5 10a2 2 0 1 1 0-4M19 10a2 2 0 1 0 0-4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  medlib:    '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M12 8v5M9.5 10.5h5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  card:      '<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10.5h18M7 15h4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  calc:      '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8v3H8z"/><path d="M9 14h.01M12 14h.01M15 14h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  progress:  '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,var(--adam-green))"/>',
   water:     '<path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"/>',
   clients:   '<circle cx="8.4" cy="8" r="3"/><path d="M2.6 19.5c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8"/><circle cx="17" cy="9.2" r="2.3"/><path d="M15.6 14.1c2.5.3 4.4 2.3 4.4 5.4"/>',
   shield:    '<path d="M12 3l7 3v5.5c0 4.2-2.9 7.9-7 9-4.1-1.1-7-4.8-7-9V6z"/><polyline points="9 12 11 14 15 9.5"/>',
   gear:      '<circle cx="12" cy="12" r="3"/><path d="M19 12c0 .4 0 .8-.1 1.2l2 1.6-2 3.4-2.3-.9c-.6.5-1.3.9-2 1.2L14 21h-4l-.6-2.5c-.7-.3-1.4-.7-2-1.2l-2.3.9-2-3.4 2-1.6C5 12.8 5 12.4 5 12s0-.8.1-1.2l-2-1.6 2-3.4 2.3.9c.6-.5 1.3-.9 2-1.2L10 3h4l.6 2.5c.7.3 1.4.7 2 1.2l2.3-.9 2 3.4-2 1.6c.1.4.1.8.1 1.2z"/>',
   mail:      '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/>',
   chart:     '<path d="M3 20h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.25" y="7" width="3.5" height="11" rx="1"/><rect x="15.5" y="14" width="3.5" height="4" rx="1"/>',
-  pin:       '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" style="stroke:var(--ic-accent,#2ee07a)"/>',
-  clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" style="stroke:var(--ic-accent,#2ee07a)"/>',
+  pin:       '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+  clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" style="stroke:var(--ic-accent,var(--adam-green))"/>',
   price:     '<path d="M20.5 12.6 12.4 20.7a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.6l.5-6a2 2 0 0 1 1.8-1.8l6-.5a2 2 0 0 1 1.6.6l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="8.4" cy="8.4" r="1.5"/>',
   box:       '<path d="M3.5 7.5 12 3.6l8.5 3.9v9L12 20.4 3.5 16.4z"/><path d="M3.5 7.5 12 11.4l8.5-3.9"/><line x1="12" y1="11.4" x2="12" y2="20.4"/>',
   star:      '<path d="m12 3.6 2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.8l5.9-.9z"/>',
@@ -363,7 +365,7 @@ export function teamFigureSvg(figure) {
 
 /* شكل الجسم: نفس الرسمة بعرض مختلف لكل نوع */
 export function bodyTypeArt(scale, active) {
-  const c = active ? '#22c55e' : '#64748b';
+  const c = active ? 'var(--adam-green)' : '#64748b';
   const s = scale;
   const cx = 40;
   const shoulder = 15 * s;
@@ -412,7 +414,7 @@ export function starPickerMarkup(currentRating) {
 }
 
 export const ENG_RINGS = [
-  { bit: 1, key: 't', color: '#22c55e' },
+  { bit: 1, key: 't', color: greenHex() },
   { bit: 2, key: 'f', color: '#f59e0b' },
   { bit: 4, key: 'w', color: '#38bdf8' }
 ];

@@ -6,7 +6,7 @@
 import { SPORTS } from '../sports.js';
 import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
 import { normaliseName } from './shapes.js?v=1';
-import { CATEGORY_ICON_PATHS } from './art.js?v=1';
+import { CATEGORY_ICON_PATHS } from './art.js?v=2';
 
 let IMAGE_BASE, MAX_STORED_BYTES, t, fill, muscleName, equipName, exerciseLibName, musclesListText, libraryScreen, ctabNutrition, ctabActivity, ctabClasses, ctabStore, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, buildCautionIndex, loadUnifiedLibrary, ensureRemoteLibrary, rebuildLibraryFilters, setClientMode, enterCoachPreview, loadClientConsult, showClientRehab, showClientNutrition, showClientActivity, showClientClasses, isFullAdminAccount, showClientStore, subName, normAr, libQueryTokens, prepLibEntry, rehabLibEntries, ensureExtraLibrary, quickAddLibExercise, clientCautionKeys, libLevelText, openExerciseSheet, readCurrentProviderEmail, getLibraryData, getLibSearch, getLibMuscle, getLibEquip, getActiveCategory, getLibGrid, getLibMessage, getLibraryContext, getUnifiedList, getCautionIndex, getLIB_PAGE, getCtabTraining, getCtabRehab, getLibActiveSub, getLibMediaOnly, getLibSafeOnly;
 

@@ -4,9 +4,9 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initChallengesAdmin().
  */
 import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { glyph, glyphKey, CHAL_GLYPHS, renderGlyphPick } from './glyphs.js?v=1';
+import { glyph, glyphKey, CHAL_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { CHAL_TEMPLATES } from './lists.js?v=1';
+import { CHAL_TEMPLATES } from './lists.js?v=2';
 
 let setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang;
 

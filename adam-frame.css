@@ -1,0 +1,219 @@
+/*
+ * ADAM — الإطار المشترك لكل الشاشات (المرحلة 1 من مراجعة الشاشات)
+ *   1) شريط علوي واحد   2) التبويبات السفلية   3) زر رجوع واحد   4) لا شيء يختفي تحت الشريط
+ * بيتحمّل آخر ملف. الأخضر كله من متغير واحد: --adam-green (في adam-colors.css).
+ */
+
+/* ---------- 1) الشريط العلوي ---------- */
+.top-only { display: none !important; }
+
+body.has-topbar > h1,
+body.has-topbar > #brand-logo { display: none; }
+
+body.has-topbar.has-appbar { padding-top: var(--occupied-top, 0px); }
+
+body.has-topbar .site-tools {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  position: sticky;
+  top: var(--occupied-top, 0px);
+  z-index: 70; /* فوق محتوى الصفحة، وتحت الشيتات واللوحات المفتوحة */
+  width: min(100%, 520px);
+  margin: 0 auto 10px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 0 8px;
+  background: var(--bg, #060709);
+  /* خلفية بعرض الشاشة كلها عشان المحتوى مايبانش على الجنبين وهو بيعدّي تحت الشريط */
+  box-shadow: 0 0 0 100vmax var(--bg, #060709);
+  clip-path: inset(0 -100vmax -1px);
+  border-bottom: 1px solid var(--line, rgba(255, 255, 255, .08));
+}
+/* نسخة سطح المكتب: الشريط بنفس عرض عمود التطبيق */
+@media (min-width: 700px) { body.has-topbar .site-tools { width: min(100%, 640px); } }
+
+body.has-topbar .site-tools button {
+  position: relative;
+  inset: auto;
+  top: auto !important; /* قاعدة الشاشات خارج الرئيسية كانت بتنزّل الأزرار 12px */
+  margin: 0;
+  flex: 0 0 auto;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, .08));
+  background: var(--surface-2, #14181a);
+  color: var(--ink, #f3f5f4);
+  box-shadow: none;
+  font-family: Cairo, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.has-topbar .site-tools button.hidden { display: none !important; }
+body.has-topbar .site-tools button .ui-icon { width: 21px; height: 21px; margin: 0; }
+body.has-topbar .site-tools button.on { border-color: var(--brand); color: var(--brand); }
+body.has-topbar .site-tools button:active { transform: scale(.95); }
+
+body.has-topbar .site-tools button.top-avatar { display: inline-flex !important; overflow: hidden; border-width: 2px; order: 0; }
+.top-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: inherit; }
+body.has-topbar .site-tools button.top-avatar.on { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 35%, transparent); }
+
+body.has-topbar .site-tools .top-brand {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-inline-end: auto; /* باقي الأزرار في الطرف التاني */
+  color: var(--brand);
+  overflow: hidden;
+}
+.top-brand b { font-family: Cairo, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-brand img { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; flex: none; }
+
+body.has-topbar .site-tools button.top-team { display: inline-flex !important; width: auto; padding-inline: 12px; }
+body.has-topbar .site-tools button.top-team.hidden { display: none !important; }
+body.has-topbar .site-tools button.top-search { display: inline-flex !important; }
+body.has-topbar .site-tools button.lang-toggle { font-size: 12.5px; }
+body.has-topbar .site-tools #adam-role-pill { position: static; width: auto; padding: 0 10px; top: auto; left: auto; }
+body.has-topbar .site-tools #adam-role-pill:not(.arp-on) { display: none; }
+body.has-topbar .site-tools #adam-role-pill .arp-badge { position: absolute; }
+
+/* شاشات صغيرة جدًا: الأيقونة تكفي */
+@media (max-width: 374px) {
+  body.has-topbar .site-tools { gap: 5px; }
+  body.has-topbar .site-tools button.top-team { width: 44px; padding: 0; }
+  body.has-topbar .site-tools .top-team span { display: none; }
+  body.has-topbar .site-tools .top-brand { visibility: hidden; }
+}
+
+/* المحادثة المفتوحة: رأسها هو الشريط العلوي، والصندوق ياخد الطول كله لحد الشريط السفلي */
+body.on-chat > h1,
+body.on-chat > #brand-logo,
+body.on-chat .site-tools { display: none; }
+body.on-chat.has-appbar { padding-top: calc(10px + env(safe-area-inset-top, 0px) + var(--occupied-top, 0px)); }
+body.on-chat #chat-screen.wa-card {
+  height: calc(100vh - var(--appbar-space, 80px) - 22px - env(safe-area-inset-top, 0px));
+  height: calc(100dvh - var(--appbar-space, 80px) - 22px - env(safe-area-inset-top, 0px));
+}
+
+/* صورة حساب واحدة: اللي في الشريط */
+body.has-topbar #home-hello .hv-av { display: none; }
+
+/* ---------- 2) التبويبات السفلية: نفس الأخضر ---------- */
+body .appbar-btn.on,
+body .appbar-btn.on .appbar-icon { color: var(--brand); }
+body .appbar-btn::before { background: var(--brand); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--brand) 65%, transparent); }
+body .appbar-btn.on .appbar-icon { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 55%, transparent)); }
+
+/* أيقونات الشريطين بلون الحالة */
+.appbar-btn .appbar-icon.icon-tint {
+  display: block;
+  background: currentColor;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+body.has-topbar .site-tools #notif-bell > svg,
+body.has-topbar .site-tools #notif-bell > img { display: none; }
+body.has-topbar .site-tools #notif-bell::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: url(icons-t/notifications-bell.webp) center / contain no-repeat;
+  mask: url(icons-t/notifications-bell.webp) center / contain no-repeat;
+}
+
+/* ---------- 3) زر رجوع واحد: دايرة 44 فيها سهم، في أول الشاشة ---------- */
+body .nav-back,
+body .card button.cp-back-link,
+body .card button.bw-back,
+body .fd-overlay button.fd-back,
+body .ap button.ap-back,
+body #injury-map-root .inj-back,
+body .card button#chat-back-btn,
+body .card button#chat-inbox-back-btn {
+  display: inline-flex !important; /* .card button.link بيخلّيه block فالسهم بيطلع من النص */
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  letter-spacing: 0;
+  word-spacing: 0;
+  margin: 0 0 12px;
+  margin-inline-end: auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06) !important; /* .card button.link بيشيل الخلفية والإطار */
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  color: transparent;
+  font-size: 0 !important;
+  line-height: 0;
+  text-indent: -9999px;
+  overflow: hidden;
+  box-shadow: none;
+  cursor: pointer;
+}
+body .nav-back.hidden { display: none !important; }
+body .card button.cp-back-link { display: flex !important; }
+body #injury-map-root .inj-back,
+body .card button#chat-back-btn,
+body .card button#chat-inbox-back-btn { margin: 0; }
+body .nav-back > *,
+body .fd-overlay button.fd-back > *,
+body .card button#chat-back-btn > *,
+body .card button#chat-inbox-back-btn > * { display: none; }
+
+body .nav-back::before,
+body .card button.cp-back-link::before,
+body .card button.bw-back::before,
+body .fd-overlay button.fd-back::before,
+body .ap button.ap-back::before,
+body #injury-map-root .inj-back::before,
+body .card button#chat-back-btn::before,
+body .card button#chat-inbox-back-btn::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  text-indent: 0;
+  background: var(--ink, #f3f5f4);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
+}
+/* في الإنجليزي السهم بيشاور شمال */
+html[dir="ltr"] body .nav-back::before,
+html[dir="ltr"] body .card button.cp-back-link::before,
+html[dir="ltr"] body .card button.bw-back::before,
+html[dir="ltr"] body .fd-overlay button.fd-back::before,
+html[dir="ltr"] body .ap button.ap-back::before,
+html[dir="ltr"] body #injury-map-root .inj-back::before,
+html[dir="ltr"] body .card button#chat-back-btn::before,
+html[dir="ltr"] body .card button#chat-inbox-back-btn::before { transform: scaleX(-1); }
+
+/* ---------- 4) الأزرار الثابتة تقف فوق الشريط السفلي ---------- */
+body.has-appbar .bw-cta { bottom: var(--appbar-space, 80px); }
+body.has-appbar .fx-mini { bottom: calc(var(--appbar-space, 80px) + 8px); }
+body.has-appbar .ap-toast,
+body.has-appbar .adm-toast,
+body.has-appbar .eng-toast,
+body.has-appbar #ac-return { bottom: calc(var(--appbar-space, 80px) + 12px); }
+body.has-appbar .adm-toast { z-index: 100003; }
+body.has-appbar .v6p-sheet,
+body.has-appbar .p6-sheet-fixed { padding-bottom: calc(var(--appbar-space, 80px) + 14px); box-sizing: border-box; }
+/* الانتقال لأي عنصر (بالكيبورد أو الكود) مايخبّيهوش ورا الشريطين */
+html { scroll-padding-top: 72px; scroll-padding-bottom: 96px; }

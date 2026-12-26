@@ -7,7 +7,7 @@ import { doc, collection } from 'https://www.gstatic.com/firebasejs/10.14.1/fire
 import { COACH_EMAIL } from '../firebase-config.js';
 import { CYCLE_PHASES, CYCLE_RED_FLAGS } from '../health-conditions.js?v=3';
 import { intakeBits } from '../client-intake.js?v=5';
-import { SOURCE_ICONS, starIconSvg } from './art.js?v=1';
+import { SOURCE_ICONS, starIconSvg } from './art.js?v=2';
 
 let getDocsCached, setDoc, addDoc, auth, db, t, fill, setStatusMessage, days, problemText, clientScheduleForDay, scheduleSessionText, iconSvg, sleepHoursName, sleepBlocksName, sleepQualityName, trainingDaysName, mealsPerDayName, goalName, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, healthIconEl, cycleDayOf, cyclePhaseOf, cycleActive, sourceName, readLang, getCoachPreviewOn, getCoachBasics, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, readCurrentClientName, getSLEEP_QUALITY_ICONS, getClientHealth, getObConditions, getObPregnant, getObPostpartum, getObCycleTrack, getCoachHealth, getCoachBasicsData, readAllProviderReviews, getPaymentSettings;
 

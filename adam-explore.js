@@ -28,7 +28,7 @@
     return '<svg class="axi ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (IC[name] || '') + '</svg>';
   }
   var KIND_ICON = { coach: 'barbell', specialist: 'stethoscope', clinic: 'building-hospital', store: 'building-store', club: 'trophy', gym: 'run' };
-  var KIND_HUE = { coach: '#22C55E', specialist: '#60A5FA', clinic: '#2DD4BF', store: '#FBBF24', club: '#A78BFA', gym: '#F472B6' };
+  var KIND_HUE = { coach: 'var(--adam-green)', specialist: '#60A5FA', clinic: '#2DD4BF', store: '#FBBF24', club: '#A78BFA', gym: '#F472B6' };
 
   /* ----------------------------------------------------------------- text */
   var TX = {

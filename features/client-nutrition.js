@@ -456,7 +456,7 @@ export function renderFoodList() {
  * هو واصل فين من هدف اليوم
  */
 const FUEL_MACROS = [
-  { key: 'protein', color: '#22c55e' },
+  { key: 'protein', color: 'var(--adam-green)' },
   { key: 'carbs',   color: '#38bdf8' },
   { key: 'fat',     color: '#f59e0b' }
 ];

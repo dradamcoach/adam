@@ -50,7 +50,7 @@ function injectStyle() {
   s.textContent =
     '#adam-role-pill{position:fixed;top:14px;left:64px;z-index:100002;display:none;align-items:center;gap:6px;height:36px;min-width:80px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e8f2ec;font:600 12.5px Cairo,system-ui;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}' +
     '#adam-role-pill.arp-on{display:inline-flex}' +
-    '#adam-role-pill .arp-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;flex:none}' +
+    '#adam-role-pill .arp-dot{width:7px;height:7px;border-radius:50%;background:var(--adam-green);display:inline-block;flex:none}' +
     '#adam-role-pill .arp-chev{opacity:.55;font-size:10px}' +
     '#adam-role-pill .arp-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#a3e635;color:#0b1408;font:800 11px/18px Cairo,system-ui;text-align:center;box-shadow:0 0 0 2.5px #080d14}' +
     '#adam-role-pill .arp-badge[hidden]{display:none}' +
@@ -63,9 +63,9 @@ function injectStyle() {
     '#adam-role-sheet .arp-title{font:700 12.5px Cairo,system-ui;color:#93a4b8;margin:0 0 10px}' +
     '#adam-role-sheet .arp-row{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:8px;border:1px solid rgba(255,255,255,.06);cursor:pointer;width:100%;color:inherit;font-family:inherit}' +
     '#adam-role-sheet .arp-row.arp-cur{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);cursor:default}' +
-    '#adam-role-sheet .arp-ico{width:30px;height:30px;border-radius:9px;background:rgba(34,197,94,.16);flex:none}' +
+    '#adam-role-sheet .arp-ico{width:30px;height:30px;border-radius:9px;background:rgba(var(--adam-green-rgb), .16);flex:none}' +
     '#adam-role-sheet .arp-name{flex:1;text-align:start;font:600 14px Cairo,system-ui;color:#eaf2ec}' +
-    '#adam-role-sheet .arp-cur-tag{color:#22c55e;font:700 12px Cairo,system-ui}' +
+    '#adam-role-sheet .arp-cur-tag{color:var(--adam-green);font:700 12px Cairo,system-ui}' +
     '#adam-role-sheet .arp-open-tag{color:#8aa0b4;font:600 12px Cairo,system-ui}' +
     '#adam-role-sheet .arp-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#a3e635;color:#0b1408;font:800 11px/20px Cairo,system-ui;text-align:center}';
   (document.head || document.documentElement).appendChild(s);

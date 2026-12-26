@@ -5,10 +5,11 @@
  */
 import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { glyph } from './glyphs.js?v=1';
+import { glyph } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=1';
-import { ENG_RINGS } from './art.js?v=1';
+import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=2';
+import { ENG_RINGS } from './art.js?v=2';
+import { greenHex } from './green.js?v=1';
 
 let engShare, setDoc, addDoc, deleteDoc, db, t, fill, todayIndex, clientsScreen, clientScreen, openChatDm, teamEmailsOf, notify, engIsSelf, engDate, engShift, engWeekIdx, engBits, engHash, engDaysWord, engDaysBetween, engDayFromSource, engSaveSoon, engNextCelebration, socAddByCode, socRemove, renderSocBar, renderSocSheet, readLang, readCurrentProviderEmail, readCurrentProviderData, getClientsAll, readClientEmail, getClientRecord, readClientName, getENG_REST, getENG_FIRST_DAYS, getENG_MIN_RECOMPUTE, getENG_KEEP_DAYS, getEngDoc, getEngReady, getEngFirstRun, readEngStats, getEngQueue, getEngShowing, getSocFriendships, getSocPubs, getSocMyCode, getSocLoaded, getEngBonus;
 
@@ -456,7 +457,7 @@ export function engConfetti(canvas) {
   const w = canvas.width = canvas.offsetWidth || 360;
   const h = canvas.height = canvas.offsetHeight || 640;
   if (reduce) { ctx.clearRect(0, 0, w, h); return; }
-  const colors = ['#22c55e', '#f59e0b', '#38bdf8', '#f472b6', '#facc15', '#a78bfa'];
+  const colors = [greenHex(), '#f59e0b', '#38bdf8', '#f472b6', '#facc15', '#a78bfa'];
   const bits = [];
   for (let i = 0; i < 110; i++) {
     bits.push({ x: w / 2, y: h * 0.38, vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 13 - 3, s: 4 + Math.random() * 5, c: colors[i % colors.length], r: Math.random() * 6 });

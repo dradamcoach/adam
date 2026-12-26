@@ -11,7 +11,7 @@ import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
 import { fushaAlt } from '../library/ar-fusha.js';
 import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=1';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, normaliseName, blankHealth } from './shapes.js?v=1';
-import { CATEGORY_ICON_PATHS } from './art.js?v=1';
+import { CATEGORY_ICON_PATHS } from './art.js?v=2';
 
 let setDoc, EXERCISE_LIBRARY, REHAB_TEMPLATES, SUPPLEMENT_LIBRARY, auth, db, IMAGE_BASE, TEXT, t, fill, setStatusMessage, equipName, exerciseLibName, musclesListText, todayIndex, sportName, sportGroupName, CATEGORY_KEYS, categoryName, SECTION_DEFAULT_CATEGORY, coachScreen, problemText, showScreen, exerciseDisplayName, readRehabFields, addToTarget, libraryImageFor, resetLibPage, renderLibrary, foodDisplayName, readTargets, allFoods, addExerciseToCurrentClass, activeHealthItems, isFullAdminAccount, fetchWelcomeSettings, notifMe, withLang, notifFill, pushIsOnHere, pushConfigured, getPushToken, savePushToken, ensureExtraLibrary, buildTrDict, advisorLoadInjuries, foodPrefName, cleanFoodPrefs, planAddLibItem, readLang, readCurrentProviderEmail, readCoachNutrition, getAccountPauseEmail, readCoachWeek, readCoachRehab, readCurrentClient, getCurrentClientSport, readCoachMode, getTargetSection, getTargetPhase, getLibraryData, getLibraryContext, getUnifiedById, readClientEmail, getClientRecord, getCoachHealth, getCoachBasicsData, getWelcomeSettings, getREMIND_KINDS, getExtraLib, getExtraLocalMedia, getTrDict;
 

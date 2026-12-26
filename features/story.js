@@ -6,7 +6,7 @@
 
 import { specialtyName, specialtyIconSvg } from '../providers.js';
 import { tourVisible } from './tour.js?v=1';
-import { glyph } from './glyphs.js?v=1';
+import { glyph } from './glyphs.js?v=2';
 
 let t, getLang, getProviderEmail, getClientEmail;
 
@@ -26,17 +26,17 @@ export function initStory(deps) {
    ============================================================ */
 
 const STORY_CHAPTERS = [
-  { key: 'intro',  c: '#2ee07a', ms: 6500, scene: 'intro' },
+  { key: 'intro',  c: 'var(--adam-green)', ms: 6500, scene: 'intro' },
   { key: 'womb',   c: '#f472b6', ms: 7000, scene: 'womb',   team: ['coach', 'nutritionist', 'doctor'] },
   { key: 'born',   c: '#7dd3fc', ms: 7000, scene: 'born',   team: ['physio', 'nutritionist', 'doctor'] },
   { key: 'child',  c: '#facc15', ms: 6500, scene: 'child',  team: ['coach', 'nutritionist'] },
-  { key: 'strong', c: '#2ee07a', ms: 6500, scene: 'strong', team: ['coach', 'nutritionist', 'sports_medicine'] },
+  { key: 'strong', c: 'var(--adam-green)', ms: 6500, scene: 'strong', team: ['coach', 'nutritionist', 'sports_medicine'] },
   { key: 'fall',   c: '#fb923c', ms: 7000, scene: 'fall',   team: ['ortho', 'physio', 'rehab'] },
   { key: 'work',   c: '#818cf8', ms: 6500, scene: 'work',   team: ['coach', 'nutritionist', 'doctor'] },
   { key: 'family', c: '#fb7185', ms: 7000, scene: 'family', team: ['coach', 'nutritionist', 'psychologist'] },
   { key: 'old',    c: '#2dd4bf', ms: 7000, scene: 'old',    team: ['doctor', 'pharmacist', 'physio'] },
   { key: 'mind',   c: '#a78bfa', ms: 7000, scene: 'mind',   team: ['psychologist'] },
-  { key: 'end',    c: '#2ee07a', ms: 9000, scene: 'end' }
+  { key: 'end',    c: 'var(--adam-green)', ms: 9000, scene: 'end' }
 ];
 
 /* أيقونات المراحل التسعة (قبل الميلاد ← الدعم النفسي) — خط واحد، viewBox 24 */

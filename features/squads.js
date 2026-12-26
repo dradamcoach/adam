@@ -5,9 +5,9 @@
  */
 import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { specialtyName } from '../providers.js';
-import { glyph, glyphChip } from './glyphs.js?v=1';
+import { glyph, glyphChip } from './glyphs.js?v=2';
 import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=1';
-import { TEMPLATE_LIB_ALIAS } from './lists.js?v=1';
+import { TEMPLATE_LIB_ALIAS } from './lists.js?v=2';
 
 let mirrorSquadLog, sqL, sqPlanViewers, sqCanSeeProgram, renderSquadSeason, filterMyClients, getDocsCached, setDoc, addDoc, updateDoc, deleteDoc, SPORT_TEMPLATES, db, t, fill, exerciseLibName, days, matchLibraryExercise, sportName, fillSportSelect, clientsScreen, clientScreen, problemText, showScreen, isFullCoachRole, libraryEntryById, templateSectionsForSport, templateTitle, isMyTemplate, templateById, setClientMode, sqStopLive, openSquad, renderSquad, isFullAdminAccount, chatSenderFields, openChatInbox, fetchWelcomeSettings, openInjuryFromSquad, openProgress, notify, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushConfigured, libMediaUrl, prepLibEntry, ensureExtraLibrary, openExerciseSheet, pv, planCompName, planPeriodType, planLoadLevel, planSessionItems, openPlan, fetchMyClientDocs, readLang, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, getMyTemplates, readClientEmail, getClientRecord, readClientName, getProgressHistory, readSquadCurrent, readSquadLogs, getSquadReturn, getSquadTalk, readSquadPlan, getSquadReady, getSquadAvail, getWelcomeSettings;
 
@@ -958,14 +958,14 @@ function sqMyLogForm(items) {
     check.type = 'button';
     check.className = 'sq-check' + (squadMyLog.items[i].done ? ' on' : '');
     check.setAttribute('aria-label', t('sq_mark_done'));
-    check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#2ee07a' : '#94a3b8');
+    check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? 'var(--adam-green)' : '#94a3b8');
     check.addEventListener('click', function () {
       squadMyLog.items[i].done = !squadMyLog.items[i].done;
       squadMyLog.items[i].at = squadMyLog.items[i].done ? new Date().toISOString() : '';
       if (squadMyLog.items[i].done && !squadMyLog.startedAt) { squadMyLog.startedAt = squadMyLog.items[i].at; if (sqPaintRun) sqPaintRun(); }
       row.classList.toggle('done', squadMyLog.items[i].done);
       check.classList.toggle('on', squadMyLog.items[i].done);
-      check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? '#2ee07a' : '#94a3b8');
+      check.innerHTML = glyph('check', '', squadMyLog.items[i].done ? 'var(--adam-green)' : '#94a3b8');
       sqQueueSave(true);
     });
     row.append(main, check);

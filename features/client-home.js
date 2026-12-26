@@ -8,7 +8,7 @@ import { specialtyName } from '../providers.js';
 import { MEDIA_EXTRA } from '../library/media-extra.js';
 import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
 import { dateStamp, todayStamp, SECTION_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, emptyWeek, normalizeWeek, dayCount } from './shapes.js?v=1';
-import { BW_MUSCLES, BW_SPORTS, BW_TOOLS } from './lists.js?v=1';
+import { BW_MUSCLES, BW_SPORTS, BW_TOOLS } from './lists.js?v=2';
 
 let stopRestTimer, setDoc, db, t, fill, setStatusMessage, days, today, todayIndex, sectionIconSvg, exerciseHasAnatomyDetail, setsSummaryText, clientsScreen, clientScreen, problemText, showScreen, daySessions, sessionKeyPrefix, dayHasPlan, adamFigure, openPreview, thumbSrc, libraryEntryById, exerciseDisplayName, consultNoteDocId, consultDateText, consultRequestCard, piTag, loadClientConsultTeam, clientView, renderClientSessionTabs, renderWeekStreak, saveBuiltWorkout, openSelfBuilder, saveFocusSession, fxHideMini, fxStopAll, showClientDay, localiseReps, showWorkoutDone, notify, libMediaUrl, prepLibEntry, ensureExtraLibrary, buildLibExercise, phDateText, readLang, getPreviewMode, getPersonalMode, getEX_TAG_ICON_REST, getEX_TAG_ICON_LOAD, getEX_TAG_ICON_TEMPO, getLibraryData, getClientWeek, getClientDay, getSessionDay, getClientSession, readClientEmail, getClientRecord, getClientSport, getSelfWeekData, getClientWeekCoach, readClientName, getActualSetsToday, getLiftLast, getSetsDoneToday, getCtabConsultBadge, getClientConsultProvider, getClientConsultText, getClientConsultSendBtn, getClientConsultMessage, getClientConsultReplies, getClientConsultRequests, readClientConsultTeam, getClientSections, getProgress, getDayVolumeEl, getWeekVolumeEl, getFocusMode, getFocusList, getFocusIndex, getConsultFilesPicker;
 
@@ -452,7 +452,7 @@ export function saveActualSets() {
 /* ألوان كل قسم — بتلوّن الكارت والصورة البديلة لما التمرين من غير صورة */
 const SECTION_TINT = {
   warmup:     ['#f59e0b', '#f97316'],
-  main:       ['#22c55e', '#16a34a'],
+  main:       ['var(--adam-green)', 'var(--adam-green-dark)'],
   cardio:     ['#38bdf8', '#0ea5e9'],
   mobility:   ['#a78bfa', '#8b5cf6'],
   flexibility:['#f472b6', '#ec4899']

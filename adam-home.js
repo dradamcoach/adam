@@ -34,27 +34,27 @@
 
 
   var ICONS = {
-    daysum: '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    journeys: '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><path d="M12 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    events: '<path d="M6 21V4"/><path d="M6 5h11l-2.5 4 2.5 4H6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    today: '<path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM8 4v3M16 4v3M4 10h16"/><path d="M9 15l2 2 4-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    plan: '<path d="M7 4h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9.5 2.8h5v3h-5z"/><path d="M9 11h6M9 15h4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    food: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    lib: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 6.5l3.6-1 3.4 13.5-3.6 1z" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    tpl: '<path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9.5h16M9.5 9.5V20" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    mytrain: '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    music: '<path d="M9 18V6l10-2v12"/><path d="M6.5 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    me: '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    watch: '<path d="M8 6.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM9 5.5l.8-2.5h4.4l.8 2.5M9 18.5l.8 2.5h4.4l.8-2.5"/><path d="M9.5 12h1.5l1-2 1.5 4 1-2h.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    chal: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2 1 2 0-3 1-5 2-8z"/><path d="M12 20a2.5 2.5 0 0 1-2.5-2.5c0-1.5 1.5-2.5 2.5-4 1 1.5 2.5 2.5 2.5 4A2.5 2.5 0 0 1 12 20z" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    recipes: '<path d="M4 12h16v1a8 8 0 0 1-16 0z"/><path d="M8.5 8.5c0-1.5 1-1.5 1-3.5M12.5 8.5c0-1.5 1-1.5 1-3.5M16 8.5c0-1.5 1-1.5 1-3.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    stretch: '<path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7v7M12 14l-4 7M12 14l4 7"/><path d="M5 9l7 1.5L19 9" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    circ: '<path d="M17 4l3 3-3 3M20 7H9a4 4 0 0 0-4 4M7 20l-3-3 3-3M4 17h11a4 4 0 0 0 4-4"/><path d="M12 12h.01" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    biomech: '<path d="M7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.4 7.6l2.2 3.8M13.4 14.6l2.2 3.8" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    search: '<path d="M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M16 16l4.5 4.5" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    fast: '<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/><path d="M17 3v3M15.5 4.5h3" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    nutri: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,#2ee07a)"/>',
-    rehab: '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,#2ee07a)"/>'
+    daysum: '<path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    journeys: '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><path d="M12 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    events: '<path d="M6 21V4"/><path d="M6 5h11l-2.5 4 2.5 4H6" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    today: '<path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM8 4v3M16 4v3M4 10h16"/><path d="M9 15l2 2 4-4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    plan: '<path d="M7 4h10a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9.5 2.8h5v3h-5z"/><path d="M9 11h6M9 15h4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    food: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    lib: '<path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 6.5l3.6-1 3.4 13.5-3.6 1z" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    tpl: '<path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 9.5h16M9.5 9.5V20" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    mytrain: '<path d="M3 10.5v3M5.5 8v8M18.5 8v8M21 10.5v3"/><path d="M8.5 6v12M15.5 6v12M8.5 12h7" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    music: '<path d="M9 18V6l10-2v12"/><path d="M6.5 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    me: '<path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    watch: '<path d="M8 6.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM9 5.5l.8-2.5h4.4l.8 2.5M9 18.5l.8 2.5h4.4l.8-2.5"/><path d="M9.5 12h1.5l1-2 1.5 4 1-2h.5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    chal: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 2 1 2 0-3 1-5 2-8z"/><path d="M12 20a2.5 2.5 0 0 1-2.5-2.5c0-1.5 1.5-2.5 2.5-4 1 1.5 2.5 2.5 2.5 4A2.5 2.5 0 0 1 12 20z" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    recipes: '<path d="M4 12h16v1a8 8 0 0 1-16 0z"/><path d="M8.5 8.5c0-1.5 1-1.5 1-3.5M12.5 8.5c0-1.5 1-1.5 1-3.5M16 8.5c0-1.5 1-1.5 1-3.5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    stretch: '<path d="M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 7v7M12 14l-4 7M12 14l4 7"/><path d="M5 9l7 1.5L19 9" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    circ: '<path d="M17 4l3 3-3 3M20 7H9a4 4 0 0 0-4 4M7 20l-3-3 3-3M4 17h11a4 4 0 0 0 4-4"/><path d="M12 12h.01" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    biomech: '<path d="M7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M8.4 7.6l2.2 3.8M13.4 14.6l2.2 3.8" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    search: '<path d="M11 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/><path d="M16 16l4.5 4.5" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    fast: '<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/><path d="M17 3v3M15.5 4.5h3" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    nutri: '<path d="M12 8c-2.5-1.5-6-.5-6 4 0 4 2.5 8 4.5 8 .8 0 1-.4 1.5-.4s.7.4 1.5.4c2 0 4.5-4 4.5-8 0-4.5-3.5-5.5-6-4z"/><path d="M12 8c0-2 1-3.5 3-4" style="stroke:var(--ic-accent,var(--adam-green))"/>',
+    rehab: '<path d="M4.5 14.5 14.5 4.5a3.5 3.5 0 0 1 5 5l-10 10a3.5 3.5 0 0 1-5-5z"/><path d="M9.2 9.2l5.6 5.6M11 13h.01M13 11h.01" style="stroke:var(--ic-accent,var(--adam-green))"/>'
   };
   var TILES = [
     ['journeys', 'الرحلات', 'Journeys'], ['events', 'الفعاليات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
@@ -62,7 +62,7 @@
     ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'طعامي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['rest', 'مطاعم مصر', 'Egypt restaurants'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
   ];
   function openPlus(tab) {
-    import('./adam-plus.js?v=27').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
+    import('./adam-plus.js?v=28').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
   }
 
   function lang() { return (document.documentElement.lang === 'en') ? 'en' : 'ar'; }
@@ -84,7 +84,7 @@
 
   function anatSvg() {
     var half = '<path d="M29 33C23 34 20 40 19 50C18 58 18 64 19 70L26 70C27 62 28 50 31 38Z"/><path d="M19 71C17 82 15 92 14 101L21 102C23 92 25 82 26 71Z"/><path d="M37 107C34 121 34 135 36 147L47 147C48 135 49 121 49 107Z"/><path d="M36 149C34 161 35 173 37 185L45 185C47 173 48 161 47 149Z"/>';
-    var mus = '<path d="M32 35C38 33 46 35 49 39L49 51C42 54 34 51 32 45Z" fill="#3ef0b0" opacity=".85"/><ellipse cx="27" cy="37" rx="5" ry="6" fill="#ffab5c" opacity=".85"/><path d="M20 44C19 52 19 58 20 64L25 64C26 57 27 50 28 43Z" fill="#3ef0b0" opacity=".6"/><rect x="40" y="56" width="9" height="7" rx="2.5" fill="#3ef0b0" opacity=".5"/><rect x="40" y="65" width="9" height="7" rx="2.5" fill="#3ef0b0" opacity=".4"/><rect x="40" y="74" width="9" height="7" rx="2.5" fill="#3ef0b0" opacity=".3"/><path d="M38 112C36 123 36 133 38 142L46 142C47 133 47.5 123 47 112Z" fill="#3ef0b0" opacity=".8"/><path d="M38 152C37 161 37.500 170 39 178L44 178C45 170 45.500 161 45 152Z" fill="#ffab5c" opacity=".8"/>';
+    var mus = '<path d="M32 35C38 33 46 35 49 39L49 51C42 54 34 51 32 45Z" fill="var(--adam-green)" opacity=".85"/><ellipse cx="27" cy="37" rx="5" ry="6" fill="#ffab5c" opacity=".85"/><path d="M20 44C19 52 19 58 20 64L25 64C26 57 27 50 28 43Z" fill="var(--adam-green)" opacity=".6"/><rect x="40" y="56" width="9" height="7" rx="2.5" fill="var(--adam-green)" opacity=".5"/><rect x="40" y="65" width="9" height="7" rx="2.5" fill="var(--adam-green)" opacity=".4"/><rect x="40" y="74" width="9" height="7" rx="2.5" fill="var(--adam-green)" opacity=".3"/><path d="M38 112C36 123 36 133 38 142L46 142C47 133 47.5 123 47 112Z" fill="var(--adam-green)" opacity=".8"/><path d="M38 152C37 161 37.500 170 39 178L44 178C45 170 45.500 161 45 152Z" fill="#ffab5c" opacity=".8"/>';
     return '<svg viewBox="0 0 100 190" aria-hidden="true"><defs><linearGradient id="av2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3843"/><stop offset="1" stop-color="#151c23"/></linearGradient></defs>'
       + '<g fill="url(#av2-bg)" stroke="#3a4753" stroke-width=".8"><ellipse cx="50" cy="13" rx="8.5" ry="10.5"/><path d="M45 22h10v8H45z"/>'
       + '<path d="M30 31C36 28 44 29 50 30C56 29 64 28 70 31C73 40 72 52 69 64C67 72 66 80 64 88L36 88C34 80 33 72 31 64C28 52 27 40 30 31Z"/>'
@@ -103,7 +103,7 @@
     var wat = wt && wt.goal ? Math.min(100, Math.round((wt.done / wt.goal) * 100)) : (eng ? Math.round(eng.water * 100) : 0);
     var watTxt = wt && wt.goal ? (wt.done + '/' + wt.goal) : (wat + '%');
     var items = [
-      ['train', eff, eff + '%', '#27e3a1', 'mytrain'],
+      ['train', eff, eff + '%', 'var(--adam-green)', 'mytrain'],
       ['nutri', food, food + '%', '#ff9f43', 'food'],
       ['water', wat, watTxt, '#4aa8ff', 'water']
     ];
@@ -284,14 +284,14 @@
   function bioSvg() {
     return '<svg viewBox="0 0 70 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="44" cy="18" r="7" fill="currentColor" stroke="none"/><path d="M40 27 L24 48 L44 58 L34 80 L48 80"/><path d="M38 31 L52 40"/>' +
-      '<path d="M34 8 V84" stroke="#3ef0b0" stroke-width="2" stroke-dasharray="3 4"/><circle cx="34" cy="29" r="6" stroke="#3ef0b0" stroke-width="3"/></svg>';
+      '<path d="M34 8 V84" stroke="var(--adam-green)" stroke-width="2" stroke-dasharray="3 4"/><circle cx="34" cy="29" r="6" stroke="var(--adam-green)" stroke-width="3"/></svg>';
   }
 
   function refreshSum() {
     var now = Date.now();
     if (now - state.sumAt < 30000) return;
     state.sumAt = now;
-    import('./adam-plus.js?v=27').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
+    import('./adam-plus.js?v=28').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
       if (!sm) return;
       var changed = sm.ready !== state.sum.ready || sm.foodCount !== state.sum.foodCount;
       state.sum = sm; if (changed) render();
@@ -337,7 +337,7 @@
         if (qcClosedToday()) return;
         var ik = document.getElementById('client-intake-screen');
         if (ik && ik.offsetParent !== null) { qcDone = false; return; }
-        import('./adam-plus.js?v=27').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
+        import('./adam-plus.js?v=28').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
           var box = document.getElementById('ap-qc');
           if (box && !box.__qcMark) {
             box.__qcMark = true;
@@ -384,7 +384,7 @@
     window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'adam-open-bio') return;
     var c = document.getElementById('bio-close'); if (c) c.click();
-    import('./adam-plus.js?v=27').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
+    import('./adam-plus.js?v=28').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
   });
 document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-adam-open]') : null;
@@ -392,7 +392,7 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     openPlus(t.getAttribute('data-adam-open'));
   });
-  window.adamBio = function (id) { import('./adam-plus.js?v=27').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
+  window.adamBio = function (id) { import('./adam-plus.js?v=28').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
   window.__adamHome = { render: render, setList: function (l) { state.list = l; state.loaded = true; render(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

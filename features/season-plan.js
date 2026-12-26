@@ -6,7 +6,7 @@
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from '../library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES } from '../library/plan-defs.js';
-import { glyphEl, hydrateGlyphs } from './glyphs.js?v=1';
+import { glyphEl, hydrateGlyphs } from './glyphs.js?v=2';
 import { dateStamp, todayStamp, makeExercise, normalizeDay, phNum, phClip, normalizePhysio, planNewWeek, planAddDays, planLocate, planNormalizeGroups } from './shapes.js?v=1';
 
 let wireStoryCard, openClientPrint, renderModalityBox, sqL, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex, setDoc, db, t, fill, setStatusMessage, exerciseLibName, days, coachScreen, problemText, libraryEntryById, setCoachMode, saveCurrentDay, docTooBig, readRehabFields, setClientMode, iconSvg, goClientMode, homeCard, clientStateCard, notifyProgramChange, libMediaUrl, prepLibEntry, ensureExtraLibrary, buildLibExercise, physioHasContent, physioCanEdit, phToday, phDateText, phRomDef, phRomName, phSideText, phProtoName, phEl, phSelect, phSideSelect, phDelBtn, phEnsureDatalists, renderPhSessionForm, planSave, planTouch, openPlan, openPlanSession, openPlanTemplates, planSaveAsTemplate, readLang, readCurrentProviderEmail, readCurrentClient, readCurrentClientName, getCurrentClientSport, readCoachMode, getCoachMessage, readClientEmail, getPH_ROM, readCoachPhysio, getClientPhysio, getPwMapState, getTeamNear, readPlanCurrent, readPlanCtx, getPlanDirty;

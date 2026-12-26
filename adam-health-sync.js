@@ -406,7 +406,7 @@
     s.id = 'ahs-style';
     s.textContent = '.ahs{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.ahs h4{margin:0 0 4px}' +
       '.ahs-list{list-style:none;margin:8px 0;padding:0}.ahs-list li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}' +
-      '.ahs-ready{margin:8px 0 4px;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.ahs-good{border-color:#2e9d5b}.ahs-mid{border-color:#d9a12b}.ahs-low{border-color:#d9534f}' +
+      '.ahs-ready{margin:8px 0 4px;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.ahs-good{border-color:var(--adam-green-dark)}.ahs-mid{border-color:#d9a12b}.ahs-low{border-color:#d9534f}' +
       '.ahs .row{display:flex;gap:8px;flex-wrap:wrap}';
     document.head.appendChild(s);
   }

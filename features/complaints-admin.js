@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initComplaintsAdmin().
  */
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { CLIENT_TILES } from './lists.js?v=1';
+import { CLIENT_TILES } from './lists.js?v=2';
 
 let updateDoc, auth, db, t, setStatusMessage, homeTiles, setClientMode, iconSvg, cmpErrText, COMPLAINT_STATUSES, complaintTypeLabel, complaintStatusLabel, loadClientConsult, showClientActivity, showClientClasses, showClientStore, notify;
 

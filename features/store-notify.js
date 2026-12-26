@@ -1192,7 +1192,7 @@ export function paintNotifBell(screen) {
    * القايمة جوه الدالة مش فوق — الدالة دي بتشتغل من showScreen وقت
    * التحميل، قبل ما أي متغيّر متعرّف تحت ياخد قيمته
    */
-  const hiddenOn = ['welcome-screen', 'login-screen', 'signup-screen', 'verify-screen', 'onboarding-screen', 'notif-screen', 'trial-ended-screen', 'account-paused-screen'];
+  const hiddenOn = ['welcome-screen', 'login-screen', 'signup-screen', 'verify-screen', 'onboarding-screen', 'trial-ended-screen', 'account-paused-screen'];
   bell.classList.toggle('hidden', !signedIn || hiddenOn.indexOf(id) !== -1);
   bell.setAttribute('aria-label', t('notif_title'));
 

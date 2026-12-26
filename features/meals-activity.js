@@ -7,7 +7,7 @@ import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'htt
 import { SPORT_METRICS, METRIC_FIELDS } from '../sports.js';
 import { foodPhoto } from '../food-art.js?v=3';
 import { dateStamp, todayStamp, MEAL_KEYS, dayCount, itemMacros, mealTotals } from './shapes.js?v=1';
-import { ringArcMarkup } from './art.js?v=1';
+import { ringArcMarkup } from './art.js?v=2';
 
 let setDoc, addDoc, updateDoc, deleteDoc, FOOD_LIBRARY, FOOD_SERVINGS, db, MAX_SOURCE_BYTES, t, fill, DELETE_ICON_SVG, setStatusMessage, days, todayIndex, mealIconSvg, setIconLabel, sportName, sportById, metricFieldName, metricFieldUnit, fillSportSelect, clientsScreen, clientNutritionPanel, activityRingsSvg, activityRingsLegend, classesScreen, problemText, showScreen, loadClients, compressImage, iconSvg, clientStateCard, mealName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, allFoods, supplementById, renderSuppPlanInto, foodTermFusha, logDay, isLoggingDay, saveFoodLog, loadFoodLog, unitName, foodServings, tidyNumber, openFoodPicker, scanSelfEmail, scanGuessMeal, showClientNutrition, renderActivity, saveActivity, loadClasses, openClassDetail, isFullAdminAccount, authEmailLower, readLang, getClasses, readCurrentProviderEmail, readCurrentProviderData, getClientActivity, getClientNutrition, readCurrentClient, readCurrentClientName, getClientWeek, readClientEmail, getClientSport, getDoneToday, getProgressHistory, getClientFoodLog, getClSport;
 

@@ -26,6 +26,7 @@ const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS);
 import { foodArt } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=3';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
+import { greenHex } from './features/green.js?v=1';
 
 const FB_APP = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 const FB_FS = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -552,7 +553,7 @@ function viewToday(body) {
   });
   h += '</div>';
   if (score != null) {
-    h += '<div class="ap-card ap-score"><span class="lbl">' + esc(L('جاهزيتك اليوم', 'Your readiness today')) + '</span><div class="ap-big2" style="color:' + (score >= 70 ? '#3ef0b0' : score >= 45 ? '#ffab5c' : '#ff6b78') + '">' + score + '</div>' + advice(score, c).map((t) => '<p class="ap-p">' + esc(t) + '</p>').join('') + '</div>';
+    h += '<div class="ap-card ap-score"><span class="lbl">' + esc(L('جاهزيتك اليوم', 'Your readiness today')) + '</span><div class="ap-big2" style="color:' + (score >= 70 ? 'var(--adam-green)' : score >= 45 ? '#ffab5c' : '#ff6b78') + '">' + score + '</div>' + advice(score, c).map((t) => '<p class="ap-p">' + esc(t) + '</p>').join('') + '</div>';
   }
   const days = []; for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); days.push([d, plus.checkins[d] ? plus.checkins[d].score : null]); }
   h += '<div class="ap-sec"><b>' + esc(L('آخر 7 أيام', 'Last 7 days')) + '</b><span>' + esc(L('سلسلة ', 'Streak ') + checkStreak()) + '</span></div><div class="ap-card"><div class="ap-bars">' + days.map((x) => '<div class="ap-barcol"><i style="height:' + (x[1] == null ? 4 : Math.max(8, x[1])) + '%;opacity:' + (x[1] == null ? 0.25 : 1) + '"></i><small>' + esc(lang() === 'en' ? WEEKDAYS[dayIdx(new Date(x[0] + 'T12:00:00'))][1].slice(0, 3) : SHORT_AR[dayIdx(new Date(x[0] + 'T12:00:00'))]) + '</small></div>').join('') + '</div></div>';
@@ -574,7 +575,7 @@ function makeStory(body) {
   const cv = $('#ap-canvas', body); const x = cv.getContext('2d'); const W = 1080, H = 1350;
   const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f3d33'); g.addColorStop(1, '#07090b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   const rtl = lang() === 'ar'; x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'center';
-  x.fillStyle = '#3ef0b0'; x.beginPath(); x.arc(W / 2, 170, 70, 0, Math.PI * 2); x.fill();
+  x.fillStyle = greenHex(); x.beginPath(); x.arc(W / 2, 170, 70, 0, Math.PI * 2); x.fill();
   x.fillStyle = '#032016'; x.font = '800 78px system-ui,Arial'; x.fillText('A', W / 2, 198);
   x.fillStyle = '#fff'; x.font = '700 64px system-ui,Arial'; x.fillText(L('أسبوعي مع ADAM', 'My week with ADAM'), W / 2, 330);
   const last = []; for (let i = 6; i >= 0; i--) { const c = plus.checkins[addDays(stamp(), -i)]; if (c && c.score != null) last.push(c.score); }
@@ -1210,7 +1211,7 @@ async function connectHR() {
 }
 function disconnectHR() { try { if (hr.dev && hr.dev.gatt.connected) hr.dev.gatt.disconnect(); } catch (e) { /* تجاهل */ } hr.on = false; hr.bpm = 0; }
 function hrMaxEst() { const a = (plus.profile && Number(plus.profile.age)) || (plus.nutri && plus.nutri.params && Number(plus.nutri.params.age)) || 30; return 220 - a; }
-function hrZone(b) { const p = b / hrMaxEst(); return p < 0.6 ? [L('خفيف', 'Light'), '#6ec1ff'] : p < 0.7 ? [L('حرق دهون', 'Fat burn'), '#3ef0b0'] : p < 0.8 ? [L('لياقة', 'Aerobic'), '#ffd166'] : p < 0.9 ? [L('شدة عالية', 'Hard'), '#ffab5c'] : [L('أقصى', 'Max'), '#ff6b78']; }
+function hrZone(b) { const p = b / hrMaxEst(); return p < 0.6 ? [L('خفيف', 'Light'), '#6ec1ff'] : p < 0.7 ? [L('حرق دهون', 'Fat burn'), 'var(--adam-green)'] : p < 0.8 ? [L('لياقة', 'Aerobic'), '#ffd166'] : p < 0.9 ? [L('شدة عالية', 'Hard'), '#ffab5c'] : [L('أقصى', 'Max'), '#ff6b78']; }
 function hrHtml() {
   if (!hr.on) return '<button type="button" class="ap-chip" id="ap-phr">' + esc(L('وصّل الساعة', 'Connect watch')) + '</button>';
   const z = hrZone(hr.bpm || 0);
@@ -2561,7 +2562,7 @@ export async function quickCheck() {
       CHECK_Q.forEach((q) => { h += '<div class="ap-q"><b>' + esc(L(q.q[0], q.q[1])) + '</b><div class="ap-opts">' + q.o.map((o, i) => '<button type="button" data-q="' + q.k + '" data-i="' + i + '" class="' + (c[q.k] === i ? 'on' : '') + '">' + esc(L(o[0], o[1])) + '</button>').join('') + '</div></div>'; });
     } else {
       const sc = c.score;
-      h += '<div class="ap-score"><div class="ap-big2" style="color:' + (sc >= 70 ? '#3ef0b0' : sc >= 45 ? '#ffab5c' : '#ff6b78') + '">' + sc + '</div>' + advice(sc, c).map((t) => '<p class="ap-p">' + esc(t) + '</p>').join('') + '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-qc-more">' + esc(L('التفاصيل', 'Details')) + '</button><button type="button" class="ap-btn ghost" id="ap-qc-ok">' + esc(L('تم', 'Done')) + '</button></div>';
+      h += '<div class="ap-score"><div class="ap-big2" style="color:' + (sc >= 70 ? 'var(--adam-green)' : sc >= 45 ? '#ffab5c' : '#ff6b78') + '">' + sc + '</div>' + advice(sc, c).map((t) => '<p class="ap-p">' + esc(t) + '</p>').join('') + '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-qc-more">' + esc(L('التفاصيل', 'Details')) + '</button><button type="button" class="ap-btn ghost" id="ap-qc-ok">' + esc(L('تم', 'Done')) + '</button></div>';
     }
     m.innerHTML = h + '</div>';
     $('#ap-qc-x', m).addEventListener('click', dismiss);

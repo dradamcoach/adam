@@ -1,0 +1,11 @@
+/*
+ * أخضر ADAM — غيّر سطر --adam-green-rgb بس (أحمر، أخضر، أزرق) والموقع كله يتغير.
+ * الحالي: الليموني #D9FE4E (اختيار أحمد، 26 ديسمبر 2026). الكتابة فوقه لازم تبقى غامقة.
+ */
+:root {
+  --adam-green-rgb: 217, 254, 78;
+  --adam-green: rgb(var(--adam-green-rgb));
+  --adam-green-dark: color-mix(in srgb, var(--adam-green) 82%, #000);
+  --adam-green-soft: color-mix(in srgb, var(--adam-green) 70%, #fff);
+  --adam-on-green: #04130a;
+}

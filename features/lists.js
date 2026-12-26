@@ -4,6 +4,8 @@
  * مابتستوردش من app.js ومابتلمسش الصفحة ولا الداتابيز.
  */
 
+import { greenHex } from './green.js?v=1';
+
 export const BODY_PARTS = {
   '':          { ar: '— اختر المنطقة —', en: '— Choose area —' },
   'shoulder':  { ar: 'الكتف',        en: 'Shoulder' },
@@ -268,7 +270,7 @@ export const ENG_LEVELS = [
   { id: 'gold',     xp: 1200, color: '#facc15', icon: 'medal' },
   { id: 'platinum', xp: 2500, color: '#67e8f9', icon: 'hexgem' },
   { id: 'diamond',  xp: 5000, color: '#a78bfa', icon: 'gem' },
-  { id: 'legend',   xp: 9000, color: '#22c55e', icon: 'crown' }
+  { id: 'legend',   xp: 9000, color: greenHex(), icon: 'crown' }
 ];
 
 function engAtLeast(field, n) { return function (s) { return (s[field] || 0) >= n; }; }

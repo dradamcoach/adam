@@ -7,7 +7,8 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 import { validatePhone } from './shapes.js?v=1';
-import { UI_ICONS } from './art.js?v=1';
+import { UI_ICONS } from './art.js?v=2';
+import { greenHex } from './green.js?v=1';
 
 let renderSpecPages, setOrbitToProviders, getDocsCached, setDoc, db, t, setStatusMessage, welcomeScreen, welcomeStickyCta, welcomeTeamSection, welcomeTeamGrid, welcomeStoriesSection, welcomeStoriesGrid, paSpecialtyMulti, loginScreen, signupScreen, signupMessage, obGender, obGenderRows, providerSpecialties, specialtiesHaveFlag, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, renderSpecialtyChips, problemText, showScreen, dialRadius, piTag, applyOnbGrid, iconSvg, isValidEmail, phoneErrorText, updateObProgress, renderHealthChips, renderPregnancyBox, fetchAllProviderReviews, hideTestProviderFromMe, sendWelcomeMail, notify, readLang, getLoginMessage, getIOS_APP, getCHECK_ICON;
 
@@ -45,7 +46,7 @@ document.getElementById('welcome-sticky-start-btn').addEventListener('click', fu
 }
 
 function adamOpenGuest() {
-  import('../adam-plus.js?v=27').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('../adam-plus.js?v=28').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 
 /* ---------- عجلة أجزاء البرنامج في صفحة التعريف ---------- */
@@ -443,7 +444,7 @@ function createDeck(options) {
 
 const AUDIENCE_CARDS = [
   { key: 1, icon: 'rehab', c: '#f97316' },
-  { key: 2, icon: 'training', c: '#22c55e' },
+  { key: 2, icon: 'training', c: greenHex() },
   { key: 3, icon: 'trophy', c: '#a78bfa' },
   { key: 4, icon: 'salad', c: '#38bdf8' }
 ];

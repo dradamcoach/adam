@@ -6,7 +6,7 @@
 import { doc, getDoc, arrayUnion, arrayRemove, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { specialtyName, specialtyIconSvg } from '../providers.js';
-import { starIconSvg } from './art.js?v=1';
+import { starIconSvg } from './art.js?v=2';
 
 let getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems;
 

@@ -6,6 +6,7 @@
   <title>فريق ADAM الذكي</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="adam-green.css?v=1">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <meta name="theme-color" content="#0b1220">
@@ -13,7 +14,7 @@
     :root {
       --bg: #0b1220; --surface: #151f33; --surface-2: #1c2942; --field: #0e1729;
       --line: #2a3b57; --ink: #eef3f9; --muted: #8fa3bd;
-      --brand: #22c55e; --brand-dark: #16a34a; --danger: #f87171; --warn: #fbbf24; --info: #38bdf8;
+      --brand: var(--adam-green); --brand-dark: var(--adam-green-dark); --danger: #f87171; --warn: #fbbf24; --info: #38bdf8;
     }
     * { box-sizing: border-box; }
     body {
@@ -56,7 +57,7 @@
     #rd-copy-btn { margin: 4px 0 2px; }
     .inbox { list-style: none; margin: 0; padding: 0; }
     .inbox li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(42,59,87,.5); }
-    .inbox li b { min-width: 28px; height: 28px; border-radius: 999px; background: rgba(34,197,94,.16); color: var(--brand); display: grid; place-items: center; font-size: 13.5px; }
+    .inbox li b { min-width: 28px; height: 28px; border-radius: 999px; background: rgba(var(--adam-green-rgb), .16); color: var(--brand); display: grid; place-items: center; font-size: 13.5px; }
     .inbox li.bad b { background: rgba(248,113,113,.16); color: var(--danger); }
     .inbox li span { flex: 1; font-size: 14px; }
     .inbox li button { padding: 6px 12px; font-size: 13px; }
@@ -73,13 +74,13 @@
     .agent { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
     .agent.soon { opacity: .6; }
     .agent-top { display: flex; align-items: center; gap: 10px; }
-    .agent-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(34,197,94,.12); color: var(--brand); flex: none; }
+    .agent-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(var(--adam-green-rgb), .12); color: var(--brand); flex: none; }
     .agent.soon .agent-icon { background: rgba(143,163,189,.12); color: var(--muted); }
     .agent-icon svg { width: 20px; height: 20px; }
     .agent-name { font-weight: 700; font-size: 14.5px; }
     .agent-job { font-size: 12.5px; color: var(--muted); }
     .chip { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
-    .chip.on { background: rgba(34,197,94,.16); color: var(--brand); }
+    .chip.on { background: rgba(var(--adam-green-rgb), .16); color: var(--brand); }
     .chip.off { background: rgba(248,113,113,.14); color: var(--danger); }
     .chip.soon { background: rgba(143,163,189,.15); color: var(--muted); }
 
@@ -91,7 +92,7 @@
     .warn-box { margin-top: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(251,191,36,.1); color: var(--warn); font-size: 13px; }
     .movers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .mover { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
-    .mover.good { border-color: rgba(34,197,94,.5); color: var(--brand); }
+    .mover.good { border-color: rgba(var(--adam-green-rgb), .5); color: var(--brand); }
     .mover.bad { border-color: rgba(248,113,113,.5); color: var(--danger); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th { color: var(--muted); font-weight: 600; font-size: 12px; text-align: start; padding: 6px 6px; border-bottom: 1px solid var(--line); }
@@ -150,7 +151,7 @@
     .socm-trend { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
     .socm-trend small { color: var(--warn); font-size: 11px; }
     .socm-post { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0 0; }
-    .socm-post.posted { opacity: .6; border-color: rgba(34,197,94,.5); }
+    .socm-post.posted { opacity: .6; border-color: rgba(var(--adam-green-rgb), .5); }
     .socm-post.skip { opacity: .45; }
     .socm-post.today { border-color: var(--warn); }
     .socm-hook { font-weight: 700; font-size: 15px; margin: 6px 0 4px; }
@@ -174,7 +175,7 @@
     .cl-form textarea { font: inherit; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); color: var(--ink); resize: vertical; box-sizing: border-box; }
     .cl-form select, .cl-form input, .cl-form textarea { margin: 0; }
     .cl-item { border: 1px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
-    .cl-item.sent { border-color: rgba(34, 197, 94, 0.45); }
+    .cl-item.sent { border-color: rgba(var(--adam-green-rgb), 0.45); }
     .cl-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .cl-text { white-space: pre-wrap; margin: 6px 0; font-size: 14px; }
     .cl-item .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -556,6 +557,6 @@
     </div>
   </div>
 
-  <script type="module" src="team.js?v=4"></script>
+  <script type="module" src="team.js?v=5"></script>
 </body>
 </html>

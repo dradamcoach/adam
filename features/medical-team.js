@@ -464,7 +464,7 @@ export function providerInitials(name) {
 }
 
 /* لون ثابت لكل متخصص من اسمه — عشان الحرفين مايبقوش رمادي ممل */
-const AVATAR_TINTS = ['#22c55e', '#38bdf8', '#a78bfa', '#f59e0b', '#f472b6', '#2dd4bf'];
+const AVATAR_TINTS = ['var(--adam-green)', '#38bdf8', '#a78bfa', '#f59e0b', '#f472b6', '#2dd4bf'];
 
 export function providerTint(email) {
   let sum = 0;

@@ -1,3 +1,4 @@
+import { greenHex } from './features/green.js?v=1';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
@@ -15,7 +16,7 @@ export function createTools(c) {
   function css() {
     if (document.getElementById('apt-css')) return;
     const st = document.createElement('style'); st.id = 'apt-css';
-    st.textContent = '.apt-cv{width:100%;display:block;border-radius:12px;background:#0d1411;touch-action:none}.apt-vp{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}.apt-vp video{width:100%;height:auto;display:block}.apt-vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.apt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.apt-row>*{flex:0 0 auto}.apt-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}.apt-bar i{display:block;height:100%;border-radius:7px}.apt-mu{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.apt-pl{display:inline-block;margin:0 2px;border-radius:4px;vertical-align:bottom;background:#3ef0b0;width:14px}.apt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.apt-kpi div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;text-align:center}.apt-kpi b{display:block;font-size:20px;font-weight:600}.apt-kpi small{color:#7d8995;font-size:11px}';
+    st.textContent = '.apt-cv{width:100%;display:block;border-radius:12px;background:#0d1411;touch-action:none}.apt-vp{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}.apt-vp video{width:100%;height:auto;display:block}.apt-vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.apt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.apt-row>*{flex:0 0 auto}.apt-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}.apt-bar i{display:block;height:100%;border-radius:7px}.apt-mu{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.apt-pl{display:inline-block;margin:0 2px;border-radius:4px;vertical-align:bottom;background:var(--adam-green);width:14px}.apt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.apt-kpi div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;text-align:center}.apt-kpi b{display:block;font-size:20px;font-weight:600}.apt-kpi small{color:#7d8995;font-size:11px}';
     document.head.appendChild(st);
   }
 
@@ -43,7 +44,7 @@ export function createTools(c) {
   /* ================================================================ plate calculator */
   const PLATES = { kg: [25, 20, 15, 10, 5, 2.5, 1.25], lb: [45, 35, 25, 10, 5, 2.5] };
   const BARS = { kg: [20, 15, 10], lb: [45, 35] };
-  const PCOL = { 25: '#e5484d', 20: '#3b82f6', 15: '#f5c542', 10: '#3ef0b0', 5: '#e8edf2', 2.5: '#9aa7b3', 1.25: '#6b7a88', 45: '#e5484d', 35: '#f5c542' };
+  const PCOL = { 25: '#e5484d', 20: '#3b82f6', 15: '#f5c542', 10: 'var(--adam-green)', 5: '#e8edf2', 2.5: '#9aa7b3', 1.25: '#6b7a88', 45: '#e5484d', 35: '#f5c542' };
   function plateCalc(target, bar, unit) {
     const side = (target - bar) / 2; if (!(side >= 0)) return null;
     let left = Math.round(side * 1000) / 1000; const out = [];
@@ -66,7 +67,7 @@ export function createTools(c) {
       if (t < st.bar) { o.innerHTML = '<div class="ap-note">' + esc(L('الوزن أقل من وزن البار.', 'Target is lighter than the bar.')) + '</div>'; return; }
       const r = plateCalc(t, st.bar, st.unit);
       let x = '<p class="ap-p"><b>' + esc(L('على كل جنب: ', 'Each side: ')) + '</b>' + r.side + ' ' + st.unit + '</p><div style="text-align:center;margin:8px 0;direction:ltr">';
-      r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) x += '<span class="apt-pl" style="height:' + Math.round(24 + pn[0] * (st.unit === 'kg' ? 2.2 : 1)) + 'px;background:' + (PCOL[pn[0]] || '#3ef0b0') + '"></span>'; });
+      r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) x += '<span class="apt-pl" style="height:' + Math.round(24 + pn[0] * (st.unit === 'kg' ? 2.2 : 1)) + 'px;background:' + (PCOL[pn[0]] || 'var(--adam-green)') + '"></span>'; });
       x += '</div><p class="ap-p">' + r.plates.map((pn) => pn[1] + ' × ' + pn[0]).join(' + ') + '</p>';
       if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + st.unit) + '</div>';
       o.innerHTML = x;
@@ -116,7 +117,7 @@ export function createTools(c) {
     }
     const ws = weeklySets();
     h += '<div class="ap-sec"><b>' + esc(L('مجموعات آخر 7 أيام لكل عضلة', 'Sets per muscle, last 7 days')) + '</b></div><div class="ap-card">';
-    MUSCLES.forEach((m) => { const n = ws[m[0]]; const col = n === 0 ? 'rgba(255,255,255,.18)' : n < 10 ? '#f5c542' : n <= 20 ? '#3ef0b0' : '#e5484d'; h += '<div class="apt-mu"><span>' + esc(L(m[1], m[2])) + '</span><div class="apt-bar"><i style="width:' + Math.min(100, n / 20 * 100) + '%;background:' + col + '"></i></div><b>' + n + '</b></div>'; });
+    MUSCLES.forEach((m) => { const n = ws[m[0]]; const col = n === 0 ? 'rgba(255,255,255,.18)' : n < 10 ? '#f5c542' : n <= 20 ? 'var(--adam-green)' : '#e5484d'; h += '<div class="apt-mu"><span>' + esc(L(m[1], m[2])) + '</span><div class="apt-bar"><i style="width:' + Math.min(100, n / 20 * 100) + '%;background:' + col + '"></i></div><b>' + n + '</b></div>'; });
     h += '<div class="ap-note">' + esc(L('الأخضر = من 10 إلى 20 مجموعة في الأسبوع، وهو النطاق الشائع للتضخم. هذه ليست قاعدة ثابتة، والمهم أن تناسب مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
     const rec = lifts().slice(0, 6);
     if (!rec.length) h = '<div class="ap-art" data-art="barbell"></div>' + h;
@@ -202,7 +203,7 @@ export function createTools(c) {
     const sx = (mxO - mnO) * k || 1e-6, sy = (mxA - mnA) || 1e-6, sc = Math.min((w - 20) / sx, (h - 20) / sy);
     const ox = (w - sx * sc) / 2, oy = (h - sy * sc) / 2;
     const pt = route.map((x) => (ox + (x[1] - mnO) * k * sc).toFixed(1) + ',' + (oy + (mxA - x[0]) * sc).toFixed(1));
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;background:#0d1411;border-radius:12px;direction:ltr"><polyline points="' + pt.join(' ') + '" fill="none" stroke="#3ef0b0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + pt[0].split(',')[0] + '" cy="' + pt[0].split(',')[1] + '" r="5" fill="#fff"/><circle cx="' + pt[pt.length - 1].split(',')[0] + '" cy="' + pt[pt.length - 1].split(',')[1] + '" r="5" fill="#e5484d"/></svg>';
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;background:#0d1411;border-radius:12px;direction:ltr"><polyline points="' + pt.join(' ') + '" fill="none" stroke="var(--adam-green)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + pt[0].split(',')[0] + '" cy="' + pt[0].split(',')[1] + '" r="5" fill="#fff"/><circle cx="' + pt[pt.length - 1].split(',')[0] + '" cy="' + pt[pt.length - 1].split(',')[1] + '" r="5" fill="#e5484d"/></svg>';
   }
   function runPaint() {
     const o = $('#apt-live'); if (!o) return;
@@ -264,7 +265,7 @@ export function createTools(c) {
     const cur = pn.draft ? shown.concat([pn.draft]) : shown;
     g.lineWidth = 2.5; g.font = '600 15px system-ui,Arial'; g.lineCap = 'round';
     cur.forEach((s) => {
-      g.strokeStyle = '#3ef0b0'; g.fillStyle = '#3ef0b0';
+      g.strokeStyle = greenHex(); g.fillStyle = greenHex();
       if (s.k === 'line' && s.p.length >= 2) { const a = P2(s.p[0]), b = P2(s.p[1]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.fillRect(a[0] - 3, a[1] - 3, 6, 6); g.fillRect(b[0] - 3, b[1] - 3, 6, 6); g.fillStyle = '#fff'; const dg = Math.abs(Math.round(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI)); g.fillText((dg > 90 ? 180 - dg : dg) + '° ' + L('عن الأفقي', 'from horizontal'), (a[0] + b[0]) / 2 + 6, (a[1] + b[1]) / 2 - 6); }
       if (s.k === 'angle') {
         const pts = s.p.map(P2); g.beginPath(); pts.forEach((q, i) => { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke();

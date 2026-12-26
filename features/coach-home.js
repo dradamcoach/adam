@@ -6,8 +6,8 @@
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 import { dateStamp, todayStamp } from './shapes.js?v=1';
-import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=1';
-import { ADMIN_SECTION_ICONS } from './art.js?v=1';
+import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=2';
+import { ADMIN_SECTION_ICONS } from './art.js?v=2';
 
 let openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending;
 
@@ -476,13 +476,13 @@ export function teamInviteStyle() {
   const st = document.createElement('style');
   st.id = 'team-invite-style';
   st.textContent =
-    '.ti-card{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.06);border-radius:16px;padding:14px 16px;margin:10px 0 14px;text-align:start}' +
+    '.ti-card{border:1px solid rgba(var(--adam-green-rgb), .35);background:rgba(var(--adam-green-rgb), .06);border-radius:16px;padding:14px 16px;margin:10px 0 14px;text-align:start}' +
     '.ti-card h4{margin:0 0 6px;font-size:16px}.ti-card p{margin:0 0 10px;font-size:13.5px;line-height:1.7;opacity:.9}' +
     '.ti-specs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}' +
     '.ti-chip{border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}' +
-    '.ti-chip.on{border-color:#22c55e;background:rgba(34,197,94,.18)}' +
+    '.ti-chip.on{border-color:var(--adam-green);background:rgba(var(--adam-green-rgb), .18)}' +
     '.ti-row{display:flex;gap:8px;flex-wrap:wrap}.ti-row button{flex:1 1 140px}' +
-    '.ti-msg{min-height:1.2em;margin-top:8px;font-size:13px;color:#22c55e}' +
+    '.ti-msg{min-height:1.2em;margin-top:8px;font-size:13px;color:var(--adam-green)}' +
     '#team-join-sheet{position:fixed;inset:0;z-index:100002;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)}' +
     '#team-join-sheet .tj-box{width:min(520px,100%);background:#11181c;color:#eef2f3;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.4);text-align:start}' +
     '#team-join-sheet .tj-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}' +
@@ -490,7 +490,7 @@ export function teamInviteStyle() {
     '#team-join-sheet h3{margin:0;font-size:17px}#team-join-sheet p{margin:8px 0;font-size:14px;line-height:1.75}' +
     '#team-join-sheet .tj-note{opacity:.8;font-size:13px}' +
     '#team-join-sheet .tj-btns{display:flex;gap:10px;margin-top:14px}#team-join-sheet .tj-btns button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}' +
-    '#team-join-sheet .tj-btns .primary{background:#22c55e;color:#06210f;border:0}#team-join-sheet .tj-btns .secondary{background:transparent;color:#eef2f3;border:1px solid rgba(255,255,255,.22)}' +
+    '#team-join-sheet .tj-btns .primary{background:var(--adam-green);color:#06210f;border:0}#team-join-sheet .tj-btns .secondary{background:transparent;color:#eef2f3;border:1px solid rgba(255,255,255,.22)}' +
     '#team-join-sheet .tj-btns button:disabled{opacity:.6}';
   document.head.appendChild(st);
 }

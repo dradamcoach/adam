@@ -379,7 +379,7 @@ export function askAiConsent(force) {
     link.target = '_blank';
     link.rel = 'noopener';
     link.textContent = tx.privacy;
-    link.style.cssText = 'display:inline-block;margin-bottom:14px;font-size:13px;color:#22c55e';
+    link.style.cssText = 'display:inline-block;margin-bottom:14px;font-size:13px;color:var(--adam-green)';
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:10px';
     const yes = document.createElement('button');

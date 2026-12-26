@@ -15,6 +15,7 @@ import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from 'https://w
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { SPORTS } from './sports.js';
 import { TEAM_EN } from './team-i18n.js?v=2';
+import { greenHex } from './features/green.js?v=1';
 
 /* ---------- اللغة: عربي أو إنجليزي ----------
    الصفحة بتتكتب عربي، و L() بتقلبها إنجليزي لو اخترت EN. تغيير اللغة
@@ -1656,14 +1657,14 @@ async function studioDraw() {
   bg.addColorStop(0, pal[0]); bg.addColorStop(1, pal[1]);
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W * 0.2, H * 0.2, 0, W * 0.2, H * 0.2, W * 0.7);
-  glow.addColorStop(0, kind === 'champion' ? 'rgba(250,204,21,.18)' : 'rgba(34,197,94,.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+  glow.addColorStop(0, kind === 'champion' ? 'rgba(250,204,21,.18)' : greenHex() + '29'); glow.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
   if (logo) ctx.drawImage(logo, W / 2 - 80, 70, 160, 160);
   ctx.fillStyle = '#eef3f9'; ctx.font = '700 44px Cairo, sans-serif';
   ctx.fillText('ADAM', W / 2, 290);
   const mid = H / 2;
   const badge = { tip: 'نصيحة', quote: 'اقتباس', stat: 'مجتمع ADAM', champion: 'بطل الأسبوع', photo: '' }[kind];
-  ctx.font = '700 46px Cairo, sans-serif'; ctx.fillStyle = kind === 'champion' ? '#facc15' : '#22c55e';
+  ctx.font = '700 46px Cairo, sans-serif'; ctx.fillStyle = kind === 'champion' ? '#facc15' : greenHex();
   if (badge) ctx.fillText(badge, W / 2, mid - 190);
   if (kind === 'stat' || kind === 'champion') {
     ctx.fillStyle = '#ffffff'; ctx.font = '700 150px Cairo, sans-serif';
@@ -1677,7 +1678,7 @@ async function studioDraw() {
     studioWrap(ctx, body, W / 2, mid - 40 + rows * 96 + 30, W - 160, 64, 6);
   }
   /* الفوتر */
-  ctx.fillStyle = '#22c55e';
+  ctx.fillStyle = greenHex();
   const fy = H - 170;
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(W / 2 - 330, fy, 660, 100, 50); else ctx.rect(W / 2 - 330, fy, 660, 100);

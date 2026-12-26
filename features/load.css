@@ -1,7 +1,7 @@
 /* حِمل التدريب */
 .ld-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .card .ld-scale .ld-rpe, .wd-card .ld-scale .ld-rpe { min-width: 0; min-height: 44px; margin: 0; padding: 0; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; font-weight: 700; }
-.card .ld-scale .ld-rpe[aria-pressed="true"], .wd-card .ld-scale .ld-rpe[aria-pressed="true"] { background: #2fd08a; border-color: #2fd08a; color: #04130b; }
+.card .ld-scale .ld-rpe[aria-pressed="true"], .wd-card .ld-scale .ld-rpe[aria-pressed="true"] { background: var(--adam-green); border-color: var(--adam-green); color: #04130b; }
 .ld-q { font-weight: 700; margin: 10px 0 8px; }
 .ld-word { margin: 8px 0; opacity: .8; font-size: .9em; }
 .ld-field { display: block; margin: 8px 0; }
@@ -9,7 +9,7 @@
 .ld-flag { font-weight: 700; margin: 6px 0; }
 .ld-flag.bad, .ld-reasons li.bad { color: #ff6b78; }
 .ld-flag.warn { color: #fbbf24; }
-.ld-flag.good { color: #2fd08a; }
+.ld-flag.good { color: var(--adam-green); }
 .ld-flag.info { opacity: .75; }
 .ld-note { margin-top: 10px; }
 .ld-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
@@ -18,5 +18,5 @@
 .wd-card { max-height: calc(100vh - 32px); overflow-y: auto; }
 #progress-load .pg-sum-stats { grid-template-columns: repeat(2, 1fr); }
 .card .ld-reasons li, .ld-reasons li { display: list-item; background: none; border: 0; border-radius: 0; padding: 1px 0; margin: 0; }
-.wd-card .ld-save { width: 100%; margin: 6px 0 0; padding: 12px; border: 1px solid #2fd08a; border-radius: 12px; background: transparent; color: #2fd08a; font: 700 15px/1.2 inherit; font-family: inherit; }
+.wd-card .ld-save { width: 100%; margin: 6px 0 0; padding: 12px; border: 1px solid var(--adam-green); border-radius: 12px; background: transparent; color: var(--adam-green); font: 700 15px/1.2 inherit; font-family: inherit; }
 .wd-card .ld-field input { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit; font-size: 16px; }

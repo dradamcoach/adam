@@ -3,10 +3,11 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initShareCard().
  */
-import { glyphImage } from './glyphs.js?v=1';
+import { glyphImage } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=1';
-import { ENG_RINGS } from './art.js?v=1';
+import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=2';
+import { ENG_RINGS } from './art.js?v=2';
+import { greenHex } from './green.js?v=1';
 
 let t, fill, engDaysWord, engToast, getLang, getClientName, getEngStats;
 
@@ -70,7 +71,7 @@ async function engDrawCard(kind) {
   bg.addColorStop(1, '#0f2a24');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1920);
-  [[180, 360, 420, 'rgba(34,197,94,.16)'], [900, 1500, 520, 'rgba(56,189,248,.12)'], [980, 260, 300, 'rgba(245,158,11,.10)']].forEach(function (g) {
+  [[180, 360, 420, greenHex() + '29'], [900, 1500, 520, 'rgba(56,189,248,.12)'], [980, 260, 300, 'rgba(245,158,11,.10)']].forEach(function (g) {
     const rg = ctx.createRadialGradient(g[0], g[1], 0, g[0], g[1], g[2]);
     rg.addColorStop(0, g[3]);
     rg.addColorStop(1, 'rgba(0,0,0,0)');
@@ -130,7 +131,7 @@ async function engDrawCard(kind) {
 
   /* الفوتر */
   engRoundRect(ctx, 150, 1640, 780, 150, 75);
-  ctx.fillStyle = '#22c55e';
+  ctx.fillStyle = greenHex();
   ctx.fill();
   ctx.fillStyle = '#06210f';
   ctx.font = '700 54px Cairo, sans-serif';

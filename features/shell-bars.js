@@ -5,13 +5,14 @@
  */
 import { doc, getDoc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { APPBAR_ITEMS } from './lists.js?v=1';
-import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=1';
+import { APPBAR_ITEMS } from './lists.js?v=2';
+import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=2';
+import { closeAdamPlusPanel } from './nav.js?v=1';
 
-let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
+let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getCurrentProviderData, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
 
 export function bindShellBars(deps) {
-  ({ renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport } = deps);
+  ({ renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getCurrentProviderData, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport } = deps);
 }
 
 let ADMIN_APPBAR_ITEMS;
@@ -200,7 +201,21 @@ export function iconSvg(key, cls) {
 
 /* ---------- الشريط السفلي ---------- */
 
+/* أيقونة التبويب: صورة أحمد المصممة كقناع، فتاخد لون التبويب (الأخضر من متغير واحد) */
+function barIcon(key) {
+  const icon = iconSvg(key, 'appbar-icon');
+  if (icon.tagName !== 'IMG') return icon;
+  const span = document.createElement('span');
+  span.className = 'appbar-icon icon-tint';
+  span.setAttribute('aria-hidden', 'true');
+  const url = 'url("' + icon.getAttribute('src') + '")';
+  span.style.webkitMaskImage = url;
+  span.style.maskImage = url;
+  return span;
+}
+
 export function goClientMode(mode) {
+  closeAdamPlusPanel(); // التبويب لازم يظهر حتى لو لوحة ADAM+ (البحث) مفتوحة فوق الشاشة
   const fromProgress = !progressScreen.classList.contains('hidden') && getProgressReturnScreen() === clientScreen;
   if (fromProgress && mode === 'progress') return;
   // بنعدّي على زراير الشريط القديم عشان كل التحميل المربوط بيها
@@ -232,7 +247,7 @@ export function renderAppbar() {
     btn.type = 'button';
     btn.className = 'appbar-btn';
     btn.setAttribute('data-mode', item.mode);
-    btn.appendChild(iconSvg(item.icon, 'appbar-icon'));
+    btn.appendChild(barIcon(item.icon));
     const label = document.createElement('span');
     label.className = 'appbar-label';
     label.textContent = t(item.labelKey);
@@ -313,12 +328,12 @@ export function renderRoleAppbar(role) {
     btn.className = 'appbar-btn';
     btn.setAttribute('data-role-item', item.key);
     btn.setAttribute('data-screen-id', item.screenId || '');
-    btn.appendChild(iconSvg(item.icon, 'appbar-icon'));
+    btn.appendChild(barIcon(item.icon));
     const label = document.createElement('span');
     label.className = 'appbar-label';
     label.textContent = item.label || t(item.labelKey);
     btn.appendChild(label);
-    btn.addEventListener('click', function () { item.go(); });
+    btn.addEventListener('click', function () { closeAdamPlusPanel(); item.go(); });
     getClientAppbar().appendChild(btn);
   });
 }
@@ -332,6 +347,130 @@ function paintRoleAppbar(screenId) {
   });
 }
 
+/* ---------- أي تبويب يضيء ---------- */
+
+/* شاشات بتتفتح من الشريط العلوي: مالهاش تبويب تحت، والأيقونة اللي فوق هي اللي بتضيء */
+const TOPBAR_SCREENS = {
+  'client-profile-screen': 'top-avatar', 'client-account-screen': 'top-avatar', 'subscription-screen': 'top-avatar',
+  'complaints-screen': 'top-avatar', 'provider-home-screen': 'top-avatar', 'provider-subscription-screen': 'top-avatar',
+  'chat-inbox-screen': 'top-team', 'chat-screen': 'top-team', 'team-view-screen': 'top-team', 'team-screen': 'top-team',
+  'notif-screen': 'notif-bell'
+};
+/* شاشات العميل اللي تبع قسم محدد. أي شاشة تانية بتفضل على القسم اللي العميل جه منه */
+const CLIENT_SCREEN_TAB = {
+  'injury-screen': 'rehab', 'food-screen': 'nutrition', 'supplements-screen': 'nutrition',
+  'library-screen': 'training', 'mylib-screen': 'training', 'progress-screen': 'progress'
+};
+const PROVIDER_SCREEN_TAB = {
+  'classes-screen': 'classes-screen', 'class-detail-screen': 'classes-screen',
+  'library-screen': 'library-screen', 'mylib-screen': 'library-screen', 'food-screen': 'library-screen',
+  'supplements-screen': 'library-screen', 'chat-inbox-screen': 'chat-inbox-screen', 'chat-screen': 'chat-inbox-screen',
+  'admin-panel-screen': 'admin-panel-screen'
+};
+
+function clientTab(screenId, isOwnProgress) {
+  if (isOwnProgress) return 'progress';
+  if (CLIENT_SCREEN_TAB[screenId]) return CLIENT_SCREEN_TAB[screenId];
+  if (screenId !== 'client-screen' && TOPBAR_SCREENS[screenId]) return 'none';
+  /* الحصص والمتجر وغيرها بتتفتح من مربعات الرئيسية */
+  const mode = getClientMode();
+  return APPBAR_ITEMS.some(function (i) { return i.mode === mode; }) ? mode : 'home';
+}
+
+function providerTab(screenId) {
+  if (PROVIDER_SCREEN_TAB[screenId]) return PROVIDER_SCREEN_TAB[screenId];
+  return TOPBAR_SCREENS[screenId] ? '' : 'clients-screen';
+}
+
+/* ============================================================
+   الشريط العلوي: الحساب، «فريقي»، البحث، الجرس، اللغة — نفسه في كل الشاشات
+   ============================================================ */
+let topRole = '';
+let topScreen = '';
+let brandWatch = null;
+
+export function syncTopbar(role, screenId) {
+  topRole = role || '';
+  topScreen = screenId || '';
+  /* المحادثة المفتوحة ليها رأس خاص بيها (اسم الطرف وزرار الرجوع) فمش بنحط فوقه شريط تاني */
+  const show = !!topRole && topRole !== 'company' && topScreen !== 'chat-screen';
+  document.body.classList.toggle('has-topbar', show);
+  document.body.classList.toggle('on-chat', !!topRole && topScreen === 'chat-screen');
+  placeRolePill(show);
+  if (!show) return;
+  const team = document.getElementById('top-team');
+  if (team) team.classList.toggle('hidden', topRole !== 'client');
+  const lit = TOPBAR_SCREENS[topScreen] || '';
+  ['top-avatar', 'top-team', 'notif-bell'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('on', id === lit);
+    if (id === lit) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+  paintTopbarAvatar();
+  paintTopbarBrand();
+}
+
+/* صورة حساب واحدة: صورة المستخدم لو رافعها، وإلا شخصية ADAM */
+export function paintTopbarAvatar() {
+  const btn = document.getElementById('top-avatar');
+  if (!btn || !topRole) return;
+  const data = (topRole === 'client' ? getClientRecord() : getCurrentProviderData()) || {};
+  const female = data.gender === 'female' || data.gender === 'f';
+  const fallback = female ? 'assets/v6/char-f-card.jpg' : 'assets/v6/adam-avatar.jpg';
+  const src = data.photo || fallback;
+  const img = btn.querySelector('img');
+  if (!img || img.getAttribute('src') === src) return;
+  img.onerror = function () { img.onerror = null; img.src = fallback; };
+  img.src = src;
+  img.classList.toggle('top-av-f', female && !data.photo);
+}
+
+/* براند المدرب بيغيّر العنوان الكبير (adam-brand.js)، فالشريط بياخد نفس الاسم والشعار */
+function paintTopbarBrand() {
+  const box = document.getElementById('top-brand');
+  const h1 = document.querySelector('body > h1');
+  if (!box || !h1) return;
+  const logo = document.getElementById('brand-logo');
+  const name = h1.textContent || 'ADAM';
+  const src = logo ? logo.getAttribute('src') : '';
+  if (box.dataset.name !== name || box.dataset.logo !== src) {
+    box.dataset.name = name;
+    box.dataset.logo = src;
+    box.textContent = '';
+    if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; box.appendChild(img); }
+    const b = document.createElement('b');
+    b.textContent = name;
+    box.appendChild(b);
+  }
+  if (!brandWatch) {
+    brandWatch = new MutationObserver(paintTopbarBrand);
+    brandWatch.observe(h1, { childList: true, characterData: true, subtree: true });
+    brandWatch.observe(document.body, { childList: true });
+  }
+}
+
+/* حبّة تبديل الدور (adam-role-pill.js) كانت ثابتة فوق الشمال: بتدخل جوه الشريط بدل ما تغطيه */
+function placeRolePill(inBar) {
+  const pill = document.getElementById('adam-role-pill');
+  const tools = document.querySelector('.site-tools');
+  if (!pill || !tools) return;
+  const wantBar = inBar && !(window.ADAM_COMPANY && window.ADAM_COMPANY.isOpen && window.ADAM_COMPANY.isOpen());
+  if (wantBar && pill.parentNode !== tools) tools.insertBefore(pill, document.getElementById('top-team'));
+  else if (!wantBar && pill.parentNode !== document.body) document.body.appendChild(pill);
+}
+
+/* أزرار الشريط العلوي (البحث بيشتغل لوحده من data-adam-open في adam-home.js) */
+function wireTopbar() {
+  const press = function (id, fn) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', function () { closeAdamPlusPanel(); fn(); });
+  };
+  const clickOld = function (id) { const b = document.getElementById(id); if (b) b.click(); };
+  press('top-avatar', function () { clickOld(topRole === 'client' ? 'open-client-profile-btn' : 'open-my-profile-btn'); });
+  press('top-team', function () { clickOld('open-chat-btn'); });
+}
+
 /* بيتنادى من showScreen بدل سطر الإخفاء القديم */
 export function syncAppbar(screen, isOwnProgress) {
   /* بالـ id مش بالمتغيّر: showScreen بتشتغل قبل ما تعريفات الشريط توصل (نفس سبب باقي الشاشات فوق) */
@@ -343,6 +482,7 @@ export function syncAppbar(screen, isOwnProgress) {
      appbarRole بتقرا clientEmail، وبتتنادى قبل ما بيانات العميل توصل، فكان
      الشريط بيختفي على شاشة العميل (باج ظهر على اللايف بعد رفعة v116). */
   if (!role && id === 'client-screen') role = 'client';
+  syncTopbar(role, id);
   if (!role) {
     bar.classList.add('hidden');
     document.body.classList.remove('has-appbar');
@@ -353,15 +493,9 @@ export function syncAppbar(screen, isOwnProgress) {
   bar.classList.remove('hidden');
   document.body.classList.add('has-appbar');
   if (role === 'client') {
-    paintAppbar(isOwnProgress ? 'progress' : getClientMode());
-    if (!isOwnProgress && id !== 'client-screen') {
-      bar.querySelectorAll('.appbar-btn').forEach(function (btn) {
-        btn.classList.remove('on');
-        btn.removeAttribute('aria-current');
-      });
-    }
+    paintAppbar(clientTab(id, isOwnProgress));
   } else {
-    paintRoleAppbar(id);
+    paintRoleAppbar(providerTab(id));
   }
   /* مساحة الشريط معروفة للعناصر العائمة (FAB، شريط التمرين المصغّر) عشان مفيش حاجة تغطيه */
   requestAnimationFrame(function () {
@@ -528,9 +662,12 @@ export function renderClientHome() {
   });
   /* شكل v6 (adam-home-look.js): التحية والصورة، مربعات الصور، رسمة آدم في الفراغ */
   try { if (window.adamHomeLook) window.adamHomeLook(); } catch (error) { console.warn('home-look:', error); }
+  /* بيانات العميل بتوصل بعد أول إظهار للشاشة */
+  paintTopbarAvatar();
 }
 
 export function runShellBars2() {
+wireTopbar();
 /* اللي يحتاجه adam-home-look.js من التطبيق — قراية بس، وكل فتح بيعدّي على نفس دوال التطبيق */
 window.__adamHomeApi = {
   ctx: function () {

@@ -4,8 +4,8 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initRewardsAdmin().
  */
 import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { glyph, glyphKey, REWARD_GLYPHS, renderGlyphPick } from './glyphs.js?v=1';
-import { REWARD_SEEDS } from './lists.js?v=1';
+import { glyph, glyphKey, REWARD_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
+import { REWARD_SEEDS } from './lists.js?v=2';
 
 let addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, notify, chalL, giveBonus;
 

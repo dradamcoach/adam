@@ -4,7 +4,8 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initLanding().
  */
 import { createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { specBackdrop, teamFigureSvg } from './art.js?v=1';
+import { specBackdrop, teamFigureSvg } from './art.js?v=2';
+import { greenHex } from './green.js?v=1';
 
 let auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor;
 
@@ -13,7 +14,7 @@ export function initLanding(deps) {
 
   HERO_SLIDES = [
     {
-      icon: 'training', key: 'training', pillar: 'training', color: '#22c55e', tagKey: 'role_coach',
+      icon: 'training', key: 'training', pillar: 'training', color: greenHex(), tagKey: 'role_coach',
       titleKey: 'hero_slide1_title', subKey: 'hero_slide1_sub',
       rowsKey: 'hero_slide1_rows', footKey: 'hero_slide1_foot', pct: 60
     },
@@ -44,7 +45,7 @@ export function initLanding(deps) {
     }
   ].filter(function (item) { return !IOS_APP || item.pillar !== 'medical'; });
   BAND_NODES = [
-    { key: 'training',  pillar: 'training',  color: '#22c55e', labelKey: 'role_coach',
+    { key: 'training',  pillar: 'training',  color: greenHex(), labelKey: 'role_coach',
       art: '<rect x="1" y="8" width="4" height="8" rx="2"/><rect x="19" y="8" width="4" height="8" rx="2"/>'
          + '<rect x="5.5" y="5" width="4.5" height="14" rx="2.2"/><rect x="14" y="5" width="4.5" height="14" rx="2.2"/>'
          + '<rect x="9" y="10.4" width="6" height="3.2" rx="1.6"/>' },
@@ -98,7 +99,7 @@ export function initLanding(deps) {
   wireReveal('lead-reveal-btn', 'welcome-lead-form');
   wireReveal('pa-reveal-btn', 'welcome-provider-apply-form');
   TEAM_FIGURES = [
-    { key: 'coach',     c1: '#22c55e', c2: '#15803d', labelKey: 'role_coach',     pillar: 'training', photo: 'assets/team/training.jpg' },
+    { key: 'coach',     c1: greenHex(), c2: 'var(--adam-green-dark)', labelKey: 'role_coach',     pillar: 'training', photo: 'assets/team/training.jpg' },
     { key: 'rehab',     c1: '#f97316', c2: '#c2410c', labelKey: 'role_rehab',     pillar: 'rehab', photo: 'assets/team/rehab.jpg' },
     { key: 'nutrition', c1: '#38bdf8', c2: '#0369a1', labelKey: 'role_nutrition', pillar: 'nutrition', photo: 'assets/team/nutrition.jpg' },
     { key: 'doctor',    c1: '#a78bfa', c2: '#6d28d9', labelKey: 'role_doctor',    pillar: 'medical', photo: 'assets/team/medical.jpg' },
@@ -500,7 +501,7 @@ function goToOrbit(index) {
  * كتعبير عن التخصصات. يعني نفس المكان بيترقّى لوحده.
  */
 const SPEC_COLORS = {
-  coach:           { c1: '#22c55e', c2: '#15803d', scene: 'coach' },
+  coach:           { c1: greenHex(), c2: 'var(--adam-green-dark)', scene: 'coach' },
   rehab:           { c1: '#f97316', c2: '#c2410c', scene: 'rehab' },
   physio:          { c1: '#fb923c', c2: '#9a3412', scene: 'rehab' },
   nutritionist:    { c1: '#38bdf8', c2: '#0369a1', scene: 'nutrition' },
