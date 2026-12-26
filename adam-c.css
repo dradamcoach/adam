@@ -1,0 +1,171 @@
+/*
+ * ADAM — تصميم C، المرحلة 2 (بيتحمّل آخر ملف).
+ *   1) الشاشة نفسها من غير «صندوق» حوالين المحتوى، والشريط السفلي ثابت بعرض الشاشة
+ *   2) الرئيسية: العنوان والتاريخ، الدوائر، بطاقة «تمرين اليوم»، السلسلة، و«كل الأدوات»
+ *   3) رأس أقسام العميل: زر الرجوع والعنوان في صف واحد
+ */
+
+/* ---------- 1) الإطار ---------- */
+body .card:not(#account-pause-dialog):not(.wa-card) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  width: min(100%, 520px);
+  max-width: 520px;
+  margin: 4px auto 16px;
+  padding: 4px 0;
+}
+
+body .appbar {
+  inset-inline: 0;
+  bottom: 0;
+  max-width: none;
+  margin: 0;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(8, 10, 11, .97);
+  box-shadow: none;
+}
+@media (min-width: 700px) {
+  body .appbar { max-width: 640px; margin-inline: auto; border-inline: 1px solid var(--line); border-radius: 18px 18px 0 0; }
+}
+body .appbar-btn { border-radius: 14px; }
+body .appbar-btn.on { background: transparent; box-shadow: none; }
+body .appbar-btn::before { top: -6px; }
+
+/* ---------- 2) الرئيسية ---------- */
+#client-home > .home-hello { order: 0; }
+#client-home > .home-hello .hv-big { margin: 0; font-size: 26px; line-height: 1.35; }
+#client-home > .home-hello .hv-small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+#adam-v2 > .av2-rings { order: 2; }
+#client-home > .home-cards { order: 3; }
+#client-home > .first4, #client-home > .push-compat, #client-home > .sq-home, #client-home > .eng-card, #client-home > .eng-recap { order: 4; }
+#client-home > .week-streak { order: 5; }
+#client-home > .heat-banner { order: 6; }
+#adam-v2 > .av2-more-btn { order: 7; }
+#adam-v2 > .av2-search, #adam-v2 > .am-tile-wrap { order: 8; }
+#adam-v2 > .av2-sec-tools, #adam-v2 > .av2-grid, #adam-v2 > .av2-more { order: 8; }
+#client-home > #hv-tiles, #client-home > .home-tiles, #client-home > .chal-row, #client-home > .soc-bar { order: 9; }
+#adam-v2 > .av2-sec-team { order: 10; }
+#client-home > .tip-card { order: 11; }
+#client-home > .axe { order: 13; }
+#client-home > .home-extra-links { order: 14; }
+#adam-v2 > .av2-fb { order: 15; }
+
+/* كل الأدوات: مطوية، وبزرار واحد تظهر كلها */
+#client-home:not(.tools-open) > #hv-tiles,
+#client-home:not(.tools-open) > .home-tiles,
+#client-home:not(.tools-open) > .chal-row,
+#client-home:not(.tools-open) > .soc-bar,
+#client-home:not(.tools-open) #adam-v2 > .av2-search,
+#client-home:not(.tools-open) #adam-v2 > .am-tile-wrap { display: none; }
+
+/* بطاقة «تمرين اليوم» */
+#client-home .home-cards > button.home-card.hc-train {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-areas: "photo text" "moves moves" "cta cta";
+  align-items: center;
+  gap: 10px 14px;
+  width: 100%;
+  padding: 14px;
+  text-align: start;
+  border-radius: 20px;
+}
+#client-home .home-card.hc-train > .home-card-icon,
+#client-home .home-card.hc-train > .home-card-sticker { display: none; }
+#client-home .home-card.hc-train:has(.home-card-photo) > .home-card-text { grid-area: text; align-items: flex-start; text-align: start; }
+#client-home .home-card.hc-train:not(:has(.home-card-photo)) { display: flex; }
+#client-home .home-card.hc-train .home-card-title { font-size: 17px; color: var(--ink); }
+#client-home .home-card.hc-train .home-card-value { font-size: 14px; }
+.home-card-photo { grid-area: photo; width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+.home-card-moves { grid-area: moves; display: flex; flex-direction: column; width: 100%; }
+.home-card-move {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.home-card-move > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-card-move > span:last-child { flex: none; color: var(--muted); font-size: 12.5px; }
+.home-card-cta {
+  grid-area: cta;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  background: var(--adam-green);
+  color: var(--adam-on-green, #04130a);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ---------- 3) رأس أقسام العميل ---------- */
+#client-screen .sec-title {
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 44px;
+  text-align: start;
+}
+#client-screen .sec-title ~ * { clear: both; }
+html[dir="rtl"] #client-screen [id^="client-"] > .cp-back-link { float: right; margin: 0 0 14px 12px; }
+html[dir="ltr"] #client-screen [id^="client-"] > .cp-back-link { float: left; margin: 0 12px 14px 0; }
+html[dir="rtl"] #client-screen [id^="client-"] > .own-link { float: left; }
+html[dir="ltr"] #client-screen [id^="client-"] > .own-link { float: right; }
+#client-screen [id^="client-"] > .own-link { width: auto; margin: 4px 0 14px; }
+#client-home .home-cards > button.home-card.hc-food { grid-column: 1 / -1; }
+
+/* ---------- 4) التمرين: بطاقات أقصر ---------- */
+#client-training li.exc-card { padding-block: 12px; margin-bottom: 8px; }
+#client-training li.exc-card ~ li.exc-card .beads-note:not(.all-done) { display: none; }
+#client-home #adam-v2 > .am-tile-wrap.am-tile-top { order: 8; }
+
+/* في الإنجليزي «My team» أطول: الأيقونة تكفي عشان اسم ADAM مايتقصّش */
+@media (max-width: 429px) {
+  html[dir="ltr"] body.has-topbar .site-tools button.top-team { width: 44px; padding: 0; }
+  html[dir="ltr"] body.has-topbar .site-tools .top-team span { display: none; }
+}
+
+/* ---------- 5) باقي الشاشات: زر الرجوع والعنوان في صف واحد ---------- */
+html[dir="rtl"] body .card:not(.wa-card) > .nav-back:has(+ h2) { float: right; margin: 0 0 14px 12px; }
+html[dir="ltr"] body .card:not(.wa-card) > .nav-back:has(+ h2) { float: left; margin: 0 12px 14px 0; }
+body .card:not(.wa-card) > .nav-back + h2 { min-height: 44px; margin: 0 0 14px; line-height: 44px; font-size: 24px; text-align: start; }
+body .card:not(.wa-card) > .nav-back + h2 ~ * { clear: both; }
+
+/* ---------- 6) وضع التمرين ---------- */
+body .focus { background: radial-gradient(120% 50% at 50% 0%, rgba(var(--adam-green-rgb), .08), transparent 70%), var(--bg); }
+.focus-set-done {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 14px 0 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--adam-green);
+  color: var(--adam-on-green, #04130a);
+  font-family: Cairo, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.beads-wrap:not(:has(button.bead:not(.on))) .focus-set-done { display: none; }
+body #client-appbar.appbar { inset-inline: 0; }
+
+/* ---------- 7) الدخول والتسجيل: اسم ADAM مرة واحدة ---------- */
+body:has(#login-screen:not(.hidden)) > h1,
+body:has(#signup-screen:not(.hidden)) > h1,
+body:has(#onboarding-screen:not(.hidden)) > h1 { display: none; }

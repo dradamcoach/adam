@@ -8,6 +8,9 @@ import { COACH_EMAIL } from '../firebase-config.js';
 import { APPBAR_ITEMS } from './lists.js?v=2';
 import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=2';
 import { closeAdamPlusPanel } from './nav.js?v=1';
+import { SECTION_KEYS } from './shapes.js?v=1';
+import { daySessions } from './auth-account.js?v=1';
+import { exerciseDisplayName } from './media-preview.js?v=1';
 
 let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getCurrentProviderData, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
 
@@ -555,6 +558,51 @@ export function homeCard(icon, title, value, note, onClick, tint, sticker) {
   return box;
 }
 
+/*
+ * تصميم C: «تمرين اليوم» بطاقة كبيرة في الرئيسية: صورة، أول التمارين، وزر البدء.
+ * البطاقة نفسها زرار واحد بيفتح شاشة التمرين، والإضافات للعرض بس.
+ */
+function dressTrainCard(card, day) {
+  const record = getClientRecord() || {};
+  const female = record.gender === 'female' || record.gender === 'f';
+  const photo = document.createElement('img');
+  photo.className = 'home-card-photo';
+  photo.alt = '';
+  photo.decoding = 'async';
+  photo.src = female ? 'assets/v6/char-f-card.jpg' : 'assets/v6/sp/weightlifting.jpg';
+  card.appendChild(photo);
+
+  const main = [];
+  const other = [];
+  daySessions(day).forEach(function (session) {
+    SECTION_KEYS.forEach(function (key) {
+      ((session.sections && session.sections[key]) || []).forEach(function (exercise) {
+        (key === 'main' ? main : other).push(exercise);
+      });
+    });
+  });
+  const all = main.concat(other);
+  const list = document.createElement('span');
+  list.className = 'home-card-moves';
+  all.slice(0, 4).forEach(function (exercise) {
+    const row = document.createElement('span');
+    row.className = 'home-card-move';
+    const name = document.createElement('span');
+    name.textContent = exerciseDisplayName(exercise);
+    const dose = document.createElement('span');
+    dose.dir = 'ltr';
+    dose.textContent = [exercise.sets, exercise.reps].filter(Boolean).join(' × ');
+    row.append(name, dose);
+    list.appendChild(row);
+  });
+  if (list.childElementCount) card.appendChild(list);
+
+  const cta = document.createElement('span');
+  cta.className = 'home-card-cta';
+  cta.textContent = t('start_session_btn');
+  card.appendChild(cta);
+}
+
 function renderHomeSummary() {
   if (!getHomeCards()) return;
 
@@ -572,7 +620,7 @@ function renderHomeSummary() {
     const done = Object.keys(getSetsDoneToday() || {}).reduce(function (sum, key) {
       return sum + (Number(getSetsDoneToday()[key]) || 0);
     }, 0);
-    getHomeCards().appendChild(homeCard(
+    const trainCard = homeCard(
       'training',
       t('home_today_training'),
       fill('home_sets_of', { done: done, total: sets }),
@@ -580,7 +628,9 @@ function renderHomeSummary() {
       function () { goClientMode('training'); },
       'train',
       done >= sets ? 'done' : (done > 0 ? 'fire' : 'train')
-    ));
+    );
+    dressTrainCard(trainCard, day);
+    getHomeCards().appendChild(trainCard);
   } else {
     getHomeCards().appendChild(homeCard(
       'training', t('home_today_training'), t('home_rest_day'), '',

@@ -25,7 +25,7 @@ const TOURS = {
     { key: 'c_food', sel: '.appbar-btn[data-mode="nutrition"]' },
     { key: 'c_friends', sel: '#soc-bar' },
     { key: 'c_chal', sel: '#chal-row' },
-    { key: 'c_tiles', sel: '#home-tiles' },
+    { key: 'c_tiles', sel: '#adam-v2 .av2-more-btn' },
     { key: 'c_bell', sel: '#notif-bell' },
     { key: 'c_done' }
   ],

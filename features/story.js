@@ -5,7 +5,7 @@
  */
 
 import { specialtyName, specialtyIconSvg } from '../providers.js';
-import { tourVisible } from './tour.js?v=1';
+import { tourVisible } from './tour.js?v=2';
 import { glyph } from './glyphs.js?v=2';
 
 let t, getLang, getProviderEmail, getClientEmail;

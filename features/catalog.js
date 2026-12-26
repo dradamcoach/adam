@@ -569,6 +569,8 @@ ctabConsult = document.getElementById('ctab-consult');
 }
 
 /* رجوع عادي (زي باقي الشاشات) فوق كل قسم من أقسام العميل */
+const SECTION_TITLES = { 'client-training': 'sec_training', 'client-nutrition': 'sec_nutrition', 'client-rehab': 'sec_rehab' };
+
 export function ensureClientBackBars() {
   const old = document.getElementById('client-back-fab');
   if (old) old.remove();
@@ -585,6 +587,17 @@ export function ensureClientBackBars() {
       panel.insertBefore(bar, panel.firstChild);
     }
     bar.textContent = '\u2039 ' + t('back_generic');
+    /* تصميم C: عنوان القسم جنب زر الرجوع */
+    const titleKey = SECTION_TITLES[id];
+    if (!titleKey) return;
+    let title = panel.querySelector(':scope > .sec-title');
+    if (!title) {
+      title = document.createElement('h2');
+      title.className = 'sec-title';
+      const own = panel.querySelector(':scope > .own-link');
+      panel.insertBefore(title, (own || bar).nextSibling);
+    }
+    title.textContent = t(titleKey);
   });
 }
 

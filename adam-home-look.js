@@ -67,11 +67,14 @@
       av.appendChild(im2);
     }
     av.addEventListener('click', function () { var b = document.getElementById('open-client-profile-btn'); if (b) b.click(); });
+    /* تصميم C: العنوان الكبير، وتحته تاريخ النهارده (بتوقيت الجهاز) */
     var txt = el('div', 'hv-txt');
-    txt.appendChild(el('span', 'hv-small', small));
     var big = el('h2', 'hv-big', (h >= 4 && h < 17 ? L('start', lang) : L('go', lang)) + ' ');
     big.appendChild(el('b', '', first));
     txt.appendChild(big);
+    var when = '';
+    try { when = new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { when = small; }
+    txt.appendChild(el('span', 'hv-small', when));
     host.append(av, txt);
   }
 

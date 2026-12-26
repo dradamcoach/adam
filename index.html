@@ -57,17 +57,18 @@
   <link rel="stylesheet" href="adam-consent.css?v=2">
   <link rel="stylesheet" href="features/load.css?v=2">
   <link rel="stylesheet" href="adam-frame.css?v=1">
+  <link rel="stylesheet" href="adam-c.css?v=1">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=156">
-  <link rel="modulepreload" href="i18n/ar.js?v=8">
-  <link rel="modulepreload" href="i18n/en.js?v=4">
+  <link rel="modulepreload" href="app.js?v=157">
+  <link rel="modulepreload" href="i18n/ar.js?v=9">
+  <link rel="modulepreload" href="i18n/en.js?v=5">
   <link rel="modulepreload" href="i18n/body-terms.js?v=1">
   <link rel="modulepreload" href="features/drive.js?v=1">
-  <link rel="modulepreload" href="features/tour.js?v=1">
+  <link rel="modulepreload" href="features/tour.js?v=2">
   <link rel="modulepreload" href="features/glyphs.js?v=2">
-  <link rel="modulepreload" href="features/story.js?v=2">
+  <link rel="modulepreload" href="features/story.js?v=3">
   <link rel="modulepreload" href="features/rest-timer.js?v=1">
   <link rel="modulepreload" href="features/shapes.js?v=1">
   <link rel="modulepreload" href="features/lists.js?v=2">
@@ -100,10 +101,10 @@
   <link rel="modulepreload" href="features/media-preview.js?v=1">
   <link rel="modulepreload" href="features/coach-program.js?v=2">
   <link rel="modulepreload" href="features/templates.js?v=1">
-  <link rel="modulepreload" href="features/catalog.js?v=2">
-  <link rel="modulepreload" href="features/shell-bars.js?v=2">
+  <link rel="modulepreload" href="features/catalog.js?v=3">
+  <link rel="modulepreload" href="features/shell-bars.js?v=3">
   <link rel="modulepreload" href="features/squads.js?v=2">
-  <link rel="modulepreload" href="features/client-home.js?v=2">
+  <link rel="modulepreload" href="features/client-home.js?v=3">
   <link rel="modulepreload" href="features/workout-tools.js?v=1">
   <link rel="modulepreload" href="features/rehab-nutrition.js?v=1">
   <link rel="modulepreload" href="features/client-nutrition.js?v=2">
@@ -2942,6 +2943,7 @@
       <div class="beads-wrap">
         <div class="beads beads-lg" id="focus-beads"></div>
         <div class="beads-note" id="focus-beads-note"></div>
+        <button type="button" class="focus-set-done" id="focus-set-done" data-t="focus_set_done">أنهيت المجموعة</button>
       </div>
       <div class="focus-rest hidden" id="focus-rest" aria-live="polite"></div>
       <div class="focus-after hidden" id="focus-after"></div>
@@ -3005,7 +3007,7 @@
     </div>
   </div>
 
-  <script src="adam-home-look.js?v=3" defer></script>
+  <script src="adam-home-look.js?v=4" defer></script>
   <script src="adam-musclemap.js?v=1" defer></script>
   <script src="adam-photo-icons.js?v=1" defer></script>
   <!-- ADAM_DOCK بيتعرّف بدري: أي register قبل ما adam-edge-dock.js يوصل بيتحفظ ويتنفّذ -->
@@ -3018,7 +3020,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=156"></script>
+  <script type="module" src="app.js?v=157"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

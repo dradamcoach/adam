@@ -1352,6 +1352,11 @@ document.getElementById('focus-close').addEventListener('click', closeFocus);
 }
 
 export function runClientHome4() {
+/* تصميم C: زر واحد كبير يعلّم المجموعة التالية (نفس ضغطة الدائرة) */
+document.getElementById('focus-set-done').addEventListener('click', function () {
+  const next = document.querySelector('#focus-beads button.bead:not(.on)');
+  if (next) next.click();
+});
 document.getElementById('focus-log-toggle').addEventListener('click', function () {
   const box = document.getElementById('focus-log-box');
   const open = box.classList.toggle('hidden');
