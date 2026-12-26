@@ -516,19 +516,26 @@ export function renderFuelCard(box, totals, targets, planned) {
   }
   center.appendChild(unit);
 
-  if (logging && kcalTarget) {
-    const line = document.createElement('div');
-    line.className = 'fuel-line';
-    line.textContent = fill('fuel_summary', {
-      a: kcal.toLocaleString(),
-      b: Math.round(planned.kcal).toLocaleString(),
-      c: kcalTarget.toLocaleString()
-    });
-    center.appendChild(line);
-  }
-
   wrap.appendChild(center);
-  box.appendChild(wrap);
+  const top = document.createElement('div');
+  top.className = 'fuel-top';
+  top.appendChild(wrap);
+  /* تصميم C: «أكلت / الخطة / الهدف» سطور جنب الدائرة بدل سطر صغير جواها */
+  if (logging && kcalTarget) {
+    const rows = document.createElement('dl');
+    rows.className = 'fuel-rows';
+    [['fuel_eaten', kcal], ['fuel_planned', Math.round(planned.kcal)], ['fuel_goal', kcalTarget]].forEach(function (pair) {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt');
+      dt.textContent = t(pair[0]);
+      const dd = document.createElement('dd');
+      dd.textContent = pair[1].toLocaleString();
+      row.append(dt, dd);
+      rows.appendChild(row);
+    });
+    top.appendChild(rows);
+  }
+  box.appendChild(top);
 
   const bars = document.createElement('div');
   bars.className = 'fuel-macros';

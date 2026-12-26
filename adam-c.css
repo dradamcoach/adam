@@ -169,3 +169,31 @@ body #client-appbar.appbar { inset-inline: 0; }
 body:has(#login-screen:not(.hidden)) > h1,
 body:has(#signup-screen:not(.hidden)) > h1,
 body:has(#onboarding-screen:not(.hidden)) > h1 { display: none; }
+
+/* ---------- 8) التغذية ---------- */
+.fuel-top { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
+.fuel-top .fuel-arc-wrap { flex: none; width: 128px; height: 128px; margin: 0; }
+.fuel-top .fuel-arc { width: 128px; height: 128px; }
+.fuel-top .fuel-kcal { font-size: 27px; }
+.fuel-rows { flex: 1 1 auto; min-width: 0; margin: 0; }
+.fuel-rows > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fuel-rows > div:last-child { border-bottom: 0; }
+.fuel-rows dt { font-size: 13px; color: var(--muted); }
+.fuel-rows dd { margin: 0; font-size: 15px; font-weight: 800; }
+#cnut-fuel.fuel-card { background: var(--field); }
+#cnut-fuel .fuel-macros { flex-direction: row; gap: 12px; }
+#cnut-fuel .fuel-macro { flex: 1 1 0; min-width: 0; }
+#cnut-fuel .fm-head { flex-direction: column; align-items: flex-start; gap: 0; }
+#cnut-fuel .fm-num { font-size: 11px; white-space: nowrap; }
+
+/* وجبات اليوم في بطاقة واحدة */
+#cnut-meals:not(:empty) { background: var(--field); border: 1px solid var(--line); border-radius: 18px; padding: 2px 14px; margin-bottom: 14px; }
+#cnut-meals .meal-block { background: transparent; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 13px 0; }
+#cnut-meals .meal-block:last-child { border-bottom: 0; }
+
+/* شاشات ضيقة: العنوان مايتكسرش حرف حرف جنب زر «صمّم خطتك» */
+#client-screen .sec-title { overflow-wrap: normal; word-break: keep-all; }
+@media (max-width: 429px) {
+  #client-screen .sec-title { font-size: 21px; }
+  #client-screen [id^="client-"] > .own-link { max-width: 42%; padding: 6px 10px; font-size: 12px; line-height: 1.35; white-space: normal; }
+}
