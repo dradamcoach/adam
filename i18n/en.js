@@ -649,6 +649,7 @@ export const EN = {
     welcome_medical_step_4: 'You continue tracking with your team in the app',
     cc_idle: 'No activity',
     no_specialty: 'No specialty set',
+    foodai_on_label: 'Enable calorie estimate from plate photos',
     ai_on_label: 'Turn on the AI assistant in chat',
     ai_on_hint: 'It uses the same URL above. Before turning it on, add GEMINI_KEY and FIREBASE_API_KEY to Script properties inside Apps Script — the setup file explains how.',
     settings_migrated: 'Settings moved to their new home — the assistant and welcome mail are working again',

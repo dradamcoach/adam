@@ -650,6 +650,7 @@ export const AR = {
     welcome_medical_step_4: 'تكمل متابعتك مع فريقك من داخل التطبيق',
     cc_idle: 'لا يوجد نشاط',
     no_specialty: 'دون تخصص',
+    foodai_on_label: 'فعّل تقدير السعرات من صورة الطبق',
     ai_on_label: 'فعّل المساعد الذكي في المحادثة',
     ai_on_hint: 'يستخدم الرابط نفسه بالأعلى. قبل تفعيله يجب أن تضع GEMINI_KEY و FIREBASE_API_KEY في Script properties داخل Apps Script — الشرح في ملف الإعداد.',
     settings_migrated: 'نُقلت الإعدادات إلى المكان الجديد — المساعد الذكي والترحيب يعملان مرة أخرى',

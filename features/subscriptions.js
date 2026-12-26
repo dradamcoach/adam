@@ -582,6 +582,7 @@ export async function loadAdminPanel() {
   document.getElementById('settings-welcome-secret').value = await fetchWelcomeSecret();
   document.getElementById('settings-welcome-on').checked = !!(getWelcomeSettings() && getWelcomeSettings().enabled);
   document.getElementById('settings-ai-on').checked = !!(getWelcomeSettings() && getWelcomeSettings().aiEnabled);
+  document.getElementById('settings-foodai-on').checked = !!(getWelcomeSettings() && getWelcomeSettings().foodAiEnabled);
   document.getElementById('settings-push-on').checked = !!(getWelcomeSettings() && getWelcomeSettings().pushEnabled);
   document.getElementById('settings-vapid').value = (getWelcomeSettings() && getWelcomeSettings().vapidKey) || '';
   const welcomeMsg = document.getElementById('welcome-mail-message');

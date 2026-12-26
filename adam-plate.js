@@ -21,6 +21,16 @@ const TX = {
     card_title: 'صورة طبقك',
     card_hint: 'صوّر طبقك قبل الأكل، وسيراجع مدربك الكميات ويؤكّدها، ثم تُضاف إلى أكل اليوم.',
     take: 'صوّر طبقك',
+    est: 'قدّر السعرات من الصورة',
+    est_privacy: 'تُرسل الصورة إلى خدمة ذكاء اصطناعي من Google للتقدير. الأرقام تقديرية وليست دقيقة.',
+    est_loading: 'جارٍ التقدير...',
+    est_title: 'طبقك',
+    est_sub: 'تقدير مبدئي من الصورة',
+    est_none: 'لم نتعرّف على طعام في الصورة. صوّر الطبق من أعلى في ضوء جيد.',
+    est_limit: 'وصلت إلى حد التقدير اليومي. أرسل الصورة إلى مدربك.',
+    est_fail: 'تعذّر التقدير الآن. أرسل الصورة إلى مدربك.',
+    est_add: 'أضف إلى أكل اليوم',
+    est_added: 'أُضيف إلى أكل اليوم',
     send_title: 'أرسل صورة الطبق',
     meal: 'الوجبة',
     note: 'ملاحظة لمدربك (اختيارية)',
@@ -71,6 +81,16 @@ const TX = {
     card_title: 'Photo of your plate',
     card_hint: 'Take a photo of your plate before you eat. Your coach checks the portions and confirms them, then they are added to today\'s food.',
     take: 'Photograph your plate',
+    est: 'Estimate calories from the photo',
+    est_privacy: 'The photo is sent to a Google AI service for the estimate. Numbers are approximate.',
+    est_loading: 'Estimating...',
+    est_title: 'Your plate',
+    est_sub: 'Rough estimate from the photo',
+    est_none: 'No food found in the photo. Take it from above in good light.',
+    est_limit: 'Daily estimate limit reached. Send the photo to your coach.',
+    est_fail: 'Could not estimate now. Send the photo to your coach.',
+    est_add: 'Add to today\'s food',
+    est_added: 'Added to today\'s food',
     send_title: 'Send your plate photo',
     meal: 'Meal',
     note: 'Note for your coach (optional)',
@@ -329,6 +349,7 @@ function openSend(file) {
     body.querySelector('[data-ap="meal"]').value = h.guessMeal();
     const btn = body.querySelector('[data-ap="send"]');
     const msg = body.querySelector('[data-ap="msg"]');
+    offerEstimate(body, btn, photo);
     btn.addEventListener('click', async function () {
       btn.disabled = true;
       msg.className = 'apl-msg';
@@ -349,6 +370,83 @@ function openSend(file) {
     });
   }).catch(function () {
     body.innerHTML = '<p class="apl-msg err">' + esc(T('bad_image')) + '</p>';
+  });
+}
+
+/* تقدير من الصورة (شاشة 105): يظهر بس لو المالك فعّله */
+async function offerEstimate(body, sendBtn, photo) {
+  const ai = window.adamFoodAi;
+  let on = false;
+  try { on = !!ai && await ai.enabled(); } catch (e) { on = false; }
+  if (!on || !sendBtn.isConnected) return;
+  const est = document.createElement('button');
+  est.type = 'button';
+  est.className = 'apl-btn pri';
+  est.setAttribute('data-ap', 'est');
+  est.textContent = T('est');
+  const note = document.createElement('p');
+  note.className = 'apl-msg';
+  note.textContent = T('est_privacy');
+  sendBtn.before(est, note);
+  sendBtn.classList.remove('pri');
+  est.addEventListener('click', async function () {
+    const meal = body.querySelector('[data-ap="meal"]').value;
+    est.disabled = true;
+    note.textContent = T('est_loading');
+    let res = null;
+    try { res = await ai.estimate(photo); } catch (e) { res = null; }
+    if (!est.isConnected) return;
+    est.disabled = false;
+    if (!res || !res.ok) { note.className = 'apl-msg err'; note.textContent = T(res && /limit/.test(res.error || '') ? 'est_limit' : 'est_fail'); return; }
+    const rows = (Array.isArray(res.items) ? res.items : []).map(function (it) {
+      return { name: String(it.name || '').slice(0, 80), grams: Math.min(2000, num(it.grams)), c100: num(it.c100), p100: num(it.p100), cb100: num(it.cb100), f100: num(it.f100) };
+    }).filter(function (it) { return it.name && it.grams > 0; });
+    if (!rows.length) { note.className = 'apl-msg err'; note.textContent = T('est_none'); return; }
+    showEstimate(photo, meal, rows);
+  });
+}
+
+function showEstimate(photo, meal, rows) {
+  const h = H();
+  const body = shell(T('est_title'),
+    '<p class="apl-msg">' + esc(T('est_sub')) + '</p>' +
+    '<img class="apl-photo" alt="" src="' + esc(photo) + '">' +
+    '<div data-ap="sum"></div><div data-ap="rows"></div>' +
+    '<button type="button" class="apl-btn pri" data-ap="add">' + esc(T('est_add')) + '</button>' +
+    '<p class="apl-msg" data-ap="msg"></p>');
+  const sum = body.querySelector('[data-ap="sum"]');
+  const list = body.querySelector('[data-ap="rows"]');
+  function total() { sum.innerHTML = macroGrid(h.totals(rows)); }
+  function paint() {
+    list.innerHTML = '';
+    rows.forEach(function (it, i) {
+      const row = document.createElement('div');
+      row.className = 'apl-row';
+      row.innerHTML = '<span class="apl-n">' + esc(it.name) + '</span><input type="number" inputmode="numeric" min="1" max="2000" aria-label="' + esc(it.name + ' · ' + T('g')) + '"><span>' + esc(T('g')) + '</span><button type="button" aria-label="' + esc(T('remove')) + '">×</button>';
+      const inp = row.querySelector('input');
+      inp.value = Math.round(it.grams);
+      inp.addEventListener('input', function () { it.grams = Math.max(0, Math.min(2000, num(inp.value))); total(); });
+      row.querySelector('button').addEventListener('click', function () { rows.splice(i, 1); paint(); total(); add.disabled = !rows.length; });
+      list.appendChild(row);
+    });
+  }
+  const add = body.querySelector('[data-ap="add"]');
+  const msg = body.querySelector('[data-ap="msg"]');
+  paint();
+  total();
+  add.addEventListener('click', async function () {
+    add.disabled = true;
+    const items = rows.filter(function (it) { return it.grams > 0; });
+    try {
+      await h.addToLog([{ id: 'ai_' + Date.now(), status: 'confirmed', meal: meal, day: h.today(), items: items, reviewedAt: Date.now() }]);
+      msg.className = 'apl-msg ok';
+      msg.textContent = T('est_added');
+      setTimeout(close, 900);
+    } catch (e) {
+      add.disabled = false;
+      msg.className = 'apl-msg err';
+      msg.textContent = T('failed');
+    }
   });
 }
 
