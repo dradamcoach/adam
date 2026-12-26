@@ -7,6 +7,8 @@ import { doc, getDoc, deleteField, collection, getDocs } from 'https://www.gstat
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
+import { paymentResult } from './checkout.js?v=1';
+
 let loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
 
 export function bindSubscriptions(deps) {
@@ -111,18 +113,25 @@ export async function loadSubscriptionScreen() {
 
     const pending = data.pendingPayment;
     if (pending && pending.status === 'submitted') {
-      const note = document.createElement('p');
-      note.className = 'message';
-      note.textContent = t('pending_payment_note');
-      subscriptionPaymentArea.appendChild(note);
+      paymentResult(subscriptionPaymentArea, 'pending', pending, t, function () { showScreen(clientScreen); });
       subscriptionMessage.textContent = '';
       return;
     }
-
+    /* رفض: نعرض شاشة «تعذّر الدفع» وزرار «جرّب مرة أخرى» يفتح الباقات */
     if (pending && pending.status === 'rejected') {
-      const note = document.createElement('p');
-      setStatusMessage(note, t('payment_rejected_note'), 'warning');
-      subscriptionPaymentArea.appendChild(note);
+      paymentResult(subscriptionPaymentArea, 'fail', pending, t, async function () {
+        subscriptionPaymentArea.innerHTML = '';
+        await fetchPlans();
+        await fetchPaymentSettings();
+        const box = document.createElement('div');
+        subscriptionPaymentArea.appendChild(box);
+        renderPlansInto(box, true, readClientEmail(), loadSubscriptionScreen);
+      });
+      subscriptionMessage.textContent = '';
+      return;
+    }
+    if (pending && pending.status === 'approved' && accessOverrideActive(data)) {
+      paymentResult(subscriptionPaymentArea, 'ok', pending, t, null);
     }
 
     await fetchPlans();
@@ -206,18 +215,12 @@ async function loadProviderSubscriptionScreen() {
 
     const pending = data.pendingPayment;
     if (pending && pending.status === 'submitted') {
-      const note = document.createElement('p');
-      note.className = 'message';
-      note.textContent = t('pending_payment_note');
-      providerSubscriptionPaymentArea.appendChild(note);
+      paymentResult(providerSubscriptionPaymentArea, 'pending', pending, t, function () { showScreen(clientsScreen); });
       providerSubscriptionMessage.textContent = '';
       return;
     }
-
     if (pending && pending.status === 'rejected') {
-      const note = document.createElement('p');
-      setStatusMessage(note, t('payment_rejected_note'), 'warning');
-      providerSubscriptionPaymentArea.appendChild(note);
+      paymentResult(providerSubscriptionPaymentArea, 'fail', pending, t, null);
     }
 
     await fetchProviderPlans(readCurrentProviderSpecialty());

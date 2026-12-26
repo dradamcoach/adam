@@ -9,6 +9,8 @@ import { CYCLE_PHASES, CYCLE_RED_FLAGS } from '../health-conditions.js?v=3';
 import { intakeBits } from '../client-intake.js?v=5';
 import { SOURCE_ICONS, starIconSvg } from './art.js?v=2';
 
+import { openCheckout } from './checkout.js?v=1';
+
 let getDocsCached, setDoc, addDoc, auth, db, t, fill, setStatusMessage, days, problemText, clientScheduleForDay, scheduleSessionText, iconSvg, sleepHoursName, sleepBlocksName, sleepQualityName, trainingDaysName, mealsPerDayName, goalName, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, healthIconEl, cycleDayOf, cyclePhaseOf, cycleActive, sourceName, readLang, getCoachPreviewOn, getCoachBasics, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, readCurrentClientName, getSLEEP_QUALITY_ICONS, getClientHealth, getObConditions, getObPregnant, getObPostpartum, getObCycleTrack, getCoachHealth, getCoachBasicsData, readAllProviderReviews, getPaymentSettings;
 
 export function bindCoachCard(deps) {
@@ -606,8 +608,7 @@ async function submitPaymentRequest(plan, method, reference, noteText, messageEl
   }
 }
 
-function buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn) {
-  const doSubmit = submitFn || submitPaymentRequest;
+function buildPlanCard(plan, allowSubmit, onChoose) {
   const card = document.createElement('div');
   card.className = 'plan-card';
 
@@ -662,51 +663,7 @@ function buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn) {
     chooseBtn.className = 'secondary';
     chooseBtn.textContent = t('choose_plan_btn');
     card.appendChild(chooseBtn);
-
-    const form = document.createElement('div');
-    form.className = 'plan-pay-form hidden';
-
-    const methodSelect = document.createElement('select');
-    [
-      ['vodafone_cash', 'payment_method_vodafone'],
-      ['instapay', 'payment_method_instapay']
-    ].forEach(function (pair) {
-      const option = document.createElement('option');
-      option.value = pair[0];
-      option.textContent = t(pair[1]);
-      methodSelect.appendChild(option);
-    });
-    form.appendChild(methodSelect);
-
-    const referenceInput = document.createElement('input');
-    referenceInput.type = 'text';
-    referenceInput.placeholder = t('payment_reference_ph');
-    form.appendChild(referenceInput);
-
-    const noteInput = document.createElement('textarea');
-    noteInput.rows = 2;
-    noteInput.placeholder = t('payment_note_ph');
-    form.appendChild(noteInput);
-
-    const submitBtn = document.createElement('button');
-    submitBtn.type = 'button';
-    submitBtn.textContent = t('submit_payment_btn');
-    form.appendChild(submitBtn);
-
-    const formMessage = document.createElement('p');
-    formMessage.className = 'message';
-    form.appendChild(formMessage);
-
-    chooseBtn.addEventListener('click', function () {
-      form.classList.toggle('hidden');
-    });
-
-    submitBtn.addEventListener('click', async function () {
-      const ok = await doSubmit(plan, methodSelect.value, referenceInput.value, noteInput.value, formMessage, targetEmail);
-      if (ok && typeof onSubmitted === 'function') onSubmitted();
-    });
-
-    card.appendChild(form);
+    chooseBtn.addEventListener('click', onChoose);
   }
 
   return card;
@@ -715,14 +672,6 @@ function buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn) {
 export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted, plansList, submitFn, emptyTextKey) {
   container.innerHTML = '';
   const plans = plansList || cachedPlans;
-
-  if (allowSubmit) {
-    const lines = paymentInstructionLines();
-    const info = document.createElement('p');
-    info.className = 'or';
-    info.textContent = lines.length ? (t('payment_settings_note') + ' — ' + lines.join(' / ')) : t('no_payment_settings');
-    container.appendChild(info);
-  }
 
   if (!plans.length) {
     if (emptyTextKey) {
@@ -737,7 +686,22 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
   const grid = document.createElement('div');
   grid.className = 'plans-grid';
   plans.forEach(function (plan) {
-    grid.appendChild(buildPlanCard(plan, allowSubmit, targetEmail, onSubmitted, submitFn));
+    grid.appendChild(buildPlanCard(plan, allowSubmit, function () {
+      const doSubmit = submitFn || submitPaymentRequest;
+      const pay = getPaymentSettings() || {};
+      openCheckout(container, {
+        name: planName(plan),
+        duration: t('plan_duration_opt_' + planDurationMonths(plan)),
+        price: planEffectivePrice(plan),
+        vodafone: pay.vodafoneNumber || '',
+        instapay: pay.instapayHandle || '',
+        t: t,
+        fill: fill,
+        onBack: function () { renderPlansInto(container, allowSubmit, targetEmail, onSubmitted, plansList, submitFn, emptyTextKey); },
+        submit: function (method, reference, note, msg) { return doSubmit(plan, method, reference, note, msg, targetEmail); },
+        onDone: typeof onSubmitted === 'function' ? onSubmitted : null
+      });
+    }));
   });
   container.appendChild(grid);
 }
