@@ -704,6 +704,22 @@ function renderHomeSummary() {
   if (physioCard) getHomeCards().appendChild(physioCard);
 
   getHomeCards().appendChild(teamRoles());
+
+  const labs = document.createElement('button');
+  labs.type = 'button';
+  labs.className = 'home-labs';
+  const img = document.createElement('img');
+  img.src = 'assets/v6/tabs/role-doctor.webp';
+  img.alt = '';
+  const txt = document.createElement('span');
+  const b = document.createElement('b');
+  b.textContent = t('labs_home');
+  const small = document.createElement('small');
+  small.textContent = t('labs_home_sub');
+  txt.append(b, small);
+  labs.append(img, txt);
+  labs.addEventListener('click', function () { if (window.adamOpenLabs) window.adamOpenLabs(); });
+  getHomeCards().appendChild(labs);
 }
 
 /* دوائر التخصصات (تصميم C، شاشة 23): كل دائرة تفتح «فريقي» */
