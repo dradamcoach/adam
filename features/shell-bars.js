@@ -702,6 +702,29 @@ function renderHomeSummary() {
   /* العلاج الطبيعي */
   const physioCard = physioHomeCard();
   if (physioCard) getHomeCards().appendChild(physioCard);
+
+  getHomeCards().appendChild(teamRoles());
+}
+
+/* دوائر التخصصات (تصميم C، شاشة 23): كل دائرة تفتح «فريقي» */
+function teamRoles() {
+  const row = document.createElement('div');
+  row.className = 'home-roles';
+  ['coach', 'rehab', 'nutrition', 'doctor', 'psych'].forEach(function (role) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'home-role';
+    const img = document.createElement('img');
+    img.src = 'assets/v6/tabs/role-' + role + '.webp';
+    img.alt = '';
+    img.loading = 'lazy';
+    const s = document.createElement('span');
+    s.textContent = t('home_role_' + role);
+    b.append(img, s);
+    b.addEventListener('click', function () { const v = document.getElementById('view-team-btn'); if (v) v.click(); });
+    row.appendChild(b);
+  });
+  return row;
 }
 
 export function renderClientHome() {
