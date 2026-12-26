@@ -20,3 +20,12 @@
 .card .ld-reasons li, .ld-reasons li { display: list-item; background: none; border: 0; border-radius: 0; padding: 1px 0; margin: 0; }
 .wd-card .ld-save { width: 100%; margin: 6px 0 0; padding: 12px; border: 1px solid var(--adam-green); border-radius: 12px; background: transparent; color: var(--adam-green); font: 700 15px/1.2 inherit; font-family: inherit; }
 .wd-card .ld-field input { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: inherit; font-size: 16px; }
+/* تعافي العضلات */
+.rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.rc-cell { margin: 0; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; overflow: hidden; }
+.rc-cell img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rc-cell figcaption { display: flex; flex-direction: column; padding: 6px 8px; font-size: .88em; }
+.rc-cell.rc-ready { border-color: var(--adam-green); }
+.rc-cell.rc-ready span { color: var(--adam-green); }
+.rc-cell.rc-near span { color: #fbbf24; }
+.rc-cell.rc-rest span { color: #ff6b78; }

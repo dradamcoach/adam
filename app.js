@@ -62,7 +62,7 @@ import { initRestTimer, sayCue, startRestTimer, stopRestTimer } from './features
 import { dropUndefined, dateStamp, todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, MAX_DAY_SESSIONS, normalizeTplTag, normalizeSession, emptyWeek, normalizeWeek, dayCount, emptyRehab, normalizeRehab, lastDates, daysAgo, adherenceFor, blankMeals, normalizeNutritionDay, emptyNutrition, normalizeNutrition, itemMacros, mealTotals, dayTotals, nutritionDayCount, nutritionHasContent, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, splitStoredPhone, blankHealth, PH_MANUAL, physioBlank, phNum, phClip, normalizePhysio, planFromTemplate, planEmpty, planNewWeek, planWeeksFlat, planAddDays, planLocate, planNormalizeGroups, planToTemplate } from './features/shapes.js?v=1';
 import { BODY_PARTS, ADMIN_TAB_SHORT, COACH_TILES, EXERCISE_IMAGE_ALIASES, APPBAR_ITEMS, CLIENT_TILES, TEMPLATE_LIB_ALIAS, SQ_TEST_TEMPLATES, BW_MUSCLES, BW_SPORTS, BW_TOOLS, ENG_LEVELS, ENG_BADGES, CHAL_TEMPLATES, REWARD_SEEDS } from './features/lists.js?v=2';
 import { SECTION_ICON_SVG_PATHS, MEAL_ICON_SVG_PATHS, SPORT_GROUP_STYLE, ADMIN_SECTION_ICONS, CATEGORY_ICON_PATHS, UI_ICONS, ONB_ART, ringArcMarkup, specBackdrop, teamFigureSvg, bodyTypeArt, SOURCE_ICONS, starIconSvg, starPickerMarkup, ENG_RINGS, engRingsSvg } from './features/art.js?v=2';
-import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } from './features/load.js?v=1';
+import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } from './features/load.js?v=2';
 import { offlineCacheSettings, initOffline } from './features/offline.js?v=1';
 import { initMyLibrary, fillMyLibSelects, libCacheGet, libCacheSet, libCacheDrop, renderMyLib } from './features/my-library.js?v=1';
 import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=1';
@@ -79,7 +79,7 @@ import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoa
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
 import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=2';
 import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=1';
-import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=1';
+import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=2';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=1';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=2';
 import { initShareCard, engShare } from './features/share-card.js?v=2';
@@ -9385,6 +9385,12 @@ function pwMapFill(data) {
 initLoad({
   getLang: function () { return lang; },
   ownEmail: function () { return clientEmail; },
+  exercise: function (id) { return libraryEntryById(id); },
+  muscleName: muscleName,
+  sex: function (email) {
+    const c = email === clientEmail ? clientRecord : (clientsAll || []).filter(function (x) { return x.email === email; })[0];
+    return (c && c.gender) || '';
+  },
   removeKey: function () { return deleteField(); },
   /* من غير await: بدون إنترنت الوعد مابيخلصش لحد ما الاتصال يرجع */
   save: function (email, patch) { setDoc(doc(db, 'progress', email), patch, { merge: true }).catch(function (error) { console.warn('loadLog', error); }); }

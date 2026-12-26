@@ -7,6 +7,7 @@
  */
 import { logList, loadStats, followUp, sessionLoad, stamp } from './load-math.js?v=1';
 import { offlineEnabled, setOffline } from './offline.js?v=1';
+import { recoveryCard } from './recovery.js?v=1';
 
 let ctx; /* { getLang, save(email, patch), removeKey(), ownEmail() } */
 let view = { email: '', data: {} };
@@ -174,6 +175,10 @@ function render() {
     'مؤشر للمتابعة وليس تشخيصًا ولا توقعًا للإصابة. الأدلة العلمية على نسبة الحِمل الحالي إلى السابق محدودة، فاقرأها مع النوم والألم والإرهاق ورأي المدرب. اليوم غير المسجل يُحسب راحة.',
     'A follow-up indicator, not a diagnosis or an injury prediction. Evidence for comparing current with past load is limited, so read it with sleep, pain, fatigue and the coach’s judgement. An unlogged day counts as rest.')));
   box.appendChild(head);
+  if (ctx.exercise) {
+    const rc = recoveryCard(view.data.sessions, { lookup: ctx.exercise, muscleName: ctx.muscleName, sex: ctx.sex(view.email), lang: ctx.getLang() });
+    if (rc) box.appendChild(rc);
+  }
 
   if (own) {
     const add = el('div', 'add-box');
