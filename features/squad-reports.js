@@ -115,7 +115,7 @@ function sqBuildReportDoc() {
       if (hrl.length > 1) b.push({ t: 'chart', kind: 'line', title: ar ? 'منحنى النبض' : 'Heart-rate curve', labels: hrl.map(function (l) { return String(l.date).slice(5); }), series: [{ name: ar ? 'النبض' : 'HR', color: '#2a6fdb', values: hrl.map(function (l) { return Number(l.hr); }) }] });
     }
     b.push({ t: 'table', title: ar ? 'كل وحدة تدريبية' : 'Every session',
-      head: [ar ? 'التاريخ' : 'Date', ar ? 'الحالة' : 'Status', ar ? 'السبب' : 'Reason', ar ? 'إنجاز %' : 'Done %', 'RPE', ar ? 'دقايق' : 'Min', ar ? 'حرق' : 'kcal', ar ? 'نبض' : 'HR', ar ? 'الحمل' : 'Load', ar ? 'التقييم' : 'Rating'],
+      head: [ar ? 'التاريخ' : 'Date', ar ? 'الحالة' : 'Status', ar ? 'السبب' : 'Reason', ar ? 'إنجاز %' : 'Done %', 'RPE', ar ? 'دقائق' : 'Min', ar ? 'حرق' : 'kcal', ar ? 'نبض' : 'HR', ar ? 'الحمل' : 'Load', ar ? 'التقييم' : 'Rating'],
       rows: x.logs.map(function (l) { const st = sqLogStatus(l); return [l.date, sqRepStatusName(st), st === 'absent' ? sqAbsenceName(l.absenceReason) : '', (!l.coachOnly && Number(l.total) > 0) ? Math.round((Number(l.doneCount) || 0) / Number(l.total) * 100) : '', l.rpe || '', l.minutes || '', l.kcal || '', l.hr || '', l.load || '', Number(l.coachRating) > 0 ? l.coachRating : '']; }),
       colors: x.logs.map(function (l) { return sqLogStatus(l) === 'absent' ? ['', '#fdd', '#fdd', '', '', '', '', '', '', ''] : []; }) });
     const pnotes = x.logs.filter(function (l) { return l.coachNote || l.playerNote; });
