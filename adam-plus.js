@@ -2294,6 +2294,18 @@ const REHAB_FLAGS = [
 ];
 // صورة توضيحية لمكان الألم (كروت ADAM من الدرايف)
 const REHAB_AREA_PHOTOS = new Set(['knee', 'low_back', 'ankle', 'hamstring', 'foot', 'elbow', 'shoulder', 'neck', 'hip']);
+/* تطور الألم لكل مكان له تسجيلان أو أكثر، من نفس سجل الألم المحفوظ */
+function painCharts(list) {
+  const byArea = {};
+  list.forEach((x) => { if (x && x.area) (byArea[x.area] = byArea[x.area] || []).push(x); });
+  return Object.keys(byArea).filter((k) => byArea[k].length > 1).map((k) => {
+    const all = byArea[k], last = all.slice(-10), first = Number(all[0].level) || 0, now = Number(all[all.length - 1].level) || 0;
+    const a = INJURY_AREAS.find((i) => i[0] === k);
+    const trend = now < first ? [L('الألم يقل', 'Pain is going down'), 'var(--adam-green)'] : now > first ? [L('الألم يزيد، تحدّث مع متخصص', 'Pain is going up, talk to a specialist'), '#ff6b78'] : [L('الألم كما هو', 'Pain is unchanged'), '#fbbf24'];
+    const bars = last.map((x) => { const v = Math.max(0, Math.min(10, Number(x.level) || 0)); const d = String(x.d || '').slice(5).split('-').reverse().join('/'); return '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px"><small>' + v + '</small><i style="display:block;width:100%;max-width:22px;height:' + (4 + v * 8) + 'px;border-radius:6px;background:' + trend[1] + '"></i><small class="mu" style="margin:0;font-size:10px">' + esc(d) + '</small></div>'; }).join('');
+    return '<div class="ap-sec"><b>' + esc(L('تطور الألم: ', 'Pain over time: ') + (a ? L(a[1], a[2]) : '')) + '</b></div><div class="ap-card"><div style="display:flex;align-items:flex-end;gap:6px;min-height:120px" dir="ltr">' + bars + '</div><p style="margin:10px 0 0;font-weight:700;color:' + trend[1] + '">' + esc(trend[0]) + '</p><p class="mu" style="margin:4px 0 0">' + esc(L('البداية ', 'Start ') + first + '/10 · ' + L('الآن ', 'Now ') + now + '/10') + '</p></div>';
+  }).join('');
+}
 function viewRehab(body) {
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
   let h = '<div class="ap-sec"><b>' + esc(L('تقييم سريع للألم', 'Quick pain check')) + '</b></div><div class="ap-card ap-form">';
@@ -2304,6 +2316,7 @@ function viewRehab(body) {
   h += '<div class="ap-q"><b>' + esc(L('هل يحدث شيء من هذه؟', 'Any of these?')) + '</b>' + REHAB_FLAGS.map((f) => '<label class="ap-task"><input type="checkbox" data-flag="' + f[0] + '"' + (d.flags[f[0]] ? ' checked' : '') + '><span>' + esc(L(f[1], f[2])) + '</span></label>').join('') + '</div>';
   h += '<button type="button" class="ap-btn" id="ap-rsave">' + esc(L('سجّل واعرض التوصية', 'Save and see advice')) + '</button></div>';
   if (sub.rres) h += sub.rres;
+  h += painCharts(plus.pain || []);
   const hist = (plus.pain || []).slice(-8);
   if (hist.length) h += '<div class="ap-sec"><b>' + esc(L('سجل الألم', 'Pain history')) + '</b></div><div class="ap-card">' + hist.slice().reverse().map((x) => { const a = INJURY_AREAS.find((i) => i[0] === x.area); return '<div class="ap-food"><span>' + esc(x.d + ' · ' + (a ? L(a[1], a[2]) : '')) + '</span><em>' + x.level + '/10</em></div>'; }).join('') + '</div>';
   h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-rconsult">' + esc(L('تحدّث مع متخصص التأهيل (مجانًا)', 'Talk to a rehab specialist (free)')) + '</button></div><div class="ap-note">' + esc(pick(JOURNEYS.find((j) => j.id === 'rehab_knee').note)) + '</div>';
