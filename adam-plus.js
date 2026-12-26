@@ -718,7 +718,7 @@ function planManual(el) {
   $$('[data-mr]', el).forEach((i) => i.addEventListener('change', () => { cur.items[Number(i.dataset.mr)].reps = i.value || '10'; persist(); }));
   $$('[data-mdel]', el).forEach((b) => b.addEventListener('click', () => { const di = Number(b.dataset.mdel); cur.items.splice(di, 1); if (cur.items[di]) cur.items[di].ss = false; if (cur.items[0]) cur.items[0].ss = false; save(); planManual(el); }));
   $$('[data-mss]', el).forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.mss); const it = cur.items[i]; if (!it || it.blk || !cur.items[i - 1] || cur.items[i - 1].blk) return; it.ss = !it.ss; persist(); planManual(el); }));
-  $('#ap-mclear', el).addEventListener('click', () => { if (cur) { cur.items = []; save(); } planManual(el); });
+  $('#ap-mclear', el).addEventListener('click', () => { if (cur && cur.items.length) { if (!window.confirm(L('هل تحذف كل تمارين هذا اليوم؟', 'Delete every exercise on this day?'))) return; cur.items = []; save(); } planManual(el); });
   const posSel = $('#ap-mpos', el); if (posSel) posSel.addEventListener('change', () => { sub.mpos = posSel.value; });
   const insertAt = (item) => {
     let dd = dayOf(wd); if (!dd) { dd = { kind: 'custom', wd: wd, items: [] }; plus.train.days.push(dd); plus.train.days.sort((a, b2) => a.wd - b2.wd); }
@@ -959,6 +959,9 @@ function fastView(el) {
   if (plus.ramadan) h += '<div class="ap-warn">' + esc(L('وضع رمضان مفعّل: الصيام من الفجر إلى المغرب، والإفطار أول وجبة. مؤقت الصيام المتقطع هنا للأيام العادية.', 'Ramadan mode is on: fasting runs from dawn to sunset. The timer here is for regular days.')) + '</div>';
   if (fs && fs.start) {
     h += '<div class="ap-card ap-fastring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-fv" stroke-dasharray="276" stroke-dashoffset="276"/></svg><div class="ap-fc"><b id="ap-fe">0:00</b><small>' + esc(L('من ', 'of ') + fs.hours + L(' ساعة صيام', ' h fast')) + '</small></div></div><p class="ap-p" id="ap-fmsg"></p><div class="ap-actions"><button type="button" class="ap-btn" id="ap-fend">' + esc(L('افطر الآن', 'Break fast')) + '</button></div>';
+  } else if (window.__adamFastingRisk && window.__adamFastingRisk()) {
+    /* حمل أو ما بعد الولادة أو سكري مسجَّل في ملف الصحة: لا نعرض بدء الصيام */
+    h += '<div class="ap-warn">' + esc(L('الصيام المتقطع لا يناسب حالتك المسجلة في ملفك الصحي (الحمل أو ما بعد الولادة أو السكري). استشر طبيبك أو أخصائي التغذية قبل أي صيام.', 'Intermittent fasting does not suit the condition in your health profile (pregnancy, after birth, or diabetes). Ask your doctor or dietitian before any fasting.')) + '</div>';
   } else {
     h += '<div class="ap-sec"><b>' + esc(L('اختر نظام الصيام', 'Choose a fasting plan')) + '</b></div><div class="ap-card ap-form">' + chips(FAST.map((f) => [f[0], f[0]]), sub.fp || '16:8', 'fp') + '<button type="button" class="ap-btn" id="ap-fstart">' + esc(L('ابدأ الصيام الآن', 'Start fasting now')) + '</button><p class="ap-note">' + esc(L('الصيام المتقطع لا يناسب الجميع (الحمل، السكري، الأدوية، تاريخ اضطرابات الأكل). استشر متخصصًا إن كانت لديك أي حالة.', 'Intermittent fasting is not for everyone (pregnancy, diabetes, medication, eating-disorder history). Consult a specialist if you have any condition.')) + '</p></div>';
   }
@@ -1248,7 +1251,7 @@ function daySteps(items, opt) {
     for (let r = 1; r <= rounds; r++) {
       its.forEach((it, k) => {
         const reps = String(it.reps || '10');
-        const label = n > 1 ? gname + ' · ' + L('جولة ', 'Round ') + r + '/' + rounds + ' · ' + (k + 1) + '/' + n : L('سيت ', 'Set ') + r + '/' + rounds;
+        const label = n > 1 ? gname + ' · ' + L('جولة ', 'Round ') + r + '/' + rounds + ' · ' + (k + 1) + '/' + n : L('مجموعة ', 'Set ') + r + '/' + rounds;
         const cue = L('عدد التكرارات: ', 'Target reps: ') + reps + (k < n - 1 ? ' · ' + L('بعدها مباشرة: ', 'Then straight to: ') + nm(its[k + 1]) : '');
         out.push({ kind: 'work', manual: true, reps: reps, name: nm(it), label: label, cue: cue, img: libThumb(it.id) });
       });
@@ -1332,7 +1335,7 @@ function paintPlayer() {
   $('#ap-pimg').innerHTML = s.img ? '<img alt="" src="' + esc(s.img) + '" onerror="this.style.display=\'none\'">' : '';
   $('#ap-ppause').textContent = P.paused ? L('كمّل', 'Resume') : L('إيقاف مؤقت', 'Pause');
   $('#ap-ppause').style.display = s.manual ? 'none' : '';
-  $('#ap-pdone').style.display = s.manual ? '' : 'none'; $('#ap-pdone').textContent = s.up ? L('خلّصت', 'Finished') : L('خلّصت السيت', 'Set done');
+  $('#ap-pdone').style.display = s.manual ? '' : 'none'; $('#ap-pdone').textContent = s.up ? L('انتهيت', 'Finished') : L('أنهيت المجموعة', 'Set done');
   const pc = $('#ap-pcnt'); if (pc) { pc.style.display = s.count ? '' : 'none'; pc.textContent = L('+1 جولة', '+1 round') + ' (' + (P.cnt || 0) + ')'; }
   const pg = $('#ap-pbig'); if (pg) { pg.textContent = L('شاشة كبيرة', 'Big screen'); pg.classList.toggle('on', !!P.big); }
   const pl = document.querySelector('.ap-player'); if (pl) pl.classList.toggle('ap-xl', !!P.big);
@@ -1456,7 +1459,7 @@ function dockRender() {
     $('#apd-mus', d).textContent = L('موسيقى', 'Music'); $('#apd-mus', d).classList.toggle('on', musicOn !== 'none');
     $('#apd-open', d).textContent = L('فتح', 'Open');
     const fin = PL.finished; const man = !fin && PL.steps[PL.i].manual;
-    $('#apd-pp', d).style.display = (fin || man) ? 'none' : ''; $('#apd-done', d).style.display = man ? '' : 'none'; $('#apd-done', d).textContent = PL.steps[PL.i] && PL.steps[PL.i].up ? L('خلّصت', 'Finished') : L('خلّصت السيت', 'Set done');
+    $('#apd-pp', d).style.display = (fin || man) ? 'none' : ''; $('#apd-done', d).style.display = man ? '' : 'none'; $('#apd-done', d).textContent = PL.steps[PL.i] && PL.steps[PL.i].up ? L('انتهيت', 'Finished') : L('أنهيت المجموعة', 'Set done');
     dockUpdate();
   }
 }
