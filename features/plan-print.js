@@ -43,7 +43,7 @@ function planSessionBlocks(key, heading) {
     { h: ar ? 'المجموعة' : 'Group', f: function (it) { return planGroupLabel(s, it); } },
     { h: ar ? 'القسم' : 'Type', f: function (it) { return kindName(it); } },
     { h: ar ? 'التمرين' : 'Exercise', f: function (it) { return planItemName(it); } },
-    { h: ar ? 'الأسيتات' : 'Sets', f: function (it) { return it.kind === 'wod' ? '' : (it.sets || ''); } },
+    { h: ar ? 'المجموعات' : 'Sets', f: function (it) { return it.kind === 'wod' ? '' : (it.sets || ''); } },
     { h: ar ? 'التكرار' : 'Reps', f: function (it) {
       if (it.kind === 'wod' && it.format) { const fm = planDef(PLAN_WOD_FORMATS, it.format); return (fm ? fm[getLang()] : it.format) + (it.reps ? ' · ' + it.reps : ''); }
       return it.reps || ''; } },
@@ -60,7 +60,7 @@ function planSessionBlocks(key, heading) {
       const rt = it.restType ? planDef(PLAN_REST_TYPES, it.restType) : null;
       const b = [];
       if (it.rest) b.push(it.rest + (rt ? ' ' + rt[getLang()] : ''));
-      if (it.setRest) b.push((ar ? 'بين الأسيتات ' : 'between sets ') + it.setRest);
+      if (it.setRest) b.push((ar ? 'بين المجموعات ' : 'between sets ') + it.setRest);
       return b.join(' · '); } },
     { h: ar ? 'الهدف' : 'Purpose', f: function (it) { return pv(it.purpose); } },
     { h: ar ? 'ملاحظة' : 'Note', f: function (it) { return pv(it.note); } }
@@ -75,9 +75,9 @@ function planSessionBlocks(key, heading) {
   if (sets.some(function (n) { return n > 0; })) {
     const usedKinds = {}, legend = [];
     items.forEach(function (it) { if (!usedKinds[it.kind]) { usedKinds[it.kind] = 1; legend.push({ name: kindName(it), color: KIND_COLORS[it.kind] || '#0b6b5c' }); } });
-    out.push({ t: 'chart', kind: 'bars', title: ar ? 'حجم الوحدة — عدد الأسيتات لكل تمرين (رقم التمرين تحت العمود)' : 'Session volume — sets per exercise (exercise # under each bar)', legend: legend,
+    out.push({ t: 'chart', kind: 'bars', title: ar ? 'حجم الوحدة — عدد المجموعات لكل تمرين (رقم التمرين تحت العمود)' : 'Session volume — sets per exercise (exercise # under each bar)', legend: legend,
       labels: items.map(function (it, i) { return i + 1; }),
-      series: [{ name: ar ? 'أسيتات' : 'Sets', color: '#0b6b5c', colors: items.map(function (it) { return KIND_COLORS[it.kind] || '#0b6b5c'; }), values: sets }] });
+      series: [{ name: ar ? 'مجموعات' : 'Sets', color: '#0b6b5c', colors: items.map(function (it) { return KIND_COLORS[it.kind] || '#0b6b5c'; }), values: sets }] });
   }
   out.push({ t: 'table', head: pick(cols.map(function (c) { return c.h; })), rows: rows.map(pick),
     colors: items.map(function (it) { return pick(cols.map(function (c, ci) { return ci === 2 ? (KIND_COLORS[it.kind] || '') + '33' : ''; })); }) });

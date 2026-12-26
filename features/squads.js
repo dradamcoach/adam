@@ -888,7 +888,7 @@ function sqMyLogForm(items) {
     const lg = squadMyLog;
     if (!lg) return;
     if (!lg.startedAt) { runBtn.textContent = sqL('▶ بدأت التمرين', '▶ Start workout'); runBtn.className = 'sq-run-btn start'; runInfo.textContent = sqL('اضغط عند البدء ليُسجَّل حضورك ووقتك', 'Tap when you start so your attendance and time are logged'); }
-    else if (!lg.finishedAt) { runBtn.textContent = sqL('■ خلّصت التمرين', '■ Finish workout'); runBtn.className = 'sq-run-btn stop'; runInfo.textContent = sqL('بدأت ', 'Started ') + hmOf(lg.startedAt) + sqL(' — حضورك مسجّل وفي انتظار تأكيد المدرب', ' — attendance logged, awaiting coach confirmation'); }
+    else if (!lg.finishedAt) { runBtn.textContent = sqL('■ أنهيت التمرين', '■ Finish workout'); runBtn.className = 'sq-run-btn stop'; runInfo.textContent = sqL('بدأت ', 'Started ') + hmOf(lg.startedAt) + sqL(' — حضورك مسجّل وفي انتظار تأكيد المدرب', ' — attendance logged, awaiting coach confirmation'); }
     else { runBtn.textContent = sqL('↺ رجّع التمرين شغّال', '↺ Reopen'); runBtn.className = 'sq-run-btn done'; const mins = Math.max(1, Math.round((new Date(lg.finishedAt) - new Date(lg.startedAt)) / 60000)); runInfo.textContent = sqL('من ', 'From ') + hmOf(lg.startedAt) + sqL(' إلى ', ' to ') + hmOf(lg.finishedAt) + ' · ' + mins + sqL(' دقيقة', ' min'); }
   };
   runBtn.addEventListener('click', function () {

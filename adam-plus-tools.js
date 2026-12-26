@@ -26,8 +26,8 @@ export function createTools(c) {
 
   /* ================================================================ menu */
   const TOOLS = [
-    ['plate', L('حاسبة الأطباق', 'Plate calculator'), L('كام طبق على كل جنب من البار', 'which plates go on each side')],
-    ['lift', L('سجل الأوزان والأرقام القياسية', 'Lift log and PRs'), L('رقم قياسي، اقتراح الوزن الجاي، مجموعات الأسبوع', 'PR alerts, next-weight hint, weekly sets')],
+    ['plate', L('حاسبة الأطباق', 'Plate calculator'), L('عدد الأقراص على كل جانب من البار', 'which plates go on each side')],
+    ['lift', L('سجل الأوزان والأرقام القياسية', 'Lift log and PRs'), L('رقم قياسي، اقتراح الوزن القادم، مجموعات الأسبوع', 'PR alerts, next-weight hint, weekly sets')],
     ['run', L('تتبع الجري GPS', 'GPS run tracker'), L('مسافة، بيس، كل كيلو، وحاسبة سباق', 'distance, pace, splits, race predictor')],
     ['video', L('تحليل الفيديو', 'Video analysis'), L('بطيء، إطار بإطار، خطوط وزوايا، مقارنة', 'slow motion, frame step, lines, angles, compare')],
     ['board', L('لوحة التكتيك', 'Tactics board'), L('ملعب ولاعبين وأسهم، وتحفظ وتصدّر صورة', 'pitch, players, arrows; save and export')]
@@ -131,7 +131,7 @@ export function createTools(c) {
     $$('[data-ldel]', body).forEach((b) => b.addEventListener('click', () => { lifts().splice(Number(b.dataset.ldel), 1); c.persist(); c.draw(); }));
     $('#apt-ladd', body).addEventListener('click', () => {
       const ex = inp.value.trim().slice(0, 40), w = num($('#apt-lw', body).value), s = Math.round(num($('#apt-ls', body).value)), r = Math.round(num($('#apt-lr', body).value));
-      if (!ex || !(w >= 0) || !(s >= 1 && s <= 20) || !(r >= 1 && r <= 100)) { c.toast(L('كمّل التمرين والوزن والمجموعات والتكرارات', 'Fill exercise, weight, sets and reps')); return; }
+      if (!ex || !(w >= 0) || !(s >= 1 && s <= 20) || !(r >= 1 && r <= 100)) { c.toast(L('أكمل التمرين والوزن والمجموعات والتكرارات', 'Fill exercise, weight, sets and reps')); return; }
       const prev = lifts().filter((x) => x.ex === ex);
       const bestE = prev.reduce((m, x) => Math.max(m, e1rm(x.w, x.r)), 0), bestW = prev.reduce((m, x) => Math.max(m, x.w), 0);
       const nowE = e1rm(w, r); const isPR = prev.length > 0 && (nowE > bestE + 0.01 || w > bestW);
@@ -221,7 +221,7 @@ export function createTools(c) {
       h += '<p class="ap-p">' + esc(L('لا يعمل الـGPS إلا والشاشة مفتوحة (قيد في المتصفحات). اترك الصفحة مفتوحة أثناء الجري، وضع الهاتف في جيبك دون إغلاق التطبيق. وإن أردت التتبع في الخلفية فاستخدم ساعتك وارفع الملف من «ملفي».', 'GPS works while the screen is on (a browser limit). Keep the page open while you run. For background tracking use your watch and import the file.')) + '</p>';
       h += '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-rs">' + esc(L('ابدأ الجري', 'Start run')) + '</button></div>';
     } else {
-      h += '<div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('وقف مؤقت', 'Pause') : L('كمّل', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
+      h += '<div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
     }
     h += '</div>';
     h += '<div class="ap-sec"><b>' + esc(L('حاسبة البيس والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثواني', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
