@@ -197,3 +197,21 @@ body:has(#onboarding-screen:not(.hidden)) > h1 { display: none; }
   #client-screen .sec-title { font-size: 21px; }
   #client-screen [id^="client-"] > .own-link { max-width: 42%; padding: 6px 10px; font-size: 12px; line-height: 1.35; white-space: normal; }
 }
+
+/* ---------- الشريط السفلي للعميل: صور ADAM بدل الرموز (تصميم C) ---------- */
+#client-appbar .appbar-btn .appbar-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  -webkit-mask: none !important; mask: none !important;
+  background: #0f1213 center / cover no-repeat;
+  border: 2px solid transparent; box-sizing: border-box; opacity: .7;
+}
+#client-appbar .appbar-btn .appbar-icon > * { display: none; }
+#client-appbar .appbar-btn.on .appbar-icon { border-color: var(--adam-green); opacity: 1; }
+#client-appbar .appbar-btn[data-mode="home"] .appbar-icon { background-image: url("assets/v6/tabs/home-m.webp"); }
+#client-appbar .appbar-btn[data-mode="training"] .appbar-icon { background-image: url("assets/v6/tabs/training-m.webp"); }
+#client-appbar .appbar-btn[data-mode="nutrition"] .appbar-icon { background-image: url("assets/v6/tabs/nutrition-m.webp"); }
+#client-appbar .appbar-btn[data-mode="rehab"] .appbar-icon,
+#client-appbar .appbar-btn[data-mode="physio"] .appbar-icon { background-image: url("assets/v6/tabs/rehab-m.webp"); }
+#client-appbar .appbar-btn[data-mode="progress"] .appbar-icon { background-image: url("assets/v6/tabs/progress-m.webp"); }
+body[data-sex="f"] #client-appbar .appbar-btn[data-mode="home"] .appbar-icon { background-image: url("assets/v6/tabs/home-f.webp"); }
+body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }

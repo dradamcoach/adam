@@ -1493,6 +1493,8 @@ async function routeUser(user) {
       clientSeed = { email: email, data: clientData };
       clientName = clientData.name || '';
       clientRecord = clientData;
+      /* صور شريط الأقسام حسب جنس العميل */
+      document.body.dataset.sex = /^f/i.test(clientData.gender || '') ? 'f' : 'm';
       loadClient(email);
     }
   }
