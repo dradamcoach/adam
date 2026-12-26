@@ -127,28 +127,28 @@ export const JOURNEYS = [
   { id: 'build8', goal: 'muscle', sport: 'bodybuilding', level: 'intermediate', weeks: 8, color: C.brown, big: '60', spec: 'coach', plan: { goal: 'muscle', days: 4 }, program: 'bulk',
     title: { ar: 'ابنِ جسمك في شهرين', en: 'Build your body in 2 months' }, sub: { ar: 'تمرين وأكل وقياسات كل أسبوعين', en: 'Training, food and check-ins every 2 weeks' },
     steps: steps([
-      [1, 'تأسيس', 'Foundation', [['4 أيام تمرين، ركز على الأداء الصح', '4 training days focused on clean form'], ['قس وزنك والخصر وصور نفسك', 'Record weight, waist and a photo']]],
-      [2, 'زيادة الأحمال', 'Progressive load', [['زود وزن أو تكرار في كل تمرين رئيسي', 'Add weight or reps on each main lift'], ['بروتين في كل وجبة', 'Protein at every meal']]],
-      [3, 'حجم أعلى', 'More volume', [['زود مجموعة في العضلات الضعيفة', 'Add a set to your weaker muscles'], ['7 إلى 9 ساعات نوم', '7 to 9 hours of sleep']]],
+      [1, 'تأسيس', 'Foundation', [['4 أيام تمرين، ركّز على الأداء الصحيح', '4 training days focused on clean form'], ['قِس وزنك وخصرك والتقط صورًا', 'Record weight, waist and a photo']]],
+      [2, 'زيادة الأحمال', 'Progressive load', [['زِد الوزن أو التكرار في كل تمرين رئيسي', 'Add weight or reps on each main lift'], ['بروتين في كل وجبة', 'Protein at every meal']]],
+      [3, 'حجم أعلى', 'More volume', [['زِد مجموعة للعضلات الضعيفة', 'Add a set to your weaker muscles'], ['7 إلى 9 ساعات نوم', '7 to 9 hours of sleep']]],
       [4, 'قياس ومراجعة', 'Check-in', [['قياسات جديدة وصور', 'New measurements and photos'], ['عدّل الأكل لو الوزن ثابت', 'Adjust food if weight is stuck']]],
       [5, 'شدة أعلى', 'Higher intensity', [['اقترب من الفشل في آخر مجموعة', 'Take the last set close to failure']]],
-      [6, 'كمل بثبات', 'Stay consistent', [['حافظ على الأيام الأربعة والأكل', 'Keep the four days and the eating plan']]],
-      [7, 'تخفيف خفيف', 'Light deload', [['خفف الأوزان 20% وارتاح', 'Reduce weights by 20% and recover']]],
+      [6, 'واصل بثبات', 'Stay consistent', [['حافظ على الأيام الأربعة والأكل', 'Keep the four days and the eating plan']]],
+      [7, 'تخفيف خفيف', 'Light deload', [['خفّف الأوزان 20% واسترح', 'Reduce weights by 20% and recover']]],
       [8, 'القياس النهائي', 'Final check', [['قياسات وصور نهائية ومقارنة', 'Final measurements, photos and comparison'], ['خطط للدورة القادمة', 'Plan the next block']]]
     ]) },
   { id: 'strength4', goal: 'fitness', sport: 'general', level: 'beginner', weeks: 4, color: C.slate, big: '4w', spec: 'coach', plan: { goal: 'fitness', days: 3 },
     title: { ar: 'ابدأ لياقتك', en: 'Start your fitness' }, sub: { ar: 'للمبتدئين · 3 أيام أسبوعيًا', en: 'For beginners · 3 days a week' },
     steps: steps([
       [1, 'تعوّد الحركة', 'Learn the moves', [['3 أيام جسم كامل بأوزان خفيفة', '3 full-body days with light weights'], ['مشي 20 دقيقة في أيام الراحة', '20-minute walks on rest days']]],
-      [2, 'ثبّت العادة', 'Lock in the habit', [['نفس الأيام والمواعيد', 'Same days and times'], ['زود تكرار أو وزن بسيط', 'Add a small amount of reps or weight']]],
-      [3, 'قوة أكتر', 'More strength', [['أضف تمرين سحب وتمرين دفع', 'Add one pull and one push exercise']]],
+      [2, 'ثبّت العادة', 'Lock in the habit', [['نفس الأيام والمواعيد', 'Same days and times'], ['زِد تكرارًا أو وزنًا بسيطًا', 'Add a small amount of reps or weight']]],
+      [3, 'قوة أكبر', 'More strength', [['أضف تمرين سحب وتمرين دفع', 'Add one pull and one push exercise']]],
       [4, 'قياس التقدم', 'Measure progress', [['اختبار: عدد الضغط والسكوات في دقيقة', 'Test: push-ups and squats in one minute'], ['اختر رحلتك القادمة', 'Pick your next journey']]]
     ]) },
   { id: 'home6', goal: 'fitness', sport: 'calisthenics', level: 'beginner', weeks: 6, color: C.teal, big: 'HOME', spec: 'coach', plan: { goal: 'fitness', days: 3, equip: 'home' },
-    title: { ar: 'تمرين في البيت', en: 'Home workout' }, sub: { ar: 'من غير أجهزة · 6 أسابيع', en: 'No equipment · 6 weeks' },
+    title: { ar: 'تمرين في البيت', en: 'Home workout' }, sub: { ar: 'دون أجهزة · 6 أسابيع', en: 'No equipment · 6 weeks' },
     steps: steps([
       [1, 'أساسيات', 'Basics', [['ضغط (على الركبتين إن احتجت) وسكوات ولانجز', 'Push-ups (on knees if needed), squats and lunges'], ['3 أيام أسبوعيًا', '3 days a week']]],
-      [2, 'عدد أكتر', 'More reps', [['زود 2 تكرار في كل تمرين', 'Add 2 reps to each exercise']]],
+      [2, 'تكرارات أكثر', 'More reps', [['زِد تكرارين في كل تمرين', 'Add 2 reps to each exercise']]],
       [3, 'ثبات الجسم', 'Core control', [['أضف بلانك وجسر الجلوتس', 'Add plank and glute bridge']]],
       [4, 'دوائر', 'Circuits', [['3 دوائر من 5 تمارين بدون راحة طويلة', '3 circuits of 5 exercises with short rest']]],
       [5, 'صعوبة أعلى', 'Harder variations', [['ضغط عادي وسكوات قفز', 'Full push-ups and jump squats']]],
@@ -161,20 +161,20 @@ export const JOURNEYS = [
       [2, 'سحب بمساعدة', 'Assisted pulls', [['عقلة بشريط مطاط أو جهاز', 'Band or machine assisted pull-ups'], ['3 × 6', '3 x 6']]],
       [3, 'نزول بطيء', 'Negatives', [['اصعد بالقفز وانزل في 5 ثوانٍ', 'Jump up, lower in 5 seconds'], ['3 × 5', '3 x 5']]],
       [4, 'تخفيف', 'Light week', [['تمارين الظهر بحمل أخف', 'Lighter back work']]],
-      [5, 'مساعدة أقل', 'Less assistance', [['قلل المساعدة تدريجيًا', 'Reduce assistance step by step']]],
+      [5, 'مساعدة أقل', 'Less assistance', [['قلّل المساعدة تدريجيًا', 'Reduce assistance step by step']]],
       [6, 'نصف العقلة', 'Partial reps', [['اسحب لنصف المدى بدون مساعدة', 'Partial range reps unassisted']]],
       [7, 'محاولات', 'Attempts', [['حاول عقلة كاملة بعد تسخين جيد', 'Try a full pull-up after a good warm-up']]],
-      [8, 'أول عقلة', 'First rep', [['سجل أول عقلة وكمل للتكرارات', 'Log your first rep and keep building']]]
+      [8, 'أول عقلة', 'First rep', [['سجّل أول عقلة ثم واصل لزيادة التكرارات', 'Log your first rep and keep building']]]
     ]) },
   { id: 'fatloss8', goal: 'fat', sport: 'general', level: 'beginner', weeks: 8, color: C.teal, big: '5kg', spec: 'nutritionist', plan: { goal: 'fat', days: 4 }, program: 'cut_light',
     title: { ar: 'اخسّ دهون بأمان', en: 'Lose fat safely' }, sub: { ar: 'تمرين + أكل · 8 أسابيع', en: 'Training + food · 8 weeks' },
     steps: steps([
       [1, 'ابدأ بعجز بسيط', 'Start with a small deficit', [['اتبع خطة طعام بعجز معتدل في السعرات', 'Follow a gentle-deficit eating plan'], ['مشي 8 آلاف خطوة يوميًا', '8,000 steps a day']]],
-      [2, 'بروتين وتمرين قوة', 'Protein and strength', [['3 أيام قوة لحماية العضل', '3 strength days to protect muscle'], ['شرب مياه كفاية', 'Drink enough water']]],
+      [2, 'بروتين وتمرين قوة', 'Protein and strength', [['3 أيام قوة لحماية العضل', '3 strength days to protect muscle'], ['شرب ماء كافٍ', 'Drink enough water']]],
       [3, 'ثبّت الروتين', 'Hold the routine', [['وزّن نفسك مرة أسبوعيًا بنفس الظروف', 'Weigh yourself weekly under the same conditions']]],
       [4, 'مراجعة', 'Review', [['قس الخصر وقارن الصور', 'Measure waist and compare photos']]],
-      [5, 'كمل بثبات', 'Stay steady', [['زود الخطوات 1000', 'Add 1,000 steps']]],
-      [6, 'كسر الثبات', 'Plateau check', [['راجع الكميات لو الوزن واقف', 'Review portions if weight has stalled']]],
+      [5, 'واصل بثبات', 'Stay steady', [['زِد الخطوات 1000', 'Add 1,000 steps']]],
+      [6, 'كسر الثبات', 'Plateau check', [['راجع الكميات إن توقف الوزن', 'Review portions if weight has stalled']]],
       [7, 'قوة وكارديو', 'Strength and cardio', [['كارديو خفيف 2 مرة', 'Two light cardio sessions']]],
       [8, 'قياس نهائي', 'Final check', [['قياسات نهائية وخطة للحفاظ على الوزن', 'Final measurements and a maintenance plan']]]
     ]) },
@@ -190,9 +190,9 @@ export const JOURNEYS = [
       [6, 'ما قبل المباريات', 'Match readiness', [['مباراة تجريبية وتحكم في الحمل', 'Practice match with load control']]]
     ]) },
   { id: 'swim1k', goal: 'performance', sport: 'swimming', level: 'beginner', weeks: 6, color: C.blue, big: '1km', spec: 'coach',
-    title: { ar: 'اسبح كيلو كامل', en: 'Swim 1 km' }, sub: { ar: 'من 200 متر لكيلو · 6 أسابيع', en: 'From 200 m to 1 km · 6 weeks' },
+    title: { ar: 'اسبح كيلو كامل', en: 'Swim 1 km' }, sub: { ar: 'من 200 متر إلى كيلومتر · 6 أسابيع', en: 'From 200 m to 1 km · 6 weeks' },
     steps: steps([
-      [1, 'تنفس وأسلوب', 'Breathing and technique', [['8 × 25 متر مع راحة 30 ثانية', '8 x 25 m with 30 s rest'], ['تمارين تنفس على الحيط', 'Wall breathing drills']]],
+      [1, 'تنفس وأسلوب', 'Breathing and technique', [['8 × 25 متر مع راحة 30 ثانية', '8 x 25 m with 30 s rest'], ['تمارين تنفس على الحائط', 'Wall breathing drills']]],
       [2, '200 متر', '200 m', [['4 × 50 متر', '4 x 50 m']]],
       [3, '400 متر', '400 m', [['2 × 200 متر', '2 x 200 m']]],
       [4, '600 متر', '600 m', [['3 × 200 متر مع راحة قصيرة', '3 x 200 m with short rest']]],
@@ -203,12 +203,12 @@ export const JOURNEYS = [
     title: { ar: 'دراجة 50 كم', en: 'Cycle 50 km' }, sub: { ar: 'تحمل على الدراجة · 8 أسابيع', en: 'Build cycling endurance · 8 weeks' },
     steps: steps([
       [1, 'ابدأ بـ 20 كم', 'Start at 20 km', [['3 خروجات: 10 و10 و20 كم', '3 rides: 10, 10 and 20 km']]],
-      [2, '25 كم', '25 km', [['زود الخروجة الطويلة 5 كم', 'Add 5 km to the long ride']]],
-      [3, '30 كم', '30 km', [['اتدرب على الطلوع في خروجة واحدة', 'Practice hills on one ride']]],
+      [2, '25 كم', '25 km', [['زِد الخروجة الطويلة 5 كم', 'Add 5 km to the long ride']]],
+      [3, '30 كم', '30 km', [['تدرّب على الصعود في خروجة واحدة', 'Practice hills on one ride']]],
       [4, 'تخفيف', 'Recovery week', [['خروجات قصيرة سهلة', 'Short easy rides']]],
       [5, '35 كم', '35 km', [['اشرب كل 15 دقيقة', 'Sip water every 15 minutes']]],
       [6, '40 كم', '40 km', [['خروجة بسرعة ثابتة', 'Steady-pace ride']]],
-      [7, '45 كم', '45 km', [['كل وجبة خفيفة في النص', 'Eat a light snack halfway']]],
+      [7, '45 كم', '45 km', [['كل وجبة خفيفة في منتصف اليوم', 'Eat a light snack halfway']]],
       [8, '50 كم', '50 km', [['الخروجة الكبيرة 50 كم', 'The big 50 km ride']]]
     ]) },
   { id: 'boxing6', goal: 'performance', sport: 'boxing', level: 'beginner', weeks: 6, color: C.red, big: 'BOX', spec: 'coach',
@@ -216,9 +216,9 @@ export const JOURNEYS = [
     steps: steps([
       [1, 'الوقفة والحركة', 'Stance and footwork', [['وقفة ثابتة وحركة قدمين 3 جولات', 'Stance and footwork, 3 rounds']]],
       [2, 'الجاب والكروس', 'Jab and cross', [['تكرار الجاب والكروس على الظل', 'Shadow boxing jab and cross']]],
-      [3, 'الهوك والدفاع', 'Hook and defense', [['ضيف الهوك وحركة الرأس', 'Add hook and head movement']]],
+      [3, 'الهوك والدفاع', 'Hook and defense', [['أضف الهوك وحركة الرأس', 'Add hook and head movement']]],
       [4, 'كومبو', 'Combinations', [['5 جولات كومبو على الكيس', '5 bag rounds of combos']]],
-      [5, 'لياقة', 'Conditioning', [['نط الحبل 5 جولات', 'Skipping rope, 5 rounds']]],
+      [5, 'لياقة', 'Conditioning', [['القفز بالحبل 5 جولات', 'Skipping rope, 5 rounds']]],
       [6, 'جولات كاملة', 'Full rounds', [['6 جولات مدة كل منها 3 دقائق على الكيس', '6 x 3-min bag rounds']]]
     ]) },
   { id: 'cf6', goal: 'performance', sport: 'crossfit', level: 'beginner', weeks: 6, color: C.purple, big: 'CF', spec: 'coach',
@@ -249,18 +249,18 @@ export const JOURNEYS = [
       [4, 'تقوية أولية', 'Early strengthening', [['جسر الجلوتس وجلسة حائط خفيفة', 'Glute bridges and light wall sits']]],
       [6, 'تقوية', 'Strengthening', [['سكوات جزئي وخطوة على سلمة', 'Partial squats and step-ups']]],
       [8, 'توازن', 'Balance', [['وقفة على رجل واحدة', 'Single-leg stance']]],
-      [10, 'نشاط تدريجي', 'Gradual activity', [['مشي سريع ثم جري خفيف لو متخصصك وافق', 'Brisk walking then light jogging if your specialist agrees']]],
+      [10, 'نشاط تدريجي', 'Gradual activity', [['مشي سريع ثم جري خفيف إن وافق متخصصك', 'Brisk walking then light jogging if your specialist agrees']]],
       [12, 'العودة للرياضة', 'Return to sport', [['حدّد مع متخصصك معايير العودة للملعب', 'Agree return-to-sport criteria with your specialist']]]
     ]) },
   { id: 'rehab_shoulder', goal: 'rehab', injury: 'shoulder', level: 'beginner', weeks: 8, color: C.purple, big: 'SHLD', spec: 'rehab', note: REHAB_NOTE,
     title: { ar: 'العودة بعد ألم الكتف', en: 'Return after shoulder pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
     steps: steps([
-      [1, 'تهدئة', 'Calm', [['تجنب الحركات فوق الراس المؤلمة', 'Avoid painful overhead movement'], ['حركة البندول الخفيفة', 'Gentle pendulum swings']]],
+      [1, 'تهدئة', 'Calm', [['تجنّب الحركات المؤلمة فوق الرأس', 'Avoid painful overhead movement'], ['حركة البندول الخفيفة', 'Gentle pendulum swings']]],
       [2, 'حركة سلبية', 'Gentle range', [['رفع الذراع بمساعدة الذراع الثانية', 'Assisted arm raises with the other arm']]],
       [3, 'ثبات لوح الكتف', 'Shoulder blade control', [['ضم لوحي الكتف وسحب بالشريط', 'Scapular squeezes and band pulls']]],
       [5, 'تقوية الكفة', 'Rotator cuff', [['دوران خارجي بالشريط', 'External rotation with a band']]],
       [7, 'قوة وظيفية', 'Functional strength', [['ضغط وسحب بأوزان خفيفة', 'Pressing and pulling with light weights']]],
-      [8, 'عودة تدريجية', 'Gradual return', [['ارجع للتمرين بحمل أقل وزود تدريجيًا', 'Return with lighter loads and progress slowly']]]
+      [8, 'عودة تدريجية', 'Gradual return', [['ارجع إلى التمرين بحمل أقل وزِد تدريجيًا', 'Return with lighter loads and progress slowly']]]
     ]) },
   { id: 'rehab_back', goal: 'rehab', injury: 'low_back', level: 'beginner', weeks: 6, color: C.purple, big: 'BACK', spec: 'rehab', note: REHAB_NOTE,
     title: { ar: 'العودة بعد ألم أسفل الظهر', en: 'Return after lower back pain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
@@ -269,14 +269,14 @@ export const JOURNEYS = [
       [2, 'مرونة', 'Mobility', [['حركة الحوض وقطة جمل', 'Pelvic tilts and cat-camel']]],
       [3, 'ثبات الجذع', 'Core stability', [['بيرد دوج وبلانك قصير', 'Bird-dog and short planks']]],
       [4, 'جسر الجلوتس', 'Glute strength', [['جسر الجلوتس 3 × 12', 'Glute bridge 3 x 12']]],
-      [5, 'وظيفي', 'Functional', [['رفع من الأرض بوضع صح بوزن خفيف', 'Light lifts from the floor with good form']]],
+      [5, 'وظيفي', 'Functional', [['رفع من الأرض بوضعية صحيحة وبوزن خفيف', 'Light lifts from the floor with good form']]],
       [6, 'استمرار', 'Keep going', [['روتين أسبوعي للوقاية', 'A weekly routine for prevention']]]
     ]) },
   { id: 'rehab_ankle', goal: 'rehab', injury: 'ankle', level: 'beginner', weeks: 6, color: C.purple, big: 'ANKLE', spec: 'rehab', note: REHAB_NOTE,
     title: { ar: 'ارجع بعد التواء الكاحل', en: 'Return after an ankle sprain' }, sub: { ar: 'مراحل عامة · مع متخصص', en: 'General phases · with a specialist' },
     steps: steps([
-      [1, 'حماية', 'Protect', [['قلل الوزن على القدم لو بتوجع', 'Reduce load on the foot if painful'], ['حركة أصابع وكاحل خفيفة', 'Gentle toe and ankle movement']]],
-      [2, 'مدى الحركة', 'Range of motion', [['كتابة الحروف بالقدم في الهوا', 'Draw the alphabet with your foot']]],
+      [1, 'حماية', 'Protect', [['خفّف الوزن على القدم إن كانت تؤلمك', 'Reduce load on the foot if painful'], ['حركة أصابع وكاحل خفيفة', 'Gentle toe and ankle movement']]],
+      [2, 'مدى الحركة', 'Range of motion', [['كتابة الحروف بالقدم في الهواء', 'Draw the alphabet with your foot']]],
       [3, 'تقوية', 'Strength', [['رفع الكعب وشريط المقاومة', 'Calf raises and band resistance']]],
       [4, 'توازن', 'Balance', [['وقفة على رجل واحدة 30 ثانية', 'Single-leg stance for 30 seconds']]],
       [5, 'حركة جانبية', 'Side-to-side', [['خطوات جانبية بالشريط', 'Banded side steps']]],
@@ -285,7 +285,7 @@ export const JOURNEYS = [
   { id: 'rehab_neck', goal: 'rehab', injury: 'neck', level: 'beginner', weeks: 4, color: C.purple, big: 'NECK', spec: 'rehab', note: REHAB_NOTE,
     title: { ar: 'الرقبة والوضعية', en: 'Neck and posture' }, sub: { ar: 'لمن يجلس كثيرًا · 4 أسابيع', en: 'For long sitting hours · 4 weeks' },
     steps: steps([
-      [1, 'وعي بالوضعية', 'Posture awareness', [['كل ساعة قوم وحرك رقبتك وكتفك', 'Every hour stand and move neck and shoulders']]],
+      [1, 'وعي بالوضعية', 'Posture awareness', [['كل ساعة قم وحرّك رقبتك وكتفك', 'Every hour stand and move neck and shoulders']]],
       [2, 'إطالة', 'Stretching', [['إطالة الرقبة والصدر', 'Neck and chest stretches']]],
       [3, 'تقوية', 'Strengthening', [['سحب الذقن للخلف وتجديف بالشريط', 'Chin tucks and band rows']]],
       [4, 'عادة يومية', 'Daily habit', [['روتين 5 دقائق يوميًا', 'A 5-minute daily routine']]]
@@ -297,14 +297,14 @@ export const JOURNEYS = [
       [1, 'ابدأ الخطة', 'Start the plan', [['اتبع خطة الأكل وسجل وجباتك', 'Follow the plan and log meals']]],
       [2, 'بروتين', 'Protein', [['بروتين في كل وجبة رئيسية', 'Protein in every main meal']]],
       [3, 'مراجعة', 'Review', [['وزن وقياسات وتعديل الكميات', 'Weight, measurements and portion tweaks']]],
-      [4, 'ثبات', 'Consistency', [['حافظ على العادات وخطط للشهر الجاي', 'Keep the habits and plan next month']]]
+      [4, 'ثبات', 'Consistency', [['حافظ على العادات وخطّط للشهر القادم', 'Keep the habits and plan next month']]]
     ]) },
   { id: 'diet_bulk', goal: 'nutrition', diet: 'bulk', level: 'beginner', weeks: 8, color: C.brown, big: 'BULK', spec: 'nutritionist', program: 'bulk',
     title: { ar: 'تضخيم نظيف', en: 'Lean bulking' }, sub: { ar: 'زيادة وزن تدريجية · 8 أسابيع', en: 'Gradual weight gain · 8 weeks' },
     steps: steps([
       [1, 'فائض بسيط', 'Small surplus', [['اتبع خطة التضخيم وسجل الأكل', 'Follow the bulking plan and log meals']]],
       [3, 'قياس', 'Check', [['وزن أسبوعي، زيادة 0.25 إلى 0.5 كجم', 'Weekly weight, gain 0.25 to 0.5 kg']]],
-      [5, 'تعديل', 'Adjust', [['زود سعرات لو الوزن ثابت', 'Add calories if weight stalls']]],
+      [5, 'تعديل', 'Adjust', [['زِد السعرات إن ثبت الوزن', 'Add calories if weight stalls']]],
       [8, 'مراجعة', 'Review', [['قياسات وصور ومقارنة', 'Measurements, photos and comparison']]]
     ]) },
   { id: 'diet_fasting', goal: 'nutrition', diet: 'fasting', level: 'beginner', weeks: 4, color: C.slate, big: '16:8', spec: 'nutritionist', program: 'fasting_2meals',

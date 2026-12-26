@@ -393,7 +393,7 @@
             p.age ? nb(p.age) + ' ' + esc(L('سنة', 'y')) : '',
             p.height ? nb(p.height) + ' ' + esc(L('سم', 'cm')) : '',
             p.weight ? nb(p.weight) + ' ' + esc(L('كجم', 'kg')) : ''].filter(Boolean).join(' · ') ||
-            esc(L('كمّل بياناتك تحت', 'Fill your details below'))) + '</small>' +
+            esc(L('أكمل بياناتك أدناه', 'Fill your details below'))) + '</small>' +
         '<div class="v6p-meta" style="margin-top:8px">' +
           '<i>' + esc(p.sex === 'f' ? L('أنثى', 'Female') : L('ذكر', 'Male')) + '</i>' +
           '<i>' + esc(goalName(p.goal)) + '</i>' +
@@ -3124,7 +3124,7 @@
         '</span></div>';
     }).join('') + '</div>';
     h += '<div class="v6p-actions" style="margin-top:14px"><button type="button" class="v6p-btn' + (done ? ' ghost' : '') + '" data-stdone="1">' +
-      (done ? L('تم اليوم', 'Done today') : L('خلّصت الروتين', 'Finished the routine')) + '</button></div>';
+      (done ? L('تم اليوم', 'Done today') : L('أنهيت الروتين', 'Finished the routine')) + '</button></div>';
     h += '<div style="height:96px"></div>';
     return body(h);
   }
@@ -4202,8 +4202,8 @@
       '12 دقيقة: 5 سحب، ثم 10 ضغط، ثم 15 سكوات، تتكرر.',
       'ابدأ بإيقاع تصمد به إلى النهاية لا بأقصى سرعة من الدقيقة الأولى، وسجّل نتيجتك لتحاول تجاوزها.'],
     ['fortime', 'بأسرع وقت (For Time)',
-      'شغل محدد بعدد تكرارات أو جولات، والهدف إنهاؤه في أقل وقت، والمؤقت يعد تصاعديًا حتى تضغط «خلّصت».',
-      'اكتب التمرين وابدأ المؤقت وأنهِ كل التكرارات بالترتيب، واضغط «خلّصت» عند الانتهاء، ووقتك هو نتيجتك.',
+      'عمل محدد بعدد تكرارات أو جولات، والهدف إنهاؤه في أقل وقت، والمؤقت يعد تصاعديًا حتى تضغط «أنهيت».',
+      'اكتب التمرين وابدأ المؤقت وأنهِ كل التكرارات بالترتيب، واضغط «أنهيت» عند الانتهاء، ووقتك هو نتيجتك.',
       '3 جولات: 400 متر جري، ثم 21 كيتل بيل سوينج، ثم 12 سحب.',
       'الأسلوب السليم أهم من السرعة. هذا المؤقت لا يتزامن برابط لأن كل مشارك ينتهي في وقته.'],
     ['chipper', 'تشيبر (Chipper)',
@@ -4280,7 +4280,7 @@
     h += '<div class="v6p-grid2">' + [['tabata', 'Tabata', L('20 ثانية شغل، ثم 10 ثوانٍ راحة، ثماني مرات.', '20 s on, 10 s off, eight rounds.')],
       ['emom', 'EMOM', L('كل دقيقة على الدقيقة: شغل محدد في أولها، وراحة في بقيتها.', 'Work at the top of every minute, rest the remainder.')],
       ['amrap', 'AMRAP', L('أكبر عدد جولات ممكن في وقت ثابت.', 'Max rounds in a fixed time.')],
-      ['fortime', 'For Time', L('شغل محدد بأسرع وقت، والمؤقت يعد تصاعديًا حتى تضغط «خلّصت».', 'Fixed work as fast as possible; the clock counts up until you tap Finished.')],
+      ['fortime', 'For Time', L('عمل محدد بأسرع وقت، والمؤقت يعد تصاعديًا حتى تضغط «أنهيت».', 'Fixed work as fast as possible; the clock counts up until you tap Finished.')],
       ['intervals', L('فترات مخصصة', 'Custom intervals'), L('أنت تحدد وقت الشغل والراحة وعدد الجولات.', 'You set work, rest and rounds.')]
     ].map(function (t) {
       return '<button type="button" class="v6p-card" data-sttm="' + t[0] + '" style="text-align:start;padding:12px">' +
@@ -4380,7 +4380,7 @@
     h += '<label class="v6p-field" style="margin-bottom:0"><span>' + (k === 'tabata' || k === 'intervals' ? L('اسم التمرين (اختياري)', 'Movement name (optional)') : L('التمرين (اختياري)', 'Workout (optional)')) + '</span>' +
       '<textarea class="v6p-input" id="stm-text" rows="2" maxlength="200" style="height:auto;padding:10px;resize:none">' + esc(t.text || '') + '</textarea></label></div>';
     var tot = 0; stTmSteps(t).forEach(function (x) { tot += x.dur || 0; });
-    h += '<p class="v6p-hint">' + (k === 'fortime' ? L('المؤقت يعد تصاعديًا حتى تضغط «خلّصت».', 'The clock counts up until you tap Finished.') : L('المدة الكلية حوالي ', 'Total about ') + stDurWords(tot)) + '</p>';
+    h += '<p class="v6p-hint">' + (k === 'fortime' ? L('المؤقت يعد تصاعديًا حتى تضغط «أنهيت».', 'The clock counts up until you tap Finished.') : L('المدة الكلية حوالي ', 'Total about ') + stDurWords(tot)) + '</p>';
     if (k === 'fortime') h += '<div class="v6p-note"><span>' + L('For Time لا يتزامن برابط لأن كل مشارك ينتهي في وقته.', 'For Time cannot be synced by link because every participant finishes at their own time.') + '</span></div>';
     h += '<div class="v6p-actions" style="margin-top:12px"><button type="button" class="v6p-btn" id="stm-go">' + L('ابدأ', 'Start') + '</button>' +
       (k === 'fortime' ? '' : '<button type="button" class="v6p-btn ghost" id="stm-share">' + L('أرسل إلى المجموعة', 'Send to the group') + '</button>') + '</div>';
@@ -4401,7 +4401,7 @@
       '</div>';
     h += '<div class="v6p-actions">' +
       (p.done ? '<button type="button" class="v6p-btn" data-plagain="1">' + L('مرة أخرى', 'Again') + '</button>'
-        : (cur.manual ? '<button type="button" class="v6p-btn" data-plfin="1">' + L('خلّصت', 'Finished') + '</button>'
+        : (cur.manual ? '<button type="button" class="v6p-btn" data-plfin="1">' + L('أنهيت', 'Finished') + '</button>'
           : '<button type="button" class="v6p-btn" data-plpause="1">' + (p.run ? L('إيقاف مؤقت', 'Pause') : L('استمرار', 'Resume')) + '</button>')) +
       '<button type="button" class="v6p-btn ghost" data-plstop="1">' + L('إنهاء', 'End') + '</button></div>';
     h += '<p class="v6p-hint" style="text-align:center">' + L('أبقِ الشاشة مفتوحة ليعمل المؤقت.', 'Keep the screen open for the timer to run.') + '</p>';
@@ -5866,7 +5866,7 @@
       '<b class="v6p-tt">' + esc(L(c.ar, c.en)) + '</b>' +
       '<small class="v6p-ts">' + esc(pick(c.sub)) + '</small>' +
       '<span class="v6p-meta"><i>' + L('30 يوم', '30 days') + '</i>' +
-      (s ? '<i class="hot">' + esc(s.over ? L('خلص', 'Done') : L('اليوم ', 'Day ') + Math.min(30, s.day)) + '</i>' : '') + '</span>' +
+      (s ? '<i class="hot">' + esc(s.over ? L('تم', 'Done') : L('اليوم ', 'Day ') + Math.min(30, s.day)) + '</i>' : '') + '</span>' +
       (s ? '<span class="v6p-bar" style="margin-top:10px"><i style="width:' + s.pct + '%"></i></span>' : '') + '</span></button>';
   }
 

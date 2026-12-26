@@ -1141,7 +1141,7 @@ function tenSteps(rt) {
   for (let r = 0; r < 2; r++) rt.moves.forEach((m, i) => {
     out.push({ kind: 'work', dur: 40, name: nameOf(m), label: L('الجولة ', 'Round ') + (r + 1), cue: pick(m.cue) });
     const last = r === 1 && i === rt.moves.length - 1;
-    if (!last) { const nx = rt.moves[(i + 1) % rt.moves.length]; out.push({ kind: 'rest', dur: 20, name: nameOf(nx), label: L('راحة، الجاي:', 'Rest, next:'), cue: '' }); }
+    if (!last) { const nx = rt.moves[(i + 1) % rt.moves.length]; out.push({ kind: 'rest', dur: 20, name: nameOf(nx), label: L('راحة، التالي:', 'Rest, next:'), cue: '' }); }
   });
   return out;
 }
@@ -1257,7 +1257,7 @@ function daySteps(items, opt) {
       });
       if (!(gi === lastG && r === rounds)) {
         const nxt = r < rounds ? its.map(nm).join(' + ') : (nextG ? nextG.items.map(nm).join(' + ') : '');
-        out.push({ kind: 'rest', dur: rest, name: nxt || nm(its[0]), label: L('راحة، الجاي:', 'Rest, next:'), cue: '', img: img0 });
+        out.push({ kind: 'rest', dur: rest, name: nxt || nm(its[0]), label: L('راحة، التالي:', 'Rest, next:'), cue: '', img: img0 });
       }
     }
   });
@@ -1333,7 +1333,7 @@ function paintPlayer() {
   $('#ap-pcue').textContent = s.cue || '';
   $('#ap-pnext').textContent = nx && s.kind === 'work' ? L('بعد ذلك: ', 'Next: ') + nx.name : '';
   $('#ap-pimg').innerHTML = s.img ? '<img alt="" src="' + esc(s.img) + '" onerror="this.style.display=\'none\'">' : '';
-  $('#ap-ppause').textContent = P.paused ? L('كمّل', 'Resume') : L('إيقاف مؤقت', 'Pause');
+  $('#ap-ppause').textContent = P.paused ? L('استئناف', 'Resume') : L('إيقاف مؤقت', 'Pause');
   $('#ap-ppause').style.display = s.manual ? 'none' : '';
   $('#ap-pdone').style.display = s.manual ? '' : 'none'; $('#ap-pdone').textContent = s.up ? L('انتهيت', 'Finished') : L('أنهيت المجموعة', 'Set done');
   const pc = $('#ap-pcnt'); if (pc) { pc.style.display = s.count ? '' : 'none'; pc.textContent = L('+1 جولة', '+1 round') + ' (' + (P.cnt || 0) + ')'; }
@@ -1360,7 +1360,7 @@ function viewPlayer(body) {
     $('#ap-pend', body).addEventListener('click', () => { stopPlayer(); draw(); });
     return;
   }
-  body.innerHTML = '<div class="ap-player"><div class="ap-ptop"><span class="ap-pbtns"><button type="button" class="ap-chip on" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></span><span class="mu" id="ap-pcount"></span><span class="ap-pbtns"><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('موسيقى', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></span></div><div id="ap-php" class="ap-php"></div><div class="ap-pimg" id="ap-pimg"></div><div class="ap-plabel" id="ap-plabel"></div><div class="ap-pname" id="ap-pname"></div><div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b></div><p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><small class="mu" id="ap-pnext"></small><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('خلّصت السيت', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطّي', 'Skip')) + '</button></div></div>';
+  body.innerHTML = '<div class="ap-player"><div class="ap-ptop"><span class="ap-pbtns"><button type="button" class="ap-chip on" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></span><span class="mu" id="ap-pcount"></span><span class="ap-pbtns"><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('موسيقى', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></span></div><div id="ap-php" class="ap-php"></div><div class="ap-pimg" id="ap-pimg"></div><div class="ap-plabel" id="ap-plabel"></div><div class="ap-pname" id="ap-pname"></div><div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b></div><p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><small class="mu" id="ap-pnext"></small><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('أنهيت المجموعة', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطّي', 'Skip')) + '</button></div></div>';
   paintPlayer(); updPlayer();
   $('#ap-pmin', body).addEventListener('click', minimizePlayer);
   $('#ap-pclose', body).addEventListener('click', () => { if (window.confirm(L('تنهي التمرين؟', 'End the session?'))) { stopPlayer(); draw(); } });
@@ -1455,7 +1455,7 @@ function dockRender() {
   if (chip) { if (!ch) { ch = document.createElement('button'); ch.type = 'button'; ch.id = 'apd-chip'; ch.className = 'apd-chip'; ch.addEventListener('click', () => { musicOn = 'open'; dockRender(); }); d.insertBefore(ch, d.firstChild); } ch.textContent = L('الأغاني شغّالة · افتح', 'Music is on · open'); }
   else if (ch) ch.remove();
   if (showPill) {
-    $('#apd-pp', d).textContent = PL.paused ? L('كمّل', 'Resume') : L('إيقاف', 'Pause');
+    $('#apd-pp', d).textContent = PL.paused ? L('استئناف', 'Resume') : L('إيقاف', 'Pause');
     $('#apd-mus', d).textContent = L('موسيقى', 'Music'); $('#apd-mus', d).classList.toggle('on', musicOn !== 'none');
     $('#apd-open', d).textContent = L('فتح', 'Open');
     const fin = PL.finished; const man = !fin && PL.steps[PL.i].manual;

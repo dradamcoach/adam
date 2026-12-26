@@ -67,7 +67,7 @@
       { k: 'adh',     t: T('راجع التزام الفريق هذا الأسبوع', 'Review the squad’s adherence this week'), cat: 'clients', pri: 'normal', due: 1, a: T('تمت المراجعة', 'Reviewed') },
       { k: 'page',    t: T('أرسل صفحتك للمراجعة قبل النشر', 'Submit your page for review before publishing'), cat: 'profile', pri: 'normal', due: 3, a: T('تم', 'Done'), n: T('الشهادات اختيارية حاليًا — يمكنك إضافتها لاحقًا.', 'Certificates are optional for now — you can add them later.') },
       { k: 'drills',  t: T('أضف 5 تمارين إلى مكتبة التدريبات الخاصة بك', 'Add 5 exercises to your drills library'), cat: 'programs', pri: 'low', due: null, opt: true, a: T('تم', 'Done') },
-      { k: 'tpl',     t: T('جهّز قالب خطة الشهر الجاي', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }
+      { k: 'tpl',     t: T('جهّز قالب خطة الشهر القادم', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }
     ],
     specialist: [
       { k: 'clear',   t: T('طلب تصريح: عميل بإصابة ركبة (رجوع للجري)', 'Clearance request: client with a knee injury (return to running)'), cat: 'cases', pri: 'high', due: 0, a: T('قرّر', 'Decide'),
@@ -76,7 +76,7 @@
       { k: 'phase',   t: T('حدّث مرحلة التأهيل لعميلين', 'Update the rehab phase for 2 clients'), cat: 'cases', pri: 'normal', due: 1, a: T('تم التحديث', 'Updated') },
       { k: 'article', t: T('راجع مسودة مقال: تقوية الركبة', 'Review a draft article: knee strengthening'), cat: 'review', pri: 'normal', due: 2, a: T('قرّر', 'Decide'),
         dec: [D('approve', 'موافق', 'Approve'), D('changes', 'يحتاج إلى تعديلات', 'Request changes', true, 'waiting')] },
-      { k: 'clinical', t: T('كمّل ملفك المهني', 'Complete your professional profile'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — تُضاف الشهادات متى شئت.', 'Optional — add certificates whenever you like.') }
+      { k: 'clinical', t: T('أكمل ملفك المهني', 'Complete your professional profile'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'), n: T('اختياري — تُضاف الشهادات متى شئت.', 'Optional — add certificates whenever you like.') }
     ],
     admin: [
       { k: 'app1',    t: T('راجع طلب انضمام: مركز دلتا للتأهيل', 'Review application: Delta Rehab Center'), cat: 'review', pri: 'high', due: 0, a: T('قرّر', 'Decide'),
@@ -91,7 +91,7 @@
       { k: 'stores',  t: T('اعتمد 3 متاجر جديدة', 'Approve 3 new store pages'), cat: 'review', pri: 'low', due: 3, a: T('تم', 'Done') }
     ],
     partner: [
-      { k: 'draft',   t: T('كمّل مسودة صفحتك (الاسم والصور والخدمات)', 'Finish your page draft (name, photos, services)'), cat: 'profile', pri: 'high', due: 2, a: T('تم', 'Done') },
+      { k: 'draft',   t: T('أكمل مسودة صفحتك (الاسم والصور والخدمات)', 'Finish your page draft (name, photos, services)'), cat: 'profile', pri: 'high', due: 2, a: T('تم', 'Done') },
       { k: 'first',   t: T('أضف أول منتج أو خدمة', 'Add your first product or service'), cat: 'shop', pri: 'normal', due: 3, a: T('تم', 'Done') },
       { k: 'enq',     t: T('ردّ على استفسارين جداد', 'Answer 2 new enquiries'), cat: 'support', pri: 'normal', due: 0, a: T('تم الرد', 'Answered') },
       { k: 'docs',    t: T('أضف الترخيص أو الوثائق (اختياري)', 'Add your licence or documents (optional)'), cat: 'profile', pri: 'low', due: null, opt: true, a: T('تم', 'Done'),
