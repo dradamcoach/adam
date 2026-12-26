@@ -226,7 +226,7 @@ async function openDirectoryMigration(host) {
   host.innerHTML = '';
   const msg = planEl('p', 'message', '');
   host.appendChild(planEl('p', 'hint-text', ar
-    ? 'هينتقل الاسم والتخصصات فقط. مفيش إيميل ولا تليفون ولا مستندات. الصفحات بتتعمل مخفية، وتقدر تنشرها واحدة واحدة أو كلها.'
+    ? 'سيُنقل الاسم والتخصصات فقط، دون البريد أو الهاتف أو المستندات. تُنشأ الصفحات مخفية، ويمكنك نشرها واحدة واحدة أو كلها.'
     : 'Only name and specialties are copied — no email, phone or credentials. Pages are created hidden; you can publish them one by one or all.'));
   let rows = [];
   try {

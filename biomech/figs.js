@@ -115,7 +115,7 @@ var BIOFIG = (function () {
     return svg(260, 214,
       ground(20, 230) + b.svg + plate(b.J.hand, 6) +
       line([b.J.hip[0], b.J.hip[1] - 70], [b.J.hip[0], G], 'bf-guide') +
-      text([b.J.hip[0] - 4, 26], L2(lang, 'انزل لتحت مش لقدام', 'Drop down, not forward'), 'bf-t bf-small') +
+      text([b.J.hip[0] - 4, 26], L2(lang, 'انزل إلى الأسفل لا إلى الأمام', 'Drop down, not forward'), 'bf-t bf-small') +
       arrow([b.J.hip[0] + 30, 70], [b.J.hip[0] + 30, 104], 'bf-call'),
       L2(lang, 'اللانچ', 'Lunge'));
   };
@@ -165,7 +165,7 @@ var BIOFIG = (function () {
     var bary = b.J.hand[1];
     return svg(260, 214,
       line([60, bary], [200, bary], 'bf-barbell') + b.svg +
-      arrow([210, 70], [210, 120], 'bf-call') + text([210, 136], L2(lang, 'الكوع لتحت', 'Elbows down'), 'bf-t bf-small') +
+      arrow([210, 70], [210, 120], 'bf-call') + text([210, 136], L2(lang, 'الكوع إلى الأسفل', 'Elbows down'), 'bf-t bf-small') +
       arrow([46, 100], [46, 60], 'bf-call') + text([46, 152], L2(lang, 'الصدر لفوق', 'Chest up'), 'bf-t bf-small'),
       L2(lang, 'العقلة', 'Pull-up'));
   };
@@ -209,7 +209,7 @@ var BIOFIG = (function () {
       line([x0, y0], [x1, y0], 'bf-axis') + line([x0, y0], [x0, 28], 'bf-axis') +
       bell(92, 70, 'bf-s1') + bell(132, 100, 'bf-s2') + bell(176, 136, 'bf-s3') +
       text([92, 96], L2(lang, 'الحوض', 'Hips'), 'bf-t bf-small') + text([132, 66], L2(lang, 'الجذع', 'Trunk'), 'bf-t bf-small') + text([176, 32], L2(lang, 'الدراع', 'Arm'), 'bf-t bf-small') +
-      text([(x0 + x1) / 2, y0 + 18], L2(lang, 'الوقت →  كل جزء بيوصل لأعلى سرعة بعد اللي قبله', 'Time → each segment peaks after the one before'), 'bf-t bf-small') +
+      text([(x0 + x1) / 2, y0 + 18], L2(lang, 'الوقت →  يبلغ كل جزء أقصى سرعته بعد الجزء الذي قبله', 'Time → each segment peaks after the one before'), 'bf-t bf-small') +
       '<text class="bf-t bf-small" transform="translate(24 ' + ((y0 + 28) / 2) + ') rotate(-90)" text-anchor="middle">' + L2(lang, 'السرعة', 'Speed') + '</text>',
       L2(lang, 'تسلسل الرمي', 'Throwing sequence'));
   };
@@ -223,7 +223,7 @@ var BIOFIG = (function () {
     }
     return svg(260, 214,
       line([20, 98], [240, 98], 'bf-ground') + line([20, 190], [240, 190], 'bf-ground') +
-      plank(94, false) + okMark([228, 60]) + text([120, 38], L2(lang, 'ضلوع لتحت وحوض محايد', 'Ribs down, neutral pelvis'), 'bf-t bf-small') +
+      plank(94, false) + okMark([228, 60]) + text([120, 38], L2(lang, 'الضلوع إلى الأسفل والحوض محايد', 'Ribs down, neutral pelvis'), 'bf-t bf-small') +
       plank(186, true) + noMark([228, 150]) + text([120, 126], L2(lang, 'الوسط وقع = ضغط على الضهر', 'Sagging = load on the back'), 'bf-t bf-small'),
       L2(lang, 'البلانك', 'Plank'));
   };

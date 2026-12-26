@@ -68,10 +68,10 @@ import { initMyLibrary, fillMyLibSelects, libCacheGet, libCacheSet, libCacheDrop
 import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=1';
 import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=2';
 import { initClientPrint, openClientPrint } from './features/client-print.js?v=1';
-import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=1';
+import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=2';
 import { initExploreReal } from './features/explore-real.js?v=1';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=1';
-import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=1';
+import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=2';
 import { initSquadGroups, sqL, sqGroups, sqPlanViewers, sqCanSeeProgram, renderSquadGroups, renderSquadSeason } from './features/squad-groups.js?v=1';
 import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=2';
 import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex } from './features/plan-print.js?v=1';
@@ -3147,7 +3147,7 @@ function renderSquadAttendance(pane) {
     };
     const rating = num(sqL('التقييم (من 10)', 'Rating (of 10)'), ex.coachRating, '0.5');
     rating.inp.min = '0'; rating.inp.max = '10';
-    const mins = num(sqL('دقايق', 'Minutes'), ex.minutes);
+    const mins = num(sqL('دقائق', 'Minutes'), ex.minutes);
     const kcal = num(sqL('حرق (سعر)', 'Burn (kcal)'), ex.kcal);
     const hr = num(sqL('نبض', 'HR'), ex.hr);
     const rpe = num('RPE', ex.rpe);
@@ -9160,7 +9160,7 @@ const PH_ROM = [
   ['hip_abd', 'الحوض — تبعيد', 'Hip abduction', 45], ['hip_ir', 'الحوض — دوران داخلي', 'Hip internal rotation', 45],
   ['hip_er', 'الحوض — دوران خارجي', 'Hip external rotation', 45], ['kn_flex', 'الركبة — ثني', 'Knee flexion', 135],
   ['kn_ext', 'الركبة — نقص المد (°)', 'Knee extension lag (°)', 0], ['an_df', 'الكاحل — ثني لفوق', 'Ankle dorsiflexion', 20],
-  ['an_pf', 'الكاحل — ثني لتحت', 'Ankle plantarflexion', 50], ['cx_flex', 'الرقبة — ثني', 'Cervical flexion', 50],
+  ['an_pf', 'الكاحل — ثني أخمصي', 'Ankle plantarflexion', 50], ['cx_flex', 'الرقبة — ثني', 'Cervical flexion', 50],
   ['cx_ext', 'الرقبة — مد', 'Cervical extension', 60], ['cx_rot', 'الرقبة — لفّ', 'Cervical rotation', 80],
   ['lx_flex', 'أسفل الظهر — ثني', 'Lumbar flexion', 60], ['lx_ext', 'أسفل الظهر — مد', 'Lumbar extension', 25]
 ];

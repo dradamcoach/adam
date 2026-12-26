@@ -469,7 +469,7 @@ async function amRunOne(host, file, opts) {
       st.textContent = amL('تعذّر تشغيل التحليل.', 'The analysis could not run.');
       intro.hidden = false;
       run.hidden = true; res.hidden = false;
-      res.innerHTML = '<div class="am-card am-bad"><b>' + amL('تعذّر تشغيل التحليل', 'The analysis could not run') + '</b><p>' + amL('حصلت مشكلة داخلية في المحرك، مش في تصويرك ولا في صيغة الفيديو. جرّب تاني؛ ولو تكررت، ابعت الفيديو للفريق.', 'Something failed inside the analysis engine, not in your filming or the video format. Try again; if it repeats, send the video to the team.') + '</p></div>';
+      res.innerHTML = '<div class="am-card am-bad"><b>' + amL('تعذّر تشغيل التحليل', 'The analysis could not run') + '</b><p>' + amL('حدثت مشكلة داخلية في المحرك، وليست في تصويرك ولا في صيغة الفيديو. أعد المحاولة، وإذا تكررت فأرسل الفيديو إلى الفريق.', 'Something failed inside the analysis engine, not in your filming or the video format. Try again; if it repeats, send the video to the team.') + '</p></div>';
       host.querySelector('input[type=file]').value = '';
     }
     return;
@@ -509,11 +509,11 @@ async function amRunOne(host, file, opts) {
 function amReport(r) {
   if (!r.ok) {
     const why = r.reason === 'engine'
-      ? amL('تعذّر تشغيل محرك التحليل على هذا الجهاز. ده مش خطأ في تصويرك ولا في صيغة الفيديو. جرّب تاني؛ ولو تكرر، ابعت الفيديو للفريق.', 'The analysis engine could not run on this device. This is not a problem with your filming or the video format. Try again; if it repeats, send the video to the team.')
+      ? amL('تعذّر تشغيل محرك التحليل على هذا الجهاز. هذا ليس خطأ في تصويرك ولا في صيغة الفيديو. أعد المحاولة، وإذا تكرر فأرسل الفيديو إلى الفريق.', 'The analysis engine could not run on this device. This is not a problem with your filming or the video format. Try again; if it repeats, send the video to the team.')
       : r.reason === 'body'
-      ? amL('الجسم مش باين في الفيديو. قرّب الكاميرا وخلّي جسمك كامل في الكادر، وصوّر من الجانب في نور كافي.', 'Your body is not visible in the video. Move the camera closer so your whole body is in frame, film from the side, in good light.')
+      ? amL('الجسم غير ظاهر في الفيديو. قرّب الكاميرا واجعل جسمك كاملًا في الكادر، وصوّر من الجانب في إضاءة كافية.', 'Your body is not visible in the video. Move the camera closer so your whole body is in frame, film from the side, in good light.')
       : (r.reason === 'partial'
-        ? amL('التحليل ماقدرش يقرأ الفيديو كله، فالرقم اللي كان هيطلع مش كامل. صوّر المجموعة تاني من الجانب، وخلي الفيديو مشغّل لحد ما التحليل يخلص.', 'The analysis could not read the whole video, so any number from it would be incomplete. Film the set again from the side and keep the video open until the analysis finishes.')
+        ? amL('لم يتمكن التحليل من قراءة الفيديو كله، فأي رقم سينتج عنه غير مكتمل. صوّر المجموعة مرة أخرى من الجانب، واترك الفيديو مفتوحًا حتى ينتهي التحليل.', 'The analysis could not read the whole video, so any number from it would be incomplete. Film the set again from the side and keep the video open until the analysis finishes.')
         : r.reason === 'reps'
         ? amL('لا يوجد تكرار كامل واضح في الفيديو. صوّر من الجانب مع ظهور الجسم كاملًا في الكادر.', 'No clear full rep in this video. Film from the side with your whole body in frame.')
         : amL('الفيديو قصير أو غير واضح. صوّر مجموعة كاملة من الجانب.', 'The video is too short or unclear. Film a full set from the side.'));
@@ -531,9 +531,9 @@ function amReport(r) {
   const drop = r.dropPct;
   const verdict = r.reliable
     ? (drop >= 15
-      ? amL('انخفضت سرعة الصعود ' + amNum(drop, 1) + '% في آخر المجموعة، وده مؤشر تعب.', 'Lifting speed dropped ' + amNum(drop, 1) + '% late in the set, which points to fatigue.')
-      : amL('الأداء ثابت والمدى متساوٍ في ' + rep.length + ' تكرارات، و' + (drop < -15 ? 'زادت السرعة ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' بس') : 'السرعة شبه ثابتة') + '، ومفيش تعب واضح في المجموعة.', 'Steady performance and even range across ' + rep.length + ' reps, with ' + (drop < -15 ? 'speed up ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' only') : 'speed almost unchanged') + ', and no clear fatigue in the set.'))
-    : amL('التحليل مش قادر يقرأ الحركة من الفيديو ده بشكل موثوق. جرّب فيديو تاني بنفس إرشاد التصوير اللي تحت.', 'The analysis could not read this movement reliably from this video. Try another video using the filming guidance below.');
+      ? amL('انخفضت سرعة الصعود ' + amNum(drop, 1) + '% في آخر المجموعة، وهذا مؤشر على التعب.', 'Lifting speed dropped ' + amNum(drop, 1) + '% late in the set, which points to fatigue.')
+      : amL('الأداء ثابت والمدى متساوٍ في ' + rep.length + ' تكرارات، و' + (drop < -15 ? 'زادت السرعة ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' فقط') : 'السرعة شبه ثابتة') + '، ولا يظهر تعب واضح في المجموعة.', 'Steady performance and even range across ' + rep.length + ' reps, with ' + (drop < -15 ? 'speed up ' + amNum(Math.abs(drop), 1) + '%' + (Math.abs(drop) > 20 ? '' : ' only') : 'speed almost unchanged') + ', and no clear fatigue in the set.'))
+    : amL('لا يستطيع التحليل قراءة الحركة من هذا الفيديو بشكل موثوق. جرّب فيديو آخر باتباع إرشادات التصوير أدناه.', 'The analysis could not read this movement reliably from this video. Try another video using the filming guidance below.');
   return `
   <div class="am-tabs" id="am-tabs">
     <button type="button" class="on" data-am-tab="overview">${amL('نظرة عامة', 'Overview')}</button>
@@ -1142,12 +1142,12 @@ function amFindings(r) {
   const worstTilt = reps.reduce((a, b) => b.tilt > a.tilt ? b : a);
   if (r.elbowTop < 150) out.push({
     key: 'elbow', w: 3, kind: 'deg', rep: reps.reduce((a, b) => b.elbowTop < a.elbowTop ? b : a), joint: 2,
-    ar: 'الكوع مش بيتمدد كامل', en: 'Elbow does not fully extend',
+    ar: 'الكوع لا يتمدد بالكامل', en: 'Elbow does not fully extend',
     arD: 'أقل زاوية كوع', enD: 'Lowest elbow angle', val: Math.round(r.elbowTop) + '°',
-    see: 'الكوع بيقف عند ' + Math.round(r.elbowTop) + '° في ' + (r.fullStretch === 0 ? 'كل التكرارات' : 'آخر التكرار') + '.',
+    see: 'يتوقف الكوع عند ' + Math.round(r.elbowTop) + '° في ' + (r.fullStretch === 0 ? 'كل التكرارات' : 'آخر التكرار') + '.',
     mean: (r.fullStretch === 0
-      ? 'يعني مفيش ولا تكرار خد المدى الكامل، وده بيقلل الشغل على العضلة في المجموعة كلها.'
-      : 'يعني مش بتاخد المدى الكامل في آخر الحركة، وده بيقلل الشغل على العضلة.'),
+      ? 'أي أن أي تكرار لم يصل إلى المدى الكامل، وهذا يقلل العمل على العضلة في المجموعة كلها.'
+      : 'أي أنك لا تصل إلى المدى الكامل في نهاية الحركة، وهذا يقلل العمل على العضلة.'),
     seeEn: 'The elbow stops at ' + Math.round(r.elbowTop) + '° on ' + (r.fullStretch === 0 ? 'every rep' : 'the last rep') + '.',
     meanEn: (r.fullStretch === 0
       ? 'No rep reached the full range, so the muscle does less work across the whole set.'
@@ -1158,25 +1158,25 @@ function amFindings(r) {
     ar: 'البار مايل عن الأفقي', en: 'Bar is tilted',
     arD: 'أكبر ميل', enD: 'Largest tilt', val: Math.round(r.tiltAvg) + '°',
     see: 'البار مايل ' + Math.round(r.tiltAvg) + '° عن الأفقي، وأقصى ميل في التكرار ' + worstTilt.n + '.',
-    mean: 'يعني الوزن مش متوازن، وجانب من جسمك شايل أكتر من التاني.',
+    mean: 'أي أن الوزن غير متوازن، وأحد جانبي جسمك يحمل أكثر من الآخر.',
     seeEn: 'The bar is ' + Math.round(r.tiltAvg) + '° off horizontal; the largest tilt is on rep ' + worstTilt.n + '.',
     meanEn: 'The load is not balanced, so one side of your body carries more than the other.'
   });
   if (r.romCV > 0.15) out.push({
     key: 'range', w: 2, kind: 'pct', rep: worstRom, joint: 6,
-    ar: 'المدى بيتغيّر بين التكرارات', en: 'Range changes between reps',
+    ar: 'المدى يتغير بين التكرارات', en: 'Range changes between reps',
     arD: 'فرق المدى بين التكرارات', enD: 'Range difference between reps', val: Math.round(r.romCV * 100) + '%',
-    see: 'المدى بيتغيّر ' + Math.round(r.romCV * 100) + '% بين التكرارات، وأقل مدى في التكرار ' + worstRom.n + '.',
-    mean: 'يعني مش بتكرر نفس الحركة بنفس الطول كل مرة.',
+    see: 'يتغير المدى بنسبة ' + Math.round(r.romCV * 100) + '% بين التكرارات، وأقل مدى في التكرار ' + worstRom.n + '.',
+    mean: 'أي أنك لا تكرر الحركة بالمدى نفسه في كل مرة.',
     seeEn: 'Range varies by ' + Math.round(r.romCV * 100) + '% between reps; the smallest range is on rep ' + worstRom.n + '.',
     meanEn: 'You are not repeating the same movement length every rep.'
   });
   if (r.dropPct >= 15 && reps.length > 1) out.push({
     key: 'tempo', w: 1.5, kind: 'pct', rep: reps[reps.length - 1], joint: 4,
-    ar: 'سرعة الصعود قلّت آخر المجموعة', en: 'Lifting speed drops late in the set',
+    ar: 'انخفاض سرعة الصعود في آخر المجموعة', en: 'Lifting speed drops late in the set',
     arD: 'انخفاض السرعة', enD: 'Speed drop', val: Math.abs(r.dropPct).toFixed(1) + '%',
-    see: 'سرعة الصعود قلّت ' + r.dropPct.toFixed(1) + '% في آخر المجموعة.',
-    mean: 'ده مؤشر تعب في آخر المجموعة.',
+    see: 'انخفضت سرعة الصعود ' + r.dropPct.toFixed(1) + '% في آخر المجموعة.',
+    mean: 'هذا مؤشر على التعب في آخر المجموعة.',
     seeEn: 'Lifting speed dropped ' + Math.abs(r.dropPct).toFixed(1) + '% late in the set.',
     meanEn: 'That points to fatigue late in the set.'
   });
@@ -1199,14 +1199,14 @@ function amAdviceHtml(r) {
       </div>
       <div class="am-spec-line">${amL('ارجع لمتخصص', 'See a specialist')}</div>
     </div>`).join('');
-  const none = `<div class="am-card am-note"><p>${amL('مفيش ملاحظة رقمية واضحة في المجموعة دي. كل القياسات جوه المدى الطبيعي للحركة.', 'No clear numeric finding in this set. All measured values are inside the normal range for this movement.')}</p></div>`;
-  return `<div class="am-card am-note"><p>${amL('التحليل بيقيس الحركة من الفيديو، ومش بيشخّص. الأرقام دي بتتحدد آليًا، ومحتاجة مراجعة المختص.', 'This analysis measures movement from video; it does not diagnose. These numbers are generated automatically and need specialist review.')}</p></div>
+  const none = `<div class="am-card am-note"><p>${amL('لا توجد ملاحظة رقمية واضحة في هذه المجموعة. كل القياسات ضمن المدى الطبيعي للحركة.', 'No clear numeric finding in this set. All measured values are inside the normal range for this movement.')}</p></div>`;
+  return `<div class="am-card am-note"><p>${amL('التحليل يقيس الحركة من الفيديو ولا يشخّص. هذه الأرقام تُحسب آليًا وتحتاج إلى مراجعة المختص.', 'This analysis measures movement from video; it does not diagnose. These numbers are generated automatically and need specialist review.')}</p></div>
     ${f.length ? cards : none}`;
 }
 
 function amNotReadableHtml() {
-  return `<div class="am-card am-note"><div class="am-h">${amL('التحليل مش قادر يقرأ الحركة من الفيديو ده', 'The analysis could not read this movement')}</div>
-    <p>${amL('مفيش توصيات في الحالة دي. جرّب فيديو تاني بنفس إرشاد التصوير اللي تحت.', 'No recommendations for this clip. Try another video using the filming guidance below.')}</p></div>`;
+  return `<div class="am-card am-note"><div class="am-h">${amL('لا يستطيع التحليل قراءة الحركة من هذا الفيديو', 'The analysis could not read this movement')}</div>
+    <p>${amL('لا توجد توصيات في هذه الحالة. جرّب فيديو آخر باتباع إرشادات التصوير أدناه.', 'No recommendations for this clip. Try another video using the filming guidance below.')}</p></div>`;
 }
 
 /* التحويل الثابت للمتخصص — جزء من كل كارت، ومش بيوعد إن التحليل بديل عن الكشف */
@@ -1215,22 +1215,22 @@ function amSpecialistRow() {
     <div class="am-spec-btns">
       <button type="button" class="am-chip" data-am-go="rehab"><span>${amL('تأهيل', 'Rehab')}</span></button>
       <button type="button" class="am-chip" data-am-go="physio"><span>${amL('علاج طبيعي', 'Physio')}</span></button>
-      <button type="button" class="am-chip" data-am-go="ortho"><span>${amL('كشف عضم', 'Ortho')}</span></button>
+      <button type="button" class="am-chip" data-am-go="ortho"><span>${amL('كشف عظام', 'Ortho')}</span></button>
     </div></div>`;
 }
 
 /* إرشاد التصوير + خطوات التنفيذ */
 function amGuideHtml() {
   const rows = [
-    ['الزاوية', 'Angle', 'من الجنب لمعظم التمارين، ومن قدام للتمارين اللي محتاجة تشوف العرض (بنش، قرفصاء بمقاس).', 'Side view for most lifts; front view for movements where width matters (bench, wide stance).'],
-    ['المسافة', 'Distance', '٣–٤ متر، والكاميرا في مستوى نص جسمك تقريبًا.', '3–4 m, camera at about mid-body height.'],
-    ['الإضاءة', 'Light', 'نور من قدام أو من الجنب، من غير شباك وراك.', 'Light from the front or the side, no window behind you.'],
-    ['الكادر', 'Frame', 'الجسم كامل من الراس للرجلين، وسيب مساحة فوق وتحت.', 'Whole body head to feet, with space above and below.']
+    ['الزاوية', 'Angle', 'من الجانب لمعظم التمارين، ومن الأمام للتمارين التي يهم فيها العرض (البنش، القرفصاء الواسعة).', 'Side view for most lifts; front view for movements where width matters (bench, wide stance).'],
+    ['المسافة', 'Distance', 'من ٣ إلى ٤ أمتار، والكاميرا في مستوى منتصف جسمك تقريبًا.', '3–4 m, camera at about mid-body height.'],
+    ['الإضاءة', 'Light', 'إضاءة من الأمام أو الجانب، دون نافذة خلفك.', 'Light from the front or the side, no window behind you.'],
+    ['الكادر', 'Frame', 'الجسم كامل من الرأس إلى القدمين، مع ترك مساحة أعلى وأسفل.', 'Whole body head to feet, with space above and below.']
   ];
   const steps = [
     'ثبّت وضع البداية قبل أول تكرار.',
-    'انزل بتحكم، من غير ما تسيب الجسم ينهار.',
-    'كمّل المدى للآخر من غير ما تقفل المفصل بعنف.',
+    'انزل بتحكم دون أن تترك جسمك ينهار.',
+    'أكمل المدى حتى آخره دون قفل المفصل بعنف.',
     'نفس الإيقاع كل تكرار، والتنفس مع الحركة.'
   ];
   const stepsEn = [
@@ -1265,26 +1265,26 @@ function amEquipHtml(eq) {
     const url = 'adam-images/ad-eq-' + String(k).toLowerCase().replace(/[^a-z0-9_]/g, '') + '.jpg';
     return `<div class="am-eq"><img src="${url}" alt="" loading="lazy" onerror="this.parentNode.remove()"><span>${amEquipName(k)}</span></div>`;
   }).join('');
-  return `<div class="am-card"><div class="am-h">${amL('الأدوات اللي التمرين محتاجها', 'Equipment this lift needs')}</div><div class="am-eq-row">${items}</div></div>`;
+  return `<div class="am-card"><div class="am-h">${amL('الأدوات التي يحتاجها التمرين', 'Equipment this lift needs')}</div><div class="am-eq-row">${items}</div></div>`;
 }
 function amEquipName(k) {
-  const M = { barbell: 'بار', dumbbell: 'دمبل', bench: 'بنش', plate: 'قرص', kettlebell: 'كيتل بل', bands: 'أستيك', machine: 'جهاز', cable: 'كابل', ezcurlbar: 'بار متعرج', bodyonly: 'وزن الجسم', smithmachine: 'سميث', pullupbar: 'عقلة', box: 'بوكس', medicineball: 'كورة طبية', step: 'ستيب', mat: 'مات' };
+  const M = { barbell: 'بار', dumbbell: 'دمبل', bench: 'بنش', plate: 'قرص', kettlebell: 'كيتل بل', bands: 'أشرطة مقاومة', machine: 'جهاز', cable: 'كابل', ezcurlbar: 'بار متعرج', bodyonly: 'وزن الجسم', smithmachine: 'سميث', pullupbar: 'عقلة', box: 'بوكس', medicineball: 'كورة طبية', step: 'ستيب', mat: 'مات' };
   return M[k] || k;
 }
 
 /* الترياج: سؤال ألم واحد → كارت واحد. المحرك مابيشخّصش. */
 const AM_TRIAGE = [
-  { k: 'none', ar: 'مفيش ألم', en: 'No pain' },
+  { k: 'none', ar: 'لا يوجد ألم', en: 'No pain' },
   { k: 'mild', ar: 'ألم خفيف أثناء الحركة', en: 'Mild pain during the movement' },
   { k: 'strong', ar: 'ألم قوي أو مستمر', en: 'Strong or persistent pain' },
-  { k: 'impact', ar: 'ألم بعد خبطة أو إصابة', en: 'Pain after an impact or injury' },
+  { k: 'impact', ar: 'ألم بعد صدمة أو إصابة', en: 'Pain after an impact or injury' },
   { k: 'old', ar: 'ألم مستمر من إصابة قديمة', en: 'Ongoing pain from an old injury' }
 ];
 function amTriageHtml() {
   amAdviceCss();
   return `<div class="am-card am-triage" data-am-triage="1">
     <div class="am-h">${amL('سؤال واحد قبل القرار', 'One question before you decide')}</div>
-    <p class="am-triage-q">${amL('حسّيت بأي ألم أثناء المجموعة دي؟', 'Did you feel any pain during this set?')}</p>
+    <p class="am-triage-q">${amL('هل شعرت بأي ألم أثناء هذه المجموعة؟', 'Did you feel any pain during this set?')}</p>
     <div class="am-chips" data-am-pain>
       ${AM_TRIAGE.map(x => `<button type="button" class="am-chip" data-am-pain-k="${x.k}"><span>${amL(x.ar, x.en)}</span></button>`).join('')}
     </div>
@@ -1296,9 +1296,9 @@ function amTriageCard(kind, r) {
   const steady = !!(r && r.ok && r.reliable);
   const map = {
     none: steady
-      ? { t: 'كمّل عادي', e: 'Carry on', d: 'الأرقام ثابتة ومفيش ألم. كمّل نفس البرنامج، وأعد التصوير كل أسبوع للمقارنة.', de: 'The numbers are steady and there is no pain. Keep the same program and film again each week to compare.', cta: null }
-      : { t: 'كمّل عادي', e: 'Carry on', d: 'مفيش ألم، بس الأرقام مش ثابتة كفاية. صوّر تاني من الجنب مع الجسم كامل.', de: 'No pain, but the numbers are not steady enough. Film again from the side with your whole body in frame.', cta: null },
-    mild: { t: 'كلّم المدرب', e: 'Talk to your coach', d: 'المدرب يراجع التمرين والحمل قبل ما تكمّل.', de: 'Your coach reviews the exercise and the load before you carry on.', cta: 'coach' },
+      ? { t: 'استمر كالمعتاد', e: 'Carry on', d: 'الأرقام ثابتة ولا يوجد ألم. استمر على البرنامج نفسه، وأعد التصوير كل أسبوع للمقارنة.', de: 'The numbers are steady and there is no pain. Keep the same program and film again each week to compare.', cta: null }
+      : { t: 'استمر كالمعتاد', e: 'Carry on', d: 'لا يوجد ألم، لكن الأرقام غير ثابتة بما يكفي. صوّر مرة أخرى من الجانب مع ظهور الجسم كاملًا.', de: 'No pain, but the numbers are not steady enough. Film again from the side with your whole body in frame.', cta: null },
+    mild: { t: 'تواصل مع المدرب', e: 'Talk to your coach', d: 'يراجع المدرب التمرين والحمل قبل أن تستمر.', de: 'Your coach reviews the exercise and the load before you carry on.', cta: 'coach' },
     strong: { t: 'علاج طبيعي', e: 'Physiotherapy', d: 'ابدأ بتقييم عند مختص علاج طبيعي.', de: 'Start with an assessment by a physiotherapist.', cta: 'physio' },
     impact: { t: 'كشف عضم', e: 'Orthopedic review', d: 'ابدأ بتقييم عند طبيب عظام.', de: 'Start with an assessment by an orthopedic doctor.', cta: 'ortho' },
     old: { t: 'تأهيل', e: 'Rehab', d: 'ابدأ بتقييم عند أخصائي تأهيل.', de: 'Start with an assessment by a rehab specialist.', cta: 'rehab' }
@@ -1307,14 +1307,14 @@ function amTriageCard(kind, r) {
   const ans = AM_TRIAGE.find(x => x.k === kind);
   const said = ans ? amL(ans.ar, ans.en) : '';
   const head = kind === 'none'
-    ? amL('مفيش ألم', 'No pain')
+    ? amL('لا يوجد ألم', 'No pain')
     : amL('تحويل لمختص: ' + c.t, 'Referral: ' + c.e);
   const cta = c.cta === 'coach' ? `<button type="button" class="am-act primary" data-am-go="coach">${amL('افتح المحادثة مع المدرب', 'Open the chat with your coach')}</button>` : '';
   const spec = kind === 'none' ? '' : amSpecialistRow();
   return `<div class="am-triage-card">${said ? `<div class="am-tr-said">${amL('إجابتك', 'Your answer')}: ${said}</div>` : ''}
     <b class="am-tr-head">${head}</b><p>${amL(c.d, c.de)}</p>
     <div class="am-review-chip">${amL('مراجعة المختص', 'Specialist review')}</div>${cta}${spec}
-    <p class="am-spec-note">${amL('التحليل مش بديل عن الكشف. المختص هو اللي يحدد الموعد ونوع الجلسة.', 'This analysis is not a substitute for an examination. The specialist sets the appointment and session type.')}</p></div>`;
+    <p class="am-spec-note">${amL('التحليل ليس بديلًا عن الكشف. المختص هو من يحدد الموعد ونوع الجلسة.', 'This analysis is not a substitute for an examination. The specialist sets the appointment and session type.')}</p></div>`;
 }
 
 /* التحويل: بيستخدم المسارات الموجودة في التطبيق، ومابيعملش حجز مؤكد */
