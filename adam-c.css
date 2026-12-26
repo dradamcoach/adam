@@ -242,7 +242,7 @@ body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon
 .co-row b, .co-send b { color: #f3f5f4; }
 
 /* ---------- تحاليلي (شاشة 110) ---------- */
-.ov { position: fixed; inset: 0; z-index: 1200; overflow-y: auto; background: #060709; }
+.ov { position: fixed; inset: 0; z-index: 2147483000; overflow-y: auto; background: #060709; }
 .ov-inner { width: min(100%, 520px); margin: 0 auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 40px; box-sizing: border-box; }
 .lab-hero { width: 100%; height: 170px; object-fit: cover; object-position: top; }
 .lab-list { display: flex; flex-direction: column; gap: 8px; }
@@ -266,3 +266,16 @@ body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon
 .ov button.secondary { min-height: 46px; margin: 0; padding: 8px 14px; background: #14181a; color: #f3f5f4; border: 1px solid var(--line); border-radius: 16px; }
 .ov button.link { width: auto; margin: 0; padding: 6px 0; background: none; border: 0; color: var(--muted); }
 .ov .lab-del { align-self: center; color: #f97316; }
+
+/* ---------- مكالمة فيديو (شاشة 101) ---------- */
+.ov.call { display: flex; flex-direction: column; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; }
+.call-stage { position: relative; flex: 1; min-height: 0; border-radius: 22px; overflow: hidden; background: #0f1213; }
+.call-remote { width: 100%; height: 100%; object-fit: cover; }
+.call-local { position: absolute; top: 12px; inset-inline-start: 12px; width: 96px; height: 132px; object-fit: cover; border: 2px solid var(--adam-green); border-radius: 14px; background: #060709; transform: scaleX(-1); }
+.call-who { position: absolute; top: 14px; inset-inline-end: 14px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(6,7,9,.7); font-size: 12.5px; }
+.call-status { position: absolute; inset-inline: 12px; bottom: 14px; text-align: center; font-weight: 700; text-shadow: 0 1px 6px #000; }
+.call-bar { display: flex; gap: 8px; justify-content: center; }
+.ov .call-btn { flex: 1; max-width: 170px; min-height: 58px; border: 1px solid var(--line); border-radius: 18px; background: #14181a; color: #f3f5f4; font-weight: 700; font-size: 13px; }
+.ov .call-btn.off { opacity: .6; }
+.ov .call-btn.answer { background: var(--adam-green); color: #060709; border: 0; }
+.ov .call-btn.end { background: #b3262d; color: #fff; border: 0; }

@@ -51,8 +51,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=14';
-import { EN } from './i18n/en.js?v=10';
+import { AR } from './i18n/ar.js?v=15';
+import { EN } from './i18n/en.js?v=11';
 import { MUSCLES, EQUIPMENT } from './i18n/body-terms.js?v=1';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -102,9 +102,10 @@ import { bindMealsActivity, runMealsActivity1, runMealsActivity2, renderClientMe
 import { bindClassesSpecialists, runClassesSpecialists1, runClassesSpecialists2, runClassesSpecialists3, classById, clientNameOf, fillMemberPicker, loadProgressFor, renderBoards, renderClassMembers, renderClassExercises, addExerciseToCurrentClass, paintLiveState, classBookingBlocked, cancelClassSpot, classBookButton, renderBoardsInto, renderPendingSpecialtyNote, renderMyLibraryAccess, loadProviderOwnReviews, fillSpecialtySelect, providerFromDoc, loadProviders } from './features/classes-specialists.js?v=2';
 import { bindAboutPage, runAboutPage1, runAboutPage2, runAboutPage3, runAboutPage4, localiseReps, WELCOME_PILLAR_KEYS, loadWelcomeTrustStat, loadWelcomeTeamPreview, renderAudienceDeck, renderWelcomeFaq, fillProviderApplySpecialtySelect, fillLeadInterestSelect, loadWelcomeStories, updateStickyCta, renderChoiceRows, renderChoiceDial, renderGenderRows, fillGenderSelect } from './features/about-page.js?v=5';
 import { bindIntake, runIntake1, runIntake2, runIntake3, runIntake4, runIntake5, runIntake6, runIntake7, runIntake8, runIntake9, runIntake10, renderWorkNatureRows, fillWorkNatureSelect, sleepHoursName, sleepBlocksName, renderSleepHoursRows, renderSleepBlocksRows, fillSleepExtraSelects, sleepQualityName, renderSleepQualityRows, fillSleepQualitySelect, trainingDaysName, mealsPerDayName, renderTrainingDaysRows, fillTrainingDaysSelect, renderMealsPerDayRows, fillMealsPerDaySelect, fillDobSelects, calcAge, activityName, renderActivityTiles, fillActivitySelect, goalName, renderGoalTiles, fillGoalSelect, SPORT_GROUP_KEYS, sportGroupIconMap, renderSportRows, scheduleFor, toggleInList, renderFocusChips, isValidEmail, phoneErrorText, fillPhoneCodeSelect, renderBodyTypes, OB_FIELDS, OB_BG_STAGES, fill_, obStepsOn, obStepOf, obRenderStep, scrollToFirstMissing, normalizeHealth, healthIsEmpty, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, loadHealthFor, healthIconEl, FEMALE_ONLY_CONDITIONS, cycleDayOf, cyclePhaseOf, cycleActive, renderCycleCard, canClearMedical, CLEARANCE_STATES, clearanceRows, loadClearanceRequests, clearanceIsPending, renderClearanceList, decideClearance, SOURCE_KEYS, sourceName, refProviders } from './features/intake.js?v=2';
+import { bindCalls, startCall, onThreadCall } from './features/video-call.js?v=1';
 import { bindLabs, openLabs } from './features/labs.js?v=1';
 import { bindCoachCard, runCoachCard1, runCoachCard2, prettyTime, renderCoachBasics, renderCoachHealth, renderSafetyBanner, renderSafetySheet, safetySheet, healthPayloadFromForm, ratingStatsFor, starsDisplayMarkup, isOwnerEmailNow, isLegacyCoachAccount, mailBase, hideTestProviderFromMe, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, paymentInstructionLines, renderPlansInto } from './features/coach-card.js?v=3';
-import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage, chatPanel, chatViewerIsCoach, chatMe, chatThreadRef, chatMsgsRef, chatReadKey, chatHue, chatAvatar, chatPhotoOf, chatTime, chatDayLabel, chatListTime, chatIsMine, chatOtherReadAt, chatSenderName, CHAT_TICK_ONE, CHAT_TICK_TWO, chatMarkRead, chatSenderFields, chatPaintHead, chatReopenCurrent, openChatTeam, openChatDm, openChatThread, askAiConsent, aiChatAvailable, aiClientContext, aiTyping, aiFailed, chatPost, chatReportErrText, chatIsBlocked, chatPanelShow, chatPanelPaint, openChatInbox, loadChatInbox } from './features/chat.js?v=2';
+import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage, chatPanel, chatViewerIsCoach, chatMe, chatThreadRef, chatMsgsRef, chatReadKey, chatHue, chatAvatar, chatPhotoOf, chatTime, chatDayLabel, chatListTime, chatIsMine, chatOtherReadAt, chatSenderName, CHAT_TICK_ONE, CHAT_TICK_TWO, chatMarkRead, chatSenderFields, chatPaintHead, chatReopenCurrent, openChatTeam, openChatDm, openChatThread, askAiConsent, aiChatAvailable, aiClientContext, aiTyping, aiFailed, chatPost, chatReportErrText, chatIsBlocked, chatPanelShow, chatPanelPaint, openChatInbox, loadChatInbox } from './features/chat.js?v=3';
 import { bindSubscriptions, runSubscriptions1, runSubscriptions2, runSubscriptions3, loadSubscriptionScreen, openProviderSubscriptionBtn, refreshProviderSubBanner, currentAccessLockReason, showAccessLocked, newPlanDurationSelect, adminLeadsBadge, paintAdminBadge, refreshPendingSpecsBadge, loadAdminPanel, sendWelcomeMail, newProviderPlanSpecialty, fillProviderPlanSpecialtySelect, newProviderPlanDurationSelect } from './features/subscriptions.js?v=3';
 import { bindMedicalTeam, runMedicalTeam1, runMedicalTeam2, runMedicalTeam3, runMedicalTeam4, runMedicalTeam5, runMedicalTeam6, runMedicalTeam7, runMedicalTeam8, loadMedLibrary, touchProviderActivity, nameParts, providerShortName, providerInitials, providerTint, providerAvatar, renderTeamPicker, openProviderSheet, refreshHotspots, loadInjuryHistory, injuryMapSex, injuryMapHideLegacy, injuryMapSkeleton, injuryHistoryBlockRender, injuryMapAttach, openInjuryFromSquad, fetchClientInjuryReports, refreshInjuryBadge, loadCoachInjuryReports, sessionTypesForSpecialty, sessionTypeName, bookingStatusName, fetchClientBookings, loadProviderBookings, showCalcTab, fillCalcSelects, calcResultLine } from './features/medical-team.js?v=2';
 import { bindCalculators, runCalculators1, runCalculators2, runCalculators3, runCalculators4, runCalculators5, progressForClientLabel, showProgressTab, ibDateInput, paintIbDate, setIbDate, ibFile, ibFileLabel, ibList, ibSummary, ciMessage, ciList, apptDateInput, apptTimeInput, apptNoteInput, apptMessage, showWorkoutDone, renderSessionsPanel, fillCheckinSelects, ibScanCache, ibIsInlineImage, ibWriteScan, ibLoadScan, ibEntryLine, renderAppointment } from './features/calculators.js?v=1';
@@ -839,6 +840,11 @@ window.adamFoodAi = {
     return scriptCall('food_photo', { image: String(dataUrl).split(',')[1] || '', lang: lang });
   }
 };
+bindCalls({ setDoc, t, me: chatMe, threadRef: chatThreadRef,
+  announce: function (text) { return chatPost({ text: text, call: true }, text); } });
+document.getElementById('chat-call-btn').addEventListener('click', function () {
+  if (chatThread) startCall(chatThread, document.getElementById('chat-title-text').textContent);
+});
 bindLabs({ db, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, t, compressImage });
 document.getElementById('open-labs-coach-btn').addEventListener('click', function () {
   if (currentClient) openLabs({ email: currentClient, viewer: 'staff' });
@@ -6980,6 +6986,7 @@ function startChatListener(th) {
       chatThreadMeta = data || {};
       if (localSeen && !chatThreadMeta[mineKey]) chatThreadMeta[mineKey] = localSeen;
       if (chatLastMessages.length) renderChatMessages(chatLastMessages);
+      onThreadCall(opened, data, document.getElementById('chat-title-text').textContent);
     }, function () { /* المحادثة لسه ماتعملتش — عادي */ });
   } catch (error) {
     chatUnsub = null;

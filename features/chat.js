@@ -526,7 +526,7 @@ export async function chatPost(payload, preview) {
   }
   try { notifyChat(preview); } catch (e) { /* الإشعار مش أساسي */ }
   /* المساعد الذكي بيرد في شات الفريق بس، ومش على الاستيكرات */
-  if (th.kind === 'team' && sender === 'client' && payload.text) requestAiReply(payload.text);
+  if (th.kind === 'team' && sender === 'client' && payload.text && !payload.call) requestAiReply(payload.text);
 }
 
 /* ============================================================
