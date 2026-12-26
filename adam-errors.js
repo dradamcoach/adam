@@ -1,10 +1,10 @@
-/* تنبيهات أخطاء الموقع (GlitchTip) — متوقّف ما دام DSN فارغًا: لا يسجّل ولا يرسل شيئًا.
+/* تنبيهات أخطاء الموقع (GlitchTip) — يتوقف تمامًا إذا أُفرغ DSN.
    لا يُرسل: البريد، الأسماء، أرقام الهاتف، محتوى الصفحة، معاملات الرابط، ولا هوية المستخدم. */
 (function () {
   'use strict';
-  var DSN = ''; // من GlitchTip: Project Settings ← Client Keys (DSN)
+  var DSN = 'https://cdb1e8ce702049b197c8b18011fbc588@app.glitchtip.com/30960'; // من GlitchTip: Project Settings ← Client Keys (DSN)
   var m = /^https:\/\/([0-9a-f-]+)@(app\.glitchtip\.com)\/(\d+)$/i.exec(DSN);
-  if (!m) return;
+  if (!m || !/(^|\.)adamxfit\.com$/.test(location.hostname)) return; // الموقع الحي فقط
   var endpoint = 'https://' + m[2] + '/api/' + m[3] + '/store/?sentry_version=7&sentry_client=adam-errors/1&sentry_key=' + m[1];
   var sent = 0, seen = {};
 
@@ -49,4 +49,6 @@
     var r = (e && e.reason) || {};
     send(r.name || 'UnhandledRejection', r.code || r.message || (typeof r === 'string' ? r : 'rejection'), r.stack);
   });
+  // تجربة يدوية: adamxfit.com/?errtest=1 ترسل تنبيهًا وهميًا واحدًا
+  if (/[?&]errtest=1(&|$)/.test(location.search)) send('AdamTest', 'test alert from adamxfit.com', '');
 })();
