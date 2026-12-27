@@ -5,7 +5,7 @@
  */
 import { glyphImage } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=2';
+import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=3';
 import { ENG_RINGS } from './art.js?v=2';
 import { greenHex } from './green.js?v=1';
 

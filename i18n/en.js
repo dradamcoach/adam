@@ -499,6 +499,7 @@ export const EN = {
     cpv_note: 'Coach preview. Do not edit here',
     cpv_exit: 'Exit',
     tile_feedback: 'Feedback',
+    tile_board: 'Court board',
     tile_brand: 'My brand',
     tile_dirreq: 'Directory listing',
     tile_diradm: 'Directory approvals',

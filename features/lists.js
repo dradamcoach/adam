@@ -49,6 +49,7 @@ export const COACH_TILES = [
   { key: 'adherence', icon: 'progress',  labelKey: 'open_adherence_btn',        btn: 'open-adherence-btn',  badge: 'adherence-badge' },
   { key: 'chats',     icon: 'chat',      labelKey: 'open_chat_inbox_btn',       btn: 'open-chat-inbox-btn' },
   { key: 'squads',    icon: 'team',      labelKey: 'sq_title',                  btn: 'open-squads-btn' },
+  { key: 'board',     icon: 'training',  labelKey: 'tile_board',                action: 'openBoard' },
   { key: 'hub',       icon: 'medlib',    labelKey: 'hub_title',                 btn: 'open-hub-btn',        badge: 'hub-badge' },
   { key: 'clearance', icon: 'shield',    labelKey: 'open_clearance_btn',        btn: 'open-clearance-btn',  badge: 'clearance-badge' },
   { key: 'bookings',  icon: 'classes',   labelKey: 'open_bookings_btn',         btn: 'open-bookings-btn' },

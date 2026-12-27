@@ -500,6 +500,7 @@ export const AR = {
     cpv_note: 'معاينة كمدرب. لا تعدّل شيئًا هنا',
     cpv_exit: 'خروج',
     tile_feedback: 'ملاحظات',
+    tile_board: 'لوحة الملاعب',
     tile_brand: 'براندي',
     tile_dirreq: 'ظهوري في الدليل',
     tile_diradm: 'اعتماد الدليل',

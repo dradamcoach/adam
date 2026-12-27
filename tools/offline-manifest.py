@@ -60,7 +60,7 @@ def media_files():
 urls = code_files()
 extra = [f for f in ('media-food/index.json', 'library/recipe-images.js', 'muscle-map/regions.json', 'tips.json') if os.path.isfile(f)]
 # أيقونات الواجهة وصور شريط التبويب صغيرة: تتحفظ مع البرنامج
-for d in ('adam-icons', 'assets/v6/tabs'):
+for d in ('adam-icons', 'assets/v6/tabs', 'assets/courts'):
     extra += [posixpath.join(root, f) for root, _, fs in os.walk(d) for f in fs if re.search(r'\.(webp|png|svg)$', f)]
 data = {'code': sorted(set([u for u in urls if u.split('?')[0].endswith(('.js', '.css', '.json', '.html', '.webmanifest'))] + extra)), 'media': media_files()}
 with open('offline-files.json', 'w', encoding='utf-8') as f:

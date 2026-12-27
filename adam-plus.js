@@ -177,6 +177,7 @@ export async function open(tab, arg) {
   document.body.classList.add('ap-lock');
   $('#ap-body').innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>';
   await Promise.all([loadState(), loadExtras()]);
+  if (tab === 'board') { go('tools'); TOOLS_UI.openSection('board'); draw(); return; }
   if (tab === 'watch') { go('me'); setTimeout(() => { const e = $('#ap-php'); if (e) e.scrollIntoView({ block: 'center' }); }, 120); return; }
   if (tab === 'guest') { go(plus.profile || plus.skipProfile ? 'journeys' : 'me'); if (curTab === 'me') { sub.first = true; draw(); } return; }
   if (tab === 'bio') tab = 'biomech';

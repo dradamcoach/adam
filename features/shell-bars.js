@@ -6,7 +6,7 @@
 import { doc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { APPBAR_ITEMS } from './lists.js?v=2';
+import { APPBAR_ITEMS } from './lists.js?v=3';
 import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=2';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=1';

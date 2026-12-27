@@ -7,7 +7,7 @@ import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firesto
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 import { dateStamp, todayStamp } from './shapes.js?v=1';
-import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=2';
+import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=3';
 import { ADMIN_SECTION_ICONS } from './art.js?v=2';
 
 let openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending;
@@ -210,6 +210,7 @@ export function renderCoachTiles() {
     cell.addEventListener('click', function () {
       if (origin) { origin.click(); return; }
       if (tile.action === 'openFeedback') { window.open('https://docs.google.com/forms/d/e/1FAIpQLSd3stkXiUZxdfU2vY5c3N9uGk5nHiArkjec5mNKBgAu4oYL7w/viewform', '_blank', 'noopener'); return; }
+      if (tile.action === 'openBoard') { import('../adam-plus.js?v=35').then(function (m) { m.open('board'); }).catch(function (e) { if (window.console) console.error(e); }); return; }
       if (tile.action === 'startClientPreview') { startClientPreview(); return; }
       if (tile.action === 'startPersonalClient') { startPersonalClient(); return; }
       if (tile.action === 'startCoachPreview') { startCoachPreview(); return; }
