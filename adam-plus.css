@@ -811,3 +811,10 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 #adam-plus .ap-prgdays button.on small { color: #07090b; }
 .ap-prgparts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; flex-direction: row-reverse; }
 .ap-prgparts .ap-tile img { aspect-ratio: 1; object-fit: cover; }
+
+/* أجهزة العلاج الطبيعي (266) */
+.ap-devhero { width: 100%; border-radius: 18px; display: block; }
+.ap-devchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#adam-plus .ap-devchips button { width: auto; margin: 0; min-height: 34px; padding: 6px 14px; border-radius: 99px; border: 1px solid #202527; background: #0f1213; color: inherit; font-size: 13px; font-weight: 700; }
+#adam-plus .ap-devchips button.on { background: #d9fe4e; color: #07090b; border-color: #d9fe4e; }
+.ap-devno { margin: 6px 0 0; padding-inline-start: 18px; font-size: 13px; }

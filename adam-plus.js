@@ -2836,11 +2836,34 @@ const rpCtx = () => ({ L: L, esc: esc, plus: () => plus, persist: persist, toast
   exPic: (name) => { const n = String((name && name.en) || '').toLowerCase(); if (!n || !libEx) return ''; const e = libEx.find((x) => String((x.name && x.name.en) || x.name || '').toLowerCase() === n); return e ? exPic(e) : ''; } });
 async function loadRP() { if (!RP) { const m = await import('./adam-plus-rehab.js'); RP = m.createRehab(rpCtx()); } try { await loadLib(); } catch (e) { /* الصور فقط */ } return RP; }
 function openRehabPrograms(current) { loadRP().then((r) => { if (current) r.openCurrent(); else r.openAreas(); sub.rp = true; draw(); }).catch(() => toast(L('تعذّر فتح البرامج، حاول مرة أخرى', 'Could not open the programmes, try again'))); }
+/* أجهزة العلاج الطبيعي (التصميم المعتمد 266 و267) */
+let DEVS = null;
+async function loadDevices() {
+  if (!DEVS) { const a = await import('./modalities-library.js'); const b = await import('./library/modalities-extra.js').catch(() => ({})); DEVS = a.MODALITIES.concat(b.MODALITIES_EXTRA || []); }
+  return DEVS;
+}
+function viewDevices(body) {
+  const f = document.body.dataset.adamSex === 'f' ? 'f' : 'm';
+  const cur = DEVS.find((x) => x.id === sub.dev);
+  const list = (o) => (o && (o[lang()] || o.ar)) || [];
+  let h = '<div class="ap-guide ap-devices"><h2>' + esc(L('أجهزة العلاج الطبيعي', 'Physiotherapy devices')) + '</h2><p>' + esc(f === 'f' ? L('دكتورة العلاج الطبيعي تحدد المناسب لحالتك.', 'Your physiotherapist decides what suits your case.') : L('دكتور العلاج الطبيعي يحدد المناسب لحالتك.', 'Your physiotherapist decides what suits your case.')) + '</p>' +
+    '<img class="ap-devhero" src="assets/c/dev-hero-' + f + '.webp" alt=""><div class="ap-serv"><b>' + esc(L('الأجهزة', 'Devices')) + '</b></div><div class="ap-devchips">' +
+    DEVS.map((d) => '<button type="button" class="' + (d.id === sub.dev ? 'on' : '') + '" data-dev="' + esc(d.id) + '" aria-pressed="' + (d.id === sub.dev) + '">' + esc(nameOf(d)) + '</button>').join('') + '</div>';
+  if (cur) h += '<div class="ap-card"><b>' + esc(nameOf(cur)) + '</b><p class="ap-note" style="margin:6px 0">' + esc(pick(cur.what)) + '</p>' + (list(cur.contraindications).length ? '<b>' + esc(L('لا يُستخدم مع', 'Not used with')) + '</b><ul class="ap-devno">' + list(cur.contraindications).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div>';
+  h += '<p class="ap-note">' + esc(L('لكل جهاز موانع استعمال، وليست هذه تعليمات علاج ذاتي.', 'Every device has contraindications; this is not self-treatment advice.')) + '</p><button type="button" class="hidden" data-bc-back></button></div>' +
+    '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-devbook">' + esc(f === 'f' ? L('احجزي مع دكتورة علاج طبيعي', 'Book a physiotherapist') : L('احجز مع دكتور علاج طبيعي', 'Book a physiotherapist')) + '</button></div>';
+  body.innerHTML = h;
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
+  $$('[data-dev]', body).forEach((b) => b.addEventListener('click', () => { const top = body.scrollTop; sub.dev = sub.dev === b.dataset.dev ? '' : b.dataset.dev; viewDevices(body); body.scrollTop = top; }));
+  $('[data-bc-back]', body).addEventListener('click', () => { sub.devs = false; draw(); });
+  $('#ap-devbook', body).addEventListener('click', () => rpCtx().mainApp('view-team-btn'));
+}
 function viewRehab(body) {
   if (sub.rp && RP) { RP.view(body); return; }
+  if (sub.devs && DEVS) { viewDevices(body); return; }
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
   let h = '<div class="ap-guide"><h2>' + esc(L('تأهيلي', 'My rehab')) + '</h2><p>' + esc(L('تقييم سريع للألم.', 'A quick pain check.')) + '</p></div>';
-  h += '<div class="ap-rhead"><button type="button" class="ap-link" id="ap-rprogs">' + esc(L('برامج التأهيل الجاهزة', 'Ready rehab programmes')) + '</button>' + (plus.rehabProg ? '<button type="button" class="ap-link" id="ap-rcur">' + esc(L('تابِع برنامجك', 'Continue your programme')) + '</button>' : '') + '</div>';
+  h += '<div class="ap-rhead"><button type="button" class="ap-link" id="ap-rprogs">' + esc(L('برامج التأهيل الجاهزة', 'Ready rehab programmes')) + '</button><button type="button" class="ap-link" id="ap-rdevs">' + esc(L('أجهزة العلاج الطبيعي', 'Physio devices')) + '</button>' + (plus.rehabProg ? '<button type="button" class="ap-link" id="ap-rcur">' + esc(L('تابِع برنامجك', 'Continue your programme')) + '</button>' : '') + '</div>';
   h += '<div class="ap-areas" role="group" aria-label="' + esc(L('أين الألم؟', 'Where does it hurt?')) + '">' + INJURY_AREAS.map((a) => '<button type="button" data-ra="' + a[0] + '" class="' + (d.area === a[0] ? 'on' : '') + '" aria-pressed="' + (d.area === a[0]) + '"><img src="media-rehab/area-' + a[0] + '.jpg" alt="" loading="lazy"><span>' + esc(L(a[1], a[2])) + '</span></button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('شدة الألم الآن (0 إلى 10)', 'Pain level now (0 to 10)')) + '</b><div class="ap-scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => '<button type="button" data-lv="' + n + '" class="' + (d.level === n ? 'on' : '') + '" aria-pressed="' + (d.level === n) + '">' + n + '</button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('بدأ منذ', 'Since')) + '</b><div class="abd-chips">' + [['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]].map((i) => '<button type="button" data-rs="' + i[0] + '" class="' + (d.since === i[0] ? 'on' : '') + '">' + esc(i[1]) + '</button>').join('') + '</div>';
@@ -2855,6 +2878,7 @@ function viewRehab(body) {
   const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
   const re = () => { const top = body.scrollTop; viewRehab(body); body.scrollTop = top; };
   $('#ap-rprogs', body).addEventListener('click', () => openRehabPrograms(false));
+  $('#ap-rdevs', body).addEventListener('click', () => loadDevices().then(() => { sub.devs = true; sub.dev = ''; draw(); $('#ap-body').scrollTop = 0; }).catch(() => toast(L('تعذّر فتح الأجهزة، حاول مجددًا', 'Could not open devices, try again'))));
   const rcur = $('#ap-rcur', body); if (rcur) rcur.addEventListener('click', () => openRehabPrograms(true));
   $$('[data-lv]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { level: Number(b.dataset.lv) }); sub.rres = ''; re(); }));
   $$('[data-ra]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { area: b.dataset.ra }); sub.rres = ''; re(); }));
