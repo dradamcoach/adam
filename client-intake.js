@@ -20,7 +20,7 @@ import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, getDoc, setDoc, arrayUnion } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const LATER_KEY = 'adam-intake-later';
-const PLACES = ['gym', 'home', 'outdoor', 'mixed'];
+const PLACES = ['gym', 'home', 'office', 'outdoor', 'mixed'];
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const CONTACTS = ['whatsapp', 'call', 'app'];
 const SAFETY = ['chest_pain', 'faint_dizzy', 'supervised'];
@@ -31,7 +31,7 @@ const TX = {
     title: 'أسئلة سريعة لتجهيز برنامجك',
     sub: 'دقيقة واحدة تساعد فريقك على بناء برنامج يناسبك بأمان.',
     place_q: 'أين تتمرن غالبًا؟',
-    place_gym: 'في الجيم', place_home: 'في البيت', place_outdoor: 'في الخارج (حديقة أو ملعب)', place_mixed: 'أكثر من مكان',
+    place_gym: 'في الجيم', place_home: 'في البيت', place_office: 'في المكتب', place_outdoor: 'في الخارج (حديقة أو ملعب)', place_mixed: 'أكثر من مكان',
     equip_q: 'ما الأدوات المتاحة لك؟ (اختياري)',
     equip_ph: 'مثل: دمبلز، أحبال مقاومة، عقلة',
     level_q: 'ما مستوى خبرتك في التمرين؟',
@@ -65,7 +65,7 @@ const TX = {
     title: 'Quick questions to set up your plan',
     sub: 'One minute that helps your team build a plan that fits you safely.',
     place_q: 'Where do you usually train?',
-    place_gym: 'At the gym', place_home: 'At home', place_outdoor: 'Outdoors (park or field)', place_mixed: 'More than one place',
+    place_gym: 'At the gym', place_home: 'At home', place_office: 'At the office', place_outdoor: 'Outdoors (park or field)', place_mixed: 'More than one place',
     equip_q: 'What equipment do you have? (optional)',
     equip_ph: 'e.g. dumbbells, resistance bands, pull-up bar',
     level_q: 'How experienced are you with training?',

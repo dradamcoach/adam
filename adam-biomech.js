@@ -54,7 +54,7 @@ export const JOINTS = [
       ['رفع الكتف نحو الأذن (shrugging) في الرفرفة الجانبية: تأخذ الترابيس العمل من الدالية.', 'Shrugging toward the ears in lateral raises: the traps take over from the deltoid.'],
       ['فتح الكوع أكثر من اللازم في البنش (90 درجة من الجسم): يزيد الضغط على مقدمة الكتف.', 'Flaring the elbows to 90 degrees in bench press raises stress on the front of the shoulder.'],
       ['نزول الذراع خلف خط الجسم بعمق في الديبس والبنش: يحمّل الكتف في أضعف وضع.', 'Letting the upper arm drop far behind the torso in dips/bench loads the shoulder in its weakest position.'],
-      ['القوس الزائد في أسفل الظهر وقت الضغط فوق الرأس: تعويض عن نقص مدى الكتف.', 'Excessive lumbar arching in overhead pressing: compensation for limited shoulder range.']
+      ['القوس الزائد في أسفل الظهر أثناء الضغط فوق الرأس: تعويض عن نقص مدى الكتف.', 'Excessive lumbar arching in overhead pressing: compensation for limited shoulder range.']
     ],
     inj: [
       ['اصطدام الكتف (Impingement)', 'Shoulder impingement', 'ضغط الأوتار تحت قمة الكتف عند ارتفاع الذراع مع ضعف في اللوح وكفة الدوارين.', 'Tendons are pinched under the acromion during elevation, usually with weak scapular control and rotator cuff.'],
@@ -138,7 +138,7 @@ export const JOINTS = [
       ['rot', 'دوران', 'Rotation', 80, 'tra', ['scm', 'neck_ext']]
     ],
     key: [['كل سنتيمتر يميل فيه الرأس للأمام يزيد الحمل على الرقبة كثيرًا، لذلك تؤثر وضعية الهاتف والكمبيوتر على الرقبة.', 'Every centimetre the head moves forward multiplies the load on the neck, so phone and desk posture matter.']],
-    err: [['مد الذقن للأمام (chin poke) في تمارين الضغط والبلانك والسحب.', 'Poking the chin forward in presses, planks and pulls.'], ['رفع الرقبة بقوة وقت الكرنش بدل ما ينثني الجذع.', 'Pulling on the neck during crunches instead of curling the trunk.']],
+    err: [['مد الذقن للأمام (chin poke) في تمارين الضغط والبلانك والسحب.', 'Poking the chin forward in presses, planks and pulls.'], ['رفع الرقبة بقوة أثناء الكرنش بدلًا من ثني الجذع.', 'Pulling on the neck during crunches instead of curling the trunk.']],
     inj: [['شد الرقبة والصداع التوتري', 'Neck strain and tension headache', 'وضعيات رقبة ثابتة ورأس مائل للأمام مع ضعف قابضات الرقبة العميقة.', 'Prolonged forward-head posture with weak deep neck flexors.']]
   },
   {
@@ -196,14 +196,14 @@ export const JOINTS = [
       ['محدودية مرونة الورك يعوّضها أسفل الظهر أو الركبة.', 'Limited hip mobility is compensated at the lower back or knee.']
     ],
     err: [
-      ['انهيار الركبة للداخل وقت السكوات واللانجز.', 'Knees collapsing inward in squats and lunges.'],
+      ['انهيار الركبة للداخل أثناء السكوات واللانجز.', 'Knees collapsing inward in squats and lunges.'],
       ['السكوات بالركبة فقط دون ثني الورك (الحوض لا يرجع للخلف).', 'Squatting from the knees without hip hinge (pelvis not moving back).'],
       ['استخدام أسفل الظهر بدل الإليوية في الهيب ثراست (قوس زائد في آخر الحركة).', 'Using the lower back instead of the glutes in hip thrusts (over-arching at lockout).']
     ],
     inj: [
       ['شد الفخذ الأمامي/ثنية الورك', 'Hip flexor strain', 'ركل أو جري سريع مع قلة إحماء، أو ضعف في العضلة.', 'Fast kicking or sprinting without warm-up or with weak hip flexors.'],
       ['اصطدام الفخذ بالحوض (FAI)', 'Femoroacetabular impingement', 'شكل عظمي يسبب احتكاكًا في ثني الورك العميق، ويظهر كألم في الأربية.', 'Bony shape causes pinching in deep hip flexion, felt as groin pain.'],
-      ['التهاب الوتر الجانبي (Greater trochanteric pain)', 'Gluteal tendinopathy', 'ضعف الإليوية الوسطى وتحميل متكرر وقت الجري.', 'Weak gluteus medius with repetitive loading in running.']
+      ['التهاب الوتر الجانبي (Greater trochanteric pain)', 'Gluteal tendinopathy', 'ضعف الإليوية الوسطى وتحميل متكرر أثناء الجري.', 'Weak gluteus medius with repetitive loading in running.']
     ]
   },
   {
@@ -244,18 +244,18 @@ export const JOINTS = [
       ['محدودية الثني الظهري تجعل الكعب يرتفع في السكوات وتضغط على الركبة والظهر.', 'Limited dorsiflexion lifts the heels in squats and shifts stress to the knees and back.'],
       ['السمانة التوأمية تعمل والركبة مفرودة، والنعلية تعمل والركبة مثنية (تمارين الجلوس).', 'Gastrocnemius works best with the knee straight, soleus with the knee bent (seated calf raise).']
     ],
-    err: [['رفع الكعوب في السكوات: قلة مرونة في الكاحل (ممكن رفع الكعب بشريحة مؤقتًا).', 'Heels rising in squats: limited ankle mobility.'], ['تعويض نقص الحركة بانهيار القدم للداخل.', 'Compensating for limited motion by letting the foot collapse inward.']],
+    err: [['رفع الكعوب في السكوات: قلة مرونة في الكاحل (يمكن رفع الكعب بشريحة مؤقتًا).', 'Heels rising in squats: limited ankle mobility.'], ['تعويض نقص الحركة بانهيار القدم للداخل.', 'Compensating for limited motion by letting the foot collapse inward.']],
     inj: [['التواء الكاحل', 'Ankle sprain', 'انقلاب القدم للداخل (inversion) أثناء الهبوط أو تغيير الاتجاه.', 'Foot rolling inward (inversion) during landing or cutting.'], ['التهاب وتر أخيل', 'Achilles tendinopathy', 'زيادة سريعة في الجري والقفز أو ضعف السمانة.', 'Fast increases in running and jumping or weak calves.']]
   },
   {
     id: 'foot', ar: 'القدم (تحت الكاحل)', en: 'Foot (subtalar and arches)', area: 'foot',
-    type: ['تتحول القدم من "ممتص صدمات" مرن عند ملامسة الأرض إلى "رافعة" صلبة وقت الدفع. وقوس القدم يتحكم في ذلك.', 'The foot switches from a flexible shock absorber at contact to a rigid lever at push-off; the arch controls this.'],
+    type: ['تتحول القدم من "ممتص صدمات" مرن عند ملامسة الأرض إلى "رافعة" صلبة أثناء الدفع. وقوس القدم يتحكم في ذلك.', 'The foot switches from a flexible shock absorber at contact to a rigid lever at push-off; the arch controls this.'],
     mv: [
-      ['inv', 'انقلاب لداخل (Inversion)', 'Inversion', 35, 'fro', ['tib_post', 'tib_ant']],
+      ['inv', 'انقلاب إلى الداخل (Inversion)', 'Inversion', 35, 'fro', ['tib_post', 'tib_ant']],
       ['ev', 'انقلاب للخارج (Eversion)', 'Eversion', 15, 'fro', ['peroneals']]
     ],
     key: [['عضلات القدم الداخلية والظنبوبية الخلفية تحمل القوس، وليس على الحذاء أن يقوم بكل العمل.', 'The foot intrinsics and tibialis posterior support the arch; the shoe need not do all the work.']],
-    err: [['انهيار القوس (over-pronation) مع الركبة للداخل وقت الجري والقفز.', 'Arch collapse (over-pronation) with the knee drifting in during running and jumping.']],
+    err: [['انهيار القوس (over-pronation) مع الركبة للداخل أثناء الجري والقفز.', 'Arch collapse (over-pronation) with the knee drifting in during running and jumping.']],
     inj: [['التهاب اللفافة الأخمصية', 'Plantar fasciitis', 'حمل زائد على القدم بدون إحماء أو مع سمانة مشدودة وقوس ضعيف.', 'Excess foot loading with tight calves and a weak arch.'], ['التهاب سمحاق الساق (Shin splints)', 'Shin splints', 'زيادة سريعة في الجري على أرض صلبة.', 'Rapid increases in running volume, especially on hard surfaces.']]
   }
 ];
@@ -269,7 +269,7 @@ export const PATTERNS = [
     joints: [['hip', 'ثني في النزول وبسط في الصعود', 'Flexion down, extension up'], ['knee', 'ثني ثم بسط', 'Flexion then extension'], ['ankle', 'ثني ظهري ثم ثني أخمصي', 'Dorsiflexion then plantarflexion']],
     load: ['أصعب نقطة قرب أسفل الحركة لأن ذراع العزم على الركبة والورك يكون في أكبر حالاته.', 'The hardest point is near the bottom, where the moment arm at the knee and hip is greatest.'],
     cues: [['ابدأ بدفع الحوض للخلف قليلًا مع ثني الركبة في نفس الوقت.', 'Start by sitting the hips back slightly while bending the knees.'], ['الركبة في اتجاه أصابع القدم والوزن على منتصف القدم.', 'Knees track over the toes with weight through mid-foot.'], ['صدر مرفوع وضهر محايد وبطن مشدودة قبل النزول.', 'Chest up, neutral spine, brace before descending.'], ['ارفع بدفع الأرض بالقدمين لا بالظهر.', 'Stand up by pushing the floor away, not by extending the back.']],
-    err: [['الركبة تنهار لداخل.', 'Knees caving in.'], ['الكعبين يتحركوا من الأرض.', 'Heels lifting.'], ['الظهر يتقوس في آخر النزول.', 'Back rounding at the bottom.'], ['الحوض يطلع قبل الصدر (good morning squat).', 'Hips rising before the chest.']]
+    err: [['انهيار الركبة إلى الداخل.', 'Knees caving in.'], ['ارتفاع الكعبين عن الأرض.', 'Heels lifting.'], ['الظهر يتقوس في آخر النزول.', 'Back rounding at the bottom.'], ['الحوض يطلع قبل الصدر (good morning squat).', 'Hips rising before the chest.']]
   },
   {
     id: 'lunge', ar: 'اللانجز والخطوة (رجل واحدة)', en: 'Lunge / split squat / step-up', rx: /lunge|split squat|step[- ]?up|bulgarian|single[- ]leg squat|skater squat|cossack/i,
@@ -277,7 +277,7 @@ export const PATTERNS = [
     joints: [['hip', 'ثني ثم بسط مع ثبات الحوض', 'Flexion then extension with pelvic control'], ['knee', 'ثني ثم بسط', 'Flexion then extension'], ['ankle', 'ثني ظهري ثم أخمصي', 'Dorsiflexion then plantarflexion']],
     load: ['الحمل على الرجل الأمامية أعلى، وتثبيت الحوض بالإليوية الوسطى هو التحدي الحقيقي.', 'The front leg carries most load, and pelvic control by the gluteus medius is the real challenge.'],
     cues: [['خطوة طويلة بما يكفي كي لا تتجاوز الركبة الأمامية أصابع القدم كثيرًا.', 'A long enough stride so the front knee does not travel far past the toes.'], ['الجذع مستقيم والحوض مستوٍ.', 'Upright torso and level pelvis.'], ['انزل عموديًا لا للأمام.', 'Lower straight down, not forward.']],
-    err: [['الركبة الأمامية تميل للداخل.', 'Front knee collapsing in.'], ['الحوض يميل لجانب (ضعف الإليوية الوسطى).', 'Pelvic drop to one side (weak glute medius).'], ['خطوة قصيرة جدًا تحمل الركبة زيادة.', 'A stride that is too short overloads the knee.']]
+    err: [['الركبة الأمامية تميل للداخل.', 'Front knee collapsing in.'], ['الحوض يميل لجانب (ضعف الإليوية الوسطى).', 'Pelvic drop to one side (weak glute medius).'], ['خطوة قصيرة جدًا تزيد الحمل على الركبة.', 'A stride that is too short overloads the knee.']]
   },
   {
     id: 'hinge', ar: 'ثني الورك (Hinge): ديدلفت وRDL', en: 'Hip hinge (deadlift, RDL, hip thrust)', rx: /deadlift|romanian|rdl|good morning|hip thrust|glute bridge|bridge|kettlebell swing|swing|hyperextension|back extension|pull[- ]?through|stiff[- ]?leg|clean pull/i,
@@ -285,7 +285,7 @@ export const PATTERNS = [
     joints: [['hip', 'ثني للخلف ثم بسط قوي', 'Hinge back then forceful extension'], ['knee', 'ثني خفيف يتغير حسب التمرين', 'Slight flexion, varies by lift'], ['lumbar', 'ثبات (ظهر محايد)', 'Stable (neutral spine)']],
     load: ['أقصى عزم على الظهر والورك يكون عندما يبتعد البار عن الجسم، لذلك أبقِ البار قريبًا من رجليك.', 'Peak torque on the spine and hip occurs when the bar is far from the body, so keep it close to your legs.'],
     cues: [['يرجع الحوض للخلف كأنك تغلق بابًا بمؤخرتك، وتنثني الركبة قليلًا فقط.', 'Push the hips back as if closing a door with your backside; bend the knees only a little.'], ['شد اللوح للأسفل وشد البطن (bracing) قبل ما تبدأ.', 'Pull the shoulder blades down and brace before starting.'], ['القفل في النهاية بالإليوية لا بتقويس الظهر.', 'Finish with the glutes, not by hyperextending the back.'], ['البار ملاصق للرجل طوال الوقت.', 'Keep the bar in contact with the legs throughout.']],
-    err: [['تقويس الظهر في النزول.', 'Rounding the back during the lift.'], ['البار بعيد عن الرجل.', 'Bar drifting away from the legs.'], ['قفل زائد بالظهر في آخر الصعود.', 'Hyperextending the lower back at lockout.'], ['تحويل الـRDL لسكوات بثني الركبة زيادة.', 'Turning an RDL into a squat by over-bending the knees.']]
+    err: [['تقويس الظهر في النزول.', 'Rounding the back during the lift.'], ['البار بعيد عن الرجل.', 'Bar drifting away from the legs.'], ['قفل زائد بالظهر في آخر الصعود.', 'Hyperextending the lower back at lockout.'], ['تحويل الـRDL إلى سكوات بثني الركبة أكثر من اللازم.', 'Turning an RDL into a squat by over-bending the knees.']]
   },
   {
     id: 'hpush', ar: 'دفع أفقي (ضغط وبنش)', en: 'Horizontal push (bench, push-up)', rx: /bench press|push[- ]?up|chest press|dumbbell press|fly|flye|pec deck|cable cross|pushup|floor press|svend/i,
@@ -293,7 +293,7 @@ export const PATTERNS = [
     joints: [['shoulder', 'تقريب أفقي', 'Horizontal adduction'], ['elbow', 'بسط', 'Extension'], ['scapula', 'ثبات (تقريب خفيف للوح للخلف)', 'Stabilisation (slightly retracted)']],
     load: ['أصعب نقطة قرب الصدر عندما تكون الذراع طويلة، وفي الفلاي الحمل أكبر على الكتف بسبب ذراع عزم أطول.', 'The hardest point is near the chest; flys load the shoulder more because of a longer moment arm.'],
     cues: [['اللوح مشدود للخلف وللأسفل قبل النزول.', 'Set the shoulder blades back and down first.'], ['الكوع بزاوية نحو 45 ـ 75 درجة مع الجسم لا 90.', 'Elbows at roughly 45-75 degrees from the torso, not 90.'], ['الرسغ فوق الكوع والبار على الكف لا على الأصابع.', 'Keep the wrist stacked over the elbow with the bar over the heel of the hand.']],
-    err: [['فتح الكوع زيادة (90 درجة).', 'Elbows flared to 90 degrees.'], ['رفع الأكتاف للأمام (ظهور الكتف أمام).', 'Shoulders rolling forward.'], ['ارتداد البار على الصدر.', 'Bouncing the bar off the chest.'], ['حوض يرتفع من البنش بدل الدفع.', 'Hips lifting off the bench.']]
+    err: [['فتح المرفقين أكثر من اللازم (90 درجة).', 'Elbows flared to 90 degrees.'], ['رفع الأكتاف للأمام (ظهور الكتف أمام).', 'Shoulders rolling forward.'], ['ارتداد البار على الصدر.', 'Bouncing the bar off the chest.'], ['حوض يرتفع من البنش بدل الدفع.', 'Hips lifting off the bench.']]
   },
   {
     id: 'vpush', ar: 'دفع رأسي (ضغط كتف وديبس)', en: 'Vertical push (overhead press, dips)', rx: /overhead|shoulder press|military|arnold|push press|jerk|\bdips?\b|handstand|pike push|landmine press/i,
@@ -349,7 +349,7 @@ export const PATTERNS = [
     joints: [['lumbar', 'ثبات ضد البسط أو الدوران', 'Stability against extension or rotation'], ['hip', 'ثبات', 'Stability'], ['scapula', 'ثبات', 'Stability']],
     load: ['يصبح العمل أصعب كلما زاد ذراع العزم (مثلًا الذراع بعيدة عن الجسم في الرول أوت).', 'Difficulty rises with the moment arm (e.g. arms further out in a rollout).'],
     cues: [['أضلاعك للأسفل وحوضك مايل للخلف قليلًا.', 'Ribs down with a slight posterior pelvic tilt.'], ['تنفس بهدوء وأنت مشدود.', 'Breathe calmly while braced.'], ['خط مستقيم من الرأس للكعب.', 'Straight line from head to heels.']],
-    err: [['الحوض ينزل (قوس في الظهر).', 'Hips sagging (arching the back).'], ['الحوض يرتفع زيادة.', 'Hips piking up.'], ['حبس النفس.', 'Holding the breath.']]
+    err: [['الحوض ينزل (قوس في الظهر).', 'Hips sagging (arching the back).'], ['ارتفاع الحوض أكثر من اللازم.', 'Hips piking up.'], ['حبس النفس.', 'Holding the breath.']]
   },
   {
     id: 'coreFlex', ar: 'ثني الجذع (بطن)', en: 'Trunk flexion (crunch, sit-up, leg raise)', rx: /crunch|sit[- ]?up|leg raise|knee raise|v[- ]?up|toe[- ]?touch|flutter|bicycle|reverse crunch|cable crunch/i,
@@ -477,14 +477,14 @@ export const GAIT = [
       ['هبوط الحوض: ضعف الإليوية الوسطى.', 'Pelvic drop: weak gluteus medius.'],
       ['ميل الجذع للأمام من الوسط: ضعف الكور أو تعب.', 'Bending forward at the waist: weak core or fatigue.'],
       ['تدوير الذراع عرضيًا: توتر الكتف وضعف في الكور.', 'Arms crossing the body: shoulder tension and weak core.'],
-      ['انهيار الركبة لداخل والقدم تنقلب: ضعف في الورك والقوس.', 'Knee collapse and foot roll-in: weak hips and arch.']
+      ['انهيار الركبة إلى الداخل وانقلاب القدم: ضعف في الورك والقوس.', 'Knee collapse and foot roll-in: weak hips and arch.']
     ]
   },
   {
     id: 'walk', ar: 'المشي الصحي', en: 'Healthy walking', body: [
       ['يلمس الكعب الأرض أولًا ثم تتدحرج القدم للأمام وتدفع بالأصابع.', 'The heel lands first, then the foot rolls forward and pushes off through the toes.'],
       ['الذراعان تتأرجحان عكس الرجلين (دوران الجذع الطبيعي).', 'The arms swing opposite to the legs (natural trunk rotation).'],
-      ['مشي متكرر على أرض صلبة بدون مرونة في الكاحل ممكن يسبب ألم القدم والركبة.', 'Frequent walking on hard surfaces with stiff ankles may cause foot and knee pain.']
+      ['المشي المتكرر على أرض صلبة دون مرونة في الكاحل قد يسبب ألم القدم والركبة.', 'Frequent walking on hard surfaces with stiff ankles may cause foot and knee pain.']
     ]
   }
 ];
@@ -496,7 +496,7 @@ export const POSTURE = [
   { id: 'rounded', ar: 'الكتف المدور (Upper crossed)', en: 'Rounded shoulders (upper crossed)', desc: ['يتقدم الكتفان ويتحدّب أعلى الظهر بسبب شد الصدر وضعف أعلى الظهر.', 'Shoulders drift forward and the upper back rounds because of tight chest and weak upper-back muscles.'], tight: ['pec_min', 'pec_maj', 'trap_u'], weak: ['rhomb', 'trap_l', 'serratus', 'neck_flex'], fix: [['تمارين سحب (rows وface pull)، إطالة الصدر، وحركة الصدر العلوي.', 'Rows, face pulls, chest stretching and thoracic mobility.']] },
   { id: 'apt', ar: 'ميلان الحوض للأمام (Lower crossed)', en: 'Anterior pelvic tilt (lower crossed)', desc: ['يميل الحوض للأمام ويتقوس أسفل الظهر، وهو شائع مع الجلوس الطويل.', 'The pelvis tips forward and the lower back arches, common with long sitting.'], tight: ['psoas', 'rect_fem', 'erector'], weak: ['glute_max', 'rect_ab', 'hams'], fix: [['إطالة ثنية الورك، وتقوية الإليوية والبطن (hip thrust، dead bug).', 'Hip flexor stretches and glute/abs strengthening (hip thrusts, dead bugs).']] },
   { id: 'valgus', ar: 'الركبة للداخل (Knee valgus)', en: 'Knee valgus', desc: ['تنحني الركبة نحو الداخل أثناء الحركة، وهو عامل خطر للصليبي والركبة الرضفية.', 'The knee collapses inward during motion, a risk factor for ACL and patellofemoral injury.'], tight: ['adductors', 'tfl'], weak: ['glute_med', 'glute_max', 'tib_post'], fix: [['تقوية الإليوية الوسطى (clam، monster walk)، وتدريب الهبوط.', 'Strengthen gluteus medius (clams, monster walks) and train landing.']] },
-  { id: 'flatfoot', ar: 'القدم المسطحة / الانقلاب لداخل', en: 'Flat foot / over-pronation', desc: ['القوس الطولي بينخفض زيادة وقت الحمل.', 'The arch lowers excessively under load.'], tight: ['gastroc', 'soleus'], weak: ['tib_post', 'foot_int'], fix: [['تمرين short foot، وتقوية السمانة والظنبوبية الخلفية.', 'Short-foot exercise and calf/tibialis posterior strengthening.']] },
+  { id: 'flatfoot', ar: 'القدم المسطحة / الانقلاب إلى الداخل', en: 'Flat foot / over-pronation', desc: ['ينخفض القوس الطولي أكثر من اللازم عند التحميل.', 'The arch lowers excessively under load.'], tight: ['gastroc', 'soleus'], weak: ['tib_post', 'foot_int'], fix: [['تمرين short foot، وتقوية السمانة والظنبوبية الخلفية.', 'Short-foot exercise and calf/tibialis posterior strengthening.']] },
   { id: 'scoliosis', ar: 'الجنف (انحراف العمود الفقري)', en: 'Scoliosis', desc: ['انحناء جانبي في العمود الفقري. يلزم فحص طبي، ولا يصلح العلاج الذاتي.', 'A lateral curvature of the spine; needs medical assessment and should not be self-treated.'], tight: [], weak: [], fix: [['حوّل إلى الطبيب أو أخصائي العلاج الطبيعي.', 'Refer to a doctor or physiotherapist.']] }
 ];
 
@@ -509,7 +509,7 @@ export const INJURIES = [
   { id: 'ankle', area: 'ankle', ar: 'التواء الكاحل', en: 'Ankle sprain', mech: ['انقلاب القدم للداخل أثناء الهبوط أو تغيير الاتجاه.', 'Foot rolling inward on landing or cutting.'], risk: ['التواء سابق وضعف توازن.', 'Previous sprain and poor balance.'], prevent: ['تدريب التوازن على رجل واحدة، وتقوية الشظوية.', 'Single-leg balance training and peroneal strengthening.'] },
   { id: 'shinsplints', area: 'foot', ar: 'التهاب سمحاق الساق', en: 'Shin splints', mech: ['حمل متكرر على عظمة الساق والعضلات حواليها.', 'Repetitive stress on the tibia and surrounding muscles.'], risk: ['زيادة سريعة في الجري على أرض صلبة، أحذية متهالكة.', 'Fast increases in running on hard surfaces; worn shoes.'], prevent: ['تدرج، تقوية السمانة والقدم، وتنويع الأرض.', 'Gradual progression, calf/foot strengthening and varied surfaces.'] },
   { id: 'lbp', area: 'low_back', ar: 'ألم أسفل الظهر', en: 'Low back pain', mech: ['ثني متكرر تحت حمل أو جلوس طويل مع ضعف كور.', 'Repeated loaded flexion or long sitting with weak core.'], risk: ['ضعف الإليوية، تيبس الورك، رفع بضهر مقوّس.', 'Weak glutes, stiff hips, lifting with a rounded back.'], prevent: ['تقوية الكور والإليوية، تعلم نمط الhinge، وحركة منتظمة.', 'Core/glute strength, learning the hinge pattern and regular movement.'] },
-  { id: 'impingement', area: 'shoulder', ar: 'اصطدام الكتف', en: 'Shoulder impingement', mech: ['ضغط الأوتار تحت قمة الكتف وقت الرفع.', 'Tendons pinched under the acromion during elevation.'], risk: ['ضعف اللوح وكفة الدوارين، وضعية الكتف المدور.', 'Weak scapular and cuff muscles, rounded-shoulder posture.'], prevent: ['تقوية كفة الدوارين، تمارين سحب، وتجنب الرفع فوق الرأس بحمل ثقيل.', 'Rotator cuff work, pulling exercises and avoiding heavy overhead loading.'] },
+  { id: 'impingement', area: 'shoulder', ar: 'اصطدام الكتف', en: 'Shoulder impingement', mech: ['ضغط الأوتار تحت قمة الكتف أثناء الرفع.', 'Tendons pinched under the acromion during elevation.'], risk: ['ضعف اللوح وكفة الدوارين، وضعية الكتف المدور.', 'Weak scapular and cuff muscles, rounded-shoulder posture.'], prevent: ['تقوية كفة الدوارين، تمارين سحب، وتجنب الرفع فوق الرأس بحمل ثقيل.', 'Rotator cuff work, pulling exercises and avoiding heavy overhead loading.'] },
   { id: 'elbow', area: 'elbow', ar: 'كوع التنس/الجولف', en: 'Tennis / golfer’s elbow', mech: ['تحميل متكرر لأوتار الساعد.', 'Repetitive forearm tendon loading.'], risk: ['قبضة قوية ومتكررة، تكنيك رديء.', 'Heavy repetitive gripping, poor technique.'], prevent: ['تقوية الساعد التمددية وتنويع القبضة.', 'Eccentric forearm strengthening and varied grips.'] },
   { id: 'hipfai', area: 'hip', ar: 'ألم الأربية والورك', en: 'Hip / groin pain', mech: ['ثني عميق للورك أو حركة جانبية سريعة.', 'Deep hip flexion or fast lateral movement.'], risk: ['ضعف المقرّبات، تيبس.', 'Weak adductors and stiffness.'], prevent: ['تقوية المقرّبات (Copenhagen) ومرونة الورك.', 'Adductor strengthening (Copenhagen plank) and hip mobility.'] },
   { id: 'plantar', area: 'foot', ar: 'التهاب اللفافة الأخمصية', en: 'Plantar fasciitis', mech: ['حمل زائد على قوس القدم.', 'Excess loading of the foot arch.'], risk: ['سمانة مشدودة، وزن زايد، حذاء غير مناسب.', 'Tight calves, increased weight, unsuitable shoes.'], prevent: ['إطالة السمانة، تقوية القدم، وتدرج في الجري.', 'Calf stretching, foot strengthening and gradual running load.'] },

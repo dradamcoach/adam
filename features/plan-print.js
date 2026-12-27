@@ -226,20 +226,24 @@ export function planPaintChart() {
   const n = Math.max(1, flat.length);
   const W = 320, H = 120, pad = 4;
   const bw = (W - pad * 2) / n;
-  let svg = '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" class="plan-chart-svg" role="img" aria-label="' + t('plan_chart') + '">';
+  /* مراجعة الشاشات (258): الأسبوع 1 يبدأ من ناحية القراءة (يمين في العربي) ومكتوب إن الأرقام أسابيع */
+  const rtl = document.documentElement.dir === 'rtl';
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + (H + 30) + '" class="plan-chart-svg" role="img" aria-label="' + t('plan_chart') + '">';
   [3, 5, 7].forEach(function (lv) {
     const y = H - (lv / 10) * (H - 8);
     svg += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 3"/>';
   });
   flat.forEach(function (e, i) {
     const h = Math.max(3, (Number(e.week.load) || 0) / 10 * (H - 8));
-    const x = pad + i * bw + 1;
+    const x = (rtl ? W - pad - (i + 1) * bw : pad + i * bw) + 1;
     const col = planPeriodType(e.period.type).color;
     const sel = getPlanSel().w === i;
     svg += '<rect data-w="' + i + '" x="' + x.toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + Math.max(2, bw - 2).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + col + '" opacity="' + (e.week.type === 'deload' ? '.55' : '.95') + '"' + (sel ? ' stroke="#fff" stroke-width="1.5"' : '') + '/>';
     if (i === curN) svg += '<circle cx="' + (x + bw / 2 - 1).toFixed(1) + '" cy="' + (H + 8) + '" r="3" fill="#fff"/>';
     else if (n <= 26 || i % 2 === 0) svg += '<text x="' + (x + bw / 2 - 1).toFixed(1) + '" y="' + (H + 12) + '" font-size="7" text-anchor="middle" fill="#93a5bd">' + (i + 1) + '</text>';
   });
+  svg += '<text x="' + (W / 2) + '" y="' + (H + 25) + '" font-size="8" text-anchor="middle" fill="#93a5bd" direction="' + (rtl ? 'rtl' : 'ltr') + '">' +
+    (rtl ? 'رقم الأسبوع (الأول من اليمين)' : 'Week number (week 1 on the left)') + '</text>';
   svg += '</svg>';
   box.innerHTML = svg;
   box.querySelectorAll('rect[data-w]').forEach(function (r) {

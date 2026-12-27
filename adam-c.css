@@ -47,6 +47,7 @@ body .appbar-btn::before { top: -6px; }
 #client-home > .first4, #client-home > .push-compat, #client-home > .sq-home, #client-home > .eng-card, #client-home > .eng-recap { order: 4; }
 #client-home > .week-streak { order: 5; }
 #client-home > .heat-banner { order: 6; }
+#adam-v2 > .av2-injury-btn { order: 7; width: 100%; min-height: 46px; margin: 10px 0 0; border-radius: 16px; border: 1px solid rgba(255,107,107,.55); background: rgba(255,107,107,.08); color: #ff8f8f; font: inherit; font-weight: 700; cursor: pointer; }
 #adam-v2 > .av2-more-btn { order: 7; }
 #adam-v2 > .av2-search, #adam-v2 > .am-tile-wrap { order: 8; }
 #adam-v2 > .av2-sec-tools, #adam-v2 > .av2-grid, #adam-v2 > .av2-more { order: 8; }
@@ -357,3 +358,23 @@ body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="progress"] .appbar
 /* في خطوات الدفع زرار رجوع واحد بس (رجوع للباقات)، مش زرارين فوق بعض */
 body #subscription-screen:has(.co-back) > #subscription-back-btn,
 body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-btn { display: none !important; }
+
+/* مراجعة الشاشات: أرقام خطوات الصفحة الأولى (شاشة 3) */
+.hero2-steps { counter-reset: hs; }
+.hero2-steps li i { counter-increment: hs; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 11px; line-height: 1; color: var(--muted); }
+.hero2-steps li i::before { content: counter(hs); }
+.hero2-steps li.on i { color: #0b1214; }
+.hero2-steps::before { top: 11px; }
+
+/* مواعيد كل وجبة (شاشة 45/46) */
+.ob-meal-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+.ob-meal-times:empty { display: none; }
+.ob-meal-times input { width: 100%; box-sizing: border-box; }
+/* صور عدد الوجبات أكبر (شاشة 41/42) */
+#ob-meals-per-day-rows img { width: 100%; max-width: 110px; height: auto; }
+/* «تحت إشراف طبي» سؤال لوحده تحت الحالات (شاشة 20) */
+#ob-health-chips .health-chip[data-key="supervised"] { grid-column: 1 / -1; }
+
+/* الأسئلة الشائعة: سهم يوضح إن الكارت بيتفتح (شاشة 305) */
+#welcome-faq-list .notif-q::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-start: 10px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(45deg) translateY(-2px); transition: transform .25s ease; }
+#welcome-faq-list .deck-open .notif-q::after { transform: rotate(225deg); }

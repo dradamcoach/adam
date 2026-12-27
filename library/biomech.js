@@ -32,6 +32,10 @@ export const BIOMECH = {
         [['مستوى اللف', 'Transverse plane'], ['حركات الدوران مثل الرمي وضربة التنس والدوران بالكابل، وأغلب الرياضات فيها دوران كثير.', 'Rotational movements such as throwing, a tennis swing or cable chops. Most sports involve a lot of rotation.']],
         [['لماذا يهمك؟', 'Why it matters'], ['إذا كان برنامجك كله للأمام وللخلف، يصبح جسمك أقل جاهزية للحركات الجانبية والدورانية التي تحدث في الرياضة والحياة. أضف تمرينًا جانبيًا وتمرين دوران أو مقاومة دوران كل أسبوع.', 'If all your training is forward and back, your body is less ready for the sideways and twisting movements of sport and daily life. Add a side-to-side exercise and a rotation or anti-rotation exercise every week.']]
       ],
+      mistakes: [
+        [['الاقتصار على مستوى واحد', 'Training one plane only'], ['أغلب تمارين الجيم للأمام والخلف؛ أضف حركات جانبية ودورانية.', 'Most gym work moves forward and back; add side-to-side and rotation.']],
+        [['إهمال الدوران ومقاومته', 'Skipping rotation and anti-rotation'], ['يحتاج إليهما أغلب الرياضات، ويساعدان على ثبات الجذع.', 'Most sports need them, and they help trunk stability.']]
+      ],
       ex: ['ex_lateral_lunge', 'wg_pallof_press', 'ad_medicine_ball_rotational_throw']
     },
     {
@@ -43,6 +47,10 @@ export const BIOMECH = {
         [['النوع الثاني', 'Second class'], ['المقاومة في المنتصف. مثال: الارتفاع على أصابع قدميك (Calf raise)؛ الارتكاز عند الأصابع ووزنك في المنتصف والسمانة تشد من الكعب. لصالح القوة.', 'Resistance in the middle. Example: a calf raise; the pivot is at the toes, your weight in the middle and the calf pulls on the heel. It favours force.']],
         [['النوع الثالث', 'Third class'], ['القوة في المنتصف، وهذا حال أغلب مفاصل الجسم. مثال: البايسبس يشد قريبًا من الكوع والوزن بعيد في يدك. فتعمل العضلة أكثر، لكن اليد تتحرك بسرعة وبمدى كبير.', 'Force in the middle, which is most joints in the body. Example: the biceps pulls close to the elbow while the weight sits far away in your hand. The muscle works harder, but the hand moves fast and far.']],
         [['الخلاصة العملية', 'Practical takeaway'], ['تُنتج العضلات قوة أكبر بكثير من الوزن الذي ترفعه، لذلك تحتاج الأوتار والمفاصل إلى التعوّد على الحمل بالتدريج.', 'Muscles produce far more force than the weight you lift, which is why tendons and joints need to adapt to load gradually.']]
+      ],
+      mistakes: [
+        [['إبعاد الحمل عن الجسم', 'Holding the load far from the body'], ['يطول ذراع المقاومة فيزيد الجهد على أسفل الظهر؛ أبقِ الحمل قريبًا.', 'A longer lever means more work for the lower back; keep the load close.']],
+        [['الحركة السريعة بلا تحكم', 'Fast, uncontrolled movement'], ['ترتفع القوة على المفصل فجأة؛ تحكّم في النزول.', 'Joint forces jump; control the lowering.']]
       ],
       ex: ['ex_calf_raise']
     },
@@ -56,6 +64,10 @@ export const BIOMECH = {
         [['في الديدلفت', 'In the deadlift'], ['كل سنتيمتر يبتعد فيه البار عن رجلك يزيد العزم على أسفل الظهر، لذلك يجب أن يتحرك البار ملاصقًا للرجل.', 'Every centimetre the bar drifts away from your legs increases the torque on your lower back. That is why the bar should stay close to your legs.']],
         [['كيف تستخدمه', 'How to use it'], ['يمكنك أن تصعّب التمرين دون زيادة الوزن بإبعاد الوزن عن المفصل (ذراع ممدود بدل المثني، أو بلانك واليدان متقدمتان للأمام). ويمكنك أن تسهّله عند وجود ألم بتقريب الوزن.', 'You can make an exercise harder without adding weight by moving the load further from the joint (straight arm instead of bent, or a plank with hands further forward). You can make it easier when something hurts by bringing the load closer.']]
       ],
+      mistakes: [
+        [['عزم كبير على مفصل ضعيف', 'A big moment on a weak joint'], ['ابدأ بذراع أقصر أو وزن أقل ثم تدرّج.', 'Start with a shorter lever or less weight, then progress.']],
+        [['ذراع مقاومة طويلة بلا داعٍ', 'An unnecessarily long lever'], ['قرّب الوزن أو اثنِ المرفق قليلًا لتقلل العزم.', 'Bring the weight closer or bend the elbow slightly to lower the moment.']]
+      ],
       ex: ['ex_barbell_back_squat', 'ex_deadlift']
     },
     {
@@ -66,6 +78,10 @@ export const BIOMECH = {
         [['لماذا يحدث؟', 'Why it happens'], ['يتغير ذراع العزم مع زاوية المفصل، وتتغير قدرة العضلة أيضًا حسب طولها. في تمرين البايسبس بالدمبل، تكون أصعب نقطة عندما يكون الكوع بزاوية 90 درجة، لأن الدمبل يكون في أبعد مسافة أفقية عن الكوع.', 'The moment arm changes with joint angle, and the muscle\'s capacity also changes with its length. In a dumbbell curl, the hardest point is with the elbow at 90 degrees because the dumbbell is at its greatest horizontal distance from the elbow.']],
         [['أمثلة', 'Examples'], ['السكوات: بداية الصعود من الأسفل قرب وضع الفخذ الموازي. البنش: بضعة سنتيمترات فوق الصدر. الديدلفت: لحظة مفارقة البار للأرض أو عند الركبة.', 'Squat: early in the ascent, near thighs parallel. Bench: a few centimetres above the chest. Deadlift: as the bar leaves the floor or at the knees.']],
         [['كيف تتعامل معها', 'How to deal with it'], ['توقّف لمدة ثانيتين عند نقطة الصعوبة، أو تمرين بمدى جزئي حولها، أو شريط مقاومة مطاطي يزداد ثقله كلما صعدت. والأهم: تكنيك ثابت.', 'A two-second pause at the sticking point, partial-range work around it, or a resistance band that gets heavier as you rise. Above all, consistent technique.']]
+      ],
+      mistakes: [
+        [['حمل أكبر من القدرة', 'More load than you can handle'], ['إن لم تتجاوز نقطة الصعوبة بتكنيك سليم فخفّف الوزن.', 'If you cannot pass the sticking point with good form, reduce the weight.']],
+        [['زيادة مفاجئة في الحمل', 'A sudden jump in load'], ['زد الوزن تدريجيًا لتتكيف الأوتار والمفاصل.', 'Add weight gradually so tendons and joints can adapt.']]
       ],
       ex: ['ex_barbell_bench_press', 'ex_barbell_back_squat']
     },
@@ -79,6 +95,10 @@ export const BIOMECH = {
         [['انقباض ثابت (Isometric)', 'Isometric'], ['تعمل العضلة دون أن يتحرك المفصل، مثل البلانك أو الجلوس على الحائط. وهو مفيد في التأهيل لأنه يقلل الألم عند كثير من الناس ويقوّي عند زاوية معينة.', 'The muscle works without the joint moving, like a plank or a wall sit. Useful in rehab because it eases pain for many people and builds strength at a specific angle.']],
         [['السرعة', 'Tempo'], ['النزول المتحكَّم فيه (2–3 ثوانٍ) يزيد زمن العمل تحت الحمل ويحسّن التحكم، ويكون الصعود بنيّة السرعة إذا كان الهدف قوة انفجارية.', 'A controlled lowering (2–3 seconds) increases time under tension and improves control. Lift with intent to move fast when the goal is power.']]
       ],
+      mistakes: [
+        [['إهمال مرحلة النزول', 'Rushing the lowering phase'], ['النزول المتحكم فيه جزء مهم من التمرين؛ لا تترك الوزن يسقط.', 'Controlled lowering is a key part of the exercise; do not drop the weight.']],
+        [['تقليل المدى دائمًا أو الإطالة المؤلمة', 'Always cutting range, or painful stretching'], ['استخدم المدى الذي تتحكم فيه دون ألم.', 'Use the range you can control without pain.']]
+      ],
       ex: ['ex_plank', 'ex_romanian_deadlift']
     },
     {
@@ -89,6 +109,10 @@ export const BIOMECH = {
         [['سلسلة مغلقة', 'Closed chain'], ['الطرف ثابت والجسم هو الذي يتحرك، مثل السكوات والضغط. تعمل فيها مفاصل كثيرة معًا، وهي أقرب إلى حركة الحياة والرياضة.', 'The limb is fixed and the body moves, like a squat or push-up. Many joints work together, closer to sport and daily movement.']],
         [['سلسلة مفتوحة', 'Open chain'], ['الطرف حر، مثل جهاز الرجل الأمامي (Leg extension) أو البايسبس. تعزل عضلة معينة وتتيح التحكم في الحمل بدقة.', 'The limb is free, like a leg extension or a curl. It isolates a specific muscle and lets you control the load precisely.']],
         [['أيهما أفضل؟', 'Which is better?'], ['كلاهما مفيد. في التأهيل، الأخصائي يختار النوع والمدى حسب الإصابة ومرحلة العلاج، خصوصًا بعد عمليات الركبة.', 'Both are useful. In rehab, the specialist chooses the type and range based on the injury and stage of recovery, especially after knee surgery.']]
+      ],
+      mistakes: [
+        [['الاعتماد على نوع واحد', 'Relying on one type only'], ['اجمع بين السلسلة المفتوحة والمغلقة حسب هدفك.', 'Combine open- and closed-chain work to suit your goal.']],
+        [['تجاهل ثبات المفصل', 'Ignoring joint stability'], ['السلسلة المغلقة تساعد على تدريب الثبات حول المفصل.', 'Closed-chain work helps train stability around the joint.']]
       ],
       ex: ['ex_leg_extension', 'ex_goblet_squat']
     },
@@ -101,6 +125,10 @@ export const BIOMECH = {
         [['خط البار', 'The bar line'], ['في السكوات والديدلفت والضغط فوق الرأس، يجب أن يظل البار (ومعه مركز ثقلك) فوق منتصف القدم. وإذا انحرف للأمام أو للخلف، يبذل جسمك مجهودًا لكي لا يسقط بدلًا من أن يرفع.', 'In the squat, deadlift and overhead press, the bar (and your centre of mass with it) should stay over mid-foot. If it drifts forward or back, your body spends effort staying upright instead of lifting.']],
         [['تمرين الاتزان', 'Balance training'], ['التمرين على رجل واحدة وتمارين الاتزان تقلل تكرار التواء الكاحل عند من أُصيبوا به من قبل.', 'Single-leg and balance exercises reduce repeat ankle sprains in people who have sprained before.']]
       ],
+      mistakes: [
+        [['الوقوف على قدم بلا تحكم', 'Uncontrolled single-leg work'], ['ابدأ بالاستناد الخفيف حتى يثبت الحوض.', 'Start with light support until the pelvis stays steady.']],
+        [['تحريك النظر أثناء التوازن', 'Looking around while balancing'], ['ثبّت نظرك على نقطة أمامك.', 'Fix your eyes on a point ahead.']]
+      ],
       ex: ['ex_single_leg_rdl', 'ex_bulgarian_split_squat']
     },
     {
@@ -111,6 +139,10 @@ export const BIOMECH = {
         [['العلاقة', 'The relationship'], ['تستطيع العضلة أن تُنتج قوة كبيرة ببطء أو قوة أقل بسرعة، لكنها لا تستطيع الاثنين في الوقت نفسه.', 'A muscle can produce high force slowly or lower force quickly, but not both at once.']],
         [['القدرة (Power)', 'Power'], ['القدرة = القوة × السرعة. تصل لأعلاها عند أحمال متوسطة، وتختلف حسب التمرين (أخف في القفز وأثقل في الرفعات الأولمبية).', 'Power = force × velocity. It peaks at moderate loads, and the exact load varies by exercise (lighter for jumps, heavier for Olympic lifts).']],
         [['تطبيقها في برنامجك', 'Using it in your program'], ['للقوة القصوى: أوزان ثقيلة وتكرارات قليلة. للقدرة الانفجارية: قفز ورمي وأوزان متوسطة بنيّة السرعة. والرياضي يحتاج إلى الاثنين.', 'For maximal strength: heavy loads and low reps. For power: jumps, throws and moderate loads moved with intent. Athletes need both.']]
+      ],
+      mistakes: [
+        [['السرعة بوزن ثقيل جدًا', 'Chasing speed with very heavy weight'], ['الوزن الثقيل جدًا لا يتحرك بسرعة؛ خصص أيامًا للقوة وأيامًا للسرعة.', 'Very heavy loads cannot move fast; keep separate strength and speed work.']],
+        [['التدريب بسرعة واحدة دائمًا', 'Always training at one speed'], ['نوّع بين وزن ثقيل وبطيء ووزن خفيف وسريع.', 'Mix heavy and slow with light and fast.']]
       ],
       ex: ['ex_box_jump', 'ad_broad_jump', 'ex_medicine_ball_slam']
     },

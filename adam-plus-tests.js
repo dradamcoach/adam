@@ -52,7 +52,7 @@ export function createTests(c) {
   /* ---------- beep test ---------- */
   function startBeep() {
     ev = beepEvents(); lockOn();
-    S.phase = 'run'; S.begin = Date.now() + 5000; t0 = S.begin; S.done = 0; c.draw();
+    S.phase = 'run'; S.begin = Date.now() + 5000; t0 = S.begin; S.done = 0; S.missAt = -9; c.draw();
     beginCountdownTo(t0, () => { c.tone(1000, 300); c.buzz(80); runBeep(0); iv = setInterval(tickBeep, 100); });
   }
   function runBeep(i) {
@@ -73,13 +73,21 @@ export function createTests(c) {
     const bar = el('tt-bar'); if (bar) bar.style.width = Math.round(f * 100) + '%';
     setT('tt-mini', L('وقت الاختبار ', 'Elapsed ') + mmss(now / 1000));
   }
-  function finishBeep(forceAll) {
+  /* مراجعة الشاشات (95): «فاتني الخط» — الاختبار ينتهي عند فوات الخط مرتين متتاليتين */
+  function missLine() {
     const now = Date.now() - t0; let n = 0; while (n < ev.length && ev[n].at <= now) n++;
-    const completed = forceAll ? ev.length : Math.max(0, n - 0);
+    if (!n || n === S.missAt) return;                 // قبل أول صافرة، أو ضغطة ثانية لنفس الجولة
+    if (n - S.missAt === 1) { finishBeep(0, Math.max(0, S.missAt - 1)); return; }
+    S.missAt = n; c.buzz([150, 80, 150]);
+    setT('tt-warn', L('إنذار 1 من 2 — إن فاتك الخط في الجولة التالية أيضًا ينتهي الاختبار.', 'Warning 1 of 2 — miss the next shuttle too and the test ends.'));
+  }
+  function finishBeep(forceAll, done) {
+    const now = Date.now() - t0; let n = 0; while (n < ev.length && ev[n].at <= now) n++;
+    const completed = done != null ? done : forceAll ? ev.length : Math.max(0, n - 0);
     stopAll(); const inf = completed ? lvOf(completed) : { lv: 0, sh: 0 };
     const x = vo2Beep(completed, S.age);
     S.phase = 'result';
-    S.res = { line: completed ? L('وصلت مستوى ', 'You reached level ') + inf.lv + L(' جولة ', ' shuttle ') + inf.sh + ' · ' + completed * 20 + L(' متر', ' m') : L('ما خلصتش جولة', 'No shuttle completed'), x: x, entry: completed ? { k: 'beep', v: completed, lv: inf.lv, sh: inf.sh, x: x } : null };
+    S.res = { line: completed ? L('وصلت مستوى ', 'You reached level ') + inf.lv + L(' جولة ', ' shuttle ') + inf.sh + ' · ' + completed * 20 + L(' متر', ' m') : L('لم تكتمل أي جولة', 'No shuttle completed'), x: x, entry: completed ? { k: 'beep', v: completed, lv: inf.lv, sh: inf.sh, x: x } : null };
     c.draw();
   }
 
@@ -275,9 +283,9 @@ export function createTests(c) {
     else if (S.phase === 'ready') h = readyHtml(t);
     else if (S.phase === 'run') {
       const stoppable = t.type === 'beep' || t.type === 'yoyo1' || t.type === 'yoyo2' || t.type === 'ift';
-      h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div>' + live('<div class="ap-actions" style="justify-content:center">' + (stoppable ? '<button type="button" class="ap-btn" id="tt-stopbeep">' + esc(L('وقفت', 'I stopped')) + '</button>' : (S.mode === 'up' ? '<button type="button" class="ap-btn" id="tt-stopwatch">' + esc(L('وقّف', 'Stop')) + '</button>' : '')) + '<button type="button" class="ap-btn ghost danger" id="tt-cancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div>');
+      h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div>' + live('<div class="ap-actions" style="justify-content:center">' + (t.type === 'beep' ? '<button type="button" class="ap-btn ghost" id="tt-miss" style="width:100%;min-height:56px;font-size:17px">' + esc(L('فاتني الخط', 'I missed the line')) + '</button><p class="ap-note" id="tt-warn" role="status" style="width:100%"></p>' : '') + (stoppable ? '<button type="button" class="ap-btn" id="tt-stopbeep">' + esc(L('توقفت', 'I stopped')) + '</button>' : (S.mode === 'up' ? '<button type="button" class="ap-btn" id="tt-stopwatch">' + esc(L('وقّف', 'Stop')) + '</button>' : '')) + '<button type="button" class="ap-btn ghost danger" id="tt-cancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div>');
     } else if (S.phase === 'enter') {
-      h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div><div class="ap-card">' + p(L('الوقت خلص. سجّل نتيجتك:', 'Time is up. Enter your result:')) + inp('tt-val', fvUnit(t), '', 120, 1) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-save">' + esc(L('احفظ', 'Save')) + '</button><button type="button" class="ap-btn ghost" id="tt-cancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div></div>';
+      h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div><div class="ap-card">' + p(L('انتهى الوقت. سجّل نتيجتك:', 'Time is up. Enter your result:')) + inp('tt-val', fvUnit(t), '', 120, 1) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-save">' + esc(L('احفظ', 'Save')) + '</button><button type="button" class="ap-btn ghost" id="tt-cancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div></div>';
     } else if (S.phase === 'result') {
       const r = S.res || {}; if (r.entry && r.rating === undefined) r.rating = rate(r.entry);
       h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div><div class="ap-card"><p class="ap-p"><b>' + esc(r.line || '') + '</b></p>' + (r.x ? p(L('تقدير VO2max ≈ ', 'Estimated VO2max ≈ ') + r.x + ' ml/kg/min') : '') + (r.rating ? '<p class="ap-p"><b>' + esc(r.rating) + '</b></p>' : '') + (r.more ? p(r.more) : '') + '<div class="ap-actions">' + (r.entry ? '<button type="button" class="ap-btn" id="tt-save">' + esc(L('احفظ النتيجة', 'Save result')) + '</button>' : '') + '<button type="button" class="ap-btn ghost" id="tt-cancel">' + esc(r.entry ? L('لم تُحفظ', 'Discard') : L('رجوع', 'Back')) + '</button></div></div>';
@@ -290,9 +298,9 @@ export function createTests(c) {
     if (t.k === 'rm1') {
       const w = g('w'), r = g('r'); if (!(w > 0) || !(r >= 1 && r <= 10)) { c.toast(L('الوزن والتكرارات (1-10)', 'Enter weight and reps (1-10)')); return; }
       const ep = Math.round(w * (1 + r / 30) * 10) / 10, br = Math.round(w * 36 / (37 - r) * 10) / 10;
-      S.res = { line: '1RM ≈ ' + ep + ' kg (Epley)', more: 'Brzycki ≈ ' + br + ' kg. ' + L('تقدير فقط، ومتجربش أقصى وزن من غير مراقب.', 'An estimate only; don\'t test a true max without a spotter.'), entry: { k: t.k, v: ep } };
+      S.res = { line: '1RM ≈ ' + ep + ' kg (Epley)', more: 'Brzycki ≈ ' + br + ' kg. ' + L('تقدير فقط، ولا تجرّب أقصى وزن دون مراقب.', 'An estimate only; don\'t test a true max without a spotter.'), entry: { k: t.k, v: ep } };
     } else if (t.k === 'css') {
-      const a = g('a'), b = g('b'); if (!(a > 0 && b > 0 && a > b)) { c.toast(L('زمن الـ400 لازم يكون أكبر من الـ200', '400 m time must be longer than 200 m time')); return; }
+      const a = g('a'), b = g('b'); if (!(a > 0 && b > 0 && a > b)) { c.toast(L('يجب أن يكون زمن 400 م أكبر من زمن 200 م', '400 m time must be longer than 200 m time')); return; }
       const sp = 200 / (a - b), pace = Math.round(100 / sp);
       S.res = { line: L('CSS ≈ ', 'CSS ≈ ') + sp.toFixed(2) + ' m/s · ' + mmss(pace) + L(' / 100 م', ' /100 m'), more: L('اسبح تمارين العتبة قريبًا من هذا الإيقاع.', 'Swim threshold sets close to this pace.'), entry: { k: t.k, v: pace } };
     } else if (t.k === 'rock') {
@@ -311,7 +319,7 @@ export function createTests(c) {
     const ca = q('#tt-cadd'); if (ca) ca.addEventListener('click', () => {
       const name = ((q('#tt-cname') || {}).value || '').trim(); if (!name) { c.toast(L('اكتب اسم الاختبار', 'Enter a test name')); return; }
       customs().push({ k: 'c_' + Date.now().toString(36), name: name.slice(0, 40), unit: ((q('#tt-cunit') || {}).value || '').trim().slice(0, 12), hi: (q('#tt-chi') || {}).value !== '0' });
-      c.persist(); c.toast(L('اتضاف', 'Added')); c.draw();
+      c.persist(); c.toast(L('تمت الإضافة', 'Added')); c.draw();
     });
     body.querySelectorAll('[data-cdel]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.cdel; const l = customs(); const i = l.findIndex((x) => x.k === k);
@@ -328,17 +336,18 @@ export function createTests(c) {
       else if (t.type === 'count' || t.type === 'dist') startCountdown(t.secs, { minuteBeep: t.secs >= 120 });
       else startWatch(t.dec || 0);
     });
+    const mb = q('#tt-miss'); if (mb) mb.addEventListener('click', missLine);
     const sb = q('#tt-stopbeep'); if (sb && t) sb.addEventListener('click', () => { if (t.type === 'beep') finishBeep(0); else finishShuttle(); });
     const sw = q('#tt-stopwatch'); if (sw) sw.addEventListener('click', stopWatch);
     const ms = q('#tt-mansave'); if (ms && t) ms.addEventListener('click', () => { const v = parseTime((q('#tt-man') || {}).value); if (!(v > 0)) { c.toast(L('اكتب الزمن', 'Enter the time')); return; } showTimed(t, Math.round(v * 100) / 100); });
-    const vs = q('#tt-valsave'); if (vs && t) vs.addEventListener('click', () => { const raw = (q('#tt-valman') || {}).value; const v = Number(raw); if (raw === '' || !isFinite(v)) { c.toast(L('اكتب رقم', 'Enter a number')); return; } save({ k: t.k, v: v }); c.toast(L('اتحفظت', 'Saved')); stop(); c.draw(); });
+    const vs = q('#tt-valsave'); if (vs && t) vs.addEventListener('click', () => { const raw = (q('#tt-valman') || {}).value; const v = Number(raw); if (raw === '' || !isFinite(v)) { c.toast(L('اكتب رقم', 'Enter a number')); return; } save({ k: t.k, v: v }); c.toast(L('تم الحفظ', 'Saved')); stop(); c.draw(); });
     const cc = q('#tt-calc'); if (cc && t) cc.addEventListener('click', () => doCalc(t, q));
     const sv = q('#tt-save'); if (sv && t) sv.addEventListener('click', () => {
       if (S.phase === 'enter') {
         const raw = (q('#tt-val') || {}).value; const v = Number(raw); if (raw === '' || !(v >= 0)) { c.toast(L('اكتب رقم', 'Enter a number')); return; }
         save(t.k === 'cooper' ? { k: t.k, v: v, x: vo2Cooper(v) } : { k: t.k, v: v });
       } else if (S.res && S.res.entry) save(S.res.entry);
-      c.toast(L('اتحفظت', 'Saved')); stop(); c.draw();
+      c.toast(L('تم الحفظ', 'Saved')); stop(); c.draw();
     });
   }
   return { viewTests: viewTests, stopTests: stop };

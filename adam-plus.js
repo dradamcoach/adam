@@ -24,7 +24,7 @@ const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS);
 import { foodArt } from './food-art.js?v=3';
-import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=3';
+import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=4';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
 import { greenHex } from './features/green.js?v=1';
 

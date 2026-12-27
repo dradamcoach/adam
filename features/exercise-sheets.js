@@ -990,6 +990,18 @@ export async function openExerciseSheet(ex) {
     bioBtn.addEventListener('click', function () { const id = ex.id; closeExSheet(); window.adamBio(id); });
     body.appendChild(bioBtn);
   }
+  /* تصوير الأداء وتحليله من نفس صفحة التمرين (التحليل على الجهاز، والفيديو مابيترفعش) */
+  if (!ex._rehab) {
+    const videoBtn = el('button', 'link exs-bio-btn exs-video-btn', t('exs_video_analysis'));
+    videoBtn.type = 'button';
+    videoBtn.addEventListener('click', function () {
+      const open = function () { closeExSheet(); window.ADAM_ANALYSIS.open(); };
+      if (window.ADAM_ANALYSIS) { open(); return; }
+      videoBtn.disabled = true;
+      import('../adam-analysis.js?v=27').then(open).catch(function () { videoBtn.disabled = false; });
+    });
+    body.appendChild(videoBtn);
+  }
   /* رمز QR يُلصق على الجهاز: مسحه يفتح التمرين ويسجّل المجموعة */
   if (readCurrentProviderEmail() && window.ADAM_SCAN && window.ADAM_SCAN.printLabels) {
     const qrBtn = el('button', 'link exs-bio-btn', readLang() === 'ar' ? 'رمز QR للجهاز' : 'QR code for the machine');

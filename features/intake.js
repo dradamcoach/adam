@@ -199,11 +199,62 @@ export function fillTrainingDaysSelect() {
   getObTrainingDays().value = keep;
 }
 
+/* مواعيد كل وجبة حسب العدد (مراجعة الشاشات 45/46): الأولى والأخيرة لهم خانتين أصلًا،
+   واللي بينهم بيظهر هنا. mealTimes = كل المواعيد بالترتيب. */
+var obMiddleMeals = [];
+
+export function setObMealTimes(list) {
+  obMiddleMeals = Array.isArray(list) && list.length > 2 ? list.slice(1, -1) : [];
+}
+
+export function readObMealTimes(first, last) {
+  var n = Number(getObMealsPerDay().value) || 0;
+  if (n < 3) return [first, last].slice(0, Math.max(n, 0));
+  var mid = [];
+  for (var i = 0; i < n - 2; i++) mid.push(obMiddleMeals[i] || '');
+  return [first].concat(mid, [last]);
+}
+
+export function renderMealTimeInputs() {
+  var lastBox = document.getElementById('ob-last-meal-time');
+  if (!lastBox) return;
+  var row = lastBox.closest('.field-with-art');
+  if (!row) return;
+  var box = document.getElementById('ob-meal-times-list');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'ob-meal-times-list';
+    box.className = 'ob-meal-times';
+    row.parentNode.insertBefore(box, row.nextSibling);
+  }
+  var n = Number(getObMealsPerDay().value) || 0;
+  box.innerHTML = '';
+  for (var i = 0; i < n - 2; i++) {
+    (function (i) {
+      var block = document.createElement('div');
+      block.className = 'field-block';
+      var label = document.createElement('label');
+      label.className = 'field-label';
+      label.htmlFor = 'ob-meal-time-' + (i + 2);
+      label.textContent = (readLang() === 'en' ? 'Meal ' : 'الوجبة ') + (i + 2);
+      var input = document.createElement('input');
+      input.type = 'time';
+      input.id = 'ob-meal-time-' + (i + 2);
+      input.value = obMiddleMeals[i] || '';
+      input.addEventListener('input', function () { obMiddleMeals[i] = input.value; });
+      block.appendChild(label);
+      block.appendChild(input);
+      box.appendChild(block);
+    })(i);
+  }
+}
+
 export function renderMealsPerDayRows() {
   renderChoiceRows(getObMealsPerDayRows(), getMEALS_PER_DAY_KEYS(), MEALS_PER_DAY_ICONS, mealsPerDayName, getObMealsPerDay().value, function (key) {
     getObMealsPerDay().value = key;
     renderMealsPerDayRows();
   }, { grid: true });
+  renderMealTimeInputs();
 }
 
 export function fillMealsPerDaySelect() {

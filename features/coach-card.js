@@ -6,7 +6,7 @@
 import { doc, collection } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { CYCLE_PHASES, CYCLE_RED_FLAGS } from '../health-conditions.js?v=3';
-import { intakeBits } from '../client-intake.js?v=5';
+import { intakeBits } from '../client-intake.js?v=6';
 import { SOURCE_ICONS, starIconSvg } from './art.js?v=2';
 
 import { openCheckout } from './checkout.js?v=3';

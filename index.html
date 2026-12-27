@@ -57,13 +57,13 @@
   <link rel="stylesheet" href="adam-consent.css?v=2">
   <link rel="stylesheet" href="features/load.css?v=3">
   <link rel="stylesheet" href="adam-frame.css?v=1">
-  <link rel="stylesheet" href="adam-c.css?v=10">
+  <link rel="stylesheet" href="adam-c.css?v=11">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=175">
-  <link rel="modulepreload" href="i18n/ar.js?v=19">
-  <link rel="modulepreload" href="i18n/en.js?v=14">
+  <link rel="modulepreload" href="app.js?v=176">
+  <link rel="modulepreload" href="i18n/ar.js?v=20">
+  <link rel="modulepreload" href="i18n/en.js?v=15">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -86,7 +86,7 @@
   <link rel="modulepreload" href="features/squad-reports.js?v=2">
   <link rel="modulepreload" href="features/squad-groups.js?v=1">
   <link rel="modulepreload" href="features/challenges-admin.js?v=3">
-  <link rel="modulepreload" href="features/plan-print.js?v=2">
+  <link rel="modulepreload" href="features/plan-print.js?v=3">
   <link rel="modulepreload" href="features/my-library.js?v=2">
   <link rel="modulepreload" href="features/complaints.js?v=1">
   <link rel="modulepreload" href="features/team-ratings.js?v=3">
@@ -110,15 +110,15 @@
   <link rel="modulepreload" href="features/client-nutrition.js?v=4">
   <link rel="modulepreload" href="features/meals-activity.js?v=4">
   <link rel="modulepreload" href="features/classes-specialists.js?v=4">
-  <link rel="modulepreload" href="features/about-page.js?v=7">
-  <link rel="modulepreload" href="features/intake.js?v=3">
-  <link rel="modulepreload" href="features/coach-card.js?v=6">
+  <link rel="modulepreload" href="features/about-page.js?v=8">
+  <link rel="modulepreload" href="features/intake.js?v=4">
+  <link rel="modulepreload" href="features/coach-card.js?v=7">
   <link rel="modulepreload" href="features/chat.js?v=4">
   <link rel="modulepreload" href="features/subscriptions.js?v=6">
   <link rel="modulepreload" href="features/medical-team.js?v=4">
   <link rel="modulepreload" href="features/calculators.js?v=3">
   <link rel="modulepreload" href="features/store-notify.js?v=4">
-  <link rel="modulepreload" href="features/exercise-sheets.js?v=4">
+  <link rel="modulepreload" href="features/exercise-sheets.js?v=5">
   <link rel="modulepreload" href="features/health-connect.js?v=2">
   <link rel="modulepreload" href="features/social.js?v=3">
   <link rel="modulepreload" href="features/admin-extras.js?v=3">
@@ -136,7 +136,7 @@
   <link rel="modulepreload" href="nutrition-programs.js">
   <link rel="modulepreload" href="modalities-library.js">
   <link rel="modulepreload" href="health-conditions.js?v=3">
-  <link rel="modulepreload" href="client-intake.js?v=5">
+  <link rel="modulepreload" href="client-intake.js?v=6">
   <link rel="modulepreload" href="company-store.js?v=11">
   <link rel="modulepreload" href="supplement-library.js">
   <link rel="modulepreload" href="sports.js">
@@ -187,7 +187,7 @@
   <span id="top-brand" class="top-only top-brand" aria-hidden="true"><b>ADAM</b></span>
   <button id="top-team" type="button" class="top-only top-team"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M15.5 14c2.5.3 4.5 2.3 4.5 6"></path></svg><span data-t="nav_team">فريقي</span></button>
   <button id="top-search" type="button" class="top-only top-search" data-adam-open="search" data-t-title="nav_search" title="بحث" aria-label="بحث"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><line x1="16" y1="16" x2="20.5" y2="20.5"></line></svg></button>
-  <button id="lang-btn" class="lang-toggle">ع</button>
+  <button id="lang-btn" class="lang-toggle">عربي</button>
   <button id="notif-bell" type="button" class="notif-bell hidden" data-t-title="notif_title" title="الإشعارات" aria-label="الإشعارات">
     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5z"></path><path d="M10.2 19.5a2 2 0 0 0 3.6 0"></path></svg>
     <span id="notif-badge" class="notif-badge hidden"></span>
@@ -1273,6 +1273,7 @@
 
     <button id="injury-submit-btn" data-t="injury_submit">إرسال البلاغ</button>
     <p class="message" id="injury-message"></p>
+    <p class="hint-text" id="injury-reply-note" data-t="injury_reply_note">يصل بلاغك إلى فريقك ليراجعه ويرد عليك. إن كان الألم شديدًا أو لا تستطيع تحريك المكان، فراجع طبيبًا أو الطوارئ فورًا دون انتظار.</p>
 
     <h3 data-t="injury_history">بلاغاتك السابقة</h3>
     <ul id="injury-history-list"></ul>
@@ -1376,6 +1377,7 @@
     <!-- تعديل كل الإجابات: بيفتح نفس شاشة التسجيل متملية ببياناته -->
     <button type="button" id="cp-full-edit-btn" class="secondary" data-t="cp_full_edit">عدّل كل إجاباتك ›</button>
     <button type="button" class="secondary" id="open-complaints-btn" data-t="complaints_open_btn">هل لديك شكوى؟ أخبرنا ›</button>
+    <button type="button" class="secondary" id="cp-lang-btn" data-t="cp_lang_btn">اللغة: العربية · التغيير إلى English</button>
     <p class="hint-text" data-t="cp_full_edit_hint">رياضاتك وأهدافك وجدولك وحالتك الصحية وكل ما سُئلت عنه في البداية</p>
     <p class="message" id="cp-message"></p>
   </div>
@@ -1517,7 +1519,7 @@
     <!-- تأكيد الاستلام: بيظهر بس بعد ما الشكوى تتحفظ فعلًا -->
     <div class="hint-banner hidden" id="cmp-ack" role="status">
       <strong data-t="complaints_ack_title">وصلت شكواك</strong>
-      <span data-t="complaints_ack_body">وصلت شكواك وهي مع فريق ADAM الآن. سنراجعها ونرد عليك هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.</span>
+      <span data-t="complaints_ack_body">وصلت شكواك وهي مع فريق ADAM الآن، وسنرد عليك خلال ساعة هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.</span>
     </div>
 
     <h3 class="welcome-section-title" data-t="complaints_new_title">شكوى جديدة</h3>
@@ -2134,7 +2136,7 @@
       <div class="add-box">
         <h3 data-t="add_to_meal">إضافة إلى وجبة</h3>
         <select id="target-meal"></select>
-        <button id="open-food-btn" class="secondary icon-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"></path><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"></path></svg><span data-t="open_food_library">مكتبة الأغذية</span></button>
+        <button id="open-food-btn" class="secondary icon-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"></path><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"></path></svg><span data-t="open_food_library">مكتبة التغذية</span></button>
       </div>
 
       <!-- ====== خطة المكملات ====== -->
@@ -2171,7 +2173,7 @@
 
   <div class="card hidden" id="food-screen">
     <button id="food-back-btn" class="nav-back link" data-t="back_program">‹ رجوع للبرنامج</button>
-    <h2 data-t="food_library">مكتبة الأغذية</h2>
+    <h2 data-t="food_library">مكتبة التغذية</h2>
     <input id="food-search" data-t-ph="search_food">
     <div class="chips" id="food-chips"></div>
     <p class="message" id="food-message"></p>
@@ -3067,7 +3069,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=175"></script>
+  <script type="module" src="app.js?v=176"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>
@@ -3085,10 +3087,10 @@
   <script src="adam-restaurants.js?v=5" defer></script>
   <script src="library/lib-lazy-images.js"></script>
   <script src="adam-edge-dock.js?v=4" defer></script>
-  <script src="adam-home.js?v=50"></script>
+  <script src="adam-home.js?v=51"></script>
   <script src="squad-pro.js?v=4" defer></script>
   <script src="adam-health-sync.js?v=7" defer></script>
-  <script type="module" src="adam-scan.js?v=21"></script>
+  <script type="module" src="adam-scan.js?v=22"></script>
   <script type="module" src="adam-gympass.js?v=3"></script>
   <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->
