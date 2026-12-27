@@ -2577,6 +2577,9 @@ export async function quickCheck() {
   if (!EMAIL) return;
   const today = stamp(); const c0 = plus.checkins[today];
   if (c0 && c0.score != null) return;
+  /* ما تطلعش فوق شاشة تانية (زي تعديل البيانات) */
+  const home = document.getElementById('client-screen');
+  if (home && home.classList.contains('hidden')) return;
   const m = document.createElement('div'); m.id = 'ap-qc'; m.className = 'ap-qc'; m.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   document.body.appendChild(m);
   /* نثبّت الصفحة اللي ورا النافذة عشان السحب يحرّك الأسئلة بس من أول لحظة */

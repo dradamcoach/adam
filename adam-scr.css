@@ -175,3 +175,4 @@ html[dir="rtl"] #onboarding-screen.obc .obc-phone select { font-size: 14px !impo
 #onboarding-screen.obc .obc-food .food-pref > * + * { margin-top: 6px; }
 #onboarding-screen.obc .obc-food .food-pref button:not(.chosen-chip) { min-height: 30px !important; height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; font-size: 12px; width: auto; flex: 0 0 auto; }
 #onboarding-screen.obc .obc-food .food-pref input { border: 0 !important; background: transparent !important; }
+#onboarding-screen.obc:not(.ob-stepped) .ob-step:has(#ob-sched-block.hidden) { display: none; }

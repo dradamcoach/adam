@@ -815,7 +815,7 @@ export function obRenderStep() {
   let current = null;
   screen.querySelectorAll('.ob-step').forEach(function (sec) {
     const mine = Number(sec.dataset.obStep) === step || Number(sec.dataset.obAlso) === step;
-    sec.classList.toggle('hidden', on && !mine);
+    sec.classList.toggle('hidden', on ? !mine : (!female && sec.dataset.obStep === '5'));
     if (mine) current = sec;
     /* في وضع التعديل كل الأقسام ظاهرة، فكل قسم محتاج عنوانه */
     let head = sec.querySelector(':scope > .obc-sec-title');
