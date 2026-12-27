@@ -8,7 +8,7 @@ export const AR = {
     anat3d_title: 'التشريح ثلاثي الأبعاد',
     anat3d_close: 'إغلاق',
     biomech_title: 'مكتبة البيوميكانيك',
-    back_bar: 'رجوع',
+    back_bar: 'رجوع', nav_search: 'بحث',
     spec_group_coach: 'المدربون', spec_group_nutritionist: 'أخصائيو التغذية', spec_group_doctor: 'الأطباء', spec_group_physio: 'العلاج الطبيعي', spec_group_rehab: 'التأهيل', spec_group_psychologist: 'الدعم النفسي', spec_group_other: 'متخصصون آخرون',
     login_title: 'تسجيل الدخول',
     login_btn: 'دخول',

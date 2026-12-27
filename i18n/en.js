@@ -8,7 +8,7 @@ export const EN = {
     anat3d_title: '3D Anatomy',
     anat3d_close: 'Close',
     biomech_title: 'Biomechanics library',
-    back_bar: 'Back',
+    back_bar: 'Back', nav_search: 'Search',
     spec_group_coach: 'Coaches', spec_group_nutritionist: 'Nutritionists', spec_group_doctor: 'Doctors', spec_group_physio: 'Physiotherapy', spec_group_rehab: 'Rehabilitation', spec_group_psychologist: 'Psychologists', spec_group_other: 'Other specialists',
     login_title: 'Sign In',
     login_btn: 'Sign in',
