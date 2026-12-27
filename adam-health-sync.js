@@ -1,7 +1,7 @@
 /* ============================================================
-   ADAM — مزامنة صحة Apple و Health Connect داخل تطبيق الموبايل
+   ADAM — مزامنة صحة Apple و Health Connect داخل تطبيق الهاتف
    ------------------------------------------------------------
-   يعمل داخل تطبيق ADAM على الموبايل فقط (غلاف Capacitor مع إضافة
+   يعمل داخل تطبيق ADAM على الهاتف فقط (غلاف Capacitor مع إضافة
    Health). في المتصفح العادي لا يفعل شيئًا على الإطلاق.
 
    ما يفعله:
@@ -102,7 +102,7 @@
   }
 
   /* النوم: نجمع فترات النوم الفعلي (بدون «في السرير» و«مستيقظ»)، وندمج
-     الفترات المتداخلة حتى لا يُحسب النوم مرتين إذا سجّله الموبايل والساعة معًا.
+     الفترات المتداخلة حتى لا يُحسب النوم مرتين إذا سجّله الهاتف والساعة معًا.
      يُنسب النوم إلى يوم الاستيقاظ. */
   function sleepByDay(list) {
     var byDay = {};
@@ -476,7 +476,7 @@
       if (!isNaN(t)) html += '<p class="hint-text">' + esc(L('آخر مزامنة: ', 'Last sync: ') + t.toLocaleString(isAr() ? 'ar-EG' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' })) + '</p>';
     }
     html += summaryHtml(health, !isSelf);
-    if (isSelf) html += '<p class="hint-text">' + esc(L('الربط والمزامنة يتمّان من تطبيق ADAM على الموبايل.', 'Linking and syncing happen in the ADAM mobile app.')) + '</p>';
+    if (isSelf) html += '<p class="hint-text">' + esc(L('الربط والمزامنة يتمّان من تطبيق ADAM على الهاتف.', 'Linking and syncing happen in the ADAM mobile app.')) + '</p>';
     v.innerHTML = html;
     v.classList.remove('hidden');
   }

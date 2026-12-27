@@ -162,7 +162,7 @@ function ensureOverlay() {
   let ov = document.getElementById('adam-plus');
   if (ov) return ov;
   ov = document.createElement('div'); ov.id = 'adam-plus'; ov.className = 'ap hidden';
-  ov.innerHTML = '<div class="ap-head"><button type="button" class="ap-x" id="ap-close" aria-label="close"></button><b id="ap-title"></b><span class="ap-spacer"></span></div><div class="ap-tabs" id="ap-tabs"></div><div class="ap-body" id="ap-body"></div><div class="ap-toast" id="ap-toast"></div>';
+  ov.innerHTML = '<div class="ap-head"><button type="button" class="ap-x" id="ap-close" aria-label="' + L('إغلاق', 'Close') + '"></button><b id="ap-title"></b><span class="ap-spacer"></span></div><div class="ap-tabs" id="ap-tabs"></div><div class="ap-body" id="ap-body"></div><div class="ap-toast" id="ap-toast"></div>';
   document.body.appendChild(ov);
   $('#ap-close', ov).addEventListener('click', close);
   return ov;
@@ -2556,7 +2556,7 @@ export async function quickCheck() {
   const dismiss = () => { try { sessionStorage.setItem('adam-qc-dismissed', today); } catch (e) { /* تجاهل */ } shut(); };
   const draw2 = () => {
     const c = plus.checkins[today] || {}; const done = CHECK_Q.every((q) => c[q.k] != null);
-    let h = '<div class="ap-qc-box"><button type="button" class="ap-x" id="ap-qc-x" aria-label="close"></button><b class="ap-qc-t">' + esc(L('سؤال اليوم', 'Daily check-in')) + '</b><p class="ap-qc-s">' + esc(L('دقيقة لتعرف جاهزيتك اليوم', 'One minute to know your readiness today')) + '</p>';
+    let h = '<div class="ap-qc-box"><button type="button" class="ap-x" id="ap-qc-x" aria-label="' + L('إغلاق', 'Close') + '"></button><b class="ap-qc-t">' + esc(L('سؤال اليوم', 'Daily check-in')) + '</b><p class="ap-qc-s">' + esc(L('دقيقة لتعرف جاهزيتك اليوم', 'One minute to know your readiness today')) + '</p>';
     if (!done) {
       CHECK_Q.forEach((q) => { h += '<div class="ap-q"><b>' + esc(L(q.q[0], q.q[1])) + '</b><div class="ap-opts">' + q.o.map((o, i) => '<button type="button" data-q="' + q.k + '" data-i="' + i + '" class="' + (c[q.k] === i ? 'on' : '') + '">' + esc(L(o[0], o[1])) + '</button>').join('') + '</div></div>'; });
     } else {

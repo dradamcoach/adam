@@ -54,7 +54,7 @@
     }).catch(function (e) { loading = null; throw e; });
     return loading;
   }
-  function name(id) { var r = (data && data.regions[id]) || EXTRA[id]; return r ? ((lang() === 'en' ? r.en : r.ar) || id) : id; }
+  function name(id) { var k = lang() === 'en' ? 'en' : 'ar'; var r = data && data.regions[id]; var x = EXTRA[id]; return (r && r[k]) || (x && x[k]) || id; }
   function rerender() { try { if (window.__adamLibRender) window.__adamLibRender(); } catch (e) { /* اختياري */ } }
   function paint() {
     var panel = document.getElementById('mm-panel');

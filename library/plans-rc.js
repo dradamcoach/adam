@@ -349,7 +349,7 @@ const tennis = {
           T('ثبات الضربة والعمق بإيقاع متوسط', 'Stroke consistency and depth at moderate tempo'), 'technique'),
         dr(T('باكهاند كروس ثم تغيير داون ذا لاين', 'Backhand cross-court then change down the line'), { sets: 4, duration: '5min', rest: '1min' },
           T('التحكم في الاتجاه وتوقيت تغيير الخط', 'Directional control and timing of the line change'), 'technique'),
-        dr(T('إرسال أول وتاني على أهداف (T / واسع / على الجسم)', 'First and second serves to targets (T / wide / body)'), { sets: 4, reps: '12', rest: '90s' },
+        dr(T('إرسال أول وثانٍ على أهداف (T / واسع / على الجسم)', 'First and second serves to targets (T / wide / body)'), { sets: 4, reps: '12', rest: '90s' },
           T('دقة الإرسال ونسبة دخول الإرسال الأول', 'Serve accuracy and first-serve percentage'), 'technique', { note: T('سجل النسبة، الهدف ٦٠٪ أو أكثر في الإرسال الأول', 'Log the percentage, target 60%+ first serves in') }),
         dr(T('استقبال إرسال بلوك وعمق للنص', 'Return of serve — block and deep middle'), { sets: 3, reps: '10', rest: '60s' },
           T('استقبال آمن وعميق يحيد ميزة المرسل', 'Safe, deep returns that neutralise the server'), 'technique'),

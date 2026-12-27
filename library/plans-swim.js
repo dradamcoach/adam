@@ -401,7 +401,7 @@ export const PLAN_TEMPLATES_SWIM = [
           {
             kind: 'swim', sets: 1, reps: '1', distance: '100m', stroke: 'free', intensity: '100', basis: 'best', rest: '20min', restType: 'active',
             name: { ar: '١٠٠م حرة اختبار زمن من البلوك', en: '100m freestyle time trial from the block' },
-            purpose: { ar: 'قياس الزمن وتوزيع الجهد (فرق الـ٥٠ الأولى والتانية)', en: 'Measure time and pacing (first vs second 50 split)' },
+            purpose: { ar: 'قياس الزمن وتوزيع الجهد (فرق الـ٥٠ الأولى والثانية)', en: 'Measure time and pacing (first vs second 50 split)' },
             component: 'speed_endurance',
             note: { ar: 'الهدف فرق الـ٥٠ الثانية عن الأولى ٢-٣ث فقط. سجل الضربات.', en: 'Target a 2-3s gap between the 50 splits. Log stroke counts.' }
           },

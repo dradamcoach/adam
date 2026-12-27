@@ -199,28 +199,28 @@ window.startBiomech = function (BIOMECH, MUS, MG, EXN) {
   var T = function (pair) { return pair ? (lang === 'en' ? pair[1] : pair[0]) : ''; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var JN = {}; B.joints.forEach(function (j) { JN[j[0]] = [j[1], j[2]]; });
-  var MUS_TAB = { id: 'muscles', t: ['العضلات', 'Muscles'], d: ['كل عضلة: بتعدّي على أنهي مفاصل، بتشتغل إزاي في التمرين، وإزاي تركّز عليها.', 'Each muscle: which joints it crosses, how it works in training, and how to target it.'] };
+  var MUS_TAB = { id: 'muscles', t: ['العضلات', 'Muscles'], d: ['كل عضلة: المفاصل التي تمر عليها، وكيف تعمل في التمرين، وكيف تركّز عليها.', 'Each muscle: which joints it crosses, how it works in training, and how to target it.'] };
   var GROUPS = B.groups.concat(MUS.length ? [MUS_TAB] : []);
   var UI = {
     title: ['مكتبة البيوميكانيك', 'Biomechanics library'],
-    hero: ['اتمرن وانت فاهم جسمك', 'Train with an understanding of your body'],
-    draft: ['<b>مسودة للمراجعة.</b> الكوتش أحمد بيراجع المحتوى ده قبل ما ينزل للعملاء.', '<b>Draft for review.</b> Coach Ahmed is reviewing this content before it goes live for clients.'],
+    hero: ['تمرّن وأنت تفهم جسمك', 'Train with an understanding of your body'],
+    draft: ['<b>مسودة للمراجعة.</b> الكوتش أحمد يراجع هذا المحتوى قبل إتاحته للعملاء.', '<b>Draft for review.</b> Coach Ahmed is reviewing this content before it goes live for clients.'],
     filter: ['مهتم بـ:', 'Focus on:'], all: ['الكل', 'All'],
     back: ['رجوع للمكتبة', 'Back to the library'],
-    work: ['إيه اللي شغال', 'What is working'], joints: ['المفاصل', 'Joints'], muscles: ['العضلات', 'Muscles'],
-    hard: ['أصعب نقطة', 'Hardest point'], more: ['افهمها أكتر', 'Go deeper'], cues: ['قولها لنفسك وانت بتتمرن', 'Cues to tell yourself'],
+    work: ['العضلات العاملة', 'What is working'], joints: ['المفاصل', 'Joints'], muscles: ['العضلات', 'Muscles'],
+    hard: ['أصعب نقطة', 'Hardest point'], more: ['افهمها أكتر', 'Go deeper'], cues: ['قلها لنفسك وأنت تتمرن', 'Cues to tell yourself'],
     mist: ['أخطاء شائعة وتأثيرها', 'Common mistakes and their effect'], tweaks: ['لو عندك وجع', 'If something hurts'],
-    exs: ['تمارين من مكتبة ADAM', 'Exercises in the ADAM library'], exHint: ['دوس على أي تمرين تشوف طريقته.', 'Tap any exercise to see how to do it.'], prev: ['السابق', 'Previous'], next: ['التالي', 'Next'],
-    none: ['مفيش مواضيع للمفصل ده في القسم ده.', 'No topics for this joint in this section.'],
+    exs: ['تمارين من مكتبة ADAM', 'Exercises in the ADAM library'], exHint: ['اضغط على أي تمرين لترى طريقته.', 'Tap any exercise to see how to do it.'], prev: ['السابق', 'Previous'], next: ['التالي', 'Next'],
+    none: ['لا توجد موضوعات لهذا المفصل في هذا القسم.', 'No topics for this joint in this section.'],
     two: ['عضلة مفصلين', 'Two-joint muscle'], one: ['عضلة مفصل واحد', 'One-joint muscle'],
-    act: ['شغلها في التمرين', 'In training'], plane: ['المستوى', 'Plane'], long: ['بتبقى مشدودة على الآخر', 'Most stretched when'],
-    bias: ['تركّز عليها إزاي', 'How to target it'], exL: ['تمارين بتحمّلها وهي مشدودة', 'Exercises that load it while stretched'], exS: ['تمارين بتحمّلها وهي مقبوضة', 'Exercises that load it while shortened'],
-    related: ['الحركة المرتبطة', 'Related movement'], keyMus: ['العضلات الأساسية في الحركة دي', 'Key muscles in this movement'],
-    crosses: ['بتعدّي على', 'Crosses'],
-    allEx: ['كل تمارين المكتبة من النمط ده', 'Every library exercise with this pattern'], loading: ['بيحمّل…', 'Loading…'],
+    act: ['شغلها في التمرين', 'In training'], plane: ['المستوى', 'Plane'], long: ['تكون في أقصى استطالتها', 'Most stretched when'],
+    bias: ['كيف تركّز عليها', 'How to target it'], exL: ['تمارين تُحمّلها وهي ممدودة', 'Exercises that load it while stretched'], exS: ['تمارين تُحمّلها وهي منقبضة', 'Exercises that load it while shortened'],
+    related: ['الحركة المرتبطة', 'Related movement'], keyMus: ['العضلات الأساسية في هذه الحركة', 'Key muscles in this movement'],
+    crosses: ['تمر على', 'Crosses'],
+    allEx: ['كل تمارين المكتبة من هذا النمط', 'Every library exercise with this pattern'], loading: ['جارٍ التحميل…', 'Loading…'],
     showAll: ['اعرض الكل', 'Show all'], anyEq: ['أي أداة', 'Any equipment'], count: ['تمرين', 'exercises'],
     inApp: ['الشرح الكامل والتمارين في ميكانيكا الحركة', 'Full explanation and exercises in Movement mechanics'],
-    foot: ['الرسومات أصلية لـ ADAM. المحتوى تعليمي ومش بديل عن تقييم أخصائي.', 'Illustrations are original to ADAM. Content is educational and does not replace a specialist assessment.']
+    foot: ['الرسومات أصلية لـ ADAM. المحتوى تعليمي وليس بديلًا عن تقييم المختص.', 'Illustrations are original to ADAM. Content is educational and does not replace a specialist assessment.']
   };
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>';
 

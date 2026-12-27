@@ -9,7 +9,7 @@ import { EXERCISE_LEVELS } from '../library/exercise-levels.js';
 import { MODALITY_VALUES_EN } from '../library/modalities-en.js';
 import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
 import { fushaAlt } from '../library/ar-fusha.js';
-import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=1';
+import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=2';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, normaliseName, blankHealth } from './shapes.js?v=1';
 import { CATEGORY_ICON_PATHS } from './art.js?v=1';
 
@@ -721,7 +721,7 @@ export function baseLibrary() {
 export function ensureExerciseDetails() {
   if (extraDetails) return Promise.resolve(extraDetails);
   if (extraDetailsPromise) return extraDetailsPromise;
-  extraDetailsPromise = import('../library/exercises-details.js?v=f11').then(function (mod) {
+  extraDetailsPromise = import('../library/exercises-details.js?v=f12').then(function (mod) {
     extraDetails = mod.EXERCISE_DETAILS || {};
     return extraDetails;
   }).catch(function () {
