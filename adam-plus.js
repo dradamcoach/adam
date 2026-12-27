@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -2072,17 +2072,17 @@ function gsSection(k) {
 }
 function gsBuild() {
   const g = [];
-  const add = (grp, ar, en, kw, act, subt) => g.push({ g: grp, ar: ar, en: en, kw: kw || '', act: act, sub: subt || '' });
+  const add = (grp, ar, en, kw, act, subt, pic) => g.push({ g: grp, ar: ar, en: en, kw: kw || '', act: act, sub: subt || '', pic: pic || '' });
   GS_SEC.forEach((s) => add('sec', s[1], s[2], s[3], () => gsSection(s[0])));
   add('bio', 'مكتبة البيوميكانيك رسومات ومنحنيات', 'Biomechanics library drawings and curves', 'بيوميكانيكس منحنى قوة سرعة روافع ذراع العزم اتزان رسم biomechanics curve lever moment arm force velocity', () => { go('biomech'); openBioLib(); });
   bioIndex().forEach((it) => add('bio', it.ar, it.en, it.kw, () => { go('biomech'); bioGo(it); }));
-  JOURNEYS.forEach((j) => add('jou', pick(j.title), L(j.title.ar, j.title.en), pick(j.sub) + ' ' + j.title.ar + ' ' + j.title.en, () => { go('journeys'); sub.openJ = j.id; draw(); }, pick(j.sub)));
-  CHALLENGES.forEach((c) => add('cha', c.ar, c.en, pick(c.sub), () => { go('chal'); sub.openC = c.id; draw(); }, pick(c.sub)));
-  ALL_RECIPES.forEach((r) => add('rec', nameOf(r), nameOf(r), '', () => { go('recipes'); sub.openRc = r.id; sub.srv = 0; draw(); }));
+  JOURNEYS.forEach((j) => add('jou', pick(j.title), L(j.title.ar, j.title.en), pick(j.sub) + ' ' + j.title.ar + ' ' + j.title.en, () => { go('journeys'); sub.openJ = j.id; draw(); }, pick(j.sub), JSCR[j.id] ? 'assets/c/jr-' + j.id + '.webp' : ''));
+  CHALLENGES.forEach((c) => add('cha', c.ar, c.en, pick(c.sub), () => { go('chal'); sub.openC = c.id; draw(); }, pick(c.sub), chPicUrl(c.id)));
+  ALL_RECIPES.forEach((r) => add('rec', nameOf(r), nameOf(r), '', () => { go('recipes'); sub.openRc = r.id; sub.srv = 0; draw(); }, '', rPhoto(r)));
   ALL_ROUTINES.forEach((r) => add('str', r.ar, r.en, pick(r.sub), () => { go('stretch'); sub.openR = r.id; draw(); }, pick(r.sub)));
   SPORTS.forEach((s) => add('spo', nameOf(s), nameOf(s), (s.ar || '') + ' ' + (s.en || ''), () => { go('journeys'); sub.facet = 'sport'; sub.val = s.id; draw(); }));
-  INJURY_AREAS.forEach((a) => add('inj', 'تأهيل ' + a[1], 'Rehab: ' + a[2], a[1] + ' ' + a[2] + ' ألم الم pain', () => { go('rehab'); sub.rd = { area: a[0], level: 3, since: 'week', flags: {} }; draw(); }));
-  foodsAll.forEach((f) => add('foo', nameOf(f), nameOf(f), (f.ar || '') + ' ' + (f.en || ''), () => { go('lib'); sub.lt = 'food'; sub.q = nameOf(f); draw(); }, f.c + L(' سعر · بروتين ', ' kcal · protein ') + f.p));
+  INJURY_AREAS.forEach((a) => add('inj', 'تأهيل ' + a[1], 'Rehab: ' + a[2], a[1] + ' ' + a[2] + ' ألم الم pain', () => { go('rehab'); sub.rd = { area: a[0], level: 3, since: 'week', flags: {} }; draw(); }, L('تأهيل', 'Rehab'), 'media-rehab/area-' + a[0] + '.jpg'));
+  foodsAll.forEach((f) => add('foo', nameOf(f), nameOf(f), (f.ar || '') + ' ' + (f.en || ''), () => { go('lib'); sub.lt = 'food'; sub.q = nameOf(f); draw(); }, f.c + L(' سعرة · بروتين ', ' kcal · protein ') + f.p, 'media-food/' + f.id + '.webp'));
   return g;
 }
 const GS_NAMES = { sec: ['أقسام التطبيق', 'App sections'], ex: ['تمارين', 'Exercises'], bio: ['ميكانيكا الحركة', 'Movement mechanics'], foo: ['أكل', 'Foods'], rec: ['وصفات', 'Recipes'], jou: ['رحلات', 'Journeys'], cha: ['تحديات', 'Challenges'], str: ['إطالة', 'Stretching'], spo: ['رياضات', 'Sports'], inj: ['تأهيل وإصابات', 'Rehab and injuries'], med: ['المكتبة الطبية', 'Medical library'] };
@@ -2091,7 +2091,10 @@ let gsIdx = null;
 function viewSearch(body) {
   if (!gsIdx) gsIdx = gsBuild();
   const st = sub.gs = sub.gs || { q: '', all: {} };
-  body.innerHTML = '<input type="text" id="gs-q" maxlength="60" autocomplete="off" placeholder="' + esc(L('ابحث في كل ADAM: تمرين، أكلة، مفصل، رحلة...', 'Search all of ADAM: exercise, food, joint, journey...')) + '" value="' + esc(st.q) + '"><div id="gs-res"></div>';
+  body.innerHTML = '<div class="ap-guide"><h2>' + esc(L('بحث', 'Search')) + '</h2></div><div class="ap-search"><small>' + esc(L('كلمة البحث', 'Search for')) + '</small><input type="text" id="gs-q" maxlength="60" autocomplete="off" placeholder="' + esc(L('تمرين، أكلة، مفصل، رحلة...', 'exercise, food, joint, journey...')) + '" value="' + esc(st.q) + '"></div><div id="gs-res"></div>';
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
+  const GS_PIC = { sec: 'assets/c/me-avatar.webp', ex: 'assets/c/lib-s-ex.webp', bio: 'assets/c/me-progress.webp', str: 'assets/c/hb-stretch.webp', spo: 'assets/c/ev-marathon.webp', med: 'assets/c/me-coach.webp', foo: 'assets/c/lib-s-food.webp', rec: 'assets/c/np-maintain.webp', jou: 'assets/c/ev-organize.webp', cha: 'assets/c/chal-plank.webp', inj: 'assets/c/me-load.webp' };
+  const gsPic = (it) => it.pic || (it.g === 'ex' && libThumb(it.id)) || GS_PIC[it.g] || GS_PIC.sec;
   const inp = $('#gs-q', body), res = $('#gs-res', body);
   let exList = [];
   const paint = () => {
@@ -2111,9 +2114,9 @@ function viewSearch(body) {
       const arr = groups[k]; if (!arr || !arr.length) return;
       arr.sort((a, b) => a.s - b.s);
       const lim = st.all[k] ? 60 : 5; const shown = arr.slice(0, lim);
-      h += '<div class="ap-sec"><b>' + esc(L(GS_NAMES[k][0], GS_NAMES[k][1])) + '</b><span>' + arr.length + '</span></div><div class="ap-card">';
-      shown.forEach((x) => { exList.push(x.it); h += '<button type="button" class="ap-ex" data-gs="' + (exList.length - 1) + '"><span>' + esc(L(x.it.ar, x.it.en)) + (x.it.sub ? '<small class="mu">' + esc(x.it.sub) + '</small>' : '') + '</span><em>›</em></button>'; n++; });
-      if (arr.length > lim) h += '<button type="button" class="ap-btn small ghost" data-gsall="' + k + '">' + esc(L('عرض الكل (' + arr.length + ')', 'Show all (' + arr.length + ')')) + '</button>';
+      h += '<div class="ap-serv"><b>' + esc(L(GS_NAMES[k][0], GS_NAMES[k][1])) + '</b><span>' + arr.length + '</span></div><div class="ap-rows">';
+      shown.forEach((x) => { exList.push(x.it); h += '<button type="button" class="ap-frow" data-gs="' + (exList.length - 1) + '"><span class="ap-th"><img src="' + esc(gsPic(x.it)) + '" alt="" loading="lazy" onerror="this.src=\'assets/c/me-avatar.webp\';this.onerror=null"></span><b>' + esc(L(x.it.ar, x.it.en)) + (x.it.sub ? '<small>' + esc(x.it.sub) + '</small>' : '') + '</b></button>'; n++; });
+      if (arr.length > lim) h += '<button type="button" class="ap-link" data-gsall="' + k + '">' + esc(L('عرض الكل (' + arr.length + ')', 'Show all (' + arr.length + ')')) + '</button>';
       h += '</div>';
     });
     res.innerHTML = n ? h : '<div class="ap-note">' + esc(L('لا توجد نتيجة. جرّب كلمة أخرى.', 'No results. Try another word.')) + '</div>';
