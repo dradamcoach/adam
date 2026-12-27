@@ -59,7 +59,7 @@ export const TESTS = [
   t('swim200', 'swim', 'سباحة 200 متر', '200 m swim', 'watch', { u: 's', hi: 0 }, 'اسبح 200 متر بأقل زمن.', 'Swim 200 m as fast as you can.'),
   t('swim400', 'swim', 'سباحة 400 متر', '400 m swim', 'watch', { u: 's', hi: 0 }, 'اسبح 400 متر بأقل زمن.', 'Swim 400 m as fast as you can.'),
   t('cswim', 'swim', 'كوبر سباحة (12 دقيقة)', 'Cooper swim (12 min)', 'dist', { u: 'm', secs: 720 }, 'اسبح أبعد مسافة في 12 دقيقة.', 'Swim as far as you can in 12 minutes.'),
-  t('row2k', 'swim', 'تجديف 2000 متر', '2000 m row', 'watch', { u: 's', hi: 0 }, 'جهاز التجديف: 2000 متر بأقل زمن. سجّل زمن الجهاز لو أدق.', 'Rowing ergometer: 2000 m as fast as you can. Enter the machine time if more accurate.'),
+  t('row2k', 'swim', 'تجديف 2000 متر', '2000 m row', 'watch', { u: 's', hi: 0 }, 'جهاز التجديف: 2000 متر بأقل زمن. سجّل زمن الجهاز إن كان أدق.', 'Rowing ergometer: 2000 m as fast as you can. Enter the machine time if more accurate.'),
   /* ---- military / police components ---- */
   t('sdc', 'mil', 'جري–سحب–حمل (5×50 م)', 'Sprint-drag-carry', 'watch', { u: 's', hi: 0 }, 'خمس لفات 50 متر: عدو، سحب زحافة، جري جانبي، حمل جراكن، عدو. سجّل الزمن الكلي.', 'Five 50 m laps: sprint, sled drag, lateral shuffle, carry, sprint. Record total time.'),
   /* ---- calculators ---- */

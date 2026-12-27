@@ -6,11 +6,11 @@
 export const STRETCH_MOVES_EXTRA = {
   neckRotate: { sides: true, ar: 'لفّة الرقبة', en: 'Neck rotation', area: { ar: 'رقبة', en: 'Neck' },
     cue: { ar: 'أمِل رأسك برفق نحو كتفك حتى تشعر بشد خفيف دون أن ترفع كتفك.', en: 'Turn your head slowly toward your shoulder until you feel a light stretch, keeping your shoulders down.' } },
-  sideBend: { sides: true, ar: 'ميل الجذع وأنت واقف', en: 'Standing side bend', area: { ar: 'جنب الجسم', en: 'Obliques' },
+  sideBend: { sides: true, ar: 'ميل الجذع وأنت واقف', en: 'Standing side bend', area: { ar: 'جانب الجسم', en: 'Obliques' },
     cue: { ar: 'ارفع ذراعًا فوق رأسك وأمِل جسمك إلى الجانب الآخر. حافظ على صدرك مفتوحًا.', en: 'Raise one arm overhead and lean to the other side, keeping your chest open.' } },
   lat: { sides: true, ar: 'تمدد عضلة الظهر الجانبية', en: 'Lat stretch', area: { ar: 'لاتس', en: 'Lats' },
     cue: { ar: 'أمسك شيئًا ثابتًا بيد واحدة، وادفع وركك للخلف وأنزل صدرك إلى الأسفل حتى تشعر بشد في جانب الظهر.', en: 'Hold something sturdy with one hand, push your hips back and sink your chest down until you feel a pull along the side of your back.' } },
-  threadNeedle: { sides: true, ar: 'مرور الإبرة (تدوير الصدر)', en: 'Thread the needle', area: { ar: 'ضهر علوي', en: 'Upper back' },
+  threadNeedle: { sides: true, ar: 'مرور الإبرة (تدوير الصدر)', en: 'Thread the needle', area: { ar: 'أعلى الظهر', en: 'Upper back' },
     cue: { ar: 'على أربع: مرّر ذراعك تحت الذراع الأخرى وأرِح كتفك على الأرض وأنت تلف صدرك.', en: 'On all fours: slide one arm under the other and rest your shoulder on the floor as you rotate your chest.' } },
   kneesChest: { ar: 'الركب للصدر', en: 'Knees to chest', area: { ar: 'أسفل الضهر', en: 'Lower back' },
     cue: { ar: 'مستلقيًا على ظهرك: اسحب ركبتيك نحو صدرك بيديك وتنفّس براحة.', en: 'Lying on your back: hug your knees toward your chest and breathe slowly.' } },
@@ -32,7 +32,7 @@ export const STRETCH_MOVES_EXTRA = {
     cue: { ar: 'ارفع رجلك وارسم دوايره بالكاحل ببطء في الاتجاهين.', en: 'Lift one foot and draw slow circles with the ankle in both directions.' } },
   forearmExt: { sides: true, ar: 'تمدد ظهر الساعد', en: 'Forearm extensor stretch', area: { ar: 'ساعد', en: 'Forearm' },
     cue: { ar: 'مدّ ذراعك أمامك وكف يدك للأسفل واسحب ظهر يدك نحوك برفق.', en: 'Extend your arm, palm down, and gently pull the back of your hand toward you.' } },
-  itBand: { sides: true, ar: 'تمدد جنب الفخذ', en: 'Standing IT-band stretch', area: { ar: 'جنب الفخذ', en: 'Outer thigh' },
+  itBand: { sides: true, ar: 'تمدد جانب الفخذ', en: 'Standing IT-band stretch', area: { ar: 'جنب الفخذ', en: 'Outer thigh' },
     cue: { ar: 'ضع رجلك خلف الرجل الأخرى وأمِل جسمك بعيدًا عنها حتى تشعر بشد في جانب الفخذ.', en: 'Cross one leg behind the other and lean away until you feel a stretch along the outer thigh.' } }
 };
 
@@ -43,7 +43,7 @@ export const STRETCH_ROUTINES_EXTRA = [
   { id: 'bed6', min: 6, hold: 40, ar: 'إطالة قبل النوم', en: 'Before-bed wind-down',
     sub: { ar: '7 حركات هادئة · نحو 6 دقائق', en: '7 calm moves · about 6 minutes' },
     moves: ['neck', 'child', 'threadNeedle', 'kneesChest', 'glute', 'butterfly', 'hamstring'] },
-  { id: 'back6', min: 6, hold: 35, ar: 'راحة الضهر', en: 'Back relief',
+  { id: 'back6', min: 6, hold: 35, ar: 'راحة الظهر', en: 'Back relief',
     sub: { ar: '7 حركات · نحو 6 دقائق', en: '7 moves · about 6 minutes' },
     moves: ['catcow', 'child', 'threadNeedle', 'kneesChest', 'twist', 'glute', 'hipflex'] },
   { id: 'upper7', min: 7, hold: 35, ar: 'إطالة بعد تمرين الجزء العلوي', en: 'After upper-body training',

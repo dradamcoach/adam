@@ -77,14 +77,14 @@ export const JOURNEYS = [
     title: { ar: 'اجرِ أول 5 كم', en: 'Run your first 5K' }, sub: { ar: 'للمبتدئين · 3 مرات في الأسبوع', en: 'For beginners · 3 runs a week' },
     steps: steps([
       [1, 'جري ومشي بالتبادل', 'Run/walk intervals', [['سخّن بمشي سريع 5 دقائق', 'Warm up with 5 minutes of brisk walking'], ['اجرِ دقيقة وامشِ دقيقتين، وكرر ذلك 8 مرات', 'Run 1 min, walk 2 min, repeat 8 times'], ['3 مرات في الأسبوع بينها يوم راحة', '3 sessions with a rest day between']]],
-      [2, 'نزود الجري', 'Longer run intervals', [['اجرِ دقيقتين وامشِ دقيقتين، وكرر ذلك 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تقدر تتكلم فيها', 'Keep a pace where you can still talk']]],
+      [2, 'نزود الجري', 'Longer run intervals', [['اجرِ دقيقتين وامشِ دقيقتين، وكرر ذلك 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تستطيع أن تتكلم خلالها', 'Keep a pace where you can still talk']]],
       [3, 'أربع دقائق جري', 'Four-minute runs', [['اجرِ 4 دقائق وامشِ دقيقتين، وكرر ذلك 4 مرات', 'Run 4 min, walk 2 min, repeat 4 times'], ['اشرب مياه قبل وبعد الجري', 'Drink water before and after']]],
       [4, 'ست دقائق جري', 'Six-minute runs', [['اجرِ 6 دقائق وامشِ دقيقتين، وكرر ذلك 3 مرات', 'Run 6 min, walk 2 min, repeat 3 times'], ['اهتم بحذاء مريح وخطوات قصيرة', 'Wear comfortable shoes and keep strides short']]],
       [5, 'عشر دقائق جري', 'Ten-minute runs', [['اجرِ 10 دقائق وامشِ دقيقتين، وكرر ذلك مرتين', 'Run 10 min, walk 2 min, repeat twice'], ['جري واحد أطول: 15 دقيقة متواصلة', 'One longer run: 15 minutes continuous']]],
       [6, 'جاهز لـ 5 كم', 'Ready for 5K', [['جريتين من 20 إلى 25 دقيقة متواصلة', 'Two runs of 20 to 25 continuous minutes'], ['الجري الأخير: جرّب 5 كم بالسرعة التي تناسبك', 'Final run: try 5 km at your own comfortable pace']]]
     ]) },
   { id: 'r10k', goal: 'run', sport: 'running', level: 'intermediate', weeks: 10, color: C.blue, big: '10K', spec: 'coach',
-    title: { ar: 'اجرِ 10 كم', en: 'Run 10K' }, sub: { ar: 'لو بتجري 5 كم بالفعل · ينتهي بسباق', en: 'If you can already run 5K · ends with a race' },
+    title: { ar: 'اجرِ 10 كم', en: 'Run 10K' }, sub: { ar: 'إن كنت تجري 5 كم بالفعل · ينتهي بسباق', en: 'If you can already run 5K · ends with a race' },
     steps: steps([
       [1, 'قاعدة الجري', 'Build the base', [['3 جريات سهلة: 25 إلى 30 دقيقة', '3 easy runs of 25 to 30 minutes'], ['جري طويل 6 كم في آخر الأسبوع', 'Long run of 6 km at the weekend']]],
       [2, 'زيادة خفيفة', 'Small increase', [['جريتين سهلتين و جري طويل 7 كم', 'Two easy runs and a 7 km long run'], ['تمرين قوة خفيف للرجلين مرة', 'One light leg-strength session']]],
@@ -98,7 +98,7 @@ export const JOURNEYS = [
       [10, 'يوم السباق', 'Race week', [['جريتين قصيرتين سهلتين', 'Two short easy runs'], ['السباق: ابدأ بهدوء وزود في النص الثاني', 'Race: start easy and push in the second half']]]
     ]) },
   { id: 'r21k', goal: 'run', sport: 'marathon', level: 'advanced', weeks: 12, color: C.purple, big: '21K', spec: 'coach',
-    title: { ar: 'اجرِ نصف ماراثون', en: 'Run a half marathon' }, sub: { ar: 'لو بتجري 10 كم · 12 أسبوع', en: 'If you can run 10K · 12 weeks' },
+    title: { ar: 'اجرِ نصف ماراثون', en: 'Run a half marathon' }, sub: { ar: 'إن كنت تجري 10 كم · 12 أسبوع', en: 'If you can run 10K · 12 weeks' },
     steps: steps([
       [1, 'تثبيت الأساس', 'Settle the base', [['3 جريات سهلة، جري طويل 10 كم', '3 easy runs, long run 10 km']]],
       [2, 'زيادة تدريجية', 'Gradual build', [['جري طويل 12 كم', 'Long run 12 km'], ['جري سرعة خفيف مرة', 'One light tempo run']]],
@@ -130,7 +130,7 @@ export const JOURNEYS = [
       [1, 'تأسيس', 'Foundation', [['4 أيام تمرين، ركّز على الأداء الصحيح', '4 training days focused on clean form'], ['قِس وزنك وخصرك والتقط صورًا', 'Record weight, waist and a photo']]],
       [2, 'زيادة الأحمال', 'Progressive load', [['زِد الوزن أو التكرار في كل تمرين رئيسي', 'Add weight or reps on each main lift'], ['بروتين في كل وجبة', 'Protein at every meal']]],
       [3, 'حجم أعلى', 'More volume', [['زِد مجموعة للعضلات الضعيفة', 'Add a set to your weaker muscles'], ['7 إلى 9 ساعات نوم', '7 to 9 hours of sleep']]],
-      [4, 'قياس ومراجعة', 'Check-in', [['قياسات جديدة وصور', 'New measurements and photos'], ['عدّل الأكل لو الوزن ثابت', 'Adjust food if weight is stuck']]],
+      [4, 'قياس ومراجعة', 'Check-in', [['قياسات جديدة وصور', 'New measurements and photos'], ['عدّل الأكل إن ثبت الوزن', 'Adjust food if weight is stuck']]],
       [5, 'شدة أعلى', 'Higher intensity', [['اقترب من الفشل في آخر مجموعة', 'Take the last set close to failure']]],
       [6, 'واصل بثبات', 'Stay consistent', [['حافظ على الأيام الأربعة والأكل', 'Keep the four days and the eating plan']]],
       [7, 'تخفيف خفيف', 'Light deload', [['خفّف الأوزان 20% واسترح', 'Reduce weights by 20% and recover']]],

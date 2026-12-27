@@ -1,6 +1,6 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
-import { detectEnabled, setDetect } from './features/activity-detect.js?v=2';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=3';
 import { createBoard } from './adam-board.js?v=2';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
@@ -38,7 +38,8 @@ export function createTools(c) {
   ];
   function viewMenu(body) {
     let h = '<div class="ap-sec"><b>' + esc(L('أدوات المدرب واللاعب', 'Coach and athlete tools')) + '</b></div><div class="ap-grid2">';
-    TOOLS.forEach((t) => { h += '<button type="button" class="ap-card" data-apt="' + t[0] + '" style="text-align:start;cursor:pointer"><b>' + esc(t[1]) + '</b><small class="mu" style="display:block;margin-top:4px">' + esc(t[2]) + '</small></button>'; });
+    const PICS = { plate: 'adam-images/ad-eq-plate.jpg', lift: 'adam-images/ad-eq-barbell.jpg', run: 'adam-images/ad-sp-marathon.jpg', video: 'adam-images/ad-cat-testing.jpg', board: 'assets/acct/coach.webp' };
+    TOOLS.forEach((t) => { h += '<button type="button" class="ap-card ap-pic" data-apt="' + t[0] + '">' + (PICS[t[0]] ? '<img src="' + PICS[t[0]] + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '') + '<span><b>' + esc(t[1]) + '</b><small class="mu">' + esc(t[2]) + '</small></span></button>'; });
     h += '</div><div class="ap-note">' + esc(L('كل الأدوات تعمل على جهازك، ولا يُرسل الفيديو إلى أي مكان.', 'All tools run on your device. Videos are never uploaded.')) + '</div>';
     body.innerHTML = h;
     $$('[data-apt]', body).forEach((b) => b.addEventListener('click', () => { S.sec = b.dataset.apt; c.draw(); }));
@@ -69,7 +70,7 @@ export function createTools(c) {
       if (!(t > 0)) { o.innerHTML = ''; return; }
       if (t < st.bar) { o.innerHTML = '<div class="ap-note">' + esc(L('الوزن أقل من وزن البار.', 'Target is lighter than the bar.')) + '</div>'; return; }
       const r = plateCalc(t, st.bar, st.unit);
-      let x = '<p class="ap-p"><b>' + esc(L('على كل جنب: ', 'Each side: ')) + '</b>' + r.side + ' ' + st.unit + '</p><div style="text-align:center;margin:8px 0;direction:ltr">';
+      let x = '<p class="ap-p"><b>' + esc(L('على كل جانب: ', 'Each side: ')) + '</b>' + r.side + ' ' + st.unit + '</p><div style="text-align:center;margin:8px 0;direction:ltr">';
       r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) x += '<span class="apt-pl" style="height:' + Math.round(24 + pn[0] * (st.unit === 'kg' ? 2.2 : 1)) + 'px;background:' + (PCOL[pn[0]] || 'var(--adam-green)') + '"></span>'; });
       x += '</div><p class="ap-p">' + r.plates.map((pn) => pn[1] + ' × ' + pn[0]).join(' + ') + '</p>';
       if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + st.unit) + '</div>';
@@ -79,7 +80,7 @@ export function createTools(c) {
   }
 
   /* ================================================================ lift log */
-  const MUSCLES = [['chest', 'صدر', 'Chest'], ['back', 'ضهر', 'Back'], ['shoulders', 'كتف', 'Shoulders'], ['biceps', 'باي', 'Biceps'], ['triceps', 'تراي', 'Triceps'], ['quads', 'أمامي فخذ', 'Quads'], ['hams', 'خلفي فخذ', 'Hamstrings'], ['glutes', 'أرداف', 'Glutes'], ['calves', 'سمانة', 'Calves'], ['core', 'بطن', 'Core']];
+  const MUSCLES = [['chest', 'صدر', 'Chest'], ['back', 'ظهر', 'Back'], ['shoulders', 'كتف', 'Shoulders'], ['biceps', 'باي', 'Biceps'], ['triceps', 'تراي', 'Triceps'], ['quads', 'أمامي فخذ', 'Quads'], ['hams', 'خلفي فخذ', 'Hamstrings'], ['glutes', 'أرداف', 'Glutes'], ['calves', 'سمانة', 'Calves'], ['core', 'بطن', 'Core']];
   const RANGES = [[6, 10], [8, 12], [12, 15]];
   const lifts = () => { const p = P(); p.lifts = Array.isArray(p.lifts) ? p.lifts : []; return p.lifts; };
   const e1rm = (w, r) => (r <= 1 ? w : w * (1 + Math.min(r, 12) / 30));
@@ -396,7 +397,7 @@ export function createTools(c) {
     h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على هذه اللقطة فقط', 'Draw on this frame only')) + '</button></div>';
     h += '<div class="ap-note">' + esc(L('fps يعني عدد الصور في الثانية داخل الفيديو. اختر الرقم الذي صُوّر به الفيديو (غالبًا 30، أو 60 للتصوير الرياضي) ليتحرك «إطار» صورة واحدة بالضبط.', 'fps is how many pictures the video has per second. Choose what it was filmed at (usually 30, or 60 for sports mode) so “frame” moves exactly one picture.')) + '</div>';
     h += '<div id="apt-vpanes"></div>';
-    h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/وقّف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
+    h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/أوقف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
     h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو آخر للمقارنة', '+ Add second video to compare') : L('احذف الفيديو الثاني', 'Remove second video')) + '</button><button type="button" class="ap-btn ghost" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button></div>';
     body.innerHTML = h; wireBack(body);
     const box = $('#apt-vpanes', body);

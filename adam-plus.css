@@ -346,3 +346,11 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 #ap-fmore { display: block; margin: 8px auto 0; }
 #ap-fres .ap-food > span:nth-child(2) { flex: 1; min-width: 0; }
 #ap-fres .ap-food .ap-g { width: 72px; flex: none; }
+
+/* صور ADAM على بطاقات الأدوات وروتينات الإطالة (تصميم C) */
+.ap-card.ap-pic { display: flex; flex-direction: column; gap: 8px; padding: 0 0 10px; overflow: hidden; margin: 0; cursor: pointer; color: inherit; font: inherit; }
+.ap-card.ap-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
+.ap-card.ap-pic span { display: flex; flex-direction: column; gap: 4px; padding: 0 12px; }
+.ap-card.ap-pic small { display: block; }
+.ap-rart { display: block; max-width: none; width: calc(100% + 28px); margin: -14px -14px 12px; height: 170px; object-fit: cover; object-position: center 22%; border-radius: 22px 22px 0 0; }
+.ap-grid2 .ap-tmb .ap-rart { height: 110px; margin-bottom: 4px; }
