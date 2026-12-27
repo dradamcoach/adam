@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=46';
-import { EN } from './i18n/en.js?v=41';
+import { AR } from './i18n/ar.js?v=47';
+import { EN } from './i18n/en.js?v=42';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -67,7 +67,7 @@ import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } 
 import { offlineCacheSettings, initOffline, track, preferLocalWrite, confirmSignOut } from './features/offline.js?v=5';
 import { initMyLibrary, fillMyLibSelects, libCacheGet, libCacheSet, libCacheDrop, renderMyLib } from './features/my-library.js?v=2';
 import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=4';
-import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=5';
+import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=6';
 import { initClientPrint, openClientPrint } from './features/client-print.js?v=1';
 import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=3';
 import { initExploreReal } from './features/explore-real.js?v=2';
@@ -79,7 +79,7 @@ import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintCh
 import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoader } from './features/complaints-admin.js?v=5';
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
 import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=5';
-import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=1';
+import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=2';
 import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=8';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=4';

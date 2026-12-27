@@ -124,9 +124,10 @@ function buildSlotsPanel() {
 
   const title = document.createElement('h3');
   title.textContent = t('slots_title');
+  title.className = 'bk-old';
   panel.appendChild(title);
   const hint = document.createElement('p');
-  hint.className = 'hint-text';
+  hint.className = 'hint-text bk-old';
   hint.textContent = t('slots_hint');
   panel.appendChild(hint);
 
@@ -213,6 +214,7 @@ function buildSlotsPanel() {
   list.className = 'injury-report-list';
   list.id = 'slots-list';
   panel.appendChild(list);
+  buildWeek(panel, form);
 
   addBtn.addEventListener('click', async function () {
     if (!typeSelect.value || !dateInput.value || !timeInput.value) { msg.textContent = t('slot_need_fields'); return; }
@@ -257,12 +259,159 @@ function buildSlotsPanel() {
   loadProviderSlots();
 }
 
+/* «مواعيدي» (التصميم المعتمد 294): أيام الأسبوع، مواعيد اليوم المختار، والإضافة بزر */
+let weekDay = '';
+let weekSlots = [];
+let weekBookings = [];
+
+function buildWeek(panel, form) {
+  const screen = document.getElementById('bookings-screen');
+  screen.classList.remove('bk-adding', 'bk-all');
+  form.classList.add('bk-form');
+  const week = document.createElement('div');
+  week.id = 'bk-week';
+  const chips = document.createElement('div');
+  chips.className = 'store-pchips';
+  const rows = document.createElement('div');
+  rows.className = 'bk-rows';
+  const reqs = document.createElement('div');
+  reqs.className = 'bk-reqs';
+  week.append(chips, rows, reqs);
+  panel.insertBefore(week, form);
+
+  const sub = document.createElement('p');
+  sub.id = 'bk-sub';
+  sub.textContent = t('bk_this_week');
+  panel.insertBefore(sub, week);
+
+  const add = document.createElement('button');
+  add.type = 'button';
+  add.id = 'bk-add';
+  add.textContent = t('bk_add');
+  add.setAttribute('aria-expanded', 'false');
+  add.addEventListener('click', function () {
+    const on = screen.classList.toggle('bk-adding');
+    add.setAttribute('aria-expanded', String(on));
+    add.textContent = t(on ? 'bk_add_close' : 'bk_add');
+    if (on) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  panel.insertBefore(add, form);
+
+  let toggle = document.getElementById('bk-toggle');
+  if (!toggle) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'bk-toggle';
+    toggle.addEventListener('click', function () {
+      const on = screen.classList.toggle('bk-all');
+      toggle.textContent = t(on ? 'bk_less' : 'bk_all');
+      toggle.setAttribute('aria-expanded', String(on));
+    });
+    screen.appendChild(toggle);
+  }
+  toggle.textContent = t('bk_all');
+}
+
+function paintWeek() {
+  const week = document.getElementById('bk-week');
+  if (!week) return;
+  const chips = week.querySelector('.store-pchips');
+  const rows = week.querySelector('.bk-rows');
+  const locale = getLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(new Date(Date.now() + i * 86400000));
+  const keys = days.map(localDateStr);
+  if (keys.indexOf(weekDay) === -1) {
+    const first = keys.find(function (k) { return weekSlots.some(function (s) { return s.date === k; }); });
+    weekDay = first || keys[0];
+  }
+  chips.innerHTML = '';
+  days.forEach(function (d, i) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = d.toLocaleDateString(locale, { weekday: 'long' });
+    chip.className = keys[i] === weekDay ? 'on' : '';
+    chip.setAttribute('aria-pressed', String(keys[i] === weekDay));
+    chip.addEventListener('click', function () { weekDay = keys[i]; paintWeek(); });
+    chips.appendChild(chip);
+  });
+  rows.innerHTML = '';
+  const todays = weekSlots.filter(function (s) { return s.date === weekDay; });
+  todays.forEach(function (slot) {
+    const booking = weekBookings.find(function (b) { return b.slotId === slot.id && b.status !== 'cancelled'; });
+    const waiting = !!booking && (booking.status || 'requested') === 'requested';
+    const row = document.createElement('div');
+    row.className = 'bk-row' + (waiting ? ' wait' : '');
+    const pic = document.createElement('img');
+    pic.src = 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    pic.classList.toggle('none', !slot.bookedBy);
+    const text = document.createElement('span');
+    const when = slotDate(slot);
+    const time = when ? when.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' }) : slot.time;
+    text.appendChild(Object.assign(document.createElement('b'), { textContent: time + ' · ' + (slot.bookedBy ? (slot.bookedName || slot.bookedBy) : t('bk_free')) }));
+    const about = [sessionTypeName(slot.sessionType), slot.place].filter(Boolean).join(' · ');
+    text.appendChild(Object.assign(document.createElement('small'), { textContent: about }));
+    const act = document.createElement('button');
+    act.type = 'button';
+    if (!slot.bookedBy) {
+      act.textContent = t('bk_close');
+      act.addEventListener('click', async function () {
+        if (!window.confirm(t('slot_delete_confirm'))) return;
+        try { await deleteDoc(doc(db, 'slots', slot.id)); loadProviderSlots(); }
+        catch (error) { window.alert(problemText(error)); }
+      });
+    } else {
+      act.textContent = t(waiting ? 'bk_waiting' : 'bk_confirmed');
+      act.addEventListener('click', bkShowRequests);
+    }
+    row.append(pic, text, act);
+    rows.appendChild(row);
+  });
+  if (!todays.length) rows.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: t('bk_none_day') }));
+
+  const reqs = week.querySelector('.bk-reqs');
+  reqs.innerHTML = '';
+  const pending = weekBookings.filter(function (b) { return (b.status || 'requested') === 'requested' && !todays.some(function (s) { return s.id === b.slotId; }); });
+  if (!pending.length) return;
+  reqs.appendChild(Object.assign(document.createElement('h4'), { textContent: t('booking_requests_title') }));
+  pending.slice(0, 4).forEach(function (b) {
+    const row = document.createElement('div');
+    row.className = 'bk-row';
+    const pic = document.createElement('img');
+    pic.src = 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    const text = document.createElement('span');
+    text.appendChild(Object.assign(document.createElement('b'), { textContent: b.clientName || b.clientEmail || '' }));
+    text.appendChild(Object.assign(document.createElement('small'), { textContent: [sessionTypeName(b.sessionType), b.date].filter(Boolean).join(' · ') }));
+    const act = document.createElement('button');
+    act.type = 'button';
+    act.textContent = t('cl_act_reply');
+    act.addEventListener('click', bkShowRequests);
+    row.append(pic, text, act);
+    reqs.appendChild(row);
+  });
+}
+
+function bkShowRequests() {
+  const screen = document.getElementById('bookings-screen');
+  if (!screen.classList.contains('bk-all')) document.getElementById('bk-toggle').click();
+  const target = document.getElementById('bookings-list');
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function loadProviderSlots() {
   const list = document.getElementById('slots-list');
   if (!list || !getCurrentProviderEmail()) return;
   list.innerHTML = '<p class="message">' + t('loading') + '</p>';
   try {
     const slots = (await fetchProviderSlots(getCurrentProviderEmail())).filter(slotIsFuture);
+    try {
+      const snap = await getDocs(query(collection(db, 'bookings'), where('providerEmail', '==', getCurrentProviderEmail())));
+      weekBookings = snap.docs.map(function (d) { return d.data(); });
+    } catch (error) { weekBookings = []; }
+    weekSlots = slots;
+    paintWeek();
     list.innerHTML = '';
     if (!slots.length) {
       const empty = document.createElement('p');

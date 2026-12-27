@@ -545,3 +545,24 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #adherence-screen .adh-late { display: block; width: 100%; margin: 14px 0 0; background: #d9fe4e; color: #06080a; font-weight: 800; }
 #adherence-screen #adh-more { display: block; margin: 8px auto; width: auto; background: none; border: 0; box-shadow: none; color: #8b9496; font-size: 12px; text-decoration: underline; }
 #adherence-screen > p.or { text-align: start; margin-top: -4px; }
+
+/* مواعيدي (294) */
+#bk-sub { color: #8b9496; font-size: 13px; margin: -4px 0 10px; }
+#bk-week .store-pchips { flex-wrap: nowrap; overflow-x: auto; }
+#bookings-screen #bk-week .store-pchips button { flex: none; width: auto; margin: 0; }
+.bk-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.bk-row { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid #202527; background: #0f1213; border-radius: 16px; min-height: 62px; }
+.bk-row.wait { border-color: #d9fe4e; }
+.bk-row img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; } .bk-row img.none { display: none; }
+.bk-row span { flex: 1; min-width: 0; } .bk-row b { display: block; font-size: 14px; } .bk-row small { display: block; font-size: 11px; color: #8b9496; }
+#bookings-screen .bk-row button { width: auto; margin: 0; background: none; border: 0; box-shadow: none; color: #f2f4f4; font-size: 12px; font-weight: 800; padding: 10px; min-height: 44px; }
+#bookings-screen .bk-row.wait button { color: #d9fe4e; }
+#bookings-screen #bk-add { display: block; width: 100%; margin: 14px 0 0; background: #d9fe4e; color: #06080a; font-weight: 800; }
+#bookings-screen:not(.bk-adding) .bk-form { display: none; }
+#bookings-screen:not(.bk-all) #slots-list, #bookings-screen:not(.bk-all) > h3, #bookings-screen:not(.bk-all) > #bookings-list, #bookings-screen:not(.bk-all) > #bookings-message { display: none; }
+#bookings-screen #bk-toggle { display: block; margin: 8px auto; width: auto; background: none; border: 0; box-shadow: none; color: #8b9496; font-size: 12px; text-decoration: underline; }
+#bookings-screen:not(.bk-all):not(.bk-adding) .bk-old { display: none; }
+#bookings-screen #bk-week .store-pchips button { background: #0f1213; color: #f2f4f4; border: 1px solid #202527; box-shadow: none; border-radius: 999px; font-size: 12px; padding: 6px 14px; min-height: 34px; }
+#bookings-screen #bk-week .store-pchips button.on { background: #d9fe4e; color: #06080a; border-color: #d9fe4e; }
+.bk-reqs h4 { margin: 14px 0 8px; }
+.bk-reqs .bk-row { margin-bottom: 8px; }
