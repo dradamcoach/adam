@@ -443,3 +443,9 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .adm-detail > .card > p { margin: 4px 0; font-size: 13px; text-align: start; }
 .adm-detail select, .adm-detail textarea { margin: 0 0 6px; }
 #admin-complaints-filters .tab { font-size: 13px; }
+
+/* مراجعة المدفوعات (297) */
+#admin-panel-screen .review-card.adm-pay { background: none; border: 0; padding: 0; box-shadow: none; }
+.adm-pay > .ex-name { display: none; }
+.adm-pay .ex-meta { text-align: start; }
+.adm-pay .ap-tstats b { font-size: 16px; overflow-wrap: anywhere; }

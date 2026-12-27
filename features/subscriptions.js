@@ -1161,10 +1161,46 @@ async function renderAdminPaymentsList() {
     return;
   }
 
-  pending.forEach(function (account) {
+  /* قائمة الطلبات، وتحتها تفاصيل المختار (التصميم المعتمد 297) */
+  const rows = document.createElement('div');
+  rows.className = 'adm-rows';
+  adminPaymentsList.appendChild(rows);
+  const cards = [];
+  const openCard = function (i) {
+    cards.forEach(function (c, k) { c.classList.toggle('hidden', k !== i); });
+    rows.querySelectorAll('button').forEach(function (b, k) {
+      b.classList.toggle('on', k === i);
+      b.setAttribute('aria-pressed', String(k === i));
+    });
+  };
+
+  pending.forEach(function (account, index) {
     const payment = account.pendingPayment;
+    const methodLabel = t(
+      payment.method === 'vodafone_cash' ? 'payment_method_vodafone' :
+      payment.method === 'instapay' ? 'payment_method_instapay' : 'payment_method_bank'
+    );
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'adm-row';
+    const pic = document.createElement('img');
+    pic.src = 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    const rowText = document.createElement('span');
+    const who = document.createElement('b');
+    who.textContent = (account.name || account.email) + ' · ' + payment.amount;
+    const how = document.createElement('small');
+    how.textContent = methodLabel + (payment.submittedAt ? ' · ' + String(payment.submittedAt).slice(0, 10) : '');
+    rowText.append(who, how);
+    const flag = document.createElement('em');
+    flag.textContent = t('payment_new');
+    row.append(pic, rowText, flag);
+    row.addEventListener('click', function () { openCard(index); });
+    rows.appendChild(row);
+
     const card = document.createElement('div');
-    card.className = 'review-card';
+    card.className = 'review-card adm-pay';
+    cards.push(card);
 
     const name = document.createElement('div');
     name.className = 'ex-name';
@@ -1187,8 +1223,29 @@ async function renderAdminPaymentsList() {
       card.appendChild(note);
     }
 
+    const receipt = document.createElement('b');
+    receipt.className = 'adm-label';
+    receipt.textContent = t('payment_receipt');
+    card.appendChild(receipt);
+    const stats = document.createElement('div');
+    stats.className = 'ap-tstats adm-two';
+    [[payment.reference || '-', t('payment_ref_label')], [payment.planName || '-', t('payment_plan_label')]].forEach(function (s) {
+      const cell = document.createElement('div');
+      const value = document.createElement('b');
+      value.textContent = s[0];
+      const label = document.createElement('span');
+      label.textContent = s[1];
+      cell.append(value, label);
+      stats.appendChild(cell);
+    });
+    card.appendChild(stats);
+    const check = document.createElement('p');
+    check.className = 'hint-text';
+    check.textContent = t('payment_check_hint');
+    card.appendChild(check);
+
     const btnRow = document.createElement('div');
-    btnRow.className = 'row';
+    btnRow.className = 'adm-acts';
     const approveBtn = document.createElement('button');
     approveBtn.type = 'button';
     approveBtn.textContent = t('approve_payment_btn');
@@ -1285,6 +1342,7 @@ async function renderAdminPaymentsList() {
 
     adminPaymentsList.appendChild(card);
   });
+  openCard(0);
 }
 
 function renderAccessResultBox(email, collectionName, data) {
