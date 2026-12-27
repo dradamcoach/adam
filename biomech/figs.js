@@ -376,17 +376,18 @@ var BIOFIG = (function () {
 
   F.torque = function (lang) {
     var x0 = 40, x1 = 230, y0 = 168, top = 36, H = y0 - top;
-    function cap(a) { return Math.exp(-Math.pow((a - 75) / 48, 2)) * 0.95 + 0.05; }
-    function dem(a) { return Math.sin(a * R) * 0.82 + 0.04; }
-    var bestA = 0, bestR = 0; for (var a = 5; a <= 150; a += 5) { var r = dem(a) / cap(a); if (r > bestR) { bestR = r; bestA = a; } }
+    /* قدرة المفصل لازم تفضل أعلى من حمل الدمبل في كل المدى، وإلا الرفعة مش هتتم */
+    function cap(a) { return 0.66 + 0.34 * Math.exp(-Math.pow((a - 55) / (a <= 55 ? 45 : 35), 2)); }
+    function dem(a) { return 0.06 + 0.58 * Math.sin(a * R); }
+    var bestA = 0, gap = 2; for (var a = 0; a <= 150; a += 0.5) { var g = cap(a) - dem(a); if (g < gap) { gap = g; bestA = a; } }
     var px = x0 + (x1 - x0) * bestA / 150;
     return svg(260, 214, axes(x0, x1, y0, top) +
       '<path class="bf-s3" d="' + pathOf(function (v) { return y0 - H * cap(v * 150); }, x0, x1, 50) + '"/>' +
       '<path class="bf-curve2" d="' + pathOf(function (v) { return y0 - H * dem(v * 150); }, x0, x1, 50) + '"/>' +
-      line([px, y0], [px, top + 10], 'bf-guide') + dot([px, y0 - H * dem(bestA)], 4, 'bf-peak') +
-      text([px, top], L2(lang, 'نقطة الالتصاق', 'Sticking point'), 'bf-t bf-small') +
-      text([x0 + 26, top + 22], L2(lang, 'قدرة المفصل', 'Joint capacity'), 'bf-t bf-small', 'start') +
-      text([x1 - 6, y0 - 24], L2(lang, 'حمل الدمبل', 'Dumbbell demand'), 'bf-t bf-arm-t', 'end') +
+      line([px, y0], [px, top - 2], 'bf-guide') + dot([px, y0 - H * cap(bestA)], 3, 'bf-peak') + dot([px, y0 - H * dem(bestA)], 3, 'bf-peak') +
+      text([px, top - 8], L2(lang, 'نقطة الالتصاق', 'Sticking point'), 'bf-t bf-small') +
+      text([x0 + 8, top - 8], L2(lang, 'قدرة المفصل', 'Joint capacity'), 'bf-t bf-small', 'start') +
+      text([x0 + 92, y0 - 18], L2(lang, 'حمل الدمبل', 'Dumbbell demand'), 'bf-t bf-arm-t') +
       text([(x0 + x1) / 2, y0 + 18], L2(lang, 'زاوية المفصل (0° ← 150°)', 'Joint angle (0° → 150°)'), 'bf-t bf-small') + yLab(lang, 'العزم', 'Torque', y0),
       L2(lang, 'العزم والزاوية', 'Torque-angle'));
   };
@@ -400,7 +401,7 @@ var BIOFIG = (function () {
       P(function (v) { return 0.15 + 0.75 * v; }, 'bf-s2') +
       P(function (v) { return 0.3 + 0.55 * Math.sin(Math.pow(v, 0.7) * Math.PI * 0.95); }, 'bf-curve2') +
       text([x0 + 70, top + 4], L2(lang, 'دمبل', 'Dumbbell'), 'bf-t bf-small') + text([x1 - 6, y0 - H * 0.55 - 6], L2(lang, 'كابل', 'Cable'), 'bf-t bf-small', 'end') +
-      text([x1 - 6, y0 - H * 0.9 - 6], L2(lang, 'أستك', 'Band'), 'bf-t bf-arm-t', 'end') + text([x1 - 10, y0 - H * 0.18], L2(lang, 'جهاز كام', 'Cam machine'), 'bf-t bf-arm-t', 'end') +
+      text([x1 - 6, y0 - H * 0.9 - 6], L2(lang, 'شريط مطاطي', 'Band'), 'bf-t bf-arm-t', 'end') + text([x1 - 10, y0 - H * 0.18], L2(lang, 'جهاز كام', 'Cam machine'), 'bf-t bf-arm-t', 'end') +
       text([(x0 + x1) / 2, y0 + 18], L2(lang, 'مدى الحركة (من البداية للنهاية)', 'Range of motion (start → end)'), 'bf-t bf-small') + yLab(lang, 'المقاومة', 'Resistance', y0),
       L2(lang, 'منحنى المقاومة', 'Resistance profile'));
   };
