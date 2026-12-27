@@ -46,6 +46,8 @@ export const ADMIN_TAB_SHORT = {
 
 export const COACH_TILES = [
   { key: 'clients',   icon: 'clients',   labelKey: 'tile_clients',   scroll: 'clients-list' },
+  { key: 'classes',   icon: 'classes',   labelKey: 'classes_title',  action: 'openClasses' },
+  { key: 'library',   icon: 'medlib',    labelKey: 'library_title',  action: 'openLibrary' },
   { key: 'adherence', icon: 'progress',  labelKey: 'open_adherence_btn',        btn: 'open-adherence-btn',  badge: 'adherence-badge' },
   { key: 'chats',     icon: 'chat',      labelKey: 'open_chat_inbox_btn',       btn: 'open-chat-inbox-btn' },
   { key: 'squads',    icon: 'team',      labelKey: 'sq_title',                  btn: 'open-squads-btn' },

@@ -6,7 +6,7 @@
 import { doc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { APPBAR_ITEMS } from './lists.js?v=3';
+import { APPBAR_ITEMS } from './lists.js?v=4';
 import { UI_ICONS, ONB_ART, FEMALE_ART, SOURCE_ICONS } from './art.js?v=4';
 import { SCR_ART } from './scr-art.js?v=1';
 import { closeAdamPlusPanel } from './nav.js?v=1';
@@ -314,14 +314,14 @@ export function paintAppbar(mode) {
    ============================================================ */
 
 const PROVIDER_APPBAR_ITEMS = [
-  { key: 'clients', icon: 'clients', labelKey: 'tile_clients', screenId: 'clients-screen',
-    go: function () { showScreen(clientsScreen); loadClients(); } },
-  { key: 'classes', icon: 'classes', labelKey: 'classes_title', screenId: 'classes-screen',
-    go: function () { showScreen(classesScreen); fillSportSelect(getClSport(), true); resetClassForm(); loadClasses(); } },
-  { key: 'library', icon: 'medlib', labelKey: 'library_title', screenId: 'library-screen',
-    go: function () { showScreen(libraryScreen); loadLibrary(); } },
-  { key: 'chat', icon: 'chat', labelKey: 'nav_chat', screenId: 'chat-inbox-screen',
-    go: function () { openChatInbox(); } }
+  { key: 'home', icon: 'clients', labelKey: 'cd_home', pic: 'av-2', screenId: 'clients-screen',
+    go: function () { showScreen(clientsScreen); loadClients(); window.scrollTo(0, 0); } },
+  { key: 'clients', icon: 'team', labelKey: 'cd_clients', pic: 'dash-clients', screenId: '',
+    go: function () { showScreen(clientsScreen); loadClients().then(function () { const l = document.getElementById('clients-list'); if (l) l.scrollIntoView({ block: 'start' }); }); } },
+  { key: 'slots', icon: 'classes', labelKey: 'cd_slots', pic: 'dash-slots', screenId: 'bookings-screen',
+    go: function () { const b = document.getElementById('open-bookings-btn'); if (b) b.click(); } },
+  { key: 'account', icon: 'profile', labelKey: 'cd_account', pic: 'av-1', screenId: 'provider-home-screen',
+    go: function () { const b = document.getElementById('open-my-profile-btn'); if (b) b.click(); } }
 ];
 
 const COMPANY_APPBAR_ITEMS = [
@@ -363,7 +363,14 @@ export function renderRoleAppbar(role) {
     btn.className = 'appbar-btn';
     btn.setAttribute('data-role-item', item.key);
     btn.setAttribute('data-screen-id', item.screenId || '');
-    btn.appendChild(barIcon(item.icon));
+    if (item.pic) {
+      const img = document.createElement('img');
+      img.className = 'appbar-icon appbar-pic';
+      img.src = 'assets/c/' + item.pic + '.webp';
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      btn.appendChild(img);
+    } else btn.appendChild(barIcon(item.icon));
     const label = document.createElement('span');
     label.className = 'appbar-label';
     label.textContent = item.label || t(item.labelKey);

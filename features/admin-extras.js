@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { glyph, glyphKey, glyphEl } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { ENG_LEVELS } from './lists.js?v=3';
+import { ENG_LEVELS } from './lists.js?v=4';
 import { UI_ICONS } from './art.js?v=4';
 
 let modalityName, modalityById, setDoc, addDoc, updateDoc, deleteDoc, EXERCISE_LIBRARY, MODALITY_PROTOCOLS, db, t, fill, setStatusMessage, sportById, approvedScopes, addFig, iconSvg, allFoods, isFullAdminAccount, askAiConsent, saveInbodyDoc, renderInbodyList, notify, scriptCall, engIsSelf, engShift, engBits, engDaysWord, engDaysBetween, engWeekdayName, engToast, socMe, socPair, socShortName, socMenu, readLang, readProgressTargetEmail, readCurrentProviderEmail, getClientActivity, getClientRecord, readClientName, getCoachBasicsData, getInbodyEntries, getENG_REST, readEngStats, getPH_ROM;

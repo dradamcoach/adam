@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { glyph, glyphChip } from './glyphs.js?v=2';
 import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=1';
-import { TEMPLATE_LIB_ALIAS } from './lists.js?v=3';
+import { TEMPLATE_LIB_ALIAS } from './lists.js?v=4';
 
 let mirrorSquadLog, sqL, sqPlanViewers, sqCanSeeProgram, renderSquadSeason, filterMyClients, getDocsCached, setDoc, addDoc, updateDoc, deleteDoc, SPORT_TEMPLATES, db, t, fill, exerciseLibName, days, matchLibraryExercise, sportName, fillSportSelect, clientsScreen, clientScreen, problemText, showScreen, isFullCoachRole, libraryEntryById, templateSectionsForSport, templateTitle, isMyTemplate, templateById, setClientMode, sqStopLive, openSquad, renderSquad, isFullAdminAccount, chatSenderFields, openChatInbox, fetchWelcomeSettings, openInjuryFromSquad, openProgress, notify, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushConfigured, libMediaUrl, prepLibEntry, ensureExtraLibrary, openExerciseSheet, pv, planCompName, planPeriodType, planLoadLevel, planSessionItems, openPlan, fetchMyClientDocs, readLang, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, getMyTemplates, readClientEmail, getClientRecord, readClientName, getProgressHistory, readSquadCurrent, readSquadLogs, getSquadReturn, getSquadTalk, readSquadPlan, getSquadReady, getSquadAvail, getWelcomeSettings;
 

@@ -7,13 +7,13 @@ import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firesto
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 import { dateStamp, todayStamp } from './shapes.js?v=1';
-import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=3';
+import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=4';
 import { ADMIN_SECTION_ICONS } from './art.js?v=4';
 
-let openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending;
+let openClassesTab, openLibraryTab, openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending;
 
 export function bindCoachHome(deps) {
-  ({ openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending } = deps);
+  ({ openClassesTab, openLibraryTab, openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending } = deps);
 }
 
 export let clientsList;
@@ -192,7 +192,7 @@ function adminTabLabel(key) {
 }
 
 /* صورة ADAM لكل مربع في لوحة المدرب (تصميم C) */
-const TILE_PIC = { clients: 'adam-images/ad-sp-kids_sports.jpg', adherence: 'assets/team/progress.jpg', chats: 'assets/team/psych.jpg', squads: 'adam-images/ad-sp-rugby.jpg', board: 'adam-images/ad-sp-futsal.jpg', hub: 'assets/team/rehab.jpg', clearance: 'assets/team/medical.jpg', bookings: 'assets/team/training.jpg', myprofile: 'adam-images/ad-sp-bodybuilding.jpg', mysub: 'adam-images/ad-eq-dumbbell.jpg', admin: 'adam-images/ad-eq-machine.jpg', brand: 'adam-images/ad-cat-crossfit.jpg', dirreq: 'adam-images/ad-sp-marathon.jpg', diradm: 'adam-images/ad-eq-rower.jpg', brandadm: 'adam-images/ad-eq-rings.jpg', feedback: 'adam-images/ad-sec-cardio.jpg', previewcoach: 'adam-images/ad-cat-tactical.jpg', personal: 'adam-images/ad-sec-warmup.jpg', preview: 'adam-images/ad-sp-walking.jpg' };
+const TILE_PIC = { classes: 'adam-images/ad-sp-hyrox.jpg', library: 'adam-images/ad-eq-plate.jpg', clients: 'adam-images/ad-sp-kids_sports.jpg', adherence: 'assets/team/progress.jpg', chats: 'assets/team/psych.jpg', squads: 'adam-images/ad-sp-rugby.jpg', board: 'adam-images/ad-sp-futsal.jpg', hub: 'assets/team/rehab.jpg', clearance: 'assets/team/medical.jpg', bookings: 'assets/team/training.jpg', myprofile: 'adam-images/ad-sp-bodybuilding.jpg', mysub: 'adam-images/ad-eq-dumbbell.jpg', admin: 'adam-images/ad-eq-machine.jpg', brand: 'adam-images/ad-cat-crossfit.jpg', dirreq: 'adam-images/ad-sp-marathon.jpg', diradm: 'adam-images/ad-eq-rower.jpg', brandadm: 'adam-images/ad-eq-rings.jpg', feedback: 'adam-images/ad-sec-cardio.jpg', previewcoach: 'adam-images/ad-cat-tactical.jpg', personal: 'adam-images/ad-sec-warmup.jpg', preview: 'adam-images/ad-sp-walking.jpg' };
 
 export function renderCoachTiles() {
   const box = document.getElementById('coach-tiles');
@@ -227,6 +227,8 @@ export function renderCoachTiles() {
     cell.addEventListener('click', function () {
       if (origin) { origin.click(); return; }
       if (tile.action === 'openFeedback') { window.open('https://docs.google.com/forms/d/e/1FAIpQLSd3stkXiUZxdfU2vY5c3N9uGk5nHiArkjec5mNKBgAu4oYL7w/viewform', '_blank', 'noopener'); return; }
+      if (tile.action === 'openClasses') { openClassesTab(); return; }
+      if (tile.action === 'openLibrary') { openLibraryTab(); return; }
       if (tile.action === 'openBoard') { import('../adam-plus.js?v=39').then(function (m) { m.open('board'); }).catch(function (e) { if (window.console) console.error(e); }); return; }
       if (tile.action === 'startClientPreview') { startClientPreview(); return; }
       if (tile.action === 'startPersonalClient') { startPersonalClient(); return; }

@@ -7,7 +7,7 @@ import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.
 import { getDoc } from './db-read.js?v=1';
 import { glyph, glyphKey, CHAL_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
-import { CHAL_TEMPLATES } from './lists.js?v=3';
+import { CHAL_TEMPLATES } from './lists.js?v=4';
 
 let setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang;
 
