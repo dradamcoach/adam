@@ -630,3 +630,15 @@ body .fd-overlay .fd-cta { bottom: var(--appbar-space, 0px); }
 .ap-menurow { min-height: 68px; }
 .ap-menurow .ap-th { width: 52px; height: 52px; }
 .ap-menurow em { color: #8b9496; font-size: 16px; }
+
+/* تأهيلي (186) */
+.ap-areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+.ap-areas button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-areas img { width: 100%; aspect-ratio: 1.06; object-fit: cover; object-position: center top; border-radius: 12px; border: 2px solid transparent; }
+.ap-areas span { font-size: 11px; font-weight: 700; }
+.ap-areas .on img { border-color: #d9fe4e; }
+.ap-areas .on span { color: #d9fe4e; }
+.ap-scale { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.ap-scale button { width: 32px; height: 32px; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 999px; background: #0f1213; border: 1px solid #202527; box-shadow: none; color: #f3f5f4; font-family: inherit; font-size: 12.5px; font-weight: 700; }
+.ap-scale button.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0d0e; }
+.ap-flags { margin: 0 0 8px; text-align: start; font-size: 12.5px; }

@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -2463,23 +2463,23 @@ function painCharts(list) {
 }
 function viewRehab(body) {
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
-  let h = '<div class="ap-sec"><b>' + esc(L('تقييم سريع للألم', 'Quick pain check')) + '</b></div><div class="ap-card ap-form">';
-  h += '<div class="ap-q"><b>' + esc(L('أين الألم؟', 'Where does it hurt?')) + '</b>' + chips(INJURY_AREAS.map((a) => [a[0], L(a[1], a[2])]), d.area, 'ra') + '</div>';
-  if (REHAB_AREA_PHOTOS.has(d.area)) h += '<img class="ap-rarea" src="media-rehab/area-' + d.area + '.jpg" alt="" loading="lazy" style="display:block;width:100%;max-width:360px;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin:8px auto 4px;background:#0d1215">';
-  h += '<div class="ap-q"><b>' + esc(L('شدة الألم الآن (0 إلى 10): ', 'Pain level now (0 to 10): ')) + '<span id="ap-pv">' + d.level + '</span></b><input type="range" id="ap-pl" min="0" max="10" value="' + d.level + '"></div>';
-  h += '<div class="ap-q"><b>' + esc(L('بدأ من متى؟', 'Since when?')) + '</b>' + chips([['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]], d.since, 'rs') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('هل يحدث شيء من هذه؟', 'Any of these?')) + '</b>' + REHAB_FLAGS.map((f) => '<label class="ap-task"><input type="checkbox" data-flag="' + f[0] + '"' + (d.flags[f[0]] ? ' checked' : '') + '><span>' + esc(L(f[1], f[2])) + '</span></label>').join('') + '</div>';
-  h += '<button type="button" class="ap-btn" id="ap-rsave">' + esc(L('سجّل واعرض التوصية', 'Save and see advice')) + '</button></div>';
+  let h = '<div class="ap-guide"><h2>' + esc(L('تأهيلي', 'My rehab')) + '</h2><p>' + esc(L('تقييم سريع للألم.', 'A quick pain check.')) + '</p></div>';
+  h += '<div class="ap-areas" role="group" aria-label="' + esc(L('أين الألم؟', 'Where does it hurt?')) + '">' + INJURY_AREAS.map((a) => '<button type="button" data-ra="' + a[0] + '" class="' + (d.area === a[0] ? 'on' : '') + '" aria-pressed="' + (d.area === a[0]) + '"><img src="media-rehab/area-' + a[0] + '.jpg" alt="" loading="lazy"><span>' + esc(L(a[1], a[2])) + '</span></button>').join('') + '</div>';
+  h += '<b class="bc-h">' + esc(L('شدة الألم الآن (0 إلى 10)', 'Pain level now (0 to 10)')) + '</b><div class="ap-scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => '<button type="button" data-lv="' + n + '" class="' + (d.level === n ? 'on' : '') + '" aria-pressed="' + (d.level === n) + '">' + n + '</button>').join('') + '</div>';
+  h += '<b class="bc-h">' + esc(L('بدأ منذ', 'Since')) + '</b><div class="abd-chips">' + [['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]].map((i) => '<button type="button" data-rs="' + i[0] + '" class="' + (d.since === i[0] ? 'on' : '') + '">' + esc(i[1]) + '</button>').join('') + '</div>';
+  h += '<b class="bc-h">' + esc(L('هل يحدث شيء من هذه؟', 'Any of these?')) + '</b><div class="ap-flags">' + REHAB_FLAGS.map((f) => '<label class="ap-task"><input type="checkbox" data-flag="' + f[0] + '"' + (d.flags[f[0]] ? ' checked' : '') + '><span>' + esc(L(f[1], f[2])) + '</span></label>').join('') + '</div>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-rsave">' + esc(L('سجّل واعرض التوصية', 'Save and see advice')) + '</button></div>';
   if (sub.rres) h += sub.rres;
   h += painCharts(plus.pain || []);
   const hist = (plus.pain || []).slice(-8);
   if (hist.length) h += '<div class="ap-sec"><b>' + esc(L('سجل الألم', 'Pain history')) + '</b></div><div class="ap-card">' + hist.slice().reverse().map((x) => { const a = INJURY_AREAS.find((i) => i[0] === x.area); return '<div class="ap-food"><span>' + esc(x.d + ' · ' + (a ? L(a[1], a[2]) : '')) + '</span><em>' + x.level + '/10</em></div>'; }).join('') + '</div>';
   h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-rconsult">' + esc(L('تحدّث مع متخصص التأهيل (مجانًا)', 'Talk to a rehab specialist (free)')) + '</button></div><div class="ap-note">' + esc(pick(JOURNEYS.find((j) => j.id === 'rehab_knee').note)) + '</div>';
   body.innerHTML = h;
-  const re = () => viewRehab(body);
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
+  const re = () => { const top = body.scrollTop; viewRehab(body); body.scrollTop = top; };
+  $$('[data-lv]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { level: Number(b.dataset.lv) }); sub.rres = ''; re(); }));
   $$('[data-ra]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { area: b.dataset.ra }); sub.rres = ''; re(); }));
   $$('[data-rs]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { since: b.dataset.rs }); sub.rres = ''; re(); }));
-  $('#ap-pl', body).addEventListener('input', (e) => { $('#ap-pv', body).textContent = e.target.value; });
   $('#ap-rconsult', body).addEventListener('click', () => consult(L('ألم في ', 'pain in ') + ((INJURY_AREAS.find((a) => a[0] === d.area) || [0, '', ''])[lang() === 'en' ? 2 : 1] || '')));
   $('#ap-rsave', body).addEventListener('click', () => {
     const cur = Object.assign({}, d, gather(body, d));
@@ -2493,7 +2493,7 @@ function viewRehab(body) {
     $$('[data-rc]', body).forEach((b) => b.addEventListener('click', () => consult(L('ألم في ', 'pain in ') + ((INJURY_AREAS.find((a) => a[0] === cur.area) || [0, '', ''])[lang() === 'en' ? 2 : 1] || ''))));
   });
 }
-function gather(body, d) { const fl = {}; $$('[data-flag]', body).forEach((c) => { fl[c.dataset.flag] = c.checked; }); const l = $('#ap-pl', body); return { level: l ? Number(l.value) : d.level, flags: fl }; }
+function gather(body, d) { const fl = {}; $$('[data-flag]', body).forEach((c) => { fl[c.dataset.flag] = c.checked; }); return { level: d.level, flags: fl }; }
 
 
 /* ================================================================ المكتبة */
