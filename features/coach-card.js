@@ -611,8 +611,9 @@ async function submitPaymentRequest(plan, method, reference, noteText, messageEl
 /* شاشة الباقات بتصميم C (شاشة 118): صورة ADAM، صفوف اختيار، وزر واحد. */
 function planSex() { return document.body.dataset.adamSex === 'f' ? 'f' : 'm'; }
 
-function buildPlanRow(plan, index) {
-  const sex = planSex();
+function buildPlanRow(plan, index, both) {
+  /* المتخصص حسابه مالوش نوع: بنبدّل ذكر وأنثى */
+  const sex = both ? (index % 2 ? 'f' : 'm') : planSex();
   const thumbs = ['team', 'trial', 'knee'].map(function (k) { return 'assets/v6/ph/' + k + '-' + sex + '-s.jpg'; });
   const row = document.createElement('button');
   row.type = 'button';
@@ -675,10 +676,14 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
 
   const hero = document.createElement('figure');
   hero.className = 'sp-hero';
-  const pic = document.createElement('img');
-  pic.src = 'assets/v6/ph/' + (variant === 'trial' ? 'trial' : 'team') + '-' + planSex() + '.jpg';
-  pic.alt = '';
-  hero.appendChild(pic);
+  const both = variant === 'provider';
+  if (both) hero.classList.add('sp-hero-two');
+  (both ? ['m', 'f'] : [planSex()]).forEach(function (sex) {
+    const pic = document.createElement('img');
+    pic.src = 'assets/v6/ph/' + (variant === 'trial' ? 'trial' : 'team') + '-' + sex + '.jpg';
+    pic.alt = '';
+    hero.appendChild(pic);
+  });
   if (variant !== 'trial') {
     const cap = document.createElement('figcaption');
     const head = document.createElement('b');
@@ -695,7 +700,7 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
   list.setAttribute('role', 'radiogroup');
   let chosen = plans[0];
   const rows = plans.map(function (plan, index) {
-    const row = buildPlanRow(plan, index);
+    const row = buildPlanRow(plan, index, both);
     row.addEventListener('click', function () { chosen = plan; mark(); });
     list.appendChild(row);
     return row;

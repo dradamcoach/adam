@@ -322,3 +322,27 @@ body:not(.has-appbar) #injury-map-root .inj .inj-foot { bottom: env(safe-area-in
 #injury-map-root .inj button.inj-again { display: block; margin: 4px auto 0; padding: 8px 12px; color: var(--muted); text-decoration: underline; }
 /* سطر «تحاليلي» الصغير كان رمادي على الليموني */
 button.home-labs small { color: #23280a; }
+
+.sp-hero-two { display: flex; }
+.sp-hero-two img { width: 50%; flex: none; object-position: 50% 8%; }
+
+/* شريط المتخصص والشركة: صور ADAM زي شريط العميل (كان بيطلع دوائر فاضية) */
+#client-appbar .appbar-btn[data-role-item] .appbar-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  -webkit-mask: none !important; mask: none !important;
+  background: #0f1213 center / cover no-repeat;
+  border: 2px solid transparent; box-sizing: border-box; opacity: .7;
+}
+#client-appbar .appbar-btn[data-role-item] .appbar-icon > * { display: none; }
+#client-appbar .appbar-btn[data-role-item].on .appbar-icon { border-color: var(--adam-green); opacity: 1; }
+#client-appbar .appbar-btn[data-role-item="clients"] .appbar-icon { background-image: url("assets/v6/tabs/home-m.webp"); }
+#client-appbar .appbar-btn[data-role-item="classes"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }
+#client-appbar .appbar-btn[data-role-item="library"] .appbar-icon { background-image: url("assets/v6/tabs/training-m.webp"); }
+#client-appbar .appbar-btn[data-role-item="chat"] .appbar-icon { background-image: url("assets/v6/tabs/role-psych.webp"); }
+#client-appbar .appbar-btn[data-role-item="admin"] .appbar-icon,
+#client-appbar .appbar-btn[data-role-item="panel"] .appbar-icon { background-image: url("assets/v6/tabs/role-coach.webp"); }
+
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="nutrition"] .appbar-icon { background-image: url("assets/v6/tabs/nutrition-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="rehab"] .appbar-icon,
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="physio"] .appbar-icon { background-image: url("assets/v6/tabs/rehab-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="progress"] .appbar-icon { background-image: url("assets/v6/tabs/progress-f.webp"); }
