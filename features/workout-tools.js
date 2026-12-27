@@ -3,9 +3,10 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindWorkoutTools() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { openZones, openMap, installWatch } from './watch-screens.js?v=1';
 import { doc, getDoc, getDocFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=1';
-import { newStats, addBeat, summarise, mergeSummary } from './live-stats.js?v=1';
+import { newStats, addBeat, summarise, mergeSummary, zoneOf } from './live-stats.js?v=2';
 
 let EXERCISE_LIBRARY, auth, db, t, fill, exerciseLibName, today, todayIndex, ctabNutrition, daySessions, sessionKeyPrefix, libraryEntryById, exerciseDisplayName, goClientMode, playlistClean, clientView, clientPrefix, countDone, totalToday, updateProgress, saveProgress, exerciseSetCount, setsDoneFor, syncCardCheck, buildFocusList, focusEntry, renderFocus, openFocus, closeFocus, fxWatchFinish, showClientDay, mealName, foodDisplayName, logDay, eatenTotals, waterGoal, libMediaUrl, readLang, readCurrentProviderEmail, getClientNutrition, getAccountPauseEmail, readCoachWeek, readCurrentClient, readCurrentClientName, getLibraryData, getClientWeek, getClientDay, getSessionDay, getClientSession, readClientEmail, getClientRecord, getSetsDoneToday, getClientTraining, getClientSections, getFinishButton, getResetButton, getFocusMode, getClientWatchToday, getWATER_GOAL_DEFAULT;
 
@@ -527,7 +528,7 @@ async function openCoachDaySummary() {
   renderDaySummary(ctx);
 }
 
-export const fw = { dev: null, sum: 0, n: 0, max: 0, kcal: 0, last: 0, start: 0, bpm: 0, tick: 0, ex: {} };
+export const fw = { dev: null, sum: 0, n: 0, max: 0, kcal: 0, last: 0, start: 0, bpm: 0, tick: 0, ex: {}, z: [0, 0, 0, 0, 0], line: [] };
 
 function fwProfile() {
   const r = getClientRecord() || {};
@@ -544,10 +545,10 @@ function fwKcalPerMin(hr) {
   return Math.max(0, v);
 }
 
+function fwMax() { return 220 - fwProfile().age; }
+
 function fwZone(hr) {
-  const max = 220 - fwProfile().age;
-  const pct = hr / max;
-  return pct < 0.6 ? 1 : pct < 0.7 ? 2 : pct < 0.8 ? 3 : pct < 0.9 ? 4 : 5;
+  return zoneOf(hr, fwMax());
 }
 
 /* ملخص الاتصال الحالي: الإجمالي ومعه كل تمرين */
@@ -559,6 +560,7 @@ export function fwSummary() {
     kcal: Math.round(fw.kcal),
     sec: Math.round((Date.now() - fw.start) / 1000),
     n: fw.n,
+    z: fw.z.map(Math.round),
     ex: Object.keys(fw.ex).map(function (key) {
       return Object.assign({ key: key, name: fw.ex[key].name }, summarise(fw.ex[key].stats));
     })
@@ -616,14 +618,24 @@ function fwOnData(event) {
   const now = Date.now();
   const dt = fw.last ? Math.min(5, (now - fw.last) / 1000) : 0;
   const perMin = fwKcalPerMin(hr);
+  const zone = fwZone(hr);
+  fw.bpm = hr;
+  window.dispatchEvent(new CustomEvent('adam:hr', { detail: { hr: hr, zone: zone, kcalPerMin: perMin, dt: dt } }));
+  /* أثناء الجري أو المشي أو الدراجة يُحسب النبض للنشاط الخارجي لا للتمرين */
+  if (window.adamWatch && window.adamWatch.outdoor) { fw.last = now; return; }
+  fw.z[zone - 1] += dt;
   fw.kcal += perMin * dt / 60;
   fw.last = now;
   fw.bpm = hr; fw.sum += hr; fw.n += 1; fw.max = Math.max(fw.max, hr);
   const current = fwCurrentExercise();
+  /* نقطة كل 5 ثوانٍ لخط النبض في خريطة الحصة */
+  const tail = fw.line[fw.line.length - 1];
+  if (!tail || now - tail.t >= 5000) fw.line.push({ t: now, hr: hr, name: current ? current.name : '' });
+  if (fw.line.length > 1500) fw.line.shift();
   if (current) {
     const slot = fw.ex[current.key] || (fw.ex[current.key] = { name: current.name, stats: newStats() });
     slot.name = current.name;
-    addBeat(slot.stats, hr, dt, perMin);
+    addBeat(slot.stats, hr, dt, perMin, zone);
   }
   fwPaint();
 }
@@ -656,7 +668,7 @@ async function fwConnect() {
 export function fwReset() {
   try { if (fw.dev && fw.dev.gatt && fw.dev.gatt.connected) fw.dev.gatt.disconnect(); } catch (e) {}
   clearInterval(fw.tick);
-  fw.dev = null; fw.sum = 0; fw.n = 0; fw.max = 0; fw.kcal = 0; fw.last = 0; fw.start = 0; fw.bpm = 0; fw.tick = 0; fw.ex = {};
+  fw.dev = null; fw.sum = 0; fw.n = 0; fw.max = 0; fw.kcal = 0; fw.last = 0; fw.start = 0; fw.bpm = 0; fw.tick = 0; fw.ex = {}; fw.z = [0, 0, 0, 0, 0]; fw.line = [];
 }
 
 function fwWire() {
@@ -670,7 +682,20 @@ function fwWire() {
     }
   });
   q('fw-connect').addEventListener('click', fwConnect);
-  q('fw-save').addEventListener('click', function () { fxWatchFinish(true); });
+  installWatch({
+    connect: fwConnect,
+    connected: function () { return !!(fw.dev && fw.dev.gatt && fw.dev.gatt.connected); },
+    maxHr: fwMax,
+    bpm: function () { return fw.dev && fw.dev.gatt && fw.dev.gatt.connected ? fw.bpm : 0; }
+  });
+  q('fw-zones-btn').addEventListener('click', function () { openZones((fwDay() || {}).z, fw.bpm, fwMax()); });
+  q('fw-map-btn').addEventListener('click', function () { openMap(fwDay(), fw.line); });
+  q('fw-save').addEventListener('click', function () {
+    const day = fwDay();
+    const line = fw.line.slice();
+    fxWatchFinish(true);
+    if (day && day.sec) openMap(day, line);
+  });
 }
 
 export function runWorkoutTools2() {

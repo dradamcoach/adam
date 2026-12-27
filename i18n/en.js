@@ -252,6 +252,8 @@ export const EN = {
     fw_live_day: 'kcal this workout',
     fw_est: 'Calories are estimated from heart rate, weight and age',
     fw_unit: 'BPM',
+    fw_zones_btn: 'Heart zones',
+    fw_map_btn: 'Workout map',
     fw_zone: 'Zone {z}',
 
     fx_min: 'Minimise',
