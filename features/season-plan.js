@@ -1148,7 +1148,7 @@ export function planGroupSummary(s, letter) {
   const ar = readLang() === 'ar';
   const parts = [planGroupType(g)[readLang()]];
   if (g.rounds) parts.push(g.rounds + (ar ? ' لفّات' : ' rounds'));
-  if (g.work) parts.push((ar ? 'شغل ' : 'work ') + g.work);
+  if (g.work) parts.push((ar ? 'عمل ' : 'work ') + g.work);
   if (g.transition) parts.push((ar ? 'انتقال ' : 'move ') + g.transition);
   if (g.rest) parts.push((ar ? 'راحة بين الجولات ' : 'rest ') + g.rest);
   return letter + ' · ' + parts.join(' · ');
@@ -1174,7 +1174,7 @@ export function planGroupsEditor(s, key) {
       rs.appendChild(planInput(g.rest, function (v) { g.rest = v; }, { ph: '90s' }));
       grid.append(tl, rl, rs);
       if (g.type === 'circuit' || g.type === 'stations') {
-        const wl = planEl('label', 'plan-field', ar ? 'زمن الشغل في المحطة' : 'Work time per station');
+        const wl = planEl('label', 'plan-field', ar ? 'زمن العمل في المحطة' : 'Work time per station');
         wl.appendChild(planInput(g.work, function (v) { g.work = v; }, { ph: '40s' }));
         const tr = planEl('label', 'plan-field', ar ? 'زمن الانتقال' : 'Transition');
         tr.appendChild(planInput(g.transition, function (v) { g.transition = v; }, { ph: '20s' }));
