@@ -56,6 +56,10 @@ function renderMedRedFlags() {
     item.textContent = flag[readLang()] || flag.ar;
     getMedRedFlagsList().appendChild(item);
   });
+  const call = document.createElement('li');
+  call.className = 'med-123';
+  call.textContent = t('med_call_123');
+  getMedRedFlagsList().appendChild(call);
 }
 
 function renderMedCategoryChips() {
@@ -207,10 +211,37 @@ function renderMedLibraryList() {
   }
   items.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
 
+  getMedLibraryScreen().classList.toggle('med-client', !author);
+  getMedLibraryList().classList.toggle('med-grid', !author);
+  closeMedArticle();
+
   if (!items.length) {
     const empty = document.createElement('li');
     empty.textContent = t('no_med_articles');
     getMedLibraryList().appendChild(empty);
+    return;
+  }
+
+  /* العميل: شبكة بطاقات بالصور، وكل مقال يفتح في صفحة (شاشة 260) */
+  if (!author) {
+    items.forEach(function (item) {
+      const li = document.createElement('li');
+      li.className = 'med-tile';
+      li.setAttribute('data-id', item.id || '');
+      const b = document.createElement('button');
+      b.type = 'button';
+      const img = document.createElement('img');
+      img.src = medCover(item);
+      img.alt = '';
+      img.loading = 'lazy';
+      const name = document.createElement('b');
+      name.textContent = medItemTitle(item);
+      b.appendChild(img);
+      b.appendChild(name);
+      b.addEventListener('click', function () { openMedArticle(item); });
+      li.appendChild(b);
+      getMedLibraryList().appendChild(li);
+    });
     return;
   }
 
@@ -301,6 +332,84 @@ function renderMedLibraryList() {
   });
 }
 
+function medSex() { return document.body.dataset.adamSex === 'f' ? 'f' : 'm'; }
+
+const MED_COVERS = { condition: 'back', imaging: 'knee', medication: 'sugar', supplement: 'sugar', protocol: 'walk', education: 'bp' };
+
+function medCover(item) {
+  return item.image || ('assets/c/med-' + (MED_COVERS[item.category] || 'bp') + '-' + medSex() + '.webp');
+}
+
+/* علامات توقف التمرين العامة (شاشة 262) */
+const MED_STOPS = [
+  ['dizzy', 'med_stop_dizzy'], ['chest', 'med_stop_chest'], ['headache', 'med_stop_headache'], ['blur', 'med_stop_blur']
+];
+
+function closeMedArticle() {
+  const box = document.getElementById('med-article');
+  if (box) box.remove();
+  getMedLibraryScreen().classList.remove('med-reading');
+}
+
+function openMedArticle(item) {
+  closeMedArticle();
+  const box = document.createElement('div');
+  box.id = 'med-article';
+  const h = document.createElement('h2');
+  h.textContent = medItemTitle(item);
+  const sub = document.createElement('p');
+  sub.className = 'med-sub';
+  const words = String(medItemBody(item)).split(/\s+/).length;
+  const mins = Math.max(1, Math.round(words / 180));
+  sub.textContent = mins < 3 ? t(mins === 1 ? 'med_read_one' : 'med_read_two') : fill('med_read_time', { n: mins });
+  const hero = document.createElement('img');
+  hero.className = 'med-hero';
+  hero.src = item.image || ('assets/c/med-walk-' + medSex() + '.webp');
+  hero.alt = '';
+  if (item.image) {
+    hero.addEventListener('click', function () {
+      getLightboxTitle().textContent = medItemTitle(item);
+      getLightboxImages().innerHTML = '';
+      addShot(item.image, '');
+      getLightbox().classList.remove('hidden');
+    });
+  }
+  const body = document.createElement('p');
+  body.className = 'med-text';
+  body.textContent = medItemBody(item);
+  const by = document.createElement('p');
+  by.className = 'med-by';
+  setSpecialtyLabel(by, providerSpecialties(item), item.authorName || '');
+  const stopH = document.createElement('h3');
+  stopH.textContent = t(medSex() === 'f' && readLang() === 'ar' ? 'med_stop_title_f' : 'med_stop_title');
+  const stops = document.createElement('div');
+  stops.className = 'med-stops';
+  MED_STOPS.forEach(function (s) {
+    const f = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = 'assets/c/med-stop-' + s[0] + '-' + medSex() + '.webp';
+    img.alt = '';
+    const cap = document.createElement('figcaption');
+    cap.textContent = t(s[1]);
+    f.appendChild(img);
+    f.appendChild(cap);
+    stops.appendChild(f);
+  });
+  const ask = document.createElement('button');
+  ask.type = 'button';
+  ask.className = 'med-ask';
+  ask.textContent = t(medSex() === 'f' && readLang() === 'ar' ? 'med_ask_doctor_f' : 'med_ask_doctor');
+  ask.addEventListener('click', function () {
+    closeMedArticle();
+    const team = document.getElementById('view-team-btn');
+    if (team) team.click();
+  });
+  [h, sub, hero, body, by, stopH, stops, ask].forEach(function (el) { box.appendChild(el); });
+  getMedLibraryScreen().appendChild(box);
+  getMedLibraryScreen().classList.add('med-reading');
+  window.scrollTo(0, 0);
+}
+
 export async function loadMedLibrary() {
   getMedAuthorBox().classList.toggle('hidden', !isMedicalAuthor());
   if (isMedicalAuthor()) {
@@ -357,6 +466,13 @@ window.__adamMed = {
     }
   }
 };
+document.getElementById('med-library-back-btn').addEventListener('click', function (e) {
+  if (document.getElementById('med-article')) {
+    e.stopImmediatePropagation();
+    closeMedArticle();
+    return;
+  }
+}, true);
 document.getElementById('med-library-back-btn').addEventListener('click', function () {
   showScreen(medLibraryReturnScreen || clientScreen);
 });
