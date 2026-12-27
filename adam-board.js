@@ -11,13 +11,16 @@ export function createBoard(k) {
   // ar/en: الاسم، w×h: أبعاد صورة الملعب من فوق (طولي)
   const COURTS = [
     { id: 'football', ar: 'ملعب كرة القدم', en: 'Football pitch', card: 'football-3d', w: 988, h: 1500, ball: true, gk: true },
-    { id: 'basketball', ar: 'ملعب كرة السلة', en: 'Basketball court', card: 'basketball-top', w: 869, h: 1500, ball: true },
+    { id: 'basketball', ar: 'ملعب كرة السلة', en: 'Basketball court', card: 'basketball-3d', w: 869, h: 1500, ball: true },
+    { id: 'handball', ar: 'ملعب كرة اليد', en: 'Handball court', card: 'handball-3d', w: 800, h: 1500, ball: true, gk: true },
     { id: 'volleyball', ar: 'ملعب الكرة الطائرة', en: 'Volleyball court', card: 'volleyball-3d', w: 819, h: 1500, ball: true },
+    { id: 'padel', ar: 'ملعب البادل', en: 'Padel court', card: 'padel-3d', w: 850, h: 1500, ball: true },
     { id: 'tennis', ar: 'ملعب التنس', en: 'Tennis court', card: 'tennis-3d', w: 767, h: 1500, ball: true },
     { id: 'badminton', ar: 'ملعب الريشة الطائرة', en: 'Badminton court', card: 'badminton-3d', w: 759, h: 1500, ball: true, ballAr: 'ريشة', ballEn: 'Shuttle' },
     { id: 'squash', ar: 'ملعب الإسكواش', en: 'Squash court', card: 'squash-3d', w: 1032, h: 1500, ball: true },
     { id: 'boxing', ar: 'حلبة الملاكمة', en: 'Boxing ring', card: 'boxing-3d', w: 1500, h: 1500, who: ['ملاكم', 'Boxer'] },
     { id: 'pool', ar: 'حمام السباحة', en: 'Swimming pool', card: 'pool-3d', w: 819, h: 1500, who: ['سباح', 'Swimmer'] },
+    { id: 'track', ar: 'مضمار الجري', en: 'Running track', card: 'track-3d', w: 800, h: 1500, who: ['عدّاء', 'Runner'] },
     { id: 'training', ar: 'مساحة تدريب', en: 'Training area', card: 'training-3d', w: 1000, h: 1300, ball: true, plain: true }
   ];
   const byId = (id) => COURTS.find((x) => x.id === id);
@@ -259,7 +262,7 @@ export function createBoard(k) {
     h += '<div class="ap-card" id="abd-drillbox"' + (B.tool === 'drill' ? '' : ' hidden') + '><label>' + esc(L('اسم التمرين للمحطة', 'Drill for this station')) + '<input id="abd-drill" type="text" maxlength="40" value="' + esc(B.drill) + '" placeholder="' + esc(L('مثلًا: مراوغة بين الأقماع', 'e.g. dribbling through cones')) + '"></label><p class="ap-note">' + esc(L('اكتب التمرين ثم المس مكان المحطة على الملعب.', 'Type the drill, then tap where the station goes.')) + '</p></div>';
     h += '<div class="abd-stage"><canvas id="abd-cv" role="img" aria-label="' + esc(nameOf(court)) + '"></canvas><div class="abd-bar">' + chips([['move', L('تحريك', 'Move')], ['arrow', L('حركة', 'Run')], ['dash', L('تمريرة', 'Pass')], ['free', L('خط حر', 'Free line')], ['erase', L('مسح', 'Erase')]]) + '<button type="button" id="abd-fundo">' + esc(L('تراجع', 'Undo')) + '</button><button type="button" id="abd-exit">' + esc(L('إنهاء الشرح', 'Close')) + '</button></div></div>';
     h += '<div class="ap-actions"><button type="button" class="ap-btn" id="abd-full">' + esc(L('وضع الشرح (ملء الشاشة)', 'Explain (full screen)')) + '</button></div>';
-    h += '<div class="ap-chips">' + (court.gk ? Object.keys(FORM).map((f) => '<button type="button" data-bf="' + f + '"><bdi dir="ltr">' + f + '</bdi></button>').join('') : '') + '<button type="button" id="abd-undo">' + esc(L('تراجع', 'Undo')) + '</button><button type="button" id="abd-clr">' + esc(L('امسح الكل', 'Clear all')) + '</button></div>';
+    h += '<div class="ap-chips">' + (court.id === 'football' ? Object.keys(FORM).map((f) => '<button type="button" data-bf="' + f + '"><bdi dir="ltr">' + f + '</bdi></button>').join('') : '') + '<button type="button" id="abd-undo">' + esc(L('تراجع', 'Undo')) + '</button><button type="button" id="abd-clr">' + esc(L('امسح الكل', 'Clear all')) + '</button></div>';
     h += '<div id="abd-stations"></div>';
     h += '<div class="ap-card"><label>' + esc(L('اسم التمرين أو الخطة', 'Drill or play name')) + '<input id="abd-bn" type="text" maxlength="40" value="' + esc(B.name) + '"></label><div class="ap-actions"><button type="button" class="ap-btn" id="abd-bs">' + esc(L('احفظ', 'Save')) + '</button><button type="button" class="ap-btn ghost" id="abd-be">' + esc(L('صدّر صورة', 'Export image')) + '</button></div></div>';
     body.innerHTML = h;

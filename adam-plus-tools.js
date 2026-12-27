@@ -1,7 +1,7 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
 import { detectEnabled, setDetect } from './features/activity-detect.js?v=2';
-import { createBoard } from './adam-board.js?v=1';
+import { createBoard } from './adam-board.js?v=2';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
