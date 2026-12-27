@@ -6,7 +6,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initLoad().
  */
 import { logList, loadStats, followUp, sessionLoad, stamp } from './load-math.js?v=1';
-import { offlineBox } from './offline.js?v=3';
+import { offlineBox } from './offline.js?v=4';
 import { recoveryCard } from './recovery.js?v=1';
 
 let ctx; /* { getLang, save(email, patch), removeKey(), ownEmail() } */

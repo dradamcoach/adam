@@ -9,6 +9,8 @@
 import { persistentLocalCache, persistentMultipleTabManager, clearIndexedDbPersistence, terminate, doc, getDoc, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
+import { stateScreen, stateText, stateRow, stateEl } from './state-screens.js?v=1';
+
 const KEY = 'adam.offline';        /* قيمته uid صاحب النسخة */
 const PURGE = 'adam.offline.purge'; /* مسح لسه ما اكتملش */
 const ASKED = 'adam.offline.asked'; /* كارت العرض اتقفل */
@@ -133,8 +135,38 @@ function offlineText() {
     : L('أنت الآن بدون إنترنت. ما تسجله قد يضيع إن أغلقت البرنامج قبل عودة الاتصال.', 'You are offline. What you log may be lost if you close the app before reconnecting.');
 }
 
-function onOffline() { showBar(offlineText()); }
+/* شاشة «لا يوجد إنترنت» (246): تُفتح من شريط التنبيه */
+function openOfflineScreen() {
+  const rows = [];
+  const head = stateEl('b', 'st-lead', stateText('التسجيل بدون إنترنت', 'التسجيل بدون إنترنت', 'Saving without internet'));
+  const chips = stateEl('div', 'st-chips');
+  [[true, stateText('مفعّل', 'مفعّل', 'On')], [false, stateText('متوقف', 'متوقف', 'Off')]].forEach(function (c) {
+    const b = stateEl('button', offlineEnabled() === c[0] ? 'on' : '', c[1]);
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      if (offlineEnabled() === c[0]) return;
+      if (offline()) { s.msg.textContent = L('اتصل بالإنترنت أولًا.', 'Connect to the internet first.'); return; }
+      setOffline(c[0]);
+    });
+    chips.appendChild(b);
+  });
+  rows.push(head, chips, stateEl('p', 'st-text', stateText('بياناتك صحية، فلا نحفظ نسخة على الجهاز إلا إذا اخترت.', 'بياناتك صحية، فلا نحفظ نسخة على الجهاز إلا إذا اخترت.', 'Your data is health data, so no copy is kept on this device unless you choose it.')));
+  if (pending > 0) rows.push(stateRow(stateText('ما سجلته', 'ما سجلتِه', 'What you logged'), stateText('في انتظار الرفع', 'في انتظار الرفع', 'Waiting to upload')));
+  const s = stateScreen({
+    id: 'offline-screen', pic: 'offline', body: rows,
+    title: stateText('لا يوجد إنترنت', 'لا يوجد إنترنت', 'No internet'),
+    sub: stateText('يمكنك أن تسجل تمرينك، ونرفعه حين يعود الاتصال.', 'يمكنك أن تسجلي تمرينك، ونرفعه حين يعود الاتصال.', 'You can log your training; it uploads when the connection returns.'),
+    buttons: [{ id: 'offline-train', label: stateText('افتح تمرين اليوم', 'افتح تمرين اليوم', 'Open today’s training'), onClick: function () { s.close(); const tab = document.getElementById('ctab-training'); if (tab) tab.click(); window.scrollTo(0, 0); } }]
+  });
+}
+function onOffline() {
+  showBar(offlineText());
+  if (bar) { bar.style.cursor = 'pointer'; bar.onclick = openOfflineScreen; }
+}
 function onOnline() {
+  if (bar) { bar.style.cursor = ''; bar.onclick = null; }
+  const scr = document.getElementById('offline-screen');
+  if (scr) scr.remove();
   if (!dbRef || !offlineEnabled()) { showBar(L('عاد الاتصال.', 'Back online.'), 3000); return; }
   showBar(L('عاد الاتصال، يجري رفع ما سجلته…', 'Back online, uploading what you logged…'));
   waitForPendingWrites(dbRef).then(function () { showBar(L('تم رفع كل ما سجلته.', 'Everything you logged is uploaded.'), 4000); }).catch(function () { bar.hidden = true; });

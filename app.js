@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=30';
-import { EN } from './i18n/en.js?v=25';
+import { AR } from './i18n/ar.js?v=31';
+import { EN } from './i18n/en.js?v=26';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -63,10 +63,10 @@ import { initRestTimer, sayCue, startRestTimer, stopRestTimer } from './features
 import { dropUndefined, dateStamp, todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, MAX_DAY_SESSIONS, normalizeTplTag, normalizeSession, emptyWeek, normalizeWeek, dayCount, emptyRehab, normalizeRehab, lastDates, daysAgo, adherenceFor, blankMeals, normalizeNutritionDay, emptyNutrition, normalizeNutrition, itemMacros, mealTotals, dayTotals, nutritionDayCount, nutritionHasContent, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, splitStoredPhone, blankHealth, PH_MANUAL, physioBlank, phNum, phClip, normalizePhysio, planFromTemplate, planEmpty, planNewWeek, planWeeksFlat, planAddDays, planLocate, planNormalizeGroups, planToTemplate } from './features/shapes.js?v=1';
 import { BODY_PARTS, ADMIN_TAB_SHORT, COACH_TILES, EXERCISE_IMAGE_ALIASES, APPBAR_ITEMS, CLIENT_TILES, TEMPLATE_LIB_ALIAS, SQ_TEST_TEMPLATES, BW_MUSCLES, BW_SPORTS, BW_TOOLS, ENG_LEVELS, ENG_BADGES, CHAL_TEMPLATES, REWARD_SEEDS } from './features/lists.js?v=4';
 import { SECTION_ICON_SVG_PATHS, MEAL_ICON_SVG_PATHS, SPORT_GROUP_STYLE, ADMIN_SECTION_ICONS, CATEGORY_ICON_PATHS, UI_ICONS, ONB_ART, ringArcMarkup, specBackdrop, teamFigureSvg, bodyTypeArt, SOURCE_ICONS, starIconSvg, starPickerMarkup, ENG_RINGS, engRingsSvg } from './features/art.js?v=4';
-import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } from './features/load.js?v=4';
-import { offlineCacheSettings, initOffline, track, preferLocalWrite, confirmSignOut } from './features/offline.js?v=3';
+import { initLoad, showLoad, loadAskBox, mirrorSquadLog, followUp, followUpEl } from './features/load.js?v=5';
+import { offlineCacheSettings, initOffline, track, preferLocalWrite, confirmSignOut } from './features/offline.js?v=4';
 import { initMyLibrary, fillMyLibSelects, libCacheGet, libCacheSet, libCacheDrop, renderMyLib } from './features/my-library.js?v=2';
-import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=1';
+import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=2';
 import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=5';
 import { initClientPrint, openClientPrint } from './features/client-print.js?v=1';
 import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=3';
@@ -80,7 +80,7 @@ import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoa
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
 import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=5';
 import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=1';
-import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=4';
+import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=5';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=3';
 import { initShareCard, engShare } from './features/share-card.js?v=6';
@@ -88,13 +88,13 @@ import { initRewardsAdmin, loadRewardsAdmin } from './features/rewards-admin.js?
 import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=2';
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
 import { createPrivateData } from './features/private-data.js?v=1';
-import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=4';
+import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=5';
 import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=20';
 import { bindMediaPreview, runMediaPreview, addShot, openPreview, thumbSrc, libraryEntryById, exerciseDisplayName, coachExerciseItem } from './features/media-preview.js?v=1';
 import { bindCoachProgram, runCoachProgram1, runCoachProgram2, runCoachProgram3, runCoachProgram4, runCoachProgram5, runCoachProgram6, runCoachProgram7, fillCoachMuscleSelect, trainingPanel, rehabPanel, injuriesPanel, tabRehab, tabInjuries, tabConsult, consultNoteDocId, consultDateText, consultRequestCard, renderCoachConsultRequests, refreshConsultBadge, loadCoachConsultNotes, applyCoachScopeTabs, dialRadius, renderDial, coachDialCounts, saveCurrentDay, clientScheduleForDay, scheduleSessionText, fillSectionPicker, showCoachDay, docTooBig, rehabBodyPart, rehabInjury, rehabAbout, rehabCurrent, rehabPhases, templatePick, fillTemplatePicker, updateTemplatePhotoPreview, applyTemplate, fillBodyParts, readRehabFields, fillPhasePickers } from './features/coach-program.js?v=6';
 import { bindTemplates, runTemplates1, runTemplates2, runTemplates3, runTemplates4, runTemplates5, runTemplates6, runTemplates7, rehabPhotosLoad, renderRehabPhotos, addToTarget, sportTemplatePick, templateSectionsForSport, myTemplateMessage, deleteMyTemplateBtn, templateTitle, isMyTemplate, templateById, fillSportTemplatePicker, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, remoteLibraryId, readRemoteLibraryCache, writeRemoteLibraryCache } from './features/templates.js?v=2';
 import { bindCatalog, runCatalog1, runCatalog2, runCatalog3, runCatalog4, runCatalog5, runCatalog6, UNIFIED_LIBRARY_URL, unifiedToLib, buildUnifiedIdMap, loadCautionIndex, linkUnifiedRehab, applyUnifiedCautions, loadLibrary, sportGroupPhotoUrl, sportPhotoUrl, photoTag, adamImgEl, renderMuscleStrip, renderEquipStrip, categoryIconSvg, resetLibPage, renderLibrary, renderMoreBtn, compressImage, clientRehabPanel, clientHomePanel, homeTiles, ctabConsult, ensureClientBackBars, startCoachPreview } from './features/catalog.js?v=5';
-import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=19';
+import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=20';
 import { bindSquads, runSquads1, runSquads2, squadsCache, sqScreen, sqIsCoach, sqRole, sqIsLead, sqCanEdit, sqMe, sqSeasonNow, sqSessionsFor, sqTemplateItems, sqPhaseName, sqLoadStats, sqLoadTalk, sqLoadLogs, sqLoadReadiness, sqMigrateReadiness, SQ_ABSENCE, sqAbsenceName, sqAttendanceTotals, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqTestBoard, sqSaveTestsData, sqRulerEl, sqBuildTestsDoc, renderSquadToday, renderSquadBoard, renderSquadSeasonEditor, sqLeadAndStaff, sqPostTalk, sqDecide, renderSquadStaff, renderSquadMe, renderSquadHome, playlistClean, playlistFill, renderFirst4, renderPushCompatHome, renderSquadsList } from './features/squads.js?v=7';
 import { bindClientHome, runClientHome1, runClientHome2, runClientHome3, runClientHome4, fillClientConsultProviders, loadClientConsult, touchClientActivity, paintPreviewBar, demoExercise, refreshClientConsultBadge, clientDialDescribe, clientPrefix, sessionIsDone, wholeDayDone, firstOpenSession, countDone, totalToday, updateProgress, actualSummaryText, defaultActualSets, liftKey, rememberLift, lastLiftLine, saveActualSets, sectionTint, exerciseFallbackArt, exerciseSetCount, daySetCount, dayMinutes, weekDates, setsDoneFor, renderBeads, renderSessStats, appendOwnBuilder, appendOwnWorkout, ensureOwnLinks, bw, bwDayFromPlan, openBuildWorkout, clientStateCard, syncCardCheck, clientExerciseCard, buildFocusList, focusEntry, renderFocusLogBox, syncFocusToList, closeFocus, sessionClockAt, sessionClockResume, sessionClockStart, sessionClockClear } from './features/client-home.js?v=6';
 import { bindWorkoutTools, runWorkoutTools1, runWorkoutTools2, runWorkoutTools3, fx, fxToast, MINI_KEY, fxMiniSave, fxMiniForget, fxHideMini, fxMiniSync, fxPaintMini, fxOnSet, fxAfterRender, fxStopAll, fw, fwPaint, fwReset, swapsToday, setSwapToday, libEntryForExercise, swapCandidates, focusShownExercise, renderFocusAfter } from './features/workout-tools.js?v=15';
@@ -114,7 +114,7 @@ import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage,
 import { bindSubscriptions, runSubscriptions1, runSubscriptions2, runSubscriptions3, loadSubscriptionScreen, openProviderSubscriptionBtn, refreshProviderSubBanner, currentAccessLockReason, showAccessLocked, newPlanDurationSelect, adminLeadsBadge, paintAdminBadge, refreshPendingSpecsBadge, loadAdminPanel, sendWelcomeMail, newProviderPlanSpecialty, fillProviderPlanSpecialtySelect, newProviderPlanDurationSelect, loadProviderSubscriptionScreen } from './features/subscriptions.js?v=7';
 import { bindMedicalTeam, runMedicalTeam1, runMedicalTeam2, runMedicalTeam3, runMedicalTeam4, runMedicalTeam5, runMedicalTeam6, runMedicalTeam7, runMedicalTeam8, loadMedLibrary, touchProviderActivity, nameParts, providerShortName, providerInitials, providerTint, providerAvatar, renderTeamPicker, openProviderSheet, refreshHotspots, loadInjuryHistory, injuryMapSex, injuryMapHideLegacy, injuryMapSkeleton, injuryHistoryBlockRender, injuryMapAttach, openInjuryFromSquad, fetchClientInjuryReports, refreshInjuryBadge, loadCoachInjuryReports, sessionTypesForSpecialty, sessionTypeName, bookingStatusName, fetchClientBookings, loadProviderBookings, showCalcTab, fillCalcSelects, calcResultLine } from './features/medical-team.js?v=4';
 import { bindCalculators, runCalculators1, runCalculators2, runCalculators3, runCalculators4, runCalculators5, progressForClientLabel, showProgressTab, ibDateInput, paintIbDate, setIbDate, ibFile, ibFileLabel, ibList, ibSummary, ciMessage, ciList, apptDateInput, apptTimeInput, apptNoteInput, apptMessage, showWorkoutDone, renderSessionsPanel, fillCheckinSelects, ibScanCache, ibIsInlineImage, ibWriteScan, ibLoadScan, ibEntryLine, renderAppointment } from './features/calculators.js?v=3';
-import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=5';
+import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=6';
 import { bindExerciseSheets, runExerciseSheets1, runExerciseSheets2, runExerciseSheets3, runExerciseSheets4, renderTipCard, loadTipsAdmin, renderRemindBox, refreshPushSilently, sendPush, saveClientLang, LIB_GROUP_ORDER, SUBCATS, subName, normAr, libQueryTokens, libMediaUrl, exMediaUpgrade, prepLibEntry, expandIndexRow, rehabLibEntries, baseLibrary, ensureExerciseDetails, buildLibExercise, quickAddLibExercise, clientCautionKeys, libLevelText, openExerciseSheet, closeAnatomyViewer, openAnatomyViewer, templateValues, trKey, tr, modalityValueText, exerciseText, ADV_MODE_DOMAIN, ADV_QUICK, ADV_PANEL, advisorAllowed, advEl, advisorCall, advisorCheckAccess, advisorConditionKeys, advisorEntryAllowed, advisorPayload } from './features/exercise-sheets.js?v=8';
 import { bindHealthConnect, runHealthConnect1, runHealthConnect2, runHealthConnect3, advisorRender, advisorBuildExercise, scriptCall, loadProgressPhotos, heatCheck, pwFill, pwRead, providerWorkEl, WEAR_KEEP, renderWearables, stravaRefresh, engIsSelf, engDate, engShift, engWeekIdx, engBits, engHash, engDaysWord, engDaysBetween, engDayFromSource } from './features/health-connect.js?v=2';
 import { bindSocial, runSocial1, runSocial2, engCompute, engNudgeText, engLegendItems, engLevelBlock, renderEngRecap, engSheet, openEngSheet, engWeekdayName, renderEngSheet, engToast, engCelebrate, engConfetti, SOC_CHEERS, SOC_MAX_FRIENDS, socStories, socMyStories, socCheersIn, socCheersOut, socSeenStories, socMe, socPair, socShortName, socOther, socOtherName, socActive, socActiveEmails, socSeenLoad, socMakeCode, socSyncPub, socLoadStories, socLoadCheers, socMenu, socConfirmRemove, socAskReport, socCheer, socStoryOwners, socAvatar, socSheet, openSocSheet, socMiniRings, renderSocRank, renderSocAdd, openStoryComposer, provSocLoad, openStoryViewer } from './features/social.js?v=7';
@@ -1233,34 +1233,41 @@ delAccountButton.addEventListener('click', function () {
 
   const ov = document.createElement('div');
   ov.id = 'delacc-overlay';
+  ov.className = 'st-ov';
   ov.setAttribute('role', 'dialog');
   ov.setAttribute('aria-modal', 'true');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:var(--bg,#060709);display:flex;align-items:center;justify-content:center;padding:16px';
   const box = document.createElement('div');
-  box.className = 'card';
-  box.style.cssText = 'max-width:420px;width:100%;max-height:calc(100% - 8px);overflow:auto';
-  const art = document.createElement('div');
-  art.className = 'account-paused-art';
-  art.setAttribute('aria-hidden', 'true');
-  const artImg = document.createElement('img');
-  artImg.src = 'assets/landing/adam-account-deleted.webp';
-  artImg.alt = ''; artImg.width = 920; artImg.height = 920; artImg.decoding = 'async';
-  art.appendChild(artImg);
-  const h = document.createElement('h3'); h.textContent = t('delacc_title');
-  const warn = document.createElement('p'); warn.className = 'hint-text'; warn.textContent = t('delacc_warn');
-  const lbl = document.createElement('label'); lbl.className = 'field-label'; lbl.textContent = t('delacc_type') + ' ' + email;
+  box.className = 'st-inner';
+  const node = function (tag, cls, text) { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
+  const top = node('div', 'st-top'); top.appendChild(node('span', 'st-brand', 'ADAM'));
+  const artImg = node('img', 'st-pic');
+  artImg.src = 'assets/c/acc-delacc' + (injuryMapSex() === 'female' ? '-f' : '') + '.webp';
+  artImg.alt = '';
+  const h = node('h2', 'st-h', t('delacc_title'));
+  const subline = node('p', 'st-sub', t('delacc_sub'));
+  const warn = node('p', 'st-text', t('delacc_warn'));
+  const ack = node('button', 'st-chip', t('delacc_ack')); ack.type = 'button'; ack.id = 'delacc-ack'; ack.setAttribute('aria-pressed', 'false');
+  const lbl = node('label', 'st-field', t('delacc_type') + ' ' + email); lbl.hidden = true;
   const inp = document.createElement('input'); inp.type = 'email'; inp.autocomplete = 'off'; inp.dir = 'ltr'; inp.placeholder = email;
-  const msg = document.createElement('p'); msg.className = 'message';
+  lbl.appendChild(inp);
+  const msg = node('p', 'message');
   const go = document.createElement('button'); go.type = 'button'; go.className = 'delete'; go.textContent = t('delacc_confirm'); go.disabled = true;
-  const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('delacc_cancel');
-  box.append(art, h, warn, lbl, inp, msg, go, cancel);
+  const cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = t('st_back');
+  const acts = node('div', 'st-actions'); acts.append(go, cancel);
+  box.append(top, h, subline, artImg, warn, ack, lbl, msg, acts);
   ov.appendChild(box);
   document.body.appendChild(ov);
-  inp.focus();
+  const gate = function () { go.disabled = !(ack.classList.contains('on') && inp.value.trim().toLowerCase() === email); };
+  ack.addEventListener('click', function () {
+    const on = !ack.classList.contains('on');
+    ack.classList.toggle('on', on); ack.setAttribute('aria-pressed', String(on));
+    lbl.hidden = !on; gate();
+    if (on) { inp.focus(); lbl.scrollIntoView({ block: 'nearest' }); }
+  });
 
   const close = function () { ov.remove(); };
   cancel.addEventListener('click', close);
-  inp.addEventListener('input', function () { go.disabled = inp.value.trim().toLowerCase() !== email; });
+  inp.addEventListener('input', gate);
 
   go.addEventListener('click', async function () {
     if (inp.value.trim().toLowerCase() !== email) return;
@@ -3990,6 +3997,7 @@ async function loadClient(email) {
 }
 
 /* الرئيسية المعتمدة (52): أيام الأسبوع تفتح تمرين اليوم المختار */
+window.__adamFem = function () { return injuryMapSex() === 'female'; };
 window.__adamDash = function () {
   renderClientDash({
     db: db, t: t, days: days, todayIndex: todayIndex, week: clientWeek, email: clientEmail,

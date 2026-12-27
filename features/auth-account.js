@@ -7,6 +7,7 @@ import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail,
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dayCount } from './shapes.js?v=1';
+import { stateScreen, stateText, stateEl, statePic } from './state-screens.js?v=1';
 
 let privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;
 
@@ -151,11 +152,9 @@ document.getElementById('login-btn').addEventListener('click', async function ()
     else getLoginMessage().textContent = t('bad_login');
   }
 });
-document.getElementById('forgot-password-btn').addEventListener('click', async function () {
-  const email = document.getElementById('email').value.trim();
-  if (!email) { getLoginMessage().textContent = t('reset_need_email'); return; }
-  if (Date.now() < resetCooldownUntil) { getLoginMessage().textContent = t('reset_wait'); return; }
-  getLoginMessage().textContent = t('saving');
+async function sendReset(email) {
+  if (!email) return { ok: false, msg: t('reset_bad_email') };
+  if (Date.now() < resetCooldownUntil) return { ok: false, msg: t('reset_wait') };
   try { auth.languageCode = readLang(); } catch (e) { /* تجاهل */ }
   try {
     try {
@@ -166,15 +165,47 @@ document.getElementById('forgot-password-btn').addEventListener('click', async f
       await sendPasswordResetEmail(auth, email);
     }
     resetCooldownUntil = Date.now() + 60 * 1000;
-    getLoginMessage().textContent = t('reset_sent');
+    return { ok: true };
   } catch (error) {
     const code = (error && error.code) || '';
-    if (code === 'auth/invalid-email') getLoginMessage().textContent = t('reset_bad_email');
-    else if (code === 'auth/too-many-requests') getLoginMessage().textContent = t('reset_wait');
-    else if (code === 'auth/user-not-found') { resetCooldownUntil = Date.now() + 60 * 1000; getLoginMessage().textContent = t('reset_sent'); }
-    else getLoginMessage().textContent = t('reset_failed');
+    if (code === 'auth/invalid-email') return { ok: false, msg: t('reset_bad_email') };
+    if (code === 'auth/too-many-requests') return { ok: false, msg: t('reset_wait') };
+    if (code === 'auth/user-not-found') { resetCooldownUntil = Date.now() + 60 * 1000; return { ok: true }; }
+    return { ok: false, msg: t('reset_failed') };
   }
-});
+}
+/* شاشتا «نسيت كلمة المرور؟» (240) و«راجع إيميلك» (242) */
+function openForgot(prefill) {
+  const lbl = stateEl('label', 'st-field', stateText('البريد الإلكتروني', 'البريد الإلكتروني', 'Email'));
+  const inp = stateEl('input');
+  inp.type = 'email'; inp.dir = 'ltr'; inp.autocomplete = 'email'; inp.id = 'forgot-email'; inp.value = prefill || ''; inp.placeholder = 'name@example.com';
+  lbl.appendChild(inp);
+  const s = stateScreen({
+    id: 'forgot-overlay', pic: 'forgot', body: [lbl],
+    title: stateText('نسيت كلمة المرور؟', 'نسيت كلمة المرور؟', 'Forgot your password?'),
+    sub: stateText('اكتب إيميلك ونرسل لك رابطًا لكلمة مرور جديدة.', 'اكتبي إيميلك ونرسل لك رابطًا لكلمة مرور جديدة.', 'Type your email and we will send you a link for a new password.'),
+    buttons: [{ id: 'forgot-send', label: stateText('أرسل الرابط', 'أرسل الرابط', 'Send the link'), onClick: async function () {
+      const b = this; const email = inp.value.trim();
+      b.disabled = true; s.msg.textContent = t('saving');
+      const r = await sendReset(email);
+      b.disabled = false;
+      if (r.ok) { s.close(); openSent(email); } else s.msg.textContent = r.msg;
+    } }]
+  });
+  return s;
+}
+function openSent(email) {
+  const s = stateScreen({
+    id: 'forgot-sent', pic: 'mailsent',
+    title: stateText('راجع إيميلك', 'راجعي إيميلك', 'Check your email'),
+    sub: stateText('أرسلنا رابط كلمة المرور الجديدة.', 'أرسلنا رابط كلمة المرور الجديدة.', 'We sent the new password link.'),
+    body: [stateEl('p', 'st-text', stateText('الرابط يعمل مرة واحدة. بعد تغيير كلمة المرور ادخل بها من جديد.', 'الرابط يعمل مرة واحدة. بعد تغيير كلمة المرور ادخلي بها من جديد.', 'The link works once. After changing the password, sign in with the new one.')),
+      stateEl('p', 'st-text', stateText('لم تصل؟ انظر في الرسائل غير المرغوبة. وإذا كنت تدخل بحساب جوجل فاستخدم زر جوجل.', 'لم تصل؟ انظري في الرسائل غير المرغوبة. وإذا كنتِ تدخلين بحساب جوجل فاستخدمي زر جوجل.', 'Nothing arrived? Check spam. If you sign in with Google, use the Google button.'))],
+    buttons: [{ id: 'forgot-done', label: stateText('رجوع للدخول', 'رجوع للدخول', 'Back to sign in'), onClick: function () { s.close(); } },
+      { id: 'forgot-again', label: stateText('أعد الإرسال', 'أعد الإرسال', 'Send again'), onClick: async function () { s.msg.textContent = t('saving'); const r = await sendReset(email); s.msg.textContent = r.ok ? t('reset_sent') : r.msg; } }]
+  });
+}
+document.getElementById('forgot-password-btn').addEventListener('click', function () { openForgot(document.getElementById('email').value.trim()); });
 document.getElementById('login-google-btn').addEventListener('click', function () { googleSignIn(getLoginMessage()); });
 /* داخل تطبيق iPhone: جوجل ترفض صفحة الدخول داخل التطبيق، ووجود زر جوجل يُلزمنا أيضًا
    بزر «تسجيل الدخول باستخدام Apple» (قاعدة أبل 4.8). لذلك نخفي زر جوجل هناك فقط،
@@ -459,6 +490,7 @@ document.getElementById('client-account-delete').addEventListener('click', funct
 document.getElementById('client-account-pause').addEventListener('click', function () {
   if (!getAccountPauseAvailable() || getAccountPausePending() || !auth.currentUser || getAccountPauseEmail() || getPreviewMode() || accountPauseDialog.open) return;
   accountPauseStatus.textContent = '';
+  document.getElementById('account-pause-pic').src = statePic('pause');
   accountPauseDialog.showModal();
 });
 accountPauseCancel.addEventListener('click', function () { if (!getAccountPausePending()) accountPauseDialog.close(); });
@@ -538,6 +570,10 @@ export function hideEmptyArt(id) { const h = document.getElementById(id); if (h)
    بدل ما نودّي العميل للتسجيل أو نسيبه على شاشة فاضية (من v6) */
 export function showLoadError() {
   showScreen(document.getElementById('load-error-screen'));
+  const pic = document.getElementById('load-error-pic');
+  if (pic) pic.src = statePic('loaderr');
+  const home = document.getElementById('load-error-home');
+  if (home) home.onclick = function () { location.reload(); };
   const b = document.getElementById('load-error-retry');
   if (b) { b.disabled = false; b.textContent = t('load_error_retry'); }
 }

@@ -6,6 +6,7 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { specialtyName } from '../providers.js';
+import { stateScreen, stateText, stateRow } from './state-screens.js?v=1';
 
 let setDoc, db, t, setStatusMessage, clientProfileScreen, showScreen, consultDateText, cmpErrText, loadClientConsultTeam, notify, getLang, getClientEmail, getClientName, getClientConsultTeam;
 
@@ -83,6 +84,13 @@ export function initComplaints(deps) {
       await loadClientComplaints();
       cmpAck.classList.remove('hidden');
       setStatusMessage(cmpFormMsg, t('complaints_sent_msg'), 'success');
+      const done = stateScreen({
+        id: 'cmp-done', pic: 'complaint',
+        title: stateText('وصلتنا شكواك', 'وصلتنا شكواك', 'We got your complaint'),
+        sub: stateText('سنرد عليك خلال ساعة.', 'سنرد عليك خلال ساعة.', 'We will reply within an hour.'),
+        body: [stateRow(stateText('شكوى: ', 'شكوى: ', 'Complaint: ') + complaintTypeLabel(sentType), stateText('قيد المراجعة', 'قيد المراجعة', 'Under review'))],
+        buttons: [{ id: 'cmp-done-home', label: stateText('الرئيسية', 'الرئيسية', 'Home'), onClick: function () { done.close(); showScreen(document.getElementById('client-screen')); } }]
+      });
     } catch (error) {
       cmpFormMsg.textContent = cmpErrText(error);
     } finally {

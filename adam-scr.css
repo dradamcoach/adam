@@ -382,3 +382,40 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #client-home > .home-cards { margin-bottom: 0; }
 #client-home > .home-cards .home-card.hc-train { padding: 0 !important; gap: 8px; }
 #client-home #adam-v2 > .av2-rings { padding: 10px 8px; }
+
+/* ===== شاشات الحالة المعتمدة (216، 217، 238 إلى 247، 331) ===== */
+.st-ov { position: fixed; inset: 0; z-index: 100003; overflow: auto; background: #06080a; color: #f3f5f4; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+.st-inner { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+.st-top { display: flex; justify-content: space-between; align-items: center; min-height: 34px; }
+.st-brand { color: #d9fe4e; font-size: 12px; font-weight: 800; letter-spacing: 4px; }
+body button.st-back, .st-card button.st-back { font-family: inherit; width: auto; min-height: 0; margin: 0; padding: 5px 16px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font-size: 16px; }
+.st-ov .st-h, .st-card .st-h { margin: 14px 0 4px; font-size: 25px; font-weight: 800; text-align: start; text-shadow: none; color: #f3f5f4; }
+.st-ov .st-sub, .st-card .st-sub { margin: 0 0 14px; font-size: 13px; color: #8b9496; text-align: start; }
+.st-pic { display: block; width: 100%; max-height: 52vh; object-fit: cover; border-radius: 16px; flex: 0 0 auto; }
+.st-ov .st-text, .st-card .st-text { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: #aab2b4; text-align: start; background: none; border: 0; padding: 0; }
+.st-ov .st-msg { margin: 10px 0 0; font-size: 13px; color: #d9fe4e; }
+.st-ov .st-msg:empty { display: none; }
+body .st-row { display: block; width: 100%; min-height: 0; margin: 12px 0 0; padding: 10px 14px; text-align: start; background: #0f1213; border: 1px solid #202527; border-radius: 14px; color: #f3f5f4; box-shadow: none; font-family: inherit; }
+.st-row b { display: block; font-size: 13.5px; }
+.st-row small { display: block; font-size: 11.5px; color: #8b9496; font-weight: 400; }
+.st-lead { display: block; margin: 16px 0 8px; font-size: 14px; }
+.st-chips { display: flex; gap: 6px; }
+body .st-chips button, body button.st-chip { width: auto; min-height: 0; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font: 700 12.5px/1.4 inherit; font-family: inherit; }
+body .st-chips button.on, body button.st-chip.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
+body button.st-chip { align-self: flex-start; margin-top: 12px; }
+.st-ov .st-field { display: block; margin: 14px 0 0; padding: 8px 14px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; font-size: 11.5px; color: #8b9496; }
+.st-ov .st-field[hidden] { display: none; }
+.st-ov .st-field input { display: block; width: 100%; margin: 2px 0 0; padding: 4px 0; min-height: 0; border: 0; background: transparent; color: #f3f5f4; font-size: 15px; box-shadow: none; }
+.st-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 18px; }
+body .st-actions button { font-family: inherit; flex: 1; width: auto; min-height: 52px; margin: 0; border-radius: 14px; font-size: 14.5px; font-weight: 800; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; box-shadow: none; }
+body .st-actions button:first-child { flex: 2.4; background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
+body .st-actions button:disabled { opacity: .45; }
+#verify-screen.st-card, #load-error-screen.st-card { display: flex; flex-direction: column; min-height: calc(100vh - 40px); background: #06080a; border: 0; box-shadow: none; padding: 8px 2px; text-align: start; }
+#verify-screen.st-card.hidden, #load-error-screen.st-card.hidden { display: none; }
+#verify-screen.st-card .message:empty { display: none; }
+#account-pause-dialog.st-card { position: fixed; inset: 0; margin: 0 auto; width: 100%; max-width: 472px; height: 100%; max-height: 100%; border: 0; border-radius: 0; background: #06080a; color: #f3f5f4; padding: 14px 16px 18px; overflow: auto; }
+#account-pause-dialog.st-card[open] { display: flex; flex-direction: column; }
+#account-pause-dialog.st-card .st-actions { flex: 0 0 auto; }
+.st-more { margin-top: 10px; }
+.st-more summary { cursor: pointer; font-size: 12.5px; color: #d9fe4e; font-weight: 700; }
+#account-pause-dialog .st-more ul { margin: 8px 0 0; }

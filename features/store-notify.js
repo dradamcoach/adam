@@ -906,6 +906,10 @@ async function sendVerifyMail(user, message) {
 }
 
 export function paintVerifyText() {
+  const pic = document.getElementById('verify-pic');
+  if (pic && window.__adamFem) pic.src = 'assets/c/acc-verify' + (window.__adamFem() ? '-f' : '') + '.webp';
+  const back = document.getElementById('verify-back-btn');
+  if (back) back.onclick = function () { const out = document.getElementById('logout-btn'); if (out) out.click(); };
   const box = document.getElementById('verify-text');
   if (!box || !verifyUser) return;
   // الإيميل إنجليزي جوه جملة عربي — بنعزله عشان النقطة والحروف ما تتقلبش
