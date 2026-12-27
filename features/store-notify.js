@@ -869,8 +869,11 @@ function storeOrderAdminStatusButtons(order, container, rowMessage) {
   }
 }
 
+/* طلبات المتجر (التصميم المعتمد 304): تصفية وقائمة، والأزرار للطلب المختار */
+let adminOrdersFilter = 'submitted';
+let adminOrderOpen = '';
+
 export async function loadStoreOrdersAdmin() {
-  storeOrdersAdminList.innerHTML = '';
   let orders = [];
   try {
     const snapshot = await getDocs(collection(db, 'storeOrders'));
@@ -879,57 +882,74 @@ export async function loadStoreOrdersAdmin() {
   } catch (error) {
     orders = [];
   }
+  if (!storeProductsLoaded) await loadStoreProducts();
+  paintStoreOrdersAdmin(orders);
+}
 
-  if (!orders.length) {
-    const note = document.createElement('p');
-    note.className = 'message';
-    note.textContent = t('store_no_orders_admin');
-    storeOrdersAdminList.appendChild(note);
-    return;
+function paintStoreOrdersAdmin(orders) {
+  storeOrdersAdminList.innerHTML = '';
+  const fresh = orders.filter(function (o) { return o.status === 'submitted'; }).length;
+  const sub = document.getElementById('admin-board-sub');
+  const section = storeOrdersAdminList.closest('.adm-section');
+  if (sub && section && !section.classList.contains('hidden')) sub.textContent = fill('store_admin_new', { n: fresh });
+
+  const chips = stEl('div', 'store-pchips');
+  [['submitted', 'store_adm_new'], ['confirmed', 'store_adm_confirmed'], ['delivered', 'store_orders_done'], ['cancelled', 'store_adm_cancelled'], ['all', 'store_orders_all']].forEach(function (c) {
+    const btn = stBtn(adminOrdersFilter === c[0] ? 'on' : '', t(c[1]), function () { adminOrdersFilter = c[0]; paintStoreOrdersAdmin(orders); });
+    btn.setAttribute('aria-pressed', String(adminOrdersFilter === c[0]));
+    chips.appendChild(btn);
+  });
+  storeOrdersAdminList.appendChild(chips);
+
+  const shown = orders.filter(function (o) { return adminOrdersFilter === 'all' || o.status === adminOrdersFilter; });
+  if (!shown.length) {
+    storeOrdersAdminList.appendChild(stEl('p', 'message', t(orders.length ? 'store_adm_none' : 'store_no_orders_admin')));
+  } else if (!shown.some(function (o) { return o.id === adminOrderOpen; })) {
+    adminOrderOpen = shown[0].id;
   }
 
-  orders.forEach(function (order) {
-    const card = document.createElement('div');
-    card.className = 'review-card';
-
-    const name = document.createElement('div');
-    name.className = 'ex-name';
-    name.textContent = (order.clientName || order.clientEmail) + ' — ' + order.total + ' ' + t('currency_egp');
-    card.appendChild(name);
-
-    const itemsText = (order.items || []).map(function (item) { return item.name + ' ×' + item.qty; }).join(readLang() === 'ar' ? '، ' : ', ');
-    const meta = document.createElement('div');
-    meta.className = 'ex-meta';
-    meta.textContent = itemsText + ' — ' + t(
-      order.method === 'vodafone_cash' ? 'payment_method_vodafone' :
-      order.method === 'instapay' ? 'payment_method_instapay' : 'payment_method_bank'
-    ) + ' — ' + order.reference;
-    card.appendChild(meta);
-
-    if (order.note) {
-      const noteEl = document.createElement('div');
-      noteEl.className = 'ex-meta';
-      noteEl.textContent = order.note;
-      card.appendChild(noteEl);
-    }
-
-    const statusLine = document.createElement('div');
-    statusLine.className = 'ex-meta';
-    statusLine.textContent = storeOrderStatusLabel(order.status);
-    card.appendChild(statusLine);
-
-    const btnRow = document.createElement('div');
-    btnRow.className = 'row';
-    card.appendChild(btnRow);
-
-    const rowMessage = document.createElement('p');
-    rowMessage.className = 'message';
-    card.appendChild(rowMessage);
-
-    storeOrderAdminStatusButtons(order, btnRow, rowMessage);
-
-    storeOrdersAdminList.appendChild(card);
+  const sep = readLang() === 'ar' ? '، ' : ', ';
+  const list = stEl('div', 'adm-rows');
+  shown.forEach(function (order) {
+    const row = stBtn('adm-row' + (order.id === adminOrderOpen ? ' on' : ''), '', function () { adminOrderOpen = order.id; paintStoreOrdersAdmin(orders); });
+    row.setAttribute('aria-pressed', String(order.id === adminOrderOpen));
+    const img = stEl('img');
+    img.src = productImage(productById(((order.items || [])[0] || {}).productId));
+    img.alt = '';
+    const text = stEl('span');
+    text.appendChild(stEl('b', '', t('store_order_word') + ' ' + (order.clientName || order.clientEmail)));
+    text.appendChild(stEl('small', '', (order.items || []).map(function (i) { return i.name + (i.qty > 1 ? ' ×' + i.qty : ''); }).join(sep) + (order.note ? ' · ' + order.note : '')));
+    row.append(img, text, stEl('em', '', egp(order.total)));
+    list.appendChild(row);
   });
+  storeOrdersAdminList.appendChild(list);
+
+  const open = shown.find(function (o) { return o.id === adminOrderOpen; });
+  if (open) {
+    const info = stEl('p', 'ex-meta', t(
+      open.method === 'vodafone_cash' ? 'payment_method_vodafone' :
+      open.method === 'instapay' ? 'payment_method_instapay' : 'payment_method_bank'
+    ) + ' · ' + (open.reference || '') + ' · ' + storeOrderStatusLabel(open.status));
+    storeOrdersAdminList.appendChild(info);
+  }
+
+  const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
+  const week = orders.filter(function (o) { return o.status !== 'cancelled' && (o.createdAt || '') >= weekAgo; });
+  const stats = stEl('div', 'ap-tstats adm-two');
+  [[egp(week.reduce(function (n, o) { return n + (Number(o.total) || 0); }, 0)), t('store_adm_week'), 'hi'], [week.length, t('store_adm_count'), '']].forEach(function (s) {
+    const d = stEl('div');
+    d.appendChild(stEl('b', s[2], String(s[0])));
+    d.appendChild(stEl('span', '', s[1]));
+    stats.appendChild(d);
+  });
+  storeOrdersAdminList.appendChild(stats);
+
+  if (open) {
+    const acts = stEl('div', 'adm-acts');
+    const rowMessage = stEl('p', 'message');
+    storeOrdersAdminList.append(acts, rowMessage);
+    storeOrderAdminStatusButtons(open, acts, rowMessage);
+  }
 }
 
 export function runStoreNotify2() {

@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCoachHome() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { collection, query, where, getCountFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
@@ -117,7 +118,7 @@ export function providerTakesBookings() {
    قسمه لوحده. نفس المحتوى، بس الشاشة بتقول حاجة واحدة في المرة
    ============================================================ */
 
-let adminSection = 'daily_report_title';
+let adminSection = '';
 
 function adminSections() {
   return Array.prototype.slice.call(document.querySelectorAll('#admin-panel-screen .adm-section'));
@@ -130,6 +131,92 @@ export function showAdminSection(key) {
     box.classList.toggle('hidden', box.getAttribute('data-sec') !== key);
   });
   paintAdminTabs();
+  paintAdminHead();
+}
+
+/* لوحة المنصة (التصميم المعتمد 295): أرقام فوق المربعات، وكل قسم شاشة لوحده */
+function paintAdminHead() {
+  const screen = document.getElementById('admin-panel-screen');
+  if (!screen) return;
+  const h2 = screen.querySelector('h2');
+  screen.classList.toggle('adm-in', !!adminSection);
+  h2.removeAttribute('data-t');
+  h2.textContent = adminSection ? adminTabLabel(adminSection) : t('admin_board_title');
+  let sub = document.getElementById('admin-board-sub');
+  if (!sub) {
+    sub = document.createElement('p');
+    sub.id = 'admin-board-sub';
+    sub.className = 'or';
+    h2.after(sub);
+  }
+  sub.textContent = t(adminSection ? 'admin_panel_title' : 'admin_board_sub');
+  const back = document.getElementById('admin-panel-back-btn');
+  if (!back.dataset.board) {
+    back.dataset.board = '1';
+    back.addEventListener('click', function (e) {
+      if (!adminSection) return;
+      e.stopImmediatePropagation();
+      showAdminSection('');
+    }, true);
+  }
+  const tabs = document.getElementById('admin-tabs');
+  const link = document.getElementById('team-link');
+  if (tabs && link && tabs.nextElementSibling !== link) tabs.after(link);
+  if (!adminSection) { window.scrollTo(0, 0); paintAdminStats(); }
+}
+
+const ADMIN_STATS = [
+  ['users', 'admin_stat_users', 'admin_access_title'],
+  ['providers', 'admin_stat_providers', 'admin_access_title'],
+  ['gyms', 'admin_stat_clubs', ''],
+  ['join', 'admin_stat_join', 'admin_provider_apps_title'],
+  ['pay', 'admin_stat_pay', 'admin_payments_title'],
+  ['compl', 'admin_stat_compl', 'admin_complaints_title']
+];
+
+async function paintAdminStats() {
+  const tabs = document.getElementById('admin-tabs');
+  if (!tabs) return;
+  let box = document.getElementById('admin-stats');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'admin-stats';
+    box.className = 'ap-tstats';
+    tabs.before(box);
+    ADMIN_STATS.forEach(function (s) {
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.dataset.stat = s[0];
+      const n = document.createElement('b');
+      n.textContent = '…';
+      const label = document.createElement('span');
+      cell.append(n, label);
+      if (s[2]) cell.addEventListener('click', function () { showAdminSection(s[2]); });
+      box.appendChild(cell);
+    });
+  }
+  ADMIN_STATS.forEach(function (s) { box.querySelector('[data-stat="' + s[0] + '"] span').textContent = t(s[1]); });
+  const count = async function (q) {
+    try { return (await getCountFromServer(q)).data().count; } catch (e) { return null; }
+  };
+  const pending = function (name) { return count(query(collection(db, name), where('pendingPayment.status', '==', 'submitted'))); };
+  const set = function (key, value, hot) {
+    const cell = box.querySelector('[data-stat="' + key + '"]');
+    cell.querySelector('b').textContent = value == null ? '-' : String(value);
+    cell.querySelector('b').className = hot && value ? 'hi' : '';
+  };
+  const got = await Promise.all([
+    count(collection(db, 'clients')), count(collection(db, 'providers')), count(collection(db, 'gyms')),
+    count(query(collection(db, 'providerApplications'), where('status', '==', 'pending'))),
+    pending('clients'), pending('providerPayments'),
+    count(query(collection(db, 'complaints'), where('status', '==', 'new')))
+  ]);
+  set('users', got[0]);
+  set('providers', got[1]);
+  set('gyms', got[2]);
+  set('join', got[3], true);
+  set('pay', got[4] == null && got[5] == null ? null : (got[4] || 0) + (got[5] || 0), true);
+  set('compl', got[6], true);
 }
 
 function paintAdminTabs() {

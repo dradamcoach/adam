@@ -29,6 +29,8 @@ export function initComplaintsAdmin(deps) {
 
 let adminComplaintFilter = 'new';
 
+let adminComplaintOpen = '';
+
 function complaintIsUrgent(row) {
   return row.type === 'payment' || row.medical === true;
 }
@@ -72,7 +74,45 @@ export async function loadAdminComplaints() {
       msg.textContent = t('complaints_none');
       return;
     }
-    shown.forEach(function (row) { box.appendChild(adminComplaintCard(row, msg)); });
+    /* قائمة، وتحتها تفاصيل المختارة (التصميم المعتمد 298) */
+    if (!shown.some(function (r) { return r.id === adminComplaintOpen; })) adminComplaintOpen = shown[0].id;
+    const list = document.createElement('div');
+    list.className = 'adm-rows';
+    const detail = document.createElement('div');
+    detail.className = 'adm-detail';
+    const open = function (row) {
+      adminComplaintOpen = row.id;
+      list.querySelectorAll('button').forEach(function (b) {
+        const on = b.getAttribute('data-id') === row.id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      detail.innerHTML = '';
+      detail.appendChild(adminComplaintCard(row, msg));
+    };
+    shown.forEach(function (row) {
+      const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'adm-row';
+      b.setAttribute('data-id', row.id);
+      const img = document.createElement('img');
+      img.src = 'assets/c/me-avatar.webp';
+      img.alt = '';
+      const text = document.createElement('span');
+      const title = document.createElement('b');
+      title.textContent = (complaintIsUrgent(row) ? t(row.type === 'payment' ? 'complaints_urgent_payment' : 'complaints_urgent_medical') + ' · ' : '') + complaintTypeLabel(row.type);
+      const small = document.createElement('small');
+      small.textContent = t('complaints_from') + ' ' + (row.clientName || row.clientEmail || '') + (row.createdAt ? ' · ' + String(row.createdAt).slice(0, 10) : '');
+      text.append(title, small);
+      const em = document.createElement('em');
+      em.textContent = complaintStatusLabel(status);
+      b.append(img, text, em);
+      b.addEventListener('click', function () { open(row); });
+      list.appendChild(b);
+    });
+    box.append(list, detail);
+    open(shown.find(function (r) { return r.id === adminComplaintOpen; }));
   } catch (error) {
     msg.textContent = cmpErrText(error);
   }
@@ -146,6 +186,10 @@ function adminComplaintCard(row, msg) {
   statusRow.appendChild(statusSelect);
   card.appendChild(statusRow);
 
+  const replyLabel = document.createElement('b');
+  replyLabel.className = 'adm-label';
+  replyLabel.textContent = t('complaints_your_reply');
+  card.appendChild(replyLabel);
   const replyBox = document.createElement('textarea');
   replyBox.rows = 3;
   replyBox.maxLength = 1500;
@@ -188,7 +232,10 @@ function adminComplaintCard(row, msg) {
       rowMsg.textContent = cmpErrText(error);
     }
   });
-  card.appendChild(replyBtn);
+  const acts = document.createElement('div');
+  acts.className = 'adm-acts';
+  acts.appendChild(replyBtn);
+  card.appendChild(acts);
 
   /*
    * الإغلاق ممنوع من غير رد مكتوب — شكوى دفع أو صحية مايتقفلوش
@@ -218,7 +265,7 @@ function adminComplaintCard(row, msg) {
       rowMsg.textContent = cmpErrText(error);
     }
   });
-  card.appendChild(closeBtn);
+  acts.appendChild(closeBtn);
 
   return card;
 }
