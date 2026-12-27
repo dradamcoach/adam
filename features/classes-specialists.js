@@ -3,15 +3,16 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindClassesSpecialists() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, arrayUnion, arrayRemove, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { specialtyName, specialtyIconSvg } from '../providers.js';
 import { starIconSvg } from './art.js?v=1';
+import { classCount } from './private-data.js?v=1';
 
-let getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems;
+let privateData, getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems;
 
 export function bindClassesSpecialists(deps) {
-  ({ getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems } = deps);
+  ({ privateData, getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems } = deps);
 }
 
 /* ---------- تفاصيل الكلاس + اللوحات ---------- */
@@ -40,7 +41,7 @@ document.getElementById('cl-member-add').addEventListener('click', async functio
   getClassDetailMessage().textContent = t('saving');
 
   try {
-    await saveCurrentClassDoc();
+    await privateData.addMember(getCurrentClass().id, email);
     getClassDetailMessage().textContent = '';
     await refreshBoards();
   } catch (error) {
@@ -209,7 +210,7 @@ export function renderClassMembers() {
     remove.addEventListener('click', async function () {
       getCurrentClass().members.splice(index, 1);
       try {
-        await saveCurrentClassDoc();
+        await privateData.removeMember(getCurrentClass().id, email);
         await refreshBoards();
       } catch (error) {
         getClassDetailMessage().textContent = problemText(error);
@@ -229,9 +230,8 @@ async function saveCurrentClassDoc() {
     name: getCurrentClass().name,
     sport: getCurrentClass().sport || '',
     time: getCurrentClass().time || '',
-    members: getCurrentClass().members,
     exercises: getCurrentClass().exercises || []
-  });
+  }, { merge: true });
 }
 
 export function renderClassExercises(listEl, cls, allowEdit) {
@@ -318,7 +318,7 @@ async function bookClassSpot(cls, btn) {
   btn.disabled = true;
   btn.textContent = t('class_booking');
   try {
-    await updateDoc(doc(db, 'classes', cls.id), { members: arrayUnion(readClientEmail()) });
+    await privateData.joinClass(cls.id, readClientEmail());
     /* المدرب لازم يعرف إن حد حجز مكانه في الكلاس */
     if (cls.coachEmail) {
       notify(cls.coachEmail, 'class_booking_new', {
@@ -337,7 +337,7 @@ export async function cancelClassSpot(cls, btn) {
   if (!window.confirm(fill('class_cancel_confirm', { name: cls.name || '' }))) return;
   btn.disabled = true;
   try {
-    await updateDoc(doc(db, 'classes', cls.id), { members: arrayRemove(readClientEmail()) });
+    await privateData.leaveClass(cls.id, readClientEmail());
     showClientClasses(fill('class_cancel_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_cancel_failed'));
@@ -349,7 +349,7 @@ export function classBookButton(cls) {
   btn.type = 'button';
   btn.className = 'class-book-btn';
   const cap = classCapacity(cls);
-  if (cap && cls.members.length >= cap) {
+  if (cap && classCount(cls) >= cap) {
     btn.disabled = true;
     btn.textContent = t('class_full');
   } else {

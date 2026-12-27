@@ -4,15 +4,16 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindMealsActivity() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { classCount } from './private-data.js?v=1';
 import { SPORT_METRICS, METRIC_FIELDS } from '../sports.js';
 import { foodPhoto } from '../food-art.js?v=3';
 import { dateStamp, todayStamp, MEAL_KEYS, dayCount, itemMacros, mealTotals } from './shapes.js?v=1';
 import { ringArcMarkup } from './art.js?v=1';
 
-let setDoc, addDoc, updateDoc, deleteDoc, FOOD_LIBRARY, FOOD_SERVINGS, db, MAX_SOURCE_BYTES, t, fill, DELETE_ICON_SVG, setStatusMessage, days, todayIndex, mealIconSvg, setIconLabel, sportName, sportById, metricFieldName, metricFieldUnit, fillSportSelect, clientsScreen, clientNutritionPanel, activityRingsSvg, activityRingsLegend, classesScreen, problemText, showScreen, loadClients, compressImage, iconSvg, clientStateCard, mealName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, allFoods, supplementById, renderSuppPlanInto, foodTermFusha, logDay, isLoggingDay, saveFoodLog, loadFoodLog, unitName, foodServings, tidyNumber, openFoodPicker, scanSelfEmail, scanGuessMeal, showClientNutrition, renderActivity, saveActivity, loadClasses, openClassDetail, isFullAdminAccount, authEmailLower, readLang, getClasses, readCurrentProviderEmail, readCurrentProviderData, getClientActivity, getClientNutrition, readCurrentClient, readCurrentClientName, getClientWeek, readClientEmail, getClientSport, getDoneToday, getProgressHistory, getClientFoodLog, getClSport;
+let privateData, setDoc, addDoc, updateDoc, deleteDoc, FOOD_LIBRARY, FOOD_SERVINGS, db, MAX_SOURCE_BYTES, t, fill, DELETE_ICON_SVG, setStatusMessage, days, todayIndex, mealIconSvg, setIconLabel, sportName, sportById, metricFieldName, metricFieldUnit, fillSportSelect, clientsScreen, clientNutritionPanel, activityRingsSvg, activityRingsLegend, classesScreen, problemText, showScreen, loadClients, compressImage, iconSvg, clientStateCard, mealName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, allFoods, supplementById, renderSuppPlanInto, foodTermFusha, logDay, isLoggingDay, saveFoodLog, loadFoodLog, unitName, foodServings, tidyNumber, openFoodPicker, scanSelfEmail, scanGuessMeal, showClientNutrition, renderActivity, saveActivity, loadClasses, openClassDetail, isFullAdminAccount, authEmailLower, readLang, getClasses, readCurrentProviderEmail, readCurrentProviderData, getClientActivity, getClientNutrition, readCurrentClient, readCurrentClientName, getClientWeek, readClientEmail, getClientSport, getDoneToday, getProgressHistory, getClientFoodLog, getClSport;
 
 export function bindMealsActivity(deps) {
-  ({ setDoc, addDoc, updateDoc, deleteDoc, FOOD_LIBRARY, FOOD_SERVINGS, db, MAX_SOURCE_BYTES, t, fill, DELETE_ICON_SVG, setStatusMessage, days, todayIndex, mealIconSvg, setIconLabel, sportName, sportById, metricFieldName, metricFieldUnit, fillSportSelect, clientsScreen, clientNutritionPanel, activityRingsSvg, activityRingsLegend, classesScreen, problemText, showScreen, loadClients, compressImage, iconSvg, clientStateCard, mealName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, allFoods, supplementById, renderSuppPlanInto, foodTermFusha, logDay, isLoggingDay, saveFoodLog, loadFoodLog, unitName, foodServings, tidyNumber, openFoodPicker, scanSelfEmail, scanGuessMeal, showClientNutrition, renderActivity, saveActivity, loadClasses, openClassDetail, isFullAdminAccount, authEmailLower, readLang, getClasses, readCurrentProviderEmail, readCurrentProviderData, getClientActivity, getClientNutrition, readCurrentClient, readCurrentClientName, getClientWeek, readClientEmail, getClientSport, getDoneToday, getProgressHistory, getClientFoodLog, getClSport } = deps);
+  ({ privateData, setDoc, addDoc, updateDoc, deleteDoc, FOOD_LIBRARY, FOOD_SERVINGS, db, MAX_SOURCE_BYTES, t, fill, DELETE_ICON_SVG, setStatusMessage, days, todayIndex, mealIconSvg, setIconLabel, sportName, sportById, metricFieldName, metricFieldUnit, fillSportSelect, clientsScreen, clientNutritionPanel, activityRingsSvg, activityRingsLegend, classesScreen, problemText, showScreen, loadClients, compressImage, iconSvg, clientStateCard, mealName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, allFoods, supplementById, renderSuppPlanInto, foodTermFusha, logDay, isLoggingDay, saveFoodLog, loadFoodLog, unitName, foodServings, tidyNumber, openFoodPicker, scanSelfEmail, scanGuessMeal, showClientNutrition, renderActivity, saveActivity, loadClasses, openClassDetail, isFullAdminAccount, authEmailLower, readLang, getClasses, readCurrentProviderEmail, readCurrentProviderData, getClientActivity, getClientNutrition, readCurrentClient, readCurrentClientName, getClientWeek, readClientEmail, getClientSport, getDoneToday, getProgressHistory, getClientFoodLog, getClSport } = deps);
 }
 
 /* ============================================================
@@ -778,7 +779,7 @@ export function classInfoBox(cls) {
   const price = Number(cls.price);
   if (price > 0) classInfoRow(box, 'price', fill('class_price_label', { price: price }));
 
-  const members = Array.isArray(cls.members) ? cls.members.length : 0;
+  const members = classCount(cls);
   const cap = classCapacity(cls);
   if (cap) {
     const book = document.createElement('div');
@@ -927,7 +928,7 @@ export function renderClasses() {
       event.stopPropagation();
       if (!confirm(t('confirm_delete_class'))) return;
       try {
-        await deleteDoc(doc(db, 'classes', cls.id));
+        await privateData.deleteClass(cls.id);
         await loadClasses();
       } catch (error) {
         classesMessage.textContent = problemText(error);
@@ -1003,7 +1004,7 @@ document.getElementById('cl-add-btn').addEventListener('click', async function (
       setStatusMessage(classesMessage, t('class_updated'), 'success');
     } else {
       const id = 'class_' + Date.now();
-      fields.members = [];
+      fields.memberCount = 0;
       fields.exercises = [];
       fields.coachEmail = readCurrentProviderEmail() || '';
       if (clPickedImage) fields.image = clPickedImage;
