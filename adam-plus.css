@@ -788,3 +788,11 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 #adam-plus .ap-lmusic { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; text-align: start; align-items: center; width: 100%; border: 1px solid #d9fe4e; background: #0f1213; color: inherit; border-radius: 14px; padding: 8px 12px; margin: 0 0 8px; }
 .ap-lmusic span { grid-row: span 2; font-size: 20px; color: #d9fe4e; text-align: center; }
 .ap-lmusic small { font-size: 11px; color: #d9fe4e; }
+
+/* سجل الجلسات (259) */
+.ap-logchart small { display: block; font-size: 11px; color: #8b9496; margin-bottom: 4px; }
+.ap-logchart svg { width: 100%; height: auto; display: block; }
+.ap-logchart polyline { fill: none; stroke: #d9fe4e; stroke-width: 2; }
+.ap-logchart circle { fill: #d9fe4e; }
+.ap-logchart text { fill: #8b9496; font-size: 10px; text-anchor: middle; }
+.ap-logchart text.v { fill: #f2f4f4; font-weight: 700; }

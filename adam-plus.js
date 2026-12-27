@@ -2546,7 +2546,7 @@ function meSubHead(body, html, back) {
 }
 function meMenu(body) {
   const row = (id, pic, label) => '<button type="button" class="ap-frow ap-menurow" data-mego="' + id + '"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(label) + '</b><em>' + (lang() === 'ar' ? '‹' : '›') + '</em></button>';
-  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + row('store', 'media-adam/store/clothing.webp', L('المتجر', 'Store')) + row('alerts', 'assets/c/me-avatar.webp', L('الإشعارات', 'Alerts')) + '</div>', '');
+  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('log', 'assets/c/plan-hero.webp', L('سجل الجلسات', 'Session log')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + row('store', 'media-adam/store/clothing.webp', L('المتجر', 'Store')) + row('alerts', 'assets/c/me-avatar.webp', L('الإشعارات', 'Alerts')) + '</div>', '');
   $$('[data-mego]', body).forEach((b) => b.addEventListener('click', () => {
     const to = { progress: 'ctab-progress', store: 'ctab-store', alerts: 'notif-bell' }[b.dataset.mego];
     if (!to) return meGo(b.dataset.mego);
@@ -2594,11 +2594,44 @@ function meLoad(body) {
   meSubHead(body, h, 'menu');
   wireLoad(body, () => meLoad(body));
 }
+/* سجل الجلسات (التصميم المعتمد 259) */
+function meLog(body) {
+  const ss = plus.sessions || [];
+  const hasVol = ss.some((x) => x.vol > 0);
+  const day = (d) => { const p = String(d || '').split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); };
+  const age = (d) => Math.round((day(stamp()) - day(d)) / 864e5);
+  const total = ss.reduce((a, x) => a + (Number(x.vol) || 0), 0);
+  const mins = (x) => Math.max(1, Math.round((x.s || 0) / 60));
+  const recent = ss.filter((x) => age(x.d) < 28);
+  const span = recent.length ? Math.max(1, Math.ceil((Math.max.apply(null, recent.map((x) => age(x.d))) + 1) / 7)) : 1;
+  const perWeek = Math.round(new Set(recent.map((x) => x.d)).size / span);
+  const weeks = [5, 4, 3, 2, 1, 0].map((w) => ss.filter((x) => { const a = age(x.d); return a >= w * 7 && a < (w + 1) * 7; }).reduce((a, x) => a + (hasVol ? Number(x.vol) || 0 : mins(x)), 0));
+  const top = Math.max.apply(null, weeks) || 1;
+  const short = (v) => (v >= 1000 ? (Math.round(v / 100) / 10) + '' : String(v));
+  const big = total >= 10000 ? Math.round(total / 1000) + L(' ألف', 'k') : String(total);
+  const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + v + '</b><span>' + esc(label) + '</span></div>';
+  let h = meHead(L('سجل الجلسات', 'Session log'), hasVol ? L('مجموع الوزن × التكرارات في كل جلسة.', 'Weight × reps for every session.') : L('جلساتك ومدتها.', 'Your sessions and how long they took.'));
+  h += '<div class="ap-tstats">' + stat(ss.length, L('جلسة', 'sessions'), true) + (hasVol ? stat(esc(big), L('كجم', 'kg')) : stat(ss.reduce((a, x) => a + mins(x), 0), L('دقيقة', 'min'))) + stat(perWeek, L('أيام في الأسبوع', 'days a week')) + '</div>';
+  if (!ss.length) h += '<div class="ap-note">' + esc(L('لا توجد جلسات بعد. ابدأ تمرينًا من خطتك وسيُسجَّل هنا.', 'No sessions yet. Start a workout from your plan and it shows up here.')) + '</div>';
+  else {
+    const x = (i) => 20 + i * 62; const y = (v) => 78 - (v / top) * 54;
+    h += '<div class="ap-card ap-logchart"><small>' + esc(hasVol ? L('حجم التمرين (ألف كجم) آخر 6 أسابيع', 'Training volume (tonnes), last 6 weeks') : L('دقائق التمرين آخر 6 أسابيع', 'Training minutes, last 6 weeks')) + '</small><svg viewBox="0 0 350 100" dir="ltr" role="img" aria-label="' + esc(L('رسم الأسابيع', 'Weekly chart')) + '"><polyline points="' + weeks.map((v, i) => x(i) + ',' + y(v)).join(' ') + '"></polyline>' +
+      weeks.map((v, i) => '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="3.5"></circle><text class="v" x="' + x(i) + '" y="' + (y(v) - 8) + '">' + (v ? (hasVol ? short(v) : v) : 0) + '</text><text x="' + x(i) + '" y="96">' + (6 - i) + '</text>').join('') + '</svg></div>';
+    h += '<div class="ap-rows">' + ss.slice(0, 30).map((s) => { const wd = WEEKDAYS[dayIdx(day(s.d))]; const meta = (s.ex ? s.ex + L(' تمارين · ', ' exercises · ') : '') + mins(s) + L(' دقيقة', ' min'); return '<div class="ap-frow"><span class="ap-th"><img src="assets/c/plan-hero.webp" alt=""></span><b>' + esc((s.t ? String(s.t).split(' · ')[0] + ' · ' : '') + L(wd[0], wd[1])) + '<small>' + esc(meta + ' · ' + s.d) + '</small></b><em>' + (s.vol > 0 ? s.vol + L(' كجم', ' kg') : '') + '</em></div>'; }).join('') + '</div>';
+  }
+  if (ss.length) h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="me-logshare">' + esc(L('شارك السجل', 'Share the log')) + '</button></div>';
+  meSubHead(body, h, 'menu');
+  const sh = $('#me-logshare', body); if (sh) sh.addEventListener('click', async () => {
+    const text = L('سجل تمريني في ADAM: ', 'My ADAM training log: ') + ss.length + L(' جلسة', ' sessions') + (total ? ' · ' + total + L(' كجم', ' kg') : '') + ' · ' + perWeek + L(' أيام في الأسبوع', ' days a week');
+    try { if (navigator.share) await navigator.share({ title: 'ADAM', text: text }); else { await navigator.clipboard.writeText(text); toast(L('نُسخ الملخص', 'Summary copied')); } } catch (e) { /* أُلغيت المشاركة */ }
+  });
+}
 function viewMe(body) {
   if (sub.mev === 'menu') return meMenu(body);
   if (sub.mev === 'sound') return meSound(body);
   if (sub.mev === 'watch') return meWatch(body);
   if (sub.mev === 'load') return meLoad(body);
+  if (sub.mev === 'log') return meLog(body);
   const pr = plus.profile || {}; const d = Object.assign({ name: '', sex: 'm', age: 28, weight: 80, height: 175, act: 1.375, goal: 'maintain' }, pr, sub.me || {});
   const field = (label, inner) => '<label class="ap-field"><small>' + esc(label) + '</small>' + inner + '</label>';
   const pickSel = (id, cur, items) => '<select id="' + id + '"><option value="">' + esc(L('اختر', 'Choose')) + '</option>' + items.map((i) => '<option value="' + i[0] + '"' + (String(cur) === String(i[0]) ? ' selected' : '') + '>' + esc(i[1]) + '</option>').join('') + '</select>';
