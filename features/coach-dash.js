@@ -21,7 +21,12 @@ export function renderCoachDash(d) {
   if (!box) {
     box = document.createElement('div');
     box.id = 'coach-dash';
-    tiles.parentNode.insertBefore(box, tiles);
+    const story = document.getElementById('prov-soc-bar');
+    const before = story && story.parentNode === tiles.parentNode ? story : tiles;
+    before.parentNode.insertBefore(box, before);
+    const all = document.createElement('h3');
+    all.id = 'coach-dash-all';
+    tiles.parentNode.insertBefore(all, tiles);
   }
   const t = d.t;
   const clients = d.clients || [];
@@ -35,6 +40,7 @@ export function renderCoachDash(d) {
   }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank; });
   const stat = function (value, label, hi) { return '<div class="cd-stat' + (hi ? ' hi' : '') + '"><b>' + value + '</b><span>' + esc(label) + '</span></div>'; };
   const tool = function (key, pic, label) { return '<button type="button" data-cd="' + key + '"><img src="assets/c/' + pic + '.webp" alt="" aria-hidden="true"><span>' + esc(label) + '</span></button>'; };
+  document.getElementById('coach-dash-all').textContent = t('cd_all');
   box.innerHTML =
     '<h2 class="cd-title">' + esc(t('cd_title')) + '</h2>' +
     '<p class="cd-hello">' + esc(d.name ? d.fill('cd_hello', { name: d.name }) : t('cd_hello_plain')) + '</p>' +
@@ -47,7 +53,7 @@ export function renderCoachDash(d) {
     }).join('') + '</div>' : '') +
     '<h3 class="cd-h">' + esc(t('cd_tools')) + '</h3><div class="cd-tools">' +
       tool('programs', 'dash-programs', t('cd_programs')) + tool('clients', 'dash-clients', t('cd_tool_clients')) + tool('slots', 'dash-slots', t('cd_tool_slots')) +
-    '</div><h3 class="cd-h">' + esc(t('cd_all')) + '</h3>';
+    '</div>';
   if (!box.dataset.wired) {
     box.dataset.wired = '1';
     box.addEventListener('click', function (e) {
