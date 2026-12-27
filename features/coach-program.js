@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCoachProgram() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { MUSCLES } from '../i18n/body-terms.js?v=1';
+import { MUSCLES } from '../i18n/body-terms.js?v=2';
 import { SECTION_KEYS, makeExercise, dayCount } from './shapes.js?v=1';
 import { BODY_PARTS } from './lists.js?v=2';
 

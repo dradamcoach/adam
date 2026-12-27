@@ -2035,7 +2035,7 @@ export function art(name, host) {
   host.innerHTML = '';
   host.setAttribute('data-hairline', name);
   host.setAttribute('role', 'img');
-  host.setAttribute('aria-label', spec.means);
+  host.setAttribute('aria-label', document.documentElement.lang === 'en' ? spec.means : 'رسم توضيحي تفاعلي');
   const svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, host);
   const read = { get textContent() { return ''; }, set textContent(v) { /* مفيش سطر قراءة هنا */ } };
   const h = spec.mount({ stage: host, svg: svg, read: read }, spec.range[1]);

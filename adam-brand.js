@@ -385,7 +385,7 @@ export async function openEditor(email, opts) {
   [nAr, nEn, wAr, wEn].forEach(function (i) { i.addEventListener('input', paintPrev); });
 
   /* 6) مساعدة */
-  sec(L('محتاج مساعدة أو أفكار؟', 'Need help or ideas?'));
+  sec(L('هل تحتاج إلى مساعدة أو أفكار؟', 'Need help or ideas?'));
   var help = el('div', 'brand-help');
   var shuffle = el('button', 'brand-btn', L('اقترح لي تصميم', 'Suggest a design')); shuffle.type = 'button';
   shuffle.addEventListener('click', function () {

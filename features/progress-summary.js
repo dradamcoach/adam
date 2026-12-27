@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initProgressSummary().
  */
 import { weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from '../adam-progress.js?v=2';
-import { MUSCLES } from '../i18n/body-terms.js?v=1';
+import { MUSCLES } from '../i18n/body-terms.js?v=2';
 import { dateStamp, todayStamp } from './shapes.js?v=1';
 
 let adamEmptyArt, libraryEntryById, sqL, getLang, getProgressTargetEmail, getClientEmail, getProgressSessions;

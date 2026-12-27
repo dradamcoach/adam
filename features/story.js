@@ -179,10 +179,10 @@ function storyRoot() {
   root.setAttribute('role', 'dialog');
   root.setAttribute('aria-modal', 'true');
   root.innerHTML = '<div class="st-bg"></div><div class="st-bars"></div>'
-    + '<button type="button" class="st-close" aria-label="close">' + glyph('close', '', '#ffffff') + '</button>'
+    + '<button type="button" class="st-close" aria-label="' + (document.documentElement.lang === "en" ? "Close" : "إغلاق") + '">' + glyph('close', '', '#ffffff') + '</button>'
     + '<div class="st-stage"><div class="st-scene"></div><div class="st-chapter"></div><h2 class="st-title"></h2>'
     + '<p class="st-text"></p><div class="st-team"></div><div class="st-cta"></div></div>'
-    + '<button type="button" class="st-tap st-prev" aria-label="prev"></button><button type="button" class="st-tap st-next" aria-label="next"></button>';
+    + '<button type="button" class="st-tap st-prev" aria-label="' + (document.documentElement.lang === 'en' ? 'Previous' : 'السابق') + '"></button><button type="button" class="st-tap st-next" aria-label="' + (document.documentElement.lang === 'en' ? 'Next' : 'التالي') + '"></button>';
   document.body.appendChild(root);
   root.querySelector('.st-close').addEventListener('click', storyClose);
   /* في RTL: يمين الشاشة = اللي فات، شمالها = اللي جاي (زي ما بنقرا) */

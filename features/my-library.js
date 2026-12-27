@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initMyLibrary().
  */
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=1';
+import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=2';
 import { makeExercise } from './shapes.js?v=1';
 import { showRehab } from './devices.js?v=1';
 

@@ -63,15 +63,15 @@
   function save(actorId, prev, next) {
     var a = who(actorId);
     if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
-    if (!canBuild(a)) return err('FORBIDDEN', 'الحساب ده مش بيبني برامج.', 'This account cannot build programs.');
+    if (!canBuild(a)) return err('FORBIDDEN', 'هذا الحساب لا ينشئ برامج.', 'This account cannot build programs.');
     if (!next || typeof next !== 'object') return err('BAD_DATA', 'بيانات غير صالحة.', 'Invalid data.');
     if (!prev) {
-      if (next.type === 'rehab' && a.role === 'admin') return err('FORBIDDEN', 'الإدارة ما تنشئش برامج تأهيل.', 'Admins do not create rehab programs.');
+      if (next.type === 'rehab' && a.role === 'admin') return err('FORBIDDEN', 'الإدارة لا تنشئ برامج تأهيل.', 'Admins do not create rehab programs.');
       var np = JSON.parse(JSON.stringify(next));
       np.ownerId = a.id; np.status = 'draft'; np.approval = null; np.rev = 1; np.type = np.type === 'rehab' ? 'rehab' : 'training';
       return ok(np);
     }
-    if (!(isOwner(a, prev) || (a.role === 'admin' && prev.type !== 'rehab'))) return err('FORBIDDEN', 'مش برنامجك.', 'This is not your program.');
+    if (!(isOwner(a, prev) || (a.role === 'admin' && prev.type !== 'rehab'))) return err('FORBIDDEN', 'ليس برنامجك.', 'This is not your program.');
     var out = JSON.parse(JSON.stringify(next));
     /* client-supplied status, approval, owner and type changes are ignored */
     out.ownerId = prev.ownerId; out.type = prev.type; out.status = prev.status; out.approval = prev.approval ? JSON.parse(JSON.stringify(prev.approval)) : null;
@@ -91,9 +91,9 @@
   /* -------------------------------------------------------------- submit */
   function submit(actorId, p) {
     var a = who(actorId); if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
-    if (p.type !== 'rehab') return err('NOT_REHAB', 'الإرسال للمراجعة لبرامج التأهيل بس.', 'Only rehab programs go to specialist review.');
-    if (!isOwner(a, p)) return err('FORBIDDEN', 'مش برنامجك.', 'This is not your program.');
-    if (p.status !== 'draft') return err('BAD_STATE', 'البرنامج مش في حالة مسودة.', 'The program is not a draft.');
+    if (p.type !== 'rehab') return err('NOT_REHAB', 'الإرسال للمراجعة لبرامج التأهيل فقط.', 'Only rehab programs go to specialist review.');
+    if (!isOwner(a, p)) return err('FORBIDDEN', 'ليس برنامجك.', 'This is not your program.');
+    if (p.status !== 'draft') return err('BAD_STATE', 'البرنامج ليس في حالة مسودة.', 'The program is not a draft.');
     if (countItems(p) < 1) return err('EMPTY', 'ضيف تمرين واحد على الأقل.', 'Add at least one exercise first.');
     var np = JSON.parse(JSON.stringify(p)); np.status = 'pending_review'; np.approval = null; np.submittedHash = contentHash(p); np.rev = (p.rev || 1) + 1;
     return ok(np);
@@ -102,10 +102,10 @@
   /* ------------------------------------------------------------- approve */
   function approve(actorId, p, note) {
     var a = who(actorId); if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
-    if (p.type !== 'rehab') return err('NOT_REHAB', 'الاعتماد لبرامج التأهيل بس.', 'Only rehab programs need approval.');
+    if (p.type !== 'rehab') return err('NOT_REHAB', 'الاعتماد لبرامج التأهيل فقط.', 'Only rehab programs need approval.');
     if (a.role !== 'specialist') return err('NOT_SPECIALIST', 'الاعتماد من متخصص بس.', 'Only a specialist can approve.');
-    if (!a.qualified) return err('NOT_QUALIFIED', 'المتخصص ده لسه ماتفحصتش شهاداته، فمايقدرش يعتمد.', 'This specialist’s credentials have not been checked yet, so they cannot approve.');
-    if (p.status !== 'pending_review') return err('BAD_STATE', 'البرنامج مش مرسل للمراجعة.', 'The program is not waiting for review.');
+    if (!a.qualified) return err('NOT_QUALIFIED', 'لم تُفحص شهادات هذا المتخصص بعد، فلا يمكنه الاعتماد.', 'This specialist’s credentials have not been checked yet, so they cannot approve.');
+    if (p.status !== 'pending_review') return err('BAD_STATE', 'البرنامج غير مرسَل للمراجعة.', 'The program is not waiting for review.');
     note = String(note || '').trim();
     if (note.length < 10) return err('NOTE_REQUIRED', 'اكتب ملاحظة اعتماد (10 حروف على الأقل).', 'Write an approval note (at least 10 characters).');
     var np = JSON.parse(JSON.stringify(p));
@@ -116,7 +116,7 @@
   function requestChanges(actorId, p, note) {
     var a = who(actorId); if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
     if (a.role !== 'specialist' || !a.qualified) return err('NOT_QUALIFIED', 'الرد على المراجعة من متخصص معتمد بس.', 'Only a qualified specialist can respond to a review.');
-    if (p.type !== 'rehab' || p.status !== 'pending_review') return err('BAD_STATE', 'البرنامج مش مرسل للمراجعة.', 'The program is not waiting for review.');
+    if (p.type !== 'rehab' || p.status !== 'pending_review') return err('BAD_STATE', 'البرنامج غير مرسَل للمراجعة.', 'The program is not waiting for review.');
     note = String(note || '').trim();
     if (note.length < 10) return err('NOTE_REQUIRED', 'اكتب سبب طلب التعديل (10 حروف على الأقل).', 'Explain what must change (at least 10 characters).');
     var np = JSON.parse(JSON.stringify(p)); np.status = 'draft'; np.approval = null; np.reviewNote = { by: a.id, note: note.slice(0, 400) }; np.rev = (p.rev || 1) + 1;
@@ -126,25 +126,25 @@
   /* ------------------------------------------------------------- publish */
   function publish(actorId, p) {
     var a = who(actorId); if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
-    if (!canBuild(a)) return err('FORBIDDEN', 'مش مسموح.', 'Not allowed.');
-    if (!(isOwner(a, p) || (a.role === 'admin' && p.type !== 'rehab'))) return err('FORBIDDEN', 'مش برنامجك.', 'This is not your program.');
+    if (!canBuild(a)) return err('FORBIDDEN', 'غير مسموح.', 'Not allowed.');
+    if (!(isOwner(a, p) || (a.role === 'admin' && p.type !== 'rehab'))) return err('FORBIDDEN', 'ليس برنامجك.', 'This is not your program.');
     if (countItems(p) < 1) return err('EMPTY', 'ضيف تمرين واحد على الأقل.', 'Add at least one exercise first.');
-    if (audienceSize(p) < 1) return err('NO_AUDIENCE', 'اختار لاعب أو عميل واحد على الأقل.', 'Choose at least one player or client.');
+    if (audienceSize(p) < 1) return err('NO_AUDIENCE', 'اختر لاعبًا أو عميلًا واحدًا على الأقل.', 'Choose at least one player or client.');
     if (p.status === 'published') return err('BAD_STATE', 'البرنامج منشور بالفعل.', 'Already published.');
     if (p.type === 'rehab') {
-      if (p.status !== 'approved' || !p.approval) return err('REHAB_NOT_APPROVED', 'برنامج التأهيل لازم يتعتمد من متخصص معتمد قبل النشر.', 'A rehab program must be approved by a qualified specialist before it can be published.');
+      if (p.status !== 'approved' || !p.approval) return err('REHAB_NOT_APPROVED', 'يجب أن يعتمد متخصصٌ معتمَد برنامجَ التأهيل قبل النشر.', 'A rehab program must be approved by a qualified specialist before it can be published.');
       var ap = who(p.approval.by);
-      if (!ap || ap.role !== 'specialist' || !ap.qualified) return err('NOT_QUALIFIED', 'الاعتماد المسجّل مش من متخصص معتمد.', 'The recorded approval is not from a qualified specialist.');
+      if (!ap || ap.role !== 'specialist' || !ap.qualified) return err('NOT_QUALIFIED', 'الاعتماد المسجَّل ليس من متخصص معتمَد.', 'The recorded approval is not from a qualified specialist.');
       var extra = ((p.audience || {}).memberIds || []).some(function (id) { return (p.approval.members || []).indexOf(id) < 0; });
-      if (p.approval.hash !== contentHash(p) || extra) return err('APPROVAL_STALE', 'البرنامج اتعدّل بعد الاعتماد، محتاج اعتماد جديد.', 'The program changed after approval; it needs a new approval.');
+      if (p.approval.hash !== contentHash(p) || extra) return err('APPROVAL_STALE', 'عُدِّل البرنامج بعد اعتماده، ويحتاج إلى اعتماد جديد.', 'The program changed after approval; it needs a new approval.');
     }
     var np = JSON.parse(JSON.stringify(p)); np.status = 'published'; np.publishedAt = new Date().toISOString(); np.rev = (p.rev || 1) + 1;
     return ok(np);
   }
   function unpublish(actorId, p) {
     var a = who(actorId); if (!a) return err('NO_USER', 'مستخدم غير معروف.', 'Unknown user.');
-    if (!(isOwner(a, p) || a.role === 'admin')) return err('FORBIDDEN', 'مش مسموح.', 'Not allowed.');
-    if (p.status !== 'published') return err('BAD_STATE', 'البرنامج مش منشور.', 'The program is not published.');
+    if (!(isOwner(a, p) || a.role === 'admin')) return err('FORBIDDEN', 'غير مسموح.', 'Not allowed.');
+    if (p.status !== 'published') return err('BAD_STATE', 'البرنامج غير منشور.', 'The program is not published.');
     var np = JSON.parse(JSON.stringify(p)); np.status = p.type === 'rehab' ? 'approved' : 'draft'; np.rev = (p.rev || 1) + 1;
     return ok(np);
   }

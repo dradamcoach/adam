@@ -14,7 +14,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from 'https:/
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { SPORTS } from './sports.js';
-import { TEAM_EN } from './team-i18n.js?v=2';
+import { TEAM_EN } from './team-i18n.js?v=3';
 import { greenHex } from './features/green.js?v=1';
 
 /* ---------- اللغة: عربي أو إنجليزي ----------
@@ -122,7 +122,7 @@ async function call(action, extra) {
   // نسخة Apps Script قديمة (قبل ملف analyst) — بتفهم الطلب غلط
   if (!data.teamApi) throw new Error(L('ملف analyst غير مضاف'));
   if (!data.ok) throw new Error(data.error || L('حصلت مشكلة'));
-  /* أي رد فيه القايمة بيحدّث «مستني منك» — بعد ما اللي نادى يحفظ الحالة */
+  /* أي رد فيه القايمة بيحدّث «في انتظارك» — بعد ما اللي نادى يحفظ الحالة */
   if (data.pending) setTimeout(renderInbox, 0);
   return data;
 }
@@ -146,16 +146,16 @@ function renderStaff() {
   const a = state.analyst;
   const staff = [
     { key: 'analyst', name: L('محلّل الأعمال'), job: L('كل سبت: أرقام الأسبوع مقارنة بالأسبوع السابق، و5 أسطر بما يجب فعله.'), chip: a.on ? ['on', L('شغّال')] : ['off', L('موقوف')] },
-    { key: 'success', name: L('مساعد نجاح العملاء'), job: L('كل يوم: رسالة لكل عميل ساكت — ماتتبعتش غير بموافقتك.'), chip: !state.success ? ['soon', L('محتاج تحديث')] : (state.success.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'mail', name: L('ساعي البريد'), job: L('بريد إلكتروني واحد يوميًا للعميل الذي فاتته رسائل أو تحديثات لأكثر من ساعتين.'), chip: !state.mail ? ['soon', L('محتاج تحديث')] : (state.mail.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'advisor', name: L('مستشار البرامج'), job: L('داخل صفحة العميل: يقترح برنامج تمرين من المكتبة، وتراجعه أنت أو المتخصص وتحفظانه.'), chip: !state.advisor ? ['soon', L('محتاج تحديث')] : (state.advisor.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'sup', name: L('مدير المتابعة'), job: L('كل يوم: ملخص لكل مدرب وأخصائي بحالاته ومستواه، وكل سبت ترتيبه بين زملائه، ولك المكافأة.'), chip: !state.sup ? ['soon', L('محتاج تحديث')] : (state.sup.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'rd', name: L('موظف التطوير'), job: L('كل أحد: أفكار جديدة بمصادرها من المنافسين والأبحاث والأدوات والتسويق. وأنت من يختار.'), chip: !state.rd ? ['soon', L('محتاج تحديث')] : (state.rd.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'content', name: L('صانع المحتوى'), job: L('منشورات ونصوص ريلز من مكتبات التمارين والطعام والمكملات.'), chip: !state.content ? ['soon', L('محتاج تحديث')] : (state.content.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: الرائج في مصر + جدول 7 منشورات بموعدها ونصها وصورتها، والصور بشعار ADAM.'), chip: !state.socm ? ['soon', L('محتاج تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
-    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: 3 أفكار مسابقات للأسبوع القادم، تنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
-    { key: 'inbody', name: L('فريق الإنبودي'), job: L('يصوّر العميل أو الأخصائي ورقة الإنبودي: تُقرأ الأرقام تلقائيًا، وبعد الحفظ يصل تحليل إلى العميل وأخصائي التغذية والمدرب.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] },
-    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم الساعة 8 مساءً: إشعار للعميل الذي سلسلته في خطر، مرة واحدة على الأكثر.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('محتاج تحديث')] }
+    { key: 'success', name: L('مساعد نجاح العملاء'), job: L('كل يوم: رسالة لكل عميل ساكت — ماتتبعتش غير بموافقتك.'), chip: !state.success ? ['soon', L('يحتاج إلى تحديث')] : (state.success.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'mail', name: L('ساعي البريد'), job: L('بريد إلكتروني واحد يوميًا للعميل الذي فاتته رسائل أو تحديثات لأكثر من ساعتين.'), chip: !state.mail ? ['soon', L('يحتاج إلى تحديث')] : (state.mail.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'advisor', name: L('مستشار البرامج'), job: L('داخل صفحة العميل: يقترح برنامج تمرين من المكتبة، وتراجعه أنت أو المتخصص وتحفظانه.'), chip: !state.advisor ? ['soon', L('يحتاج إلى تحديث')] : (state.advisor.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'sup', name: L('مدير المتابعة'), job: L('كل يوم: ملخص لكل مدرب وأخصائي بحالاته ومستواه، وكل سبت ترتيبه بين زملائه، ولك المكافأة.'), chip: !state.sup ? ['soon', L('يحتاج إلى تحديث')] : (state.sup.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'rd', name: L('موظف التطوير'), job: L('كل أحد: أفكار جديدة بمصادرها من المنافسين والأبحاث والأدوات والتسويق. وأنت من يختار.'), chip: !state.rd ? ['soon', L('يحتاج إلى تحديث')] : (state.rd.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'content', name: L('صانع المحتوى'), job: L('منشورات ونصوص ريلز من مكتبات التمارين والطعام والمكملات.'), chip: !state.content ? ['soon', L('يحتاج إلى تحديث')] : (state.content.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'socm', name: L('مدير السوشيال ميديا'), job: L('كل سبت: الرائج في مصر + جدول 7 منشورات بموعدها ونصها وصورتها، والصور بشعار ADAM.'), chip: !state.socm ? ['soon', L('يحتاج إلى تحديث')] : (state.socm.on ? ['on', L('شغّال')] : ['off', L('موقوف')]) },
+    { key: 'chal', name: L('موظف المسابقات'), job: L('كل جمعة: 3 أفكار مسابقات للأسبوع القادم، تنشرها من لوحة التحكم ← المسابقات.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('يحتاج إلى تحديث')] },
+    { key: 'inbody', name: L('فريق الإنبودي'), job: L('يصوّر العميل أو الأخصائي ورقة الإنبودي: تُقرأ الأرقام تلقائيًا، وبعد الحفظ يصل تحليل إلى العميل وأخصائي التغذية والمدرب.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('يحتاج إلى تحديث')] },
+    { key: 'rings', name: L('تذكير الحلقات'), job: L('كل يوم الساعة 8 مساءً: إشعار للعميل الذي سلسلته في خطر، مرة واحدة على الأكثر.'), chip: state.socm ? ['on', L('شغّال')] : ['soon', L('يحتاج إلى تحديث')] }
   ];
   $('staff').innerHTML = '';
   staff.forEach(s => {
@@ -330,7 +330,7 @@ function sportLabel(key) {
 
 function reasonChip(d) {
   const since = d.days ? (TEAM_LANG === 'en' ? ' for ' + d.days + ' days' : ' من ' + d.days + ' يوم') : '';
-  if (d.kind === 'care') return ['danger', d.care === 'clearance' ? L('مستني إذن طبي') : L('بلاغ إصابة مفتوح')];
+  if (d.kind === 'care') return ['danger', d.care === 'clearance' ? L('في انتظار إذن طبي') : L('بلاغ إصابة مفتوح')];
   if (d.kind === 'noplan') return ['danger', L('ليس لديه برنامج بعد')];
   if (d.kind === 'never') return ['warn', L('ما بدأش') + since];
   return ['warn', L('ساكت') + since];
@@ -371,7 +371,7 @@ function renderSuccess() {
     const meta = [];
     if (sportLabel(d.sport)) meta.push(sportLabel(d.sport));
     if (d.coachEmail && d.coachEmail !== String(COACH_EMAIL).toLowerCase()) meta.push(L('مدربه: ') + d.coachEmail);
-    if (d.kind !== 'care' && d.kind !== 'noplan' && !d.fromAi) meta.push(L('رسالة جاهزة — الذكاء الاصطناعي ما ردّش المرة دي'));
+    if (d.kind !== 'care' && d.kind !== 'noplan' && !d.fromAi) meta.push(L('رسالة جاهزة — لم يردّ الذكاء الاصطناعي هذه المرة'));
     if (meta.length) {
       const m = document.createElement('div');
       m.className = 'draft-meta';
@@ -785,7 +785,7 @@ function renderMailPreview(list) {
     const li = document.createElement('li');
     li.innerHTML = '<strong></strong> <span class="muted"></span><div class="ml-titles"></div>';
     li.querySelector('strong').textContent = p.name;
-    li.querySelector('.muted').textContent = '· ' + p.count + (p.count === 1 ? L(' عنصر') : L(' حاجات')) + (p.lang === 'en' ? ' · English' : '');
+    li.querySelector('.muted').textContent = '· ' + p.count + (p.count === 1 ? L(' عنصر') : L(' عناصر')) + (p.lang === 'en' ? ' · English' : '');
     li.querySelector('.ml-titles').textContent = p.titles.join(' · ');
     ul.appendChild(li);
   });
@@ -1019,7 +1019,7 @@ $('rd-copy-btn').addEventListener('click', async () => {
   }
 });
 
-/* ---------- مستني منك ---------- */
+/* ---------- في انتظارك ---------- */
 
 function renderInbox() {
   const list = state.pending || [];
@@ -1208,7 +1208,7 @@ $('cl-copy-btn').addEventListener('click', async () => {
 
 /* ---------- مدير المتابعة ---------- */
 
-const SUP_LEVEL = { top: ['on', L('متميز')], ok: ['soon', L('جيد')], low: ['warn', L('محتاج يتحسن')], idle: ['danger', L('غير نشط')], none: ['soon', L('مالوش عملاء')] };
+const SUP_LEVEL = { top: ['on', L('متميز')], ok: ['soon', L('جيد')], low: ['warn', L('يحتاج إلى تحسين')], idle: ['danger', L('غير نشط')], none: ['soon', L('مالوش عملاء')] };
 
 function supMsg(text, kind) {
   $('sup-msg').textContent = text || '';
@@ -1434,12 +1434,12 @@ onAuthStateChanged(auth, async user => {
 
 /* ---------- مدير السوشيال ميديا + استوديو الصور ---------- */
 
-const SOCM_DAYS = [L('السبت'), L('الحد'), L('الاتنين'), L('التلات'), L('الأربعاء'), L('الخميس'), L('الجمعة')];
+const SOCM_DAYS = [L('السبت'), L('الحد'), L('الاثنين'), L('التلات'), L('الأربعاء'), L('الخميس'), L('الجمعة')];
 const SOCM_PLATFORM = { instagram: L('إنستجرام'), tiktok: L('تيك توك'), facebook: L('فيسبوك') };
 const SOCM_FORMAT = { reel: L('ريل'), post: L('بوست'), carousel: L('كاروسيل'), story: L('ستوري') };
 const SOCM_VISUAL = {
   photo_you: L('صورة لك أو لعميل (بموافقته)، وضع عليها الشعار من الاستوديو'),
-  video_you: L('فيديو تصوّره بموبايلك'),
+  video_you: L('فيديو تصوّره بهاتفك'),
   template_tip: L('قالب نصيحة جاهز، اضغط «أنشئ الصورة»'),
   template_quote: L('قالب عبارة جاهز، اضغط «أنشئ الصورة»'),
   template_stat: L('قالب رقم من ADAM، اضغط «أنشئ الصورة»'),

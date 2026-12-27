@@ -32,48 +32,48 @@
   var TX = {
     ar: {
       title: 'منشئ البرامج', close: 'إغلاق', back: 'رجوع للبرامج',
-      sample: 'بيانات تجريبية — الأشخاص والبرامج مخترعة. اللي بيقرر الصلاحيات وحالة البرنامج "سيرفر تجريبي" شغال في المتصفح ومش حماية حقيقية. البرامج بتتحفظ في المتصفح ده بس.',
-      switch_t: 'تجربة فقط: اختار مين تشوف الشاشة بدالّه', switch_p: 'بالتبديل بتشوف إزاي كل دور بيشوف البرنامج نفسه بصلاحيات مختلفة.',
+      sample: 'بيانات تجريبية — الأشخاص والبرامج خيالية. «خادم تجريبي» يعمل في المتصفح هو الذي يقرر الصلاحيات وحالة البرنامج، وليس حماية حقيقية. تُحفظ البرامج في هذا المتصفح فقط.',
+      switch_t: 'للتجربة فقط: اختر مَن تعرض الشاشة بصفته', switch_p: 'بالتبديل ترى كيف يظهر البرنامج نفسه لكل دور بصلاحيات مختلفة.',
       role_coach: 'مدرب', role_specialist: 'متخصص', role_admin: 'إدارة', role_client: 'عميل / لاعب',
-      h1: 'البرامج', lead_build: 'ابني برامج تدريب أو تأهيل، ورتّب الأيام والتمارين والمحطات، وحدد مين يشوفها.', lead_client: 'البرامج اللي مدربك نشرها ليك.',
-      new_prog: 'برنامج جديد', team_btn: 'إدارة الفريق', prog_none_t: 'لسه مفيش برامج', prog_none_p: 'ابدأ ببرنامج جديد أو انسخ برنامج موجود.', prog_none_c: 'مفيش برامج منشورة ليك دلوقتي', prog_none_cp: 'لما مدربك ينشر برنامج ليك هتلاقيه هنا.',
-      st_draft: 'مسودة', st_pending_review: 'مستني اعتماد متخصص', st_approved: 'معتمد (غير منشور)', st_published: 'منشور',
+      h1: 'البرامج', lead_build: 'ابني برامج تدريب أو تأهيل، ورتّب الأيام والتمارين والمحطات، وحدد مَن يراها.', lead_client: 'البرامج التي نشرها لك مدربك.',
+      new_prog: 'برنامج جديد', team_btn: 'إدارة الفريق', prog_none_t: 'لا توجد برامج بعد', prog_none_p: 'ابدأ ببرنامج جديد أو انسخ برنامجًا موجودًا.', prog_none_c: 'لا توجد برامج منشورة لك حاليًا', prog_none_cp: 'عندما ينشر مدربك برنامجًا لك ستجده هنا.',
+      st_draft: 'مسودة', st_pending_review: 'في انتظار اعتماد متخصص', st_approved: 'معتمد (غير منشور)', st_published: 'منشور',
       ty_training: 'تدريب', ty_rehab: 'تأهيل', rev: 'نسخة', weeks_n: 'أسابيع', people_n: 'أشخاص', open: 'فتح', dup: 'نسخ', del: 'حذف', del_none: 'المنشور لازم يتوقف نشره الأول',
       np_title: 'برنامج جديد', f_title: 'اسم البرنامج', f_type: 'النوع', f_weeks: 'عدد الأسابيع (1 إلى 12)', f_start: 'تاريخ أول يوم', f_goal: 'الهدف (اختياري)', f_kind: 'الجمهور',
       kind_team: 'الفريق', kind_ind: 'أفراد', create: 'إنشاء', cancel: 'إلغاء', save: 'حفظ',
-      e_title: 'اكتب اسم للبرنامج.', e_weeks: 'عدد الأسابيع من 1 إلى 12.', e_date: 'اختار تاريخ صالح.', e_rehab_admin: 'الإدارة ما تنشئش برامج تأهيل.',
+      e_title: 'اكتب اسم للبرنامج.', e_weeks: 'عدد الأسابيع من 1 إلى 12.', e_date: 'اختر تاريخًا صالحًا.', e_rehab_admin: 'الإدارة ما تنشئش برامج تأهيل.',
       tab_plan: 'الخطة', tab_people: 'الجمهور والمعاينة', tab_review: 'المراجعة والنشر', tab_export: 'التصدير والطباعة', tabs_label: 'أقسام البرنامج',
-      week: 'الأسبوع', week_n: 'أسبوع', day_n: 'اليوم', add_day: 'يوم جديد', no_days: 'مفيش حصص في الأسبوع ده.', day_title: 'اسم الحصة',
+      week: 'الأسبوع', week_n: 'أسبوع', day_n: 'اليوم', add_day: 'يوم جديد', no_days: 'لا توجد حصص في هذا الأسبوع.', day_title: 'اسم الحصة',
       copy_day: 'انسخ اليوم', copy_week: 'انسخ الأسبوع', move_up: 'فوق', move_down: 'تحت', remove: 'شيل', phases: 'المراحل', phase_n: 'مرحلة',
       add_ex: 'تمرين', add_ss: 'سوبر سيت', add_st: 'محطات', blk_single: 'تمرين', blk_superset: 'سوبر سيت (ورا بعض من غير راحة)', blk_stations: 'محطات (دايرة)',
       blk_add_item: 'ضيف تمرين', blk_rounds: 'عدد الجولات', blk_rest: 'راحة بين الجولات (ثانية)', blk_stsec: 'مدة المحطة (ثانية)',
-      ss_hint: 'السوبر سيت: 2 إلى 4 تمارين ورا بعض، وبعدها راحة.', st_hint: 'المحطات: كل تمرين محطة. كل مجموعة بتتحرك لمحطة بعد كل جولة.',
-      rot_t: 'جدول دوران المجموعات', rot_round: 'الجولة', rot_ind: 'في برنامج الأفراد، كل واحد بيعدّي على المحطات بالترتيب.',
+      ss_hint: 'السوبر سيت: من 2 إلى 4 تمارين متتالية، ثم راحة.', st_hint: 'المحطات: لكل تمرين محطة، وتنتقل كل مجموعة إلى المحطة التالية بعد كل جولة.',
+      rot_t: 'جدول دوران المجموعات', rot_round: 'الجولة', rot_ind: 'في برنامج الأفراد يمرّ كل فرد على المحطات بالترتيب.',
       it_edit: 'تعديل التمرين', it_replace: 'استبدل', it_sets: 'المجموعات', it_rest: 'الراحة (ثانية)', it_load: 'الحمل أو الشدة', it_note: 'تعليمات إضافية', it_default: 'الشرح الأساسي',
       it_err_sets: 'المجموعات من 1 إلى 20.', it_err_val: 'القيمة من 1 إلى 5000.', it_err_rest: 'الراحة من 0 إلى 900 ثانية.',
-      pk_title: 'اختار تمرين', pk_search: 'ابحث بالاسم أو الأداة', pk_cat: 'القسم', pk_all: 'كل الأقسام', pk_none: 'مفيش تمارين بالبحث ده.', pk_add: 'ضيف', pk_pick: 'اختار', pk_impact: 'عالي الصدمة',
-      impact_high: 'عالي الصدمة', impact_note: 'في برنامج تأهيل المتخصص المعتمد لازم يوافق على التمارين عالية الصدمة.',
+      pk_title: 'اختر تمرينًا', pk_search: 'ابحث بالاسم أو الأداة', pk_cat: 'القسم', pk_all: 'كل الأقسام', pk_none: 'لا توجد تمارين مطابقة لهذا البحث.', pk_add: 'ضيف', pk_pick: 'اختر', pk_impact: 'عالي الصدمة',
+      impact_high: 'عالي الصدمة', impact_note: 'في برنامج التأهيل يجب أن يوافق المتخصص المعتمَد على التمارين عالية الصدمة.',
       mt_reps: 'تكرار', mt_time: 'ثانية', mt_distance: 'متر', mt_cals: 'سعر', rest_s: 'راحة', by: 'تمرين',
-      ppl_h: 'مين يشوف البرنامج', ppl_team: 'الفريق', ppl_all: 'الكل', ppl_none: 'ولا واحد', ppl_group: 'مجموعة', ppl_sel: 'مختار', ppl_ind: 'العملاء',
-      ppl_rehab_note: 'تغيير الجمهور بعد الاعتماد بيلغي الاعتماد ويحتاج اعتماد جديد.',
-      pv_h: 'معاينة اللي يشوفه اللاعب', pv_who: 'اللاعب', pv_scope: 'النطاق',
-      sc_all: 'البرنامج كله', sc_month: 'شهر', sc_phase: 'مرحلة', sc_week: 'أسبوع', sc_tomorrow: 'تمرينة بكرة', sc_n: 'رقم', sc_pick: 'اختار',
-      pv_empty: 'مفيش حصص في النطاق ده.', pv_notin: 'اللاعب ده مش ضمن الجمهور — مش هيشوف حاجة.', pv_unpub: 'البرنامج لسه مش منشور — اللاعب مش هيشوفه لحد ما يتنشر.',
+      ppl_h: 'مَن يرى البرنامج', ppl_team: 'الفريق', ppl_all: 'الكل', ppl_none: 'ولا واحد', ppl_group: 'مجموعة', ppl_sel: 'مختار', ppl_ind: 'العملاء',
+      ppl_rehab_note: 'تغيير الجمهور بعد الاعتماد يلغيه ويستلزم اعتمادًا جديدًا.',
+      pv_h: 'معاينة ما يراه اللاعب', pv_who: 'اللاعب', pv_scope: 'النطاق',
+      sc_all: 'البرنامج كله', sc_month: 'شهر', sc_phase: 'مرحلة', sc_week: 'أسبوع', sc_tomorrow: 'تمرين الغد', sc_n: 'رقم', sc_pick: 'اختر',
+      pv_empty: 'لا توجد حصص في هذا النطاق.', pv_notin: 'هذا اللاعب ليس ضمن الجمهور — لن يرى شيئًا.', pv_unpub: 'البرنامج غير منشور بعد — لن يراه اللاعب حتى يُنشر.',
       rv_h: 'قبل النشر', ck_items: 'فيه تمرين واحد على الأقل', ck_aud: 'فيه لاعب أو عميل واحد على الأقل', ck_ss: 'كل سوبر سيت فيه تمرينين على الأقل', ck_st: 'كل دايرة محطات فيها محطتين على الأقل',
       ck_ok: 'تمام', ck_bad: 'ناقص',
-      rv_rehab_h: 'اعتماد برنامج التأهيل', rv_rehab_p: 'برنامج التأهيل ما يتنشرش إلا بعد اعتماد متخصص معتمد. الاعتماد مربوط بنص البرنامج بالظبط: أي تعديل بعده يلغيه.',
-      ap_by: 'اعتمده', ap_at: 'في', ap_note: 'الملاحظة', ap_valid: 'الاعتماد سارٍ', ap_stale: 'الاعتماد قديم (البرنامج اتعدّل)', ap_none: 'لسه مفيش اعتماد', rv_note: 'ملاحظة المتخصص',
-      a_submit: 'ابعت لمتخصص للاعتماد', a_approve: 'اعتمد', a_changes: 'اطلب تعديلات', a_publish: 'انشر', a_unpublish: 'أوقف النشر',
-      why_notowner: 'مش برنامجك.', why_state: 'الحالة الحالية مش بتسمح.', why_spec: 'الاعتماد من متخصص معتمد بس.', why_unq: 'شهاداتك لسه ماتفحصتش.', why_client: 'الحساب ده بيشوف بس.',
-      note_h: 'الملاحظة', note_approve_ph: 'اكتب ملاحظة الاعتماد (10 حروف على الأقل)', note_changes_ph: 'اكتب اللي لازم يتعدّل (10 حروف على الأقل)', confirm: 'تأكيد',
-      warn_edit_t: 'تعديل برنامج تأهيل معتمد', warn_edit_p: 'لو عدّلت هيتلغي الاعتماد ويتوقف النشر ويرجع مسودة، ومحتاج اعتماد جديد من متخصص معتمد.', warn_edit_go: 'عدّل واحذف الاعتماد',
+      rv_rehab_h: 'اعتماد برنامج التأهيل', rv_rehab_p: 'لا يُنشر برنامج التأهيل إلا بعد اعتماد متخصص معتمَد. والاعتماد مرتبط بنص البرنامج تحديدًا: أي تعديل بعده يلغيه.',
+      ap_by: 'اعتمده', ap_at: 'في', ap_note: 'الملاحظة', ap_valid: 'الاعتماد سارٍ', ap_stale: 'الاعتماد قديم (عُدِّل البرنامج)', ap_none: 'لا يوجد اعتماد بعد', rv_note: 'ملاحظة المتخصص',
+      a_submit: 'أرسل إلى متخصص للاعتماد', a_approve: 'اعتمد', a_changes: 'اطلب تعديلات', a_publish: 'انشر', a_unpublish: 'أوقف النشر',
+      why_notowner: 'ليس برنامجك.', why_state: 'الحالة الحالية لا تسمح.', why_spec: 'الاعتماد من متخصص معتمد بس.', why_unq: 'لم تُفحص شهاداتك بعد.', why_client: 'هذا الحساب للعرض فقط.',
+      note_h: 'الملاحظة', note_approve_ph: 'اكتب ملاحظة الاعتماد (10 حروف على الأقل)', note_changes_ph: 'اكتب المطلوب تعديله (10 حروف على الأقل)', confirm: 'تأكيد',
+      warn_edit_t: 'تعديل برنامج تأهيل معتمد', warn_edit_p: 'إن عدّلت فسيُلغى الاعتماد ويتوقف النشر ويعود البرنامج مسودة، ويحتاج إلى اعتماد جديد من متخصص معتمَد.', warn_edit_go: 'عدّل واحذف الاعتماد',
       toast_saved: 'اتحفظ', toast_inval: 'اتلغى الاعتماد لأن البرنامج اتعدّل', toast_done: 'تم', toast_dup: 'اتنسخ كمسودة', toast_del: 'اتحذف', toast_copied: 'اتنسخ',
-      ex_h: 'تصدير وطباعة', ex_p: 'اختار النطاق الأول: البرنامج كله أو شهر أو مرحلة أو أسبوع أو تمرينة بكرة.', ex_print: 'طباعة', ex_word: 'ملف Word', ex_xls: 'ملف Excel', ex_note: 'ملف Excel بصيغة XML بيفتح في Excel، وممكن يطلب تأكيد الصيغة. الطباعة والتصدير من نفس النطاق اللي اخترته.',
+      ex_h: 'تصدير وطباعة', ex_p: 'اختر النطاق أولًا: البرنامج كله أو شهر أو مرحلة أو أسبوع أو تمرين الغد.', ex_print: 'طباعة', ex_word: 'ملف Word', ex_xls: 'ملف Excel', ex_note: 'يُفتح ملف Excel بصيغة XML في برنامج Excel، وقد يطلب تأكيد الصيغة. الطباعة والتصدير للنطاق الذي اخترته.',
       xl_week: 'الأسبوع', xl_day: 'اليوم', xl_date: 'التاريخ', xl_session: 'الحصة', xl_block: 'النوع', xl_ex: 'التمرين', xl_sets: 'المجموعات', xl_val: 'القيمة', xl_unit: 'الوحدة', xl_rest: 'الراحة', xl_load: 'الحمل', xl_note: 'تعليمات', xl_round: 'جولات',
       team_h: 'فريق', team_add: 'ضيف لاعب', team_name: 'اسم اللاعب', team_group: 'المجموعة', team_remove: 'شيل', team_empty: 'الفريق فاضي.', team_n: 'لاعب', team_name_req: 'اكتب اسم اللاعب.',
-      team_note: 'المدرب بس هو اللي يضيف أو يشيل أو ينقل لاعبين.',
+      team_note: 'المدرب وحده يضيف اللاعبين أو يحذفهم أو ينقلهم.',
       th_dark: 'داكن', th_light: 'فاتح', th_system: 'حسب الجهاز', theme_group: 'المظهر', lang_btn: 'تغيير اللغة', lang_to: 'ع',
-      no_access: 'مش مسموح', start_on: 'بتبدأ', day_off: 'اليوم', rounds_x: 'جولات', secs: 'ث', members_all: 'كل الفريق',
+      no_access: 'غير مسموح', start_on: 'يبدأ', day_off: 'اليوم', rounds_x: 'جولات', secs: 'ث', members_all: 'كل الفريق',
       err_generic: 'ماحصلش', unknown: 'غير معروف',
       months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
     },
@@ -348,7 +348,7 @@
     h += '<div class="axt-switch"><label class="axt-swl"><span class="axt-swt">' + esc(tx('switch_t')) + '</span><span class="ax-sw"><select id="axb-as" class="ax-mini">' +
       D.USERS.map(function (u) { return '<option value="' + esc(u.id) + '"' + (u.id === actorId ? ' selected' : '') + '>' + esc(L(u.name)) + '</option>'; }).join('') +
       '</select>' + icon('chevron-down', 'ax-caret') + '</span></label><p class="ax-note">' + esc(tx('switch_p')) + '</p></div>';
-    if (!storageOk) h += '<p class="axt-warn" role="status">' + icon('alert-triangle') + '<span>' + esc(L({ ar: 'ماقدرناش نحفظ على الجهاز ده — التغييرات هتفضل لحد ما تقفل الصفحة.', en: 'We could not save on this device — changes last until you close the page.' })) + '</span></p>';
+    if (!storageOk) h += '<p class="axt-warn" role="status">' + icon('alert-triangle') + '<span>' + esc(L({ ar: 'تعذّر الحفظ على هذا الجهاز — تبقى التغييرات حتى تغلق الصفحة.', en: 'We could not save on this device — changes last until you close the page.' })) + '</span></p>';
     if (!a) { els.body.innerHTML = h; return; }
     if (view.name === 'list') h += listHtml(a);
     else if (view.name === 'edit') h += editHtml(a);
@@ -377,7 +377,7 @@
   function visibleProgs(a) { return DB.programs.filter(function (p) { return SV.canView(a.id, p); }); }
   function listHtml(a) {
     var builder = SV.canBuild(a.id), progs = visibleProgs(a);
-    var h = '<section class="ax-hero"><h1 id="axb-h1" tabindex="-1">' + esc(tx('h1')) + '</h1><p class="ax-lead">' + esc(builder ? tx('lead_build') : tx('lead_client')) + '</p><p class="axt-rolel">' + esc(L({ ar: 'بتشوف كـ:', en: 'Viewing as:' })) + ' <b>' + esc(tx('role_' + a.role)) + '</b></p></section>';
+    var h = '<section class="ax-hero"><h1 id="axb-h1" tabindex="-1">' + esc(tx('h1')) + '</h1><p class="ax-lead">' + esc(builder ? tx('lead_build') : tx('lead_client')) + '</p><p class="axt-rolel">' + esc(L({ ar: 'العرض بصفة:', en: 'Viewing as:' })) + ' <b>' + esc(tx('role_' + a.role)) + '</b></p></section>';
     if (builder) {
       h += '<div class="axb-bar"><button type="button" class="ax-btn ax-primary" id="axb-new">' + icon('plus') + '<span>' + esc(tx('new_prog')) + '</span></button>' +
         (a.role === 'coach' || a.role === 'admin' ? '<button type="button" class="ax-btn" id="axb-team">' + icon('users') + '<span>' + esc(tx('team_btn')) + '</span></button>' : '') + '</div>';
@@ -713,7 +713,7 @@
       return sheetHead(s.kind === 'approve' ? tx('a_approve') : tx('a_changes')) + '<form class="ax-sh-b axt-form" novalidate><label class="axt-lab" for="nt-t">' + esc(tx('note_h')) + '</label><textarea id="nt-t" class="ax-input axt-ta" rows="4" maxlength="400" placeholder="' + esc(s.kind === 'approve' ? tx('note_approve_ph') : tx('note_changes_ph')) + '" aria-describedby="axb-err2">' + esc(v.note || '') + '</textarea><p class="axt-err" id="axb-err2" role="alert"></p></form>' + foot('note-save', tx('confirm'));
     }
     if (s.type === 'warn') return sheetHead(tx('warn_edit_t')) + '<div class="ax-sh-b"><p>' + esc(tx('warn_edit_p')) + '</p></div>' + foot('warn-go', tx('warn_edit_go'));
-    if (s.type === 'delprog') { var dp = progById(s.id); return sheetHead(tx('del') + ': ' + (dp ? dp.title : '')) + '<div class="ax-sh-b"><p>' + esc(L({ ar: 'الحذف نهائي ومفيش تراجع.', en: 'Deleting is permanent and cannot be undone.' })) + '</p></div>' + foot('delprog-go', tx('del')); }
+    if (s.type === 'delprog') { var dp = progById(s.id); return sheetHead(tx('del') + ': ' + (dp ? dp.title : '')) + '<div class="ax-sh-b"><p>' + esc(L({ ar: 'الحذف نهائي ولا يمكن التراجع عنه.', en: 'Deleting is permanent and cannot be undone.' })) + '</p></div>' + foot('delprog-go', tx('del')); }
     return '';
   }
   function renderSheet() { if (!sheet) return; els.sheet.innerHTML = sheetBody(); if (sheet.type === 'picker') updatePicker(); }
@@ -826,7 +826,7 @@
         case 'copy-week': openSheet({ type: 'copyweek' }); break;
         case 'day-copy': openSheet({ type: 'copyday', id: id }); break;
         case 'cp-save': saveCopy(); break;
-        case 'add-day': mutate(function (np) { var ix = firstFreeIdx(np, week); if (ix < 0) { toast(L({ ar: 'الأسبوع ده فيه 7 أيام بالفعل.', en: 'This week already has 7 days.' }), true); return; } np.days.push(mkDay(week, ix, { ar: 'حصة جديدة', en: 'New session' }, [])); }); break;
+        case 'add-day': mutate(function (np) { var ix = firstFreeIdx(np, week); if (ix < 0) { toast(L({ ar: 'في هذا الأسبوع 7 أيام بالفعل.', en: 'This week already has 7 days.' }), true); return; } np.days.push(mkDay(week, ix, { ar: 'حصة جديدة', en: 'New session' }, [])); }); break;
         case 'day-del': mutate(function (np) { np.days = np.days.filter(function (d) { return d.id !== id; }); }); break;
         case 'day-up': case 'day-down': mutate(function (np) { var ds = sortedDays(np, week), i = -1; ds.forEach(function (d, k) { if (d.id === id) i = k; }); var j = i + (a === 'day-up' ? -1 : 1); if (j < 0 || j >= ds.length) return; var t = ds[i].idx; ds[i].idx = ds[j].idx; ds[j].idx = t; }); break;
         case 'add-single': case 'add-ss': case 'add-st': pickState = { q: '', cat: 'all' }; openSheet({ type: 'picker', mode: 'add', day: dayId, blk: null, newKind: a === 'add-single' ? 'single' : a === 'add-ss' ? 'superset' : 'stations' }, '#pk-q'); break;
@@ -935,7 +935,7 @@
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i]; r.name = String(r.name).trim().slice(0, 30);
       if (!r.name) { setErr(L({ ar: 'اكتب اسم لكل مرحلة.', en: 'Name every phase.' }), $$('.axb-phrow [data-pf=name]', els.sheet)[i]); return; }
-      if (r.from < 1 || r.to > p.weeks || r.from > r.to) { setErr(L({ ar: 'الأسابيع لازم تكون من 1 إلى ' + p.weeks + ' والبداية قبل النهاية.', en: 'Weeks must be within 1 to ' + p.weeks + ' with start before end.' }), $$('.axb-phrow [data-pf=from]', els.sheet)[i]); return; }
+      if (r.from < 1 || r.to > p.weeks || r.from > r.to) { setErr(L({ ar: 'يجب أن تكون الأسابيع من 1 إلى ' + p.weeks + ' والبداية قبل النهاية.', en: 'Weeks must be within 1 to ' + p.weeks + ' with start before end.' }), $$('.axb-phrow [data-pf=from]', els.sheet)[i]); return; }
       if (r.from <= last) { setErr(L({ ar: 'المراحل ما تتداخلش.', en: 'Phases must not overlap.' }), $$('.axb-phrow [data-pf=from]', els.sheet)[i]); return; }
       last = r.to;
     }
@@ -946,12 +946,12 @@
     var p = curProg(), to = parseInt($('#cp-w', els.sheet).value, 10), s = sheet, msg = null;
     if (s.type === 'copyday') {
       var src = dayById(p, s.id); if (!src) { closeSheet(); return; }
-      if (firstFreeIdx(p, to) < 0) { setErr(L({ ar: 'الأسبوع ده فيه 7 أيام بالفعل.', en: 'That week already has 7 days.' }), $('#cp-w', els.sheet)); return; }
+      if (firstFreeIdx(p, to) < 0) { setErr(L({ ar: 'في هذا الأسبوع 7 أيام بالفعل.', en: 'That week already has 7 days.' }), $('#cp-w', els.sheet)); return; }
       var ok1 = mutate(function (np) { var sd = dayById(np, s.id), ix = firstFreeIdx(np, to); np.days.push({ id: nid('d'), week: to, idx: ix, title: clone(sd.title), blocks: copyBlocks(sd.blocks) }); });
       if (ok1) { closeSheet(true); toast(tx('toast_copied')); }
       return;
     }
-    if (sortedDays(p, to).length) { setErr(L({ ar: 'الأسبوع المستهدف فيه حصص بالفعل — اختار أسبوع فاضي.', en: 'The target week already has sessions — choose an empty week.' }), $('#cp-w', els.sheet)); return; }
+    if (sortedDays(p, to).length) { setErr(L({ ar: 'في الأسبوع المستهدف حصص بالفعل — اختر أسبوعًا فارغًا.', en: 'The target week already has sessions — choose an empty week.' }), $('#cp-w', els.sheet)); return; }
     var ok2 = mutate(function (np) { sortedDays(np, week).forEach(function (sd) { np.days.push({ id: nid('d'), week: to, idx: sd.idx, title: clone(sd.title), blocks: copyBlocks(sd.blocks) }); }); });
     if (ok2) { closeSheet(true); toast(tx('toast_copied')); }
     void msg;
@@ -1022,7 +1022,7 @@
         renderAll();
       }).catch(function () {
         status = 'error';
-        els.body.innerHTML = '<div class="ax-state" role="alert">' + icon('alert-triangle', 'ax-big') + '<h2>' + esc(L({ ar: 'ماقدرناش نحمّل كتالوج التمارين', en: 'We could not load the exercise catalog' })) + '</h2><p>' + esc(L({ ar: 'جرّب تاني.', en: 'Try again.' })) + '</p><button type="button" class="ax-btn ax-primary" id="axb-retry">' + esc(L({ ar: 'جرّب تاني', en: 'Try again' })) + '</button></div>';
+        els.body.innerHTML = '<div class="ax-state" role="alert">' + icon('alert-triangle', 'ax-big') + '<h2>' + esc(L({ ar: 'تعذّر تحميل قائمة التمارين', en: 'We could not load the exercise catalog' })) + '</h2><p>' + esc(L({ ar: 'حاول مرة أخرى.', en: 'Try again.' })) + '</p><button type="button" class="ax-btn ax-primary" id="axb-retry">' + esc(L({ ar: 'حاول مرة أخرى', en: 'Try again' })) + '</button></div>';
         var rb = $('#axb-retry', els.body); if (rb) rb.addEventListener('click', function () { location.href = location.pathname + location.search.replace(/[?&]xerr=[^&]*/, ''); });
       });
     }, delay);

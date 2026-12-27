@@ -6,7 +6,7 @@
 export const STRETCH_MOVES_EXTRA = {
   neckRotate: { sides: true, ar: 'لفّة الرقبة', en: 'Neck rotation', area: { ar: 'رقبة', en: 'Neck' },
     cue: { ar: 'أمِل رأسك برفق نحو كتفك حتى تشعر بشد خفيف دون أن ترفع كتفك.', en: 'Turn your head slowly toward your shoulder until you feel a light stretch, keeping your shoulders down.' } },
-  sideBend: { sides: true, ar: 'ميل الجذع وانت واقف', en: 'Standing side bend', area: { ar: 'جنب الجسم', en: 'Obliques' },
+  sideBend: { sides: true, ar: 'ميل الجذع وأنت واقف', en: 'Standing side bend', area: { ar: 'جنب الجسم', en: 'Obliques' },
     cue: { ar: 'ارفع ذراعًا فوق رأسك وأمِل جسمك إلى الجانب الآخر. حافظ على صدرك مفتوحًا.', en: 'Raise one arm overhead and lean to the other side, keeping your chest open.' } },
   lat: { sides: true, ar: 'تمدد عضلة الظهر الجانبية', en: 'Lat stretch', area: { ar: 'لاتس', en: 'Lats' },
     cue: { ar: 'أمسك شيئًا ثابتًا بيد واحدة، وادفع وركك للخلف وأنزل صدرك إلى الأسفل حتى تشعر بشد في جانب الظهر.', en: 'Hold something sturdy with one hand, push your hips back and sink your chest down until you feel a pull along the side of your back.' } },

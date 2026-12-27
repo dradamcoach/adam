@@ -870,7 +870,7 @@ const basketball = {
           T('تنشيط عصبي خفيف', 'Light neural activation'), 'reaction'),
         dr(T('مراجعة خطط الخصم (مشي وسرعة نصف)', 'Opponent scout walk-through (walk to half pace)'), { sets: 1, duration: '15min' },
           T('فهم خطة الماتش', 'Understand the game plan'), 'tactics'),
-        dr(T('تصويب خفيف: قريب ومتوسط وتلاتة', 'Light shooting: close, mid-range and threes'), { sets: 1, reps: '60', duration: '12min' },
+        dr(T('تصويب خفيف: قريب ومتوسط وثلاثية', 'Light shooting: close, mid-range and threes'), { sets: 1, reps: '60', duration: '12min' },
           T('ثقة وإحساس بالكرة', 'Confidence and touch'), 'technique'),
         breathe('3min')
       ]),
@@ -1098,7 +1098,7 @@ const handball = {
         ...wuCourt(), PH.cuff(),
         dr(T('هجوم ٦ ضد ٦ ضد دفاع ٦-٠ و٥-١', '6v6 attack vs 6-0 and 5-1 defence'), { sets: 3, duration: '8min', rest: '2min' },
           T('خطط الهجوم المنظم', 'Set attacking plays'), 'tactics'),
-        dr(T('هجمة مرتدة أولى وتانية', 'First and second-wave fast break'), { sets: 3, duration: '5min', rest: '90s' },
+        dr(T('هجمة مرتدة أولى وثانية', 'First and second-wave fast break'), { sets: 3, duration: '5min', rest: '90s' },
           T('التحولات السريعة', 'Quick transitions'), 'tactics'),
         tm(T('ماتش تجريبي ٧ ضد ٧', '7v7 scrimmage'), 2, undefined, '12min', '8', 'rpe', '3min',
           T('شدة الماتش وتطبيق الخطط', 'Match intensity and system execution'), 'anaerobic'),
