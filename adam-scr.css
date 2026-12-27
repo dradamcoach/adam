@@ -379,3 +379,6 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #client-home > .home-cards .home-card.hc-train .home-card-text { inset-inline: 0; padding-inline: 14px; }
 #client-home > .home-cards .home-card.hc-train .home-card-cta { width: 100%; margin: 8px 0 0; }
 #client-home > .home-cards, #client-home > #cd-extra { padding: 0; }
+#client-home > .home-cards { margin-bottom: 0; }
+#client-home > .home-cards .home-card.hc-train { padding: 0 !important; gap: 8px; }
+#client-home #adam-v2 > .av2-rings { padding: 10px 8px; }
