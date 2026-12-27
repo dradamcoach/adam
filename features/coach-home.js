@@ -158,6 +158,9 @@ function paintAdminHead() {
     back.addEventListener('click', function (e) {
       if (!adminSection) return;
       e.stopImmediatePropagation();
+      /* شاشة فرعية داخل القسم: الرجوع يقفلها الأول */
+      const inner = adminSections().find(function (b) { return b.getAttribute('data-sec') === adminSection; });
+      if (inner && inner.closeView) { inner.closeView(); return; }
       showAdminSection('');
     }, true);
   }

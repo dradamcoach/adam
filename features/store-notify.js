@@ -144,8 +144,9 @@ productFile.addEventListener('change', async function () {
   try {
     pickedProductImage = await compressImage(file, IMAGE_MAX_SIDE, 0.7);
     productPreview.src = pickedProductImage;
+    document.getElementById('product-hero-img').src = pickedProductImage;
     productPreviewBox.classList.remove('hidden');
-    productFileLabel.textContent = t('image_chosen');
+    productFileLabel.querySelector('span').textContent = t('image_chosen');
     productAdminMessage.textContent = '';
   } catch (error) {
     productAdminMessage.textContent = t('image_failed');
@@ -155,7 +156,66 @@ productFile.addEventListener('change', async function () {
 document.getElementById('product-remove-image').addEventListener('click', function () {
   clearPickedProductImage();
 });
-document.getElementById('add-product-btn').addEventListener('click', async function () {
+/* إضافة منتج (التصميم المعتمد 303): شاشة لوحدها، نشر أو مسودة */
+let pendingNutrition = {};
+const addView = document.getElementById('product-add-view');
+const addSection = addView.closest('.adm-section');
+
+function paintProductChips() {
+  const box = document.getElementById('product-cat-chips');
+  box.innerHTML = '';
+  const order = ['supplements', 'clothing', 'equipment'];
+  Array.prototype.slice.call(newProductCategory.options).sort(function (a, b) { return order.indexOf(a.value) - order.indexOf(b.value); }).forEach(function (opt) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = order.indexOf(opt.value) === -1 ? opt.textContent : t('prod_cat_' + opt.value);
+    const on = opt.value === newProductCategory.value;
+    chip.className = on ? 'on' : '';
+    chip.setAttribute('aria-pressed', String(on));
+    chip.addEventListener('click', function () { newProductCategory.value = opt.value; paintProductChips(); });
+    box.appendChild(chip);
+  });
+}
+
+function setAddView(open) {
+  addSection.classList.toggle('prod-adding', open);
+  addView.classList.toggle('hidden', !open);
+  const head = document.querySelector('#admin-panel-screen > h2');
+  const sub = document.getElementById('admin-board-sub');
+  if (open) {
+    addSection.dataset.title = t('prod_add_title');
+    addSection.dataset.sub = t('prod_add_sub');
+    addSection.closeView = function () { setAddView(false); };
+    if (newProductCategory.querySelector('option[value="supplements"]')) newProductCategory.value = 'supplements';
+    paintProductChips();
+  } else {
+    delete addSection.dataset.title;
+    delete addSection.dataset.sub;
+    delete addSection.closeView;
+  }
+  if (head && !addSection.classList.contains('hidden')) {
+    head.textContent = open ? addSection.dataset.title : t('store_admin_title');
+    if (sub) sub.textContent = open ? addSection.dataset.sub : t('admin_panel_title');
+    window.scrollTo(0, 0);
+  }
+}
+
+document.getElementById('open-add-product').addEventListener('click', function () { setAddView(true); });
+
+document.getElementById('product-label-row').addEventListener('click', function () {
+  const host = document.getElementById('product-nut-host');
+  if (host.firstChild) { host.innerHTML = ''; return; }
+  if (!(window.ADAM_SCAN && window.ADAM_SCAN.nutritionEditor)) return;
+  window.ADAM_SCAN.nutritionEditor(host, Object.assign({}, pendingNutrition), function (vals) {
+    pendingNutrition = Object.assign({}, vals);
+    return Promise.resolve();
+  }, function () {
+    const sum = window.ADAM_SCAN.nutritionSummary(pendingNutrition);
+    document.getElementById('product-label-state').textContent = t(sum ? 'prod_label_done' : 'prod_label_add');
+  });
+});
+
+async function saveNewProduct(active) {
   const nameAr = newProductNameAr.value.trim();
   const price = Number(newProductPrice.value) || 0;
   if (!nameAr || !price) {
@@ -166,25 +226,31 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
   productAdminMessage.textContent = t('saving');
   try {
     const id = 'product_' + Date.now();
-    await setDoc(doc(db, 'storeProducts', id), {
+    await setDoc(doc(db, 'storeProducts', id), Object.assign({}, pendingNutrition, {
       nameAr: nameAr,
+      stock: Math.max(0, Number(document.getElementById('new-product-stock').value) || 0),
+      weight: document.getElementById('new-product-weight').value.trim().slice(0, 30),
       nameEn: newProductNameEn.value.trim(),
       category: newProductCategory.value,
       price: price,
       flavors: document.getElementById('new-product-flavors').value.split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8),
       servings: Number(document.getElementById('new-product-servings').value) || 0,
-      protein: Number(document.getElementById('new-product-protein').value) || 0,
+      protein: Number(document.getElementById('new-product-protein').value) || Number(pendingNutrition.protein) || 0,
       descAr: newProductDescAr.value.trim(),
       descEn: newProductDescEn.value.trim(),
       imageUrl: pickedProductImage,
-      active: true,
+      active: active,
       createdAt: new Date().toISOString()
-    });
-    setStatusMessage(productAdminMessage, t('product_saved'), 'success');
+    }));
+    setStatusMessage(productAdminMessage, t(active ? 'product_saved' : 'prod_saved_draft'), 'success');
+    pendingNutrition = {};
+    document.getElementById('product-nut-host').innerHTML = '';
+    document.getElementById('product-label-state').textContent = t('prod_label_add');
+    setAddView(false);
     newProductNameAr.value = '';
     newProductNameEn.value = '';
     newProductPrice.value = '';
-    ['new-product-flavors', 'new-product-servings', 'new-product-protein'].forEach(function (id) { document.getElementById(id).value = ''; });
+    ['new-product-flavors', 'new-product-servings', 'new-product-protein', 'new-product-stock', 'new-product-weight'].forEach(function (id) { document.getElementById(id).value = ''; });
     newProductDescAr.value = '';
     newProductDescEn.value = '';
     clearPickedProductImage();
@@ -193,7 +259,9 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
   } catch (error) {
     productAdminMessage.textContent = problemText(error);
   }
-});
+}
+document.getElementById('add-product-btn').addEventListener('click', function () { saveNewProduct(true); });
+document.getElementById('draft-product-btn').addEventListener('click', function () { saveNewProduct(false); });
 }
 
 // أغلفة أقسام المتجر بأسلوب ADAM (media-adam/store)
@@ -724,7 +792,9 @@ function clearPickedProductImage() {
   productFile.value = '';
   productPreview.src = '';
   productPreviewBox.classList.add('hidden');
-  productFileLabel.textContent = t('choose_med_image');
+  /* النص فقط: كتابة نص الزر كله كانت بتشيل خانة اختيار الملف معاه */
+  productFileLabel.querySelector('span').textContent = t('choose_med_image');
+  document.getElementById('product-hero-img').src = 'assets/c/prod-hero.webp';
 }
 
 export async function loadStoreProductsAdmin() {
