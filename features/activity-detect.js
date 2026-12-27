@@ -56,7 +56,7 @@ function close() {
 function start(id) {
   close();
   window.adamPendingActivity = id;
-  import('../adam-plus.js?v=40').then(function (m) { m.open('tools'); });
+  import('../adam-plus.js?v=41').then(function (m) { m.open('tools'); });
 }
 
 /* kind: 'walk' | 'run' | 'hr' */

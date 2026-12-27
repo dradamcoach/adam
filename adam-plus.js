@@ -17,6 +17,7 @@ import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
+import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
 import { createTests } from './adam-plus-tests.js';
 import { createTools } from './adam-plus-tools.js';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
@@ -1801,8 +1802,14 @@ const exRow = (e) => '<button type="button" class="ap-ex" data-bex="' + esc(e.id
 function viewBio(body) {
   const b = bio();
   if (b.d) return bioDetail(body, b.d);
+  const opts = { L: L, esc: esc, state: b, female: !!(window.__adamHomeApi && window.__adamHomeApi.ctx && window.__adamHomeApi.ctx().female), draw: () => draw(),
+    search: (q) => { sub.gs = { q: q, all: {} }; go('search'); } };
+  const cards = bioCards(opts);
+  const ov = body.closest('#adam-plus');
+  if (ov) ov.classList.toggle('ap-focus', cards.detail);
+  if (cards.detail) { body.innerHTML = cards.html; bioCardsWire(body, opts); body.scrollTop = 0; return; }
   const tabs = [['joints', L('المفاصل', 'Joints')], ['patterns', L('أنماط الحركة', 'Movement patterns')], ['ex', L('ميكانيكا تمرين', 'An exercise')], ['gait', L('جري ومشي وسبرنت', 'Run, walk, sprint')], ['posture', L('الوضعية', 'Posture')], ['injury', L('آليات الإصابة', 'Injury mechanisms')], ['principles', L('مبادئ', 'Principles')]];
-  let h = '<button type="button" class="ap-card ap-tmb bio-libcard" data-biolib="1"><b>' + esc(L('مكتبة البيوميكانيك: رسومات ومنحنيات', 'Biomechanics library: drawings and curves')) + '</b><small class="mu">' + esc(L('رسومات أصلية للسكوات والديدلفت والروافع وذراع العزم ومنحنيات القوة والسرعة والاتزان والعضلات.', 'Original drawings: squat, hinge, levers, moment arms, force-velocity curves, balance and muscles.')) + '</small></button>';
+  let h = cards.html + '<div class="ap-sec"><b>' + esc(L('المزيد من ميكانيكا الحركة', 'More movement mechanics')) + '</b></div>' + '<button type="button" class="ap-card ap-tmb bio-libcard" data-biolib="1"><b>' + esc(L('مكتبة البيوميكانيك: رسومات ومنحنيات', 'Biomechanics library: drawings and curves')) + '</b><small class="mu">' + esc(L('رسومات أصلية للسكوات والديدلفت والروافع وذراع العزم ومنحنيات القوة والسرعة والاتزان والعضلات.', 'Original drawings: squat, hinge, levers, moment arms, force-velocity curves, balance and muscles.')) + '</small></button>';
   h += '<div class="ap-note" style="margin-top:0">' + esc(L('كيف يتحرك الجسم: المفاصل والعضلات وميكانيكا كل تمرين، مرتبطة بالمكتبة والتشريح والتأهيل.', 'How the body moves: joints, muscles and the mechanics of each exercise, linked to the library, anatomy and rehab.')) + '</div>';
   h += '<input type="text" id="bio-q" maxlength="60" placeholder="' + esc(L('ابحث: ركبة، سكوات، هامسترينج، سبرنت...', 'Search: knee, squat, hamstrings, sprint...')) + '" value="' + esc(b.q || '') + '">';
   const q = norm(b.q || '').trim();
@@ -1812,6 +1819,7 @@ function viewBio(body) {
     const TL = { joint: L('مفصل', 'Joint'), move: L('حركة', 'Movement'), muscle: L('عضلة', 'Muscle'), pattern: L('نمط', 'Pattern'), gait: L('جري ومشي', 'Gait'), posture: L('وضعية', 'Posture'), injury: L('إصابة', 'Injury'), principle: L('مبدأ', 'Principle') };
     h += hits.length ? '<div class="ap-card">' + hits.map((it, i) => '<button type="button" class="ap-ex" data-bres="' + i + '"><span>' + esc(L(it.ar, it.en)) + '</span><em>' + esc(TL[it.t]) + '</em></button>').join('') + '</div>' : '<div class="ap-note">' + esc(L('لا توجد نتيجة', 'No results')) + '</div>';
     body.innerHTML = h;
+    bioCardsWire(body, opts);
     $$('[data-bres]', body).forEach((x) => x.addEventListener('click', () => bioGo(hits[Number(x.dataset.bres)])));
   } else {
     h += chips(tabs, b.tab, 'btab');
@@ -1825,6 +1833,7 @@ function viewBio(body) {
     h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" data-banat="1">' + esc(L('اعرض في التشريح 3D', 'See it in 3D anatomy')) + '</button></div>';
     h += '<div class="ap-note">' + esc(L('محتوى تعليمي عام ويحتاج إلى مراجعة متخصص قبل الاعتماد النهائي. القيم المرجعية لشخص سليم والأفراد يختلفون. إن كان لديك ألم أو إصابة فاسأل أخصائيًا.', 'General educational content, pending specialist review. Reference values are for a healthy person and vary between individuals. If you have pain or an injury, ask a specialist.')) + '</div>';
     body.innerHTML = h;
+    bioCardsWire(body, opts);
     $$('[data-btab]', body).forEach((x) => x.addEventListener('click', () => { b.tab = x.dataset.btab; b.open = ''; draw(); }));
     if (b.tab === 'ex') bioExSearch(body);
   }
