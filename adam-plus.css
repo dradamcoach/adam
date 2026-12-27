@@ -724,3 +724,29 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-dpics figure { margin: 0; text-align: center; min-width: 0; }
 .ap-dpics img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; display: block; }
 .ap-dpics figcaption { font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ready rehab programmes (approved 185, 190-193) */
+.ap-rhead { display: flex; justify-content: center; gap: 18px; margin: -4px 0 6px; }
+.ap-rtiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 0 10px; }
+.ap-rtiles.four { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ap-rtiles button, .ap-rstrip button, .ap-rcards button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; font-size: 11px; font-weight: 700; }
+.ap-rtiles img { width: 100%; aspect-ratio: 108 / 89; object-fit: cover; border-radius: 12px; }
+.ap-rtiles.four img { aspect-ratio: 79 / 54; }
+.ap-rstrip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 0 0 10px; }
+.ap-rstrip img { width: 100%; aspect-ratio: 1.05; object-fit: cover; object-position: 50% 25%; border-radius: 10px; border: 2px solid transparent; }
+.ap-rstrip button.on img { border-color: #d9fe4e; }
+.ap-rstrip button.on { color: #d9fe4e; }
+.ap-rcards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ap-rcards img { width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: 50% 28%; border-radius: 13px; border: 2px solid transparent; }
+.ap-rcards button.on img { border-color: #d9fe4e; }
+.ap-about { font-size: 12.5px; line-height: 1.7; margin: 0 0 10px; }
+.ap-rcrit { position: relative; border-radius: 17px; overflow: hidden; aspect-ratio: 350 / 220; margin: 0 0 8px; }
+.ap-rcrit img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ap-rcrit > div { position: absolute; inset: auto 0 0 0; padding: 26px 12px 10px; text-align: start; background: linear-gradient(transparent, rgba(3,6,6,.9)); }
+.ap-rcrit b { display: block; font-size: 17px; font-weight: 800; }
+.ap-rcrit span { font-size: 12px; color: #d6dcdd; }
+.ap-warnline { color: #f5b14e; }
+.ap-bottom .ap-btn.outline { background: transparent; border: 1px solid #d9fe4e; color: #d9fe4e; }
+.ap-bottom.ap-rbtns .ap-btn { min-height: 40px; font-size: 11.5px; padding: 6px 4px; line-height: 1.35; }
+.ap-tphoto.ap-rhero { object-position: 50% 18%; }
+.ap-rcrit img { object-position: 50% 20%; }

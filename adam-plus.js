@@ -2568,9 +2568,20 @@ function painCharts(list) {
     return '<div class="ap-sec"><b>' + esc(L('تطور الألم: ', 'Pain over time: ') + (a ? L(a[1], a[2]) : '')) + '</b></div><div class="ap-card"><div style="display:flex;align-items:flex-end;gap:6px;min-height:120px" dir="ltr">' + bars + '</div><p style="margin:10px 0 0;font-weight:700;color:' + trend[1] + '">' + esc(trend[0]) + '</p><p class="mu" style="margin:4px 0 0">' + esc(L('البداية ', 'Start ') + first + '/10 · ' + L('الآن ', 'Now ') + now + '/10') + '</p></div>';
   }).join('');
 }
+/* برامج التأهيل الجاهزة (185، 190-193) تُحمَّل عند أول فتح */
+let RP = null;
+const rpCtx = () => ({ L: L, esc: esc, plus: () => plus, persist: persist, toast: toast, stamp: stamp, draw: () => draw(), consult: consult,
+  leave: () => { sub.rp = false; draw(); },
+  mainApp: (id) => { close(); const b = document.getElementById(id); if (b) b.click(); },
+  play: (steps, title) => { startPlayer(steps, { title: title }); },
+  exPic: (name) => { const n = String((name && name.en) || '').toLowerCase(); if (!n || !libEx) return ''; const e = libEx.find((x) => String((x.name && x.name.en) || x.name || '').toLowerCase() === n); return e ? exPic(e) : ''; } });
+async function loadRP() { if (!RP) { const m = await import('./adam-plus-rehab.js'); RP = m.createRehab(rpCtx()); } try { await loadLib(); } catch (e) { /* الصور فقط */ } return RP; }
+function openRehabPrograms(current) { loadRP().then((r) => { if (current) r.openCurrent(); else r.openAreas(); sub.rp = true; draw(); }).catch(() => toast(L('تعذّر فتح البرامج، حاول مرة أخرى', 'Could not open the programmes, try again'))); }
 function viewRehab(body) {
+  if (sub.rp && RP) { RP.view(body); return; }
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
   let h = '<div class="ap-guide"><h2>' + esc(L('تأهيلي', 'My rehab')) + '</h2><p>' + esc(L('تقييم سريع للألم.', 'A quick pain check.')) + '</p></div>';
+  h += '<div class="ap-rhead"><button type="button" class="ap-link" id="ap-rprogs">' + esc(L('برامج التأهيل الجاهزة', 'Ready rehab programmes')) + '</button>' + (plus.rehabProg ? '<button type="button" class="ap-link" id="ap-rcur">' + esc(L('تابِع برنامجك', 'Continue your programme')) + '</button>' : '') + '</div>';
   h += '<div class="ap-areas" role="group" aria-label="' + esc(L('أين الألم؟', 'Where does it hurt?')) + '">' + INJURY_AREAS.map((a) => '<button type="button" data-ra="' + a[0] + '" class="' + (d.area === a[0] ? 'on' : '') + '" aria-pressed="' + (d.area === a[0]) + '"><img src="media-rehab/area-' + a[0] + '.jpg" alt="" loading="lazy"><span>' + esc(L(a[1], a[2])) + '</span></button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('شدة الألم الآن (0 إلى 10)', 'Pain level now (0 to 10)')) + '</b><div class="ap-scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => '<button type="button" data-lv="' + n + '" class="' + (d.level === n ? 'on' : '') + '" aria-pressed="' + (d.level === n) + '">' + n + '</button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('بدأ منذ', 'Since')) + '</b><div class="abd-chips">' + [['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]].map((i) => '<button type="button" data-rs="' + i[0] + '" class="' + (d.since === i[0] ? 'on' : '') + '">' + esc(i[1]) + '</button>').join('') + '</div>';
@@ -2584,6 +2595,8 @@ function viewRehab(body) {
   body.innerHTML = h;
   const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
   const re = () => { const top = body.scrollTop; viewRehab(body); body.scrollTop = top; };
+  $('#ap-rprogs', body).addEventListener('click', () => openRehabPrograms(false));
+  const rcur = $('#ap-rcur', body); if (rcur) rcur.addEventListener('click', () => openRehabPrograms(true));
   $$('[data-lv]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { level: Number(b.dataset.lv) }); sub.rres = ''; re(); }));
   $$('[data-ra]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { area: b.dataset.ra }); sub.rres = ''; re(); }));
   $$('[data-rs]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { since: b.dataset.rs }); sub.rres = ''; re(); }));
