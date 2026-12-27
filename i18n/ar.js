@@ -3582,5 +3582,7 @@ export const AR = {
     cd_today: 'اليوم',
     cd_search: 'ابحث عن تمرين أو أكلة',
     cd_report: 'بلّغ عن إصابة',
-    cd_team_note: 'ملاحظة من فريقك'
+    cd_team_note: 'ملاحظة من فريقك',
+    cd_hero_sub: '{n} تمارين · {s} مجموعة',
+    cd_min: '{n} دقيقة'
   };

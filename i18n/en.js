@@ -3581,5 +3581,7 @@ export const EN = {
     cd_today: 'Today',
     cd_search: 'Find an exercise or food',
     cd_report: 'Report an injury',
-    cd_team_note: 'A note from your team'
+    cd_team_note: 'A note from your team',
+    cd_hero_sub: '{n} exercises · {s} sets',
+    cd_min: '{n} min'
   };

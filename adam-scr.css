@@ -367,3 +367,10 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #client-home > .first4, #client-home > .push-compat, #client-home > .sq-home, #client-home > .eng-card, #client-home > .eng-recap { order: 9; }
 #client-home > .week-streak, #client-home > .heat-banner { order: 10; }
 #client-home > #offline-prompt, #client-home > #offline-home-box { order: 10; }
+
+#client-home > #cd-extra { order: 8; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+#client-home > .home-cards .home-card.hc-train { background: transparent; border: 0; padding: 0; box-shadow: none; margin: 0; }
+#client-home > .home-cards .home-card.hc-train .home-card-moves,
+#client-home > .home-cards .home-card.hc-train .home-card-icon,
+#client-home > .home-cards .home-card.hc-train .home-card-sticker { display: none; }
+#client-home > .home-cards .home-card.hc-train .home-card-photo { height: 210px; object-fit: cover; border-radius: 16px; }

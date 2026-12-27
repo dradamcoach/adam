@@ -621,6 +621,18 @@ function dressTrainCard(card, day) {
     });
   });
   const all = main.concat(other);
+  /* التصميم المعتمد 52: اسم التمرين، وتحته عدد التمارين والمجموعات والدقائق */
+  const title = card.querySelector('.home-card-title');
+  const value = card.querySelector('.home-card-value');
+  const note = card.querySelector('.home-card-note');
+  if (title && day.title) title.textContent = day.title;
+  const sets = daySetCount(day);
+  const done = Object.keys(getSetsDoneToday() || {}).reduce(function (sum, key) { return sum + (Number(getSetsDoneToday()[key]) || 0); }, 0);
+  if (value && !done && all.length) {
+    const mins = dayMinutes(day);
+    value.textContent = fill('cd_hero_sub', { n: all.length, s: sets }) + (mins ? ' · ' + fill('cd_min', { n: mins }) : '');
+    if (note) note.remove();
+  }
   const list = document.createElement('span');
   list.className = 'home-card-moves';
   all.slice(0, 4).forEach(function (exercise) {
@@ -651,6 +663,12 @@ function renderHomeSummary() {
     const name = (readClientName() || '').split(' ')[0];
     getHomeHello().textContent = name ? fill('home_hello_named', { name: name }) : t('home_hello');
   }
+
+  /* التأهيل والعلاج الطبيعي والتحاليل تحت «كل الأدوات» */
+  const extra = document.getElementById('cd-extra') || document.createElement('div');
+  extra.id = 'cd-extra';
+  extra.textContent = '';
+  if (!extra.parentNode) getHomeCards().parentNode.appendChild(extra);
 
   getHomeCards().innerHTML = '';
   const nums = { kcal: 0, min: null, frac: 0 };
@@ -693,7 +711,7 @@ function renderHomeSummary() {
 
   /* التأهيل (كارت الرئيسية بس لو فيه برنامج فعلاً — التبويب نفسه ظاهر دايمًا) */
   if (!getCtabRehab().classList.contains('hidden') && rehabHasContent(getClientRehab())) {
-    getHomeCards().appendChild(homeCard(
+    extra.appendChild(homeCard(
       'rehab', t('home_today_rehab'), t('home_open_rehab'), '',
       function () { goClientMode('rehab'); }, 'rehab'
     ));
@@ -701,7 +719,7 @@ function renderHomeSummary() {
 
   /* العلاج الطبيعي */
   const physioCard = physioHomeCard();
-  if (physioCard) getHomeCards().appendChild(physioCard);
+  if (physioCard) extra.appendChild(physioCard);
 
   const roles = document.getElementById('cd-roles') || document.createElement('div');
   roles.id = 'cd-roles';
@@ -723,7 +741,7 @@ function renderHomeSummary() {
   txt.append(b, small);
   labs.append(img, txt);
   labs.addEventListener('click', function () { if (window.adamOpenLabs) window.adamOpenLabs(); });
-  getHomeCards().appendChild(labs);
+  extra.appendChild(labs);
 }
 
 /* دوائر التخصصات (تصميم C، شاشة 23): كل دائرة تفتح «فريقي» */
