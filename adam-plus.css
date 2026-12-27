@@ -449,7 +449,7 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-chgo { display: flex; gap: 8px; margin-top: 14px; }
 .ap-chgo .ap-btn:first-child { flex: 2; min-height: 50px; }
 .ap-chgo .ap-btn:last-child { flex: 1; }
-#adam-plus.ap-focus #ap-back { display: none; }
+#adam-plus.ap-focus #ap-body #ap-back { display: none !important; }
 .ap-jgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
 .ap-jgrid button { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; min-height: 0; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
 .ap-jgrid img { width: 100%; aspect-ratio: .84; object-fit: cover; border-radius: 14px; }
