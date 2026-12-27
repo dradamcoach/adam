@@ -488,3 +488,13 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 #coach-tiles .home-tile-pic { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; }
 #coach-tiles .home-tile:has(.home-tile-pic) .home-tile-label { padding: 0 4px; }
 #coach-tiles .home-tile:has(.home-tile-pic) .home-tile-badge { z-index: 1; }
+
+/* مربعات الاختيار داخل البطاقات كانت تاخد ستايل الخانات فتطلع مربع رمادي كبير */
+.card input[type="checkbox"], .card input[type="radio"] { -webkit-appearance: auto; appearance: auto; width: 18px; height: 18px; min-height: 0; flex: 0 0 18px; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; accent-color: #d9fe4e; vertical-align: middle; }
+
+/* أزرار أدوات برنامج العميل (المدرب) على شكل حبوب */
+#coach-screen > button.icon-link:not(.hidden) { display: inline-flex; width: auto; align-items: center; gap: 6px; margin: 0 0 8px 8px; margin-inline: 0 6px; padding: 9px 13px; min-height: 0; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: #12181b; color: #e8eef0; font-size: 13px; text-decoration: none; vertical-align: middle; }
+#coach-screen > button.icon-link svg { width: 16px; height: 16px; color: #d9fe4e; }
+#coach-screen > #back-btn ~ h2, #coach-screen > h2 { margin-top: 10px; }
+/* نص التلميح العربي داخل خانات الروابط (ltr) كان يطلع مقلوب */
+html[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; text-align: right; }
