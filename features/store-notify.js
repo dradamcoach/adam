@@ -171,6 +171,9 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
       nameEn: newProductNameEn.value.trim(),
       category: newProductCategory.value,
       price: price,
+      flavors: document.getElementById('new-product-flavors').value.split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8),
+      servings: Number(document.getElementById('new-product-servings').value) || 0,
+      protein: Number(document.getElementById('new-product-protein').value) || 0,
       descAr: newProductDescAr.value.trim(),
       descEn: newProductDescEn.value.trim(),
       imageUrl: pickedProductImage,
@@ -181,6 +184,7 @@ document.getElementById('add-product-btn').addEventListener('click', async funct
     newProductNameAr.value = '';
     newProductNameEn.value = '';
     newProductPrice.value = '';
+    ['new-product-flavors', 'new-product-servings', 'new-product-protein'].forEach(function (id) { document.getElementById(id).value = ''; });
     newProductDescAr.value = '';
     newProductDescEn.value = '';
     clearPickedProductImage();
@@ -370,23 +374,224 @@ function renderStoreGrid() {
     addBtn.className = 'secondary store-add-btn';
     addBtn.textContent = t('store_add_to_cart');
     addBtn.addEventListener('click', function () {
-      addToCart(product);
+      addToCart(product, flavorsOf(product)[0]);
     });
     body.appendChild(addBtn);
 
     card.appendChild(body);
     storeGrid.appendChild(card);
   });
+  Array.prototype.forEach.call(storeGrid.children, function (card, i) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('button, a')) return;
+      openStoreProduct(matches[i]);
+    });
+    card.setAttribute('tabindex', '0');
+    card.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === card) openStoreProduct(matches[i]); });
+  });
 }
 
-function addToCart(product) {
-  const existing = storeCart.find(function (item) { return item.productId === product.id; });
+/* ---------- صفحات المتجر: المنتج والسلة والطلبات (التصميم المعتمد 252-254) ---------- */
+let storeView = 'list';
+let openProduct = null;
+let openQty = 1;
+let openFlavor = '';
+let ordersFilter = 'all';
+let myOrders = [];
+
+function stEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function stBtn(cls, text, fn) {
+  const b = stEl('button', cls, text);
+  b.type = 'button';
+  b.addEventListener('click', fn);
+  return b;
+}
+const egp = function (v) { return v + ' ' + t('currency_egp'); };
+const flavorsOf = function (p) { return Array.isArray(p.flavors) ? p.flavors.filter(Boolean) : []; };
+function productImage(p) {
+  if (!p) return STORE_COVERS.supplements;
+  return (p.fromCompany ? safeHttps(p.imageUrl) : p.imageUrl) || STORE_COVERS[p.category] || STORE_COVERS.supplements;
+}
+const productById = function (id) { return storeProducts.find(function (p) { return p.id === id; }); };
+const cartCount = function () { return storeCart.reduce(function (n, i) { return n + i.qty; }, 0); };
+
+function openStoreProduct(product) {
+  openProduct = product;
+  openQty = 1;
+  openFlavor = flavorsOf(product)[0] || '';
+  setStoreView('product');
+}
+
+function paintStoreNav() {
+  const root = document.getElementById('client-store');
+  if (!root) return;
+  let nav = document.getElementById('store-nav');
+  if (!nav) {
+    nav = stEl('div', 'store-nav');
+    nav.id = 'store-nav';
+    root.appendChild(nav);
+  }
+  nav.innerHTML = '';
+  nav.appendChild(stBtn('secondary', t('store_cart_title') + (cartCount() ? ' (' + cartCount() + ')' : ''), function () { setStoreView('cart'); }));
+  nav.appendChild(stBtn('secondary', t('store_my_orders_title'), function () { setStoreView('orders'); }));
+}
+
+export function setStoreView(view) {
+  const root = document.getElementById('client-store');
+  if (!root) return;
+  storeView = view;
+  root.dataset.view = view;
+  const title = root.querySelector('.store-title');
+  const sub = root.querySelector('.store-sub');
+  bindStoreBack();
+  let box = document.getElementById('store-product');
+  if (!box) {
+    box = stEl('div', '');
+    box.id = 'store-product';
+    root.insertBefore(box, document.getElementById('store-cart-box'));
+  }
+  box.innerHTML = '';
+  if (view === 'product' && openProduct) {
+    const p = openProduct;
+    title.textContent = storeProductName(p);
+    sub.textContent = [storeCategoryName(p.category), p.fromCompany ? p.companyName : '', openFlavor].filter(Boolean).join(' · ');
+    const img = stEl('img', 'store-phero');
+    img.src = productImage(p);
+    img.alt = '';
+    if (p.fromCompany) img.referrerPolicy = 'no-referrer';
+    box.appendChild(img);
+    const stats = stEl('div', 'ap-tstats');
+    [[egp(Number(p.price) || 0), t('store_price_label')], [p.servings, t('store_servings_label')], [p.protein ? p.protein + ' ' + t('store_gram') : '', t('store_protein_label')]].forEach(function (s, i) {
+      if (!s[0]) return;
+      const d = stEl('div');
+      d.appendChild(stEl('b', i === 0 ? 'hi' : '', String(s[0])));
+      d.appendChild(stEl('span', '', s[1]));
+      stats.appendChild(d);
+    });
+    box.appendChild(stats);
+    const desc = storeProductDesc(p);
+    if (desc) box.appendChild(stEl('p', 'store-pdesc', desc));
+    const chipRow = function (label, values, current, pick) {
+      box.appendChild(stEl('b', 'store-plabel', label));
+      const row = stEl('div', 'store-pchips');
+      values.forEach(function (v) {
+        const b = stBtn(v === current ? 'on' : '', String(v), function () { pick(v); setStoreView('product'); });
+        b.setAttribute('aria-pressed', String(v === current));
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    };
+    if (flavorsOf(p).length) chipRow(t('store_flavor_label'), flavorsOf(p), openFlavor, function (v) { openFlavor = v; });
+    if (!p.fromCompany) chipRow(t('store_qty_label'), [1, 2, 3], openQty, function (v) { openQty = v; });
+    const bottom = stEl('div', 'store-bottom');
+    if (p.fromCompany) {
+      bottom.appendChild(stBtn('store-main', t('store_buy_seller'), function () {
+        const link = safeHttps(p.url);
+        if (link) window.open(link, '_blank', 'noopener,noreferrer');
+      }));
+    } else {
+      bottom.appendChild(stBtn('store-main', t('store_add_to_cart'), function () {
+        for (let i = 0; i < openQty; i++) addToCart(p, openFlavor);
+        setStoreView('cart');
+      }));
+      bottom.appendChild(stBtn('store-alt', t('store_cart_short'), function () { setStoreView('cart'); }));
+    }
+    box.appendChild(bottom);
+  } else if (view === 'cart') {
+    title.textContent = t('store_cart_title');
+    sub.textContent = fill('store_cart_count', { n: cartCount() });
+    renderCart();
+  } else if (view === 'orders') {
+    title.textContent = t('store_my_orders_title');
+    sub.textContent = t('store_orders_sub');
+    renderMyOrders();
+  } else {
+    title.textContent = t('tab_store');
+    sub.textContent = t('store_sub');
+    paintStoreNav();
+  }
+  window.scrollTo(0, 0);
+}
+
+/* زرار الرجوع بتاع الحساب نفسه بيرجّع لقائمة المتجر من الصفحات الداخلية */
+function bindStoreBack() {
+  const back = document.getElementById('client-account-back');
+  if (!back || back.dataset.store) return;
+  back.dataset.store = '1';
+  back.addEventListener('click', function (e) {
+    const root = document.getElementById('client-store');
+    if (storeView !== 'list' && root && !root.classList.contains('hidden') && root.offsetParent) {
+      e.stopImmediatePropagation();
+      setStoreView('list');
+    }
+  }, true);
+}
+
+function renderMyOrders() {
+  let chipsBox = document.getElementById('store-order-chips');
+  if (!chipsBox) {
+    chipsBox = stEl('div', 'store-pchips');
+    chipsBox.id = 'store-order-chips';
+    storeOrdersList.parentNode.insertBefore(chipsBox, storeOrdersList);
+  }
+  chipsBox.innerHTML = '';
+  [['all', 'store_orders_all'], ['open', 'store_orders_open'], ['done', 'store_orders_done']].forEach(function (c) {
+    chipsBox.appendChild(stBtn(ordersFilter === c[0] ? 'on' : '', t(c[1]), function () { ordersFilter = c[0]; renderMyOrders(); }));
+  });
+  let again = document.getElementById('store-again');
+  if (!again) {
+    again = stEl('div', 'store-bottom');
+    again.id = 'store-again';
+    again.appendChild(stBtn('store-main', '', function () { setStoreView('list'); }));
+    storeOrdersList.parentNode.appendChild(again);
+  }
+  again.firstChild.textContent = t('store_shop_again');
+  storeOrdersList.innerHTML = '';
+  const list = myOrders.filter(function (o) {
+    if (ordersFilter === 'done') return o.status === 'delivered';
+    if (ordersFilter === 'open') return o.status !== 'delivered' && o.status !== 'cancelled';
+    return true;
+  });
+  if (!list.length) {
+    const none = stEl('li', '', t('store_no_orders'));
+    none.style.flexDirection = 'column';
+    addFig(none, 'basket');
+    storeOrdersList.appendChild(none);
+    return;
+  }
+  const sep = readLang() === 'ar' ? '، ' : ', ';
+  list.forEach(function (order) {
+    const open = order.status !== 'delivered' && order.status !== 'cancelled';
+    const row = stEl('li', 'store-row' + (open ? ' live' : ''));
+    const first = (order.items || [])[0] || {};
+    const img = stEl('img');
+    img.src = productImage(productById(first.productId));
+    img.alt = '';
+    row.appendChild(img);
+    const text = stEl('div');
+    const when = order.createdAt ? new Date(order.createdAt).toLocaleDateString(readLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' }) : '';
+    text.appendChild(stEl('b', '', t('store_order_word') + ' ' + when));
+    text.appendChild(stEl('small', '', (order.items || []).map(function (i) { return i.name + (i.qty > 1 ? ' ×' + i.qty : ''); }).join(sep) + ' · ' + egp(order.total)));
+    row.appendChild(text);
+    row.appendChild(stEl('em', '', storeOrderStatusLabel(order.status)));
+    storeOrdersList.appendChild(row);
+  });
+}
+
+function addToCart(product, flavor) {
+  const name = storeProductName(product) + (flavor ? ' (' + flavor + ')' : '');
+  const existing = storeCart.find(function (item) { return item.productId === product.id && item.name === name; });
   if (existing) {
     existing.qty += 1;
   } else {
     storeCart.push({
       productId: product.id,
-      name: storeProductName(product),
+      name: name,
       price: Number(product.price) || 0,
       qty: 1
     });
@@ -399,48 +604,66 @@ function cartTotal() {
 }
 
 function renderCart() {
-  storeCartBox.classList.toggle('hidden', storeCart.length === 0);
+  storeCartBox.classList.remove('hidden');
   storeCartList.innerHTML = '';
-
-  if (!storeCart.length) {
-    const empty = document.createElement('li');
-    empty.textContent = t('store_cart_empty');
-    storeCartList.appendChild(empty);
-  }
+  const has = storeCart.length > 0;
+  if (!has) storeCartList.appendChild(stEl('li', '', t('store_cart_empty')));
 
   storeCart.forEach(function (item, index) {
-    const row = document.createElement('li');
-    row.className = 'store-cart-row';
-
-    const label = document.createElement('span');
-    label.textContent = item.name + ' × ' + item.qty + ' — ' + (item.price * item.qty) + ' ' + t('currency_egp');
-    row.appendChild(label);
-
-    const minusBtn = document.createElement('button');
-    minusBtn.type = 'button';
-    minusBtn.className = 'store-cart-qty-btn';
-    minusBtn.textContent = '−';
-    minusBtn.addEventListener('click', function () {
+    const row = stEl('li', 'store-cart-row store-row');
+    const img = stEl('img');
+    img.src = productImage(productById(item.productId));
+    img.alt = '';
+    row.appendChild(img);
+    const text = stEl('div');
+    text.appendChild(stEl('b', '', item.name));
+    const qty = stEl('small', 'store-qty');
+    const minus = stBtn('store-cart-qty-btn', '−', function () {
       item.qty -= 1;
       if (item.qty <= 0) storeCart.splice(index, 1);
       renderCart();
     });
-    row.appendChild(minusBtn);
-
-    const plusBtn = document.createElement('button');
-    plusBtn.type = 'button';
-    plusBtn.className = 'store-cart-qty-btn';
-    plusBtn.textContent = '+';
-    plusBtn.addEventListener('click', function () {
+    minus.setAttribute('aria-label', t('store_qty_less'));
+    const plus = stBtn('store-cart-qty-btn', '+', function () {
       item.qty += 1;
       renderCart();
     });
-    row.appendChild(plusBtn);
-
+    plus.setAttribute('aria-label', t('store_qty_more'));
+    qty.appendChild(minus);
+    qty.appendChild(stEl('span', '', '× ' + item.qty));
+    qty.appendChild(plus);
+    text.appendChild(qty);
+    row.appendChild(text);
+    row.appendChild(stEl('em', '', egp(item.price * item.qty)));
     storeCartList.appendChild(row);
   });
 
-  storeCartTotal.textContent = t('store_total_label') + ': ' + cartTotal() + ' ' + t('currency_egp');
+  /* العنوان ظاهر في السلة نفسها */
+  let addr = document.getElementById('store-addr');
+  if (!addr) {
+    addr = stEl('label', 'store-addr');
+    addr.id = 'store-addr';
+    addr.appendChild(stEl('b', '', ''));
+    addr.appendChild(storePayNote);
+    storeCartTotal.parentNode.insertBefore(addr, storeCartTotal);
+  }
+  addr.firstChild.textContent = t('store_address_label');
+  addr.classList.toggle('hidden', !has);
+  storeCartTotal.className = 'ap-tstats';
+  storeCartTotal.innerHTML = '';
+  const total = stEl('div');
+  total.appendChild(stEl('b', 'hi', egp(cartTotal())));
+  total.appendChild(stEl('span', '', t('store_total_label')));
+  storeCartTotal.appendChild(total);
+  storeCartTotal.classList.toggle('hidden', !has);
+  const go = document.getElementById('store-checkout-btn');
+  go.classList.toggle('hidden', !has);
+  if (!has) storeCheckoutForm.classList.add('hidden');
+  if (storeView === 'cart') {
+    const sub = document.querySelector('#client-store .store-sub');
+    if (sub) sub.textContent = fill('store_cart_count', { n: cartCount() });
+  }
+  paintStoreNav();
 }
 
 export function fillStorePayMethodSelect() {
@@ -463,31 +686,14 @@ function storeOrderStatusLabel(status) {
 }
 
 async function loadMyStoreOrders() {
-  storeOrdersList.innerHTML = '';
-  let orders = [];
   try {
     const snapshot = await getDocs(query(collection(db, 'storeOrders'), where('clientEmail', '==', readClientEmail())));
-    orders = snapshot.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
-    orders.sort(function (a, b) { return (b.createdAt || '').localeCompare(a.createdAt || ''); });
+    myOrders = snapshot.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
+    myOrders.sort(function (a, b) { return (b.createdAt || '').localeCompare(a.createdAt || ''); });
   } catch (error) {
-    orders = [];
+    myOrders = [];
   }
-
-  if (!orders.length) {
-    const none = document.createElement('li');
-    none.textContent = t('store_no_orders');
-    none.style.flexDirection = 'column';
-    addFig(none, 'basket');
-    storeOrdersList.appendChild(none);
-    return;
-  }
-
-  orders.forEach(function (order) {
-    const row = document.createElement('li');
-    const itemsText = (order.items || []).map(function (item) { return item.name + ' ×' + item.qty; }).join(readLang() === 'ar' ? '، ' : ', ');
-    row.textContent = itemsText + ' — ' + order.total + ' ' + t('currency_egp') + ' — ' + storeOrderStatusLabel(order.status);
-    storeOrdersList.appendChild(row);
-  });
+  renderMyOrders();
 }
 
 export async function showClientStore() {
@@ -497,6 +703,7 @@ export async function showClientStore() {
   }
   renderStoreGrid();
   renderCart();
+  setStoreView('list');
   await loadMyStoreOrders();
 }
 
