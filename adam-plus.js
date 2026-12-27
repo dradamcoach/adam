@@ -2500,21 +2500,25 @@ async function libExView(el) {
   const search = sub.lf;
   let h = '';
   if (!search) {
-    const CPICS = ['strength', 'cardio', 'athletic', 'agility'];
+    const CPICS = ['agility', 'athletic', 'cardio', 'strength'];
     h += '<b class="bc-h">' + esc(L('النوع', 'Type')) + '</b><div class="ap-tiles">' + CPICS.map((c) => tile('data-lcat="' + c + '"', 'assets/c/lib-c-' + c + '.webp', tl(CATL, c), sub.cat === c)).join('') + '</div>';
-    h += '<div class="abd-chips ap-morecats">' + cats.filter((c) => CPICS.indexOf(c) < 0).map((c) => '<button type="button" class="' + (sub.cat === c ? 'on' : '') + '" data-lcat="' + c + '">' + esc(tl(CATL, c)) + '</button>').join('') + '<button type="button" id="ap-lsearch">' + esc(L('بحث وفلترة', 'Search and filter')) + '</button></div>';
+    const openCats = sub.lmore || (sub.cat && CPICS.indexOf(sub.cat) < 0);
+    h += '<div class="abd-chips ap-morecats"><button type="button" id="ap-lsearch">' + esc(L('بحث وفلترة', 'Search and filter')) + '</button><button type="button" id="ap-lcats" aria-expanded="' + (openCats ? 'true' : 'false') + '"' + (openCats ? ' class="on"' : '') + '>' + esc(L('كل الأنواع', 'All types')) + '</button>' + (openCats ? cats.filter((c) => CPICS.indexOf(c) < 0).map((c) => '<button type="button" class="' + (sub.cat === c ? 'on' : '') + '" data-lcat="' + c + '">' + esc(tl(CATL, c)) + '</button>').join('') : '') + '</div>';
   } else {
     h += '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('ابحث عن تمرين', 'Search an exercise')) + '" value="' + esc(sub.q || '') + '"></div>';
     h += '<b class="bc-h">' + esc(L('العضلة', 'Muscle')) + '</b><div class="ap-tiles">' + [['chest', 'chest'], ['shoulders', 'shoulders'], ['middle back', 'back'], ['biceps', 'biceps']].map((m) => tile('data-lmus="' + m[0] + '"', 'assets/c/lib-m-' + m[1] + '.webp', tl(MUS, m[0]), sub.mus === m[0])).join('') + '</div>';
     h += '<b class="bc-h">' + esc(L('الأداة', 'Equipment')) + '</b><div class="ap-tiles">' + ['barbell', 'dumbbell', 'cable', 'machine'].map((q) => tile('data-leq="' + q + '"', 'assets/c/lib-e-' + q + '.webp', tl(EQL, q), sub.eqp === q)).join('') + '</div>';
-    h += '<div class="ap-two"><select id="ap-lmus" class="ap-select"><option value="">' + esc(L('كل العضلات', 'All muscles')) + '</option>' + Object.keys(MUS).map((m) => '<option value="' + esc(m) + '"' + (sub.mus === m ? ' selected' : '') + '>' + esc(tl(MUS, m)) + '</option>').join('') + '</select><select id="ap-leq" class="ap-select"><option value="">' + esc(L('كل المعدات', 'All equipment')) + '</option>' + eqs.map((m) => '<option value="' + esc(m) + '"' + (sub.eqp === m ? ' selected' : '') + '>' + esc(tl(EQL, m)) + '</option>').join('') + '</select></div>';
+    h += '<details class="apt-more ap-lmorebox"' + (sub.lbox ? ' open' : '') + '><summary>' + esc(L('فلاتر أكثر', 'More filters')) + '</summary><div class="ap-two"><select id="ap-lmus" class="ap-select"><option value="">' + esc(L('كل العضلات', 'All muscles')) + '</option>' + Object.keys(MUS).map((m) => '<option value="' + esc(m) + '"' + (sub.mus === m ? ' selected' : '') + '>' + esc(tl(MUS, m)) + '</option>').join('') + '</select><select id="ap-leq" class="ap-select"><option value="">' + esc(L('كل المعدات', 'All equipment')) + '</option>' + eqs.map((m) => '<option value="' + esc(m) + '"' + (sub.eqp === m ? ' selected' : '') + '>' + esc(tl(EQL, m)) + '</option>').join('') + '</select></div>';
     h += '<div class="abd-chips ap-morecats">' + [''].concat(cats).map((c) => '<button type="button" class="' + ((sub.cat || '') === c ? 'on' : '') + '" data-lcat="' + c + '">' + esc(c ? tl(CATL, c) : L('كل الأنواع', 'All types')) + '</button>').join('') + '</div>';
+    h += '</details>';
   }
   h += '<div class="ap-note" id="ap-lcount"></div><div class="ap-exgrid" id="ap-llist"></div><div id="ap-lmore"></div>';
   el.innerHTML = h;
   $$('[data-lcat]', el).forEach((b) => b.addEventListener('click', () => { sub.cat = sub.cat === b.dataset.lcat ? '' : b.dataset.lcat; sub.n = 0; libExView(el); }));
   $$('[data-lmus]', el).forEach((b) => b.addEventListener('click', () => { sub.mus = sub.mus === b.dataset.lmus ? '' : b.dataset.lmus; sub.n = 0; libExView(el); }));
   $$('[data-leq]', el).forEach((b) => b.addEventListener('click', () => { sub.eqp = sub.eqp === b.dataset.leq ? '' : b.dataset.leq; sub.n = 0; libExView(el); }));
+  const box = $('.ap-lmorebox', el); if (box) box.addEventListener('toggle', () => { sub.lbox = box.open; });
+  const cb = $('#ap-lcats', el); if (cb) cb.addEventListener('click', () => { sub.lmore = !(sub.lmore || (sub.cat && ['agility', 'athletic', 'cardio', 'strength'].indexOf(sub.cat) < 0)); if (!sub.lmore) sub.cat = ''; libExView(el); });
   const go = $('#ap-lsearch', el); if (go) go.addEventListener('click', () => { sub.lf = true; sub.n = 0; draw(); });
   const sm = $('#ap-lmus', el); if (sm) sm.addEventListener('change', (e) => { sub.mus = e.target.value; sub.n = 0; libExView(el); });
   const se = $('#ap-leq', el); if (se) se.addEventListener('change', (e) => { sub.eqp = e.target.value; sub.n = 0; libExView(el); });
