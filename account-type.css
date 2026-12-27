@@ -219,3 +219,15 @@ select.at-input option { color: #111; }
 .cs-ov .cs-ov-ok .cs-ov-dot { background: var(--adam-green); border-color: var(--adam-green); }
 .cs-ov .cs-ov-go { padding: 6px 12px; min-height: 32px; flex: none; }
 @media (max-width: 380px) { .cs-ov .cs-ov-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* لوحة الشركة بتصميم C */
+#company-store-screen { background: #060709; }
+#company-store-screen .cs-sec { background: #0b0d0e; border-color: var(--line, rgba(255,255,255,.08)); }
+#company-store-screen .cs-item { background: #0f1213; border-radius: 16px; }
+#company-store-screen .cs-h2-ico { width: 44px; height: 44px; object-fit: cover; object-position: top; }
+#company-store-screen .cs-plan { justify-content: flex-start; flex-wrap: wrap; }
+.cs-plan-pic { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: none; }
+.cs-plan .cs-item-text { flex: 1; min-width: 0; }
+.cs-plan .cs-price { color: var(--adam-green); }
+.cs-plan .cs-item-acts { flex-basis: 100%; }
+#company-store-screen .ci-opt.cs-save-link[data-cs-act="addplan"] { width: 100%; min-height: 48px; background: var(--adam-green); color: #060709; border: 0; border-radius: 16px; font-weight: 700; }

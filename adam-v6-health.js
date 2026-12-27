@@ -1061,7 +1061,7 @@
       if (mapHost && !(injuryApi && injuryApi.__box === box)) {
         try {
           ensureInjCss();
-          var mod = await import('./injury-map/injury-map.js');
+          var mod = await import('./injury-map/injury-map.js?v=1');
           regionMod = mod;
           var sex = String((d.client && (d.client.gender || d.client.sex)) || '').toLowerCase();
           injuryApi = mod.mountInjuryMap(mapHost, {

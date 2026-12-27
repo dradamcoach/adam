@@ -9,7 +9,7 @@ import { CYCLE_PHASES, CYCLE_RED_FLAGS } from '../health-conditions.js?v=3';
 import { intakeBits } from '../client-intake.js?v=5';
 import { SOURCE_ICONS, starIconSvg } from './art.js?v=2';
 
-import { openCheckout } from './checkout.js?v=1';
+import { openCheckout } from './checkout.js?v=2';
 
 let getDocsCached, setDoc, addDoc, auth, db, t, fill, setStatusMessage, days, problemText, clientScheduleForDay, scheduleSessionText, iconSvg, sleepHoursName, sleepBlocksName, sleepQualityName, trainingDaysName, mealsPerDayName, goalName, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, healthIconEl, cycleDayOf, cyclePhaseOf, cycleActive, sourceName, readLang, getCoachPreviewOn, getCoachBasics, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, readCurrentClientName, getSLEEP_QUALITY_ICONS, getClientHealth, getObConditions, getObPregnant, getObPostpartum, getObCycleTrack, getCoachHealth, getCoachBasicsData, readAllProviderReviews, getPaymentSettings;
 
@@ -608,65 +608,51 @@ async function submitPaymentRequest(plan, method, reference, noteText, messageEl
   }
 }
 
-function buildPlanCard(plan, allowSubmit, onChoose) {
-  const card = document.createElement('div');
-  card.className = 'plan-card';
+/* شاشة الباقات بتصميم C (شاشة 118): صورة ADAM، صفوف اختيار، وزر واحد. */
+function planSex() { return document.body.dataset.adamSex === 'f' ? 'f' : 'm'; }
 
-  const name = document.createElement('div');
-  name.className = 'plan-name';
+function buildPlanRow(plan, index) {
+  const sex = planSex();
+  const thumbs = ['team', 'trial', 'knee'].map(function (k) { return 'assets/v6/ph/' + k + '-' + sex + '-s.jpg'; });
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'sp-row';
+  row.setAttribute('role', 'radio');
+
+  const img = document.createElement('img');
+  img.src = thumbs[index % thumbs.length];
+  img.alt = '';
+  row.appendChild(img);
+
+  const text = document.createElement('span');
+  text.className = 'sp-text';
+  const name = document.createElement('b');
   name.textContent = planName(plan);
-  card.appendChild(name);
-
-  const priceRow = document.createElement('div');
-  priceRow.className = 'plan-price-row';
-  const durationSuffix = planDurationSuffix(plan);
-  if (planHasOffer(plan)) {
-    const original = document.createElement('span');
-    original.className = 'plan-price-original';
-    original.textContent = fill('plan_price_label', { price: plan.price });
-    priceRow.appendChild(original);
-
-    const offer = document.createElement('span');
-    offer.className = 'plan-price-offer';
-    offer.textContent = fill('plan_offer_label', { price: plan.offerPrice, original: plan.price }) + ' ' + durationSuffix;
-    priceRow.appendChild(offer);
-  } else {
-    const price = document.createElement('span');
-    price.textContent = fill('plan_price_label', { price: plan.price }) + ' ' + durationSuffix;
-    priceRow.appendChild(price);
-  }
-  card.appendChild(priceRow);
-
+  text.appendChild(name);
+  const sub = [planDurationSuffix(plan).replace(/^\s*\/\s*/, '')].concat(planFeaturesList(plan)).filter(Boolean).join(' · ');
+  const small = document.createElement('small');
+  small.textContent = sub;
+  text.appendChild(small);
   const offerLabel = planOfferLabel(plan);
   if (offerLabel) {
-    const badge = document.createElement('div');
-    badge.className = 'plan-offer-badge';
+    const badge = document.createElement('em');
     badge.textContent = offerLabel;
-    card.appendChild(badge);
+    text.appendChild(badge);
   }
+  row.appendChild(text);
 
-  const features = planFeaturesList(plan);
-  if (features.length) {
-    const list = document.createElement('ul');
-    list.className = 'plan-features';
-    features.forEach(function (feature) {
-      const item = document.createElement('li');
-      item.textContent = feature;
-      list.appendChild(item);
-    });
-    card.appendChild(list);
+  const price = document.createElement('span');
+  price.className = 'sp-price';
+  if (planHasOffer(plan)) {
+    const old = document.createElement('s');
+    old.textContent = fill('checkout_egp', { n: plan.price });
+    price.appendChild(old);
   }
-
-  if (allowSubmit) {
-    const chooseBtn = document.createElement('button');
-    chooseBtn.type = 'button';
-    chooseBtn.className = 'secondary';
-    chooseBtn.textContent = t('choose_plan_btn');
-    card.appendChild(chooseBtn);
-    chooseBtn.addEventListener('click', onChoose);
-  }
-
-  return card;
+  const now = document.createElement('b');
+  now.textContent = fill('checkout_egp', { n: planEffectivePrice(plan) });
+  price.appendChild(now);
+  row.appendChild(price);
+  return row;
 }
 
 export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted, plansList, submitFn, emptyTextKey) {
@@ -683,10 +669,54 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
     return;
   }
 
-  const grid = document.createElement('div');
-  grid.className = 'plans-grid';
-  plans.forEach(function (plan) {
-    grid.appendChild(buildPlanCard(plan, allowSubmit, function () {
+  const variant = plansList ? 'provider' : (container.dataset.variant || 'client');
+  const wrap = document.createElement('div');
+  wrap.className = 'sp sp-' + variant;
+
+  const hero = document.createElement('figure');
+  hero.className = 'sp-hero';
+  const pic = document.createElement('img');
+  pic.src = 'assets/v6/ph/' + (variant === 'trial' ? 'trial' : 'team') + '-' + planSex() + '.jpg';
+  pic.alt = '';
+  hero.appendChild(pic);
+  if (variant !== 'trial') {
+    const cap = document.createElement('figcaption');
+    const head = document.createElement('b');
+    head.textContent = t(variant === 'provider' ? 'plans_hero_provider_title' : 'plans_hero_title');
+    const line = document.createElement('small');
+    line.textContent = t(variant === 'provider' ? 'plans_hero_provider_sub' : 'plans_hero_sub');
+    cap.append(head, line);
+    hero.appendChild(cap);
+  }
+  wrap.appendChild(hero);
+
+  const list = document.createElement('div');
+  list.className = 'sp-list';
+  list.setAttribute('role', 'radiogroup');
+  let chosen = plans[0];
+  const rows = plans.map(function (plan, index) {
+    const row = buildPlanRow(plan, index);
+    row.addEventListener('click', function () { chosen = plan; mark(); });
+    list.appendChild(row);
+    return row;
+  });
+  function mark() {
+    rows.forEach(function (row, i) {
+      const on = plans[i] === chosen;
+      row.classList.toggle('on', on);
+      row.setAttribute('aria-checked', String(on));
+    });
+  }
+  mark();
+  wrap.appendChild(list);
+
+  if (allowSubmit) {
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'sp-main';
+    go.textContent = t('subscribe_now_btn');
+    go.addEventListener('click', function () {
+      const plan = chosen;
       const doSubmit = submitFn || submitPaymentRequest;
       const pay = getPaymentSettings() || {};
       openCheckout(container, {
@@ -701,7 +731,8 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
         submit: function (method, reference, note, msg) { return doSubmit(plan, method, reference, note, msg, targetEmail); },
         onDone: typeof onSubmitted === 'function' ? onSubmitted : null
       });
-    }));
-  });
-  container.appendChild(grid);
+    });
+    wrap.appendChild(go);
+  }
+  container.appendChild(wrap);
 }

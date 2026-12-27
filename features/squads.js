@@ -768,7 +768,7 @@ export function renderSquadToday(pane) {
   if (!sqIsCoach()) {
     const injB = document.createElement('button');
     injB.type = 'button'; injB.className = 'sq-injury-btn';
-    injB.textContent = sqL('🩹 ابلّغ عن إصابة', '🩹 Report an injury');
+    injB.textContent = sqL('بلّغ عن إصابة', 'Report an injury');
     injB.addEventListener('click', function () { openInjuryFromSquad(sq); });
     pane.appendChild(injB);
   }

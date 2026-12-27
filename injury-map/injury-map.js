@@ -20,7 +20,7 @@
  *   map.open();
  */
 
-import { STR, JOINTS, REGION_JOINTS } from './injury-map-data.js';
+import { STR, JOINTS, REGION_JOINTS } from './injury-map-data.js?v=1';
 
 const MM_DIR = new URL('../muscle-map/', import.meta.url).href;
 const VIEWS = ['male-front', 'male-back', 'female-front', 'female-back'];
@@ -295,7 +295,25 @@ export function mountInjuryMap(root, opts) {
     return parts.join(lang === 'en' ? '. ' : '، ') + '.';
   }
 
+  function stepSent() {
+    const en = lang === 'en';
+    const rows = [
+      [en ? 'Area' : 'المكان', (state.place ? [state.place] : state.regions).map(L).join(en ? ', ' : '، ')],
+      [en ? 'Pain level' : 'شدة الألم', en ? state.pain + ' out of 10' : state.pain + ' من 10'],
+      [en ? 'Who will see it' : 'من سيراه', en ? 'Your follow-up team' : 'فريقك المتابع']
+    ];
+    const h = '<div class="inj-step inj-done">' +
+      '<h3 class="inj-q">' + (en ? 'Report sent' : 'تم إرسال البلاغ') + '</h3>' +
+      '<p class="inj-hint">' + (en ? 'It reached your follow-up team.' : 'وصل لفريقك المتابع.') + '</p>' +
+      '<img class="inj-done-pic" src="assets/v6/injured-' + (state.sex === 'female' ? 'f' : 'm') + '-896.jpg" alt="">' +
+      rows.map(function (r) { return '<div class="inj-row"><b>' + r[0] + '</b><small>' + esc(r[1]) + '</small></div>'; }).join('') +
+      '<button type="button" class="inj-again" data-act="reset">' + T('res_new') + '</button>' +
+      '</div>';
+    return { body: h, cta: '<button type="button" class="inj-cta" data-act="home">' + (en ? 'Home' : 'الرئيسية') + '</button>' };
+  }
+
   function stepResult() {
+    if (state.sent) return stepSent();
     const h = '<div class="inj-step"><h3 class="inj-q">' + T('res_title') + '</h3>' +
       '<div class="inj-card"><span class="inj-lab">' + T('res_area') + '</span>' +
       '<div class="inj-area">' + (state.place ? [state.place] : state.regions).map(L).join(lang === 'en' ? ', ' : '، ') + '</div>' +
@@ -347,6 +365,7 @@ export function mountInjuryMap(root, opts) {
       else if (a === 'next') next();
       else if (a === 'send') send();
       else if (a === 'reset') reset();
+      else if (a === 'home') { reset(); if (opts.onHome) opts.onHome(); else if (opts.onBack) opts.onBack(); }
       return;
     }
     const sex = t.closest('[data-sex]');
