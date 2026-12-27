@@ -4,6 +4,10 @@
  */
 export function isFemale() { try { return !!(window.__adamFem && window.__adamFem()); } catch (e) { return false; } }
 export function stateText(ar, arF, en) { return document.documentElement.lang === 'en' ? en : (isFemale() ? arF : ar); }
+/* نص المذكر أو المؤنث على عناصر ثابتة في الصفحة */
+export function paintTexts(list) {
+  list.forEach(function (x) { const n = document.querySelector(x[0]); if (n) n.textContent = stateText(x[1], x[2], x[3]); });
+}
 export function statePic(name) { return 'assets/c/acc-' + name + (isFemale() && name !== 'complaint' ? '-f' : '') + '.webp'; }
 
 function el(tag, cls, text) {

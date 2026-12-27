@@ -750,7 +750,7 @@ export const EN = {
     verify_spam: 'Open the message, tap the link, then come back here. Nothing arrived? Check your spam folder.',
     verify_done_btn: 'I have confirmed it',
     verify_resend_btn: 'Send again',
-    verify_resend_wait: 'You can resend in {n} seconds',
+    verify_resend_wait: 'In {n}s',
     verify_sent: 'Message sent',
     verify_not_yet: 'We haven’t received the confirmation yet — tap the link in the message first',
     verify_too_many: 'Too many messages in a row — wait a little and try again',

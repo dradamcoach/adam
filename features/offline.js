@@ -9,7 +9,7 @@
 import { persistentLocalCache, persistentMultipleTabManager, clearIndexedDbPersistence, terminate, doc, getDoc, waitForPendingWrites } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 
-import { stateScreen, stateText, stateRow, stateEl } from './state-screens.js?v=1';
+import { stateScreen, stateText, stateRow, stateEl } from './state-screens.js?v=2';
 
 const KEY = 'adam.offline';        /* قيمته uid صاحب النسخة */
 const PURGE = 'adam.offline.purge'; /* مسح لسه ما اكتملش */

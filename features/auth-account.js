@@ -7,7 +7,7 @@ import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail,
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dayCount } from './shapes.js?v=1';
-import { stateScreen, stateText, stateEl, statePic } from './state-screens.js?v=1';
+import { stateScreen, stateText, stateEl, statePic, paintTexts } from './state-screens.js?v=2';
 
 let privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;
 
@@ -491,6 +491,9 @@ document.getElementById('client-account-pause').addEventListener('click', functi
   if (!getAccountPauseAvailable() || getAccountPausePending() || !auth.currentUser || getAccountPauseEmail() || getPreviewMode() || accountPauseDialog.open) return;
   accountPauseStatus.textContent = '';
   document.getElementById('account-pause-pic').src = statePic('pause');
+  paintTexts([['#account-pause-dialog .st-sub', 'بياناتك تبقى، وتعود متى تشاء.', 'بياناتك تبقى، وتعودين متى تشائين.', 'Your data stays, and you come back whenever you like.'],
+    ['#account-pause-dialog .st-text', 'للعودة: سجّل الدخول بالحساب نفسه واضغط «استعد حسابي».', 'للعودة: سجّلي الدخول بالحساب نفسه واضغطي «استعد حسابي».', 'To come back: sign in with the same account and tap “Restore my account”.'],
+    ['#account-pause-confirm', 'أوقف الحساب', 'أوقفي الحساب', 'Pause account']]);
   accountPauseDialog.showModal();
 });
 accountPauseCancel.addEventListener('click', function () { if (!getAccountPausePending()) accountPauseDialog.close(); });
@@ -572,6 +575,7 @@ export function showLoadError() {
   showScreen(document.getElementById('load-error-screen'));
   const pic = document.getElementById('load-error-pic');
   if (pic) pic.src = statePic('loaderr');
+  paintTexts([['#load-error-screen .st-text', 'بياناتك محفوظة. تأكد من الإنترنت ثم حاول. وإذا استمرت المشكلة فتواصل مع الدعم.', 'بياناتك محفوظة. تأكدي من الإنترنت ثم حاولي. وإذا استمرت المشكلة فتواصلي مع الدعم.', 'Your data is safe. Check your internet and try again. If it keeps happening, contact support.']]);
   const home = document.getElementById('load-error-home');
   if (home) home.onclick = function () { location.reload(); };
   const b = document.getElementById('load-error-retry');

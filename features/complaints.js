@@ -6,7 +6,7 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { specialtyName } from '../providers.js';
-import { stateScreen, stateText, stateRow } from './state-screens.js?v=1';
+import { stateScreen, stateText, stateRow } from './state-screens.js?v=2';
 
 let setDoc, db, t, setStatusMessage, clientProfileScreen, showScreen, consultDateText, cmpErrText, loadClientConsultTeam, notify, getLang, getClientEmail, getClientName, getClientConsultTeam;
 

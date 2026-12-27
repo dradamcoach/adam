@@ -4,6 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindStoreNotify() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { signOut, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { paintTexts } from './state-screens.js?v=2';
 import { doc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -908,6 +909,9 @@ async function sendVerifyMail(user, message) {
 export function paintVerifyText() {
   const pic = document.getElementById('verify-pic');
   if (pic && window.__adamFem) pic.src = 'assets/c/acc-verify' + (window.__adamFem() ? '-f' : '') + '.webp';
+  paintTexts([['#verify-screen .st-h', 'أكّد إيميلك', 'أكّدي إيميلك', 'Confirm your email'],
+    ['#verify-screen .st-text', 'افتح الرسالة واضغط الرابط، ثم ارجع هنا. لم تصل؟ انظر في الرسائل غير المرغوبة.', 'افتحي الرسالة واضغطي الرابط، ثم ارجعي هنا. لم تصل؟ انظري في الرسائل غير المرغوبة.', 'Open the message, tap the link, then come back here. Nothing arrived? Check your spam folder.'],
+    ['#verify-wrong-btn small', 'غيّره وأرسل من جديد', 'غيّريه وأرسلي من جديد', 'Change it and send again']]);
   const back = document.getElementById('verify-back-btn');
   if (back) back.onclick = function () { const out = document.getElementById('logout-btn'); if (out) out.click(); };
   const box = document.getElementById('verify-text');
