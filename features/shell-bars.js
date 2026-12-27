@@ -8,6 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { APPBAR_ITEMS } from './lists.js?v=3';
 import { UI_ICONS, ONB_ART, FEMALE_ART, SOURCE_ICONS } from './art.js?v=4';
+import { SCR_ART } from './scr-art.js?v=1';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=1';
 import { daySessions } from './auth-account.js?v=4';
@@ -126,6 +127,9 @@ export function mountFieldArt() {
 var artFemale = false;
 
 export function onbArtUrl(name) {
+  /* صور التصميم المعتمد (assets/c) لها الأولوية */
+  if (artFemale && SCR_ART.has(name + '-f')) return (window.__PI_BASE || '') + 'assets/c/' + name + '-f.webp';
+  if (SCR_ART.has(name)) return (window.__PI_BASE || '') + 'assets/c/' + name + '.webp';
   var file = artFemale && FEMALE_ART.has(name) ? name + '-f' : name;
   return (window.__PI_BASE || '') + 'adam-onb/' + file + '.webp';
 }

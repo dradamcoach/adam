@@ -112,6 +112,7 @@ export const SPORTS = [
   { id: 'fencing',      group: 'combat',    metric: 'rounds',        ar: 'مبارزة',            en: 'Fencing' },
 
   /* قوة ورفع */
+  { id: 'fitness',      group: 'strength',  metric: 'session',       ar: 'فيتنس وصالة',       en: 'Fitness & gym' },
   { id: 'bodybuilding', group: 'strength',  metric: 'reps_sets',     ar: 'كمال أجسام',        en: 'Bodybuilding' },
   { id: 'powerlifting', group: 'strength',  metric: 'reps_sets',     ar: 'باورليفتنج',        en: 'Powerlifting' },
   { id: 'weightlifting',group: 'strength',  metric: 'reps_sets',     ar: 'رفع أثقال أولمبي',  en: 'Olympic weightlifting' },

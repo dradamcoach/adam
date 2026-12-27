@@ -682,8 +682,8 @@ let GENDER_ICONS;
 export function runAboutPage4() {
 GENDER_ICONS = {
   /* صور آدم (ولد/بنت) بدل الأيقونة، من غير data-art عشان ما تتبدّلش مع النوع */
-  male: '<img class="onb-art" src="adam-onb/level-beginner.webp" alt="" aria-hidden="true" decoding="async">',
-  female: '<img class="onb-art" src="adam-onb/level-beginner-f.webp" alt="" aria-hidden="true" decoding="async">'
+  male: '<img class="onb-art" src="assets/c/gender-m.webp" alt="" aria-hidden="true" decoding="async">',
+  female: '<img class="onb-art" src="assets/c/gender-f.webp" alt="" aria-hidden="true" decoding="async">'
 };
 }
 

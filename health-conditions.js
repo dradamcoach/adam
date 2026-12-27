@@ -424,6 +424,44 @@ export const HEALTH_CONDITIONS = {
     }
   },
 
+  obesity: {
+    icon: '', scope: 'both', clearance: false,
+    ar: 'السمنة', en: 'Obesity',
+    care: {
+      ar: [
+        'ابدأ بحمل منخفض التأثير على المفاصل (مشي، دراجة، سباحة) وتدرّج ببطء',
+        'تابع الضغط والسكر مع الطبيب إن لم تُفحص من قبل'
+      ],
+      en: [
+        'Start with low-impact work (walking, cycling, swimming) and progress slowly',
+        'Check blood pressure and sugar with a doctor if not done before'
+      ]
+    },
+    stop: {
+      ar: ['ألم في الصدر أو ضيق نَفَس غير معتاد', 'ألم حاد في الركبة أو الظهر', 'دوخة أثناء المجهود'],
+      en: ['Chest pain or unusual breathlessness', 'Sharp knee or back pain', 'Dizziness during effort']
+    }
+  },
+
+  eating: {
+    icon: '', scope: 'both', clearance: true,
+    ar: 'اضطرابات الأكل', en: 'Eating disorder',
+    care: {
+      ar: [
+        'لا خطة سعرات أو صيام دون أخصائي تغذية وطبيب متابع',
+        'تجنّب التعليق على الوزن أو شكل الجسم'
+      ],
+      en: [
+        'No calorie or fasting plan without a dietitian and a treating doctor',
+        'Avoid comments on weight or body shape'
+      ]
+    },
+    stop: {
+      ar: ['إغماء أو دوخة', 'خفقان أو ضعف شديد', 'ضغط نفسي من الأكل أو التمرين'],
+      en: ['Fainting or dizziness', 'Palpitations or severe weakness', 'Distress around food or training']
+    }
+  },
+
   supervised: {
     icon: '', scope: 'both', clearance: true,
     ar: 'طلب طبيب ألا أتمرن إلا تحت إشراف طبي', en: 'A doctor said to exercise only under medical supervision',
@@ -529,9 +567,9 @@ export const POSTPARTUM = {
 /* ترتيب العرض في شاشة البيانات */
 export const CONDITION_ORDER = [
   'diabetes_t2', 'diabetes_t1', 'hypertension', 'heart', 'asthma',
-  'thyroid', 'pcos', 'anemia', 'kidney', 'liver',
-  'disc', 'arthritis', 'osteoporosis', 'ibs', 'gout', 'epilepsy',
-  'chest_pain', 'faint_dizzy', 'supervised'
+  'thyroid', 'anemia', 'kidney', 'liver', 'arthritis', 'disc',
+  'osteoporosis', 'pcos', 'ibs', 'gout', 'epilepsy',
+  'chest_pain', 'faint_dizzy', 'obesity', 'eating', 'supervised'
 ];
 
 /*

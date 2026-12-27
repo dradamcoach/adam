@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="adam-green.css?v=1">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=12">
   <link rel="stylesheet" href="glass.css?v=3">
   <link rel="stylesheet" href="account-type.css?v=13">
@@ -59,12 +59,13 @@
   <link rel="stylesheet" href="adam-frame.css?v=1">
   <link rel="stylesheet" href="adam-c.css?v=19">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
+  <link rel="stylesheet" href="adam-scr.css?v=1">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=188">
-  <link rel="modulepreload" href="i18n/ar.js?v=23">
-  <link rel="modulepreload" href="i18n/en.js?v=18">
+  <link rel="modulepreload" href="app.js?v=189">
+  <link rel="modulepreload" href="i18n/ar.js?v=24">
+  <link rel="modulepreload" href="i18n/en.js?v=19">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -103,7 +104,7 @@
   <link rel="modulepreload" href="features/coach-program.js?v=5">
   <link rel="modulepreload" href="features/templates.js?v=2">
   <link rel="modulepreload" href="features/catalog.js?v=5">
-  <link rel="modulepreload" href="features/shell-bars.js?v=13">
+  <link rel="modulepreload" href="features/shell-bars.js?v=14">
   <link rel="modulepreload" href="features/squads.js?v=6">
   <link rel="modulepreload" href="features/client-home.js?v=5">
   <link rel="modulepreload" href="features/workout-tools.js?v=7">
@@ -113,15 +114,15 @@
   <link rel="modulepreload" href="features/client-nutrition.js?v=5">
   <link rel="modulepreload" href="features/meals-activity.js?v=6">
   <link rel="modulepreload" href="features/classes-specialists.js?v=6">
-  <link rel="modulepreload" href="features/about-page.js?v=14">
-  <link rel="modulepreload" href="features/intake.js?v=6">
-  <link rel="modulepreload" href="features/coach-card.js?v=10">
+  <link rel="modulepreload" href="features/about-page.js?v=15">
+  <link rel="modulepreload" href="features/intake.js?v=7">
+  <link rel="modulepreload" href="features/coach-card.js?v=11">
   <link rel="modulepreload" href="features/chat.js?v=4">
   <link rel="modulepreload" href="features/subscriptions.js?v=7">
   <link rel="modulepreload" href="features/medical-team.js?v=4">
   <link rel="modulepreload" href="features/calculators.js?v=3">
   <link rel="modulepreload" href="features/store-notify.js?v=4">
-  <link rel="modulepreload" href="features/exercise-sheets.js?v=7">
+  <link rel="modulepreload" href="features/exercise-sheets.js?v=8">
   <link rel="modulepreload" href="features/health-connect.js?v=2">
   <link rel="modulepreload" href="features/social.js?v=6">
   <link rel="modulepreload" href="features/admin-extras.js?v=6">
@@ -138,7 +139,7 @@
   <link rel="modulepreload" href="food-library.js">
   <link rel="modulepreload" href="nutrition-programs.js">
   <link rel="modulepreload" href="modalities-library.js">
-  <link rel="modulepreload" href="health-conditions.js?v=3">
+  <link rel="modulepreload" href="health-conditions.js?v=4">
   <link rel="modulepreload" href="client-intake.js?v=7">
   <link rel="modulepreload" href="company-store.js?v=11">
   <link rel="modulepreload" href="supplement-library.js">
@@ -874,266 +875,207 @@
 
   </div>
 
-  <div class="card hidden" id="onboarding-screen">
-    <!-- خلفية حيّة ورا الاستمارة — بتتغيّر مع تقدّم الزائر فيها -->
-    <div class="ob-bg" id="ob-bg" aria-hidden="true"></div>
-
+  <div class="card hidden obc" id="onboarding-screen">
+    <div class="ob-bg hidden" id="ob-bg" aria-hidden="true"></div>
     <button type="button" id="ob-back-btn" class="nav-back link hidden" data-t="back_to_client">‹ رجوع</button>
-
-    <div class="ob-head">
-      <div class="auth-eyebrow">ADAM</div>
-      <h2 data-t="onboarding_title">بيانات بسيطة عنك</h2>
-      <p class="ob-lead" id="ob-lead" data-t="ob_lead">دقيقتان فقط، وسيبني فريقك برنامجك عليها</p>
-      <div class="ob-progress">
-        <div class="ob-progress-fill" id="ob-progress-fill"></div>
+    <div class="obc-top">
+      <span class="obc-brand">ADAM</span>
+      <button type="button" id="ob-step-back" class="obc-back hidden" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+    </div>
+    <div class="obc-segs" id="ob-step-segs" aria-hidden="true"></div>
+    <div class="obc-head"><h2 id="ob-step-title"></h2><p id="ob-step-sub"></p></div>
+    <div class="hidden"><div class="ob-progress"><div class="ob-progress-fill" id="ob-progress-fill"></div></div><div class="ob-progress-note" id="ob-progress-note"></div></div>
+    <section class="ob-step" data-ob-step="1" data-g="1" data-title="obc_basics_t" data-sub="obc_basics_s">
+      <label class="file-pick obc-photo" id="ob-photo-label">
+        <img class="obc-avatar" data-art="gender-m" src="assets/c/gender-m.webp" alt="" aria-hidden="true">
+        <span data-t="obc_add_photo">أضف صورتك</span><small data-t="obc_optional">اختياري</small>
+        <input type="file" id="ob-photo" accept="image/*">
+      </label>
+      <div class="preview-box hidden" id="ob-photo-box">
+        <img id="ob-photo-preview" alt="">
+        <button type="button" id="ob-photo-remove" class="delete">×</button>
       </div>
-      <div class="ob-progress-note" id="ob-progress-note"></div>
-      <div class="ob-stepper hidden" id="ob-stepper">
-        <div class="ob-step-segs" id="ob-step-segs" aria-hidden="true"></div>
-        <div class="ob-step-count" id="ob-step-count"></div>
-        <div class="ob-step-title" id="ob-step-title"></div>
+      <label class="obc-field"><span data-t="obc_name">الاسم</span><input id="ob-name" data-t-ph="obc_name_ph" autocomplete="name"></label>
+      <div class="obc-field"><span data-t="obc_phone">رقم الموبايل</span>
+        <div class="obc-phone" dir="ltr"><select id="ob-phone-code" class="phone-code-select"></select><input id="ob-phone" type="tel" data-t-ph="ob_phone_ph" autocomplete="tel"></div>
       </div>
-    </div>
-    <section class="ob-step" data-ob-step="1">
-
-    <label class="file-pick" id="ob-photo-label">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
-      <span data-t="choose_photo">اختر صورتك (اختياري)</span>
-      <input type="file" id="ob-photo" accept="image/*">
-    </label>
-    <div class="preview-box hidden" id="ob-photo-box">
-      <img id="ob-photo-preview" alt="">
-      <button type="button" id="ob-photo-remove" class="delete"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-    </div>
-
-    <input id="ob-name" data-t-ph="ob_name_ph">
-    <div class="row">
-      <select id="ob-phone-code" class="phone-code-select"></select>
-      <input id="ob-phone" type="tel" data-t-ph="ob_phone_ph">
-    </div>
-    <p class="phone-hint" id="ob-phone-hint"></p>
-
-    <label class="field-label" data-t="ob_gender_label">النوع</label>
-    <select id="ob-gender" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-gender-rows"></div>
-
-    <label class="field-label field-label-icon">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="16" y1="2" x2="16" y2="6"></line></svg>
-      <span data-t="ob_dob_label">تاريخ ميلادك</span>
-    </label>
-    <div class="row three">
-      <select id="ob-dob-day"></select>
-      <select id="ob-dob-month"></select>
-      <select id="ob-dob-year"></select>
-    </div>
-    <label class="adam-consent-row hidden" id="ob-guardian-row"><input type="checkbox" id="ob-guardian"> <span data-t="ob_guardian_label">عمري أقل من 18 عامًا، وولي أمري يعلم بتسجيلي ويوافق عليه</span></label>
-
+      <p class="phone-hint" id="ob-phone-hint"></p>
+      <label class="field-label" data-t="ob_gender_label">النوع</label>
+      <select id="ob-gender" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2 obc-gender" id="ob-gender-rows"></div>
+      <label class="field-label" data-t="obc_dob">تاريخ الميلاد</label>
+      <div class="obc-dob">
+        <label class="obc-field"><span data-t="obc_day">اليوم</span><select id="ob-dob-day"></select></label>
+        <label class="obc-field"><span data-t="obc_month">الشهر</span><select id="ob-dob-month"></select></label>
+        <label class="obc-field"><span data-t="obc_year">السنة</span><select id="ob-dob-year"></select></label>
+      </div>
+      <label class="adam-consent-row hidden" id="ob-guardian-row"><input type="checkbox" id="ob-guardian"> <span data-t="ob_guardian_label">عمري أقل من 18 عامًا، وولي أمري يعلم بتسجيلي ويوافق عليه</span></label>
     </section>
-
-    <section class="ob-step" data-ob-step="2">
-    <div class="row">
-      <div class="field-block">
-        <label class="field-label field-label-icon">
-          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="12" cy="13" r="3.4"></circle><line x1="12" y1="13" x2="14" y2="10.6"></line></svg>
-          <span data-t="ob_weight_label">وزنك (كجم)</span>
-        </label>
-        <input id="ob-weight" type="number" inputmode="decimal" placeholder="70">
+    <section class="ob-step" data-ob-step="2" data-g="2" data-title="obc_body_t" data-sub="obc_body_s">
+      <div class="obc-two">
+        <label class="obc-field obc-big"><span data-t="obc_weight">الوزن</span><span class="obc-unit"><input id="ob-weight" type="number" inputmode="decimal" placeholder="70"><em data-t="obc_kg">كجم</em></span></label>
+        <label class="obc-field obc-big"><span data-t="obc_height">الطول</span><span class="obc-unit"><input id="ob-height" type="number" inputmode="decimal" placeholder="175"><em data-t="obc_cm">سم</em></span></label>
       </div>
-      <div class="field-block">
-        <label class="field-label field-label-icon">
-          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="7" y1="6" x2="11" y2="6"></line><line x1="7" y1="10" x2="10" y2="10"></line><line x1="7" y1="14" x2="11" y2="14"></line><line x1="7" y1="18" x2="10" y2="18"></line></svg>
-          <span data-t="ob_height_label">طولك (سم)</span>
-        </label>
-        <input id="ob-height" type="number" inputmode="decimal" placeholder="175">
-      </div>
-    </div>
-
-    <label class="field-label" data-t="ob_body_label">نوع جسمك</label>
-    <p class="hint-text" data-t="ob_body_hint">اختر الأقرب إلى شكلك — فهذا يغيّر طريقة بناء برنامجك وسعراتك</p>
-    <select id="ob-body" class="visually-hidden-select"></select>
-    <div class="body-types" id="ob-body-types"></div>
-
+      <label class="obc-q" data-t="ob_body_label">نوع جسمك</label>
+      <p class="obc-hint" data-t="obc_body_hint">اختر الأقرب إلى شكلك.</p>
+      <select id="ob-body" class="visually-hidden-select"></select>
+      <div class="body-types obc-body" id="ob-body-types"></div>
     </section>
-
-    <section class="ob-step" data-ob-step="3">
-    <!-- ====== الحالة الصحية: العميل اللي جاي مش رياضي بالضرورة ====== -->
-    <div class="health-block" id="ob-health-block">
-      <label class="field-label" data-t="ob_health_label">هل في صحتك ما يجب أن يعرفه فريقك؟</label>
-      <p class="hint-text" data-t="ob_health_hint">اختر ما ينطبق عليك. هذا يغيّر برنامجك فعلًا — ولن يراه إلا فريقك المتابع.</p>
-
-      <div class="health-chips" id="ob-health-chips"></div>
-
-      <div class="preg-box" id="ob-preg-box">
-        <button type="button" class="preg-toggle" id="ob-preg-toggle">
-          <span class="preg-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11.4" cy="4.4" r="2.4"></circle><path d="M11.4 8c-1.8 0-3 1.4-3 3.4V21"></path><path d="M11.4 10.4c2.6 0 4.6 1.8 4.6 4.2s-2 4.2-4.6 4.2"></path></svg></span>
-          <span data-t="ob_preg_label">حامل</span>
-          <span class="preg-check"></span>
-        </button>
-        <div class="preg-week hidden" id="ob-preg-week-box">
-          <label class="field-label" data-t="ob_preg_week_label">في أي أسبوع؟</label>
-          <input id="ob-preg-week" type="number" inputmode="numeric" min="1" max="42" placeholder="20">
-          <div class="preg-tri" id="ob-preg-tri"></div>
-        </div>
-        <button type="button" class="preg-toggle" id="ob-postpartum-toggle">
-          <span class="preg-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 9.6h9.2c0 4.6-2 8.4-4.6 8.4S7.4 14.2 7.4 9.6z"></path><path d="M12 9.6V6.4a2.6 2.6 0 0 1 2.6-2.6"></path><path d="M9 21h6"></path></svg></span>
-          <span data-t="ob_postpartum_label">ولدت منذ فترة قريبة</span>
-          <span class="preg-check"></span>
-        </button>
-      </div>
-
-      <div class="cycle-box hidden" id="ob-cycle-box">
-        <button type="button" class="preg-toggle" id="ob-cycle-toggle">
-          <span class="preg-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.4 4 6 7 6 10.2a6 6 0 0 1-12 0c0-3.2 2.6-6.2 6-10.2z"></path></svg></span>
-          <span data-t="ob_cycle_label">أتابع دورتي الشهرية مع البرنامج</span>
-          <span class="preg-check"></span>
-        </button>
-        <div class="cycle-fields hidden" id="ob-cycle-fields">
-          <label class="field-label" data-t="ob_cycle_last_label">أول يوم في آخر دورة</label>
-          <input id="ob-cycle-last" type="date">
-          <label class="field-label" data-t="ob_cycle_len_label">طول دورتك بالأيام (المتوسط 28)</label>
-          <input id="ob-cycle-len" type="number" inputmode="numeric" min="21" max="40" placeholder="28">
-          <div class="cycle-now hidden" id="ob-cycle-now"></div>
+    <section class="ob-step" data-ob-step="3" data-g="3" data-title="obc_health_t" data-sub="obc_health_s" data-ob-also="4">
+      <div id="ob-health-block">
+        <div class="health-chips obc-conds" id="ob-health-chips"></div>
+        <div class="obc-p4">
+          <div class="obc-chips"><button type="button" class="obc-chip" id="ob-health-none" data-t="obc_none">لا شيء مما سبق</button></div>
+          <label class="obc-q" data-t="obc_doctor_q">هل تتابع مع طبيب؟</label>
+          <div class="obc-chips" id="ob-doctor-chips"><button type="button" class="obc-chip" data-v="no" data-t="obc_no">لا</button><button type="button" class="obc-chip" data-v="yes" data-t="obc_yes">نعم</button></div>
+          <label class="rest obc-check">
+            <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين الآن؟</span>
+          </label>
+          <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
+          <div id="ob-note-male-slot"></div>
         </div>
       </div>
-
-      <label class="field-label" data-t="ob_health_note_label">هل هناك شيء آخر تريد إخبار فريقك به؟</label>
-      <textarea id="ob-health-note" rows="2" data-t-ph="ob_health_note_ph"></textarea>
-
-      <p class="health-privacy"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path><circle cx="12" cy="15.4" r="1.4"></circle></svg><span data-t="ob_health_privacy">تُحفظ هذه البيانات في حسابك، ولا يراها إلا فريقك المتابع لك، ولا تُباع لأي جهة.</span></p>
-    </div>
-
-    <label class="rest">
-      <input type="checkbox" id="ob-pain-flag"> <span data-t="ob_pain_question">هل لديك أي ألم أو مشكلة صحية تمنعك من التمرين الآن؟</span>
-    </label>
-    <textarea id="ob-pain-note" rows="2" class="hidden" data-t-ph="ob_pain_note_ph"></textarea>
-
-    <label class="rest health-consent">
-      <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع ليُعدّ برنامجي، ومع إدارة ADAM للدعم والتشغيل فقط. ويمكنني سحب موافقتي بحذف حسابي.</span>
-    </label>
-
     </section>
-
-    <section class="ob-step" data-ob-step="4">
-    <label class="field-label" data-t="ob_activity_label">مستوى نشاطك</label>
-    <select id="ob-activity" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-activity-rows"></div>
-
-    <label class="field-label" data-t="ob_sport_label">رياضتك أو هدفك الأساسي</label>
-    <select id="ob-sport" class="visually-hidden-select"></select>
-    <div class="onb-grid" id="sport-group-ring"></div>
-    <div class="chosen-row hidden" id="ob-chosen-sports"></div>
-    <label class="field-label hidden" id="ob-sport-rows-label" data-t="pick_sport">— اختر رياضتك —</label>
-    <div class="choice-list hidden" id="ob-sport-rows"></div>
-
-    <label class="field-label" data-t="ob_goal_label">هدفك الأساسي</label>
-    <select id="ob-goal" class="visually-hidden-select"></select>
-    <div class="onb-grid" id="goal-ring"></div>
-    <div class="chosen-row hidden" id="ob-chosen-goals"></div>
-
-    <label class="field-label" data-t="ob_focus_label">على ماذا تريد أن تعمل؟ (اختر كل ما يهمك)</label>
-    <div class="onb-grid" id="ob-focus-chips" style="--onb-cols:4"></div>
-
+    <section class="ob-step" data-ob-step="5" data-g="3" data-title="obc_women_t" data-sub="obc_women_s">
+      <div class="obc-women">
+        <div class="preg-box" id="ob-preg-box">
+          <button type="button" class="preg-toggle obc-wtile" id="ob-preg-toggle"><img class="obc-wimg" data-art="women-pregnant" src="assets/c/women-pregnant.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span data-t="obc_pregnant">حامل</span></button>
+          <button type="button" class="preg-toggle obc-wtile" id="ob-postpartum-toggle"><img class="obc-wimg" data-art="women-postpartum" src="assets/c/women-postpartum.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span data-t="obc_postpartum">بعد الولادة</span></button>
+        </div>
+        <div class="cycle-box hidden" id="ob-cycle-box">
+          <button type="button" class="preg-toggle obc-wtile" id="ob-cycle-toggle"><img class="obc-wimg" data-art="women-cycle" src="assets/c/women-cycle.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><span data-t="obc_cycle">الدورة الشهرية</span></button>
+        </div>
+      </div>
+      <div class="preg-week hidden" id="ob-preg-week-box">
+        <label class="obc-field"><span data-t="ob_preg_week_label">في أي أسبوع؟</span><input id="ob-preg-week" type="number" inputmode="numeric" min="1" max="42" placeholder="20"></label>
+        <div class="preg-tri" id="ob-preg-tri"></div>
+      </div>
+      <div class="cycle-fields hidden" id="ob-cycle-fields">
+        <label class="obc-q" data-t="obc_cycle_days">أيام الدورة</label>
+        <div class="obc-two">
+          <label class="obc-field"><span data-t="obc_cycle_len">طول الدورة</span><input id="ob-cycle-len" type="number" inputmode="numeric" min="21" max="40" placeholder="28"></label>
+          <label class="obc-field"><span data-t="obc_cycle_bleed">أيام النزيف</span><input id="ob-cycle-bleed" type="number" inputmode="numeric" min="1" max="12" placeholder="5"></label>
+        </div>
+        <label class="obc-field"><span data-t="ob_cycle_last_label">أول يوم في آخر دورة</span><input id="ob-cycle-last" type="date"></label>
+        <div class="cycle-now hidden" id="ob-cycle-now"></div>
+      </div>
+      <div id="ob-note-female-slot">
+        <div id="ob-health-note-wrap">
+          <label class="obc-q" data-t="obc_note_q">هل هناك شيء آخر عن صحتك؟ (اختياري)</label>
+          <p class="obc-hint" data-t="obc_note_hint">اكتبه فقط إن كان يؤثر على تمرينك أو أكلك.</p>
+          <textarea id="ob-health-note" rows="2" data-t-ph="obc_note_ph"></textarea>
+        </div>
+      </div>
     </section>
-
-    <section class="ob-step" data-ob-step="5">
-    <h3 class="welcome-section-title" data-t="ob_schedule_title">جدولك اليومي</h3>
-    <p class="or" data-t="ob_schedule_hint">لنضبط برنامجك على مواعيدك الحقيقية</p>
-
-    <label class="field-label" data-t="ob_work_nature_label">ما طبيعة عملك؟</label>
-    <select id="ob-work-nature" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-work-nature-rows"></div>
-
-    <label class="field-label" data-t="ob_training_days_label">كم يومًا تحب أن تتمرن في الأسبوع؟</label>
-    <select id="ob-training-days" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-training-days-rows"></div>
-
-    <!-- جدول الأسبوع: أنهي رياضة في أنهي يوم وإمتى -->
-    <div class="sched-block hidden" id="ob-sched-block">
-      <label class="field-label" data-t="ob_sched_label">جدول أسبوعك</label>
-      <p class="hint-text" data-t="ob_sched_hint">حدّد الرياضة وموعدها لكل يوم تتمرن فيه، وإذا كنت تتمرن أكثر من مرة في اليوم (جيم صباحًا وسباحة مساءً مثلًا) فاضغط «+ حصة أخرى». اترك اليوم فارغًا إن لم تكن تتمرن فيه — فهذا يساعد مدربك على ضبط برنامجك حول مواعيدك.</p>
-      <div class="sched-rows" id="ob-sched-rows"></div>
-    </div>
-
-    <label class="field-label" data-t="ob_sleep_label">مواعيد نومك</label>
-    <p class="or" data-t="ob_sleep_hint">إذا كان عملك بالورديات ومواعيدك تتغير، فضع المواعيد الغالبة عليك الآن</p>
-    <div class="row">
-      <div class="field-block">
-        <label class="field-label" data-t="ob_sleep_time_label">في أي ساعة تنام؟</label>
-        <input id="ob-sleep-time" type="time">
-      </div>
-      <div class="field-block">
-        <label class="field-label" data-t="ob_wake_time_label">في أي ساعة تستيقظ؟</label>
-        <input id="ob-wake-time" type="time">
-      </div>
-    </div>
-
-    <label class="field-label" data-t="ob_sleep_quality_label">كيف هو نومك؟</label>
-    <p class="hint-text" data-t="ob_sleep_quality_hint">هذا يغيّر حجم البرنامج فعلًا — النوم المتقطع يعني استشفاءً أقل</p>
-    <select id="ob-sleep-quality" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-sleep-quality-rows"></div>
-
-    <label class="field-label" data-t="ob_sleep_hours_label">كم ساعة تنام في اليوم كله؟</label>
-    <p class="hint-text" data-t="ob_sleep_hours_hint">المجموع، وليس نومة واحدة — إذا كنت تنام ليلًا وتأخذ قيلولة، فاجمعهما</p>
-    <select id="ob-sleep-hours" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-sleep-hours-rows"></div>
-
-    <label class="field-label" data-t="ob_sleep_blocks_label">على كم مرة تنامها؟</label>
-    <select id="ob-sleep-blocks" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-sleep-blocks-rows"></div>
-    <label class="field-label" data-t="ob_meals_per_day_label">كم وجبة تحب أن تأكل في اليوم؟</label>
-    <select id="ob-meals-per-day" class="visually-hidden-select"></select>
-    <div class="choice-list" id="ob-meals-per-day-rows"></div>
-
-    <label class="field-label" data-t="ob_meal_times_label">مواعيد وجباتك</label>
-    <div class="field-with-art">
-      <span class="field-art-slot" data-onb-field="mealtime"></span>
-      <div class="row">
-      <div class="field-block">
-        <label class="field-label" data-t="ob_first_meal_label">أول وجبة</label>
-        <input id="ob-first-meal-time" type="time">
-      </div>
-      <div class="field-block">
-        <label class="field-label" data-t="ob_last_meal_label">آخر وجبة</label>
-        <input id="ob-last-meal-time" type="time">
-      </div>
-      </div>
-    </div>
-
-    <label class="field-label" data-t="ob_food_likes_label">أطعمة تحبها وتريدها في نظامك</label>
-    <p class="hint-text" data-t="ob_food_hint">اكتب اسم الأكلة واختر من القائمة، أو اكتبها كما هي واضغط «أضف»</p>
-    <div class="field-with-art">
-      <span class="field-art-slot" data-onb-field="foodLike"></span>
-      <div class="food-pref" id="ob-food-likes"></div>
-    </div>
-    <label class="field-label" data-t="ob_food_dislikes_label">أطعمة لا تحبها أو لا تأكلها</label>
-    <div class="field-with-art">
-      <span class="field-art-slot" data-onb-field="foodDislike"></span>
-      <div class="food-pref" id="ob-food-dislikes"></div>
-    </div>
-
+    <section class="ob-step" data-ob-step="6" data-g="3" data-title="obc_consent_t" data-sub="obc_consent_s">
+      <img class="obc-hero" data-art="consent-doctor" src="assets/c/consent-doctor.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="obc-info"><img src="assets/c/consent-1.webp" alt="" aria-hidden="true"><div><b data-t="obc_who_t">من يراها؟</b><small data-t="obc_who_s">فريقك المتابع فقط</small></div></div>
+      <div class="obc-info"><img src="assets/c/consent-2.webp" alt="" aria-hidden="true"><div><b data-t="obc_why_t">لماذا نطلبها؟</b><small data-t="obc_why_s">لنضبط تمرينك وأكلك</small></div></div>
+      <div class="obc-info"><img src="assets/c/consent-3.webp" alt="" aria-hidden="true"><div><b data-t="obc_edit_t">تعديلها أو حذفها</b><small data-t="obc_edit_s">من «ملفي» في أي وقت</small></div></div>
+      <label class="rest health-consent obc-check">
+        <input type="checkbox" id="ob-health-consent"> <span data-t="ob_health_consent">أوافق على حفظ بياناتي الصحية (الحالات والإصابات والحمل والدورة) ومشاركتها مع فريقي المتابع فقط</span>
+      </label>
+      <p class="obc-links"><a href="terms.html" target="_blank" rel="noopener" data-t="obc_terms">الشروط</a> · <a href="privacy.html" target="_blank" rel="noopener" data-t="obc_privacy">سياسة الخصوصية</a></p>
+      <p class="obc-hint obc-consent-note" data-t="obc_no_consent_note">لو اخترت «ليس الآن» لن نحفظ إجابات الصحة.</p>
     </section>
-
-    <section class="ob-step" data-ob-step="6">
-    <!-- عرفتنا منين: الإجابة دي بتقول لنا فين نحط مجهودنا -->
-    <label class="field-label" data-t="ob_source_label">كيف عرفت ADAM؟</label>
-    <div class="src-row" id="ob-source-row"></div>
-    <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
-
-    <div class="ref-block" id="ob-ref-block">
-      <label class="field-label" data-t="ob_ref_label">من رشّح لك ADAM؟</label>
-      <p class="hint-text" data-t="ob_ref_hint">إن كان أحد المدربين أو المتخصصين قد دلّك علينا فاختره — ليحصل على حقه.</p>
-      <input id="ob-ref-search" type="search" data-t-ph="team_search_ph">
-      <div class="ref-row" id="ob-ref-row"></div>
-      <div class="ref-picked hidden" id="ob-ref-picked"></div>
-    </div>
-
+    <section class="ob-step" data-ob-step="7" data-g="4" data-title="obc_act_t" data-sub="obc_act_s">
+      <select id="ob-activity" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2 obc-last-center" id="ob-activity-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="8" data-g="4" data-title="obc_sport_t" data-sub="obc_sport_s">
+      <select id="ob-sport" class="visually-hidden-select"></select>
+      <div class="obc-grid4" id="obc-sport-top"></div>
+      <label class="obc-q" data-t="obc_other_sports">رياضات أخرى</label>
+      <div class="obc-grid3" id="sport-group-ring"></div>
+      <div class="obc-chips" id="obc-more-groups"></div>
+      <label class="obc-q hidden" id="ob-sport-rows-label" data-t="pick_sport">اختر رياضتك</label>
+      <div class="choice-list obc-chips-list hidden" id="ob-sport-rows"></div>
+      <div class="chosen-row hidden" id="ob-chosen-sports"></div>
+    </section>
+    <section class="ob-step" data-ob-step="9" data-g="4" data-title="obc_goal_t" data-sub="obc_goal_s">
+      <select id="ob-goal" class="visually-hidden-select"></select>
+      <div class="obc-grid3" id="goal-ring"></div>
+      <div class="chosen-row hidden" id="ob-chosen-goals"></div>
+      <label class="obc-q" data-t="obc_focus_q">على ماذا تريد أن نعمل؟</label>
+      <div class="obc-grid4" id="ob-focus-chips"></div>
+    </section>
+    <section class="ob-step" data-ob-step="10" data-g="4" data-title="obc_level_t" data-sub="obc_level_s">
+      <select id="ob-level" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2" id="ob-level-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="11" data-g="4" data-title="obc_place_t" data-sub="obc_place_s">
+      <select id="ob-place" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2" id="ob-place-rows"></div>
+      <p class="obc-hint" data-t="obc_office_note">اختر «المكتب» لبرنامج تمارين قصيرة تناسب يوم العمل.</p>
+    </section>
+    <section class="ob-step" data-ob-step="12" data-g="5" data-title="obc_day_t" data-sub="obc_day_s">
+      <select id="ob-work-nature" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2" id="ob-work-nature-rows"></div>
+      <label class="obc-q" data-t="obc_days_q" data-t-f="obc_days_q_f">كم يومًا تتمرن في الأسبوع؟</label>
+      <select id="ob-training-days" class="visually-hidden-select"></select>
+      <div class="choice-list obc-chips-list" id="ob-training-days-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="13" data-g="5" data-title="obc_sleep_t" data-sub="obc_sleep_s">
+      <div class="obc-two">
+        <label class="obc-field"><span data-t="obc_sleep_at">تنام الساعة</span><input id="ob-sleep-time" type="time"></label>
+        <label class="obc-field"><span data-t="obc_wake_at">تستيقظ الساعة</span><input id="ob-wake-time" type="time"></label>
+      </div>
+      <select id="ob-sleep-quality" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2 obc-wide" id="ob-sleep-quality-rows"></div>
+      <label class="obc-q" data-t="obc_hours_q" data-t-f="obc_hours_q_f">كم ساعة تنام؟</label>
+      <select id="ob-sleep-hours" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-3 obc-wide" id="ob-sleep-hours-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="14" data-g="5" data-title="obc_sleep_t" data-sub="obc_blocks_s" data-sub-f="obc_blocks_s_f">
+      <select id="ob-sleep-blocks" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2" id="ob-sleep-blocks-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="15" data-g="5" data-title="obc_food_t" data-sub="obc_meals_s" data-sub-f="obc_meals_s_f">
+      <select id="ob-meals-per-day" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-2" id="ob-meals-per-day-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="16" data-g="5" data-title="obc_likes_t" data-sub="obc_likes_s" data-sub-f="obc_likes_s_f">
+      <img class="obc-wide-img obc-like" data-art="food-like" src="assets/c/food-like.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="obc-field obc-food"><span data-t="obc_likes_l">أكلات تحبها</span><div class="food-pref" id="ob-food-likes"></div></div>
+      <img class="obc-wide-img" data-art="food-dislike" src="assets/c/food-dislike.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="obc-field obc-food"><span data-t="obc_dislikes_l">أكلات لا تأكلها</span><div class="food-pref" id="ob-food-dislikes"></div></div>
+    </section>
+    <section class="ob-step" data-ob-step="17" data-g="5" data-title="obc_contact_t" data-sub="obc_contact_s" data-sub-f="obc_contact_s_f">
+      <select id="ob-contact" class="visually-hidden-select"></select>
+      <div class="choice-list obc-tiles obc-cols-3 obc-tall" id="ob-contact-rows"></div>
+    </section>
+    <section class="ob-step" data-ob-step="18" data-g="5" data-title="obc_times_t" data-sub="obc_times_s" data-sub-f="obc_times_s_f">
+      <img class="obc-hero" data-art="mealtime" src="assets/c/mealtime.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <label class="obc-q" data-t="obc_count_q">عدد الوجبات</label>
+      <div class="obc-chips" id="ob-meals-count-chips"></div>
+      <div class="field-with-art obc-mealtimes">
+        <label class="obc-field"><span data-t="obc_meal_1">الوجبة 1</span><input id="ob-first-meal-time" type="time"></label>
+        <label class="obc-field obc-last-meal"><span data-t="ob_last_meal_label">آخر وجبة</span><input id="ob-last-meal-time" type="time"></label>
+      </div>
+    </section>
+    <section class="ob-step" data-ob-step="19" data-g="5" data-title="obc_week_t" data-sub="obc_week_s">
+      <div class="sched-block hidden" id="ob-sched-block">
+        <div class="sched-rows" id="ob-sched-rows"></div>
+      </div>
+    </section>
+    <section class="ob-step" data-ob-step="20" data-g="6" data-title="obc_heard_t" data-sub="obc_heard_s">
+      <div class="src-row obc-src" id="ob-source-row"></div>
+      <input id="ob-source-other" class="hidden" data-t-ph="ob_source_other_ph">
+      <div class="ref-block" id="ob-ref-block">
+        <label class="obc-q" data-t="obc_ref_q">من رشّح لك ADAM؟ (اختياري)</label>
+        <input id="ob-ref-search" type="search" data-t-ph="obc_ref_ph">
+        <div class="ref-row" id="ob-ref-row"></div>
+        <div class="ref-picked hidden" id="ob-ref-picked"></div>
+      </div>
     </section>
 
     <p class="message" id="onboarding-message"></p>
-    <div class="ob-foot" id="ob-foot">
-      <button type="button" id="ob-step-back" class="secondary hidden" data-t="ob_step_back">السابق</button>
-      <button type="button" id="ob-step-next" class="hidden" data-t="next_btn">التالي</button>
-      <button id="ob-next-btn" data-t="next_btn">التالي</button>
+    <div class="ob-foot obc-foot" id="ob-foot">
+      <button type="button" id="ob-prev-foot" class="obc-btn-2 hidden" data-t="ob_step_back">السابق</button>
+      <button type="button" id="ob-consent-no" class="obc-btn-2 hidden" data-t="obc_not_now">ليس الآن</button>
+      <button type="button" id="ob-consent-yes" class="obc-btn hidden" data-t="obc_agree">أوافق</button>
+      <button type="button" id="ob-step-next" class="obc-btn hidden" data-t="obc_continue">متابعة</button>
+      <button type="button" id="ob-next-btn" class="obc-btn" data-t="obc_continue">متابعة</button>
     </div>
   </div>
 
@@ -3083,7 +3025,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=188"></script>
+  <script type="module" src="app.js?v=189"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

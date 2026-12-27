@@ -6,7 +6,7 @@
 import { doc, collection, getDocs, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { HEALTH_CONDITIONS, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER } from '../health-conditions.js?v=3';
+import { HEALTH_CONDITIONS, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER } from '../health-conditions.js?v=4';
 import { SPORTS, SPORT_GROUPS } from '../sports.js';
 import { specialtyClears } from '../providers.js';
 import { todayStamp, daysAgo, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, blankHealth } from './shapes.js?v=1';
@@ -37,8 +37,17 @@ function workNatureName(key) {
   return t('work_nature_' + key);
 }
 
+/* أسماء قصيرة زي التصميم في شاشات التسجيل؛ باقي التطبيق بالأسماء الكاملة */
+export function obcName(group, fallback) {
+  return function (key) {
+    const id = 'obc_' + group + '_' + key;
+    const v = t(id);
+    return v && v !== id ? v : fallback(key);
+  };
+}
+
 export function renderWorkNatureRows() {
-  renderChoiceRows(getObWorkNatureRows(), WORK_NATURE_KEYS, WORK_NATURE_ICONS, workNatureName, getObWorkNature().value, function (key) {
+  renderChoiceRows(getObWorkNatureRows(), WORK_NATURE_KEYS, WORK_NATURE_ICONS, obcName('work', workNatureName), getObWorkNature().value, function (key) {
     getObWorkNature().value = key;
     renderWorkNatureRows();
   }, { grid: true });
@@ -97,7 +106,7 @@ export function renderSleepHoursRows() {
   SLEEP_HOURS_KEYS.forEach(function (k) {
     icons[k] = ONB_ART.sleepHours[k] ? onbTag(ONB_ART.sleepHours[k]) : piTag('sleep_short');
   });
-  renderChoiceRows(getObSleepHoursRows(), SLEEP_HOURS_KEYS, icons, sleepHoursName, getObSleepHours().value, function (key) {
+  renderChoiceRows(getObSleepHoursRows(), SLEEP_HOURS_KEYS, icons, obcName('hrs', sleepHoursName), getObSleepHours().value, function (key) {
     getObSleepHours().value = key;
     renderSleepHoursRows();
     updateObProgress();
@@ -110,7 +119,7 @@ export function renderSleepBlocksRows() {
   SLEEP_BLOCKS_KEYS.forEach(function (k) {
     icons[k] = ONB_ART.sleepBlocks[k] ? onbTag(ONB_ART.sleepBlocks[k]) : piTag('sleep_broken');
   });
-  renderChoiceRows(getObSleepBlocksRows(), SLEEP_BLOCKS_KEYS, icons, sleepBlocksName, getObSleepBlocks().value, function (key) {
+  renderChoiceRows(getObSleepBlocksRows(), SLEEP_BLOCKS_KEYS, icons, obcName('blk', sleepBlocksName), getObSleepBlocks().value, function (key) {
     getObSleepBlocks().value = key;
     renderSleepBlocksRows();
     updateObProgress();
@@ -142,7 +151,7 @@ export function sleepQualityName(key) {
 
 export function renderSleepQualityRows() {
   if (!getObSleepQualityRows()) return;
-  renderChoiceRows(getObSleepQualityRows(), getSLEEP_QUALITY_KEYS(), getSLEEP_QUALITY_ICONS(), sleepQualityName, getObSleepQuality().value, function (key) {
+  renderChoiceRows(getObSleepQualityRows(), getSLEEP_QUALITY_KEYS(), getSLEEP_QUALITY_ICONS(), obcName('slq', sleepQualityName), getObSleepQuality().value, function (key) {
     getObSleepQuality().value = key;
     renderSleepQualityRows();
     updateObProgress();
@@ -177,7 +186,7 @@ export function mealsPerDayName(key) {
 }
 
 export function renderTrainingDaysRows() {
-  renderChoiceRows(getObTrainingDaysRows(), getTRAINING_DAYS_KEYS(), TRAINING_DAYS_ICONS, trainingDaysName, getObTrainingDays().value, function (key) {
+  renderChoiceRows(getObTrainingDaysRows(), getTRAINING_DAYS_KEYS(), TRAINING_DAYS_ICONS, obcName('tdays', trainingDaysName), getObTrainingDays().value, function (key) {
     getObTrainingDays().value = key;
     renderTrainingDaysRows();
   });
@@ -225,18 +234,20 @@ export function renderMealTimeInputs() {
     box = document.createElement('div');
     box.id = 'ob-meal-times-list';
     box.className = 'ob-meal-times';
-    row.parentNode.insertBefore(box, row.nextSibling);
   }
+  var lastLabel = lastBox.closest('label') || lastBox.parentNode;
+  lastLabel.parentNode.insertBefore(box, lastLabel);
   var n = Number(getObMealsPerDay().value) || 0;
+  lastLabel.classList.toggle('hidden', n === 1);
+  var lastText = lastLabel.querySelector('span');
+  if (lastText) lastText.textContent = n >= 2 ? fill('obc_meal_n', { n: n }) : t('ob_last_meal_label');
   box.innerHTML = '';
   for (var i = 0; i < n - 2; i++) {
     (function (i) {
-      var block = document.createElement('div');
-      block.className = 'field-block';
-      var label = document.createElement('label');
-      label.className = 'field-label';
-      label.htmlFor = 'ob-meal-time-' + (i + 2);
-      label.textContent = (readLang() === 'en' ? 'Meal ' : 'الوجبة ') + (i + 2);
+      var block = document.createElement('label');
+      block.className = 'obc-field';
+      var label = document.createElement('span');
+      label.textContent = fill('obc_meal_n', { n: i + 2 });
       var input = document.createElement('input');
       input.type = 'time';
       input.id = 'ob-meal-time-' + (i + 2);
@@ -345,7 +356,7 @@ export function activityName(key) {
 }
 
 export function renderActivityTiles() {
-  renderChoiceRows(getObActivityRows(), getACTIVITY_LEVELS(), ACTIVITY_ICONS, activityName, obActivity.value, function (key) {
+  renderChoiceRows(getObActivityRows(), getACTIVITY_LEVELS(), ACTIVITY_ICONS, obcName('actv', activityName), obActivity.value, function (key) {
     obActivity.value = key;
     renderActivityTiles();
   }, { grid: true });
@@ -371,7 +382,7 @@ export function fillActivitySelect() {
 }
 
 /* صورة آدم لكل هدف (بتتبدّل لصورة البنت لوحدها) */
-const GOAL_ART = { lose_weight: 'act-active', build_muscle: 'level-advanced', general_fitness: 'act-moderate', performance: 'act-very_active', rehab_recovery: 'cond-disc' };
+const GOAL_ART = { lose_weight: 'goal-lose_weight', build_muscle: 'goal-build_muscle', general_fitness: 'goal-general_fitness', performance: 'goal-performance', rehab_recovery: 'goal-rehab_recovery' };
 export let SPORT_GROUP_KEYS;
 export function runIntake4() {
 SPORT_GROUP_KEYS = Object.keys(SPORT_GROUPS);
@@ -394,11 +405,89 @@ function photoTiles(box, keys, artFor, labelFn, isOn, onPick) {
   });
 }
 
+const TOP_SPORTS = [['powerlifting', 'sp-powerlifting', 'obc_sp_power'], ['bodybuilding', 'sp-bodybuilding', 'obc_sp_bodybuilding'],
+  ['running', 'sp-running', 'obc_sp_running'], ['swimming', 'sp-swimming', 'obc_sp_swimming'], ['football', 'sp-football', 'obc_sp_football'],
+  ['yoga', 'sp-yoga', 'obc_sp_yoga'], ['fitness', 'sp-fitness', 'obc_sp_fitness'], ['general', 'sp-beginner', 'obc_sp_beginner']];
+const MAIN_GROUPS = ['endurance', 'team', 'racket', 'combat', 'water', 'athletics'];
+const MORE_GROUPS = ['strength', 'gymnastic', 'winter', 'other'];
+let showMoreGroups = false;
+
+export function renderTopSports() {
+  const art = {};
+  const label = {};
+  TOP_SPORTS.forEach(function (row) { art[row[0]] = row[1]; label[row[0]] = row[2]; });
+  photoTiles(document.getElementById('obc-sport-top'), TOP_SPORTS.map(function (row) { return row[0]; }),
+    function (key) { return onbTag(art[key]); }, function (key) { return t(label[key]); },
+    function (key) { return getObSports().indexOf(key) !== -1; }, function (key) {
+      toggleInList(getObSports(), key);
+      obSport.value = getObSports()[0] || '';
+      renderTopSports();
+      renderSportRows();
+      renderChosenSports();
+      renderScheduleRows();
+      updateObProgress();
+    });
+}
+
 export function renderSportGroupTiles(selected, labelFn, onPick) {
-  photoTiles(document.getElementById('sport-group-ring'), SPORT_GROUP_KEYS, function (key) {
-    const url = sportGroupPhotoUrl(key);
-    return url ? '<img class="onb-art" src="' + url + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : sportGroupIconSvg(key);
-  }, labelFn, function (key) { return key === selected; }, onPick);
+  renderTopSports();
+  photoTiles(document.getElementById('sport-group-ring'), MAIN_GROUPS, function (key) {
+    return onbTag('spg-' + key);
+  }, function (key) { return t('obc_spg_' + key); }, function (key) { return key === selected; }, onPick);
+  const more = document.getElementById('obc-more-groups');
+  if (!more) return;
+  more.innerHTML = '';
+  if (!showMoreGroups && MORE_GROUPS.indexOf(selected) === -1) {
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'obc-chip obc-more';
+    open.textContent = t('obc_more');
+    open.addEventListener('click', function () {
+      showMoreGroups = true;
+      renderSportGroupTiles(selected, labelFn, onPick);
+    });
+    more.appendChild(open);
+    return;
+  }
+  MORE_GROUPS.forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'obc-chip' + (key === selected ? ' active' : '');
+    b.dataset.key = key;
+    b.textContent = labelFn(key);
+    b.addEventListener('click', function () { onPick(key); });
+    more.appendChild(b);
+  });
+}
+
+/* مستوى التمرين ومكانه وطريقة التواصل (شاشات 30 و31 و43) */
+export const OB_EXTRA = {
+  'ob-level': [['beginner', 'level-beginner'], ['intermediate', 'level-intermediate'], ['advanced', 'level-advanced']],
+  'ob-place': [['home', 'place-home'], ['gym', 'place-gym'], ['office', 'place-office'], ['outdoor', 'place-outdoor'], ['mixed', 'place-multi']],
+  'ob-contact': [['whatsapp', 'contact-whatsapp'], ['call', 'contact-call'], ['app', 'contact-app']]
+};
+export function renderExtraChoices() {
+  Object.keys(OB_EXTRA).forEach(function (id) {
+    const select = document.getElementById(id);
+    const rows = document.getElementById(id + '-rows');
+    if (!select || !rows) return;
+    const keys = OB_EXTRA[id].map(function (row) { return row[0]; });
+    const keep = select.value;
+    select.innerHTML = '<option value=""></option>';
+    keys.forEach(function (key) {
+      const o = document.createElement('option');
+      o.value = key;
+      o.textContent = t('obc_' + id.slice(3) + '_' + key);
+      select.appendChild(o);
+    });
+    select.value = keep;
+    const icons = {};
+    OB_EXTRA[id].forEach(function (row) { icons[row[0]] = onbTag(row[1]); });
+    renderChoiceRows(rows, keys, icons, function (key) { return t('obc_' + id.slice(3) + '_' + key); }, select.value, function (key) {
+      select.value = key;
+      renderExtraChoices();
+    });
+  });
 }
 
 export function goalName(key) {
@@ -407,7 +496,7 @@ export function goalName(key) {
 
 export function renderGoalTiles() {
   /* أول هدف هو الأساسي، والدوس على أي هدف بيضيفه أو يشيله */
-  photoTiles(document.getElementById('goal-ring'), getGOAL_KEYS(), function (key) { return onbTag(GOAL_ART[key]); }, goalName,
+  photoTiles(document.getElementById('goal-ring'), getGOAL_KEYS(), function (key) { return onbTag(GOAL_ART[key]); }, obcName('goaln', goalName),
     function (key) { return getObGoals().indexOf(key) !== -1; }, function (key) {
       toggleInList(getObGoals(), key);
       getObGoal().value = getObGoals()[0] || '';
@@ -477,6 +566,7 @@ export function renderSportRows() {
     toggleInList(getObSports(), key);
     obSport.value = getObSports()[0] || '';
     renderSportRows();
+    renderTopSports();
     renderChosenSports();
     renderScheduleRows();
     updateObProgress();
@@ -718,28 +808,119 @@ export function obRenderStep() {
   const screen = document.getElementById('onboarding-screen');
   if (!screen) return;
   const on = obStepsOn();
+  const step = getObStep();
+  const female = obGender.value === 'female';
   screen.classList.toggle('ob-stepped', on);
+  for (let i = 1; i <= getOB_STEP_COUNT(); i++) screen.classList.toggle('ob-page-' + i, on && i === step);
+  let current = null;
   screen.querySelectorAll('.ob-step').forEach(function (sec) {
-    sec.classList.toggle('hidden', on && Number(sec.dataset.obStep) !== getObStep());
+    const mine = Number(sec.dataset.obStep) === step || Number(sec.dataset.obAlso) === step;
+    sec.classList.toggle('hidden', on && !mine);
+    if (mine) current = sec;
+    /* في وضع التعديل كل الأقسام ظاهرة، فكل قسم محتاج عنوانه */
+    let head = sec.querySelector(':scope > .obc-sec-title');
+    if (!on && !head) {
+      head = document.createElement('h3');
+      head.className = 'obc-sec-title';
+      sec.insertBefore(head, sec.firstChild);
+    }
+    if (head) { head.textContent = t(sec.dataset.title); head.classList.toggle('hidden', on); }
   });
-  const stepper = document.getElementById('ob-stepper');
-  if (stepper) stepper.classList.toggle('hidden', !on);
+  /* ملاحظة الصحة: صفحة السيدات للبنت، وصفحة الصحة للولد */
+  const note = document.getElementById('ob-health-note-wrap');
+  const slot = document.getElementById(female ? 'ob-note-female-slot' : 'ob-note-male-slot');
+  if (note && slot && note.parentNode !== slot) slot.appendChild(note);
+  screen.querySelectorAll('[data-t-f]').forEach(function (el) {
+    el.textContent = t(female ? el.dataset.tF : el.dataset.t);
+  });
   const segs = document.getElementById('ob-step-segs');
   if (segs) {
+    const g = current ? Number(current.dataset.g) || 1 : 1;
     let h = '';
-    for (let i = 1; i <= getOB_STEP_COUNT(); i++) h += '<span class="' + (i <= getObStep() ? 'on' : '') + '"></span>';
+    for (let i = 1; i <= 6; i++) h += '<span class="' + (i <= g ? 'on' : '') + '"></span>';
     segs.innerHTML = h;
+    segs.classList.toggle('hidden', !on);
   }
-  const count = document.getElementById('ob-step-count');
-  if (count) count.textContent = fill('ob_step_count', { n: getObStep(), total: getOB_STEP_COUNT() });
-  const title = document.getElementById('ob-step-title');
-  if (title) title.textContent = t('ob_step_' + getObStep());
-  const back = document.getElementById('ob-step-back');
-  const next = document.getElementById('ob-step-next');
+  const head = screen.querySelector('.obc-head');
+  if (head) head.classList.toggle('hidden', !on);
+  if (current && on) {
+    document.getElementById('ob-step-title').textContent = t(current.dataset.title);
+    const key = female && current.dataset.subF ? current.dataset.subF : current.dataset.sub;
+    document.getElementById('ob-step-sub').textContent = step === 4 ? t('obc_health_more') : t(key);
+    if (step === 13) obSleepSummary();
+  }
+  const show = function (id, visible) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', !visible);
+  };
+  const last = getOB_STEP_COUNT();
+  const consent = on && step === 6;
   const done = document.getElementById('ob-next-btn');
-  if (back) back.classList.toggle('hidden', !on || getObStep() === 1);
-  if (next) next.classList.toggle('hidden', !on || getObStep() === getOB_STEP_COUNT());
-  if (done) done.classList.toggle('hidden', on && getObStep() < getOB_STEP_COUNT());
+  if (done) done.textContent = t(on ? 'next_btn' : 'save_profile_btn');
+  const more = document.getElementById('ob-step-next');
+  if (more) more.textContent = t(step === 19 ? 'next_btn' : 'obc_continue');
+  show('ob-step-back', on && step > 1);
+  show('ob-step-next', on && step < last && !consent);
+  show('ob-next-btn', !on || step === last);
+  show('ob-prev-foot', on && step >= 19);
+  show('ob-consent-no', consent);
+  show('ob-consent-yes', consent);
+  renderDoctorChips();
+  renderMealCountChips();
+}
+
+/* «مدة نومك 7 ساعات ونصف، من 11:30 م إلى 7:00 ص» */
+function obSleepSummary() {
+  const at = document.getElementById('ob-sleep-time');
+  const up = document.getElementById('ob-wake-time');
+  const sub = document.getElementById('ob-step-sub');
+  if (!at || !up || !sub || !at.value || !up.value) return;
+  const mins = function (v) { const p = v.split(':'); return Number(p[0]) * 60 + Number(p[1]); };
+  let d = mins(up.value) - mins(at.value);
+  if (d <= 0) d += 24 * 60;
+  const clock = function (v) {
+    return new Date(2000, 0, 1, Math.floor(mins(v) / 60), mins(v) % 60)
+      .toLocaleTimeString(readLang() === 'en' ? 'en-US' : 'ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+  };
+  const h = Math.floor(d / 60), m = d % 60;
+  const dur = (h === 1 ? t('obc_hour_1') : h === 2 ? t('obc_hour_2') : fill('obc_hour_n', { n: h }))
+    + (m === 30 ? t('obc_half') : m === 15 ? t('obc_quarter') : m ? fill('obc_minutes', { n: m }) : '');
+  sub.textContent = fill('obc_sleep_total', { d: dur, a: clock(at.value), b: clock(up.value) });
+}
+
+/* هل تتابع مع طبيب؟ — بتتحفظ كسطر في ملاحظة الصحة (مستند الصحة فقط) */
+export let obDoctor = '';
+export function setObDoctor(v) { obDoctor = v; renderDoctorChips(); }
+function renderDoctorChips() {
+  const box = document.getElementById('ob-doctor-chips');
+  if (!box) return;
+  box.querySelectorAll('button').forEach(function (b) {
+    b.classList.toggle('active', b.dataset.v === obDoctor);
+    b.setAttribute('aria-pressed', b.dataset.v === obDoctor ? 'true' : 'false');
+  });
+}
+
+/* عدد الوجبات فوق خانات المواعيد — نفس اختيار صفحة الوجبات */
+function renderMealCountChips() {
+  const box = document.getElementById('ob-meals-count-chips');
+  if (!box) return;
+  const value = getObMealsPerDay().value;
+  const keys = ['2', '3', '4', '5'];
+  if (value && keys.indexOf(value) === -1) keys.push(value);
+  box.innerHTML = '';
+  keys.sort().forEach(function (key) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'obc-chip' + (key === value ? ' active' : '');
+    b.setAttribute('aria-pressed', key === value ? 'true' : 'false');
+    b.textContent = mealsPerDayName(key);
+    b.addEventListener('click', function () {
+      getObMealsPerDay().value = key;
+      renderMealsPerDayRows();
+      renderMealCountChips();
+    });
+    box.appendChild(b);
+  });
 }
 
 /* بنراجع الخطوة الحالية بس قبل ما نعدّي — الباقي بيتراجع عند الحفظ */
@@ -775,35 +956,59 @@ function obCheckStep(n) {
     scrollToFirstMissing([[Number(obWeight.value), obWeight], [Number(obHeight.value), obHeight]]);
     return false;
   }
-  if (n === 3) {
-    const box = document.getElementById('ob-health-consent');
-    if (box && !box.checked) {
-      msg('ob_health_consent_needed');
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      box.focus();
-      return false;
-    }
-  }
-  if (n === 4 && (!obActivity.value || !getObGoal().value)) {
+  if (n === 7 && !obActivity.value) {
     msg('ob_step_need_sport');
-    scrollToFirstMissing([[obActivity.value, document.getElementById('ob-activity-rows')], [getObGoal().value, document.getElementById('goal-ring')]]);
+    scrollToFirstMissing([[obActivity.value, document.getElementById('ob-activity-rows')]]);
+    return false;
+  }
+  if (n === 9 && !getObGoal().value) {
+    msg('ob_step_need_sport');
+    scrollToFirstMissing([[getObGoal().value, document.getElementById('goal-ring')]]);
     return false;
   }
   onboardingMessage.textContent = '';
   return true;
 }
 
+/* رفض الموافقة الصحية: نكمل من غير ما نحفظ أي بيانات صحية */
+export let obHealthDeclined = false;
+export function setObHealthDeclined(v) { obHealthDeclined = v; }
+
 export function runIntake6() {
 (function () {
-  const next = document.getElementById('ob-step-next');
-  const back = document.getElementById('ob-step-back');
-  if (next) next.addEventListener('click', function () {
+  const on = function (id, fn) { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+  const goNext = function () { obGoStep(getObStep() + 1); };
+  const goBack = function () { onboardingMessage.textContent = ''; obGoStep(getObStep() - 1); };
+  on('ob-step-next', function () {
     if (!obCheckStep(getObStep())) return;
-    obGoStep(getObStep() + 1);
+    goNext();
   });
-  if (back) back.addEventListener('click', function () {
+  on('ob-step-back', goBack);
+  /* تغيير النوع يبدّل صفحة السيدات وصيغة الكلام */
+  on('ob-gender-rows', obRenderStep);
+  on('ob-prev-foot', goBack);
+  on('ob-consent-yes', function () {
+    const box = document.getElementById('ob-health-consent');
+    if (box) box.checked = true;
+    obHealthDeclined = false;
     onboardingMessage.textContent = '';
-    obGoStep(getObStep() - 1);
+    goNext();
+  });
+  on('ob-consent-no', function () {
+    const box = document.getElementById('ob-health-consent');
+    if (box) box.checked = false;
+    obHealthDeclined = true;
+    onboardingMessage.textContent = '';
+    goNext();
+  });
+  const doctor = document.getElementById('ob-doctor-chips');
+  if (doctor) doctor.addEventListener('click', function (e) {
+    const b = e.target.closest('button');
+    if (b) setObDoctor(obDoctor === b.dataset.v ? '' : b.dataset.v);
+  });
+  ['ob-sleep-time', 'ob-wake-time'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', obSleepSummary);
   });
 })();
 }
@@ -860,6 +1065,8 @@ export function normalizeHealth(data) {
     clean.cycle.lastPeriod = String(data.cycle.lastPeriod || '');
     const len = Number(data.cycle.length) || 28;
     clean.cycle.length = Math.max(21, Math.min(40, len));
+    const bleed = Number(data.cycle.bleed) || 0;
+    if (bleed) clean.cycle.bleed = Math.max(1, Math.min(12, bleed));
   }
   clean.note = String(data.note || '');
   if (data.clearance && typeof data.clearance === 'object') {

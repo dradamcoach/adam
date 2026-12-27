@@ -1,0 +1,177 @@
+/* شاشات التسجيل — مطابقة لملف التصميم المعتمد */
+#onboarding-screen.obc { background: transparent; border: 0; box-shadow: none; padding: 0 0 96px; max-width: 430px; margin: 0 auto; --obc-lime: #d9fe4e; --obc-card: #0f1213; --obc-line: #202527; --obc-muted: #8b9496; }
+body:has(#onboarding-screen:not(.hidden)) { background: #06080a; }
+#onboarding-screen.obc::before, #onboarding-screen.obc::after { display: none; }
+#onboarding-screen.obc > * { position: relative; }
+#onboarding-screen.obc .obc-top { display: flex; align-items: center; justify-content: space-between; min-height: 34px; margin: 4px 0 14px; }
+#onboarding-screen.obc .obc-brand { color: var(--obc-lime); font-weight: 800; font-size: 13px; letter-spacing: 3px; }
+#onboarding-screen.obc .obc-back { width: 46px; height: 31px; min-height: 0; border-radius: 16px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; display: grid; place-items: center; padding: 0; margin: 0; width: 46px; }
+#onboarding-screen.obc .obc-back svg { width: 18px; height: 18px; }
+html[dir="ltr"] #onboarding-screen.obc .obc-back svg { transform: scaleX(-1); }
+#onboarding-screen.obc .obc-segs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 20px; }
+#onboarding-screen.obc .obc-segs span { height: 3px; border-radius: 3px; background: #262c2e; }
+#onboarding-screen.obc .obc-segs span.on { background: var(--obc-lime); }
+#onboarding-screen.obc .obc-head { margin: 0 0 18px; text-align: start; }
+#onboarding-screen.obc .obc-head h2 { font-size: 25px; font-weight: 800; margin: 0 0 8px; color: #fff; text-align: start; }
+#onboarding-screen.obc .obc-head p { font-size: 14px; color: var(--obc-muted); margin: 0; line-height: 1.6; }
+#onboarding-screen.obc .obc-sec-title { font-size: 18px; margin: 26px 0 10px; color: #fff; }
+#onboarding-screen.obc .obc-q { display: block; font-size: 15px; font-weight: 800; color: #fff; margin: 16px 0 6px; text-align: start; }
+#onboarding-screen.obc .field-label { display: block; font-size: 14px; font-weight: 800; color: #fff; margin: 14px 0 8px; }
+#onboarding-screen.obc .obc-hint { font-size: 12.5px; color: var(--obc-muted); margin: 0 0 10px; }
+
+/* خانات على شكل كارت: العنوان فوق والقيمة تحت */
+#onboarding-screen.obc .obc-field { display: block; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 9px 14px 8px; margin: 0 0 8px; text-align: start; }
+#onboarding-screen.obc .obc-field > span:first-child { display: block; font-size: 11.5px; color: var(--obc-muted); }
+#onboarding-screen.obc .obc-field input, #onboarding-screen.obc .obc-field select { background: transparent !important; border: 0 !important; box-shadow: none !important; outline: 0; padding: 0 !important; margin: 0 !important; height: auto !important; min-height: 26px !important; font-size: 15px; font-weight: 700; color: #fff; width: 100%; text-align: start; }
+#onboarding-screen.obc .obc-field input::placeholder { color: #5d6668; font-weight: 600; }
+#onboarding-screen.obc .obc-field:focus-within { border-color: var(--obc-lime); }
+#onboarding-screen.obc .obc-field input.field-error, #onboarding-screen.obc .obc-field input.needs-fill { color: #ff6b6b; }
+#onboarding-screen.obc .obc-phone { display: flex; gap: 8px; align-items: center; }
+#onboarding-screen.obc .obc-phone select { width: auto !important; flex: 0 0 auto; }
+#onboarding-screen.obc .obc-phone input { flex: 1; text-align: left; }
+html[dir="rtl"] #onboarding-screen.obc .obc-phone { justify-content: flex-end; }
+html[dir="rtl"] #onboarding-screen.obc .obc-phone input { text-align: right; }
+#onboarding-screen.obc .phone-hint { margin: -2px 4px 4px; font-size: 12px; }
+#onboarding-screen.obc .phone-hint:empty { display: none; }
+
+#onboarding-screen.obc .obc-photo { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 10px 14px; margin: 0 0 8px; cursor: pointer; text-align: start; }
+#onboarding-screen.obc .obc-photo .obc-avatar { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--obc-lime); }
+#onboarding-screen.obc .obc-photo span { font-size: 14.5px; font-weight: 800; color: #fff; align-self: end; }
+#onboarding-screen.obc .obc-photo small { font-size: 11.5px; color: var(--obc-muted); align-self: start; }
+#onboarding-screen.obc .obc-photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+#onboarding-screen.obc .obc-dob { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#onboarding-screen.obc .obc-dob select { -webkit-appearance: none; appearance: none; }
+#onboarding-screen.obc .obc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#onboarding-screen.obc .obc-big { min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; }
+#onboarding-screen.obc .obc-unit { display: flex; align-items: baseline; gap: 6px; }
+#onboarding-screen.obc .obc-unit input { font-size: 17px !important; width: auto !important; flex: 0 1 62px; min-width: 0; }
+#onboarding-screen.obc .obc-unit em { font-style: normal; font-weight: 800; font-size: 15px; color: #fff; }
+#onboarding-screen.obc input[type=number] { -moz-appearance: textfield; }
+#onboarding-screen.obc input[type=number]::-webkit-inner-spin-button { display: none; }
+
+/* بطاقات الصور: الصورة بإطار، والاسم تحتها */
+#onboarding-screen.obc .obc-tiles, #onboarding-screen.obc .obc-grid3, #onboarding-screen.obc .obc-grid4, #onboarding-screen.obc .obc-conds, #onboarding-screen.obc .obc-body, #onboarding-screen.obc .obc-src { display: grid !important; gap: 12px 8px !important; margin: 0; grid-template-columns: repeat(3, 1fr) !important; width: 100%; }
+#onboarding-screen.obc .obc-cols-2 { grid-template-columns: repeat(2, 1fr) !important; }
+#onboarding-screen.obc .obc-cols-3 { grid-template-columns: repeat(3, 1fr) !important; }
+#onboarding-screen.obc .obc-grid4 { grid-template-columns: repeat(4, 1fr) !important; }
+#onboarding-screen.obc :is(.obc-tiles .choice-row, .onb-tile, .health-chip, .body-type, .obc-wtile) { display: flex !important; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-width: 0; min-height: 0 !important; height: auto !important; width: 100%; border-radius: 0; position: relative; color: #fff; transform: none !important; aspect-ratio: auto !important; }
+#onboarding-screen.obc :is(.obc-tiles .choice-row, .onb-tile, .health-chip, .body-type, .obc-wtile)::before, #onboarding-screen.obc :is(.obc-tiles .choice-row, .onb-tile, .health-chip, .body-type, .obc-wtile)::after { display: none !important; }
+#onboarding-screen.obc .obc-tiles .choice-icon, #onboarding-screen.obc .health-chip .hc-icon { display: block; width: 100% !important; height: auto !important; background: transparent !important; margin: 0; padding: 0; border: 0; border-radius: 0; }
+#onboarding-screen.obc :is(.obc-tiles .choice-icon img, .onb-tile .onb-art, .health-chip img, .body-type .body-art, .obc-wtile img) { display: block; width: 100% !important; height: auto !important; max-width: none !important; aspect-ratio: 1.02; object-fit: cover; object-position: center; border-radius: 17px !important; border: 2px solid transparent; box-sizing: border-box; margin: 0 !important; background: var(--obc-card); filter: none !important; transform: none !important; opacity: 1 !important; }
+#onboarding-screen.obc :is(.obc-tiles .choice-label, .onb-tile .onb-name, .health-chip > span:last-child, .body-type-name) { display: block; width: 100%; text-align: center; font-size: 13px; font-weight: 700; color: #fff; line-height: 1.35; white-space: normal; padding: 0; margin: 0; }
+#onboarding-screen.obc .choice-check, #onboarding-screen.obc .body-type-note { display: none !important; }
+#onboarding-screen.obc :is(.obc-tiles .choice-row.selected, .onb-tile.active, .health-chip.active, .body-type.active, .obc-wtile.active) img { border-color: var(--obc-lime); }
+#onboarding-screen.obc :is(.obc-tiles .choice-row.selected .choice-label, .onb-tile.active .onb-name, .health-chip.active > span:last-child, .body-type.active .body-type-name, .obc-wtile.active span) { color: var(--obc-lime); }
+#onboarding-screen.obc .obc-gender .choice-icon img { aspect-ratio: 1.32; object-position: top; }
+#onboarding-screen.obc .obc-body .body-art { aspect-ratio: .555; }
+#onboarding-screen.obc .obc-last-center .choice-row:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 4px); justify-self: center; }
+#onboarding-screen.obc .obc-wide .choice-icon img { aspect-ratio: 1.72; }
+#onboarding-screen.obc .obc-cols-3.obc-wide .choice-icon img { aspect-ratio: 1.63; }
+#onboarding-screen.obc .obc-tall .choice-icon img { aspect-ratio: .49; }
+#onboarding-screen.obc #ob-work-nature-rows .choice-icon img { aspect-ratio: 1.7; }
+#onboarding-screen.obc #ob-place-rows .choice-icon img, #onboarding-screen.obc #ob-level-rows .choice-icon img { aspect-ratio: 1.0; }
+#onboarding-screen.obc #goal-ring .onb-art { aspect-ratio: .69; }
+#onboarding-screen.obc #ob-focus-chips .onb-art { aspect-ratio: .69; }
+#onboarding-screen.obc #obc-sport-top .onb-art { aspect-ratio: .78; }
+#onboarding-screen.obc #sport-group-ring .onb-art { aspect-ratio: 1.43; }
+#onboarding-screen.obc #ob-focus-chips .onb-name, #onboarding-screen.obc #obc-sport-top .onb-name { font-size: 11.5px; }
+
+/* الصحة: 12 حالة في صفحة، والباقي في التانية */
+#onboarding-screen.obc.ob-stepped.ob-page-3 .obc-conds .health-chip:nth-child(n+13) { display: none !important; }
+#onboarding-screen.obc.ob-stepped.ob-page-4 .obc-conds .health-chip:nth-child(-n+12) { display: none !important; }
+#onboarding-screen.obc.ob-stepped.ob-page-3 .obc-p4 { display: none; }
+
+#onboarding-screen.obc .obc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+#onboarding-screen.obc .obc-chips:empty { display: none; }
+#onboarding-screen.obc .obc-chip, #onboarding-screen.obc .obc-chips-list .choice-row { flex: 0 0 auto; width: auto !important; min-height: 33px !important; height: 33px; margin: 0; padding: 0 14px; border-radius: 17px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; box-shadow: none; }
+#onboarding-screen.obc .obc-chip.active, #onboarding-screen.obc .obc-chips-list .choice-row.selected { background: var(--obc-lime); border-color: var(--obc-lime); color: #0b0d0e; }
+#onboarding-screen.obc .obc-chips-list { display: flex !important; flex-wrap: wrap; gap: 8px; margin: 0; }
+#onboarding-screen.obc .obc-chips-list .choice-icon { display: none; }
+#onboarding-screen.obc .obc-chips-list .choice-label { color: inherit; font-size: 13px; }
+#onboarding-screen.obc .chosen-row { margin-top: 10px; }
+
+#onboarding-screen.obc .obc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #d7dcdd; margin: 16px 0 0; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 12px 14px; }
+#onboarding-screen.obc .obc-check input { width: 18px; height: 18px; min-height: 0; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--obc-lime); }
+#onboarding-screen.obc textarea { width: 100%; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 12px 14px; color: #fff; margin: 8px 0 0; box-sizing: border-box; }
+
+/* صفحة السيدات */
+#onboarding-screen.obc .obc-women { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#onboarding-screen.obc .obc-women :is(.preg-box, .cycle-box) { display: contents; }
+#onboarding-screen.obc .obc-women :is(.preg-box, .cycle-box).hidden { display: none; }
+#onboarding-screen.obc .obc-wtile img { aspect-ratio: .62; }
+#onboarding-screen.obc .obc-wtile span { text-align: center; font-size: 13px; font-weight: 700; }
+#onboarding-screen.obc .preg-week, #onboarding-screen.obc .cycle-fields { margin-top: 12px; }
+
+/* الموافقة الصحية */
+#onboarding-screen.obc .obc-hero { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; object-position: top; border-radius: 17px; margin: 0 0 12px; }
+#onboarding-screen.obc .obc-info { display: flex; align-items: center; gap: 12px; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 7px 12px; margin: 0 0 8px; }
+#onboarding-screen.obc .obc-info img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; object-position: top; }
+#onboarding-screen.obc .obc-info b { display: block; font-size: 13.5px; color: #fff; }
+#onboarding-screen.obc .obc-info small { display: block; font-size: 11.5px; color: var(--obc-muted); }
+#onboarding-screen.obc .obc-links { margin: 12px 0 8px; font-size: 12.5px; font-weight: 700; }
+#onboarding-screen.obc .obc-links a { color: var(--obc-lime); text-decoration: none; }
+#onboarding-screen.obc.ob-stepped .health-consent { display: none !important; }
+#onboarding-screen.obc:not(.ob-stepped) .obc-consent-note { display: none; }
+
+/* أكلاتك */
+#onboarding-screen.obc .obc-wide-img { display: block; width: 100%; aspect-ratio: 1.86; object-fit: cover; object-position: top; border-radius: 17px; border: 2px solid transparent; box-sizing: border-box; margin: 0 0 4px; }
+#onboarding-screen.obc .food-pref input { background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; color: #fff; }
+
+/* مواعيد الأكل */
+#onboarding-screen.obc .obc-mealtimes, #onboarding-screen.obc .obc-mealtimes .ob-meal-times { display: block; margin: 0; }
+#onboarding-screen.obc .obc-mealtimes { margin-top: 12px; }
+
+/* جدول الأسبوع */
+#onboarding-screen.obc .sched-rows { display: flex; flex-direction: column; gap: 6px; }
+#onboarding-screen.obc .sched-day-box { background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; padding: 6px 10px; margin: 0; }
+#onboarding-screen.obc .sched-row { display: grid; grid-template-columns: 52px 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; margin: 0; padding: 0; background: transparent; border: 0; }
+#onboarding-screen.obc .sched-pic { grid-row: 1 / 3; grid-column: 1; width: 52px; height: 52px; border-radius: 12px; object-fit: cover; object-position: top; }
+#onboarding-screen.obc .sched-day { grid-column: 2; grid-row: 1; align-self: end; font-size: 14px; font-weight: 800; color: #fff; text-align: start; min-width: 0; }
+#onboarding-screen.obc :is(.sched-time, .sched-rest-note) { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; }
+#onboarding-screen.obc .sched-time { background: transparent !important; border: 0 !important; padding: 0 !important; min-height: 22px !important; height: 22px !important; font-size: 12px; color: var(--obc-muted); width: auto !important; margin: 0 !important; }
+#onboarding-screen.obc .sched-time:disabled { display: none; }
+#onboarding-screen.obc .sched-rest-note { font-size: 12px; color: var(--obc-muted); }
+#onboarding-screen.obc .sched-sport { grid-column: 3; grid-row: 1 / 3; -webkit-appearance: none; appearance: none; background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff; font-size: 13px; font-weight: 700; text-align: end; max-width: 140px; width: auto !important; padding: 0 4px !important; margin: 0 !important; }
+#onboarding-screen.obc .sched-add { font-size: 12px; margin: 4px 0 0; }
+
+/* كيف عرفتنا */
+#onboarding-screen.obc .obc-src .onb-tile :is(.onb-art, .brand-ic, svg) { box-sizing: border-box; }
+#onboarding-screen.obc .obc-src .onb-tile > :first-child { aspect-ratio: 1.18; width: 100% !important; height: auto !important; border-radius: 17px !important; border: 2px solid var(--obc-line); background: var(--obc-card); display: grid; place-items: center; }
+#onboarding-screen.obc .obc-src .onb-tile > :first-child:not(img) svg { width: 44%; height: auto; max-height: 56%; }
+#onboarding-screen.obc .obc-src .onb-tile img.onb-art { border-color: transparent; }
+#onboarding-screen.obc .obc-src .onb-tile.active > :first-child { border-color: var(--obc-lime); }
+#onboarding-screen.obc #ob-ref-search { width: 100%; background: var(--obc-card); border: 1px solid var(--obc-line); border-radius: 16px; color: #fff; padding: 12px 14px; }
+#onboarding-screen.obc #ob-source-other { margin-top: 10px; }
+
+/* الأزرار تحت */
+#onboarding-screen.obc.ob-stepped > .obc-foot, #onboarding-screen.obc > .obc-foot { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(100%, 430px); box-sizing: border-box; display: flex; gap: 8px; padding: 12px 20px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(6,8,10,0), #06080a 28%); z-index: 30; margin: 0; }
+#onboarding-screen.obc .obc-btn, #onboarding-screen.obc .obc-btn-2 { height: 52px; min-height: 52px; border-radius: 17px; font-size: 16px; font-weight: 800; margin: 0; box-shadow: none; }
+#onboarding-screen.obc .obc-btn { flex: 1; background: var(--obc-lime); color: #0b0d0e; border: 0; order: -1; }
+#onboarding-screen.obc .obc-btn-2 { flex: 0 0 auto; width: auto; padding: 0 30px; background: var(--obc-card); color: #fff; border: 1px solid var(--obc-line); order: 2; }
+#onboarding-screen.obc .message:empty { display: none; }
+#onboarding-screen.obc > .message { text-align: center; color: #ffb4a8; position: fixed; left: 50%; transform: translateX(-50%); bottom: 82px; width: min(90%, 390px); background: #1b1210; border: 1px solid #5a2a22; border-radius: 14px; padding: 10px 12px; z-index: 31; font-size: 13px; }
+
+/* تعديلات بعد المقارنة بالتصميم */
+body:has(#onboarding-screen.ob-stepped:not(.hidden)) #lang-btn { display: none !important; }
+#onboarding-screen.obc .obc-conds .health-chip { grid-column: auto !important; width: 100% !important; justify-self: stretch !important; max-width: none !important; }
+#onboarding-screen.obc .obc-body .body-type img.body-art { aspect-ratio: .555; }
+#onboarding-screen.obc .obc-women .obc-wtile img.obc-wimg { aspect-ratio: .62; }
+#onboarding-screen.obc #ob-gender-rows { max-width: none !important; }
+#onboarding-screen.obc .obc-unit input { width: 3.4ch !important; flex: 0 0 auto; }
+#onboarding-screen.obc .phone-hint-ok { display: none; }
+#onboarding-screen.obc .obc-phone { direction: ltr; }
+html[dir="rtl"] #onboarding-screen.obc .obc-phone input { flex: 0 0 12ch; width: 12ch !important; text-align: left; }
+html[dir="rtl"] #onboarding-screen.obc .obc-phone select { font-size: 14px !important; }
+
+#onboarding-screen.obc .obc-chips-list .choice-row { flex: 0 0 auto !important; display: inline-flex !important; width: auto !important; grid-column: auto !important; justify-content: center; }
+#onboarding-screen.obc .obc-chips-list { flex-direction: row !important; }
+#onboarding-screen.obc .obc-src .onb-tile > svg { padding: 26%; box-sizing: border-box; }
+#onboarding-screen.obc .ref-block { background: transparent; border: 0; padding: 0; box-shadow: none; }
+
+#onboarding-screen.obc .obc-src .onb-tile > svg { padding: 18%; }
+#onboarding-screen.obc .obc-food { margin-top: 4px; }
+#onboarding-screen.obc .obc-food .food-pref, #onboarding-screen.obc .obc-food .food-pref > * { background: transparent; border: 0; padding: 0; margin: 0; box-shadow: none; }
+#onboarding-screen.obc .obc-food .food-pref > * + * { margin-top: 6px; }
+#onboarding-screen.obc .obc-food .food-pref button:not(.chosen-chip) { min-height: 30px !important; height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; font-size: 12px; width: auto; flex: 0 0 auto; }
+#onboarding-screen.obc .obc-food .food-pref input { border: 0 !important; background: transparent !important; }
