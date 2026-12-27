@@ -237,8 +237,8 @@ var BIOFIG = (function () {
       return o;
     }
     var a = fig(44, false) + arrow([26, 136], [64, 136], 'bf-call') + arrow([64, 146], [26, 146], 'bf-call') + text([44, 186], L2(lang, 'للأمام وللخلف', 'Forward/back'), 'bf-t bf-small');
-    var b = fig(130, true) + arrow([112, 40], [84, 40], 'bf-call') + arrow([148, 40], [176, 40], 'bf-call') + text([130, 186], L2(lang, 'لجنب', 'Side to side'), 'bf-t bf-small');
-    var c = fig(216, true) + '<ellipse class="bf-orbit" cx="216" cy="100" rx="30" ry="9"/>' + arrow([236, 106], [244, 98], 'bf-call') + text([216, 186], L2(lang, 'اللف', 'Rotation'), 'bf-t bf-small');
+    var b = fig(130, true) + arrow([112, 40], [84, 40], 'bf-call') + arrow([148, 40], [176, 40], 'bf-call') + text([130, 186], L2(lang, 'للجانب', 'Side to side'), 'bf-t bf-small');
+    var c = fig(216, true) + '<ellipse class="bf-orbit" cx="216" cy="100" rx="30" ry="9"/>' + arrow([236, 106], [244, 98], 'bf-call') + text([216, 186], L2(lang, 'الدوران', 'Rotation'), 'bf-t bf-small');
     return svg(260, 200, a + b + c, L2(lang, 'المستويات', 'Planes'));
   };
 
@@ -312,7 +312,7 @@ var BIOFIG = (function () {
     var open = seat + line(hip, [40, 52], 'bf-trunk') + '<circle class="bf-head" cx="40" cy="40" r="9"/>' + line(hip, knee, 'bf-limb') + line(knee, ank, 'bf-limb') +
       dot(knee, 3.2, 'bf-joint') + plate([ank[0] + 2, ank[1] + 8], 7) + arrow([126, 112], [132, 82], 'bf-call') + text([70, 206], L2(lang, 'مفتوحة: الرجل حرة', 'Open: foot free'), 'bf-t bf-small');
     var b = body({ ax: 186, sh: 30, th: -60, tr: 30, ua: 60, fa: 60, s: 0.8 });
-    return svg(260, 214, ground(10, 250) + open + b.svg + text([196, 206], L2(lang, 'مقفولة: الرجل على الأرض', 'Closed: foot planted'), 'bf-t bf-small'), L2(lang, 'السلاسل', 'Chains'));
+    return svg(260, 214, ground(10, 250) + open + b.svg + text([196, 206], L2(lang, 'مغلقة: الرجل على الأرض', 'Closed: foot planted'), 'bf-t bf-small'), L2(lang, 'السلاسل', 'Chains'));
   };
 
   F.balance = function (lang) {
