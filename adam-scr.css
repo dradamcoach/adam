@@ -421,3 +421,10 @@ body .st-actions button:disabled { opacity: .45; }
 #account-pause-dialog .st-more ul { margin: 8px 0 0; }
 #verify-screen.st-card .st-pic, #load-error-screen.st-card .st-pic { max-height: 42vh; }
 #account-pause-title:focus { outline: none; }
+body:has(#verify-screen:not(.hidden)) h1, body:has(#load-error-screen:not(.hidden)) h1 { display: none; }
+body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:not(.hidden)) .site-tools { display: none; }
+#verify-screen.st-card h2.st-h, #load-error-screen.st-card h2.st-h { text-align: start; font-size: 25px; margin: 14px 0 4px; }
+#verify-screen.st-card .st-text { text-align: start; }
+#verify-screen.st-card .st-actions button { margin: 0; }
+#verify-screen.st-card #verify-wrong-btn { display: block; margin: 12px 0 0; font-size: inherit; color: #f3f5f4; }
+#verify-screen.st-card #verify-resend-btn { font-size: 13px; }
