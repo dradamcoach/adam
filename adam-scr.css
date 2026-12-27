@@ -388,7 +388,7 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 .st-inner { max-width: 440px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
 .st-top { display: flex; justify-content: space-between; align-items: center; min-height: 34px; }
 .st-brand { color: #d9fe4e; font-size: 12px; font-weight: 800; letter-spacing: 4px; }
-body button.st-back, .st-card button.st-back { font-family: inherit; width: auto; min-height: 0; margin: 0; padding: 5px 16px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font-size: 16px; }
+body button.st-back, .st-card button.st-back { font-family: 'Cairo', system-ui, sans-serif; width: auto; min-height: 0; margin: 0; padding: 5px 16px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font-size: 16px; }
 .st-ov .st-h, .st-card .st-h { margin: 14px 0 4px; font-size: 25px; font-weight: 800; text-align: start; text-shadow: none; color: #f3f5f4; }
 .st-ov .st-sub, .st-card .st-sub { margin: 0 0 14px; font-size: 13px; color: #8b9496; text-align: start; }
 .st-pic { display: block; width: 100%; max-height: 52vh; object-fit: cover; border-radius: 16px; flex: 0 0 auto; }
@@ -407,7 +407,7 @@ body button.st-chip { align-self: flex-start; margin-top: 12px; }
 .st-ov .st-field[hidden] { display: none; }
 .st-ov .st-field input { display: block; width: 100%; margin: 2px 0 0; padding: 4px 0; min-height: 0; border: 0; background: transparent; color: #f3f5f4; font-size: 15px; box-shadow: none; }
 .st-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 18px; }
-body .st-actions button { font-family: inherit; flex: 1; width: auto; min-height: 52px; margin: 0; border-radius: 14px; font-size: 14.5px; font-weight: 800; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; box-shadow: none; }
+body .st-actions button { font-family: 'Cairo', system-ui, sans-serif; flex: 1; width: auto; min-height: 52px; margin: 0; border-radius: 14px; font-size: 14.5px; font-weight: 800; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; box-shadow: none; }
 body .st-actions button:first-child { flex: 2.4; background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
 body .st-actions button:disabled { opacity: .45; }
 #verify-screen.st-card, #load-error-screen.st-card { display: flex; flex-direction: column; min-height: calc(100vh - 40px); background: #06080a; border: 0; box-shadow: none; padding: 8px 2px; text-align: start; }
@@ -419,3 +419,5 @@ body .st-actions button:disabled { opacity: .45; }
 .st-more { margin-top: 10px; }
 .st-more summary { cursor: pointer; font-size: 12.5px; color: #d9fe4e; font-weight: 700; }
 #account-pause-dialog .st-more ul { margin: 8px 0 0; }
+#verify-screen.st-card .st-pic, #load-error-screen.st-card .st-pic { max-height: 42vh; }
+#account-pause-title:focus { outline: none; }
