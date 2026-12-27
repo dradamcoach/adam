@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || (curTab === 'tools' && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -1540,21 +1540,28 @@ function viewStretch(body) {
   const days = (plus.stretch && plus.stretch.days) || {};
   const ws = weekStart();
   if (sub.openR) return viewStretchDetail(body, ALL_ROUTINES.find((r) => r.id === sub.openR));
-  let h = '<div class="ap-card"><div class="ap-row"><b>' + esc(L('أسبوعك', 'Your week')) + '</b><span class="mu">' + esc(L('سلسلة: ', 'Streak: ') + stretchStreak()) + '</span></div><div class="ap-wdots">';
+  /* شبكة صور الروتينات (75) */
+  const fem = !!(window.__adamFem && window.__adamFem());
+  const SHOT = { full10: ['الجسم كله', 'Full body'], desk5: ['المكتب', 'Desk'], legs6: ['الرجلين', 'Legs'], chest5: ['الصدر', 'Chest'], back6: ['أسفل الظهر', 'Lower back'], neck4: ['الرقبة', 'Neck'], hips8: ['الوركين', 'Hips'], shoulder6: ['الكتف', 'Shoulders'] };
+  const OTHER = { morning5: 'ad-sec-warmup', upper7: 'ad-cat-warmup', lower8: 'ad-cat-mobility', yoga8: 'ad-sp-yoga', bed6: 'ad-cat-rehab' };
+  const CHIPS = [['all', 'الكل', 'All', null], ['full', 'الجسم كله', 'Full body', ['full10', 'yoga8', 'morning5']], ['desk', 'المكتب', 'Desk', ['desk5', 'neck4', 'shoulder6']], ['run', 'بعد الجري', 'After a run', ['legs6', 'lower8', 'hips8']], ['bed', 'قبل النوم', 'Before bed', ['bed6', 'back6']]];
+  const f = sub.sf || 'all';
+  const keep = CHIPS.find((c) => c[0] === f)[3];
+  const order = Object.keys(SHOT);
+  const rank = (r) => (order.indexOf(r.id) + 1) || 99;
+  const list = ALL_ROUTINES.filter((r) => !keep || keep.indexOf(r.id) > -1).slice().sort((a, b) => rank(a) - rank(b));
+  const src = (r) => SHOT[r.id] ? 'assets/c/st-' + r.id + (fem ? '-f' : '') + '.webp' : 'adam-images/' + (OTHER[r.id] || 'ad-sec-flexibility') + '.jpg';
+  let h = '<div class="ap-guide"><h2>' + esc(L('الإطالة', 'Stretching')) + '</h2><p>' + esc(fem ? L('اختاري روتينًا.', 'Choose a routine.') : L('اختر روتينًا.', 'Choose a routine.')) + '</p></div>';
+  h += '<div class="abd-chips">' + CHIPS.map((c) => '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" data-sf="' + c[0] + '">' + esc(L(c[1], c[2])) + '</button>').join('') + '</div>';
+  h += '<div class="ap-stgrid">' + list.map((r) => '<button type="button" data-ropen="' + r.id + '"><img src="' + src(r) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>' + esc(SHOT[r.id] ? L(SHOT[r.id][0], SHOT[r.id][1]) : L(r.ar, r.en)) + ' · ' + r.min + ' ' + esc(L('د', 'min')) + '</span></button>').join('') + '</div>';
+  h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('أسبوعك', 'Your week')) + '</b><span class="mu">' + esc(L('سلسلة: ', 'Streak: ') + stretchStreak()) + '</span></div><div class="ap-wdots">';
   for (let i = 0; i < 7; i++) { const dt = addDays(ws, i); h += '<div class="' + (days[dt] ? 'on' : '') + (dt === stamp() ? ' td' : '') + '"><i></i><small>' + esc(L(SHORT_AR[i], WEEKDAYS[i][1].slice(0, 3))) + '</small></div>'; }
   h += '</div></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('اختر روتينًا', 'Choose a routine')) + '</b></div>';
-  /* صورة آدم لكل روتين؛ صور adam-onb بتتبدّل لنسخة البنت لوحدها */
-  const art = (n) => '<img class="ap-rart" data-art="' + n + '" src="adam-onb/' + n + '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">';
-  const pic = (n) => '<img class="ap-rart" src="adam-images/' + n + '.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">';
-  const PIC = { full10: pic('ad-sec-flexibility'), desk5: art('work-desk'), legs6: pic('ad-sec-mobility'), morning5: pic('ad-sec-warmup'), bed6: art('sleep-solid'), back6: art('cond-disc'), upper7: pic('ad-cat-warmup'), lower8: pic('ad-cat-mobility'), hips8: pic('ad-cat-rehab'), yoga8: pic('ad-sp-yoga') };
-  ALL_ROUTINES.forEach((r) => {
-    h += '<div class="ap-card">' + (PIC[r.id] || pic('ad-sec-flexibility')) + '<div class="ap-row"><b>' + esc(L(r.ar, r.en)) + '</b><span class="mu">' + esc(r.min + ' ' + L('دقيقة', 'min')) + '</span></div><small class="mu">' + esc(pick(r.sub)) + '</small><div class="ap-actions"><button type="button" class="ap-btn" data-rplay="' + r.id + '">' + esc(L('ابدأ بالمؤقّت', 'Start with timer')) + '</button><button type="button" class="ap-btn ghost" data-ropen="' + r.id + '">' + esc(L('اعرض الحركات', 'See the moves')) + '</button></div></div>';
-  });
   h += '<div class="ap-note">' + esc(L('تمدّد حتى تشعر بشد خفيف لا بألم، ولا تقفز في الحركة. إن كانت لديك إصابة أو ألم مستمر، فاستشر أخصائي تأهيل أولًا.', 'Stretch to a mild pull, never pain, and do not bounce. If you have an injury or ongoing pain, check with a rehab specialist first.')) + '</div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-sask">' + esc(L('اسأل أخصائي', 'Ask a specialist')) + '</button></div>';
   body.innerHTML = h;
+  const ovs = body.closest('#adam-plus'); if (ovs) ovs.classList.add('ap-focus');
+  $$('[data-sf]', body).forEach((b) => b.addEventListener('click', () => { sub.sf = b.dataset.sf; draw(); }));
   $$('[data-ropen]', body).forEach((b) => b.addEventListener('click', () => { sub.openR = b.dataset.ropen; draw(); }));
-  $$('[data-rplay]', body).forEach((b) => b.addEventListener('click', async () => { const r = ALL_ROUTINES.find((x) => x.id === b.dataset.rplay); await loadLib(); startPlayer(stretchSteps(r), { title: L(r.ar, r.en), done: markStretchDone }); }));
   $('#ap-sask', body).addEventListener('click', () => consult(L('إطالة ومرونة', 'stretching and flexibility')));
   loadLib();
 }
@@ -1648,17 +1655,23 @@ function viewCirc(body) {
   if (sub.tm) return viewTimerCfg(body);
   const mine = circMy();
   const card = (c) => '<div class="ap-card"><div class="ap-row"><b>' + esc(typeof c.name === 'object' ? nameOf(c.name) : c.name) + '</b></div><small class="mu">' + esc(circInfo(c)) + '</small><div class="ap-actions"><button type="button" class="ap-btn small" data-crun="' + esc(c.id) + '">' + esc(L('ابدأ', 'Start')) + '</button><button type="button" class="ap-btn small ghost" data-cedit="' + esc(c.id) + '">' + esc(c.pre ? L('انسخ وعدّل', 'Copy and edit') : L('عدّل', 'Edit')) + '</button><button type="button" class="ap-btn small ghost" data-cshare="' + esc(c.id) + '">' + esc(L('أرسل إلى المجموعة', 'Send to group')) + '</button></div></div>';
-  let h = '<div class="ap-art" data-art="stopwatch"></div><div class="ap-sec"><b>' + esc(L('تمرين محطات', 'Station / circuit training')) + '</b><span>' + esc(L('كل محطة بوقت عمل وراحة', 'timed work and rest per station')) + '</span></div>';
-  h += mine.map(card).join('') + CIRC_PRE.map((c, i) => card(c).replace('<div class="ap-card">', '<div class="ap-card"><img class="ap-rart" src="adam-images/' + CPIC[i % CPIC.length] + '.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">')).join('');
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-cnew">' + esc(L('+ أنشئ محطات جديدة', '+ Build new stations')) + '</button></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('مؤقّتات المجموعات والكروس فت', 'Group and CrossFit timers')) + '</b><span>' + esc(L('شاشة كبيرة تُرى من بعيد', 'big screen, readable from afar')) + '</span></div><div class="ap-grid2">';
-  [['tabata', 'Tabata', L('20 عمل / 10 راحة × 8', '20 on / 10 off × 8')], ['emom', 'EMOM', L('كل دقيقة تمرين', 'every minute on the minute')], ['amrap', 'AMRAP', L('أكبر عدد جولات في وقت', 'max rounds in time')], ['fortime', 'For Time', L('أسرع وقت للتمرين', 'fastest time')], ['intervals', L('فترات مخصصة', 'Custom intervals'), L('عمل وراحة وجولات', 'work, rest, rounds')]].forEach((t) => { h += '<button type="button" class="ap-card ap-tmb" data-tm="' + t[0] + '"><img class="ap-rart" src="adam-images/' + TMPIC[t[0]] + '.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><b>' + esc(t[1]) + '</b><small class="mu">' + esc(t[2]) + '</small></button>'; });
-  h += '</div>';
+  /* شاشة 74: المحطات الأولى على الصورة، ثم المؤقّتات، ثم زر الإنشاء */
+  const top = CIRC_PRE[0];
+  const chip = (attr, label, on) => '<button type="button"' + (on ? ' class="on"' : '') + ' ' + attr + '>' + esc(label) + '</button>';
+  const trow = (attr, img, name, subline) => '<button type="button" class="ap-chrow" ' + attr + '><img src="' + img + '" alt="" aria-hidden="true" loading="lazy"><span><b>' + esc(name) + '</b><small>' + esc(subline) + '</small></span></button>';
+  let h = '<div class="ap-guide"><h2>' + esc(L('المحطات والمجموعات', 'Stations and sets')) + '</h2><p>' + esc(L('كل محطة بوقت شغل وراحة.', 'Each station has work and rest time.')) + '</p></div>';
+  h += '<div class="ap-circhero"><img src="assets/c/circ-hero.webp" alt="" aria-hidden="true"><div><b>' + esc(L('محطات الجسم كله', 'Full-body stations')) + '</b><small>' + esc(top.st.length + L(' محطات · ', ' stations · ') + top.work + L(' ثانية شغل', 's work')) + '</small></div></div>';
+  h += '<div class="abd-chips">' + chip('data-crun="' + top.id + '"', L('ابدأ', 'Start'), true) + chip('data-cedit="' + top.id + '"', L('انسخ', 'Copy')) + chip('data-cshare="' + top.id + '"', L('أرسل للمجموعة', 'Send to group')) + '</div>';
+  h += '<div class="ap-chrows">' + [['tabata', 'Tabata', L('20 ثانية شغل و10 راحة، 8 مرات', '20 s work, 10 s rest, 8 times')], ['emom', 'EMOM', L('مجموعة مع بداية كل دقيقة', 'a set at the start of every minute')], ['amrap', 'AMRAP', L('أكبر عدد جولات في وقت محدد', 'most rounds in a set time')], ['fortime', 'For Time', L('أنهِ العدد كله بأسرع وقت', 'finish all reps as fast as you can')]].map((t) => trow('data-tm="' + t[0] + '"', 'assets/c/circ-' + t[0] + '.webp', t[1], t[2])).join('') + trow('data-tm="intervals"', 'adam-images/' + TMPIC.intervals + '.jpg', L('فترات مخصصة', 'Custom intervals'), L('عمل وراحة وجولات', 'work, rest, rounds')) + '</div>';
+  h += '<div class="ap-actions ap-chgo"><button type="button" class="ap-btn" id="ap-cnew">' + esc(L('+ أنشئ محطات جديدة', '+ Build new stations')) + '</button></div>';
+  if (mine.length) h += '<b class="bc-h">' + esc(L('محطاتي', 'My stations')) + '</b>' + mine.map(card).join('');
+  h += '<b class="bc-h">' + esc(L('محطات جاهزة', 'Ready-made stations')) + '</b>' + CIRC_PRE.slice(1).map((c, i) => card(c).replace('<div class="ap-card">', '<div class="ap-card"><img class="ap-rart" src="adam-images/' + CPIC[(i + 1) % CPIC.length] + '.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">')).join('');
   h += '<div class="ap-sec"><b>' + esc(L('دليل المصطلحات للمبتدئين', 'Beginner glossary')) + '</b><span>' + esc(L('اضغط على أي مصطلح لا تعرفه لترى شرحه', 'tap any term to read it')) + '</span></div>';
   ['circuit', 'tabata', 'emom', 'amrap', 'fortime', 'chipper', 'hyrox', 'intervals', 'group'].forEach((gk) => { h += guideHtml(gk, false); });
   h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-cjoin">' + esc(L('لدي رابط جلسة جماعية', 'I have a group session link')) + '</button></div>';
   h += '<div class="ap-note">' + esc(L('الجلسة الجماعية: ينشئ المدرب رابطًا بوقت بداية، ويفتحه كل شخص على هاتفه فيعمل المؤقت عند الجميع في اللحظة نفسها. لا يُخزَّن شيء على أي خادم.', 'Group session: the coach makes a link with a start time; everyone opens it and the timer runs in sync on every phone. Nothing is stored on a server.')) + '</div>';
   body.innerHTML = h;
+  const ovc = body.closest('#adam-plus'); if (ovc) ovc.classList.add('ap-focus');
   const find = (id) => circMy().find((x) => x.id === id) || CIRC_PRE.find((x) => x.id === id);
   $$('[data-crun]', body).forEach((b) => b.addEventListener('click', async () => { const c = find(b.dataset.crun); await loadLib(); startSteps(circSteps(c), typeof c.name === 'object' ? nameOf(c.name) : c.name, {}); }));
   $$('[data-cedit]', body).forEach((b) => b.addEventListener('click', () => { const c = find(b.dataset.cedit); sub.cedit = JSON.parse(JSON.stringify(c)); if (c.pre) { sub.cedit.id = 'c' + Date.now(); sub.cedit.pre = false; sub.cedit.name = nameOf(c.name); sub.cedit.isNew = true; } draw(); }));

@@ -8,6 +8,7 @@
 import { logList, loadStats, followUp, sessionLoad, stamp } from './load-math.js?v=1';
 import { offlineBox } from './offline.js?v=5';
 import { recoveryCard } from './recovery.js?v=1';
+import { stateScreen } from './state-screens.js?v=1';
 
 let ctx; /* { getLang, save(email, patch), removeKey(), ownEmail() } */
 let view = { email: '', data: {} };
@@ -124,6 +125,108 @@ export function showLoad(email, data) {
   render();
 }
 
+/* صورة النشاط من وصف الحصة */
+function sportPic(title) {
+  const t = String(title || '').toLowerCase();
+  if (/سباح|swim/.test(t)) return 'swim';
+  if (/جري|كارديو|دراج|مشي|run|bike|cardio|walk/.test(t)) return 'run';
+  if (/ملعب|كرة|سلة|يد|طائرة|تنس|مضمار|pitch|court|football|field|track/.test(t)) return 'court';
+  return 'gym';
+}
+const SPORTS_PICK = [['gym', 'جيم', 'Gym'], ['run', 'جري', 'Running'], ['swim', 'سباحة', 'Swimming'], ['court', 'ملعب', 'Court']];
+const WD = [['أحد', 'Sun'], ['اثنين', 'Mon'], ['ثلاثاء', 'Tue'], ['أربعاء', 'Wed'], ['خميس', 'Thu'], ['جمعة', 'Fri'], ['سبت', 'Sat']];
+const dayName = function (d) { const w = WD[new Date(d + 'T12:00:00').getDay()]; return L(w[0], w[1]); };
+
+/* كارت «حمل آخر 7 أيام» مع مؤشر خفيف/مناسب/ثقيل */
+function topCard(st) {
+  const card = el('div', 'ld-top');
+  const left = el('div', 'ld-num');
+  left.append(el('span', '', L('حمل آخر 7 أيام', 'Load, last 7 days')), el('b', '', fmt(st.acute)));
+  const bar = el('div', 'ld-zone');
+  const on = st.flag === 'drop' ? 0 : st.flag === 'steady' ? 1 : (st.flag === 'spike' || st.flag === 'rise') ? 2 : -1;
+  [['خفيف', 'Light'], ['مناسب', 'Right'], ['ثقيل', 'Heavy']].forEach(function (z, i) {
+    const d = el('div', i === on ? 'on' : '');
+    d.append(el('i'), el('span', '', L(z[0], z[1])));
+    bar.appendChild(d);
+  });
+  card.append(left, bar);
+  return card;
+}
+
+/* شاشة «سجّل الكلاس» (77) */
+function openLog(st, today) {
+  const date = el('input');
+  date.type = 'date'; date.value = today; date.max = today;
+  const min = el('input');
+  min.type = 'number'; min.min = '1'; min.max = '600'; min.inputMode = 'numeric'; min.placeholder = '60';
+  const title = el('input');
+  title.maxLength = 80; title.placeholder = L('كلاس كروس فت', 'CrossFit class');
+  const field = function (label, input, cls) { const l = el('label', 'st-field ' + (cls || ''), label); l.appendChild(input); return l; };
+  const row = el('div', 'ld-two');
+  row.append(field(L('التاريخ', 'Date'), date), field(L('المدة بالدقائق', 'Minutes'), min));
+  let sport = 'gym';
+  const pics = el('div', 'ld-pics');
+  SPORTS_PICK.forEach(function (x) {
+    const p = el('button', x[0] === sport ? 'on' : '');
+    p.type = 'button';
+    const im = el('img'); im.src = 'assets/c/load-' + x[0] + '.webp'; im.alt = '';
+    p.append(im, el('span', '', L(x[1], x[2])));
+    p.addEventListener('click', function () { sport = x[0]; pics.querySelectorAll('button').forEach(function (o) { o.classList.toggle('on', o === p); }); });
+    pics.appendChild(p);
+  });
+  let rpe = null;
+  const q = el('b', 'st-lead', L('ما مدى صعوبته؟ (0 إلى 10)', 'How hard was it? (0 to 10)'));
+  const scale = el('div', 'ld-scale st-chips');
+  scale.setAttribute('role', 'group');
+  for (let i = 0; i <= 10; i++) {
+    const b = el('button', 'ld-rpe', String(i));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', 'false');
+    b.setAttribute('aria-label', i + ' — ' + L(RPE_WORDS[i][0], RPE_WORDS[i][1]));
+    b.addEventListener('click', function () {
+      rpe = i;
+      scale.querySelectorAll('.ld-rpe').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      s.msg.textContent = i + ' — ' + L(RPE_WORDS[i][0], RPE_WORDS[i][1]);
+    });
+    scale.appendChild(b);
+  }
+  const s = stateScreen({
+    id: 'load-log', title: L('سجّل الكلاس', 'Log the class'), sub: L('لأي تدريب: ملعب أو سباحة أو من خارج البرنامج.', 'For any training: court, pool or outside your program.'),
+    body: [topCard(st), row, field(L('وصف قصير (اختياري)', 'Short description (optional)'), title), pics, q, scale],
+    buttons: [{ id: 'ld-log-save', label: L('احفظ الحمل', 'Save load'), onClick: function () {
+      const m = Math.round(Number(min.value));
+      if (rpe === null || !(m >= 1 && m <= 600)) { s.msg.textContent = L('اختر درجة الشدة واكتب المدة (من 1 إلى 600 دقيقة).', 'Pick an intensity and enter the duration (1 to 600 minutes).'); return; }
+      const d = /^\d{4}-\d\d-\d\d$/.test(date.value) && date.value <= today ? date.value : today;
+      const name = SPORTS_PICK.find(function (x) { return x[0] === sport; });
+      writeEntry(view.email, 'm_' + Date.now(), { d: d, rpe: rpe, min: m, title: title.value.trim() || L(name[1], name[2]), at: new Date().toISOString() });
+      s.close(); render();
+    } }]
+  });
+}
+
+function entryRow(e, own) {
+  const row = el('div', 'ld-row');
+  const im = el('img'); im.src = 'assets/c/load-' + sportPic(e.title) + '.webp'; im.alt = '';
+  const mid = el('span');
+  mid.append(el('b', '', (e.title || L('تمرين', 'Workout')) + ' · ' + dayName(e.d) + ' ' + dm(e.d)), el('small', '', L('صعوبة ', 'Effort ') + e.rpe + ' × ' + e.min + L(' دقيقة', ' min')));
+  row.append(im, mid, el('i', '', fmt(e.load)));
+  if (own) {
+    const del = el('button', 'ld-x', '×');
+    del.type = 'button';
+    del.setAttribute('aria-label', L('حذف', 'Delete'));
+    del.addEventListener('click', function () {
+      if (!confirm(L('حذف هذه الحصة من الحِمل؟', 'Delete this session from your load?'))) return;
+      const patch = { loadLog: {} };
+      patch.loadLog[e.id] = ctx.removeKey();
+      ctx.save(view.email, patch);
+      delete view.data.loadLog[e.id];
+      render();
+    });
+    row.appendChild(del);
+  }
+  return row;
+}
+
 function render() {
   const box = document.getElementById('progress-load');
   if (!box) return;
@@ -133,96 +236,79 @@ function render() {
   const entries = logList(view.data.loadLog);
   const st = loadStats(entries, today);
 
-  const head = el('div', 'add-box');
-  head.appendChild(el('h3', '', L('حِمل التدريب', 'Training load')));
-  const flag = FLAGS[st.flag];
-  head.appendChild(el('p', 'ld-flag ' + flag[2], L(flag[0], flag[1])));
-  const stats = el('div', 'pg-sum-stats');
-  [[fmt(st.acute), L('حِمل آخر 7 أيام', 'Last 7 days')],
-    [st.change === null ? '—' : (st.change > 0 ? '+' : '') + st.change + '%', L('عن الأيام السبعة قبلها', 'vs the 7 days before')],
-    [st.ratio === null ? '—' : st.ratio.toFixed(2), L('مقارنة بمتوسطك السابق', 'vs your earlier average')],
-    [st.activeDays + '/7', L('أيام بها تسجيل', 'days logged')]].forEach(function (x) {
+  const head = el('div', 'ld-screen');
+  head.append(el('h3', 'ld-h', L('حمل التدريب', 'Training load')), el('p', 'ld-sub', L('الحمل = صعوبة التمرين × مدته بالدقائق.', 'Load = how hard it was × minutes.')), topCard(st));
+
+  const stats = el('div', 'ld-stats');
+  [[st.change === null ? '—' : (st.change > 0 ? '+' : '') + st.change + '%', L('عن الأسبوع الماضي', 'vs last week'), 'hi'],
+    [fmt(st.last), L('الأسبوع الماضي', 'Last week'), ''],
+    [L(st.activeDays + ' من 7', st.activeDays + ' of 7'), L('أيام مسجلة', 'days logged'), '']].forEach(function (x) {
     const d = el('div');
-    const b = el('b', '', x[0]);
-    b.dir = 'ltr';
+    const b = el('b', x[2], x[0]);
     d.append(b, el('span', '', x[1]));
     stats.appendChild(d);
   });
   head.appendChild(stats);
-  if (st.flag === 'building') head.appendChild(el('p', 'hint-text', L('تظهر المقارنة بعد نحو 4 أسابيع من أول حصة مسجلة.', 'The comparison appears about 4 weeks after the first logged session.')));
-  if (st.high_monotony) head.appendChild(el('p', 'ld-flag warn', L('التدريب متقارب كل يوم (رتابة ', 'Days look very alike (monotony ') + st.monotony.toFixed(1) + L('): راجع توزيع أيام الشدة والراحة.', '): check the mix of hard and easy days.')));
+
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const t = new Date(); t.setDate(t.getDate() - i); const d = stamp(t); days.push({ d: d, v: entries.filter(function (e) { return e.d === d; }).reduce(function (n, e) { return n + e.load; }, 0) }); }
+  const peak = days.reduce(function (m, x) { return Math.max(m, x.v); }, 0);
+  const chart = el('div', 'ld-days');
+  chart.setAttribute('role', 'img');
+  chart.setAttribute('aria-label', days.map(function (x) { return dayName(x.d) + ': ' + x.v; }).join(', '));
+  days.forEach(function (x, i) {
+    const col = el('div', i === 6 ? 'today' : '');
+    const bar = el('i');
+    bar.style.height = (x.v && peak ? Math.max(12, Math.round(x.v / peak * 100)) : 4) + '%';
+    col.append(bar, el('span', '', dayName(x.d)));
+    chart.appendChild(col);
+  });
+  head.appendChild(chart);
+  entries.slice(0, 4).forEach(function (e) { head.appendChild(entryRow(e, own)); });
+  if (!entries.length) head.appendChild(el('p', 'ld-sub', L('لا توجد حصص مسجلة بعد.', 'No sessions logged yet.')));
+  if (own) {
+    const go = el('button', 'ld-add', L('+ سجّل كلاس أو تمرين', '+ Log a class or workout'));
+    go.type = 'button';
+    go.addEventListener('click', function () { openLog(st, today); });
+    head.appendChild(go);
+  }
+  box.appendChild(head);
+
+  /* التفاصيل: التنبيهات والمقارنة والرسم الأسبوعي وباقي الحصص */
+  const more = el('details', 'ld-more add-box');
+  more.appendChild(el('summary', '', L('تفاصيل أكثر', 'More details')));
+  const flag = FLAGS[st.flag];
+  more.appendChild(el('p', 'ld-flag ' + flag[2], L(flag[0], flag[1])));
+  if (st.ratio !== null) more.appendChild(el('p', 'hint-text', L('مقارنة بمتوسطك السابق: ', 'Compared with your earlier average: ') + st.ratio.toFixed(2)));
+  if (st.flag === 'building') more.appendChild(el('p', 'hint-text', L('تظهر المقارنة بعد نحو 4 أسابيع من أول حصة مسجلة.', 'The comparison appears about 4 weeks after the first logged session.')));
+  if (st.high_monotony) more.appendChild(el('p', 'ld-flag warn', L('التدريب متقارب كل يوم (رتابة ', 'Days look very alike (monotony ') + st.monotony.toFixed(1) + L('): راجع توزيع أيام الشدة والراحة.', '): check the mix of hard and easy days.')));
   const unrated = (view.data.history || []).filter(function (d) {
     return d > stamp(new Date(Date.now() - 7 * 86400000)) && !entries.some(function (e) { return e.d === d; });
   }).length;
-  if (unrated) head.appendChild(el('p', 'ld-flag info', L('أيام تمرين بلا تقييم شدة في آخر 7 أيام: ', 'Training days with no intensity rating in the last 7 days: ') + unrated + L('. الأرقام أقل من الواقع.', '. The figures are lower than reality.')));
-
+  if (unrated) more.appendChild(el('p', 'ld-flag info', L('أيام تمرين بلا تقييم شدة في آخر 7 أيام: ', 'Training days with no intensity rating in the last 7 days: ') + unrated + L('. الأرقام أقل من الواقع.', '. The figures are lower than reality.')));
   const max = st.weeks.reduce(function (m, w) { return Math.max(m, w.load); }, 0);
   if (max) {
-    const chart = el('div', 'pg-sum-chart');
-    chart.setAttribute('role', 'img');
-    chart.setAttribute('aria-label', st.weeks.map(function (w) { return dm(w.from) + ': ' + w.load; }).join(', '));
+    const wk = el('div', 'pg-sum-chart');
+    wk.setAttribute('role', 'img');
+    wk.setAttribute('aria-label', st.weeks.map(function (w) { return dm(w.from) + ': ' + w.load; }).join(', '));
     st.weeks.forEach(function (w) {
       const col = el('div', 'pg-bar' + (w.load ? '' : ' zero'));
       const i = el('i');
       i.style.height = Math.max(w.load ? 6 : 2, Math.round(w.load / max * 100)) + '%';
       i.title = fmt(w.load);
       col.append(i, el('span', '', dm(w.from)));
-      chart.appendChild(col);
+      wk.appendChild(col);
     });
-    head.append(chart, el('p', 'pg-sum-cap', L('حِمل كل 7 أيام (الشدة × الدقائق)، بتاريخ أول يوم', 'Load per 7 days (intensity × minutes), by first day')));
+    more.append(wk, el('p', 'pg-sum-cap', L('حِمل كل 7 أيام (الشدة × الدقائق)، بتاريخ أول يوم', 'Load per 7 days (intensity × minutes), by first day')));
   }
-  head.appendChild(el('p', 'hint-text ld-note', L(
+  entries.slice(4, 14).forEach(function (e) { more.appendChild(entryRow(e, own)); });
+  more.appendChild(el('p', 'hint-text ld-note', L(
     'مؤشر للمتابعة وليس تشخيصًا ولا توقعًا للإصابة. الأدلة العلمية على نسبة الحِمل الحالي إلى السابق محدودة، فاقرأها مع النوم والألم والإرهاق ورأي المدرب. اليوم غير المسجل يُحسب راحة.',
     'A follow-up indicator, not a diagnosis or an injury prediction. Evidence for comparing current with past load is limited, so read it with sleep, pain, fatigue and the coach’s judgement. An unlogged day counts as rest.')));
-  box.appendChild(head);
+  box.appendChild(more);
   if (ctx.exercise) {
     const rc = recoveryCard(view.data.sessions, { lookup: ctx.exercise, muscleName: ctx.muscleName, sex: ctx.sex(view.email), lang: ctx.getLang() });
     if (rc) box.appendChild(rc);
-  }
-
-  if (own) {
-    const add = el('div', 'add-box');
-    add.appendChild(el('h3', '', L('سجّل حصة', 'Log a session')));
-    add.appendChild(el('p', 'hint-text', L('لأي تدريب: مضمار، ملعب، سباحة، أو تمرين خارج البرنامج.', 'For any training: track, field, pool, or anything outside your program.')));
-    const date = el('input');
-    date.type = 'date'; date.value = today; date.max = today;
-    const dateLab = el('label', 'ld-field', L('التاريخ', 'Date'));
-    dateLab.appendChild(date);
-    const title = el('input');
-    title.maxLength = 80;
-    const titleLab = el('label', 'ld-field', L('وصف قصير (اختياري)', 'Short description (optional)'));
-    titleLab.appendChild(title);
-    const form = logForm({}, function (rpe, min) {
-      const d = /^\d{4}-\d\d-\d\d$/.test(date.value) && date.value <= today ? date.value : today;
-      writeEntry(view.email, 'm_' + Date.now(), { d: d, rpe: rpe, min: min, title: title.value.trim(), at: new Date().toISOString() });
-      setTimeout(render, 1200);
-    });
-    add.append(dateLab, titleLab, form);
-    box.appendChild(add);
-  }
-
-  if (entries.length) {
-    const list = el('div', 'add-box');
-    list.appendChild(el('h3', '', L('آخر الحصص المسجلة', 'Recent logged sessions')));
-    entries.slice(0, 14).forEach(function (e) {
-      const row = el('div', 'ld-row');
-      row.appendChild(el('span', '', e.d + (e.title ? ' — ' + e.title : '') + ' · RPE ' + e.rpe + ' × ' + e.min + L(' د', ' min') + ' = ' + fmt(e.load)));
-      if (own) {
-        const del = el('button', 'link', L('حذف', 'Delete'));
-        del.type = 'button';
-        del.addEventListener('click', function () {
-          if (!confirm(L('حذف هذه الحصة من الحِمل؟', 'Delete this session from your load?'))) return;
-          const patch = { loadLog: {} };
-          patch.loadLog[e.id] = ctx.removeKey();
-          ctx.save(view.email, patch);
-          delete view.data.loadLog[e.id];
-          render();
-        });
-        row.appendChild(del);
-      }
-      list.appendChild(row);
-    });
-    box.appendChild(list);
   }
 
   if (own) box.appendChild(offlineBox());

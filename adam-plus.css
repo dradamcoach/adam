@@ -459,3 +459,14 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .abd-chips button { width: auto; min-height: 0; margin: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; font-family: inherit; font-size: 12.5px; font-weight: 700; box-shadow: none; }
 .abd-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
 #adam-plus.ap-focus #apt-back, #adam-plus.ap-focus #abd-back { display: none; }
+
+/* ===== الإطالة (75) والمحطات (74) ===== */
+.ap-stgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 14px; }
+.ap-stgrid button { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-stgrid img { width: 100%; aspect-ratio: 1.78; object-fit: cover; object-position: top; border-radius: 13px; }
+.ap-stgrid span { font-size: 12px; font-weight: 800; }
+.ap-circhero { position: relative; margin-bottom: 10px; }
+.ap-circhero img { display: block; width: 100%; border-radius: 16px; aspect-ratio: 1.95; object-fit: cover; object-position: top; }
+.ap-circhero div { position: absolute; inset-inline-start: 14px; bottom: 10px; text-align: start; text-shadow: 0 1px 6px #000; }
+.ap-circhero b { display: block; font-size: 19px; font-weight: 800; }
+.ap-circhero small { display: block; font-size: 11.5px; color: #cfd6d3; }
