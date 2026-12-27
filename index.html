@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="style.css?v=12">
   <link rel="stylesheet" href="glass.css?v=3">
   <link rel="stylesheet" href="account-type.css?v=12">
-  <link rel="stylesheet" href="adam-home.css?v=13">
+  <link rel="stylesheet" href="adam-home.css?v=14">
   <!-- V5 (beta): new tools. Each can be switched off in adam-features.js -->
   <link rel="stylesheet" href="adam-explore.css?v=3" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-tasks.css" media="print" onload="this.media='all'">
@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="adam-consent.css?v=2">
   <link rel="stylesheet" href="features/load.css?v=3">
   <link rel="stylesheet" href="adam-frame.css?v=1">
-  <link rel="stylesheet" href="adam-c.css?v=6">
+  <link rel="stylesheet" href="adam-c.css?v=7">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -2945,17 +2945,21 @@
       <div class="focus-media" id="focus-media"></div>
       <div class="focus-name" id="focus-name"></div>
       <div class="focus-chips" id="focus-chips"></div>
+      <div class="fx-live hidden" id="fx-live">
+        <div class="fx-live-nums">
+          <span class="fx-live-hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 5 7.2 5c2 0 3.6 1.1 4.8 2.9C13.2 6.1 14.8 5 16.8 5 19.7 5 22 7.4 21 10.7 19.5 15.4 12 20 12 20z"/></svg><b id="fx-live-bpm">--</b><small data-t="fw_unit">نبضة/دقيقة</small></span>
+          <span><b id="fx-live-ex">0</b><small data-t="fw_live_ex">سعرة في التمرين</small></span>
+          <span><b id="fx-live-day">0</b><small data-t="fw_live_day">سعرة في الحصة</small></span>
+        </div>
+        <div class="fw-zones" id="fx-live-zones"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
       <div class="focus-swap" id="focus-swap"></div>
 
       <div class="beads-wrap">
         <div class="beads beads-lg" id="focus-beads"></div>
         <div class="beads-note" id="focus-beads-note"></div>
         <button type="button" class="focus-set-done" id="focus-set-done" data-t="focus_set_done">أنهيت المجموعة</button>
-      </div>
-      <div class="fx-live hidden" id="fx-live">
-        <span><b id="fx-live-bpm">--</b><small>BPM</small></span>
-        <span><b id="fx-live-ex">0</b><small data-t="fw_live_ex">سعرة في التمرين</small></span>
-        <span><b id="fx-live-day">0</b><small data-t="fw_live_day">سعرة في الحصة</small></span>
       </div>
       <div class="focus-rest hidden" id="focus-rest" aria-live="polite"></div>
       <div class="focus-after hidden" id="focus-after"></div>
@@ -2974,29 +2978,28 @@
         </div>
         <label class="fx-auto"><input type="checkbox" id="fx-auto"><span data-t="fx_auto">ابدأ الراحة تلقائيًا بعد كل مجموعة</span></label>
       </div>
-      <div class="fx-panel hidden" id="fx-watch">
-        <div class="fx-bpm"><b id="fw-bpm">--</b><small>BPM</small></div>
-        <div class="fx-zone" id="fw-zone"></div>
-        <small class="fx-scope" data-t="fw_this_ex">هذا التمرين</small>
-        <div class="fx-stats">
-          <div><b id="fw-ex-avg">--</b><small data-t="fw_avg">متوسط</small></div>
-          <div><b id="fw-ex-max">--</b><small data-t="fw_max">أعلى</small></div>
-          <div><b id="fw-ex-kcal">0</b><small data-t="fw_kcal">سعرة</small></div>
-          <div><b id="fw-ex-time">00:00</b><small data-t="fw_time">مدة</small></div>
+      <div class="fx-panel fw-panel hidden" id="fx-watch">
+        <div class="fw-head">
+          <span class="fw-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 5 7.2 5c2 0 3.6 1.1 4.8 2.9C13.2 6.1 14.8 5 16.8 5 19.7 5 22 7.4 21 10.7 19.5 15.4 12 20 12 20z"/></svg></span>
+          <div class="fx-bpm"><b id="fw-bpm">--</b><small data-t="fw_unit">نبضة/دقيقة</small></div>
+          <span class="fx-zone" id="fw-zone"></span>
         </div>
-        <small class="fx-scope" data-t="fw_workout">الحصة كلها</small>
-        <div class="fx-stats">
-          <div><b id="fw-avg">--</b><small data-t="fw_avg">متوسط</small></div>
-          <div><b id="fw-max">--</b><small data-t="fw_max">أعلى</small></div>
-          <div><b id="fw-kcal">0</b><small data-t="fw_kcal">سعرة</small></div>
-          <div><b id="fw-time">00:00</b><small data-t="fw_time">مدة</small></div>
-        </div>
-        <small class="fx-scope" data-t="fw_est">السعرات تقديرية من النبض والوزن والعمر</small>
+        <div class="fw-zones" id="fw-zones"><i></i><i></i><i></i><i></i><i></i></div>
+        <table class="fw-table">
+          <thead><tr><td></td><th scope="col" data-t="fw_this_ex">هذا التمرين</th><th scope="col" data-t="fw_workout">الحصة كلها</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-t="fw_avg">متوسط</th><td><b id="fw-ex-avg">--</b></td><td><b id="fw-avg">--</b></td></tr>
+            <tr><th scope="row" data-t="fw_max">أعلى</th><td><b id="fw-ex-max">--</b></td><td><b id="fw-max">--</b></td></tr>
+            <tr><th scope="row" data-t="fw_kcal">سعرة</th><td><b id="fw-ex-kcal">0</b></td><td><b id="fw-kcal">0</b></td></tr>
+            <tr><th scope="row" data-t="fw_time">مدة</th><td><b id="fw-ex-time">00:00</b></td><td><b id="fw-time">00:00</b></td></tr>
+          </tbody>
+        </table>
         <div class="fx-note" id="fw-note"></div>
         <div class="fx-row">
           <button type="button" class="fx-tool" id="fw-connect" data-t="fw_connect">اربط الساعة</button>
           <button type="button" class="fx-tool" id="fw-save" data-t="fw_save">إنهاء وحفظ</button>
         </div>
+        <small class="fx-scope" data-t="fw_est">السعرات تقديرية من النبض والوزن والعمر</small>
       </div>
       <div class="fx-panel hidden" id="fx-music">
         <div id="fx-frame"></div>

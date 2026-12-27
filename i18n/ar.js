@@ -252,6 +252,7 @@ export const AR = {
     fw_live_ex: 'سعرة في التمرين',
     fw_live_day: 'سعرة في الحصة',
     fw_est: 'السعرات تقديرية من النبض والوزن والعمر',
+    fw_unit: 'نبضة/دقيقة',
     fw_zone: 'منطقة {z}',
 
     fx_min: 'صغّر التمرين',
@@ -2590,7 +2591,7 @@ export const AR = {
     focus_next: 'التالي ›',
     focus_finish: 'انتهيت',
     focus_of: 'تمرين {a} من {b}',
-    focus_sets_left: 'متبقٍّ {n} مجموعة — اضغط على الخرزة بعد كل مجموعة',
+    focus_sets_left: 'المجموعات المتبقية: {n} — اضغط على الخرزة بعد كل مجموعة',
     focus_sets_done: 'أنهيت كل المجموعات',
     rest_timer_title: 'راحة',
     rest_add15: '+15 ثانية',

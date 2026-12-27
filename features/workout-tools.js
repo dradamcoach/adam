@@ -593,6 +593,10 @@ export function fwPaint() {
   const ex = mergeSummary(saved || null, own);
   q('fw-bpm').textContent = fw.bpm || '--';
   q('fw-zone').textContent = fw.bpm ? fill('fw_zone', { z: fwZone(fw.bpm) }) : '';
+  const zone = fw.bpm ? String(fwZone(fw.bpm)) : '';
+  q('fw-zones').setAttribute('data-z', zone);
+  q('fx-live-zones').setAttribute('data-z', zone);
+  q('fx-watch').classList.toggle('fw-on', !!(fw.dev && fw.dev.gatt && fw.dev.gatt.connected));
   fwRow('fw-ex-', ex);
   fwRow('fw-', day);
   /* الشريط الظاهر طوال التمرين، حتى واللوحة مقفولة */
