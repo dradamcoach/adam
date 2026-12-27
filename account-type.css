@@ -294,3 +294,18 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .cs-dash-tiles button { background: transparent; border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; color: #fff; width: 100%; min-height: 0; box-shadow: none; font-family: inherit; }
 .cs-dash-tiles img { width: 100%; aspect-ratio: 1; border-radius: 16px; object-fit: cover; object-position: top; }
 .cs-dash-tiles span { font-size: 13px; font-weight: 800; }
+
+/* store and alerts (approved 199, 200) */
+#client-store h3.store-title { font-size: 25px; font-weight: 800; margin: 4px 0 2px; }
+#client-store .store-sub, #notif-screen .notif-sub { font-size: 13px; color: #8b9496; margin: 0 0 12px; }
+#client-store .store-covers { grid-template-columns: 1fr; }
+#client-store .store-cover { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 0; height: 134px; padding: 6px; border-radius: 17px; background: #0f1213; text-align: start; }
+#client-store .store-cover img { order: 2; flex: none; width: 124px; height: 120px; border-radius: 13px; margin: 0; }
+#client-store .store-cover span { order: 1; position: static; flex: 1; min-width: 0; padding: 0 8px; background: none; text-align: start; }
+#client-store .store-cover b { display: block; font-size: 16px; font-weight: 800; }
+#client-store .store-cover small { display: block; font-size: 12px; font-weight: 500; color: #8b9496; margin-top: 2px; }
+#notif-screen .notif-item { align-items: center; }
+#notif-screen .notif-pic { width: 62px; height: 62px; border-radius: 12px; overflow: hidden; padding: 0; flex: none; }
+#notif-screen .notif-pic img { width: 100%; height: 100%; object-fit: cover; }
+#notif-screen #notif-push-box { background: none; border: 0; padding: 0; margin-top: 14px; }
+#notif-screen #notif-push-btn { width: 100%; min-height: 50px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; border: 0; border-radius: 16px; }

@@ -205,7 +205,7 @@ function renderStoreCovers() {
     row = document.createElement('div');
     row.id = 'store-covers';
     row.className = 'store-covers';
-    storeGrid.parentNode.insertBefore(row, storeGrid);
+    storeGrid.parentNode.insertBefore(row, document.getElementById('store-cat-filter') || storeGrid);
   }
   const active = storeCategoryFilter.value;
   row.innerHTML = '';
@@ -220,7 +220,12 @@ function renderStoreCovers() {
     img.loading = 'lazy';
     img.decoding = 'async';
     const label = document.createElement('span');
-    label.textContent = storeCategoryName(key);
+    const name = document.createElement('b');
+    name.textContent = storeCategoryName(key);
+    const sub = document.createElement('small');
+    sub.textContent = t('store_cover_' + key);
+    label.appendChild(name);
+    label.appendChild(sub);
     tile.appendChild(img);
     tile.appendChild(label);
     tile.addEventListener('click', function () {
@@ -1234,6 +1239,8 @@ var NOTIF_ICONS = {
   lib_pending: 'medlib', lib_approved: 'medlib', lib_rejected: 'medlib', test_result: 'progress'
 };
 
+var NOTIF_PICS = { chat: 'assets/c/me-coach.webp', training: 'assets/c/plan-hero.webp', nutrition: 'assets/c/np-maintain.webp', rehab: 'media-rehab/area-shoulder.jpg', injury: 'media-rehab/area-low_back.jpg', consult: 'assets/c/me-coach.webp', classes: 'assets/c/ev-class.webp', team: 'assets/c/role-coach.webp', clients: 'assets/c/role-coach.webp', progress: 'assets/c/me-progress.webp', medlib: 'assets/c/lib-s-ex.webp', shield: 'assets/c/me-load.webp' };
+
 function notifAgo(iso) {
   const time = Date.parse(iso || '');
   if (isNaN(time)) return '';
@@ -1267,8 +1274,12 @@ export function renderNotifList() {
     row.setAttribute('data-type', item.type || '');
 
     const icon = document.createElement('span');
-    icon.className = 'notif-icon';
-    icon.appendChild(iconSvg(NOTIF_ICONS[item.type] || 'sparkle', 'ui-icon'));
+    icon.className = 'notif-icon notif-pic';
+    const pic = document.createElement('img');
+    pic.src = NOTIF_PICS[NOTIF_ICONS[item.type]] || 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    pic.loading = 'lazy';
+    icon.appendChild(pic);
     row.appendChild(icon);
 
     const body = document.createElement('span');
