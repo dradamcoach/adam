@@ -243,3 +243,40 @@ select.at-input option { color: #111; }
 .cs-plan .cs-price { color: var(--adam-green); }
 .cs-plan .cs-item-acts { flex-basis: 100%; }
 #company-store-screen .ci-opt.cs-save-link[data-cs-act="addplan"] { width: 100%; min-height: 48px; background: var(--adam-green); color: #060709; border: 0; border-radius: 16px; font-weight: 700; }
+
+/* ===== على الشاشات المعتمدة (9 و10 و11 و13 و14) ===== */
+.at-screen { background: #06080a; }
+.at-panel { max-width: 430px; }
+.at-brand { color: #d9fe4e; font-weight: 800; font-size: 13px; letter-spacing: 3px; }
+.at-nav { display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; }
+html[dir="ltr"] .at-nav { flex-direction: row; }
+.at-av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.at-screen .at-back { width: 46px; height: 31px; min-height: 0; border-radius: 16px; border: 1px solid #202527; background: #0f1213; color: #fff; margin: 0; }
+.at-screen .at-back svg { width: 18px; height: 18px; }
+.at-screen .at-body { padding-top: 16px; }
+.at-screen .at-h1 { font-size: 25px; font-weight: 800; color: #fff; margin: 0; }
+.at-screen .at-sub { font-size: 13px; color: #8b9496; margin: 6px 0 0; }
+.at-screen .at-q { font-size: 15px; font-weight: 800; color: #fff; margin: 18px 0 8px; }
+.at-screen .at-choices.at-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; margin-top: 16px; }
+.at-screen .at-q + .at-choices.at-photos { margin-top: 0; }
+.at-screen .at-photos .at-tile { display: flex; flex-direction: column; gap: 6px; background: transparent; border: 0; padding: 0; min-height: 0; box-shadow: none; }
+.at-screen .at-photos .at-tile.on { background: transparent; }
+.at-screen .at-photos .at-tile-art { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 17px; border: 2px solid transparent; box-sizing: border-box; }
+.at-screen .at-photos .at-tile b { font-size: 13px; font-weight: 800; color: #fff; text-align: center; }
+.at-screen .at-photos .at-tile.on .at-tile-art { border-color: #d9fe4e; }
+.at-screen .at-photos .at-tile.on b { color: #d9fe4e; }
+.at-screen [data-at-group="comp"] .at-tile-art { aspect-ratio: .77; }
+.at-chip { display: inline-flex; margin: 12px 0 0; min-height: 33px; height: 33px; padding: 0 14px; border-radius: 17px; border: 1px solid #202527; background: #0f1213; color: #fff; font: 700 13px 'Cairo', sans-serif; align-items: center; width: auto; }
+.at-screen .at-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.at-screen .at-field { background: #0f1213; border: 1px solid #202527; border-radius: 16px; padding: 8px 12px; margin: 0; min-width: 0; }
+.at-screen .at-field:focus-within { border-color: #d9fe4e; }
+.at-screen .at-field > span { display: block; font-size: 11.5px; color: #8b9496; font-weight: 400; margin: 0; }
+.at-screen .at-field .at-input { background: transparent; border: 0; padding: 0; margin: 0; min-height: 26px; height: auto; width: 100%; color: #fff; font: 700 14px 'Cairo', sans-serif; box-shadow: none; border-radius: 0; text-align: start; }
+.at-screen .at-field .at-input::placeholder { color: #c9cfd1; }
+.at-screen .at-field select.at-input option { background: #0f1213; }
+.at-screen .at-field:has(textarea) { grid-column: 1 / -1; }
+.at-extra { margin-top: 10px; }
+.at-extra summary { color: #d9fe4e; font-size: 13px; font-weight: 800; cursor: pointer; padding: 6px 0; }
+.at-extra .at-fields { margin-top: 8px; }
+.at-status { display: block; margin: 18px 0 0; text-align: center; border: 1px solid #b98a2b; color: #f0b84a; border-radius: 14px; padding: 7px 10px; font-size: 13px; font-weight: 800; }
+.at-screen .at-btn { height: 52px; border-radius: 17px; background: #d9fe4e; color: #0b0d0e; font-weight: 800; box-shadow: none; }

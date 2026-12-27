@@ -39,29 +39,29 @@ const TX = {
     form_spec_s: 'سنراجع طلبك، وتُفعَّل صلاحيات المتخصص بعد الموافقة.',
     form_comp_h: 'بيانات الشركة',
     form_comp_s: 'سنراجع الطلب ونتواصل معك. بعد الموافقة سجّل الدخول بالبريد نفسه لتفتح لوحة الشركة وتضيف منتجاتك.',
-    f_name: 'الاسم بالكامل',
+    f_name: 'الاسم الكامل',
     f_email: 'البريد الإلكتروني',
-    f_contact: 'رقم الهاتف أو واتساب',
+    f_contact: 'رقم الموبايل',
     f_about: 'نبذة عنك وعن خبرتك (اختياري)',
     f_place: 'اسم المكان أو المتجر',
-    f_owner: 'اسم المسؤول',
-    f_address: 'المدينة والعنوان',
+    f_owner: 'المسؤول',
+    f_address: 'المحافظة والعنوان',
     f_services: 'الخدمات أو المنتجات (اختياري)',
     det_spec_h: 'خبرتك ومؤهلاتك',
     det_spec_s: 'تساعدنا هذه البيانات في مراجعة طلبك وتعريف العملاء بك.',
     det_comp_h: 'تفاصيل النشاط',
     det_comp_s: 'تساعدنا هذه البيانات في مراجعة الطلب وعرض نشاطك بشكل صحيح.',
     f_years: 'سنوات الخبرة',
-    f_qual: 'المؤهل أو الشهادة وجهة إصدارها',
+    f_qual: 'المؤهل',
     f_license: 'رقم الترخيص أو القيد النقابي',
     f_license_opt: 'رقم الترخيص أو القيد النقابي (إن وُجد)',
-    f_city: 'المدينة',
+    f_city: 'المحافظة',
     f_mode: 'طريقة العمل',
     mode_online: 'عن بُعد (أونلاين)', mode_inperson: 'حضوري', mode_both: 'حضوري وعن بُعد',
     f_langs: 'لغات العمل (اختياري)',
     f_link: 'رابط حساب مهني أو موقع (اختياري)',
     f_price: 'السعر التقريبي للاشتراك أو الجلسة (اختياري)',
-    f_cr: 'رقم السجل التجاري',
+    f_cr: 'رقم السجل أو الترخيص',
     f_site: 'رابط الموقع أو المتجر الإلكتروني (اختياري)',
     f_social: 'حسابات التواصل الاجتماعي (اختياري)',
     f_branches: 'عدد الفروع',
@@ -88,6 +88,17 @@ const TX = {
     done_h: 'وصل طلبك',
     done_s: 'سنراجعه ونتواصل معك قريبًا على البريد أو الهاتف الذي كتبته.',
     owner: 'المسؤول',
+    spec_s2: 'متخصص: اختر تخصصًا أو أكثر.',
+    comp_h2: 'نوع شركتك', comp_s2: 'لكل نوع حقوله ولوحته.',
+    train_h: 'تخصص التدريب', more: 'المزيد',
+    sp_coach: 'مدرب', sp_rehab: 'تأهيل', sp_nutritionist: 'تغذية', sp_doctor: 'طبيب', sp_psychologist: 'نفسي',
+    f_place_gym: 'اسم الجيم', f_place_club: 'اسم النادي', f_place_store: 'اسم المتجر', cont: 'متابعة',
+    tr_bodybuilding: 'كمال أجسام', tr_crossfit: 'كروس فت', tr_running: 'جري', tr_calisthenics: 'كاليسثينكس', tr_rehab: 'تأهيل رياضي', tr_nutrition: 'تغذية رياضية',
+    h_coach: 'بيانات المدرب', h_spec: 'بيانات المتخصص', h_gym: 'بيانات الجيم', h_club: 'بيانات النادي', h_store: 'بيانات المتجر',
+    review_spec: 'تُراجَع قبل ظهورك للعملاء.', review_comp: 'تُراجَع قبل الظهور.',
+    status_pending: 'الحالة: قيد المراجعة', send_review: 'أرسل للمراجعة', extra: 'تفاصيل إضافية (اختياري)',
+    p_name: 'اكتب اسمك', p_qual: 'مثال: تربية رياضية', p_years: 'مثال: 5', p_city: 'مثال: القاهرة', p_contact: '01x xxxx xxxx', p_email: 'name@example.com',
+    p_place: 'مثال: جيم المعادي', p_owner: 'اسم المدير', p_branches: 'مثال: 2', p_address: 'مثال: القاهرة، المعادي', p_hours: 'مثال: 6 ص – 12 م',
     lang: 'EN'
   },
   en: {
@@ -158,6 +169,17 @@ const TX = {
     done_h: 'Request received',
     done_s: 'We will review it and contact you soon by the email or phone you entered.',
     owner: 'Contact',
+    spec_s2: 'Specialist: pick one or more.',
+    comp_h2: 'Your company type', comp_s2: 'Each type has its own fields and panel.',
+    train_h: 'Training specialty', more: 'More',
+    sp_coach: 'Coach', sp_rehab: 'Rehab', sp_nutritionist: 'Nutrition', sp_doctor: 'Doctor', sp_psychologist: 'Mind',
+    f_place_gym: 'Gym name', f_place_club: 'Club name', f_place_store: 'Store name', cont: 'Continue',
+    tr_bodybuilding: 'Bodybuilding', tr_crossfit: 'CrossFit', tr_running: 'Running', tr_calisthenics: 'Calisthenics', tr_rehab: 'Sports rehab', tr_nutrition: 'Sports nutrition',
+    h_coach: 'Coach details', h_spec: 'Specialist details', h_gym: 'Gym details', h_club: 'Club details', h_store: 'Store details',
+    review_spec: 'Reviewed before clients see you.', review_comp: 'Reviewed before going live.',
+    status_pending: 'Status: under review', send_review: 'Send for review', extra: 'More details (optional)',
+    p_name: 'Your name', p_qual: 'e.g. Physical education', p_years: 'e.g. 5', p_city: 'e.g. Cairo', p_contact: '01x xxxx xxxx', p_email: 'name@example.com',
+    p_place: 'e.g. Maadi Gym', p_owner: 'Manager name', p_branches: 'e.g. 2', p_address: 'e.g. Cairo, Maadi', p_hours: 'e.g. 6 am – 12 am',
     lang: 'العربية'
   }
 };
@@ -193,7 +215,11 @@ function esc(s) {
   });
 }
 
-const st = { step: 'role', role: '', specs: [], comp: '', form: {}, msg: '', busy: false };
+const st = { step: 'role', role: '', specs: [], train: [], more: false, comp: '', form: {}, msg: '', busy: false };
+/* صور الشاشات المعتمدة (9 و13) */
+const MAIN_SPECS = ['coach', 'rehab', 'nutritionist', 'doctor', 'psychologist'];
+const TRAIN = ['bodybuilding', 'crossfit', 'running', 'calisthenics', 'rehab', 'nutrition'];
+function asset(n) { return (window.__PI_BASE || '') + 'assets/c/' + n + '.webp'; }
 let root = null;
 
 function seen() {
@@ -203,21 +229,19 @@ function markSeen(v) {
   try { localStorage.setItem(SEEN_KEY, v); } catch (e) { /* وضع التصفح الخاص */ }
 }
 
-function stepInfo() {
-  // الترقيم: العميل خطوة واحدة، المتخصص والشركة 4 خطوات
-  if (st.step === 'role') return { n: 1, m: st.role && st.role !== 'client' ? 4 : 1 };
-  if (st.step === 'spec' || st.step === 'comp') return { n: 2, m: 4 };
-  if (st.step === 'form') return { n: 3, m: 4 };
-  return { n: 4, m: 4 };
-}
 
 /* صور آدم على بطاقات الاختيار (assets/acct/{القيمة}.webp) — اللي مالوش صورة بيفضل بأيقونته */
 const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist', 'ortho', 'radiology', 'sports_medicine', 'pharmacist', 'massage'];
 
 function tile(group, val, title, iconInner, on) {
-  const art = PHOTOS.indexOf(val) === -1
-    ? '<span class="at-tile-art at-tile-icon">' + iconInner + '</span>'
-    : '<img class="at-tile-art" src="' + (window.__PI_BASE || '') + 'assets/acct/' + val + '.webp" alt="" aria-hidden="true" decoding="async">';
+  let src = '';
+  if (group === 'spec' && MAIN_SPECS.indexOf(val) !== -1) src = asset('spec-' + val);
+  else if (group === 'train') src = asset('train-' + val);
+  else if (group === 'comp') src = asset('comp-' + val);
+  else if (group === 'role') src = asset('acct-' + val);
+  else if (PHOTOS.indexOf(val) !== -1) src = (window.__PI_BASE || '') + 'assets/acct/' + val + '.webp';
+  const art = src ? '<img class="at-tile-art" src="' + src + '" alt="" aria-hidden="true" decoding="async">'
+    : '<span class="at-tile-art at-tile-icon">' + iconInner + '</span>';
   return '<button type="button" class="at-choice at-tile' + (on ? ' on' : '') + '" data-at-group="' + group + '" data-val="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
     art + '<b>' + esc(title) + '</b></button>';
 }
@@ -234,10 +258,11 @@ function choice(group, val, title, desc, iconInner, on) {
 
 function field(id, label, type, required, multiline) {
   const v = esc(st.form[id] || '');
+  const ph = TX[lang()]['p_' + id] ? ' placeholder="' + esc(T('p_' + id)) + '"' : '';
   const input = multiline
     ? '<textarea class="at-input" id="at-' + id + '" data-at-field="' + id + '" rows="3" maxlength="600">' + v + '</textarea>'
-    : '<input class="at-input" id="at-' + id + '" data-at-field="' + id + '" type="' + type + '" value="' + v + '" maxlength="' + (type === 'email' ? 160 : 120) + '"' + (type === 'email' ? ' autocomplete="email" dir="ltr"' : '') + (type === 'tel' ? ' autocomplete="tel" dir="ltr"' : '') + (type === 'url' ? ' dir="ltr" inputmode="url"' : '') + (type === 'number' ? ' min="0" max="99" inputmode="numeric"' : '') + '>';
-  return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + (required ? ' *' : '') + '</span>' + input + '</label>';
+    : '<input class="at-input"' + ph + ' id="at-' + id + '" data-at-field="' + id + '" type="' + type + '" value="' + v + '" maxlength="' + (type === 'email' ? 160 : 120) + '"' + (type === 'email' ? ' autocomplete="email" dir="ltr"' : '') + (type === 'tel' ? ' autocomplete="tel" dir="ltr"' : '') + (type === 'url' ? ' dir="ltr" inputmode="url"' : '') + (type === 'number' ? ' min="0" max="99" inputmode="numeric"' : '') + '>';
+  return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + '</span>' + input + '</label>';
 }
 
 function selectField(id, label, opts, required) {
@@ -245,7 +270,7 @@ function selectField(id, label, opts, required) {
   const o = '<option value="">' + esc(T('choose')) + '</option>' + opts.map(function (op) {
     return '<option value="' + esc(op[0]) + '"' + (cur === op[0] ? ' selected' : '') + '>' + esc(op[1]) + '</option>';
   }).join('');
-  return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + (required ? ' *' : '') + '</span>' +
+  return '<label class="at-field" for="at-' + id + '"><span>' + esc(label) + '</span>' +
     '<select class="at-input" id="at-' + id + '" data-at-field="' + id + '">' + o + '</select></label>';
 }
 
@@ -288,41 +313,52 @@ function body() {
       }).join('') + '</div>' + (st.role ? note(T('role_' + st.role + '_d')) : '');
   }
   if (st.step === 'spec') {
-    return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s')) + '</p>' +
-      '<div class="at-choices at-photos">' + Object.keys(SPECIALTIES).map(function (k) {
-        return tile('spec', k, SPECIALTIES[k][lang()] || SPECIALTIES[k].ar, specialtyIconSvg(k), st.specs.indexOf(k) !== -1);
-      }).join('') + '</div>';
+    const names = function (k) { return MAIN_SPECS.indexOf(k) !== -1 ? T('sp_' + k) : (SPECIALTIES[k][lang()] || SPECIALTIES[k].ar); };
+    const specTile = function (k) { return tile('spec', k, names(k), specialtyIconSvg(k), st.specs.indexOf(k) !== -1); };
+    const rest = Object.keys(SPECIALTIES).filter(function (k) { return MAIN_SPECS.indexOf(k) === -1; });
+    const openRest = st.more || rest.some(function (k) { return st.specs.indexOf(k) !== -1; });
+    return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s2')) + '</p>' +
+      '<div class="at-choices at-photos">' + MAIN_SPECS.map(specTile).join('') + (openRest ? rest.map(specTile).join('') : '') + '</div>' +
+      (openRest ? '' : '<button type="button" class="at-chip" data-at-act="more">' + esc(T('more')) + '</button>') +
+      (st.specs.indexOf('coach') === -1 ? '' : '<h2 class="at-q">' + esc(T('train_h')) + '</h2><div class="at-choices at-photos">' +
+        TRAIN.map(function (k) { return tile('train', k, T('tr_' + k), '', st.train.indexOf(k) !== -1); }).join('') + '</div>');
   }
   if (st.step === 'comp') {
-    return '<h1 class="at-h1" id="at-title">' + esc(T('comp_h')) + '</h1><p class="at-sub">' + esc(T('comp_s')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('comp_h2')) + '</h1><p class="at-sub">' + esc(T('comp_s2')) + '</p>' +
       '<div class="at-choices at-photos">' +
       ['gym', 'club', 'store'].map(function (k) {
         return tile('comp', k, T('comp_' + k), svg(ICONS[k]), st.comp === k);
-      }).join('') + '</div>' + (st.comp ? note(T('comp_' + st.comp + '_d')) : '');
+      }).join('') + '</div>';
   }
   if (st.step === 'form') {
-    if (st.role === 'specialist') {
-      return '<h1 class="at-h1" id="at-title">' + esc(T('form_spec_h')) + '</h1><p class="at-sub">' + esc(T('form_spec_s')) + '</p>' +
-        '<div class="at-fields">' + field('name', T('f_name'), 'text', true) + field('email', T('f_email'), 'email', true) +
-        field('contact', T('f_contact'), 'tel', true) + field('about', T('f_about'), 'text', false, true) + '</div>';
-    }
-    return '<h1 class="at-h1" id="at-title">' + esc(T('form_comp_h')) + '</h1><p class="at-sub">' + esc(T('form_comp_s')) + '</p>' +
-      '<div class="at-fields">' + field('place', T('f_place'), 'text', true) + field('owner', T('f_owner'), 'text', true) +
-      field('email', T('f_email'), 'email', true) + field('contact', T('f_contact'), 'tel', true) +
-      field('address', T('f_address'), 'text', true) + field('services', T('f_services'), 'text', false, true) + '</div>';
-  }
-  if (st.step === 'details') {
+    /* شاشة واحدة (11 و14): المطلوب ظاهر، والباقي تحت «تفاصيل إضافية» */
     const sp = st.role === 'specialist';
-    return '<h1 class="at-h1" id="at-title">' + esc(T(sp ? 'det_spec_h' : 'det_comp_h')) + '</h1><p class="at-sub">' + esc(T(sp ? 'det_spec_s' : 'det_comp_s')) + '</p>' +
-      '<div class="at-fields">' + detailQuestions().map(function (q) {
-        if (q[1] === 'select') return selectField(q[0], T('f_' + q[0]), q[3], q[2]);
-        const label = q[0] === 'license' && !q[2] ? T('f_license_opt') : T('f_' + q[0]);
-        return field(q[0], label, q[1], q[2]);
-      }).join('') + '</div>';
+    const qs = detailQuestions();
+    const one = function (q) {
+      if (q[1] === 'select') return selectField(q[0], T('f_' + q[0]), q[3], q[2]);
+      return field(q[0], q[0] === 'license' && !q[2] ? T('f_license_opt') : T('f_' + q[0]), q[1], q[2]);
+    };
+    const req = qs.filter(function (q) { return q[2]; });
+    const opt = qs.filter(function (q) { return !q[2]; });
+    const head = sp ? (st.specs.indexOf('coach') !== -1 ? 'h_coach' : 'h_spec') : 'h_' + st.comp;
+    const byKey = {};
+    req.forEach(function (q) { byKey[q[0]] = one(q); });
+    const take = function (k) { const h = byKey[k] || ''; delete byKey[k]; return h; };
+    const rows = sp
+      ? [field('name', T('f_name'), 'text', true), take('qual'), take('years'), take('city'),
+        field('contact', T('f_contact'), 'tel', true), field('email', T('f_email'), 'email', true), take('mode')]
+      : [field('place', T(st.comp === 'store' ? 'f_place_store' : st.comp === 'club' ? 'f_place_club' : 'f_place_gym'), 'text', true),
+        field('owner', T('f_owner'), 'text', true), field('address', T('f_address'), 'text', true), take('branches'),
+        field('contact', T('f_contact'), 'tel', true), field('email', T('f_email'), 'email', true)];
+    const left = Object.keys(byKey).map(function (k) { return byKey[k]; });
+    return '<h1 class="at-h1" id="at-title">' + esc(T(head)) + '</h1><p class="at-sub">' + esc(T(sp ? 'review_spec' : 'review_comp')) + '</p>' +
+      '<div class="at-fields">' + rows.concat(left).join('') + '</div>' +
+      '<details class="at-extra"><summary>' + esc(T('extra')) + '</summary><div class="at-fields">' + opt.map(one).join('') +
+      field(sp ? 'about' : 'services', T(sp ? 'f_about' : 'f_services'), 'text', false, true) + '</div></details>';
   }
   // done
   return '<div class="at-done"><span class="at-done-icon">' + svg('<polyline points="5 12.5 10 17.5 19 7"></polyline>') + '</span>' +
-    '<h1 class="at-h1" id="at-title">' + esc(T('done_h')) + '</h1><p class="at-sub">' + esc(T('done_s')) + '</p></div>';
+    '<h1 class="at-h1" id="at-title">' + esc(T('done_h')) + '</h1><p class="at-sub">' + esc(T('done_s')) + '</p><p class="at-status">' + esc(T('status_pending')) + '</p></div>';
 }
 
 function canNext() {
@@ -334,30 +370,23 @@ function canNext() {
 
 function render() {
   if (!root) return;
-  const info = stepInfo();
   const done = st.step === 'done';
-  let bars = '';
-  for (let i = 1; i <= info.m; i++) bars += '<i class="' + (i <= info.n ? 'on' : '') + '"></i>';
-  /* زرار شاشة «وصل طلبك» بيستخدم نفس سترينج «الرجوع للرئيسية» اللي آدم وافق عليه —
-     مفيش سترينج جديد ومفيش «تصفح الموقع». */
-  const nextLabel = done ? T('back_home') : (st.step === 'details' ? (st.busy ? T('sending') : T('send')) : T('next'));
+  const nextLabel = done ? T('back_home') : (st.step === 'form' ? (st.busy ? T('sending') : T('send_review')) : T('cont'));
+  const back = done ? '' : '<button type="button" class="at-back" data-at-act="' + (st.step === 'role' ? 'backhome' : 'back') + '" aria-label="' + esc(T('back')) + '">' + svg('<path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path>') + '</button>';
+  const keep = root.scrollTop;
   root.innerHTML =
     '<div class="at-panel" role="dialog" aria-modal="true" aria-labelledby="at-title">' +
-      '<div class="at-top">' +
-        (st.step === 'role' && !done
-          ? '<button type="button" class="at-back" data-at-act="backhome" aria-label="' + esc(T('back_home')) + '">' + svg(ICONS.back) + '</button>'
-          : (st.step !== 'role' && !done ? '<button type="button" class="at-back" data-at-act="back" aria-label="' + esc(T('back')) + '">' + svg(ICONS.back) + '</button>' : '<span class="at-back-space"></span>')) +
-        (done || info.m < 2 ? '<span></span>' : '<span class="at-stepno">' + esc(T('step', { n: info.n, m: info.m })) + '</span>') +
-        '<button type="button" class="at-lang" data-at-act="lang">' + esc(T('lang')) + '</button>' +
-      '</div>' +
-      (done ? '' : '<div class="at-progress">' + bars + '</div>') +
-      '<div class="at-body" id="at-title-wrap"><span class="at-kicker">' + esc(T('kicker')) + '</span>' + body().replace('<h1 class="at-h1" id="at-title">', '<h1 class="at-h1" id="at-title">') + '</div>' +
+      '<div class="at-top"><span class="at-brand">ADAM</span><span class="at-nav">' +
+        '<img class="at-av" src="' + asset('av-1') + '" alt="" aria-hidden="true"><img class="at-av" src="' + asset('av-2') + '" alt="" aria-hidden="true">' + back +
+      '</span></div>' +
+      '<div class="at-body" id="at-title-wrap">' + body() + '</div>' +
       '<div class="at-foot">' +
         '<p class="at-msg" aria-live="polite">' + esc(st.msg) + '</p>' +
         '<button type="button" class="at-btn" data-at-act="next"' + (st.busy ? ' disabled' : (canNext() ? '' : ' aria-disabled="true"')) + '>' + esc(nextLabel) + '</button>' +
         (st.step === 'role' ? '<button type="button" class="at-link" data-at-act="login">' + esc(T('have_account')) + '</button>' : '') +
       '</div>' +
     '</div>';
+  root.scrollTop = keep;
 }
 
 function readForm() {
@@ -417,6 +446,9 @@ async function submit() {
   const missing = detailQuestions().some(function (q) { return q[2] && !(f[q[0]] || '').trim(); });
   if (missing) { st.msg = T('need_fields'); render(); return; }
   const extra = detailLines();
+  if (st.role === 'specialist' && st.specs.indexOf('coach') !== -1 && st.train.length) {
+    extra.unshift(TX.ar.train_h + ': ' + st.train.map(function (k) { return TX.ar['tr_' + k]; }).join('، '));
+  }
 
   let data;
   if (st.role === 'specialist') {
@@ -467,6 +499,10 @@ function onClick(e) {
     const v = choiceBtn.getAttribute('data-val');
     if (g === 'role') st.role = v;
     if (g === 'comp') st.comp = v;
+    if (g === 'train') {
+      const j = st.train.indexOf(v);
+      if (j === -1) st.train.push(v); else st.train.splice(j, 1);
+    }
     if (g === 'spec') {
       const i = st.specs.indexOf(v);
       if (i === -1) st.specs.push(v); else st.specs.splice(i, 1);
@@ -478,17 +514,11 @@ function onClick(e) {
   const act = e.target.closest('[data-at-act]');
   if (!act) return;
   const a = act.getAttribute('data-at-act');
-  if (a === 'lang') {
-    if (st.step === 'form' || st.step === 'details') readForm();
-    clickIfExists(['lang-btn']);
-    render();
-    return;
-  }
+  if (a === 'more') { st.more = true; render(); return; }
   if (a === 'login') { markSeen('login'); close(); clickIfExists(['hero2-login-btn', 'welcome-login-btn']); return; }
   if (a === 'backhome') { close(); return; }
   if (a === 'back') {
-    if (st.step === 'details') { readForm(); st.step = 'form'; }
-    else if (st.step === 'form') { readForm(); st.step = st.role === 'specialist' ? 'spec' : 'comp'; }
+    if (st.step === 'form') { readForm(); st.step = st.role === 'specialist' ? 'spec' : 'comp'; }
     else st.step = 'role';
     st.msg = '';
     render();
@@ -505,8 +535,6 @@ function onClick(e) {
       st.step = 'form';
     } else if (st.step === 'form') {
       if (!basicOk()) return;
-      st.step = 'details';
-    } else if (st.step === 'details') {
       submit();
       return;
     } else if (st.step === 'done') {
