@@ -2444,10 +2444,11 @@ function meSubHead(body, html, back) {
 }
 function meMenu(body) {
   const row = (id, pic, label) => '<button type="button" class="ap-frow ap-menurow" data-mego="' + id + '"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(label) + '</b><em>' + (lang() === 'ar' ? '‹' : '›') + '</em></button>';
-  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + '</div>', '');
+  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + row('store', 'media-adam/store/clothing.webp', L('المتجر', 'Store')) + row('alerts', 'assets/c/me-avatar.webp', L('الإشعارات', 'Alerts')) + '</div>', '');
   $$('[data-mego]', body).forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.mego !== 'progress') return meGo(b.dataset.mego);
-    close(); const tab = document.getElementById('ctab-progress'); if (tab) tab.click();
+    const to = { progress: 'ctab-progress', store: 'ctab-store', alerts: 'notif-bell' }[b.dataset.mego];
+    if (!to) return meGo(b.dataset.mego);
+    close(); const tab = document.getElementById(to); if (tab) tab.click();
   }));
 }
 function meSound(body) {
@@ -2469,16 +2470,20 @@ function meSound(body) {
   $('#me-test', body).addEventListener('click', () => { cue('done'); });
 }
 function meWatch(body) {
+  const step = (n, pic, t1, t2) => '<div class="ap-frow"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(t1) + '<small>' + esc(t2) + '</small></b><em>' + n + '</em></div>';
   let h = meHead(L('ربط الساعة بالبلوتوث', 'Connect a watch'), L('نبضك مباشرةً أثناء التمرين.', 'Your heart rate live while you train.'));
-  h += '<div class="ap-card"><div id="ap-php" class="ap-php">' + hrHtml() + '</div>';
-  h += '<p class="ap-p">' + esc(L('نقرأ نبضك مباشرةً أثناء التمرين، ونعرض منطقة المجهود ومتوسط النبض بعد الجلسة.', 'We read your heart rate live during workouts and show the effort zone and the session average.')) + '</p>';
-  h += '<div class="ap-step"><div class="ap-wk">1</div><div class="ap-st"><span class="ap-p">' + esc(L('على الساعة فعّل "بث النبض" (Garmin: Broadcast Heart Rate، Amazfit/Zepp: مشاركة النبض، Huawei: مشاركة بيانات النبض، وPolar/Wahoo وأحزمة الصدر تعمل مباشرة).', 'On the watch enable heart-rate broadcast (Garmin: Broadcast Heart Rate, Amazfit/Zepp and Huawei: share heart rate; Polar/Wahoo chest straps work directly).')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">2</div><div class="ap-st"><span class="ap-p">' + esc(L('افتح ADAM على Chrome في أندرويد أو الكمبيوتر، وابدأ أي تمرين واضغط "وصّل الساعة" واختر ساعتك.', 'Open ADAM in Chrome on Android or desktop, start a workout, tap "Connect watch" and pick your watch.')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">3</div><div class="ap-st"><span class="ap-p">' + esc(L('آيفون وSafari لا يدعمان بلوتوث الويب. ساعة Apple لا تبث النبض بنفسها وتحتاج إلى تطبيق بث آخر.', 'iPhone and Safari do not support Web Bluetooth. Apple Watch does not broadcast heart rate by itself and needs a separate broadcasting app.')) + '</span></div></div>';
-  h += '<div class="ap-note">' + esc(hrOk() ? L('هذا المتصفح يدعم البلوتوث.', 'This browser supports Bluetooth.') : L('هذا المتصفح لا يدعم البلوتوث.', 'This browser does not support Bluetooth.')) + '</div></div>';
+  h += '<div class="ap-watchbox"><div class="ap-watch"><small>' + esc(L('نبض القلب', 'Heart rate')) + '</small><img src="assets/c/ev-marathon.webp" alt=""><b id="ap-hrnow">' + (hr.on && hr.bpm ? hr.bpm : '--') + '</b><span>' + esc(L('نبضة في الدقيقة', 'beats a minute')) + '</span>' +
+    (hr.on ? '<button type="button" class="ap-pill" id="ap-hroff">' + esc(L('إيقاف', 'Stop')) + '</button>' : '') + '</div></div>';
+  h += '<div class="ap-rows">' + step(1, 'assets/c/me-avatar.webp', L('على الساعة', 'On the watch'), L('فعّل بث النبض', 'Turn on heart-rate broadcast')) +
+    step(2, 'assets/c/me-coach.webp', L('افتح ADAM', 'Open ADAM'), L('Chrome على أندرويد أو الكمبيوتر', 'Chrome on Android or a computer')) +
+    step(3, 'assets/c/me-watch.webp', L('آيفون', 'iPhone'), L('يحتاج إلى تطبيق بث آخر', 'Needs a separate broadcasting app')) + '</div>';
+  h += '<p class="ap-note">' + esc(L('بعد الربط يظهر النبض أثناء التمرين ومنطقة المجهود، ومتوسط النبض بعد الجلسة.', 'Once connected you see your heart rate and effort zone while training, and the average afterwards.')) + '</p>';
+  h += '<details class="ap-fold"><summary>' + esc(L('تفعيل البث حسب نوع ساعتك', 'Turning on broadcast by brand')) + '</summary><p class="ap-note">' + esc(L('Garmin: Broadcast Heart Rate. Amazfit/Zepp: مشاركة النبض. Huawei: مشاركة بيانات النبض. Polar/Wahoo وأحزمة الصدر تعمل مباشرةً. آيفون وSafari لا يدعمان بلوتوث الويب، وساعة Apple لا تبث النبض بنفسها.', 'Garmin: Broadcast Heart Rate. Amazfit/Zepp: heart-rate sharing. Huawei: share heart-rate data. Polar/Wahoo and chest straps work directly. iPhone and Safari do not support web Bluetooth, and Apple Watch does not broadcast on its own.')) + '</p></details>';
+  h += '<p class="ap-note">' + esc(hrOk() ? L('هذا المتصفح يدعم البلوتوث.', 'This browser supports Bluetooth.') : L('هذا المتصفح لا يدعم البلوتوث.', 'This browser does not support Bluetooth.')) + '</p>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-phr">' + esc(hr.on ? L('الساعة متصلة', 'Watch connected') : L('وصّل الساعة', 'Connect watch')) + '</button></div>';
   meSubHead(body, h, 'menu');
-  const wire = () => { const phr = $('#ap-phr', body); if (phr) phr.addEventListener('click', async () => { await connectHR(); const el = $('#ap-php', body); if (el) { el.innerHTML = hrHtml(); wire(); } }); };
-  wire();
+  $('#ap-phr', body).addEventListener('click', async () => { if (hr.on) return; if (await connectHR()) meWatch(body); });
+  const off = $('#ap-hroff', body); if (off) off.addEventListener('click', () => { try { hr.dev.gatt.disconnect(); } catch (e) { /* مفصولة */ } hr.on = false; hr.bpm = 0; meWatch(body); });
 }
 function meLoad(body) {
   let h = meHead(L('حمل التدريب', 'Training load'), L('جلساتك ومجهودك.', 'Your sessions and effort.')) + loadHtml();

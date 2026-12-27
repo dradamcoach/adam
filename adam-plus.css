@@ -750,3 +750,12 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-bottom.ap-rbtns .ap-btn { min-height: 40px; font-size: 11.5px; padding: 6px 4px; line-height: 1.35; }
 .ap-tphoto.ap-rhero { object-position: 50% 18%; }
 .ap-rcrit img { object-position: 50% 20%; }
+
+/* watch (approved 218) */
+.ap-watchbox { background: #0f1213; border: 1px solid #202527; border-radius: 17px; padding: 8px; margin: 0 0 9px; display: flex; justify-content: center; }
+.ap-watch { width: 136px; border-radius: 30px; background: #06080a; border: 3px solid #e8ecee; box-shadow: 0 0 0 5px #14181a; padding: 9px 10px 10px; text-align: center; }
+.ap-watch small { display: block; font-size: 9.5px; font-weight: 800; color: #d9fe4e; }
+.ap-watch img { width: 100%; height: 48px; object-fit: cover; border-radius: 8px; margin: 3px 0; }
+.ap-watch b { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
+.ap-watch span { display: block; font-size: 9.5px; color: #8b9496; }
+.ap-watch .ap-pill { width: 100%; margin-top: 5px; }
