@@ -818,3 +818,15 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 #adam-plus .ap-devchips button { width: auto; margin: 0; min-height: 34px; padding: 6px 14px; border-radius: 99px; border: 1px solid #202527; background: #0f1213; color: inherit; font-size: 13px; font-weight: 700; }
 #adam-plus .ap-devchips button.on { background: #d9fe4e; color: #07090b; border-color: #d9fe4e; }
 .ap-devno { margin: 6px 0 0; padding-inline-start: 18px; font-size: 13px; }
+
+/* الدعم والخصوصية والشروط (305-307) */
+.ap-infohero { width: 100%; aspect-ratio: 698 / 370; object-fit: cover; border-radius: 18px; display: block; margin-bottom: 8px; }
+.ap-inforow { cursor: default; }
+.ap-faq { border: 1px solid #202527; background: #0f1213; border-radius: 14px; padding: 12px; margin-bottom: 8px; text-align: start; }
+.ap-faq summary { font-weight: 800; font-size: 14px; cursor: pointer; }
+.ap-faq p { font-size: 13px; color: #8b9496; margin: 8px 0 0; }
+#adam-plus .ap-bottom a.ap-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; color: #07090b; }
+.ap-faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.ap-faq summary::-webkit-details-marker { display: none; }
+.ap-faq summary::after { content: "\2039"; color: #8b9496; font-size: 18px; }
+.ap-faq[open] summary::after { content: "\2304"; }

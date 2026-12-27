@@ -2665,7 +2665,7 @@ function meSubHead(body, html, back) {
 }
 function meMenu(body) {
   const row = (id, pic, label) => '<button type="button" class="ap-frow ap-menurow" data-mego="' + id + '"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(label) + '</b><em>' + (lang() === 'ar' ? '‹' : '›') + '</em></button>';
-  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('log', 'assets/c/plan-hero.webp', L('سجل الجلسات', 'Session log')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + row('store', 'media-adam/store/clothing.webp', L('المتجر', 'Store')) + row('alerts', 'assets/c/me-avatar.webp', L('الإشعارات', 'Alerts')) + '</div>', '');
+  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('log', 'assets/c/plan-hero.webp', L('سجل الجلسات', 'Session log')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + row('store', 'media-adam/store/clothing.webp', L('المتجر', 'Store')) + row('alerts', 'assets/c/me-avatar.webp', L('الإشعارات', 'Alerts')) + row('support', 'assets/c/sup-0.webp', L('الدعم', 'Support')) + row('privacy', 'assets/c/prv-3.webp', L('سياسة الخصوصية', 'Privacy policy')) + row('terms', 'assets/c/trm-0.webp', L('شروط الاستخدام', 'Terms of use')) + '</div>', '');
   $$('[data-mego]', body).forEach((b) => b.addEventListener('click', () => {
     const to = { progress: 'ctab-progress', store: 'ctab-store', alerts: 'notif-bell' }[b.dataset.mego];
     if (!to) return meGo(b.dataset.mego);
@@ -2745,12 +2745,49 @@ function meLog(body) {
     try { if (navigator.share) await navigator.share({ title: 'ADAM', text: text }); else { await navigator.clipboard.writeText(text); toast(L('نُسخ الملخص', 'Summary copied')); } } catch (e) { /* أُلغيت المشاركة */ }
   });
 }
+/* الدعم والخصوصية والشروط (التصميم المعتمد 305-307) */
+function meInfo(body, kind) {
+  const row = (pic, title, text) => '<div class="ap-frow ap-inforow"><span class="ap-th"><img src="assets/c/' + pic + '.webp" alt=""></span><b>' + esc(title) + '<small>' + esc(text) + '</small></b></div>';
+  const page = kind === 'privacy' ? 'privacy.html' : 'terms.html';
+  let h;
+  if (kind === 'support') {
+    const faq = (q, a) => '<details class="ap-faq"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>';
+    h = meHead(L('الدعم', 'Support'), L('نحن هنا.', 'We are here.')) + '<img class="ap-infohero" src="assets/c/sup-hero.webp" alt=""><div class="ap-rows">' +
+      row('sup-0', L('كيف تتواصل معنا', 'How to reach us'), L('من داخل التطبيق أو بالإيميل', 'From the app or by email')) +
+      row('sup-1', L('متى نرد', 'When we reply'), L('خلال يومي عمل', 'Within two working days')) +
+      row('sup-2', L('أمر طبي أو إصابة', 'Medical issue or injury'), L('تواصل مع طبيب، وفي الطوارئ 123', 'See a doctor; in an emergency call 123')) + '</div>' +
+      '<div class="ap-serv"><b>' + esc(L('أسئلة شائعة', 'Common questions')) + '</b></div>' +
+      faq(L('كيف ألغي الاشتراك؟', 'How do I cancel my subscription?'), L('الدفع بالتحويل اليدوي ولا يتجدد تلقائيًا. إن لم تحوّل مرة أخرى ينتهي اشتراكك في موعده.', 'You pay by manual transfer and nothing renews by itself. If you do not pay again, the subscription ends on its date.')) +
+      faq(L('كيف أحذف حسابي؟', 'How do I delete my account?'), L('من إعدادات الحساب، ثم «حذف الحساب».', 'Open account settings, then "Delete account".')) +
+      '<p class="ap-note"><a href="mailto:support@adamxfit.com" dir="ltr">support@adamxfit.com</a></p>' +
+      '<div class="ap-bottom"><button type="button" class="ap-btn" id="me-msg">' + esc(L('أرسل رسالة', 'Send a message')) + '</button></div>';
+  } else {
+    const prv = kind === 'privacy';
+    h = meHead(prv ? L('سياسة الخصوصية', 'Privacy policy') : L('شروط الاستخدام', 'Terms of use'), L('ملخص، والنص الكامل في الموقع.', 'A summary; the full text is on the website.')) +
+      '<img class="ap-infohero" src="assets/c/' + (prv ? 'prv' : 'trm') + '-hero.webp" alt=""><div class="ap-rows">' + (prv ?
+        row('prv-0', L('ما الذي نجمعه', 'What we collect'), L('بيانات حسابك وصحتك وتمرينك', 'Your account, health and training data')) +
+        row('prv-1', L('أذونات الجهاز', 'Device permissions'), L('الكاميرا والإشعارات بإذنك', 'Camera and notifications, only if you allow')) +
+        row('prv-2', L('بيانات الساعة', 'Watch data'), L('تُقرأ بإذنك فقط', 'Read only with your permission')) +
+        row('prv-3', L('حذف بياناتك', 'Delete your data'), L('من ملفك في أي وقت', 'From your profile, any time'))
+        :
+        row('trm-0', L('ADAM لا يغني عن الطبيب', 'ADAM does not replace a doctor'), L('الإرشاد للتمرين والتغذية', 'Guidance for training and food')) +
+        row('trm-1', L('الحد الأدنى للعمر', 'Minimum age'), L('حسب الشروط الكاملة', 'As set in the full terms')) +
+        row('trm-2', L('حسابك مسؤوليتك', 'Your account is your responsibility'), L('لا تشارك كلمة المرور', 'Do not share your password'))) + '</div>' +
+      (prv ? '' : '<p class="ap-note">' + esc(L('النص المعتمد هو المنشور على الموقع.', 'The text published on the website is the one that applies.')) + '</p>') +
+      '<div class="ap-bottom' + (prv ? ' two' : '') + '"><a class="ap-btn" href="' + page + '" target="_blank" rel="noopener">' + esc(L('اقرأ النص الكامل', 'Read the full text')) + '</a>' +
+      (prv ? '<button type="button" class="ap-btn ghost" id="me-iback">' + esc(L('رجوع', 'Back')) + '</button>' : '') + '</div>';
+  }
+  meSubHead(body, h, 'menu');
+  const msg = $('#me-msg', body); if (msg) msg.addEventListener('click', () => { close(); const b = document.getElementById('open-complaints-btn'); if (b) b.click(); });
+  const back = $('#me-iback', body); if (back) back.addEventListener('click', () => meGo('menu'));
+}
 function viewMe(body) {
   if (sub.mev === 'menu') return meMenu(body);
   if (sub.mev === 'sound') return meSound(body);
   if (sub.mev === 'watch') return meWatch(body);
   if (sub.mev === 'load') return meLoad(body);
   if (sub.mev === 'log') return meLog(body);
+  if (sub.mev === 'support' || sub.mev === 'privacy' || sub.mev === 'terms') return meInfo(body, sub.mev);
   const pr = plus.profile || {}; const d = Object.assign({ name: '', sex: 'm', age: 28, weight: 80, height: 175, act: 1.375, goal: 'maintain' }, pr, sub.me || {});
   const field = (label, inner) => '<label class="ap-field"><small>' + esc(label) + '</small>' + inner + '</label>';
   const pickSel = (id, cur, items) => '<select id="' + id + '"><option value="">' + esc(L('اختر', 'Choose')) + '</option>' + items.map((i) => '<option value="' + i[0] + '"' + (String(cur) === String(i[0]) ? ' selected' : '') + '>' + esc(i[1]) + '</option>').join('') + '</select>';
