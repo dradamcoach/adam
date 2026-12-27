@@ -44,8 +44,11 @@ export function createTests(c) {
   /* ---------- live helpers ---------- */
   const el = (id) => document.getElementById(id);
   const setT = (id, txt) => { const e = el(id); if (e && e.textContent !== txt) e.textContent = txt; };
+  const setRing = (f) => { const e = el('tt-ring'); if (e) e.style.strokeDashoffset = String(Math.round(3393 * (1 - Math.min(1, Math.max(0, f)))) / 10); };
+  const prefs = () => Object.assign({ count: true, vol: 0.7 }, c.plus().set || {});
   function beginCountdownTo(startAt, onGo) {
-    const tk = () => { const s = Math.ceil((startAt - Date.now()) / 1000); if (s > 0) { setT('tt-big', String(s)); if (S._last !== s) { S._last = s; c.tone(660, 90); } } else { clearInterval(iv); onGo(); } };
+    const total = Math.max(1, startAt - Date.now());
+    const tk = () => { const left = startAt - Date.now(); const s = Math.ceil(left / 1000); if (s > 0) { setT('tt-big', String(s)); setRing(left / total); if (S._last !== s) { S._last = s; c.tone(660, 90); if (s <= 3 && prefs().count) c.speak(String(s)); } } else { clearInterval(iv); c.draw(); onGo(); } };
     clearInterval(iv); iv = setInterval(tk, 100); tk();
   }
 
@@ -67,6 +70,9 @@ export function createTests(c) {
   function tickBeep() {
     const now = Date.now() - t0; let n = 0; while (n < ev.length && ev[n].at <= now) n++;
     const cur = Math.min(n + 1, ev.length); const inf = lvOf(cur);
+    setT('tt-lv', String(inf.lv)); setT('tt-sh', String(inf.sh)); setT('tt-sp', spd(inf.lv).toFixed(1).replace('.0', '') + L(' كم/س', ' km/h'));
+    const nextAt = ev[Math.min(n, ev.length - 1)].at, prevAt = n > 0 ? ev[n - 1].at : 0;
+    setT('tt-left', mmss(Math.ceil(Math.max(0, nextAt - now) / 1000))); setRing((nextAt - now) / Math.max(1, nextAt - prevAt));
     setT('tt-big', L('مستوى ', 'Level ') + inf.lv);
     setT('tt-sub', L('جولة ', 'Shuttle ') + inf.sh + ' / ' + inf.of + ' · ' + spd(inf.lv).toFixed(1) + ' km/h');
     const a = n > 0 ? ev[n - 1].at : 0; const b = ev[Math.min(n, ev.length - 1)].at; const f = Math.min(1, Math.max(0, (now - a) / Math.max(1, b - a)));
@@ -81,13 +87,13 @@ export function createTests(c) {
     S.missAt = n; c.buzz([150, 80, 150]);
     setT('tt-warn', L('إنذار 1 من 2 — إن فاتك الخط في الجولة التالية أيضًا ينتهي الاختبار.', 'Warning 1 of 2 — miss the next shuttle too and the test ends.'));
   }
-  function finishBeep(forceAll, done) {
+  function finishBeep(forceAll, done, stopped) {
     const now = Date.now() - t0; let n = 0; while (n < ev.length && ev[n].at <= now) n++;
     const completed = done != null ? done : forceAll ? ev.length : Math.max(0, n - 0);
     stopAll(); const inf = completed ? lvOf(completed) : { lv: 0, sh: 0 };
     const x = vo2Beep(completed, S.age);
     S.phase = 'result';
-    S.res = { line: completed ? L('وصلت مستوى ', 'You reached level ') + inf.lv + L(' جولة ', ' shuttle ') + inf.sh + ' · ' + completed * 20 + L(' متر', ' m') : L('لم تكتمل أي جولة', 'No shuttle completed'), x: x, entry: completed ? { k: 'beep', v: completed, lv: inf.lv, sh: inf.sh, x: x } : null };
+    S.res = { line: completed ? L('وصلت مستوى ', 'You reached level ') + inf.lv + L(' جولة ', ' shuttle ') + inf.sh + ' · ' + completed * 20 + L(' متر', ' m') : L('لم تكتمل أي جولة', 'No shuttle completed'), x: x, lv: inf.lv, sh: inf.sh, inc: !!stopped, entry: completed ? Object.assign({ k: 'beep', v: completed, lv: inf.lv, sh: inf.sh, x: x }, stopped ? { inc: 1 } : {}) : null };
     c.draw();
   }
 
@@ -133,6 +139,9 @@ export function createTests(c) {
     } else {
       let j = 0; while (j < sh.length - 1 && sh[j].te <= now) j++;
       const s = sh[j];
+      setT('tt-sh', String(j + 1)); setT('tt-dist', j * 40 + L(' م', ' m')); setT('tt-sp', s.sp + L(' كم/س', ' km/h'));
+      const left = now >= s.ts ? s.te - now : s.ts - now; setT('tt-left', mmss(Math.ceil(Math.max(0, left) / 1000))); setRing(left / (now >= s.ts ? s.te - s.ts : sched.rest));
+      setT('tt-phase', now >= s.ts ? L('حتى الصافرة', 'to the beep') : L('راحة', 'rest'));
       if (now >= s.ts) { big = s.sp + ' km/h'; sub = L('شوط ', 'Shuttle ') + (j + 1) + ' · ' + j * 40 + L(' م خلصت', ' m done'); f = (now - s.ts) / (s.te - s.ts); }
       else { big = L('راحة ', 'Rest ') + Math.ceil((s.ts - now) / 1000); sub = L('شوط ', 'Next shuttle ') + (j + 1) + ' · ' + j * 40 + L(' م خلصت', ' m done'); f = 1 - (s.ts - now) / sched.rest; }
     }
@@ -148,8 +157,44 @@ export function createTests(c) {
       S.res = { line: v ? L('سرعتك النهائية VIFT ', 'Final speed VIFT ') + v + ' km/h (' + L('مرحلة ', 'stage ') + n + ')' : L('ما خلصتش مرحلة', 'No stage completed'), x: x, entry: v ? { k: k, v: v, x: x } : null };
     } else {
       const dist = n * 40, sp = n ? sched.sh[n - 1].sp : 0, x = vo2Yo(k, dist);
-      S.res = { line: n ? L('خلصت ', 'Completed ') + n + L(' شوط · ', ' shuttles · ') + dist + L(' متر · آخر سرعة ', ' m · last speed ') + sp + ' km/h' : L('ما خلصتش شوط', 'No shuttle completed'), x: x, entry: n ? { k: k, v: dist, x: x, sp: sp } : null };
+      S.res = { line: n ? L('خلصت ', 'Completed ') + n + L(' شوط · ', ' shuttles · ') + dist + L(' متر · آخر سرعة ', ' m · last speed ') + sp + ' km/h' : L('ما خلصتش شوط', 'No shuttle completed'), x: x, n: n, dist: dist, sp: sp, entry: n ? { k: k, v: dist, x: x, sp: sp } : null };
     }
+    c.draw();
+  }
+
+  /* ---------- Harvard step test + cadence push-ups (approved screens 101, 102) ---------- */
+  function startStep(secs) {
+    lockOn(); S.phase = 'run'; S.begin = Date.now() + 5000; c.draw();
+    beginCountdownTo(S.begin, () => {
+      c.tone(1000, 300); c.buzz(80); const st = Date.now(); S.st = st; let beat = 0;
+      iv = setInterval(() => {
+        const t1 = Date.now() - st; const n = Math.floor(t1 / 2000);
+        if (n > beat && t1 < secs * 1000) { beat = n; c.tone(880, 140); }
+        setT('tt-left', mmss(Math.ceil(Math.max(0, secs * 1000 - t1) / 1000))); setRing(1 - t1 / (secs * 1000));
+        if (t1 >= secs * 1000) { c.tone(660, 140); c.tone(880, 140, 0.16); c.tone(1100, 380, 0.32); c.buzz([200, 100, 300]); finishStep(); }
+      }, 100);
+    });
+  }
+  function finishStep() {
+    const t = byK(S.k) || { secs: 300 }; const dur = Math.min(t.secs, Math.round((Date.now() - S.st) / 1000)); stopAll();
+    if (dur < 10) { S.phase = 'ready'; c.draw(); return; }
+    S.dur = dur; S.phase = 'pulse'; c.draw();
+  }
+  const stepClass = (v) => (v >= 90 ? L('ممتاز', 'Excellent') : v >= 80 ? L('جيد', 'Good') : v >= 65 ? L('فوق المتوسط', 'High average') : v >= 55 ? L('أقل من المتوسط', 'Low average') : L('ضعيف', 'Poor'));
+  function startCadence() {
+    lockOn(); S.phase = 'run'; S.begin = Date.now() + 5000; c.draw();
+    beginCountdownTo(S.begin, () => {
+      c.tone(1000, 300); c.buzz(80); const st = Date.now(); let beat = 0; S.n = 0;
+      iv = setInterval(() => {
+        const t1 = Date.now() - st; const n = Math.floor(t1 / 3000);
+        if (n > beat) { beat = n; S.n = n; c.tone(900, 180); c.buzz(40); }
+        setT('tt-n', String(n)); setRing((t1 % 3000) / 3000);
+      }, 100);
+    });
+  }
+  function finishCadence() {
+    const n = S.n || 0; stopAll(); S.phase = 'result';
+    S.res = { n: n, entry: n ? { k: 'pushcad', v: n } : null };
     c.draw();
   }
 
@@ -198,6 +243,7 @@ export function createTests(c) {
   function fv(t, v) {
     const u = t.u;
     if (u === 's') return mmss(v);
+    if (u === 'idx') return L('مؤشر ', 'Index ') + v;
     if (u === 'sec') return v + ' s';
     if (u === 'rep') return v + L(' عدّة', ' reps');
     if (u === 'm') return v + L(' م', ' m');
@@ -209,7 +255,7 @@ export function createTests(c) {
   }
   function fmt(e) {
     const t = byK(e.k) || { u: '' };
-    if (e.k === 'beep') return L('مستوى ', 'Level ') + e.lv + '.' + e.sh + (e.x ? ' · VO2max ≈ ' + e.x : '');
+    if (e.k === 'beep') return L('مستوى ', 'Level ') + e.lv + '.' + e.sh + (e.x ? ' · VO2max ≈ ' + e.x : '') + (e.inc ? L(' · غير مكتمل', ' · incomplete') : '');
     if (e.k === 'css') return mmss(e.v) + L(' / 100 م', ' /100 m');
     if (e.k === 'rock') return 'VO2max ≈ ' + e.v;
     return fv(t, e.v) + (e.x ? ' · VO2max ≈ ' + e.x : '');
@@ -336,10 +382,100 @@ export function createTests(c) {
     return h + '</div>';
   }
   const fvUnit = (t) => ({ cm: L('الرقم بالسنتيمتر', 'Value in cm'), kg: L('الوزن بالكيلو', 'Weight in kg'), m: L('المسافة بالمتر', 'Distance in metres'), rep: L('العدد', 'Count') }[t.u] || L('النتيجة', 'Result'));
+  /* ---------- approved screens 95-102 ---------- */
+  const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const head = (title, sub) => '<div class="ap-guide ap-trun"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '');
+  const tphoto = (n, cls) => '<img class="ap-tphoto' + (cls ? ' ' + cls : '') + '" src="assets/c/' + n + '.webp" alt="" aria-hidden="true">';
+  const stats = (list) => '<div class="ap-tstats">' + list.map((x) => '<div><b' + (x[2] ? ' class="hi"' : '') + (x[3] ? ' id="' + x[3] + '"' : '') + '>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>';
+  const srow = (text, label, play) => (play ? '<button type="button" class="ap-srow" data-play="' + play + '">' : '<div class="ap-srow">') + '<span>' + esc(text) + '</span><em>' + esc(label) + SPK + '</em>' + (play ? '</button>' : '</div>');
+  const ring = (id, big, small, smallId, cls) => '<div class="ap-ring ' + (cls || '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tt-ring" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><div><b id="' + id + '" role="status">' + esc(big) + '</b>' + (small ? '<span' + (smallId ? ' id="' + smallId + '"' : '') + '>' + esc(small) + '</span>' : '') + '</div></div>';
+  const backBtn = '<button type="button" class="ap-gback" id="tt-back" hidden>' + esc(L('رجوع', 'Back')) + '</button>';
+  const bottom = (btns, two) => '<div class="ap-bottom' + (two ? ' two' : '') + '">' + btns + '</div>';
+  const btn = (id, text, ghost) => '<button type="button" class="ap-btn' + (ghost ? ' ghost' : '') + '" id="' + id + '">' + esc(text) + '</button>';
+  const volRow = () => '<label class="ap-vol"><span>' + esc(L('مستوى الصوت', 'Volume')) + '</span><input type="range" id="tt-vol" min="0" max="1" step="0.05" value="' + prefs().vol + '"></label>';
+  const countRow = () => '<button type="button" class="ap-srow" data-count="1"><span>' + esc(L('عدّ صوتي: 3، 2، 1', 'Voice count: 3, 2, 1')) + '</span><em>' + esc(prefs().count ? L('صوت', 'On') : L('صامت', 'Off')) + SPK + '</em></button>';
+  const today = () => new Date().toLocaleDateString(L('ar-EG-u-nu-latn', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long' }).replace('،', '');
+  const isRun = (t) => ['beep', 'yoyo1', 'yoyo2', 'step', 'cadence'].indexOf(t.type) >= 0;
+  function screenHtml(t) {
+    const yoyo = t.type === 'yoyo1' || t.type === 'yoyo2';
+    if (S.phase === 'run' && S.begin && Date.now() < S.begin) {
+      const line = t.type === 'beep' || yoyo;
+      return head(L('استعد', 'Get ready'), line ? L('قف خلف الخط. الصافرة بعد العد.', 'Stand behind the line. The whistle follows the count.') : L('الصافرة بعد العد.', 'The whistle follows the count.')) +
+        tphoto('run-ready', 'square') + ring('tt-big', String(Math.max(1, Math.ceil((S.begin - Date.now()) / 1000))), '', '', 'small') + countRow() + backBtn + '</div>' + bottom(btn('tt-cancel', L('إلغاء', 'Cancel')));
+    }
+    if (t.type === 'beep' && S.phase === 'sound') {
+      return head(L('جرّب الصوت', 'Check the sound'), L('قبل الاختبار: ارفع صوت الهاتف أو السماعة.', 'Before the test: turn up your phone or speaker.')) + tphoto('run-sound') +
+        srow(L('صافرة البداية', 'Start whistle'), L('تشغيل', 'Play'), 'start') + srow(L('بيب المستوى', 'Level beep'), L('تشغيل', 'Play'), 'level') + srow(L('نغمتان: مستوى جديد', 'Two tones: new level'), L('تشغيل', 'Play'), 'two') + srow(L('عدّ صوتي', 'Voice count'), L('تشغيل', 'Play'), 'voice') +
+        volRow() + backBtn + '</div>' + bottom(btn('tt-go', L('الصوت مسموع، ابدأ', 'I can hear it, start')));
+    }
+    if (S.phase === 'ready' && yoyo) {
+      const y2 = t.type === 'yoyo2';
+      return head(y2 ? L('اختبار يو-يو المستوى 2', 'Yo-Yo test, level 2') : L('اختبار يو-يو المستوى 1', 'Yo-Yo test, level 1'), L('20 مترًا ذهابًا وعودة، ثم راحة 10 ثوانٍ.', '20 m out and back, then 10 s rest.')) + tphoto('run-yoyo', 'wide') +
+        stats([[YY[t.type].blocks[0][0] + L(' كم/س', ' km/h'), L('سرعة البداية', 'Start speed'), 1], [L('2 × 20 م', '2 × 20 m'), L('الشوط', 'Shuttle')], [L('10 ث', '10 s'), L('الراحة', 'Rest')]]) +
+        srow(L('بيب البداية', 'Start beep'), L('ابدأ الجري', 'Run'), 'start') + srow(L('بيب عند 20 مترًا', 'Beep at 20 m'), L('استدر', 'Turn'), 'level') + srow(L('بيب النهاية', 'End beep'), L('ارتح 10 ثوانٍ', 'Rest 10 s'), 'two') + srow(L('تأخرت مرتين', 'Late twice'), L('ينتهي الاختبار', 'Test ends'), 'end') +
+        '<p class="ap-note">' + esc(L('ضع خط راحة على بعد 5 أمتار خلف خط البداية.', 'Mark a recovery line 5 m behind the start.')) + '</p>' + backBtn + '</div>' + bottom(btn('tt-start', L('ابدأ الاختبار', 'Start the test')));
+    }
+    if (S.phase === 'ready' && t.type === 'step') {
+      return head(L('اختبار هارفارد للخطوة', 'Harvard step test'), L('5 دقائق صعودًا ونزولًا على صندوق.', '5 minutes stepping up and down a box.')) + tphoto('run-harvard', 'wide') +
+        stats([['30', L('صعدة في الدقيقة', 'steps a minute'), 1], [L('50 / 40 سم', '50 / 40 cm'), L('رجال / سيدات', 'men / women')], [L('5 د', '5 min'), L('المدة', 'Time')]]) +
+        srow(L('نغمة كل ثانيتين: صعدة كاملة', 'A tone every 2 s: one full step'), L('إيقاع', 'Pace'), 'level') + srow(L('صافرة النهاية، ثم اجلس', 'End whistle, then sit'), L('صافرة', 'Whistle'), 'end') + srow(L('النبض: من 1:00 إلى 1:30', 'Pulse: 1:00 to 1:30'), L('تنبيه', 'Alert'), 'level') + srow(L('ثم من 2:00 ومن 3:00 لثلاثين ثانية', 'Then from 2:00 and 3:00, 30 s each'), L('تنبيه', 'Alert'), 'level') +
+        backBtn + '</div>' + bottom(btn('tt-start', L('ابدأ الاختبار', 'Start the test')));
+    }
+    if ((S.phase === 'ready' || S.phase === 'run') && t.type === 'cadence') {
+      const run = S.phase === 'run';
+      return head(L('اختبار الضغط بالإيقاع', 'Cadence push-up test'), L('نغمة كل 3 ثوانٍ: 20 عدّة في الدقيقة.', 'A tone every 3 s: 20 reps a minute.')) + tphoto('run-push') + ring('tt-n', String(run ? S.n || 0 : 0), L('عدّة', 'reps')) +
+        srow(L('النغمة التالية: انزل ثم اصعد', 'Next tone: down, then up'), L('كل 3 ث', 'every 3 s'), 'level') + srow(L('يتوقف عند خطأ الأداء الثاني', 'Stops at the second form fault'), 'FitnessGram') +
+        backBtn + '</div>' + bottom(run ? btn('tt-stopcad', L('أنهِ الاختبار', 'End the test')) : btn('tt-start', L('ابدأ الاختبار', 'Start the test')));
+    }
+    if (S.phase === 'run' && t.type === 'beep') {
+      return head(L('اختبار البيب جارٍ', 'Beep test running'), L('لا تغلق الشاشة.', 'Keep the screen open.')) + tphoto('run-beep') +
+        stats([['1', L('المرحلة', 'Level'), 1, 'tt-lv'], ['1', L('الشوط', 'Shuttle'), 0, 'tt-sh'], [String(spd(1)) + L(' كم/س', ' km/h'), L('السرعة', 'Speed'), 0, 'tt-sp']]) +
+        ring('tt-left', '0:00', L('حتى الصافرة', 'to the beep')) + '<p class="ap-note ap-warn" id="tt-warn" role="status"></p>' + backBtn + '</div>' +
+        bottom(btn('tt-miss', L('فاتني الخط', 'I missed the line')) + btn('tt-stopbeep', L('إيقاف', 'Stop'), true), true);
+    }
+    if (S.phase === 'run' && yoyo) {
+      return head(L('اختبار يو-يو جارٍ', 'Yo-Yo test running'), L('لا تغلق الشاشة.', 'Keep the screen open.')) + tphoto('run-yoyo', 'wide') +
+        stats([['1', L('الشوط', 'Shuttle'), 1, 'tt-sh'], ['0' + L(' م', ' m'), L('المسافة', 'Distance'), 0, 'tt-dist'], [YY[t.type].blocks[0][0] + L(' كم/س', ' km/h'), L('السرعة', 'Speed'), 0, 'tt-sp']]) +
+        ring('tt-left', '0:00', L('حتى الصافرة', 'to the beep'), 'tt-phase') + backBtn + '</div>' + bottom(btn('tt-stopbeep', L('توقفت', 'I stopped')));
+    }
+    if (S.phase === 'run' && t.type === 'step') {
+      return head(L('اختبار هارفارد جارٍ', 'Step test running'), L('لا تغلق الشاشة.', 'Keep the screen open.')) + tphoto('run-harvard', 'wide') + ring('tt-left', mmss(t.secs), L('باقي', 'left')) +
+        srow(L('نغمة كل ثانيتين: صعدة كاملة', 'A tone every 2 s: one full step'), L('إيقاع', 'Pace'), 'level') + backBtn + '</div>' + bottom(btn('tt-stoph', L('أوقف الاختبار', 'Stop the test')));
+    }
+    if (S.phase === 'pulse') {
+      const f = (id, label) => '<label class="ap-field"><small>' + esc(label) + '</small><input id="' + id + '" type="number" inputmode="numeric" min="0" max="150"></label>';
+      return head(L('احسب النبض', 'Count your pulse'), L('اجلس، وعدّ نبضك 30 ثانية في كل فترة.', 'Sit, and count your pulse for 30 s in each window.')) +
+        '<div class="ap-fields three">' + f('tt-p1', '1:00 - 1:30') + f('tt-p2', '2:00 - 2:30') + f('tt-p3', '3:00 - 3:30') + '</div>' + backBtn + '</div>' + bottom(btn('tt-pulse', L('احسب النتيجة', 'Calculate')));
+    }
+    if (S.phase === 'result' && (isRun(t))) {
+      const r = S.res || {}; if (r.entry && r.rating === undefined) r.rating = rate(r.entry);
+      const prev = hist().filter((e) => e.k === t.k)[0];
+      const title = t.type === 'beep' ? L('نتيجة اختبار البيب', 'Beep test result') : yoyo ? L('نتيجة اختبار يو-يو', 'Yo-Yo test result') : t.type === 'step' ? L('نتيجة اختبار هارفارد', 'Step test result') : L('نتيجة اختبار الضغط', 'Push-up result');
+      let body = head(title, today());
+      if (t.type === 'beep') {
+        body += tphoto('run-done') + stats([[String(r.lv || 0), L('المرحلة', 'Level'), 1], [String(r.sh || 0), L('الشوط', 'Shuttle')], [(r.lv ? spd(r.lv) : 0) + L(' كم/س', ' km/h'), L('آخر سرعة', 'Last speed')]]) +
+          '<div class="ap-tbox"><div><small>' + esc(L('الحالة', 'Status')) + '</small><b id="tt-state">' + esc(r.inc ? L('غير مكتمل', 'Incomplete') : L('مكتمل', 'Complete')) + '</b></div><div><small>' + esc(L('آخر مرة', 'Last time')) + '</small><b>' + esc(prev ? L('مستوى ', 'Level ') + prev.lv : '—') + '</b></div></div>' +
+          '<div class="ap-ghow"><span>' + esc(L('إذا أوقفته قبل النهاية يُحفظ «غير مكتمل». النتيجة تُحسب حسب بروتوكول الاختبار.', 'If you stop it early it is saved as incomplete. The score follows the test protocol.')) + (r.x ? '<br>' + esc(L('تقدير VO2max ≈ ', 'Estimated VO2max ≈ ') + r.x + ' ml/kg/min') : '') + (r.rating ? '<br>' + esc(r.rating) : '') + '</span></div>';
+      } else if (yoyo) {
+        body += tphoto('run-yoyo', 'wide') + stats([[String(r.n || 0), L('الأشواط', 'Shuttles'), 1], [(r.dist || 0) + L(' م', ' m'), L('المسافة', 'Distance')], [(r.sp || 0) + L(' كم/س', ' km/h'), L('آخر سرعة', 'Last speed')]]) +
+          (r.x ? '<div class="ap-ghow"><span>' + esc(L('تقدير VO2max ≈ ', 'Estimated VO2max ≈ ') + r.x + ' ml/kg/min') + (r.rating ? '<br>' + esc(r.rating) : '') + '</span></div>' : '');
+      } else if (t.type === 'step') {
+        body += tphoto('run-harvard', 'wide') + stats([[String(r.v || 0), L('المؤشر', 'Index'), 1], [mmss(S.dur || 0), L('المدة', 'Time')], [String(r.sum || 0), L('مجموع النبض', 'Pulse total')]]) +
+          '<div class="ap-ghow"><b>' + esc(stepClass(r.v || 0)) + '</b><span>' + esc(L('المؤشر = المدة بالثواني × 100 ÷ (2 × مجموع النبض).', 'Index = seconds × 100 ÷ (2 × pulse total).')) + '</span></div>';
+      } else {
+        body += tphoto('run-push') + '<label class="ap-field"><small>' + esc(L('عدد العدات الصحيحة', 'Correct reps')) + '</small><input id="tt-reps" type="number" inputmode="numeric" min="0" value="' + (r.n || 0) + '"></label>';
+      }
+      return body + (r.entry ? '<div style="text-align:center">' + '<button type="button" class="ap-link" id="tt-cancel">' + esc(L('من غير حفظ', 'Discard')) + '</button></div>' : '') + backBtn + '</div>' +
+        bottom(r.entry ? btn('tt-save', L('احفظ في سجل الاختبارات', 'Save to my test record')) : btn('tt-cancel', L('رجوع للاختبارات', 'Back to tests')));
+    }
+    return '';
+  }
   function viewTests(body) {
     const t = byK(S.k);
     let h = '';
+    const scr = t && S.phase !== 'menu' ? screenHtml(t) : '';
     if (!t || S.phase === 'menu') h = menuHtml();
+    else if (scr) h = scr;
     else if (S.phase === 'ready') h = GUIDE[t.k] ? guideHtml(t) : readyHtml(t);
     else if (S.phase === 'run') {
       const stoppable = t.type === 'beep' || t.type === 'yoyo1' || t.type === 'yoyo2' || t.type === 'ift';
@@ -392,16 +528,31 @@ export function createTests(c) {
     const back = q('#tt-back'); if (back) back.addEventListener('click', () => { stop(); c.draw(); });
     const cancel = q('#tt-cancel'); if (cancel) cancel.addEventListener('click', () => { stop(); c.draw(); });
     const t = byK(S.k);
+    const PLAY = { start: () => c.tone(1000, 300), level: () => c.tone(900, 220), two: () => { c.tone(1100, 320); c.tone(1100, 220, 0.34); }, end: () => { c.tone(660, 140); c.tone(880, 140, 0.16); c.tone(1100, 300, 0.32); }, voice: () => c.speak(L('ثلاثة، اثنان، واحد', 'three, two, one')) };
+    body.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => { try { PLAY[b.dataset.play](); } catch (e) { /* بدون صوت */ } }));
+    body.querySelectorAll('[data-count]').forEach((b) => b.addEventListener('click', () => { const on = !prefs().count; c.plus().set = Object.assign({}, c.plus().set, { count: on }); c.persist(); b.querySelector('em').firstChild.nodeValue = on ? L('صوت', 'On') : L('صامت', 'Off'); }));
+    const vol = q('#tt-vol'); if (vol) vol.addEventListener('change', () => { c.plus().set = Object.assign({}, c.plus().set, { vol: Number(vol.value) }); c.persist(); c.tone(900, 220); });
+    const go = q('#tt-go'); if (go) go.addEventListener('click', () => startBeep());
+    const sh = q('#tt-stoph'); if (sh) sh.addEventListener('click', finishStep);
+    const sc = q('#tt-stopcad'); if (sc) sc.addEventListener('click', finishCadence);
+    const pl = q('#tt-pulse'); if (pl) pl.addEventListener('click', () => {
+      const v = ['#tt-p1', '#tt-p2', '#tt-p3'].map((id) => Number((q(id) || {}).value));
+      if (!v.every((x) => x > 0 && x <= 150)) { c.toast(L('اكتب النبض في الخانات الثلاث', 'Fill in all three pulse counts')); return; }
+      const sum = v[0] + v[1] + v[2], idx = Math.round((S.dur * 100) / (2 * sum));
+      S.phase = 'result'; S.res = { v: idx, sum: sum, entry: { k: 'harvard', v: idx } }; c.draw();
+    });
     const st = q('#tt-start'); if (st && t) st.addEventListener('click', () => {
       try { c.tone(1, 1); } catch (e) { /* unlock audio on tap */ }
-      if (t.type === 'beep') { S.age = Number((q('#tt-age') || {}).value) || 28; startBeep(); }
+      if (t.type === 'beep') { S.age = Number((q('#tt-age') || {}).value) || 28; S.phase = 'sound'; c.draw(); }
+      else if (t.type === 'step') startStep(t.secs);
+      else if (t.type === 'cadence') startCadence();
       else if (t.type === 'yoyo1' || t.type === 'yoyo2') startShuttle(t.type);
       else if (t.type === 'ift') { const wv = Number((q('#tt-wt') || {}).value); S.prof = { a: Number((q('#tt-age') || {}).value) || 0, w: wv > 0 ? wv : 0, g: Number((q('#tt-sex') || {}).value) === 2 ? 2 : 1 }; startShuttle('ift'); }
       else if (t.type === 'count' || t.type === 'dist') startCountdown(t.secs, { minuteBeep: t.secs >= 120 });
       else startWatch(t.dec || 0);
     });
     const mb = q('#tt-miss'); if (mb) mb.addEventListener('click', missLine);
-    const sb = q('#tt-stopbeep'); if (sb && t) sb.addEventListener('click', () => { if (t.type === 'beep') finishBeep(0); else finishShuttle(); });
+    const sb = q('#tt-stopbeep'); if (sb && t) sb.addEventListener('click', () => { if (t.type === 'beep') finishBeep(0, null, true); else finishShuttle(); });
     const sw = q('#tt-stopwatch'); if (sw) sw.addEventListener('click', stopWatch);
     const ms = q('#tt-mansave'); if (ms && t) ms.addEventListener('click', () => { const v = parseTime((q('#tt-man') || {}).value); if (!(v > 0)) { c.toast(L('اكتب الزمن', 'Enter the time')); return; } showTimed(t, Math.round(v * 100) / 100); });
     const vs = q('#tt-valsave'); if (vs && t) vs.addEventListener('click', () => { const raw = (q('#tt-valman') || {}).value; const v = Number(raw); if (raw === '' || !isFinite(v)) { c.toast(L('اكتب رقم', 'Enter a number')); return; } save({ k: t.k, v: v }); c.toast(L('تم الحفظ', 'Saved')); stop(); c.draw(); });
@@ -410,7 +561,7 @@ export function createTests(c) {
       if (S.phase === 'enter') {
         const raw = (q('#tt-val') || {}).value; const v = Number(raw); if (raw === '' || !(v >= 0)) { c.toast(L('اكتب رقم', 'Enter a number')); return; }
         save(t.k === 'cooper' ? { k: t.k, v: v, x: vo2Cooper(v) } : { k: t.k, v: v });
-      } else if (S.res && S.res.entry) save(S.res.entry);
+      } else if (S.res && S.res.entry) { const reps = q('#tt-reps'); if (reps) { const n = Number(reps.value); if (reps.value === '' || !(n >= 0)) { c.toast(L('اكتب رقم', 'Enter a number')); return; } S.res.entry.v = n; } save(S.res.entry); }
       c.toast(L('تم الحفظ', 'Saved')); stop(); c.draw();
     });
   }

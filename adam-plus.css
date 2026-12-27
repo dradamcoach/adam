@@ -642,3 +642,38 @@ body .fd-overlay .fd-cta { bottom: var(--appbar-space, 0px); }
 .ap-scale button { width: 32px; height: 32px; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 999px; background: #0f1213; border: 1px solid #202527; box-shadow: none; color: #f3f5f4; font-family: inherit; font-size: 12.5px; font-weight: 700; }
 .ap-scale button.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0d0e; }
 .ap-flags { margin: 0 0 8px; text-align: start; font-size: 12.5px; }
+
+/* fitness test screens (approved 95-102) */
+.ap-tphoto { display: block; width: 100%; aspect-ratio: 350 / 198; object-fit: cover; border-radius: 17px; margin: 6px 0 10px; }
+.ap-tphoto.wide { aspect-ratio: 350 / 170; }
+.ap-tphoto.square { aspect-ratio: 350 / 330; }
+.ap-tstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; }
+.ap-tstats > div { background: #0f1213; border: 1px solid #202527; border-radius: 15px; padding: 9px 4px 8px; text-align: center; min-width: 0; }
+.ap-tstats b { display: block; font-size: 21px; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+.ap-tstats b.hi { color: #d9fe4e; }
+.ap-tstats span { display: block; font-size: 11.5px; color: #8b9496; }
+.ap-srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 43px; margin: 0 0 6px; padding: 6px 13px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; color: inherit; font-family: inherit; font-size: 13px; font-weight: 700; text-align: start; box-shadow: none; }
+.ap-srow em { display: flex; align-items: center; gap: 8px; font-style: normal; font-size: 12px; color: #d9fe4e; white-space: nowrap; }
+.ap-srow svg { width: 26px; height: 26px; color: #d9fe4e; }
+[dir="ltr"] .ap-srow svg { transform: none; }
+.ap-ring { position: relative; width: 190px; height: 190px; margin: 6px auto; }
+.ap-ring.small { width: 118px; height: 118px; margin: 8px auto 14px; }
+.ap-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ap-ring circle { fill: none; stroke-width: 9; }
+.ap-ring.small circle { stroke-width: 8; }
+.ap-ring circle.bg { stroke: #202a14; }
+.ap-ring circle.fg { stroke: #d9fe4e; }
+.ap-ring > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ap-ring b { font-size: 42px; font-weight: 800; line-height: 1.15; }
+.ap-ring span { font-size: 12px; color: #8b9496; }
+.ap-vol { display: flex; align-items: center; gap: 14px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; }
+.ap-vol span { white-space: nowrap; }
+.ap-vol input { flex: 1; accent-color: #d9fe4e; }
+.ap-tbox { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.ap-tbox > div { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 7px 12px; text-align: start; }
+.ap-tbox small { display: block; font-size: 11px; color: #8b9496; }
+.ap-tbox b { font-size: 15px; font-weight: 800; }
+.ap-warn:empty { display: none; }
+.ap-warn { color: #f5b14e; text-align: center; margin: 2px 0; }
+
+.ap-gback[hidden] { display: none; }

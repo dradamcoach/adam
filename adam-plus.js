@@ -1234,13 +1234,13 @@ function markStretchDone() {
   persist();
 }
 /* ---------- صوت + اهتزاز + صوت التشجيع ---------- */
-const SET_DEF = { snd: 'chime', vib: true, rest: 60, warm: false };
+const SET_DEF = { snd: 'chime', vib: true, rest: 60, warm: false, vol: 0.7 };
 const cfg = () => Object.assign({}, SET_DEF, plus.set || {});
 function tone(f, ms, when) {
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     const t0 = actx.currentTime + (when || 0); const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = f; g.gain.value = 0.08; o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + ms / 1000);
+    o.frequency.value = f; g.gain.value = 0.08 * (cfg().vol / 0.7); o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + ms / 1000);
   } catch (e) { /* مفيش صوت */ }
 }
 function speak(text) {
