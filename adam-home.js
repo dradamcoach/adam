@@ -102,9 +102,13 @@
     var wt = null; try { wt = window.__adamWater && window.__adamWater(); } catch (e) { wt = null; }
     var wat = wt && wt.goal ? Math.min(100, Math.round((wt.done / wt.goal) * 100)) : (eng ? Math.round(eng.water * 100) : 0);
     var watTxt = wt && wt.goal ? (wt.done + '/' + wt.goal) : (wat + '%');
+    var hn = window.__adamHomeNums || null;
+    var trainTxt = hn && hn.min !== null ? String(hn.min) : eff + '%';
+    if (hn && hn.min !== null) eff = Math.round(hn.frac * 100);
+    var foodTxt = hn ? String(hn.kcal) : food + '%';
     var items = [
-      ['train', eff, eff + '%', 'var(--adam-green)', 'mytrain'],
-      ['nutri', food, food + '%', '#ff9f43', 'food'],
+      ['train', eff, trainTxt, 'var(--adam-green)', 'mytrain'],
+      ['nutri', food, foodTxt, '#ffc83d', 'food'],
       ['water', wat, watTxt, '#4aa8ff', 'water']
     ];
     var c = el('div', 'av2-rings');
@@ -114,6 +118,15 @@
       b.innerHTML = '<div class="av2-rgw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke="' + it[3] + '" stroke-dasharray="264" stroke-dashoffset="' + off + '"/></svg><div class="n">' + it[2] + '</div></div><div class="l">' + rl[it[0]] + '</div>';
       b.addEventListener('click', function () { goTile(it[4]); });
       c.appendChild(b);
+      /* +1 كوباية من الدايرة على طول */
+      if (it[0] === 'water' && wt && wt.goal && wt.done < wt.goal && window.__adamAddCup) {
+        var plus = el('span', 'av2-plus', '+1'); plus.setAttribute('role', 'button'); plus.setAttribute('tabindex', '0');
+        plus.setAttribute('aria-label', l === 'en' ? 'Add a cup of water' : 'أضف كوب ماء');
+        var add = function (ev) { ev.preventDefault(); ev.stopPropagation(); window.__adamAddCup(); };
+        plus.addEventListener('click', add);
+        plus.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') add(ev); });
+        b.appendChild(plus);
+      }
     });
     return c;
   }
@@ -223,7 +236,7 @@
     r.appendChild(sp);
     r.appendChild(ringsCard());
 
-    var secT = el('div', 'av2-sec av2-sec-tools'); secT.appendChild(el('b', '', tx.plus)); var pl = el('span', '', 'ADAM+'); pl.setAttribute('dir', 'ltr'); secT.appendChild(pl); r.appendChild(secT);
+    var secT = el('div', 'av2-sec av2-sec-tools'); secT.appendChild(el('b', '', tx.plus)); var pl = el('span', '', 'ADAM+'); pl.setAttribute('dir', 'ltr'); secT.appendChild(pl);
     var DUP = ['mytrain', 'food', 'rehab']; /* عندها أيقونات في الشريط السفلي */
     var PRIMARY = ['today', 'plan', 'lib', 'journeys', 'events', 'chal'];
     var byKey = {}; TILES.forEach(function (t) { byKey[t[0]] = t; });
@@ -240,11 +253,12 @@
     }
     var grid = el('div', 'av2-grid');
     first.forEach(function (t) { grid.appendChild(mkTile(t)); });
-    r.appendChild(grid);
     /* باقي الأدوات + كروت الاستكشاف: مطويّة تحت زرار واحد */
     var moreBtn = el('button', 'av2-more-btn'); moreBtn.type = 'button';
     var moreBox = el('div', 'av2-more');
     var moreGrid = el('div', 'av2-grid'); rest.forEach(function (t) { moreGrid.appendChild(mkTile(t)); });
+    moreBox.appendChild(secT);
+    moreBox.appendChild(grid);
     moreBox.appendChild(moreGrid);
     function paintMore() {
       moreBox.classList.toggle('open', state.moreOpen);

@@ -653,6 +653,8 @@ function renderHomeSummary() {
   }
 
   getHomeCards().innerHTML = '';
+  const nums = { kcal: 0, min: null, frac: 0 };
+  window.__adamHomeNums = nums;
 
   /* تمرين النهاردة */
   const day = getClientWeek() && getClientWeek()[todayIndex];
@@ -671,6 +673,8 @@ function renderHomeSummary() {
       done >= sets ? 'done' : (done > 0 ? 'fire' : 'train')
     );
     dressTrainCard(trainCard, day);
+    nums.frac = Math.min(1, done / sets);
+    nums.min = dayMinutes(day) ? Math.round(dayMinutes(day) * nums.frac) : null;
     getHomeCards().appendChild(trainCard);
   } else {
     getHomeCards().appendChild(homeCard(
@@ -679,58 +683,13 @@ function renderHomeSummary() {
     ));
   }
 
-  /* الأكل والمية */
+  /* الأكل والمية — أرقامهم في الدوائر */
   if (!ctabNutrition.classList.contains('hidden')) {
     // eatenTotals بتاخد يوم البرنامج (اللي فيه الوجبات)، مش يوم السجل
     const planDay = getClientNutrition() && getClientNutrition().week && getClientNutrition().week[todayIndex];
-    const totals = eatenTotals(planDay);
-    const target = Math.round((getClientNutrition() && getClientNutrition().targets && getClientNutrition().targets.kcal) || 0);
-    getHomeCards().appendChild(homeCard(
-      'nutrition',
-      t('home_today_food'),
-      target ? fill('home_kcal_of', { done: Math.round(totals.kcal), total: target })
-             : fill('home_kcal_only', { n: Math.round(totals.kcal) }),
-      '',
-      function () { goClientMode('nutrition'); },
-      'food',
-      totals.kcal <= 0 ? 'eat' : (target && totals.kcal >= target * 0.9 ? 'bravo' : '')
-    ));
-
-    const goal = waterGoal();
-    const drunk = logDay().water || 0;
-    if (goal) {
-      const waterCard = homeCard(
-        'water', t('home_today_water'),
-        fill('home_water_of', { done: drunk, total: goal }), '',
-        function () { goClientMode('nutrition'); }, 'water',
-        drunk >= goal ? 'done' : 'water'
-      );
-      /* زرار +1 كوباية من الرئيسية على طول (من غير ما يفتح شاشة الأكل) */
-      if (drunk < goal) {
-        const plus = document.createElement('span');
-        plus.className = 'home-water-plus';
-        plus.setAttribute('role', 'button');
-        plus.setAttribute('tabindex', '0');
-        plus.setAttribute('aria-label', t('home_water_add'));
-        plus.textContent = '+1';
-        const addCup = function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          const today = logDay();
-          today.water = Math.min(goal, (Number(today.water) || 0) + 1);
-          saveFoodLog();
-          renderHomeSummary();
-          if (typeof renderWaterCard === 'function') renderWaterCard();
-        };
-        plus.addEventListener('click', addCup);
-        plus.addEventListener('keydown', function (event) {
-          if (event.key === 'Enter' || event.key === ' ') addCup(event);
-        });
-        waterCard.appendChild(plus);
-      }
-      getHomeCards().appendChild(waterCard);
-    }
+    nums.kcal = Math.round(eatenTotals(planDay).kcal);
   }
+  if (window.__adamHome && window.__adamHome.render) window.__adamHome.render();
 
   /* التأهيل (كارت الرئيسية بس لو فيه برنامج فعلاً — التبويب نفسه ظاهر دايمًا) */
   if (!getCtabRehab().classList.contains('hidden') && rehabHasContent(getClientRehab())) {
@@ -744,7 +703,11 @@ function renderHomeSummary() {
   const physioCard = physioHomeCard();
   if (physioCard) getHomeCards().appendChild(physioCard);
 
-  getHomeCards().appendChild(teamRoles());
+  const roles = document.getElementById('cd-roles') || document.createElement('div');
+  roles.id = 'cd-roles';
+  roles.textContent = '';
+  roles.appendChild(teamRoles());
+  if (!roles.parentNode) getHomeCards().parentNode.appendChild(roles);
 
   const labs = document.createElement('button');
   labs.type = 'button';
@@ -784,10 +747,22 @@ function teamRoles() {
   return row;
 }
 
+function renderHomeDash() {
+  window.__adamAddCup = function () {
+    const goal = waterGoal();
+    const today = logDay();
+    today.water = Math.min(goal, (Number(today.water) || 0) + 1);
+    saveFoodLog();
+    renderHomeSummary();
+    if (typeof renderWaterCard === 'function') renderWaterCard();
+  };
+  if (window.__adamDash) window.__adamDash();
+}
+
 export function renderClientHome() {
   /* كل جزء لوحده: لو جزء وقع ميوقفش الباقي (التحية والاسم كانوا بيقعوا معاه) */
   [renderFirst4, renderPushCompatHome, renderSquadHome, renderEngCard, renderSocBar,
-   renderChalRow, renderHomeSummary, renderWeekStreak, renderClientTiles, heatCheck, renderTipCard].forEach(function (fn) {
+   renderChalRow, renderHomeSummary, renderHomeDash, renderWeekStreak, renderClientTiles, heatCheck, renderTipCard].forEach(function (fn) {
     try { fn(); } catch (error) { console.warn('home:', fn.name, error); }
   });
   /* شكل v6 (adam-home-look.js): التحية والصورة، مربعات الصور، رسمة آدم في الفراغ */

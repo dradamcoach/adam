@@ -3577,5 +3577,9 @@ export const EN = {
     wci2_h: 'Training and food together',
     wci2_s: 'In one place your team follows.',
     wci3_h: 'Your progress in front of you',
-    wci3_s: 'Your measurements and numbers, week by week.'
+    wci3_s: 'Your measurements and numbers, week by week.',
+    cd_today: 'Today',
+    cd_search: 'Find an exercise or food',
+    cd_report: 'Report an injury',
+    cd_team_note: 'A note from your team'
   };

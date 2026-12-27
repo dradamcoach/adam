@@ -222,13 +222,17 @@ function paintPrompt() {
     card.remove();
     const more = offlineBox();
     more.id = 'offline-home-box';
-    screen.insertBefore(more, screen.firstElementChild ? screen.firstElementChild.nextSibling : null);
+    const homeBox = document.getElementById('client-home');
+    if (homeBox) homeBox.appendChild(more);
+    else screen.insertBefore(more, screen.firstElementChild ? screen.firstElementChild.nextSibling : null);
     more.scrollIntoView({ block: 'center' });
   });
   no.addEventListener('click', function () { write(ASKED, '1'); card.remove(); });
   card.append(yes, no);
-  const after = document.getElementById('trial-banner');
-  screen.insertBefore(card, after ? after.nextSibling : screen.firstChild);
+  /* في آخر الرئيسية (التصميم المعتمد 52 يبدأ بتمرين اليوم) */
+  const home = document.getElementById('client-home');
+  if (home) home.appendChild(card);
+  else screen.insertBefore(card, screen.firstChild);
 }
 
 function warmData(user) {
