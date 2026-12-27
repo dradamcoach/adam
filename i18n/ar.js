@@ -3384,7 +3384,7 @@ export const AR = {
     obc_quarter: ' وربع',
     obc_minutes: ' و{n} دقيقة',
     obc_hours_q: 'كم ساعة تنام؟',
-    obc_hours_q_f: 'كم ساعة تنامين؟',
+    obc_hours_q_f: 'كم ساعة تنام؟',
     obc_blocks_s: 'على كم مرة تقسّم نومك؟',
     obc_blocks_s_f: 'على كم مرة تقسّمين نومك؟',
     obc_food_t: 'أكلك',
@@ -3546,5 +3546,11 @@ export const AR = {
     wc7_specialist: 'متخصص',
     wc7_company: 'شركة',
     wc7_login: 'لديك حساب بالفعل؟ سجّل الدخول',
-    wc_google: 'المتابعة بـ Google'
+    wc_google: 'المتابعة بـ Google',
+    obc_level_beginner_f: 'مبتدئة',
+    obc_level_intermediate_f: 'متوسطة',
+    obc_level_advanced_f: 'متقدمة',
+    obc_work_student_f: 'طالبة',
+    obc_likes_l_f: 'أكلات تحبينها',
+    obc_dislikes_l_f: 'أكلات لا تأكلينها'
   };

@@ -41,6 +41,8 @@ function workNatureName(key) {
 export function obcName(group, fallback) {
   return function (key) {
     const id = 'obc_' + group + '_' + key;
+    /* صيغة البنت لو موجودة (متقدمة، طالبة) */
+    if (obGender.value === 'female' && t(id + '_f') !== id + '_f') return t(id + '_f');
     const v = t(id);
     return v && v !== id ? v : fallback(key);
   };
@@ -477,13 +479,13 @@ export function renderExtraChoices() {
     keys.forEach(function (key) {
       const o = document.createElement('option');
       o.value = key;
-      o.textContent = t('obc_' + id.slice(3) + '_' + key);
+      o.textContent = obcName(id.slice(3), String)(key);
       select.appendChild(o);
     });
     select.value = keep;
     const icons = {};
     OB_EXTRA[id].forEach(function (row) { icons[row[0]] = onbTag(row[1]); });
-    renderChoiceRows(rows, keys, icons, function (key) { return t('obc_' + id.slice(3) + '_' + key); }, select.value, function (key) {
+    renderChoiceRows(rows, keys, icons, obcName(id.slice(3), String), select.value, function (key) {
       select.value = key;
       renderExtraChoices();
     });
@@ -985,7 +987,7 @@ export function runIntake6() {
   });
   on('ob-step-back', goBack);
   /* تغيير النوع يبدّل صفحة السيدات وصيغة الكلام */
-  on('ob-gender-rows', obRenderStep);
+  on('ob-gender-rows', function () { renderExtraChoices(); renderWorkNatureRows(); obRenderStep(); });
   on('ob-prev-foot', goBack);
   on('ob-consent-yes', function () {
     const box = document.getElementById('ob-health-consent');

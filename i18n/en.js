@@ -3545,5 +3545,11 @@ export const EN = {
     wc7_specialist: 'Specialist',
     wc7_company: 'Company',
     wc7_login: 'Already have an account? Log in',
-    wc_google: 'Continue with Google'
+    wc_google: 'Continue with Google',
+    obc_level_beginner_f: 'Beginner',
+    obc_level_intermediate_f: 'Intermediate',
+    obc_level_advanced_f: 'Advanced',
+    obc_work_student_f: 'Student',
+    obc_likes_l_f: 'Foods you like',
+    obc_dislikes_l_f: 'Foods you do not eat'
   };
