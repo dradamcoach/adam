@@ -364,3 +364,33 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-jc.pic .ap-big, .ap-hero.pic .ap-big { display: none; }
 .ap-jc.pic b, .ap-jc.pic small, .ap-hero.pic h2, .ap-hero.pic p { text-shadow: 0 1px 8px rgba(0, 0, 0, .75); }
 .ap-jc.pic, .ap-hero.pic { background-origin: border-box !important; }
+
+/* ===== اختبارات اللياقة على التصميم المعتمد (86 إلى 93) ===== */
+.ap-tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+.ap-tgrid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 3px 3px 8px; margin: 0; width: 100%; min-height: 0; background: #0f1213; border: 1px solid #202527; border-radius: 16px; color: #f3f5f4; box-shadow: none; font-family: inherit; }
+.ap-tgrid img { width: 100%; aspect-ratio: 1.1; object-fit: cover; object-position: top; border-radius: 13px; }
+.ap-tgrid b { font-size: 11.5px; }
+.ap-tgrid small { font-size: 11px; color: #d9fe4e; font-weight: 800; }
+.ap-guide h2 { font-size: 25px; font-weight: 800; margin: 4px 0 2px; text-align: start; }
+.ap-guide > p { font-size: 13px; color: #8b9496; margin: 0 0 12px; text-align: start; }
+.ap-gwide img { width: 100%; border-radius: 16px; display: block; margin-bottom: 8px; }
+.ap-gstep { display: flex; align-items: center; gap: 10px; background: #0f1213; border: 1px solid #202527; border-radius: 16px; padding: 6px; margin-bottom: 6px; }
+.ap-gstep img { width: 148px; aspect-ratio: 2.03; object-fit: cover; border-radius: 11px; flex: 0 0 auto; }
+.ap-gstep > div { flex: 1; min-width: 0; text-align: start; }
+.ap-gstep.line > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ap-gstep b { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.ap-gstep b i { width: 19px; height: 19px; border-radius: 50%; background: #d9fe4e; color: #0b0e0f; font-style: normal; font-size: 11px; display: grid; place-items: center; flex: 0 0 auto; }
+.ap-gstep span { display: block; font-size: 11.5px; color: #8b9496; margin-top: 3px; }
+.ap-gstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 6px; }
+.ap-gstats > div { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 8px 4px; text-align: center; }
+.ap-gstats b { display: block; font-size: 17px; font-weight: 800; }
+.ap-gstats b.hi { color: #d9fe4e; }
+.ap-gstats span { display: block; font-size: 11px; color: #8b9496; }
+.ap-ghow { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 8px 12px; text-align: start; }
+.ap-ghow b { display: block; color: #d9fe4e; font-size: 12px; }
+.ap-ghow span { display: block; font-size: 12px; margin-top: 2px; }
+.ap-gsound { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #d9fe4e; border-radius: 16px; padding: 8px 12px; margin: 10px 0 8px; font-size: 12.5px; font-weight: 700; }
+.ap-gsound button { width: auto; min-height: 0; margin: 0; padding: 7px 22px; border: 0; border-radius: 999px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; font-family: inherit; }
+.ap-guide .ap-actions { display: flex; gap: 8px; }
+.ap-guide .ap-actions .ap-btn { flex: 1; min-height: 50px; }
+.ap-gback { display: block; margin: 8px auto 0; width: auto; background: transparent; border: 0; color: #8b9496; box-shadow: none; font-family: inherit; }

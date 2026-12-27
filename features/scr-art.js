@@ -1,5 +1,5 @@
 /* صور الشاشات المعتمدة (مقصوصة من ملف التصميم) — assets/c/ */
-export const SCR_ART = new Set([
+export const SCR_ART = new Set(['tst-g-pushups', 'tst-g-pushups-f', 'tst-g-situps', 'tst-g-situps-f', 'tst-g-vjump', 'tst-g-vjump-f', 'tst-g-sitreach', 'tst-g-sitreach-f', 'tst-g-shuttle', 'tst-g-shuttle-f', 'tst-g-plank', 'tst-g-plank-f', 'tst-g-beep', 'tst-g-beep-f', 'tst-g-yoyo1', 'tst-g-yoyo1-f', 'tst-g-mil', 'tst-g-mil-f', 
 'acct-client','acct-company','acct-specialist','act-active-f','act-active','act-light-f',
 'act-light','act-moderate-f','act-moderate','act-sedentary-f','act-sedentary','act-very_active-f',
 'act-very_active','blocks-1-f','blocks-1','blocks-2-f','blocks-2','blocks-3plus-f',

@@ -23,6 +23,7 @@ export const TESTS = [
   t('run3mi', 'aerobic', 'جري 3 أميال (4.8 كم)', '3-mile run', 'watch', { u: 's', hi: 0 }, 'اجرِ 3 أميال (4.8 كم) في أقل زمن.', 'Run 3 miles (4.8 km) as fast as you can.'),
   t('run5k', 'aerobic', 'جري 5 كم', '5 km run', 'watch', { u: 's', hi: 0 }, 'اجرِ 5 كم في أقل زمن.', 'Run 5 km as fast as you can.'),
   /* ---- speed & agility ---- */
+  t('shuttle', 'speed', 'جري المكوك 4×10 م', '4×10 m shuttle run', 'watch', { u: 'sec', hi: 0, dec: 1 }, 'اجرِ 4 مرات بين قمعين المسافة بينهما 10 أمتار.', 'Run 4 times between two cones 10 m apart.'),
   t('sp30', 'speed', 'عدو 30 متر', '30 m sprint', 'watch', { u: 'sec', hi: 0, dec: 1 }, 'الأدق أن يوقف شخص آخر المؤقت عند خط النهاية، أو سجّل الزمن يدويًا.', 'Most accurate when someone else stops the timer at the line, or enter the time manually.'),
   t('sp60', 'speed', 'عدو 60 متر', '60 m sprint', 'watch', { u: 'sec', hi: 0, dec: 1 }, 'نفس فكرة 30 متر.', 'Same idea as the 30 m sprint.'),
   t('sp100', 'speed', 'عدو 100 متر', '100 m sprint', 'watch', { u: 'sec', hi: 0, dec: 1 }, 'نفس فكرة 30 متر.', 'Same idea as the 30 m sprint.'),

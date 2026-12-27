@@ -241,9 +241,54 @@ export function createTests(c) {
   const TPIC = { aerobic: 'ad-sp-middle_dist', speed: 'ad-cat-speed', power: 'ad-cat-plyometrics', strength: 'ad-eq-pullupbar', flex: 'ad-cat-mobility', swim: 'ad-sp-water_polo', mil: 'ad-cat-tactical', calc: 'ad-cat-testing',
     beep: 'ad-sp-sprint', walk6: 'ad-sp-walking', rock: 'ad-sp-walking', slj: 'ad-sp-long_jump', grip: 'ad-eq-dumbbell', row2k: 'ad-eq-rower', pushups: 'ad-eq-bodyonly', plank: 'ad-cat-core', situps: 'ad-cat-core', sitreach: 'ad-sec-flexibility' };
   const tpic = (x) => '<img class="ap-tpic" src="adam-images/' + (TPIC[x.k] || TPIC[x.cat] || 'ad-cat-testing') + '.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+  /* الشبكة المصوّرة (شاشتي 86 و87) */
+  const GRID = [['pushups2', 'pushups', 'اختبار الضغط', 'Push-up test', 'strength'], ['situps', 'situps', 'اختبار البطن', 'Sit-up test', 'strength'], ['vjump', 'vjump', 'القفز العمودي', 'Vertical jump', 'power'],
+    ['sitreach', 'sitreach', 'الجلوس والمد', 'Sit and reach', 'flex'], ['shuttle', 'shuttle', 'جري المكوك 4×10 م', '4×10 m shuttle', 'speed'], ['plank', 'plank', 'اختبار البلانك', 'Plank test', 'strength'],
+    ['beep', 'beep', 'اختبار البيب', 'Beep test', 'aerobic'], ['yoyo1', 'yoyo1', 'يو-يو 1', 'Yo-Yo 1', 'aerobic'], ['', 'mil', 'اللياقة العسكرية', 'Military fitness', 'mil']];
+  function gridHtml() {
+    const list = GRID.filter((g) => UI.cat === 'all' || g[4] === UI.cat);
+    if (!list.length) return '';
+    return '<div class="ap-tgrid">' + list.map((g) => {
+      const t = g[0] ? byK(g[0]) : null;
+      const last = t ? hist().filter((e) => e.k === t.k).slice(-1)[0] : null;
+      const value = last ? fmt(last) : '';
+      return '<button type="button"' + (t ? ' data-tpick="' + t.k + '"' : ' data-tcat="mil"') + '><img data-art="tst-g-' + g[1] + '" src="assets/c/tst-g-' + g[1] + '.webp" alt="" aria-hidden="true"><b>' + esc(L(g[2], g[3])) + '</b><small>' + esc(value || '—') + '</small></button>';
+    }).join('') + '</div>';
+  }
+  /* خطوات كل اختبار بصورها (88 إلى 93) */
+  const s3 = (name, a, b, c3) => [a, b, c3].map((x, i) => ({ pic: 'tst-' + name + '-' + (i + 1), ar: x[0], ar2: x[1], en: x[2], en2: x[3] }));
+  const GUIDE = {
+    pushups2: { title: ['اختبار الضغط', 'Push-up test'], sub: ['قوة وتحمّل الصدر والذراعين', 'Chest and arm strength endurance'], dur: ['دقيقتان', '2 min'], need: ['سجادة', 'A mat'], how: ['أكبر عدد عدات صحيحة من غير توقف.', 'Most correct reps without stopping.'],
+      steps: s3('push', ['وضع البداية', 'كفّان تحت الكتفين والجسم مستقيم', 'Start', 'Hands under shoulders, body straight'], ['النزول', 'انزل حتى يقترب صدرك من الأرض', 'Down', 'Lower until your chest nearly touches'], ['الصعود', 'ادفع حتى تفرد ذراعيك', 'Up', 'Push until your arms are straight']) },
+    situps: { title: ['اختبار البطن (دقيقة)', 'Sit-up test (1 min)'], sub: ['تحمّل عضلات البطن', 'Abdominal endurance'], dur: ['60 ثانية', '60 s'], need: ['سجادة وساعة', 'Mat and timer'], how: ['عدد العدات الكاملة خلال دقيقة واحدة.', 'Full reps in one minute.'],
+      steps: s3('situp', ['وضع البداية', 'ظهرك على الأرض وركبتاك مثنيتان', 'Start', 'Back on the floor, knees bent'], ['الرفع', 'ارفع جذعك نحو ركبتيك', 'Up', 'Lift your trunk to your knees'], ['اللمس', 'المس وانزل بتحكم', 'Touch', 'Touch and lower with control']) },
+    vjump: { title: ['القفز العمودي', 'Vertical jump'], sub: ['القدرة العضلية للرجلين', 'Leg power'], dur: ['5 دقائق', '5 min'], need: ['حائط مدرّج', 'Marked wall'], how: ['الفرق بين ارتفاع يدك واقفًا وأعلى نقطة في القفزة.', 'Jump reach minus standing reach.'],
+      steps: s3('vjump', ['قس وأنت واقف', 'ارفع ذراعك وحدد أعلى نقطة', 'Standing reach', 'Raise your arm and mark the top'], ['انزل بسرعة', 'اثنِ ركبتيك وذراعاك للخلف', 'Dip fast', 'Bend knees, arms back'], ['اقفز', 'المس أعلى نقطة تصل إليها', 'Jump', 'Touch the highest point you can']) },
+    plank: { title: ['اختبار البلانك', 'Plank test'], sub: ['ثبات عضلات الجذع', 'Trunk stability'], dur: ['حتى التعب', 'To fatigue'], need: ['سجادة وساعة', 'Mat and timer'], how: ['الزمن بالثواني حتى ينزل الحوض أو يرتفع.', 'Seconds until the hips drop or rise.'], wide: true,
+      steps: s3('plank', ['اسند على ساعديك', 'الكوع تحت الكتف', 'On your forearms', 'Elbow under shoulder'], ['شدّ جسمك', 'خط مستقيم من الرأس إلى الكعب', 'Brace', 'A straight line head to heel'], ['اثبت', 'تنفّس بهدوء ولا ترفع الحوض', 'Hold', 'Breathe calmly, hips level']) },
+    sitreach: { title: ['الجلوس والمد', 'Sit and reach'], sub: ['مرونة أسفل الظهر وخلف الفخذ', 'Lower back and hamstring flexibility'], dur: ['3 دقائق', '3 min'], need: ['صندوق قياس', 'Sit-and-reach box'], how: ['أبعد مسافة تثبت عندها ثانيتين، من 3 محاولات.', 'Farthest point held for 2 s, best of 3.'],
+      steps: s3('reach', ['وضع البداية', 'اجلس والرجلان مفرودتان', 'Start', 'Sit with straight legs'], ['المد', 'مد يديك للأمام ببطء', 'Reach', 'Reach forward slowly'], ['اثبت', 'ثانيتين عند أبعد نقطة', 'Hold', '2 seconds at the farthest point']) },
+    shuttle: { title: ['جري المكوك 4×10 م', '4×10 m shuttle'], sub: ['السرعة والرشاقة', 'Speed and agility'], dur: ['5 دقائق', '5 min'], need: ['قمعان', 'Two cones'], how: ['أقل زمن من محاولتين لأربع مرات ذهابًا وإيابًا.', 'Best of two tries over four lengths.'],
+      steps: s3('shuttle', ['عند خط البداية', 'استعد خلف القمع', 'At the start', 'Ready behind the cone'], ['اجرِ', 'بأقصى سرعة إلى القمع الآخر', 'Run', 'Flat out to the other cone'], ['المس وارجع', '4 مرات من غير توقف', 'Touch and return', 'Four times without stopping']) }
+  };
+  function guideHtml(t) {
+    const g = GUIDE[t.k];
+    const last = hist().filter((e) => e.k === t.k).slice(-1)[0];
+    const pic = (n) => '<img src="assets/c/' + n + '.webp" alt="" aria-hidden="true">';
+    let h = '<div class="ap-guide"><h2>' + esc(L(g.title[0], g.title[1])) + '</h2><p class="mu">' + esc(L(g.sub[0], g.sub[1])) + '</p>';
+    if (g.wide) h += '<div class="ap-gwide">' + pic(g.steps[0].pic) + '</div>';
+    h += g.steps.map((x, i) => '<div class="ap-gstep' + (g.wide ? ' line' : '') + '">' + (g.wide ? '' : pic(x.pic)) + '<div><b><i>' + (i + 1) + '</i>' + esc(L(x.ar, x.en)) + '</b><span>' + esc(L(x.ar2, x.en2)) + '</span></div></div>').join('');
+    h += '<div class="ap-gstats"><div><b class="hi">' + esc(L(g.dur[0], g.dur[1])) + '</b><span>' + esc(L('المدة', 'Time')) + '</span></div><div><b>' + esc(L(g.need[0], g.need[1])) + '</b><span>' + esc(L('تحتاج', 'You need')) + '</span></div><div><b>' + esc(last ? fmt(last) : '—') + '</b><span>' + esc(L('آخر نتيجة', 'Last result')) + '</span></div></div>';
+    h += '<div class="ap-ghow"><b>' + esc(L('كيف تُحسب', 'How it is scored')) + '</b><span>' + esc(L(g.how[0], g.how[1])) + '</span></div>';
+    h += '<div class="ap-gsound"><span>' + esc(L('الصوت: صافرة البداية والنهاية', 'Sound: start and end beeps')) + '</span><button type="button" id="tt-sound">' + esc(L('جرّب', 'Try')) + '</button></div>';
+    if (t.type === 'val') h += inp('tt-valman', fvUnit(t), '', 120) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-valsave">' + esc(L('سجّل نتيجتك', 'Log your result')) + '</button></div>';
+    else h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="tt-start">' + esc(L('ابدأ المؤقت', 'Start the timer')) + '</button><button type="button" class="ap-btn" id="tt-log">' + esc(L('سجّل نتيجتك', 'Log your result')) + '</button></div>';
+    return h + '<button type="button" class="ap-gback" id="tt-back">' + esc(L('كل الاختبارات', 'All tests')) + '</button></div>';
+  }
   function menuHtml() {
-    let h = '<div class="ap-sec"><b>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</b><span>' + esc(L('اختر اختبارًا وسجّل نتيجتك وقارنها لاحقًا', 'pick a test, log it, compare later')) + '</span></div>';
+    let h = '<div class="ap-sec"><b>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</b><span>' + esc(L('كل اختبار بصورته. اضغط لترى الخطوات.', 'Each test has its picture. Tap to see the steps.')) + '</span></div>';
     h += '<div class="ap-chips">' + TEST_CATS.concat([['custom', 'اختباراتي', 'My tests']]).map((x) => '<button type="button" class="' + (x[0] === UI.cat ? 'on' : '') + '" data-tcat="' + x[0] + '">' + esc(L(x[1], x[2])) + '</button>').join('') + '</div>';
+    h += gridHtml();
     if (UI.cat === 'mil' || UI.cat === 'all') {
       h += '<div class="ap-sec"><b>' + esc(L('بطاريات عسكرية وشرطية', 'Military & police batteries')) + '</b></div>';
       BATTERIES.forEach((b) => {
@@ -284,7 +329,7 @@ export function createTests(c) {
     const t = byK(S.k);
     let h = '';
     if (!t || S.phase === 'menu') h = menuHtml();
-    else if (S.phase === 'ready') h = readyHtml(t);
+    else if (S.phase === 'ready') h = GUIDE[t.k] ? guideHtml(t) : readyHtml(t);
     else if (S.phase === 'run') {
       const stoppable = t.type === 'beep' || t.type === 'yoyo1' || t.type === 'yoyo2' || t.type === 'ift';
       h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div>' + live('<div class="ap-actions" style="justify-content:center">' + (t.type === 'beep' ? '<button type="button" class="ap-btn ghost" id="tt-miss" style="width:100%;min-height:56px;font-size:17px">' + esc(L('فاتني الخط', 'I missed the line')) + '</button><p class="ap-note" id="tt-warn" role="status" style="width:100%"></p>' : '') + (stoppable ? '<button type="button" class="ap-btn" id="tt-stopbeep">' + esc(L('توقفت', 'I stopped')) + '</button>' : (S.mode === 'up' ? '<button type="button" class="ap-btn" id="tt-stopwatch">' + esc(L('أوقف', 'Stop')) + '</button>' : '')) + '<button type="button" class="ap-btn ghost danger" id="tt-cancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div>');
@@ -329,6 +374,8 @@ export function createTests(c) {
       const k = b.dataset.cdel; const l = customs(); const i = l.findIndex((x) => x.k === k);
       if (i >= 0) { l.splice(i, 1); const h = hist(); for (let j = h.length - 1; j >= 0; j--) if (h[j].k === k) h.splice(j, 1); c.persist(); c.draw(); }
     }));
+    const sound = q('#tt-sound'); if (sound) sound.addEventListener('click', () => { try { c.tone(880, 350); } catch (e) { /* بدون صوت */ } });
+    const log = q('#tt-log'); if (log) log.addEventListener('click', () => { stopAll(); S.phase = 'enter'; c.draw(); });
     const back = q('#tt-back'); if (back) back.addEventListener('click', () => { stop(); c.draw(); });
     const cancel = q('#tt-cancel'); if (cancel) cancel.addEventListener('click', () => { stop(); c.draw(); });
     const t = byK(S.k);

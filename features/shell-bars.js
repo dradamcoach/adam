@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { APPBAR_ITEMS } from './lists.js?v=4';
 import { UI_ICONS, ONB_ART, FEMALE_ART, SOURCE_ICONS } from './art.js?v=4';
-import { SCR_ART } from './scr-art.js?v=1';
+import { SCR_ART } from './scr-art.js?v=2';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=1';
 import { daySessions } from './auth-account.js?v=4';
