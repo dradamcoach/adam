@@ -167,7 +167,7 @@ function ensureOverlay() {
   ov.innerHTML = '<div class="ap-head"><button type="button" class="ap-x" id="ap-close" aria-label="' + L('إغلاق', 'Close') + '"></button><b id="ap-title"></b><span class="ap-spacer"></span></div><div class="ap-tabs" id="ap-tabs"></div><div class="ap-body" id="ap-body"></div><div class="ap-toast" id="ap-toast"></div>';
   document.body.appendChild(ov);
   /* في شاشة تفاصيل (تصميم معتمد) السهم يرجع للقايمة بدل ما يقفل ADAM+ */
-  $('#ap-close', ov).addEventListener('click', () => { const back = ov.classList.contains('ap-focus') && ov.querySelector('#ap-body [data-bc-back], #ap-body #tt-back, #ap-body #ap-back'); if (back) back.click(); else close(); });
+  $('#ap-close', ov).addEventListener('click', () => { const back = ov.classList.contains('ap-focus') && ov.querySelector('#ap-body [data-bc-back], #ap-body #tt-back, #ap-body #ap-back, #ap-body #abd-back, #ap-body #apt-back'); if (back) back.click(); else close(); });
   return ov;
 }
 function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || (curTab === 'tools' && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
