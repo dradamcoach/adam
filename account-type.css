@@ -396,3 +396,10 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .store-addr textarea { width: 100%; box-sizing: border-box; margin: 0; }
 #client-store #store-checkout-btn { width: 100%; min-height: 52px; border-radius: 16px; background: #d9fe4e; color: #07090b; font-weight: 800; }
 #store-cart-total.ap-tstats { grid-template-columns: 1fr; }
+
+#provider-subscription-screen > .or { text-align: start; }
+#provider-subscription-screen h2 { text-align: start; }
+.sp.sp-provider .sp-hero, .sp.sp-provider .sp-hero img { height: auto; }
+.sp.sp-provider .sp-hero img { aspect-ratio: 700 / 380; object-fit: cover; object-position: 50% 18%; }
+.sp-provider .sp-row { min-height: 52px; padding-block: 6px; }
+.sp-provider .sp-row img { width: 40px; height: 40px; }

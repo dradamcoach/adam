@@ -678,8 +678,7 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
   const hero = document.createElement('figure');
   hero.className = 'sp-hero';
   const both = variant === 'provider';
-  if (both) hero.classList.add('sp-hero-two');
-  (both ? ['m', 'f'] : [planSex()]).forEach(function (sex) {
+  [planSex()].forEach(function (sex) {
     const pic = document.createElement('img');
     pic.src = 'assets/v6/ph/' + (variant === 'trial' ? 'trial' : 'team') + '-' + sex + '.jpg';
     pic.alt = '';
