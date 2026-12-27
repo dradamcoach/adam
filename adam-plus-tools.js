@@ -343,7 +343,7 @@ export function createTools(c) {
     const st = $('[data-strength]', body); if (st) st.addEventListener('click', () => { const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); document.getElementById('start-session-btn').click(); });
     wireHr(body);
     const find = $('#apt-find', body); if (find) { const run = () => { R.find = find.value; const q = find.value.trim().toLowerCase(); $$('[data-group]', body).forEach((g) => { let n = 0; $$('[data-name]', g).forEach((b) => { const on = !q || b.dataset.name.includes(q); b.hidden = !on; if (on) n++; }); g.hidden = !n; }); }; find.addEventListener('input', run); run(); }
-    const det = $('#apt-detect', body); if (det) det.addEventListener('change', () => { setDetect(det.checked).then((on) => { det.checked = on; }); });
+    const det = $('#apt-detect', body); if (det) det.addEventListener('change', () => { const want = det.checked; setDetect(want).then((on) => { det.checked = on; if (want && !on) c.toast(L('لم يُسمح بقراءة حساس الحركة', 'Motion sensor access was not allowed')); }); });
     const rp = $('#apt-rp', body); if (rp) rp.addEventListener('click', runPause);
     const rf = $('#apt-rf', body); if (rf) rf.addEventListener('click', runFinish);
     $$('[data-rdel]', body).forEach((b) => b.addEventListener('click', () => { p.runs.splice(Number(b.dataset.rdel), 1); c.persist(); c.draw(); }));
