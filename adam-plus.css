@@ -383,14 +383,21 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-gstep span { display: block; font-size: 11.5px; color: #8b9496; margin-top: 3px; }
 .ap-gstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 6px; }
 .ap-gstats > div { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 8px 4px; text-align: center; }
-.ap-gstats b { display: block; font-size: 17px; font-weight: 800; }
+.ap-gstats b { display: block; font-size: 15px; font-weight: 800; line-height: 1.35; }
 .ap-gstats b.hi { color: #d9fe4e; }
 .ap-gstats span { display: block; font-size: 11px; color: #8b9496; }
 .ap-ghow { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 8px 12px; text-align: start; }
 .ap-ghow b { display: block; color: #d9fe4e; font-size: 12px; }
 .ap-ghow span { display: block; font-size: 12px; margin-top: 2px; }
-.ap-gsound { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #d9fe4e; border-radius: 16px; padding: 8px 12px; margin: 10px 0 8px; font-size: 12.5px; font-weight: 700; }
+.ap-gsound { display: flex; align-items: center; gap: 10px; border: 1px solid #d9fe4e; border-radius: 16px; padding: 7px 10px; margin: 10px 0 8px; font-size: 12.5px; }
+.ap-gsound img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
+.ap-gsound > span { flex: 1; min-width: 0; text-align: start; line-height: 1.45; }
+.ap-gsound b { display: block; font-weight: 800; }
+.ap-gsound small { display: block; color: #d9fe4e; font-size: 11px; }
 .ap-gsound button { width: auto; min-height: 0; margin: 0; padding: 7px 22px; border: 0; border-radius: 999px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; font-family: inherit; }
 .ap-guide .ap-actions { display: flex; gap: 8px; }
 .ap-guide .ap-actions .ap-btn { flex: 1; min-height: 50px; }
 .ap-gback { display: block; margin: 8px auto 0; width: auto; background: transparent; border: 0; color: #8b9496; box-shadow: none; font-family: inherit; }
+#adam-plus.ap-focus #ap-tabs { display: none; }
+#adam-plus:has(.ap-tgrid) .ap-chips { flex-wrap: nowrap; overflow-x: auto; }
+.ap-thead h2 { margin-top: 0; }

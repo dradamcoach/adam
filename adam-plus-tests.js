@@ -280,13 +280,16 @@ export function createTests(c) {
     h += g.steps.map((x, i) => '<div class="ap-gstep' + (g.wide ? ' line' : '') + '">' + (g.wide ? '' : pic(x.pic)) + '<div><b><i>' + (i + 1) + '</i>' + esc(L(x.ar, x.en)) + '</b><span>' + esc(L(x.ar2, x.en2)) + '</span></div></div>').join('');
     h += '<div class="ap-gstats"><div><b class="hi">' + esc(L(g.dur[0], g.dur[1])) + '</b><span>' + esc(L('المدة', 'Time')) + '</span></div><div><b>' + esc(L(g.need[0], g.need[1])) + '</b><span>' + esc(L('تحتاج', 'You need')) + '</span></div><div><b>' + esc(last ? fmt(last) : '—') + '</b><span>' + esc(L('آخر نتيجة', 'Last result')) + '</span></div></div>';
     h += '<div class="ap-ghow"><b>' + esc(L('كيف تُحسب', 'How it is scored')) + '</b><span>' + esc(L(g.how[0], g.how[1])) + '</span></div>';
-    h += '<div class="ap-gsound"><span>' + esc(L('الصوت: صافرة البداية والنهاية', 'Sound: start and end beeps')) + '</span><button type="button" id="tt-sound">' + esc(L('جرّب', 'Try')) + '</button></div>';
+    const snd = t.type === 'val' ? [L('الصوت: الاختبار بلا إيقاع', 'Sound: no pacing in this test'), L('جرّب صوت التنبيه قبل البدء', 'Try the alert sound before you start')]
+      : (t.type === 'watch' ? [L('الصوت: صافرة البداية', 'Sound: start beep'), L('التوقيت يبدأ مع المؤقت', 'Timing starts with the timer')]
+        : [L('الصوت: صافرة البداية والنهاية', 'Sound: start and end beeps'), L('عدّ تنازلي 5 ثوانٍ قبل البداية', '5-second countdown before the start')]);
+    h += '<div class="ap-gsound"><img src="assets/v6/tabs/role-coach.webp" alt="" aria-hidden="true"><span><b>' + esc(snd[0]) + '</b><small>' + esc(snd[1]) + '</small></span><button type="button" id="tt-sound">' + esc(L('جرّب', 'Try')) + '</button></div>';
     if (t.type === 'val') h += inp('tt-valman', fvUnit(t), '', 120) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-valsave">' + esc(L('سجّل نتيجتك', 'Log your result')) + '</button></div>';
     else h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="tt-start">' + esc(L('ابدأ المؤقت', 'Start the timer')) + '</button><button type="button" class="ap-btn" id="tt-log">' + esc(L('سجّل نتيجتك', 'Log your result')) + '</button></div>';
     return h + '<button type="button" class="ap-gback" id="tt-back">' + esc(L('كل الاختبارات', 'All tests')) + '</button></div>';
   }
   function menuHtml() {
-    let h = '<div class="ap-sec"><b>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</b><span>' + esc(L('كل اختبار بصورته. اضغط لترى الخطوات.', 'Each test has its picture. Tap to see the steps.')) + '</span></div>';
+    let h = '<div class="ap-guide ap-thead"><h2>' + esc(L('اختبارات اللياقة', 'Fitness tests')) + '</h2><p>' + esc(L('كل اختبار بصورته. اضغط لترى الخطوات.', 'Each test has its picture. Tap to see the steps.')) + '</p></div>';
     h += '<div class="ap-chips">' + TEST_CATS.concat([['custom', 'اختباراتي', 'My tests']]).map((x) => '<button type="button" class="' + (x[0] === UI.cat ? 'on' : '') + '" data-tcat="' + x[0] + '">' + esc(L(x[1], x[2])) + '</button>').join('') + '</div>';
     h += gridHtml();
     if (UI.cat === 'mil' || UI.cat === 'all') {
@@ -340,6 +343,8 @@ export function createTests(c) {
       h += '<div class="ap-sec"><b>' + esc(L(t.ar, t.en)) + '</b></div><div class="ap-card"><p class="ap-p"><b>' + esc(r.line || '') + '</b></p>' + (r.x ? p(L('تقدير VO2max ≈ ', 'Estimated VO2max ≈ ') + r.x + ' ml/kg/min') : '') + (r.rating ? '<p class="ap-p"><b>' + esc(r.rating) + '</b></p>' : '') + (r.more ? p(r.more) : '') + '<div class="ap-actions">' + (r.entry ? '<button type="button" class="ap-btn" id="tt-save">' + esc(L('احفظ النتيجة', 'Save result')) + '</button>' : '') + '<button type="button" class="ap-btn ghost" id="tt-cancel">' + esc(r.entry ? L('لم تُحفظ', 'Discard') : L('رجوع', 'Back')) + '</button></div></div>';
     }
     body.innerHTML = h;
+    const ov = body.closest('#adam-plus');
+    if (ov) ov.classList.toggle('ap-focus', !!(t && S.phase !== 'menu'));
     wire(body);
   }
   function doCalc(t, q) {

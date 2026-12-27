@@ -199,6 +199,7 @@ function go(tab) {
   if (tab !== 'tools') TOOLS_UI.stopTools();
   curTab = tab; sub = {}; lastDrawTab = '';
   const ov = ensureOverlay();
+  ov.classList.remove('ap-focus');
   ov.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   $('#ap-title').textContent = 'ADAM+'; $('#ap-title').style.direction = 'ltr';
   $('#ap-tabs').innerHTML = TABS.map((t) => '<button type="button" data-tab="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + esc(L(t[1], t[2])) + '</button>').join('');
