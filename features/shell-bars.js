@@ -608,7 +608,7 @@ function dressTrainCard(card, day) {
   photo.className = 'home-card-photo';
   photo.alt = '';
   photo.decoding = 'async';
-  photo.src = female ? 'assets/v6/char-f-card.jpg' : 'assets/v6/sp/weightlifting.jpg';
+  photo.src = female ? 'assets/v6/char-f-card.jpg' : 'assets/c/today-hero.webp';
   card.appendChild(photo);
 
   const main = [];
