@@ -1563,8 +1563,8 @@ function tmSteps(t) {
   if (t.kind === 'tabata' || t.kind === 'intervals') {
     const rounds = Math.max(1, Number(t.rounds) || 8), work = Math.max(5, Number(t.work) || 20), rest = Math.max(0, Number(t.rest) || 10);
     for (let r = 1; r <= rounds; r++) {
-      out.push({ kind: 'work', dur: work, name: txt || (t.kind === 'tabata' ? 'Tabata' : L('شغل', 'Work')), label: L('جولة ', 'Round ') + r + '/' + rounds, cue: '' });
-      if (rest > 0 && r < rounds) out.push({ kind: 'rest', dur: rest, name: txt || (t.kind === 'tabata' ? 'Tabata' : L('شغل', 'Work')), label: L('راحة', 'Rest'), cue: '' });
+      out.push({ kind: 'work', dur: work, name: txt || (t.kind === 'tabata' ? 'Tabata' : L('عمل', 'Work')), label: L('جولة ', 'Round ') + r + '/' + rounds, cue: '' });
+      if (rest > 0 && r < rounds) out.push({ kind: 'rest', dur: rest, name: txt || (t.kind === 'tabata' ? 'Tabata' : L('عمل', 'Work')), label: L('راحة', 'Rest'), cue: '' });
     }
   } else if (t.kind === 'emom') {
     const mins = Math.max(1, Number(t.mins) || 10);
@@ -1598,7 +1598,7 @@ function takeGrp() {
   return q ? grpDecode(q) : null;
 }
 function circMy() { plus.circ = plus.circ || { list: [] }; return plus.circ.list; }
-function circInfo(c) { const st = circSteps(c); return c.st.length + L(' محطة · ', ' stations · ') + c.work + L('ث شغل / ', 's work / ') + c.rest + L('ث راحة · ', 's rest · ') + c.rounds + L(' جولات · حوالي ', ' rounds · about ') + Math.max(1, Math.round(totSec(st) / 60)) + L(' د', ' min'); }
+function circInfo(c) { const st = circSteps(c); return c.st.length + L(' محطة · ', ' stations · ') + c.work + L('ث عمل / ', 's work / ') + c.rest + L('ث راحة · ', 's rest · ') + c.rounds + L(' جولات · حوالي ', ' rounds · about ') + Math.max(1, Math.round(totSec(st) / 60)) + L(' د', ' min'); }
 async function startSteps(steps, title, opt) { await loadLib(); try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (e) { /* تجاهل */ } startPlayer(steps, Object.assign({ title: title }, opt || {})); }
 
 function viewCirc(body) {
@@ -1608,11 +1608,11 @@ function viewCirc(body) {
   if (sub.tm) return viewTimerCfg(body);
   const mine = circMy();
   const card = (c) => '<div class="ap-card"><div class="ap-row"><b>' + esc(typeof c.name === 'object' ? nameOf(c.name) : c.name) + '</b></div><small class="mu">' + esc(circInfo(c)) + '</small><div class="ap-actions"><button type="button" class="ap-btn small" data-crun="' + esc(c.id) + '">' + esc(L('ابدأ', 'Start')) + '</button><button type="button" class="ap-btn small ghost" data-cedit="' + esc(c.id) + '">' + esc(c.pre ? L('انسخ وعدّل', 'Copy and edit') : L('عدّل', 'Edit')) + '</button><button type="button" class="ap-btn small ghost" data-cshare="' + esc(c.id) + '">' + esc(L('أرسل إلى المجموعة', 'Send to group')) + '</button></div></div>';
-  let h = '<div class="ap-art" data-art="stopwatch"></div><div class="ap-sec"><b>' + esc(L('تمرين محطات', 'Station / circuit training')) + '</b><span>' + esc(L('كل محطة بوقت شغل وراحة', 'timed work and rest per station')) + '</span></div>';
+  let h = '<div class="ap-art" data-art="stopwatch"></div><div class="ap-sec"><b>' + esc(L('تمرين محطات', 'Station / circuit training')) + '</b><span>' + esc(L('كل محطة بوقت عمل وراحة', 'timed work and rest per station')) + '</span></div>';
   h += mine.map(card).join('') + CIRC_PRE.map(card).join('');
   h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-cnew">' + esc(L('+ أنشئ محطات جديدة', '+ Build new stations')) + '</button></div>';
   h += '<div class="ap-sec"><b>' + esc(L('تايمرات الجروب والكروس فيت', 'Group and CrossFit timers')) + '</b><span>' + esc(L('شاشة كبيرة تتشاف من بعيد', 'big screen, readable from afar')) + '</span></div><div class="ap-grid2">';
-  [['tabata', 'Tabata', L('20 شغل / 10 راحة × 8', '20 on / 10 off × 8')], ['emom', 'EMOM', L('كل دقيقة تمرين', 'every minute on the minute')], ['amrap', 'AMRAP', L('أكبر عدد جولات في وقت', 'max rounds in time')], ['fortime', 'For Time', L('أسرع وقت للتمرين', 'fastest time')], ['intervals', L('فترات مخصصة', 'Custom intervals'), L('شغل وراحة وجولات', 'work, rest, rounds')]].forEach((t) => { h += '<button type="button" class="ap-card ap-tmb" data-tm="' + t[0] + '"><b>' + esc(t[1]) + '</b><small class="mu">' + esc(t[2]) + '</small></button>'; });
+  [['tabata', 'Tabata', L('20 عمل / 10 راحة × 8', '20 on / 10 off × 8')], ['emom', 'EMOM', L('كل دقيقة تمرين', 'every minute on the minute')], ['amrap', 'AMRAP', L('أكبر عدد جولات في وقت', 'max rounds in time')], ['fortime', 'For Time', L('أسرع وقت للتمرين', 'fastest time')], ['intervals', L('فترات مخصصة', 'Custom intervals'), L('شغل وراحة وجولات', 'work, rest, rounds')]].forEach((t) => { h += '<button type="button" class="ap-card ap-tmb" data-tm="' + t[0] + '"><b>' + esc(t[1]) + '</b><small class="mu">' + esc(t[2]) + '</small></button>'; });
   h += '</div>';
   h += '<div class="ap-sec"><b>' + esc(L('دليل المصطلحات للمبتدئين', 'Beginner glossary')) + '</b><span>' + esc(L('اضغط على أي مصطلح لا تعرفه لترى شرحه', 'tap any term to read it')) + '</span></div>';
   ['circuit', 'tabata', 'emom', 'amrap', 'fortime', 'chipper', 'hyrox', 'intervals', 'group'].forEach((gk) => { h += guideHtml(gk, false); });
@@ -1632,7 +1632,7 @@ function viewCircEdit(body) {
   const c = sub.cedit; const n = c.st.length;
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-card ap-form">';
   h += '<label>' + esc(L('اسم التمرين', 'Workout name')) + '<input id="ce-name" type="text" maxlength="50" value="' + esc(c.name) + '"></label>';
-  h += '<div class="ap-three"><label>' + esc(L('شغل (ث)', 'Work (s)')) + '<input id="ce-work" type="number" min="5" max="600" value="' + c.work + '"></label><label>' + esc(L('راحة (ث)', 'Rest (s)')) + '<input id="ce-rest" type="number" min="0" max="300" value="' + c.rest + '"></label><label>' + esc(L('جولات', 'Rounds')) + '<input id="ce-rounds" type="number" min="1" max="20" value="' + c.rounds + '"></label></div>';
+  h += '<div class="ap-three"><label>' + esc(L('عمل (ث)', 'Work (s)')) + '<input id="ce-work" type="number" min="5" max="600" value="' + c.work + '"></label><label>' + esc(L('راحة (ث)', 'Rest (s)')) + '<input id="ce-rest" type="number" min="0" max="300" value="' + c.rest + '"></label><label>' + esc(L('جولات', 'Rounds')) + '<input id="ce-rounds" type="number" min="1" max="20" value="' + c.rounds + '"></label></div>';
   h += '<label>' + esc(L('راحة بين الجولات (ث)', 'Rest between rounds (s)')) + '<input id="ce-rrest" type="number" min="0" max="600" value="' + c.rrest + '"></label></div>';
   h += '<div class="ap-sec"><b>' + esc(L('المحطات', 'Stations')) + '</b><span>' + n + '</span></div><div class="ap-card">';
   if (!n) h += '<div class="ap-note" style="margin:0">' + esc(L('أضف أول محطة من الأسفل.', 'Add your first station below.')) + '</div>';
@@ -1680,7 +1680,7 @@ function viewTimerCfg(body) {
   const nm = { tabata: 'Tabata', emom: 'EMOM', amrap: 'AMRAP', fortime: 'For Time', intervals: L('فترات مخصصة', 'Custom intervals') }[k];
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(nm) + '</b></div>' + guideHtml(k, !sub.tmSeen) + '<div class="ap-card ap-form">';
   sub.tmSeen = true;
-  if (k === 'tabata' || k === 'intervals') h += '<div class="ap-three"><label>' + esc(L('شغل (ث)', 'Work (s)')) + '<input id="tm-work" type="number" min="5" max="600" value="' + t.work + '"></label><label>' + esc(L('راحة (ث)', 'Rest (s)')) + '<input id="tm-rest" type="number" min="0" max="300" value="' + t.rest + '"></label><label>' + esc(L('جولات', 'Rounds')) + '<input id="tm-rounds" type="number" min="1" max="60" value="' + t.rounds + '"></label></div>';
+  if (k === 'tabata' || k === 'intervals') h += '<div class="ap-three"><label>' + esc(L('عمل (ث)', 'Work (s)')) + '<input id="tm-work" type="number" min="5" max="600" value="' + t.work + '"></label><label>' + esc(L('راحة (ث)', 'Rest (s)')) + '<input id="tm-rest" type="number" min="0" max="300" value="' + t.rest + '"></label><label>' + esc(L('جولات', 'Rounds')) + '<input id="tm-rounds" type="number" min="1" max="60" value="' + t.rounds + '"></label></div>';
   if (k === 'emom' || k === 'amrap') h += '<label>' + esc(L('المدة (دقيقة)', 'Duration (min)')) + '<input id="tm-mins" type="number" min="1" max="90" value="' + t.mins + '"></label>';
   if (k === 'fortime') h += '<label>' + esc(L('الحد الأقصى بالدقائق (0 = بدون)', 'Time cap in minutes (0 = none)')) + '<input id="tm-mins" type="number" min="0" max="90" value="' + t.mins + '"></label>';
   h += '<label>' + esc(k === 'tabata' || k === 'intervals' ? L('اسم التمرين (اختياري)', 'Movement name (optional)') : L('التمرين / الـ WOD (اختياري)', 'Workout / WOD (optional)')) + '<textarea id="tm-text" rows="3" maxlength="200">' + esc(t.text) + '</textarea></label>';
