@@ -110,6 +110,7 @@ function paintRestTimer() {
   const label = box.querySelector('.fr-time');
   const bar = box.querySelector('.fr-bar i');
   if (label) label.textContent = fmtClock(restTimer.left);
+  paintRestHeart(box);
   if (bar) bar.style.width = Math.round(100 * restTimer.left / Math.max(1, restTimer.total)) + '%';
 }
 
@@ -157,7 +158,32 @@ function buildRestBox(box) {
   skip.textContent = t('rest_skip');
   skip.addEventListener('click', stopRestTimer);
   row.append(plus, skip);
-  box.append(top, bar, row);
+  const heartLine = document.createElement('div');
+  heartLine.className = 'fr-heart hidden';
+  box.append(top, heartLine, bar, row);
+}
+
+/* قلبك يقرر الراحة: تظهر فقط والساعة متصلة، ولا تُنهي المؤقت من نفسها */
+function paintRestHeart(box) {
+  const line = box.querySelector('.fr-heart');
+  const watch = window.adamWatch;
+  const bpm = watch ? watch.bpm() : 0;
+  if (!line) return;
+  line.classList.toggle('hidden', !bpm);
+  if (!bpm) return;
+  const target = watch.restTarget();
+  if (bpm > restTimer.peak) restTimer.peak = bpm;
+  /* لا تُعلن الجاهزية قبل 15 ثانية ولا قبل أن يكون النبض قد ارتفع فوق الهدف */
+  const ready = bpm <= target && restTimer.peak > target && restTimer.total - restTimer.left >= 15;
+  if (ready && !restTimer.ready) {
+    restTimer.ready = true;
+    sayCue(watch.text('قلبك جاهز', 'Your heart is ready'), true);
+    try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) { /* تجاهل */ }
+  }
+  line.classList.toggle('is-ready', !!restTimer.ready && bpm <= target);
+  line.innerHTML = '<b>' + bpm + '</b><span>' + (restTimer.ready && bpm <= target
+    ? watch.text('قلبك جاهز للمجموعة التالية', 'Your heart is ready for the next set')
+    : watch.text('ننتظر أن يهبط النبض إلى ' + target, 'Waiting for your heart rate to drop to ' + target)) + '</span>';
 }
 
 export function startRestTimer(exercise, setsLeft) {
@@ -167,7 +193,7 @@ export function startRestTimer(exercise, setsLeft) {
   const sec = parseRestSeconds(exercise && exercise.rest) || REST_DEFAULT_SEC;
   /* الوقت يُحسب من ساعة الجهاز (endAt) لا بعدّ الثواني، لأن المتصفح يبطّئ
      العدّاد عندما تُغلق الشاشة أو يذهب التطبيق إلى الخلفية */
-  restTimer = { total: sec, left: sec, endAt: Date.now() + sec * 1000, interval: 0, said10: sec <= 12 };
+  restTimer = { total: sec, left: sec, endAt: Date.now() + sec * 1000, interval: 0, said10: sec <= 12, peak: 0, ready: false };
   buildRestBox(box);
   box.classList.remove('hidden');
   paintRestTimer();

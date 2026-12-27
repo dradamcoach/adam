@@ -1,0 +1,35 @@
+.ws-sheet{position:fixed;inset:0;z-index:10050;overflow-y:auto;background:#060709;color:#f3f5f4;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 30px);display:flex;flex-direction:column;gap:10px}
+.ws-sheet>*{flex:none;width:100%;max-width:520px;margin-inline:auto}
+.ws-top{display:flex;align-items:center;gap:12px}.ws-top h2{margin:0;font-size:20px}
+.ws-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:none;color:inherit;font-size:16px;cursor:pointer}
+.ws-now{display:flex;align-items:center;justify-content:center;gap:16px}.ws-now>b{font-size:56px;color:#D9FE4E;line-height:1.1}.ws-now div{display:flex;flex-direction:column}.ws-now small{display:flex;align-items:center;gap:5px;color:#8b9592}.ws-now svg{width:14px;height:14px}
+.z1{--zc:#74c0fc}.z2{--zc:#63e6be}.z3{--zc:#D9FE4E}.z4{--zc:#ffa94d}.z5{--zc:#ff6b6b}
+.ws-zone{background:#0b0d0e;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:9px 12px;margin-bottom:8px;text-align:start}.ws-zone.is-on{border-color:var(--zc)}
+.ws-zh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.ws-zh i{font-style:normal;width:24px;height:24px;border-radius:8px;background:var(--zc);color:#04130a;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.ws-zh span{font-size:12px;color:#8b9592}.ws-zh em{margin-inline-start:auto;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.ws-zone small{color:#8b9592;font-size:12px}
+.ws-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:5px}.ws-bar i{display:block;height:100%;border-radius:99px;background:var(--zc,#D9FE4E)}
+.ws-note{color:#8b9592;font-size:12px;text-align:center;line-height:1.8;margin:4px auto}
+.ws-points{text-align:center}.ws-points b{display:block;font-size:64px;line-height:1.1;color:#D9FE4E}.ws-points small{color:#8b9592}
+.ws-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ws-kpi div{background:#0b0d0e;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 4px;text-align:center}.ws-kpi b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.ws-kpi small{color:#8b9592;font-size:11.5px}
+.ws-card{background:#0b0d0e;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 12px}
+.ws-line{display:block;width:100%;height:120px;direction:ltr}.ws-line polyline{fill:none;stroke:#D9FE4E;stroke-width:2;vector-effect:non-scaling-stroke}.ws-line line{stroke:rgba(255,255,255,.18);stroke-dasharray:3 3}
+.ws-zrow{display:grid;grid-template-columns:74px 1fr 48px;align-items:center;gap:8px;font-size:12px;color:#8b9592;padding:2px 0}.ws-zrow .ws-bar{margin:0}.ws-zrow em{font-style:normal;color:#f3f5f4;text-align:end;font-variant-numeric:tabular-nums}
+.ws-ex{display:flex;align-items:center;gap:10px}.ws-ex div{display:flex;flex-direction:column;text-align:start}.ws-ex small{color:#8b9592;font-size:12px}.ws-ex em{margin-inline-start:auto;font-style:normal;font-size:24px;font-weight:800;color:#D9FE4E}
+.fr-heart{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0;padding:8px;border-radius:14px;border:1px solid rgba(255,255,255,.1)}.fr-heart.hidden{display:none}.fr-heart b{font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.fr-heart span{font-size:13px;color:#8b9592}
+.fr-heart.is-ready{border-color:#D9FE4E;background:rgba(217,254,78,.1)}.fr-heart.is-ready b,.fr-heart.is-ready span{color:#D9FE4E}
+.fw-more{margin-top:8px}
+
+/* النشاط الخارجي: الجري والمشي والدراجة */
+.wr-acts{display:flex;flex-direction:column;gap:10px}
+.wr-act{display:flex;align-items:center;gap:12px;text-align:start;background:#0b0d0e;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:8px;color:#f3f5f4;font:inherit;cursor:pointer}
+.wr-act img{width:92px;height:92px;border-radius:12px;object-fit:cover}.wr-act span{display:flex;flex-direction:column;gap:2px}.wr-act b{font-size:18px}.wr-act small{color:#8b9592;font-size:12px}
+.wr-big{text-align:center}.wr-big small{color:#8b9592;font-size:12.5px}.wr-big b{display:block;font-size:68px;line-height:1.15;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.wr-hr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:10px 0;background:#0b0d0e;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:8px 14px;color:#f3f5f4;font:inherit;cursor:pointer;text-align:start}
+.wr-hr b{font-size:40px;line-height:1.1;color:var(--zc,#D9FE4E)}.wr-hr small{display:block;color:#8b9592;font-size:12px}
+.wr-splits{width:100%;border-collapse:collapse;font-size:13px}.wr-splits th{color:#8b9592;font-size:11px;font-weight:600;text-align:start}.wr-splits td,.wr-splits th{padding:3px 6px}.wr-splits .ws-bar{margin:0}.wr-splits td:nth-child(3){width:45%}
+.ws-ask{position:fixed;inset-inline:12px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:10040;max-width:500px;margin-inline:auto;background:#0b0d0e;border:1px solid #D9FE4E;border-radius:18px;padding:12px 14px;color:#f3f5f4;text-align:center}
+.ws-ask div{display:flex;gap:8px;margin-top:10px}.ws-ask button{flex:1;width:auto;margin:0;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}.ws-ask .ws-yes{background:#D9FE4E;color:#04130a;border-color:#D9FE4E}
+.wr-all{display:flex;flex-direction:column;gap:6px}.wr-all h4{margin:8px 0 0;color:#8b9592;font-size:12.5px;font-weight:600}.wr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wr-chips button{width:auto;margin:0;padding:8px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:#0b0d0e;color:#f3f5f4;font:inherit;font-size:13px;cursor:pointer}
+.wr-find{width:100%;box-sizing:border-box}
+.wr-detect{display:flex;align-items:flex-start;gap:10px;margin:10px 0;text-align:start;font-size:13px}.wr-detect input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#D9FE4E}.wr-detect small{display:block;color:#8b9592;font-size:12px}

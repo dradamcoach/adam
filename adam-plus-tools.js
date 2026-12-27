@@ -1,4 +1,6 @@
 import { greenHex } from './features/green.js?v=1';
+import { SPORTS, SPORT_GROUPS } from './sports.js';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=1';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
@@ -29,7 +31,7 @@ export function createTools(c) {
   const TOOLS = [
     ['plate', L('حاسبة الأطباق', 'Plate calculator'), L('عدد الأقراص على كل جانب من البار', 'which plates go on each side')],
     ['lift', L('سجل الأوزان والأرقام القياسية', 'Lift log and PRs'), L('رقم قياسي، اقتراح الوزن القادم، مجموعات الأسبوع', 'PR alerts, next-weight hint, weekly sets')],
-    ['run', L('تتبع الجري GPS', 'GPS run tracker'), L('مسافة، بيس، كل كيلو، وحاسبة سباق', 'distance, pace, splits, race predictor')],
+    ['run', L('الجري والمشي والدراجة', 'Run, walk, cycle'), L('مسافة ووتيرة ومسار ونبض ومناطق', 'distance, pace, route, heart rate, zones')],
     ['video', L('تحليل الفيديو', 'Video analysis'), L('بطيء، إطار بإطار، خطوط وزوايا، مقارنة', 'slow motion, frame step, lines, angles, compare')],
     ['board', L('لوحة التكتيك', 'Tactics board'), L('ملعب ولاعبين وأسهم، وتحفظ وتصدّر صورة', 'pitch, players, arrows; save and export')]
   ];
@@ -145,7 +147,31 @@ export function createTools(c) {
   }
 
   /* ================================================================ GPS run tracker */
-  const R = { st: 'idle', t0: 0, acc: 0, pts: [], dist: 0, splits: [], lastSplitAt: 0, nextKm: 1, watch: null, tick: null, err: '', recent: [] };
+  const R = { st: 'idle', t0: 0, acc: 0, pts: [], dist: 0, splits: [], lastSplitAt: 0, nextKm: 1, watch: null, tick: null, err: '', recent: [], rounds: 0, find: '', kind: 'run', hr: null, splitHr: { sum: 0, n: 0 }, sph: [], done: null };
+  /* أنواع النشاط الخارجي. max = أقصى سرعة معقولة (م/ث) لتجاهل قفزات GPS */
+  const ACTS = {
+    run: { gps: true, ar: 'الجري', en: 'Run', subAr: 'وتيرة · مسافة · مسار · تقسيمات · نبض', subEn: 'pace · distance · route · splits · heart rate', img: 'ad-sp-marathon.jpg', max: 12 },
+    walk: { gps: true, ar: 'المشي', en: 'Walk', subAr: 'مسافة · زمن · مسار · نبض', subEn: 'distance · time · route · heart rate', img: 'ad-sp-walking.jpg', max: 12 },
+    bike: { gps: true, ar: 'ركوب الدراجة', en: 'Cycling', subAr: 'سرعة · مسافة · مسار · نبض', subEn: 'speed · distance · route · heart rate', img: 'ad-act-cycling.jpg', max: 25 }
+  };
+  /* كل رياضة في الكتالوج: التي تُمارس في الخارج بالمسافة تأخذ GPS، والباقي زمن ونبض */
+  const GPS_AS = { running: 'run', trail_running: 'run', marathon: 'run', walking: 'walk', cycling: 'bike' };
+  const sportOf = (k) => SPORTS.find((x) => x.id === k);
+  const actOf = (k) => {
+    if (ACTS[k]) return ACTS[k];
+    const sp = sportOf(k);
+    return sp ? { ar: sp.ar, en: sp.en, gps: false, rounds: sp.metric === 'rounds' } : ACTS.run;
+  };
+  const kindOf = (id) => GPS_AS[id] || id;
+  const watch = () => window.adamWatch;
+  const newHr = () => ({ sum: 0, n: 0, max: 0, kcal: 0, z: [0, 0, 0, 0, 0] });
+  const setOutdoor = () => { if (watch()) watch().outdoor = R.st !== 'idle'; };
+  window.addEventListener('adam:hr', (e) => {
+    if (R.st !== 'run' || !R.hr) return;
+    const d = e.detail;
+    R.hr.sum += d.hr; R.hr.n += 1; R.hr.max = Math.max(R.hr.max, d.hr); R.hr.kcal += d.kcalPerMin * d.dt / 60; R.hr.z[d.zone - 1] += d.dt;
+    R.splitHr.sum += d.hr; R.splitHr.n += 1;
+  });
   const hav = (a, b) => {
     const R0 = 6371000, rad = Math.PI / 180, dLa = (b.lat - a.lat) * rad, dLo = (b.lon - a.lon) * rad;
     const x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
@@ -162,38 +188,81 @@ export function createTools(c) {
     if (last) {
       const d = hav(last, pt), dt = (pt.t - last.t) / 1000;
       if (d < 4) return;
-      if (dt > 0 && d / dt > 12) return;
+      if (dt > 0 && d / dt > actOf(R.kind).max) return;
       R.dist += d;
     }
     R.pts.push(pt);
     while (R.dist / 1000 >= R.nextKm) {
       const now = runSec(); const sp = now - R.lastSplitAt; R.lastSplitAt = now;
       R.splits.push(sp);
-      try { c.speak(L('كيلو ' + R.nextKm + '، بيس ' + mmss(sp), 'Kilometre ' + R.nextKm + ', pace ' + mmss(sp))); } catch (e) { /* ignore */ }
+      R.sph.push(R.splitHr.n ? Math.round(R.splitHr.sum / R.splitHr.n) : 0);
+      R.splitHr = { sum: 0, n: 0 };
+      try { c.speak(L('الكيلومتر ' + R.nextKm + '، الوتيرة ' + mmss(sp), 'Kilometre ' + R.nextKm + ', pace ' + mmss(sp))); } catch (e) { /* ignore */ }
       R.nextKm++;
     }
   }
-  function onErr(e) { R.err = e && e.code === 1 ? L('لازم تسمح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; stopWatch(); lock.off(); c.draw(); }
+  function onErr(e) { R.err = e && e.code === 1 ? L('يجب السماح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; setOutdoor(); stopWatch(); lock.off(); c.draw(); }
   function stopWatch() { if (R.watch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(R.watch); } catch (e) { /* ignore */ } } R.watch = null; clearInterval(R.tick); R.tick = null; }
   function runStart() {
-    if (!navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
-    R.err = ''; R.st = 'run'; R.t0 = Date.now(); R.acc = 0; R.pts = []; R.dist = 0; R.splits = []; R.lastSplitAt = 0; R.nextKm = 1;
-    R.watch = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
+    const gps = actOf(R.kind).gps;
+    if (gps && !navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
+    R.err = ''; R.st = 'run'; R.t0 = Date.now(); R.acc = 0; R.pts = []; R.dist = 0; R.splits = []; R.lastSplitAt = 0; R.nextKm = 1; R.hr = newHr(); R.splitHr = { sum: 0, n: 0 }; R.sph = []; R.done = null; R.rounds = 0;
+    setOutdoor();
+    if (gps) R.watch = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
     lock.on(); R.tick = setInterval(runPaint, 1000); c.draw();
   }
   function runPause() { if (R.st === 'run') { R.acc += Date.now() - R.t0; R.st = 'pause'; } else if (R.st === 'pause') { R.t0 = Date.now(); R.st = 'run'; } c.draw(); }
   function runFinish() {
-    const sec = runSec(), km = R.dist / 1000; const pts = R.pts;
-    stopWatch(); lock.off(); R.st = 'idle';
-    if (km >= 0.05) {
+    const sec = runSec(), km = R.dist / 1000; const pts = R.pts, hr = R.hr;
+    stopWatch(); lock.off(); R.st = 'idle'; setOutdoor();
+    /* بلا مسافة لا نحفظ إلا إذا وُجد نبض لدقيقة على الأقل (جري في المكان مثلًا) */
+    if (km >= 0.05 || (sec >= 60 && (!actOf(R.kind).gps || (hr && hr.n)))) {
       const step = Math.max(1, Math.ceil(pts.length / 120)); const route = [];
       for (let i = 0; i < pts.length; i += step) route.push([Math.round(pts[i].lat * 1e5) / 1e5, Math.round(pts[i].lon * 1e5) / 1e5]);
+      const item = { d: c.stamp(), k: R.kind, km: Math.round(km * 100) / 100, sec: Math.round(sec), sp: R.splits.map((x) => Math.round(x)), rt: route };
+      if (hr && hr.n) { item.hr = { avg: Math.round(hr.sum / hr.n), max: hr.max, kcal: Math.round(hr.kcal), z: hr.z.map(Math.round) }; item.sph = R.sph.slice(); }
       const p = P(); p.runs = Array.isArray(p.runs) ? p.runs : [];
-      p.runs.unshift({ d: c.stamp(), km: Math.round(km * 100) / 100, sec: Math.round(sec), sp: R.splits.map((x) => Math.round(x)), rt: route });
+      p.runs.unshift(item);
       p.runs = p.runs.slice(0, 30); p.runs.forEach((x, i) => { if (i >= 10) delete x.rt; });
-      c.persist(); c.toast(L('اتسجل الجري', 'Run saved'));
-    } else c.toast(L('المسافة قصيرة قوي، متسجلتش', 'Too short, not saved'));
-    c.draw();
+      if (actOf(R.kind).rounds && R.rounds) item.rounds = R.rounds;
+      R.done = item;
+      c.persist(); c.toast(L('حُفظ النشاط', 'Activity saved'));
+    } else c.toast(L('النشاط قصير جدًا، لم يُحفظ', 'Too short, not saved'));
+    c.draw(); toTop();
+  }
+  /* الشاشة الجديدة تبدأ من أعلاها */
+  const toTop = () => { const e = $('#adam-plus .ap-sec'); if (e) e.scrollIntoView({ block: 'center' }); };
+  const kpi = (list) => '<div class="apt-kpi">' + list.map((x) => '<div><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></div>').join('') + '</div>';
+  const speedOf = (sec, km) => (sec > 0 ? (km / (sec / 3600)).toFixed(1) : '0.0');
+  const avgKpi = (k, sec, km) => (k === 'bike' ? [speedOf(sec, km), L('متوسط السرعة', 'Avg speed')] : [pstr(paceOf(sec, km)), L('متوسط الوتيرة', 'Avg pace')]);
+  /* ملخص النشاط: المسار ثم الأرقام ثم تقسيمات الكيلومترات والمناطق */
+  function summaryHtml(x) {
+    const k = x.k || 'run', a = actOf(k);
+    let h = '<div class="ap-sec"><b>' + esc(L('ملخص ' + a.ar, a.en + ' summary')) + '</b><span class="mu">' + esc(x.d) + '</span></div>';
+    if (x.rt && x.rt.length > 1) h += routeSvg(x.rt, 320, 180) + '<p class="ap-p mu" style="text-align:center">' + esc(L('رسم المسار من نقاط GPS، بلا خريطة شوارع', 'Route drawn from GPS points, no street map')) + '</p>';
+    if (a.gps) h += kpi([[x.km.toFixed(2), L('كم', 'km')], avgKpi(k, x.sec, x.km), [mmss(x.sec), L('الزمن', 'Time')]]);
+    else h += kpi([[mmss(x.sec), L('الزمن', 'Time')]].concat(x.rounds ? [[x.rounds, L('الجولات', 'Rounds')]] : []));
+    if (x.hr) h += kpi([[x.hr.avg, L('متوسط النبض', 'Avg HR')], [x.hr.max, L('أعلى نبض', 'Max HR')], [x.hr.kcal, L('سعرة تقديرية', 'Est. kcal')]]);
+    if (x.sp && x.sp.length) {
+      const best = Math.min.apply(null, x.sp);
+      h += '<div class="ap-card"><b>' + esc(L('تقسيمات الكيلومترات', 'Kilometre splits')) + '</b><table class="wr-splits"><tr><th>' + esc(L('كم', 'km')) + '</th><th>' + esc(k === 'bike' ? L('الزمن', 'Time') : L('الوتيرة', 'Pace')) + '</th><th></th><th>' + esc(L('النبض', 'HR')) + '</th></tr>' +
+        x.sp.map((v, i) => '<tr><td>' + (i + 1) + '</td><td>' + mmss(v) + '</td><td><div class="ws-bar"><i style="width:' + Math.round(100 * best / Math.max(1, v)) + '%"></i></div></td><td>' + ((x.sph || [])[i] || '--') + '</td></tr>').join('') + '</table></div>';
+    }
+    if (x.hr && watch()) h += '<div class="ap-card"><b>' + esc(L('الوقت في المناطق', 'Time in zones')) + '</b>' + watch().zonesHtml(x.hr.z, 0, watch().maxHr()) + '</div>';
+    return h;
+  }
+  /* صف النبض في الشاشة الحية: يفتح المناطق، أو يوصّل الساعة */
+  function hrRow() {
+    const w = watch();
+    if (!w || !navigator.bluetooth) return '';
+    const bpm = w.bpm();
+    if (!w.connected()) return '<button type="button" class="wr-hr" data-wcon><span><b>--</b><small>' + esc(L('الساعة غير متصلة', 'Watch not connected')) + '</small></span><span>' + esc(L('وصّل الساعة', 'Connect watch')) + '</span></button>';
+    const z = bpm ? w.zoneOf(bpm) : 0;
+    return '<button type="button" class="wr-hr z' + z + '" data-wzones><span><b>' + (bpm || '--') + '</b><small>' + esc(L('نبضة/دقيقة', 'BPM')) + '</small></span><span>' + (z ? esc(L('المنطقة ', 'Zone ') + z) : '') + '<small>' + esc(L('اضغط لعرض المناطق', 'Tap for zones')) + '</small></span></button>';
+  }
+  function wireHr(root) {
+    const con = $('[data-wcon]', root); if (con) con.addEventListener('click', () => { Promise.resolve(watch().connect()).then(() => c.draw()); });
+    const zs = $('[data-wzones]', root); if (zs) zs.addEventListener('click', () => watch().openZones(R.hr ? R.hr.z : null));
   }
   function routeSvg(route, w, h) {
     if (!route || route.length < 2) return '';
@@ -210,36 +279,79 @@ export function createTools(c) {
     const sec = runSec(), km = R.dist / 1000;
     let cur = 0; const n = R.pts.length;
     if (n > 3) { let j = n - 1; while (j > 0 && (R.pts[n - 1].t - R.pts[j].t) < 30000) j--; const dd = hav(R.pts[j], R.pts[n - 1]), tt = (R.pts[n - 1].t - R.pts[j].t) / 1000; if (dd > 10 && tt > 5) cur = tt / (dd / 1000); }
-    o.innerHTML = '<div class="apt-kpi"><div><b>' + km.toFixed(2) + '</b><small>km</small></div><div><b>' + mmss(sec) + '</b><small>' + esc(L('الوقت', 'Time')) + '</small></div><div><b>' + pstr(paceOf(sec, km)) + '</b><small>' + esc(L('بيس متوسط /كم', 'Avg pace /km')) + '</small></div></div>' + (cur ? '<p class="ap-p mu" style="text-align:center">' + esc(L('الإيقاع الآن: ', 'Current pace: ') + pstr(cur) + ' /km') + '</p>' : '') + (R.splits.length ? '<div class="ap-card">' + R.splits.map((x, i) => '<div class="ap-food"><span>' + esc(L('كيلو ', 'Km ')) + (i + 1) + '</span><em>' + mmss(x) + '</em></div>').join('') + '</div>' : '') + (R.pts.length > 1 ? routeSvg(R.pts.map((q) => [q.lat, q.lon]), 320, 200) : '');
+    if (!actOf(R.kind).gps) {
+      o.innerHTML = '<div class="wr-big"><small>' + esc(L('الزمن', 'Time')) + '</small><b>' + mmss(sec) + '</b></div>' + hrRow() +
+        (R.hr && R.hr.n ? kpi([[Math.round(R.hr.sum / R.hr.n), L('متوسط النبض', 'Avg HR')], [R.hr.max, L('أعلى نبض', 'Max HR')], [Math.round(R.hr.kcal), L('سعرة تقديرية', 'Est. kcal')]]) : '') +
+        (actOf(R.kind).rounds ? '<div class="ap-actions"><button type="button" class="ap-btn ghost" data-round>' + esc(L('جولة جديدة', 'New round') + ' · ' + R.rounds) + '</button></div>' : '');
+      const rb = $('[data-round]', o); if (rb) rb.addEventListener('click', () => { R.rounds += 1; runPaint(); });
+      wireHr(o);
+      return;
+    }
+    const bike = R.kind === 'bike';
+    const big = bike ? (cur ? (3600 / cur).toFixed(1) : '0.0') : (cur ? pstr(cur) : '--:--');
+    const last = R.splits.length - 1;
+    o.innerHTML = '<div class="wr-big"><small>' + esc(bike ? L('السرعة الآن (كم/س)', 'Speed now (km/h)') : L('الوتيرة الآن (دقيقة/كم)', 'Pace now (min/km)')) + '</small><b>' + big + '</b></div>' +
+      kpi([[km.toFixed(2), L('كم', 'km')], avgKpi(R.kind, sec, km), [mmss(sec), L('الزمن', 'Time')]]) + hrRow() +
+      (R.pts.length > 1 ? routeSvg(R.pts.map((q) => [q.lat, q.lon]), 320, 160) : '<p class="ap-p mu" style="text-align:center">' + esc(L('في انتظار إشارة GPS…', 'Waiting for GPS…')) + '</p>') +
+      (last >= 0 ? '<div class="ap-card"><div class="ap-food"><span>' + esc(L('الكيلومتر ', 'Km ') + (last + 1)) + '</span><em>' + mmss(R.splits[last]) + (R.sph[last] ? ' · ' + R.sph[last] + esc(L(' نبضة', ' bpm')) : '') + '</em></div></div>' : '');
+    wireHr(o);
   }
   /* race predictor (Riegel: T2 = T1 x (D2/D1)^1.06) and pace table */
   const RACES = [[1, '1K'], [3, '3K'], [5, '5K'], [10, '10K'], [21.0975, 'Half'], [42.195, 'Marathon']];
   function viewRun(body) {
     const p = P(); p.runs = Array.isArray(p.runs) ? p.runs : [];
-    let h = back() + (R.st === 'idle' ? '<div class="ap-art" data-art="shoe"></div>' : '') + '<div class="ap-sec"><b>' + esc(L('تتبع الجري GPS', 'GPS run tracker')) + '</b></div><div class="ap-card">';
+    css();
+    if (R.done && R.st === 'idle') {
+      body.innerHTML = summaryHtml(R.done) + '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-done">' + esc(L('تم', 'Done')) + '</button></div>';
+      $('#apt-done', body).addEventListener('click', () => { R.done = null; c.draw(); });
+      return;
+    }
+    let h = back();
     if (R.err) h += '<div class="ap-note" style="color:#e5484d">' + esc(R.err) + '</div>';
     if (R.st === 'idle') {
-      h += '<p class="ap-p">' + esc(L('لا يعمل الـGPS إلا والشاشة مفتوحة (قيد في المتصفحات). اترك الصفحة مفتوحة أثناء الجري، وضع الهاتف في جيبك دون إغلاق التطبيق. وإن أردت التتبع في الخلفية فاستخدم ساعتك وارفع الملف من «ملفي».', 'GPS works while the screen is on (a browser limit). Keep the page open while you run. For background tracking use your watch and import the file.')) + '</p>';
-      h += '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-rs">' + esc(L('ابدأ الجري', 'Start run')) + '</button></div>';
+      const w = watch();
+      h += '<div class="ap-sec"><b>' + esc(L('ابدأ نشاطًا', 'Start an activity')) + '</b></div><div class="wr-acts">';
+      const card = (attr, img, name, sub) => '<button type="button" class="wr-act" ' + attr + '><img src="adam-images/' + img + '" alt="" loading="lazy"><span><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span></button>';
+      const sb = document.getElementById('start-session-btn');
+      if (sb && !sb.classList.contains('hidden')) h += card('data-strength', 'ad-sp-powerlifting.jpg', L('تمرين القوة', 'Strength'), L('نبض · مناطق · راحة حسب القلب · نقاط', 'heart rate · zones · heart-led rest · points'));
+      Object.keys(ACTS).forEach((k) => { const a = ACTS[k]; h += card('data-act="' + k + '"', a.img, L(a.ar, a.en), L(a.subAr, a.subEn)); });
+      h += '</div>';
+      h += '<div class="ap-sec"><b>' + esc(L('كل الرياضات', 'All sports')) + '</b></div><div class="ap-card wr-all"><input type="search" class="wr-find" id="apt-find" placeholder="' + esc(L('ابحث عن رياضتك', 'Search your sport')) + '" value="' + esc(R.find) + '">';
+      const chip = (x) => '<button type="button" data-act="' + kindOf(x.id) + '" data-name="' + esc((x.ar + ' ' + x.en).toLowerCase()) + '">' + esc(L(x.ar, x.en)) + '</button>';
+      const recent = [...new Set(p.runs.map((x) => x.k).filter((k) => k && !ACTS[k]))].slice(0, 4).map(sportOf).filter(Boolean);
+      if (recent.length) h += '<div data-group><h4>' + esc(L('الأخيرة', 'Recent')) + '</h4><div class="wr-chips">' + recent.map(chip).join('') + '</div></div>';
+      Object.keys(SPORT_GROUPS).forEach((g) => {
+        const list = SPORTS.filter((x) => x.group === g && !['running', 'walking', 'cycling'].includes(x.id));
+        if (list.length) h += '<div data-group><h4>' + esc(L(SPORT_GROUPS[g].ar, SPORT_GROUPS[g].en)) + '</h4><div class="wr-chips">' + list.map(chip).join('') + '</div></div>';
+      });
+      h += '</div>';
+      h += '<label class="wr-detect"><input type="checkbox" id="apt-detect"' + (detectEnabled() ? ' checked' : '') + '><span>' + esc(L('اسألني إذا بدأت ولم أسجّل', 'Ask me if I start without recording')) + '<small>' + esc(L('والتطبيق مفتوح: يلاحظ المشي والجري من حركة الهاتف، ويلاحظ ارتفاع النبض من الساعة ثم يسأل عن الرياضة.', 'While the app is open: notices walking and running from phone motion, and a raised heart rate from the watch, then asks which sport.')) + '</small></span></label>';
+      if (w && navigator.bluetooth) h += w.connected() ? '<div class="ap-note">' + esc(L('الساعة متصلة، والنبض يظهر في كل الأنشطة.', 'Watch connected: heart rate shows in every activity.')) + '</div>' : '<div class="ap-actions"><button type="button" class="ap-btn ghost" data-wcon>' + esc(L('وصّل الساعة', 'Connect watch')) + '</button></div>';
+      h += '<p class="ap-p mu">' + esc(L('من الساعة: النبض والمناطق، والسعرات تقديرية. من GPS الهاتف: المسافة والوتيرة والمسار للأنشطة الخارجية. باقي الرياضات: الزمن والنبض. يجب أن تبقى الشاشة مضاءة أثناء التسجيل.', 'From the watch: heart rate and zones; calories are estimates. From phone GPS: distance, pace and route. Keep the screen on while recording.')) + '</p>';
     } else {
-      h += '<div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
+      const a = actOf(R.kind);
+      h += '<div class="ap-sec"><b>' + esc(L(a.ar, a.en)) + '</b></div><div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
     }
-    h += '</div>';
-    h += '<div class="ap-sec"><b>' + esc(L('حاسبة البيس والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثواني', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
+    h += '<div class="ap-sec"><b>' + esc(L('حاسبة الوتيرة والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثوانٍ', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
     if (p.runs.length) {
-      h += '<div class="ap-sec"><b>' + esc(L('جرياتي', 'My runs')) + '</b></div>';
-      p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(x.d) + '</b><span class="mu">' + x.km + ' km · ' + mmss(x.sec) + ' · ' + pstr(paceOf(x.sec, x.km)) + ' /km</span><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
+      h += '<div class="ap-sec"><b>' + esc(L('أنشطتي', 'My activities')) + '</b></div>';
+      p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L(actOf(x.k).ar, actOf(x.k).en) + ' · ' + x.d) + '</b><span class="mu">' + (actOf(x.k || 'run').gps ? x.km + ' km · ' : '') + mmss(x.sec) + '</span><button type="button" class="ap-btn small ghost" data-rsum="' + i + '">' + esc(L('الملخص', 'Summary')) + '</button><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
     }
     body.innerHTML = h; wireBack(body);
-    const rs = $('#apt-rs', body); if (rs) rs.addEventListener('click', runStart);
+    $$('[data-act]', body).forEach((b) => b.addEventListener('click', () => { R.kind = b.dataset.act; runStart(); toTop(); }));
+    $$('[data-rsum]', body).forEach((b) => b.addEventListener('click', () => { R.done = p.runs[Number(b.dataset.rsum)]; c.draw(); }));
+    const st = $('[data-strength]', body); if (st) st.addEventListener('click', () => { const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); document.getElementById('start-session-btn').click(); });
+    wireHr(body);
+    const find = $('#apt-find', body); if (find) { const run = () => { R.find = find.value; const q = find.value.trim().toLowerCase(); $$('[data-group]', body).forEach((g) => { let n = 0; $$('[data-name]', g).forEach((b) => { const on = !q || b.dataset.name.includes(q); b.hidden = !on; if (on) n++; }); g.hidden = !n; }); }; find.addEventListener('input', run); run(); }
+    const det = $('#apt-detect', body); if (det) det.addEventListener('change', () => { const want = det.checked; setDetect(want).then((on) => { det.checked = on; if (want && !on) c.toast(L('لم يُسمح بقراءة حساس الحركة', 'Motion sensor access was not allowed')); }); });
     const rp = $('#apt-rp', body); if (rp) rp.addEventListener('click', runPause);
     const rf = $('#apt-rf', body); if (rf) rf.addEventListener('click', runFinish);
     $$('[data-rdel]', body).forEach((b) => b.addEventListener('click', () => { p.runs.splice(Number(b.dataset.rdel), 1); c.persist(); c.draw(); }));
     const pc = () => {
       const d = num($('#apt-pd', body).value), t = num($('#apt-pm', body).value) * 60 + (num($('#apt-ps', body).value) || 0), o = $('#apt-po', body);
       if (!(d > 0 && t > 0)) { o.innerHTML = ''; return; }
-      let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('بيس /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('بيس /ميل', 'pace /mile')) + '</small></div></div>';
-      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي جريتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
+      let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('وتيرة /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('وتيرة /ميل', 'pace /mile')) + '</small></div></div>';
+      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي ركضتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
       o.innerHTML = x;
     };
     ['#apt-pd', '#apt-pm', '#apt-ps'].forEach((s) => $(s, body).addEventListener('input', pc)); pc();
@@ -443,6 +555,12 @@ export function createTools(c) {
   /* ================================================================ router */
   function viewTools(body) {
     css();
+    const want = window.adamPendingActivity;
+    if (want) {
+      window.adamPendingActivity = null;
+      S.sec = 'run';
+      if (want !== 'pick' && R.st === 'idle') { R.kind = kindOf(want); R.done = null; setTimeout(runStart, 0); }
+    }
     if (S.sec === 'plate') return viewPlate(body);
     if (S.sec === 'lift') return viewLift(body);
     if (S.sec === 'run') return viewRun(body);
