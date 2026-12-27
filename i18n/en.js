@@ -959,7 +959,7 @@ export const EN = {
     complaints_need_text: 'Write your complaint first',
     complaints_sent_msg: 'Sent',
     complaints_ack_title: "We've got your complaint",
-    complaints_ack_body: "We received it and the ADAM team has it now. We'll reply here in “My complaints” within an hour — you don't need to do anything else.",
+    complaints_ack_body: "We received it and the ADAM team has it now. We'll reply here in “My complaints” within two business days — you don't need to do anything else.",
     complaints_list_title: 'My complaints',
     complaints_empty: 'No complaints yet — if something goes wrong, write it above.',
     complaints_reply_title: 'Reply from the ADAM team',

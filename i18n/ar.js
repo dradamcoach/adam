@@ -960,7 +960,7 @@ export const AR = {
     complaints_need_text: "اكتب شكواك أولًا",
     complaints_sent_msg: 'تم الإرسال',
     complaints_ack_title: 'وصلت شكواك',
-    complaints_ack_body: "وصلت شكواك وهي مع فريق ADAM الآن، وسنرد عليك خلال ساعة هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.",
+    complaints_ack_body: "وصلت شكواك وهي مع فريق ADAM الآن، وسنرد عليك خلال يومي عمل هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.",
     complaints_list_title: 'شكاويي',
     complaints_empty: "لا توجد شكاوى بعد. إذا واجهت مشكلة فاكتبها أعلاه.",
     complaints_reply_title: 'رد فريق ADAM',

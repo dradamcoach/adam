@@ -87,7 +87,7 @@ export function initComplaints(deps) {
       const done = stateScreen({
         id: 'cmp-done', pic: 'complaint',
         title: stateText('وصلتنا شكواك', 'وصلتنا شكواك', 'We got your complaint'),
-        sub: stateText('سنرد عليك خلال ساعة.', 'سنرد عليك خلال ساعة.', 'We will reply within an hour.'),
+        sub: stateText('سنرد عليك خلال يومي عمل.', 'سنرد عليك خلال يومي عمل.', 'We will reply within two business days.'),
         body: [stateRow(stateText('شكوى: ', 'شكوى: ', 'Complaint: ') + complaintTypeLabel(sentType), stateText('قيد المراجعة', 'قيد المراجعة', 'Under review'))],
         buttons: [{ id: 'cmp-done-home', label: stateText('الرئيسية', 'الرئيسية', 'Home'), onClick: function () { done.close(); showScreen(document.getElementById('client-screen')); } }]
       });
