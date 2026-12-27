@@ -566,3 +566,25 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #bookings-screen #bk-week .store-pchips button.on { background: #d9fe4e; color: #06080a; border-color: #d9fe4e; }
 .bk-reqs h4 { margin: 14px 0 8px; }
 .bk-reqs .bk-row { margin-bottom: 8px; }
+
+/* خدماتي وأسعاري (293) */
+#ph-services { display: none; }
+#provider-home-screen.svc-on > * { display: none; }
+#provider-home-screen.svc-on > #ph-back-btn, #provider-home-screen.svc-on > #ph-services { display: block; }
+#provider-home-screen.svc-on > #ph-back-btn { display: flex; }
+#ph-services-open { width: 100%; margin: 8px 0; }
+#ph-services h2 { margin: 0 0 4px; text-align: start; } .svc-sub { color: #8b9496; font-size: 13px; margin: 0 0 12px; }
+.svc-rows { display: flex; flex-direction: column; gap: 8px; }
+#provider-home-screen .svc-rows button.adm-row { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 8px; min-height: 62px; border-radius: 16px; border: 1px solid #202527; background: #0f1213; color: #f2f4f4; box-shadow: none; text-align: start; }
+#ph-services .adm-row span { flex: 1; min-width: 0; } #ph-services .adm-row b { display: block; font-size: 14px; } #ph-services .adm-row small { display: block; font-size: 11px; color: #8b9496; } #ph-services .adm-row em { font-style: normal; font-weight: 800; font-size: 12px; }
+.svc-form { border: 1px solid #d9fe4e; border-radius: 16px; padding: 8px; }
+.svc-form input { margin: 0 0 6px; } #provider-home-screen .svc-form button { width: auto; margin: 0; color: #ff6b78; }
+#provider-home-screen .svc-add { display: block; width: 100%; margin: 8px 0 0; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; box-shadow: none; text-align: start; font-size: 13px; }
+#ph-services h4 { margin: 16px 0 8px; }
+.svc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#provider-home-screen .svc-tiles button { margin: 0; padding: 10px; border: 1px solid #202527; background: #0f1213; color: #f2f4f4; box-shadow: none; border-radius: 14px; }
+.svc-tiles b { display: block; font-size: 17px; } .svc-tiles button:first-child b { color: #d9fe4e; } .svc-tiles span { display: block; font-size: 11px; color: #8b9496; }
+#provider-home-screen .svc-save { display: block; width: 100%; margin: 18px 0 0; background: #d9fe4e; color: #06080a; font-weight: 800; }
+#provider-home-screen .svc-chips { margin-top: 8px; }
+#provider-home-screen .svc-chips button { width: auto; margin: 0; padding: 6px 14px; min-height: 34px; font-size: 12px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; box-shadow: none; }
+#provider-home-screen .svc-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
