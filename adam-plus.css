@@ -759,3 +759,32 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-watch b { display: block; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .ap-watch span { display: block; font-size: 9.5px; color: #8b9496; }
 .ap-watch .ap-pill { width: 100%; margin-top: 5px; }
+
+/* تسجيل المجموعات (65) */
+.ap-logger h2 { margin-bottom: 0; }
+.ap-logger .ap-prow p { margin: 0; font-size: 12px; color: #8b9496; }
+.ap-logger .ap-pimg img { width: 100%; aspect-ratio: 700 / 190; object-fit: cover; border-radius: 16px; display: block; }
+.ap-logger h3 { font-size: 16px; font-weight: 800; margin: 10px 0 4px; }
+.ap-lhead, .ap-lrow { display: grid; grid-template-columns: 54px 1fr 1fr 1fr 26px; gap: 6px; align-items: center; text-align: center; }
+.ap-lhead { font-size: 11px; color: #8b9496; padding: 0 8px 4px; }
+.ap-lrow { padding: 3px 8px; border: 1px solid #202527; border-radius: 11px; background: #0f1213; margin-bottom: 4px; }
+.ap-lrow.done { background: #1a220f; border-color: #3a4a18; }
+.ap-lrow.cur { border-color: #d9fe4e; }
+.ap-lrow span { font-size: 12px; color: #8b9496; }
+.ap-lrow em { font-style: normal; font-weight: 800; background: #07090b; border-radius: 8px; padding: 2px 0; }
+.ap-lrow input { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; text-align: center; font-weight: 800; font-size: 16px; background: #07090b; border: 1px solid #d9fe4e; border-radius: 8px; padding: 1px 0; min-height: 28px; height: 28px; color: inherit; }
+.ap-lrow i { font-style: normal; width: 24px; height: 24px; line-height: 24px; border-radius: 6px; border: 1px solid #202527; }
+.ap-lrow.done i { background: #d9fe4e; color: #07090b; border-color: #d9fe4e; font-weight: 900; }
+#adam-plus .ap-logger .ap-lneed { border-top: 1.5px dashed #d9fe4e; padding-top: 5px; margin: 5px 0; font-size: 12px; font-weight: 700; color: #d9fe4e; }
+#adam-plus .ap-logger .ap-pimg { margin: 6px 0 0; }
+#adam-plus .ap-logger h3 { margin: 6px 0 2px; }
+#adam-plus .ap-logger .ap-prow { margin: 0; }
+.ap-lrest { display: flex; align-items: center; gap: 8px; border: 1px solid #202527; background: #0f1213; border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; }
+.ap-lrest[hidden] { display: none; }
+.ap-lrest div { flex: 1; }
+.ap-lrest small { display: block; font-size: 11px; color: #d9fe4e; font-weight: 700; }
+.ap-lrest b { font-size: 22px; }
+.ap-lrest button, #adam-plus .ap-lrest button { border: 1px solid #202527; background: #07090b; color: inherit; border-radius: 10px; padding: 6px 10px; font-size: 12px; min-height: 34px; width: auto; }
+#adam-plus .ap-lmusic { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; text-align: start; align-items: center; width: 100%; border: 1px solid #d9fe4e; background: #0f1213; color: inherit; border-radius: 14px; padding: 8px 12px; margin: 0 0 8px; }
+.ap-lmusic span { grid-row: span 2; font-size: 20px; color: #d9fe4e; text-align: center; }
+.ap-lmusic small { font-size: 11px; color: #d9fe4e; }

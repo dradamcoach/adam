@@ -707,7 +707,7 @@ function planTotals(days) {
 }
 const planStats = (t) => '<div class="ap-tstats"><div><b class="hi">' + t.ex + '</b><span>' + esc(L('تمارين', 'exercises')) + '</span></div><div><b>' + t.sets + '</b><span>' + esc(L('مجموعة', 'sets')) + '</span></div><div><b>' + t.min + '</b><span>' + esc(L('دقيقة', 'min')) + '</span></div></div>';
 const planThumb = (id) => '<span class="ap-th"><img src="' + esc((EX_BY_ID[id] && exPic(EX_BY_ID[id])) || 'assets/c/me-avatar.webp') + '" alt="" loading="lazy"></span>';
-const lastWeight = (name) => { const n = [String(name.ar || ''), String(name.en || '')].filter(Boolean); const x = (plus.lifts || []).find((l) => n.indexOf(l.ex) >= 0); return x && x.w ? x.w + L(' كجم', ' kg') : ''; };
+const lastWeight = (name) => { const got = (plus.sets || []).find((x) => x.en && x.en === name.en); if (got && got.kg) return got.kg + L(' كجم', ' kg'); const n = [String(name.ar || ''), String(name.en || '')].filter(Boolean); const x = (plus.lifts || []).find((l) => n.indexOf(l.ex) >= 0); return x && x.w ? x.w + L(' كجم', ' kg') : ''; };
 function planSchedule(el) {
   const today = dayIdx(new Date());
   if (sub.wd == null) sub.wd = today;
@@ -1405,11 +1405,11 @@ function daySteps(items, opt) {
         const reps = String(it.reps || '10');
         const label = n > 1 ? gname + ' · ' + L('جولة ', 'Round ') + r + '/' + rounds + ' · ' + (k + 1) + '/' + n : L('المجموعة ' + r + ' من ' + rounds, 'Set ' + r + '/' + rounds);
         const cue = L('عدد التكرارات: ', 'Target reps: ') + reps + (k < n - 1 ? ' · ' + L('بعدها مباشرة: ', 'Then straight to: ') + nm(its[k + 1]) : '');
-        out.push({ kind: 'work', manual: true, reps: reps, name: nm(it), label: label, cue: cue, img: libThumb(it.id) });
+        out.push({ kind: 'work', manual: true, ex: it.id, set: r, sets: rounds, reps: reps, name: nm(it), label: label, cue: cue, img: libThumb(it.id) });
       });
       if (!(gi === lastG && r === rounds)) {
         const nxt = r < rounds ? its.map(nm).join(' + ') : (nextG ? nextG.items.map(nm).join(' + ') : '');
-        out.push({ kind: 'rest', dur: rest, name: nxt || nm(its[0]), label: L('راحة، التالي:', 'Rest, next:'), cue: '', img: img0 });
+        out.push({ kind: 'rest', dur: rest, ex: its[0].id, name: nxt || nm(its[0]), label: L('راحة، التالي:', 'Rest, next:'), cue: '', img: img0 });
       }
     }
   });
@@ -1426,7 +1426,7 @@ function startDay(items, title, opt) {
 let PL = null;
 const sndLbl = () => ({ chime: L('نغمة', 'Chime'), voice: L('نغمة وصوت', 'Voice'), off: L('صامت', 'Muted') }[cfg().snd]);
 function startPlayer(steps, opt) {
-  PL = { steps: steps, i: 0, left: steps[0].dur || 0, paused: false, opt: opt || {}, finished: false, last: Date.now(), active: 0, min: false, sact: 0, cnt: 0, big: !!(opt && opt.big) };
+  PL = { sid: Date.now(), log: {}, steps: steps, i: 0, left: steps[0].dur || 0, paused: false, opt: opt || {}, finished: false, last: Date.now(), active: 0, min: false, sact: 0, cnt: 0, big: !!(opt && opt.big) };
   if (opt && opt.seek > 0) { let acc = 0; for (let k = 0; k < steps.length; k++) { const st = steps[k]; if (st.manual) { PL.i = k; PL.left = 0; break; } const d = st.dur || 0; if (acc + d > opt.seek) { PL.i = k; PL.left = d - (opt.seek - acc); break; } acc += d; } }
   hr.max = 0; hr.sum = 0; hr.n = 0;
   try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then((w) => { wakeLock = w; }).catch(() => {}); } catch (e) { /* تجاهل */ }
@@ -1442,7 +1442,9 @@ function finishSession(P) {
   const avg = hr.n ? Math.round(hr.sum / hr.n) : 0;
   P.sum = { sec: Math.round(P.active), avg: avg, max: hr.max, cnt: P.cnt || 0 };
   plus.sessions = plus.sessions || [];
-  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0 });
+  const done = Object.keys(P.log || {}).map((k) => P.log[k]);
+  const vol = Math.round(done.reduce((a, x) => a + x.kg * x.reps, 0));
+  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0, vol: vol, sets: done.length, ex: new Set(done.map((x) => x.ex)).size });
   plus.sessions = plus.sessions.slice(0, 150);
   persist();
 }
@@ -1476,8 +1478,102 @@ function expandPlayer() {
   const ov = ensureOverlay(); ov.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr'); ov.classList.remove('hidden'); document.body.classList.add('ap-lock');
   dockRender(); draw();
 }
+/* ---------- تسجيل المجموعات (التصميم المعتمد 65) ---------- */
+function logTarget(P) {
+  const s = P.steps[P.i];
+  if (s.manual && s.ex) return s;
+  if (s.kind === 'rest' && s.ex) { const nx = P.steps.slice(P.i + 1).find((x) => x.kind === 'work'); return nx && nx.ex ? nx : null; }
+  return null;
+}
+const logKey = (s) => s.ex + '#' + s.set;
+function prevSet(exId, n) {
+  const past = (plus.sets || []).filter((x) => x.ex === exId && x.sid !== (PL && PL.sid));
+  if (!past.length) return null;
+  const last = past.filter((x) => x.sid === past[0].sid);
+  return last.find((x) => x.n === n) || null;
+}
+const kgTxt = (v) => String(Math.round(v * 100) / 100);
+function readNum(v) {
+  const t = String(v || '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.').trim();
+  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+}
+function paintLog() {
+  const P = PL; const s = logTarget(P); if (!s) return;
+  const order = []; P.steps.forEach((x) => { if (x.manual && x.ex && order.indexOf(x.ex) < 0) order.push(x.ex); });
+  const e = EX_BY_ID[s.ex] || {}; const mus = (e.primaryMuscles || [])[0];
+  $('#ap-lsub').textContent = L('التمرين ', 'Exercise ') + (order.indexOf(s.ex) + 1) + L(' من ', ' of ') + order.length + (mus ? ' · ' + tl(MUS, mus) : '');
+  $('#ap-lname').textContent = s.name;
+  $('#ap-pimg').innerHTML = s.img ? '<img alt="" src="' + esc(s.img) + '" onerror="this.style.display=\'none\'">' : '';
+  let h = '<div class="ap-lhead"><span>' + esc(L('المجموعة', 'Set')) + '</span><span>' + esc(L('السابق', 'Last')) + '</span><span>' + esc(L('الوزن كجم', 'Weight kg')) + '</span><span>' + esc(L('العدات', 'Reps')) + '</span><span></span></div>';
+  const before = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].slice(0, Math.max(s.sets, s.set));
+  before.forEach((n) => {
+    const done = P.log[s.ex + '#' + n]; const cur = n === s.set; const prev = prevSet(s.ex, n);
+    const lastNow = P.log[s.ex + '#' + (n - 1)];
+    const kg = done ? kgTxt(done.kg) : cur ? (lastNow ? kgTxt(lastNow.kg) : prev ? kgTxt(prev.kg) : '') : '';
+    const target = /^\d+$/.test(String(s.reps)) ? String(s.reps) : prev ? String(prev.reps) : '';
+    const reps = done ? String(done.reps) : cur ? target : '';
+    h += '<div class="ap-lrow' + (done ? ' done' : '') + (cur ? ' cur' : '') + '"><b>' + n + '</b><span dir="ltr">' + (prev ? kgTxt(prev.kg) + ' × ' + prev.reps : '—') + '</span>' +
+      (cur && !done ? '<input id="ap-lkg" inputmode="decimal" maxlength="6" value="' + esc(kg) + '" placeholder="0" aria-label="' + esc(L('الوزن بالكيلو', 'Weight in kg')) + '"><input id="ap-lreps" inputmode="numeric" maxlength="4" value="' + esc(reps) + '" aria-label="' + esc(L('العدات', 'Reps')) + '">' : '<em>' + esc(kg || '—') + '</em><em>' + esc(reps || '—') + '</em>') +
+      '<i>' + (done ? '✓' : '') + '</i></div>';
+  });
+  $('#ap-lgrid').innerHTML = h;
+  const resting = P.steps[P.i].kind === 'rest';
+  $('#ap-lrest').hidden = !resting;
+  $('#ap-pdone').textContent = L('سجّل المجموعة', 'Log set');
+  $('#ap-psnd').textContent = sndLbl(); $('#ap-psnd').classList.toggle('on', cfg().snd !== 'off');
+  $('#ap-pvib').textContent = L('اهتزاز', 'Vibrate'); $('#ap-pvib').classList.toggle('on', cfg().vib !== false);
+  $('#ap-pmus').classList.toggle('on', musicState() !== 'none');
+  const ph = $('#ap-php'); if (ph) { ph.innerHTML = hr.on ? hrHtml() : ''; }
+}
+function logSet() {
+  const P = PL; if (!P) return; const s = logTarget(P); if (!s) return;
+  const kgIn = $('#ap-lkg'); const repsIn = $('#ap-lreps'); if (!kgIn || !repsIn) return;
+  const kg = readNum(kgIn.value); const reps = readNum(repsIn.value);
+  if (!(kg >= 0 && kg <= 1000)) { toast(L('اكتب الوزن بالكيلو، و0 لوزن الجسم', 'Enter the weight in kg, 0 for bodyweight')); kgIn.focus(); return; }
+  if (!(reps >= 1 && reps <= 1000)) { toast(L('اكتب عدد العدات', 'Enter the reps')); repsIn.focus(); return; }
+  const e = EX_BY_ID[s.ex] || {};
+  const row = { d: stamp(), sid: P.sid, ex: s.ex, en: (e.name && e.name.en) || '', n: s.set, kg: kg, reps: Math.round(reps) };
+  P.log[logKey(s)] = row;
+  plus.sets = [row].concat((plus.sets || []).filter((x) => !(x.sid === P.sid && x.ex === s.ex && x.n === s.set))).slice(0, 600);
+  persist(); cue('set');
+  /* لو اتسجلت أثناء الراحة يبقى المجموعة خلصت: ننط عليها وتبدأ راحتها */
+  const at = P.steps.indexOf(s); if (at > P.i) P.i = at;
+  plNext();
+}
+function logBody() {
+  const link = musicLinkNow();
+  return '<div class="ap-guide ap-player ap-pl2 ap-logger"><h2>' + esc(PL.opt.title || L('تمرين اليوم', "Today's workout")) + '</h2>' +
+    '<div class="ap-prow"><p id="ap-lsub"></p><button type="button" class="ap-pill" id="ap-pvideo">' + esc(L('صوّر وحلّل التمرين', 'Film and analyse')) + '</button></div>' +
+    '<div class="ap-pimg" id="ap-pimg"></div><h3 id="ap-lname"></h3><div class="ap-lgrid" id="ap-lgrid"></div>' +
+    '<p class="ap-lneed">' + esc(L('لا تنس: سجّل الوزن والعدات قبل الانتقال (مطلوب)', 'Remember: log weight and reps before moving on (required)')) + '</p>' +
+    '<div class="ap-lrest" id="ap-lrest" hidden><div><small>' + esc(L('وقت الراحة', 'Rest time')) + '</small><b id="ap-psec" dir="ltr">0</b></div><button type="button" data-radj="-15">' + esc(L('-15 ث', '-15 s')) + '</button><button type="button" data-radj="15">' + esc(L('+15 ث', '+15 s')) + '</button><button type="button" id="ap-pskip">' + esc(L('تخطَّ', 'Skip')) + '</button></div>' +
+    '<button type="button" class="ap-lmusic" id="ap-pmus"><span>♫</span><b>' + esc(L('الأغاني', 'Music')) + '</b><small>' + esc(link ? L('قائمتك جاهزة', 'Your playlist is ready') : L('اختر قائمتك', 'Pick your playlist')) + '</small></button>' +
+    '<div id="ap-php" class="ap-php"></div><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div>' +
+    '<div class="ap-pbtns ap-pmore"><button type="button" class="ap-chip" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></div>' +
+    '<div class="ap-bottom two"><button type="button" class="ap-btn" id="ap-pdone"></button><button type="button" class="ap-btn ghost" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></div></div>';
+}
+function bindLog(body) {
+  $('#ap-pvideo', body).addEventListener('click', () => { if (PL) PL.min = true; dockRender(); TOOLS_UI.goSec('video'); open('tools'); });
+  $('#ap-pmin', body).addEventListener('click', minimizePlayer);
+  $('#ap-pclose', body).addEventListener('click', () => { if (window.confirm(L('تنهي التمرين؟', 'End the session?'))) endEarly(); });
+  $('#ap-pmus', body).addEventListener('click', () => { musicToggle(); paintPlayer(); });
+  $('#ap-psnd', body).addEventListener('click', () => { const o = ['chime', 'voice', 'off']; const c = cfg().snd; plus.set = Object.assign({}, plus.set || {}, { snd: o[(o.indexOf(c) + 1) % 3] }); persist(); paintPlayer(); });
+  $('#ap-pvib', body).addEventListener('click', () => { plus.set = Object.assign({}, plus.set || {}, { vib: cfg().vib === false }); persist(); buzz(80); paintPlayer(); });
+  $('#ap-pskip', body).addEventListener('click', plNext);
+  $$('[data-radj]', body).forEach((b) => b.addEventListener('click', () => { if (!PL) return; PL.left = Math.max(1, PL.left + Number(b.dataset.radj)); updPlayer(); }));
+  $('#ap-pdone', body).addEventListener('click', logSet);
+}
+/* إنهاء بعد تسجيل مجموعات: الجلسة بتتحفظ بدل ما تضيع */
+function endEarly() {
+  if (PL && Object.keys(PL.log || {}).length) { PL.i = PL.steps.length - 1; plNext(); return; }
+  stopPlayer(); draw();
+}
 function paintPlayer() {
-  const P = PL; if (!P || P.finished || !document.getElementById('ap-pname')) return;
+  const P = PL; if (!P || P.finished) return;
+  const inLog = !!document.getElementById('ap-lgrid'); const std = !!document.getElementById('ap-pname');
+  if (!inLog && !std) return;
+  if (inLog !== !!logTarget(P)) { draw(); return; }
+  if (inLog) { paintLog(); return; }
   const s = P.steps[P.i]; const nx = P.steps.slice(P.i + 1).find((x) => x.kind === 'work');
   $('#ap-pcount').textContent = (P.i + 1) + ' / ' + P.steps.length;
   const resting = s.kind === 'rest';
@@ -1504,6 +1600,11 @@ function paintPlayer() {
 function updPlayer() {
   const P = PL; if (!P || P.finished || !document.getElementById('ap-psec')) return;
   const s = P.steps[P.i]; const n = P.steps.length;
+  if (document.getElementById('ap-lgrid')) {
+    if (s.kind === 'rest') $('#ap-psec').textContent = fmtT(Math.max(0, Math.ceil(P.left)));
+    $('#ap-ptot').style.width = Math.min(100, (P.i / n) * 100) + '%';
+    return;
+  }
   if (s.up) { $('#ap-psec').textContent = fmtT(P.sact || 0); $('#ap-pv').setAttribute('stroke-dashoffset', s.cap ? String(276 * (1 - Math.min(1, (P.sact || 0) / s.cap))) : '0'); $('#ap-psec').className = ''; }
   else if (s.manual) { $('#ap-psec').textContent = s.reps; $('#ap-pv').setAttribute('stroke-dashoffset', '0'); $('#ap-psec').className = 'reps'; }
   else { $('#ap-psec').textContent = Math.max(0, Math.ceil(P.left)); $('#ap-psec').className = ''; $('#ap-pv').setAttribute('stroke-dashoffset', String(276 * (1 - Math.max(0, Math.min(1, P.left / (s.dur || 1)))))); }
@@ -1539,6 +1640,7 @@ function viewPlayer(body) {
   const P = PL;
   const ov0 = body.closest('#adam-plus'); if (ov0) ov0.classList.add('ap-scr', 'ap-focus');
   if (P.finished) { viewDone(body, P); return; }
+  if (logTarget(P)) { body.innerHTML = logBody(); bindLog(body); paintLog(); updPlayer(); return; }
   body.innerHTML = '<div class="ap-guide ap-player ap-pl2"><h2 class="ap-pname" id="ap-pname"></h2><p class="ap-plabel" id="ap-plabel"></p>' +
     '<div class="ap-prow"><button type="button" class="ap-pill" id="ap-pvideo">' + esc(L('صوّر وحلّل التمرين', 'Film and analyse')) + '</button><span class="mu" id="ap-pcount" dir="ltr"></span></div>' +
     '<div class="ap-pimg" id="ap-pimg"></div><div id="ap-php" class="ap-php"></div>' +
