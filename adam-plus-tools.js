@@ -187,11 +187,11 @@ export function createTools(c) {
       R.splits.push(sp);
       R.sph.push(R.splitHr.n ? Math.round(R.splitHr.sum / R.splitHr.n) : 0);
       R.splitHr = { sum: 0, n: 0 };
-      try { c.speak(L('كيلو ' + R.nextKm + '، بيس ' + mmss(sp), 'Kilometre ' + R.nextKm + ', pace ' + mmss(sp))); } catch (e) { /* ignore */ }
+      try { c.speak(L('الكيلومتر ' + R.nextKm + '، الوتيرة ' + mmss(sp), 'Kilometre ' + R.nextKm + ', pace ' + mmss(sp))); } catch (e) { /* ignore */ }
       R.nextKm++;
     }
   }
-  function onErr(e) { R.err = e && e.code === 1 ? L('لازم تسمح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; setOutdoor(); stopWatch(); lock.off(); c.draw(); }
+  function onErr(e) { R.err = e && e.code === 1 ? L('يجب السماح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; setOutdoor(); stopWatch(); lock.off(); c.draw(); }
   function stopWatch() { if (R.watch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(R.watch); } catch (e) { /* ignore */ } } R.watch = null; clearInterval(R.tick); R.tick = null; }
   function runStart() {
     if (!navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
@@ -216,8 +216,10 @@ export function createTools(c) {
       R.done = item;
       c.persist(); c.toast(L('حُفظ النشاط', 'Activity saved'));
     } else c.toast(L('المسافة قصيرة جدًا، لم يُحفظ النشاط', 'Too short, not saved'));
-    c.draw();
+    c.draw(); toTop();
   }
+  /* الشاشة الجديدة تبدأ من أعلاها */
+  const toTop = () => { const e = $('#adam-plus .ap-sec'); if (e) e.scrollIntoView({ block: 'center' }); };
   const kpi = (list) => '<div class="apt-kpi">' + list.map((x) => '<div><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></div>').join('') + '</div>';
   const speedOf = (sec, km) => (sec > 0 ? (km / (sec / 3600)).toFixed(1) : '0.0');
   const avgKpi = (k, sec, km) => (k === 'bike' ? [speedOf(sec, km), L('متوسط السرعة', 'Avg speed')] : [pstr(paceOf(sec, km)), L('متوسط الوتيرة', 'Avg pace')]);
@@ -299,13 +301,13 @@ export function createTools(c) {
       const a = actOf(R.kind);
       h += '<div class="ap-sec"><b>' + esc(L(a.ar, a.en)) + '</b></div><div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
     }
-    h += '<div class="ap-sec"><b>' + esc(L('حاسبة البيس والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثواني', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
+    h += '<div class="ap-sec"><b>' + esc(L('حاسبة الوتيرة والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثوانٍ', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
     if (p.runs.length) {
       h += '<div class="ap-sec"><b>' + esc(L('أنشطتي', 'My activities')) + '</b></div>';
       p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L(actOf(x.k).ar, actOf(x.k).en) + ' · ' + x.d) + '</b><span class="mu">' + x.km + ' km · ' + mmss(x.sec) + '</span><button type="button" class="ap-btn small ghost" data-rsum="' + i + '">' + esc(L('الملخص', 'Summary')) + '</button><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
     }
     body.innerHTML = h; wireBack(body);
-    $$('[data-act]', body).forEach((b) => b.addEventListener('click', () => { R.kind = b.dataset.act; runStart(); }));
+    $$('[data-act]', body).forEach((b) => b.addEventListener('click', () => { R.kind = b.dataset.act; runStart(); toTop(); }));
     $$('[data-rsum]', body).forEach((b) => b.addEventListener('click', () => { R.done = p.runs[Number(b.dataset.rsum)]; c.draw(); }));
     const st = $('[data-strength]', body); if (st) st.addEventListener('click', () => { const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); document.getElementById('start-session-btn').click(); });
     wireHr(body);
@@ -315,8 +317,8 @@ export function createTools(c) {
     const pc = () => {
       const d = num($('#apt-pd', body).value), t = num($('#apt-pm', body).value) * 60 + (num($('#apt-ps', body).value) || 0), o = $('#apt-po', body);
       if (!(d > 0 && t > 0)) { o.innerHTML = ''; return; }
-      let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('بيس /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('بيس /ميل', 'pace /mile')) + '</small></div></div>';
-      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي جريتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
+      let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('وتيرة /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('وتيرة /ميل', 'pace /mile')) + '</small></div></div>';
+      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي ركضتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
       o.innerHTML = x;
     };
     ['#apt-pd', '#apt-pm', '#apt-ps'].forEach((s) => $(s, body).addEventListener('input', pc)); pc();
