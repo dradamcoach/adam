@@ -251,8 +251,12 @@ function jProgress(jn) {
   const total = j.steps.reduce((n, s) => n + s.tasks.length, 0) || 1;
   return Math.min(100, Math.round(Object.keys(jn.done || {}).length / total * 100));
 }
+/* صورة ADAM خلف بطاقة الرحلة أو التحدي (تصميم C) */
+const JPIC = { r5k: 'ad-sp-marathon', r10k: 'ad-sp-trail_running', r21k: 'ad-sp-triathlon', sprint6: 'ad-sp-sprint', build8: 'ad-sp-bodybuilding', strength4: 'ad-cat-strength', home6: 'ad-eq-bodyonly', pullup8: 'ad-eq-pullupbar', fatloss8: 'ad-cat-conditioning', football6: 'ad-sp-futsal', swim1k: 'ad-sp-water_polo', cycle50: 'ad-act-cycling', boxing6: 'ad-sp-kickboxing', cf6: 'ad-sp-crossfit', yoga30: 'ad-sp-yoga', rehab_knee: 'ad-cat-rehab', rehab_shoulder: 'ad-eq-bands', rehab_back: 'ad-cat-core', rehab_ankle: 'ad-eq-balanceboard', rehab_neck: 'ad-sec-mobility', diet_cut: 'ad-cat-warmup', diet_bulk: 'ad-sec-main', diet_fasting: 'ad-sec-cardio', diet_veg: 'ad-sec-flexibility', diet_ramadan: 'ad-sp-walking' };
+const CHPIC = { plank: 'ad-cat-core', pushup: 'ad-eq-bodyonly', squat: 'ad-eq-barbell', situp: 'ad-cat-core', burpee: 'ad-cat-conditioning', rope: 'ad-eq-jumprope', pullup: 'ad-eq-pullupbar', walk: 'ad-sp-walking', tenmin: 'ad-cat-functional', stretch30: 'ad-sec-flexibility' };
+const shade = (color, pic) => pic ? 'linear-gradient(180deg,rgba(5,10,12,.05) 0%,rgba(5,10,12,.55) 55%,rgba(5,10,12,.95) 100%),url(adam-images/' + pic + '.jpg) center 20%/cover no-repeat' : 'linear-gradient(150deg,' + color + ',#0a1013 82%)';
 function jCard(j, tag) {
-  return '<button type="button" class="ap-jc" data-j="' + j.id + '" style="background:linear-gradient(150deg,' + j.color + ',#0a1013 82%)"><span class="ap-big">' + esc(j.big) + '</span><b>' + esc(pick(j.title)) + '</b><small>' + esc(pick(j.sub)) + '</small><span class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i>' + (tag ? '<i class="hot">' + esc(tag) + '</i>' : '') + '</span></button>';
+  return '<button type="button" class="ap-jc' + (JPIC[j.id] ? ' pic' : '') + '" data-j="' + j.id + '" style="background:' + shade(j.color, JPIC[j.id]) + '"><span class="ap-big">' + esc(j.big) + '</span><b>' + esc(pick(j.title)) + '</b><small>' + esc(pick(j.sub)) + '</small><span class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i>' + (tag ? '<i class="hot">' + esc(tag) + '</i>' : '') + '</span></button>';
 }
 function viewJourneys(body) {
   if (sub.openJ) return viewJourneyDetail(body, jById(sub.openJ));
@@ -298,7 +302,7 @@ function viewJourneyDetail(body, j) {
   const w = mine ? curWeek(mine) : 0;
   const cs = mine ? curStepIdx(j, Math.min(w, j.weeks)) : -1;
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero" style="background:linear-gradient(150deg,' + j.color + ',#0a1013 85%)"><span class="ap-big">' + esc(j.big) + '</span><h2>' + esc(pick(j.title)) + '</h2><p>' + esc(pick(j.sub)) + '</p><div class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i></div></div>';
+  h += '<div class="ap-hero' + (JPIC[j.id] ? ' pic' : '') + '" style="background:' + shade(j.color, JPIC[j.id]) + '"><span class="ap-big">' + esc(j.big) + '</span><h2>' + esc(pick(j.title)) + '</h2><p>' + esc(pick(j.sub)) + '</p><div class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i></div></div>';
   if (j.note) h += '<div class="ap-warn">' + esc(pick(j.note)) + '</div>';
   if (mine) {
     h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('تقدمك', 'Your progress')) + '</b><span>' + jProgress(mine) + '%</span></div><div class="ap-bar"><i style="width:' + jProgress(mine) + '%"></i></div><small class="mu">' + esc(L('الأسبوع ', 'Week ') + Math.min(w, j.weeks) + L(' من ', ' of ') + j.weeks + (mine.coachName ? ' · ' + L('الكابتن ', 'Coach ') + mine.coachName : '')) + '</small></div>';
@@ -1041,7 +1045,7 @@ function chShare(c) {
 }
 function chCard(c, st) {
   const s = st ? chStats(c, st) : null;
-  return '<button type="button" class="ap-jc" data-c="' + c.id + '" style="background:linear-gradient(150deg,' + c.color + ',#0a1013 82%)"><span class="ap-big">' + esc(c.big) + '</span><b>' + esc(L(c.ar, c.en)) + '</b><small>' + esc(pick(c.sub)) + '</small><span class="ap-meta"><i>' + esc(L('30 يوم', '30 days')) + '</i>' + (s ? '<i class="hot">' + esc(s.complete ? L('اكتمل', 'Completed') : L('اليوم ', 'Day ') + Math.min(30, s.day)) + '</i>' : '') + '</span>' + (s ? '<span class="ap-bar" style="margin-top:10px"><i style="width:' + s.pct + '%"></i></span>' : '') + '</button>';
+  return '<button type="button" class="ap-jc' + (CHPIC[c.id] ? ' pic' : '') + '" data-c="' + c.id + '" style="background:' + shade(c.color, CHPIC[c.id]) + '"><span class="ap-big">' + esc(c.big) + '</span><b>' + esc(L(c.ar, c.en)) + '</b><small>' + esc(pick(c.sub)) + '</small><span class="ap-meta"><i>' + esc(L('30 يوم', '30 days')) + '</i>' + (s ? '<i class="hot">' + esc(s.complete ? L('اكتمل', 'Completed') : L('اليوم ', 'Day ') + Math.min(30, s.day)) + '</i>' : '') + '</span>' + (s ? '<span class="ap-bar" style="margin-top:10px"><i style="width:' + s.pct + '%"></i></span>' : '') + '</button>';
 }
 function viewChal(body) {
   if (sub.openC) return viewChalDetail(body, CH_BY_ID[sub.openC]);
@@ -1068,7 +1072,7 @@ function viewChalDetail(body, c) {
   if (!c) { sub.openC = ''; return viewChal(body); }
   const st = plus.chals[c.id]; const nm = L(c.ar, c.en);
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero" style="background:linear-gradient(150deg,' + c.color + ',#0a1013 85%)"><span class="ap-big">' + esc(c.big) + '</span><h2>' + esc(nm) + '</h2><p>' + esc(pick(c.sub)) + '</p></div>';
+  h += '<div class="ap-hero' + (CHPIC[c.id] ? ' pic' : '') + '" style="background:' + shade(c.color, CHPIC[c.id]) + '"><span class="ap-big">' + esc(c.big) + '</span><h2>' + esc(nm) + '</h2><p>' + esc(pick(c.sub)) + '</p></div>';
   if (!st) {
     h += '<div class="ap-card"><p class="ap-p">' + esc(pick(c.tip)) + '</p></div>';
     if (!c.routine) {

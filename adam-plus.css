@@ -359,3 +359,8 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-card.ap-test > .ap-p { margin: 4px 0 0; }
 .ap-card.ap-test > .ap-actions { grid-column: 1 / -1; }
 .ap-card.ap-test > .ap-chips { grid-column: 1 / -1; }
+.ap-jc.pic { min-height: 210px; }
+.ap-hero.pic { min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; }
+.ap-jc.pic .ap-big, .ap-hero.pic .ap-big { display: none; }
+.ap-jc.pic b, .ap-jc.pic small, .ap-hero.pic h2, .ap-hero.pic p { text-shadow: 0 1px 8px rgba(0, 0, 0, .75); }
+.ap-jc.pic, .ap-hero.pic { background-origin: border-box !important; }
