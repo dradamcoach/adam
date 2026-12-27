@@ -1803,7 +1803,7 @@ function viewBio(body) {
   const b = bio();
   if (b.d) return bioDetail(body, b.d);
   const opts = { L: L, esc: esc, state: b, female: !!(window.__adamHomeApi && window.__adamHomeApi.ctx && window.__adamHomeApi.ctx().female), draw: () => draw(),
-    search: (q) => { sub.gs = { q: q, all: {} }; go('search'); } };
+    search: (q) => { go('search'); sub.gs = { q: q, all: {} }; draw(); } };
   const cards = bioCards(opts);
   const ov = body.closest('#adam-plus');
   if (ov) ov.classList.toggle('ap-focus', cards.detail);
