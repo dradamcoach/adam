@@ -484,10 +484,10 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 .fuel-top .fuel-rows > div { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
 
 /* لوحة المدرب: مربعات بصور ADAM */
-#coach-tiles .home-tile:has(.home-tile-pic) { padding: 0 0 8px; overflow: hidden; justify-content: flex-start; gap: 6px; position: relative; }
-#coach-tiles .home-tile-pic { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; }
-#coach-tiles .home-tile:has(.home-tile-pic) .home-tile-label { padding: 0 4px; }
-#coach-tiles .home-tile:has(.home-tile-pic) .home-tile-badge { z-index: 1; }
+:is(#coach-tiles, #admin-tabs) .home-tile:has(.home-tile-pic) { padding: 0 0 8px; overflow: hidden; justify-content: flex-start; gap: 6px; position: relative; }
+:is(#coach-tiles, #admin-tabs) .home-tile-pic { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; }
+:is(#coach-tiles, #admin-tabs) .home-tile:has(.home-tile-pic) .home-tile-label { padding: 0 4px; }
+:is(#coach-tiles, #admin-tabs) .home-tile:has(.home-tile-pic) .home-tile-badge { z-index: 1; }
 
 /* مربعات الاختيار داخل البطاقات كانت تاخد ستايل الخانات فتطلع مربع رمادي كبير */
 .card input[type="checkbox"], .card input[type="radio"] { -webkit-appearance: auto; appearance: auto; width: 18px; height: 18px; min-height: 0; flex: 0 0 18px; padding: 0; margin: 0; background: none; border: 0; box-shadow: none; accent-color: #d9fe4e; vertical-align: middle; }

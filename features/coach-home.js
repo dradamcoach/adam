@@ -140,6 +140,20 @@ function paintAdminTabs() {
   });
 }
 
+/* صورة ADAM لكل قسم في لوحة التحكم */
+const ADMIN_PIC = { daily_report_title: 'assets/team/progress.jpg', payment_settings_title: 'adam-images/ad-eq-bodyonly.jpg', welcome_mail_title: 'assets/team/psych.jpg', public_stats_title: 'adam-images/ad-cat-testing.jpg', admin_plans_title: 'adam-images/ad-eq-plate.jpg', admin_provider_plans_title: 'assets/team/medical.jpg', admin_payments_title: 'adam-images/ad-eq-dumbbell.jpg', chat_reports_title: 'adam-images/ad-cat-tactical.jpg', admin_complaints_title: 'assets/team/rehab.jpg', store_admin_title: 'adam-images/ad-eq-weightvest.jpg', store_orders_title: 'adam-images/ad-eq-sandbag.jpg', stories_admin_title: 'adam-images/ad-sp-dance.jpg', social_admin_title: 'adam-images/ad-sp-kids_sports.jpg', chal_admin_title: 'adam-images/ad-sp-weightlifting.jpg', rewards_admin_title: 'adam-images/ad-sp-hyrox.jpg', admin_leads_title: 'assets/team/nutrition.jpg', admin_provider_apps_title: 'adam-images/ad-sp-rugby.jpg', admin_access_title: 'adam-images/ad-eq-cable.jpg', tips_admin_title: 'adam-images/ad-sp-yoga.jpg' };
+
+function tilePic(src) {
+  const pic = document.createElement('img');
+  pic.className = 'home-tile-pic';
+  pic.src = (window.__PI_BASE || '') + src;
+  pic.alt = '';
+  pic.decoding = 'async';
+  pic.loading = 'lazy';
+  pic.setAttribute('aria-hidden', 'true');
+  return pic;
+}
+
 export function renderAdminTabs() {
   const box = document.getElementById('admin-tabs');
   if (!box) return;
@@ -150,7 +164,7 @@ export function renderAdminTabs() {
     cell.type = 'button';
     cell.className = 'home-tile';
     cell.setAttribute('data-key', key);
-    cell.appendChild(iconSvg(ADMIN_SECTION_ICONS[key] || 'gear', 'home-tile-icon'));
+    cell.appendChild(ADMIN_PIC[key] ? tilePic(ADMIN_PIC[key]) : iconSvg(ADMIN_SECTION_ICONS[key] || 'gear', 'home-tile-icon'));
     const label = document.createElement('span');
     label.className = 'home-tile-label';
     // العنوان جوه القسم فيه إيموچي أحيانًا — بناخد الترجمة نضيفة
@@ -194,15 +208,7 @@ export function renderCoachTiles() {
     cell.type = 'button';
     cell.className = 'home-tile';
     cell.setAttribute('data-key', tile.key);
-    if (TILE_PIC[tile.key]) {
-      const pic = document.createElement('img');
-      pic.className = 'home-tile-pic';
-      pic.src = (window.__PI_BASE || '') + TILE_PIC[tile.key];
-      pic.alt = '';
-      pic.decoding = 'async';
-      pic.setAttribute('aria-hidden', 'true');
-      cell.appendChild(pic);
-    } else cell.appendChild(iconSvg(tile.icon, 'home-tile-icon'));
+    cell.appendChild(TILE_PIC[tile.key] ? tilePic(TILE_PIC[tile.key]) : iconSvg(tile.icon, 'home-tile-icon'));
     const label = document.createElement('span');
     label.className = 'home-tile-label';
     label.textContent = t(tile.labelKey);
