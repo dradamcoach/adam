@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindMealsActivity() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { classCount } from './private-data.js?v=1';
 import { SPORT_METRICS, METRIC_FIELDS } from '../sports.js';
 import { foodPhoto } from '../food-art.js?v=3';

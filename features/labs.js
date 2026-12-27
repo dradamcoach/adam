@@ -22,6 +22,12 @@ function btn(cls, text, fn) {
   if (fn) b.addEventListener('click', fn);
   return b;
 }
+/* زرار الرجوع الموحّد: دايرة بسهم (يمين في العربي وشمال في الإنجليزي)، والنص للقارئ الآلي */
+function backBtn(label, fn) {
+  const b = btn('link co-back nav-back', label, fn);
+  b.setAttribute('aria-label', label.replace(/^[‹›]\s*/, ''));
+  return b;
+}
 function problem(error) {
   return error && error.code === 'permission-denied' ? d.t('labs_denied') : d.t('labs_failed');
 }
@@ -72,7 +78,7 @@ export function openLabs(opts) {
 
   async function list() {
     inner.innerHTML = '';
-    const back = btn('link co-back', d.t('labs_close'), close);
+    const back = backBtn(d.t('labs_close'), close);
     const hero = el('img', 'co-pic');
     hero.src = 'assets/v6/tabs/role-doctor.webp';
     hero.alt = '';
@@ -147,7 +153,7 @@ export function openLabs(opts) {
         msg.textContent = error.message === 'too big' ? d.t('labs_big') : error.message === 'type' ? d.t('labs_type') : problem(error);
       }
     });
-    inner.append(btn('link co-back', d.t('labs_back'), list), el('h3', 'co-title', d.t('labs_upload')),
+    inner.append(backBtn(d.t('labs_back'), list), el('h3', 'co-title', d.t('labs_upload')),
       el('p', 'co-sub', d.t('labs_sub')), name, date, file, el('p', 'co-sub', d.t('labs_limit')), save, msg);
   }
 
@@ -156,7 +162,7 @@ export function openLabs(opts) {
     const msg = el('p', 'message', d.t('loading'));
     msg.setAttribute('aria-live', 'polite');
     const body = el('div');
-    inner.append(btn('link co-back', d.t('labs_back'), list), el('h3', 'co-title', item.name), el('p', 'co-sub', item.date || ''), body, msg);
+    inner.append(backBtn(d.t('labs_back'), list), el('h3', 'co-title', item.name), el('p', 'co-sub', item.date || ''), body, msg);
     if (item.reply) body.appendChild(el('p', 'co-row', item.reply));
     try {
       const snap = await d.getDoc(d.doc(d.db, 'labs', email, 'data', item.id));

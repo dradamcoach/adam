@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindIntake() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, collection, getDocs, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { HEALTH_CONDITIONS, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER } from '../health-conditions.js?v=3';
 import { SPORTS, SPORT_GROUPS } from '../sports.js';

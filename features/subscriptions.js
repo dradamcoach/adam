@@ -3,11 +3,12 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSubscriptions() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, deleteField, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, deleteField, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
-import { paymentResult } from './checkout.js?v=2';
+import { paymentResult } from './checkout.js?v=3';
 
 let privateData, loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
 
@@ -204,7 +205,7 @@ function renderProviderSubscriptionStatus(data) {
   providerSubscriptionStatusText.dataset.state = isAccessBlocked(data) ? 'blocked' : (providerSubscriptionStatusText.textContent === t('subscription_status_none') ? 'none' : 'on');
 }
 
-async function loadProviderSubscriptionScreen() {
+export async function loadProviderSubscriptionScreen() {
   providerSubscriptionMessage.textContent = t('loading');
   providerSubscriptionPaymentArea.innerHTML = '';
   try {

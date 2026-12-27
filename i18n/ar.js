@@ -3002,6 +3002,8 @@ export const AR = {
     checkout_submit: 'أرسل للمراجعة',
     checkout_change: 'تغيير طريقة الدفع',
     checkout_back: '‹ رجوع للباقات',
+    admin_place_apps_title: 'طلبات تسجيل الأماكن (صالة رياضية / نادٍ / متجر)',
+    admin_place_apps_hint: 'راجع الطلب، وإن وافقت اضغط "قبول" فيُسجَّل المكان ويصبح جاهزًا للظهور في «استكشف».',
     checkout_ref: 'رقم العملية',
     checkout_pending_title: 'قيد التأكيد',
     checkout_pending_sub: 'نراجع التحويل ونرسل لك إشعارًا.',

@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSeasonPlan() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { SWIM_PRESETS, RUN_PRESETS, TIMED_PRESETS } from '../library/plan-presets.js';
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_LOAD_LEVELS, PLAN_ITEM_KINDS, PLAN_BASES, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES } from '../library/plan-defs.js';
 import { glyphEl, hydrateGlyphs } from './glyphs.js?v=2';

@@ -9,7 +9,7 @@
 export const TEAM_EN = {
   /* ---------- team.html ---------- */
   'فريق ADAM الذكي': 'ADAM AI Team',
-  '← البرنامج': '← The app',
+  '→ البرنامج': '← The app',
   'يحمّل…': 'Loading…',
   'ادخل بحسابك': 'Sign in',
   'هذه الصفحة لصاحب المنصة فقط. البريد الإلكتروني وكلمة المرور نفسهما الخاصان بالبرنامج.': 'This page is for the platform owner only. Same email and password as the app.',

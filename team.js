@@ -14,7 +14,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from 'https:/
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { SPORTS } from './sports.js';
-import { TEAM_EN } from './team-i18n.js?v=3';
+import { TEAM_EN } from './team-i18n.js?v=4';
 import { greenHex } from './features/green.js?v=1';
 
 /* ---------- اللغة: عربي أو إنجليزي ----------

@@ -3001,6 +3001,8 @@ export const EN = {
     checkout_submit: 'Send for review',
     checkout_change: 'Change method',
     checkout_back: '‹ Back to plans',
+    admin_place_apps_title: 'Place sign-up requests (gym / club / store)',
+    admin_place_apps_hint: 'Review the request. If you approve it, press "Approve": the place is registered and ready to show in Explore.',
     checkout_ref: 'Reference',
     checkout_pending_title: 'Awaiting confirmation',
     checkout_pending_sub: 'We are checking your transfer and will notify you.',

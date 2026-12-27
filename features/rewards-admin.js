@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initRewardsAdmin().
  */
-import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { glyph, glyphKey, REWARD_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
 import { REWARD_SEEDS } from './lists.js?v=2';
 

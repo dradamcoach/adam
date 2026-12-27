@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindProfile() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 
 let db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings;

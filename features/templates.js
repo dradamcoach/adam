@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindTemplates() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { SECTION_KEYS, makeExercise, normalizeTplTag } from './shapes.js?v=1';
 
 let libCacheGet, libCacheSet, libCacheDrop, showRehab, setDoc, addDoc, SPORT_TEMPLATES, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, days, findLibraryImage, matchLibraryExercise, sportName, sportGroupName, sportById, libraryScreen, foodScreen, guardLibrary, problemText, libraryEntryById, coachTarget, saveCurrentDay, showCoachDay, docTooBig, updateTemplatePhotoPreview, openLibrary, ensureRemoteLibrary, sportGroupPhotoUrl, sportPhotoUrl, photoTag, renderLibrary, compressImage, renderFoodList, prepLibEntry, ensureExtraLibrary, ensureExerciseDetails, buildLibExercise, templateValues, tr, phToday, phDateText, authEmailLower, readLang, readCurrentProviderEmail, readCurrentProviderData, readCoachWeek, readCoachRehab, getCoachDay, readCoachMode, getCoachMessage, getTargetSection, getTargetPhase, getCoachSport, getMyTemplates, getLibMessage, getFoodMessage;

@@ -4,7 +4,8 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindAuthAccount() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { dayCount } from './shapes.js?v=1';
 
 let privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;

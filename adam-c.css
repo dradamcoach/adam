@@ -346,3 +346,14 @@ body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="nutrition"] .appba
 body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="rehab"] .appbar-icon,
 body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="physio"] .appbar-icon { background-image: url("assets/v6/tabs/rehab-f.webp"); }
 body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="progress"] .appbar-icon { background-image: url("assets/v6/tabs/progress-f.webp"); }
+
+/* العمل بدون إنترنت */
+.net-bar { position: sticky; top: 0; z-index: 60; background: #3a2e08; color: #ffe9a8; font-size: 13px; line-height: 1.5; text-align: center; padding: calc(6px + env(safe-area-inset-top, 0px)) 14px 6px; }
+.net-bar[hidden] { display: none; }
+.offline-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1px solid var(--line, rgba(255,255,255,.1)); border-radius: 16px; padding: 10px 14px; margin-block: 8px; }
+.offline-prompt p { flex: 1 1 100%; margin: 0; font-weight: 700; }
+.offline-prompt button { width: auto; margin: 0; min-height: 44px; }
+.offline-box .offline-dl { display: flex; flex-direction: column; gap: 8px; margin-block-start: 10px; }
+/* في خطوات الدفع زرار رجوع واحد بس (رجوع للباقات)، مش زرارين فوق بعض */
+body #subscription-screen:has(.co-back) > #subscription-back-btn,
+body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-btn { display: none !important; }

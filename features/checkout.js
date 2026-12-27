@@ -67,8 +67,9 @@ export function openCheckout(box, o) {
   let chosen = methods.find(function (m) { return m.to; }) || null;
 
   function head() {
-    const back = el('button', 'link co-back', t('checkout_back'));
+    const back = el('button', 'link co-back nav-back', t('checkout_back'));
     back.type = 'button';
+    back.setAttribute('aria-label', t('checkout_back').replace(/^[‹›]\s*/, ''));
     back.addEventListener('click', o.onBack);
     wrap.append(back, el('h3', 'co-title', t('checkout_title')), el('p', 'co-sub', o.name + ' · ' + o.duration));
   }

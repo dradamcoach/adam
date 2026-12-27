@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSquads() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { glyph, glyphChip } from './glyphs.js?v=2';
 import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=1';
@@ -382,7 +383,7 @@ async function openSquads() {
   if (canCreate) sqFillNewForm();
 }
 
-function renderSquadsList() {
+export function renderSquadsList() {
   const box = document.getElementById('squads-list');
   box.innerHTML = '';
   if (!squadsCache.length) {

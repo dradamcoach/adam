@@ -6,7 +6,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initLoad().
  */
 import { logList, loadStats, followUp, sessionLoad, stamp } from './load-math.js?v=1';
-import { offlineEnabled, setOffline } from './offline.js?v=1';
+import { offlineBox } from './offline.js?v=2';
 import { recoveryCard } from './recovery.js?v=1';
 
 let ctx; /* { getLang, save(email, patch), removeKey(), ownEmail() } */
@@ -225,21 +225,7 @@ function render() {
     box.appendChild(list);
   }
 
-  if (own) {
-    const off = el('div', 'add-box');
-    off.appendChild(el('h3', '', L('التسجيل بدون إنترنت', 'Logging without internet')));
-    off.appendChild(el('p', 'hint-text', L(
-      'يحفظ على هذا الجهاز نسخة من بياناتك (ومنها بيانات صحية) فيظل تسجيلك محفوظًا عند انقطاع الإنترنت، ويُرفع عند عودته. تُمسح النسخة عند تسجيل الخروج، وما لم يُرفع قبل الخروج يضيع. لا تفعّله على جهاز يستخدمه غيرك. فتح التطبيق من البداية ما زال يحتاج إنترنت.',
-      'Keeps a copy of your data (including health data) on this device, so what you log without internet is kept and uploads later. The copy is erased when you sign out, and anything not yet uploaded is lost. Do not turn it on for a shared device. Opening the app from scratch still needs internet.')));
-    const btn = el('button', 'secondary', offlineEnabled() ? L('إيقافه ومسح النسخة', 'Turn off and erase the copy') : L('تفعيله على جهازي', 'Turn on for my device'));
-    btn.type = 'button';
-    btn.addEventListener('click', function () {
-      if (navigator.onLine === false) { alert(L('اتصل بالإنترنت أولًا.', 'Connect to the internet first.')); return; }
-      setOffline(!offlineEnabled());
-    });
-    off.appendChild(btn);
-    box.appendChild(off);
-  }
+  if (own) box.appendChild(offlineBox());
 }
 
 /* أسباب المتابعة على كارت العميل في لوحة الالتزام */

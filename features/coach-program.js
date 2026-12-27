@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCoachProgram() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { MUSCLES } from '../i18n/body-terms.js?v=2';
 import { SECTION_KEYS, makeExercise, dayCount } from './shapes.js?v=1';
 import { BODY_PARTS } from './lists.js?v=2';

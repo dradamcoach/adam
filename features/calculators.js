@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCalculators() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { formatClock, muscleKey as sessMuscleKey } from '../adam-progress.js?v=2';
 import { MUSCLES } from '../i18n/body-terms.js?v=2';
 import { dateStamp } from './shapes.js?v=1';

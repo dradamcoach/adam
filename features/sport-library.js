@@ -3,7 +3,8 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSportLibrary() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from '../library/hub-defs.js';
 import { todayStamp, planWeeksFlat, planToTemplate } from './shapes.js?v=1';
@@ -181,7 +182,7 @@ document.getElementById('hub-back-btn').addEventListener('click', function () {
 document.getElementById('hub-more').addEventListener('click', function () { hubPage++; renderHubList(); });
 }
 
-function renderHub() {
+export function renderHub() {
   const tabs = document.getElementById('hub-tabs');
   tabs.innerHTML = '';
   const keys = HUB_KINDS.slice();
