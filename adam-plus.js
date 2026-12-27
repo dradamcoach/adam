@@ -1052,7 +1052,7 @@ function weeklyCard() {
 }
 function chShare(c) {
   const text = L('تعالى نعمل ' + c.ar + ' 30 يومًا معًا على تطبيق ADAM: adamxfit.com', 'Join me for the ' + c.en + ' (30 days) on ADAM: adamxfit.com');
-  try { if (navigator.share) navigator.share({ title: 'ADAM', text: text }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(L('اتنسخت الدعوة', 'Invite copied'))); } catch (e) { /* ألغى */ }
+  try { if (navigator.share) navigator.share({ title: 'ADAM', text: text }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast(L('اتنسخت الدعوة', 'Invite copied'))).catch(() => toast(text)); } catch (e) { /* ألغى */ }
 }
 function chCard(c, st) {
   const s = st ? chStats(c, st) : null;
