@@ -78,6 +78,7 @@ function loadAssets() {
       labels[m.svg_id || m.id] = { ar: m.label_ar, en: m.label_en, med: m.detail_anatomical || '' };
     });
     Object.keys(JOINTS).forEach(function (id) { labels[id] = { ar: JOINTS[id].ar, en: JOINTS[id].en, med: '' }; });
+    if (!labels.abductors) labels.abductors = { ar: 'المبعدة', en: 'Abductors', med: '' };
     Object.assign(REGION_LABELS, labels);
     if (typeof window !== 'undefined') window.INJURY_REGION_LABELS = REGION_LABELS;
     ASSETS = { views: views, labels: labels, regions: regionsJson.muscles || [] };

@@ -513,7 +513,7 @@ export function adamFigure(host, name) {
   }
   import('../adam-figures.js').then(function (m) {
     if (!host.isConnected || !m[name]) return;
-    m[name](host, { theme: 'dark', intensity: 0.5 });
+    m[name](host, { theme: 'dark', intensity: 0.5, label: document.documentElement.lang === 'en' ? undefined : 'رسم توضيحي' });
   }).catch(function () { /* من غير رسمة: الكلام لوحده كفاية */ });
 }
 
