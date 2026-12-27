@@ -180,7 +180,7 @@ export async function open(tab, arg) {
   $('#ap-body').innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>';
   await Promise.all([loadState(), loadExtras()]);
   if (tab === 'board') { go('tools'); TOOLS_UI.openSection('board'); draw(); return; }
-  if (tab === 'watch') { go('me'); setTimeout(() => { const e = $('#ap-php'); if (e) e.scrollIntoView({ block: 'center' }); }, 120); return; }
+  if (tab === 'watch') { go('me'); sub.mev = 'watch'; draw(); return; }
   if (tab === 'guest') { go(plus.profile || plus.skipProfile ? 'journeys' : 'me'); if (curTab === 'me') { sub.first = true; draw(); } return; }
   if (tab === 'bio') tab = 'biomech';
   if (tab === 'biolib') { go('biomech'); openBioLib(); return; }
@@ -2326,53 +2326,93 @@ function wireLoad(body, re) {
   $$('[data-lddel]', body).forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.lddel); if (plus.sessions && plus.sessions[i]) { plus.sessions.splice(i, 1); persist(); re(); } }));
 }
 
-function viewMe(body) {
-  const pr = plus.profile || {}; const d = Object.assign({ name: '', sex: 'm', age: 28, weight: 80, height: 175, act: 1.375, goal: 'maintain' }, pr, sub.me || {});
+/* «ملفي» (التصميم المعتمد 212-214): البيانات، ثم قائمة الصوت والساعة وحمل التدريب */
+const meHead = (title, sub2) => '<div class="ap-guide"><h2>' + esc(title) + '</h2><p>' + esc(sub2) + '</p></div>';
+const meFocus = (body) => { const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr'); };
+const meGo = (v) => { sub.mev = v; draw(); const b = $('#ap-body'); if (b) b.scrollTop = 0; };
+function meSubHead(body, html, back) {
+  body.innerHTML = '<button type="button" class="hidden" data-bc-back></button>' + html;
+  meFocus(body);
+  $('[data-bc-back]', body).addEventListener('click', () => meGo(back));
+}
+function meMenu(body) {
+  const row = (id, pic, label) => '<button type="button" class="ap-frow ap-menurow" data-mego="' + id + '"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(label) + '</b><em>' + (lang() === 'ar' ? '‹' : '›') + '</em></button>';
+  meSubHead(body, meHead(L('ملفي', 'My profile'), L('الصوت والساعة وحمل التدريب.', 'Sound, watch and training load.')) + '<div class="ap-rows">' + row('sound', 'assets/c/me-coach.webp', L('الصوت والاهتزاز', 'Sound and vibration')) + row('watch', 'assets/c/me-watch.webp', L('ربط الساعة بالبلوتوث', 'Connect a watch')) + row('load', 'assets/c/me-load.webp', L('حمل التدريب', 'Training load')) + row('progress', 'assets/c/me-progress.webp', L('تقدّمي', 'My progress')) + '</div>', '');
+  $$('[data-mego]', body).forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.mego !== 'progress') return meGo(b.dataset.mego);
+    close(); const tab = document.getElementById('ctab-progress'); if (tab) tab.click();
+  }));
+}
+function meSound(body) {
   const c = cfg();
-  let h = guestBanner();
-  if (sub.first && !plus.profile) h += '<div class="ap-card ap-win"><b>' + esc(L('أهلًا بك في ADAM', 'Welcome to ADAM')) + '</b><small class="mu">' + esc(L('عرّفنا بنفسك لنضبط لك الأرقام، أو تخطَّ وجرّب أولًا.', 'Tell us about you to tune the numbers, or skip and look around first.')) + '</small></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('بياناتك', 'About you')) + '</b></div><div class="ap-card ap-form">';
-  h += '<div class="ap-q" style="display:flex;align-items:center;gap:12px"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;background:rgba(127,127,127,.2);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none">' + (d.photo ? '<img src="' + esc(d.photo) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : '👤') + '</div><div><button type="button" class="ap-btn ghost small" id="me-photo-b">' + esc(d.photo ? L('غيّر الصورة', 'Change photo') : L('أضف صورة', 'Add photo')) + '</button>' + (d.photo ? ' <button type="button" class="ap-btn ghost small" id="me-photo-x">' + esc(L('احذف', 'Remove')) + '</button>' : '') + '<input id="me-photo" type="file" accept="image/*" hidden></div></div>';
-  h += '<label>' + esc(L('الاسم', 'Name')) + '<input id="me-name" type="text" maxlength="40" value="' + esc(d.name) + '"></label>';
-  h += '<label>' + esc(L('رقم الهاتف (اختياري)', 'Phone number (optional)')) + '<input id="me-phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" value="' + esc(d.phone || '') + '"></label><small class="mu">' + esc(L('الصورة والرقم محفوظان لحسابك فقط ولا يظهران لأي شخص آخر.', 'Photo and number are kept on your account only and are not shown to anyone else.')) + '</small>';
-  h += '<div class="ap-q"><b>' + esc(L('الجنس', 'Sex')) + '</b>' + chips([['m', L('ذكر', 'Male')], ['f', L('أنثى', 'Female')]], d.sex, 'mes') + '</div>';
-  h += '<div class="ap-three"><label>' + esc(L('السن', 'Age')) + '<input id="me-age" type="number" min="10" max="90" value="' + d.age + '"></label><label>' + esc(L('الوزن (كجم)', 'Weight (kg)')) + '<input id="me-w" type="number" min="30" max="250" value="' + d.weight + '"></label><label>' + esc(L('الطول (سم)', 'Height (cm)')) + '<input id="me-h" type="number" min="100" max="230" value="' + d.height + '"></label></div>';
-  h += '<div class="ap-q"><b>' + esc(L('مستوى النشاط', 'Activity level')) + '</b>' + chips(ACT.map((a) => [a[0], L(a[1], a[2])]), d.act, 'mea') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('هدفك', 'Goal')) + '</b>' + chips([['lose', L('تنزيل وزن', 'Lose weight')], ['maintain', L('تثبيت', 'Maintain')], ['gain', L('زيادة عضل', 'Gain muscle')]], d.goal, 'meg') + '</div>';
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="me-save">' + esc(L('احفظ', 'Save')) + '</button>' + (sub.first && !plus.profile ? '<button type="button" class="ap-btn ghost" id="me-skip">' + esc(L('تخطَّ', 'Skip')) + '</button>' : '') + '</div>';
-  if (plus.profile) {
-    const bmi = d.weight / Math.pow(d.height / 100, 2);
-    h += '<div class="ap-macros"><div><b>' + bmi.toFixed(1) + '</b><small>BMI</small></div><div><b>' + calcTarget(Object.assign({}, d, { weight: Number(d.weight), height: Number(d.height), age: Number(d.age) })) + '</b><small>' + esc(L('سعرة مقترحة', 'kcal target')) + '</small></div><div><b>' + (220 - Number(d.age)) + '</b><small>' + esc(L('أقصى نبض تقديري', 'est. max HR')) + '</small></div></div><small class="mu">' + esc(L('أرقام تقديرية للياقة العامة.', 'Estimates for general fitness.')) + '</small>';
-  }
-  h += '</div>';
-  h += '<div class="ap-sec"><b>' + esc(L('الصوت والاهتزاز', 'Sound and vibration')) + '</b></div><div class="ap-card">';
-  h += '<div class="ap-q"><b>' + esc(L('أثناء التمرين', 'During workouts')) + '</b>' + chips([['chime', L('نغمة', 'Chime')], ['voice', L('نغمة وصوت (أحسنت)', 'Chime and voice (Nice work)')], ['off', L('صامت', 'Muted')]], c.snd, 'mesn') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('الاهتزاز', 'Vibration')) + '</b>' + chips([['1', L('مفعّل', 'On')], ['0', L('متوقف', 'Off')]], c.vib === false ? '0' : '1', 'mevb') + '<small class="mu">' + esc(L('الاهتزاز يعمل على أندرويد، ويمنعه المتصفح على آيفون.', 'Vibration works on Android. iPhone browsers block it.')) + '</small></div>';
-  h += '<div class="ap-q"><b>' + esc(L('راحة بين المجموعات', 'Rest between sets')) + '</b>' + chips([30, 45, 60, 90, 120].map((n) => [n, n + L(' ث', 's')]), c.rest, 'mers') + '</div>';
-  h += '<div class="ap-q"><b>' + esc(L('إحماء قبل كل تمرين', 'Warm-up before every workout')) + '</b>' + chips([['1', L('نعم', 'Yes')], ['0', L('لا', 'No')]], c.warm ? '1' : '0', 'mewm') + '</div>';
-  h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="me-test">' + esc(L('جرّب الصوت', 'Test sound')) + '</button></div></div>';
-  h += '<div class="ap-art" data-art="pulse"></div><div class="ap-sec"><b>' + esc(L('ربط الساعة بالبلوتوث', 'Connect a watch via Bluetooth')) + '</b></div><div class="ap-card"><div id="ap-php" class="ap-php">' + hrHtml() + '</div>';
-  h += '<p class="ap-p">' + esc(L('نقرأ نبضك مباشرةً أثناء التمرين، ونعرض منطقة المجهود ومتوسط النبض بعد الجلسة.', 'We read your heart rate live during workouts and show the effort zone and the session average.')) + '</p>';
-  h += '<div class="ap-step"><div class="ap-wk">1</div><div class="ap-st"><span class="ap-p">' + esc(L('على الساعة فعّل "بث النبض" (Garmin: Broadcast Heart Rate، Amazfit/Zepp: مشاركة النبض، Huawei: مشاركة بيانات النبض، وPolar/Wahoo وأحزمة الصدر تعمل مباشرة).', 'On the watch enable heart-rate broadcast (Garmin: Broadcast Heart Rate, Amazfit/Zepp and Huawei: share heart rate; Polar/Wahoo chest straps work directly).')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">2</div><div class="ap-st"><span class="ap-p">' + esc(L('افتح ADAM على Chrome في أندرويد أو الكمبيوتر، وابدأ أي تمرين واضغط "وصّل الساعة" واختر ساعتك.', 'Open ADAM in Chrome on Android or desktop, start a workout, tap "Connect watch" and pick your watch.')) + '</span></div></div>';
-  h += '<div class="ap-step"><div class="ap-wk">3</div><div class="ap-st"><span class="ap-p">' + esc(L('آيفون وSafari لا يدعمان بلوتوث الويب. ساعة Apple لا تبث النبض بنفسها وتحتاج إلى تطبيق بث آخر.', 'iPhone and Safari do not support Web Bluetooth. Apple Watch does not broadcast heart rate by itself and needs a separate broadcasting app.')) + '</span></div></div>';
-  h += '<div class="ap-note">' + esc(hrOk() ? L('هذا المتصفح يدعم البلوتوث.', 'This browser supports Bluetooth.') : L('هذا المتصفح لا يدعم البلوتوث.', 'This browser does not support Bluetooth.')) + '</div></div>';
-  h += loadHtml();
-  const ss = plus.sessions || [];
-  if (ss.length) h += '<div class="ap-sec"><b>' + esc(L('آخر جلساتي', 'My recent sessions')) + '</b></div><div class="ap-card">' + ss.slice(0, 8).map((x) => '<div class="ap-food"><span>' + esc(x.t || L('تمرين', 'Workout')) + ' <small class="mu">' + esc(x.d) + '</small></span><em>' + Math.max(1, Math.round(x.s / 60)) + esc(L(' د', ' min')) + (x.avg ? ' · ' + x.avg + ' bpm' : '') + '</em></div>').join('') + '</div>';
-  body.innerHTML = h;
-  wireGuest(body);
-  const re = () => viewMe(body);
-  wireLoad(body, re);
-  const rd = () => ({ name: ($('#me-name', body) || {}).value || '', phone: (($('#me-phone', body) || {}).value || '').replace(/[^0-9+ ]/g, '').trim(), age: Number(($('#me-age', body) || {}).value) || d.age, weight: Number(($('#me-w', body) || {}).value) || d.weight, height: Number(($('#me-h', body) || {}).value) || d.height });
-  const set = (attr, key, num) => $$('[data-' + attr + ']', body).forEach((b) => b.addEventListener('click', () => { sub.me = Object.assign({}, d, rd()); sub.me[key] = num ? Number(b.dataset[attr]) : b.dataset[attr]; re(); }));
-  set('mes', 'sex'); set('mea', 'act', true); set('meg', 'goal');
-  const upd = (o) => { plus.set = Object.assign({}, plus.set || {}, o); persist(); re(); };
+  const group = (title, items, cur, attr) => '<b class="bc-h">' + esc(title) + '</b><div class="abd-chips">' + items.map((i) => '<button type="button" class="' + (String(i[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + esc(i[0]) + '">' + esc(i[1]) + '</button>').join('') + '</div>';
+  let h = meHead(L('الصوت والاهتزاز', 'Sound and vibration'), L('أثناء التمرين والراحة.', 'During workouts and rests.'));
+  h += '<div class="ap-fhero tall"><img src="assets/c/me-sound.webp" alt=""></div>';
+  h += group(L('أثناء التمرين', 'During workouts'), [['chime', L('نغمة', 'Chime')], ['voice', L('نغمة وصوت', 'Chime and voice')], ['off', L('صامت', 'Muted')]], c.snd, 'mesn');
+  h += group(L('الاهتزاز', 'Vibration'), [['1', L('مفعّل', 'On')], ['0', L('متوقف', 'Off')]], c.vib === false ? '0' : '1', 'mevb');
+  h += group(L('الراحة بين المجموعات', 'Rest between sets'), [30, 45, 60, 90, 120].map((n) => [n, n + L(' ث', 's')]), c.rest, 'mers');
+  h += group(L('إحماء قبل كل تمرين', 'Warm-up before every workout'), [['1', L('نعم', 'Yes')], ['0', L('لا', 'No')]], c.warm ? '1' : '0', 'mewm');
+  h += '<p class="ap-note">' + esc(L('الاهتزاز يعمل على أندرويد، ويمنعه المتصفح على آيفون.', 'Vibration works on Android. iPhone browsers block it.')) + '</p><div class="ap-bottom"><button type="button" class="ap-btn" id="me-test">' + esc(L('جرّب الصوت', 'Test sound')) + '</button></div>';
+  meSubHead(body, h, 'menu');
+  const upd = (o) => { plus.set = Object.assign({}, plus.set || {}, o); persist(); const top = $('#ap-body').scrollTop; meSound(body); $('#ap-body').scrollTop = top; };
   $$('[data-mesn]', body).forEach((b) => b.addEventListener('click', () => { upd({ snd: b.dataset.mesn }); cue('set'); }));
   $$('[data-mevb]', body).forEach((b) => b.addEventListener('click', () => { upd({ vib: b.dataset.mevb === '1' }); buzz(120); }));
   $$('[data-mers]', body).forEach((b) => b.addEventListener('click', () => upd({ rest: Number(b.dataset.mers) })));
   $$('[data-mewm]', body).forEach((b) => b.addEventListener('click', () => upd({ warm: b.dataset.mewm === '1' })));
   $('#me-test', body).addEventListener('click', () => { cue('done'); });
+}
+function meWatch(body) {
+  let h = meHead(L('ربط الساعة بالبلوتوث', 'Connect a watch'), L('نبضك مباشرةً أثناء التمرين.', 'Your heart rate live while you train.'));
+  h += '<div class="ap-card"><div id="ap-php" class="ap-php">' + hrHtml() + '</div>';
+  h += '<p class="ap-p">' + esc(L('نقرأ نبضك مباشرةً أثناء التمرين، ونعرض منطقة المجهود ومتوسط النبض بعد الجلسة.', 'We read your heart rate live during workouts and show the effort zone and the session average.')) + '</p>';
+  h += '<div class="ap-step"><div class="ap-wk">1</div><div class="ap-st"><span class="ap-p">' + esc(L('على الساعة فعّل "بث النبض" (Garmin: Broadcast Heart Rate، Amazfit/Zepp: مشاركة النبض، Huawei: مشاركة بيانات النبض، وPolar/Wahoo وأحزمة الصدر تعمل مباشرة).', 'On the watch enable heart-rate broadcast (Garmin: Broadcast Heart Rate, Amazfit/Zepp and Huawei: share heart rate; Polar/Wahoo chest straps work directly).')) + '</span></div></div>';
+  h += '<div class="ap-step"><div class="ap-wk">2</div><div class="ap-st"><span class="ap-p">' + esc(L('افتح ADAM على Chrome في أندرويد أو الكمبيوتر، وابدأ أي تمرين واضغط "وصّل الساعة" واختر ساعتك.', 'Open ADAM in Chrome on Android or desktop, start a workout, tap "Connect watch" and pick your watch.')) + '</span></div></div>';
+  h += '<div class="ap-step"><div class="ap-wk">3</div><div class="ap-st"><span class="ap-p">' + esc(L('آيفون وSafari لا يدعمان بلوتوث الويب. ساعة Apple لا تبث النبض بنفسها وتحتاج إلى تطبيق بث آخر.', 'iPhone and Safari do not support Web Bluetooth. Apple Watch does not broadcast heart rate by itself and needs a separate broadcasting app.')) + '</span></div></div>';
+  h += '<div class="ap-note">' + esc(hrOk() ? L('هذا المتصفح يدعم البلوتوث.', 'This browser supports Bluetooth.') : L('هذا المتصفح لا يدعم البلوتوث.', 'This browser does not support Bluetooth.')) + '</div></div>';
+  meSubHead(body, h, 'menu');
+  const wire = () => { const phr = $('#ap-phr', body); if (phr) phr.addEventListener('click', async () => { await connectHR(); const el = $('#ap-php', body); if (el) { el.innerHTML = hrHtml(); wire(); } }); };
+  wire();
+}
+function meLoad(body) {
+  let h = meHead(L('حمل التدريب', 'Training load'), L('جلساتك ومجهودك.', 'Your sessions and effort.')) + loadHtml();
+  const ss = plus.sessions || [];
+  if (ss.length) h += '<div class="ap-sec"><b>' + esc(L('آخر جلساتي', 'My recent sessions')) + '</b></div><div class="ap-card">' + ss.slice(0, 8).map((x) => '<div class="ap-food"><span>' + esc(x.t || L('تمرين', 'Workout')) + ' <small class="mu">' + esc(x.d) + '</small></span><em>' + Math.max(1, Math.round(x.s / 60)) + esc(L(' د', ' min')) + (x.avg ? ' · ' + x.avg + ' bpm' : '') + '</em></div>').join('') + '</div>';
+  meSubHead(body, h, 'menu');
+  wireLoad(body, () => meLoad(body));
+}
+function viewMe(body) {
+  if (sub.mev === 'menu') return meMenu(body);
+  if (sub.mev === 'sound') return meSound(body);
+  if (sub.mev === 'watch') return meWatch(body);
+  if (sub.mev === 'load') return meLoad(body);
+  const pr = plus.profile || {}; const d = Object.assign({ name: '', sex: 'm', age: 28, weight: 80, height: 175, act: 1.375, goal: 'maintain' }, pr, sub.me || {});
+  const field = (label, inner) => '<label class="ap-field"><small>' + esc(label) + '</small>' + inner + '</label>';
+  const pickSel = (id, cur, items) => '<select id="' + id + '"><option value="">' + esc(L('اختر', 'Choose')) + '</option>' + items.map((i) => '<option value="' + i[0] + '"' + (String(cur) === String(i[0]) ? ' selected' : '') + '>' + esc(i[1]) + '</option>').join('') + '</select>';
+  const chipRow = (items, cur, attr) => '<div class="abd-chips">' + items.map((i) => '<button type="button" class="' + (String(i[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + esc(i[0]) + '">' + esc(i[1]) + '</button>').join('') + '</div>';
+  let h = guestBanner() + meHead(L('ملفي', 'My profile'), L('بياناتك تضبط لك الأرقام.', 'Your details tune your numbers.'));
+  if (sub.first && !plus.profile) h += '<div class="ap-card ap-win"><b>' + esc(L('أهلًا بك في ADAM', 'Welcome to ADAM')) + '</b><small class="mu">' + esc(L('عرّفنا بنفسك لنضبط لك الأرقام، أو تخطَّ وجرّب أولًا.', 'Tell us about you to tune the numbers, or skip and look around first.')) + '</small></div>';
+  h += '<div class="ap-frow ap-photo"><span class="ap-th"><img src="' + (d.photo ? esc(d.photo) : 'assets/c/me-avatar.webp') + '" alt=""></span><b>' + esc(L('صورتك', 'Your photo')) + '<small>' + esc(L('محفوظة لحسابك فقط', 'Kept on your account only')) + '</small></b>' + (d.photo ? '<button type="button" class="ap-link danger" id="me-photo-x">' + esc(L('احذف', 'Remove')) + '</button>' : '') + '<button type="button" class="ap-link" id="me-photo-b">' + esc(d.photo ? L('تغيير', 'Change') : L('أضف', 'Add')) + '</button><input type="file" id="me-photo" accept="image/*" class="hidden"></div>';
+  h += '<div class="ap-fields">' + field(L('الاسم', 'Name'), '<input id="me-name" type="text" maxlength="40" value="' + esc(d.name) + '">') + field(L('الهاتف (اختياري)', 'Phone (optional)'), '<input id="me-phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx" value="' + esc(d.phone || '') + '">') + '</div>';
+  h += '<div class="ap-fields three">' + field(L('السن', 'Age'), '<input id="me-age" type="number" min="10" max="90" value="' + d.age + '">') + field(L('الوزن', 'Weight'), '<input id="me-w" type="number" min="30" max="250" value="' + d.weight + '">') + field(L('الطول', 'Height'), '<input id="me-h" type="number" min="100" max="230" value="' + d.height + '">') + '</div>';
+  h += '<div class="ap-fields">' + field(L('الرياضة', 'Sport'), '<select id="me-sport">' + sportOptions(d.sport, false) + '</select>') + field(L('المكان', 'Place'), pickSel('me-place', d.place, [['gym', L('جيم', 'Gym')], ['home', L('المنزل', 'Home')], ['out', L('الهواء الطلق', 'Outdoors')]])) + field(L('النوم', 'Sleep'), pickSel('me-sleep', d.sleep, [5, 6, 7, 8, 9].map((n) => [n, n + L(' ساعات', ' hours')]))) + field(L('الوجبات', 'Meals'), pickSel('me-meals', d.meals, [2, 3, 4, 5].map((n) => [n, n + L(' في اليوم', ' a day')]))) + '</div>';
+  h += '<b class="bc-h">' + esc(L('مستوى النشاط', 'Activity level')) + '</b>' + chipRow([[1.2, L('قليل الحركة', 'Sedentary')], [1.375, L('خفيف', 'Light')], [1.55, L('متوسط', 'Moderate')], [1.725, L('عالٍ', 'High')]], d.act, 'mea');
+  h += '<b class="bc-h">' + esc(L('هدفك', 'Goal')) + '</b>' + chipRow([['lose', L('تنزيل وزن', 'Lose weight')], ['maintain', L('تثبيت', 'Maintain')], ['gain', L('زيادة عضل', 'Gain muscle')]], d.goal, 'meg');
+  h += '<b class="bc-h">' + esc(L('الجنس', 'Sex')) + '</b>' + chipRow([['m', L('ذكر', 'Male')], ['f', L('أنثى', 'Female')]], d.sex, 'mes');
+  if (plus.profile) {
+    const bmi = d.weight / Math.pow(d.height / 100, 2);
+    h += '<div class="ap-4box three"><div><b class="k">' + bmi.toFixed(1) + '</b><small>' + esc(L('مؤشر الكتلة', 'BMI')) + '</small></div><div><b>' + calcTarget(Object.assign({}, d, { weight: Number(d.weight), height: Number(d.height), age: Number(d.age) })) + '</b><small>' + esc(L('سعرة مقترحة', 'kcal target')) + '</small></div><div><b>' + (220 - Number(d.age)) + '</b><small>' + esc(L('أقصى نبض', 'Max HR')) + '</small></div></div><p class="ap-note">' + esc(L('أرقام تقديرية للياقة العامة.', 'Estimates for general fitness.')) + '</p>';
+  }
+  h += '<div class="ap-rows"><button type="button" class="ap-frow ap-menurow" id="me-menu"><span class="ap-th"><img src="assets/c/me-watch.webp" alt=""></span><b>' + esc(L('الصوت والساعة وحمل التدريب', 'Sound, watch and training load')) + '</b><em>' + (lang() === 'ar' ? '‹' : '›') + '</em></button></div>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="me-save">' + esc(L('احفظ', 'Save')) + '</button>' + (sub.first && !plus.profile ? '<button type="button" class="ap-btn ghost" id="me-skip">' + esc(L('تخطَّ', 'Skip')) + '</button>' : '') + '</div>';
+  body.innerHTML = h;
+  meFocus(body);
+  wireGuest(body);
+  const re = () => { const top = body.scrollTop; viewMe(body); body.scrollTop = top; };
+  const val = (i) => ($(i, body) || {}).value || '';
+  const rd = () => ({ name: val('#me-name'), phone: val('#me-phone').replace(/[^0-9+ ]/g, '').trim(), age: Number(val('#me-age')) || d.age, weight: Number(val('#me-w')) || d.weight, height: Number(val('#me-h')) || d.height, sport: val('#me-sport'), place: val('#me-place'), sleep: val('#me-sleep'), meals: val('#me-meals') });
+  const set = (attr, key, num) => $$('[data-' + attr + ']', body).forEach((b) => b.addEventListener('click', () => { sub.me = Object.assign({}, d, rd()); sub.me[key] = num ? Number(b.dataset[attr]) : b.dataset[attr]; re(); }));
+  set('mes', 'sex'); set('mea', 'act', true); set('meg', 'goal');
+  $('#me-menu', body).addEventListener('click', () => { sub.me = Object.assign({}, d, rd()); meGo('menu'); });
   const pb = $('#me-photo-b', body), pf2 = $('#me-photo', body), px = $('#me-photo-x', body);
   if (pb) pb.addEventListener('click', () => pf2.click());
   if (px) px.addEventListener('click', () => { sub.me = Object.assign({}, d, rd(), { photo: '' }); re(); });
@@ -2392,11 +2432,10 @@ function viewMe(body) {
   $('#me-save', body).addEventListener('click', () => {
     const v = Object.assign({}, d, rd());
     if (!(v.age >= 10 && v.weight >= 30 && v.height >= 100)) { toast(L('راجع السن والوزن والطول', 'Check age, weight and height')); return; }
-    plus.profile = { name: v.name.trim().slice(0, 40), sex: v.sex, age: v.age, weight: v.weight, height: v.height, act: v.act, goal: v.goal, phone: v.phone || '', photo: v.photo || '' };
+    plus.profile = { name: v.name.trim().slice(0, 40), sex: v.sex, age: v.age, weight: v.weight, height: v.height, act: v.act, goal: v.goal, phone: v.phone || '', photo: v.photo || '', sport: v.sport || '', place: v.place || '', sleep: v.sleep || '', meals: v.meals || '' };
     sub.me = null; sub.first = false; persist(); toast(L('حُفظت بياناتك', 'Saved')); re();
   });
   const sk = $('#me-skip', body); if (sk) sk.addEventListener('click', () => { plus.skipProfile = true; persist(); go('journeys'); });
-  const phr = $('#ap-phr', body); if (phr) phr.addEventListener('click', async () => { await connectHR(); const el = $('#ap-php', body); if (el) el.innerHTML = hrHtml(); const dc = document.getElementById('ap-hrdc'); });
 }
 
 /* ================================================================ تأهيلي */

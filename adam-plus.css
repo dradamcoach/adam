@@ -622,3 +622,11 @@ body .fd-overlay .fd-cta { bottom: var(--appbar-space, 0px); }
 .ap-ready { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; padding: 10px 14px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; }
 .ap-ready > b { font-size: 34px; font-weight: 800; }
 .ap-ready p { margin: 0; font-size: 12.5px; line-height: 1.6; text-align: start; }
+
+/* ملفي (212-214) */
+.ap-fields.three { grid-template-columns: repeat(3, 1fr); }
+.ap-photo { margin-bottom: 8px; }
+.ap-photo .ap-link { flex: none; }
+.ap-menurow { min-height: 68px; }
+.ap-menurow .ap-th { width: 52px; height: 52px; }
+.ap-menurow em { color: #8b9496; font-size: 16px; }
