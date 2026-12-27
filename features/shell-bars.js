@@ -633,6 +633,8 @@ function dressTrainCard(card, day) {
 
 function renderHomeSummary() {
   if (!getHomeCards()) return;
+  const who = getClientRecord() || {};
+  window.dispatchEvent(new CustomEvent('adam-art-gender', { detail: who.gender === 'female' || who.gender === 'f' }));
 
   if (getHomeHello()) {
     const name = (readClientName() || '').split(' ')[0];

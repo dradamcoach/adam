@@ -521,6 +521,14 @@ export function renderFuelCard(box, totals, targets, planned) {
   const top = document.createElement('div');
   top.className = 'fuel-top';
   top.appendChild(wrap);
+  /* صورة آدم بطبق الأكل جنب الدائرة زي الرسم (صورة البنت للعميلة) */
+  const chef = document.createElement('img');
+  chef.className = 'fuel-photo';
+  chef.alt = '';
+  chef.setAttribute('aria-hidden', 'true');
+  chef.setAttribute('data-art', 'focus-nutrition');
+  chef.src = (window.__PI_BASE || '') + 'adam-onb/focus-nutrition.webp';
+  top.appendChild(chef);
   /* تصميم C: «أكلت / الخطة / الهدف» سطور جنب الدائرة بدل سطر صغير جواها */
   if (logging && kcalTarget) {
     const rows = document.createElement('dl');

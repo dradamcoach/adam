@@ -464,3 +464,21 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 #ob-gender-rows .choice-row.selected .choice-label { color: var(--adam-green); }
 #ob-gender-rows .choice-check { display: none; }
 #ob-gender-rows .choice-label { flex: none; }
+
+/* أيام الأسبوع: شريط أفقي زي الرسم بدل القرص (العميل والمدرب، تمرين وتغذية) */
+.dial-wrap:has(#client-ring), .dial-wrap:has(#cnut-ring), .dial-wrap:has(#coach-ring), .dial-wrap:has(#nut-ring) { margin: 2px 0 14px; }
+.dial:has(#client-ring), .dial:has(#cnut-ring), .dial:has(#coach-ring), .dial:has(#nut-ring) { width: 100%; height: auto; display: flex; flex-direction: column; gap: 8px; }
+.dial:has(#client-ring)::before, .dial:has(#cnut-ring)::before, .dial:has(#coach-ring)::before, .dial:has(#nut-ring)::before { display: none; }
+#client-ring, #cnut-ring, #coach-ring, #nut-ring { position: static; transform: none !important; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.card #client-ring .dial-day, .card #cnut-ring .dial-day, .card #coach-ring .dial-day, .card #nut-ring .dial-day { position: static; transform: none !important; width: 100%; height: auto; min-height: 54px; margin: 0; border-radius: 14px; box-shadow: none; flex-direction: column; }
+#client-ring .dial-day span, #cnut-ring .dial-day span, #coach-ring .dial-day span, #nut-ring .dial-day span { transform: none !important; font-size: 10.5px; padding: 0 1px; }
+.card #client-ring .dial-day::after, .card #cnut-ring .dial-day::after, .card #coach-ring .dial-day::after, .card #nut-ring .dial-day::after { content: ''; display: block; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; border: 1.5px solid currentColor; opacity: .7; }
+.card #client-ring .dial-day.has-plan::after, .card #cnut-ring .dial-day.has-plan::after, .card #coach-ring .dial-day.has-plan::after, .card #nut-ring .dial-day.has-plan::after { background: currentColor; opacity: 1; }
+.dial:has(#client-ring) .dial-center, .dial:has(#cnut-ring) .dial-center, .dial:has(#coach-ring) .dial-center, .dial:has(#nut-ring) .dial-center { position: static; transform: none; width: auto; height: auto; border: 0; border-radius: 0; background: none; padding: 0; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 10px; text-align: start; }
+.dial:has(#client-ring) .dc-sub, .dial:has(#cnut-ring) .dc-sub, .dial:has(#coach-ring) .dc-sub, .dial:has(#nut-ring) .dc-sub { margin: 0; }
+
+/* بطاقة السعرات: الدائرة وصورة آدم، وتحتهم أكلت / الخطة / الهدف */
+.fuel-top { flex-wrap: wrap; justify-content: space-around; }
+.fuel-photo { width: 128px; height: 128px; border-radius: 18px; object-fit: cover; }
+.fuel-top .fuel-rows { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fuel-top .fuel-rows > div { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
