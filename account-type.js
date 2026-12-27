@@ -211,6 +211,20 @@ function stepInfo() {
   return { n: 4, m: 4 };
 }
 
+/* صور آدم على بطاقات الاختيار (assets/acct/{القيمة}.webp) — اللي مالوش صورة بيفضل بأيقونته */
+const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist'];
+
+function tile(group, val, title, iconInner, on) {
+  const art = PHOTOS.indexOf(val) === -1
+    ? '<span class="at-tile-art at-tile-icon">' + iconInner + '</span>'
+    : '<img class="at-tile-art" src="' + (window.__PI_BASE || '') + 'assets/acct/' + val + '.webp" alt="" aria-hidden="true" decoding="async">';
+  return '<button type="button" class="at-choice at-tile' + (on ? ' on' : '') + '" data-at-group="' + group + '" data-val="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    art + '<b>' + esc(title) + '</b></button>';
+}
+
+/* وصف الاختيار المحدد تحت البطاقات */
+function note(text) { return '<p class="at-sub at-choice-note" aria-live="polite">' + esc(text) + '</p>'; }
+
 function choice(group, val, title, desc, iconInner, on) {
   return '<button type="button" class="at-choice' + (on ? ' on' : '') + '" data-at-group="' + group + '" data-val="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
     '<span class="at-choice-icon">' + iconInner + '</span>' +
@@ -268,24 +282,23 @@ function detailQuestions() {
 function body() {
   if (st.step === 'role') {
     return '<h1 class="at-h1" id="at-title">' + esc(T('role_h')) + '</h1><p class="at-sub">' + esc(T('role_s')) + '</p>' +
-      '<div class="at-choices">' +
-      choice('role', 'client', T('role_client'), T('role_client_d'), svg(ICONS.client), st.role === 'client') +
-      choice('role', 'specialist', T('role_specialist'), T('role_specialist_d'), svg(ICONS.specialist), st.role === 'specialist') +
-      choice('role', 'company', T('role_company'), T('role_company_d'), svg(ICONS.company), st.role === 'company') +
-      '</div>';
+      '<div class="at-choices at-photos">' +
+      ['client', 'specialist', 'company'].map(function (k) {
+        return tile('role', k, T('role_' + k), svg(ICONS[k]), st.role === k);
+      }).join('') + '</div>' + (st.role ? note(T('role_' + st.role + '_d')) : '');
   }
   if (st.step === 'spec') {
     return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s')) + '</p>' +
-      '<div class="at-choices at-grid">' + Object.keys(SPECIALTIES).map(function (k) {
-        return choice('spec', k, SPECIALTIES[k][lang()] || SPECIALTIES[k].ar, '', specialtyIconSvg(k), st.specs.indexOf(k) !== -1);
+      '<div class="at-choices at-photos">' + Object.keys(SPECIALTIES).map(function (k) {
+        return tile('spec', k, SPECIALTIES[k][lang()] || SPECIALTIES[k].ar, specialtyIconSvg(k), st.specs.indexOf(k) !== -1);
       }).join('') + '</div>';
   }
   if (st.step === 'comp') {
     return '<h1 class="at-h1" id="at-title">' + esc(T('comp_h')) + '</h1><p class="at-sub">' + esc(T('comp_s')) + '</p>' +
-      '<div class="at-choices">' +
+      '<div class="at-choices at-photos">' +
       ['gym', 'club', 'store'].map(function (k) {
-        return choice('comp', k, T('comp_' + k), T('comp_' + k + '_d'), svg(ICONS[k]), st.comp === k);
-      }).join('') + '</div>';
+        return tile('comp', k, T('comp_' + k), svg(ICONS[k]), st.comp === k);
+      }).join('') + '</div>' + (st.comp ? note(T('comp_' + st.comp + '_d')) : '');
   }
   if (st.step === 'form') {
     if (st.role === 'specialist') {

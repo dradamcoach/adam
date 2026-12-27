@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 import { validatePhone } from './shapes.js?v=1';
-import { UI_ICONS } from './art.js?v=2';
+import { UI_ICONS } from './art.js?v=3';
 import { greenHex } from './green.js?v=1';
 
 let renderSpecPages, setOrbitToProviders, getDocsCached, setDoc, db, t, setStatusMessage, welcomeScreen, welcomeStickyCta, welcomeTeamSection, welcomeTeamGrid, welcomeStoriesSection, welcomeStoriesGrid, paSpecialtyMulti, loginScreen, signupScreen, signupMessage, obGender, obGenderRows, providerSpecialties, specialtiesHaveFlag, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, renderSpecialtyChips, problemText, showScreen, dialRadius, piTag, applyOnbGrid, iconSvg, isValidEmail, phoneErrorText, updateObProgress, renderHealthChips, renderPregnancyBox, fetchAllProviderReviews, hideTestProviderFromMe, sendWelcomeMail, notify, readLang, getLoginMessage, getIOS_APP, getCHECK_ICON;
@@ -691,6 +691,7 @@ function genderName(key) {
 }
 
 export function renderGenderRows() {
+  window.dispatchEvent(new CustomEvent('adam-art-gender', { detail: obGender.value === 'female' }));
   renderChoiceRows(obGenderRows, GENDER_KEYS, GENDER_ICONS, genderName, obGender.value, function (key) {
     obGender.value = key;
     renderGenderRows();

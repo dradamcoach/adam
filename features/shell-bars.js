@@ -7,7 +7,7 @@ import { doc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/fir
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { APPBAR_ITEMS } from './lists.js?v=3';
-import { UI_ICONS, ONB_ART, SOURCE_ICONS } from './art.js?v=2';
+import { UI_ICONS, ONB_ART, FEMALE_ART, SOURCE_ICONS } from './art.js?v=3';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=1';
 import { daySessions } from './auth-account.js?v=4';
@@ -107,6 +107,7 @@ export function mountFieldArt() {
     slot.dataset.onbDone = '1';
     var img = new Image();
     img.className = 'field-art';
+    img.setAttribute('data-art', name);
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
     img.loading = 'lazy';
@@ -118,13 +119,39 @@ export function mountFieldArt() {
   });
 }
 
+/*
+ * صور آدم بتمشي على نوع العميل: لو بنت بنعرض نسخة "-f". كل صورة عليها data-art،
+ * فالحدث adam-art-gender بيبدّل اللي ظاهر، والمراقب بيبدّل أي صورة بتتضاف بعد كده.
+ */
+var artFemale = false;
+
 export function onbArtUrl(name) {
-  return (window.__PI_BASE || '') + 'adam-onb/' + name + '.webp';
+  var file = artFemale && FEMALE_ART.has(name) ? name + '-f' : name;
+  return (window.__PI_BASE || '') + 'adam-onb/' + file + '.webp';
 }
 
 export function onbTag(name) {
-  return '<img class="onb-art" src="' + onbArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+  return '<img class="onb-art" data-art="' + name + '" src="' + onbArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
 }
+
+function paintArt(img) {
+  var url = onbArtUrl(img.getAttribute('data-art'));
+  if (img.getAttribute('src') !== url) img.setAttribute('src', url);
+}
+
+function paintArtIn(node) {
+  if (node.matches && node.matches('img[data-art]')) paintArt(node);
+  if (node.querySelectorAll) node.querySelectorAll('img[data-art]').forEach(paintArt);
+}
+
+window.addEventListener('adam-art-gender', function (e) {
+  artFemale = !!e.detail;
+  paintArtIn(document);
+});
+
+new MutationObserver(function (list) {
+  list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) paintArtIn(n); }); });
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 /* أعمدة الصف: أكتر عمود بيخلّي آخر صف أكبر — عشان مفيش مربع لوحده في الآخر */
 /* بنقيس عرض الحاوية نفسها مش الشاشة، عشان الشكل يفضل صح جوه أي عمود أو كارت */

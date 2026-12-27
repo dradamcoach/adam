@@ -67,6 +67,18 @@ html[dir="ltr"] .at-back svg { transform: scaleX(-1); }
 .at-grid .at-choice-text b { font-size: 14px; }
 .at-choice-text small { font-size: 12.5px; line-height: 1.55; color: var(--muted, #8fa3bd); }
 
+.at-choices.at-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.at-choice.at-tile { flex-direction: column; justify-content: flex-start; gap: 7px; min-height: 0; padding: 0 0 8px; border: 0; background: none; text-align: center; }
+.at-choice.at-tile.on { background: none; }
+.at-tile-art { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 2px solid transparent; background: #0f1a1d; }
+.at-tile.on .at-tile-art { border-color: var(--brand, var(--adam-green)); }
+.at-tile-icon { display: flex; align-items: center; justify-content: center; color: var(--muted, #8fa3bd); }
+.at-tile-icon svg { width: 34px; height: 34px; }
+.at-tile.on .at-tile-icon { color: var(--brand, var(--adam-green)); }
+.at-tile b { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+.at-tile.on b { color: var(--brand, var(--adam-green)); }
+.at-choice-note { margin-top: 14px; text-align: center; }
+
 .at-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
 .at-field span { display: block; font-size: 13px; font-weight: 600; color: var(--muted, #8fa3bd); margin: 0 4px 6px; }
 .at-input {

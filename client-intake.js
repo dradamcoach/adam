@@ -126,7 +126,7 @@ export function intakeBits(data, l) {
 
 /* صور آدم في الاستبيان — نفس مجلد adam-onb/ ونفس منطق app.js */
 const CI_ART = {
-  place: { gym: 'place-gym', home: 'place-home', outdoor: 'place-outdoor', mixed: 'place-multi' },
+  place: { gym: 'place-gym', home: 'place-home', office: 'work-desk', outdoor: 'place-outdoor', mixed: 'place-multi' },
   level: { beginner: 'level-beginner', intermediate: 'level-intermediate', advanced: 'level-advanced' },
   contact: { whatsapp: 'contact-whatsapp', call: 'contact-call', app: 'contact-app' }
 };
@@ -139,7 +139,7 @@ function ciArt(group, key) {
   const m = CI_ART[group];
   const name = m && m[key];
   if (!name) return '';
-  return '<img class="ci-art" src="' + ciArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+  return '<img class="ci-art" data-art="' + name + '" src="' + ciArtUrl(name) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
 }
 
 const st = { place: '', equip: '', level: '', contact: '', safety: {}, meds: '', emerg: '', msg: '', busy: false, done: false, waitDoctor: false };
@@ -324,6 +324,7 @@ async function check(user) {
     const signedAt = Date.parse(d.healthConsentAt) || 0;
     if (signedAt && Date.now() - signedAt < 24 * 60 * 60 * 1000) return;
     me = email;
+    window.dispatchEvent(new CustomEvent('adam-art-gender', { detail: d.gender === 'female' }));
     if (d.trainingPlace) st.place = d.trainingPlace;
     if (d.fitnessLevel) st.level = d.fitnessLevel;
     if (d.contactPref) st.contact = d.contactPref;

@@ -10,7 +10,7 @@ import { HEALTH_CONDITIONS, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER } f
 import { SPORTS, SPORT_GROUPS } from '../sports.js';
 import { specialtyClears } from '../providers.js';
 import { todayStamp, daysAgo, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, blankHealth } from './shapes.js?v=1';
-import { UI_ICONS, ONB_ART, bodyTypeArt } from './art.js?v=2';
+import { UI_ICONS, ONB_ART, bodyTypeArt } from './art.js?v=3';
 
 let setDoc, updateDoc, db, t, fill, setStatusMessage, sportName, sportGroupIconSvg, clientsScreen, clearanceScreen, onboardingScreen, onboardingMessage, obPhoto, obName, obGender, obDobDay, obDobMonth, obDobYear, obGuardianToggle, obWeight, obHeight, obActivity, obSport, obSportRows, obSportRowsLabel, providerSpecialties, problemText, showScreen, renderCoachTiles, sportGroupPhotoUrl, sportPhotoUrl, photoTag, piTag, onbArtUrl, onbTag, iconSvg, renderChoiceRows, renderChoiceDial, renderScheduleRows, renderChosenSports, resetObPhoto, updateObProgress, obGoStep, wireHealthStep, wireCycleStep, clearanceCard, renderReferrerRow, mailBase, hideTestProviderFromMe, isFullAdminAccount, notify, readLang, getObSports, getObGoals, getObSchedule, getObPhone, getObPhoneCode, getObGoal, getObFocusChips, getObWorkNature, getObActivityRows, getObWorkNatureRows, getObTrainingDays, getObTrainingDaysRows, getObSleepQuality, getObSleepHours, getObSleepHoursRows, getObSleepBlocks, getObSleepBlocksRows, getObSleepQualityRows, getObMealsPerDay, getObMealsPerDayRows, getObPainFlag, getObPainNote, readCurrentProviderEmail, readCurrentProviderData, getOnboardingEditMode, getOB_STEP_COUNT, getObStep, getObFocus, readClientEmail, getIOS_APP, getCHECK_ICON, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getSLEEP_QUALITY_ICONS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getSelectedSportGroup, getClientHealth;
 
@@ -657,7 +657,7 @@ export function renderBodyTypes() {
     card.className = 'body-type' + (active ? ' active' : '');
     const art = ONB_ART.body[type.id];
     card.innerHTML = (art
-        ? '<img class="body-art" src="' + onbArtUrl(art) + '" alt="" loading="lazy" decoding="async">'
+        ? '<img class="body-art" data-art="' + art + '" src="' + onbArtUrl(art) + '" alt="" loading="lazy" decoding="async">'
         : bodyTypeArt(type.w, active))
       + '<span class="body-type-name">' + t(type.labelKey) + '</span>'
       + '<span class="body-type-note">' + t(type.noteKey) + '</span>';
@@ -951,6 +951,7 @@ export function healthIconEl(item, cls, photo) {
   if (photo && ONB_ART.cond[key]) {
     const img = document.createElement('img');
     img.className = 'onb-art';
+    img.setAttribute('data-art', ONB_ART.cond[key]);
     img.src = onbArtUrl(ONB_ART.cond[key]);
     img.alt = '';
     img.loading = 'lazy';

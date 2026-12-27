@@ -9,7 +9,7 @@ import { COACH_EMAIL } from '../firebase-config.js';
 import { glyph } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
 import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=3';
-import { ENG_RINGS } from './art.js?v=2';
+import { ENG_RINGS } from './art.js?v=3';
 import { greenHex } from './green.js?v=1';
 
 let engShare, setDoc, addDoc, deleteDoc, db, t, fill, todayIndex, clientsScreen, clientScreen, openChatDm, teamEmailsOf, notify, engIsSelf, engDate, engShift, engWeekIdx, engBits, engHash, engDaysWord, engDaysBetween, engDayFromSource, engSaveSoon, engNextCelebration, socAddByCode, socRemove, renderSocBar, renderSocSheet, readLang, readCurrentProviderEmail, readCurrentProviderData, getClientsAll, readClientEmail, getClientRecord, readClientName, getENG_REST, getENG_FIRST_DAYS, getENG_MIN_RECOMPUTE, getENG_KEEP_DAYS, getEngDoc, getEngReady, getEngFirstRun, readEngStats, getEngQueue, getEngShowing, getSocFriendships, getSocPubs, getSocMyCode, getSocLoaded, getEngBonus;

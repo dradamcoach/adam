@@ -178,6 +178,9 @@ export const UI_ICONS = {
   brain:      '<path d="M9 4.5c-2 0-3.5 1.5-3.5 3.3 0 .6.2 1.1.4 1.6-1 .5-1.7 1.6-1.7 2.8 0 1 .5 1.9 1.3 2.4-.2.4-.3.9-.3 1.4 0 2 1.7 3.5 3.7 3.3"/><path d="M9 4.5c0-1.3 1.1-2.5 2.5-2.5S14 3.2 14 4.5"/><path d="M15 4.5c2 0 3.5 1.5 3.5 3.3 0 .6-.2 1.1-.4 1.6 1 .5 1.7 1.6 1.7 2.8 0 1-.5 1.9-1.3 2.4.2.4.3.9.3 1.4 0 2-1.7 3.5-3.7 3.3"/><line x1="12" y1="4.5" x2="12" y2="19.5"/>'
 };
 
+/* صور البنات بشخصية ADAM (adam-onb/{الاسم}-f.webp) — اللي مالوش نسخة بيفضل بصورة الولد */
+export const FEMALE_ART = new Set(('act-active act-light act-moderate act-sedentary act-very_active blocks-1 blocks-2 blocks-3plus cond-diabetes_t1 cond-diabetes_t2 cond-disc cond-eating cond-epilepsy contact-app contact-call contact-whatsapp food-dislike food-like hours-5_6 hours-6_7 hours-7_8 hours-8_9 hours-gt9 hours-lt5 level-advanced level-beginner level-intermediate meal-1 meal-2 meal-3 meal-4 meal-5 meal-6 place-gym place-home place-multi place-outdoor sleep-broken sleep-shifts sleep-short sleep-solid work-desk work-other work-physical work-shift work-student').split(' '));
+
 export const ONB_ART = {
   cond: {
     diabetes_t1: 'cond-diabetes_t1', diabetes_t2: 'cond-diabetes_t2', hypertension: 'cond-hypertension',
