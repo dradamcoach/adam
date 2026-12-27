@@ -6,7 +6,7 @@
 import { signOut, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { doc, getDoc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { companyCategoryName, safeHttps } from '../company-store.js?v=10';
+import { companyCategoryName, safeHttps } from '../company-store.js?v=11';
 import { specialtyName } from '../providers.js';
 
 let setDoc, addDoc, updateDoc, deleteDoc, app, auth, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, DELETE_ICON_SVG, setStatusMessage, applyLanguage, clientsScreen, clientScreen, signupScreen, problemText, showScreen, addFig, routeUser, compressImage, iconSvg, isFullAdminAccount, fetchPaymentSettings, paymentInstructionLines, chatViewerIsCoach, chatSenderFields, fetchWelcomeSettings, withLang, refreshNotifCountSoon, refreshNotifCount, goToNotifTarget, renderRemindBox, sendPush, readLang, getCurrentChatEmail, readCurrentProviderEmail, readCurrentClient, readClientEmail, getClientRecord, readClientName, getChatThread, getWelcomeSettings, getTeamEditEmail, getNotifItems, getNotifFor, getNotifUnreadTotal, getJoinPending;

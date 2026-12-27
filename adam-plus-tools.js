@@ -1,4 +1,6 @@
 import { greenHex } from './features/green.js?v=1';
+import { SPORTS, SPORT_GROUPS } from './sports.js';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=1';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
@@ -145,14 +147,22 @@ export function createTools(c) {
   }
 
   /* ================================================================ GPS run tracker */
-  const R = { st: 'idle', t0: 0, acc: 0, pts: [], dist: 0, splits: [], lastSplitAt: 0, nextKm: 1, watch: null, tick: null, err: '', recent: [], kind: 'run', hr: null, splitHr: { sum: 0, n: 0 }, sph: [], done: null };
+  const R = { st: 'idle', t0: 0, acc: 0, pts: [], dist: 0, splits: [], lastSplitAt: 0, nextKm: 1, watch: null, tick: null, err: '', recent: [], rounds: 0, find: '', kind: 'run', hr: null, splitHr: { sum: 0, n: 0 }, sph: [], done: null };
   /* أنواع النشاط الخارجي. max = أقصى سرعة معقولة (م/ث) لتجاهل قفزات GPS */
   const ACTS = {
-    run: { ar: 'الجري', en: 'Run', subAr: 'وتيرة · مسافة · مسار · تقسيمات · نبض', subEn: 'pace · distance · route · splits · heart rate', img: 'ad-sp-marathon.jpg', max: 12 },
-    walk: { ar: 'المشي', en: 'Walk', subAr: 'مسافة · زمن · مسار · نبض', subEn: 'distance · time · route · heart rate', img: 'ad-sp-walking.jpg', max: 12 },
-    bike: { ar: 'ركوب الدراجة', en: 'Cycling', subAr: 'سرعة · مسافة · مسار · نبض', subEn: 'speed · distance · route · heart rate', img: 'ad-act-cycling.jpg', max: 25 }
+    run: { gps: true, ar: 'الجري', en: 'Run', subAr: 'وتيرة · مسافة · مسار · تقسيمات · نبض', subEn: 'pace · distance · route · splits · heart rate', img: 'ad-sp-marathon.jpg', max: 12 },
+    walk: { gps: true, ar: 'المشي', en: 'Walk', subAr: 'مسافة · زمن · مسار · نبض', subEn: 'distance · time · route · heart rate', img: 'ad-sp-walking.jpg', max: 12 },
+    bike: { gps: true, ar: 'ركوب الدراجة', en: 'Cycling', subAr: 'سرعة · مسافة · مسار · نبض', subEn: 'speed · distance · route · heart rate', img: 'ad-act-cycling.jpg', max: 25 }
   };
-  const actOf = (k) => ACTS[k] || ACTS.run;
+  /* كل رياضة في الكتالوج: التي تُمارس في الخارج بالمسافة تأخذ GPS، والباقي زمن ونبض */
+  const GPS_AS = { running: 'run', trail_running: 'run', marathon: 'run', walking: 'walk', cycling: 'bike' };
+  const sportOf = (k) => SPORTS.find((x) => x.id === k);
+  const actOf = (k) => {
+    if (ACTS[k]) return ACTS[k];
+    const sp = sportOf(k);
+    return sp ? { ar: sp.ar, en: sp.en, gps: false, rounds: sp.metric === 'rounds' } : ACTS.run;
+  };
+  const kindOf = (id) => GPS_AS[id] || id;
   const watch = () => window.adamWatch;
   const newHr = () => ({ sum: 0, n: 0, max: 0, kcal: 0, z: [0, 0, 0, 0, 0] });
   const setOutdoor = () => { if (watch()) watch().outdoor = R.st !== 'idle'; };
@@ -194,10 +204,11 @@ export function createTools(c) {
   function onErr(e) { R.err = e && e.code === 1 ? L('يجب السماح بالموقع من إعدادات المتصفح.', 'Please allow location access in the browser settings.') : L('تعذّرت قراءة موقعك. انتقل إلى مكان مفتوح وحاول مرة أخرى.', 'Cannot read the location. Go outdoors and try again.'); R.st = 'idle'; setOutdoor(); stopWatch(); lock.off(); c.draw(); }
   function stopWatch() { if (R.watch != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(R.watch); } catch (e) { /* ignore */ } } R.watch = null; clearInterval(R.tick); R.tick = null; }
   function runStart() {
-    if (!navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
-    R.err = ''; R.st = 'run'; R.t0 = Date.now(); R.acc = 0; R.pts = []; R.dist = 0; R.splits = []; R.lastSplitAt = 0; R.nextKm = 1; R.hr = newHr(); R.splitHr = { sum: 0, n: 0 }; R.sph = []; R.done = null;
+    const gps = actOf(R.kind).gps;
+    if (gps && !navigator.geolocation) { R.err = L('هذا المتصفح لا يدعم تحديد الموقع.', 'This browser has no location support.'); c.draw(); return; }
+    R.err = ''; R.st = 'run'; R.t0 = Date.now(); R.acc = 0; R.pts = []; R.dist = 0; R.splits = []; R.lastSplitAt = 0; R.nextKm = 1; R.hr = newHr(); R.splitHr = { sum: 0, n: 0 }; R.sph = []; R.done = null; R.rounds = 0;
     setOutdoor();
-    R.watch = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
+    if (gps) R.watch = navigator.geolocation.watchPosition(onPos, onErr, { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 });
     lock.on(); R.tick = setInterval(runPaint, 1000); c.draw();
   }
   function runPause() { if (R.st === 'run') { R.acc += Date.now() - R.t0; R.st = 'pause'; } else if (R.st === 'pause') { R.t0 = Date.now(); R.st = 'run'; } c.draw(); }
@@ -205,7 +216,7 @@ export function createTools(c) {
     const sec = runSec(), km = R.dist / 1000; const pts = R.pts, hr = R.hr;
     stopWatch(); lock.off(); R.st = 'idle'; setOutdoor();
     /* بلا مسافة لا نحفظ إلا إذا وُجد نبض لدقيقة على الأقل (جري في المكان مثلًا) */
-    if (km >= 0.05 || (hr && hr.n && sec >= 60)) {
+    if (km >= 0.05 || (sec >= 60 && (!actOf(R.kind).gps || (hr && hr.n)))) {
       const step = Math.max(1, Math.ceil(pts.length / 120)); const route = [];
       for (let i = 0; i < pts.length; i += step) route.push([Math.round(pts[i].lat * 1e5) / 1e5, Math.round(pts[i].lon * 1e5) / 1e5]);
       const item = { d: c.stamp(), k: R.kind, km: Math.round(km * 100) / 100, sec: Math.round(sec), sp: R.splits.map((x) => Math.round(x)), rt: route };
@@ -213,9 +224,10 @@ export function createTools(c) {
       const p = P(); p.runs = Array.isArray(p.runs) ? p.runs : [];
       p.runs.unshift(item);
       p.runs = p.runs.slice(0, 30); p.runs.forEach((x, i) => { if (i >= 10) delete x.rt; });
+      if (actOf(R.kind).rounds && R.rounds) item.rounds = R.rounds;
       R.done = item;
       c.persist(); c.toast(L('حُفظ النشاط', 'Activity saved'));
-    } else c.toast(L('المسافة قصيرة جدًا، لم يُحفظ النشاط', 'Too short, not saved'));
+    } else c.toast(L('النشاط قصير جدًا، لم يُحفظ', 'Too short, not saved'));
     c.draw(); toTop();
   }
   /* الشاشة الجديدة تبدأ من أعلاها */
@@ -228,7 +240,8 @@ export function createTools(c) {
     const k = x.k || 'run', a = actOf(k);
     let h = '<div class="ap-sec"><b>' + esc(L('ملخص ' + a.ar, a.en + ' summary')) + '</b><span class="mu">' + esc(x.d) + '</span></div>';
     if (x.rt && x.rt.length > 1) h += routeSvg(x.rt, 320, 180) + '<p class="ap-p mu" style="text-align:center">' + esc(L('رسم المسار من نقاط GPS، بلا خريطة شوارع', 'Route drawn from GPS points, no street map')) + '</p>';
-    h += kpi([[x.km.toFixed(2), L('كم', 'km')], avgKpi(k, x.sec, x.km), [mmss(x.sec), L('الزمن', 'Time')]]);
+    if (a.gps) h += kpi([[x.km.toFixed(2), L('كم', 'km')], avgKpi(k, x.sec, x.km), [mmss(x.sec), L('الزمن', 'Time')]]);
+    else h += kpi([[mmss(x.sec), L('الزمن', 'Time')]].concat(x.rounds ? [[x.rounds, L('الجولات', 'Rounds')]] : []));
     if (x.hr) h += kpi([[x.hr.avg, L('متوسط النبض', 'Avg HR')], [x.hr.max, L('أعلى نبض', 'Max HR')], [x.hr.kcal, L('سعرة تقديرية', 'Est. kcal')]]);
     if (x.sp && x.sp.length) {
       const best = Math.min.apply(null, x.sp);
@@ -266,6 +279,14 @@ export function createTools(c) {
     const sec = runSec(), km = R.dist / 1000;
     let cur = 0; const n = R.pts.length;
     if (n > 3) { let j = n - 1; while (j > 0 && (R.pts[n - 1].t - R.pts[j].t) < 30000) j--; const dd = hav(R.pts[j], R.pts[n - 1]), tt = (R.pts[n - 1].t - R.pts[j].t) / 1000; if (dd > 10 && tt > 5) cur = tt / (dd / 1000); }
+    if (!actOf(R.kind).gps) {
+      o.innerHTML = '<div class="wr-big"><small>' + esc(L('الزمن', 'Time')) + '</small><b>' + mmss(sec) + '</b></div>' + hrRow() +
+        (R.hr && R.hr.n ? kpi([[Math.round(R.hr.sum / R.hr.n), L('متوسط النبض', 'Avg HR')], [R.hr.max, L('أعلى نبض', 'Max HR')], [Math.round(R.hr.kcal), L('سعرة تقديرية', 'Est. kcal')]]) : '') +
+        (actOf(R.kind).rounds ? '<div class="ap-actions"><button type="button" class="ap-btn ghost" data-round>' + esc(L('جولة جديدة', 'New round') + ' · ' + R.rounds) + '</button></div>' : '');
+      const rb = $('[data-round]', o); if (rb) rb.addEventListener('click', () => { R.rounds += 1; runPaint(); });
+      wireHr(o);
+      return;
+    }
     const bike = R.kind === 'bike';
     const big = bike ? (cur ? (3600 / cur).toFixed(1) : '0.0') : (cur ? pstr(cur) : '--:--');
     const last = R.splits.length - 1;
@@ -295,8 +316,18 @@ export function createTools(c) {
       if (sb && !sb.classList.contains('hidden')) h += card('data-strength', 'ad-sp-powerlifting.jpg', L('تمرين القوة', 'Strength'), L('نبض · مناطق · راحة حسب القلب · نقاط', 'heart rate · zones · heart-led rest · points'));
       Object.keys(ACTS).forEach((k) => { const a = ACTS[k]; h += card('data-act="' + k + '"', a.img, L(a.ar, a.en), L(a.subAr, a.subEn)); });
       h += '</div>';
+      h += '<div class="ap-sec"><b>' + esc(L('كل الرياضات', 'All sports')) + '</b></div><div class="ap-card wr-all"><input type="search" class="wr-find" id="apt-find" placeholder="' + esc(L('ابحث عن رياضتك', 'Search your sport')) + '" value="' + esc(R.find) + '">';
+      const chip = (x) => '<button type="button" data-act="' + kindOf(x.id) + '" data-name="' + esc((x.ar + ' ' + x.en).toLowerCase()) + '">' + esc(L(x.ar, x.en)) + '</button>';
+      const recent = [...new Set(p.runs.map((x) => x.k).filter((k) => k && !ACTS[k]))].slice(0, 4).map(sportOf).filter(Boolean);
+      if (recent.length) h += '<div data-group><h4>' + esc(L('الأخيرة', 'Recent')) + '</h4><div class="wr-chips">' + recent.map(chip).join('') + '</div></div>';
+      Object.keys(SPORT_GROUPS).forEach((g) => {
+        const list = SPORTS.filter((x) => x.group === g && !['running', 'walking', 'cycling'].includes(x.id));
+        if (list.length) h += '<div data-group><h4>' + esc(L(SPORT_GROUPS[g].ar, SPORT_GROUPS[g].en)) + '</h4><div class="wr-chips">' + list.map(chip).join('') + '</div></div>';
+      });
+      h += '</div>';
+      h += '<label class="wr-detect"><input type="checkbox" id="apt-detect"' + (detectEnabled() ? ' checked' : '') + '><span>' + esc(L('اسألني إذا بدأت ولم أسجّل', 'Ask me if I start without recording')) + '<small>' + esc(L('والتطبيق مفتوح: يلاحظ المشي والجري من حركة الهاتف، ويلاحظ ارتفاع النبض من الساعة ثم يسأل عن الرياضة.', 'While the app is open: notices walking and running from phone motion, and a raised heart rate from the watch, then asks which sport.')) + '</small></span></label>';
       if (w && navigator.bluetooth) h += w.connected() ? '<div class="ap-note">' + esc(L('الساعة متصلة، والنبض يظهر في كل الأنشطة.', 'Watch connected: heart rate shows in every activity.')) + '</div>' : '<div class="ap-actions"><button type="button" class="ap-btn ghost" data-wcon>' + esc(L('وصّل الساعة', 'Connect watch')) + '</button></div>';
-      h += '<p class="ap-p mu">' + esc(L('من الساعة: النبض والمناطق، والسعرات تقديرية. من GPS الهاتف: المسافة والوتيرة والمسار. يجب أن تبقى الشاشة مضاءة أثناء التسجيل.', 'From the watch: heart rate and zones; calories are estimates. From phone GPS: distance, pace and route. Keep the screen on while recording.')) + '</p>';
+      h += '<p class="ap-p mu">' + esc(L('من الساعة: النبض والمناطق، والسعرات تقديرية. من GPS الهاتف: المسافة والوتيرة والمسار للأنشطة الخارجية. باقي الرياضات: الزمن والنبض. يجب أن تبقى الشاشة مضاءة أثناء التسجيل.', 'From the watch: heart rate and zones; calories are estimates. From phone GPS: distance, pace and route. Keep the screen on while recording.')) + '</p>';
     } else {
       const a = actOf(R.kind);
       h += '<div class="ap-sec"><b>' + esc(L(a.ar, a.en)) + '</b></div><div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
@@ -304,13 +335,15 @@ export function createTools(c) {
     h += '<div class="ap-sec"><b>' + esc(L('حاسبة الوتيرة والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثوانٍ', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
     if (p.runs.length) {
       h += '<div class="ap-sec"><b>' + esc(L('أنشطتي', 'My activities')) + '</b></div>';
-      p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L(actOf(x.k).ar, actOf(x.k).en) + ' · ' + x.d) + '</b><span class="mu">' + x.km + ' km · ' + mmss(x.sec) + '</span><button type="button" class="ap-btn small ghost" data-rsum="' + i + '">' + esc(L('الملخص', 'Summary')) + '</button><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
+      p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L(actOf(x.k).ar, actOf(x.k).en) + ' · ' + x.d) + '</b><span class="mu">' + (actOf(x.k || 'run').gps ? x.km + ' km · ' : '') + mmss(x.sec) + '</span><button type="button" class="ap-btn small ghost" data-rsum="' + i + '">' + esc(L('الملخص', 'Summary')) + '</button><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
     }
     body.innerHTML = h; wireBack(body);
     $$('[data-act]', body).forEach((b) => b.addEventListener('click', () => { R.kind = b.dataset.act; runStart(); toTop(); }));
     $$('[data-rsum]', body).forEach((b) => b.addEventListener('click', () => { R.done = p.runs[Number(b.dataset.rsum)]; c.draw(); }));
     const st = $('[data-strength]', body); if (st) st.addEventListener('click', () => { const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); document.getElementById('start-session-btn').click(); });
     wireHr(body);
+    const find = $('#apt-find', body); if (find) { const run = () => { R.find = find.value; const q = find.value.trim().toLowerCase(); $$('[data-group]', body).forEach((g) => { let n = 0; $$('[data-name]', g).forEach((b) => { const on = !q || b.dataset.name.includes(q); b.hidden = !on; if (on) n++; }); g.hidden = !n; }); }; find.addEventListener('input', run); run(); }
+    const det = $('#apt-detect', body); if (det) det.addEventListener('change', () => { setDetect(det.checked).then((on) => { det.checked = on; }); });
     const rp = $('#apt-rp', body); if (rp) rp.addEventListener('click', runPause);
     const rf = $('#apt-rf', body); if (rf) rf.addEventListener('click', runFinish);
     $$('[data-rdel]', body).forEach((b) => b.addEventListener('click', () => { p.runs.splice(Number(b.dataset.rdel), 1); c.persist(); c.draw(); }));
@@ -521,6 +554,12 @@ export function createTools(c) {
   /* ================================================================ router */
   function viewTools(body) {
     css();
+    const want = window.adamPendingActivity;
+    if (want) {
+      window.adamPendingActivity = null;
+      S.sec = 'run';
+      if (want !== 'pick' && R.st === 'idle') { R.kind = kindOf(want); R.done = null; setTimeout(runStart, 0); }
+    }
     if (S.sec === 'plate') return viewPlate(body);
     if (S.sec === 'lift') return viewLift(body);
     if (S.sec === 'run') return viewRun(body);

@@ -1104,7 +1104,7 @@ async function injuryMapSubmit(report) {
 async function injuryMapLoad() {
   let mod = injuryMapModule;
   if (!mod) {
-    try { mod = await import('../injury-map/injury-map.js'); }
+    try { mod = await import('../injury-map/injury-map.js?v=1'); }
     catch (error) {
       injuryMapSkeleton(false);
       injuryMapRestoreLegacy();
@@ -1120,6 +1120,7 @@ async function injuryMapLoad() {
       lang: readLang(),
       sex: injuryMapSex(),
       onBack: injuryMapBack,
+      onHome: function () { const home = document.querySelector('#client-appbar .appbar-btn[data-mode="home"]'); if (home && !getInjurySquadCtx()) home.click(); else injuryMapBack(); },
       onSubmit: injuryMapSubmit
     });
   } catch (e) {

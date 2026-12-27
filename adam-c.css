@@ -213,8 +213,8 @@ body:has(#onboarding-screen:not(.hidden)) > h1 { display: none; }
 #client-appbar .appbar-btn[data-mode="rehab"] .appbar-icon,
 #client-appbar .appbar-btn[data-mode="physio"] .appbar-icon { background-image: url("assets/v6/tabs/rehab-m.webp"); }
 #client-appbar .appbar-btn[data-mode="progress"] .appbar-icon { background-image: url("assets/v6/tabs/progress-m.webp"); }
-body[data-sex="f"] #client-appbar .appbar-btn[data-mode="home"] .appbar-icon { background-image: url("assets/v6/tabs/home-f.webp"); }
-body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="home"] .appbar-icon { background-image: url("assets/v6/tabs/home-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }
 .home-roles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
 .card .home-role, .home-role { display: flex; flex-direction: column; align-items: center; gap: 4px; width: auto; min-height: 0; margin: 0; padding: 4px 0; background: transparent; border: 0; color: var(--text, #f3f5f4); font: 700 11.5px/1.3 inherit; font-family: inherit; }
 .home-role img { width: 100%; max-width: 56px; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(var(--adam-green-rgb), .45); object-fit: cover; }
@@ -320,3 +320,70 @@ body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon
 /* شريط النبض ظاهر: الصورة تحتفظ بحجمها والشاشة تتحرك لأسفل، وزر التبديل لا يلتصق بالشريط */
 .focus-body:has(.fx-live:not(.hidden)) .focus-media { flex-shrink: 0; max-width: 270px; }
 .fx-live:not(.hidden) + .focus-swap { margin-top: 8px; }
+
+/* شاشة الباقات (تصميم C · 118) */
+.sp { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.sp-hero { position: relative; margin: 0; height: 230px; overflow: hidden; border-radius: 20px; background: #0f1213; }
+.sp-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.sp-trial .sp-hero { height: 340px; }
+.sp-trial .sp-hero img { object-position: 50% 50%; }
+.sp-hero figcaption { position: absolute; inset-inline: 0; bottom: 0; display: flex; flex-direction: column; padding: 34px 16px 12px; background: linear-gradient(transparent, rgba(6,7,9,.92)); text-align: start; }
+.sp-hero figcaption b { font-size: 20px; color: #fff; }
+.sp-hero figcaption small { font-size: 12.5px; color: #c9d1cd; }
+.sp-list { display: flex; flex-direction: column; gap: 8px; }
+.card button.sp-row, button.sp-row { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 10px 12px; min-height: 68px; background: #0f1213; color: #f3f5f4; border: 1px solid var(--line); border-radius: 16px; text-align: start; box-shadow: none; }
+.card button.sp-row.on, button.sp-row.on { border-color: var(--adam-green); }
+.sp-row img { flex: none; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+.sp-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.sp-text b { font-size: 15px; color: #f3f5f4; }
+.sp-text small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.sp-text em { margin-top: 2px; font-style: normal; font-size: 11.5px; color: var(--adam-green); }
+.sp-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.sp-price s { font-size: 11.5px; color: var(--muted); }
+.sp-price b { font-size: 14px; color: #f3f5f4; }
+.sp-row.on .sp-price b { color: var(--adam-green); }
+.card button.sp-main, button.sp-main { width: 100%; min-height: 50px; margin: 6px 0 0; background: var(--adam-green); color: #060709; border: 0; border-radius: 16px; font-weight: 700; font-size: 15px; box-shadow: none; }
+
+/* التأهيل من غير برنامج: صورة ADAM */
+.state-card.rehab-empty .rehab-photo { width: 100%; height: auto; margin: 0 0 6px; border: 0; background: none; border-radius: 20px; overflow: hidden; }
+.state-card.rehab-empty .rehab-photo img { display: block; width: 100%; max-height: 360px; object-fit: cover; object-position: top; }
+.state-card.rehab-empty .state-action { width: 100%; min-height: 50px; background: var(--adam-green); color: #060709; border: 0; border-radius: 16px; font-weight: 700; }
+
+/* الإبلاغ عن إصابة: الزر يفضل ظاهر فوق الشريط السفلي */
+#injury-map-root .inj { min-height: 0; padding-bottom: 96px; overflow: visible; }
+/* body هنا overflow-x: hidden فالـ sticky مابيشتغلش: الزر ثابت فوق الشريط السفلي */
+#injury-map-root .inj .inj-foot { position: fixed; inset-inline: 0; bottom: calc(79px + env(safe-area-inset-bottom, 0px)); max-width: 520px; margin-inline: auto; padding: 18px 28px 10px; z-index: 3; background: linear-gradient(transparent, #060a09 35%); }
+body:not(.has-appbar) #injury-map-root .inj .inj-foot { bottom: env(safe-area-inset-bottom, 0px); }
+#injury-map-root .inj .inj-scroll { overflow: visible; }
+#injury-map-root .inj-step-map .inj-stack { max-width: min(100%, 250px); margin-inline: auto; }
+#injury-map-root .inj .inj-done { text-align: start; }
+#injury-map-root .inj .inj-done-pic { display: block; width: 100%; height: 250px; margin: 10px 0; object-fit: cover; object-position: 50% 18%; border-radius: 20px; background: #0d1420; }
+#injury-map-root .inj .inj-row { display: flex; flex-direction: column; padding: 10px 14px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 14px; }
+#injury-map-root .inj .inj-row small { color: var(--muted); }
+#injury-map-root .inj button.inj-again { display: block; margin: 4px auto 0; padding: 8px 12px; color: var(--muted); text-decoration: underline; }
+/* سطر «تحاليلي» الصغير كان رمادي على الليموني */
+button.home-labs small { color: #23280a; }
+
+.sp-hero-two { display: flex; }
+.sp-hero-two img { width: 50%; flex: none; object-position: 50% 8%; }
+
+/* شريط المتخصص والشركة: صور ADAM زي شريط العميل (كان بيطلع دوائر فاضية) */
+#client-appbar .appbar-btn[data-role-item] .appbar-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  -webkit-mask: none !important; mask: none !important;
+  background: #0f1213 center / cover no-repeat;
+  border: 2px solid transparent; box-sizing: border-box; opacity: .7;
+}
+#client-appbar .appbar-btn[data-role-item] .appbar-icon > * { display: none; }
+#client-appbar .appbar-btn[data-role-item].on .appbar-icon { border-color: var(--adam-green); opacity: 1; }
+#client-appbar .appbar-btn[data-role-item="clients"] .appbar-icon { background-image: url("assets/v6/tabs/home-m.webp"); }
+#client-appbar .appbar-btn[data-role-item="classes"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }
+#client-appbar .appbar-btn[data-role-item="library"] .appbar-icon { background-image: url("assets/v6/tabs/training-m.webp"); }
+#client-appbar .appbar-btn[data-role-item="chat"] .appbar-icon { background-image: url("assets/v6/tabs/role-psych.webp"); }
+#client-appbar .appbar-btn[data-role-item="admin"] .appbar-icon,
+#client-appbar .appbar-btn[data-role-item="panel"] .appbar-icon { background-image: url("assets/v6/tabs/role-coach.webp"); }
+
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="nutrition"] .appbar-icon { background-image: url("assets/v6/tabs/nutrition-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="rehab"] .appbar-icon,
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="physio"] .appbar-icon { background-image: url("assets/v6/tabs/rehab-f.webp"); }
+body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="progress"] .appbar-icon { background-image: url("assets/v6/tabs/progress-f.webp"); }

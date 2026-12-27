@@ -200,8 +200,13 @@ function mountNut() {
   });
 }
 
+/* صور ADAM بدل الرسومات القديمة (تصميم C) */
+const H2_PICS = {
+  chart: 'assets/v6/tabs/progress-m.webp', profile: 'assets/v6/ph/team-m-s.jpg', mylib: 'assets/v6/ph/trial-f-s.jpg',
+  walk: 'assets/v6/tabs/training-f.webp', card: 'assets/v6/ph/team-f-s.jpg', target: 'assets/v6/ph/knee-f-s.jpg', store: 'assets/v6/tabs/nutrition-m.webp'
+};
 function h2(icon, text) {
-  return '<h2 class="ci-h2 cs-h2"><img class="cs-h2-ico" src="adam-icons/' + icon + '.webp" alt="" aria-hidden="true">' + esc(text) + '</h2>';
+  return '<h2 class="ci-h2 cs-h2"><img class="cs-h2-ico" src="' + (H2_PICS[icon] || 'assets/v6/ph/trial-m-s.jpg') + '" alt="" aria-hidden="true">' + esc(text) + '</h2>';
 }
 function secMsg(key) { const m = st.secMsg[key]; return m ? '<p class="at-msg' + (m === T('saved') ? ' cs-ok' : '') + '" aria-live="polite">' + esc(m) + '</p>' : ''; }
 /* رسالة قسم واحد فقط في كل مرة حتى لا تبقى «تم الحفظ» تحت قسم آخر */
@@ -307,10 +312,11 @@ function branchesSection() {
 }
 
 function plansSection() {
-  const list = st.plans.length ? '<div class="cs-list">' + st.plans.map(function (p) {
+  const list = st.plans.length ? '<div class="cs-list">' + st.plans.map(function (p, i) {
     const on = p.active !== false;
+    const pic = 'assets/v6/ph/' + ['team-m', 'trial-f', 'knee-m', 'team-f', 'trial-m', 'knee-f'][i % 6] + '-s.jpg';
     const meta = [p.months ? monthsLabel(p.months) : '', branchName(p.branchId), on ? T('shown') : T('hidden_lbl')].filter(Boolean).join(' · ');
-    return '<div class="cs-item"><div class="cs-item-text"><b>' + esc(p.name) + '<span class="cs-price"> · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + '</span></b><small>' + esc(meta) + '</small>' + (p.perks ? '<small>' + esc(p.perks) + '</small>' : '') + '</div>' +
+    return '<div class="cs-item cs-plan"><img class="cs-plan-pic" src="' + pic + '" alt=""><div class="cs-item-text"><b>' + esc(p.name) + '<span class="cs-price"> · ' + esc(Number(p.price) || 0) + ' ' + esc(T('egp')) + '</span></b><small>' + esc(meta) + '</small>' + (p.perks ? '<small>' + esc(p.perks) + '</small>' : '') + '</div>' +
       rowActs('companyPlans', p.id, '<button type="button" class="ci-opt" data-cs-act="togglex" data-coll="companyPlans" data-id="' + esc(p.id) + '">' + esc(on ? T('hide') : T('show')) + '</button>') + '</div>';
   }).join('') + '</div>' : '<p class="at-sub">' + esc(T('pl_none')) + '</p>';
   return h2('card', T('pl_h')) + list +

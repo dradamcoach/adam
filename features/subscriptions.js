@@ -7,7 +7,7 @@ import { doc, getDoc, deleteField, collection, getDocs } from 'https://www.gstat
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
-import { paymentResult } from './checkout.js?v=1';
+import { paymentResult } from './checkout.js?v=2';
 
 let loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
 
@@ -281,7 +281,10 @@ export async function showAccessLocked(reason, targetEmail) {
 
   let lockArt = document.getElementById('trial-ended-art');
   if (!lockArt) { lockArt = document.createElement('div'); lockArt.id = 'trial-ended-art'; lockArt.className = 'state-art state-fig'; titleEl.parentNode.insertBefore(lockArt, titleEl); }
-  adamFigure(lockArt, reason === 'trial' ? 'vault' : 'padlock');
+  /* انتهاء التجربة: صورة ADAM في شاشة الباقات بدل الأيقونة */
+  lockArt.classList.toggle('hidden', reason === 'trial');
+  document.querySelector('#trial-ended-screen .trial-ended-icon').classList.toggle('hidden', reason === 'trial');
+  if (reason !== 'trial') adamFigure(lockArt, 'padlock');
   if (reason === 'blocked') {
     titleEl.textContent = t('access_blocked_title');
     messageEl.textContent = t('access_blocked_message');
@@ -296,6 +299,7 @@ export async function showAccessLocked(reason, targetEmail) {
     try {
       await fetchPlans();
       await fetchPaymentSettings();
+      plansBox.dataset.variant = 'trial';
       renderPlansInto(plansBox, true, currentAccessLockEmail, function () { showAccessLocked('trial'); });
     } catch (error) {
       plansBox.innerHTML = '';

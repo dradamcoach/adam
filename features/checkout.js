@@ -18,7 +18,7 @@ function row(label, value) {
 }
 
 function pic(kind) {
-  const f = document.body.dataset.sex === 'f';
+  const f = document.body.dataset.adamSex === 'f';
   const src = kind === 'ok' ? 'assets/v6/char-' + (f ? 'f' : 'm') + '-card.jpg'
     : kind === 'pending' ? 'assets/v6/landing/role2-nutrition.png'
     : 'assets/v6/char-' + (f ? 'f' : 'm') + '.jpg';
