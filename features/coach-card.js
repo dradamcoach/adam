@@ -695,6 +695,12 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
     hero.appendChild(cap);
   }
   wrap.appendChild(hero);
+  if (variant === 'trial') {
+    const h = document.createElement('h3');
+    h.className = 'sp-h';
+    h.textContent = t('trial_plans_title');
+    wrap.appendChild(h);
+  }
 
   const list = document.createElement('div');
   list.className = 'sp-list';
@@ -720,7 +726,8 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
     const go = document.createElement('button');
     go.type = 'button';
     go.className = 'sp-main';
-    go.textContent = t('subscribe_now_btn');
+    const goKey = variant === 'trial' ? 'trial_subscribe_btn' : 'subscribe_now_btn';
+    go.textContent = t(variant !== 'provider' && planSex() === 'f' && readLang() === 'ar' ? goKey + '_f' : goKey);
     go.addEventListener('click', function () {
       const plan = chosen;
       const doSubmit = submitFn || submitPaymentRequest;

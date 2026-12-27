@@ -309,3 +309,13 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #notif-screen .notif-pic img { width: 100%; height: 100%; object-fit: cover; }
 #notif-screen #notif-push-box { background: none; border: 0; padding: 0; margin-top: 14px; }
 #notif-screen #notif-push-btn { width: 100%; min-height: 50px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; border: 0; border-radius: 16px; }
+
+/* trial ended (approved 250, 251) */
+#trial-ended-screen h2 { text-align: start; font-size: 25px; font-weight: 800; }
+#trial-ended-screen #trial-ended-message-text { text-align: start; font-size: 13px; }
+.sp.sp-trial .sp-hero, .sp.sp-trial .sp-hero img { height: auto; max-height: none; min-height: 0; }
+.sp.sp-trial .sp-hero img { aspect-ratio: 350 / 210; object-fit: cover; object-position: 50% 22%; }
+.sp-trial .sp-row { min-height: 50px; padding-block: 6px; }
+.sp-trial .sp-h { font-size: 15px; font-weight: 800; margin: 10px 0 6px; text-align: start; }
+.sp-trial .sp-list img { display: none; }
+.sp-trial .sp-main { position: sticky; bottom: calc(var(--appbar-space, 0px) + 8px); }

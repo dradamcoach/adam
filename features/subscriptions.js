@@ -295,7 +295,7 @@ export async function showAccessLocked(reason, targetEmail) {
     plansBox.innerHTML = '';
   } else {
     titleEl.textContent = t('trial_ended_title');
-    messageEl.textContent = t('trial_ended_message');
+    messageEl.textContent = t(document.body.dataset.adamSex === 'f' && document.documentElement.lang !== 'en' ? 'trial_ended_message_f' : 'trial_ended_message');
     try {
       await fetchPlans();
       await fetchPaymentSettings();

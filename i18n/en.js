@@ -2791,6 +2791,11 @@ export const EN = {
 
     trial_banner_text: '{n} days left in your free trial',
     trial_ended_title: 'Your free trial has ended',
+    trial_subscribe_btn_f: 'Subscribe to this plan',
+    subscribe_now_btn_f: 'Subscribe now',
+    trial_ended_message_f: 'You tried ADAM for 30 full days. Pick your plan to continue.',
+    trial_plans_title: 'Subscription plans',
+    trial_subscribe_btn: 'Subscribe to this plan',
     trial_ended_message: "You've tried ADAM for a full 30 days. Contact your team or coach to continue.",
 
     recommended_badge: 'Recommended',

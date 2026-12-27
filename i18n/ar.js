@@ -2792,7 +2792,12 @@ export const AR = {
 
     trial_banner_text: 'متبقٍّ {n} يوم من تجربتك المجانية',
     trial_ended_title: 'انتهت فترة تجربتك المجانية',
-    trial_ended_message: 'جرّبت ADAM لمدة 30 يومًا كاملة. تواصل مع فريقك أو مدربك لتكمل.',
+    trial_subscribe_btn_f: 'اشتركي في هذه الخطة',
+    subscribe_now_btn_f: 'اشتركي الآن',
+    trial_ended_message_f: 'جرّبتِ ADAM مدة 30 يومًا كاملة. اختاري خطتك لتكملي.',
+    trial_plans_title: 'خطط الاشتراك',
+    trial_subscribe_btn: 'اشترك في هذه الخطة',
+    trial_ended_message: 'جرّبت ADAM مدة 30 يومًا كاملة. اختر خطتك لتكمل.',
 
     recommended_badge: 'موصى به',
     active_now_badge: 'نشط مؤخرًا',
