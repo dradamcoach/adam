@@ -212,7 +212,7 @@ function stepInfo() {
 }
 
 /* صور آدم على بطاقات الاختيار (assets/acct/{القيمة}.webp) — اللي مالوش صورة بيفضل بأيقونته */
-const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist'];
+const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist', 'ortho', 'radiology', 'sports_medicine', 'pharmacist', 'massage'];
 
 function tile(group, val, title, iconInner, on) {
   const art = PHOTOS.indexOf(val) === -1

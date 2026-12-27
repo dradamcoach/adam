@@ -20,7 +20,7 @@ function row(label, value) {
 function pic(kind) {
   const f = document.body.dataset.adamSex === 'f';
   const src = kind === 'ok' ? 'assets/v6/char-' + (f ? 'f' : 'm') + '-card.jpg'
-    : kind === 'pending' ? 'assets/v6/landing/role2-nutrition.png'
+    : kind === 'pending' ? (f ? 'assets/v6/char-f.jpg' : 'assets/team/psych.jpg')
     : 'assets/v6/char-' + (f ? 'f' : 'm') + '.jpg';
   const img = el('img', 'co-pic');
   img.src = src;

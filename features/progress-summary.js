@@ -42,7 +42,11 @@ function pgMuscleName(key) {
   return m ? (getLang() === 'en' ? m.en : m.ar) : '';
 }
 
-export function pgFmtKg(n) { return Math.round(n).toLocaleString('en-US') + ' ' + sqL('كجم', 'kg'); }
+export function pgFmtKg(n) {
+  const v = Math.round(n);
+  if (v >= 100000) return sqL(Math.round(v / 1000) + ' ألف كجم', Math.round(v / 1000) + 'k kg');
+  return v.toLocaleString('en-US') + ' ' + sqL('كجم', 'kg');
+}
 
 export function renderProgressSummary() {
   const box = document.getElementById('progress-summary');
