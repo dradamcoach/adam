@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -379,11 +379,21 @@ function fmtDate(d) {
   const dt = new Date(d + 'T12:00:00');
   try { return dt.toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return d; }
 }
+/* صور الفعاليات (التصميم المعتمد 201-205) */
+const evSex = () => (window.__adamFem ? '-f' : '');
+const EV_PIC = ['marathon', 'group_run', 'workout', 'class', 'hike'];
+const evThumb = (t) => (t === 'match' ? 'assets/c/ev-hike-f.webp' : 'assets/c/ev-' + (EV_PIC.indexOf(t) !== -1 ? t : 'workout') + evSex() + '.webp');
+const evHeroPic = (t) => (t === 'group_run' ? 'assets/c/ev-organize.webp' : 'assets/c/ev-empty' + evSex() + '.webp');
+const evHead = (title, sub2) => '<div class="ap-guide"><h2>' + esc(title) + '</h2><p>' + esc(sub2) + '</p></div>';
+const evHero = (pic, title, small) => '<div class="ap-evhero"><img src="' + pic + '" alt=""><div><b>' + esc(title) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</div></div>';
+const evFocus = (body) => { const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr'); };
+const evRow = (pic, label, value) => '<div class="ap-frow"><span class="ap-th"><img src="' + pic + '" alt=""></span><b>' + esc(label) + '<small>' + esc(value) + '</small></b></div>';
+
 function evCard(ev) {
-  const col = EV_COL[ev.type] || EV_COL.other;
-  return '<button type="button" class="ap-jc ev" data-ev="' + esc(ev.id) + '" style="background:linear-gradient(150deg,' + col + ',#0a1013 82%)"><span class="ap-big">' + esc(String((ev.date || '').slice(8, 10))) + '</span><em class="ap-tag">' + esc(typeName(ev.type)) + '</em><b>' + esc(ev.title) + '</b><small>' + esc(fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '') + (ev.place ? ' · ' + ev.place : '')) + '</small><span class="ap-meta"><i>' + esc(govName(ev.gov)) + '</i>' + (ev.sport && SPORT_BY_ID[ev.sport] ? '<i>' + esc(nameOf(SPORT_BY_ID[ev.sport])) + '</i>' : '') + '<i>' + esc((ev.joinCount || 0) + ' ' + L('مشترك', 'joined')) + '</i></span></button>';
+  return '<button type="button" class="ap-frow" data-ev="' + esc(ev.id) + '"><span class="ap-th"><img src="' + evThumb(ev.type) + '" alt="" loading="lazy"></span><b>' + esc(ev.title) + '<small>' + esc(fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '') + (ev.place ? ' · ' + ev.place : '') + (govName(ev.gov) ? ' · ' + govName(ev.gov) : '')) + '</small></b><em>' + esc((ev.joinCount || 0) + ' ' + L('مشترك', 'joined')) + '</em></button>';
 }
 async function viewEvents(body) {
+  if (sub.evPreview) return viewEventPreview(body);
   if (sub.evForm) return viewEventForm(body);
   if (sub.evOpen) return viewEventDetail(body);
   body.innerHTML = '<div class="ap-load">' + esc(L('جارٍ تحميل الفعاليات...', 'Loading events...')) + '</div>';
@@ -392,60 +402,92 @@ async function viewEvents(body) {
   if (evCache && evCacheFor !== EMAIL) evCache = null;
   let evList = evCache;
   if (!evList) { try { evList = await fb().listEvents(); evCache = evList; evCacheFor = EMAIL; } catch (e) { err = true; evList = []; } }
+  if (curTab !== 'events' || sub.evForm || sub.evOpen || sub.evPreview) return;
   const today = stamp();
   const f = sub.evf || { type: '', gov: '', sport: '' };
   const list = evList.filter((e) => e.date && e.date >= today && (!f.type || e.type === f.type) && (!f.gov || e.gov === f.gov) && (!f.sport || e.sport === f.sport)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-  let h = '<div class="ap-row"><b>' + esc(L('شارك الناس نشاطك', 'Go out with people')) + '</b><button type="button" class="ap-btn small" id="ap-newev">+ ' + esc(L('نظّم فعالية', 'Organise')) + '</button></div>';
-  h += chips([['', L('الكل', 'All')]].concat(EVENT_TYPES.map((t) => [t[0], L(t[1], t[2])])), f.type, 'evtype');
-  h += '<div class="ap-two"><select id="ap-evgov" class="ap-select">' + govOptions(f.gov, true) + '</select><select id="ap-evsport" class="ap-select">' + sportOptions(f.sport, true) + '</select></div>';
+  let h = evHead(L('الفعاليات', 'Events'), L('شارك الناس نشاطك.', 'Join others in what you do.'));
+  const shortName = { marathon: ['ماراثون وسباق', 'Marathon'], group_run: ['جري جماعي', 'Group run'], workout: ['تمرين جماعي', 'Workout'], class: ['كلاس', 'Class'], hike: ['رحلة', 'Trip'], match: ['ماتش', 'Match'], other: ['أخرى', 'Other'] };
+  const EV_ORDER = ['marathon', 'group_run', 'workout', 'class', 'hike', 'match', 'other'];
+  h += '<div class="ap-evtypes">' + EVENT_TYPES.slice().sort((a, b) => EV_ORDER.indexOf(a[0]) - EV_ORDER.indexOf(b[0])).map((t) => '<button type="button" data-evtype="' + t[0] + '" class="' + (f.type === t[0] ? 'on' : '') + '" aria-pressed="' + (f.type === t[0]) + '"><img src="' + evThumb(t[0]) + '" alt=""><span>' + esc(shortName[t[0]] ? L(shortName[t[0]][0], shortName[t[0]][1]) : L(t[1], t[2])) + '</span></button>').join('') + '</div>';
+  h += '<div class="ap-evsel"><label><small>' + esc(L('المحافظة', 'Governorate')) + '</small><select id="ap-evgov">' + govOptions(f.gov, true) + '</select></label><label><small>' + esc(L('الرياضة', 'Sport')) + '</small><select id="ap-evsport">' + sportOptions(f.sport, true) + '</select></label></div>';
   if (err && !EMAIL) h += '<div class="ap-warn">' + esc(L('سجّل حسابك مجانًا لتشاهد الفعاليات القريبة منك وتنضم إليها.', 'Sign up for free to see events near you and join them.')) + '</div>';
   else if (err) h += '<div class="ap-warn">' + esc(L('تعذّر تحميل الفعاليات الآن. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.', 'Could not load events right now. Check your connection and try again.')) + ' <button type="button" class="ap-btn small" id="ap-evretry">' + esc(L('حاول مرة أخرى', 'Try again')) + '</button></div>';
-  h += list.length ? '<div class="ap-list">' + list.map(evCard).join('') + '</div>' : '<div class="ap-empty"><p>' + esc(L('لا توجد فعاليات قادمة بهذه الفلاتر. كن أول من ينظّم فعالية!', 'No upcoming events for these filters. Be the first to organise one!')) + '</p></div>';
+  h += list.length ? '<div class="ap-rows">' + list.map(evCard).join('') + '</div>' : evHero('assets/c/ev-empty' + evSex() + '.webp', L('لا توجد فعاليات قادمة', 'No upcoming events'), L('كن أول من ينظّم فعالية', 'Be the first to organise one')).replace('ap-evhero', 'ap-evhero tall');
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-newev">' + esc(L('+ نظّم فعالية', '+ Organise an event')) + '</button></div>';
   body.innerHTML = h;
+  evFocus(body);
   $('#ap-newev', body).addEventListener('click', () => { sub.evForm = true; draw(); });
   const evRetry = $('#ap-evretry', body);
   if (evRetry) evRetry.addEventListener('click', () => { evCache = null; draw(); });
-  $$('[data-evtype]', body).forEach((b) => b.addEventListener('click', () => { sub.evf = Object.assign({}, f, { type: b.dataset.evtype }); draw(); }));
+  $$('[data-evtype]', body).forEach((b) => b.addEventListener('click', () => { sub.evf = Object.assign({}, f, { type: f.type === b.dataset.evtype ? '' : b.dataset.evtype }); draw(); }));
   $('#ap-evgov', body).addEventListener('change', (e) => { sub.evf = Object.assign({}, f, { gov: e.target.value }); draw(); });
   $('#ap-evsport', body).addEventListener('change', (e) => { sub.evf = Object.assign({}, f, { sport: e.target.value }); draw(); });
   $$('[data-ev]', body).forEach((b) => b.addEventListener('click', () => { sub.evOpen = b.dataset.ev; draw(); }));
 }
 function viewEventForm(body) {
   const d = sub.evDraft || {};
-  let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button><div class="ap-sec"><b>' + esc(L('نظّم فعالية', 'Organise an event')) + '</b></div><div class="ap-card ap-form">';
-  h += '<label>' + esc(L('العنوان', 'Title')) + '<input id="ef-title" maxlength="80" value="' + esc(d.title || '') + '"></label>';
-  h += '<label>' + esc(L('النوع', 'Type')) + '<select id="ef-type">' + EVENT_TYPES.map((t) => '<option value="' + t[0] + '"' + (d.type === t[0] ? ' selected' : '') + '>' + esc(L(t[1], t[2])) + '</option>').join('') + '</select></label>';
-  h += '<label>' + esc(L('الرياضة', 'Sport')) + '<select id="ef-sport">' + sportOptions(d.sport, false) + '</select></label>';
-  h += '<label>' + esc(L('المحافظة', 'Governorate')) + '<select id="ef-gov">' + govOptions(d.gov, false) + '</select></label>';
-  h += '<label>' + esc(L('المكان', 'Place')) + '<input id="ef-place" maxlength="100" value="' + esc(d.place || '') + '"></label>';
-  h += '<div class="ap-two"><label>' + esc(L('التاريخ', 'Date')) + '<input id="ef-date" type="date" min="' + stamp() + '" value="' + esc(d.date || '') + '"></label><label>' + esc(L('الساعة', 'Time')) + '<input id="ef-time" type="time" value="' + esc(d.time || '') + '"></label></div>';
-  h += '<label>' + esc(L('تفاصيل (اختياري)', 'Details (optional)')) + '<textarea id="ef-desc" rows="3" maxlength="400">' + esc(d.desc || '') + '</textarea></label>';
-  h += '<button type="button" class="ap-btn" id="ef-save">' + esc(L('انشر الفعالية', 'Publish')) + '</button><p class="ap-note">' + esc(L('تظهر الفعالية لكل مستخدمي ADAM. لا تكتب بيانات شخصية حساسة.', 'The event is visible to all ADAM users. Do not post sensitive personal data.')) + '</p></div>';
+  const field = (label, inner) => '<label class="ap-field"><small>' + esc(label) + '</small>' + inner + '</label>';
+  let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('نظّم فعالية', 'Organise an event'), L('املأ البيانات ثم راجعها قبل النشر.', 'Fill in the details, then check them before publishing.'));
+  h += '<div class="ap-fhero"><img src="assets/c/ev-organize.webp" alt=""></div><div class="ap-fields">';
+  h += field(L('العنوان', 'Title'), '<input id="ef-title" maxlength="80" value="' + esc(d.title || '') + '">');
+  h += field(L('النوع', 'Type'), '<select id="ef-type">' + EVENT_TYPES.map((t) => '<option value="' + t[0] + '"' + (d.type === t[0] ? ' selected' : '') + '>' + esc(L(t[1], t[2])) + '</option>').join('') + '</select>');
+  h += field(L('الرياضة', 'Sport'), '<select id="ef-sport">' + sportOptions(d.sport, false) + '</select>');
+  h += field(L('المحافظة', 'Governorate'), '<select id="ef-gov">' + govOptions(d.gov, false) + '</select>');
+  h += field(L('المكان', 'Place'), '<input id="ef-place" maxlength="100" value="' + esc(d.place || '') + '">');
+  h += field(L('التاريخ', 'Date'), '<input id="ef-date" type="date" min="' + stamp() + '" value="' + esc(d.date || '') + '">');
+  h += field(L('الساعة', 'Time'), '<input id="ef-time" type="time" value="' + esc(d.time || '') + '">');
+  h += field(L('تفاصيل (اختياري)', 'Details (optional)'), '<textarea id="ef-desc" rows="2" maxlength="400">' + esc(d.desc || '') + '</textarea>');
+  h += '</div><p class="ap-note">' + esc(L('تظهر الفعالية لكل مستخدمي ADAM. لا تكتب بيانات شخصية حساسة.', 'The event is visible to all ADAM users. Do not post sensitive personal data.')) + '</p><div class="ap-bottom"><button type="button" class="ap-btn" id="ef-save">' + esc(L('معاينة الفعالية', 'Preview the event')) + '</button></div>';
   body.innerHTML = h;
-  $('#ap-back', body).addEventListener('click', () => { sub.evForm = false; draw(); });
-  $('#ef-save', body).addEventListener('click', async () => {
-    const ev = { title: $('#ef-title', body).value.trim(), type: $('#ef-type', body).value, sport: $('#ef-sport', body).value, gov: $('#ef-gov', body).value, place: $('#ef-place', body).value.trim(), date: $('#ef-date', body).value, time: $('#ef-time', body).value, desc: $('#ef-desc', body).value.trim() };
+  evFocus(body);
+  const read = () => ({ title: $('#ef-title', body).value.trim(), type: $('#ef-type', body).value, sport: $('#ef-sport', body).value, gov: $('#ef-gov', body).value, place: $('#ef-place', body).value.trim(), date: $('#ef-date', body).value, time: $('#ef-time', body).value, desc: $('#ef-desc', body).value.trim() });
+  $('#ap-back', body).addEventListener('click', () => { sub.evDraft = read(); sub.evForm = false; draw(); });
+  $('#ef-save', body).addEventListener('click', () => {
+    const ev = read();
     sub.evDraft = ev;
     if (!ev.title || !ev.date || !ev.gov) { toast(L('اكتب العنوان والتاريخ واختر المحافظة', 'Enter a title, date and governorate')); return; }
+    sub.evPreview = true; draw();
+  });
+}
+function viewEventPreview(body) {
+  const ev = sub.evDraft || {};
+  const box = (label, value) => '<div class="ap-field"><small>' + esc(label) + '</small><b>' + esc(value || '—') + '</b></div>';
+  let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('معاينة الفعالية', 'Event preview'), L('هكذا سيراها الناس.', 'This is how people will see it.'));
+  h += evHero(evHeroPic(ev.type), ev.title, fmtDate(ev.date) + (ev.time ? ' ' + ev.time : '') + (ev.place ? ' · ' + ev.place : ''));
+  h += '<div class="ap-fields">' + box(L('النوع', 'Type'), typeName(ev.type)) + box(L('الرياضة', 'Sport'), ev.sport && SPORT_BY_ID[ev.sport] ? nameOf(SPORT_BY_ID[ev.sport]) : L('كل الرياضات', 'All sports')) + box(L('المحافظة', 'Governorate'), govName(ev.gov)) + box(L('المنظّم', 'Organiser'), plus.name || (EMAIL ? EMAIL.split('@')[0] : L('أنت', 'You'))) + '</div>';
+  if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
+  h += '<p class="ap-note">' + esc(L('لا يظهر رقم هاتفك ولا أي بيانات خاصة.', 'Your phone number and private data are not shown.')) + '</p><div class="ap-bottom two"><button type="button" class="ap-btn" id="ef-publish">' + esc(L('انشر الفعالية', 'Publish')) + '</button><button type="button" class="ap-btn ghost" id="ef-edit">' + esc(L('تعديل', 'Edit')) + '</button></div>';
+  body.innerHTML = h;
+  evFocus(body);
+  const back = () => { sub.evPreview = false; sub.evForm = true; draw(); };
+  $('#ap-back', body).addEventListener('click', back);
+  $('#ef-edit', body).addEventListener('click', back);
+  $('#ef-publish', body).addEventListener('click', async () => {
     if (!EMAIL) { toast(L('سجّل دخول الأول', 'Please sign in first')); return; }
-    ev.organizerEmail = EMAIL; ev.organizerName = (plus.name || EMAIL.split('@')[0]); ev.createdAt = new Date().toISOString();
-    try { ev.id = await fb().createEvent(ev); try { await fb().join(ev.id, EMAIL, ev.organizerName); ev.joinCount = 1; } catch (e) { ev.joinCount = 0; } evCache = (evCache || []).concat([ev]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; toast(L('نُشرت الفعالية', 'Event published')); draw(); }
-    catch (e) { toast(L('تعذّر نشر الفعالية الآن. حاول مرة أخرى بعد قليل.', 'Could not publish. Permissions are not enabled yet.')); }
+    const out = Object.assign({}, sub.evDraft, { organizerEmail: EMAIL, organizerName: plus.name || EMAIL.split('@')[0], createdAt: new Date().toISOString() });
+    const btn = $('#ef-publish', body); btn.disabled = true;
+    try { out.id = await fb().createEvent(out); try { await fb().join(out.id, EMAIL, out.organizerName); out.joinCount = 1; } catch (e) { out.joinCount = 0; } evCache = (evCache || []).concat([out]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; sub.evPreview = false; toast(L('نُشرت الفعالية', 'Event published')); draw(); }
+    catch (e) { btn.disabled = false; toast(L('تعذّر نشر الفعالية الآن. حاول مرة أخرى بعد قليل.', 'Could not publish right now. Try again later.')); }
   });
 }
 async function viewEventDetail(body) {
   const ev = (evCache || []).find((e) => e.id === sub.evOpen);
   if (!ev) { sub.evOpen = ''; return draw(); }
   let joined = []; try { joined = await fb().joins(ev.id); } catch (e) { joined = []; }
+  if (curTab !== 'events' || sub.evOpen !== ev.id) return;
   const me = joined.indexOf(EMAIL) !== -1;
   ev.joinCount = joined.length;
   const mine = ev.organizerEmail === EMAIL;
-  let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero" style="background:linear-gradient(150deg,' + (EV_COL[ev.type] || EV_COL.other) + ',#0a1013 85%)"><span class="ap-big">' + esc(String((ev.date || '').slice(8, 10))) + '</span><em class="ap-tag">' + esc(typeName(ev.type)) + '</em><h2>' + esc(ev.title) + '</h2><p>' + esc(fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + '</p><div class="ap-meta"><i>' + esc(govName(ev.gov)) + '</i>' + (ev.place ? '<i>' + esc(ev.place) + '</i>' : '') + (ev.sport && SPORT_BY_ID[ev.sport] ? '<i>' + esc(nameOf(SPORT_BY_ID[ev.sport])) + '</i>' : '') + '</div></div>';
-  if (ev.desc) h += '<div class="ap-card"><p class="ap-p">' + esc(ev.desc) + '</p></div>';
-  h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('المشتركين', 'Joined')) + '</b><span>' + joined.length + '</span></div><small class="mu">' + esc(L('المنظّم: ', 'Organiser: ') + (ev.organizerName || '')) + '</small></div>';
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-join">' + esc(me ? L('الغي الانضمام', 'Leave') : L('انضم', 'Join')) + '</button><button type="button" class="ap-btn ghost" id="ap-share">' + esc(L('شارك', 'Share')) + '</button>' + (mine ? '<button type="button" class="ap-btn danger" id="ap-del">' + esc(L('احذف الفعالية', 'Delete')) + '</button>' : '') + '</div>';
+  let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('تفاصيل الفعالية', 'Event details'), govName(ev.gov) || typeName(ev.type));
+  h += evHero(evHeroPic(ev.type), ev.title, typeName(ev.type) + (ev.sport && SPORT_BY_ID[ev.sport] ? ' · ' + nameOf(SPORT_BY_ID[ev.sport]) : ''));
+  h += '<div class="ap-rows">' + evRow(evThumb('group_run'), L('الموعد', 'When'), fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + evRow(evThumb('marathon'), L('المكان', 'Where'), [ev.place, govName(ev.gov)].filter(Boolean).join(' · ')) + evRow('assets/c/ev-organize.webp', L('المنظّم', 'Organiser'), ev.organizerName || '—') + '</div>';
+  if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
+  h += '<div class="ap-4box three"><div><b class="k">' + joined.length + '</b><small>' + esc(L('مشترك', 'Joined')) + '</small></div><div><b>' + esc(L('مفتوحة', 'Open')) + '</b><small>' + esc(L('السعة', 'Capacity')) + '</small></div><div><b>' + esc(me ? L('منضم', 'Joined') : L('متاح', 'Available')) + '</b><small>' + esc(L('الحالة', 'Status')) + '</small></div></div>';
+  h += '<div class="ap-serv"><button type="button" class="ap-link" id="ap-share">' + esc(L('شارك الفعالية', 'Share the event')) + '</button>' + (mine ? '<button type="button" class="ap-link danger" id="ap-del">' + esc(L('احذف الفعالية', 'Delete')) + '</button>' : '') + '</div>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-join">' + esc(me ? L('الغي الانضمام', 'Leave') : L('انضم للفعالية', 'Join the event')) + '</button></div>';
   body.innerHTML = h;
+  evFocus(body);
   $('#ap-back', body).addEventListener('click', () => { sub.evOpen = ''; draw(); });
   $('#ap-join', body).addEventListener('click', async () => {
     if (!EMAIL) { toast(L('سجّل دخول الأول', 'Please sign in first')); return; }
@@ -516,76 +558,77 @@ function habitStreak(id, today) {
   while ((st.log[d] || []).includes(id)) { n++; d = addDays(d, -1); }
   return n;
 }
-function habitsBlock(today) {
-  const st = habitState();
-  const done = st.log[today] || [];
-  const active = st.on.filter(habitById);
-  let h = '<div class="ap-sec"><b>' + esc(L('عاداتي اليومية', 'My daily habits')) + '</b><span>' + esc(L(done.filter((x) => active.includes(x)).length + ' من ' + active.length + ' اليوم', done.filter((x) => active.includes(x)).length + ' of ' + active.length + ' today')) + '</span></div><div class="ap-card">';
-  if (sub.hedit) {
-    h += '<p class="ap-hint">' + esc(L('اختر حتى ' + HABIT_MAX + ' عادات صغيرة تلتزم بها كل يوم.', 'Pick up to ' + HABIT_MAX + ' small habits to keep every day.')) + '</p><div class="ap-chips">';
-    h += HABITS.map((x) => '<button type="button" data-hpick="' + x[0] + '" class="' + (st.on.includes(x[0]) ? 'on' : '') + '">' + esc(L(x[1], x[2])) + '</button>').join('');
-    h += '</div><button type="button" class="ap-btn small" data-hedit="0">' + esc(L('تم', 'Done')) + '</button>';
-  } else if (!active.length) {
-    h += '<div class="ap-empty small"><p>' + esc(L('لم تختر عادات بعد.', 'No habits picked yet.')) + '</p><button type="button" class="ap-btn small" data-hedit="1">' + esc(L('اختر عاداتك', 'Pick your habits')) + '</button></div>';
-  } else {
-    active.forEach((id) => {
-      const x = habitById(id); const on = done.includes(id); const sk = habitStreak(id, today);
-      h += '<label class="ap-task ap-habit"><input type="checkbox" data-habit="' + id + '"' + (on ? ' checked' : '') + '><span>' + esc(L(x[1], x[2])) + (sk > 1 ? ' <small class="ap-hstreak">' + esc(L(sk + ' يوم متتالية', sk + ' days in a row')) + '</small>' : '') + '</span></label>';
-    });
-    h += '<button type="button" class="ap-btn ghost small" data-hedit="1">' + esc(L('عدّل عاداتي', 'Edit my habits')) + '</button>';
-  }
-  return h + '</div>';
-}
-function bindHabits(body, today) {
-  $$('[data-habit]', body).forEach((el) => el.addEventListener('change', () => {
-    const st = habitState(); const list = (st.log[today] || []).filter((x) => x !== el.dataset.habit);
-    if (el.checked) list.push(el.dataset.habit);
-    st.log[today] = list;
-    const keys = Object.keys(st.log).sort(); while (keys.length > 60) delete st.log[keys.shift()];
-    persist(); draw();
-  }));
-  $$('[data-hedit]', body).forEach((el) => el.addEventListener('click', () => { sub.hedit = el.dataset.hedit === '1'; draw(); }));
-  $$('[data-hpick]', body).forEach((el) => el.addEventListener('click', () => {
-    const st = habitState(); const id = el.dataset.hpick;
-    if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id);
-    else if (st.on.length < HABIT_MAX) st.on.push(id);
-    persist(); draw();
-  }));
-}
-
 function checkStreak() {
   let n = 0, d = stamp();
   if (!plus.checkins[d]) d = addDays(d, -1);
   while (plus.checkins[d]) { n++; d = addDays(d, -1); }
   return n;
 }
+/* سؤال اليوم (التصميم المعتمد 196): العادات بالصور، سؤال الألم، ومنحنى الأسبوع.
+   باقي أسئلة الجاهزية موجودة في «باقي الأسئلة». */
+const HABIT_PIC = { sleep7: 'assets/c/hb-sleep', steps: 'assets/c/hb-steps', stretch: 'assets/c/hb-stretch' };
+const habitPic = (id) => (HABIT_PIC[id] ? HABIT_PIC[id] + (window.__adamFem ? '-f' : '') + '.webp' : 'assets/c/' + ({ veg: 'np-maintain', nosugar: 'np-fasting', outside: 'ev-hike' + (window.__adamFem ? '-f' : ''), screens: 'hb-sleep', protein: 'np-cut_light' }[id] || 'hb-steps') + '.webp');
+function saveCheck(today, k, v) {
+  const cc = plus.checkins[today] || {}; cc[k] = v;
+  const sc = readiness(cc); if (sc != null) cc.score = sc; cc.d = today; plus.checkins[today] = cc;
+  const keys = Object.keys(plus.checkins).sort(); while (keys.length > 120) delete plus.checkins[keys.shift()];
+  persist(); draw();
+}
+function weekChart(today) {
+  const pts = []; for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); const c = plus.checkins[d]; pts.push({ d: d, v: c && c.score != null ? Math.round(c.score / 10) : null }); }
+  const rtl = lang() === 'ar';
+  const x = (i) => (rtl ? 300 - (20 + i * 43) : 20 + i * 43);
+  const y = (v) => 92 - v * 7;
+  const has = pts.map((p, i) => [p, i]).filter((q) => q[0].v != null);
+  let h = '<div class="ap-chart"><small>' + esc(L('من 10', 'Out of 10')) + '</small><svg viewBox="0 0 300 120" role="img" aria-label="' + esc(L('جاهزيتك آخر 7 أيام', 'Your readiness over 7 days')) + '">';
+  if (has.length > 1) h += '<polyline points="' + has.map((q) => x(q[1]) + ',' + y(q[0].v)).join(' ') + '"></polyline>';
+  has.forEach((q) => { h += '<circle cx="' + x(q[1]) + '" cy="' + y(q[0].v) + '" r="3.5"></circle><text class="v" x="' + x(q[1]) + '" y="' + (y(q[0].v) - 8) + '">' + q[0].v + '</text>'; });
+  pts.forEach((p, i) => { const wd = dayIdx(new Date(p.d + 'T12:00:00')); h += '<text x="' + x(i) + '" y="114">' + esc(rtl ? SHORT_AR[wd] : WEEKDAYS[wd][1].slice(0, 3)) + '</text>'; });
+  h += '</svg>' + (has.length ? '' : '<p>' + esc(L('أجب عن أسئلة اليوم لتبدأ المنحنى.', 'Answer today to start the chart.')) + '</p>') + '</div>';
+  return h;
+}
 function viewToday(body) {
   const today = stamp(); const c = plus.checkins[today] || {};
   const score = c.score != null ? c.score : null;
-  let h = '<div class="ap-row"><b>' + esc(L('دقيقة وتعرف جاهزيتك', 'One minute to know your readiness')) + '</b><button type="button" class="ap-chip ' + (plus.ramadan ? 'on' : '') + '" id="ap-ram">' + esc(L('وضع رمضان', 'Ramadan mode')) + '</button><button type="button" class="ap-chip ' + (plus.travel ? 'on' : '') + '" id="ap-trv">' + esc(L('وضع السفر', 'Travel mode')) + '</button></div>';
-  h += '<div class="ap-card" id="ap-q">';
-  CHECK_Q.forEach((q) => {
-    h += '<div class="ap-q"><b>' + esc(L(q.q[0], q.q[1])) + '</b><div class="ap-opts">' + q.o.map((o, i) => '<button type="button" data-q="' + q.k + '" data-i="' + i + '" class="' + (c[q.k] === i ? 'on' : '') + '">' + esc(L(o[0], o[1])) + '</button>').join('') + '</div></div>';
-  });
-  h += '</div>';
-  if (score != null) {
-    h += '<div class="ap-card ap-score"><span class="lbl">' + esc(L('جاهزيتك اليوم', 'Your readiness today')) + '</span><div class="ap-big2" style="color:' + (score >= 70 ? 'var(--adam-green)' : score >= 45 ? '#ffab5c' : '#ff6b78') + '">' + score + '</div>' + advice(score, c).map((t) => '<p class="ap-p">' + esc(t) + '</p>').join('') + '</div>';
+  const st = habitState(); const done = st.log[today] || []; const active = st.on.filter(habitById);
+  const opts = (q) => q.o.map((o, i) => '<button type="button" data-q="' + q.k + '" data-i="' + i + '" class="' + (c[q.k] === i ? 'on' : '') + '">' + esc(q.k === 'joint' && i === 0 ? L('لا', 'No') : L(o[0], o[1])) + '</button>').join('');
+  let h = '<div class="ap-guide"><h2>' + esc(L('سؤال اليوم', 'Daily check-in')) + '</h2><p>' + esc(L('دقيقة وتعرف جاهزيتك.', 'One minute to know your readiness.')) + '</p></div>';
+  h += '<div class="ap-serv"><b>' + esc(L('عاداتي اليومية', 'My daily habits')) + '</b><span>' + esc(L(done.filter((x) => active.includes(x)).length + ' من ' + active.length, done.filter((x) => active.includes(x)).length + ' of ' + active.length)) + '</span></div>';
+  if (sub.hedit) {
+    h += '<p class="ap-hint">' + esc(L('اختر حتى ' + HABIT_MAX + ' عادات صغيرة تلتزم بها كل يوم.', 'Pick up to ' + HABIT_MAX + ' small habits to keep every day.')) + '</p><div class="abd-chips">' + HABITS.map((x) => '<button type="button" data-hpick="' + x[0] + '" class="' + (st.on.includes(x[0]) ? 'on' : '') + '">' + esc(L(x[1], x[2])) + '</button>').join('') + '</div><button type="button" class="ap-link" data-hedit="0">' + esc(L('تم', 'Done')) + '</button>';
+  } else {
+    h += active.length ? '<div class="ap-habits">' + active.map((id) => { const x = habitById(id); const on = done.includes(id); const sk = habitStreak(id, today); return '<button type="button" data-habit="' + id + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '"><img src="' + habitPic(id) + '" alt=""><span>' + esc(L(x[1], x[2])) + (sk > 1 ? '<small>' + esc(L(sk + ' يوم متتالية', sk + ' days in a row')) + '</small>' : '') + '</span></button>'; }).join('') + '</div>' : '';
+    h += '<button type="button" class="ap-link" data-hedit="1">' + esc(active.length ? L('عدّل عاداتي', 'Edit my habits') : L('اختر عاداتك', 'Pick your habits')) + '</button>';
   }
-  const days = []; for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); days.push([d, plus.checkins[d] ? plus.checkins[d].score : null]); }
-  h += '<div class="ap-sec"><b>' + esc(L('آخر 7 أيام', 'Last 7 days')) + '</b><span>' + esc(L('سلسلة ', 'Streak ') + checkStreak()) + '</span></div><div class="ap-card"><div class="ap-bars">' + days.map((x) => '<div class="ap-barcol"><i style="height:' + (x[1] == null ? 4 : Math.max(8, x[1])) + '%;opacity:' + (x[1] == null ? 0.25 : 1) + '"></i><small>' + esc(lang() === 'en' ? WEEKDAYS[dayIdx(new Date(x[0] + 'T12:00:00'))][1].slice(0, 3) : SHORT_AR[dayIdx(new Date(x[0] + 'T12:00:00'))]) + '</small></div>').join('') + '</div></div>';
-  h += habitsBlock(today);
-  h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-story">' + esc(L('أنشئ قصة الأسبوع', 'Make my weekly story')) + '</button></div><canvas id="ap-canvas" width="1080" height="1350" class="hidden"></canvas>';
+  const pain = CHECK_Q.find((q) => q.k === 'joint');
+  h += '<b class="bc-h">' + esc(L('هل تشعر بألم اليوم؟', 'Any pain today?')) + '</b><div class="abd-chips">' + opts(pain) + '</div>';
+  if (score != null) h += '<div class="ap-ready"><b style="color:' + (score >= 70 ? '#d9fe4e' : score >= 45 ? '#ffab5c' : '#ff6b78') + '">' + score + '</b><div>' + advice(score, c).map((t) => '<p>' + esc(t) + '</p>').join('') + '</div></div>';
+  h += '<b class="bc-h">' + esc(L('جاهزيتك هذا الأسبوع', 'Your readiness this week')) + ' <small>' + esc(L('سلسلة ', 'Streak ') + checkStreak()) + '</small></b>' + weekChart(today);
+  const rest = CHECK_Q.filter((q) => q.k !== 'joint');
+  const answered = rest.filter((q) => c[q.k] != null).length;
+  h += '<details class="ap-fold" id="ap-qmore"' + (sub.qmore ? ' open' : '') + '><summary>' + esc(L('باقي الأسئلة (', 'More questions (') + answered + '/' + rest.length + ')') + '</summary><div id="ap-q">' + rest.map((q) => '<div class="ap-q"><b>' + esc(L(q.q[0], q.q[1])) + '</b><div class="ap-opts">' + opts(q) + '</div></div>').join('') + '</div><div class="abd-chips"><button type="button" class="' + (plus.ramadan ? 'on' : '') + '" id="ap-ram">' + esc(L('وضع رمضان', 'Ramadan mode')) + '</button><button type="button" class="' + (plus.travel ? 'on' : '') + '" id="ap-trv">' + esc(L('وضع السفر', 'Travel mode')) + '</button></div></details>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-story">' + esc(L('أنشئ قصة الأسبوع', 'Make my weekly story')) + '</button></div><canvas id="ap-canvas" width="1080" height="1350" class="hidden"></canvas>';
   body.innerHTML = h;
-  $$('[data-q]', body).forEach((b) => b.addEventListener('click', () => {
-    const cc = plus.checkins[today] || {}; cc[b.dataset.q] = Number(b.dataset.i);
-    const sc = readiness(cc); if (sc != null) cc.score = sc; cc.d = today; plus.checkins[today] = cc;
-    const keys = Object.keys(plus.checkins).sort(); while (keys.length > 120) delete plus.checkins[keys.shift()];
-    persist(); draw();
-  }));
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
+  const more = $('#ap-qmore', body); if (more) more.addEventListener('toggle', () => { sub.qmore = more.open; });
+  $$('[data-q]', body).forEach((b) => b.addEventListener('click', () => saveCheck(today, b.dataset.q, Number(b.dataset.i))));
   $('#ap-ram', body).addEventListener('click', () => { plus.ramadan = !plus.ramadan; persist(); draw(); });
   $('#ap-trv', body).addEventListener('click', () => { plus.travel = !plus.travel; persist(); draw(); });
   $('#ap-story', body).addEventListener('click', () => makeStory(body));
-  bindHabits(body, today);
+  $$('[data-habit]', body).forEach((el) => el.addEventListener('click', () => {
+    const list = (st.log[today] || []).filter((x) => x !== el.dataset.habit);
+    if (!el.classList.contains('on')) list.push(el.dataset.habit);
+    st.log[today] = list;
+    const keys = Object.keys(st.log).sort(); while (keys.length > 60) delete st.log[keys.shift()];
+    persist(); draw();
+  }));
+  $$('[data-hedit]', body).forEach((el) => el.addEventListener('click', () => { sub.hedit = el.dataset.hedit === '1'; draw(); }));
+  $$('[data-hpick]', body).forEach((el) => el.addEventListener('click', () => {
+    const id = el.dataset.hpick;
+    if (st.on.includes(id)) st.on = st.on.filter((x) => x !== id);
+    else if (st.on.length < HABIT_MAX) st.on.push(id);
+    persist(); draw();
+  }));
 }
 function makeStory(body) {
   const cv = $('#ap-canvas', body); const x = cv.getContext('2d'); const W = 1080, H = 1350;

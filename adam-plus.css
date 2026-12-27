@@ -584,3 +584,41 @@ body .fd-overlay .fd-cta { bottom: var(--appbar-space, 0px); }
 .ap-frow.done b { text-decoration: line-through; opacity: .55; }
 #adam-plus.ap-focus #ap-body > .ap-bottom { margin-top: auto; }
 .fd-overlay[dir="ltr"] .fd-top { flex-direction: row-reverse; }
+
+/* الفعاليات وسؤال اليوم (196، 201-205) */
+.ap-evtypes { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 5); gap: 6px; overflow-x: auto; margin: 0 0 8px; scrollbar-width: none; }
+.ap-evtypes button, .ap-habits button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-evtypes img { width: 100%; aspect-ratio: .72; object-fit: cover; border-radius: 11px; border: 2px solid transparent; }
+.ap-evtypes span { font-size: 10px; font-weight: 700; white-space: nowrap; }
+.ap-evtypes .on img, .ap-habits .on img { border-color: #d9fe4e; }
+.ap-evtypes .on span, .ap-habits .on span { color: #d9fe4e; }
+.ap-evsel, .ap-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+.ap-evsel label, .ap-field { display: block; margin: 0; padding: 7px 12px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; text-align: start; min-width: 0; }
+.ap-evsel small, .ap-field small { display: block; font-size: 11px; color: #8b9496; }
+.ap-field b { font-size: 13.5px; }
+#adam-plus .ap-evsel select, #adam-plus .ap-field input, #adam-plus .ap-field select, #adam-plus .ap-field textarea { width: 100%; margin: 0; padding: 2px 0; min-height: 26px; background: #0f1213; border: 0; box-shadow: none; border-radius: 0; color: #f3f5f4; font-family: inherit; font-size: 13.5px; font-weight: 700; }
+.ap-evsel label:focus-within, .ap-field:focus-within { border-color: #d9fe4e; }
+.ap-evhero { position: relative; border-radius: 16px; overflow: hidden; margin: 0 0 10px; background: #0a0d0e; aspect-ratio: 1.7; }
+.ap-evhero.tall { aspect-ratio: 1.3; }
+.ap-evhero img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ap-evhero > div { position: absolute; inset-inline: 0; bottom: 0; padding: 24px 14px 10px; background: linear-gradient(transparent, rgba(3,5,6,.92)); text-align: start; }
+.ap-evhero b { display: block; font-size: 20px; font-weight: 800; }
+.ap-evhero small { font-size: 12px; color: #cfd6d8; }
+.ap-4box.three { grid-template-columns: repeat(3, 1fr); }
+.ap-4box.three b { font-size: 17px; }
+.ap-link.danger { color: #ff6b78; }
+.ap-habits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 6px; }
+.ap-habits img { width: 100%; aspect-ratio: .93; object-fit: cover; border-radius: 12px; border: 2px solid transparent; }
+.ap-habits span { font-size: 11px; font-weight: 700; line-height: 1.4; }
+.ap-habits small { display: block; font-size: 10px; font-weight: 500; color: #8b9496; }
+.ap-chart { position: relative; padding: 8px 8px 4px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; margin: 0 0 10px; }
+.ap-chart small { display: block; font-size: 11px; color: #8b9496; text-align: end; }
+.ap-chart svg { display: block; width: 100%; direction: ltr; }
+.ap-chart polyline { fill: none; stroke: #d9fe4e; stroke-width: 1.8; }
+.ap-chart circle { fill: #d9fe4e; }
+.ap-chart text { fill: #8b9496; font-size: 10px; text-anchor: middle; }
+.ap-chart text.v { fill: #f3f5f4; font-weight: 700; }
+.ap-chart p { margin: 4px 0; font-size: 12px; color: #8b9496; text-align: center; }
+.ap-ready { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; padding: 10px 14px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; }
+.ap-ready > b { font-size: 34px; font-weight: 800; }
+.ap-ready p { margin: 0; font-size: 12.5px; line-height: 1.6; text-align: start; }
