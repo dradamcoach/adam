@@ -268,6 +268,8 @@ export function createTests(c) {
       steps: s3('plank', ['اسند على ساعديك', 'الكوع تحت الكتف', 'On your forearms', 'Elbow under shoulder'], ['شدّ جسمك', 'خط مستقيم من الرأس إلى الكعب', 'Brace', 'A straight line head to heel'], ['اثبت', 'تنفّس بهدوء ولا ترفع الحوض', 'Hold', 'Breathe calmly, hips level']) },
     sitreach: { title: ['الجلوس والمد', 'Sit and reach'], sub: ['مرونة أسفل الظهر وخلف الفخذ', 'Lower back and hamstring flexibility'], dur: ['3 دقائق', '3 min'], need: ['صندوق قياس', 'Sit-and-reach box'], how: ['أبعد مسافة تثبت عندها ثانيتين، من 3 محاولات.', 'Farthest point held for 2 s, best of 3.'],
       steps: s3('reach', ['وضع البداية', 'اجلس والرجلان مفرودتان', 'Start', 'Sit with straight legs'], ['المد', 'مد يديك للأمام ببطء', 'Reach', 'Reach forward slowly'], ['اثبت', 'ثانيتين عند أبعد نقطة', 'Hold', '2 seconds at the farthest point']) },
+    beep: { title: ['استعد لاختبار البيب', 'Get ready for the beep test'], sub: ['اضبط الصوت قبل أن تبدأ.', 'Set the sound before you start.'],
+      steps: s3('beep', ['استعد على الخط', 'خطان بينهما 20 مترًا', 'On the line', 'Two lines 20 m apart'], ['اجرِ مع الصافرة', 'صِل قبل الصافرة التالية', 'Run on the beep', 'Arrive before the next beep'], ['المس الخط وارجع', 'السرعة تزيد كل مستوى', 'Touch and turn', 'The speed rises each level']) },
     shuttle: { title: ['جري المكوك 4×10 م', '4×10 m shuttle'], sub: ['السرعة والرشاقة', 'Speed and agility'], dur: ['5 دقائق', '5 min'], need: ['قمعان', 'Two cones'], how: ['أقل زمن من محاولتين لأربع مرات ذهابًا وإيابًا.', 'Best of two tries over four lengths.'],
       steps: s3('shuttle', ['عند خط البداية', 'استعد خلف القمع', 'At the start', 'Ready behind the cone'], ['اجرِ', 'بأقصى سرعة إلى القمع الآخر', 'Run', 'Flat out to the other cone'], ['المس وارجع', '4 مرات من غير توقف', 'Touch and return', 'Four times without stopping']) }
   };
@@ -278,6 +280,12 @@ export function createTests(c) {
     let h = '<div class="ap-guide"><h2>' + esc(L(g.title[0], g.title[1])) + '</h2><p class="mu">' + esc(L(g.sub[0], g.sub[1])) + '</p>';
     if (g.wide) h += '<div class="ap-gwide">' + pic(g.steps[0].pic) + '</div>';
     h += g.steps.map((x, i) => '<div class="ap-gstep' + (g.wide ? ' line' : '') + '">' + (g.wide ? '' : pic(x.pic)) + '<div><b><i>' + (i + 1) + '</i>' + esc(L(x.ar, x.en)) + '</b><span>' + esc(L(x.ar2, x.en2)) + '</span></div></div>').join('');
+    if (t.type === 'beep') {
+      const pr = c.plus().profile || {};
+      h += '<div class="ap-gsound"><span><b>' + esc(L('فحص الصوت', 'Sound check')) + '</b><small>' + esc(L('ارفع صوت الموبايل ثم جرّب الصافرة', 'Turn your volume up, then try the beep')) + '</small></span><button type="button" id="tt-sound">' + esc(L('جرّب', 'Try')) + '</button></div>';
+      h += inp('tt-age', L('سنك', 'Your age'), pr.age || 28, 80, 1) + '<div class="ap-actions"><button type="button" class="ap-btn" id="tt-start">' + esc(L('ابدأ الاختبار', 'Start the test')) + '</button></div>';
+      return h + '<button type="button" class="ap-gback" id="tt-back">' + esc(L('كل الاختبارات', 'All tests')) + '</button></div>';
+    }
     h += '<div class="ap-gstats"><div><b class="hi">' + esc(L(g.dur[0], g.dur[1])) + '</b><span>' + esc(L('المدة', 'Time')) + '</span></div><div><b>' + esc(L(g.need[0], g.need[1])) + '</b><span>' + esc(L('تحتاج', 'You need')) + '</span></div><div><b>' + esc(last ? fmt(last) : '—') + '</b><span>' + esc(L('آخر نتيجة', 'Last result')) + '</span></div></div>';
     h += '<div class="ap-ghow"><b>' + esc(L('كيف تُحسب', 'How it is scored')) + '</b><span>' + esc(L(g.how[0], g.how[1])) + '</span></div>';
     const snd = t.type === 'val' ? [L('الصوت: الاختبار بلا إيقاع', 'Sound: no pacing in this test'), L('جرّب صوت التنبيه قبل البدء', 'Try the alert sound before you start')]
