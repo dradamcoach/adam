@@ -374,3 +374,8 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #client-home > .home-cards .home-card.hc-train .home-card-icon,
 #client-home > .home-cards .home-card.hc-train .home-card-sticker { display: none; }
 #client-home > .home-cards .home-card.hc-train .home-card-photo { height: 210px; object-fit: cover; border-radius: 16px; }
+#client-home > .home-cards .home-card.hc-train { width: 100%; }
+#client-home > .home-cards .home-card.hc-train .home-card-photo { width: 100%; margin: 0; }
+#client-home > .home-cards .home-card.hc-train .home-card-text { inset-inline: 0; padding-inline: 14px; }
+#client-home > .home-cards .home-card.hc-train .home-card-cta { width: 100%; margin: 8px 0 0; }
+#client-home > .home-cards, #client-home > #cd-extra { padding: 0; }

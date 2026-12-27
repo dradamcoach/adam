@@ -14,7 +14,7 @@
     en: { plus: 'Discover', team: 'Your specialists', all: 'Contact', chat: 'Contact', disc: 'Explore your body', sub: '3D anatomy', bt: 'How your body moves', bp: 'Biomechanics made simple: why exercises get hard, good technique, and the mistakes that hurt.', bo: 'Open the library →', t: 'Muscles, bones and ligaments', p: 'Tap any muscle to see its origin, insertion and exercises.', open: 'Open anatomy →', 'coach': 'Coach', 'other': 'Specialist', fb: 'Send us feedback' }
   };
   var RL = {
-    ar: { train: 'التمرين', nutri: 'التغذية', water: 'الماء' },
+    ar: { train: 'التمرين', nutri: 'الأكل', water: 'الماء' },
     en: { train: 'Training', nutri: 'Nutrition', water: 'Water' }
   };
   var GROUPS = [
