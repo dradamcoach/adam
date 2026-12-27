@@ -24,8 +24,8 @@
   /* ------------------------------------------------------------ النصوص (فصحى) */
   var TX = {
     ar: {
-      title: 'قائمة مشتريات الأسبوع',
-      sub: 'من خطة أكلك',
+      title: 'مشتريات الأسبوع',
+      sub: 'من خطة أكلك.',
       days: 'الأيام',
       all: 'كل الأيام',
       from_today: 'من اليوم',
@@ -299,37 +299,43 @@
 
   /* ------------------------------------------------------------ الشكل */
   var CSS = '' +
-    '.ash-ov{position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}' +
-    '@media(min-width:700px){.ash-ov{align-items:center}}' +
-    '.ash{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:#0b0d0e;color:#e8edf0;border:1px solid rgba(255,255,255,.08);border-radius:18px 18px 0 0;font-family:inherit;box-shadow:0 -10px 40px rgba(0,0,0,.5)}' +
-    '@media(min-width:700px){.ash{border-radius:18px}}' +
-    '.ash-head{display:flex;align-items:flex-start;gap:10px;padding:16px 16px 8px}' +
-    '.ash-head h2{margin:0;font-size:18px;color:#fff}' +
-    '.ash-head p{margin:2px 0 0;font-size:12.5px;color:#9aa6ad}' +
-    '.ash-x{margin-inline-start:auto;width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e8edf0;font-size:18px;cursor:pointer;padding:0}' +
-    '.ash-days{display:flex;gap:6px;flex-wrap:wrap;padding:4px 16px 10px}' +
-    '.ash-chip{width:auto;margin:0;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#cfd8dc;font-size:12.5px;cursor:pointer}' +
-    '.ash-chip.on{background:var(--adam-green);border-color:var(--adam-green);color:#04150a;font-weight:700}' +
-    '.ash-body{overflow:auto;padding:0 16px 12px;-webkit-overflow-scrolling:touch}' +
-    '.ash-prog{font-size:12.5px;color:#9aa6ad;margin:2px 0 10px}' +
-    '.ash-sec{background:#0f1213;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px;margin-bottom:10px}' +
-    '.ash-sec h3{margin:0 0 6px;font-size:14px;color:var(--adam-green);display:flex;justify-content:space-between;gap:8px}' +
-    '.ash-sec h3 small{color:#9aa6ad;font-weight:400}' +
-    '.ash-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);cursor:pointer}' +
-    '.ash-row:first-of-type{border-top:0}' +
-    '.ash-row input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--adam-green)}' +
+    '.ash-ov{position:fixed;inset:0;z-index:9600;background:#07090b;display:flex;justify-content:center;padding-bottom:var(--appbar-space,0px)}' +
+    '.ash{width:100%;max-width:560px;display:flex;flex-direction:column;color:#f3f5f4;font-family:inherit;text-align:start}' +
+    '.ash button{font-family:inherit}' +
+    '.ash-head{padding:12px 16px 0}' +
+    '.ash-top{display:flex;align-items:center;justify-content:space-between}' +
+    '.ash[dir="ltr"] .ash-top{flex-direction:row-reverse}' +
+    '.ash-brand{font-size:13px;letter-spacing:3px;color:#d9fe4e}' +
+    '.ash-head h2{margin:12px 0 2px;font-size:25px;font-weight:800;color:#f3f5f4;text-align:start}' +
+    '.ash-head p{margin:0 0 10px;font-size:13px;color:#8b9496;text-align:start}' +
+    '.ash .ash-x{width:58px;height:34px;min-height:0;flex:none;border-radius:999px;border:1px solid #202527;background:#0f1213;box-shadow:none;color:#f3f5f4;cursor:pointer;margin:0;padding:0;font-size:18px}' +
+    '.ash-days{display:flex;gap:6px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}' +
+    '.ash .ash-chip{width:auto;flex:none;min-height:0;margin:0;padding:8px 14px;border-radius:999px;border:1px solid #202527;background:#0f1213;box-shadow:none;color:#f3f5f4;font-size:12.5px;font-weight:700;cursor:pointer}' +
+    '.ash .ash-chip.on{background:#d9fe4e;border-color:#d9fe4e;color:#0b0d0e}' +
+    '.ash-body{flex:1;overflow:auto;padding:0 16px 12px;-webkit-overflow-scrolling:touch}' +
+    '.ash-prog{font-size:12px;color:#8b9496;margin:0 0 6px}' +
+    '.ash-sec{margin-bottom:8px}' +
+    '.ash-sec h3{margin:8px 0;font-size:14px;font-weight:800;color:#f3f5f4;display:flex;justify-content:space-between;gap:8px}' +
+    '.ash-sec h3 small{color:#8b9496;font-weight:400}' +
+    '.ash .ash-row{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;margin:0 0 7px;padding:7px 12px;background:#0f1213;border:1px solid #202527;border-radius:14px;cursor:pointer}' +
+    '.ash .ash-row input{position:absolute;opacity:0;width:1px;height:1px}' +
+    '.ash .ash-row:focus-within{outline:2px solid #d9fe4e}' +
+    '.ash-pic{position:relative;flex:none;width:40px;height:40px;border-radius:11px;overflow:hidden;background:#171b1d}' +
+    '.ash-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +
     '.ash-txt{flex:1;min-width:0}' +
-    '.ash-name{font-size:14.5px;color:#fff}' +
-    '.ash-qty{font-size:12.5px;color:#b7c2c8;margin-top:2px}' +
-    '.ash-tag{display:inline-block;font-size:11px;color:var(--adam-green-soft);border:1px solid rgba(var(--adam-green-rgb), .35);border-radius:999px;padding:0 7px;margin-inline-start:6px}' +
+    '.ash-name{font-size:13.5px;font-weight:800;color:#f3f5f4}' +
+    '.ash-qty{flex:none;font-size:12.5px;font-weight:700;color:#f3f5f4}' +
+    '.ash-tag{display:block;font-size:11px;font-weight:500;color:#8b9496}' +
+    '.ash .ash-row.done{border-color:#d9fe4e}' +
     '.ash-row.done .ash-name,.ash-row.done .ash-qty{text-decoration:line-through;opacity:.5}' +
-    '.ash-dnote{font-size:12px;color:#9aa6ad;margin:0 0 4px}' +
-    '.ash-note{font-size:12px;color:#9aa6ad;line-height:1.6;margin:4px 0 0}' +
-    '.ash-empty{padding:24px 6px;text-align:center;color:#9aa6ad}' +
-    '.ash-foot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08)}' +
-    '.ash-btn{width:auto;flex:1 1 auto;margin:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e8edf0;font-size:13.5px;cursor:pointer}' +
-    '.ash-btn.main{background:var(--adam-green);border-color:var(--adam-green);color:#04150a;font-weight:700}' +
-    '.ash-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9700;background:rgba(20,20,24,.95);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px}' +
+    '.ash-dnote{font-size:12px;color:#8b9496;margin:0 0 6px}' +
+    '.ash-note{font-size:12px;color:#8b9496;line-height:1.6;margin:4px 0 0}' +
+    '.ash-empty{padding:24px 6px;text-align:center;color:#8b9496}' +
+    '.ash-foot{display:flex;gap:8px;flex-wrap:wrap;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px))}' +
+    '.ash .ash-btn{width:auto;flex:0 0 30%;min-height:50px;margin:0;padding:10px 12px;border-radius:14px;border:1px solid #202527;background:#0f1213;box-shadow:none;color:#f3f5f4;font-size:14px;font-weight:700;cursor:pointer}' +
+    '.ash .ash-btn.main{order:-1;flex:1 1 60%;background:#d9fe4e;border-color:#d9fe4e;color:#0b0d0e;font-weight:800}' +
+    '.ash .ash-btn.minor{order:2;flex:1 1 45%;min-height:0;padding:4px;border:0;background:none;color:#8b9496;font-size:12px}' +
+    '.ash-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:9700;background:rgba(20,20,24,.95);color:#fff;padding:8px 14px;border-radius:12px;font-size:13px}' +
     '@media print{.ash-ov{display:none!important}}';
   function ensureCss() {
     if (document.getElementById('ash-css')) return;
@@ -372,15 +378,15 @@
     var ov = document.createElement('div');
     ov.className = 'ash-ov';
     ov.innerHTML = '<div class="ash" role="dialog" aria-modal="true" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '" lang="' + LANG + '">' +
-      '<div class="ash-head"><div><h2 id="ash-title">' + esc(T('title')) + '</h2><p>' + esc(opts.sub || T('sub')) + '</p></div>' +
-      '<button type="button" class="ash-x" aria-label="' + esc(T('close')) + '">×</button></div>' +
+      '<div class="ash-head"><div class="ash-top"><b class="ash-brand">ADAM</b><button type="button" class="ash-x" aria-label="' + esc(T('close')) + '">' + (LANG === 'en' ? '←' : '→') + '</button></div>' +
+      '<h2 id="ash-title">' + esc(T('title')) + '</h2><p>' + esc(opts.sub || T('sub')) + '</p></div>' +
       '<div class="ash-days" role="group" aria-label="' + esc(T('days')) + '"></div>' +
       '<div class="ash-body"></div>' +
       '<div class="ash-foot">' +
       '<button type="button" class="ash-btn main" data-a="share">' + esc(T('share')) + '</button>' +
-      '<button type="button" class="ash-btn" data-a="print">' + esc(T('print')) + '</button>' +
-      '<button type="button" class="ash-btn" data-a="copy">' + esc(T('copy')) + '</button>' +
-      '<button type="button" class="ash-btn" data-a="clear">' + esc(T('clear')) + '</button>' +
+      '<button type="button" class="ash-btn" data-a="print">PDF</button>' +
+      '<button type="button" class="ash-btn minor" data-a="copy">' + esc(T('copy')) + '</button>' +
+      '<button type="button" class="ash-btn minor" data-a="clear">' + esc(T('clear')) + '</button>' +
       '</div></div>';
     ov.querySelector('.ash').setAttribute('aria-labelledby', 'ash-title');
     document.body.appendChild(ov);
@@ -397,7 +403,7 @@
       var h = '<button type="button" class="ash-chip' + (picked.every(function (p, i) { return p || !hasFood[i]; }) ? ' on' : '') + '" data-d="all">' + esc(T('all')) + '</button>';
       if (opts.today >= 0 && opts.today < days.length) h += '<button type="button" class="ash-chip" data-d="today">' + esc(T('from_today')) + '</button>';
       days.forEach(function (d, i) {
-        h += '<button type="button" class="ash-chip' + (picked[i] ? ' on' : '') + '" data-d="' + i + '" aria-pressed="' + (picked[i] ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
+        h += '<button type="button" class="ash-chip' + (picked[i] && !picked.every(function (p, j) { return p || !hasFood[j]; }) ? ' on' : '') + '" data-d="' + i + '" aria-pressed="' + (picked[i] ? 'true' : 'false') + '">' + esc(d.label) + '</button>';
       });
       dayBox.innerHTML = h;
     }
@@ -414,9 +420,10 @@
         if (s.key === 'dishes') h += '<p class="ash-dnote">' + esc(T('dish_note')) + '</p>';
         s.rows.forEach(function (r) {
           var on = !!ticks[r.key];
+          var pic = r.id && /^[a-z0-9_]+$/i.test(r.id) ? '<img src="media-food/' + r.id + '.webp" alt="" loading="lazy" onerror="this.remove()">' : '';
           h += '<label class="ash-row' + (on ? ' done' : '') + '"><input type="checkbox" data-k="' + esc(r.key) + '"' + (on ? ' checked' : '') + '>' +
-            '<span class="ash-txt"><span class="ash-name">' + esc(r.label) + (r.tag ? '<span class="ash-tag">' + esc(r.tag) + '</span>' : '') + '</span>' +
-            (r.qty ? '<span class="ash-qty" style="display:block">' + esc(r.qty) + '</span>' : '') + '</span></label>';
+            '<span class="ash-pic">' + pic + '</span><span class="ash-txt"><span class="ash-name">' + esc(r.label) + '</span>' + (r.tag ? '<span class="ash-tag">' + esc(r.tag) + '</span>' : '') + '</span>' +
+            (r.qty ? '<span class="ash-qty">' + esc(r.qty) + '</span>' : '') + '</label>';
         });
         h += '</div>';
       });

@@ -432,7 +432,7 @@ export function fillMealPicker() {
 
 /* ---------- كارت تفاصيل الصنف ---------- */
 const FD_TX = {
-  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: 'الحصص البيتية', prep: 'طريقة التحضير', when: 'أنسب وقت للأكل', note: 'هذه الأرقام تقريبية وتختلف حسب الطريقة والمكوّنات. استشر أخصائي التغذية لخطة دقيقة.', g: 'جم', mg: 'ملجم', kc: 'سعر', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: 'بدلًا من {g} جم من هذا الصنف، يمكنك تناول كمية من أحد هذه الأصناف فيها {m} نفسه تقريبًا. اضغط على أي بديل لترى تفاصيله.', swapNone: 'لا يوجد بديل قريب في التصنيف نفسه.', swapCal: 'السعرات' },
+  ar: { close: 'رجوع', per100: 'لكل 100 جرام', kcal: 'سعرات', protein: 'بروتين', carbs: 'كارب', fat: 'دهون', fiber: 'ألياف', sugar: 'سكر', sodium: 'صوديوم', gi: 'المؤشر الجلايسيمي', vit: 'أهم الفيتامينات والمعادن', serv: 'الحصص البيتية', prep: 'طريقة التحضير', when: 'أنسب وقت للأكل', note: 'هذه الأرقام تقريبية وتختلف حسب الطريقة والمكوّنات. استشر أخصائي التغذية لخطة دقيقة.', g: 'جم', mg: 'ملجم', kc: 'سعرة', unk: '—', swap: 'بدائل بنفس الماكروز', swapHint: 'بدلًا من {g} جم من هذا الصنف، يمكنك تناول كمية من أحد هذه الأصناف فيها {m} نفسه تقريبًا. اضغط على أي بديل لترى تفاصيله.', swapNone: 'لا يوجد بديل قريب في التصنيف نفسه.', swapCal: 'السعرات' },
   en: { close: 'Back', per100: 'per 100 g', kcal: 'Calories', protein: 'Protein', carbs: 'Carbs', fat: 'Fat', fiber: 'Fibre', sugar: 'Sugar', sodium: 'Sodium', gi: 'Glycemic index', vit: 'Key vitamins and minerals', serv: 'Household servings', prep: 'Preparation', when: 'Best time to eat', note: 'These numbers are approximate and vary with method and ingredients. Ask your nutrition specialist for an exact plan.', g: 'g', mg: 'mg', kc: 'kcal', unk: '—', swap: 'Same-macro swaps', swapHint: 'Instead of {g} g of this food, you can eat one of these amounts with about the same {m}. Tap a swap to see its details.', swapNone: 'No close swap in the same category.', swapCal: 'calories' }
 };
 
@@ -473,10 +473,11 @@ function closeFoodDetail() {
   document.body.classList.remove('fd-lock');
 }
 
-export function openFoodDetail(food, grams) {
+export function openFoodDetail(food, grams, onAdd) {
   if (!food) return;
   const tx = FD_TX[readLang() === 'en' ? 'en' : 'ar'];
-  const d = foodDetails(food, readLang() === 'en');
+  const en = readLang() === 'en';
+  const d = foodDetails(food, en);
   let ov = document.getElementById('food-detail');
   if (!ov) {
     ov = document.createElement('div');
@@ -486,31 +487,37 @@ export function openFoodDetail(food, grams) {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFoodDetail(); });
   }
   const esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  const name = food[readLang()] || food.ar || food.en || '';
+  const full = String(food[readLang()] || food.ar || food.en || '');
+  const par = full.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  const name = par ? par[1] : full;
+  const about = par ? par[2] : foodCategoryName(food.cat);
   const fmt = function (n) { return n == null ? tx.unk : (Math.round(Number(n) * 10) / 10).toString(); };
-  let h = '<div class="fd-top"><button type="button" class="fd-back" aria-label="' + esc(tx.close) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"></polyline></svg></button></div>';
-  h += '<div class="fd-body">';
-  h += '<div class="fd-hero"><div class="fd-art">' + foodArt(food) + '</div><div><h2>' + esc(name) + '</h2><span class="fd-chip">' + esc(foodCategoryName(food.cat)) + '</span></div></div>';
-  h += '<div class="fd-sec">' + esc(tx.per100) + '</div><div class="fd-grid4">' +
+  const sv = foodServings(food).list || [];
+  let h = '<div class="fd-top"><b class="fd-brand">ADAM</b><button type="button" class="fd-back" aria-label="' + esc(tx.close) + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></div>';
+  h += '<div class="fd-body"><h2 class="fd-title">' + esc(name) + '</h2><p class="fd-sub">' + esc(about) + '</p>';
+  h += '<div class="fd-photo">' + foodArt(food) + '</div>';
+  h += '<div class="fd-grid4">' +
     '<div class="fd-box k"><b>' + fmt(food.c) + '</b><span>' + esc(tx.kcal) + '</span></div>' +
     '<div class="fd-box"><b>' + fmt(food.p) + '</b><span>' + esc(tx.protein) + '</span></div>' +
     '<div class="fd-box"><b>' + fmt(food.cb) + '</b><span>' + esc(tx.carbs) + '</span></div>' +
     '<div class="fd-box"><b>' + fmt(food.f) + '</b><span>' + esc(tx.fat) + '</span></div></div>';
+  h += '<p class="fd-note">' + esc(tx.per100) + '</p>';
+  if (sv.length) {
+    h += '<b class="fd-h">' + esc(tx.serv) + '</b><div class="fd-rows">';
+    sv.forEach(function (row, i) {
+      const gm = Number(row[1]) || 0;
+      h += '<button type="button" class="fd-row' + (onAdd && i === 0 ? ' on' : '') + '" data-sv="' + gm + '"' + (onAdd ? '' : ' disabled') + '><span>' + esc(unitName(row[0])) + '<small>' + gm + ' ' + esc(tx.g) + '</small></span><em>' + Math.round((food.c || 0) * gm / 100) + ' ' + esc(tx.kc) + '</em></button>';
+    });
+    h += '</div>';
+  }
+  if (onAdd) h += '<label class="fd-grams">' + esc(en ? 'Or type the amount in grams' : 'أو اكتب الكمية بالجرام') + '<input type="number" min="5" max="2000" inputmode="numeric" value="' + Math.round(Number(grams) || (sv[0] && sv[0][1]) || 100) + '"></label>';
+  h += '<details class="fd-more"><summary>' + esc(en ? 'More details' : 'تفاصيل أكثر') + '</summary>';
   h += '<div class="fd-grid4 sm">' +
     '<div class="fd-box"><b>' + fmt(d.fiber) + '</b><span>' + esc(tx.fiber) + ' (' + esc(tx.g) + ')</span></div>' +
     '<div class="fd-box"><b>' + fmt(d.sugar) + '</b><span>' + esc(tx.sugar) + ' (' + esc(tx.g) + ')</span></div>' +
     '<div class="fd-box"><b>' + fmt(d.sodium) + '</b><span>' + esc(tx.sodium) + ' (' + esc(tx.mg) + ')</span></div>' +
     '<div class="fd-box"><b>' + (d.gi == null ? tx.unk : d.gi) + '</b><span>' + esc(tx.gi) + '</span></div></div>';
   h += '<div class="fd-sec">' + esc(tx.vit) + '</div><p class="fd-p">' + esc(d.vit) + '</p>';
-  const sv = foodServings(food).list || [];
-  if (sv.length) {
-    h += '<div class="fd-sec">' + esc(tx.serv) + '</div><div class="fd-serv">';
-    sv.forEach(function (row) {
-      const gm = Number(row[1]) || 0;
-      h += '<div class="fd-sv"><span>' + esc(unitName(row[0])) + ' <small>(' + gm + ' ' + esc(tx.g) + ')</small></span><em>' + Math.round((food.c || 0) * gm / 100) + ' ' + esc(tx.kc) + '</em></div>';
-    });
-    h += '</div>';
-  }
   const swapG = Number(grams) > 0 ? Number(grams) : 100;
   const swaps = foodSwapOptions(food, swapG, 5);
   const swapKey = foodSwapKey(food);
@@ -528,14 +535,28 @@ export function openFoodDetail(food, grams) {
   }
   h += '<div class="fd-sec">' + esc(tx.prep) + '</div><ol class="fd-steps">' + d.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
   h += '<div class="fd-sec">' + esc(tx.when) + '</div><p class="fd-p">' + esc(d.when) + '</p>';
-  h += '<p class="fd-note">' + esc(tx.note) + '</p></div>';
+  h += '<p class="fd-note">' + esc(tx.note) + '</p></details></div>';
+  if (onAdd) h += '<div class="fd-cta"><button type="button" class="fd-add">' + esc(en ? 'Add to your meal' : 'أضف إلى وجبتك') + '</button></div>';
   ov.innerHTML = h;
+  const gi = ov.querySelector('.fd-grams input');
+  Array.prototype.forEach.call(ov.querySelectorAll('.fd-row[data-sv]'), function (el) {
+    el.addEventListener('click', function () {
+      Array.prototype.forEach.call(ov.querySelectorAll('.fd-row'), function (x) { x.classList.toggle('on', x === el); });
+      if (gi) gi.value = el.getAttribute('data-sv');
+    });
+  });
+  const add = ov.querySelector('.fd-add');
+  if (add) add.addEventListener('click', function () {
+    const g = Math.max(5, Math.min(2000, Number(gi && gi.value) || 100));
+    closeFoodDetail();
+    onAdd(food, g);
+  });
   ov.setAttribute('dir', readLang() === 'en' ? 'ltr' : 'rtl');
   ov.querySelector('.fd-back').addEventListener('click', closeFoodDetail);
   Array.prototype.forEach.call(ov.querySelectorAll('.fd-swap'), function (el) {
     const row = swaps[Number(el.getAttribute('data-swap'))];
     if (!row) return;
-    const go = function () { openFoodDetail(row.food, row.grams); };
+    const go = function () { openFoodDetail(row.food, row.grams, onAdd); };
     el.addEventListener('click', go);
     el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });

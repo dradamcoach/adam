@@ -44,8 +44,8 @@
   <link rel="stylesheet" href="adam-explore.css?v=3" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-tasks.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-v5.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="adam-plus.css?v=26" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="adam-explore.css?v=3"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=26"></noscript>
+  <link rel="stylesheet" href="adam-plus.css?v=27" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="adam-explore.css?v=3"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=27"></noscript>
   <link rel="stylesheet" href="adam-colors.css?v=20">
   <link rel="stylesheet" href="adam-hero.css?v=5">
   <link rel="stylesheet" href="adam-auth.css?v=6">
@@ -59,13 +59,13 @@
   <link rel="stylesheet" href="adam-frame.css?v=1">
   <link rel="stylesheet" href="adam-c.css?v=19">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
-  <link rel="stylesheet" href="adam-scr.css?v=14">
+  <link rel="stylesheet" href="adam-scr.css?v=15">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=214">
-  <link rel="modulepreload" href="i18n/ar.js?v=32">
-  <link rel="modulepreload" href="i18n/en.js?v=27">
+  <link rel="modulepreload" href="app.js?v=215">
+  <link rel="modulepreload" href="i18n/ar.js?v=33">
+  <link rel="modulepreload" href="i18n/en.js?v=28">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -99,7 +99,7 @@
   <link rel="modulepreload" href="features/profile.js?v=2">
   <link rel="modulepreload" href="features/nav.js?v=1">
   <link rel="modulepreload" href="features/auth-account.js?v=6">
-  <link rel="modulepreload" href="features/coach-home.js?v=25">
+  <link rel="modulepreload" href="features/coach-home.js?v=26">
   <link rel="modulepreload" href="features/media-preview.js?v=1">
   <link rel="modulepreload" href="features/coach-program.js?v=6">
   <link rel="modulepreload" href="features/templates.js?v=2">
@@ -107,14 +107,14 @@
   <link rel="modulepreload" href="features/shell-bars.js?v=21">
   <link rel="modulepreload" href="features/squads.js?v=7">
   <link rel="modulepreload" href="features/client-home.js?v=6">
-  <link rel="modulepreload" href="features/workout-tools.js?v=20">
+  <link rel="modulepreload" href="features/workout-tools.js?v=21">
   <link rel="modulepreload" href="features/live-stats.js?v=2">
-  <link rel="modulepreload" href="features/watch-screens.js?v=18">
-  <link rel="modulepreload" href="features/rehab-nutrition.js?v=2">
-  <link rel="modulepreload" href="features/client-nutrition.js?v=5">
-  <link rel="modulepreload" href="features/meals-activity.js?v=6">
+  <link rel="modulepreload" href="features/watch-screens.js?v=19">
+  <link rel="modulepreload" href="features/rehab-nutrition.js?v=3">
+  <link rel="modulepreload" href="features/client-nutrition.js?v=6">
+  <link rel="modulepreload" href="features/meals-activity.js?v=7">
   <link rel="modulepreload" href="features/classes-specialists.js?v=6">
-  <link rel="modulepreload" href="features/about-page.js?v=28">
+  <link rel="modulepreload" href="features/about-page.js?v=29">
   <link rel="modulepreload" href="features/intake.js?v=9">
   <link rel="modulepreload" href="features/coach-card.js?v=11">
   <link rel="modulepreload" href="features/chat.js?v=4">
@@ -2198,12 +2198,18 @@
   <!-- ============ مكتبة المكملات والفيتامينات ============ -->
   <div class="card hidden" id="supplements-screen">
     <button id="supp-back-btn" class="nav-back link" data-t="back_program">‹ رجوع للبرنامج</button>
-    <h2 data-t="supp_library">مكتبة المكملات والفيتامينات</h2>
-    <p class="supp-disclaimer"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 21.4 20H2.6L12 3.6z"></path><line x1="12" y1="9.6" x2="12" y2="14.2"></line><line x1="12" y1="16.8" x2="12" y2="16.82"></line></svg><span data-t="supp_disclaimer">هذه المكتبة مرجع تعليمي وليست وصفة طبية. أي عميل لديه حالة مرضية أو يتناول دواءً أو حامل — يجب أن يرجع إلى طبيب أو أخصائي تغذية إكلينيكي قبل أي مكمل.</span></p>
-    <input id="supp-search" data-t-ph="supp_search_ph">
-    <div class="chips" id="supp-chips"></div>
+    <h2 data-t="supp_title">المكملات والفيتامينات</h2>
+    <p class="supp-sub" id="supp-sub"></p>
+    <details class="supp-tools" id="supp-tools">
+      <summary data-t="supp_find">بحث وتصنيفات</summary>
+      <input id="supp-search" data-t-ph="supp_search_ph">
+      <div class="chips" id="supp-chips"></div>
+    </details>
     <p class="message" id="supp-message"></p>
-    <ul class="supp-list" id="supp-list"></ul>
+    <ul class="supp-list supp-grid" id="supp-list"></ul>
+    
+    <button type="button" class="supp-shop" id="supp-shop" data-t="supp_shop">قائمة المشتريات</button>
+    <p class="supp-disclaimer"><svg class="ui-icon note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 21.4 20H2.6L12 3.6z"></path><line x1="12" y1="9.6" x2="12" y2="14.2"></line><line x1="12" y1="16.8" x2="12" y2="16.82"></line></svg><span data-t="supp_disclaimer">هذه المكتبة مرجع تعليمي وليست وصفة طبية. أي عميل لديه حالة مرضية أو يتناول دواءً أو حامل — يجب أن يرجع إلى طبيب أو أخصائي تغذية إكلينيكي قبل أي مكمل.</span></p>
   </div>
 
   <div class="card hidden" id="library-screen">
@@ -3089,7 +3095,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=214"></script>
+  <script type="module" src="app.js?v=215"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>
@@ -3103,14 +3109,14 @@
   <script src="adam-tasks.js?v=4"></script>
   <script src="adam-v5.js?v=2"></script>
   <script src="adam-print.js?v=3"></script>
-  <script src="adam-shopping.js?v=3"></script>
+  <script src="adam-shopping.js?v=4"></script>
   <script src="adam-restaurants.js?v=5" defer></script>
   <script src="library/lib-lazy-images.js"></script>
   <script src="adam-edge-dock.js?v=4" defer></script>
-  <script src="adam-home.js?v=70"></script>
+  <script src="adam-home.js?v=71"></script>
   <script src="squad-pro.js?v=4" defer></script>
   <script src="adam-health-sync.js?v=7" defer></script>
-  <script type="module" src="adam-scan.js?v=39"></script>
+  <script type="module" src="adam-scan.js?v=40"></script>
   <script type="module" src="adam-gympass.js?v=3"></script>
   <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->

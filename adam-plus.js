@@ -24,7 +24,7 @@ import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS);
-import { foodArt } from './food-art.js?v=3';
+import { foodArt, foodPhoto } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=4';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
 import { greenHex } from './features/green.js?v=1';
@@ -185,8 +185,8 @@ export async function open(tab, arg) {
   if (tab === 'bio') tab = 'biomech';
   if (tab === 'biolib') { go('biomech'); openBioLib(); return; }
   if (tab === 'circ' || tab === 'circuit' || tab === 'group') { go('circ'); const g = takeGrp(); if (g) { sub.join = g; draw(); } return; }
-  const al = { tpl: ['lib', 'lt', 'tpl'], libex: ['lib', 'lt', 'ex'], progs: ['lib', 'lt', 'prog'], fast: ['food', 'ftab', 'fast'], nutri: ['plan', 'planTab', 'nutri'], challenges: ['chal'], chal: ['chal'], weekly: ['chal'] }[tab];
-  if (al) { go(al[0]); if (al[1]) { sub[al[1]] = al[2]; draw(); } } else go(tab || curTab);
+  const al = { tpl: ['lib', 'lt', 'tpl'], libex: ['lib', 'lt', 'ex'], progs: ['lib', 'lt', 'prog', 'pgrid'], fast: ['food', 'ftab', 'fast'], nutri: ['plan', 'planTab', 'nutri'], challenges: ['chal'], chal: ['chal'], weekly: ['chal'] }[tab];
+  if (al) { go(al[0]); if (al[1]) { sub[al[1]] = al[2]; if (al[3]) sub[al[3]] = true; draw(); } } else go(tab || curTab);
 }
 export async function openOwn() {
   await open('plan');
@@ -226,7 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -859,7 +859,7 @@ function openPlusShop(pr, f) {
   }
   window.ADAM_SHOP.open({
     lang: lang(),
-    sub: nameOf(pr),
+    sub: L('من خطة أكلك · ', 'From your meal plan · ') + nameOf(pr),
     days: days,
     today: -1,
     lookup: (id) => { const fd = FOOD_BY_ID[id]; return fd ? { ar: fd.ar, en: fd.en, cat: fd.cat, serv: FOOD_SERVINGS[id] || null } : null; },
@@ -923,39 +923,48 @@ function guessGrams(q, f) {
 const foodToday = () => (plus.foodq[stamp()] = plus.foodq[stamp()] || []);
 function viewFood(body) {
   const tab = sub.ftab || 'log';
-  body.innerHTML = chips([['log', L('سجل طعامي', 'Food log')], ['fast', L('الصيام', 'Fasting')]], tab, 'ftab') + '<div id="ap-food-in"></div>';
+  const day = tab === 'fast' ? (plus.fast && plus.fast.start ? L('الصيام المتقطع', 'Intermittent fasting') : L('اختر نظام الصيام.', 'Choose a fasting plan.')) : new Date().toLocaleDateString(lang() === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+  const picking = tab === 'fast' && !(plus.fast && plus.fast.start);
+  body.innerHTML = '<div class="ap-guide"><h2>' + esc(L('التغذية', 'Nutrition')) + '</h2><p>' + esc(day) + '</p></div>' + (picking ? '<button type="button" class="hidden" data-bc-back></button>' : '<div class="abd-chips">' + [['log', L('سجل طعامي', 'Food log')], ['fast', L('الصيام', 'Fasting')]].map((t) => '<button type="button" class="' + (t[0] === tab ? 'on' : '') + '" data-ftab="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>') + '<div id="ap-food-in"></div>';
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
   $$('[data-ftab]', body).forEach((b) => b.addEventListener('click', () => { sub.ftab = b.dataset.ftab; draw(); }));
+  const bk = $('[data-bc-back]', body); if (bk) bk.addEventListener('click', () => { sub.ftab = 'log'; draw(); });
   const el = $('#ap-food-in', body);
   if (tab === 'fast') fastView(el); else logView(el);
 }
+/* صورة الصنف أو الوصفة في صف القايمة */
+const foodThumb = (id) => { if (String(id).indexOf('recipe:') === 0) { const r = R_BY_ID[String(id).slice(7)]; return r ? rArt(r) : ''; } const f = FOOD_BY_ID[id]; return f ? foodArt(f) : ''; };
+function addToToday(f, g) { const n = foodNutr(f.id, g); foodToday().push({ id: f.id, name: nameOf(f), g: g, kcal: n.kcal, p: n.p }); persist(); toast(L('سُجّل في طعامي', 'Logged in My food')); }
+function openFoodSheet(f, g, after) { if (window.__adamFoodDetail) window.__adamFoodDetail(f, g, (food, gm) => { addToToday(food, gm); if (after) after(); }); }
 function logView(el) {
   const list = foodToday();
   const tot = list.reduce((a, x) => { a.kcal += x.kcal; a.p += x.p; return a; }, { kcal: 0, p: 0 });
   const target = plus.nutri && plus.nutri.target;
   const SR_API = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let h = '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(tot.kcal) + '</b><small>' + esc(L('سعرة اليوم', 'kcal today')) + '</small></div><div><b>' + Math.round(tot.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div>' + (target ? '<div><b>' + Math.max(0, target - Math.round(tot.kcal)) + '</b><small>' + esc(L('باقي', 'Left')) + '</small></div>' : '') + '</div></div>';
-  h += '<div class="ap-goalbox"><input id="ap-fq" type="text" placeholder="' + esc(L('ابحث في القائمة (مثلًا: دجاج، أرز، تفاح)', 'Search the list (e.g. chicken, rice, apple)')) + '" autocomplete="off">' + (SR_API ? '<button type="button" id="ap-mic" class="ap-mic" aria-label="' + esc(L('ابحث بالصوت', 'Search by voice')) + '"></button>' : '') + '</div>' + chips([['all', L('الكل', 'All')]].concat(Object.keys(FOOD_CATEGORIES).map((k) => [k, nameOf(FOOD_CATEGORIES[k])])), sub.fcat || 'all', 'fcat') + '<div id="ap-fres"></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('ما أكلته اليوم', 'Eaten today')) + '</b></div>';
-  h += list.length ? '<div class="ap-card">' + list.map((x, i) => '<div class="ap-food"><span>' + esc(x.name) + ' · ' + x.g + esc(L(' جم', ' g')) + '</span><em>' + Math.round(x.kcal) + '</em><button type="button" class="ap-del" data-fd="' + i + '" aria-label="delete"></button></div>').join('') + '</div>' : '<div class="ap-empty small">' + esc(L('لم تسجّل شيئًا اليوم بعد.', 'Nothing logged today yet.')) + '</div>';
+  let h = '<div class="ap-2box"><div><b class="k">' + Math.round(tot.kcal) + esc(L(' سعرة', ' kcal')) + '</b><small>' + esc(L('المسجّل اليوم', 'Logged today')) + '</small></div><div><b>' + Math.round(tot.p) + esc(L(' جم', ' g')) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div></div>';
+  if (target) h += '<p class="ap-note">' + esc(L('باقي ', 'Left ') + Math.max(0, target - Math.round(tot.kcal)) + L(' سعرة من هدفك ', ' of your ') + target) + '</p>';
+  h += '<div class="ap-search"><small>' + esc(L('ابحث في القائمة', 'Search the list')) + '</small><input id="ap-fq" type="text" placeholder="' + esc(L('دجاج، أرز، تفاح', 'chicken, rice, apple')) + '" autocomplete="off">' + (SR_API ? '<button type="button" id="ap-mic" class="ap-mic" aria-label="' + esc(L('ابحث بالصوت', 'Search by voice')) + '"></button>' : '') + '</div>';
+  h += '<details class="ap-fold"' + (sub.fcat && sub.fcat !== 'all' ? ' open' : '') + '><summary>' + esc(L('التصنيف', 'Category')) + '</summary>' + chips([['all', L('الكل', 'All')]].concat(Object.keys(FOOD_CATEGORIES).map((k) => [k, nameOf(FOOD_CATEGORIES[k])])), sub.fcat || 'all', 'fcat') + '</details><div id="ap-fres"></div>';
+  h += '<b class="bc-h">' + esc(L('ما أكلته اليوم', 'Eaten today')) + '</b>';
+  h += list.length ? '<div class="ap-rows">' + list.map((x, i) => '<div class="ap-frow"><span class="ap-th">' + foodThumb(x.id) + '</span><b>' + esc(x.name) + '<small>' + x.g + esc(L(' جم', ' g')) + '</small></b><em>' + Math.round(x.kcal) + '</em><button type="button" class="ap-del" data-fd="' + i + '" aria-label="delete"></button></div>').join('') + '</div>' : '<div class="ap-empty small">' + esc(L('لم تسجّل شيئًا اليوم بعد.', 'Nothing logged today yet.')) + '</div>';
   h += '<div class="ap-note">' + esc(L('هذا سجل سريع لك وحدك ولا يراه مدربك. لتسجيل وجباتك في خطتك مع المدرب استخدم «التغذية» من صفحتك الرئيسية.', 'This is a quick log just for you, and your coach does not see it. To log meals in your plan with your coach, use Nutrition on your home page.')) + '</div>';
   el.innerHTML = h;
   const run = () => {
     const q = $('#ap-fq', el).value; const cat = sub.fcat || 'all';
     let found = q.trim() ? matchFoods(q, 60) : foodsAll.slice();
     if (cat !== 'all') found = found.filter((f) => f.cat === cat);
-    const more = found.length > (sub.fshow || 20);
-    found = found.slice(0, sub.fshow || 20);
+    const size = sub.fshow || (q.trim() || cat !== 'all' ? 20 : 3);
+    const more = found.length > size;
+    found = found.slice(0, size);
     const out = $('#ap-fres', el);
     if (!found.length) { out.innerHTML = '<div class="ap-empty small">' + esc(L('لم أجد نتيجة. جرّب اسمًا آخر أو اختر "الكل".', 'Not found. Try another name or pick "All".')) + '</div>'; return; }
-    out.innerHTML = '<div class="ap-card">' + found.map((f, i) => '<div class="ap-food"><span class="ap-fthumb">' + foodArt(f) + '</span><span>' + esc(nameOf(f)) + ' <small>' + Math.round(f.c) + esc(L(' سعرة/100جم', ' kcal/100g')) + '</small></span><input type="number" min="5" max="2000" value="' + guessGrams(q, f) + '" data-gi="' + i + '" class="ap-g"><button type="button" class="ap-btn small" data-add="' + i + '">+</button></div>').join('') + '</div>' + (more ? '<button type="button" class="ap-btn ghost" id="ap-fmore">' + esc(L('عرض المزيد', 'Show more')) + '</button>' : '');
-    const fm = $('#ap-fmore', out); if (fm) fm.addEventListener('click', () => { sub.fshow = (sub.fshow || 20) + 20; run(); });
-    $$('[data-add]', out).forEach((b) => b.addEventListener('click', () => {
-      const f = found[Number(b.dataset.add)]; const g = Number($('[data-gi="' + b.dataset.add + '"]', out).value) || 100; const n = foodNutr(f.id, g);
-      foodToday().push({ id: f.id, name: nameOf(f), g: g, kcal: n.kcal, p: n.p }); persist(); logView(el);
-    }));
+    out.innerHTML = '<div class="ap-rows">' + found.map((f, i) => '<div class="ap-frow"><button type="button" class="ap-fopen" data-open="' + i + '"><span class="ap-th">' + foodArt(f) + '</span><b>' + esc(nameOf(f)) + '<small>' + esc(Math.round(f.p) + L(' جم بروتين', ' g protein')) + '</small></b></button><button type="button" class="ap-plus" data-add="' + i + '" aria-label="' + esc(L('سجّل ', 'Log ') + nameOf(f)) + '">+</button></div>').join('') + '</div>' + (more ? '<button type="button" class="ap-link" id="ap-fmore">' + esc(L('عرض المزيد', 'Show more')) + '</button>' : '');
+    const fm = $('#ap-fmore', out); if (fm) fm.addEventListener('click', () => { sub.fshow = size < 20 ? 20 : size + 20; run(); });
+    $$('[data-open]', out).forEach((b) => b.addEventListener('click', () => { const f = found[Number(b.dataset.open)]; openFoodSheet(f, guessGrams(q, f), () => logView(el)); }));
+    $$('[data-add]', out).forEach((b) => b.addEventListener('click', () => { const f = found[Number(b.dataset.add)]; addToToday(f, guessGrams(q, f)); logView(el); }));
   };
-  $$('[data-fcat]', el).forEach((b) => b.addEventListener('click', () => { sub.fcat = b.dataset.fcat; sub.fshow = 20; $$('[data-fcat]', el).forEach((x) => x.classList.toggle('on', x === b)); run(); }));
-  $('#ap-fq', el).addEventListener('input', () => { sub.fshow = 20; run(); });
+  $$('[data-fcat]', el).forEach((b) => b.addEventListener('click', () => { sub.fcat = b.dataset.fcat; sub.fshow = 0; $$('[data-fcat]', el).forEach((x) => x.classList.toggle('on', x === b)); run(); }));
+  $('#ap-fq', el).addEventListener('input', () => { sub.fshow = 0; run(); });
   run();
   /* صور الأصناف تصل بعد أول رسم: أعِد رسم القائمة مرة واحدة عند وصولها */
   window.addEventListener('adam-food-photos', function () { if (el.isConnected && $('#ap-fres', el)) run(); }, { once: true });
@@ -973,26 +982,27 @@ function fastView(el) {
   const fs = plus.fast;
   let h = '';
   if (plus.ramadan) h += '<div class="ap-warn">' + esc(L('وضع رمضان مفعّل: الصيام من الفجر إلى المغرب، والإفطار أول وجبة. مؤقت الصيام المتقطع هنا للأيام العادية.', 'Ramadan mode is on: fasting runs from dawn to sunset. The timer here is for regular days.')) + '</div>';
+  const done = '<div class="ap-frow"><span class="ap-th"><img src="assets/c/np-fasting.webp" alt=""></span><b>' + esc(L('صيامات أتممتها', 'Fasts completed')) + '</b><em>' + (plus.fastDone || 0) + '</em></div>';
   if (fs && fs.start) {
-    h += '<div class="ap-card ap-fastring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-fv" stroke-dasharray="276" stroke-dashoffset="276"/></svg><div class="ap-fc"><b id="ap-fe">0:00</b><small>' + esc(L('من ', 'of ') + fs.hours + L(' ساعة صيام', ' h fast')) + '</small></div></div><p class="ap-p" id="ap-fmsg"></p><div class="ap-actions"><button type="button" class="ap-btn" id="ap-fend">' + esc(L('افطر الآن', 'Break fast')) + '</button></div>';
+    h += '<div class="ap-fastring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="t"/><circle cx="50" cy="50" r="45" class="v" id="ap-fv" stroke-dasharray="283" stroke-dashoffset="283"/></svg><div class="ap-fc"><b id="ap-fe">0:00</b><small>' + esc(L('من ', 'of ') + fs.hours + L(' ساعة صيام', ' h fast')) + '</small></div></div><p class="ap-p" id="ap-fmsg"></p>' + done + '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-fend">' + esc(L('أفطر الآن', 'Break fast')) + '</button></div>';
   } else if (window.__adamFastingRisk && window.__adamFastingRisk()) {
     /* حمل أو ما بعد الولادة أو سكري مسجَّل في ملف الصحة: لا نعرض بدء الصيام */
-    h += '<div class="ap-warn">' + esc(L('الصيام المتقطع لا يناسب حالتك المسجلة في ملفك الصحي (الحمل أو ما بعد الولادة أو السكري). استشر طبيبك أو أخصائي التغذية قبل أي صيام.', 'Intermittent fasting does not suit the condition in your health profile (pregnancy, after birth, or diabetes). Ask your doctor or dietitian before any fasting.')) + '</div>';
+    h += '<div class="ap-warn">' + esc(L('الصيام المتقطع لا يناسب حالتك المسجلة في ملفك الصحي (الحمل أو ما بعد الولادة أو السكري). استشر طبيبك أو أخصائي التغذية قبل أي صيام.', 'Intermittent fasting does not suit the condition in your health profile (pregnancy, after birth, or diabetes). Ask your doctor or dietitian before any fasting.')) + '</div>' + done;
   } else {
-    h += '<div class="ap-sec"><b>' + esc(L('اختر نظام الصيام', 'Choose a fasting plan')) + '</b></div><div class="ap-card ap-form">' + chips(FAST.map((f) => [f[0], f[0]]), sub.fp || '16:8', 'fp') + '<button type="button" class="ap-btn" id="ap-fstart">' + esc(L('ابدأ الصيام الآن', 'Start fasting now')) + '</button><p class="ap-note">' + esc(L('الصيام المتقطع لا يناسب الجميع (الحمل، السكري، الأدوية، تاريخ اضطرابات الأكل). استشر متخصصًا إن كانت لديك أي حالة.', 'Intermittent fasting is not for everyone (pregnancy, diabetes, medication, eating-disorder history). Consult a specialist if you have any condition.')) + '</p></div>';
+    const sel = sub.fp || '16:8';
+    h += '<div class="ap-fhero"><img src="assets/c/fast-hero.webp" alt=""></div><div class="ap-protos">' + FAST.map((f) => '<button type="button" class="' + (f[0] === sel ? 'on' : '') + '" data-fp="' + f[0] + '"><b dir="ltr">' + f[0] + '</b><small>' + esc(f[1] + L(' ساعة صيام', ' h fast')) + '</small></button>').join('') + '</div><p class="ap-note">' + esc(L('الصيام المتقطع لا يناسب الجميع (الحمل، السكري، الأدوية، تاريخ اضطرابات الأكل). استشر متخصصًا إن كانت لديك أي حالة.', 'Intermittent fasting is not for everyone (pregnancy, diabetes, medication, eating disorder history). Ask a specialist if any applies.')) + '</p>' + (plus.fastDone ? '<p class="ap-note">' + esc(L('صيامات أتممتها: ', 'Fasts completed: ') + plus.fastDone) + '</p>' : '') + '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-fstart">' + esc(L('ابدأ الصيام الآن', 'Start fasting now')) + '</button></div>';
   }
-  h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('صيامات أتممتها', 'Fasts completed')) + '</b><span>' + (plus.fastDone || 0) + '</span></div></div>';
   el.innerHTML = h;
   $$('[data-fp]', el).forEach((b) => b.addEventListener('click', () => { sub.fp = b.dataset.fp; fastView(el); }));
-  const st = $('#ap-fstart', el); if (st) st.addEventListener('click', () => { const f = FAST.find((x) => x[0] === (sub.fp || '16:8')); plus.fast = { proto: f[0], hours: f[1], start: Date.now() }; persist(); fastView(el); });
-  const en = $('#ap-fend', el); if (en) en.addEventListener('click', () => { const done = (Date.now() - plus.fast.start) / 3600000 >= plus.fast.hours; if (done) plus.fastDone = (plus.fastDone || 0) + 1; plus.fast = null; persist(); toast(done ? L('أحسنت! أتممت الصيام.', 'Well done! Fast completed.') : L('اتقفل الصيام.', 'Fast ended.')); fastView(el); });
+  const st = $('#ap-fstart', el); if (st) st.addEventListener('click', () => { const f = FAST.find((x) => x[0] === (sub.fp || '16:8')); plus.fast = { proto: f[0], hours: f[1], start: Date.now() }; persist(); draw(); });
+  const en = $('#ap-fend', el); if (en) en.addEventListener('click', () => { const ok = (Date.now() - plus.fast.start) / 3600000 >= plus.fast.hours; if (ok) plus.fastDone = (plus.fastDone || 0) + 1; plus.fast = null; persist(); toast(ok ? L('أحسنت! أتممت الصيام.', 'Well done! Fast completed.') : L('اتقفل الصيام.', 'Fast ended.')); draw(); });
   if (fs && fs.start) {
     const tick = () => {
       const e = $('#ap-fe', el); if (!e || !e.isConnected) { clearInterval(fastTimer); return; }
       const hrs = (Date.now() - fs.start) / 3600000; const hh = Math.floor(hrs), mm = Math.floor((hrs - hh) * 60);
       e.textContent = hh + ':' + String(mm).padStart(2, '0');
-      $('#ap-fv', el).setAttribute('stroke-dashoffset', String(276 - 276 * Math.min(1, hrs / fs.hours)));
-      $('#ap-fmsg', el).textContent = hrs >= fs.hours ? L('وصلت إلى هدفك. يمكنك أن تفطر.', 'You reached your goal. You can break your fast.') : L('باقي ', 'Remaining ') + (Math.ceil((fs.hours - hrs) * 10) / 10) + L(' ساعة. اشرب مياه.', ' h. Drink water.');
+      $('#ap-fv', el).setAttribute('stroke-dashoffset', String(283 - 283 * Math.min(1, hrs / fs.hours)));
+      $('#ap-fmsg', el).textContent = hrs >= fs.hours ? L('وصلت إلى هدفك. يمكنك أن تفطر.', 'You reached your goal. You can break your fast.') : L('باقي ', 'Remaining ') + (Math.ceil((fs.hours - hrs) * 10) / 10) + L(' ساعة. اشرب ماءً.', ' h. Drink water.');
     };
     tick(); fastTimer = setInterval(tick, 30000);
   }
@@ -2096,16 +2106,20 @@ function viewRecipes(body) {
   let list = ALL_RECIPES.filter((r) => (meal === 'all' || (meal === 'fav' ? plus.fav[r.id] : r.meal === meal)) && (!tag || r.tags.indexOf(tag) !== -1) && (!(meal === 'soup' && sub.rs) || r.sub === sub.rs));
   const qf = q ? normAr(fushaQuery(sub.rq)) : ''; /* «فراخ» تجد «دجاج» */
   if (q) list = list.filter((r) => { const hay = normAr(r.ar) + ' ' + normAr(r.en) + ' ' + r.ing.map((i) => (FOOD_BY_ID[i[0]] ? normAr(FOOD_BY_ID[i[0]].ar) + ' ' + normAr(FOOD_BY_ID[i[0]].en) : '')).join(' '); return hay.indexOf(q) !== -1 || (qf && hay.indexOf(qf) !== -1); });
-  let h = '<div class="ap-goalbox"><input id="ap-rq" type="text" maxlength="60" placeholder="' + esc(L('ابحث: دجاج، عدس، شوفان...', 'Search: chicken, lentils, oats...')) + '" value="' + esc(sub.rq || '') + '"></div>';
-  h += chips(R_MEALS.map((m) => [m[0], L(m[1], m[2]) + (m[0] === 'cart' ? ' (' + Object.keys(plus.cart || {}).length + ')' : '')]), meal, 'rm');
-  h += chips([['', L('كل الأنواع', 'All types')]].concat(R_TAGS.map((t) => [t[0], L(t[1], t[2])])), tag, 'rt');
-  if (meal === 'soup') h += chips([['', L('كل الأقسام', 'All sections')], ['egyptian', L('مصرية وعربية', 'Egyptian & Arabic')], ['chicken_meat', L('دجاج ولحوم', 'Chicken & Meat')], ['seafood', L('أسماك', 'Seafood')], ['vegetable', L('خضار', 'Vegetables')], ['international', L('عالمية', 'International')]], sub.rs || '', 'rs');
-  h += '<div class="ap-note">' + list.length + esc(L(' وصفة', ' recipes')) + '</div>';
+  const main = ['all', 'breakfast', 'lunch', 'dinner', 'snack'];
+  const chipRow = (items, cur, attr) => items.map((i) => '<button type="button" class="' + (String(i[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + esc(i[0]) + '">' + esc(i[1]) + '</button>').join('');
+  let h = '<div class="ap-guide"><h2>' + esc(L('وصفات', 'Recipes')) + '</h2><p>' + esc(list.length + L(' وصفة محسوبة.', ' counted recipes.')) + '</p></div>';
+  h += '<div class="ap-search"><small>' + esc(L('بحث', 'Search')) + '</small><input id="ap-rq" type="text" maxlength="60" placeholder="' + esc(L('دجاج، عدس، شوفان...', 'chicken, lentils, oats...')) + '" value="' + esc(sub.rq || '') + '"></div>';
+  h += '<div class="abd-chips">' + chipRow(R_MEALS.filter((m) => main.indexOf(m[0]) !== -1).map((m) => [m[0], m[0] === 'snack' ? L('خفيفة', 'Light') : L(m[1], m[2])]), meal, 'rm') + '</div>';
+  const extra = tag || main.indexOf(meal) === -1;
+  h += '<details class="ap-fold"' + (extra ? ' open' : '') + '><summary>' + esc(L('المزيد', 'More')) + '</summary><div class="abd-chips">' + chipRow(R_MEALS.filter((m) => main.indexOf(m[0]) === -1).map((m) => [m[0], L(m[1], m[2]) + (m[0] === 'cart' ? ' (' + Object.keys(plus.cart || {}).length + ')' : '')]), meal, 'rm') + '</div><div class="abd-chips">' + chipRow([['', L('كل الأنواع', 'All types')]].concat(R_TAGS.map((t) => [t[0], L(t[1], t[2])])), tag, 'rt') + '</div></details>';
+  if (meal === 'soup') h += '<div class="abd-chips">' + chipRow([['', L('كل الأقسام', 'All sections')], ['egyptian', L('مصرية وعربية', 'Egyptian & Arabic')], ['chicken_meat', L('دجاج ولحوم', 'Chicken & Meat')], ['seafood', L('أسماك', 'Seafood')], ['vegetable', L('خضار', 'Vegetables')], ['international', L('عالمية', 'International')]], sub.rs || '', 'rs') + '</div>';
   if (meal === 'drink' || tag === 'detox') h += '<div class="ap-note">' + esc(L('مشروبات الديتوكس ماء منكّه وعصائر طبيعية تساعدك على شرب سوائل أكثر. لا يوجد مشروب يطرد السموم من الجسم، فهذا عمل الكبد والكلى. وإن كان لديك سكري أو ضغط أو حمل أو أمراض كلى فاستشر طبيبًا قبل أي نظام غذائي.', 'Detox drinks are flavored water and natural juices that help you drink more fluids. No drink flushes toxins; that is the job of your liver and kidneys. If you have diabetes, high blood pressure, pregnancy or kidney disease, ask your doctor before changing your diet.')) + '</div>';
   if (tag === 'airfry') h += '<div class="ap-note">' + esc(L('أزمنة الإيرفراير وحرارته تقريبية وتختلف من جهاز لآخر. تأكد من أن الدجاج واللحم نضجا من الداخل.', 'Air fryer times and temperatures are approximate and vary by model. Make sure chicken and meat are cooked through.')) + '</div>';
-  h += list.length ? '<div class="ap-card">' + list.map((r) => { const t = rTotals(r); return '<button type="button" class="ap-ex ap-exrow" data-rc="' + r.id + '"><span class="ap-th ap-fart">' + rArt(r) + '</span><span class="ap-exn"><b>' + esc(nameOf(r)) + '</b><small>' + Math.round(t.kcal) + ' ' + esc(L('سعرة', 'kcal')) + ' · ' + Math.round(t.p) + esc(L(' جم بروتين', ' g protein')) + ' · ' + r.min + esc(L(' د', ' min')) + '</small></span>' + (plus.fav[r.id] ? '<em class="ap-fav on"></em>' : '<em>›</em>') + '</button>'; }).join('') + '</div>' : '<div class="ap-empty small">' + esc(meal === 'fav' ? L('لا توجد وصفات في المفضلة بعد.', 'No favorites yet.') : L('لا توجد وصفة مطابقة.', 'No matching recipes.')) + '</div>';
+  h += list.length ? '<div class="ap-rgrid">' + list.map((r) => '<button type="button" data-rc="' + r.id + '"><span class="ap-th">' + rArt(r) + '</span><b>' + esc(nameOf(r)) + '</b></button>').join('') + '</div>' : '<div class="ap-empty small">' + esc(meal === 'fav' ? L('لا توجد وصفات في المفضلة بعد.', 'No favorites yet.') : L('لا توجد وصفة مطابقة.', 'No matching recipes.')) + '</div>';
   h += '<div class="ap-note">' + esc(L('الأرقام الغذائية محسوبة من مكتبة ADAM وتقديرية. إن كانت لديك حساسية أو حالة صحية فاستشر أخصائي تغذية.', 'Nutrition numbers are calculated from the ADAM food library and are estimates. If you have an allergy or health condition, consult a dietitian.')) + '</div>';
   body.innerHTML = h;
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
   const qi = $('#ap-rq', body); if (qi) qi.addEventListener('change', () => { sub.rq = qi.value; draw(); });
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => { sub.rmeal = b.dataset.rm; draw(); }));
   $$('[data-rt]', body).forEach((b) => b.addEventListener('click', () => { sub.rtag = b.dataset.rt; draw(); }));
@@ -2124,13 +2138,14 @@ function swapOptions(r, i) {
 function viewRecipeDetail(body, r) {
   if (!r) { sub.openRc = ''; return viewRecipes(body); }
   const sel = sub.srv || r.serv; const k = sel / r.serv; const t = rTotals(r);
-  let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero ap-rhero' + (rPhoto(r) ? ' has-photo' : '') + '">' + (rPhoto(r) ? '<img class="ap-rcover" src="' + rPhoto(r) + '" alt="">' : '<span class="ap-fart big">' + rArt(r) + '</span>') + '<h2>' + esc(nameOf(r)) + '</h2><div class="ap-meta"><i>' + esc(tl({ breakfast: ['فطور', 'Breakfast'], lunch: ['غداء', 'Lunch'], dinner: ['عشاء', 'Dinner'], snack: ['وجبة خفيفة', 'Snack'], drink: ['مشروبات', 'Drinks'], soup: ['شوربة', 'Soup'] }, r.meal)) + '</i><i>' + r.min + esc(L(' دقيقة', ' min')) + '</i>' + r.tags.map((g) => '<i>' + esc((R_TAGS.find((x) => x[0] === g) || ['', g, g])[L(1, 2) === 1 ? 1 : 2]) + '</i>').join('') + '</div></div>';
-  h += '<div class="ap-card"><div class="ap-macros"><div><b>' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div><small class="mu">' + esc(L('للحصة الواحدة', 'Per serving')) + '</small></div>';
-  h += '<div class="ap-row"><b>' + esc(L('عدد الحصص', 'Servings')) + '</b><span class="ap-step2"><button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div>';
-  h += '<div class="ap-sec"><b>' + esc(L('المكونات', 'Ingredients')) + '</b></div><div class="ap-card">';
-  rIng(r).forEach((it, i) => { const f = FOOD_BY_ID[it.id]; h += '<div class="ap-food"><span>' + esc(f ? nameOf(f) : it.id) + (it.swapped ? ' <small class="mu">(' + esc(L('بديل', 'swap')) + ')</small>' : '') + '</span><em>' + r5(it.g * k) + ' ' + esc(L('جم', 'g')) + '</em><button type="button" class="ap-btn small ghost" data-sw="' + i + '">' + esc(L('بدّل', 'Swap')) + '</button></div>'; });
-  const xs = (r.x && r.x[lang()]) || []; if (xs.length) h += '<div class="ap-food"><span class="mu">' + esc(xs.join('، ').replace(/، /g, lang() === 'en' ? ', ' : '، ')) + '</span></div>';
+  const mealTx = tl({ breakfast: ['فطور', 'Breakfast'], lunch: ['غداء', 'Lunch'], dinner: ['عشاء', 'Dinner'], snack: ['وجبة خفيفة', 'Snack'], drink: ['مشروبات', 'Drinks'], soup: ['شوربة', 'Soup'] }, r.meal);
+  const tags = r.tags.map((g) => (R_TAGS.find((x) => x[0] === g) || ['', g, g])[lang() === 'en' ? 2 : 1]);
+  let h = '<button type="button" class="hidden" id="ap-back"></button><div class="ap-guide"><h2>' + esc(nameOf(r)) + '</h2><p>' + esc([mealTx].concat(tags.slice(0, 2)).concat([r.min + L(' دقيقة', ' min')]).join(' · ')) + '</p></div>';
+  h += '<div class="ap-fhero tall">' + (rPhoto(r) ? '<img src="' + rPhoto(r) + '" alt="">' : rArt(r)) + '</div>';
+  h += '<div class="ap-4box"><div><b class="k">' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div>';
+  h += '<div class="ap-serv"><b>' + esc(L('المكونات', 'Ingredients')) + '</b><span>' + esc(L('الحصص', 'Servings')) + ' <button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div><div class="ap-rows">';
+  rIng(r).forEach((it, i) => { const f = FOOD_BY_ID[it.id]; h += '<div class="ap-frow"><span class="ap-th">' + (f ? foodArt(f) : '') + '</span><b>' + esc(f ? nameOf(f) : it.id) + (it.swapped ? '<small>' + esc(L('بديل', 'swap')) + '</small>' : '') + '</b><em>' + r5(it.g * k) + ' ' + esc(L('جم', 'g')) + '</em><button type="button" class="ap-link" data-sw="' + i + '">' + esc(L('بدّل', 'Swap')) + '</button></div>'; });
+  const xs = (r.x && r.x[lang()]) || []; if (xs.length) h += '<p class="ap-note">' + esc(xs.join(lang() === 'en' ? ', ' : '، ')) + '</p>';
   h += '</div><div id="ap-swbox"></div>';
   h += '<div class="ap-sec"><b>' + esc(L('الطريقة', 'Method')) + '</b></div><div class="ap-card">' + r.st[lang()].map((s, i) => '<div class="ap-step"><div class="ap-wk">' + (i + 1) + '</div><div class="ap-st"><span class="ap-p">' + esc(s) + '</span></div></div>').join('') + '</div>';
   if (r.allergens || r.prep_min || r.storage) {
@@ -2141,8 +2156,9 @@ function viewRecipeDetail(body, r) {
     if (r.storage) h += '<div class="ap-food"><span>' + esc(L('التخزين', 'Storage')) + '</span><em>' + esc(r.storage[lang()] || r.storage.ar) + '</em></div>';
     h += '</div>';
   }
-  h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في طعامي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('أضفها إلى المشتريات', 'Add to shopping list')) + '</button><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('احذفها من المفضلة', 'Remove favorite') : L('أضفها إلى المفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
+  h += '<div class="ap-bottom two"><button type="button" class="ap-btn" id="ap-rlog">' + esc(L('سجّلها في طعامي', 'Log in my food')) + '</button><button type="button" class="ap-btn ghost" id="ap-rcart">' + esc(L('للمشتريات', 'To shopping')) + '</button></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-rfav">' + esc(plus.fav[r.id] ? L('احذفها من المفضلة', 'Remove favorite') : L('أضفها إلى المفضلة', 'Add to favorites')) + '</button><button type="button" class="ap-btn ghost" id="ap-rshare">' + esc(L('شارك', 'Share')) + '</button></div>';
   body.innerHTML = h;
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
   $('#ap-back', body).addEventListener('click', () => { sub.openRc = ''; draw(); });
   $('#ap-sminus', body).addEventListener('click', () => { sub.srv = Math.max(1, sel - 1); draw(); });
   $('#ap-splus', body).addEventListener('click', () => { sub.srv = Math.min(8, sel + 1); draw(); });
@@ -2165,17 +2181,17 @@ function viewCart(body) {
   plus.cart = plus.cart || {};
   const ids = Object.keys(plus.cart);
   const fmt = (g) => (g >= 1000 ? (Math.round(g / 100) / 10) + ' ' + L('كجم', 'kg') : r5(g) + ' ' + L('جم', 'g'));
-  let h = chips(R_MEALS.map((m) => [m[0], L(m[1], m[2])]), 'cart', 'rm');
-  h += '<div class="ap-sec"><b>' + esc(L('قائمة مشترياتي', 'My shopping list')) + '</b></div>';
-  if (!ids.length) h += '<div class="ap-empty small">' + esc(L('القائمة فارغة. افتح أي وصفة واضغط "أضفها إلى المشتريات".', 'The list is empty. Open a recipe and tap "Add to shopping list".')) + '</div>';
+  let h = '<button type="button" class="hidden" data-bc-back></button><div class="ap-guide"><h2>' + esc(L('قائمة المشتريات', 'Shopping list')) + '</h2><p>' + esc(L('مكوّنات الوصفات التي أضفتها.', 'Ingredients of the recipes you added.')) + '</p></div>';
+  if (!ids.length) h += '<div class="ap-empty small">' + esc(L('القائمة فارغة. افتح أي وصفة واضغط "للمشتريات".', 'The list is empty. Open a recipe and tap "To shopping".')) + '</div>';
   else {
     const CATS = ['protein', 'dairy', 'carb', 'veg', 'fruit', 'fat', 'dish', 'drink', 'supplement'];
     ids.sort((a, b) => CATS.indexOf((FOOD_BY_ID[a] || {}).cat) - CATS.indexOf((FOOD_BY_ID[b] || {}).cat));
-    h += '<div class="ap-card">' + ids.map((id) => '<label class="ap-task"><input type="checkbox" data-cg="' + esc(id) + '"' + (plus.cart[id].done ? ' checked' : '') + '><span>' + esc(FOOD_BY_ID[id] ? nameOf(FOOD_BY_ID[id]) : id) + ' — ' + esc(fmt(plus.cart[id].g)) + '</span></label>').join('') + '</div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-cshare2">' + esc(L('شارك القائمة', 'Share list')) + '</button><button type="button" class="ap-btn ghost" id="ap-cclean">' + esc(L('احذف ما اشتريته', 'Remove bought items')) + '</button><button type="button" class="ap-btn danger" id="ap-cclear">' + esc(L('احذف الكل', 'Clear all')) + '</button></div>';
+    h += '<div class="ap-rows">' + ids.map((id) => '<button type="button" class="ap-frow' + (plus.cart[id].done ? ' done' : '') + '" data-cg="' + esc(id) + '" aria-pressed="' + (plus.cart[id].done ? 'true' : 'false') + '"><span class="ap-th">' + foodThumb(id) + '</span><b>' + esc(FOOD_BY_ID[id] ? nameOf(FOOD_BY_ID[id]) : id) + '<small>' + esc(fmt(plus.cart[id].g)) + '</small></b></button>').join('') + '</div><p class="ap-note">' + esc(L('اضغط على الصنف لتعلّم أنك اشتريته.', 'Tap an item to mark it as bought.')) + '</p><div class="ap-serv"><button type="button" class="ap-link" id="ap-cclean">' + esc(L('احذف ما اشتريته', 'Remove bought items')) + '</button><button type="button" class="ap-link" id="ap-cclear">' + esc(L('احذف الكل', 'Clear all')) + '</button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-cshare2">' + esc(L('شارك القائمة', 'Share list')) + '</button></div>';
   }
   body.innerHTML = h;
-  $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => { sub.rmeal = b.dataset.rm; draw(); }));
-  $$('[data-cg]', body).forEach((c) => c.addEventListener('change', () => { plus.cart[c.dataset.cg].done = c.checked ? 1 : 0; persist(); }));
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
+  $('[data-bc-back]', body).addEventListener('click', () => { sub.rmeal = 'all'; draw(); });
+  $$('[data-cg]', body).forEach((c) => c.addEventListener('click', () => { const it = plus.cart[c.dataset.cg]; it.done = it.done ? 0 : 1; persist(); c.classList.toggle('done', !!it.done); c.setAttribute('aria-pressed', it.done ? 'true' : 'false'); }));
   const sh = $('#ap-cshare2', body); if (sh) sh.addEventListener('click', async () => { const text = ids.map((id) => '- ' + (FOOD_BY_ID[id] ? nameOf(FOOD_BY_ID[id]) : id) + ': ' + fmt(plus.cart[id].g)).join('\n'); try { if (navigator.share) await navigator.share({ title: L('قائمة المشتريات', 'Shopping list'), text: text }); else if (navigator.clipboard) { await navigator.clipboard.writeText(text); toast(L('نُسخت القائمة', 'Copied')); } } catch (e) { /* ألغى */ } });
   const cl = $('#ap-cclean', body); if (cl) cl.addEventListener('click', () => { ids.forEach((id) => { if (plus.cart[id].done) delete plus.cart[id]; }); persist(); draw(); });
   const ca = $('#ap-cclear', body); if (ca) ca.addEventListener('click', () => { if (window.confirm(L('هل تحذف القائمة كلها؟', 'Clear the whole list?'))) { plus.cart = {}; persist(); draw(); } });
@@ -2422,7 +2438,7 @@ const EQL = {
 const EQ_ALIAS = { 'pull-up bar': 'pullup bar', 'ski erg': 'skierg', 'assault bike': 'bike', discs: 'plate' };
 function eqKey(v) { const k = String(v || '').trim().toLowerCase(); return EQ_ALIAS[k] || k; }
 const FCAT = { protein: ['بروتين', 'Protein'], dairy: ['ألبان', 'Dairy'], carb: ['نشويات', 'Carbs'], veg: ['خضار', 'Vegetables'], fruit: ['فاكهة', 'Fruit'], fat: ['دهون', 'Fats'], dish: ['أطباق', 'Dishes'], drink: ['مشروبات', 'Drinks'], supplement: ['مكملات', 'Supplements'] };
-const PGOAL = { lose_weight: ['تخسيس', 'Fat loss'], maintain: ['تثبيت', 'Maintain'], gain_muscle: ['زيادة عضل', 'Muscle gain'], gain: ['زيادة وزن', 'Weight gain'] };
+const PGOAL = { lose_weight: ['تخسيس', 'Fat loss'], maintain: ['تثبيت', 'Maintain'], fitness: ['تثبيت ولياقة', 'Fitness'], muscle_gain: ['زيادة عضل', 'Muscle gain'], gain_muscle: ['زيادة عضل', 'Muscle gain'], performance: ['أداء رياضي', 'Performance'], gain: ['زيادة وزن', 'Weight gain'] };
 const SECL = { warmup: ['إحماء', 'Warm-up'], main: ['الأساسي', 'Main'], cardio: ['كارديو', 'Cardio'], mobility: ['مرونة', 'Mobility'], flexibility: ['إطالة', 'Stretching'] };
 const PHASEL = { off: ['خارج الموسم', 'Off-season'], pre: ['قبل الموسم', 'Pre-season'], in: ['أثناء الموسم', 'In-season'] };
 const tl = (m, k) => (m[k] ? L(m[k][0], m[k][1]) : k);
@@ -2479,7 +2495,7 @@ function viewLib(body) {
   const title = lt === 'tpl' ? L('البرامج', 'Programs') : lt === 'ex' && sub.lf ? L('مكتبة التمارين', 'Exercise library') : L('المكتبة', 'Library');
   let h = '<div class="ap-guide"><h2>' + esc(title) + '</h2><p id="ap-libn"></p></div>';
   if (lt === 'ex' && !sub.lf) h += '<b class="bc-h">' + esc(L('القسم', 'Section')) + '</b><div class="ap-tiles">' + LIB_TABS.map((t) => tile('data-lt="' + t[0] + '"', 'assets/c/lib-s-' + t[0] + '.webp', L(t[1], t[2]), t[0] === lt)).join('') + '</div>';
-  else h += '<div class="abd-chips">' + LIB_TABS.map((t) => '<button type="button" class="' + (t[0] === lt ? 'on' : '') + '" data-lt="' + t[0] + '">' + esc(L(t[1], t[2])) + '</button>').join('') + '</div>';
+  else if (lt !== 'food') h += '<div class="abd-chips">' + LIB_TABS.map((t) => '<button type="button" class="' + (t[0] === lt ? 'on' : '') + '" data-lt="' + t[0] + '">' + esc(L(t[1], t[2])) + '</button>').join('') + '</div>';
   h += '<div id="ap-lib-in"></div>';
   body.innerHTML = h;
   const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
@@ -2494,6 +2510,7 @@ function moreBtn(total, shown) {
 }
 async function libExView(el) {
   loadingBox(el); await loadLib();
+  if (!el.isConnected) return;
   libCount(libEx.length + L(' تمرينًا', ' exercises'));
   const cats = Array.from(new Set(libEx.map((e) => e.category))).filter(Boolean);
   const eqs = Array.from(new Set(libEx.map((e) => e.equipment))).filter(Boolean);
@@ -2595,34 +2612,81 @@ function tplDetail(el, t) {
   $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));
   $('#ap-task', el).addEventListener('click', () => consult(nameOf(t)));
 }
+const FCAT_PIC = { protein: 'chicken_breast', carb: 'rice_white', dairy: 'milk_full', fruit: 'banana', veg: 'cucumber', fat: 'almonds', drink: 'orange_juice', dish: 'koshari', supplement: 'whey' };
+const FCAT_ORDER = ['protein', 'carb', 'dairy', 'fruit', 'veg', 'fat', 'drink', 'dish', 'supplement'];
+const catTile = (c, on) => tile('data-lfc="' + c + '"', foodPhoto(FOOD_BY_ID[FCAT_PIC[c]] || { id: FCAT_PIC[c] }) || 'media-food/' + FCAT_PIC[c] + '.webp', tl(FCAT, c), on);
 function libFoodView(el) {
-  const cats = Array.from(new Set(foodsAll.map((f) => f.cat))).filter(Boolean);
-  let h = '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('ابحث عن طعام: دجاج، أرز، فول...', 'Search a food: chicken, rice, beans...')) + '" value="' + esc(sub.q || '') + '"></div>';
-  h += chips([['', L('الكل', 'All')]].concat(cats.map((c) => [c, tl(FCAT, c)])), sub.fcat || '', 'lfc');
-  h += '<div class="ap-note" id="ap-lcount"></div><div class="ap-card" id="ap-llist"></div><div id="ap-lmore"></div><div class="ap-note">' + esc(L('القيم لكل 100 جرام تقريبًا.', 'Values are approximate per 100 g.')) + '</div>';
+  const back = () => { const b = $('[data-bc-back]', el); if (b) b.addEventListener('click', () => { if (sub.fpick) { sub.fpick = false; libFoodView(el); } else { sub.lt = 'ex'; sub.fcat = ''; sub.q = ''; draw(); } }); };
+  const title = $('#ap-body .ap-guide h2');
+  if (sub.fpick) {
+    if (title) title.textContent = L('اختر النوع', 'Choose a type');
+    libCount(L('صورة لكل نوع.', 'A picture for each type.'));
+    el.innerHTML = '<button type="button" class="hidden" data-bc-back></button><div class="ap-tiles ap-cats3">' + FCAT_ORDER.map((c) => catTile(c, sub.fcat === c)).join('') + '</div>';
+    $$('[data-lfc]', el).forEach((b) => b.addEventListener('click', () => { sub.fcat = b.dataset.lfc; sub.fpick = false; sub.n = 40; libFoodView(el); }));
+    back(); return;
+  }
+  if (title) title.textContent = L('مكتبة الأغذية', 'Food library');
+  libCount(foodsAll.length + L(' صنفًا. ابحث أو اختر تصنيفًا.', ' foods. Search or pick a category.'));
+  const four = FCAT_ORDER.slice(0, 4);
+  if (sub.fcat && four.indexOf(sub.fcat) === -1) four[3] = sub.fcat;
+  let h = '<button type="button" class="hidden" data-bc-back></button><div class="ap-search"><small>' + esc(L('بحث', 'Search')) + '</small><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('دجاج، أرز، فول...', 'chicken, rice, beans...')) + '" value="' + esc(sub.q || '') + '"></div>';
+  h += '<div class="ap-tiles">' + four.map((c) => catTile(c, sub.fcat === c)).join('') + '</div>';
+  h += '<div class="ap-serv"><button type="button" class="ap-link" id="ap-fall">' + esc(L('كل الأنواع ›', 'All types ›')) + '</button>' + (sub.fcat ? '<button type="button" class="ap-link" id="ap-fclear">' + esc(L('إلغاء التصنيف', 'Clear category')) + '</button>' : '') + '</div>';
+  h += '<div class="ap-rows" id="ap-llist"></div><div id="ap-lmore"></div><div class="ap-note">' + esc(L('القيم لكل 100 جرام تقريبًا.', 'Values are approximate per 100 g.')) + '</div>';
   el.innerHTML = h;
-  $$('[data-lfc]', el).forEach((b) => b.addEventListener('click', () => { sub.fcat = b.dataset.lfc; sub.n = 40; libFoodView(el); }));
+  $$('[data-lfc]', el).forEach((b) => b.addEventListener('click', () => { sub.fcat = sub.fcat === b.dataset.lfc ? '' : b.dataset.lfc; sub.n = 40; libFoodView(el); }));
+  $('#ap-fall', el).addEventListener('click', () => { sub.fpick = true; libFoodView(el); });
+  const cl = $('#ap-fclear', el); if (cl) cl.addEventListener('click', () => { sub.fcat = ''; libFoodView(el); });
   $('#ap-lq', el).addEventListener('input', (e) => { sub.q = e.target.value; sub.n = 40; paintFood(el); });
+  back();
   paintFood(el);
+  window.addEventListener('adam-food-photos', function () { if (el.isConnected && $('#ap-llist', el)) paintFood(el); }, { once: true });
+}
+const PROG_TAG = { cut_light: ['أكل مصري', 'Egyptian food'], cut_strict: ['بروتين أعلى', 'Higher protein'], maintain: ['متوازن', 'Balanced'], bulk: ['سعرات أعلى', 'More calories'], fasting_2meals: ['وجبتان', 'Two meals'], vegetarian: ['بقوليات وألبان', 'Legumes and dairy'], ramadan: ['إفطار وسحور', 'Iftar and suhoor'] };
+const PROG_GLOBAL = /^(fasting_2meals|dash_|low_gi|vegetarian$|vegetarian_lacto)/;
+const PROG_FEATURED = ['cut_light', 'cut_strict', 'maintain', 'bulk', 'fasting_2meals', 'vegetarian'];
+function progPic(p) {
+  if (/fasting/.test(p.id)) return 'assets/c/np-fasting.webp';
+  if (/vegetarian/.test(p.id)) return 'assets/c/np-vegetarian.webp';
+  if (p.id === 'cut_strict') return 'assets/c/np-cut_strict.webp';
+  if (p.goal === 'lose_weight') return 'assets/c/np-cut_light.webp';
+  if (p.goal === 'muscle_gain' || p.goal === 'performance') return 'assets/c/np-bulk.webp';
+  return 'assets/c/np-maintain.webp';
+}
+function libProgView(el) {
+  if (sub.openP) return progDetail(el, programsAll.find((p) => p.id === sub.openP));
+  const open = () => $$('[data-pp]', el).forEach((b) => b.addEventListener('click', () => { sub.openP = b.dataset.pp; sub.nday = 0; libProgView(el); }));
+  const title = $('#ap-body .ap-guide h2'); const tabs = $('#ap-body .ap-guide ~ .abd-chips');
+  if (tabs) tabs.classList.toggle('hidden', !!sub.pgrid);
+  if (sub.pgrid) {
+    if (title) title.textContent = L('برامج تغذية جاهزة', 'Ready meal programs');
+    libCount(programsAll.length + L(' برنامجًا · أسبوع كامل محسوب.', ' programs · full counted week.'));
+    const f = sub.pf || '';
+    const list = f ? programsAll.filter((p) => (f === 'global') === PROG_GLOBAL.test(p.id)) : PROG_FEATURED.map((id) => programsAll.find((p) => p.id === id)).filter(Boolean);
+    el.innerHTML = '<div class="abd-chips">' + [['', L('الكل', 'All')], ['eg', L('أكل مصري', 'Egyptian food')], ['global', L('أنظمة عالمية', 'World diets')]].map((c) => '<button type="button" class="' + (c[0] === f ? 'on' : '') + '" data-pf="' + c[0] + '">' + esc(c[1]) + '</button>').join('') + '</div><div class="ap-grid2 ap-pgrid">' + list.map((p) => tile('data-pp="' + esc(p.id) + '"', progPic(p), nameOf(p), false)).join('') + '</div><button type="button" class="ap-link" id="ap-pall">' + esc(L('كل البرامج (', 'All programs (') + programsAll.length + ') ›') + '</button>';
+    $$('[data-pf]', el).forEach((b) => b.addEventListener('click', () => { sub.pf = b.dataset.pf; libProgView(el); }));
+    $('#ap-pall', el).addEventListener('click', () => { sub.pgrid = false; sub.pg = ''; libProgView(el); });
+    open(); return;
+  }
+  if (title) title.textContent = L('المكتبة', 'Library');
+  const goals = Array.from(new Set(programsAll.map((p) => p.goal))).filter(Boolean);
+  const list = programsAll.filter((p) => !sub.pg || p.goal === sub.pg);
+  libCount(list.length + L(' برنامجًا', ' programs'));
+  let h = '<div class="ap-rows">' + list.map((p) => '<button type="button" class="ap-frow" data-pp="' + esc(p.id) + '"><span class="ap-th"><img src="' + progPic(p) + '" alt="" loading="lazy"></span><b>' + esc(nameOf(p)) + '<small>' + esc(tl(PROG_TAG[p.id] ? PROG_TAG : PGOAL, PROG_TAG[p.id] ? p.id : p.goal)) + '</small></b><em>' + progKcal(p) + esc(L(' سعرة', ' kcal')) + '</em></button>').join('') + '</div>';
+  h += '<details class="ap-fold"' + (sub.pg ? ' open' : '') + '><summary>' + esc(L('تصفية حسب الهدف', 'Filter by goal')) + '</summary>' + chips([['', L('الكل', 'All')]].concat(goals.map((g) => [g, tl(PGOAL, g)])), sub.pg || '', 'lpg') + '</details>';
+  el.innerHTML = h;
+  $$('[data-lpg]', el).forEach((b) => b.addEventListener('click', () => { sub.pg = b.dataset.lpg; libProgView(el); }));
+  open();
 }
 function paintFood(el) {
   const q = (sub.q || '').trim().toLowerCase();
   const list = foodsAll.filter((f) => (!sub.fcat || f.cat === sub.fcat) && (!q || (String(f.ar || '') + ' ' + String(f.en || '')).toLowerCase().indexOf(q) !== -1));
   const n = sub.n || 40;
-  $('#ap-lcount', el).textContent = list.length + L(' صنف', ' foods');
-  $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((f) => '<div class="ap-food"><span class="ap-exn"><b>' + esc(nameOf(f)) + '</b><small>' + esc(L('بروتين ', 'P ') + f.p + L(' · كارب ', ' · C ') + f.cb + L(' · دهون ', ' · F ') + f.f) + '</small></span><em>' + f.c + ' ' + esc(L('سعرة', 'kcal')) + '</em></div>').join('') : '<div class="ap-empty small">' + esc(L('لا يوجد صنف مطابق.', 'No matching food.')) + '</div>';
+  const shown = list.slice(0, n);
+  $('#ap-llist', el).innerHTML = list.length ? shown.map((f, i) => '<button type="button" class="ap-frow" data-fo="' + i + '"><span class="ap-th">' + foodArt(f) + '</span><b>' + esc(nameOf(f)) + '<small>' + esc(f.p >= f.cb ? Math.round(f.p) + L(' جم بروتين', ' g protein') : Math.round(f.cb) + L(' جم كارب', ' g carbs')) + '</small></b><em>' + f.c + '</em></button>').join('') : '<div class="ap-empty small">' + esc(L('لا يوجد صنف مطابق.', 'No matching food.')) + '</div>';
+  $$('[data-fo]', el).forEach((b) => b.addEventListener('click', () => openFoodSheet(shown[Number(b.dataset.fo)])));
   $('#ap-lmore', el).innerHTML = moreBtn(list.length, Math.min(n, list.length));
   const mb = $('#ap-more', el); if (mb) mb.addEventListener('click', () => { sub.n = n + 40; paintFood(el); });
-}
-function libProgView(el) {
-  if (sub.openP) return progDetail(el, programsAll.find((p) => p.id === sub.openP));
-  const goals = Array.from(new Set(programsAll.map((p) => p.goal))).filter(Boolean);
-  let h = chips([['', L('الكل', 'All')]].concat(goals.map((g) => [g, tl(PGOAL, g)])), sub.pg || '', 'lpg');
-  const list = programsAll.filter((p) => !sub.pg || p.goal === sub.pg);
-  h += '<div class="ap-note">' + list.length + esc(L(' برنامج', ' programs')) + '</div><div class="ap-card">' + list.map((p) => '<button type="button" class="ap-ex" data-pp="' + esc(p.id) + '"><span class="ap-exn"><b>' + esc(nameOf(p)) + '</b><small>' + esc(tl(PGOAL, p.goal) + ' · ' + progKcal(p) + L(' سعرة', ' kcal')) + '</small></span><em>›</em></button>').join('') + '</div>';
-  el.innerHTML = h;
-  $$('[data-lpg]', el).forEach((b) => b.addEventListener('click', () => { sub.pg = b.dataset.lpg; libProgView(el); }));
-  $$('[data-pp]', el).forEach((b) => b.addEventListener('click', () => { sub.openP = b.dataset.pp; sub.nday = 0; libProgView(el); }));
 }
 function progDetail(el, pr) {
   if (!pr) { sub.openP = null; return libProgView(el); }

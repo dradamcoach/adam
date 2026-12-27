@@ -44,7 +44,11 @@ if (document.getElementById('open-supplements-btn')) {
     openSupplementLibrary();
   });
 }
+if (document.getElementById('supp-shop')) {
+  document.getElementById('supp-shop').addEventListener('click', function () { if (window.__adamShopList) window.__adamShopList(); });
+}
 document.getElementById('supp-back-btn').addEventListener('click', function () {
+  if (openSupp) { openSupp = ''; renderSuppList(); return; }
   showScreen(coachScreen);
   showNutrition();
 });
@@ -110,6 +114,8 @@ export function suppText(field) {
 function openSupplementLibrary() {
   showScreen(supplementsScreen);
   suppSearch.value = '';
+  openSupp = '';
+  showAllSupps = false;
   renderSuppChips();
   renderSuppList();
 }
@@ -142,8 +148,92 @@ function suppDetailRow(label, value) {
   return row;
 }
 
+/* شاشة المكملات (التصميم المعتمد): برطمان لكل مكمل، والضغط عليه يفتح تفاصيله */
+const SUPP_JARS = { sup_whey: 'whey', sup_casein: 'casein', sup_plant_protein: 'plant', sup_creatine: 'creatine', sup_caffeine: 'caffeine', sup_beta_alanine: 'beta', sup_omega3: 'omega3', sup_vit_d: 'vitd', sup_vit_c: 'vitc', sup_magnesium: 'magnesium', sup_zinc: 'zinc', sup_electrolytes: 'electrolytes' };
+const SUPP_SHORT = { sup_whey: 'واي بروتين', sup_casein: 'كازين', sup_plant_protein: 'بروتين نباتي', sup_creatine: 'كرياتين', sup_caffeine: 'كافيين', sup_beta_alanine: 'بيتا ألانين', sup_omega3: 'أوميجا 3', sup_vit_d: 'فيتامين د3', sup_vit_c: 'فيتامين سي', sup_magnesium: 'ماغنيسيوم', sup_zinc: 'زنك', sup_electrolytes: 'أملاح' };
+let openSupp = '';
+let showAllSupps = false;
+
+function suppShortName(item) {
+  if (readLang() !== 'en' && SUPP_SHORT[item.id]) return SUPP_SHORT[item.id];
+  return String(item[readLang()] || item.ar).split('(')[0].trim();
+}
+
+function suppJar(item) {
+  const box = document.createElement('span');
+  box.className = 'supp-jar';
+  const img = document.createElement('img');
+  const pic = SUPP_JARS[item.id];
+  img.src = 'assets/c/supp-' + (pic || 'blank') + '.webp';
+  img.alt = '';
+  img.loading = 'lazy';
+  box.appendChild(img);
+  if (!pic) {
+    const label = document.createElement('i');
+    label.dir = 'ltr';
+    label.textContent = String(item.en || '').split('(')[0].trim();
+    box.appendChild(label);
+  }
+  return box;
+}
+
+function suppCard(item) {
+  const li = document.createElement('li');
+  li.className = 'supp-card';
+
+  const hero = suppJar(item);
+  hero.classList.add('hero');
+  li.appendChild(hero);
+
+  const title = document.createElement('div');
+  title.className = 'supp-name';
+  title.textContent = item[readLang()] || item.ar;
+  li.appendChild(title);
+
+  const meta = document.createElement('div');
+  meta.className = 'supp-meta';
+  const grade = document.createElement('span');
+  grade.className = 'supp-grade supp-grade-' + item.grade;
+  grade.textContent = suppGradeName(item.grade);
+  meta.appendChild(grade);
+  const cat = document.createElement('span');
+  cat.className = 'supp-cat';
+  cat.textContent = suppCategoryName(item.cat);
+  meta.appendChild(cat);
+  li.appendChild(meta);
+
+  const body = document.createElement('div');
+  body.className = 'supp-body';
+  [
+    suppDetailRow(t('supp_dose'), suppText(item.dose)),
+    suppDetailRow(t('supp_when'), suppText(item.when)),
+    suppDetailRow(t('supp_use'), suppText(item.use))
+  ].forEach(function (row) { if (row) body.appendChild(row); });
+
+  const care = document.createElement('p');
+  care.className = 'supp-care';
+  care.textContent = suppText(item.care);
+  body.appendChild(care);
+  li.appendChild(body);
+
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.className = 'secondary supp-add-btn';
+  const already = suppPlan().some(function (p) { return p.supId === item.id; });
+  addBtn.textContent = already ? t('supp_already_added') : t('supp_add_to_plan');
+  addBtn.disabled = already;
+  addBtn.addEventListener('click', function () {
+    addSupplementToPlan(item);
+    renderSuppList();
+    suppMessage.textContent = fill('supp_added', { name: item[readLang()] || item.ar });
+  });
+  li.appendChild(addBtn);
+  return li;
+}
+
 export function renderSuppList() {
   const term = suppSearch.value.trim().toLowerCase();
+  const en = readLang() === 'en';
 
   const matches = SUPPLEMENT_LIBRARY.filter(function (item) {
     if (activeSuppCat && item.cat !== activeSuppCat) return false;
@@ -153,69 +243,60 @@ export function renderSuppList() {
   });
 
   suppList.innerHTML = '';
+  suppMessage.textContent = '';
+  const sub = document.getElementById('supp-sub');
+  if (sub) sub.textContent = SUPPLEMENT_LIBRARY.length + (en ? ' supplements. Check the dose with your doctor.' : ' مكملًا. راجع الجرعة مع طبيبك.');
 
-  matches.forEach(function (item) {
+  const current = openSupp ? supplementById(openSupp) : null;
+  const tools = document.getElementById('supp-tools');
+  if (tools) tools.classList.toggle('hidden', !!current);
+  if (current) {
+    const back = document.createElement('li');
+    back.className = 'supp-bar';
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = 'supp-link';
+    link.textContent = en ? '‹ All supplements' : '‹ كل المكملات';
+    link.addEventListener('click', function () { openSupp = ''; renderSuppList(); });
+    back.appendChild(link);
+    suppList.appendChild(back);
+    suppList.appendChild(suppCard(current));
+    return;
+  }
+
+  const filtered = !!(term || activeSuppCat);
+  const featured = Object.keys(SUPP_JARS).map(supplementById).filter(Boolean);
+  const list = filtered ? matches : (showAllSupps ? featured.concat(matches.filter(function (m) { return !SUPP_JARS[m.id]; })) : featured);
+
+  const bar = document.createElement('li');
+  bar.className = 'supp-bar';
+  const count = document.createElement('b');
+  const n = filtered ? matches.length : SUPPLEMENT_LIBRARY.length;
+  count.textContent = n + (en ? ' supplements' : ' مكملًا');
+  bar.appendChild(count);
+  if (!filtered) {
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'supp-link';
+    all.id = 'supp-all';
+    all.textContent = showAllSupps ? (en ? 'Show fewer' : 'عرض أقل') : (en ? 'Show all ›' : 'عرض الكل ‹');
+    all.addEventListener('click', function () { showAllSupps = !showAllSupps; renderSuppList(); });
+    bar.appendChild(all);
+  }
+  suppList.appendChild(bar);
+
+  list.forEach(function (item) {
     const li = document.createElement('li');
-    li.className = 'supp-card';
-
-    const head = document.createElement('div');
-    head.className = 'supp-head';
-
-    const icon = document.createElement('span');
-    icon.className = 'supp-icon';
-    icon.appendChild(iconSvg('pill', 'ui-icon'));
-    head.appendChild(icon);
-
-    const titleBox = document.createElement('div');
-    titleBox.className = 'supp-title-box';
-
-    const title = document.createElement('div');
-    title.className = 'supp-name';
-    title.textContent = item[readLang()] || item.ar;
-    titleBox.appendChild(title);
-
-    const meta = document.createElement('div');
-    meta.className = 'supp-meta';
-    const grade = document.createElement('span');
-    grade.className = 'supp-grade supp-grade-' + item.grade;
-    grade.textContent = suppGradeName(item.grade);
-    meta.appendChild(grade);
-    const cat = document.createElement('span');
-    cat.className = 'supp-cat';
-    cat.textContent = suppCategoryName(item.cat);
-    meta.appendChild(cat);
-    titleBox.appendChild(meta);
-
-    head.appendChild(titleBox);
-    li.appendChild(head);
-
-    const body = document.createElement('div');
-    body.className = 'supp-body';
-    [
-      suppDetailRow(t('supp_dose'), suppText(item.dose)),
-      suppDetailRow(t('supp_when'), suppText(item.when)),
-      suppDetailRow(t('supp_use'), suppText(item.use))
-    ].forEach(function (row) { if (row) body.appendChild(row); });
-
-    const care = document.createElement('p');
-    care.className = 'supp-care';
-    care.textContent = suppText(item.care);
-    body.appendChild(care);
-    li.appendChild(body);
-
-    const addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = 'secondary supp-add-btn';
-    const already = suppPlan().some(function (p) { return p.supId === item.id; });
-    addBtn.textContent = already ? t('supp_already_added') : t('supp_add_to_plan');
-    addBtn.disabled = already;
-    addBtn.addEventListener('click', function () {
-      addSupplementToPlan(item);
-      renderSuppList();
-      suppMessage.textContent = fill('supp_added', { name: item[readLang()] || item.ar });
-    });
-    li.appendChild(addBtn);
-
+    li.className = 'supp-tile';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.supp = item.id;
+    btn.appendChild(suppJar(item));
+    const name = document.createElement('span');
+    name.textContent = suppShortName(item);
+    btn.appendChild(name);
+    btn.addEventListener('click', function () { openSupp = item.id; renderSuppList(); window.scrollTo(0, 0); });
+    li.appendChild(btn);
     suppList.appendChild(li);
   });
 

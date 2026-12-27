@@ -556,6 +556,8 @@ function openShoppingList() {
   });
 }
 
+window.__adamShopList = openShoppingList;
+
 export function shoppingListButton() {
   const btn = document.createElement('button');
   btn.type = 'button';

@@ -428,3 +428,29 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #verify-screen.st-card .st-actions button { margin: 0; }
 #verify-screen.st-card #verify-wrong-btn { display: block; margin: 12px 0 0; font-size: inherit; color: #f3f5f4; }
 #verify-screen.st-card #verify-resend-btn { font-size: 13px; }
+
+/* شاشة المكملات (183) */
+#supplements-screen .supp-sub { margin: -4px 0 10px; font-size: 13px; color: #8b9496; text-align: start; }
+#supplements-screen h2 { text-align: start; font-size: 25px; font-weight: 800; }
+#supplements-screen .supp-tools > summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: #8b9496; margin-bottom: 8px; text-align: start; }
+#supplements-screen ul.supp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0; margin: 0 0 10px; list-style: none; }
+#supplements-screen .supp-grid > li { margin: 0; }
+#supplements-screen li.supp-bar, #supplements-screen li.supp-card { grid-column: 1 / -1; }
+#supplements-screen li.supp-bar { display: flex; align-items: center; justify-content: space-between; background: none; border: 0; padding: 0; }
+#supplements-screen li.supp-bar b { font-size: 15px; font-weight: 800; }
+#supplements-screen button.supp-link { width: auto; min-height: 0; margin: 0; padding: 2px; background: none; border: 0; box-shadow: none; color: #8b9496; font-size: 12.5px; font-weight: 700; }
+#supplements-screen li.supp-tile { background: none; border: 0; padding: 0; }
+#supplements-screen li.supp-tile button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+#supplements-screen li.supp-tile button > span:last-child { font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+.supp-jar { position: relative; display: block; width: 100%; aspect-ratio: 222 / 183; border-radius: 12px; overflow: hidden; }
+.supp-jar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.supp-jar i { position: absolute; inset-inline: 24%; top: 52%; bottom: 24%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 7.5px; font-weight: 700; line-height: 1.2; text-align: center; text-transform: uppercase; color: #e8ecee; overflow: hidden; }
+.supp-jar.hero { max-width: 240px; margin: 0 auto 10px; }
+.supp-jar.hero i { font-size: 13px; }
+#supplements-screen li.supp-card { display: block; }
+#supplements-screen .supp-card .supp-name { font-size: 17px; font-weight: 800; }
+#supplements-screen button.supp-shop { display: block; width: 100%; min-height: 50px; margin: 10px 0 0; border: 0; border-radius: 14px; background: #d9fe4e; color: #0b0d0e; font-weight: 800; }
+#supplements-screen .supp-grid li.supp-tile span, #supplements-screen .supp-grid li.supp-tile button > span { color: #f3f5f4; margin: 0; }
+#supplements-screen .supp-grid li.supp-tile .supp-jar { width: 100%; }
+#supplements-screen .supp-grid li.supp-card .supp-jar.hero { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 222 / 183; margin: 0 auto 10px; flex: none; }
+#supplements-screen .supp-grid li.supp-bar, #supplements-screen .supp-grid li.supp-tile { border: 0; background: none; box-shadow: none; border-radius: 0; }
