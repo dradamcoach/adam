@@ -324,3 +324,15 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #coach-dash .cd-tools span { font-size: 13px; font-weight: 800; }
 .appbar-btn img.appbar-pic { width: 34px !important; height: 34px !important; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid transparent; filter: none !important; opacity: 1 !important; }
 .appbar-btn.on img.appbar-pic { border-color: #d9fe4e; }
+
+/* ===== شاشات التعريف (49 إلى 51) ===== */
+#welcome-c .wc-page.wc-intro { padding-top: 0; justify-content: flex-end; overflow: hidden; }
+#welcome-c .wc-skip { position: absolute; top: calc(10px + env(safe-area-inset-top)); left: 14px; z-index: 2; width: auto; min-height: 0; margin: 0; padding: 6px 8px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff; font-size: 13px; font-weight: 700; }
+#welcome-c .wc-intro-pic { position: absolute; top: 0; left: 0; width: 100%; height: 72vh; object-fit: cover; object-position: top; }
+#welcome-c .wc-page[data-wc="7"] .wc-intro-pic { top: 54px; left: 14px; width: calc(100% - 28px); height: auto; max-height: 66vh; border-radius: 14px; }
+#welcome-c .wc-intro-text { position: relative; margin: 0 -20px; padding: 60px 20px 0; background: linear-gradient(rgba(6,8,10,0), #06080a 56px); }
+#welcome-c .wc-intro-text h2 { font-size: 25px; font-weight: 800; margin: 0 0 6px; }
+#welcome-c .wc-intro-text p { color: #8b9496; font-size: 13.5px; margin: 0 0 18px; }
+#welcome-c .wc-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+#welcome-c .wc-dots i { width: 8px; height: 8px; border-radius: 4px; background: #2a3033; }
+#welcome-c .wc-dots i.on { width: 18px; background: #d9fe4e; }

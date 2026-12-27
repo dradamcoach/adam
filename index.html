@@ -59,13 +59,13 @@
   <link rel="stylesheet" href="adam-frame.css?v=1">
   <link rel="stylesheet" href="adam-c.css?v=19">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
-  <link rel="stylesheet" href="adam-scr.css?v=5">
+  <link rel="stylesheet" href="adam-scr.css?v=6">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=195">
-  <link rel="modulepreload" href="i18n/ar.js?v=27">
-  <link rel="modulepreload" href="i18n/en.js?v=22">
+  <link rel="modulepreload" href="app.js?v=196">
+  <link rel="modulepreload" href="i18n/ar.js?v=28">
+  <link rel="modulepreload" href="i18n/en.js?v=23">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -212,6 +212,24 @@
         <button type="button" class="wc-link" data-wc-do="login" data-t="wc_login">لديك حساب؟ سجّل الدخول</button>
         <small data-t="wc1_note">متدرّب أو متخصص أو شركة؟ تختار نوع حسابك في الخطوة التالية</small>
       </div>
+    </section>
+    <section class="wc-page wc-intro" data-wc="6">
+      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
+      <img class="wc-intro-pic" src="assets/c/intro-1.webp" alt="" aria-hidden="true" decoding="async">
+      <div class="wc-intro-text"><h2 data-t="wci1_h"></h2><p data-t="wci1_s"></p><div class="wc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <button type="button" class="obc-btn" data-wc-go="7" data-t="next_btn"></button></div>
+    </section>
+    <section class="wc-page wc-intro" data-wc="7">
+      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
+      <img class="wc-intro-pic" src="assets/c/intro-2.webp" alt="" aria-hidden="true" decoding="async">
+      <div class="wc-intro-text"><h2 data-t="wci2_h"></h2><p data-t="wci2_s"></p><div class="wc-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+        <button type="button" class="obc-btn" data-wc-go="8" data-t="next_btn"></button></div>
+    </section>
+    <section class="wc-page wc-intro" data-wc="8">
+      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
+      <img class="wc-intro-pic" src="assets/c/intro-3.webp" alt="" aria-hidden="true" decoding="async">
+      <div class="wc-intro-text"><h2 data-t="wci3_h"></h2><p data-t="wci3_s"></p><div class="wc-dots" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
+        <button type="button" class="obc-btn" data-wc-go="2" data-t="wc1_btn"></button></div>
     </section>
     <section class="wc-page" data-wc="2">
       <div class="wc-hero"><img class="" src="assets/c/welcome-hero.webp" alt="" aria-hidden="true" decoding="async"><span class="obc-brand">ADAM</span></div>
@@ -3069,7 +3087,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=195"></script>
+  <script type="module" src="app.js?v=196"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

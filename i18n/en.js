@@ -3570,5 +3570,12 @@ export const EN = {
     cd_slots: 'Schedule',
     cd_all: 'All tools',
     cd_home: 'Home',
-    cd_account: 'Account'
+    cd_account: 'Account',
+    wci_skip: 'Skip',
+    wci1_h: 'Training that follows your body',
+    wci1_s: 'Your programme is built on your goal and sport.',
+    wci2_h: 'Training and food together',
+    wci2_s: 'In one place your team follows.',
+    wci3_h: 'Your progress in front of you',
+    wci3_s: 'Your measurements and numbers, week by week.'
   };
