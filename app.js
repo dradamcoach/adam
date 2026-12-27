@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=45';
-import { EN } from './i18n/en.js?v=40';
+import { AR } from './i18n/ar.js?v=46';
+import { EN } from './i18n/en.js?v=41';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -80,7 +80,7 @@ import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoa
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
 import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=5';
 import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=1';
-import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=7';
+import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=8';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=4';
 import { initShareCard, engShare } from './features/share-card.js?v=6';
@@ -1732,7 +1732,7 @@ async function loadClients() {
 }
 
 /* لوحة الالتزام — قايمة صباح المدرب — في features/adherence.js */
-initAdherence({ db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang: function () { return lang; }, getCurrentProviderEmail: function () { return currentProviderEmail; } });
+initAdherence({ openChatThread, socMenu, db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang: function () { return lang; }, getCurrentProviderEmail: function () { return currentProviderEmail; } });
 
 /* features/coach-home.js */
 runCoachHome4();

@@ -5,13 +5,13 @@
  */
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { todayStamp, lastDates, adherenceFor } from './shapes.js?v=1';
+import { dateStamp, todayStamp, lastDates, adherenceFor } from './shapes.js?v=1';
 import { followUp, followUpEl } from './load.js?v=7';
 
-let db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang, getCurrentProviderEmail;
+let openChatThread, socMenu, db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang, getCurrentProviderEmail;
 
 export function initAdherence(deps) {
-  ({ db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang, getCurrentProviderEmail } = deps);
+  ({ openChatThread, socMenu, db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang, getCurrentProviderEmail } = deps);
 
   document.getElementById('open-adherence-btn').addEventListener('click', function () {
     showScreen(adherenceScreen);
@@ -148,12 +148,25 @@ async function loadAdherence() {
         checkinDates: (Array.isArray(checkins.entries) ? checkins.entries.map(function (x) { return x && x.date; }) : [])
           .concat(Object.keys((checkins.plus && checkins.plus.checkins) || {}))
       });
+      const trainedSet = progressData && Array.isArray(progressData.history) ? progressData.history : [];
+      const planned = plan.week ? Object.keys(plan.week).filter(function (k) { const d = plan.week[k]; return d && (Array.isArray(d) ? d.length : Object.keys(d).length); }).length : 0;
+      const weeks = [];
+      for (let w = 5; w >= 0; w--) {
+        let n = 0;
+        for (let d = 0; d < 7; d++) if (trainedSet.indexOf(dateStamp(new Date(Date.now() - (w * 7 + d) * 86400000))) !== -1) n++;
+        weeks.push(Math.min(1, n / (planned || 3)));
+      }
+      const born = Date.parse(clientDoc.data().createdAt || '') || 0;
       return {
+        weeks: weeks,
+        born: born,
+        lastTrained: trainedSet.length ? trainedSet.slice().sort()[trainedSet.length - 1] : '',
         follow: follow,
         email: email,
         watch: watchFlags,
         name: clientDoc.data().name || email,
         sport: clientDoc.data().sport || '',
+        gender: clientDoc.data().gender || '',
         waiting: waiting[email] || 0,
         plusInfo: plusInfo,
         health: health,
@@ -207,11 +220,14 @@ export function renderAdherence() {
    */
   const onTrack = adhRows.filter(function (row) { return row.stats.state === 'active'; }).length;
 
+  /* التصميم المعتمد 292: ثلاثة أرقام، منحنى 6 أسابيع، ومن يحتاجك اليوم */
+  const slipping = adhRows.filter(function (row) { return row.stats.state === 'slipping'; }).length;
+  const silent = adhRows.filter(function (row) { return row.stats.state === 'silent'; }).length;
   summary.innerHTML = '';
   [
-    { value: total, label: t('adh_total'), tone: '' },
-    { value: attention, label: t('adh_attention'), tone: attention ? 'warn' : 'good' },
-    { value: onTrack, label: t('adh_ok'), tone: 'good' }
+    { value: onTrack, label: t('adh_tile_on'), tone: 'good' },
+    { value: slipping, label: t('adh_tile_late'), tone: '' },
+    { value: silent, label: t('adh_tile_stopped'), tone: '' }
   ].forEach(function (cell) {
     const box = document.createElement('div');
     box.className = 'adh-stat' + (cell.tone ? ' ' + cell.tone : '');
@@ -237,6 +253,8 @@ export function renderAdherence() {
     filters.appendChild(chip);
   });
 
+  adhPaintToday(total, attention);
+
   const shown = adhRows.filter(function (row) {
     if (adhFilter === 'all') return true;
     if (adhFilter === 'attention') return adhNeedsAttention(row);
@@ -255,6 +273,124 @@ export function renderAdherence() {
   shown.forEach(function (row) {
     listBox.appendChild(adherenceCard(row));
   });
+}
+
+function adhChartSvg(values) {
+  const W = 320, H = 92;
+  const hi = Math.max.apply(null, values.concat([10])), lo = Math.min.apply(null, values);
+  const y = function (v) { return 24 + (H - 34) * (1 - (v - lo) / ((hi - lo) || 1)); };
+  const x = function (i) { return 14 + i * ((W - 28) / (values.length - 1)); };
+  const pts = values.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+  return '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" dir="ltr" role="img"><polyline points="' + pts + '" fill="none" stroke="#d9fe4e" stroke-width="2"/>' +
+    values.map(function (v, i) {
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3.5" fill="#d9fe4e"/>' +
+        '<text x="' + x(i).toFixed(1) + '" y="' + (y(v) - 9).toFixed(1) + '" class="v">' + v + '</text>' +
+        '<text x="' + x(i).toFixed(1) + '" y="' + (H + 14) + '" class="k">' + (values.length - i) + '</text>';
+    }).join('') + '</svg>';
+}
+
+/* سبب واحد وإجراء واحد لكل عميل محتاج متابعة */
+function adhWhy(row) {
+  const pain = row.plusInfo && row.plusInfo.pain != null && row.plusInfo.pain >= 4 ? row.plusInfo.pain : null;
+  if (pain !== null) return { why: fill('adh_why_pain', { n: pain }), review: true };
+  if (row.waiting) return { why: t('adh_waiting'), review: true };
+  if ((row.health && healthHasRisk(row.health)) || (row.watch && row.watch.length)) return { why: t('adh_why_health'), review: true };
+  if (row.stats.silence === null && row.lastTrained) return { why: fill('adh_why_silent', { n: Math.round((Date.parse(todayStamp) - Date.parse(row.lastTrained)) / 86400000) }), review: false };
+  if (row.stats.silence === null) return { why: t('adh_never'), review: false };
+  if (row.stats.state === 'silent') return { why: fill('adh_why_silent', { n: row.stats.silence }), review: false };
+  if (row.stats.state === 'slipping') return { why: fill('adh_why_low', { n: row.stats.trained }), review: false };
+  return { why: t('adh_why_follow'), review: true };
+}
+
+function healthHasRisk(health) {
+  try { return !!(health && health.exists && health.exists() && activeHealthItems(health.data()).length); } catch (e) { return false; }
+}
+
+function adhPaintToday(total) {
+  const screen = document.getElementById('adherence-screen');
+  const hint = screen.querySelector('p.or');
+  hint.textContent = fill('adh_morning', { d: new Date().toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-EG', { weekday: 'long' }) });
+  let box = document.getElementById('adh-today');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'adh-today';
+    document.getElementById('adh-summary').after(box);
+  }
+  box.innerHTML = '';
+  if (!total) return;
+
+  const values = [0, 1, 2, 3, 4, 5].map(function (i) {
+    const end = Date.now() - (5 - i) * 7 * 86400000;
+    const pool = adhRows.filter(function (row) { return row.stats.state !== 'paused' && (!row.born || row.born <= end); });
+    return pool.length ? Math.round(100 * pool.reduce(function (s, row) { return s + row.weeks[i]; }, 0) / pool.length) : 0;
+  });
+  const chart = document.createElement('div');
+  chart.className = 'adh-chart';
+  chart.innerHTML = '<span></span>' + adhChartSvg(values);
+  chart.querySelector('span').textContent = t('adh_chart');
+  box.appendChild(chart);
+
+  box.appendChild(Object.assign(document.createElement('h4'), { textContent: t('adh_need_today') }));
+  const rows = document.createElement('div');
+  rows.className = 'adh-need';
+  const need = adhRows.filter(adhNeedsAttention);
+  need.slice(0, 6).forEach(function (row, index) {
+    const info = adhWhy(row);
+    const item = document.createElement('div');
+    item.className = 'adh-row' + (index === 0 ? ' first' : '');
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'adh-row-open';
+    const pic = document.createElement('img');
+    pic.src = row.gender === 'female' ? 'assets/c/act-moderate-f.webp' : 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    const text = document.createElement('span');
+    text.append(Object.assign(document.createElement('b'), { textContent: row.name }), Object.assign(document.createElement('small'), { textContent: info.why }));
+    open.append(pic, text);
+    open.addEventListener('click', function () { openCoachScreen(row.email, row.name, row.sport); });
+    const act = document.createElement('button');
+    act.type = 'button';
+    act.className = 'adh-row-act';
+    act.textContent = t(info.review ? 'adh_act_review' : 'adh_act_msg');
+    act.addEventListener('click', function () {
+      if (info.review) openCoachScreen(row.email, row.name, row.sport);
+      else openChatThread(row.email, adherenceScreen, row.name);
+    });
+    item.append(open, act);
+    rows.appendChild(item);
+  });
+  if (!need.length) rows.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: t('adh_none_attention') }));
+  box.appendChild(rows);
+
+  /* المدرب يختار من المتأخرين ويكتب له بنفسه؛ لا رسالة تُرسل تلقائيًا */
+  const late = adhRows.filter(function (row) { return row.stats.state === 'slipping' || row.stats.state === 'silent'; });
+  if (late.length) {
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'adh-late';
+    all.textContent = t('adh_msg_late');
+    all.addEventListener('click', function () {
+      if (late.length === 1) { openChatThread(late[0].email, adherenceScreen, late[0].name); return; }
+      socMenu(t('adh_msg_late'), late.map(function (row) {
+        return { label: row.name, run: function () { openChatThread(row.email, adherenceScreen, row.name); } };
+      }));
+    });
+    box.appendChild(all);
+  }
+
+  let more = document.getElementById('adh-more');
+  if (!more) {
+    more = document.createElement('button');
+    more.type = 'button';
+    more.id = 'adh-more';
+    more.addEventListener('click', function () {
+      const on = screen.classList.toggle('adh-detail');
+      more.textContent = t(on ? 'adh_less' : 'adh_more');
+      more.setAttribute('aria-expanded', String(on));
+    });
+    document.getElementById('adh-filters').before(more);
+  }
+  more.textContent = t(screen.classList.contains('adh-detail') ? 'adh_less' : 'adh_more');
 }
 
 function adhBarRow(label, value, max, tone) {
