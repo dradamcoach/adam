@@ -317,3 +317,6 @@ body[data-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon
 .fw-panel #fw-connect, .fw-panel.fw-on #fw-save { background: var(--adam-green); color: var(--adam-on-green, #04130a); border-color: transparent; }
 .fw-panel.fw-on #fw-connect { display: none; }
 .fx-scope { display: block; margin-top: 10px; font-size: 11px; color: var(--muted); }
+/* شريط النبض ظاهر: الصورة تحتفظ بحجمها والشاشة تتحرك لأسفل، وزر التبديل لا يلتصق بالشريط */
+.focus-body:has(.fx-live:not(.hidden)) .focus-media { flex-shrink: 0; max-width: 270px; }
+.fx-live:not(.hidden) + .focus-swap { margin-top: 8px; }
