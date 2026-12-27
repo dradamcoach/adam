@@ -282,7 +282,7 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .at-screen .at-btn { height: 52px; border-radius: 17px; background: #d9fe4e; color: #0b0d0e; font-weight: 800; box-shadow: none; }
 
 /* ===== لوحة الجيم والمتجر (15 و16) ===== */
-.cs-dash-title { font-size: 25px; font-weight: 800; margin: 6px 0 2px; text-align: start; }
+.cs-panel .cs-dash-title { font-size: 25px; font-weight: 800; margin: 6px 0 2px; text-align: start; color: #fff; letter-spacing: 0; word-spacing: 0; background: none; -webkit-text-fill-color: #fff; }
 .cs-dash-sub { color: #8b9496; font-size: 13px; margin: 0 0 14px; text-align: start; }
 .cs-dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .cs-dash-stats > div { background: #0f1213; border: 1px solid #202527; border-radius: 16px; padding: 12px 6px; text-align: center; }
@@ -291,6 +291,6 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .cs-dash-stats span { display: block; font-size: 11.5px; color: #8b9496; }
 .cs-dash-h { font-size: 15px; font-weight: 800; margin: 16px 0 8px; text-align: start; }
 .cs-dash-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.cs-dash-tiles button { background: transparent; border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; color: #fff; width: 100%; min-height: 0; box-shadow: none; }
+.cs-dash-tiles button { background: transparent; border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; color: #fff; width: 100%; min-height: 0; box-shadow: none; font-family: inherit; }
 .cs-dash-tiles img { width: 100%; aspect-ratio: 1; border-radius: 16px; object-fit: cover; object-position: top; }
 .cs-dash-tiles span { font-size: 13px; font-weight: 800; }
