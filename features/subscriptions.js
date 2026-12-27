@@ -9,10 +9,10 @@ import { SPECIALTIES, specialtyName } from '../providers.js';
 
 import { paymentResult } from './checkout.js?v=2';
 
-let loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
+let privateData, loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
 
 export function bindSubscriptions(deps) {
-  ({ loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending } = deps);
+  ({ privateData, loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending } = deps);
 }
 
 let subscriptionStatusText;
@@ -172,10 +172,10 @@ async function submitProviderPaymentRequest(plan, method, reference, noteText, m
   }
   messageEl.textContent = t('saving');
   try {
-    await setDoc(doc(db, 'providers', targetEmail), {
-      /* durationMonths بتتكتب بس لو الباقة لها مدة حقيقية. لو مفيش، الطلب
-         بيتحفظ من غيرها والموافقة هي اللي تقرر (وتقف لو الباقة كمان ملهاش مدة) */
-      pendingPayment: Object.assign({
+    /* في مجموعة خاصة: مستند المتخصص بيقراه أي حساب مسجّل.
+       durationMonths بتتكتب بس لو الباقة لها مدة حقيقية. لو مفيش، الطلب
+       بيتحفظ من غيرها والموافقة هي اللي تقرر (وتقف لو الباقة كمان ملهاش مدة) */
+    await privateData.submitProviderPayment(targetEmail, Object.assign({
         planId: plan.id,
         planName: planName(plan),
         amount: planEffectivePrice(plan),
@@ -184,8 +184,7 @@ async function submitProviderPaymentRequest(plan, method, reference, noteText, m
         note: noteText.trim(),
         submittedAt: new Date().toISOString(),
         status: 'submitted'
-      }, Number(plan.durationMonths) > 0 ? { durationMonths: Number(plan.durationMonths) } : {})
-    }, { merge: true });
+      }, Number(plan.durationMonths) > 0 ? { durationMonths: Number(plan.durationMonths) } : {}));
     setStatusMessage(messageEl, t('payment_submitted_msg'), 'success');
     return true;
   } catch (error) {
@@ -213,7 +212,7 @@ async function loadProviderSubscriptionScreen() {
     const data = providerDoc.exists() ? providerDoc.data() : {};
     renderProviderSubscriptionStatus(data);
 
-    const pending = data.pendingPayment;
+    const pending = await privateData.loadProviderPayment(readCurrentProviderEmail(), data);
     if (pending && pending.status === 'submitted') {
       paymentResult(providerSubscriptionPaymentArea, 'pending', pending, t, function () { showScreen(clientsScreen); });
       providerSubscriptionMessage.textContent = '';
@@ -442,18 +441,19 @@ async function loadDailyReport() {
 
   const since = reportSince(dailyReportDays);
 
-  const [clients, leads, injuries, consults, orders, providers] = await Promise.all([
+  const [clients, leads, injuries, consults, orders, providerPayments] = await Promise.all([
     collectionDocs('clients'),
     collectionDocs('leads'),
     collectionDocs('injuryReports'),
     collectionDocs('consultRequests'),
     collectionDocs('storeOrders'),
-    collectionDocs('providers')
+    privateData.migrateProviderPayments().catch(function () { /* القديم بيتنقل المرة الجاية */ })
+      .then(function () { return collectionDocs('providerPayments'); })
   ]);
 
-  // الدفعات المستنية مخزّنة جوه مستند العميل/المتخصص نفسه (pendingPayment)
-  // مش في مجموعة لوحدها — فبنعدّها من الاتنين
-  const payments = clients.concat(providers).filter(function (item) {
+  // دفعات العملاء جوه مستند العميل (pendingPayment)، ودفعات المتخصصين في
+  // providerPayments — فبنعدّها من الاتنين
+  const payments = clients.concat(providerPayments).filter(function (item) {
     return item.pendingPayment && item.pendingPayment.status === 'submitted';
   });
 
@@ -1130,12 +1130,22 @@ async function renderAdminPaymentsList() {
   let pending = [];
   try {
     const clientsSnapshot = await getDocs(collection(db, 'clients'));
+    /* أي طلب قديم في مستند المتخصص بيتنقل الأول. لو فشل بنعرضه من مكانه */
+    let providerPayments = {};
+    try {
+      await privateData.migrateProviderPayments();
+      providerPayments = await privateData.loadProviderPayments();
+    } catch (e) { /* القواعد الجديدة لسه ماتنشرتش */ }
     const providersSnapshot = await getDocsCached('providers');
     const pendingClients = clientsSnapshot.docs
       .map(function (item) { return Object.assign({ email: item.id, collectionName: 'clients' }, item.data()); })
       .filter(function (c) { return c.pendingPayment && c.pendingPayment.status === 'submitted'; });
     const pendingProviders = providersSnapshot.docs
-      .map(function (item) { return Object.assign({ email: item.id, collectionName: 'providers' }, item.data()); })
+      .map(function (item) {
+        const data = Object.assign({ email: item.id, collectionName: 'providers' }, item.data());
+        if (providerPayments[item.id]) data.pendingPayment = providerPayments[item.id];
+        return data;
+      })
       .filter(function (p) { return p.pendingPayment && p.pendingPayment.status === 'submitted'; });
     pending = pendingClients.concat(pendingProviders);
   } catch (error) {
@@ -1228,12 +1238,17 @@ async function renderAdminPaymentsList() {
            في أي توقيت موجب (زي القاهرة +2) */
         const pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
         const untilStr = until.getFullYear() + '-' + pad2(until.getMonth() + 1) + '-' + pad2(until.getDate());
-        await updateDoc(doc(db, account.collectionName, account.email), {
+        const access = {
           'accessOverride.until': untilStr,
           'accessOverride.blocked': deleteField(),
-          subscriptionPlan: payment.planId,
-          pendingPayment: Object.assign({}, payment, { status: 'approved' })
-        });
+          subscriptionPlan: payment.planId
+        };
+        const approved = Object.assign({}, payment, { status: 'approved' });
+        if (account.collectionName === 'providers') {
+          await privateData.decideProviderPayment(account.email, approved, access);
+        } else {
+          await updateDoc(doc(db, account.collectionName, account.email), Object.assign({ pendingPayment: approved }, access));
+        }
         try {
           notify(account.email, 'payment_approved', {
             params: function () { return { plan: payment.planName || '', until: untilStr }; }
@@ -1249,9 +1264,12 @@ async function renderAdminPaymentsList() {
     rejectBtn.addEventListener('click', async function () {
       rowMessage.textContent = t('saving');
       try {
-        await setDoc(doc(db, account.collectionName, account.email), {
-          pendingPayment: Object.assign({}, payment, { status: 'rejected' })
-        }, { merge: true });
+        const rejected = Object.assign({}, payment, { status: 'rejected' });
+        if (account.collectionName === 'providers') {
+          await privateData.decideProviderPayment(account.email, rejected, null);
+        } else {
+          await setDoc(doc(db, account.collectionName, account.email), { pendingPayment: rejected }, { merge: true });
+        }
         try {
           notify(account.email, 'payment_rejected', {
             params: function () { return { plan: payment.planName || '' }; }

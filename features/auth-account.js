@@ -7,10 +7,10 @@ import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail,
 import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { dayCount } from './shapes.js?v=1';
 
-let deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;
+let privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;
 
 export function bindAuthAccount(deps) {
-  ({ deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage } = deps);
+  ({ privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage } = deps);
 }
 
 /* ---------- شكل البيانات + تحويل البرامج القديمة ---------- */
@@ -379,6 +379,7 @@ export async function wipeOwnAccount(email) {
   let friendCode = '';
   try { const ps = await getDoc(doc(db, 'pub', email)); if (ps.exists()) friendCode = String(ps.data().code || ''); } catch (e) { /* مفيش */ }
   await wipeOwnSocial(email, friendCode);
+  failed += await privateData.leaveAllClasses(email);
   await killSub('chats', 'messages');
   await killSub('inbody', 'scans');
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
@@ -428,6 +429,7 @@ async function collectOwnData(email) {
   }
   await addList('stories', query(collection(db, 'stories'), where('owner', '==', email)));
   await addList('entries', query(collection(db, 'entries'), where('email', '==', email)));
+  await addList('classMembers', query(collection(db, 'classMembers'), where('email', '==', email)));
   await addList('notifications', query(collection(db, 'notifications'), where('to', '==', email)));
   await addList('cheers', query(collection(db, 'cheers'), where('from', '==', email)));
   await addList('cheers', query(collection(db, 'cheers'), where('to', '==', email)));
