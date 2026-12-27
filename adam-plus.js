@@ -167,7 +167,7 @@ function ensureOverlay() {
   ov.innerHTML = '<div class="ap-head"><button type="button" class="ap-x" id="ap-close" aria-label="' + L('إغلاق', 'Close') + '"></button><b id="ap-title"></b><span class="ap-spacer"></span></div><div class="ap-tabs" id="ap-tabs"></div><div class="ap-body" id="ap-body"></div><div class="ap-toast" id="ap-toast"></div>';
   document.body.appendChild(ov);
   /* في شاشة تفاصيل (تصميم معتمد) السهم يرجع للقايمة بدل ما يقفل ADAM+ */
-  $('#ap-close', ov).addEventListener('click', () => { const back = ov.classList.contains('ap-focus') && ov.querySelector('#ap-body [data-bc-back], #ap-body #tt-back'); if (back) back.click(); else close(); });
+  $('#ap-close', ov).addEventListener('click', () => { const back = ov.classList.contains('ap-focus') && ov.querySelector('#ap-body [data-bc-back], #ap-body #tt-back, #ap-body #ap-back'); if (back) back.click(); else close(); });
   return ov;
 }
 function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
@@ -226,6 +226,7 @@ function draw() {
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
+  if (scr && (curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function chips(items, cur, attr) {
@@ -260,6 +261,7 @@ function jProgress(jn) {
 const JPIC = { r5k: 'ad-sp-marathon', r10k: 'ad-sp-trail_running', r21k: 'ad-sp-triathlon', sprint6: 'ad-sp-sprint', build8: 'ad-sp-bodybuilding', strength4: 'ad-cat-strength', home6: 'ad-eq-bodyonly', pullup8: 'ad-eq-pullupbar', fatloss8: 'ad-cat-conditioning', football6: 'ad-sp-futsal', swim1k: 'ad-sp-water_polo', cycle50: 'ad-act-cycling', boxing6: 'ad-sp-kickboxing', cf6: 'ad-sp-crossfit', yoga30: 'ad-sp-yoga', rehab_knee: 'ad-cat-rehab', rehab_shoulder: 'ad-eq-bands', rehab_back: 'ad-cat-core', rehab_ankle: 'ad-eq-balanceboard', rehab_neck: 'ad-sec-mobility', diet_cut: 'ad-cat-warmup', diet_bulk: 'ad-sec-main', diet_fasting: 'ad-sec-cardio', diet_veg: 'ad-sec-flexibility', diet_ramadan: 'ad-sp-walking' };
 const CHPIC = { plank: 'ad-cat-core', pushup: 'ad-eq-bodyonly', squat: 'ad-eq-barbell', situp: 'ad-cat-core', burpee: 'ad-cat-conditioning', rope: 'ad-eq-jumprope', pullup: 'ad-eq-pullupbar', walk: 'ad-sp-walking', tenmin: 'ad-cat-functional', stretch30: 'ad-sec-flexibility' };
 const shade = (color, pic) => pic ? 'linear-gradient(180deg,rgba(5,10,12,.05) 0%,rgba(5,10,12,.55) 55%,rgba(5,10,12,.95) 100%),url(adam-images/' + pic + '.jpg) center 20%/cover no-repeat' : 'linear-gradient(150deg,' + color + ',#0a1013 82%)';
+const JSCR = { r5k: ['اجرِ أول 5 كم', 'First 5K'], r10k: ['اجرِ 10 كم', 'Run 10K'], r21k: ['نصف ماراثون', 'Half marathon'], sprint6: ['سرعة العدو', 'Sprint speed'], build8: ['ابنِ جسمك', 'Build muscle'], home6: ['ابدأ لياقتك', 'Start fitness'] };
 function jCard(j, tag) {
   return '<button type="button" class="ap-jc' + (JPIC[j.id] ? ' pic' : '') + '" data-j="' + j.id + '" style="background:' + shade(j.color, JPIC[j.id]) + '"><span class="ap-big">' + esc(j.big) + '</span><b>' + esc(pick(j.title)) + '</b><small>' + esc(pick(j.sub)) + '</small><span class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i>' + (tag ? '<i class="hot">' + esc(tag) + '</i>' : '') + '</span></button>';
 }
@@ -268,6 +270,7 @@ function viewJourneys(body) {
   const active = plus.journey && jById(plus.journey.id);
   const facets = [['all', L('الكل', 'All')], ['goal', L('هدف', 'Goal')], ['sport', L('رياضة', 'Sport')], ['injury', L('إصابة', 'Injury')], ['diet', L('نظام أكل', 'Diet')]];
   let h = '';
+  h = '<div class="ap-guide"><h2>' + esc(L('الرحلات', 'Journeys')) + '</h2><p>' + esc(JOURNEYS.length + L(' رحلة جاهزة.', ' ready journeys.')) + '</p></div>';
   if (active) h += activeJourneyBlock(plus.journey, active);
   h += '<div class="ap-goalbox"><input id="ap-goal" type="text" maxlength="80" placeholder="' + esc(L('اكتب هدفك: اجرِ 10 كم، ابنِ عضلات، عُد بعد إصابة...', 'Type your goal: run 10K, build muscle, return after injury...')) + '" value="' + esc(plus.goal || '') + '"><button type="button" id="ap-goal-go">' + esc(L('اقترح', 'Suggest')) + '</button></div><div id="ap-goal-res"></div>';
   h += chips(facets, sub.facet || 'all', 'facet');
@@ -280,7 +283,10 @@ function viewJourneys(body) {
       Object.keys(SPORT_GROUPS).map((g) => '<optgroup label="' + esc(nameOf(SPORT_GROUPS[g])) + '">' + SPORTS.filter((s) => s.group === g).map((s) => '<option value="' + s.id + '"' + (sub.val === s.id ? ' selected' : '') + '>' + esc(nameOf(s)) + '</option>').join('') + '</optgroup>').join('') + '</select>';
   }
   const list = JOURNEYS.filter(jMatches);
-  if (list.length) h += '<div class="ap-list">' + list.map((j) => jCard(j)).join('') + '</div>';
+  /* شبكة الصور (168): الرحلات الست المعتمدة أولًا */
+  const first = Object.keys(JSCR);
+  const rank = (j) => (first.indexOf(j.id) + 1) || 99;
+  if (list.length) h += '<div class="ap-jgrid">' + list.slice().sort((a, b) => rank(a) - rank(b)).map((j) => '<button type="button" data-j="' + j.id + '"><img src="' + (JSCR[j.id] ? 'assets/c/jr-' + j.id + '.webp' : 'adam-images/' + (JPIC[j.id] || 'ad-cat-conditioning') + '.jpg') + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>' + esc(JSCR[j.id] ? L(JSCR[j.id][0], JSCR[j.id][1]) : pick(j.title)) + '</span></button>').join('') + '</div>';
   else h += '<div class="ap-empty"><p>' + esc(L('لا توجد رحلات جاهزة لهذا الاختيار بعد. ستُضاف مع متخصصين لكل رياضة.', 'No ready journeys for this choice yet. They will be added with a specialist for each sport.')) + '</p><button type="button" class="ap-btn" id="ap-to-plan">' + esc(L('أنشئ خطتك بنفسك', 'Build your own plan')) + '</button> <button type="button" class="ap-btn ghost" id="ap-ask">' + esc(L('اطلب رحلة من متخصص', 'Ask a specialist')) + '</button></div>';
   body.innerHTML = h;
   $$('[data-facet]', body).forEach((b) => b.addEventListener('click', () => { sub.facet = b.dataset.facet; sub.val = ''; draw(); }));
@@ -1052,12 +1058,23 @@ function chCard(c, st) {
   const s = st ? chStats(c, st) : null;
   return '<button type="button" class="ap-jc' + (CHPIC[c.id] ? ' pic' : '') + '" data-c="' + c.id + '" style="background:' + shade(c.color, CHPIC[c.id]) + '"><span class="ap-big">' + esc(c.big) + '</span><b>' + esc(L(c.ar, c.en)) + '</b><small>' + esc(pick(c.sub)) + '</small><span class="ap-meta"><i>' + esc(L('30 يوم', '30 days')) + '</i>' + (s ? '<i class="hot">' + esc(s.complete ? L('اكتمل', 'Completed') : L('اليوم ', 'Day ') + Math.min(30, s.day)) + '</i>' : '') + '</span>' + (s ? '<span class="ap-bar" style="margin-top:10px"><i style="width:' + s.pct + '%"></i></span>' : '') + '</button>';
 }
+/* صور التحديات المعتمدة (166 و167) */
+const CHSCR = { rope: 'chal-rope', pullup: 'chal-pullup', walk: 'chal-walk', tenmin: 'chal-tenmin', stretch30: 'chal-stretch30', plank: 'chal-plank' };
+const chPicUrl = (id) => CHSCR[id] ? 'assets/c/' + CHSCR[id] + '.webp' : 'adam-images/' + (CHPIC[id] || 'ad-cat-conditioning') + '.jpg';
+function chRow(c, st) {
+  const s = st ? chStats(c, st) : null;
+  const side = s ? (s.complete ? L('اكتمل', 'Completed') : L('اليوم ', 'Day ') + Math.min(30, s.day)) : L('30 يوم', '30 days');
+  return '<button type="button" class="ap-chrow" data-c="' + c.id + '"><img src="' + chPicUrl(c.id) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span><b>' + esc(L(c.ar, c.en)) + '</b><small>' + esc(pick(c.sub)) + '</small></span><i>' + esc(side) + '</i></button>';
+}
 function viewChal(body) {
   if (sub.openC) return viewChalDetail(body, CH_BY_ID[sub.openC]);
-  let h = weeklyCard();
+  let h = '<div class="ap-guide"><h2>' + esc(L('تحديات', 'Challenges')) + '</h2><p>' + esc(L('تحديات 30 يومًا.', '30-day challenges.')) + '</p></div>';
   const mine = CHALLENGES.filter((c) => plus.chals[c.id]);
-  if (mine.length) h += '<div class="ap-sec"><b>' + esc(L('تحدياتي', 'My challenges')) + '</b></div><div class="ap-list">' + mine.map((c) => chCard(c, plus.chals[c.id])).join('') + '</div>';
-  h += '<div class="ap-sec"><b>' + esc(L('تحديات 30 يوم', '30-day challenges')) + '</b></div><div class="ap-list">' + CHALLENGES.filter((c) => !plus.chals[c.id]).map((c) => chCard(c, null)).join('') + '</div>';
+  if (mine.length) h += '<div class="ap-sec"><b>' + esc(L('تحدياتي', 'My challenges')) + '</b></div><div class="ap-chrows">' + mine.map((c) => chRow(c, plus.chals[c.id])).join('') + '</div>';
+  const order = Object.keys(CHSCR);
+  const open = CHALLENGES.filter((c) => !plus.chals[c.id]).sort((x, y) => ((order.indexOf(x.id) + 1) || 99) - ((order.indexOf(y.id) + 1) || 99));
+  h += '<div class="ap-chrows">' + open.map((c) => chRow(c, null)).join('') + '</div>';
+  h += weeklyCard();
   h += '<div class="ap-note">' + esc(L('الأرقام إرشادية للّياقة العامة. استمع إلى جسمك، وإن شعرت بألم فتوقف. يمكنك إرسال دعوة لأصدقائك من داخل كل تحدٍّ.', 'Targets are guidelines for general fitness. Listen to your body and stop if you feel pain. You can send an invite to friends from inside each challenge.')) + '</div>';
   body.innerHTML = h;
   $$('[data-c]', body).forEach((b) => b.addEventListener('click', () => { sub.openC = b.dataset.c; draw(); }));
@@ -1079,13 +1096,15 @@ function viewChalDetail(body, c) {
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
   h += '<div class="ap-hero' + (CHPIC[c.id] ? ' pic' : '') + '" style="background:' + shade(c.color, CHPIC[c.id]) + '"><span class="ap-big">' + esc(c.big) + '</span><h2>' + esc(nm) + '</h2><p>' + esc(pick(c.sub)) + '</p></div>';
   if (!st) {
-    h += '<div class="ap-card"><p class="ap-p">' + esc(pick(c.tip)) + '</p></div>';
+    /* شاشة 167 */
+    h = '<div class="ap-guide"><h2>' + esc(nm) + '</h2><p>' + esc(pick(c.sub)) + '</p><div class="ap-chhero"><img src="' + (c.id === 'plank' ? 'assets/c/chal-plank-hero.webp' : chPicUrl(c.id)) + '" alt="" aria-hidden="true"></div></div><p class="ap-p ap-chtip">' + esc(pick(c.tip)) + '</p><button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
     if (!c.routine) {
-      h += '<div class="ap-sec"><b>' + esc(L('الهدف اليومي', 'Daily target')) + '</b></div><div class="ap-card ap-trow">' + [1, 8, 15, 22, 30].map((d) => '<div><small>' + esc(L('يوم ', 'Day ') + d) + '</small><b>' + esc(chFmt(c, chTarget(c, d))) + '</b></div>').join('') + '</div>';
+      h += '<b class="bc-h">' + esc(L('الهدف اليومي', 'Daily target')) + '</b><div class="ap-gstats ap-chdays">' + [1, 8, 15, 30].map((d) => '<div><b' + (d === 1 ? ' class="hi"' : '') + '>' + esc(chFmt(c, chTarget(c, d))) + '</b><span>' + esc(L('يوم ', 'Day ') + d) + '</span></div>').join('') + '</div>';
     } else h += '<div class="ap-card"><p class="ap-p">' + esc(c.stretch ? L('كل يوم روتين إطالة بمؤقت يرشدك حركة بحركة.', 'Each day a guided stretching routine with a timer.') : L('كل يوم تمرين 10 دقائق مختلف (جسم كامل، بطن، رجلان، جزء علوي، كارديو، مرونة).', 'Each day a different 10-minute workout (full body, abs, legs, upper body, cardio, mobility).')) + '</p></div>';
     h += '<div class="ap-note">' + esc(L('هناك يوم راحة كل أسبوع. إن فاتك يوم يمكنك تسجيله لاحقًا.', 'There is a rest day every week. If you miss a day you can log it later.')) + '</div>';
-    h += '<div class="ap-actions"><button type="button" class="ap-btn" id="ap-cstart">' + esc(L('ابدأ التحدي', 'Start challenge')) + '</button><button type="button" class="ap-btn ghost" id="ap-cshare">' + esc(L('أرسل دعوة لصديقك', 'Invite a friend')) + '</button></div>';
+    h += '<div class="ap-actions ap-chgo"><button type="button" class="ap-btn" id="ap-cstart">' + esc(L('ابدأ التحدي', 'Start challenge')) + '</button><button type="button" class="ap-btn ghost" id="ap-cshare">' + esc(L('ادعُ صديقًا', 'Invite a friend')) + '</button></div>';
     body.innerHTML = h;
+    const ovc = body.closest('#adam-plus'); if (ovc) ovc.classList.add('ap-focus');
     $('#ap-back', body).addEventListener('click', () => { sub.openC = ''; draw(); });
     $('#ap-cstart', body).addEventListener('click', () => { plus.chals[c.id] = { start: stamp(), done: {} }; persist(); draw(); });
     $('#ap-cshare', body).addEventListener('click', () => chShare(c));

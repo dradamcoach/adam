@@ -434,3 +434,23 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 #adam-plus.ap-scr .ap-x::before { content: '→'; width: auto; height: auto; background: none; transform: translate(-50%, -54%); font-size: 18px; font-weight: 700; }
 #adam-plus.ap-scr .ap-x::after { display: none; }
 [dir="ltr"]#adam-plus.ap-scr .ap-x::before { content: '←'; }
+
+/* ===== التحديات (166، 167) والرحلات (168) ===== */
+.ap-chrows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.ap-chrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 0; margin: 0; padding: 6px 10px; background: #0f1213; border: 1px solid #202527; border-radius: 15px; color: #f3f5f4; text-align: start; box-shadow: none; font-family: inherit; }
+.ap-chrow img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
+.ap-chrow > span { flex: 1; min-width: 0; }
+.ap-chrow b { display: block; font-size: 14px; }
+.ap-chrow small { display: block; font-size: 11.5px; color: #8b9496; }
+.ap-chrow i { font-style: normal; font-size: 11.5px; font-weight: 800; flex: 0 0 auto; }
+.ap-chhero img { width: 100%; border-radius: 16px; display: block; aspect-ratio: 1.18; object-fit: cover; }
+.ap-chtip { margin: 10px 0 14px; text-align: start; }
+.ap-chdays { grid-template-columns: repeat(4, 1fr); }
+.ap-chgo { display: flex; gap: 8px; margin-top: 14px; }
+.ap-chgo .ap-btn:first-child { flex: 2; min-height: 50px; }
+.ap-chgo .ap-btn:last-child { flex: 1; }
+#adam-plus.ap-focus #ap-back { display: none; }
+.ap-jgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+.ap-jgrid button { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; min-height: 0; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-jgrid img { width: 100%; aspect-ratio: .84; object-fit: cover; border-radius: 14px; }
+.ap-jgrid span { font-size: 12px; font-weight: 700; line-height: 1.35; }
