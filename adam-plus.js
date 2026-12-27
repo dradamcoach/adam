@@ -2488,6 +2488,10 @@ function viewLib(body) {
   if (lt === 'ex') libExView(el); else if (lt === 'tpl') libTplView(el); else if (lt === 'food') libFoodView(el); else libProgView(el);
 }
 const libCount = (txt) => { const n = document.getElementById('ap-libn'); if (n) n.textContent = txt; };
+function loadingBox(el) { el.innerHTML = '<div class="ap-load">' + esc(L('جاري التحميل...', 'Loading...')) + '</div>'; }
+function moreBtn(total, shown) {
+  return total > shown ? '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-more">' + esc(L('المزيد (' + (total - shown) + ')', 'More (' + (total - shown) + ')')) + '</button></div>' : '';
+}
 async function libExView(el) {
   loadingBox(el); await loadLib();
   libCount(libEx.length + L(' تمرينًا', ' exercises'));
