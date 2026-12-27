@@ -16,6 +16,13 @@ export function initRewardsAdmin(deps) {
 
 /* ---------- لوحة صاحب المنصة: الجوايز والنقط والدعوات ---------- */
 
+export async function approveRedemption(r) {
+  await updateDoc(doc(db, 'redemptions', r.id), { status: 'approved', decidedAt: new Date().toISOString() });
+  const rw = await getDoc(doc(db, 'rewards', r.reward));
+  if (rw.exists() && typeof rw.data().stock === 'number' && rw.data().stock > 0) await updateDoc(doc(db, 'rewards', r.reward), { stock: rw.data().stock - 1 });
+  notify(r.email, 'redeem_ok', { target: 'rewards', params: function () { return { t: r.title }; } });
+}
+
 export async function loadRewardsAdmin() {
   const box = document.getElementById('rewards-admin-body');
   if (!box) return;
@@ -55,10 +62,7 @@ export async function loadRewardsAdmin() {
     ok.textContent = t('soc_admin_ok');
     ok.addEventListener('click', async function () {
       try {
-        await updateDoc(doc(db, 'redemptions', r.id), { status: 'approved', decidedAt: new Date().toISOString() });
-        const rw = await getDoc(doc(db, 'rewards', r.reward));
-        if (rw.exists() && typeof rw.data().stock === 'number' && rw.data().stock > 0) await updateDoc(doc(db, 'rewards', r.reward), { stock: rw.data().stock - 1 });
-        notify(r.email, 'redeem_ok', { target: 'rewards', params: function () { return { t: r.title }; } });
+        await approveRedemption(r);
         loadRewardsAdmin();
       } catch (e) { msg.textContent = t('problem') + ((e && e.message) || ''); }
     });

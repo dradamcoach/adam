@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=41';
-import { EN } from './i18n/en.js?v=36';
+import { AR } from './i18n/ar.js?v=42';
+import { EN } from './i18n/en.js?v=37';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -74,7 +74,7 @@ import { initExploreReal } from './features/explore-real.js?v=2';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=1';
 import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=2';
 import { initSquadGroups, sqL, sqGroups, sqPlanViewers, sqCanSeeProgram, renderSquadGroups, renderSquadSeason } from './features/squad-groups.js?v=1';
-import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=5';
+import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=6';
 import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex } from './features/plan-print.js?v=3';
 import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoader } from './features/complaints-admin.js?v=5';
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
@@ -84,12 +84,12 @@ import { initAdherence, filterMyClients, adhRows, renderAdherence } from './feat
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=4';
 import { initShareCard, engShare } from './features/share-card.js?v=6';
-import { initRewardsAdmin, loadRewardsAdmin } from './features/rewards-admin.js?v=5';
+import { initRewardsAdmin, loadRewardsAdmin, approveRedemption } from './features/rewards-admin.js?v=6';
 import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=2';
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
 import { createPrivateData } from './features/private-data.js?v=1';
 import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=6';
-import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=42';
+import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=43';
 import { bindMediaPreview, runMediaPreview, addShot, openPreview, thumbSrc, libraryEntryById, exerciseDisplayName, coachExerciseItem } from './features/media-preview.js?v=1';
 import { bindCoachProgram, runCoachProgram1, runCoachProgram2, runCoachProgram3, runCoachProgram4, runCoachProgram5, runCoachProgram6, runCoachProgram7, fillCoachMuscleSelect, trainingPanel, rehabPanel, injuriesPanel, tabRehab, tabInjuries, tabConsult, consultNoteDocId, consultDateText, consultRequestCard, renderCoachConsultRequests, refreshConsultBadge, loadCoachConsultNotes, applyCoachScopeTabs, dialRadius, renderDial, coachDialCounts, saveCurrentDay, clientScheduleForDay, scheduleSessionText, fillSectionPicker, showCoachDay, docTooBig, rehabBodyPart, rehabInjury, rehabAbout, rehabCurrent, rehabPhases, templatePick, fillTemplatePicker, updateTemplatePhotoPreview, applyTemplate, fillBodyParts, readRehabFields, fillPhasePickers } from './features/coach-program.js?v=6';
 import { bindTemplates, runTemplates1, runTemplates2, runTemplates3, runTemplates4, runTemplates5, runTemplates6, runTemplates7, rehabPhotosLoad, renderRehabPhotos, addToTarget, sportTemplatePick, templateSectionsForSport, myTemplateMessage, deleteMyTemplateBtn, templateTitle, isMyTemplate, templateById, fillSportTemplatePicker, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, remoteLibraryId, readRemoteLibraryCache, writeRemoteLibraryCache } from './features/templates.js?v=2';
@@ -9244,7 +9244,7 @@ let engBonus = [];
 runAdminExtras1();
 
 /* لوحة صاحب المنصة: المسابقات — في features/challenges-admin.js */
-initChallengesAdmin({ setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang: function () { return lang; } });
+initChallengesAdmin({ approveRedemption, setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang: function () { return lang; } });
 
 /* لوحة صاحب المنصة: الجوايز والنقط والدعوات — في features/rewards-admin.js */
 initRewardsAdmin({ addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, notify, chalL, giveBonus });

@@ -9,10 +9,10 @@ import { glyph, glyphKey, CHAL_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
 import { todayStamp } from './shapes.js?v=1';
 import { CHAL_TEMPLATES } from './lists.js?v=4';
 
-let setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang;
+let approveRedemption, setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang;
 
 export function initChallengesAdmin(deps) {
-  ({ setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang } = deps);
+  ({ approveRedemption, setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang } = deps);
 
   (function () {
     const btn = document.getElementById('ch-create-btn');
@@ -53,6 +53,117 @@ function chalFormFill(src) {
   f('chal-admin-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* لوحة المسابقات والجوائز من التصميم المعتمد 299: المسابقة الأبرز، الباقي صفوف، ثم الجوائز المنتظرة */
+let chalMore = false;
+
+function chalShowMore(open) {
+  chalMore = open;
+  const more = document.querySelector('#chal-admin-body .chal-more');
+  if (more) more.classList.toggle('hidden', !open);
+  const form = document.getElementById('chal-admin-form');
+  if (form) form.classList.toggle('hidden', !open);
+  const btn = document.querySelector('#chal-admin-body .chal-new');
+  if (btn) { btn.textContent = t(open ? 'chal_new_close' : 'chal_new'); btn.setAttribute('aria-expanded', String(open)); }
+  if (open && more) more.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+const chalPic = function (ch) {
+  return 'assets/c/' + (ch.metric === 'steps' ? 'chal-walk' : ch.metric === 'sport' ? 'chal-rope' : ch.metric === 'days' ? 'chal-stretch30' : 'chal-plank') + '.webp';
+};
+
+function chalCount(ch, el, key) {
+  scriptCall('chal_board', { id: ch.id }).then(function (res) {
+    if (res && res.ok) el.textContent = key ? fill(key, { n: (res.board || []).length }) : String((res.board || []).length);
+  }).catch(function () { /* العدد إضافة، واللوحة تعمل بدونه */ });
+}
+
+async function chalBoard(board, list) {
+  const section = board.closest('.adm-section');
+  if (section) {
+    section.dataset.sub = t('admin_board_sub');
+    section.dataset.title = t('chal_admin_title');
+    const head = document.querySelector('#admin-panel-screen > h2');
+    if (head && !section.classList.contains('hidden')) head.textContent = section.dataset.title;
+    const headSub = document.getElementById('admin-board-sub');
+    if (headSub && !section.classList.contains('hidden')) headSub.textContent = section.dataset.sub;
+  }
+  const live = list.filter(function (c) { return c.status !== 'ended' && c.end >= todayStamp; });
+  const dayText = function (d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(getLang() === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long' }); } catch (e) { return d; } };
+  if (live.length) {
+    const top = live[0];
+    const hero = document.createElement('button');
+    hero.type = 'button';
+    hero.className = 'chal-hero';
+    const pic = document.createElement('img');
+    pic.src = 'assets/c/chal-plank-hero.webp';
+    pic.alt = '';
+    const name = document.createElement('b');
+    name.textContent = chalL(top.title);
+    const sub = document.createElement('small');
+    sub.textContent = t('chal_open');
+    chalCount(top, sub, 'chal_open_n');
+    hero.append(pic, name, sub);
+    hero.addEventListener('click', function () { chalShowMore(true); });
+    board.appendChild(hero);
+  } else {
+    board.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: t('chal_none_live') }));
+  }
+  const rowFor = function (picSrc, title, sub, end) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'adm-row';
+    const pic = document.createElement('img');
+    pic.src = picSrc;
+    pic.alt = '';
+    const text = document.createElement('span');
+    text.append(Object.assign(document.createElement('b'), { textContent: title }), Object.assign(document.createElement('small'), { textContent: sub }));
+    const tail = Object.assign(document.createElement('em'), { textContent: end });
+    row.append(pic, text, tail);
+    return row;
+  };
+  const rows = document.createElement('div');
+  rows.className = 'adm-rows';
+  live.slice(1, 6).forEach(function (ch) {
+    const row = rowFor(chalPic(ch), chalL(ch.title), fill('chal_ends', { d: dayText(ch.end) }), '');
+    chalCount(ch, row.querySelector('em'));
+    row.addEventListener('click', function () { chalShowMore(true); });
+    rows.appendChild(row);
+  });
+  board.appendChild(rows);
+
+  let pending = [];
+  try {
+    const snap = await getDocs(collection(db, 'redemptions'));
+    pending = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
+      .filter(function (r) { return r.status === 'pending'; });
+  } catch (e) { pending = []; }
+  board.appendChild(Object.assign(document.createElement('h4'), { textContent: t('chal_prizes_wait') }));
+  const prizes = document.createElement('div');
+  prizes.className = 'adm-rows';
+  pending.slice(0, 5).forEach(function (r) {
+    const row = rowFor('assets/c/comp-store.webp', r.title + ' · ' + (r.name || r.email), fill('chal_points', { n: r.cost || 0 }), t('chal_approve'));
+    row.classList.add('act');
+    row.addEventListener('click', async function () {
+      row.disabled = true;
+      try { await approveRedemption(r); loadChalAdmin(); }
+      catch (e) { row.disabled = false; const msg = document.getElementById('chal-admin-message'); if (msg) msg.textContent = t('problem') + ((e && e.message) || ''); }
+    });
+    prizes.appendChild(row);
+  });
+  if (!pending.length) prizes.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: t('soc_admin_none') }));
+  board.appendChild(prizes);
+  /* الرفض والجوائز ونقاط الهدية في قسمها كما هي */
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'chal-all';
+  all.textContent = t('chal_all_prizes');
+  all.addEventListener('click', function () {
+    const go = document.querySelector('#admin-tabs [data-key="rewards_admin_title"]');
+    if (go) go.click();
+  });
+  board.appendChild(all);
+}
+
 export async function loadChalAdmin() {
   const box = document.getElementById('chal-admin-body');
   if (!box) return;
@@ -60,10 +171,16 @@ export async function loadChalAdmin() {
   const msg = document.getElementById('chal-admin-message');
   if (msg) msg.textContent = '';
 
+  const board = document.createElement('div');
+  board.className = 'chal-board';
+  const more = document.createElement('div');
+  more.className = 'chal-more';
+  box.append(board, more);
+
   /* القوالب الجاهزة */
   const tplH = document.createElement('h4');
   tplH.textContent = t('chal_admin_templates');
-  box.appendChild(tplH);
+  more.appendChild(tplH);
   const grid = document.createElement('div');
   grid.className = 'chal-tpls';
   CHAL_TEMPLATES.forEach(function (tpl) {
@@ -82,7 +199,7 @@ export async function loadChalAdmin() {
     });
     grid.appendChild(b);
   });
-  box.appendChild(grid);
+  more.appendChild(grid);
 
   /* أفكار الموظف */
   const ideasH = document.createElement('h4');
@@ -121,7 +238,7 @@ export async function loadChalAdmin() {
     }
     ideasBtn.disabled = false;
   });
-  box.append(ideasH, ideasBtn, ideasBox);
+  more.append(ideasH, ideasBtn, ideasBox);
 
   /* المسابقات الحالية */
   let list = [];
@@ -132,7 +249,7 @@ export async function loadChalAdmin() {
   } catch (e) { list = []; }
   const h = document.createElement('h4');
   h.textContent = fill('chal_admin_list', { n: list.length });
-  box.appendChild(h);
+  more.appendChild(h);
   list.slice(0, 20).forEach(function (ch) {
     const row = document.createElement('div');
     row.className = 'soc-admin-row chal-admin-row';
@@ -163,8 +280,16 @@ export async function loadChalAdmin() {
       } }]);
     });
     row.appendChild(del);
-    box.appendChild(row);
+    more.appendChild(row);
   });
+
+  const add = document.createElement('button');
+  add.type = 'button';
+  add.className = 'chal-new';
+  add.addEventListener('click', function () { chalShowMore(!chalMore); });
+  box.insertBefore(add, more);
+  await chalBoard(board, list);
+  chalShowMore(chalMore);
 }
 
 function chalFormRead() {

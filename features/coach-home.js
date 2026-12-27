@@ -141,7 +141,8 @@ function paintAdminHead() {
   const h2 = screen.querySelector('h2');
   screen.classList.toggle('adm-in', !!adminSection);
   h2.removeAttribute('data-t');
-  h2.textContent = adminSection ? adminTabLabel(adminSection) : t('admin_board_title');
+  const titled = adminSections().find(function (b) { return b.getAttribute('data-sec') === adminSection; });
+  h2.textContent = adminSection ? ((titled && titled.dataset.title) || adminTabLabel(adminSection)) : t('admin_board_title');
   let sub = document.getElementById('admin-board-sub');
   if (!sub) {
     sub = document.createElement('p');
