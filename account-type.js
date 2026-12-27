@@ -518,8 +518,10 @@ function onClick(e) {
   }
 }
 
-function open() {
+function open(role) {
   if (root) return;
+  /* من شاشة «أنشئ حسابك»: المتخصص والشركة يبدؤوا من خطوتهم على طول */
+  if (role === 'specialist' || role === 'company') { st.role = role; st.step = role === 'specialist' ? 'spec' : 'comp'; st.msg = ''; }
   root = document.createElement('div');
   root.id = 'account-type-screen';
   root.className = 'at-screen';

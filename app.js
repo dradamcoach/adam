@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=24';
-import { EN } from './i18n/en.js?v=19';
+import { AR } from './i18n/ar.js?v=25';
+import { EN } from './i18n/en.js?v=20';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -78,7 +78,7 @@ import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challe
 import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex } from './features/plan-print.js?v=3';
 import { initComplaintsAdmin, loadAdminComplaints, renderClientTiles, runModeLoader } from './features/complaints-admin.js?v=3';
 import { initSpecPages, currentWelcomePillar, renderSpecPages, showSpecPage, renderWelcomePillarDetail } from './features/spec-pages.js?v=1';
-import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=4';
+import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, renderTeamStrip } from './features/landing.js?v=5';
 import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=1';
 import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=3';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
@@ -103,6 +103,7 @@ import { bindClientNutrition, runClientNutrition1, runClientNutrition2, runClien
 import { bindMealsActivity, runMealsActivity1, runMealsActivity2, renderClientMeals, showClientSupplements, shoppingListButton, actList, renderActivityRings, keepNewestEntries, showClientActivity, classesMessage, weekStamps, classCapacity, safeMapUrl, classInfoRow, classPhotoEl, classInfoBox, resetClassForm, renderClasses } from './features/meals-activity.js?v=6';
 import { bindClassesSpecialists, runClassesSpecialists1, runClassesSpecialists2, runClassesSpecialists3, classById, clientNameOf, fillMemberPicker, loadProgressFor, renderBoards, renderClassMembers, renderClassExercises, addExerciseToCurrentClass, paintLiveState, classBookingBlocked, cancelClassSpot, classBookButton, renderBoardsInto, renderPendingSpecialtyNote, renderMyLibraryAccess, loadProviderOwnReviews, fillSpecialtySelect, providerFromDoc, loadProviders } from './features/classes-specialists.js?v=6';
 import { bindAboutPage, runAboutPage1, runAboutPage2, runAboutPage3, runAboutPage4, localiseReps, WELCOME_PILLAR_KEYS, loadWelcomeTrustStat, loadWelcomeTeamPreview, renderAudienceDeck, renderWelcomeFaq, fillProviderApplySpecialtySelect, fillLeadInterestSelect, loadWelcomeStories, updateStickyCta, renderChoiceRows, renderChoiceDial, renderGenderRows, fillGenderSelect } from './features/about-page.js?v=16';
+import { initWelcomeC } from './features/welcome-c.js?v=1';
 import { bindIntake, runIntake1, runIntake2, runIntake3, runIntake4, runIntake5, runIntake6, runIntake7, runIntake8, runIntake9, runIntake10, renderWorkNatureRows, fillWorkNatureSelect, sleepHoursName, sleepBlocksName, renderSleepHoursRows, renderSleepBlocksRows, fillSleepExtraSelects, sleepQualityName, renderSleepQualityRows, fillSleepQualitySelect, trainingDaysName, mealsPerDayName, renderTrainingDaysRows, fillTrainingDaysSelect, renderMealsPerDayRows, fillMealsPerDaySelect, setObMealTimes, readObMealTimes, fillDobSelects, calcAge, activityName, renderActivityTiles, fillActivitySelect, goalName, renderGoalTiles, renderSportGroupTiles, fillGoalSelect, SPORT_GROUP_KEYS, renderSportRows, scheduleFor, toggleInList, renderFocusChips, isValidEmail, phoneErrorText, fillPhoneCodeSelect, renderBodyTypes, OB_FIELDS, OB_BG_STAGES, fill_, obStepsOn, obStepOf, obRenderStep, scrollToFirstMissing, normalizeHealth, healthIsEmpty, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, loadHealthFor, healthIconEl, FEMALE_ONLY_CONDITIONS, cycleDayOf, cyclePhaseOf, cycleActive, renderCycleCard, canClearMedical, CLEARANCE_STATES, clearanceRows, loadClearanceRequests, clearanceIsPending, renderClearanceList, decideClearance, SOURCE_KEYS, sourceName, refProviders, renderExtraChoices, renderTopSports, obDoctor, setObDoctor, obHealthDeclined, setObHealthDeclined } from './features/intake.js?v=8';
 import { bindCalls, startCall, onThreadCall } from './features/video-call.js?v=1';
 import { bindLabs, openLabs } from './features/labs.js?v=2';
@@ -5853,6 +5854,18 @@ initSpecPages({ REHAB_TEMPLATES, FOOD_LIBRARY, t, localiseReps, WELCOME_PILLAR_K
 runAboutPage3();
 
 initLanding({ auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor });
+initWelcomeC({
+  openLogin: function () { loginMessage.textContent = ''; showScreen(loginScreen); },
+  openSignup: function () { signupMessage.textContent = ''; showScreen(signupScreen); }
+});
+(function () {
+  const box = document.getElementById('signup-acct');
+  if (box) box.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-acct]');
+    if (!b || b.dataset.acct === 'client') return;
+    if (window.ADAM_ACCT_TYPE) window.ADAM_ACCT_TYPE.open(b.dataset.acct);
+  });
+})();
 
 /* ============================ بيانات العميل الأولى ============================ */
 

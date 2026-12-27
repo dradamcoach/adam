@@ -81,7 +81,7 @@
     sentence = document.createElement('span');
     row.appendChild(box);
     row.appendChild(sentence);
-    var anchor = document.getElementById('signup-google-btn') || document.getElementById('signup-email');
+    var anchor = document.getElementById('signup-btn') || document.getElementById('signup-google-btn');
     if (anchor) anchor.parentNode.insertBefore(row, anchor);
     else screen.appendChild(row);
     box.addEventListener('change', function () {

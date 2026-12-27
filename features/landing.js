@@ -141,6 +141,10 @@ export function initLanding(deps) {
       signupMessage.textContent = t('passwords_mismatch');
       return;
     }
+    if (password.length < 8) {
+      signupMessage.textContent = t('wc_pw_short');
+      return;
+    }
 
     signupMessage.textContent = t('creating_account');
     try {
