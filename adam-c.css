@@ -86,6 +86,12 @@ body .appbar-btn::before { top: -6px; }
 #client-home .home-card.hc-train .home-card-title { font-size: 17px; color: var(--ink); }
 #client-home .home-card.hc-train .home-card-value { font-size: 14px; }
 .home-card-photo { grid-area: photo; width: 92px; height: 92px; border-radius: 14px; object-fit: cover; }
+/* زي الرسم: صورة التمرين كبيرة واسمه فوقها */
+#client-home .home-cards > button.home-card.hc-train:has(.home-card-photo) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "moves" "cta"; }
+#client-home .home-card.hc-train .home-card-photo { width: 100%; height: clamp(160px, 46vw, 230px); object-position: center 18%; }
+#client-home .home-card.hc-train:has(.home-card-photo) > .home-card-text { grid-area: photo; align-self: end; width: 100%; padding: 36px 14px 12px; border-radius: 0 0 14px 14px; background: linear-gradient(transparent, rgba(4, 10, 12, .88)); text-shadow: 0 1px 6px rgba(0, 0, 0, .6); position: relative; z-index: 1; box-sizing: border-box; }
+#client-home .home-card.hc-train:has(.home-card-photo) .home-card-title { font-size: 20px; color: #fff; }
+#client-home .home-card.hc-train:has(.home-card-photo) .home-card-text * { color: #fff; }
 .home-card-moves { grid-area: moves; display: flex; flex-direction: column; width: 100%; }
 .home-card-move {
   display: flex;
