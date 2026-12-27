@@ -661,7 +661,7 @@ function fwWire() {
     const p = q('fx-watch');
     p.classList.toggle('hidden');
     if (!p.classList.contains('hidden')) {
-      q('fw-note').textContent = navigator.bluetooth ? t('fw_hint') : t('fw_unsupported');
+      q('fw-note').textContent = !navigator.bluetooth ? t('fw_unsupported') : (fw.dev && fw.dev.gatt.connected ? t('fw_live') : t('fw_hint'));
       fwPaint();
     }
   });
