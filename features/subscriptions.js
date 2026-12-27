@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
-import { paymentResult } from './checkout.js?v=4';
+import { paymentResult } from './checkout.js?v=5';
 
 let privateData, loadChalAdmin, loadAdminComplaints, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin, loadRewardsAdmin, getDocsCached, setDoc, updateDoc, deleteDoc, auth, db, t, fill, DELETE_ICON_SVG, setStatusMessage, providerSubscriptionScreen, trialEndedScreen, clientsScreen, clientScreen, subscriptionScreen, adminPanelScreen, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, specialtyListName, problemText, showScreen, trialDaysLeft, adamFigure, loadClients, renderAdminTabs, renderCoachTiles, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, fetchPaymentSettings, fetchPaymentPrivate, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, renderPlansInto, chatReportErrText, fetchWelcomeSettings, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, notify, loadSocialAdmin, readLang, readCurrentProviderEmail, readCurrentProviderSpecialty, readClientEmail, getPaymentSettings, getPaymentPrivateSettings, getPaymentPrivateOk, getLeadsPendingCount, getWelcomeSettings, getJoinPending;
 

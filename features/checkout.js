@@ -19,9 +19,8 @@ function row(label, value) {
 
 function pic(kind) {
   const f = document.body.dataset.adamSex === 'f';
-  const src = kind === 'ok' ? 'assets/v6/char-' + (f ? 'f' : 'm') + '-card.jpg'
-    : kind === 'pending' ? (f ? 'assets/v6/char-f.jpg' : 'assets/team/psych.jpg')
-    : 'assets/v6/char-' + (f ? 'f' : 'm') + '.jpg';
+  const src = !f ? 'assets/c/co-' + (kind === 'ok' ? 'ok' : kind === 'pending' ? 'pending' : 'fail') + '.webp'
+    : kind === 'ok' ? 'assets/v6/char-f-card.jpg' : kind === 'pending' ? 'assets/v6/char-f.jpg' : 'assets/v6/char-f.jpg';
   const img = el('img', 'co-pic');
   img.src = src;
   img.alt = '';

@@ -501,3 +501,10 @@ html[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; text-align:
 /* الأيقونات والصور الفاضية بقت صور ADAM مربعة */
 img.adam-empty-img, #progress-summary img.adam-empty-img { border-radius: 22px; object-fit: cover; }
 img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-radius: 14px; object-fit: cover; }
+
+/* payment (approved 231-234) */
+.co h3.co-title { font-size: 25px; font-weight: 800; }
+.co .co-method img { display: none; }
+.co-result .co-pic { max-height: none; aspect-ratio: 350 / 300; object-position: top; }
+.co .co-main { min-height: 52px; margin-top: 8px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; border: 0; border-radius: 16px; }
+.co .co-main:disabled { opacity: .5; }
