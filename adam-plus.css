@@ -454,3 +454,8 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-jgrid button { display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; min-height: 0; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
 .ap-jgrid img { width: 100%; aspect-ratio: .84; object-fit: cover; border-radius: 14px; }
 .ap-jgrid span { font-size: 12px; font-weight: 700; line-height: 1.35; }
+/* ===== أدوات المدرب واللاعب (78، 81 إلى 84) ===== */
+.abd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.abd-chips button { width: auto; min-height: 0; margin: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; font-family: inherit; font-size: 12.5px; font-weight: 700; box-shadow: none; }
+.abd-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
+#adam-plus.ap-focus #apt-back, #adam-plus.ap-focus #abd-back { display: none; }

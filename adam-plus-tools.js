@@ -19,7 +19,7 @@ export function createTools(c) {
   function css() {
     if (document.getElementById('apt-css')) return;
     const st = document.createElement('style'); st.id = 'apt-css';
-    st.textContent = '.apt-cv{width:100%;display:block;border-radius:12px;background:#0d1411;touch-action:none}.apt-vp{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}.apt-vp video{width:100%;height:auto;display:block}.apt-vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.apt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.apt-row>*{flex:0 0 auto}.apt-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}.apt-bar i{display:block;height:100%;border-radius:7px}.apt-mu{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.apt-pl{display:inline-block;margin:0 2px;border-radius:4px;vertical-align:bottom;background:var(--adam-green);width:14px}.apt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.apt-kpi div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;text-align:center}.apt-kpi b{display:block;font-size:20px;font-weight:600}.apt-kpi small{color:#7d8995;font-size:11px}';
+    st.textContent = '.apt-hero{display:block;width:100%;border-radius:16px;margin:0 0 4px}.apt-chips{margin:10px 0 0}.apt-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 0}.apt-fields.two{grid-template-columns:1fr 1fr}.apt-field{display:block;margin:0;background:#0f1213;border:1px solid #202527;border-radius:14px;padding:8px 12px;font-size:11.5px;color:#8b9496;text-align:start;min-width:0}.apt-field.wide{grid-column:1/-1}.apt-field span{display:flex;align-items:baseline;gap:4px}#adam-plus .apt-field input{width:100%;min-width:0;min-height:0;margin:0;padding:2px 0;border:0;background:transparent;color:#f3f5f4;font:800 16px Cairo,system-ui,sans-serif;box-shadow:none;text-align:start}.apt-field em{font-style:normal;color:#f3f5f4;font-weight:800;font-size:13px}.apt-field b{display:block;color:#f3f5f4;font-size:16px;padding:2px 0}.apt-plates{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.apt-plates div{background:#0f1213;border:1px solid #202527;border-radius:14px;padding:10px;text-align:center}.apt-plates b{display:block;font-size:21px}.apt-plates .hi b{color:#d9fe4e}.apt-plates span{font-size:11.5px;color:#8b9496}.apt-pace{margin-top:8px}.apt-races{margin-top:8px}.apt-races .ap-chrow img{width:38px;height:38px}.apt-murows .ap-chrow img{width:38px;height:38px}.apt-hint{font-size:11.5px;color:#8b9496;margin:12px 0 0;text-align:start}.apt-pane{margin:0}.apt-minor{margin-top:8px;justify-content:center}.apt-minor button{color:#8b9496}.apt-more{margin-top:12px}.apt-more summary{cursor:pointer;color:#d9fe4e;font-weight:800;font-size:13px;padding:8px 0}.apt-cv{width:100%;display:block;border-radius:12px;background:#0d1411;touch-action:none}.apt-vp{position:relative;margin:8px 0;border-radius:12px;overflow:hidden;background:#000}.apt-vp video{width:100%;height:auto;display:block}.apt-vp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.apt-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.apt-row>*{flex:0 0 auto}.apt-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}.apt-bar i{display:block;height:100%;border-radius:7px}.apt-mu{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.apt-pl{display:inline-block;margin:0 2px;border-radius:4px;vertical-align:bottom;background:var(--adam-green);width:14px}.apt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.apt-kpi div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 6px;text-align:center}.apt-kpi b{display:block;font-size:20px;font-weight:600}.apt-kpi small{color:#7d8995;font-size:11px}';
     document.head.appendChild(st);
   }
 
@@ -28,21 +28,26 @@ export function createTools(c) {
   const wireBack = (body) => { const b = $('#apt-back', body); if (b) b.addEventListener('click', () => { S.sec = 'menu'; c.draw(); }); };
   const lock = { w: null, on() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then((w) => { lock.w = w; }).catch(() => {}); } catch (e) { /* ignore */ } }, off() { try { if (lock.w) lock.w.release(); } catch (e) { /* ignore */ } lock.w = null; } };
 
+  /* رأس الشاشة المعتمد (عنوان وسطر وصورة) وإخفاء التبويبات */
+  const head = (title, subline, pic) => '<div class="ap-guide"><h2>' + esc(title) + '</h2>' + (subline ? '<p>' + esc(subline) + '</p>' : '') + (pic ? '<img class="apt-hero" src="assets/c/tool-' + pic + '.webp" alt="" aria-hidden="true">' : '') + '</div>';
+  const focus = (body) => { const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus'); };
+  const row = (attr, img, name, sub, side) => '<button type="button" class="ap-chrow" ' + attr + '><img src="assets/c/' + img + '.webp" alt="" aria-hidden="true" loading="lazy"><span><b>' + esc(name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (side ? '<i>' + esc(side) + '</i>' : '') + '</button>';
+
   /* ================================================================ menu */
   const TOOLS = [
-    ['plate', L('حاسبة الأطباق', 'Plate calculator'), L('عدد الأقراص على كل جانب من البار', 'which plates go on each side')],
-    ['lift', L('سجل الأوزان والأرقام القياسية', 'Lift log and PRs'), L('رقم قياسي، اقتراح الوزن القادم، مجموعات الأسبوع', 'PR alerts, next-weight hint, weekly sets')],
-    ['run', L('الجري والمشي والدراجة', 'Run, walk, cycle'), L('مسافة ووتيرة ومسار ونبض ومناطق', 'distance, pace, route, heart rate, zones')],
-    ['video', L('تحليل الفيديو', 'Video analysis'), L('بطيء، إطار بإطار، خطوط وزوايا، مقارنة', 'slow motion, frame step, lines, angles, compare')],
-    ['board', L('لوحة الملاعب', 'Court board'), L('اختر الملعب ووزّع اللاعبين والتمارين واشرح عليه', 'pick a court, place players and drills, explain on it')]
+    ['plate', L('حاسبة الأوزان', 'Plate calculator'), L('كم وزنًا على كل جانب', 'how much on each side')],
+    ['lift', L('سجل الأوزان', 'Lift log'), L('رقمك القياسي واقتراح الوزن', 'your record and the next weight')],
+    ['run', L('تتبّع الجري', 'Run tracking'), L('المسافة والسرعة لكل كيلو', 'distance and pace per km')],
+    ['video', L('تحليل الفيديو', 'Video analysis'), L('عرض بطيء وخطوط وزوايا', 'slow motion, lines and angles')],
+    ['board', L('لوحة التكتيك', 'Tactics board'), L('ارسم خطة على أي ملعب', 'draw a plan on any court')],
+    ['tests', L('اختبارات اللياقة', 'Fitness tests'), L('قِس مستواك وقارن نتائجك', 'measure your level and compare')]
   ];
   function viewMenu(body) {
-    let h = '<div class="ap-sec"><b>' + esc(L('أدوات المدرب واللاعب', 'Coach and athlete tools')) + '</b></div><div class="ap-grid2">';
-    const PICS = { plate: 'adam-images/ad-eq-plate.jpg', lift: 'adam-images/ad-eq-barbell.jpg', run: 'adam-images/ad-sp-marathon.jpg', video: 'adam-images/ad-cat-testing.jpg', board: 'assets/acct/coach.webp' };
-    TOOLS.forEach((t) => { h += '<button type="button" class="ap-card ap-pic" data-apt="' + t[0] + '">' + (PICS[t[0]] ? '<img src="' + PICS[t[0]] + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '') + '<span><b>' + esc(t[1]) + '</b><small class="mu">' + esc(t[2]) + '</small></span></button>'; });
-    h += '</div><div class="ap-note">' + esc(L('كل الأدوات تعمل على جهازك، ولا يُرسل الفيديو إلى أي مكان.', 'All tools run on your device. Videos are never uploaded.')) + '</div>';
-    body.innerHTML = h;
-    $$('[data-apt]', body).forEach((b) => b.addEventListener('click', () => { S.sec = b.dataset.apt; c.draw(); }));
+    let h = head(L('أدوات المدرب واللاعب', 'Coach and athlete tools'));
+    h += '<div class="ap-chrows">' + TOOLS.map((t) => row('data-apt="' + t[0] + '"', 'tool-t-' + t[0], t[1], t[2])).join('') + '</div>';
+    h += '<div class="ap-note">' + esc(L('كل الأدوات تعمل على جهازك، ولا يُرسل الفيديو إلى أي مكان.', 'All tools run on your device. Videos are never uploaded.')) + '</div>';
+    body.innerHTML = h; focus(body);
+    $$('[data-apt]', body).forEach((b) => b.addEventListener('click', () => { if (b.dataset.apt === 'tests') { if (window.ADAM_PLUS) window.ADAM_PLUS.open('tests'); return; } S.sec = b.dataset.apt; c.draw(); }));
   }
 
   /* ================================================================ plate calculator */
@@ -55,25 +60,27 @@ export function createTools(c) {
     PLATES[unit].forEach((p) => { let n = 0; while (left + 1e-9 >= p) { left = Math.round((left - p) * 1000) / 1000; n++; } if (n) out.push([p, n]); });
     return { side: side, plates: out, left: Math.round(left * 1000) / 1000 };
   }
+  const PNAME = { 25: ['أحمر', 'red'], 20: ['أزرق', 'blue'], 15: ['أصفر', 'yellow'], 10: ['أخضر', 'green'], 5: ['أبيض', 'white'], 2.5: ['رمادي', 'grey'], 1.25: ['رمادي غامق', 'dark grey'], 45: ['أحمر', 'red'], 35: ['أصفر', 'yellow'] };
   function viewPlate(body) {
+    css();
     const st = S.plate = S.plate || { unit: 'kg', bar: 20, target: '' };
-    let h = back() + '<div class="ap-sec"><b>' + esc(L('حاسبة الأطباق', 'Plate calculator')) + '</b></div><div class="ap-card">';
-    h += '<div class="ap-chips">' + ['kg', 'lb'].map((u) => '<button type="button" class="' + (st.unit === u ? 'on' : '') + '" data-pu="' + u + '">' + u + '</button>').join('') + '</div>';
-    h += '<div class="ap-chips">' + BARS[st.unit].map((b) => '<button type="button" class="' + (st.bar === b ? 'on' : '') + '" data-pb="' + b + '">' + esc(L('بار ', 'Bar ')) + b + '</button>').join('') + '</div>';
-    h += '<label>' + esc(L('الوزن المطلوب بالكامل', 'Total target weight')) + ' (' + st.unit + ')<input id="apt-pt" type="number" inputmode="decimal" min="0" step="0.5" value="' + esc(st.target) + '"></label><div id="apt-pr"></div></div>';
-    body.innerHTML = h; wireBack(body);
+    const u = st.unit === 'kg' ? L('كجم', 'kg') : 'lb';
+    let h = back() + head(L('حاسبة الأوزان', 'Plate calculator'), L('كم وزنًا على كل جانب من البار.', 'How much goes on each side of the bar.'), 'plate');
+    h += '<div class="abd-chips apt-chips">' + BARS[st.unit].map((b) => '<button type="button" class="' + (st.bar === b ? 'on' : '') + '" data-pb="' + b + '">' + esc(L('بار ', 'Bar ')) + b + '</button>').join('') + '<button type="button" data-pu="' + (st.unit === 'kg' ? 'lb' : 'kg') + '">' + (st.unit === 'kg' ? 'lb' : L('كجم', 'kg')) + '</button></div>';
+    h += '<div class="apt-fields two"><label class="apt-field">' + esc(L('الوزن المطلوب', 'Target weight')) + '<span><input id="apt-pt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="140" value="' + esc(st.target) + '"><em>' + esc(u) + '</em></span></label><div class="apt-field">' + esc(L('على كل جانب', 'Each side')) + '<span><b id="apt-side">—</b></span></div></div><div id="apt-pr"></div>';
+    body.innerHTML = h; wireBack(body); focus(body);
     $$('[data-pu]', body).forEach((b) => b.addEventListener('click', () => { st.unit = b.dataset.pu; st.bar = BARS[st.unit][0]; c.draw(); }));
     $$('[data-pb]', body).forEach((b) => b.addEventListener('click', () => { st.bar = Number(b.dataset.pb); c.draw(); }));
     const inp = $('#apt-pt', body);
     const paint = () => {
-      st.target = inp.value; const t = num(inp.value); const o = $('#apt-pr', body);
+      st.target = inp.value; const t = num(inp.value); const o = $('#apt-pr', body), side = $('#apt-side', body);
+      side.textContent = '—';
       if (!(t > 0)) { o.innerHTML = ''; return; }
       if (t < st.bar) { o.innerHTML = '<div class="ap-note">' + esc(L('الوزن أقل من وزن البار.', 'Target is lighter than the bar.')) + '</div>'; return; }
       const r = plateCalc(t, st.bar, st.unit);
-      let x = '<p class="ap-p"><b>' + esc(L('على كل جانب: ', 'Each side: ')) + '</b>' + r.side + ' ' + st.unit + '</p><div style="text-align:center;margin:8px 0;direction:ltr">';
-      r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) x += '<span class="apt-pl" style="height:' + Math.round(24 + pn[0] * (st.unit === 'kg' ? 2.2 : 1)) + 'px;background:' + (PCOL[pn[0]] || 'var(--adam-green)') + '"></span>'; });
-      x += '</div><p class="ap-p">' + r.plates.map((pn) => pn[1] + ' × ' + pn[0]).join(' + ') + '</p>';
-      if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + st.unit) + '</div>';
+      side.textContent = r.side + ' ' + u;
+      let x = '<div class="apt-plates">' + r.plates.map((pn, i) => '<div' + (i ? '' : ' class="hi"') + '><b><bdi dir="ltr">' + pn[1] + ' × ' + pn[0] + '</bdi></b><span>' + esc(L(PNAME[pn[0]][0], PNAME[pn[0]][1])) + '</span></div>').join('') + '</div>';
+      if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + u) + '</div>';
       o.innerHTML = x;
     };
     inp.addEventListener('input', paint); paint();
@@ -106,13 +113,12 @@ export function createTools(c) {
     p.lrange = p.lrange || {};
     const exs = Array.from(new Set(lifts().map((x) => x.ex)));
     const rng = (p.lrange[st.ex] && p.lrange[st.ex].r) || [8, 12], inc = (p.lrange[st.ex] && p.lrange[st.ex].inc) || 2.5;
-    let h = back() + '<div class="ap-sec"><b>' + esc(L('سجل الأوزان', 'Lift log')) + '</b></div><div class="ap-card">';
-    h += '<label>' + esc(L('التمرين', 'Exercise')) + '<input id="apt-lx" type="text" maxlength="40" list="apt-lxl" value="' + esc(st.ex) + '"></label><datalist id="apt-lxl">' + exs.map((x) => '<option value="' + esc(x) + '">').join('') + '</datalist>';
-    h += '<div class="ap-chips">' + MUSCLES.map((m) => '<button type="button" class="' + (st.mu === m[0] ? 'on' : '') + '" data-lm="' + m[0] + '">' + esc(L(m[1], m[2])) + '</button>').join('') + '</div>';
-    h += '<div class="ap-three"><label>' + esc(L('الوزن (كجم)', 'Weight (kg)')) + '<input id="apt-lw" type="number" inputmode="decimal" min="0" step="0.5"></label><label>' + esc(L('المجموعات', 'Sets')) + '<input id="apt-ls" type="number" inputmode="numeric" min="1" max="20" value="3"></label><label>' + esc(L('أقل تكرارات', 'Lowest reps')) + '<input id="apt-lr" type="number" inputmode="numeric" min="1" max="100"></label></div>';
-    h += '<div class="ap-chips">' + RANGES.map((r) => '<button type="button" class="' + (r[0] === rng[0] ? 'on' : '') + '" data-lrg="' + r[0] + '">' + r[0] + '-' + r[1] + '</button>').join('') + '<span class="mu" style="align-self:center">' + esc(L('نطاق التكرارات', 'rep range')) + '</span></div>';
-    h += '<div class="ap-chips">' + [1.25, 2.5, 5].map((v) => '<button type="button" class="' + (v === inc ? 'on' : '') + '" data-linc="' + v + '">+' + v + '</button>').join('') + '<span class="mu" style="align-self:center">' + esc(L('زيادة الوزن (كجم)', 'weight step (kg)')) + '</span></div>';
-    h += '<div class="ap-actions"><button type="button" class="ap-btn" id="apt-ladd">' + esc(L('سجّل', 'Log')) + '</button></div><div id="apt-lmsg"></div></div>';
+    css();
+    const MUPIC = { chest: 'chest', shoulders: 'chest', triceps: 'chest', biceps: 'back', back: 'back', core: 'back', quads: 'quads', hams: 'quads', glutes: 'quads', calves: 'quads' };
+    let h = back() + head(L('سجل الأوزان', 'Lift log'), L('رقمك القياسي واقتراح الوزن القادم.', 'Your record and the next weight.'), 'lift');
+    h += '<div class="abd-chips apt-chips">' + MUSCLES.map((m) => '<button type="button" class="' + (st.mu === m[0] ? 'on' : '') + '" data-lm="' + m[0] + '">' + esc(L(m[1], m[2])) + '</button>').join('') + '</div>';
+    h += '<div class="apt-fields"><label class="apt-field wide">' + esc(L('التمرين', 'Exercise')) + '<span><input id="apt-lx" type="text" maxlength="40" list="apt-lxl" placeholder="' + esc(L('بنش برس', 'Bench press')) + '" value="' + esc(st.ex) + '"></span></label><datalist id="apt-lxl">' + exs.map((x) => '<option value="' + esc(x) + '">').join('') + '</datalist>';
+    h += '<label class="apt-field">' + esc(L('الوزن كجم', 'Weight kg')) + '<span><input id="apt-lw" type="number" inputmode="decimal" min="0" step="0.5"></span></label><label class="apt-field">' + esc(L('المجموعات', 'Sets')) + '<span><input id="apt-ls" type="number" inputmode="numeric" min="1" max="20" value="3"></span></label><label class="apt-field">' + esc(L('التكرارات', 'Reps')) + '<span><input id="apt-lr" type="number" inputmode="numeric" min="1" max="100"></span></label></div><div id="apt-lmsg"></div>';
     if (st.ex) {
       const adv = liftAdvice(st.ex, rng, inc);
       if (adv) h += '<div class="ap-note"><b>' + esc(L('اقتراح الجلسة القادمة: ', 'Next session: ')) + '</b>' + esc(adv.txt) + '</div>';
@@ -120,13 +126,18 @@ export function createTools(c) {
       if (best) h += '<p class="ap-p mu">' + esc(L('أفضل 1RM تقديري: ', 'Best estimated 1RM: ') + r1(best) + ' kg') + '</p>';
     }
     const ws = weeklySets();
-    h += '<div class="ap-sec"><b>' + esc(L('مجموعات آخر 7 أيام لكل عضلة', 'Sets per muscle, last 7 days')) + '</b></div><div class="ap-card">';
+    const done = MUSCLES.filter((m) => ws[m[0]] > 0);
+    h += '<b class="bc-h">' + esc(L('مجموعات آخر 7 أيام', 'Sets in the last 7 days')) + '</b>';
+    h += done.length ? '<div class="ap-chrows apt-murows">' + done.map((m) => row('data-lm="' + m[0] + '"', 'tool-mu-' + MUPIC[m[0]], L(m[1], m[2]), '', String(ws[m[0]]))).join('') + '</div>' : '<p class="ap-p mu">' + esc(L('لا توجد مجموعات مسجلة بعد.', 'Nothing logged yet.')) + '</p>';
+    h += '<div class="ap-actions ap-chgo"><button type="button" class="ap-btn" id="apt-ladd">' + esc(L('سجّل', 'Log')) + '</button></div>';
+    h += '<details class="apt-more"><summary>' + esc(L('النطاق والزيادة وكل العضلات', 'Rep range, step and all muscles')) + '</summary>';
+    h += '<div class="ap-chips">' + RANGES.map((r) => '<button type="button" class="' + (r[0] === rng[0] ? 'on' : '') + '" data-lrg="' + r[0] + '">' + r[0] + '-' + r[1] + '</button>').join('') + '<span class="mu" style="align-self:center">' + esc(L('نطاق التكرارات', 'rep range')) + '</span></div>';
+    h += '<div class="ap-chips">' + [1.25, 2.5, 5].map((v) => '<button type="button" class="' + (v === inc ? 'on' : '') + '" data-linc="' + v + '">+' + v + '</button>').join('') + '<span class="mu" style="align-self:center">' + esc(L('زيادة الوزن (كجم)', 'weight step (kg)')) + '</span></div><div class="ap-card">';
     MUSCLES.forEach((m) => { const n = ws[m[0]]; const col = n === 0 ? 'rgba(255,255,255,.18)' : n < 10 ? '#f5c542' : n <= 20 ? 'var(--adam-green)' : '#e5484d'; h += '<div class="apt-mu"><span>' + esc(L(m[1], m[2])) + '</span><div class="apt-bar"><i style="width:' + Math.min(100, n / 20 * 100) + '%;background:' + col + '"></i></div><b>' + n + '</b></div>'; });
-    h += '<div class="ap-note">' + esc(L('الأخضر = من 10 إلى 20 مجموعة في الأسبوع، وهو النطاق الشائع للتضخم. هذه ليست قاعدة ثابتة، والمهم أن تناسب مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div>';
+    h += '<div class="ap-note">' + esc(L('الأخضر = من 10 إلى 20 مجموعة في الأسبوع، وهو النطاق الشائع للتضخم. هذه ليست قاعدة ثابتة، والمهم أن تناسب مستواك وتعافيك.', 'Green = 10-20 sets a week, the common hypertrophy range. Not a fixed rule; match it to your level and recovery.')) + '</div></div></details>';
     const rec = lifts().slice(0, 6);
-    if (!rec.length) h = '<div class="ap-art" data-art="barbell"></div>' + h;
     if (rec.length) h += '<div class="ap-sec"><b>' + esc(L('آخر التسجيلات', 'Recent entries')) + '</b></div><div class="ap-card">' + rec.map((x, i) => '<div class="ap-food"><span>' + esc(x.ex) + ' <small class="mu">' + esc(x.d) + '</small></span><em>' + x.w + ' kg × ' + x.s + ' × ' + x.r + '</em><button type="button" class="ap-x" data-ldel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>').join('') + '</div>';
-    body.innerHTML = h; wireBack(body);
+    body.innerHTML = h; wireBack(body); focus(body);
     const inp = $('#apt-lx', body);
     inp.addEventListener('change', () => { st.ex = inp.value.trim().slice(0, 40); const last = lifts().find((x) => x.ex === st.ex); if (last) st.mu = last.mu; c.draw(); });
     $$('[data-lm]', body).forEach((b) => b.addEventListener('click', () => { st.ex = inp.value.trim().slice(0, 40); st.mu = b.dataset.lm; c.draw(); }));
@@ -309,14 +320,18 @@ export function createTools(c) {
       return;
     }
     let h = back();
+    if (R.st === 'idle') h += head(L('تتبّع الجري GPS', 'GPS run tracking'), L('اترك الصفحة مفتوحة أثناء الجري.', 'Keep this page open while you run.'), 'run');
     if (R.err) h += '<div class="ap-note" style="color:#e5484d">' + esc(R.err) + '</div>';
+    const calc = '<div class="apt-fields"><label class="apt-field">' + esc(L('المسافة كم', 'Distance km')) + '<span><input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></span></label><label class="apt-field">' + esc(L('الدقائق', 'Minutes')) + '<span><input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></span></label><label class="apt-field">' + esc(L('الثواني', 'Seconds')) + '<span><input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></span></label></div><div id="apt-po"></div>';
     if (R.st === 'idle') {
       const w = watch();
-      h += '<div class="ap-sec"><b>' + esc(L('ابدأ نشاطًا', 'Start an activity')) + '</b></div><div class="wr-acts">';
       const card = (attr, img, name, sub) => '<button type="button" class="wr-act" ' + attr + '><img src="adam-images/' + img + '" alt="" loading="lazy"><span><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span></button>';
       const sb = document.getElementById('start-session-btn');
+      h += calc;
+      h += '<div class="ap-actions ap-chgo"><button type="button" class="ap-btn" data-act="run">' + esc(L('ابدأ الجري', 'Start running')) + '</button></div>';
+      h += '<b class="bc-h">' + esc(L('أنشطة أخرى', 'Other activities')) + '</b><div class="wr-acts">';
       if (sb && !sb.classList.contains('hidden')) h += card('data-strength', 'ad-sp-powerlifting.jpg', L('تمرين القوة', 'Strength'), L('نبض · مناطق · راحة حسب القلب · نقاط', 'heart rate · zones · heart-led rest · points'));
-      Object.keys(ACTS).forEach((k) => { const a = ACTS[k]; h += card('data-act="' + k + '"', a.img, L(a.ar, a.en), L(a.subAr, a.subEn)); });
+      Object.keys(ACTS).filter((k) => k !== 'run').forEach((k) => { const a = ACTS[k]; h += card('data-act="' + k + '"', a.img, L(a.ar, a.en), L(a.subAr, a.subEn)); });
       h += '</div>';
       h += '<div class="ap-sec"><b>' + esc(L('كل الرياضات', 'All sports')) + '</b></div><div class="ap-card wr-all"><input type="search" class="wr-find" id="apt-find" placeholder="' + esc(L('ابحث عن رياضتك', 'Search your sport')) + '" value="' + esc(R.find) + '">';
       const chip = (x) => '<button type="button" data-act="' + kindOf(x.id) + '" data-name="' + esc((x.ar + ' ' + x.en).toLowerCase()) + '">' + esc(L(x.ar, x.en)) + '</button>';
@@ -333,13 +348,13 @@ export function createTools(c) {
     } else {
       const a = actOf(R.kind);
       h += '<div class="ap-sec"><b>' + esc(L(a.ar, a.en)) + '</b></div><div id="apt-live"></div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-rp">' + esc(R.st === 'run' ? L('إيقاف مؤقت', 'Pause') : L('استئناف', 'Resume')) + '</button><button type="button" class="ap-btn" id="apt-rf">' + esc(L('إنهاء وحفظ', 'Finish and save')) + '</button></div>';
+      h += '<div class="ap-sec"><b>' + esc(L('حاسبة الوتيرة والسباق', 'Pace and race calculator')) + '</b></div>' + calc;
     }
-    h += '<div class="ap-sec"><b>' + esc(L('حاسبة الوتيرة والسباق', 'Pace and race calculator')) + '</b></div><div class="ap-card"><div class="ap-three"><label>' + esc(L('المسافة (كم)', 'Distance (km)')) + '<input id="apt-pd" type="number" inputmode="decimal" step="0.01" min="0" value="5"></label><label>' + esc(L('دقائق', 'Minutes')) + '<input id="apt-pm" type="number" inputmode="numeric" min="0" value="25"></label><label>' + esc(L('ثوانٍ', 'Seconds')) + '<input id="apt-ps" type="number" inputmode="numeric" min="0" max="59" value="0"></label></div><div id="apt-po"></div></div>';
     if (p.runs.length) {
       h += '<div class="ap-sec"><b>' + esc(L('أنشطتي', 'My activities')) + '</b></div>';
       p.runs.slice(0, 8).forEach((x, i) => { h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L(actOf(x.k).ar, actOf(x.k).en) + ' · ' + x.d) + '</b><span class="mu">' + (actOf(x.k || 'run').gps ? x.km + ' km · ' : '') + mmss(x.sec) + '</span><button type="button" class="ap-btn small ghost" data-rsum="' + i + '">' + esc(L('الملخص', 'Summary')) + '</button><button type="button" class="ap-x" data-rdel="' + i + '" aria-label="' + esc(L('امسح', 'Delete')) + '"></button></div>' + (x.rt ? routeSvg(x.rt, 320, 160) : '') + '</div>'; });
     }
-    body.innerHTML = h; wireBack(body);
+    body.innerHTML = h; wireBack(body); if (R.st === 'idle') focus(body);
     $$('[data-act]', body).forEach((b) => b.addEventListener('click', () => { R.kind = b.dataset.act; runStart(); toTop(); }));
     $$('[data-rsum]', body).forEach((b) => b.addEventListener('click', () => { R.done = p.runs[Number(b.dataset.rsum)]; c.draw(); }));
     const st = $('[data-strength]', body); if (st) st.addEventListener('click', () => { const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); document.getElementById('start-session-btn').click(); });
@@ -352,8 +367,10 @@ export function createTools(c) {
     const pc = () => {
       const d = num($('#apt-pd', body).value), t = num($('#apt-pm', body).value) * 60 + (num($('#apt-ps', body).value) || 0), o = $('#apt-po', body);
       if (!(d > 0 && t > 0)) { o.innerHTML = ''; return; }
-      let x = '<div class="apt-kpi"><div><b>' + pstr(t / d) + '</b><small>' + esc(L('وتيرة /كم', 'pace /km')) + '</small></div><div><b>' + r1(d / (t / 3600)) + '</b><small>km/h</small></div><div><b>' + pstr(t / d * 1.609344) + '</b><small>' + esc(L('وتيرة /ميل', 'pace /mile')) + '</small></div></div>';
-      x += '<div class="ap-card" style="margin:0">' + RACES.map((rc) => { const tt = t * Math.pow(rc[0] / d, 1.06); return '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(tt) + '</em></div>'; }).join('') + '</div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي ركضتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div>';
+      let x = '<div class="ap-gstats apt-pace"><div><b class="hi">' + pstr(t / d) + '</b><span>' + esc(L('سرعة الكيلو', 'per km')) + '</span></div><div><b>' + (d / (t / 3600)).toFixed(1) + '</b><span>' + esc(L('كم/س', 'km/h')) + '</span></div><div><b>' + mmss(t) + '</b><span>' + esc(L('الزمن', 'Time')) + '</span></div></div>';
+      const raceTime = (km) => t * Math.pow(km / d, 1.06);
+      x += '<div class="ap-chrows apt-races">' + [[10, L('10 كم', '10K')], [21.0975, L('نصف ماراثون', 'Half marathon')]].map((rc) => '<div class="ap-chrow"><img src="assets/c/tool-race.webp" alt="" aria-hidden="true"><span><b>' + esc(rc[1]) + '</b></span><i><bdi dir="ltr">' + mmss(raceTime(rc[0])) + '</bdi></i></div>').join('') + '</div>';
+      x += '<details class="apt-more"><summary>' + esc(L('كل التوقعات', 'All predictions')) + '</summary><div class="ap-card" style="margin:0">' + RACES.map((rc) => '<div class="ap-food"><span>' + rc[1] + '</span><em>' + mmss(raceTime(rc[0])) + '</em></div>').join('') + '<div class="ap-food"><span>' + esc(L('وتيرة /ميل', 'pace /mile')) + '</span><em>' + pstr(t / d * 1.609344) + '</em></div></div><div class="ap-note">' + esc(L('التوقعات تقدير بمعادلة Riegel، وتفترض تدريبًا كافيًا للمسافة. وكلما زادت المسافة عن التي ركضتها قلّت الدقة.', 'Predictions use the Riegel formula and assume enough training for the distance. Accuracy drops the further the target distance is from your input.')) + '</div></details>';
       o.innerHTML = x;
     };
     ['#apt-pd', '#apt-pm', '#apt-ps'].forEach((s) => $(s, body).addEventListener('input', pc)); pc();
@@ -392,23 +409,29 @@ export function createTools(c) {
   function viewVideo(body) {
     css();
     if (!V.panes.length) V.panes = [{ id: 0, shapes: [] }];
-    let h = back() + '<div class="ap-sec"><b>' + esc(L('تحليل الفيديو', 'Video analysis')) + '</b></div><div class="ap-note">' + esc(L('اختر فيديو من جهازك. يُفتح هنا فقط ولا يُرفع.', 'Pick a video from your device. It opens here only and is never uploaded.')) + '</div>';
-    h += '<div class="ap-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية (3 نقط)', 'Angle (3 points)')]].map((t) => '<button type="button" class="' + (V.tool === t[0] ? 'on' : '') + '" data-vt="' + t[0] + '">' + esc(t[1]) + '</button>').join('') + '</div>';
-    h += '<div class="ap-chips">' + [24, 30, 60].map((f) => '<button type="button" class="' + (V.fps === f ? 'on' : '') + '" data-vf="' + f + '">' + f + ' fps</button>').join('') + '<button type="button" class="' + (V.pin ? 'on' : '') + '" id="apt-vpin">' + esc(L('الرسم على هذه اللقطة فقط', 'Draw on this frame only')) + '</button></div>';
-    h += '<div class="ap-note">' + esc(L('fps يعني عدد الصور في الثانية داخل الفيديو. اختر الرقم الذي صُوّر به الفيديو (غالبًا 30، أو 60 للتصوير الرياضي) ليتحرك «إطار» صورة واحدة بالضبط.', 'fps is how many pictures the video has per second. Choose what it was filmed at (usually 30, or 60 for sports mode) so “frame” moves exactly one picture.')) + '</div>';
+    const loadedAny = V.panes.some((pn) => pn.url);
+    const chip = (on, attr, label) => '<button type="button" class="' + (on ? 'on' : '') + '" ' + attr + '>' + label + '</button>';
+    let h = back() + head(L('تحليل الفيديو', 'Video analysis'), L('الفيديو يبقى على جهازك ولا يُرفع.', 'The video stays on your device and is never uploaded.'));
     h += '<div id="apt-vpanes"></div>';
-    h += '<div class="ap-card"><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/أوقف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><div class="ap-chips">' + [0.1, 0.25, 0.5, 1].map((s) => '<button type="button" data-vs="' + s + '">' + s + '×</button>').join('') + '</div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
-    h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو آخر للمقارنة', '+ Add second video to compare') : L('احذف الفيديو الثاني', 'Remove second video')) + '</button><button type="button" class="ap-btn ghost" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button></div>';
-    body.innerHTML = h; wireBack(body);
+    h += '<div class="abd-chips apt-chips">' + [['none', L('تشغيل', 'Play')], ['line', L('خط', 'Line')], ['angle', L('زاوية', 'Angle')]].map((t) => chip(V.tool === t[0], 'data-vt="' + t[0] + '"', esc(t[1]))).join('') + '</div>';
+    h += '<p class="apt-hint">' + esc(L('سرعة التصوير: كلما زاد عدد الصور في الثانية (fps) ظهرت الحركة السريعة أوضح.', 'Filming speed: the more frames per second (fps), the clearer fast movement is.')) + '</p>';
+    h += '<div class="abd-chips apt-chips">' + [24, 30, 60].map((f) => chip(V.fps === f, 'data-vf="' + f + '"', '<bdi dir="ltr">' + f + ' fps</bdi>')).join('') + chip(V.pin, 'id="apt-vpin"', esc(L('الرسم على هذه اللقطة فقط', 'Draw on this frame only'))) + '</div>';
+    h += '<p class="apt-hint">' + esc(L('سرعة العرض: 0.25× بطيء جدًا، و1× السرعة العادية.', 'Playback speed: 0.25× very slow, 1× normal.')) + '</p>';
+    h += '<div class="abd-chips apt-chips">' + [0.25, 0.5, 1].map((v) => chip((V.rate || 1) === v, 'data-vs="' + v + '"', '<bdi dir="ltr">' + v + '×</bdi>')).join('') + '</div>';
+    h += '<div class="ap-card"' + (loadedAny ? '' : ' hidden') + '><div class="apt-row"><button type="button" class="ap-btn small" id="apt-vplay">' + esc(L('شغّل/أوقف الكل', 'Play/pause all')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vb">−' + esc(L(' إطار', ' frame')) + '</button><button type="button" class="ap-btn small ghost" id="apt-vf">+' + esc(L(' إطار', ' frame')) + '</button></div><input type="range" id="apt-vr" min="0" max="1000" value="0" aria-label="seek"></div>';
+    h += '<div class="ap-actions ap-chgo"><button type="button" class="ap-btn" id="apt-vsnap">' + esc(L('حفظ لقطة', 'Save snapshot')) + '</button><button type="button" class="ap-btn ghost" id="apt-vpick">' + esc(L('اختر فيديو', 'Choose video')) + '</button></div>';
+    h += '<div class="abd-chips apt-chips apt-minor"><button type="button" id="apt-vadd">' + esc(V.panes.length < 2 ? L('+ فيديو آخر للمقارنة', '+ Add second video to compare') : L('احذف الفيديو الثاني', 'Remove second video')) + '</button><button type="button" id="apt-vclr">' + esc(L('امسح الرسم', 'Clear drawings')) + '</button></div>';
+    body.innerHTML = h; wireBack(body); focus(body);
     const box = $('#apt-vpanes', body);
     V.panes.forEach((pn, idx) => {
       const wrap = document.createElement('div');
-      wrap.innerHTML = '<div class="ap-card" style="padding:8px"><div class="ap-row"><b>' + (V.panes.length > 1 ? (idx ? 'B' : 'A') : '') + '</b><label class="ap-btn small ghost" style="margin:0">' + esc(L('اختر فيديو', 'Choose video')) + '<input type="file" accept="video/*" hidden></label></div><div class="apt-vp"' + (pn.url ? '' : ' style="min-height:120px"') + '></div></div>';
+      const two = V.panes.length > 1;
+      wrap.innerHTML = '<div class="apt-pane">' + (two ? '<div class="ap-row"><b>' + (idx ? 'B' : 'A') + '</b><label class="ap-btn small ghost" style="margin:0">' + esc(L('اختر فيديو', 'Choose video')) + '<input type="file" accept="video/*" hidden></label></div>' : '<input type="file" accept="video/*" hidden>') + (pn.url ? '<div class="apt-vp"></div>' : '<img class="apt-hero apt-vpic" src="assets/c/tool-video.webp" alt="" aria-hidden="true"><div class="apt-vp" hidden></div>') + '</div>';
       box.appendChild(wrap);
       const vp = $('.apt-vp', wrap), fi = $('input', wrap);
       if (pn.url) {
         const v = document.createElement('video'); v.src = pn.url; v.playsInline = true; v.muted = true; v.preload = 'auto'; v.setAttribute('playsinline', '');
-        const cv = document.createElement('canvas'); vp.appendChild(v); vp.appendChild(cv); pn.v = v; pn.cv = cv;
+        const cv = document.createElement('canvas'); vp.appendChild(v); vp.appendChild(cv); pn.v = v; pn.cv = cv; v.playbackRate = V.rate || 1;
         if (pn.time) v.addEventListener('loadedmetadata', () => { v.currentTime = pn.time; }, { once: true });
         ['timeupdate', 'seeked', 'loadedmetadata', 'play', 'pause'].forEach((ev) => v.addEventListener(ev, () => { pn.time = v.currentTime; paneDraw(pn); const r = $('#apt-vr'); if (r && idx === 0 && v.duration) r.value = Math.round(v.currentTime / v.duration * 1000); }));
         try { new ResizeObserver(() => paneDraw(pn)).observe(vp); } catch (e) { /* ignore */ }
@@ -432,7 +455,8 @@ export function createTools(c) {
     $('#apt-vplay', body).addEventListener('click', () => { const anyPlaying = V.panes.some((pn) => pn.v && !pn.v.paused); all((pn) => { if (anyPlaying) pn.v.pause(); else pn.v.play().catch(() => {}); }); });
     $('#apt-vb', body).addEventListener('click', () => all((pn) => paneStep(pn, -1)));
     $('#apt-vf', body).addEventListener('click', () => all((pn) => paneStep(pn, 1)));
-    $$('[data-vs]', body).forEach((b) => b.addEventListener('click', () => all((pn) => { pn.v.playbackRate = Number(b.dataset.vs); })));
+    $$('[data-vs]', body).forEach((b) => b.addEventListener('click', () => { V.rate = Number(b.dataset.vs); $$('[data-vs]', body).forEach((x) => x.classList.toggle('on', x === b)); all((pn) => { pn.v.playbackRate = V.rate; }); }));
+    $('#apt-vpick', body).addEventListener('click', () => { const fi = $('#apt-vpanes input[type=file]', body); if (fi) fi.click(); });
     $('#apt-vr', body).addEventListener('input', (e) => all((pn) => { if (pn.v.duration) { pn.v.pause(); pn.v.currentTime = Number(e.target.value) / 1000 * pn.v.duration; } }));
     $('#apt-vadd', body).addEventListener('click', () => { if (V.panes.length < 2) V.panes.push({ id: 1, shapes: [] }); else { const x = V.panes.pop(); if (x.url) { try { URL.revokeObjectURL(x.url); } catch (e) { /* ignore */ } } } c.draw(); });
     $('#apt-vclr', body).addEventListener('click', () => { V.panes.forEach((pn) => { pn.shapes = []; pn.draft = null; paneDraw(pn); }); });
