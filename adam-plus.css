@@ -470,3 +470,21 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-circhero div { position: absolute; inset-inline-start: 14px; bottom: 10px; text-align: start; text-shadow: 0 1px 6px #000; }
 .ap-circhero b { display: block; font-size: 19px; font-weight: 800; }
 .ap-circhero small { display: block; font-size: 11.5px; color: #cfd6d3; }
+
+/* ===== المكتبة (71، 72) والبرامج (73) ===== */
+.ap-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 0 0 10px; }
+.ap-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-tile img { width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 12px; border: 2px solid transparent; }
+.ap-tile span { font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+.ap-tile.on img { border-color: #d9fe4e; }
+.ap-tile.on span { color: #d9fe4e; }
+.ap-morecats { margin-bottom: 10px; }
+.ap-exgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ap-exgrid button { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; min-height: 0; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: #f3f5f4; font-family: inherit; }
+.ap-exgrid img, .ap-exgrid .ap-noimg { display: block; width: 100%; aspect-ratio: 1.28; object-fit: cover; border-radius: 12px; background: #0f1213; }
+.ap-exgrid span { font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+.ap-exgrid .ap-empty { grid-column: 1 / -1; }
+.ap-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.ap-groups .ap-tile img { aspect-ratio: 1.67; border-radius: 13px; }
+.ap-groups .ap-tile span { font-size: 13px; font-weight: 800; }
+#adam-plus .ap-focus #ap-tback, #adam-plus.ap-focus #ap-tback { display: none; }
