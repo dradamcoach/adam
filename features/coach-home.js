@@ -51,6 +51,43 @@ openAdminPanelBtn = document.getElementById('open-admin-panel-btn');
  */
 export var CLIENTS_PAGE = 12;
 
+/* متوقف: ما فتحش التطبيق من أكتر من أسبوع (والحساب نفسه أقدم من أسبوع) */
+export function clientStopped(c) {
+  const d = ccDaysSince(c.lastActiveAt);
+  if (d >= 0) return d > 7;
+  return ccDaysSince(c.createdAt) > 7;
+}
+
+/* «عملائي» (التصميم المعتمد 286): تبويب العملاء يعرض القائمة وحدها */
+function paintClientsView() {
+  const screen = document.getElementById('clients-screen');
+  if (!screen) return;
+  const only = screen.classList.contains('cl-only');
+  let sub = document.getElementById('clients-sub');
+  if (!sub) {
+    sub = document.createElement('p');
+    sub.id = 'clients-sub';
+    screen.querySelector('h2').after(sub);
+  }
+  let invite = document.getElementById('clients-invite');
+  if (!invite) {
+    invite = document.createElement('button');
+    invite.type = 'button';
+    invite.id = 'clients-invite';
+    invite.addEventListener('click', function () {
+      screen.classList.toggle('cl-inv');
+      const card = document.getElementById('team-invite-card');
+      if (card && screen.classList.contains('cl-inv')) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    clientsList.after(invite);
+  }
+  const all = getClientsAll();
+  sub.textContent = only ? fill('cl_sub', { n: all.length, r: all.filter(function (c) { return c.injury > 0; }).length }) : '';
+  invite.textContent = t('cl_invite');
+  const card = document.getElementById('team-invite-card');
+  invite.classList.toggle('hidden', !card || card.classList.contains('hidden'));
+}
+
 function clientsFiltered() {
   const q = clientsSearch ? clientsSearch.value.trim().toLowerCase() : '';
   const newCut = dateStamp(new Date(Date.now() - 14 * 86400000));
@@ -58,6 +95,7 @@ function clientsFiltered() {
     if (q && String(c.name).toLowerCase().indexOf(q) === -1 && c.email.indexOf(q) === -1) return false;
     if (getClientsFilter() === 'injury') return c.injury > 0;
     if (getClientsFilter() === 'new') return c.createdAt && c.createdAt.slice(0, 10) >= newCut;
+    if (getClientsFilter() === 'stopped') return clientStopped(c);
     if (getClientsFilter().indexOf('sport:') === 0) return c.sport === getClientsFilter().slice(6);
     return true;
   });
@@ -67,8 +105,9 @@ export function paintClientsList() {
   clientsList.innerHTML = '';
   const list = clientsFiltered();
   list.slice(0, getClientsShown()).forEach(function (c) {
-    showClientRow(c.email, c.name, c.sport, c.injury, c.photo, c.lastActiveAt);
+    showClientRow(c.email, c.name, c.sport, c.injury, c.photo, c.lastActiveAt, c.gender);
   });
+  paintClientsView();
   const more = document.getElementById('clients-more');
   const left = list.length - Math.min(getClientsShown(), list.length);
   if (more) {
@@ -353,16 +392,26 @@ function ccAgo(n) {
   return sqL('منذ ' + n + ' يومًا', n + ' days ago');
 }
 
+/* الإجراء يمين الصف: رد على بلاغ، مراسلة المتوقف، أو ممتاز لمن تمرّن اليوم أو أمس */
+function ccPaintAct(el, days) {
+  const li = el.closest('li');
+  const act = li && li.querySelector('.cc-act');
+  if (!act) return;
+  if (li.classList.contains('cc-need') && clientsList.closest('.cl-only')) el.textContent = t('cl_injury_line');
+  act.textContent = li.classList.contains('cc-need') ? t('cl_act_reply') : (days > 7 || days < 0 ? t('cl_act_msg') : (days <= 1 ? t('cl_act_great') : ''));
+}
+
 function ccPaintStatus(el, lastWorkout, lastActive) {
   const w = ccDaysSince(lastWorkout);
   const a = ccDaysSince(lastActive);
   const n = w >= 0 ? w : a;
-  if (n < 0) { el.textContent = sqL('لم يفتح التطبيق بعد', 'Has not opened the app yet'); el.className = 'client-status cc-st-none'; return; }
+  if (n < 0) { el.textContent = sqL('لم يفتح التطبيق بعد', 'Has not opened the app yet'); el.className = 'client-status cc-st-none'; ccPaintAct(el, n); return; }
   el.textContent = (w >= 0 ? sqL('آخر تمرين ', 'Last workout ') : sqL('آخر دخول ', 'Last seen ')) + ccAgo(n);
   el.className = 'client-status ' + (n <= 3 ? 'cc-st-ok' : (n <= 7 ? 'cc-st-warn' : 'cc-st-late'));
+  ccPaintAct(el, n);
 }
 
-async function showClientRow(email, name, sport, injuryCount, photo, lastActiveAt) {
+async function showClientRow(email, name, sport, injuryCount, photo, lastActiveAt, gender) {
   /*
    * كانت سطور طويلة تحت بعض، والمدرب بينزل كتير عشان يلاقي عميل.
    * بقت مربعات: الحروف الأولى في دايرة، الاسم، رياضته، وحالة
@@ -387,8 +436,17 @@ async function showClientRow(email, name, sport, injuryCount, photo, lastActiveA
     avatar.appendChild(pic);
   } else {
     avatar.textContent = providerInitials(name || email);
+    const figure = document.createElement('img');
+    figure.className = 'cc-figure';
+    figure.src = gender === 'female' ? 'assets/c/act-moderate-f.webp' : 'assets/c/me-avatar.webp';
+    figure.alt = '';
+    avatar.appendChild(figure);
   }
   item.appendChild(avatar);
+  if (injuryCount) item.classList.add('cc-need');
+  const act = document.createElement('em');
+  act.className = 'cc-act';
+  item.appendChild(act);
 
   const nameLine = document.createElement('div');
   nameLine.className = 'client-name';
@@ -407,8 +465,8 @@ async function showClientRow(email, name, sport, injuryCount, photo, lastActiveA
   // نص قصير — المربع ضيق والجملة الطويلة كانت بتتلف على سطرين
   status.textContent = t('cc_idle');
   /* سطر الحالة (من v6 «عملائي»): آخر دخول من مستند العميل نفسه، من غير قراءة زيادة */
-  ccPaintStatus(status, '', lastActiveAt);
   item.appendChild(status);
+  ccPaintStatus(status, '', lastActiveAt);
 
   if (injuryCount) {
     const flag = document.createElement('span');

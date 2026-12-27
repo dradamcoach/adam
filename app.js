@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=43';
-import { EN } from './i18n/en.js?v=38';
+import { AR } from './i18n/ar.js?v=44';
+import { EN } from './i18n/en.js?v=39';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -89,12 +89,12 @@ import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
 import { createPrivateData } from './features/private-data.js?v=1';
 import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=6';
-import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=44';
+import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=45';
 import { bindMediaPreview, runMediaPreview, addShot, openPreview, thumbSrc, libraryEntryById, exerciseDisplayName, coachExerciseItem } from './features/media-preview.js?v=1';
 import { bindCoachProgram, runCoachProgram1, runCoachProgram2, runCoachProgram3, runCoachProgram4, runCoachProgram5, runCoachProgram6, runCoachProgram7, fillCoachMuscleSelect, trainingPanel, rehabPanel, injuriesPanel, tabRehab, tabInjuries, tabConsult, consultNoteDocId, consultDateText, consultRequestCard, renderCoachConsultRequests, refreshConsultBadge, loadCoachConsultNotes, applyCoachScopeTabs, dialRadius, renderDial, coachDialCounts, saveCurrentDay, clientScheduleForDay, scheduleSessionText, fillSectionPicker, showCoachDay, docTooBig, rehabBodyPart, rehabInjury, rehabAbout, rehabCurrent, rehabPhases, templatePick, fillTemplatePicker, updateTemplatePhotoPreview, applyTemplate, fillBodyParts, readRehabFields, fillPhasePickers } from './features/coach-program.js?v=6';
 import { bindTemplates, runTemplates1, runTemplates2, runTemplates3, runTemplates4, runTemplates5, runTemplates6, runTemplates7, rehabPhotosLoad, renderRehabPhotos, addToTarget, sportTemplatePick, templateSectionsForSport, myTemplateMessage, deleteMyTemplateBtn, templateTitle, isMyTemplate, templateById, fillSportTemplatePicker, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, remoteLibraryId, readRemoteLibraryCache, writeRemoteLibraryCache } from './features/templates.js?v=2';
 import { bindCatalog, runCatalog1, runCatalog2, runCatalog3, runCatalog4, runCatalog5, runCatalog6, UNIFIED_LIBRARY_URL, unifiedToLib, buildUnifiedIdMap, loadCautionIndex, linkUnifiedRehab, applyUnifiedCautions, loadLibrary, sportGroupPhotoUrl, sportPhotoUrl, photoTag, adamImgEl, renderMuscleStrip, renderEquipStrip, categoryIconSvg, resetLibPage, renderLibrary, renderMoreBtn, compressImage, clientRehabPanel, clientHomePanel, homeTiles, ctabConsult, ensureClientBackBars, startCoachPreview } from './features/catalog.js?v=5';
-import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=21';
+import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=22';
 import { bindSquads, runSquads1, runSquads2, squadsCache, sqScreen, sqIsCoach, sqRole, sqIsLead, sqCanEdit, sqMe, sqSeasonNow, sqSessionsFor, sqTemplateItems, sqPhaseName, sqLoadStats, sqLoadTalk, sqLoadLogs, sqLoadReadiness, sqMigrateReadiness, SQ_ABSENCE, sqAbsenceName, sqAttendanceTotals, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqTestBoard, sqSaveTestsData, sqRulerEl, sqBuildTestsDoc, renderSquadToday, renderSquadBoard, renderSquadSeasonEditor, sqLeadAndStaff, sqPostTalk, sqDecide, renderSquadStaff, renderSquadMe, renderSquadHome, playlistClean, playlistFill, renderFirst4, renderPushCompatHome, renderSquadsList } from './features/squads.js?v=7';
 import { bindClientHome, runClientHome1, runClientHome2, runClientHome3, runClientHome4, fillClientConsultProviders, loadClientConsult, touchClientActivity, paintPreviewBar, demoExercise, refreshClientConsultBadge, clientDialDescribe, clientPrefix, sessionIsDone, wholeDayDone, firstOpenSession, countDone, totalToday, updateProgress, actualSummaryText, defaultActualSets, liftKey, rememberLift, lastLiftLine, saveActualSets, sectionTint, exerciseFallbackArt, exerciseSetCount, daySetCount, dayMinutes, weekDates, setsDoneFor, renderBeads, renderSessStats, appendOwnBuilder, appendOwnWorkout, ensureOwnLinks, bw, bwDayFromPlan, openBuildWorkout, clientStateCard, syncCardCheck, clientExerciseCard, buildFocusList, focusEntry, renderFocusLogBox, syncFocusToList, closeFocus, sessionClockAt, sessionClockResume, sessionClockStart, sessionClockClear } from './features/client-home.js?v=6';
 import { bindWorkoutTools, runWorkoutTools1, runWorkoutTools2, runWorkoutTools3, fx, fxToast, MINI_KEY, fxMiniSave, fxMiniForget, fxHideMini, fxMiniSync, fxPaintMini, fxOnSet, fxAfterRender, fxStopAll, fw, fwPaint, fwReset, swapsToday, setSwapToday, libEntryForExercise, swapCandidates, focusShownExercise, renderFocusAfter } from './features/workout-tools.js?v=35';
@@ -1574,7 +1574,9 @@ function renderClientsChips() {
   const box = document.getElementById('clients-chips');
   if (!box) return;
   box.innerHTML = '';
-  if (clientsAll.length < 6) { box.classList.add('hidden'); return; }
+  const only = clientsScreen.classList.contains('cl-only');
+  if (!only && clientsFilter === 'stopped') clientsFilter = 'all';
+  if (clientsAll.length < 6 && !only) { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
   const newCut = dateStamp(new Date(Date.now() - 14 * 86400000));
   const chips = [
@@ -1584,17 +1586,21 @@ function renderClientsChips() {
   ];
   const sports = {};
   clientsAll.forEach(function (c) { if (c.sport) sports[c.sport] = (sports[c.sport] || 0) + 1; });
+  if (only) {
+    chips.length = 0;
+    chips.push({ key: 'all', label: t('cl_f_all') }, { key: 'injury', label: t('cl_f_reply') }, { key: 'new', label: t('cl_f_new') }, { key: 'stopped', label: t('cl_f_stopped') });
+  }
   Object.keys(sports).sort(function (a, b) { return sports[b] - sports[a]; }).slice(0, 4).forEach(function (sp) {
-    if (sports[sp] < 2) return;
+    if (only || sports[sp] < 2) return;
     chips.push({ key: 'sport:' + sp, label: sportName(sp), n: sports[sp] });
   });
   chips.forEach(function (chip) {
-    if (chip.key !== 'all' && !chip.n) return;
+    if (!only && chip.key !== 'all' && !chip.n) return;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cl-chip' + (clientsFilter === chip.key ? ' on' : '');
     b.setAttribute('data-filter', chip.key);
-    b.textContent = chip.label + ' · ' + chip.n;
+    b.textContent = only ? chip.label : chip.label + ' · ' + chip.n;
     b.addEventListener('click', function () {
       clientsFilter = chip.key;
       clientsShown = CLIENTS_PAGE;
@@ -1715,7 +1721,7 @@ async function loadClients() {
       if ((b.injury > 0) !== (a.injury > 0)) return b.injury > 0 ? 1 : -1;
       return String(a.name).localeCompare(String(b.name), lang);
     });
-    if (!clientsAll.some(function (c) { return clientsFilter === 'all' || clientsFilter === 'injury' || clientsFilter === 'new' || clientsFilter === 'sport:' + c.sport; })) clientsFilter = 'all';
+    if (!clientsAll.some(function (c) { return clientsFilter === 'all' || clientsFilter === 'injury' || clientsFilter === 'new' || clientsFilter === 'stopped' || clientsFilter === 'sport:' + c.sport; })) clientsFilter = 'all';
     renderClientsChips();
     // لو كان في بحث مكتوب قبل ما القائمة تتحدّث، بيتطبّق على الكل
     paintClientsList();

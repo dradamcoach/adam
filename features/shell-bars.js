@@ -315,9 +315,9 @@ export function paintAppbar(mode) {
 
 const PROVIDER_APPBAR_ITEMS = [
   { key: 'home', icon: 'clients', labelKey: 'cd_home', pic: 'av-2', screenId: 'clients-screen',
-    go: function () { showScreen(clientsScreen); loadClients(); window.scrollTo(0, 0); } },
+    go: function () { clientsScreen.classList.remove('cl-only', 'cl-inv'); showScreen(clientsScreen); loadClients(); window.scrollTo(0, 0); } },
   { key: 'clients', icon: 'team', labelKey: 'cd_clients', pic: 'dash-clients', screenId: '',
-    go: function () { showScreen(clientsScreen); loadClients().then(function () { const l = document.getElementById('clients-list'); if (l) l.scrollIntoView({ block: 'start' }); }); } },
+    go: function () { clientsScreen.classList.add('cl-only'); showScreen(clientsScreen); loadClients(); window.scrollTo(0, 0); } },
   { key: 'slots', icon: 'classes', labelKey: 'cd_slots', pic: 'dash-slots', screenId: 'bookings-screen',
     go: function () { const b = document.getElementById('open-bookings-btn'); if (b) b.click(); } },
   { key: 'account', icon: 'profile', labelKey: 'cd_account', pic: 'av-1', screenId: 'provider-home-screen',
@@ -363,6 +363,7 @@ export function renderRoleAppbar(role) {
     btn.className = 'appbar-btn';
     btn.setAttribute('data-role-item', item.key);
     btn.setAttribute('data-screen-id', item.screenId || '');
+    btn.setAttribute('data-nav', item.key);
     if (item.pic) {
       const img = document.createElement('img');
       img.className = 'appbar-icon appbar-pic';
@@ -382,8 +383,10 @@ export function renderRoleAppbar(role) {
 
 function paintRoleAppbar(screenId) {
   if (!getClientAppbar()) return;
+  /* «عملائي» نفس شاشة الرئيسية، فالتبويب المضيء هو العملاء */
+  const clientsOnly = screenId === 'clients-screen' && clientsScreen.classList.contains('cl-only');
   getClientAppbar().querySelectorAll('.appbar-btn').forEach(function (btn) {
-    const on = !!screenId && btn.getAttribute('data-screen-id') === screenId;
+    const on = clientsOnly ? btn.getAttribute('data-nav') === 'clients' : !!screenId && btn.getAttribute('data-screen-id') === screenId;
     btn.classList.toggle('on', on);
     if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });

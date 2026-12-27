@@ -499,3 +499,25 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #admin-panel-screen .prod-grid input { min-height: 24px; }
 #admin-panel-screen .prod-grid label { padding: 6px 10px 3px; }
 .prod-acts { position: sticky; bottom: 84px; background: linear-gradient(transparent, #06080a 30%); padding-top: 8px; z-index: 3; }
+
+/* عملائي (286) */
+#clients-sub:empty, #clients-invite, .cc-act, .cc-figure { display: none; }
+#clients-screen.cl-only > * { display: none; }
+#clients-screen.cl-only > h2, #clients-screen.cl-only > #clients-sub, #clients-screen.cl-only > #clients-chips:not(.hidden), #clients-screen.cl-only > #clients-list, #clients-screen.cl-only > #clients-more:not(.hidden), #clients-screen.cl-only > .message:not(:empty), #clients-screen.cl-only.cl-inv > #team-invite-card:not(.hidden) { display: block; }
+#clients-screen.cl-only > #clients-chips:not(.hidden) { display: flex; }
+#clients-screen.cl-only > #clients-invite:not(.hidden) { display: block; width: 100%; margin-top: 12px; background: #d9fe4e; color: #06080a; font-weight: 800; }
+#clients-sub { color: #8b9496; font-size: 13px; margin: -4px 0 10px; }
+#clients-screen.cl-only > #clients-list { display: flex; flex-direction: column; gap: 8px; padding: 0; }
+#clients-screen.cl-only #clients-list li.client-cell { display: grid; grid-template-columns: 76px 1fr auto; grid-template-areas: "pic name act" "pic status act"; align-content: center; column-gap: 12px; row-gap: 2px; padding: 8px; min-height: 92px; text-align: start; border: 1px solid #202527; background: #0f1213; border-radius: 17px; }
+#clients-screen.cl-only #clients-list li.cc-need { border-color: #d9fe4e; }
+#clients-screen.cl-only li.client-cell > * { display: none; }
+#clients-screen.cl-only li.client-cell > .cc-avatar { display: flex; grid-area: pic; width: 76px; height: 76px; border-radius: 12px; margin: 0; overflow: hidden; }
+#clients-screen.cl-only .cc-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px !important; }
+#clients-screen.cl-only .cc-avatar .cc-figure { display: block; }
+#clients-screen.cl-only .cc-avatar:has(.cc-figure) { font-size: 0; background: #151a1c; }
+#clients-screen.cl-only li.client-cell > .client-name { display: block; grid-area: name; align-self: end; text-align: start; font-size: 15px; font-weight: 800; margin: 0; }
+#clients-screen.cl-only li.client-cell > .client-status { display: block; grid-area: status; align-self: start; text-align: start; font-size: 12px; margin: 0; background: none; padding: 0; color: #8b9496; }
+#clients-screen.cl-only li.client-cell > .cc-act { display: block; grid-area: act; align-self: center; font-style: normal; font-size: 12px; font-weight: 800; }
+#clients-screen.cl-only li.cc-need > .cc-act { color: #d9fe4e; }
+#clients-screen.cl-only > h2 { display: block !important; margin: 4px 0 8px; }
+#clients-screen.cl-only li.client-cell > .client-status { justify-content: flex-start; width: auto; justify-self: start; }
