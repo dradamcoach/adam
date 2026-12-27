@@ -1403,7 +1403,7 @@ function daySteps(items, opt) {
     for (let r = 1; r <= rounds; r++) {
       its.forEach((it, k) => {
         const reps = String(it.reps || '10');
-        const label = n > 1 ? gname + ' · ' + L('جولة ', 'Round ') + r + '/' + rounds + ' · ' + (k + 1) + '/' + n : L('مجموعة ', 'Set ') + r + '/' + rounds;
+        const label = n > 1 ? gname + ' · ' + L('جولة ', 'Round ') + r + '/' + rounds + ' · ' + (k + 1) + '/' + n : L('المجموعة ' + r + ' من ' + rounds, 'Set ' + r + '/' + rounds);
         const cue = L('عدد التكرارات: ', 'Target reps: ') + reps + (k < n - 1 ? ' · ' + L('بعدها مباشرة: ', 'Then straight to: ') + nm(its[k + 1]) : '');
         out.push({ kind: 'work', manual: true, reps: reps, name: nm(it), label: label, cue: cue, img: libThumb(it.id) });
       });
@@ -1480,11 +1480,16 @@ function paintPlayer() {
   const P = PL; if (!P || P.finished || !document.getElementById('ap-pname')) return;
   const s = P.steps[P.i]; const nx = P.steps.slice(P.i + 1).find((x) => x.kind === 'work');
   $('#ap-pcount').textContent = (P.i + 1) + ' / ' + P.steps.length;
-  $('#ap-plabel').textContent = s.label || ''; $('#ap-plabel').className = 'ap-plabel ' + s.kind;
-  $('#ap-pname').textContent = s.name;
-  $('#ap-pcue').textContent = s.cue || '';
-  $('#ap-pnext').textContent = nx && s.kind === 'work' ? L('بعد ذلك: ', 'Next: ') + nx.name : '';
-  $('#ap-pimg').innerHTML = s.img ? '<img alt="" src="' + esc(s.img) + '" onerror="this.style.display=\'none\'">' : '';
+  const resting = s.kind === 'rest';
+  $('#ap-pname').textContent = resting ? L('راحة', 'Rest') : s.name;
+  $('#ap-plabel').textContent = resting ? L('التالي: ', 'Next: ') + s.name : (s.label || ''); $('#ap-plabel').className = 'ap-plabel ' + s.kind;
+  $('#ap-pcue').textContent = s.manual && !s.up && String(s.cue || '').indexOf('·') < 0 ? '' : (s.cue || '');
+  $('#ap-punit').textContent = s.up ? '' : (s.manual ? L('تكرار', 'reps') : L('ثانية', 'seconds'));
+  const nxEl = $('#ap-pnext');
+  nxEl.style.display = nx ? '' : 'none';
+  nxEl.innerHTML = nx ? '<span class="ap-th"><img alt="" src="' + esc(nx.img || 'assets/c/me-avatar.webp') + '"></span><b><small>' + esc(L('التمرين التالي', 'Next')) + '</small>' + esc(nx.name) + '</b><em>' + (nx.manual && !nx.up ? '<bdi dir="ltr">' + esc(nx.reps) + '</bdi> ' + esc(L('تكرار', 'reps')) : '') + '</em>' : '';
+  const src = s.img || (resting && nx && nx.img) || '';
+  $('#ap-pimg').innerHTML = src ? '<img alt="" src="' + esc(src) + '" onerror="this.style.display=\'none\'">' : '';
   $('#ap-ppause').textContent = P.paused ? L('استئناف', 'Resume') : L('إيقاف مؤقت', 'Pause');
   $('#ap-ppause').style.display = s.manual ? 'none' : '';
   $('#ap-pdone').style.display = s.manual ? '' : 'none'; $('#ap-pdone').textContent = s.up ? L('انتهيت', 'Finished') : L('أنهيت المجموعة', 'Set done');
@@ -1504,15 +1509,44 @@ function updPlayer() {
   else { $('#ap-psec').textContent = Math.max(0, Math.ceil(P.left)); $('#ap-psec').className = ''; $('#ap-pv').setAttribute('stroke-dashoffset', String(276 * (1 - Math.max(0, Math.min(1, P.left / (s.dur || 1)))))); }
   $('#ap-ptot').style.width = Math.min(100, ((P.i + (s.manual ? 0 : 1 - Math.max(0, P.left) / (s.dur || 1))) / n) * 100) + '%';
 }
+/* شاشة «أحسنت! أتممت» (التصميم المعتمد 67) */
+function viewDone(body, P) {
+  const sm = P.sum || {}; const mins = Math.max(1, Math.round((sm.sec || 0) / 60));
+  const work = P.steps.filter((x) => x.kind === 'work');
+  const names = []; const pics = [];
+  work.forEach((x) => { if (names.indexOf(x.name) < 0) { names.push(x.name); if (x.img && pics.length < 4) pics.push([x.img, x.name]); } });
+  const sets = work.filter((x) => x.manual).length;
+  const last = (plus.sessions || [])[0];
+  const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + v + '</b><span>' + esc(label) + '</span></div>';
+  const RPE = [[3, 'سهل', 'Easy'], [5, 'مناسب', 'Right'], [7, 'صعب', 'Hard'], [9, 'صعب جدًا', 'Very hard']];
+  body.innerHTML = '<div class="ap-guide ap-done"><h2>' + esc(L('أحسنت! أتممت', 'Nice work! Finished')) + '</h2><p>' + esc(L(WEEKDAYS[dayIdx(new Date())][0], WEEKDAYS[dayIdx(new Date())][1]) + (P.opt.title ? ' · ' + P.opt.title : '')) + '</p>' +
+    '<img class="ap-tphoto" src="assets/c/plan-hero.webp" alt="">' +
+    '<div class="ap-tstats">' + stat(mins, L('دقيقة', 'min'), true) + stat(sets || P.cnt || work.length, sets ? L('مجموعة', 'sets') : P.cnt ? L('جولة', 'rounds') : L('خطوة', 'steps')) + stat(names.length, L('تمارين', 'exercises')) + '</div>' +
+    (sm.avg ? '<p class="ap-note">' + esc(L('متوسط النبض ', 'Average heart rate ')) + sm.avg + ' · ' + esc(L('أعلى نبض ', 'Max ')) + sm.max + '</p>' : '') +
+    (sm.cnt && sets ? '<p class="ap-note">' + esc(L('عدد الجولات ', 'Rounds completed ')) + sm.cnt + '</p>' : '') +
+    '<div class="ap-serv"><b>' + esc(L('كم كان التمرين صعبًا؟', 'How hard was it?')) + '</b></div><div class="ap-daychips">' + chips(RPE.map((r) => [r[0], L(r[1], r[2])]), last && last.rpe ? last.rpe : '', 'rpe') + '</div>' +
+    (pics.length ? '<div class="ap-dpics">' + pics.map((x) => '<figure><img src="' + esc(x[0]) + '" alt=""><figcaption>' + esc(x[1]) + '</figcaption></figure>').join('') + '</div>' : '') +
+    '</div><div class="ap-bottom two"><button type="button" class="ap-btn" id="ap-pend">' + esc(L('رجوع للتمرين', 'Back to training')) + '</button><button type="button" class="ap-btn ghost" id="ap-phome">' + esc(L('الرئيسية', 'Home')) + '</button></div>';
+  $$('[data-rpe]', body).forEach((b) => b.addEventListener('click', () => {
+    const x = (plus.sessions || [])[0]; if (!x) return;
+    x.rpe = Number(b.dataset.rpe); x.m = Math.max(1, Math.round((x.s || 0) / 60)); x.ld = x.m * x.rpe; persist();
+    $$('[data-rpe]', body).forEach((o) => o.classList.toggle('on', o === b)); toast(L('سُجّل في حمل التدريب', 'Added to your training load'));
+  }));
+  $('#ap-pend', body).addEventListener('click', () => { stopPlayer(); if (curTab === 'tools') open('plan'); else draw(); });
+  $('#ap-phome', body).addEventListener('click', () => { stopPlayer(); close(); });
+}
 function viewPlayer(body) {
   const P = PL;
-  if (P.finished) {
-    const sm = P.sum || {}; const mins = Math.max(1, Math.round((sm.sec || 0) / 60));
-    body.innerHTML = '<div class="ap-card ap-win" style="margin-top:40px"><b style="font-size:24px">' + esc(L('أحسنت! أتممت', 'Nice work! Finished')) + '</b><p class="ap-p">' + esc(P.opt.title || '') + ' · ' + mins + ' ' + esc(L('دقيقة', 'min')) + '</p>' + (sm.cnt ? '<p class="ap-p">' + esc(L('عدد الجولات ', 'Rounds completed ')) + sm.cnt + '</p>' : '') + (sm.avg ? '<p class="ap-p">' + esc(L('متوسط النبض ', 'Average heart rate ')) + sm.avg + ' · ' + esc(L('أعلى نبض ', 'Max ')) + sm.max + '</p>' : '') + '</div><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pend">' + esc(L('رجوع', 'Back')) + '</button></div>';
-    $('#ap-pend', body).addEventListener('click', () => { stopPlayer(); draw(); });
-    return;
-  }
-  body.innerHTML = '<div class="ap-player"><div class="ap-ptop"><span class="ap-pbtns"><button type="button" class="ap-chip on" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button></span><span class="mu" id="ap-pcount"></span><span class="ap-pbtns"><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('موسيقى', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></span></div><div id="ap-php" class="ap-php"></div><div class="ap-pimg" id="ap-pimg"></div><div class="ap-plabel" id="ap-plabel"></div><div class="ap-pname" id="ap-pname"></div><div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b></div><p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><small class="mu" id="ap-pnext"></small><div class="ap-actions"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('أنهيت المجموعة', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطّي', 'Skip')) + '</button></div></div>';
+  const ov0 = body.closest('#adam-plus'); if (ov0) ov0.classList.add('ap-scr', 'ap-focus');
+  if (P.finished) { viewDone(body, P); return; }
+  body.innerHTML = '<div class="ap-guide ap-player ap-pl2"><h2 class="ap-pname" id="ap-pname"></h2><p class="ap-plabel" id="ap-plabel"></p>' +
+    '<div class="ap-prow"><button type="button" class="ap-pill" id="ap-pvideo">' + esc(L('صوّر وحلّل التمرين', 'Film and analyse')) + '</button><span class="mu" id="ap-pcount" dir="ltr"></span></div>' +
+    '<div class="ap-pimg" id="ap-pimg"></div><div id="ap-php" class="ap-php"></div>' +
+    '<div class="ap-pring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" id="ap-pv" stroke-dasharray="276" stroke-dashoffset="0"/></svg><b id="ap-psec">0</b><span id="ap-punit"></span></div>' +
+    '<p class="ap-pcue" id="ap-pcue"></p><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div><div class="ap-frow ap-pnx" id="ap-pnext"></div>' +
+    '<div class="ap-pbtns ap-pmore"><button type="button" class="ap-chip" id="ap-pmin">' + esc(L('تصغير', 'Minimize')) + '</button><button type="button" class="ap-chip" id="ap-pclose">' + esc(L('إنهاء', 'End')) + '</button><button type="button" class="ap-chip" id="ap-pbig"></button><button type="button" class="ap-chip" id="ap-pmus">' + esc(L('موسيقى', 'Music')) + '</button><button type="button" class="ap-chip" id="ap-psnd"></button><button type="button" class="ap-chip" id="ap-pvib"></button></div></div>' +
+    '<div class="ap-bottom two"><button type="button" class="ap-btn" id="ap-pcnt" style="display:none"></button><button type="button" class="ap-btn" id="ap-pdone" style="display:none">' + esc(L('أنهيت المجموعة', 'Set done')) + '</button><button type="button" class="ap-btn" id="ap-ppause"></button><button type="button" class="ap-btn ghost" id="ap-pskip">' + esc(L('تخطَّ', 'Skip')) + '</button></div>';
+  $('#ap-pvideo', body).addEventListener('click', () => { if (PL) PL.min = true; dockRender(); TOOLS_UI.goSec('video'); open('tools'); });
   paintPlayer(); updPlayer();
   $('#ap-pmin', body).addEventListener('click', minimizePlayer);
   $('#ap-pclose', body).addEventListener('click', () => { if (window.confirm(L('تنهي التمرين؟', 'End the session?'))) { stopPlayer(); draw(); } });

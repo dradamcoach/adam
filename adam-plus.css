@@ -701,3 +701,26 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-daychips .ap-chips { flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; margin-bottom: 8px; }
 .ap-daychips .ap-chips button { flex: none; }
 #adam-plus .ap-daychips .ap-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
+
+/* workout player and finish screen (approved 67, 68) */
+.ap-player.ap-pl2 { display: block; text-align: start; padding-top: 0; }
+.ap-pl2 h2.ap-pname { font-size: 25px; font-weight: 800; }
+.ap-pl2 > p.ap-plabel { font-size: 13px; color: #8b9496; margin: 0 0 6px; }
+.ap-prow { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.ap-prow { flex-direction: row-reverse; }
+.ap-pill { width: auto; min-height: 0; margin: 0; padding: 5px 16px; border: 0; border-radius: 999px; background: #d9fe4e; color: #0b0e0f; font-family: inherit; font-size: 11.5px; font-weight: 800; box-shadow: none; }
+.ap-pl2 .ap-pimg { width: 100%; height: auto; aspect-ratio: 350 / 156; border-radius: 16px; overflow: hidden; margin: 0; background: #0a0d0e; }
+.ap-pl2 .ap-pimg img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.ap-pl2 .ap-pring { margin: 12px auto 6px; width: 180px; height: 180px; position: relative; }
+.ap-pl2 .ap-pring span { position: absolute; left: 0; right: 0; bottom: 42px; text-align: center; font-size: 12px; color: #8b9496; }
+.ap-pl2 .ap-pcue { text-align: center; min-height: 0; margin: 0 0 6px; }
+.ap-pl2 .ap-pcue:empty { display: none; }
+.ap-pnx { margin: 8px 0; border-color: #d9fe4e; }
+.ap-pnx small { color: #d9fe4e !important; }
+.ap-pmore { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 6px 0 0; }
+.ap-pmore .ap-chip { padding: 5px 10px; font-size: 11.5px; }
+.ap-player.ap-pl2.ap-xl .ap-pring { width: min(82vw, 52vh); height: min(82vw, 52vh); margin: 8px auto; }
+.ap-dpics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+.ap-dpics figure { margin: 0; text-align: center; min-width: 0; }
+.ap-dpics img { width: 100%; aspect-ratio: 1.15; object-fit: cover; border-radius: 12px; display: block; }
+.ap-dpics figcaption { font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
