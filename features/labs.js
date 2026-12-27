@@ -80,7 +80,7 @@ export function openLabs(opts) {
     inner.innerHTML = '';
     const back = backBtn(d.t('labs_close'), close);
     const hero = el('img', 'co-pic');
-    hero.src = 'assets/v6/tabs/role-doctor.webp';
+    hero.src = document.body.dataset.adamSex === 'f' ? 'assets/v6/tabs/role-doctor.webp' : 'assets/c/lab-hero.webp';
     hero.alt = '';
     hero.classList.add('lab-hero');
     const msg = el('p', 'message', d.t('loading'));

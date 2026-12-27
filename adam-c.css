@@ -508,3 +508,12 @@ img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-
 .co-result .co-pic { max-height: none; aspect-ratio: 350 / 300; object-position: top; }
 .co .co-main { min-height: 52px; margin-top: 8px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; border: 0; border-radius: 16px; }
 .co .co-main:disabled { opacity: .5; }
+
+/* labs (approved 230) */
+#labs-view .lab-hero { max-height: none; aspect-ratio: 350 / 198; object-position: center; }
+#labs-view h3.co-title { font-size: 25px; font-weight: 800; }
+#labs-view .lab-row { min-height: 56px; border-radius: 14px; background: #0f1213; border: 1px solid #202527; }
+#labs-view .co-two { grid-template-columns: 1fr auto; margin-top: auto; }
+#labs-view .co-two .co-main { min-height: 52px; margin: 0; }
+#labs-view .co-two .secondary { width: auto; min-width: 84px; margin: 0; border-radius: 16px; }
+#labs-view .ov-inner { min-height: 100%; }
