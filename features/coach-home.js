@@ -177,6 +177,9 @@ function adminTabLabel(key) {
   return t(ADMIN_TAB_SHORT[key] || key);
 }
 
+/* صورة ADAM لكل مربع في لوحة المدرب (تصميم C) */
+const TILE_PIC = { clients: 'adam-images/ad-sp-kids_sports.jpg', adherence: 'assets/team/progress.jpg', chats: 'assets/team/psych.jpg', squads: 'adam-images/ad-sp-rugby.jpg', board: 'adam-images/ad-sp-futsal.jpg', hub: 'assets/team/rehab.jpg', clearance: 'assets/team/medical.jpg', bookings: 'assets/team/training.jpg', myprofile: 'adam-images/ad-sp-bodybuilding.jpg', mysub: 'adam-images/ad-eq-dumbbell.jpg', admin: 'adam-images/ad-eq-machine.jpg', brand: 'adam-images/ad-cat-crossfit.jpg', dirreq: 'adam-images/ad-sp-marathon.jpg', diradm: 'adam-images/ad-eq-rower.jpg', brandadm: 'adam-images/ad-eq-rings.jpg', feedback: 'adam-images/ad-sec-cardio.jpg', previewcoach: 'adam-images/ad-cat-tactical.jpg', personal: 'adam-images/ad-sec-warmup.jpg', preview: 'adam-images/ad-sp-walking.jpg' };
+
 export function renderCoachTiles() {
   const box = document.getElementById('coach-tiles');
   if (!box) return;
@@ -191,7 +194,15 @@ export function renderCoachTiles() {
     cell.type = 'button';
     cell.className = 'home-tile';
     cell.setAttribute('data-key', tile.key);
-    cell.appendChild(iconSvg(tile.icon, 'home-tile-icon'));
+    if (TILE_PIC[tile.key]) {
+      const pic = document.createElement('img');
+      pic.className = 'home-tile-pic';
+      pic.src = (window.__PI_BASE || '') + TILE_PIC[tile.key];
+      pic.alt = '';
+      pic.decoding = 'async';
+      pic.setAttribute('aria-hidden', 'true');
+      cell.appendChild(pic);
+    } else cell.appendChild(iconSvg(tile.icon, 'home-tile-icon'));
     const label = document.createElement('span');
     label.className = 'home-tile-label';
     label.textContent = t(tile.labelKey);

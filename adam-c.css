@@ -482,3 +482,9 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 .fuel-photo { width: 128px; height: 128px; border-radius: 18px; object-fit: cover; }
 .fuel-top .fuel-rows { flex: 1 1 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .fuel-top .fuel-rows > div { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+
+/* لوحة المدرب: مربعات بصور ADAM */
+#coach-tiles .home-tile:has(.home-tile-pic) { padding: 0 0 8px; overflow: hidden; justify-content: flex-start; gap: 6px; position: relative; }
+#coach-tiles .home-tile-pic { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 20%; }
+#coach-tiles .home-tile:has(.home-tile-pic) .home-tile-label { padding: 0 4px; }
+#coach-tiles .home-tile:has(.home-tile-pic) .home-tile-badge { z-index: 1; }
