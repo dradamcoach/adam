@@ -210,7 +210,7 @@ export function renderCoachTiles() {
     cell.addEventListener('click', function () {
       if (origin) { origin.click(); return; }
       if (tile.action === 'openFeedback') { window.open('https://docs.google.com/forms/d/e/1FAIpQLSd3stkXiUZxdfU2vY5c3N9uGk5nHiArkjec5mNKBgAu4oYL7w/viewform', '_blank', 'noopener'); return; }
-      if (tile.action === 'openBoard') { import('../adam-plus.js?v=36').then(function (m) { m.open('board'); }).catch(function (e) { if (window.console) console.error(e); }); return; }
+      if (tile.action === 'openBoard') { import('../adam-plus.js?v=37').then(function (m) { m.open('board'); }).catch(function (e) { if (window.console) console.error(e); }); return; }
       if (tile.action === 'startClientPreview') { startClientPreview(); return; }
       if (tile.action === 'startPersonalClient') { startPersonalClient(); return; }
       if (tile.action === 'startCoachPreview') { startCoachPreview(); return; }

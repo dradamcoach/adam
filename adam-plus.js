@@ -1028,7 +1028,7 @@ function weeklyCard() {
   const val = w.kind === 'days' ? Object.keys(wk.days || {}).length : wk.val;
   const pct = Math.min(100, Math.round(val / w.goal * 100));
   const done = val >= w.goal;
-  let h = '<div class="ap-card ap-week"><div class="ap-row"><b>' + esc(L('تحدي الأسبوع', 'This week\'s challenge')) + '</b>' + (done ? '<span class="ap-ok">' + esc(L('تم', 'Done')) + '</span>' : '<span class="mu">' + esc(L('بيتجدد كل سبت', 'Renews every Saturday')) + '</span>') + '</div>';
+  let h = '<div class="ap-card ap-week"><div class="ap-row"><b>' + esc(L('تحدي الأسبوع', 'This week\'s challenge')) + '</b>' + (done ? '<span class="ap-ok">' + esc(L('تم', 'Done')) + '</span>' : '<span class="mu">' + esc(L('يتجدد كل سبت', 'Renews every Saturday')) + '</span>') + '</div>';
   h += '<div class="ap-wtitle">' + esc(L(w.ar, w.en)) + '</div><div class="ap-bar"><i style="width:' + pct + '%"></i></div><small class="mu">' + Number(val).toLocaleString('en-US') + ' / ' + Number(w.goal).toLocaleString('en-US') + ' ' + esc(L(w.unit.ar, w.unit.en)) + '</small>';
   if (w.kind === 'sum') h += '<div class="ap-chips">' + w.quick.map((q) => '<button type="button" data-wadd="' + q + '">+' + q.toLocaleString('en-US') + '</button>').join('') + '<button type="button" data-wundo="1" class="ghost">' + esc(L('تراجع', 'Undo')) + '</button></div>';
   else h += '<div class="ap-chips"><button type="button" data-wday="1" class="' + (wk.days[stamp()] ? 'on' : '') + '">' + esc(wk.days[stamp()] ? L('تم اليوم', 'Done today') : L('سجّل اليوم', 'Log today')) + '</button></div>';

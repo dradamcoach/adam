@@ -354,3 +354,8 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 .ap-card.ap-pic small { display: block; }
 .ap-rart { display: block; max-width: none; width: calc(100% + 28px); margin: -14px -14px 12px; height: 170px; object-fit: cover; object-position: center 22%; border-radius: 22px 22px 0 0; }
 .ap-grid2 .ap-tmb .ap-rart { height: 110px; margin-bottom: 4px; }
+.ap-card.ap-test { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.ap-card.ap-test > .ap-tpic { grid-row: 1 / span 2; width: 84px; height: 84px; border-radius: 14px; object-fit: cover; object-position: center 25%; }
+.ap-card.ap-test > .ap-p { margin: 4px 0 0; }
+.ap-card.ap-test > .ap-actions { grid-column: 1 / -1; }
+.ap-card.ap-test > .ap-chips { grid-column: 1 / -1; }
