@@ -5,6 +5,7 @@
  */
 import { doc, getDoc, getDocFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=1';
+import { newStats, addBeat, summarise, mergeSummary } from './live-stats.js?v=1';
 
 let EXERCISE_LIBRARY, auth, db, t, fill, exerciseLibName, today, todayIndex, ctabNutrition, daySessions, sessionKeyPrefix, libraryEntryById, exerciseDisplayName, goClientMode, playlistClean, clientView, clientPrefix, countDone, totalToday, updateProgress, saveProgress, exerciseSetCount, setsDoneFor, syncCardCheck, buildFocusList, focusEntry, renderFocus, openFocus, closeFocus, fxWatchFinish, showClientDay, mealName, foodDisplayName, logDay, eatenTotals, waterGoal, libMediaUrl, readLang, readCurrentProviderEmail, getClientNutrition, getAccountPauseEmail, readCoachWeek, readCurrentClient, readCurrentClientName, getLibraryData, getClientWeek, getClientDay, getSessionDay, getClientSession, readClientEmail, getClientRecord, getSetsDoneToday, getClientTraining, getClientSections, getFinishButton, getResetButton, getFocusMode, getClientWatchToday, getWATER_GOAL_DEFAULT;
 
@@ -434,7 +435,8 @@ function renderDaySummary(ctx) {
 
   const w = ctx.watch;
   card(t('ds_watch'),
-    w ? fill('ds_watch_val', { a: w.avgHr, m: w.maxHr, k: w.kcal, t: Math.round((w.sec || 0) / 60) }) : t('ds_watch_none'), '');
+    w ? dsWatchLine(w) : t('ds_watch_none'), w ? t('fw_est') : '');
+  ((w && w.ex) || []).forEach(function (x) { card(x.name, dsWatchLine(x), ''); });
 
   if (!ctx.name) {
     const note = document.createElement('p');
@@ -442,6 +444,10 @@ function renderDaySummary(ctx) {
     note.textContent = t('ds_note');
     body.appendChild(note);
   }
+}
+
+function dsWatchLine(w) {
+  return fill('ds_watch_val', { a: w.avgHr, m: w.maxHr, k: Math.round(w.kcal), t: Math.max(1, Math.round((w.sec || 0) / 60)) });
 }
 
 function dsCheckinToday(snapData) {
@@ -521,7 +527,7 @@ async function openCoachDaySummary() {
   renderDaySummary(ctx);
 }
 
-export const fw = { dev: null, sum: 0, n: 0, max: 0, kcal: 0, last: 0, start: 0, bpm: 0, tick: 0 };
+export const fw = { dev: null, sum: 0, n: 0, max: 0, kcal: 0, last: 0, start: 0, bpm: 0, tick: 0, ex: {} };
 
 function fwProfile() {
   const r = getClientRecord() || {};
@@ -544,14 +550,59 @@ function fwZone(hr) {
   return pct < 0.6 ? 1 : pct < 0.7 ? 2 : pct < 0.8 ? 3 : pct < 0.9 ? 4 : 5;
 }
 
+/* ملخص الاتصال الحالي: الإجمالي ومعه كل تمرين */
+export function fwSummary() {
+  if (!fw.n) return null;
+  return {
+    avgHr: Math.round(fw.sum / fw.n),
+    maxHr: fw.max,
+    kcal: Math.round(fw.kcal),
+    sec: Math.round((Date.now() - fw.start) / 1000),
+    n: fw.n,
+    ex: Object.keys(fw.ex).map(function (key) {
+      return Object.assign({ key: key, name: fw.ex[key].name }, summarise(fw.ex[key].stats));
+    })
+  };
+}
+
+/* الحصة كلها = ما حُفظ اليوم قبل إغلاق وضع التمرين + الاتصال الحالي */
+export function fwDay() {
+  return mergeSummary(getClientWatchToday(), fwSummary());
+}
+
+function fwCurrentExercise() {
+  const entry = focusEntry();
+  if (!entry) return null;
+  return { key: entry.key, name: exerciseDisplayName(focusShownExercise(entry)) };
+}
+
+function fwRow(prefix, s) {
+  const q = function (id) { return document.getElementById(prefix + id); };
+  q('avg').textContent = s && s.avgHr ? s.avgHr : '--';
+  q('max').textContent = s && s.maxHr ? s.maxHr : '--';
+  q('kcal').textContent = s ? Math.round(s.kcal) : 0;
+  q('time').textContent = fxFmt(s ? s.sec : 0);
+}
+
 export function fwPaint() {
   const q = function (id) { return document.getElementById(id); };
+  const day = fwDay();
+  const now = fwCurrentExercise();
+  const own = now && fw.ex[now.key] ? summarise(fw.ex[now.key].stats) : null;
+  const saved = now && ((getClientWatchToday() || {}).ex || []).filter(function (x) { return x.key === now.key; })[0];
+  const ex = mergeSummary(saved || null, own);
   q('fw-bpm').textContent = fw.bpm || '--';
-  q('fw-avg').textContent = fw.n ? Math.round(fw.sum / fw.n) : '--';
-  q('fw-max').textContent = fw.max || '--';
-  q('fw-kcal').textContent = Math.round(fw.kcal);
-  q('fw-time').textContent = fw.start ? fxFmt((Date.now() - fw.start) / 1000) : '00:00';
   q('fw-zone').textContent = fw.bpm ? fill('fw_zone', { z: fwZone(fw.bpm) }) : '';
+  fwRow('fw-ex-', ex);
+  fwRow('fw-', day);
+  /* الشريط الظاهر طوال التمرين، حتى واللوحة مقفولة */
+  const live = q('fx-live');
+  live.classList.toggle('hidden', !fw.start);
+  if (fw.start) {
+    q('fx-live-bpm').textContent = fw.bpm || '--';
+    q('fx-live-ex').textContent = Math.round(ex ? ex.kcal : 0);
+    q('fx-live-day').textContent = Math.round(day ? day.kcal : 0);
+  }
 }
 
 function fwOnData(event) {
@@ -559,9 +610,17 @@ function fwOnData(event) {
   const hr = (dv.getUint8(0) & 1) ? dv.getUint16(1, true) : dv.getUint8(1);
   if (!hr || hr < 30 || hr > 230) return;
   const now = Date.now();
-  if (fw.last) fw.kcal += fwKcalPerMin(hr) * Math.min(5, (now - fw.last) / 1000) / 60;
+  const dt = fw.last ? Math.min(5, (now - fw.last) / 1000) : 0;
+  const perMin = fwKcalPerMin(hr);
+  fw.kcal += perMin * dt / 60;
   fw.last = now;
   fw.bpm = hr; fw.sum += hr; fw.n += 1; fw.max = Math.max(fw.max, hr);
+  const current = fwCurrentExercise();
+  if (current) {
+    const slot = fw.ex[current.key] || (fw.ex[current.key] = { name: current.name, stats: newStats() });
+    slot.name = current.name;
+    addBeat(slot.stats, hr, dt, perMin);
+  }
   fwPaint();
 }
 
@@ -576,6 +635,7 @@ async function fwConnect() {
     await ch.startNotifications();
     ch.addEventListener('characteristicvaluechanged', fwOnData);
     dev.addEventListener('gattserverdisconnected', function () {
+      fw.bpm = 0; fw.last = 0; fwPaint();
       note.textContent = t('fw_lost');
       document.getElementById('fw-connect').textContent = t('fw_reconnect');
     });
@@ -592,7 +652,7 @@ async function fwConnect() {
 export function fwReset() {
   try { if (fw.dev && fw.dev.gatt && fw.dev.gatt.connected) fw.dev.gatt.disconnect(); } catch (e) {}
   clearInterval(fw.tick);
-  fw.dev = null; fw.sum = 0; fw.n = 0; fw.max = 0; fw.kcal = 0; fw.last = 0; fw.start = 0; fw.bpm = 0; fw.tick = 0;
+  fw.dev = null; fw.sum = 0; fw.n = 0; fw.max = 0; fw.kcal = 0; fw.last = 0; fw.start = 0; fw.bpm = 0; fw.tick = 0; fw.ex = {};
 }
 
 function fwWire() {

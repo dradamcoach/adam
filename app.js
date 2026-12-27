@@ -51,8 +51,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=9';
-import { EN } from './i18n/en.js?v=4';
+import { AR } from './i18n/ar.js?v=10';
+import { EN } from './i18n/en.js?v=5';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=1';
@@ -95,7 +95,7 @@ import { bindCatalog, runCatalog1, runCatalog2, runCatalog3, runCatalog4, runCat
 import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=2';
 import { bindSquads, runSquads1, runSquads2, squadsCache, sqScreen, sqIsCoach, sqRole, sqIsLead, sqCanEdit, sqMe, sqSeasonNow, sqSessionsFor, sqTemplateItems, sqPhaseName, sqLoadStats, sqLoadTalk, sqLoadLogs, sqLoadReadiness, sqMigrateReadiness, SQ_ABSENCE, sqAbsenceName, sqAttendanceTotals, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqTestBoard, sqSaveTestsData, sqRulerEl, sqBuildTestsDoc, renderSquadToday, renderSquadBoard, renderSquadSeasonEditor, sqLeadAndStaff, sqPostTalk, sqDecide, renderSquadStaff, renderSquadMe, renderSquadHome, playlistClean, playlistFill, renderFirst4, renderPushCompatHome } from './features/squads.js?v=2';
 import { bindClientHome, runClientHome1, runClientHome2, runClientHome3, runClientHome4, fillClientConsultProviders, loadClientConsult, touchClientActivity, paintPreviewBar, demoExercise, refreshClientConsultBadge, clientDialDescribe, clientPrefix, sessionIsDone, wholeDayDone, firstOpenSession, countDone, totalToday, updateProgress, actualSummaryText, defaultActualSets, liftKey, rememberLift, lastLiftLine, saveActualSets, sectionTint, exerciseFallbackArt, exerciseSetCount, daySetCount, dayMinutes, weekDates, setsDoneFor, renderBeads, renderSessStats, appendOwnBuilder, appendOwnWorkout, ensureOwnLinks, bw, bwDayFromPlan, openBuildWorkout, clientStateCard, syncCardCheck, clientExerciseCard, buildFocusList, focusEntry, renderFocusLogBox, syncFocusToList, closeFocus, sessionClockAt, sessionClockResume, sessionClockStart, sessionClockClear } from './features/client-home.js?v=1';
-import { bindWorkoutTools, runWorkoutTools1, runWorkoutTools2, runWorkoutTools3, fx, fxToast, MINI_KEY, fxMiniSave, fxMiniForget, fxHideMini, fxMiniSync, fxPaintMini, fxOnSet, fxAfterRender, fxStopAll, fw, fwPaint, fwReset, swapsToday, setSwapToday, libEntryForExercise, swapCandidates, focusShownExercise, renderFocusAfter } from './features/workout-tools.js?v=1';
+import { bindWorkoutTools, runWorkoutTools1, runWorkoutTools2, runWorkoutTools3, fx, fxToast, MINI_KEY, fxMiniSave, fxMiniForget, fxHideMini, fxMiniSync, fxPaintMini, fxOnSet, fxAfterRender, fxStopAll, fw, fwPaint, fwReset, fwSummary, fwDay, swapsToday, setSwapToday, libEntryForExercise, swapCandidates, focusShownExercise, renderFocusAfter } from './features/workout-tools.js?v=2';
 import { bindRehabNutrition, runRehabNutrition1, runRehabNutrition2, runRehabNutrition3, showClientRehab, mealName, foodCategoryName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, nutritionDescribe, renderTotals, readTargets, fillMealPicker, openFoodDetail, showNutrition, allFoods } from './features/rehab-nutrition.js?v=1';
 import { bindClientNutrition, runClientNutrition1, runClientNutrition2, runClientNutrition3, supplementById, suppText, renderSuppChips, renderSuppList, renderSuppPlanInto, renderSuppPlan, fillFoodCatSelect, resetFoodPage, foodTermFusha, renderFoodList, renderFuelCard, logDay, loggingDayStamp, isLoggingDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, foodPicker, pickerMeal, unitName, foodServings, tidyNumber, openFoodPicker, closeFoodPicker, scanSelfEmail, scanTargetInfo, scanSignedIn, scanLogSetFor, scanGuessMeal } from './features/client-nutrition.js?v=1';
 import { bindMealsActivity, runMealsActivity1, runMealsActivity2, renderClientMeals, showClientSupplements, shoppingListButton, actList, renderActivityRings, keepNewestEntries, showClientActivity, classesMessage, weekStamps, classCapacity, safeMapUrl, classInfoRow, classPhotoEl, classInfoBox, resetClassForm, renderClasses } from './features/meals-activity.js?v=1';
@@ -4440,18 +4440,14 @@ let clientWatchToday = null;
 /* بيحفظ ملخص الجلسة في مستند التقدم بتاع العميل نفسه */
 function fxWatchFinish(showMsg) {
   if (!fw.n) { if (showMsg) document.getElementById('fw-note').textContent = t('fw_nodata'); fwReset(); fwPaint(); return; }
-  const summary = {
-    date: today,
-    avgHr: Math.round(fw.sum / fw.n),
-    maxHr: fw.max,
-    kcal: Math.round(fw.kcal),
-    sec: Math.round((Date.now() - fw.start) / 1000)
-  };
+  /* ملخص هذا الاتصال، ثم يُضاف إلى ما حُفظ اليوم قبله */
+  const last = fwSummary();
+  const summary = Object.assign({ date: today }, fwDay());
   if (clientEmail && !previewMode) {
     clientWatchToday = summary;
     setDoc(doc(db, 'progress', clientEmail), { watchToday: summary }, { merge: true }).catch(function () {});
   }
-  if (showMsg) fxToast(fill('fw_saved', { a: summary.avgHr, k: summary.kcal }));
+  if (showMsg) fxToast(fill('fw_saved', { a: last.avgHr, k: last.kcal }));
   fwReset();
   fwPaint();
 }
