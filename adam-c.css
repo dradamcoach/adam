@@ -498,3 +498,6 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 #coach-screen > #back-btn ~ h2, #coach-screen > h2 { margin-top: 10px; }
 /* نص التلميح العربي داخل خانات الروابط (ltr) كان يطلع مقلوب */
 html[dir="rtl"] input[dir="ltr"]:placeholder-shown { direction: rtl; text-align: right; }
+/* الأيقونات والصور الفاضية بقت صور ADAM مربعة */
+img.adam-empty-img, #progress-summary img.adam-empty-img { border-radius: 22px; object-fit: cover; }
+img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-radius: 14px; object-fit: cover; }
