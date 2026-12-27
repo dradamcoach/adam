@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 import { validatePhone } from './shapes.js?v=1';
-import { UI_ICONS } from './art.js?v=3';
+import { UI_ICONS } from './art.js?v=4';
 import { greenHex } from './green.js?v=1';
 
 let renderSpecPages, setOrbitToProviders, getDocsCached, setDoc, db, t, setStatusMessage, welcomeScreen, welcomeStickyCta, welcomeTeamSection, welcomeTeamGrid, welcomeStoriesSection, welcomeStoriesGrid, paSpecialtyMulti, loginScreen, signupScreen, signupMessage, obGender, obGenderRows, providerSpecialties, specialtiesHaveFlag, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, renderSpecialtyChips, problemText, showScreen, dialRadius, piTag, applyOnbGrid, iconSvg, isValidEmail, phoneErrorText, updateObProgress, renderHealthChips, renderPregnancyBox, fetchAllProviderReviews, hideTestProviderFromMe, sendWelcomeMail, notify, readLang, getLoginMessage, getIOS_APP, getCHECK_ICON;
@@ -681,8 +681,9 @@ const GENDER_KEYS = ['male', 'female'];
 let GENDER_ICONS;
 export function runAboutPage4() {
 GENDER_ICONS = {
-  male: piTag('male'),
-  female: piTag('female')
+  /* صور آدم (ولد/بنت) بدل الأيقونة، من غير data-art عشان ما تتبدّلش مع النوع */
+  male: '<img class="onb-art" src="adam-onb/level-beginner.webp" alt="" aria-hidden="true" decoding="async">',
+  female: '<img class="onb-art" src="adam-onb/level-beginner-f.webp" alt="" aria-hidden="true" decoding="async">'
 };
 }
 

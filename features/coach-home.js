@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 import { dateStamp, todayStamp } from './shapes.js?v=1';
 import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=3';
-import { ADMIN_SECTION_ICONS } from './art.js?v=3';
+import { ADMIN_SECTION_ICONS } from './art.js?v=4';
 
 let openDirectoryRequest, openDirectoryAdmin, sqL, setDoc, db, TEXT, t, fill, today, setSportTag, clientsScreen, specialtiesHaveFlag, problemText, applyClientsFilter, loadClients, openCoachScreen, startCoachPreview, brandCall, iconSvg, startClientPreview, startPersonalClient, isFullAdminAccount, openChatThread, providerInitials, providerTint, loadTipsAdmin, authEmailLower, readLang, getPreviewMode, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, getClientsMessage, getClientsAll, getClientsShown, getClientsFilter, getLeadsPendingCount, getJoinPending;
 

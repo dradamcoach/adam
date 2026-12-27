@@ -179,7 +179,7 @@ export const UI_ICONS = {
 };
 
 /* صور البنات بشخصية ADAM (adam-onb/{الاسم}-f.webp) — اللي مالوش نسخة بيفضل بصورة الولد */
-export const FEMALE_ART = new Set(('act-active act-light act-moderate act-sedentary act-very_active blocks-1 blocks-2 blocks-3plus cond-diabetes_t1 cond-diabetes_t2 cond-disc cond-eating cond-epilepsy contact-app contact-call contact-whatsapp food-dislike food-like hours-5_6 hours-6_7 hours-7_8 hours-8_9 hours-gt9 hours-lt5 level-advanced level-beginner level-intermediate meal-1 meal-2 meal-3 meal-4 meal-5 meal-6 place-gym place-home place-multi place-outdoor sleep-broken sleep-shifts sleep-short sleep-solid work-desk work-other work-physical work-shift work-student').split(' '));
+export const FEMALE_ART = new Set(('act-active act-light act-moderate act-sedentary act-very_active blocks-1 blocks-2 blocks-3plus cond-diabetes_t1 cond-diabetes_t2 cond-disc cond-eating cond-epilepsy contact-app contact-call contact-whatsapp food-dislike food-like hours-5_6 hours-6_7 hours-7_8 hours-8_9 hours-gt9 hours-lt5 level-advanced level-beginner level-intermediate meal-1 meal-2 meal-3 meal-4 meal-5 meal-6 place-gym place-home place-multi place-outdoor sleep-broken sleep-shifts sleep-short sleep-solid body-ecto body-meso body-endo focus-training focus-nutrition focus-rehab focus-medical work-desk work-other work-physical work-shift work-student').split(' '));
 
 export const ONB_ART = {
   cond: {

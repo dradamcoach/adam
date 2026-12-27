@@ -419,3 +419,42 @@ body #provider-subscription-screen:has(.co-back) > #provider-subscription-back-b
 /* الأسئلة الشائعة: سهم يوضح إن الكارت بيتفتح (شاشة 305) */
 #welcome-faq-list .notif-q::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-start: 10px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(45deg) translateY(-2px); transition: transform .25s ease; }
 #welcome-faq-list .deck-open .notif-q::after { transform: rotate(225deg); }
+
+/* بطاقات الصور في الاستبيان — زي الرسم: الصورة هي البطاقة، والاختيار بإطار ليموني حواليها */
+.card .onb-grid > .onb-tile:has(.onb-art),
+.card .onb-grid > .choice-row:has(.onb-art),
+.card .onb-grid > .health-chip:has(.onb-art),
+.onb-grid > .onb-tile:has(.onb-art) { border: 0; background: none; padding: 0 0 4px; min-height: 0; border-radius: 0; box-shadow: none; }
+.onb-grid > :has(.onb-art) .choice-icon,
+.onb-grid > :has(.onb-art) .choice-icon:has(.onb-art) { width: 100%; height: auto; min-width: 0; border-radius: 0; background: none; margin: 0; padding: 0; }
+.onb-grid > :has(.onb-art) .onb-art { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; border: 2px solid transparent; box-sizing: border-box; background: #0f1a1d; }
+.onb-grid > .active .onb-art,
+.onb-grid > .selected .onb-art { border-color: var(--adam-green); }
+.onb-grid > :has(.onb-art) .choice-label,
+.onb-grid > :has(.onb-art) .onb-name { font-size: 12px; }
+.onb-grid > .active:has(.onb-art),
+.onb-grid > .selected:has(.onb-art) { color: var(--adam-green); }
+.onb-grid > .active:has(.onb-art) *,
+.onb-grid > .selected:has(.onb-art) * { color: inherit; }
+
+.card button.body-type:has(img.body-art) { border: 0; background: none; padding: 0 0 4px; box-shadow: none; }
+.card button.body-type img.body-art { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 2px solid transparent; box-sizing: border-box; }
+.card button.body-type.active img.body-art { border-color: var(--adam-green); }
+.card button.body-type.active .body-type-name { color: var(--adam-green); }
+
+.ci-opts .ci-opt.ci-opt-art { border: 0; background: none; padding: 0 0 4px; box-shadow: none; }
+.ci-opts .ci-opt-art .ci-art,
+.ci-opts[data-ci-n="4"] .ci-opt-art .ci-art { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; border: 2px solid transparent; box-sizing: border-box; }
+.ci-opts .ci-opt-art.on .ci-art { border-color: var(--adam-green); box-shadow: none; }
+.ci-opts .ci-opt-art.on .ci-opt-label { color: var(--adam-green); }
+.ci-opts[data-ci-n="5"] .ci-opt-art { flex: 1 1 calc(33.333% - 8px); max-width: calc(33.333% - 6px); }
+
+/* النوع: صورتين جنب بعض */
+#ob-gender-rows.choice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 320px; margin-inline: auto; }
+.card #ob-gender-rows .choice-row { flex-direction: column; justify-content: flex-start; gap: 6px; border: 0; background: none; padding: 0 0 4px; min-height: 0; box-shadow: none; text-align: center; }
+#ob-gender-rows .choice-icon { width: 100%; height: auto; min-width: 0; margin: 0; padding: 0; background: none; border-radius: 0; }
+#ob-gender-rows .onb-art { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; border: 2px solid transparent; box-sizing: border-box; }
+#ob-gender-rows .choice-row.selected .onb-art { border-color: var(--adam-green); }
+#ob-gender-rows .choice-row.selected .choice-label { color: var(--adam-green); }
+#ob-gender-rows .choice-check { display: none; }
+#ob-gender-rows .choice-label { flex: none; }

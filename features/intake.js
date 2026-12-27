@@ -10,7 +10,7 @@ import { HEALTH_CONDITIONS, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER } f
 import { SPORTS, SPORT_GROUPS } from '../sports.js';
 import { specialtyClears } from '../providers.js';
 import { todayStamp, daysAgo, PHONE_COUNTRY_CODES, PHONE_RULES, PHONE_RULE_DEFAULT, validatePhone, blankHealth } from './shapes.js?v=1';
-import { UI_ICONS, ONB_ART, bodyTypeArt } from './art.js?v=3';
+import { UI_ICONS, ONB_ART, bodyTypeArt } from './art.js?v=4';
 
 let setDoc, updateDoc, db, t, fill, setStatusMessage, sportName, sportGroupIconSvg, clientsScreen, clearanceScreen, onboardingScreen, onboardingMessage, obPhoto, obName, obGender, obDobDay, obDobMonth, obDobYear, obGuardianToggle, obWeight, obHeight, obActivity, obSport, obSportRows, obSportRowsLabel, providerSpecialties, problemText, showScreen, renderCoachTiles, sportGroupPhotoUrl, sportPhotoUrl, photoTag, piTag, onbArtUrl, onbTag, iconSvg, renderChoiceRows, renderChoiceDial, renderScheduleRows, renderChosenSports, resetObPhoto, updateObProgress, obGoStep, wireHealthStep, wireCycleStep, clearanceCard, renderReferrerRow, mailBase, hideTestProviderFromMe, isFullAdminAccount, notify, readLang, getObSports, getObGoals, getObSchedule, getObPhone, getObPhoneCode, getObGoal, getObFocusChips, getObWorkNature, getObActivityRows, getObWorkNatureRows, getObTrainingDays, getObTrainingDaysRows, getObSleepQuality, getObSleepHours, getObSleepHoursRows, getObSleepBlocks, getObSleepBlocksRows, getObSleepQualityRows, getObMealsPerDay, getObMealsPerDayRows, getObPainFlag, getObPainNote, readCurrentProviderEmail, readCurrentProviderData, getOnboardingEditMode, getOB_STEP_COUNT, getObStep, getObFocus, readClientEmail, getIOS_APP, getCHECK_ICON, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getSLEEP_QUALITY_ICONS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getSelectedSportGroup, getClientHealth;
 
@@ -370,17 +370,35 @@ export function fillActivitySelect() {
   obActivity.value = keep;
 }
 
-let GOAL_ICONS;
+/* صورة آدم لكل هدف (بتتبدّل لصورة البنت لوحدها) */
+const GOAL_ART = { lose_weight: 'act-active', build_muscle: 'level-advanced', general_fitness: 'act-moderate', performance: 'act-very_active', rehab_recovery: 'cond-disc' };
 export let SPORT_GROUP_KEYS;
 export function runIntake4() {
-GOAL_ICONS = {
-  lose_weight: piTag('goal-lose-weight'),
-  build_muscle: piTag('arm'),
-  general_fitness: piTag('heart'),
-  performance: piTag('trophy'),
-  rehab_recovery: piTag('goal-rehab-recovery')
-};
 SPORT_GROUP_KEYS = Object.keys(SPORT_GROUPS);
+}
+
+/* بطاقات صور للاختيار (بدل الدايرة) */
+function photoTiles(box, keys, artFor, labelFn, isOn, onPick) {
+  if (!box) return;
+  box.innerHTML = '';
+  keys.forEach(function (key) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'onb-tile' + (isOn(key) ? ' active' : '');
+    tile.setAttribute('aria-pressed', isOn(key) ? 'true' : 'false');
+    tile.dataset.key = key;
+    tile.innerHTML = artFor(key) + '<span class="onb-name"></span>';
+    tile.lastChild.textContent = labelFn(key);
+    tile.addEventListener('click', function () { onPick(key); });
+    box.appendChild(tile);
+  });
+}
+
+export function renderSportGroupTiles(selected, labelFn, onPick) {
+  photoTiles(document.getElementById('sport-group-ring'), SPORT_GROUP_KEYS, function (key) {
+    const url = sportGroupPhotoUrl(key);
+    return url ? '<img class="onb-art" src="' + url + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : sportGroupIconSvg(key);
+  }, labelFn, function (key) { return key === selected; }, onPick);
 }
 
 export function goalName(key) {
@@ -388,16 +406,12 @@ export function goalName(key) {
 }
 
 export function renderGoalTiles() {
-  /*
-   * الدايرة بتوري الهدف الأساسي، والشرايح تحتها بتوري الباقي.
-   * الدوس على هدف بيضيفه أو يشيله
-   */
-  renderChoiceDial('goal-ring', 'goal-center', getGOAL_KEYS(), GOAL_ICONS, goalName,
-    getObGoals()[0] || '', t('pick_goal'), function (key) {
+  /* أول هدف هو الأساسي، والدوس على أي هدف بيضيفه أو يشيله */
+  photoTiles(document.getElementById('goal-ring'), getGOAL_KEYS(), function (key) { return onbTag(GOAL_ART[key]); }, goalName,
+    function (key) { return getObGoals().indexOf(key) !== -1; }, function (key) {
       toggleInList(getObGoals(), key);
       getObGoal().value = getObGoals()[0] || '';
       renderGoalTiles();
-      renderChosenGoals();
       updateObProgress();
     });
   renderChosenGoals();
@@ -544,19 +558,12 @@ function focusName(key) {
 }
 
 export function renderFocusChips() {
-  getObFocusChips().innerHTML = '';
-  FOCUS_KEYS.forEach(function (key) {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'chip' + (getObFocus().indexOf(key) !== -1 ? ' active' : '');
-    chip.textContent = focusName(key);
-    chip.addEventListener('click', function () {
+  photoTiles(getObFocusChips(), FOCUS_KEYS, function (key) { return onbTag('focus-' + key); }, focusName,
+    function (key) { return getObFocus().indexOf(key) !== -1; }, function (key) {
       const index = getObFocus().indexOf(key);
       if (index === -1) getObFocus().push(key); else getObFocus().splice(index, 1);
       renderFocusChips();
     });
-    getObFocusChips().appendChild(chip);
-  });
 }
 
 export function isValidEmail(value) {
