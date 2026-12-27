@@ -27,7 +27,7 @@ const TX = {
   ar: {
     ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
     ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
-    ov_n_branches: 'فروع', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
+    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
     ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
     sub: 'أضف منتجاتك أو اشتراكاتك لتظهر للعملاء في متجر ADAM، ويُكمل العميل الشراء من متجرك.',
@@ -73,7 +73,7 @@ const TX = {
   en: {
     ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
     ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
-    ov_n_branches: 'Branches', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
+    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
     ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
     sub: 'Add your products or memberships so clients see them in the ADAM store and buy from your own store.',
@@ -253,13 +253,32 @@ function overviewSection(c) {
   const nums = [[st.branches.length, 'ov_n_branches'], [st.photos.length, 'ov_n_photos']]
     .concat(placeKind ? [[shownPlans, 'ov_n_plans'], [st.services.length, 'ov_n_services']] : [[shownProducts, 'ov_n_products'], [st.services.length, 'ov_n_services']]);
   return h2('chart', T('ov_h')) +
-    '<div class="cs-ov-nums">' + nums.map(function (n) { return '<div class="cs-ov-num"><b>' + esc(n[0]) + '</b><small>' + esc(T(n[1])) + '</small></div>'; }).join('') + '</div>' +
+    (displayKind() !== 'unknown' ? '' : '<div class="cs-ov-nums">' + nums.map(function (n) { return '<div class="cs-ov-num"><b>' + esc(n[0]) + '</b><small>' + esc(T(n[1])) + '</small></div>'; }).join('') + '</div>') +
     '<p class="at-sub cs-ov-line">' + esc(done === steps.length ? T('ov_done') : T('ov_steps').replace('{a}', done).replace('{b}', steps.length)) + '</p>' +
     '<div class="cs-ov-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + steps.length + '" aria-valuenow="' + done + '"><span style="width:' + Math.round(done * 100 / steps.length) + '%"></span></div>' +
     (done === steps.length ? '' : '<ul class="cs-ov-steps">' + steps.map(function (x) {
       return '<li class="' + (x.ok ? 'cs-ov-ok' : '') + '"><span class="cs-ov-dot" aria-hidden="true">' + (x.ok ? '✓' : '') + '</span><span>' + esc(T(x.k)) + '</span>' +
         (x.ok ? '' : '<button type="button" class="ci-opt cs-ov-go" data-cs-act="ovgo" data-to="' + x.to + '">' + esc(T('ov_go')) + '</button>') + '</li>';
     }).join('') + '</ul>');
+}
+
+/* رأس اللوحة على التصميم المعتمد (شاشتي 15 و16): العنوان، ثلاثة أرقام حقيقية، ومربعات «إدارة» */
+function dashSection(c, dk) {
+  const store = dk === 'store';
+  const shown = function (list) { return list.filter(function (p) { return p.active !== false; }).length; };
+  const nums = store
+    ? [[shown(st.products), 'ov_n_products'], [st.branches.length, 'ov_n_branches'], [st.services.length, 'ov_n_services']]
+    : [[shown(st.plans), 'ov_n_plans'], [st.branches.length, 'ov_n_branches'], [st.services.length, 'ov_n_services']];
+  const tiles = store
+    ? [['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
+    : [['plans', 'gym-plans', 'd_plans'], ['branches', 'gym-branches', 'd_branches'], ['services', 'gym-classes', 'd_services'], ['photos', 'gym-coaches', 'd_photos'], ['info', 'gym-members', 'd_info']];
+  const br = st.branches[0] && st.branches[0].name;
+  return '<div class="cs-dash"><h1 class="cs-dash-title" id="cs-title">' + esc(T('k_' + dk)) + '</h1>' +
+    '<p class="cs-dash-sub">' + esc([c.name, br].filter(Boolean).join(' · ')) + '</p>' +
+    '<div class="cs-dash-stats">' + nums.map(function (n) { return '<div><b>' + esc(n[0]) + '</b><span>' + esc(T(n[1])) + '</span></div>'; }).join('') + '</div>' +
+    '<h2 class="cs-dash-h">' + esc(T('d_manage')) + '</h2><div class="cs-dash-tiles">' + tiles.map(function (x) {
+      return '<button type="button" data-cs-act="ovgo" data-to="' + x[0] + '"' + (x[3] ? ' data-cat="' + x[3] + '"' : '') + '><img src="assets/c/' + x[1] + '.webp" alt="" aria-hidden="true"><span>' + esc(T(x[2])) + '</span></button>';
+    }).join('') + '</div></div>';
 }
 
 function infoSection(c) {
@@ -397,10 +416,10 @@ function render() {
         '<button type="button" class="at-lang" data-cs-act="lang">' + esc(T('lang')) + '</button>' +
       '</div>' +
       '<div class="at-body">' +
-        '<div class="cs-hero">' + (dk === 'unknown' ? '' : '<img class="cs-hero-ico" src="adam-icons/' + KIND_ICON[dk] + '.webp" alt="" aria-hidden="true">') + '<div>' +
-          '<span class="at-kicker">' + esc(T('k_' + dk)) + '</span>' +
-          '<h1 class="at-h1" id="cs-title">' + esc(c.name || '') + '</h1></div></div>' +
-        '<p class="at-sub">' + esc(T(dk === 'unknown' ? 'sub_unknown' : (dk === 'store' ? 'sub_store' : 'sub_place'))) + '</p>' +
+        (dk === 'unknown'
+          ? '<div class="cs-hero"><div><span class="at-kicker">' + esc(T('k_' + dk)) + '</span><h1 class="at-h1" id="cs-title">' + esc(c.name || '') + '</h1></div></div>' +
+            '<p class="at-sub">' + esc(T('sub_unknown')) + '</p>'
+          : dashSection(c, dk)) +
         (st.notActive ? '<p class="at-msg cs-warn">' + esc(T('not_active')) + '</p>' : '') +
         sections.map(function (x) { return '<section class="cs-sec' + (x[0] === 'overview' ? ' cs-ov' : '') + '" id="cs-sec-' + x[0] + '">' + x[1] + '</section>'; }).join('') +
       '</div>' +
@@ -700,6 +719,7 @@ async function onClick(e) {
   const id = b.getAttribute('data-id');
   const coll = b.getAttribute('data-coll');
   if (a !== 'del' && a !== 'delx') st.confirmDel = '';
+  if (a === 'ovgo' && b.getAttribute('data-cat')) { readForm(); st.form.cat = b.getAttribute('data-cat'); const s = root && root.querySelector('#cs-cat'); if (s) s.value = st.form.cat; }
   if (a === 'ovgo') { const sec = root && root.querySelector('#cs-sec-' + b.getAttribute('data-to')); if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = sec.querySelector('input, textarea, select'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) { /* اختياري */ } }, 350); } return; }
   if (a === 'saveinfo') { saveInfo(); return; }
   if (a === 'addbranch') { addBranch(); return; }
