@@ -891,7 +891,10 @@ function paintStoreOrdersAdmin(orders) {
   const fresh = orders.filter(function (o) { return o.status === 'submitted'; }).length;
   const sub = document.getElementById('admin-board-sub');
   const section = storeOrdersAdminList.closest('.adm-section');
-  if (sub && section && !section.classList.contains('hidden')) sub.textContent = fill('store_admin_new', { n: fresh });
+  if (section) {
+    section.dataset.sub = fill('store_admin_new', { n: fresh });
+    if (sub && !section.classList.contains('hidden')) sub.textContent = section.dataset.sub;
+  }
 
   const chips = stEl('div', 'store-pchips');
   [['submitted', 'store_adm_new'], ['confirmed', 'store_adm_confirmed'], ['delivered', 'store_orders_done'], ['cancelled', 'store_adm_cancelled'], ['all', 'store_orders_all']].forEach(function (c) {

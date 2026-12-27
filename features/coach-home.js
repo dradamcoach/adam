@@ -149,7 +149,8 @@ function paintAdminHead() {
     sub.className = 'or';
     h2.after(sub);
   }
-  sub.textContent = t(adminSection ? 'admin_panel_title' : 'admin_board_sub');
+  const openSec = adminSections().find(function (b) { return b.getAttribute('data-sec') === adminSection; });
+  sub.textContent = (openSec && openSec.dataset.sub) || t(adminSection ? 'admin_panel_title' : 'admin_board_sub');
   const back = document.getElementById('admin-panel-back-btn');
   if (!back.dataset.board) {
     back.dataset.board = '1';

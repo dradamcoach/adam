@@ -466,6 +466,9 @@ function companyToggleRow(email, rowMessage) {
   return box;
 }
 
+let joinFilter = 'all';
+let joinOpen = '';
+
 export async function loadProviderApplicationsAdmin() {
   adminProviderAppsList.innerHTML = '';
   let apps = [];
@@ -485,9 +488,49 @@ export async function loadProviderApplicationsAdmin() {
     return;
   }
 
+  /* تصفية وقائمة، والتفاصيل تظهر عند الضغط (التصميم المعتمد 296) */
+  const headSub = document.getElementById('admin-board-sub');
+  const section = adminProviderAppsList.closest('.adm-section');
+  if (section) {
+    section.dataset.sub = fill('join_waiting', { n: apps.filter(function (a) { return a.status !== 'approved' && a.status !== 'rejected'; }).length });
+    if (headSub && !section.classList.contains('hidden')) headSub.textContent = section.dataset.sub;
+  }
+  const chips = document.createElement('div');
+  chips.className = 'store-pchips';
+  const rows = document.createElement('div');
+  rows.className = 'adm-rows';
+  adminProviderAppsList.append(chips, rows);
+  const items = [];
+  const kindOf = function (app) {
+    const m = /^company_(gym|club|store)$/.exec(app.specialty || '');
+    return !m ? 'pro' : m[1] === 'store' ? 'store' : 'club';
+  };
+  const applyFilter = function () {
+    items.forEach(function (it) {
+      const show = joinFilter === 'all' || it.kind === joinFilter;
+      it.row.classList.toggle('hidden', !show);
+      it.card.classList.toggle('hidden', !show || joinOpen !== it.id);
+      it.row.classList.toggle('on', show && joinOpen === it.id);
+      it.row.setAttribute('aria-expanded', String(show && joinOpen === it.id));
+    });
+    chips.querySelectorAll('button').forEach(function (b) {
+      const on = b.dataset.k === joinFilter;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  };
+  [['all', 'join_all'], ['pro', 'join_pro'], ['club', 'join_club'], ['store', 'join_store']].forEach(function (c) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.k = c[0];
+    b.textContent = t(c[1]);
+    b.addEventListener('click', function () { joinFilter = c[0]; applyFilter(); });
+    chips.appendChild(b);
+  });
+
   apps.forEach(function (app) {
     const card = document.createElement('div');
-    card.className = 'review-card';
+    card.className = 'review-card adm-join';
 
     // طلبات الشركات (جيم / نادي / متجر) من شاشة اختيار نوع الحساب
     // بتتحفظ هنا بنوع company_* — الموافقة عليها مابتعملش حساب متخصص
@@ -612,6 +655,27 @@ export async function loadProviderApplicationsAdmin() {
     }
 
     card.appendChild(rowMessage);
-    adminProviderAppsList.appendChild(card);
+
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'adm-row';
+    const pic = document.createElement('img');
+    pic.src = companyKind ? (companyKind === 'store' ? 'media-adam/store/clothing.webp' : 'assets/c/lib-g-athletics.webp') : (appNeedsLicense ? 'assets/c/sup-2.webp' : 'assets/c/role-coach.webp');
+    pic.alt = '';
+    const rowText = document.createElement('span');
+    const who = document.createElement('b');
+    who.textContent = app.name || app.email || '';
+    const about = document.createElement('small');
+    about.textContent = [companyLabel || specialtyListName(providerSpecialties(app)), app.licenseNumber ? fill('pa_license_line', { n: app.licenseNumber }) : ''].filter(Boolean).join(' · ');
+    rowText.append(who, about);
+    const flag = document.createElement('em');
+    const done = app.status === 'approved' || app.status === 'rejected';
+    flag.textContent = done ? providerAppStatusLabel(app.status) : t(appNeedsLicense && !app.licenseNumber ? 'join_missing' : 'join_review');
+    row.append(pic, rowText, flag);
+    row.addEventListener('click', function () { joinOpen = joinOpen === app.id ? '' : app.id; applyFilter(); });
+    rows.appendChild(row);
+    rows.appendChild(card);
+    items.push({ id: app.id, kind: kindOf(app), row: row, card: card });
   });
+  applyFilter();
 }

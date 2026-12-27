@@ -1128,6 +1128,8 @@ async function renderAdminProviderPlansList() {
 
 async function renderAdminPaymentsList() {
   adminPaymentsList.innerHTML = '';
+  const paySection = adminPaymentsList.closest('.adm-section');
+  if (paySection) paySection.dataset.sub = t('payment_manual');
   let pending = [];
   try {
     const clientsSnapshot = await getDocs(collection(db, 'clients'));

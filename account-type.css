@@ -412,7 +412,7 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #admin-stats button b.hi { color: #d9fe4e; }
 #admin-stats button span { display: block; font-size: 12px; color: #8b9496; }
 #admin-stats button:focus-visible { outline: 2px solid #d9fe4e; }
-#admin-panel-screen.adm-in > *:not(.nav-back):not(h2):not(.adm-section):not(.message) { display: none !important; }
+#admin-panel-screen.adm-in > *:not(.nav-back):not(h2):not(#admin-board-sub):not(.adm-section):not(.message) { display: none !important; }
 #admin-panel-screen.adm-in .adm-section > h3.welcome-section-title:first-child { display: none; }
 
 /* شكاوى وطلبات المتجر للإدارة (298، 304) */
@@ -449,3 +449,12 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .adm-pay > .ex-name { display: none; }
 .adm-pay .ex-meta { text-align: start; }
 .adm-pay .ap-tstats b { font-size: 16px; overflow-wrap: anywhere; }
+
+/* طلبات الانضمام (296) */
+#admin-panel-screen .review-card.adm-join { margin: -2px 0 4px; }
+.adm-join > .ex-name { display: none; }
+#admin-panel-screen .adm-rows .adm-row.hidden { display: none; }
+.adm-section[data-sec="admin_provider_apps_title"] > h3:not(:first-child) { margin-top: 18px; }
+.adm-section[data-sec="admin_provider_apps_title"]:not(.hidden) { display: flex; flex-direction: column; }
+.adm-section[data-sec="admin_provider_apps_title"] > h3:first-child + .hint-text { order: 3; font-size: 11px; }
+#admin-place-apps-title, #admin-place-apps-hint, #admin-place-apps-list { order: 4; }
