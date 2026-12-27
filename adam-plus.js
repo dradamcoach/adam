@@ -715,13 +715,14 @@ function planSchedule(el) {
   const day = planDay(sub.wd);
   const tabs = el.parentElement.querySelector('.ap-chips'); if (tabs) tabs.remove();
   const ov = el.closest('#adam-plus'); if (ov) ov.classList.add('ap-scr');
-  const start = async (d) => { await loadLib(); startDay(d.items, L(SPLIT_NAME[d.kind][0], SPLIT_NAME[d.kind][1]) + ' · ' + wdName(d.wd), { warm: cfg().warm && !d.items.some((x) => x.blk === 'warm') }); };
+  const start = async (d) => { await loadLib(); startDay(d.items, L(SPLIT_NAME[d.kind][0], SPLIT_NAME[d.kind][1]) + ' · ' + wdName(d.wd), { warm: cfg().warm && !d.tpl && !d.items.some((x) => x.blk === 'warm') }); };
   if (sub.pv === 'week') {
-    let h = '<div class="ap-guide"><h2>' + esc(L('أسبوعك', 'Your week')) + '</h2><p>' + esc(planName() + L(' · جلسة على 7 أيام.', ' · across 7 days.')) + '</p>' + planStats(planTotals(plus.train.days)) + '<div class="ap-rows">';
+    const trainDays = plus.train.days.filter((d) => exItems(d).length);
+    let h = '<div class="ap-guide"><h2>' + esc(sub.spread ? L('أسبوعك بعد التوزيع', 'Your week after spreading') : L('أسبوعك', 'Your week')) + '</h2><p>' + esc(sub.spread ? (trainDays.length === 1 ? L('يوم تدريب واحد · ', '1 training day · ') : trainDays.length === 2 ? L('يومان تدريب · ', '2 training days · ') : trainDays.length + L(' أيام تدريب · ', ' training days · ')) + trainDays.reduce((n, d) => n + exItems(d).length, 0) + L(' تمرينًا', ' exercises') : planName() + L(' · جلسة على 7 أيام.', ' · across 7 days.')) + '</p>' + (sub.spread ? '' : planStats(planTotals(plus.train.days))) + '<div class="ap-rows">';
     WEEKDAYS.forEach((w, i) => {
       const d = planDay(i); const its = exItems(d);
       h += '<button type="button" class="ap-frow' + (i === sub.wd ? ' on' : '') + '" data-wday="' + i + '">' + (its.length ? planThumb(its[0].id) : '<span class="ap-th"><img src="assets/c/me-avatar.webp" alt=""></span>') +
-        '<b>' + esc(wdName(i)) + '<small>' + esc(d ? L(SPLIT_NAME[d.kind][0], SPLIT_NAME[d.kind][1]) : L('راحة', 'Rest')) + '</small></b><em>' + esc(d ? planTotals([d]).sets + L(' مجموعة', ' sets') : L('+ أضف', '+ Add')) + '</em></button>';
+        '<b>' + esc(wdName(i)) + '<small>' + esc(d ? (d.tpl && tplAll.find((x) => x.id === d.tpl) ? nameOf(tplAll.find((x) => x.id === d.tpl)) : L(SPLIT_NAME[d.kind][0], SPLIT_NAME[d.kind][1])) : L('راحة', 'Rest')) + '</small></b><em>' + esc(d ? (sub.spread ? its.length + L(' تمارين', ' exercises') : planTotals([d]).sets + L(' مجموعة', ' sets')) : L('+ أضف', '+ Add')) + '</em></button>';
     });
     h += '</div><button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-wsave">' + esc(L('احفظ الأسبوع', 'Save the week')) + '</button></div>';
     el.innerHTML = h;
@@ -762,21 +763,137 @@ function planSchedule(el) {
       '<div class="ap-phero"><img src="assets/c/plan-hero.webp" alt=""><div><b>' + esc(day ? planName() : L('يوم راحة', 'Rest day')) + '</b><span>' + esc(day ? L(SPLIT_NAME[day.kind][0], SPLIT_NAME[day.kind][1]) : wdName(sub.wd)) + '</span></div></div>' +
       (day ? planStats(planTotals([day])) : '') +
       '<div style="text-align:center"><button type="button" class="ap-link" id="ap-manual">' + esc(L('أو صمّم تمرينك بنفسك', 'Or build your own workout')) + '</button></div>' +
-      '<div class="ap-links"><button type="button" class="ap-link" id="ap-week">' + esc(L('أسبوعك', 'Your week')) + '</button><button type="button" class="ap-link" id="ap-pnutri">' + esc(L('خطة الأكل', 'Meal plan')) + '</button><button type="button" class="ap-link" id="ap-retrain">' + esc(L('غيّر البرنامج', 'Change programme')) + '</button></div></div>' +
+      '<div class="ap-links"><button type="button" class="ap-link" id="ap-ready">' + esc(L('برامج جاهزة', 'Ready programs')) + '</button><button type="button" class="ap-link" id="ap-week">' + esc(L('أسبوعك', 'Your week')) + '</button><button type="button" class="ap-link" id="ap-pnutri">' + esc(L('خطة الأكل', 'Meal plan')) + '</button><button type="button" class="ap-link" id="ap-retrain">' + esc(L('غيّر البرنامج', 'Change programme')) + '</button></div></div>' +
       '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-pgo">' + esc(day ? L('تمرّن هذا التمرين اليوم', 'Train this workout today') : L('أضف تمرينًا لهذا اليوم', 'Add a workout for this day')) + '</button></div>';
     el.innerHTML = h;
     $$('[data-wd]', el).forEach((x) => x.addEventListener('click', () => { sub.wd = Number(x.dataset.wd); draw(); }));
     $('#ap-pgo', el).addEventListener('click', () => { if (day) sub.pv = 'day'; else sub.manual = { wd: sub.wd, add: true }; draw(); });
     $('#ap-manual', el).addEventListener('click', () => { sub.manual = { wd: sub.wd }; draw(); });
-    $('#ap-week', el).addEventListener('click', () => { sub.pv = 'week'; draw(); });
+    $('#ap-week', el).addEventListener('click', () => { sub.pv = 'week'; sub.spread = false; draw(); });
+    $('#ap-ready', el).addEventListener('click', () => { sub.pv = 'ready'; sub.ready = {}; draw(); });
     $('#ap-pnutri', el).addEventListener('click', () => { sub.planTab = 'nutri'; draw(); });
     $('#ap-retrain', el).addEventListener('click', () => { sub.editTrain = true; draw(); });
   }
   if (ov) ov.classList.add('ap-focus');
 }
+/* ---------- برامج جاهزة (التصميم المعتمد 58 و60 و61 و62 و64) ---------- */
+const PRG_CATS = [['all', 'الكل', 'All', null], ['strength', 'قوة', 'Strength', ['strength', 'gymnastic']], ['endurance', 'تحمّل', 'Endurance', ['endurance', 'water', 'athletics']], ['team', 'جماعية', 'Team', ['team']], ['racket', 'مضرب', 'Racket', ['racket']], ['combat', 'قتالية', 'Combat', ['combat']]];
+function prgSex() { return document.body.dataset.adamSex === 'f' ? 'f' : 'm'; }
+function prgPic(t, i) {
+  const f = prgSex() === 'f';
+  const own = (n) => 'assets/c/prg-' + n + '-' + (f ? 'f' : 'm') + '.webp';
+  const lib = (n) => 'assets/c/lib-g-' + n + '.webp';
+  const POOL = f
+    ? { strength: [own('max')], gymnastic: [own('yoga')], team: [own('team')], water: [own('water')], endurance: [own('speed'), 'assets/c/prg-c-endurance-f.webp'], athletics: [own('speed')], winter: [own('speed')], racket: ['assets/c/prg-c-racket-f.webp'], combat: ['assets/c/prg-c-combat-f.webp'], other: [own('push'), own('split'), own('cross')] }
+    : { strength: [own('max'), own('split')], gymnastic: [own('split')], team: [lib('team')], water: [lib('water')], endurance: [lib('endurance')], athletics: [own('speed')], winter: [own('speed')], racket: [own('racket')], combat: [lib('combat')], other: [own('push'), own('cross')] };
+  const list = POOL[t.group] || POOL.other;
+  return list[(i || 0) % list.length];
+}
+/* بنبدّل بين المجموعات عشان البطاقات المتجاورة ما تتكررش صورها */
+function prgOrder(list) {
+  const order = ['strength', 'other', 'endurance', 'team', 'racket', 'combat', 'athletics', 'water', 'gymnastic', 'winter', 'none'];
+  const by = {}; list.forEach((t) => { (by[t.group] = by[t.group] || []).push(t); });
+  const keys = order.filter((k) => by[k]).concat(Object.keys(by).filter((k) => order.indexOf(k) < 0));
+  const out = [];
+  for (let i = 0; out.length < list.length; i++) keys.forEach((k) => { if (by[k][i]) out.push(by[k][i]); });
+  return out;
+}
+const prgItems = (t) => Object.keys(t.sections || {}).reduce((a, k) => a.concat((t.sections[k] || []).map((it) => Object.assign({ part: k === 'warmup' ? 'warm' : (k === 'mobility' || k === 'flexibility' || k === 'cooldown' || k === 'stretch') ? 'cool' : 'main' }, it))), []);
+function prgEx(it) {
+  if (it.libId && EX_BY_ID[it.libId]) return EX_BY_ID[it.libId];
+  const e = exByEn(it.en); return e && EX_BY_ID[e.id] ? EX_BY_ID[e.id] : null;
+}
+function prgRow(it) {
+  const e = prgEx(it);
+  const nm = e ? nameOf(e.name) : (it.en || '');
+  const meta = '<bdi dir="ltr">' + esc((it.sets ? it.sets + ' × ' : '') + (it.reps || '')) + '</bdi>' + (it.rest ? esc(L(' · راحة ', ' · rest ') + it.rest) : '');
+  return e ? '<button type="button" class="ap-frow" data-ex="' + esc(e.id) + '">' + planThumb(e.id) + '<b>' + esc(nm) + '<small>' + meta + '</small></b></button>'
+    : '<div class="ap-frow"><span class="ap-th"><img src="assets/c/plan-hero.webp" alt=""></span><b>' + esc(nm) + '<small>' + meta + '</small></b></div>';
+}
+function planReady(el) {
+  const R = sub.ready || (sub.ready = {});
+  const tabs = el.parentElement.querySelector('.ap-chips'); if (tabs && !el.contains(tabs)) tabs.remove();
+  const ov = el.closest('#adam-plus'); if (ov) ov.classList.add('ap-scr', 'ap-focus');
+  if (!R.loaded) {
+    el.innerHTML = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2></div>';
+    Promise.all([loadLib(), loadTpl()]).then(() => { R.loaded = true; if (sub.pv === 'ready' && el.isConnected) draw(); });
+    return;
+  }
+  const t = R.open ? tplAll.find((x) => x.id === R.open) : null;
+  const back = (fn) => { const b = $('[data-bc-back]', el); if (b) b.addEventListener('click', fn); };
+  const exClick = () => $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
+  if (!t) {
+    const cat = R.cat || 'all';
+    const groups = (PRG_CATS.find((c) => c[0] === cat) || PRG_CATS[0])[3];
+    const list = prgOrder(tplAll.filter((x) => !groups || groups.indexOf(x.group) >= 0));
+    const n = R.n || 12;
+    const seen = {};
+    let h = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2><p>' + esc(L('اختر التصنيف أو الرياضة.', 'Pick a category or a sport.')) + '</p><div class="ap-prgcats">' +
+      PRG_CATS.map((c) => tile('data-pc="' + c[0] + '"', 'assets/c/prg-c-' + c[0] + '-' + prgSex() + '.webp', L(c[1], c[2]), cat === c[0])).join('') + '</div><div class="ap-prggrid">' +
+      list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), nameOf(x), false); }).join('') + '</div>' +
+      (list.length > n ? '<div style="text-align:center"><button type="button" class="ap-link" id="ap-prgmore">' + esc(L('المزيد', 'More')) + '</button></div>' : '') +
+      '<button type="button" data-bc-back hidden></button></div>';
+    el.innerHTML = h;
+    $$('[data-pc]', el).forEach((b) => b.addEventListener('click', () => { R.cat = b.dataset.pc; R.n = 12; planReady(el); }));
+    $$('[data-prg]', el).forEach((b) => b.addEventListener('click', () => { R.open = b.dataset.prg; R.pic = $('img', b).getAttribute('src'); R.pick = false; draw(); $('#ap-body').scrollTop = 0; }));
+    const more = $('#ap-prgmore', el); if (more) more.addEventListener('click', () => { R.n = n + 24; planReady(el); });
+    back(() => { sub.pv = null; sub.ready = null; draw(); });
+    return;
+  }
+  const items = prgItems(t);
+  const main = items.filter((x) => x.part === 'main');
+  if (!R.pick) {
+    const sets = items.reduce((a, x) => a + (Number(x.sets) || 1), 0);
+    const nums = []; main.forEach((x) => String(x.reps || '').split(/[-–]/).forEach((v) => { if (/^\d+$/.test(v.trim())) nums.push(Number(v)); }));
+    const reps = nums.length ? (Math.min.apply(null, nums) === Math.max.apply(null, nums) ? String(nums[0]) : Math.min.apply(null, nums) + L(' إلى ', ' to ') + Math.max.apply(null, nums)) : '-';
+    const rest = (main.find((x) => x.rest) || {}).rest || (cfg().rest || 60) + L(' ث', ' s');
+    const grp = SPORT_GROUPS[t.group] ? nameOf(SPORT_GROUPS[t.group]) : '';
+    const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + esc(v) + '</b><span>' + esc(label) + '</span></div>';
+    const part = (k, label) => { const l = items.filter((x) => x.part === k); return l.length ? '<div class="ap-serv"><b>' + esc(label) + '</b></div><div class="ap-rows">' + l.map(prgRow).join('') + '</div>' : ''; };
+    let h = '<div class="ap-guide"><h2>' + esc(nameOf(t)) + '</h2><p>' + esc((grp ? grp + ' · ' : '') + L('يوم واحد · ', 'one day · ') + items.length + L(' تمارين', ' exercises')) + '</p>' +
+      '<div class="ap-prghero"><img src="' + esc(R.pic || prgPic(t)) + '" alt=""></div><div class="ap-tstats">' + stat(sets, L('مجموعة', 'sets'), true) + stat(reps, L('العدات', 'reps')) + stat(rest, L('الراحة', 'rest')) + '</div>' +
+      (t.note ? '<p class="ap-note">' + esc(pick(t.note)) + '</p>' : '') +
+      part('main', L('الأساسي', 'Main work')) + part('warm', L('الإحماء', 'Warm-up')) + part('cool', L('الإطالة', 'Stretching')) +
+      '<p class="ap-note">' + esc(L('قالب إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline template. Adjust loads and reps to your level; if you have an injury, ask a specialist first.')) + '</p>' +
+      '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-prgday">' + esc(L('حدّد يومه في أسبوعك', 'Choose its day')) + '</button></div>';
+    el.innerHTML = h;
+    exClick();
+    $('#ap-prgday', el).addEventListener('click', () => { R.pick = true; R.wd = dayIdx(new Date()); R.part = 'main'; draw(); $('#ap-body').scrollTop = 0; });
+    back(() => { R.open = null; draw(); });
+    return;
+  }
+  const wdName = (w) => L(WEEKDAYS[w][0], WEEKDAYS[w][1]);
+  const days = [0, 1, 2, 3, 4, 5, 6].map((n) => { const d = new Date(); d.setDate(d.getDate() - dayIdx(d) + n); return d; });
+  const fmt = (d) => d.toLocaleDateString(lang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' });
+  const counts = { warm: items.filter((x) => x.part === 'warm').length, main: main.length, cool: items.filter((x) => x.part === 'cool').length };
+  const PARTS = [['warm', 'إحماء', 'Warm-up', 'assets/c/lib-g-athletics.webp'], ['main', 'أساسي', 'Main', R.pic || prgPic(t)], ['cool', 'إطالة', 'Stretch', 'assets/c/hb-stretch.webp']].filter((p) => counts[p[0]]);
+  if (!counts[R.part]) R.part = PARTS.length ? PARTS[0][0] : 'main';
+  let h = '<div class="ap-guide"><h2>' + esc(L('حدّد يومه', 'Choose its day')) + '</h2><p>' + esc(L('اختر اليوم، ثم راجع أجزاءه.', 'Pick the day, then check its parts.')) + '</p><div class="ap-prgdays">' +
+    days.map((d) => { const w = dayIdx(d); return '<button type="button" class="' + (R.wd === w ? 'on' : '') + '" data-pday="' + w + '"><b>' + esc(wdName(w)) + '</b><small>' + esc(fmt(d)) + '</small></button>'; }).join('') + '</div>' +
+    '<div class="ap-rows"><div class="ap-frow"><span class="ap-th"><img src="' + esc(R.pic || prgPic(t)) + '" alt=""></span><b>' + esc(nameOf(t)) + '<small>' + esc(L('يوم ', '') + wdName(R.wd) + ' · ' + items.length + L(' تمارين', ' exercises')) + '</small></b></div></div>' +
+    '<div class="ap-serv"><b>' + esc(L('أجزاء اليوم', "The day's parts")) + '</b></div><div class="ap-prgparts">' + PARTS.map((p) => tile('data-part="' + p[0] + '"', p[3], L(p[1], p[2]) + ' · ' + counts[p[0]], R.part === p[0])).join('') + '</div>' +
+    '<div class="ap-rows">' + items.filter((x) => x.part === R.part).map(prgRow).join('') + '</div>' +
+    '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-prgspread">' + esc(L('وزّع على الأسبوع', 'Add to my week')) + '</button></div>';
+  el.innerHTML = h;
+  exClick();
+  $$('[data-pday]', el).forEach((b) => b.addEventListener('click', () => { R.wd = Number(b.dataset.pday); planReady(el); }));
+  $$('[data-part]', el).forEach((b) => b.addEventListener('click', () => { R.part = b.dataset.part; planReady(el); }));
+  $('#ap-prgspread', el).addEventListener('click', () => {
+    if (!plus.train) plus.train = { params: { goal: 'fitness', days: 0, equip: 'gym' }, days: [], seed: 0, created: stamp(), custom: true };
+    let day = plus.train.days.find((x) => x.wd === R.wd);
+    if (day && day.items.length && !window.confirm(L('يوم ' + wdName(R.wd) + ' فيه تمرين. تضيف البرنامج بعده؟', wdName(R.wd) + ' already has a workout. Add this program after it?'))) return;
+    const add = items.map((x) => { const e = prgEx(x); return e ? { id: e.id, sets: Number(x.sets) || 3, reps: String(x.reps || '10') } : null; }).filter(Boolean);
+    if (!day) { day = { kind: 'custom', wd: R.wd, items: [] }; plus.train.days.push(day); plus.train.days.sort((a, b) => a.wd - b.wd); }
+    day.items = day.items.concat(add); day.tpl = t.id; persist();
+    toast(L('أُضيف البرنامج إلى أسبوعك', 'Added to your week'));
+    sub.wd = R.wd; sub.pv = 'week'; sub.spread = true; sub.ready = null; sub.editTrain = false; draw(); $('#ap-body').scrollTop = 0;
+  });
+  back(() => { R.pick = false; draw(); });
+}
 function planTrain(el) {
   const pre = sub.trainPre; if (pre) { plus.trainDraft = Object.assign({ goal: 'muscle', days: 3, equip: 'gym' }, pre); sub.trainPre = null; }
   if (sub.manual) { planManual(el); return; }
+  if (sub.pv === 'ready') { planReady(el); return; }
   const d = plus.trainDraft || (plus.train && plus.train.params) || { goal: 'muscle', days: 3, equip: 'gym' };
   let h = '';
   if (plus.train && plus.train.days.length && !sub.editTrain) { planSchedule(el); return; }
@@ -785,10 +902,12 @@ function planTrain(el) {
   h += '<div class="ap-q"><b>' + esc(L('2. عدد أيام التمرين', '2. Days per week')) + '</b>' + chips([2, 3, 4, 5, 6].map((n) => [n, String(n)]), d.days, 'td') + '</div>';
   h += '<div class="ap-q"><b>' + esc(L('3. المعدات', '3. Equipment')) + '</b>' + chips([['gym', L('جيم', 'Gym')], ['home', L('المنزل (دمبل وأحزمة مطاطية)', 'Home (dumbbells, bands)')], ['bodyweight', L('وزن الجسم', 'Bodyweight')]], d.equip, 'te') + '</div>';
   h += '<button type="button" class="ap-btn" id="ap-gen">' + esc(L('جهّز لي الجدول', 'Create my schedule')) + '</button></div>';
+  h += '<div style="text-align:center"><button type="button" class="ap-link" id="ap-ready">' + esc(L('أو اختر من البرامج الجاهزة', 'Or pick a ready program')) + '</button></div>';
   h += '<div class="ap-sec"><b>' + esc(L('أو أنشئ تمرينك بنفسك', 'Or build your own workout')) + '</b></div><div class="ap-card"><div class="ap-note" style="margin:0 0 10px">' + esc(L('اختر الأيام وأضف التمارين التي تحبها من المكتبة، وحدّد المجموعات والتكرارات.', 'Pick your days, add exercises from the library, and set sets and reps.')) + '</div><button type="button" class="ap-btn ghost" id="ap-own">' + esc(L('ابنِ جدولي بنفسي', 'Build my own schedule')) + '</button></div>';
   el.innerHTML = h;
   const set = (attr, key, num) => $$('[data-' + attr + ']', el).forEach((b) => b.addEventListener('click', () => { const dd = Object.assign({}, plus.trainDraft || d); dd[key] = num ? Number(b.dataset[attr]) : b.dataset[attr]; plus.trainDraft = dd; planTrain(el); }));
   set('tg', 'goal'); set('td', 'days', true); set('te', 'equip');
+  $('#ap-ready', el).addEventListener('click', () => { sub.pv = 'ready'; sub.ready = {}; sub.editTrain = false; draw(); });
   $('#ap-own', el).addEventListener('click', () => { if (!plus.train) plus.train = { params: { goal: 'fitness', days: 0, equip: 'gym' }, days: [], seed: 0, created: stamp(), custom: true }; sub.editTrain = false; sub.manual = { wd: dayIdx(new Date()) }; draw(); });
   $('#ap-gen', el).addEventListener('click', () => {
     const p = Object.assign({ goal: 'muscle', days: 3, equip: 'gym' }, plus.trainDraft || d);
