@@ -45,6 +45,7 @@ export function makeExercise(data) {
     load: data.load || '',
     rpe: data.rpe || '',
     tempo: data.tempo || '',
+    rom: data.rom || '',
     image: data.image || '',
     imageUrl: data.imageUrl || '',
     /* تفاصيل تشريحية اختيارية — بتتعرض للمدرب والعميل لو اتملت، وبتفضل

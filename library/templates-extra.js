@@ -172,6 +172,174 @@ export const SPORT_TEMPLATES_EXTRA = [
     }
   },
   {
+    id: 'tpl_x_ppl_push_beginner',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمبتدئ — يوم الدفع',
+    en: 'Beginner PPL — Push day',
+    note: {
+      ar: 'للمبتدئ: أوزان تترك 3 تكرارات احتياطية، وتعلّم الأداء قبل زيادة الحمل. أوقف التمرين عند ألم في المفصل. يوم راحة على الأقل بين كل دورتين.',
+      en: 'Beginner: keep about 3 reps in reserve and learn the technique before adding load. Stop if a joint hurts. Rest at least one day between rounds.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_arm_circles', en: "Arm Circles", sets: 1, reps: '15' },
+        { libId: 'ex_band_pull_apart', en: "Band Pull-Apart", sets: 2, reps: '15' }
+      ],
+      main:        [
+        { libId: 'ex_dumbbell_bench_press', en: "Dumbbell Bench Press", sets: 3, reps: '8-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_seated_shoulder_press_machine', en: "Seated Machine Shoulder Press", sets: 3, reps: '10-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_pushup', en: "Push-up", sets: 2, reps: '6-12', rest: '60s' },
+        { libId: 'ex_lateral_raise', en: "Lateral Raise", sets: 2, reps: '12-15', rest: '60s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_shoulder_stretch', en: "Cross-Body Shoulder Stretch", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
+    id: 'tpl_x_ppl_pull_beginner',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمبتدئ — يوم السحب',
+    en: 'Beginner PPL — Pull day',
+    note: {
+      ar: 'للمبتدئ: أوزان تترك 3 تكرارات احتياطية، وتعلّم الأداء قبل زيادة الحمل. أوقف التمرين عند ألم في المفصل. يوم راحة على الأقل بين كل دورتين.',
+      en: 'Beginner: keep about 3 reps in reserve and learn the technique before adding load. Stop if a joint hurts. Rest at least one day between rounds.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_arm_circles', en: "Arm Circles", sets: 1, reps: '15' },
+        { libId: 'ex_band_pull_apart', en: "Band Pull-Apart", sets: 2, reps: '15' }
+      ],
+      main:        [
+        { libId: 'ex_lat_pulldown', en: "Lat Pulldown", sets: 3, reps: '10-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_seated_cable_row', en: "Seated Cable Row", sets: 3, reps: '10-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_face_pull', en: "Face Pull", sets: 2, reps: '12-15', rest: '60s' },
+        { libId: 'ex_hammer_curl', en: "Hammer Curl", sets: 2, reps: '10-12', rest: '60s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_childs_pose', en: "Child's Pose", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
+    id: 'tpl_x_ppl_legs_beginner',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمبتدئ — يوم الأرجل',
+    en: 'Beginner PPL — Legs day',
+    note: {
+      ar: 'للمبتدئ: أوزان تترك 3 تكرارات احتياطية، وتعلّم الأداء قبل زيادة الحمل. أوقف التمرين عند ألم في المفصل. يوم راحة على الأقل بين كل دورتين.',
+      en: 'Beginner: keep about 3 reps in reserve and learn the technique before adding load. Stop if a joint hurts. Rest at least one day between rounds.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_leg_swings', en: "Leg Swings", sets: 1, reps: '10' },
+        { libId: 'ex_bodyweight_squat', en: "Bodyweight Squat", sets: 2, reps: '10' }
+      ],
+      main:        [
+        { libId: 'ex_goblet_squat', en: "Goblet Squat", sets: 3, reps: '8-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_leg_press', en: "Leg Press", sets: 3, reps: '10-12', rest: '90s', rpe: '6-7' },
+        { libId: 'ex_glute_bridge', en: "Glute Bridge", sets: 2, reps: '12-15', rest: '60s' },
+        { libId: 'ex_calf_raise', en: "Calf Raise", sets: 2, reps: '12-15', rest: '45s' },
+        { libId: 'ex_dead_bug', en: "Dead Bug", sets: 2, reps: '8-10', rest: '45s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_quad_stretch', en: "Quad Stretch", sets: 2, reps: '30s' },
+        { libId: 'ex_hamstring_stretch', en: "Hamstring Stretch", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
+    id: 'tpl_x_ppl_push_intermediate',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمتوسط — يوم الدفع',
+    en: 'Intermediate PPL — Push day',
+    note: {
+      ar: 'للمتوسط: اترك تكرارًا أو تكرارين احتياطيين، وزد الوزن قليلًا عند بلوغ أعلى التكرارات. خفّف الحمل أسبوعًا كل 6 إلى 8 أسابيع. أوقف التمرين عند ألم حاد.',
+      en: 'Intermediate: keep 1-2 reps in reserve and add a little weight once you reach the top of the rep range. Deload every 6-8 weeks. Stop on sharp pain.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_arm_circles', en: "Arm Circles", sets: 1, reps: '15' },
+        { libId: 'ex_band_pull_apart', en: "Band Pull-Apart", sets: 2, reps: '15' }
+      ],
+      main:        [
+        { libId: 'ex_barbell_bench_press', en: "Barbell Bench Press", sets: 4, reps: '6-8', rest: '150s', rpe: '7-8' },
+        { libId: 'ex_dumbbell_shoulder_press', en: "Dumbbell Shoulder Press", sets: 3, reps: '8-10', rest: '120s', rpe: '7-8' },
+        { libId: 'ex_incline_dumbbell_press', en: "Incline Dumbbell Press", sets: 3, reps: '8-12', rest: '90s', rpe: '8' },
+        { libId: 'ex_lateral_raise', en: "Lateral Raise", sets: 3, reps: '12-15', rest: '60s', rpe: '8' },
+        { libId: 'ex_overhead_triceps_extension', en: "Overhead Triceps Extension", sets: 3, reps: '10-12', rest: '60s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_shoulder_stretch', en: "Cross-Body Shoulder Stretch", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
+    id: 'tpl_x_ppl_pull_intermediate',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمتوسط — يوم السحب',
+    en: 'Intermediate PPL — Pull day',
+    note: {
+      ar: 'للمتوسط: اترك تكرارًا أو تكرارين احتياطيين، وزد الوزن قليلًا عند بلوغ أعلى التكرارات. خفّف الحمل أسبوعًا كل 6 إلى 8 أسابيع. أوقف التمرين عند ألم حاد.',
+      en: 'Intermediate: keep 1-2 reps in reserve and add a little weight once you reach the top of the rep range. Deload every 6-8 weeks. Stop on sharp pain.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_arm_circles', en: "Arm Circles", sets: 1, reps: '15' },
+        { libId: 'ex_band_pull_apart', en: "Band Pull-Apart", sets: 2, reps: '15' }
+      ],
+      main:        [
+        { libId: 'ex_romanian_deadlift', en: "Romanian Deadlift", sets: 3, reps: '6-8', rest: '150s', rpe: '7-8' },
+        { libId: 'ex_lat_pulldown', en: "Lat Pulldown", sets: 4, reps: '8-10', rest: '120s', rpe: '8' },
+        { libId: 'ex_one_arm_dumbbell_row', en: "One-Arm Dumbbell Row", sets: 3, reps: '8-12', rest: '90s', rpe: '8' },
+        { libId: 'ex_face_pull', en: "Face Pull", sets: 3, reps: '12-15', rest: '60s' },
+        { libId: 'ex_hammer_curl', en: "Hammer Curl", sets: 3, reps: '10-12', rest: '60s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_childs_pose', en: "Child's Pose", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
+    id: 'tpl_x_ppl_legs_intermediate',
+    group: 'none',
+    ar: 'دفع/سحب/أرجل للمتوسط — يوم الأرجل',
+    en: 'Intermediate PPL — Legs day',
+    note: {
+      ar: 'للمتوسط: اترك تكرارًا أو تكرارين احتياطيين، وزد الوزن قليلًا عند بلوغ أعلى التكرارات. خفّف الحمل أسبوعًا كل 6 إلى 8 أسابيع. أوقف التمرين عند ألم حاد.',
+      en: 'Intermediate: keep 1-2 reps in reserve and add a little weight once you reach the top of the rep range. Deload every 6-8 weeks. Stop on sharp pain.'
+    },
+    sections: {
+      warmup:      [
+        { libId: 'ex_leg_swings', en: "Leg Swings", sets: 1, reps: '10' },
+        { libId: 'ex_bodyweight_squat', en: "Bodyweight Squat", sets: 2, reps: '10' }
+      ],
+      main:        [
+        { libId: 'ex_barbell_back_squat', en: "Barbell Back Squat", sets: 4, reps: '6-8', rest: '180s', rpe: '7-8' },
+        { libId: 'ex_bulgarian_split_squat', en: "Bulgarian Split Squat", sets: 3, reps: '8-10', rest: '90s', rpe: '8' },
+        { libId: 'ex_leg_extension', en: "Leg Extension", sets: 2, reps: '12-15', rest: '60s' },
+        { libId: 'ex_hip_thrust', en: "Hip Thrust", sets: 3, reps: '8-12', rest: '90s', rpe: '8' },
+        { libId: 'ex_standing_calf_raise_machine', en: "Standing Machine Calf Raise", sets: 3, reps: '10-15', rest: '60s' }
+      ],
+      cardio:      [],
+      mobility:    [],
+      flexibility: [
+        { libId: 'ex_quad_stretch', en: "Quad Stretch", sets: 2, reps: '30s' },
+        { libId: 'ex_hamstring_stretch', en: "Hamstring Stretch", sets: 2, reps: '30s' }
+      ]
+    }
+  },
+  {
     id: 'tpl_x_ppl_push_advanced',
     group: 'none',
     ar: 'دفع/سحب/أرجل متقدم — يوم الدفع',

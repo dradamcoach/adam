@@ -6,12 +6,13 @@
 import { doc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { FOOD_CATEGORIES } from '../food-library.js';
 import { foodArt, foodDetails } from '../food-art.js?v=3';
-import { MEAL_KEYS, blankMeals, itemMacros, mealTotals, dayTotals, nutritionDayCount } from './shapes.js?v=1';
+import { MEAL_KEYS, blankMeals, itemMacros, mealTotals, dayTotals, nutritionDayCount, todayStamp, normalizeNutrition } from './shapes.js?v=1';
+import { getDoc } from './db-read.js?v=1';
 
-let sqL, NUTRITION_DOC_LIMIT, setDoc, FOOD_LIBRARY, NUTRITION_PROGRAMS, db, t, fill, DELETE_ICON_SVG, setStatusMessage, days, mealIconSvg, setIconLabel, bodyPartName, coachScreen, foodScreen, guardLibrary, problemText, showScreen, rehabHasContent, piTag, iconSvg, actualSummaryText, defaultActualSets, saveRehabProgress, sectionTint, exerciseSetCount, setsDoneFor, renderBeads, persistSelf, clientStateCard, syncCardCheck, clientExerciseCard, showNutritionDays, renderSuppPlan, fillFoodCatSelect, loadMyFoods, unitName, foodServings, notifyProgramChange, tr, renderNutFoodPrefs, readLang, readCoachNutrition, getNutDay, readCurrentClient, getCoachMessage, getClientRehab, getSelfMode, getRehabSetsDoneToday, getRehabDoneToday, getRehabActualSetsToday, getTargetMeal, getMyFoods;
+let sqL, NUTRITION_DOC_LIMIT, setDoc, FOOD_LIBRARY, NUTRITION_PROGRAMS, db, t, fill, DELETE_ICON_SVG, setStatusMessage, days, mealIconSvg, setIconLabel, bodyPartName, coachScreen, foodScreen, guardLibrary, problemText, showScreen, rehabHasContent, piTag, iconSvg, actualSummaryText, defaultActualSets, saveRehabProgress, sectionTint, exerciseSetCount, setsDoneFor, renderBeads, persistSelf, clientStateCard, syncCardCheck, clientExerciseCard, showNutritionDays, renderSuppPlan, fillFoodCatSelect, loadMyFoods, unitName, foodServings, notifyProgramChange, tr, renderNutFoodPrefs, readLang, readCoachNutrition, getNutDay, readCurrentClient, getCoachMessage, getClientRehab, getSelfMode, getRehabSetsDoneToday, getRehabDoneToday, getRehabActualSetsToday, getTargetMeal, getMyFoods, readClientEmail, listCoachClients, setCoachNutrition;
 
 export function bindRehabNutrition(deps) {
-  ({ sqL, NUTRITION_DOC_LIMIT, setDoc, FOOD_LIBRARY, NUTRITION_PROGRAMS, db, t, fill, DELETE_ICON_SVG, setStatusMessage, days, mealIconSvg, setIconLabel, bodyPartName, coachScreen, foodScreen, guardLibrary, problemText, showScreen, rehabHasContent, piTag, iconSvg, actualSummaryText, defaultActualSets, saveRehabProgress, sectionTint, exerciseSetCount, setsDoneFor, renderBeads, persistSelf, clientStateCard, syncCardCheck, clientExerciseCard, showNutritionDays, renderSuppPlan, fillFoodCatSelect, loadMyFoods, unitName, foodServings, notifyProgramChange, tr, renderNutFoodPrefs, readLang, readCoachNutrition, getNutDay, readCurrentClient, getCoachMessage, getClientRehab, getSelfMode, getRehabSetsDoneToday, getRehabDoneToday, getRehabActualSetsToday, getTargetMeal, getMyFoods } = deps);
+  ({ sqL, NUTRITION_DOC_LIMIT, setDoc, FOOD_LIBRARY, NUTRITION_PROGRAMS, db, t, fill, DELETE_ICON_SVG, setStatusMessage, days, mealIconSvg, setIconLabel, bodyPartName, coachScreen, foodScreen, guardLibrary, problemText, showScreen, rehabHasContent, piTag, iconSvg, actualSummaryText, defaultActualSets, saveRehabProgress, sectionTint, exerciseSetCount, setsDoneFor, renderBeads, persistSelf, clientStateCard, syncCardCheck, clientExerciseCard, showNutritionDays, renderSuppPlan, fillFoodCatSelect, loadMyFoods, unitName, foodServings, notifyProgramChange, tr, renderNutFoodPrefs, readLang, readCoachNutrition, getNutDay, readCurrentClient, getCoachMessage, getClientRehab, getSelfMode, getRehabSetsDoneToday, getRehabDoneToday, getRehabActualSetsToday, getTargetMeal, getMyFoods, readClientEmail, listCoachClients, setCoachNutrition } = deps);
 }
 
 let clientRehabTitle;
@@ -29,6 +30,55 @@ clientRehabPhases = document.getElementById('client-rehab-phases');
 
 nutTotalsBox = document.getElementById('nut-totals');
 nutMeals = document.getElementById('nut-meals');
+}
+
+/* مقياس الألم أثناء تمارين التأهيل: 0 إلى 10، قيمة واحدة لليوم في progress/{email} */
+let rehabPainToday = { key: '', level: null };
+function rehabPainCard() {
+  const card = document.createElement('div');
+  card.className = 'phase-block rehab-pain';
+  const title = document.createElement('div');
+  title.className = 'phase-goal';
+  title.textContent = sqL('ما أعلى درجة ألم شعرت بها أثناء تمارين اليوم؟ (0 = لا ألم، 10 = أشد ألم)',
+    'What was the worst pain during today\'s exercises? (0 = none, 10 = worst)');
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+  const note = document.createElement('p');
+  note.className = 'or';
+  note.textContent = sqL('يراها فريقك. إذا اشتد الألم أو ازداد، فتوقّف وأبلغ أخصائيك.', 'Your team can see this. If pain is strong or getting worse, stop and tell your specialist.');
+  const email = readClientEmail();
+  const key = email + '|' + todayStamp;
+  function paint() {
+    Array.prototype.forEach.call(row.children, function (b, i) {
+      const on = rehabPainToday.key === key && rehabPainToday.level === i;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = 'min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--adam-green);cursor:pointer;'
+        + (on ? 'background:var(--adam-green);color:#fff' : 'background:transparent;color:inherit');
+    });
+  }
+  for (let i = 0; i <= 10; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String(i);
+    b.addEventListener('click', async function () {
+      const patch = {}; patch[todayStamp] = i;
+      try {
+        await setDoc(doc(db, 'progress', email), { rehabPain: patch }, { merge: true });
+        rehabPainToday = { key: key, level: i }; paint();
+      } catch (error) { note.textContent = problemText(error); }
+    });
+    row.appendChild(b);
+  }
+  paint();
+  if (rehabPainToday.key !== key) {
+    getDoc(doc(db, 'progress', email)).then(function (snap) {
+      if (rehabPainToday.key === key) return;
+      const v = snap.exists() ? (snap.data().rehabPain || {})[todayStamp] : undefined;
+      rehabPainToday = { key: key, level: v === undefined ? null : v }; paint();
+    }).catch(function () {});
+  }
+  card.append(title, row, note);
+  return card;
 }
 
 export function showClientRehab() {
@@ -67,6 +117,7 @@ export function showClientRehab() {
   }
 
   clientRehabPhases.innerHTML = '';
+  clientRehabPhases.appendChild(rehabPainCard());
 
   getClientRehab().phases.forEach(function (phase, index) {
     const block = document.createElement('div');
@@ -370,6 +421,49 @@ export function renderTotals(box, totals, targets) {
   });
 }
 
+function setupNutritionCopy() {
+  const save = document.getElementById('save-nutrition-btn');
+  const box = document.createElement('div');
+  box.className = 'add-box';
+  const open = document.createElement('button');
+  open.type = 'button'; open.className = 'secondary';
+  const pick = document.createElement('select');
+  pick.className = 'hidden';
+  box.append(open, pick);
+  save.parentNode.insertBefore(box, save);
+  const label = function () { open.textContent = sqL('نسخ وجبات من عميل آخر', 'Copy meals from another client'); };
+  label();
+  open.addEventListener('click', async function () {
+    label();
+    if (getSelfMode()) return;
+    const list = (await listCoachClients()).filter(function (c) { return c.email !== readCurrentClient(); });
+    pick.innerHTML = '';
+    pick.add(new Option(sqL('اختر العميل', 'Choose a client'), ''));
+    list.forEach(function (c) { pick.add(new Option(c.name, c.email)); });
+    pick.classList.remove('hidden');
+  });
+  pick.addEventListener('change', async function () {
+    const from = pick.value, to = readCurrentClient();
+    if (!from) return;
+    try {
+      const snap = await getDoc(doc(db, 'nutrition', from));
+      if (readCurrentClient() !== to) return;
+      const source = snap.exists() ? normalizeNutrition(snap.data()) : null;
+      const has = source && source.week.some(function (d) { return MEAL_KEYS.some(function (k) { return d.meals[k].length; }); });
+      if (!has) { setStatusMessage(getCoachMessage(), sqL('لا توجد وجبات في خطة هذا العميل.', 'That client has no meals in their plan.'), 'error'); return; }
+      if (!window.confirm(sqL('ستحل هذه الوجبات محل وجبات الأسبوع الحالية. راجع الحساسية والممنوعات قبل الحفظ. هل تتابع؟',
+        'These meals will replace the current week. Check allergies and restrictions before saving. Continue?'))) return;
+      /* الوجبات فقط: الأهداف والمكملات خاصة بكل عميل */
+      const next = readCoachNutrition();
+      next.week = JSON.parse(JSON.stringify(source.week));
+      setCoachNutrition(next);
+      showNutrition();
+      pick.classList.add('hidden');
+      setStatusMessage(getCoachMessage(), sqL('نُسخت الوجبات. راجعها ثم اضغط حفظ.', 'Meals copied. Review them, then press save.'), 'success');
+    } catch (error) { getCoachMessage().textContent = problemText(error); }
+  });
+}
+
 let tgKcal;
 let tgProtein;
 let tgCarbs;
@@ -385,6 +479,7 @@ tgFat = document.getElementById('tg-fat');
     showNutrition();
   });
 });
+setupNutritionCopy();
 document.getElementById('save-nutrition-btn').addEventListener('click', async function () {
   readTargets();
   if (getSelfMode()) { await persistSelf(true); return; }
