@@ -727,3 +727,9 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .pg-safe b{display:block;color:#d9fe4e;font-size:13px}
 .pg-safe p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
 .pg-safe small{display:block;color:#aab2b5;font-size:12px;margin-top:4px}
+.pg-banner{border-radius:18px;overflow:hidden;border:1px solid #202527;margin:10px 0}
+.pg-banner img{display:block;width:100%;height:auto}
+.pg-or{text-align:center;color:#aab2b5;font-size:13px;margin:6px 0}
+#ap-body .pg-tabs .abd-chips{gap:6px;flex-wrap:nowrap}
+#ap-body .pg-tabs .abd-chips button{flex:1 1 auto;padding-inline:6px;font-size:13px;white-space:nowrap}
+#adam-plus #pg-go:disabled{opacity:.4}
