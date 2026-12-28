@@ -3,6 +3,7 @@
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dateStamp } from './shapes.js?v=1';
+import { INJURY_AREAS } from '../adam-plus-data.js';
 
 const DAYS = 28;
 
@@ -49,7 +50,7 @@ export async function openHealthSummary(db, email, name, lang) {
       .map((e) => [e.date || '', e.weight || '—', e.bodyFat || '—']));
 
   const pains = (Array.isArray(plus.pain) ? plus.pain : []).filter((p) => recent(p.d))
-    .map((p) => [p.d, p.area || '—', p.level + ' / 10']);
+    .map((p) => [p.d, ((INJURY_AREAS.find((a) => a[0] === p.area) || [])[ar ? 1 : 2]) || p.area || '—', p.level + ' / 10']);
   Object.keys(progress.rehabPain || {}).filter(recent).forEach((d) => {
     pains.push([d, L('أثناء تمارين التأهيل', 'During rehab exercises'), progress.rehabPain[d] + ' / 10']);
   });
