@@ -114,7 +114,7 @@ export function viewPreg(body, ui) {
   let h = '<div class="ap-guide pg-head"><small>' + esc(L('برنامج الشهر', 'This month')) + '</small><h2>' + esc(L('الشهر ' + month, 'Month ' + month)) + '</h2>' +
     (week ? '<p>' + esc(L('أنتِ في الأسبوع ' + week + ' تقريبًا.', 'You are in about week ' + week + '.')) + '</p>' : '') + '</div>' +
     (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
-    months((x) => x.n === month).replace(/ data-off="1"/g, '') +
+    '<div class="pg-time">' + PREG_MONTHS.map((x) => '<button type="button" data-pm="' + x.n + '" class="' + (x.n === month ? 'on' : '') + '" aria-label="' + esc(L('الشهر ' + x.n, 'Month ' + x.n)) + '"><img src="assets/preg/month-' + x.n + '.webp" alt="" loading="lazy"><span>' + x.n + '</span></button>').join('') + '</div>' +
     chip([['ex', L('البرنامج', 'Program')], ['drink', L('المشروبات', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
 
   if (tab === 'ex') {
@@ -142,6 +142,8 @@ export function viewPreg(body, ui) {
   if (canTeam) h += '<div class="ap-actions"><button type="button" class="ap-btn" id="pg-obgyn">' + esc(L('اختاري طبيب النساء والولادة', 'Choose your obstetrician')) + '</button></div>';
   h += sources() + '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="pg-reset">' + esc(L('حدّثي حالتي أو أسبوعي', 'Update my week or conditions')) + '</button></div>';
   body.innerHTML = h;
+  const strip = body.querySelector('.pg-time'); const cur = strip && strip.querySelector('.on');
+  if (cur) strip.scrollLeft += cur.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - cur.offsetWidth) / 2;
   body.querySelectorAll('[data-px]').forEach((b) => { const open = () => { sub.pgx = b.dataset.px; draw(); }; b.addEventListener('click', open); b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); });
   body.querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
   body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { sub.pgt = b.dataset.pt; draw(); }));
