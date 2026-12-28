@@ -4,7 +4,7 @@
  * الزمني / HIIT / الدائرة = مؤقت دائري 1:1.
  */
 import { L, el, btn, lsGet, lsSet, toast, closeOverlay } from './c-kit.js?v=1';
-import { requireSafety } from './store-p0.js?v=1';
+import { requireSafety } from './store-p0.js?v=2';
 
 const LOG_KEY = 'adam-hybrid-log-v1';
 
@@ -207,6 +207,7 @@ function paint() {
   inner.appendChild(tog);
   if (state.view === 'strength') paintStrength(inner);
   else paintTimed(inner);
+  inner.appendChild(el('div', 'hyb-spacer'));
 }
 
 function ensureTick() {
@@ -256,6 +257,8 @@ export function openHybrid(view) {
     root.appendChild(el('div', 'hyb-inner'));
     document.body.appendChild(root);
     musicBar();
+    const bar = document.getElementById('hyb-music');
+    if (bar) root.appendChild(bar);
     paint();
     ensureTick();
   });

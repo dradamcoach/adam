@@ -253,6 +253,8 @@ function paintClientHelpers() {
     b.id = 'cplus-injury-chat';
     injury.appendChild(b);
   }
+  const chatBtn = document.getElementById('cplus-injury-chat');
+  if (chatBtn) chatBtn.textContent = L('فتح المحادثة داخل التطبيق', 'Open in-app chat');
 }
 
 function paintAll() {

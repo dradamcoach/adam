@@ -52,7 +52,7 @@ export function openSafety(opts) {
   const next = opts && opts.next;
   const ui = openOverlay({ label: L('إقرار السلامة', 'Safety acknowledgement') });
   const hero = el('img', 'cplus-hero');
-  hero.src = 'adam-icons/stretch.webp';
+  hero.src = 'adam-icons/training.webp';
   hero.alt = '';
   ui.inner.appendChild(hero);
   ui.inner.appendChild(el('h2', '', L('إقرار السلامة', 'Safety acknowledgement')));
@@ -130,11 +130,7 @@ function injectInjuryFields() {
   if (!box) {
     box = el('div', 'cplus-inject');
     box.id = 'cplus-injury-extra';
-    const submit = document.getElementById('injury-submit-btn');
-    const mapRoot = document.getElementById('injury-map-root');
-    if (submit && submit.parentNode) submit.parentNode.insertBefore(box, submit);
-    else if (mapRoot && mapRoot.parentNode) mapRoot.parentNode.appendChild(box);
-    else screen.appendChild(box);
+    screen.appendChild(box);
   }
   const st = extraState();
   box.innerHTML = '';
@@ -155,6 +151,23 @@ function injectInjuryFields() {
   box.appendChild(notes);
   const scan = document.querySelector('#injury-scan-label span');
   if (scan) scan.textContent = L('ارفع أشعة أو صورة (اختياري)', 'Upload a scan or photo (optional)');
+  document.querySelectorAll('#injury-screen, #injury-files-box, #cplus-injury-extra').forEach(function (root) {
+    root.querySelectorAll('span, button, label, p').forEach(function (n) {
+      const tx = (n.textContent || '').trim();
+      if (tx === 'Upload scans, lab results or reports (photos or PDF)') {
+        n.textContent = L('ارفع أشعة أو تحاليل أو تقارير (صور أو PDF)', 'Upload scans, lab results or reports (photos or PDF)');
+      }
+    });
+  });
+  const filesBox = document.getElementById('injury-files-box');
+  if (filesBox) {
+    filesBox.querySelectorAll('*').forEach(function (n) {
+      if (n.childNodes.length === 1 && n.childNodes[0].nodeType === 3) {
+        const tx = n.textContent.trim();
+        if (/Upload scans/i.test(tx)) n.textContent = L('ارفع أشعة أو تحاليل أو تقارير (صور أو PDF)', tx);
+      }
+    });
+  }
   const hint = document.getElementById('cplus-scan-hint') || el('p', 'cplus-hint');
   hint.id = 'cplus-scan-hint';
   hint.textContent = L('الصورة تبقى مع بلاغك ليراجعها فريقك. لا ترفع صورًا لا تخص الإصابة.', 'The photo stays with your report for your team to review. Upload only images related to the injury.');
@@ -320,7 +333,8 @@ function gateAccountDelete() {
 
 function interceptWorkoutStart() {
   document.addEventListener('click', function (ev) {
-    const t = ev.target.closest('#focus-set-done, .home-card.hc-train, #pick-session-btn, [data-mode="training"], [data-mode="rehab"], #ctab-training, #ctab-rehab');
+    const node = ev.target && ev.target.closest ? ev.target : (ev.target && ev.target.parentElement);
+    const t = node && node.closest ? node.closest('#focus-set-done, .home-card.hc-train, #pick-session-btn, [data-mode="training"], [data-mode="rehab"], #ctab-training, #ctab-rehab') : null;
     if (!t) return;
     if (safetyAcked()) return;
     const startish = t.classList.contains('hc-train') || t.id === 'focus-set-done' || t.id === 'pick-session-btn';
@@ -357,7 +371,8 @@ function hookInjurySubmit() {
     send.addEventListener('click', function () { setTimeout(markInjuryActive, 400); });
   }
   document.addEventListener('click', function (ev) {
-    const cta = ev.target.closest('.inj-cta[data-act="send"]');
+    const node = ev.target && ev.target.closest ? ev.target : (ev.target && ev.target.parentElement);
+    const cta = node && node.closest ? node.closest('.inj-cta[data-act="send"]') : null;
     if (cta) setTimeout(markInjuryActive, 500);
   });
 }

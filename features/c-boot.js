@@ -1,11 +1,11 @@
 /*
  * إقلاع إضافات تصميم C. يُحمَّل كوحدة من index.html.
  */
-import { bootStoreP0 } from './store-p0.js?v=1';
-import { bootHybrid } from './hybrid-player.js?v=1';
-import { bootSafeHelpers } from './safe-helpers.js?v=1';
+import { bootStoreP0 } from './store-p0.js?v=2';
+import { bootHybrid } from './hybrid-player.js?v=3';
+import { bootSafeHelpers } from './safe-helpers.js?v=2';
 import { bootChatShare } from './chat-share.js?v=1';
-import { bootAdamNutrition } from './adam-nutrition.js?v=1';
+import { bootAdamNutrition } from './adam-nutrition.js?v=2';
 
 function boot() {
   bootStoreP0();

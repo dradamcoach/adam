@@ -5,6 +5,7 @@
 import { L, el, btn, lsGet, lsSet, toast, openOverlay, closeOverlay, isAr } from './c-kit.js?v=1';
 import { ADAM_FOODS, ADAM_CATS, ADAM_BARCODES, macrosFor, foodById } from './adam-food-db.js?v=1';
 
+
 const CUSTOM_KEY = 'adam-custom-foods-v1';
 const DIARY_KEY = 'adam-meal-diary-v1';
 const OFF_CACHE = 'adam-off-cache-v1';
@@ -223,11 +224,15 @@ export function openDiary() {
   const ui = openOverlay({ label: L('يوميات صور الوجبات', 'Meal photo diary') });
   ui.inner.appendChild(el('h2', '', L('يوميات صور الوجبات', 'Meal photo diary')));
   ui.inner.appendChild(el('p', 'cplus-lead', L('صوّر الوجبة ثم اختر الطبق والحصة من قاعدة ADAM في لمستين.', 'Snap the meal, then pick the dish and portion from ADAM in two taps.')));
+  const fileWrap = el('label', 'cplus-file');
   const file = document.createElement('input');
   file.type = 'file';
   file.accept = 'image/*';
   file.capture = 'environment';
-  ui.inner.appendChild(file);
+  const fileBtn = el('span', 'cplus-sec', L('اختر صورة الوجبة أو التقطها', 'Choose or take a meal photo'));
+  fileBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:16px;';
+  fileWrap.append(fileBtn, file);
+  ui.inner.appendChild(fileWrap);
   const preview = el('img', 'diary-photo');
   preview.alt = '';
   preview.hidden = true;
