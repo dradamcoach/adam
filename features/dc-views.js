@@ -17,7 +17,7 @@ export function createDcViews(c) {
   const head = (title, sub) => '<div class="ap-guide"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>';
   const hero = (src, title, sub, tall) => '<div class="dc-hero' + (tall ? ' tall' : '') + '"><img src="' + esc(src) + '" alt="">' + (title ? '<div class="dc-cap"><b>' + esc(title) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</div>' : '') + '</div>';
   const chips = (attr, items, cur) => '<div class="abd-chips dc-chips">' + items.map((x) => '<button type="button" data-' + attr + '="' + esc(x[0]) + '" class="' + (String(x[0]) === String(cur) ? 'on' : '') + '">' + esc(x[1]) + '</button>').join('') + '</div>';
-  const row = (img, title, sub, side, attr, on) => '<button type="button" class="dc-row' + (on ? ' on' : '') + '"' + (attr ? ' ' + attr : '') + '>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '<span class="dc-t"><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (side != null ? '<em>' + esc(side) + '</em>' : '') + '</button>';
+  const row = (img, title, sub, side, attr, on) => '<button type="button" class="dc-row' + (on ? ' on' : '') + '"' + (attr ? ' ' + attr : '') + '>' + (img && img.charAt(0) === '<' ? '<span class="dc-art">' + img + '</span>' : img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') + '<span class="dc-t"><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (side != null ? '<em>' + esc(side) + '</em>' : '') + '</button>';
   const stats = (list) => '<div class="dc-stats">' + list.map((x) => '<div' + (x[2] ? ' class="hi"' : '') + '><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></div>').join('') + '</div>';
   const bottom = (main, mainId, side, sideId) => '<div class="ap-bottom' + (side ? ' two' : '') + '"><button type="button" class="ap-btn" id="' + mainId + '">' + esc(main) + '</button>' + (side ? '<button type="button" class="ap-btn ghost" id="' + sideId + '">' + esc(side) + '</button>' : '') + '</div>';
   const focus = (body) => { const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr'); };
@@ -348,8 +348,83 @@ export function createDcViews(c) {
     $('#dc-main', body).addEventListener('click', () => c.playRoutine(pick(sel)));
   }
 
+  /* ---------- 232/233/234 تسجيل الأكل ---------- */
+  const mealNow = () => { const h = new Date().getHours(); return h < 11 ? ['breakfast', 'الفطار', 'breakfast'] : h < 17 ? ['lunch', 'الغداء', 'lunch'] : ['dinner', 'العشاء', 'dinner']; };
+  const logChips = (cur) => chips('how', [['logfood', L('امسح الباركود', 'Scan barcode')], ['voice', L('سجّل بصوتك', 'Say it')], ['byname', L('ابحث بالاسم', 'Search by name')], ['plate', L('صوّر الطبق', 'Photo of the plate')]], cur);
+  const wireHow = (body) => on(body, '[data-how]', (b) => { const k = b.dataset.how; if (k === 'plate') { leave(() => window.ADAM_OPEN_PLATE && window.ADAM_OPEN_PLATE()); return; } c.go(k); });
+  const foodRow = (f, g, attr, side) => { const n = c.foodNutr(f.id, g); return row(c.foodArt(f.id), c.nameOf(f), g + L(' جم · ', ' g · ') + Math.round(n.p) + L(' بروتين', ' g protein'), side != null ? side : String(Math.round(n.kcal)), attr); };
+  function logfood(body) {
+    const list = c.foodToday();
+    let h = head(L('سجّل أكلك', 'Log your food'), '') + logChips('logfood');
+    h += hero('assets/c/log-barcode.webp', '', '', true) + '<p class="dc-note ok">' + esc(L('وجّه الكاميرا إلى الكود على العلبة', 'Point the camera at the code on the package')) + '</p>';
+    if (list.length) h += '<div class="dc-list">' + list.slice(-3).reverse().map((x) => row('', x.name, x.g + L(' جم', ' g'), String(Math.round(x.kcal)))).join('') + '</div>';
+    h += bottom(L('امسح الآن', 'Scan now'), 'dc-main');
+    body.innerHTML = h; focus(body); wireHow(body);
+    $('#dc-main', body).addEventListener('click', () => { if (window.ADAM_SCAN) window.ADAM_SCAN.open({ meal: mealNow()[0] }); else c.toast(L('الماسح غير متاح', 'Scanner not available')); });
+  }
+  /* «أكلت بيضتين ورغيف وكوب شاي» إلى أصناف من القايمة */
+  const NUMS = { 'بيضتين': 2, 'رغيفين': 2, 'كوبين': 2, 'معلقتين': 2, 'طبقين': 2, two: 2, 'اتنين': 2, 'اثنين': 2, 'تلاتة': 3, 'ثلاثة': 3, three: 3, 'أربع': 4, four: 4 };
+  function parseSpeech(text) {
+    return String(text || '').replace(/^\s*(أنا\s+)?(أكلت|اكلت|شربت|I ate|I had)\s+/i, '').split(/\s+و(?=\S)|\s+و\s+|،|,|\+|\band\b/i).map((t) => t.trim()).filter(Boolean).map((t) => {
+      const count = t.split(/\s+/).reduce((n, w) => NUMS[w] || (/^\d+$/.test(w) ? Number(w) : n), 1);
+      const word = t.replace(/\d+/g, ' ').replace(/(بيضتين|بيضة)/, 'بيض').replace(/(رغيفين|رغيف)/, 'خبز').replace(/^(كوب|كوباية|طبق|معلقة|a cup of|a plate of)\s+/i, '').trim();
+      const f = c.matchFoods(word || t, 1)[0];
+      if (!f) return null;
+      const g = c.guessGrams(t, f);
+      return { f: f, g: count > 1 && g <= 150 ? g * count : g };
+    }).filter(Boolean);
+  }
+  function voice(body) {
+    const s = c.sub(); const items = s.heard ? parseSpeech(s.heard) : [];
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let h = head(L('سجّل بصوتك', 'Say what you ate'), L(fem() ? 'قولي ما أكلتِه بطريقتك.' : 'قل ما أكلته بطريقتك.', 'Say what you ate in your own words.'));
+    h += hero('assets/c/today-hero.webp', '', '', true);
+    h += '<div class="dc-wave' + (s.on ? ' on' : '') + '" aria-hidden="true">' + [10, 18, 30, 22, 26, 40, 34, 46, 52, 30, 24, 38, 20, 44, 28, 36, 18].map((v, i) => '<i style="height:' + v + 'px;animation-delay:' + (i * 60) + 'ms"></i>').join('') + '</div>';
+    if (s.heard) h += '<div class="dc-heard"><small>' + esc(L('سمعت:', 'I heard:')) + '</small><b>«' + esc(s.heard) + '»</b></div>';
+    if (!s.heard) h += '<div class="dc-search"><input id="dc-say" type="text" value="' + esc(s.heard || '') + '" placeholder="' + esc(L('أو اكتبها هنا', 'Or type it here')) + '"></div>';
+    h += '<div class="dc-list">' + items.map((x) => foodRow(x.f, x.g)).join('') + '</div>';
+    if (s.heard && !items.length) h += '<p class="dc-empty">' + esc(L('لم أجد هذه الأصناف. عدّل الجملة أو ابحث بالاسم.', 'No matching foods. Edit the sentence or search by name.')) + '</p>';
+    h += items.length ? bottom(L('أضف إلى ', 'Add to ') + L(mealNow()[1], mealNow()[2]), 'dc-main', L('أعد', 'Again'), 'dc-again') : bottom(s.on ? L('أسمعك...', 'Listening...') : L('اضغط وتكلّم', 'Tap and speak'), 'dc-main');
+    body.innerHTML = h; focus(body);
+    const listen = () => {
+      if (!SR) { c.toast(L('التسجيل بالصوت غير متاح على هذا الجهاز. اكتب الجملة.', 'Voice is not available here. Type the sentence.')); const i = $('#dc-say', body); if (i) i.focus(); return; }
+      try { const r = new SR(); r.lang = c.lang() === 'en' ? 'en-US' : 'ar-EG'; r.interimResults = false; s.on = true; c.draw(); r.onresult = (ev) => { s.heard = ev.results[0][0].transcript; }; r.onend = () => { s.on = false; c.draw(); }; r.onerror = r.onend; r.start(); }
+      catch (e) { s.on = false; c.toast(L('الميكروفون غير متاح', 'Microphone not available')); }
+    };
+    const say = $('#dc-say', body); if (say) say.addEventListener('change', (ev) => { s.heard = ev.target.value; c.draw(); });
+    $('#dc-main', body).addEventListener('click', () => {
+      if (!items.length) { listen(); return; }
+      items.forEach((x) => c.addFood(x.f, x.g)); s.heard = ''; c.go('food');
+    });
+    const again = $('#dc-again', body); if (again) again.addEventListener('click', () => { s.heard = ''; c.draw(); });
+  }
+  function byname(body) {
+    const s = c.sub(); const cat = s.cat || 'all'; const q = s.q || '';
+    const recent = [];
+    Object.keys(P().foodq || {}).sort().reverse().forEach((d) => (P().foodq[d] || []).forEach((x) => { if (recent.indexOf(x.id) === -1) recent.push(x.id); }));
+    let list = cat === 'mine' ? recent.map((id) => c.foodById(id)).filter(Boolean) : c.matchFoods(q, 60);
+    if (cat === 'mine' && q) list = list.filter((f) => c.nameOf(f).toLowerCase().indexOf(q.toLowerCase()) !== -1);
+    if (cat === 'protein') list = list.filter((f) => f.p >= 15);
+    if (cat === 'meals') list = list.filter((f) => /meal|dish|egyptian|recipe/i.test(String(f.cat)));
+    list = list.slice(0, 4);
+    const sel = list.find((f) => f.id === s.sel) || list[0];
+    let h = head(L('ابحث بالاسم', 'Search by name'), '') + '<div class="dc-search on"><input id="dc-fq" type="search" value="' + esc(q) + '" placeholder="' + esc(L('دجاج، أرز، تفاح', 'chicken, rice, apple')) + '" autocomplete="off"></div>';
+    h += chips('cat', [['all', L('الكل', 'All')], ['protein', L('بروتين', 'Protein')], ['meals', L('وجبات', 'Meals')], ['mine', L('من سجلك', 'From your log')]], cat);
+    h += '<div class="dc-grid two">' + list.map((f) => '<button type="button" data-fd="' + esc(f.id) + '" class="dc-tile' + (sel && sel.id === f.id ? ' on' : '') + '"><span class="dc-art">' + c.foodArt(f.id) + '</span><b>' + esc(c.nameOf(f)) + '</b></button>').join('') + '</div>';
+    if (sel) h += '<div class="dc-list">' + foodRow(sel, 100, '', '+ ' + Math.round(c.foodNutr(sel.id, 100).kcal)) + '</div>';
+    else h += '<p class="dc-empty">' + esc(cat === 'mine' ? L('لم تسجل أكلًا بعد.', 'Nothing logged yet.') : L('لم أجد نتيجة. جرّب اسمًا آخر.', 'Not found. Try another name.')) + '</p>';
+    h += bottom(L('أضف', 'Add'), 'dc-main');
+    body.innerHTML = h; focus(body);
+    const inp = $('#dc-fq', body);
+    window.addEventListener('adam-food-photos', () => { if (inp.isConnected) c.draw(); }, { once: true });
+    inp.addEventListener('change', () => { s.q = inp.value; s.sel = ''; c.draw(); });
+    on(body, '[data-cat]', (b) => { s.cat = b.dataset.cat; s.sel = ''; c.draw(); });
+    on(body, '[data-fd]', (b) => { s.sel = b.dataset.fd; c.draw(); });
+    $('#dc-main', body).addEventListener('click', () => { if (!sel) return; c.addFood(sel, c.guessGrams(q, sel)); c.go('food'); });
+  }
+
   return {
-    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office },
+    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname },
     stop: stopBeat,
   };
 }

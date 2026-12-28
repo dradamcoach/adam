@@ -1238,7 +1238,9 @@ function logView(el) {
   h += '<b class="bc-h">' + esc(L('ما أكلته اليوم', 'Eaten today')) + '</b>';
   h += list.length ? '<div class="ap-rows">' + list.map((x, i) => '<div class="ap-frow"><span class="ap-th">' + foodThumb(x.id) + '</span><b>' + esc(x.name) + '<small>' + x.g + esc(L(' جم', ' g')) + '</small></b><em>' + Math.round(x.kcal) + '</em><button type="button" class="ap-del" data-fd="' + i + '" aria-label="delete"></button></div>').join('') + '</div>' : '<div class="ap-empty small">' + esc(L('لم تسجّل شيئًا اليوم بعد.', 'Nothing logged today yet.')) + '</div>';
   h += '<div class="ap-note">' + esc(L('هذا سجل سريع لك وحدك ولا يراه مدربك. لتسجيل وجباتك في خطتك مع المدرب استخدم «التغذية» من صفحتك الرئيسية.', 'This is a quick log just for you, and your coach does not see it. To log meals in your plan with your coach, use Nutrition on your home page.')) + '</div>';
+  h = '<div class="abd-chips dc-chips">' + [['logfood', L('امسح الباركود', 'Scan barcode')], ['voice', L('سجّل بصوتك', 'Say it')], ['byname', L('ابحث بالاسم', 'Search by name')]].map((x) => '<button type="button" data-how="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div>' + h;
   el.innerHTML = h;
+  $$('[data-how]', el).forEach((b) => b.addEventListener('click', () => go(b.dataset.how)));
   const run = () => {
     const q = $('#ap-fq', el).value; const cat = sub.fcat || 'all';
     let found = q.trim() ? matchFoods(q, 60) : foodsAll.slice();
@@ -1518,6 +1520,7 @@ const DC = createDcViews({
   startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, openExercise: (id) => openExercise(id),
   routines: () => ALL_ROUTINES, routineThumb: (r) => (OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : 'assets/c/st-' + r.id + (window.__adamFem && window.__adamFem() ? '-f' : '') + '.webp'),
   libReady: () => !!libEx, loadLib: () => loadLib(),
+  matchFoods: (q, n) => (q && q.trim() ? matchFoods(q, n) : foodsAll.slice(0, n)), guessGrams: (q, f) => guessGrams(q, f), addFood: (f, g) => addToToday(f, g), foodArt: (id) => foodThumb(id), foodNutr: (id, g) => foodNutr(id, g), foodById: (id) => FOOD_BY_ID[id] || null, foodToday: () => foodToday(),
   playRoutine: (r) => { if (r) loadLib().then(() => startPlayer(stretchSteps(r), { title: L(r.ar, r.en), done: markStretchDone })); },
   appSessions: async () => { if (!EMAIL || !fb().loadProgress) return []; const p = await fb().loadProgress(EMAIL); return (p && p.sessions) || []; },
   dayInfo: async () => (window.__adamDayInfo ? window.__adamDayInfo() : {}),

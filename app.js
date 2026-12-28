@@ -7420,6 +7420,11 @@ window.ADAM_OPEN_ACCOUNT = () => {
   if (b && !b.classList.contains('hidden')) { showScreen(document.getElementById('client-account-screen')); return; }
   showScreen(clientProfileScreen);
 };
+window.ADAM_OPEN_PLATE = () => {
+  showScreen(clientScreen);
+  if (ctabNutrition) ctabNutrition.click();
+  setTimeout(() => { const b = document.querySelector('#apl-client-card .apl-take'); if (b) b.click(); }, 600);
+};
 window.ADAM_OPEN_PRIVACY = () => { window.open('privacy.html', '_blank', 'noopener'); };
 window.__adamHasDoctor = () => { const t = (clientRecord && clientRecord.team) || {}; return !!(t.doctor || t.ortho || t.sports_medicine); };
 window.__adamDayInfo = () => {
