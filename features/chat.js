@@ -9,10 +9,10 @@ import { specialtyName } from '../providers.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from '../library/chat-stickers.js';
 import { dateStamp, daysAgo } from './shapes.js?v=2';
 
-let filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings;
+let filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings, openFriends;
 
 export function bindChat(deps) {
-  ({ filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings } = deps);
+  ({ filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings, openFriends } = deps);
 }
 
 let chatInboxList;
@@ -231,6 +231,39 @@ export function chatSenderFields() {
 
 let chatNameHint = {};
 
+/* 198: صف «فريقي» — المدرب والمتخصصون ثم الأصدقاء (تشجيع فقط، بلا محادثة) */
+function chatPeoplePaint() {
+  const box = document.getElementById('chat-people');
+  if (!box) return;
+  const th = getChatThread();
+  if (!th || chatViewerIsCoach() || (th.kind !== 'team' && th.kind !== 'dm')) { box.classList.add('hidden'); return; }
+  const en = readLang() === 'en';
+  const me = chatMe();
+  const PIC = { doctor: 'consent-doctor', nutritionist: 'ex-nutri', psychologist: 'spec-psychologist', rehab: 'spec-rehab', physio: 'spec-rehab' };
+  const rec = getClientRecord() || {};
+  const coachEmail = String(rec.coachEmail || '').toLowerCase();
+  const specialists = (readClientConsultTeam() || []).filter(function (m) { return m.email && m.specialty !== 'coach' && String(m.email).toLowerCase() !== coachEmail; }).slice(0, 2);
+  box.innerHTML = '';
+  const add = function (label, pic, on, go) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    if (on) b.className = 'on';
+    const img = document.createElement('img'); img.src = 'assets/c/' + pic + '.webp'; img.alt = '';
+    const s = document.createElement('small'); s.textContent = label;
+    b.append(img, s);
+    b.addEventListener('click', go);
+    box.appendChild(b);
+  };
+  add(en ? 'Coach' : 'المدرب', 'spec-coach', th.kind === 'team', function () { openChatTeam(me, getChatReturnScreen()); });
+  specialists.forEach(function (m) {
+    add(m.name || (en ? 'Specialist' : 'المتخصص'), PIC[m.specialty] || 'spec-rehab', th.kind === 'dm' && th.providerEmail === String(m.email).toLowerCase(), function () {
+      openChatDm(me, m.email, getChatReturnScreen(), { name: m.name, sub: specialtyName(m.specialty, readLang()), photo: m.photo || '' });
+    });
+  });
+  add(en ? 'Friend' : 'صديق', 'jr-sprint6', false, function () { if (openFriends) openFriends(); });
+  box.classList.remove('hidden');
+}
+
 export function chatPaintHead() {
   const th = getChatThread();
   if (!th) return;
@@ -244,6 +277,8 @@ export function chatPaintHead() {
     chatAvatar(chatHeadAvatar, th.name, th.photo, 'dm');
   }
   chatApplyBlockState();
+  chatPeoplePaint();
+  if (!chatViewerIsCoach()) loadClientConsultTeam().then(chatPeoplePaint).catch(function () {});
   const aiNote = document.querySelector('#chat-screen [data-t="chat_ai_note"]');
   if (aiNote) aiNote.classList.toggle('hidden', chatViewerIsCoach() || th.kind !== 'team' || clientAiOff());
 }

@@ -970,3 +970,18 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .injury-report-card:has(.ir) { display: block; }
 .injury-report-card .ir + * { margin-top: 10px; }
 .injury-report-card:has(.ir) .row select { width: 100%; }
+
+/* ---------- فريقي: الأشخاص أعلى المحادثة (198) ---------- */
+.wa-people { display: flex; gap: 14px; padding: 8px 12px 6px; overflow-x: auto; flex: 0 0 auto; }
+.wa-people.hidden { display: none; }
+.wa-people button { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0; color: #8b9496; font: inherit; flex: 0 0 auto; max-width: 76px; }
+.wa-people img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid #202527; }
+.wa-people small { font-size: 12px; max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-people button.on img { border-color: #d9fe4e; }
+.wa-people button.on small { color: #d9fe4e; font-weight: 800; }
+body .wa-people button, body .wa-people button:hover { background: none !important; box-shadow: none !important; border: 0 !important; min-height: 0; width: auto; }
+body .wa-body .chat-bubble-row.mine .chat-bubble { background: #252e0e; color: #f3f5f4; border: 1px solid #39451a; }
+body .wa-body .chat-bubble-row.theirs .chat-bubble, body .wa-body .chat-bubble-row.ai .chat-bubble { background: #0f1213; color: #f3f5f4; border: 1px solid #202527; }
+body .wa-body .chat-bubble-row .chat-bubble::before { display: none; }
+body .wa-body .chat-bubble-sender { color: #d9fe4e !important; }
+body .wa-people button small { color: #8b9496 !important; } body .wa-people button.on small { color: #d9fe4e !important; }
