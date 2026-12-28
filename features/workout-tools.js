@@ -1,3 +1,4 @@
+import { mountMiniCircle } from './mini-circle.js?v=1';
 /*
  * أدوات وضع التمرين والملخص اليومي واقتراح الأكل.
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
@@ -118,17 +119,8 @@ export function fxMiniSync() {
   const mini = document.getElementById('focus-mini');
   if (!mini) return;
   const onTraining = !!(getClientTraining() && !getClientTraining().classList.contains('hidden'));
-  if (fx.mini && !onTraining) {
-    if (mini.parentElement !== document.body) document.body.appendChild(mini);
-    document.body.classList.add('mini-floating');
-  } else {
-    document.body.classList.remove('mini-floating');
-    if (mini.parentElement === document.body) {
-      const card = document.getElementById('sess-card');
-      if (card) card.appendChild(mini);
-    }
-  }
-  window.ADAM_DOCK?.refresh();
+  document.body.classList.toggle('mini-floating', fx.mini && !onTraining);
+  if (fx.mini && mini.parentElement !== document.body) document.body.appendChild(mini);
 }
 
 function fxMinimize() {
@@ -142,8 +134,7 @@ function fxMinimize() {
   mini.classList.remove('hidden');
   fxMiniSave();
   fxMiniSync();
-  window.ADAM_DOCK?.register(mini, 'workout');
-  window.ADAM_DOCK?.refresh();
+  mountMiniCircle(mini);
 }
 
 function fxExpand() {
@@ -158,8 +149,10 @@ export function fxPaintMini() {
   if (!entry) return;
   const total = exerciseSetCount(entry.exercise) || 1;
   document.getElementById('fx-mini-name').textContent = exerciseDisplayName(entry.exercise);
-  document.getElementById('fx-mini-sets').textContent =
-    fill('fx_set_n', { a: setsDoneFor(getSetsDoneToday(), entry.key, total), b: total });
+  document.getElementById('fx-mini-sets').textContent = setsDoneFor(getSetsDoneToday(), entry.key, total) + '/' + total;
+  const pic = document.querySelector('#focus-media img');
+  const mini = document.getElementById('focus-mini');
+  if (mini) mini.style.backgroundImage = 'url("' + ((pic && pic.getAttribute('src')) || 'assets/c/lib-g-strength.webp') + '")';
 }
 
 /* ---------- المؤقت ---------- */
@@ -348,6 +341,8 @@ function fxWire() {
     p.classList.toggle('hidden');
     if (!p.classList.contains('hidden')) fxRenderMusic();
   });
+  const bar = q('fx-musicbar');
+  if (bar) bar.addEventListener('click', function () { q('fx-music-btn').click(); const p = q('fx-music'); if (p && !p.classList.contains('hidden')) p.scrollIntoView({ block: 'nearest' }); });
   q('fx-rest').addEventListener('click', function () {
     const e = focusEntry();
     fxStartRest(fxRestSeconds(e && e.exercise));

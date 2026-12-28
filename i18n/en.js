@@ -269,6 +269,8 @@ export const EN = {
     fx_min: 'Minimise',
     fx_expand: 'Back to exercise',
     fx_timer: 'Timer',
+    fx_bar_t: 'Workout music',
+    fx_bar_s: 'Your playlist or your coach’s',
     fx_music: 'Music',
     fx_rest: 'Start rest',
     fx_work: 'Start work',

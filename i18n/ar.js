@@ -270,6 +270,8 @@ export const AR = {
     fx_min: 'صغّر التمرين',
     fx_expand: 'أكمل التمرين',
     fx_timer: 'مؤقت',
+    fx_bar_t: 'أغاني التمرين',
+    fx_bar_s: 'قائمتك أو قائمة مدربك',
     fx_music: 'موسيقى',
     fx_rest: 'ابدأ راحة',
     fx_work: 'ابدأ تمرين',
