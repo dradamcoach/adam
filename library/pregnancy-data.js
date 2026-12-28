@@ -53,8 +53,8 @@ export const PREG_RULES = [
 ];
 
 /* t = الأثلاث المسموح فيها · pic = صورة حقيقية من صور ADAM إن وجدت */
-/* safe = سطر أمان تحت كل تمرين، وPREG_SAFE_ALL لكل التمارين. لم يراجعها طبيب بعد: عند المراجعة اجعلي PREG_SAFE_REVIEWED = true */
-export const PREG_SAFE_REVIEWED = false;
+/* safe = سطر أمان تحت كل تمرين، وPREG_SAFE_ALL لكل التمارين. راجعها الطبيب (2026-12-28). أي سطر جديد يحتاج مراجعة: اجعلي PREG_SAFE_REVIEWED = false */
+export const PREG_SAFE_REVIEWED = true;
 export const PREG_SAFE_ALL = ['توقفي واتصلي بطبيبك عند النزيف أو الألم أو الدوخة أو الانقباضات أو تسرّب السائل.', 'Stop and call your doctor for bleeding, pain, dizziness, contractions or fluid leaking.'];
 
 export const PREG_EX = [
@@ -121,9 +121,9 @@ export const PREG_AVOID = [
   ['اللانشون والبسطرمة دون تسخين حتى البخار', 'Cold cuts and basterma unless heated until steaming', 'media-food/basterma.webp', 'البسطرمة واللانشون', 'Cold cuts'],
   ['العصائر والقصب من الباعة دون ضمان النظافة والبسترة', 'Street juices and sugarcane juice with no hygiene or pasteurisation guarantee', 'media-food/sugarcane_juice.webp', 'عصائر الباعة', 'Street juices'],
   ['الكحول', 'Alcohol', 'assets/preg/food/alcohol.webp', 'الكحول', 'Alcohol'],
-  ['الخضروات والفواكه غير المغسولة (بانتظار تأكيد الطبيب والصيدلانية)', 'Unwashed vegetables and fruit (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/veg_unwashed.webp', 'خضار غير مغسول', 'Unwashed vegetables', 1],
-  ['البراعم النيئة (بانتظار تأكيد الطبيب والصيدلانية)', 'Raw sprouts (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/sprouts.webp', 'البراعم النيئة', 'Raw sprouts', 1],
-  ['الأجبان المعتّقة بالعفن (بانتظار تأكيد الطبيب والصيدلانية)', 'Mould-ripened cheese (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/cheese_mould.webp', 'جبن بالعفن', 'Mould cheese', 1]
+  ['الخضروات والفواكه غير المغسولة', 'Unwashed vegetables and fruit', 'assets/preg/food/veg_unwashed.webp', 'خضار غير مغسول', 'Unwashed vegetables'],
+  ['البراعم النيئة', 'Raw sprouts', 'assets/preg/food/sprouts.webp', 'البراعم النيئة', 'Raw sprouts'],
+  ['الأجبان المعتّقة بالعفن', 'Mould-ripened cheese', 'assets/preg/food/cheese_mould.webp', 'جبن بالعفن', 'Mould cheese']
 ];
 
 /* المشروبات: l = ok / limit / avoid */
