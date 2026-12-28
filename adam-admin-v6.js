@@ -1964,16 +1964,16 @@
     reports.sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); }).forEach(function (r) {
       var row = el('div', 'adm-row');
       var m = el('div', 'adm-row-main');
-      m.appendChild(el('div', 'adm-row-t', (SOC_REASON[r.reason] || 'سبب آخر') + (r.story ? ' · على قصة' : '')));
+      m.appendChild(el('div', 'adm-row-t', (SOC_REASON[r.reason] || 'سبب آخر') + (r.story ? (/^post:/.test(r.story) ? ' · على منشور' : ' · على قصة') : '')));
       var sm = el('div', 'adm-row-s', r.from + ' → ' + r.about + ' · ' + when(r.createdAt));
       sm.setAttribute('dir', 'ltr');
       m.appendChild(sm);
       row.appendChild(m);
       var acts = el('div', 'adm-row-act');
       acts.appendChild(btn('ألغِ الصداقة واحذف', 'dan sm', act(null, async function () {
-        if (!await confirmBox('قطع العلاقة', 'ستُحذف الصداقة والستوري المبلَّغ عنه والبلاغ نفسه.', 'نفّذ', true)) return;
+        if (!await confirmBox('قطع العلاقة', 'ستُحذف الصداقة والمحتوى المبلَّغ عنه والبلاغ نفسه.', 'نفّذ', true)) return;
         try { await DB.del('friendships', socPair(r.from, r.about)); } catch (e) { /* ممكن مش موجودة */ }
-        if (r.story) { try { await DB.del('stories', r.story); } catch (e) { /* عادي */ } }
+        if (r.story) { try { await DB.del(/^post:/.test(r.story) ? 'posts' : 'stories', r.story.replace(/^post:/, '')); } catch (e) { /* عادي */ } }
         try { await DB.del('reports', r.id); } catch (e) { /* عادي */ }
         toast('تم التنفيذ.');
         secSocial(main);

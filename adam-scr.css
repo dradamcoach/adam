@@ -843,3 +843,36 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .coc-bar.on i { background: #d9fe4e; }
 .coc-bar small { color: #8b9496; font-size: .7rem; white-space: nowrap; }
 .coc-mini { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #202527; border-radius: 14px; background: #0f1213; }
+
+/* منشورات الأصدقاء (شاشات 325–327) */
+.fp { display: flex; flex-direction: column; gap: 12px; }
+.fp-stories { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
+.fp-story { display: grid; justify-items: center; gap: 4px; flex: none; min-width: 60px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+.fp-ring { width: 52px; height: 52px; font-size: 1.2rem; border: 2px solid #202527; }
+.fp-ring.on { border-color: #d9fe4e; }
+.fp-list { display: flex; flex-direction: column; gap: 12px; }
+.fp-post { display: grid; gap: 8px; padding: 10px; border: 1px solid #202527; border-radius: 18px; background: #0f1213; }
+.fp-head { display: flex; align-items: center; gap: 10px; }
+.fp-head .fp-ring { width: 40px; height: 40px; font-size: 1rem; }
+.fp-who { display: grid; flex: 1; min-width: 0; }
+.fp-who small { color: #8b9496; }
+.fp-more { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+.fp-img { width: 100%; max-height: 62vh; object-fit: cover; border-radius: 12px; }
+.fp-cap { margin: 0; }
+.fp-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fp-act { min-height: 40px; border: 0; border-radius: 999px; background: #171b1d; color: #fff; font: inherit; cursor: pointer; }
+.fp-act.on { color: #d9fe4e; font-weight: 700; }
+.fp-act:disabled { opacity: .7; cursor: default; }
+.fp-comments { display: grid; gap: 6px; }
+.fp-c { margin: 0; display: flex; gap: 6px; align-items: baseline; }
+.fp-c b { flex: none; }
+.fp-cdel { margin-inline-start: auto; border: 0; background: none; color: #8b9496; font-size: 1.1rem; cursor: pointer; min-width: 32px; }
+.fp-cform { display: flex; gap: 8px; }
+.fp-input { flex: 1; min-width: 0; min-height: 44px; border: 1px solid #202527; border-radius: 12px; background: #06080a; color: #fff; font: inherit; padding: 0 12px; }
+.fp-send { border: 0; border-radius: 12px; background: #d9fe4e; color: #06080a; font: inherit; font-weight: 700; padding: 0 14px; cursor: pointer; }
+.fp-draft { display: grid; gap: 8px; }
+.fp-main { width: 100%; min-height: 52px; border: 0; border-radius: 16px; background: #d9fe4e; color: #06080a; font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.fp-ghost { min-height: 44px; border: 1px solid #202527; border-radius: 12px; background: none; color: #fff; font: inherit; cursor: pointer; }
+.fp-msg { margin: 0; color: #ffb347; }
+.fp-blocked { display: grid; gap: 6px; }
+.fp-compose { position: sticky; bottom: 0; padding: 8px 0; background: linear-gradient(transparent, #101416 30%); }

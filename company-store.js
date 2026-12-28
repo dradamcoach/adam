@@ -22,7 +22,7 @@ import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fire
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { renderCompanySubscription } from './features/company-sub.js?v=6';
+import { renderCompanySubscription } from './features/company-sub.js?v=7';
 
 export const COMPANY_PRODUCT_CATEGORIES = ['supplements', 'equipment', 'clothing', 'membership', 'other'];
 

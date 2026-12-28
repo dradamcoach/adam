@@ -110,7 +110,7 @@ export async function loadSocialAdmin() {
     const info = document.createElement('div');
     info.className = 'soc-admin-info';
     const a = document.createElement('span');
-    a.textContent = t('soc_reason_' + (r.reason || 'other')) + (r.story ? ' · ' + t('soc_admin_on_story') : '');
+    a.textContent = t('soc_reason_' + (r.reason || 'other')) + (r.story ? ' · ' + t(/^post:/.test(r.story) ? 'soc_admin_on_post' : 'soc_admin_on_story') : '');
     const b = document.createElement('small');
     b.setAttribute('dir', 'ltr');
     b.textContent = r.from + ' → ' + r.about + ' · ' + String(r.createdAt || '').slice(0, 16).replace('T', ' ');
@@ -123,7 +123,7 @@ export async function loadSocialAdmin() {
     cut.textContent = t('soc_admin_cut');
     cut.addEventListener('click', async function () {
       try { await deleteDoc(doc(db, 'friendships', pair)); } catch (e) { /* ممكن تكون اتمسحت */ }
-      try { if (r.story) await deleteDoc(doc(db, 'stories', r.story)); } catch (e) { /* عادي */ }
+      try { if (/^post:/.test(r.story)) await deleteDoc(doc(db, 'posts', r.story.slice(5))); else if (r.story) await deleteDoc(doc(db, 'stories', r.story)); } catch (e) { /* عادي */ }
       try { await deleteDoc(doc(db, 'reports', r.id)); } catch (e) { /* عادي */ }
       loadSocialAdmin();
     });
