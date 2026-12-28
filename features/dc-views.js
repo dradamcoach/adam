@@ -242,7 +242,7 @@ export function createDcViews(c) {
     const t = P().checkins[c.stamp()] || null;
     let h = head(L('جاهزيتك اليوم', 'Your readiness today'), '');
     if (!t || t.score == null) {
-      h += hero('assets/c/me-load.webp', '', '') + '<p class="dc-note">' + esc(L('جاوب سؤال اليوم علشان تظهر جاهزيتك.', 'Answer today’s check-in to see your readiness.')) + '</p>' + bottom(L('سؤال اليوم', 'Daily check-in'), 'dc-main');
+      h += hero('assets/c/me-load.webp', '', '') + '<p class="dc-note">' + esc(L('أجب عن سؤال اليوم لتظهر جاهزيتك.', 'Answer today’s check-in to see your readiness.')) + '</p>' + bottom(L('سؤال اليوم', 'Daily check-in'), 'dc-main');
       body.innerHTML = h; focus(body);
       $('#dc-main', body).addEventListener('click', () => c.go('today'));
       return;
@@ -318,7 +318,7 @@ export function createDcViews(c) {
     h += hero('assets/c/today-hero.webp', d.title || L('تمرين اليوم', 'Today’s workout'), d.count ? d.count + L(' تمارين · ', ' exercises · ') + d.sets + L(' مجموعة', ' sets') : '', true);
     h += '<div class="dc-four">' + [[d.weight || '—', L('الوزن كجم', 'Weight kg'), 1], [t.sleep != null ? sleepText(t.sleep) : '—', L('النوم ساعة', 'Sleep hours')], [weekPoints(), L('حمل الأسبوع', 'Week load'), 1], [d.steps || '—', L('الخطوات', 'Steps')]].map((x) => '<div' + (x[2] ? ' class="hi"' : '') + '><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small></div>').join('') + '</div>';
     const base = new Date(c.stamp() + 'T12:00:00');
-    h += '<div class="dc-week">' + [0, 1, 2, 3, 4, 5, 6].map((k) => { const x = new Date(base.getTime() + k * 86400000); return '<span' + (k === 0 ? ' class="on"' : '') + '><b>' + esc(k === 0 ? L('اليوم', 'Today') : x.toLocaleDateString(c.lang() === 'en' ? 'en-GB' : 'ar-EG', { weekday: 'long' })) + '</b><small>' + x.getDate() + '</small></span>'; }).join('') + '</div>';
+    h += '<div class="dc-week">' + [0, 1, 2, 3, 4, 5, 6].map((k) => { const x = new Date(base.getTime() + k * 86400000); return '<span' + (k === 0 ? ' class="on"' : '') + '><b>' + esc(k === 0 ? L('اليوم', 'Today') : x.toLocaleDateString(c.lang() === 'en' ? 'en-GB' : 'ar-EG', { weekday: c.lang() === 'en' ? 'short' : 'long' })) + '</b><small>' + x.getDate() + '</small></span>'; }).join('') + '</div>';
     h += bottom(L('ابدأ التمرين', 'Start the workout'), 'dc-main');
     body.innerHTML = h; focus(body);
     $('#dc-data', body).addEventListener('click', () => c.go('today'));

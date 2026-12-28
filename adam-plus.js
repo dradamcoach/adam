@@ -23,7 +23,7 @@ import { bioCards, bioCardsWire } from './features/bio-cards.js?v=2';
 import { createTests } from './adam-plus-tests.js';
 import { createTools } from './adam-plus-tools.js?v=office1';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
-import { createDcViews } from './features/dc-views.js?v=1';
+import { createDcViews } from './features/dc-views.js?v=2';
 import { OFFICE_MOVES, OFFICE_ROUTINES, OFFICE_IDS } from './features/office.js?v=1';
 import { TEAM_DRILLS } from './features/team-drills.js?v=1';
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA, OFFICE_MOVES);
@@ -2366,7 +2366,7 @@ function viewBio(body) {
     $$('[data-bres]', body).forEach((x) => x.addEventListener('click', () => bioGo(hits[Number(x.dataset.bres)])));
   } else {
     h += chips(tabs, b.tab, 'btab');
-    if (b.tab === 'joints') h += JOINTS.map((j) => '<button type="button" class="ap-card ap-tmb" data-bj="' + j.id + '"><b>' + esc(L(j.ar, j.en)) + '</b><small class="mu">' + esc(j.mv.length + L(' حركات', ' movements') + ' · ' + j.mv.slice(0, 3).map((m) => L(m[1], m[2])).join('، ')) + '</small></button>').join('');
+    if (b.tab === 'joints') h += JOINTS.map((j) => '<button type="button" class="ap-card ap-tmb" data-bj="' + j.id + '"><b>' + esc(L(j.ar, j.en)) + '</b><small class="mu">' + esc(j.mv.length + L(' حركات', ' movements') + ' · ' + j.mv.slice(0, 3).map((m) => L(m[1], m[2])).join(L('، ', ', '))) + '</small></button>').join('');
     else if (b.tab === 'patterns') h += PATTERNS.map((p) => '<button type="button" class="ap-card ap-tmb" data-bp="' + p.id + '"><b>' + esc(L(p.ar, p.en)) + '</b><small class="mu">' + esc(p.joints.map((j) => nameOf({ ar: jointById(j[0]) ? jointById(j[0]).ar : j[0], en: jointById(j[0]) ? jointById(j[0]).en : j[0] })).join(' · ')) + '</small></button>').join('');
     else if (b.tab === 'ex') h += '<input type="text" id="bio-exq" maxlength="60" placeholder="' + esc(L('اكتب اسم تمرين: سكوات، بنش، ديدلفت...', 'Type an exercise: squat, bench, deadlift...')) + '"><div id="bio-exres"></div>';
     else if (b.tab === 'gait') h += GAIT.map((g) => '<details class="ap-det"' + (b.open === g.id || (!b.open && g.hot) ? ' open' : '') + '><summary>' + esc(L(g.ar, g.en)) + (g.hot ? ' <em class="bio-hot">' + esc(L('للجري والـ400م', 'for running and 400 m')) + '</em>' : '') + '</summary>' + bioUl(g.body) + '</details>').join('');

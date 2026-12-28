@@ -865,9 +865,8 @@ body > p {
 .ring-legend-label {
   color: var(--muted);
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  line-height: 1.35;
 }
 
 .ring-legend-value {

@@ -835,3 +835,6 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-pl2 .ap-pimg img[src^="gifs/"], .ap-pl2 .ap-pimg img[src^="media-adam/"], .ap-pl2 .ap-pimg img[src^="assets/office/"] { object-fit: contain; }
 .ap-pl2 .ap-pimg:has(img[src^="gifs/"]), .ap-pl2 .ap-pimg:has(img[src^="media-adam/"]), .ap-pl2 .ap-pimg:has(img[src^="assets/office/"]) { aspect-ratio: 3 / 2; }
 #adam-plus .ap-stgrid img[src^="assets/office/"] { object-fit: contain; background: #0a0d0e; }
+
+/* الزر المعطل في الشريط الثابت ما يبانش اللي تحته */
+#adam-plus .ap-bottom .ap-btn:disabled { opacity: 1 !important; background: #232a12; color: #8b9496; }

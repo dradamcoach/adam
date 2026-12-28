@@ -1,6 +1,6 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
-import { detectEnabled, setDetect } from './features/activity-detect.js?v=40';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=41';
 import { createBoard } from './adam-board.js?v=6';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)

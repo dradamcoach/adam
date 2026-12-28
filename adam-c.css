@@ -604,3 +604,8 @@ img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-
 .ts-pick img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: top; }
 .ts-picks.nums button span { direction: ltr; unicode-bidi: isolate; }
 #squad-screen .ts .ts-row button.ts-quiet { align-self: center; flex: none; }
+/* خانات الدفع خارج الكروت (لوحة الجيم) */
+.co input, .co textarea { width: 100%; box-sizing: border-box; margin: 0; padding: 12px 14px; border: 1px solid #202527; border-radius: 14px; background: #0f1213; color: #f3f5f4; font: 600 16px/1.5 Cairo, sans-serif; }
+.co input:focus, .co textarea:focus { outline: none; border-color: #d9fe4e; }
+.co button.co-copy { border: 1px solid #202527; border-radius: 999px; background: #16191a; color: #f3f5f4; font: 700 13px Cairo, sans-serif; }
+.co button.link { background: transparent; border: 0; color: #8b9496; font: 700 13px Cairo, sans-serif; }
