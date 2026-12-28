@@ -458,11 +458,13 @@ function viewEventForm(body) {
   h += field(L('المكان', 'Place'), '<input id="ef-place" maxlength="100" value="' + esc(d.place || '') + '">');
   h += field(L('التاريخ', 'Date'), '<input id="ef-date" type="date" min="' + stamp() + '" value="' + esc(d.date || '') + '">');
   h += field(L('الساعة', 'Time'), '<input id="ef-time" type="time" value="' + esc(d.time || '') + '">');
+  h += field(L('عدد المشاركين (اختياري)', 'Places (optional)'), '<input id="ef-cap" type="number" inputmode="numeric" min="2" max="100000" value="' + esc(d.cap || '') + '">');
+  h += field(L('رسوم الاشتراك (إن وجدت)', 'Entry fee (if any)'), '<input id="ef-fee" maxlength="40" placeholder="' + esc(L('مجانًا', 'Free')) + '" value="' + esc(d.fee || '') + '">');
   h += field(L('تفاصيل (اختياري)', 'Details (optional)'), '<textarea id="ef-desc" rows="2" maxlength="400">' + esc(d.desc || '') + '</textarea>');
   h += '</div><p class="ap-note">' + esc(L('تظهر الفعالية لكل مستخدمي ADAM. لا تكتب بيانات شخصية حساسة.', 'The event is visible to all ADAM users. Do not post sensitive personal data.')) + '</p><div class="ap-bottom"><button type="button" class="ap-btn" id="ef-save">' + esc(L('معاينة الفعالية', 'Preview the event')) + '</button></div>';
   body.innerHTML = h;
   evFocus(body);
-  const read = () => ({ title: $('#ef-title', body).value.trim(), type: $('#ef-type', body).value, sport: $('#ef-sport', body).value, gov: $('#ef-gov', body).value, place: $('#ef-place', body).value.trim(), date: $('#ef-date', body).value, time: $('#ef-time', body).value, desc: $('#ef-desc', body).value.trim() });
+  const read = () => ({ title: $('#ef-title', body).value.trim(), type: $('#ef-type', body).value, sport: $('#ef-sport', body).value, gov: $('#ef-gov', body).value, place: $('#ef-place', body).value.trim(), date: $('#ef-date', body).value, time: $('#ef-time', body).value, desc: $('#ef-desc', body).value.trim(), cap: Math.max(0, Math.floor(Number($('#ef-cap', body).value) || 0)), fee: $('#ef-fee', body).value.trim() });
   $('#ap-back', body).addEventListener('click', () => { sub.evDraft = read(); sub.evForm = false; draw(); });
   $('#ef-save', body).addEventListener('click', () => {
     const ev = read();
@@ -476,7 +478,7 @@ function viewEventPreview(body) {
   const box = (label, value) => '<div class="ap-field"><small>' + esc(label) + '</small><b>' + esc(value || '—') + '</b></div>';
   let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('معاينة الفعالية', 'Event preview'), L('هكذا سيراها الناس.', 'This is how people will see it.'));
   h += evHero(evHeroPic(ev.type), ev.title, fmtDate(ev.date) + (ev.time ? ' ' + ev.time : '') + (ev.place ? ' · ' + ev.place : ''));
-  h += '<div class="ap-fields">' + box(L('النوع', 'Type'), typeName(ev.type)) + box(L('الرياضة', 'Sport'), ev.sport && SPORT_BY_ID[ev.sport] ? nameOf(SPORT_BY_ID[ev.sport]) : L('كل الرياضات', 'All sports')) + box(L('المحافظة', 'Governorate'), govName(ev.gov)) + box(L('المنظّم', 'Organiser'), plus.name || (EMAIL ? EMAIL.split('@')[0] : L('أنت', 'You'))) + '</div>';
+  h += '<div class="ap-fields">' + box(L('النوع', 'Type'), typeName(ev.type)) + box(L('الرياضة', 'Sport'), ev.sport && SPORT_BY_ID[ev.sport] ? nameOf(SPORT_BY_ID[ev.sport]) : L('كل الرياضات', 'All sports')) + box(L('المحافظة', 'Governorate'), govName(ev.gov)) + box(L('عدد المشاركين', 'Places'), ev.cap ? String(ev.cap) : L('مفتوح', 'Open')) + box(L('الرسوم', 'Fee'), ev.fee || L('مجانًا', 'Free')) + box(L('المنظّم', 'Organiser'), plus.name || (EMAIL ? EMAIL.split('@')[0] : L('أنت', 'You'))) + '</div>';
   if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
   h += '<p class="ap-note">' + esc(L('لا يظهر رقم هاتفك ولا أي بيانات خاصة.', 'Your phone number and private data are not shown.')) + '</p><div class="ap-bottom two"><button type="button" class="ap-btn" id="ef-publish">' + esc(L('انشر الفعالية', 'Publish')) + '</button><button type="button" class="ap-btn ghost" id="ef-edit">' + esc(L('تعديل', 'Edit')) + '</button></div>';
   body.innerHTML = h;
@@ -504,9 +506,11 @@ async function viewEventDetail(body) {
   h += evHero(evHeroPic(ev.type), ev.title, typeName(ev.type) + (ev.sport && SPORT_BY_ID[ev.sport] ? ' · ' + nameOf(SPORT_BY_ID[ev.sport]) : ''));
   h += '<div class="ap-rows">' + evRow(evThumb('group_run'), L('الموعد', 'When'), fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + evRow(evThumb('marathon'), L('المكان', 'Where'), [ev.place, govName(ev.gov)].filter(Boolean).join(' · ')) + evRow('assets/c/ev-organize.webp', L('المنظّم', 'Organiser'), ev.organizerName || '—') + '</div>';
   if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
-  h += '<div class="ap-4box three"><div><b class="k">' + joined.length + '</b><small>' + esc(L('مشترك', 'Joined')) + '</small></div><div><b>' + esc(L('مفتوحة', 'Open')) + '</b><small>' + esc(L('السعة', 'Capacity')) + '</small></div><div><b>' + esc(me ? L('منضم', 'Joined') : L('متاح', 'Available')) + '</b><small>' + esc(L('الحالة', 'Status')) + '</small></div></div>';
+  h += '<div class="ap-4box three"><div><b class="k">' + joined.length + '</b><small>' + esc(L('مشترك', 'Joined')) + '</small></div><div><b>' + esc(ev.cap ? String(ev.cap) : L('مفتوحة', 'Open')) + '</b><small>' + esc(L('السعة', 'Capacity')) + '</small></div><div><b>' + esc(me ? L('منضم', 'Joined') : L('متاح', 'Available')) + '</b><small>' + esc(L('الحالة', 'Status')) + '</small></div></div>';
   h += '<div class="ap-serv"><button type="button" class="ap-link" id="ap-share">' + esc(L('شارك الفعالية', 'Share the event')) + '</button>' + (mine ? '<button type="button" class="ap-link danger" id="ap-del">' + esc(L('احذف الفعالية', 'Delete')) + '</button>' : '') + '</div>';
-  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-join">' + esc(me ? L('الغي الانضمام', 'Leave') : L('انضم للفعالية', 'Join the event')) + '</button></div>';
+  const full = !me && ev.cap > 0 && joined.length >= ev.cap;
+  if (ev.fee) h += '<p class="ap-note">' + esc(L('رسوم الاشتراك: ', 'Entry fee: ') + ev.fee) + '</p>';
+  h += '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-join"' + (full ? ' disabled' : '') + '>' + esc(full ? L('اكتمل العدد', 'Full') : me ? L('الغي الانضمام', 'Leave') : L('انضم للفعالية', 'Join the event')) + '</button></div>';
   body.innerHTML = h;
   evFocus(body);
   $('#ap-back', body).addEventListener('click', () => { sub.evOpen = ''; draw(); });
