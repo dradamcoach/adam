@@ -2,7 +2,7 @@
  * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشاريب.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=3';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=1';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };

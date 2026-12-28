@@ -16,7 +16,7 @@ import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
-import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=3';
+import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=1';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';

@@ -5,8 +5,8 @@
  * كل ما يخص Firestore بيتبعت جاهز (deps.get / deps.set) عشان الملف مايعتمدش على app.js.
  */
 import { openCheckout } from './checkout.js?v=5';
-import { AR } from '../i18n/ar.js?v=54';
-import { EN } from '../i18n/en.js?v=49';
+import { AR } from '../i18n/ar.js?v=55';
+import { EN } from '../i18n/en.js?v=50';
 
 export const COMPANY_PLAN_DEFAULTS = [
   { id: 'co_m', months: 1, price: 999, branches: 1 },

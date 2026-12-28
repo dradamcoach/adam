@@ -119,7 +119,7 @@ function tipPick(tips, client, stamp, dayIndex, email) {
 }
 
 async function loadTipsBase() {
-  const res = await fetch('tips.json?v=4', { cache: 'no-cache' });
+  const res = await fetch('tips.json?v=5', { cache: 'no-cache' });
   const body = await res.json();
   return (body && Array.isArray(body.tips)) ? body.tips : [];
 }
