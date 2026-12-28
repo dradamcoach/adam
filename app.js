@@ -3203,8 +3203,22 @@ function renderSquadAttendance(pane) {
   allBtn.textContent = sqL('علّم الكل حضر', 'Mark all present');
   top.appendChild(allBtn);
   pane.appendChild(top);
-
+  /* شاشة 279: ملخص الحضور لهذه الوحدة */
+  const sum = document.createElement('div');
+  sum.className = 'sq-att-sum';
+  pane.appendChild(sum);
   const rowsApi = [];
+  const paintSum = function () {
+    const n = function (v) { return rowsApi.filter(function (r) { return r.state.att === v; }).length; };
+    sum.innerHTML = '';
+    [['present', sqL('حاضر', 'Present')], ['late', sqL('متأخر', 'Late')], ['absent', sqL('غائب', 'Absent')]].forEach(function (x, i) {
+      const d = document.createElement('div');
+      if (!i) d.className = 'hi';
+      const b = document.createElement('b'); b.textContent = n(x[0]);
+      const sm = document.createElement('small'); sm.textContent = x[1];
+      d.append(b, sm); sum.appendChild(d);
+    });
+  };
   (sq.members || []).forEach(function (email) {
     const ex = squadLogs.filter(function (l) { return l.email === email && l.date === date; })[0] || {};
     const state = { att: ex.attendance || (((Number(ex.doneCount) || 0) > 0 || ex.startedAt) ? 'present' : ''), reason: ex.absenceReason || '' };
@@ -3224,6 +3238,7 @@ function renderSquadAttendance(pane) {
       seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === state.att); });
       reasonSel.style.display = state.att === 'absent' ? '' : 'none';
       card.classList.toggle('absent', state.att === 'absent');
+      paintSum();
     };
     [['present', sqL('حضر', 'Present')], ['late', sqL('متأخر', 'Late')], ['absent', sqL('غاب', 'Absent')]].forEach(function (o) {
       const b = document.createElement('button');
@@ -3290,11 +3305,29 @@ function renderSquadAttendance(pane) {
       const hm = function (iso) { const d = new Date(iso); return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
       ci.textContent = sqL('اللاعب بدأ ', 'Player started ') + hm(ex.startedAt) + (ex.finishedAt ? sqL(' وأنهى ', ' and finished ') + hm(ex.finishedAt) : sqL(' ولم ينتهِ بعد', ' (not finished)')) + (ex.attendance ? '' : sqL(' — في انتظار تأكيدك', ' — awaiting your confirmation'));
     } else ci.style.display = 'none';
-    card.append(nm, sub, ci, seg, reasonSel, grid, note, pn, save, msg);
-    paint();
+    const more = document.createElement('details');
+    more.className = 'sq-att-more';
+    const sumEl = document.createElement('summary');
+    sumEl.textContent = sqL('تقييم وتفاصيل', 'Rating and details');
+    more.append(sumEl, grid, note, save);
+    if (ex.playerNote || ex.coachNote || ex.coachRating) more.open = true;
+    card.append(nm, sub, ci, seg, reasonSel, more, pn, msg);
     pane.appendChild(card);
+    paint();
   });
   allBtn.addEventListener('click', function () { rowsApi.forEach(function (r) { if (!r.state.att) { r.state.att = 'present'; r.paint(); } }); });
+  if (!rowsApi.length) paintSum();
+  const saveAll = document.createElement('button');
+  saveAll.type = 'button'; saveAll.className = 'sq-att-saveall';
+  saveAll.textContent = sqL('احفظ الحضور', 'Save attendance');
+  saveAll.addEventListener('click', async function () {
+    saveAll.disabled = true;
+    let ok = 0, bad = 0;
+    for (const r of rowsApi) { if (!r.state.att) continue; if (await r.save()) ok++; else bad++; }
+    saveAll.disabled = false;
+    saveAll.textContent = bad ? sqL('تعذّر حفظ ' + bad, bad + ' not saved') : sqL('حُفظ ' + ok + ' ✓', ok + ' saved ✓');
+  });
+  pane.appendChild(saveAll);
   const hint = document.createElement('p');
   hint.className = 'hint-text';
   hint.textContent = sqL('يُسجَّل هنا التقييم والنبض والحرق للاعب، ويمكن للاعب أيضًا التسجيل بنفسه من تبويب اليوم. كل ذلك يدخل في التقارير والترتيب.', 'Rating, HR and burn are logged here; players can also log their own from Today. All feeds reports and rankings.');

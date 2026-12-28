@@ -653,3 +653,10 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .dir-form .dir-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .dir-form .dir-chips button { width: auto; margin: 0; min-height: 34px; padding: 4px 14px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; font: inherit; box-shadow: none; }
 .dir-form .dir-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; font-weight: 700; }
+
+.sq-att-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.sq-att-sum div { background: #0f1213; border: 1px solid #202527; border-radius: 13px; padding: 8px; text-align: center; display: flex; flex-direction: column; }
+.sq-att-sum b { font-size: 20px; } .sq-att-sum .hi b { color: #d9fe4e; } .sq-att-sum small { color: #8b9496; }
+.sq-att-more summary { cursor: pointer; color: #8b9496; font-size: 12.5px; padding: 6px 0; }
+.sq-att-saveall { width: 100%; margin-top: 10px; }
+.sq-me-hero { height: 180px; border-radius: 16px; overflow: hidden; background: #0f1213; } .sq-me-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }

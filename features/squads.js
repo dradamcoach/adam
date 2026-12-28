@@ -681,6 +681,29 @@ export function renderSquadToday(pane) {
   const planOptLabel = hasPlanToday
     ? (readLang() === 'ar' ? 'حسب خطة الموسم: ' : 'Season plan: ') + (planLoc.session ? (pv(planLoc.session.title) || t('plan_session')) : t('sq_rest_day'))
     : '';
+  /* شاشة 277: للاعب صورة وملخص حضوره وحمله قبل وحدة اليوم */
+  if (!sqIsCoach()) {
+    const me = sqMe();
+    const tot = sqAttendanceTotals(me, 0);
+    const all = tot.present + tot.late + tot.absent;
+    const since = Date.now() - 7 * 864e5;
+    const load = readSquadLogs().filter(function (l) { return l.email === me && new Date(l.date).getTime() >= since; }).reduce(function (a, l) { return a + (Number(l.load) || 0); }, 0);
+    const fem = document.body.dataset.adamSex === 'f';
+    const hero = document.createElement('div');
+    hero.className = 'sq-me-hero';
+    const img = document.createElement('img'); img.alt = ''; img.src = fem ? 'assets/c/prg-team-f.webp' : 'assets/c/lib-g-team.webp';
+    hero.appendChild(img);
+    pane.appendChild(hero);
+    const st = document.createElement('div');
+    st.className = 'sq-att-sum';
+    [[all ? Math.round((tot.present + tot.late) * 100 / all) + '%' : '—', sqL('حضورك', 'Attendance'), true], [String(tot.present + tot.late), sqL('وحدات حضرتها', 'Sessions')], [load ? String(load) : '—', sqL('حمل الأسبوع', 'Week load')]].forEach(function (x) {
+      const d = document.createElement('div'); if (x[2]) d.className = 'hi';
+      const b = document.createElement('b'); b.textContent = x[0];
+      const sm = document.createElement('small'); sm.textContent = x[1];
+      d.append(b, sm); st.appendChild(d);
+    });
+    pane.appendChild(st);
+  }
   const head = document.createElement('div');
   head.className = 'sq-today-head';
   const title = document.createElement('strong');
