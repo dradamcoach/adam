@@ -846,7 +846,7 @@ function closeExSheet() {
 function openExSheetShell() {
   const els = exSheetEls();
   els.body.innerHTML = '';
-  els.wrap.classList.remove('hidden');
+  els.wrap.classList.remove('hidden', 'exs-page');
   document.body.classList.add('sheet-open');
   els.wrap.querySelector('.ex-sheet').scrollTop = 0;
   return els.body;
@@ -955,6 +955,50 @@ function renderExBiomech(body, ex, mod) {
   body.appendChild(box);
 }
 
+/* قيم الجرعة المبدئية: نفسها التي يملؤها نموذج الإضافة */
+function prescriptionDefaults(ex) {
+  const type = ex._type || 'weight_reps';
+  const d = Object.assign({}, PRESCRIPTION_DEFAULTS[type] || PRESCRIPTION_DEFAULTS.weight_reps);
+  if (ex._rehab) {
+    d.sets = ex._rehab.sets || d.sets;
+    if (type === 'time') d.duration = String(ex._rehab.reps || d.duration); else d.reps = String(ex._rehab.reps || d.reps || '');
+  }
+  return d;
+}
+
+const MUSCLE_PICS = { chest: 'chest', shoulders: 'shoulders', 'middle back': 'back', lats: 'back', biceps: 'biceps', triceps: 'triceps' };
+
+/* شاشة 70: صورة لكل عضلة لها صورة، والباقي بالاسم. الأساسية بإطار. */
+function renderExMuscles(body, ex) {
+  const rehabText = ex._rehab ? ((ex._rehab.muscles || {})[readLang()] || '') : '';
+  const primary = ex._rehab ? [] : (ex.primaryMuscles || []);
+  const secondary = ex._rehab ? [] : (ex.secondaryMuscles || []);
+  if (!rehabText && !primary.length) return;
+  body.appendChild(el('h4', 'exs-h', t('exs_muscles')));
+  const all = primary.concat(secondary);
+  const withPic = all.filter(function (m, i) { return MUSCLE_PICS[m] && all.map(function (x) { return MUSCLE_PICS[x]; }).indexOf(MUSCLE_PICS[m]) === i; });
+  if (withPic.length) {
+    const row = el('div', 'exs-mtiles');
+    withPic.forEach(function (m) {
+      const cell = el('figure', primary.indexOf(m) !== -1 ? 'on' : '');
+      const img = el('img');
+      img.src = 'assets/c/lib-m-' + MUSCLE_PICS[m] + '.webp';
+      img.alt = '';
+      cell.append(img, el('figcaption', '', musclesListText([m])));
+      row.appendChild(cell);
+    });
+    body.appendChild(row);
+  }
+  /* لو فيه عضلة من غير صورة نكتب القائمة كاملة عشان مفيش حاجة تضيع */
+  if (rehabText || all.some(function (m) { return !MUSCLE_PICS[m]; })) {
+    const p = el('p', 'exs-line');
+    p.appendChild(el('strong', '', t('exs_primary') + ': '));
+    p.appendChild(document.createTextNode(rehabText || musclesListText(primary)));
+    if (secondary.length) p.appendChild(el('span', 'exs-muted', ' · ' + t('exs_secondary') + ': ' + musclesListText(secondary)));
+    body.appendChild(p);
+  }
+}
+
 export async function openExerciseSheet(ex) {
   prepLibEntry(ex);
   const body = openExSheetShell();
@@ -963,10 +1007,14 @@ export async function openExerciseSheet(ex) {
   const det = libDetailsOf(ex);
   body.innerHTML = '';
   body.setAttribute('data-id', ex.id);
+  exSheetEls().wrap.classList.add('exs-page');
+
+  body.appendChild(el('h3', 'exs-title', exerciseLibName(ex)));
+  body.appendChild(el('p', 'exs-subtitle', [categoryName(ex._g), ex.equipment ? equipName(ex.equipment) : '', libLevelText(ex.level)].filter(Boolean).join(' · ')));
 
   const media = libraryImageFor('exercise_' + ex.id) || libMediaUrl(ex) || ((ex.images && ex.images.length) ? IMAGE_BASE + ex.images[0] : '');
   if (media) {
-    const box = el('div', 'exs-media');
+    const box = el('div', 'exs-media' + (/\.svg(\?|$)/.test(media) ? '' : ' exs-photo'));
     const img = el('img');
     img.src = media;
     img.alt = exerciseLibName(ex);
@@ -975,14 +1023,50 @@ export async function openExerciseSheet(ex) {
     body.appendChild(box);
   }
 
-  body.appendChild(el('h3', 'exs-title', exerciseLibName(ex)));
-  const other = (typeof ex.name === 'object' && readLang() === 'ar') ? ex.name.en : '';
-  if (other) body.appendChild(el('p', 'exs-subtitle', other));
+  /* الجرعة التي ستُملأ تلقائيًا عند الإضافة */
+  const dose = prescriptionDefaults(ex);
+  const tiles = el('div', 'sq-tiles exs-dose');
+  [['sets', 'ex_sets'], ['reps', 'ex_reps'], ['duration', 'ex_duration'], ['distance', 'ex_distance'], ['rest', 'ex_rest']].forEach(function (f) {
+    if (!dose[f[0]]) return;
+    const cell = el('div');
+    cell.append(el('b', '', String(dose[f[0]]).replace(/(\d)s$/, '$1 ' + t('exs_sec')).replace(/(\d)min$/, '$1 ' + t('exs_min')).replace(/(\d)m$/, '$1 ' + t('exs_meter'))), el('span', '', t(f[1])));
+    tiles.appendChild(cell);
+  });
+  body.appendChild(tiles);
 
+  // الاحتياطات قبل الخطوات، زي أجهزة العلاج الطبيعي
+  const cautions = ex.cautions || [];
+  const clientKeys = clientCautionKeys();
+  const hits = cautions.filter(function (k) { return clientKeys.indexOf(k) !== -1; });
+  if (hits.length) {
+    body.appendChild(el('div', 'exs-caution danger', fill('exs_caution_client', { list: hits.map(cautionName).join(readLang() === 'ar' ? '، ' : ', ') })));
+  } else if (cautions.length) {
+    body.appendChild(el('div', 'exs-caution', fill('exs_caution_general', { list: cautions.map(cautionName).join(readLang() === 'ar' ? '، ' : ', ') })));
+  }
+
+  renderExMuscles(body, ex);
+
+  if (det.howTo && det.howTo.length) {
+    body.appendChild(el('h4', 'exs-h', t('exs_howto')));
+    /* النص الواحد يتقسم جملًا، جملة لكل خطوة */
+    const steps = Array.isArray(det.howTo) ? det.howTo : String(det.howTo).split(/(?<=[.!؟])\s+/).filter(Boolean);
+    const ol = el('ol', 'exs-steps');
+    steps.forEach(function (line) { ol.appendChild(el('li', '', line)); });
+    body.appendChild(ol);
+  }
+  if (det.mistakes && det.mistakes.length) {
+    const p = el('p', 'exs-mistakes');
+    p.appendChild(el('strong', '', t('exs_mistakes') + ': '));
+    p.appendChild(document.createTextNode(Array.isArray(det.mistakes) ? det.mistakes.join(readLang() === 'ar' ? '، ' : ', ') : det.mistakes));
+    body.appendChild(p);
+  }
+
+  /* باقي المعلومات والأدوات تحت */
   const chips = el('div', 'exs-chips');
-  [categoryName(ex._g) + (ex._s && subName(ex._g, ex._s) ? ' · ' + subName(ex._g, ex._s) : ''),
-   libLevelText(ex.level), ex.equipment ? equipName(ex.equipment) : '', t('type_' + ex._type)]
+  [ex._s && subName(ex._g, ex._s) ? subName(ex._g, ex._s) : '', t('type_' + ex._type)]
     .filter(Boolean).forEach(function (txt) { chips.appendChild(el('span', 'exs-chip', txt)); });
+  const other = (typeof ex.name === 'object' && readLang() === 'ar') ? ex.name.en : '';
+  if (other) chips.appendChild(el('span', 'exs-chip', other));
   body.appendChild(chips);
   if (typeof window.adamBio === 'function') {
     const bioBtn = el('button', 'link exs-bio-btn', t('biomech_btn'));
@@ -1010,26 +1094,6 @@ export async function openExerciseSheet(ex) {
     body.appendChild(qrBtn);
   }
 
-  // الاحتياطات أول حاجة — قبل الخطوات، زي أجهزة العلاج الطبيعي
-  const cautions = ex.cautions || [];
-  const clientKeys = clientCautionKeys();
-  const hits = cautions.filter(function (k) { return clientKeys.indexOf(k) !== -1; });
-  if (hits.length) {
-    body.appendChild(el('div', 'exs-caution danger', fill('exs_caution_client', { list: hits.map(cautionName).join(readLang() === 'ar' ? '، ' : ', ') })));
-  } else if (cautions.length) {
-    body.appendChild(el('div', 'exs-caution', fill('exs_caution_general', { list: cautions.map(cautionName).join(readLang() === 'ar' ? '، ' : ', ') })));
-  }
-
-  if ((ex.primaryMuscles || []).length || (ex._rehab && ex._rehab.muscles)) {
-    const p = el('p', 'exs-line');
-    p.appendChild(el('strong', '', t('exs_primary') + ': '));
-    p.appendChild(document.createTextNode(ex._rehab ? ((ex._rehab.muscles || {})[readLang()] || '') : musclesListText(ex.primaryMuscles)));
-    if ((ex.secondaryMuscles || []).length) {
-      p.appendChild(el('span', 'exs-muted', ' · ' + t('exs_secondary') + ': ' + musclesListText(ex.secondaryMuscles)));
-    }
-    body.appendChild(p);
-  }
-
   function section(titleKey, content) {
     if (!content || (Array.isArray(content) && !content.length)) return;
     body.appendChild(el('h4', 'exs-h', t(titleKey)));
@@ -1041,9 +1105,7 @@ export async function openExerciseSheet(ex) {
       body.appendChild(el('p', 'exs-text', content));
     }
   }
-  section('exs_howto', det.howTo);
   section('exs_cues', det.cues);
-  section('exs_mistakes', det.mistakes);
   section('anatomy_injury_benefit', det.benefit);
   renderExBiomech(body, ex, bioMod);
 
@@ -1068,7 +1130,7 @@ export async function openExerciseSheet(ex) {
   }
 
   const actions = el('div', 'exs-actions');
-  const addBtn = el('button', '', t('exs_add'));
+  const addBtn = el('button', '', t('exs_add_c'));
   addBtn.type = 'button';
   addBtn.id = 'exs-add-btn';
   addBtn.addEventListener('click', function () {

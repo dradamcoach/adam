@@ -3034,6 +3034,7 @@ async function libExView(el) {
   loadingBox(el); await loadLib();
   if (!el.isConnected) return;
   libCount(libEx.length + L(' تمرينًا', ' exercises'));
+  if (sub.lf) { await loadSportEx(); if (!el.isConnected) return; }
   const cats = Array.from(new Set(libEx.map((e) => e.category))).filter(Boolean);
   const eqs = Array.from(new Set(libEx.map((e) => e.equipment))).filter(Boolean);
   const search = sub.lf;
@@ -3045,9 +3046,12 @@ async function libExView(el) {
     h += '<div class="abd-chips ap-morecats"><button type="button" id="ap-lsearch">' + esc(L('بحث وفلترة', 'Search and filter')) + '</button><button type="button" id="ap-lcats" aria-expanded="' + (openCats ? 'true' : 'false') + '"' + (openCats ? ' class="on"' : '') + '>' + esc(L('كل الأنواع', 'All types')) + '</button>' + (openCats ? cats.filter((c) => CPICS.indexOf(c) < 0).map((c) => '<button type="button" class="' + (sub.cat === c ? 'on' : '') + '" data-lcat="' + c + '">' + esc(tl(CATL, c)) + '</button>').join('') : '') + '</div>';
   } else {
     h += '<div class="ap-goalbox"><input id="ap-lq" type="text" maxlength="60" placeholder="' + esc(L('ابحث عن تمرين', 'Search an exercise')) + '" value="' + esc(sub.q || '') + '"></div>';
-    h += '<b class="bc-h">' + esc(L('العضلة', 'Muscle')) + '</b><div class="ap-tiles">' + [['chest', 'chest'], ['shoulders', 'shoulders'], ['middle back', 'back'], ['biceps', 'biceps']].map((m) => tile('data-lmus="' + m[0] + '"', 'assets/c/lib-m-' + m[1] + '.webp', tl(MUS, m[0]), sub.mus === m[0])).join('') + '</div>';
+    h += '<b class="bc-h">' + esc(L('العضلة', 'Muscle')) + '</b><div class="ap-tiles">' + [['chest', 'chest', 'الصدر', 'Chest'], ['shoulders', 'shoulders', 'الكتف', 'Shoulders'], ['middle back', 'back', 'الظهر', 'Back'], ['biceps', 'biceps', 'البايسبس', 'Biceps']].map((m) => tile('data-lmus="' + m[0] + '"', 'assets/c/lib-m-' + m[1] + '.webp', L(m[2], m[3]), sub.mus === m[0])).join('') + '</div>';
     h += '<b class="bc-h">' + esc(L('الأداة', 'Equipment')) + '</b><div class="ap-tiles">' + ['barbell', 'dumbbell', 'cable', 'machine'].map((q) => tile('data-leq="' + q + '"', 'assets/c/lib-e-' + q + '.webp', tl(EQL, q), sub.eqp === q)).join('') + '</div>';
+    /* شاشة 71: الرياضة. التمارين هي المستخدمة في برامج الرياضة نفسها */
+    h += '<b class="bc-h">' + esc(L('الرياضة', 'Sport')) + '</b><div class="ap-tiles">' + [['weightlifting', 'رفع أثقال', 'Weightlifting'], ['running', 'جري', 'Running'], ['boxing', 'ملاكمة', 'Boxing'], ['basketball', 'كرة سلة', 'Basketball']].map((p) => tile('data-lsport="' + p[0] + '"', 'assets/c/lib-p-' + p[0] + '.webp', L(p[1], p[2]), sub.sport === p[0])).join('') + '</div>';
     h += '<details class="apt-more ap-lmorebox"' + (sub.lbox ? ' open' : '') + '><summary>' + esc(L('فلاتر أكثر', 'More filters')) + '</summary><div class="ap-two"><select id="ap-lmus" class="ap-select"><option value="">' + esc(L('كل العضلات', 'All muscles')) + '</option>' + Object.keys(MUS).map((m) => '<option value="' + esc(m) + '"' + (sub.mus === m ? ' selected' : '') + '>' + esc(tl(MUS, m)) + '</option>').join('') + '</select><select id="ap-leq" class="ap-select"><option value="">' + esc(L('كل المعدات', 'All equipment')) + '</option>' + eqs.map((m) => '<option value="' + esc(m) + '"' + (sub.eqp === m ? ' selected' : '') + '>' + esc(tl(EQL, m)) + '</option>').join('') + '</select></div>';
+    h += '<select id="ap-lsportsel" class="ap-select">' + sportOptions(sub.sport, true) + '</select>';
     h += '<div class="abd-chips ap-morecats">' + [''].concat(cats).map((c) => '<button type="button" class="' + ((sub.cat || '') === c ? 'on' : '') + '" data-lcat="' + c + '">' + esc(c ? tl(CATL, c) : L('كل الأنواع', 'All types')) + '</button>').join('') + '</div>';
     h += '</details>';
   }
@@ -3056,6 +3060,8 @@ async function libExView(el) {
   $$('[data-lcat]', el).forEach((b) => b.addEventListener('click', () => { sub.cat = sub.cat === b.dataset.lcat ? '' : b.dataset.lcat; sub.n = 0; libExView(el); }));
   $$('[data-lmus]', el).forEach((b) => b.addEventListener('click', () => { sub.mus = sub.mus === b.dataset.lmus ? '' : b.dataset.lmus; sub.n = 0; libExView(el); }));
   $$('[data-leq]', el).forEach((b) => b.addEventListener('click', () => { sub.eqp = sub.eqp === b.dataset.leq ? '' : b.dataset.leq; sub.n = 0; libExView(el); }));
+  $$('[data-lsport]', el).forEach((b) => b.addEventListener('click', () => { sub.sport = sub.sport === b.dataset.lsport ? '' : b.dataset.lsport; sub.n = 0; libExView(el); }));
+  const sp = $('#ap-lsportsel', el); if (sp) sp.addEventListener('change', (e) => { sub.sport = e.target.value; sub.n = 0; libExView(el); });
   const box = $('.ap-lmorebox', el); if (box) box.addEventListener('toggle', () => { sub.lbox = box.open; });
   const cb = $('#ap-lcats', el); if (cb) cb.addEventListener('click', () => { sub.lmore = !(sub.lmore || (sub.cat && ['agility', 'athletic', 'cardio', 'strength'].indexOf(sub.cat) < 0)); if (!sub.lmore) sub.cat = ''; libExView(el); });
   const go = $('#ap-lsearch', el); if (go) go.addEventListener('click', () => { sub.lf = true; sub.n = 0; draw(); });
@@ -3064,17 +3070,30 @@ async function libExView(el) {
   const q = $('#ap-lq', el); if (q) q.addEventListener('input', (e) => { sub.q = e.target.value; sub.n = 0; paintEx(el); });
   paintEx(el);
 }
+let sportEx = {};
+async function loadSportEx() {
+  await loadTpl();
+  if (Object.keys(sportEx).length) return;
+  tplAll.forEach((t) => {
+    if (!t.sport || !t.sections) return;
+    const set = sportEx[t.sport] || (sportEx[t.sport] = new Set());
+    Object.keys(t.sections).forEach((k) => (t.sections[k] || []).forEach((x) => { if (x.libId) set.add(x.libId); }));
+  });
+  /* رفع الأثقال يشمل رفعات القوة أيضًا */
+  if (sportEx.powerlifting) sportEx.weightlifting = new Set([...(sportEx.weightlifting || []), ...sportEx.powerlifting]);
+}
 function paintEx(el) {
   const q = sub.lf ? (sub.q || '').trim().toLowerCase() : '';
   const list = libEx.filter((e) => {
     if (sub.cat && e.category !== sub.cat) return false;
     if (sub.lf && sub.mus && (e.primaryMuscles || []).indexOf(sub.mus) === -1) return false;
     if (sub.lf && sub.eqp && e.equipment !== sub.eqp) return false;
+    if (sub.lf && sub.sport && !(sportEx[sub.sport] && sportEx[sub.sport].has(e.id))) return false;
     if (q) { const nm = ((e.name && e.name.ar) || '') + ' ' + ((e.name && e.name.en) || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.primaryMuscles || []).join(' '); if (!arHit(nm, q)) return false; }
     return true;
   });
   const n = sub.n || 12;
-  $('#ap-lcount', el).textContent = (sub.cat || (sub.lf && (q || sub.mus || sub.eqp))) ? list.length + L(' تمرين', ' exercises') : '';
+  $('#ap-lcount', el).textContent = (sub.cat || (sub.lf && (q || sub.mus || sub.eqp || sub.sport))) ? list.length + L(' تمرين', ' exercises') : '';
   $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((e) => '<button type="button" data-ex="' + esc(e.id) + '">' + (exPic(e) ? '<img loading="lazy" alt="" src="' + esc(exPic(e)) + '">' : '<span class="ap-noimg"></span>') + '<span>' + esc(nameOf(e.name || {})) + '</span></button>').join('') : '<div class="ap-empty small">' + esc(L('لا يوجد تمرين مطابق.', 'No matching exercise.')) + '</div>';
   $('#ap-lmore', el).innerHTML = moreBtn(list.length, Math.min(n, list.length));
   $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));
