@@ -1119,6 +1119,14 @@ export async function openExerciseSheet(ex) {
     body.appendChild(bioBtn);
   }
   /* تصوير الأداء وتحليله من نفس صفحة التمرين (التحليل على الجهاز، والفيديو مابيترفعش) */
+  if (!ex._rehab && /squat|سكوات/i.test([ex.name, ex.name_en, exerciseLibName(ex)].join(' '))) {
+    const formBtn = el('button', 'link exs-bio-btn', readLang() === 'ar' ? 'صحّح حركتك بالكاميرا' : 'Check your form with the camera');
+    formBtn.type = 'button';
+    formBtn.addEventListener('click', function () {
+      import('./form-check.js?v=1').then(function (m) { closeExSheet(); m.openFormCheck({ female: ((getClientRecord() || {}).gender === 'female' || (getClientRecord() || {}).gender === 'f'), onSend: m.formCheckSend }); });
+    });
+    body.appendChild(formBtn);
+  }
   if (!ex._rehab) {
     const videoBtn = el('button', 'link exs-bio-btn exs-video-btn', t('exs_video_analysis'));
     videoBtn.type = 'button';
