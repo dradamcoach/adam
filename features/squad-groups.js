@@ -94,7 +94,23 @@ export function renderSquadGroups(pane) {
     sel.addEventListener('change', function () { cb(sel.value); });
     return sel;
   };
-  ctl.appendChild(mkSel([[7, sqL('آخر 7 أيام', 'Last 7 days')], [28, sqL('آخر 28 يوم', 'Last 28 days')], [0, sqL('الموسم كله', 'Whole season')]], squadGroupDays, function (v) { squadGroupDays = Number(v); renderSquad(); }));
+  /* الفترة كأزرار (التصميم المعتمد 285) */
+  const period = document.createElement('div');
+  period.className = 'store-pchips sq-period';
+  [[7, sqL('آخر 7 أيام', 'Last 7 days')], [28, sqL('آخر 28 يومًا', 'Last 28 days')], [0, sqL('الموسم كله', 'Whole season')]].forEach(function (o) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = o[1];
+    chip.className = squadGroupDays === o[0] ? 'on' : '';
+    chip.setAttribute('aria-pressed', String(squadGroupDays === o[0]));
+    chip.addEventListener('click', function () { squadGroupDays = o[0]; renderSquad(); });
+    period.appendChild(chip);
+  });
+  const sub = document.createElement('p');
+  sub.className = 'sq-sub';
+  sub.textContent = squadGroupDays === 7 ? sqL('منافسة هذا الأسبوع', 'This week\'s competition') : (squadGroupDays === 28 ? sqL('منافسة هذا الشهر', 'This month\'s competition') : sqL('منافسة الموسم', 'Season competition'));
+  comp.appendChild(sub);
+  comp.appendChild(period);
   ctl.appendChild(mkSel([['pct', sqL('نسبة إنجاز التمارين', 'Completion %')], ['sessions', sqL('الحضور (عدد الجلسات)', 'Attendance (sessions)')], ['load', sqL('الحمل التدريبي', 'Training load')]], squadGroupMetric, function (v) { squadGroupMetric = v; renderSquad(); }));
   comp.appendChild(ctl);
   if (!groups.length) {
@@ -110,31 +126,23 @@ export function renderSquadGroups(pane) {
       return { g: g, n: ms.length, pct: Math.round(avg('pct')), sessions: Math.round(avg('sessions') * 10) / 10, load: Math.round(avg('load')) };
     }).sort(function (a, b) { return b[squadGroupMetric] - a[squadGroupMetric]; });
     const top = Math.max(1, rows[0][squadGroupMetric]);
+    const pics = ['lib-g-athletics', 'lib-g-endurance', 'lib-g-strength', 'lib-g-team', 'lib-g-combat', 'lib-g-racket', 'lib-g-water'];
     rows.forEach(function (r, i) {
+      const myGroup = sqGroupOf(sq, sqMe());
       const row = document.createElement('div');
-      row.className = 'sq-comp-row' + (sqGroupOf(sq, sqMe()) && sqGroupOf(sq, sqMe()).id === r.g.id ? ' mine' : '');
-      const rank = document.createElement('span');
-      rank.className = 'sq-rank';
-      rank.textContent = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : String(i + 1)));
-      const nm = document.createElement('strong');
+      row.className = 'sq-grow' + (i === 0 ? ' first' : '') + (myGroup && myGroup.id === r.g.id ? ' mine' : '');
+      const pic = document.createElement('img');
+      pic.src = 'assets/c/' + pics[Math.max(0, groups.indexOf(r.g)) % pics.length] + '.webp';
+      pic.alt = '';
+      const text = document.createElement('span');
+      const nm = document.createElement('b');
       nm.textContent = r.g.name;
-      nm.style.borderInlineStart = '4px solid ' + (r.g.color || SQ_GROUP_COLORS[0]);
-      nm.style.paddingInlineStart = '8px';
       const ld = document.createElement('small');
-      ld.textContent = (r.g.leader ? sqL('القائد: ', 'Leader: ') + nameOf(r.g.leader) + ' · ' : '') + r.n + ' ' + sqL('لاعب', 'players');
-      const bar = document.createElement('div');
-      bar.className = 'sq-row-bar';
-      const fl = document.createElement('i');
-      fl.style.width = Math.min(100, Math.round(r[squadGroupMetric] / top * 100)) + '%';
-      fl.style.background = r.g.color || SQ_GROUP_COLORS[0];
-      bar.appendChild(fl);
-      const val = document.createElement('span');
-      val.className = 'sq-comp-val';
+      ld.textContent = (r.g.leader ? sqL('القائد: ', 'Leader: ') + nameOf(r.g.leader) + ' · ' : '') + r.n + ' ' + sqL('لاعبين', 'players');
+      text.append(nm, ld);
+      const val = document.createElement('em');
       val.textContent = squadGroupMetric === 'pct' ? r.pct + '%' : (squadGroupMetric === 'sessions' ? String(r.sessions) : String(r.load));
-      const top1 = document.createElement('div');
-      top1.className = 'sq-comp-top';
-      top1.append(rank, nm, val);
-      row.append(top1, ld, bar);
+      row.append(pic, text, val);
       comp.appendChild(row);
     });
     const note = document.createElement('p');
@@ -243,7 +251,6 @@ export function renderSquadGroups(pane) {
     card.appendChild(del);
     mg.appendChild(card);
   });
-  pane.appendChild(mg);
 
   /* ---- مين يشوف البرنامج ---- */
   const vb = document.createElement('div');
@@ -252,16 +259,19 @@ export function renderSquadGroups(pane) {
   vh.textContent = sqL('من يرى البرنامج؟', 'Who can see the program?');
   vb.appendChild(vh);
   const vis = sq.visibility || { mode: 'all', emails: [] };
-  [['all', sqL('كل اللاعبين', 'All players')], ['leaders', sqL('قادة المجموعات فقط', 'Group leaders only')], ['selected', sqL('لاعبين أحددهم', 'Selected players')]].forEach(function (m) {
-    const lab = document.createElement('label');
-    lab.className = 'sq-pick-row';
-    const r = document.createElement('input');
-    r.type = 'radio'; r.name = 'sq-vis'; r.checked = (vis.mode || 'all') === m[0];
-    r.addEventListener('change', async function () { if (await sqSaveGroupsData({ visibility: { mode: m[0], emails: vis.emails || [] } })) renderSquad(); });
-    const sp = document.createElement('span'); sp.textContent = m[1];
-    lab.append(r, sp);
-    vb.appendChild(lab);
+  const visChips = document.createElement('div');
+  visChips.className = 'store-pchips';
+  [['all', sqL('كل الفريق', 'Whole team')], ['leaders', sqL('قادة المجموعات', 'Group leaders')], ['selected', sqL('لاعبون محددون', 'Selected players')]].forEach(function (m) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = m[1];
+    const on = (vis.mode || 'all') === m[0];
+    chip.className = on ? 'on' : '';
+    chip.setAttribute('aria-pressed', String(on));
+    chip.addEventListener('click', async function () { if (!on && await sqSaveGroupsData({ visibility: { mode: m[0], emails: vis.emails || [] } })) renderSquad(); });
+    visChips.appendChild(chip);
   });
+  vb.appendChild(visChips);
   if (vis.mode === 'selected') {
     (sq.members || []).forEach(function (e) {
       const lab = document.createElement('label');
@@ -283,6 +293,18 @@ export function renderSquadGroups(pane) {
   vn.textContent = sqL('الخطة الموسمية تُغلق فعلًا عمّن ليس مسموحًا لهم (من قواعد قاعدة البيانات). وتُخفى جلسة اليوم من شاشتهم في التطبيق.', 'The season plan is truly locked for others (database rules). Today\'s session is hidden in the app screen.');
   vb.appendChild(vn);
   pane.appendChild(vb);
+  addRow.classList.add('hidden');
+  const fresh = document.createElement('button');
+  fresh.type = 'button';
+  fresh.className = 'sq-new-group';
+  fresh.textContent = sqL('+ مجموعة جديدة', '+ New group');
+  fresh.addEventListener('click', function () {
+    addRow.classList.remove('hidden');
+    addRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    gname.focus();
+  });
+  pane.append(fresh, mg);
+  gadd.textContent = sqL('أنشئ', 'Create');
 }
 
 export function renderSquadSeason() {
