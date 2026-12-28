@@ -3,7 +3,7 @@
  * تُتاح أيضًا لمتتبع الجري (adam-plus-tools.js) عبر window.adamWatch.
  */
 import { zoneFrom, zoneOf, zonePoints, restTarget } from './live-stats.js?v=2';
-import { initDetect } from './activity-detect.js?v=35';
+import { initDetect } from './activity-detect.js?v=36';
 
 const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.3 5 7.2 5c2 0 3.6 1.1 4.8 2.9C13.2 6.1 14.8 5 16.8 5 19.7 5 22 7.4 21 10.7 19.5 15.4 12 20 12 20z"/></svg>';
 

@@ -717,6 +717,7 @@ const planStats = (t) => '<div class="ap-tstats"><div><b class="hi">' + t.ex + '
 const planThumb = (id) => '<span class="ap-th"><img src="' + esc((EX_BY_ID[id] && exPic(EX_BY_ID[id])) || 'assets/c/me-avatar.webp') + '" alt="" loading="lazy"></span>';
 const lastWeight = (name) => { const got = (plus.sets || []).find((x) => x.en && x.en === name.en); if (got && got.kg) return got.kg + L(' كجم', ' kg'); const n = [String(name.ar || ''), String(name.en || '')].filter(Boolean); const x = (plus.lifts || []).find((l) => n.indexOf(l.ex) >= 0); return x && x.w ? x.w + L(' كجم', ' kg') : ''; };
 function planSchedule(el) {
+  if (sub.pv === 'sched') { planWeekly(el); return; }
   const today = dayIdx(new Date());
   if (sub.wd == null) sub.wd = today;
   const wdName = (w) => L(WEEKDAYS[w][0], WEEKDAYS[w][1]);
@@ -771,13 +772,14 @@ function planSchedule(el) {
       '<div class="ap-phero"><img src="assets/c/plan-hero.webp" alt=""><div><b>' + esc(day ? planName() : L('يوم راحة', 'Rest day')) + '</b><span>' + esc(day ? L(SPLIT_NAME[day.kind][0], SPLIT_NAME[day.kind][1]) : wdName(sub.wd)) + '</span></div></div>' +
       (day ? planStats(planTotals([day])) : '') +
       '<div style="text-align:center"><button type="button" class="ap-link" id="ap-manual">' + esc(L('أو صمّم تمرينك بنفسك', 'Or build your own workout')) + '</button></div>' +
-      '<div class="ap-links"><button type="button" class="ap-link" id="ap-ready">' + esc(L('برامج جاهزة', 'Ready programs')) + '</button><button type="button" class="ap-link" id="ap-week">' + esc(L('أسبوعك', 'Your week')) + '</button><button type="button" class="ap-link" id="ap-pnutri">' + esc(L('خطة الأكل', 'Meal plan')) + '</button><button type="button" class="ap-link" id="ap-retrain">' + esc(L('غيّر البرنامج', 'Change programme')) + '</button></div></div>' +
+      '<div class="ap-links"><button type="button" class="ap-link" id="ap-ready">' + esc(L('برامج جاهزة', 'Ready programs')) + '</button><button type="button" class="ap-link" id="ap-week">' + esc(L('أسبوعك', 'Your week')) + '</button><button type="button" class="ap-link" id="ap-sched">' + esc(L('جدولك بالتمارين', 'Schedule with exercises')) + '</button><button type="button" class="ap-link" id="ap-pnutri">' + esc(L('خطة الأكل', 'Meal plan')) + '</button><button type="button" class="ap-link" id="ap-retrain">' + esc(L('غيّر البرنامج', 'Change programme')) + '</button></div></div>' +
       '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-pgo">' + esc(day ? L('تمرّن هذا التمرين اليوم', 'Train this workout today') : L('أضف تمرينًا لهذا اليوم', 'Add a workout for this day')) + '</button></div>';
     el.innerHTML = h;
     $$('[data-wd]', el).forEach((x) => x.addEventListener('click', () => { sub.wd = Number(x.dataset.wd); draw(); }));
     $('#ap-pgo', el).addEventListener('click', () => { if (day) sub.pv = 'day'; else sub.manual = { wd: sub.wd, add: true }; draw(); });
     $('#ap-manual', el).addEventListener('click', () => { sub.manual = { wd: sub.wd }; draw(); });
     $('#ap-week', el).addEventListener('click', () => { sub.pv = 'week'; sub.spread = false; draw(); });
+    $('#ap-sched', el).addEventListener('click', () => { sub.pv = 'sched'; draw(); });
     $('#ap-ready', el).addEventListener('click', () => { sub.pv = 'ready'; sub.ready = {}; draw(); });
     $('#ap-pnutri', el).addEventListener('click', () => { sub.planTab = 'nutri'; draw(); });
     $('#ap-retrain', el).addEventListener('click', () => { sub.editTrain = true; draw(); });
@@ -817,6 +819,34 @@ function prgRow(it) {
   const meta = '<bdi dir="ltr">' + esc((it.sets ? it.sets + ' × ' : '') + (it.reps || '')) + '</bdi>' + (it.rest ? esc(L(' · راحة ', ' · rest ') + it.rest) : '');
   return e ? '<button type="button" class="ap-frow" data-ex="' + esc(e.id) + '">' + planThumb(e.id) + '<b>' + esc(nm) + '<small>' + meta + '</small></b></button>'
     : '<div class="ap-frow"><span class="ap-th"><img src="assets/c/plan-hero.webp" alt=""></span><b>' + esc(nm) + '<small>' + meta + '</small></b></div>';
+}
+/* شاشة 197: جدولك الأسبوعي، يومًا يومًا بتمارينه */
+function planWeekly(el) {
+  const ov = el.closest('#adam-plus'); if (ov) ov.classList.add('ap-scr', 'ap-focus');
+  const tabs = el.parentElement.querySelector('.ap-chips'); if (tabs && !el.contains(tabs)) tabs.remove();
+  const p = plus.train.params || {};
+  const goal = { muscle: ['زيادة عضل', 'Build muscle'], fat: ['حرق دهون', 'Fat loss'], strength: ['قوة', 'Strength'], fitness: ['لياقة عامة', 'Fitness'] }[p.goal];
+  const where = { gym: ['جيم', 'Gym'], home: ['المنزل', 'Home'], bodyweight: ['وزن الجسم', 'Bodyweight'] }[p.equip];
+  const days = WEEKDAYS.map((w, i) => ({ i: i, d: planDay(i) })).filter((x) => x.d && exItems(x.d).length);
+  const n = days.length;
+  const wdName = (w) => L(WEEKDAYS[w][0], WEEKDAYS[w][1]);
+  const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + esc(v) + '</b><span>' + esc(label) + '</span></div>';
+  let h = '<div class="ap-guide"><h2>' + esc(L('خطتي', 'My plan')) + '</h2><p>' + esc(L('جدولك الأسبوعي.', 'Your weekly schedule.')) + '</p>' +
+    '<div class="abd-chips apw-tabs"><button type="button" class="on">' + esc(L('تمرين', 'Training')) + '</button><button type="button" id="apw-food">' + esc(L('أكل', 'Food')) + '</button></div>' +
+    '<div class="ap-tstats">' + stat(goal ? L(goal[0], goal[1]) : '-', L('الهدف', 'Goal'), true) + stat(n + L(n === 1 || n > 10 ? ' يوم' : ' أيام', n === 1 ? ' day' : ' days'), L('في الأسبوع', 'a week')) + stat(where ? L(where[0], where[1]) : '-', L('المكان', 'Place')) + '</div>';
+  if (p.equip === 'gym') h += '<div class="apw-eq">' + [['barbell', 'بار', 'Barbell'], ['dumbbell', 'دمبل', 'Dumbbell'], ['machine', 'أجهزة', 'Machines'], ['cable', 'كابل', 'Cable']].map((q) => '<figure><img src="assets/c/lib-e-' + q[0] + '.webp" alt="" aria-hidden="true"><figcaption>' + esc(L(q[1], q[2])) + '</figcaption></figure>').join('') + '</div>';
+  days.forEach((x) => {
+    const tpl = x.d.tpl && tplAll.find((t) => t.id === x.d.tpl);
+    h += '<b class="apw-day">' + esc(wdName(x.i) + ' · ' + (tpl ? nameOf(tpl) : L(SPLIT_NAME[x.d.kind][0], SPLIT_NAME[x.d.kind][1]))) + '</b><div class="ap-rows">' +
+      exItems(x.d).map((it) => { const ex = EX_BY_ID[it.id]; return ex ? '<button type="button" class="ap-frow" data-ex="' + esc(it.id) + '">' + planThumb(it.id) + '<b>' + esc(nameOf(ex.name)) + '<small><bdi dir="ltr">' + esc(it.sets + ' × ' + it.reps) + '</bdi></small></b></button>' : ''; }).join('') + '</div>';
+  });
+  if (!n) h += '<p class="ap-note">' + esc(L('لا توجد أيام تمرين بعد.', 'No training days yet.')) + '</p>';
+  h += '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="apw-edit">' + esc(L('عدّل الجدول بنفسك', 'Edit the schedule yourself')) + '</button></div>';
+  el.innerHTML = h;
+  $('[data-bc-back]', el).addEventListener('click', () => { sub.pv = null; draw(); });
+  $('#apw-edit', el).addEventListener('click', () => { sub.pv = 'week'; draw(); $('#ap-body').scrollTop = 0; });
+  $('#apw-food', el).addEventListener('click', () => { sub.pv = null; sub.planTab = 'nutri'; draw(); });
+  $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));
 }
 function planReady(el) {
   const R = sub.ready || (sub.ready = {});
