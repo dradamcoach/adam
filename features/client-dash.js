@@ -4,6 +4,7 @@
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
+import { pregAllowed, pregnantNow } from './pregnancy.js?v=1';
 
 let noteKey = '', note = null;
 
@@ -67,6 +68,16 @@ export function renderClientDash(d) {
   const inj = el('button', 'cd-inj', d.t('cd_report')); inj.type = 'button';
   inj.addEventListener('click', function () { const go = document.getElementById('report-injury-btn'); if (go) go.click(); });
   row.append(s, inj);
+
+  /* للحامل فقط: مدخل قسم الحمل */
+  const pg = put(home, 'cd-preg');
+  if (pregnantNow() && pregAllowed()) {
+    const b = el('button', 'cd-note'); b.type = 'button'; b.setAttribute('data-adam-open', 'preg');
+    const img = el('img'); img.src = 'assets/c/women-pregnant.webp'; img.alt = '';
+    const en = document.documentElement.lang === 'en';
+    const txt = el('span'); txt.append(el('small', '', en ? 'Pregnancy' : 'الحمل'), el('b', '', en ? 'Exercise and food for this month' : 'تمارين وأكل هذا الشهر'));
+    b.append(img, txt); pg.appendChild(b);
+  }
 
   put(home, 'cd-note');
   paintNote();

@@ -325,3 +325,13 @@ export const FOOD_SERVINGS_EXTRA = {
   energy_gel:        [['piece', 40]]
 };
 
+
+/* مكونات الوصفات الشرقية والعربية */
+FOOD_LIBRARY_EXTRA.push(
+  { id: 'vine_leaves', cat: 'veg', ar: 'ورق عنب', en: 'Vine leaves', c: 93, p: 5.6, cb: 17.3, f: 2.1 },
+  { id: 'mint', cat: 'veg', ar: 'نعناع طازج', en: 'Fresh mint', c: 44, p: 3.3, cb: 8.4, f: 0.7 },
+  { id: 'goulash_pastry', cat: 'carb', ar: 'رقائق جلاش', en: 'Filo pastry', c: 299, p: 7.1, cb: 53, f: 6 },
+  { id: 'corn_starch', cat: 'carb', ar: 'نشا', en: 'Corn starch', c: 381, p: 0.3, cb: 91, f: 0.1 },
+  { id: 'tamarind_pulp', cat: 'fruit', ar: 'تمر هندي (لب)', en: 'Tamarind pulp', c: 239, p: 2.8, cb: 62.5, f: 0.6 },
+  { id: 'carob_powder', cat: 'drink', ar: 'خروب مطحون', en: 'Carob powder', c: 222, p: 4.6, cb: 89, f: 0.7 }
+);

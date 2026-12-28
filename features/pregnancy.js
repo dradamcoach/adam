@@ -1,0 +1,103 @@
+/*
+ * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشاريب.
+ * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
+ */
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=1';
+
+const WEEK = 7 * 86400000;
+const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
+
+/* القسم لا يظهر على الموقع الحقيقي قبل انتهاء المراجعة الطبية */
+export function pregAllowed() {
+  if (!PREG_REVIEWED && /(^|\.)adamxfit\.com$/.test(location.hostname)) return false;
+  const i = info();
+  return !!(i.active || (window.__adamFem && window.__adamFem()));
+}
+
+/* تنبيه الحامل لأي وصفة، حسب مكوناتها (يشمل أي وصفة تُضاف لاحقًا) */
+const ING_FLAG = [
+  [['erk_sous'], 'avoid', 'فيه عرقسوس: تجنبيه في الحمل.', 'Contains liquorice: avoid in pregnancy.'],
+  [['karkade', 'karkade_sweet'], 'avoid', 'كركديه: تجنبيه حتى يوافق طبيبك.', 'Hibiscus: avoid unless your doctor agrees.'],
+  [['liver_beef', 'chicken_liver', 'liver_alex'], 'avoid', 'فيه كبدة: تجنبيها في الحمل.', 'Contains liver: avoid in pregnancy.'],
+  [['feseekh', 'mish'], 'avoid', 'أكل مملح أو معتق غير مطهو: تجنبيه.', 'Uncooked cured food: avoid.'],
+  [['turkish_coffee_sugar', 'coffee_plain', 'coffee_milk', 'nescafe', 'latte', 'cappuccino', 'tea_plain', 'tea_sugar', 'tea_milk', 'green_tea'], 'limit', 'فيه كافيين: لا يزيد الكل على 200 مجم يوميًا.', 'Has caffeine: keep the daily total to 200 mg.'],
+  [['yansoon'], 'limit', 'أعشاب: لا يزيد على كوبين يوميًا، واسألي طبيبك.', 'Herbal: no more than 2 cups a day, ask your doctor.'],
+  [['whey', 'casein', 'plant_protein', 'creatine', 'mass_gainer'], 'limit', 'مكمل غذائي: لا تستخدميه إلا بموافقة طبيبك.', 'Supplement: use only if your doctor agrees.'],
+  [['fish_tuna_can', 'tuna_oil'], 'limit', 'تونة: لا تزيد على 4 علب أسبوعيًا.', 'Tuna: no more than 4 cans a week.'],
+  [['egg_whole', 'egg_white'], 'note', 'اطبخي البيض حتى يتماسك تمامًا.', 'Cook eggs until fully set.'],
+  [['cheese_feta', 'cheese_white', 'cheese_qarish', 'cheese_halloumi', 'cheese_mozzarella', 'cottage_cheese', 'milk_full', 'milk_skim', 'milk_low_fat', 'cream_whipping'], 'note', 'استخدمي ألبانًا وجبنًا مبسترًا.', 'Use pasteurised milk and cheese.'],
+  [['fish_white_raw', 'fish_tilapia', 'shrimp', 'calamari', 'beef_lean_raw', 'beef_mince', 'beef_mince_lean', 'chicken_breast_raw', 'chicken_breast', 'chicken_thigh'], 'note', 'اطهي اللحم والدجاج والسمك تمامًا.', 'Cook meat, poultry and fish thoroughly.']
+];
+const RANK = { avoid: 3, limit: 2, note: 1 };
+export function pregFlags(r) {
+  const ids = (r.ing || []).map((i) => i[0]);
+  return ING_FLAG.filter((f) => f[0].some((x) => ids.indexOf(x) !== -1)).map((f) => ({ l: f[1], ar: f[2], en: f[3] })).sort((a, b) => RANK[b.l] - RANK[a.l]);
+}
+export const pregnantNow = () => !!info().active;
+
+export function viewPreg(body, ui) {
+  const { L, esc, sub, draw, openRecipe, recipeById, recipeArt, nameOf } = ui;
+  const i = info(); const key = 'adam-preg-v1:' + (i.key || '');
+  let st = {}; try { st = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { st = {}; }
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { /* تجاهل */ } };
+  const t = (a) => L(a[0], a[1]);
+  const li = (arr) => '<div class="ap-card">' + arr.map((x) => '<div class="ap-food"><span>' + esc(t(x)) + '</span></div>').join('') + '</div>';
+  const sec = (ar, en) => '<div class="ap-sec"><b>' + esc(L(ar, en)) + '</b></div>';
+  const chip = (items, cur, attr) => '<div class="abd-chips">' + items.map((x) => '<button type="button" class="' + (String(x[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div>';
+  const stopBox = () => '<div class="ap-warn"><b>' + esc(L('أوقفي التمرين واتصلي بطبيبك أو بالطوارئ عند:', 'Stop exercising and call your doctor or emergency services if you have:')) + '</b><br>' + PREG_STOP.map((x) => '• ' + esc(t(x))).join('<br>') + '</div>';
+  const sources = () => '<details class="ap-fold"><summary>' + esc(L('المصادر', 'Sources')) + '</summary><div class="ap-card">' + PREG_SOURCES.map((s) => '<div class="ap-food"><a href="' + esc(s[1]) + '" target="_blank" rel="noopener" dir="ltr">' + esc(s[0]) + '</a></div>').join('') + '</div></details>';
+  const head = '<div class="ap-guide"><h2>' + esc(L('الحمل', 'Pregnancy')) + '</h2><p>' + esc(t(PREG_SOURCES_NOTE)) + '</p></div>' +
+    (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
+    (st.ok ? '' : '<div class="ap-fhero tall"><img src="assets/c/women-pregnant.webp" alt="" style="object-fit:contain;width:100%;height:100%"></div>');
+
+  if (!st.ok) {
+    const sel = st.contra || [];
+    body.innerHTML = head + stopBox() + sec('هل عندك أي من هذه الحالات؟', 'Do you have any of these?') +
+      '<div class="ap-card">' + PREG_CONTRA.map((c) => '<label class="ap-food"><span>' + esc(L(c[1], c[2])) + '</span><input type="checkbox" data-ct="' + c[0] + '"' + (sel.indexOf(c[0]) !== -1 ? ' checked' : '') + '></label>').join('') + '</div>' +
+      '<div class="ap-search"><small>' + esc(L('أسبوع الحمل', 'Pregnancy week')) + '</small><input id="pg-week" type="number" min="1" max="42" inputmode="numeric" value="' + esc(st.week || i.week || '') + '"></div>' +
+      '<div class="ap-card"><label class="ap-food"><span>' + esc(L('طبيبي أو طبيبتي وافق على ممارستي للرياضة واتباع هذه الإرشادات أثناء الحمل.', 'My doctor has cleared me to exercise and to follow this guidance during pregnancy.')) + '</span><input type="checkbox" id="pg-ok"></label></div>' +
+      '<div class="ap-bottom"><button type="button" class="ap-btn" id="pg-go" disabled>' + esc(L('اعرضي الإرشادات', 'Show the guidance')) + '</button></div>' + sources();
+    const ok = body.querySelector('#pg-ok'); const go = body.querySelector('#pg-go');
+    ok.addEventListener('change', () => { go.disabled = !ok.checked; });
+    go.addEventListener('click', () => {
+      if (!ok.checked) return;
+      st.contra = Array.from(body.querySelectorAll('[data-ct]:checked')).map((x) => x.dataset.ct);
+      st.week = Math.min(42, Math.max(0, Number(body.querySelector('#pg-week').value) || 0)); st.at = Date.now(); st.ok = 1; save(); draw();
+    });
+    return;
+  }
+
+  const week = st.week ? Math.min(42, st.week + Math.floor((Date.now() - (st.at || Date.now())) / WEEK)) : 0;
+  const month = sub.pgm || pregMonthOfWeek(week); const tab = sub.pgt || 'ex';
+  const m = PREG_MONTHS[month - 1];
+  const blocked = (st.contra || []).length > 0;
+  let h = head + (week ? '<p class="ap-note">' + esc(L('أنتِ في الأسبوع ' + week + ' تقريبًا.', 'You are in about week ' + week + '.')) + '</p>' : '') +
+    chip(PREG_MONTHS.map((x) => [x.n, L('الشهر ' + x.n, 'Month ' + x.n)]), month, 'pm') +
+    chip([['ex', L('التمارين', 'Exercise')], ['food', L('الأكل', 'Food')], ['drink', L('المشاريب', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
+
+  if (tab === 'ex') {
+    if (blocked) h += '<div class="ap-warn">' + esc(L('اخترتِ حالة تمنع التمرين أو تستلزم تقييمًا. لا تبدئي أي تمرين قبل أن يحدد طبيبك ما يناسبك.', 'You selected a condition that rules out exercise or needs assessment. Do not start until your doctor tells you what is suitable.')) + '</div>';
+    else {
+      h += '<p class="ap-note">' + esc(t([m.ar, m.en])) + '</p>';
+      h += m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<div class="ap-card">' + (e.pic ? '<div class="ap-fhero" style="height:230px"><img src="' + e.pic + '" alt="" loading="lazy" style="object-fit:cover;width:100%;height:100%;object-position:50% 0"></div>' : '') + '<div class="ap-row"><b>' + esc(L(e.ar, e.en)) + '</b></div><p class="ap-note">' + esc(t(e.dose)) + '<br>' + esc(t(e.how)) + '</p></div>'; }).join('');
+      h += sec('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
+    }
+  } else if (tab === 'food') {
+    /* لا نعرض أرقام السعرات لمن سجلت اضطراب أكل */
+    if (!(i.eating && /\d/.test(m.eat[0]))) h += '<div class="ap-warn">' + esc(t(m.eat)) + '</div>';
+    h += sec('يوم أكل مقترح', 'A suggested day') + '<div class="ap-rgrid">' + m.day.map((id) => { const r = recipeById(id); return r ? '<button type="button" data-rc="' + r.id + '"><span class="ap-th">' + recipeArt(r) + '</span><b>' + esc(nameOf(r)) + '</b></button>' : ''; }).join('') + '</div>';
+    h += sec('أساسيات كل الشهور', 'Essentials for every month') + li(PREG_NUTRI) + sec('تجنبي', 'Avoid') + li(PREG_AVOID);
+  } else if (tab === 'drink') {
+    const G = [['avoid', 'تجنبيها', 'Avoid'], ['limit', 'بحدود', 'Limit'], ['ok', 'مناسبة', 'Good choices']];
+    h += G.map((g) => sec(g[1], g[2]) + '<div class="ap-card">' + PREG_DRINKS.filter((d) => d.l === g[0]).map((d) => '<div class="ap-food"><span class="ap-exn"><b>' + esc(L(d.ar, d.en)) + '</b><small class="ap-note">' + esc(t(d.why)) + '</small></span></div>').join('') + '</div>').join('');
+    h += '<p class="ap-note">' + esc(L('اسألي الصيدلاني أو الطبيب قبل أي عشب أو دواء.', 'Ask a pharmacist or doctor before any herb or medicine.')) + '</p>';
+  } else {
+    h += stopBox() + sec('موانع التمرين', 'Reasons not to exercise') + li(PREG_CONTRA.map((c) => [c[1], c[2]])) + sec('قواعد عامة', 'General rules') + li(PREG_RULES);
+  }
+  h += sources() + '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="pg-reset">' + esc(L('حدّثي حالتي أو أسبوعي', 'Update my week or conditions')) + '</button></div>';
+  body.innerHTML = h;
+  body.querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
+  body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { sub.pgt = b.dataset.pt; draw(); }));
+  body.querySelectorAll('[data-rc]').forEach((b) => b.addEventListener('click', () => openRecipe(b.dataset.rc)));
+  body.querySelector('#pg-reset').addEventListener('click', () => { st.ok = 0; st.week = week; save(); draw(); });
+}

@@ -15,6 +15,8 @@ import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } 
 import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
+import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
+import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=1';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
@@ -23,7 +25,7 @@ import { createTools } from './adam-plus-tools.js';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
-const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS);
+const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS, RECIPES_ARAB);
 import { foodArt, foodPhoto } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=4';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
@@ -82,7 +84,7 @@ const SHORT_AR = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعا�
 const dayIdx = (d) => (d.getDay() + 1) % 7; /* السبت = 0 */
 
 async function loadExtras() {
-  try { const m = await import('./library/food-extra.js?v=f7'); (m.FOOD_LIBRARY_EXTRA || []).forEach((f) => { if (!FOOD_BY_ID[f.id]) { FOOD_BY_ID[f.id] = f; foodsAll.push(f); } }); } catch (e) { /* عادي */ }
+  try { const m = await import('./library/food-extra.js?v=f8'); (m.FOOD_LIBRARY_EXTRA || []).forEach((f) => { if (!FOOD_BY_ID[f.id]) { FOOD_BY_ID[f.id] = f; foodsAll.push(f); } }); } catch (e) { /* عادي */ }
   try { const m = await import('./library/programs-extra.js?v=f6'); (m.NUTRITION_PROGRAMS_EXTRA || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
   try { const m = await import('./library/programs-sports.js?v=f6'); (m.NUTRITION_PROGRAMS_SPORTS || []).forEach((p) => { if (!programsAll.some((x) => x.id === p.id)) programsAll.push(p); }); } catch (e) { /* عادي */ }
 }
@@ -154,7 +156,7 @@ async function loadState() {
 const TABS = [
   ['me', 'ملفي', 'My profile'], ['journeys', 'الرحلات', 'Journeys'], ['events', 'الفعاليات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
   ['chal', 'تحديات', 'Challenges'], ['plan', 'خطتي', 'My plan'], ['lib', 'المكتبة', 'Library'], ['food', 'طعامي', 'My food'],
-  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'موسيقى', 'Music'], ['rehab', 'تأهيلي', 'My rehab'],
+  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'موسيقى', 'Music'], ['rehab', 'تأهيلي', 'My rehab'], ['preg', 'الحمل', 'Pregnancy'],
   ['biomech', 'ميكانيكا', 'Mechanics'], ['search', 'بحث', 'Search']
 ];
 let curTab = 'journeys';
@@ -204,7 +206,7 @@ function go(tab) {
   ov.classList.remove('ap-focus');
   ov.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   $('#ap-title').textContent = 'ADAM+'; $('#ap-title').style.direction = 'ltr';
-  $('#ap-tabs').innerHTML = TABS.map((t) => '<button type="button" data-tab="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + esc(L(t[1], t[2])) + '</button>').join('');
+  $('#ap-tabs').innerHTML = TABS.filter((t) => t[0] !== 'preg' || pregAllowed()).map((t) => '<button type="button" data-tab="' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + esc(L(t[1], t[2])) + '</button>').join('');
   $$('#ap-tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   try { const tb = $('#ap-tabs'), on = $('#ap-tabs button.on'); if (tb && on) { const r1 = tb.getBoundingClientRect(), r2 = on.getBoundingClientRect(); tb.scrollLeft += (r2.left + r2.width / 2) - (r1.left + r1.width / 2); } } catch (e) { /* تجاهل */ }
   draw();
@@ -222,12 +224,17 @@ function draw() {
   const body = $('#ap-body'); if (!body) return;
   watchArt(body);
   const keepTop = (KEEP_SCROLL[curTab] && lastDrawTab === curTab && !(PL && !PL.min)) ? body.scrollTop : 0;
-  const fn = { music: viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch }[curTab];
+  const fn = { music: viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab }[curTab];
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search' || curTab === 'preg') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
+}
+function viewPregTab(body) {
+  if (!pregAllowed()) { go('recipes'); return; }
+  viewPreg(body, { L: L, esc: esc, sub: sub, draw: draw, nameOf: nameOf, recipeById: (id) => R_BY_ID[id], recipeArt: (r) => rArt(r), openRecipe: (id) => { go('recipes'); sub.openRc = id; sub.srv = 0; draw(); } });
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus');
 }
 function chips(items, cur, attr) {
   return '<div class="ap-chips">' + items.map((i) => '<button type="button" class="' + (String(i[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + esc(i[0]) + '">' + esc(i[1]) + '</button>').join('') + '</div>';
@@ -2436,6 +2443,7 @@ function gsSection(k) {
 function gsBuild() {
   const g = [];
   const add = (grp, ar, en, kw, act, subt, pic) => g.push({ g: grp, ar: ar, en: en, kw: kw || '', act: act, sub: subt || '', pic: pic || '' });
+  if (pregAllowed()) add('sec', 'الحمل: تمارين وأكل', 'Pregnancy: exercise and food', 'حامل حمل ولادة pregnancy pregnant', () => go('preg'));
   GS_SEC.forEach((s) => add('sec', s[1], s[2], s[3], () => gsSection(s[0])));
   add('bio', 'مكتبة البيوميكانيك رسومات ومنحنيات', 'Biomechanics library drawings and curves', 'بيوميكانيكس منحنى قوة سرعة روافع ذراع العزم اتزان رسم biomechanics curve lever moment arm force velocity', () => { go('biomech'); openBioLib(); });
   bioIndex().forEach((it) => add('bio', it.ar, it.en, it.kw, () => { go('biomech'); bioGo(it); }));
@@ -2505,21 +2513,23 @@ function rTotals(r) {
 }
 /* صور الوصفات الحقيقية (media-recipes)، والباقي يفضل برسمة أول مكوّن */
 const RECIPE_PHOTOS = new Set(['r_af_chicken_breast','r_af_chickpeas','r_af_eggplant','r_af_falafel','r_af_fish','r_af_halloumi','r_af_kofta','r_af_nuggets','r_af_shrimp','r_af_sweetpotato','r_af_veg','r_af_wedges','r_af_wings','r_avocado_toast','r_banana_pb','r_chicken_brown_rice','r_chicken_caesar','r_chicken_kofta_oven','r_chicken_potato_tray','r_chicken_shawarma_wrap','r_cod_spinach','r_cottage_veg','r_cucumber_yogurt','r_dates_pb','r_dr_ayran','r_dr_banana_oats','r_dr_chia_lemon','r_dr_coconut_lemon','r_dr_dates_milk','r_dr_green_avocado','r_dr_mango_lassi','r_dr_pomegranate','r_dr_protein_strawberry','r_dr_yansoon_ginger','r_dt_beet','r_dt_cucumber','r_dt_ginger_lemon','r_dt_green','r_dt_karkade','r_dt_orange','r_dt_strawberry','r_dt_watermelon','r_egg_almonds','r_egg_qarish_sandwich','r_energy_balls','r_fish_veg','r_foul_light','r_greek_bowl','r_hummus_plate','r_hummus_veg','r_koshari_light','r_lemon_chicken_veg','r_lentil_salad','r_lentil_stew','r_molokhia_chicken','r_mushroom_omelet','r_oat_pancakes','r_oats_banana','r_okra_meat','r_protein_smoothie','r_shakshouka_light','r_shrimp_quinoa','r_spinach_eggah','r_sweet_potato_tuna','r_tuna_bean_salad','r_tuna_pasta','r_veg_chicken_soup']);
-function rPhoto(r) { return r && (RECIPE_PHOTOS.has(r.id) || r.meal === 'soup') ? 'media-recipes/' + r.id + '.jpg' : ''; }
+function rPhoto(r) { if (r && r.pic) return r.pic; return r && (RECIPE_PHOTOS.has(r.id) || r.meal === 'soup') ? 'media-recipes/' + r.id + '.jpg' : ''; }
 function rArt(r) { const ph = rPhoto(r); if (ph) return '<img class="ap-rphoto" src="' + ph + '" alt="" loading="lazy">'; try { const f = FOOD_BY_ID[r.ing[0][0]]; return f ? foodArt(f) : ''; } catch (e) { return ''; } }
 function viewRecipes(body) {
   if (sub.openRc) return viewRecipeDetail(body, R_BY_ID[sub.openRc]);
   const meal = sub.rmeal || 'all';
   if (meal === 'cart') return viewCart(body);
+  const kit = sub.rk || '';
   const tag = sub.rtag || ''; const q = normAr(sub.rq || '');
-  let list = ALL_RECIPES.filter((r) => (meal === 'all' || (meal === 'fav' ? plus.fav[r.id] : r.meal === meal)) && (!tag || r.tags.indexOf(tag) !== -1) && (!(meal === 'soup' && sub.rs) || r.sub === sub.rs));
+  let list = ALL_RECIPES.filter((r) => (meal === 'all' || (meal === 'fav' ? plus.fav[r.id] : r.meal === meal)) && (!tag || r.tags.indexOf(tag) !== -1) && (!(meal === 'soup' && sub.rs) || r.sub === sub.rs) && (!kit || r.kitchen === kit));
   const qf = q ? normAr(fushaQuery(sub.rq)) : ''; /* «فراخ» تجد «دجاج» */
   if (q) list = list.filter((r) => { const hay = normAr(r.ar) + ' ' + normAr(r.en) + ' ' + r.ing.map((i) => (FOOD_BY_ID[i[0]] ? normAr(FOOD_BY_ID[i[0]].ar) + ' ' + normAr(FOOD_BY_ID[i[0]].en) : '')).join(' '); return hay.indexOf(q) !== -1 || (qf && hay.indexOf(qf) !== -1); });
-  const main = ['all', 'breakfast', 'lunch', 'dinner', 'snack'];
+  const main = ['all', 'breakfast', 'lunch', 'dinner', 'snack', 'drink'];
   const chipRow = (items, cur, attr) => items.map((i) => '<button type="button" class="' + (String(i[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + esc(i[0]) + '">' + esc(i[1]) + '</button>').join('');
   let h = '<div class="ap-guide"><h2>' + esc(L('وصفات', 'Recipes')) + '</h2><p>' + esc(list.length + L(' وصفة محسوبة.', ' counted recipes.')) + '</p></div>';
   h += '<div class="ap-search"><small>' + esc(L('بحث', 'Search')) + '</small><input id="ap-rq" type="text" maxlength="60" placeholder="' + esc(L('دجاج، عدس، شوفان...', 'chicken, lentils, oats...')) + '" value="' + esc(sub.rq || '') + '"></div>';
   h += '<div class="abd-chips">' + chipRow(R_MEALS.filter((m) => main.indexOf(m[0]) !== -1).map((m) => [m[0], m[0] === 'snack' ? L('خفيفة', 'Light') : L(m[1], m[2])]), meal, 'rm') + '</div>';
+  h += '<div class="abd-chips">' + chipRow([['', L('كل المطابخ', 'All cuisines')], ['east', L('شرقي', 'Egyptian')], ['arab', L('عربي', 'Arab')]], kit, 'rk') + '</div>';
   const extra = tag || main.indexOf(meal) === -1;
   h += '<details class="ap-fold"' + (extra ? ' open' : '') + '><summary>' + esc(L('المزيد', 'More')) + '</summary><div class="abd-chips">' + chipRow(R_MEALS.filter((m) => main.indexOf(m[0]) === -1).map((m) => [m[0], L(m[1], m[2]) + (m[0] === 'cart' ? ' (' + Object.keys(plus.cart || {}).length + ')' : '')]), meal, 'rm') + '</div><div class="abd-chips">' + chipRow([['', L('كل الأنواع', 'All types')]].concat(R_TAGS.map((t) => [t[0], L(t[1], t[2])])), tag, 'rt') + '</div></details>';
   if (meal === 'soup') h += '<div class="abd-chips">' + chipRow([['', L('كل الأقسام', 'All sections')], ['egyptian', L('مصرية وعربية', 'Egyptian & Arabic')], ['chicken_meat', L('دجاج ولحوم', 'Chicken & Meat')], ['seafood', L('أسماك', 'Seafood')], ['vegetable', L('خضار', 'Vegetables')], ['international', L('عالمية', 'International')]], sub.rs || '', 'rs') + '</div>';
@@ -2532,6 +2542,7 @@ function viewRecipes(body) {
   const qi = $('#ap-rq', body); if (qi) qi.addEventListener('change', () => { sub.rq = qi.value; draw(); });
   $$('[data-rm]', body).forEach((b) => b.addEventListener('click', () => { sub.rmeal = b.dataset.rm; draw(); }));
   $$('[data-rt]', body).forEach((b) => b.addEventListener('click', () => { sub.rtag = b.dataset.rt; draw(); }));
+  $$('[data-rk]', body).forEach((b) => b.addEventListener('click', () => { sub.rk = b.dataset.rk; draw(); }));
   $$('[data-rs]', body).forEach((b) => b.addEventListener('click', () => { sub.rs = b.dataset.rs; draw(); }));
   $$('[data-rc]', body).forEach((b) => b.addEventListener('click', () => { sub.openRc = b.dataset.rc; sub.srv = 0; draw(); }));
 }
@@ -2551,6 +2562,10 @@ function viewRecipeDetail(body, r) {
   const tags = r.tags.map((g) => (R_TAGS.find((x) => x[0] === g) || ['', g, g])[lang() === 'en' ? 2 : 1]);
   let h = '<button type="button" class="hidden" id="ap-back"></button><div class="ap-guide"><h2>' + esc(nameOf(r)) + '</h2><p>' + esc([mealTx].concat(tags.slice(0, 2)).concat([r.min + L(' دقيقة', ' min')]).join(' · ')) + '</p></div>';
   h += '<div class="ap-fhero tall">' + (rPhoto(r) ? '<img src="' + rPhoto(r) + '" alt="">' : rArt(r)) + '</div>';
+  if (pregAllowed()) {
+    const fl = pregFlags(r).filter((f) => pregnantNow() || f.l === 'avoid' || r.meal === 'drink');
+    if (fl.length) h += '<div class="ap-warn"><b>' + esc(L('للحامل', 'In pregnancy')) + '</b><br>' + fl.map((f) => esc(L(f.ar, f.en))).join('<br>') + '</div>';
+  }
   h += '<div class="ap-4box"><div><b class="k">' + Math.round(t.kcal) + '</b><small>' + esc(L('سعرة', 'kcal')) + '</small></div><div><b>' + Math.round(t.p) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div><div><b>' + Math.round(t.c) + '</b><small>' + esc(L('كارب', 'Carbs')) + '</small></div><div><b>' + Math.round(t.f) + '</b><small>' + esc(L('دهون', 'Fat')) + '</small></div></div>';
   h += '<div class="ap-serv"><b>' + esc(L('المكونات', 'Ingredients')) + '</b><span>' + esc(L('الحصص', 'Servings')) + ' <button type="button" id="ap-sminus" aria-label="-">-</button><b>' + sel + '</b><button type="button" id="ap-splus" aria-label="+">+</button></span></div><div class="ap-rows">';
   rIng(r).forEach((it, i) => { const f = FOOD_BY_ID[it.id]; h += '<div class="ap-frow"><span class="ap-th">' + (f ? foodArt(f) : '') + '</span><b>' + esc(f ? nameOf(f) : it.id) + (it.swapped ? '<small>' + esc(L('بديل', 'swap')) + '</small>' : '') + '</b><em>' + r5(it.g * k) + ' ' + esc(L('جم', 'g')) + '</em><button type="button" class="ap-link" data-sw="' + i + '">' + esc(L('بدّل', 'Swap')) + '</button></div>'; });
