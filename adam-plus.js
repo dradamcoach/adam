@@ -865,6 +865,55 @@ function planWeekly(el) {
   $('#apw-food', el).addEventListener('click', () => { sub.pv = null; sub.planTab = 'nutri'; draw(); });
   $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));
 }
+/* برامج بأكثر من يوم (التصميم المعتمد 57 و59): أيام جنب بعض وتغيير أي تمرين */
+const PRG_MULTI = [
+  { id: 'multi:ppl', ar: 'دفع وسحب وأرجل', en: 'Push, pull, legs', arF: 'لياقة وصالة', enF: 'Gym fitness', pic: { m: 'c/prg-push-m.webp', f: 'c/prg-push-f.webp' }, days: ['tpl_x_ppl_push_advanced', 'tpl_x_ppl_pull_advanced', 'tpl_x_ppl_legs_advanced'], tabs: [['يوم الدفع', 'Push day'], ['يوم السحب', 'Pull day'], ['يوم الأرجل', 'Leg day']] },
+  { id: 'multi:full', ar: 'جسم كامل للمبتدئ', en: 'Beginner full body', pic: { m: 'c/prg-cross-m.webp', f: 'c/prg-cross-f.webp' }, days: ['tpl_x_fullbody_beginner_a', 'tpl_x_fullbody_beginner_b'], tabs: [['اليوم أ', 'Day A'], ['اليوم ب', 'Day B']] },
+];
+const prgMultiName = (m) => (prgSex() === 'f' && m.arF ? L(m.arF, m.enF) : L(m.ar, m.en));
+function prgAlts(exId) {
+  const e = EX_BY_ID[exId]; if (!e) return [];
+  const pm = (e.primaryMuscles || [])[0];
+  return exAll.filter((x) => x.id !== e.id && x.category === e.category && (x.primaryMuscles || [])[0] === pm && x.equipment !== 'cones')
+    .sort((a, b) => (a.equipment === e.equipment ? 1 : 0) - (b.equipment === e.equipment ? 1 : 0)).slice(0, 5);
+}
+function planMulti(el, m) {
+  const R = sub.ready; const di = Math.min(R.day || 0, m.days.length - 1);
+  const dayItems = (i) => prgItems(tplAll.find((x) => x.id === m.days[i])).filter((x) => x.part === 'main');
+  const swaps = plus.prgswap || (plus.prgswap = {});
+  const exOf = (i, k, it) => { const sw = swaps[m.id + ':' + i + ':' + k]; return sw && EX_BY_ID[sw] ? EX_BY_ID[sw] : prgEx(it); };
+  const total = m.days.reduce((a, _, i) => a + dayItems(i).length, 0);
+  const rows = dayItems(di).map((it, k) => {
+    const e = exOf(di, k, it); if (!e) return '';
+    const meta = (it.sets ? it.sets + ' × ' : '') + ((lang() === 'ar' && it.repsAr) || it.reps || '') + (it.rest ? L(' · راحة ', ' · rest ') + String(it.rest).replace(/s$/, lang() === 'ar' ? ' ث' : 's') : '');
+    return '<div class="ap-mrow"><button type="button" class="ap-frow" data-ex="' + esc(e.id) + '">' + planThumb(e.id) + '<b>' + esc(nameOf(e.name)) + '<small><bdi dir="' + (lang() === 'ar' ? 'rtl' : 'ltr') + '">' + esc(meta) + '</bdi></small></b></button><button type="button" class="ap-link" data-swap="' + k + '">' + esc(L('تغيير', 'Change')) + '</button></div>' +
+      (R.swapping === k ? '<div class="ap-mswap">' + prgAlts(e.id).map((x) => '<button type="button" data-pick="' + esc(x.id) + '">' + planThumb(x.id) + '<span>' + esc(nameOf(x.name)) + '</span></button>').join('') + '</div>' : '');
+  }).join('');
+  el.innerHTML = '<div class="ap-guide"><h2>' + esc(prgMultiName(m)) + '</h2><p>' + esc(m.days.length + L(' أيام · ', ' days · ') + total + L(' تمرينًا', ' exercises')) + '</p>' +
+    '<div class="ap-prghero"><img src="assets/' + m.pic[prgSex()] + '" alt=""></div><div class="abd-chips apm-tabs">' + m.tabs.map((d, i) => '<button type="button" class="' + (i === di ? 'on' : '') + '" data-mday="' + i + '">' + esc(L(d[0], d[1])) + '</button>').join('') + '</div>' +
+    '<div class="ap-rows">' + rows + '</div><p class="ap-note">' + esc(L('قالب إرشادي. ابدأ بأوزان تتحكم فيها، وإن كانت لديك إصابة فاسأل متخصصًا أولًا.', 'A guideline template. Start with weights you control; if you are injured, ask a specialist first.')) + '</p>' +
+    '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="apm-add">' + esc(L('أضف البرنامج إلى أسبوعك', 'Add to my week')) + '</button></div>';
+  $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
+  $$('[data-mday]', el).forEach((b) => b.addEventListener('click', () => { R.day = Number(b.dataset.mday); R.swapping = null; planReady(el); }));
+  $$('[data-swap]', el).forEach((b) => b.addEventListener('click', () => { const k = Number(b.dataset.swap); R.swapping = R.swapping === k ? null : k; planReady(el); }));
+  $$('[data-pick]', el).forEach((b) => b.addEventListener('click', () => { swaps[m.id + ':' + di + ':' + R.swapping] = b.dataset.pick; R.swapping = null; persist(); planReady(el); }));
+  const back = $('[data-bc-back]', el); if (back) back.addEventListener('click', () => { R.open = null; R.day = 0; R.swapping = null; draw(); });
+  $('#apm-add', el).addEventListener('click', () => {
+    if (!plus.train) plus.train = { params: { goal: 'fitness', days: 0, equip: 'gym' }, days: [], seed: 0, created: stamp(), custom: true };
+    const wds = m.days.length === 3 ? [0, 2, 4] : [0, 3];
+    const busy = wds.filter((w) => { const d = plus.train.days.find((x) => x.wd === w); return d && d.items.length; });
+    if (busy.length && !window.confirm(L('بعض الأيام فيها تمارين بالفعل. تستبدلها بهذا البرنامج؟', 'Some of those days already have a workout. Replace them with this program?'))) return;
+    wds.forEach((w, i) => {
+      const add = dayItems(i).map((it, k) => { const e = exOf(i, k, it); return e ? { id: e.id, sets: Number(it.sets) || 3, reps: String(it.reps || '10') } : null; }).filter(Boolean);
+      let day = plus.train.days.find((x) => x.wd === w);
+      if (!day) { day = { kind: 'custom', wd: w, items: [] }; plus.train.days.push(day); }
+      day.items = add; day.tpl = m.days[i];
+    });
+    plus.train.days.sort((a, b) => a.wd - b.wd); persist();
+    toast(L('أُضيف البرنامج إلى أسبوعك', 'Added to your week'));
+    sub.wd = wds[0]; sub.pv = 'week'; sub.spread = true; sub.ready = null; sub.editTrain = false; draw(); $('#ap-body').scrollTop = 0;
+  });
+}
 function planReady(el) {
   const R = sub.ready || (sub.ready = {});
   const tabs = el.parentElement.querySelector('.ap-chips'); if (tabs && !el.contains(tabs)) tabs.remove();
@@ -874,7 +923,7 @@ function planReady(el) {
     Promise.all([loadLib(), loadTpl()]).then(() => { R.loaded = true; if (sub.pv === 'ready' && el.isConnected) draw(); });
     return;
   }
-  const t = R.open ? tplAll.find((x) => x.id === R.open) : null;
+  const t = R.open ? tplAll.find((x) => x.id === R.open) || PRG_MULTI.find((m) => m.id === R.open) : null;
   const back = (fn) => { const b = $('[data-bc-back]', el); if (b) b.addEventListener('click', fn); };
   const exClick = () => {
     $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
@@ -888,6 +937,7 @@ function planReady(el) {
     const seen = {};
     let h = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2><p>' + esc(L('اختر التصنيف أو الرياضة.', 'Pick a category or a sport.')) + '</p><div class="ap-prgcats">' +
       PRG_CATS.map((c) => tile('data-pc="' + c[0] + '"', 'assets/c/prg-c-' + c[0] + '-' + prgSex() + '.webp', L(c[1], c[2]), cat === c[0])).join('') + '</div><div class="ap-prggrid">' +
+      (cat === 'all' || cat === 'strength' ? PRG_MULTI.filter((m) => m.days.every((id) => tplAll.some((x) => x.id === id))).map((m) => tile('data-prg="' + m.id + '"', 'assets/' + m.pic[prgSex()], prgMultiName(m), false)).join('') : '') +
       list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), nameOf(x), false); }).join('') + '</div>' +
       (list.length > n ? '<div style="text-align:center"><button type="button" class="ap-link" id="ap-prgmore">' + esc(L('المزيد', 'More')) + '</button></div>' : '') +
       '<button type="button" data-bc-back hidden></button></div>';
@@ -898,6 +948,8 @@ function planReady(el) {
     back(() => { sub.pv = null; sub.ready = null; draw(); });
     return;
   }
+  const multi = R.open ? PRG_MULTI.find((m) => m.id === R.open) : null;
+  if (multi) { planMulti(el, multi); return; }
   const items = prgItems(t);
   const main = items.filter((x) => x.part === 'main');
   if (!R.pick) {
