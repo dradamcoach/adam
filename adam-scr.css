@@ -705,9 +705,21 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .pg-th img,.pg-th svg{width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
 
 /* الخط الزمني للأشهر التسعة */
-.pg-time{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:4px;scrollbar-width:none}
-#adam-plus .pg-time button{position:relative;flex:0 0 96px;width:96px;margin:0;padding:0;border:2px solid #202527;border-radius:14px;overflow:hidden;background:#0f1213;box-shadow:none}
-#adam-plus .pg-time button.on{border-color:#d9fe4e;flex-basis:118px;width:118px}
-.pg-time img{display:block;width:100%;aspect-ratio:261/386;object-fit:cover}
-.pg-time span{position:absolute;top:6px;inset-inline-start:6px;min-width:22px;border-radius:999px;background:#06080a;color:#f2f4f4;font-weight:800;font-size:13px}
-.pg-time .on span{background:#d9fe4e;color:#06080a}
+.pg-progress{border:1px solid #202527;background:#0f1213;border-radius:18px;padding:14px 16px;margin:12px 0}
+.pg-progress div{display:flex;justify-content:space-between;align-items:center}
+.pg-progress span{color:#aab2b5;font-size:13px}
+.pg-progress p{display:flex;gap:5px;margin:12px 0 0}
+.pg-progress p i{flex:1;height:6px;border-radius:99px;background:#202527}
+.pg-progress p i.on{background:#d9fe4e}
+.pg-line{list-style:none;margin:0;padding:0}
+.pg-line li{position:relative}
+.pg-line li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:0;width:2px;background:#202527}
+.pg-line li.done::before,.pg-line li.now::before{background:#5d6e24}
+#adam-plus .pg-line button{display:flex;align-items:flex-start;gap:12px;width:100%;margin:0;padding:0 0 18px;background:none;border:0;box-shadow:none;color:#f3f5f4;text-align:start;font-family:inherit}
+.pg-line i{flex:none;position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #2b3134;background:#06080a;color:#8b9496;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pg-line .done i,.pg-line .now i{background:#d9fe4e;border-color:#d9fe4e;color:#06080a}
+.pg-line span{flex:1;min-width:0;padding-top:4px}
+.pg-line b{display:block;font-size:14.5px;line-height:1.6}
+.pg-line small{display:block;color:#aab2b5;font-size:13px}
+.pg-line img{flex:none;width:75px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #202527}
+.pg-line .now img{border-color:#d9fe4e}

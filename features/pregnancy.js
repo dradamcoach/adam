@@ -114,8 +114,8 @@ export function viewPreg(body, ui) {
   let h = '<div class="ap-guide pg-head"><small>' + esc(L('برنامج الشهر', 'This month')) + '</small><h2>' + esc(L('الشهر ' + month, 'Month ' + month)) + '</h2>' +
     (week ? '<p>' + esc(L('أنتِ في الأسبوع ' + week + ' تقريبًا.', 'You are in about week ' + week + '.')) + '</p>' : '') + '</div>' +
     (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
-    '<div class="pg-time">' + PREG_MONTHS.map((x) => '<button type="button" data-pm="' + x.n + '" class="' + (x.n === month ? 'on' : '') + '" aria-label="' + esc(L('الشهر ' + x.n, 'Month ' + x.n)) + '"><img src="assets/preg/month-' + x.n + '.webp" alt="" loading="lazy"><span>' + x.n + '</span></button>').join('') + '</div>' +
-    chip([['ex', L('البرنامج', 'Program')], ['drink', L('المشروبات', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
+    (tab === 'time' ? '' : months((x) => x.n === month).replace(/ data-off="1"/g, '')) +
+    chip([['ex', L('البرنامج', 'Program')], ['time', L('الخط الزمني', 'Timeline')], ['drink', L('المشروبات', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
 
   if (tab === 'ex') {
     h += '<div class="pg-intro">' + esc(t([m.ar, m.en])) + '</div>';
@@ -131,6 +131,12 @@ export function viewPreg(body, ui) {
     h += title('أطعمة ممنوعة', 'Foods to avoid', L('اضغطي للتفاصيل', 'Tap for details')) + avoidTiles();
     h += title('أساسيات كل الأشهر', 'Essentials for every month') + essTiles();
     if (!blocked) h += stopBox() + fold('قواعد عامة', 'General rules', li(PREG_RULES));
+  } else if (tab === 'time') {
+    const now = week ? pregMonthOfWeek(week) : month; const left = 9 - now;
+    const leftAr = left === 0 ? 'الشهر الأخير' : left === 1 ? 'شهر واحد متبقٍ' : left === 2 ? 'شهران متبقيان' : left + ' أشهر متبقية';
+    const count = (n) => L(n > 10 ? n + ' تمرينًا' : n + ' تمارين', n + ' exercises');
+    h += '<div class="pg-progress"><div><b>' + esc(L('الشهر ' + now + ' من 9', 'Month ' + now + ' of 9')) + '</b><span>' + esc(L(leftAr, left === 0 ? 'Last month' : left + (left === 1 ? ' month left' : ' months left'))) + '</span></div><p>' + PREG_MONTHS.map((x) => '<i' + (x.n <= now ? ' class="on"' : '') + '></i>').join('') + '</p></div>';
+    h += '<ol class="pg-line">' + PREG_MONTHS.map((x) => '<li class="' + (x.n < now ? 'done' : x.n === now ? 'now' : '') + '"><button type="button" data-pj="' + x.n + '" aria-label="' + esc(L('افتحي برنامج الشهر ' + x.n, 'Open month ' + x.n)) + '"><i>' + x.n + '</i><span><b>' + esc(t([x.ar, x.en])) + '</b>' + (blocked ? '' : '<small>' + esc(count(x.ex.length)) + '</small>') + '</span><img src="assets/preg/month-' + x.n + '-t.webp" alt="" loading="lazy"></button></li>').join('') + '</ol>';
   } else if (tab === 'drink') {
     const G = [['avoid', 'تجنبيها', 'Avoid'], ['limit', 'بحدود', 'Limit'], ['ok', 'مناسبة', 'Good choices']];
     h += G.map((g) => title(g[1], g[2]) + tiles(PREG_DRINKS.filter((d) => d.l === g[0]).map((d) => ({ cls: 'pg-' + (g[0] === 'avoid' ? 'no' : g[0]), img: d.img, name: t(d.short), tag: t(d.tag), more: L(d.ar, d.en) + ': ' + t(d.why) })))).join('');
@@ -142,10 +148,9 @@ export function viewPreg(body, ui) {
   if (canTeam) h += '<div class="ap-actions"><button type="button" class="ap-btn" id="pg-obgyn">' + esc(L('اختاري طبيب النساء والولادة', 'Choose your obstetrician')) + '</button></div>';
   h += sources() + '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="pg-reset">' + esc(L('حدّثي حالتي أو أسبوعي', 'Update my week or conditions')) + '</button></div>';
   body.innerHTML = h;
-  const strip = body.querySelector('.pg-time'); const cur = strip && strip.querySelector('.on');
-  if (cur) strip.scrollLeft += cur.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - cur.offsetWidth) / 2;
   body.querySelectorAll('[data-px]').forEach((b) => { const open = () => { sub.pgx = b.dataset.px; draw(); }; b.addEventListener('click', open); b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); });
   body.querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
+  body.querySelectorAll('[data-pj]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pj); sub.pgt = 'ex'; draw(); const sc = body.closest('#adam-plus'); body.scrollTop = 0; if (sc) sc.scrollTop = 0; }));
   body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { sub.pgt = b.dataset.pt; draw(); }));
   body.querySelectorAll('.pg-food button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.classList.toggle('open')))));
   body.querySelectorAll('[data-rc]').forEach((b) => b.addEventListener('click', () => openRecipe(b.dataset.rc)));
