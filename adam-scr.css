@@ -876,3 +876,8 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .fp-msg { margin: 0; color: #ffb347; }
 .fp-blocked { display: grid; gap: 6px; }
 .fp-compose { position: sticky; bottom: 0; padding: 8px 0; background: linear-gradient(transparent, #101416 30%); }
+
+/* مقياس الألم 0–10 في التأهيل */
+.rehab-pain-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.rehab-pain-row button { width: auto !important; min-height: 44px; margin: 0 !important; padding: 0 !important; border-radius: 12px; border: 1px solid #202527; background: #0f1213 !important; color: #fff !important; font: inherit; box-shadow: none !important; cursor: pointer; }
+.rehab-pain-row button[aria-pressed="true"] { border-color: #d9fe4e; background: #d9fe4e !important; color: #06080a !important; font-weight: 800; }

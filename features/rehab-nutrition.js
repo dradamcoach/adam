@@ -42,7 +42,7 @@ function rehabPainCard() {
   title.textContent = sqL('ما أعلى درجة ألم شعرت بها أثناء تمارين اليوم؟ (0 = لا ألم، 10 = أشد ألم)',
     'What was the worst pain during today\'s exercises? (0 = none, 10 = worst)');
   const row = document.createElement('div');
-  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:8px';
+  row.className = 'rehab-pain-row';
   const note = document.createElement('p');
   note.className = 'or';
   note.textContent = sqL('يراها فريقك. إذا اشتد الألم أو ازداد، فتوقّف وأبلغ أخصائيك.', 'Your team can see this. If pain is strong or getting worse, stop and tell your specialist.');
@@ -52,8 +52,6 @@ function rehabPainCard() {
     Array.prototype.forEach.call(row.children, function (b, i) {
       const on = rehabPainToday.key === key && rehabPainToday.level === i;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.style.cssText = 'min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--adam-green);cursor:pointer;'
-        + (on ? 'background:var(--adam-green);color:#fff' : 'background:transparent;color:inherit');
     });
   }
   for (let i = 0; i <= 10; i++) {
