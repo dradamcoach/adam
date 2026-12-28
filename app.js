@@ -93,6 +93,8 @@ import { initRewardsAdmin, loadRewardsAdmin, approveRedemption } from './feature
 import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=3';
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
 import { inbodyChart } from './features/dc-progress.js?v=1';
+import { classCount } from './features/private-data.js?v=2';
+import { renderClassesView, classView } from './features/dc-classes.js?v=1';
 import { createPrivateData } from './features/private-data.js?v=2';
 import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=6';
 import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=49';
@@ -5460,130 +5462,91 @@ async function showClientClasses(notice) {
   const meLower = String(clientEmail || '').toLowerCase();
   myClasses = allClasses.filter(function (c) { return c.members.indexOf(meLower) !== -1; });
   const otherClasses = allClasses.filter(function (c) { return c.members.indexOf(meLower) === -1; });
+  if (myClasses.length) await loadClientsCache();
 
-  if (!myClasses.length) {
-    const none = document.createElement('p');
-    none.className = 'no-class';
-    none.textContent = t('no_class_yet');
-    box.appendChild(none);
-  } else {
-    await loadClientsCache();
+  const memberBlock = function (cls, host) {
+    const myPhoto = classPhotoEl(cls);
+    if (myPhoto) host.appendChild(myPhoto);
+    if (cls.sport) {
+      const sub = document.createElement('p');
+      sub.className = 'progress';
+      sub.textContent = sportName(cls.sport);
+      host.appendChild(sub);
+    }
+    host.appendChild(classInfoBox(cls));
 
-    for (const cls of myClasses) {
-      const title = document.createElement('h2');
-      title.textContent = cls.name;
-      box.appendChild(title);
+    const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
+    cancelBtn.className = 'mini-btn class-cancel-btn';
+    cancelBtn.textContent = t('class_cancel_booking');
+    cancelBtn.addEventListener('click', function () { cancelClassSpot(cls, cancelBtn); });
+    host.appendChild(cancelBtn);
 
-      const myPhoto = classPhotoEl(cls);
-      if (myPhoto) box.appendChild(myPhoto);
-
-      if (cls.sport) {
-        const sub = document.createElement('p');
-        sub.className = 'progress';
-        sub.textContent = sportName(cls.sport);
-        box.appendChild(sub);
-      }
-      box.appendChild(classInfoBox(cls));
-
-      const cancelBtn = document.createElement('button');
-      cancelBtn.type = 'button';
-      cancelBtn.className = 'mini-btn class-cancel-btn';
-      cancelBtn.textContent = t('class_cancel_booking');
-      cancelBtn.addEventListener('click', function () { cancelClassSpot(cls, cancelBtn); });
-      box.appendChild(cancelBtn);
-
+    const boards = document.createElement('div');
+    host.appendChild(boards);
+    (async function () {
       currentClass = cls;
       progressCache = await loadProgressFor(cls.members);
-
       const todayHead = document.createElement('h3');
       todayHead.textContent = t('today_board');
-      box.appendChild(todayHead);
-
+      boards.appendChild(todayHead);
       const todayUl = document.createElement('ul');
       todayUl.id = 'class-today';
-      box.appendChild(todayUl);
-
+      boards.appendChild(todayUl);
       const weekHead = document.createElement('h3');
       weekHead.textContent = t('week_board');
-      box.appendChild(weekHead);
-
+      boards.appendChild(weekHead);
       const weekUl = document.createElement('ul');
       weekUl.id = 'class-week';
-      box.appendChild(weekUl);
-
+      boards.appendChild(weekUl);
       // نعيد استخدام نفس الرسم بس على العناصر الجديدة
       renderBoardsInto(todayUl, weekUl, cls, clientEmail);
-
       if (cls.exercises.length) {
         const exHead = document.createElement('h3');
         exHead.textContent = t('class_exercises_title');
-        box.appendChild(exHead);
-
+        boards.appendChild(exHead);
         const exList = document.createElement('ul');
-        box.appendChild(exList);
+        boards.appendChild(exList);
         renderClassExercises(exList, cls, false);
       }
+    })();
+  };
+
+  // كلاس العميل مش عضو فيه: كل تفاصيله (صورة، ميعاد، مكان، مدرب، سعر، نسبة الحجز)، وتمارينه متاحة
+  const otherBlock = function (cls, host) {
+    const photo = classPhotoEl(cls);
+    if (photo) host.appendChild(photo);
+    if (cls.sport) {
+      const sport = document.createElement('div');
+      sport.className = 'class-meta';
+      sport.textContent = sportName(cls.sport);
+      host.appendChild(sport);
     }
-  }
+    host.appendChild(classInfoBox(cls));
+    host.appendChild(classBookButton(cls));
+    if (cls.exercises.length) {
+      const exToggle = document.createElement('button');
+      exToggle.type = 'button';
+      exToggle.className = 'mini-btn class-ex-toggle';
+      exToggle.textContent = fill('count_ex', { n: cls.exercises.length });
+      host.appendChild(exToggle);
+      const exBox = document.createElement('div');
+      exBox.className = 'hidden';
+      const exList = document.createElement('ul');
+      exBox.appendChild(exList);
+      host.appendChild(exBox);
+      exToggle.addEventListener('click', function () {
+        const willOpen = exBox.classList.contains('hidden');
+        exBox.classList.toggle('hidden', !willOpen);
+        if (willOpen) renderClassExercises(exList, cls, false);
+      });
+    }
+  };
 
-  // كلاسات تانية العميل مش عضو فيها: بنعرض تفاصيلها كلها (صورة، ميعاد،
-  // مكان، مدرب، سعر، نسبة الحجز)، وتمارينها متاحة لأي حد يعملها بنفسه
-  if (otherClasses.length) {
-    const otherHead = document.createElement('h2');
-    otherHead.textContent = t('other_classes_title');
-    box.appendChild(otherHead);
-
-    const otherList = document.createElement('ul');
-    otherClasses.forEach(function (cls) {
-      const wrapper = document.createElement('li');
-      wrapper.className = 'class-card';
-
-      const photo = classPhotoEl(cls);
-      if (photo) wrapper.appendChild(photo);
-
-      const head = document.createElement('div');
-      head.className = 'class-card-info';
-
-      const name = document.createElement('div');
-      name.className = 'class-name';
-      name.textContent = cls.name;
-      head.appendChild(name);
-
-      if (cls.sport) {
-        const sport = document.createElement('div');
-        sport.className = 'class-meta';
-        sport.textContent = sportName(cls.sport);
-        head.appendChild(sport);
-      }
-
-      head.appendChild(classInfoBox(cls));
-      wrapper.appendChild(head);
-      wrapper.appendChild(classBookButton(cls));
-
-      if (cls.exercises.length) {
-        const exToggle = document.createElement('button');
-        exToggle.type = 'button';
-        exToggle.className = 'mini-btn class-ex-toggle';
-        exToggle.textContent = fill('count_ex', { n: cls.exercises.length });
-        wrapper.appendChild(exToggle);
-
-        const exBox = document.createElement('div');
-        exBox.className = 'hidden';
-        const exList = document.createElement('ul');
-        exBox.appendChild(exList);
-        wrapper.appendChild(exBox);
-
-        exToggle.addEventListener('click', function () {
-          const willOpen = exBox.classList.contains('hidden');
-          exBox.classList.toggle('hidden', !willOpen);
-          if (willOpen) renderClassExercises(exList, cls, false);
-        });
-      }
-
-      otherList.appendChild(wrapper);
-    });
-    box.appendChild(otherList);
-  }
+  renderClassesView(box, {
+    mine: myClasses, others: otherClasses, lang: lang, photo: classPhotoEl, count: classCount, capacity: classCapacity, info: classInfoBox,
+    memberBlock: memberBlock, otherBlock: otherBlock, rerender: function () { showClientClasses(); },
+  });
 }
 
 /* ---------- إعادة الرسم بعد تغيير اللغة ---------- */

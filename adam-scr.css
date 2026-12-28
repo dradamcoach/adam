@@ -608,3 +608,20 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 
 .cd-dc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
 .cd-dc button { margin: 0; min-height: 40px; padding: 4px; border-radius: 12px; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; font: inherit; font-size: 12.5px; box-shadow: none; width: 100%; }
+
+#client-class-body .dcc-head { text-align: start; margin: 4px 0 10px; } #client-class-body .dcc-head h2 { margin: 0; } #client-class-body .dcc-head p { margin: 4px 0 0; color: #8b9496; font-size: 13px; }
+#client-class-body .dcc-back { width: auto; min-height: 30px; margin: 0; padding: 2px 12px; background: transparent; border: 1px solid #202527; border-radius: 999px; color: #c9cfce; box-shadow: none; }
+#client-class-body .dcc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+#client-class-body .dcc-tile { margin: 0; padding: 0; background: transparent; border: 0; color: #f3f5f4; font: inherit; display: flex; flex-direction: column; gap: 2px; align-items: stretch; box-shadow: none; min-width: 0; min-height: 0; text-align: start; }
+#client-class-body .dcc-pic { display: block; aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden; background: #0f1213; border: 2px solid transparent; }
+#client-class-body .dcc-pic img { width: 100%; height: 100%; object-fit: cover; margin: 0; }
+#client-class-body .dcc-tile.on .dcc-pic { border-color: #d9fe4e; } #client-class-body .dcc-tile.on b { color: #d9fe4e; }
+#client-class-body .dcc-tile small { color: #8b9496; font-size: 12px; }
+#client-class-body .dcc-hero { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 10px; }
+#client-class-body .dcc-hero img { width: 100%; height: 230px; object-fit: cover; margin: 0; }
+#client-class-body .dcc-cap { position: absolute; inset-inline: 0; bottom: 0; padding: 24px 14px 10px; text-align: start; display: flex; flex-direction: column; background: linear-gradient(transparent, rgba(6,8,10,.92)); }
+#client-class-body .dcc-cap b { font-size: 20px; }
+#client-class-body .dcc-acts { display: flex; gap: 8px; } #client-class-body .dcc-acts button { margin: 0; flex: 1; }
+#client-class-body .dcc-row { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 8px; padding: 8px 10px; background: #0f1213; border: 1px solid #202527; border-radius: 13px; color: #f3f5f4; font: inherit; text-align: start; box-shadow: none; }
+#client-class-body .dcc-row img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; margin: 0; }
+#client-class-body .dcc-row span { flex: 1; min-width: 0; display: flex; flex-direction: column; } #client-class-body .dcc-row small { color: #8b9496; } #client-class-body .dcc-row em { font-style: normal; font-size: 12px; color: #c9cfce; }

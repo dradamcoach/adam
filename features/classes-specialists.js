@@ -8,6 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { specialtyName, specialtyIconSvg } from '../providers.js';
 import { starIconSvg } from './art.js?v=4';
+import { classView } from './dc-classes.js?v=1';
 import { classCount } from './private-data.js?v=2';
 
 let privateData, getDocsCached, setDoc, updateDoc, db, t, fill, DELETE_ICON_SVG, setStatusMessage, today, clientsScreen, classesScreen, classDetailScreen, clientClassesPanel, providersScreen, providersList, providersMessage, pvSpecialtyMulti, providerHomeScreen, phRatingSummary, phReviewsList, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, libraryLabel, libraryOpenFor, libraryOpen, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips, problemText, showScreen, addFig, loadClients, openPreview, iconSvg, weekStamps, classCapacity, renderClasses, refreshBoards, openLibraryForClass, stopLive, showClientClasses, showProviderHome, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, isFullAdminAccount, refreshPendingSpecsBadge, providerShortName, providerAvatar, openProviderSheet, notify, providerWorkEl, backfillProviderPublic, readLang, getPreviewMode, getPersonalMode, getClasses, getCurrentClass, readCurrentProviderEmail, readCurrentProviderData, getLIBRARY_KEYS, getLiveEnabled, getProgressCache, getClientsCache, getLibMessage, readClientEmail, readClientName, getClassTodayList, getClassWeekList, getClassMembersList, getClMemberPick, getClassDetailMessage, getLiveDot, getLiveLabel, getLiveToggle, readAllProviderReviews, getNotifItems;
@@ -327,6 +328,7 @@ async function bookClassSpot(cls, btn) {
         params: function () { return { name: readClientName() || readClientEmail(), cls: cls.name || '' }; }
       });
     }
+    classView.mode = 'ok'; classView.id = cls.id;
     showClientClasses(fill('class_booked_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_book_failed'));
@@ -339,6 +341,7 @@ export async function cancelClassSpot(cls, btn) {
   btn.disabled = true;
   try {
     await privateData.leaveClass(cls.id, readClientEmail());
+    classView.mode = 'grid';
     showClientClasses(fill('class_cancel_ok', { name: cls.name || '' }));
   } catch (error) {
     showClientClasses(t('class_cancel_failed'));
