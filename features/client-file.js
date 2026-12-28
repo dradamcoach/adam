@@ -25,11 +25,12 @@ export function initClientFile(deps) {
 
 export function leaveClientFile() {
   current = '';
-  if (coachScreen) coachScreen.classList.remove('cf-file', 'cf-build');
+  if (coachScreen) coachScreen.classList.remove('cf-file', 'cf-build', 'bv-simple');
+  document.dispatchEvent(new Event('adam-builder-paint'));
 }
 
 function showFile() {
-  coachScreen.classList.remove('cf-build');
+  coachScreen.classList.remove('cf-build', 'bv-simple');
   coachScreen.classList.add('cf-file');
   window.scrollTo(0, 0);
 }
@@ -39,6 +40,9 @@ function build(tabId) {
   coachScreen.classList.add('cf-build');
   const tab = tabId && document.getElementById(tabId);
   if (tab) tab.click();
+  /* التمرين والأكل والتأهيل تفتح بالعرض المبسط (289 إلى 291) */
+  coachScreen.classList.toggle('bv-simple', ['', 'tab-training', 'tab-nutrition', 'tab-rehab'].indexOf(tabId) !== -1);
+  document.dispatchEvent(new Event('adam-builder-paint'));
   window.scrollTo(0, 0);
 }
 
@@ -68,6 +72,7 @@ export async function fillClientFile(email, name) {
   const week = getWeek() || [];
   const planned = week.filter(function (d) { return d && dayCount(d) > 0; }).length;
   const female = basics.gender === 'f' || basics.gender === 'female';
+  coachScreen.dataset.clientGender = female ? 'f' : 'm';
 
   const read = function (path) {
     return getDoc(doc(db, path, email)).then(function (s) { return s.exists() ? s.data() : {}; }).catch(function () { return {}; });

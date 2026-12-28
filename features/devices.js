@@ -368,4 +368,5 @@ export function showRehab() {
 
   fillPhasePickers();
   renderRehabPhotos();
+  document.dispatchEvent(new Event('adam-builder-paint'));
 }

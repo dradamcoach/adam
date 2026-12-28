@@ -540,6 +540,7 @@ export function showCoachDay() {
   });
 
   showCoachDays();
+  document.dispatchEvent(new Event('adam-builder-paint'));
 }
 
 /*

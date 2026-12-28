@@ -812,6 +812,7 @@ export function showNutrition() {
   fillMealPicker();
   renderSuppPlan();
   showNutritionDays();
+  document.dispatchEvent(new Event('adam-builder-paint'));
 }
 
 export function allFoods() {

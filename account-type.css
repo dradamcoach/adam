@@ -635,3 +635,32 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #coach-screen .cf-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
 #coach-screen .sq-rep-acts button { margin: 0; width: auto; }
 #coach-screen .sq-rep-acts .main { flex: 1; background: #d9fe4e; color: #06080a; font-weight: 800; }
+
+/* شاشات البناء المبسطة (289 إلى 291) */
+.bv { display: none; }
+#coach-screen.bv-simple .bv { display: block; }
+#coach-screen.bv-simple #training-panel > :not(#bv-train), #coach-screen.bv-simple #nutrition-panel > :not(#bv-food), #coach-screen.bv-simple #rehab-panel > :not(#bv-rehab) { display: none !important; }
+#coach-screen.bv-simple > .tabs, #coach-screen.bv-simple > .icon-link, #coach-screen.bv-simple > #coach-title, #coach-screen.bv-simple > #coach-basics { display: none !important; }
+.bv h2 { text-align: start; margin: 0 0 4px; }
+#coach-screen .bv button { width: auto; margin: 0; box-shadow: none; }
+#coach-screen .bv .store-pchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+#coach-screen .bv .store-pchips button, #coach-screen .bv .store-pchips span { padding: 6px 14px; min-height: 34px; font-size: 12px; font-weight: 700; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; display: inline-flex; align-items: center; }
+#coach-screen .bv .store-pchips .on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
+#coach-screen .bv button.sq-grow { width: 100%; min-height: 0; margin-top: 7px; padding: 6px 10px; line-height: 1.35; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; text-align: start; }
+#coach-screen .bv button.bv-add { display: block; width: 100%; margin-top: 8px; padding: 10px 12px; background: #0f1213; border: 1px solid #202527; border-radius: 16px; color: #f2f4f4; text-align: start; }
+.bv-add b { display: block; font-size: 13px; } .bv-add small { display: block; font-size: 11px; color: #8b9496; }
+.bv-art { width: 52px; height: 52px; flex: none; display: flex; align-items: center; justify-content: center; }
+.bv .sq-tiles { margin-top: 10px; } .bv .sq-tiles.bv-two { grid-template-columns: 1fr 1fr; }
+.bv h4 { margin: 14px 0 0; }
+.bv-hero { position: relative; margin-top: 8px; height: 190px; border-radius: 17px; overflow: hidden; background: #0f1213; }
+.bv-hero img { width: 100%; height: 100%; object-fit: cover; }
+.bv-hero b, .bv-hero small { position: absolute; inset-inline-start: 14px; text-shadow: 0 1px 8px #000; color: #fff; }
+.bv-hero b { bottom: 26px; font-size: 21px; font-weight: 800; } .bv-hero small { bottom: 8px; font-size: 11px; }
+#coach-screen .bv .sq-rep-acts { margin: 16px 0 0; }
+#coach-screen .bv .sq-rep-acts .main { flex: 1; background: #d9fe4e; color: #06080a; font-weight: 800; }
+#coach-screen #bv-toggle { display: block; margin: 10px auto; width: auto; background: none; border: 0; box-shadow: none; color: #8b9496; font-size: 12px; text-decoration: underline; }
+#coach-screen #bv-toggle.hidden { display: none; }
+.bv .sq-grow img, .bv .bv-art { width: 44px; height: 44px; border-radius: 10px; }
+/* body هو حاوية التمرير فلا يعمل sticky هنا: زر الإرسال ثابت فوق الشريط السفلي */
+#coach-screen .bv .sq-rep-acts { position: fixed; left: 50%; transform: translateX(-50%); width: min(calc(100% - 32px), 448px); bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 5; margin: 0; padding: 8px 0; background: #06080a; }
+#coach-screen.bv-simple .bv { padding-bottom: 76px; }
