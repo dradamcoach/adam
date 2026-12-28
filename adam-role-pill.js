@@ -19,12 +19,12 @@ import { getFirestore, doc, getDoc, collection, query, where, getCountFromServer
 
 const TXT = {
   ar: {
-    client: 'عميل', company: 'متجر', switch_title: 'التنقّل بين الأدوار',
-    current: 'الحالي', open: 'فتح', pill: 'تبديل الدور'
+    client: 'متدرب', company: 'متجر', switch_title: 'بدّل الدور',
+    current: 'الحالي', open: 'فتح', pill: 'تبديل الدور', close: 'رجوع', sub: 'يظهر فقط لمن له أكثر من دور.', note: 'لكل دور لوحته وبياناته، ولا تختلط بياناتك كمتدرب بلوحة دورك الآخر.'
   },
   en: {
-    client: 'Client', company: 'Store', switch_title: 'Switch role',
-    current: 'Current', open: 'Open', pill: 'Switch role'
+    client: 'Trainee', company: 'Store', switch_title: 'Switch role',
+    current: 'Current', open: 'Open', pill: 'Switch role', close: 'Back', sub: 'Only shows for people with more than one role.', note: 'Each role has its own dashboard and data; your trainee data is not mixed into your other role.'
   }
 };
 
@@ -57,8 +57,11 @@ function injectStyle() {
     /* في لوحة المتجر، حبّة اللغة وزرار الخروج بيتزحزحوا يمين عشان الحبّة تاخد مكانها */
     'html.arp-store #adam-role-pill{left:16px}' +
     'html.arp-store .cs-panel .at-top{padding-left:96px}' +
-    '#adam-role-sheet{position:fixed;inset:0;z-index:100003;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}' +
-    '#adam-role-sheet .arp-card{width:100%;background:#0f1620;border-radius:22px 22px 0 0;padding:12px 14px 20px;border-top:1px solid rgba(255,255,255,.08)}' +
+    '#adam-role-sheet{position:fixed;inset:0;z-index:100003;background:#06080a;display:flex;align-items:stretch}' +
+    '#adam-role-sheet .arp-card{width:100%;max-width:520px;margin:0 auto;overflow:auto;padding:20px 16px;display:flex;flex-direction:column;align-items:stretch}' +
+    '#adam-role-sheet .arp-close{align-self:flex-end;width:44px;min-height:34px;margin:0 0 18px;padding:0;border-radius:999px;border:1px solid #202527;background:#0f1213;color:#f3f5f4;font:600 18px system-ui;box-shadow:none}' +
+    '#adam-role-sheet .arp-h{margin:0;font:800 26px Cairo,system-ui;color:#f3f5f4;text-align:start}' +
+    '#adam-role-sheet .arp-sub,#adam-role-sheet .arp-note{margin:4px 0 14px;font:500 13px Cairo,system-ui;color:#8b9496;text-align:start}' +
     '#adam-role-sheet .arp-grab{width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 12px}' +
     '#adam-role-sheet .arp-title{font:700 12.5px Cairo,system-ui;color:#93a4b8;margin:0 0 10px}' +
     '#adam-role-sheet .arp-row{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:8px;border:1px solid rgba(255,255,255,.06);cursor:pointer;width:100%;color:inherit;font-family:inherit}' +
@@ -144,7 +147,8 @@ function openSheet() {
   sheet.setAttribute('aria-modal', 'true');
   const card = document.createElement('div');
   card.className = 'arp-card';
-  card.innerHTML = '<div class="arp-grab"></div><p class="arp-title">' + T('switch_title') + '</p>';
+  card.innerHTML = '<button type="button" class="arp-close" aria-label="' + T('close') + '">' + (lang() === 'ar' ? '→' : '←') + '</button><h2 class="arp-h">' + T('switch_title') + '</h2><p class="arp-sub">' + T('sub') + '</p>';
+  card.querySelector('.arp-close').addEventListener('click', closeSheet);
   [['client', T('client')], ['company', T('company')]].forEach(function (pair) {
     const key = pair[0];
     const isCur = key === role;
@@ -158,6 +162,7 @@ function openSheet() {
     row.addEventListener('click', function () { if (isCur) closeSheet(); else switchTo(key); });
     card.appendChild(row);
   });
+  const note = document.createElement('p'); note.className = 'arp-note'; note.textContent = T('note'); card.appendChild(note);
   sheet.appendChild(card);
   sheet.addEventListener('click', function (ev) { if (ev.target === sheet) closeSheet(); });
   document.body.appendChild(sheet);

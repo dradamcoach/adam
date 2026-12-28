@@ -640,3 +640,4 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #adam-plus .dc-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #adam-plus .dc-plates p { grid-column: 1 / -1; }
 #adam-plus .dc-plates div { background: #0f1213; border: 1px solid #202527; border-radius: 13px; padding: 10px; text-align: center; display: flex; flex-direction: column; }
 #adam-plus .dc-plates b { font-size: 20px; } #adam-plus .dc-plates div.hi b { color: #d9fe4e; } #adam-plus .dc-plates small { color: #8b9496; }
+#adam-plus .ap-rolebar { width: 100%; margin: 0 0 8px; min-height: 30px; padding: 4px 12px; border: 1px solid #d9fe4e; border-radius: 999px; background: transparent; color: #d9fe4e; font: inherit; font-size: 12.5px; box-shadow: none; }
