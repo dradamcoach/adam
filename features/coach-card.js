@@ -680,7 +680,7 @@ export function renderPlansInto(container, allowSubmit, targetEmail, onSubmitted
   const both = variant === 'provider';
   [planSex()].forEach(function (sex) {
     const pic = document.createElement('img');
-    pic.src = 'assets/v6/ph/' + (variant === 'trial' ? 'trial' : 'team') + '-' + sex + '.jpg';
+    pic.src = variant === 'trial' ? 'assets/c/trial-' + sex + '.webp' : 'assets/v6/ph/team-' + sex + '.jpg';
     pic.alt = '';
     hero.appendChild(pic);
   });

@@ -53,7 +53,7 @@
 .v6-xentry{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .v6-xentry button{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;
   border-radius:14px;border:1px solid var(--v6-line2);background:var(--v6-card);color:var(--v6-txt);
-  font:600 13px/1.1 inherit;font-family:inherit;cursor:pointer}
+  font: 600 13px/1.1 Cairo, sans-serif;font-family:inherit;cursor:pointer}
 .v6-xentry button:active{transform:translateY(1px)}
 .v6-setchip b i{font-style:normal;font-size:13px;opacity:.8;margin:0 1px}
 

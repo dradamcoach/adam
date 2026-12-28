@@ -44,8 +44,8 @@
   <link rel="stylesheet" href="adam-explore.css?v=4" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-tasks.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-v5.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="adam-plus.css?v=40" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="adam-explore.css?v=4"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=40"></noscript>
+  <link rel="stylesheet" href="adam-plus.css?v=41" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="adam-explore.css?v=4"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=41"></noscript>
   <link rel="stylesheet" href="adam-colors.css?v=20">
   <link rel="stylesheet" href="adam-hero.css?v=5">
   <link rel="stylesheet" href="adam-auth.css?v=6">
@@ -55,17 +55,17 @@
   <link rel="stylesheet" href="adam-ios-app.css?v=4">
   <link rel="stylesheet" href="adam-client-polish.css?v=3">
   <link rel="stylesheet" href="adam-consent.css?v=2">
-  <link rel="stylesheet" href="features/load.css?v=4">
+  <link rel="stylesheet" href="features/load.css?v=5">
   <link rel="stylesheet" href="adam-frame.css?v=1">
-  <link rel="stylesheet" href="adam-c.css?v=21">
+  <link rel="stylesheet" href="adam-c.css?v=22">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
-  <link rel="stylesheet" href="adam-scr.css?v=15">
+  <link rel="stylesheet" href="adam-scr.css?v=16">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=256">
-  <link rel="modulepreload" href="i18n/ar.js?v=53">
-  <link rel="modulepreload" href="i18n/en.js?v=48">
+  <link rel="modulepreload" href="app.js?v=257">
+  <link rel="modulepreload" href="i18n/ar.js?v=54">
+  <link rel="modulepreload" href="i18n/en.js?v=49">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -116,7 +116,7 @@
   <link rel="modulepreload" href="features/classes-specialists.js?v=6">
   <link rel="modulepreload" href="features/about-page.js?v=46">
   <link rel="modulepreload" href="features/intake.js?v=9">
-  <link rel="modulepreload" href="features/coach-card.js?v=14">
+  <link rel="modulepreload" href="features/coach-card.js?v=15">
   <link rel="modulepreload" href="features/chat.js?v=4">
   <link rel="modulepreload" href="features/subscriptions.js?v=11">
   <link rel="modulepreload" href="features/medical-team.js?v=6">
@@ -207,7 +207,7 @@
       <img class="wc-splash" src="assets/c/splash.webp" alt="" aria-hidden="true" decoding="async">
       <div class="wc-splash-text">
         <h2><span data-t="wc1_a">أقوى نسخة منك</span><br><em data-t="wc1_b">تبدأ من هنا</em></h2>
-        <p data-t="wc1_s">تمرين · تغذية · تأهيل · استشارة طبية · نفسي</p>
+        <p data-t="wc1_s">تمرين · تغذية · تأهيل · استشارة طبية · دعم نفسي</p>
         <button type="button" class="obc-btn wc-pill" data-wc-go="2" data-t="wc1_btn">ابدأ الآن</button>
         <button type="button" class="wc-link" data-wc-do="login" data-t="wc_login">لديك حساب؟ سجّل الدخول</button>
         <small data-t="wc1_note">متدرّب أو متخصص أو شركة؟ تختار نوع حسابك في الخطوة التالية</small>
@@ -232,7 +232,7 @@
         <button type="button" class="obc-btn" data-wc-go="2" data-t="wc1_btn"></button></div>
     </section>
     <section class="wc-page" data-wc="2">
-      <div class="wc-hero"><img class="" src="assets/c/welcome-hero.webp" alt="" aria-hidden="true" decoding="async"><span class="obc-brand">ADAM</span></div>
+      <div class="wc-hero"><img class="" src="assets/c/welcome-hero-pair.webp" alt="" aria-hidden="true" decoding="async"><span class="obc-brand">ADAM</span></div>
       <div class="wc-hero-text">
         <h2><span data-t="wc2_a">مدربك وطبيبك وغذاؤك</span><br><em data-t="wc2_b">في مكان واحد</em></h2>
         <p data-t="wc2_s">برنامج تمرين وتأهيل وتغذية يتابعه معك فريق متخصص.</p>
@@ -244,12 +244,12 @@
       </div>
     </section>
     <section class="wc-page" data-wc="3">
-      <div class="wc-top"><span class="obc-brand">ADAM</span><span class="wc-nav"><img class="wc-av" src="assets/c/av-1.webp" alt="" aria-hidden="true" decoding="async"><img class="wc-av" src="assets/c/av-2.webp" alt="" aria-hidden="true" decoding="async"><button type="button" class="obc-back" data-wc-go="2" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button></span></div>
+      <div class="wc-top"><span class="obc-brand">ADAM</span><span class="wc-nav"><button type="button" class="obc-back" data-wc-go="2" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button></span></div>
       <h2 class="wc-title" data-t="wc3_h"></h2>
       <p class="wc-sub" data-t="wc3_s"></p>
       <div class="wc-door"><img class="" src="assets/c/why-door.webp" alt="" aria-hidden="true" decoding="async"><b data-t="wc3_door">خطوة أولى</b></div>
       <p class="wc-para" data-t="wc3_p"></p>
-      <ul class="wc-steps"><li><img class="" src="assets/c/step-1.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t1"></span></li><li><img class="" src="assets/c/step-2.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t2"></span></li><li><img class="" src="assets/c/step-3.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t3"></span></li><li><img class="" src="assets/c/step-4.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t4"></span></li></ul>
+      <ul class="wc-steps"><li><img class="" src="assets/c/step-1.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t1"></span></li><li><img class="" src="assets/c/step-2-f.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t2"></span></li><li><img class="" src="assets/c/step-3.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t3"></span></li><li><img class="" src="assets/c/step-4-f.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t4"></span></li></ul>
       <div class="wc-foot"><button type="button" class="obc-btn" data-wc-go="4" data-t="wc_journey">ابدأ رحلتك</button></div>
     </section>
     <section class="wc-page" data-wc="4">
@@ -3122,7 +3122,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=256"></script>
+  <script type="module" src="app.js?v=257"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

@@ -223,7 +223,7 @@ body:has(#onboarding-screen:not(.hidden)) > h1 { display: none; }
 body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="home"] .appbar-icon { background-image: url("assets/v6/tabs/home-f.webp"); }
 body[data-adam-sex="f"] #client-appbar .appbar-btn[data-mode="training"] .appbar-icon { background-image: url("assets/v6/tabs/training-f.webp"); }
 .home-roles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
-.card .home-role, .home-role { display: flex; flex-direction: column; align-items: center; gap: 4px; width: auto; min-height: 0; margin: 0; padding: 4px 0; background: transparent; border: 0; color: var(--text, #f3f5f4); font: 700 11.5px/1.3 inherit; font-family: inherit; }
+.card .home-role, .home-role { display: flex; flex-direction: column; align-items: center; gap: 4px; width: auto; min-height: 0; margin: 0; padding: 4px 0; background: transparent; border: 0; color: var(--text, #f3f5f4); font: 700 11.5px/1.3 Cairo, sans-serif; }
 .home-role img { width: 100%; max-width: 56px; aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(var(--adam-green-rgb), .45); object-fit: cover; }
 
 /* ---------- الدفع (شاشة 111) ---------- */

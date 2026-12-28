@@ -208,7 +208,7 @@ body:has(#welcome-screen.wc-on:not(.hidden)):not(.wc-p2) #lang-btn, body:has(.ob
 #welcome-c .wc-splash-text h2 { text-align: start; font-size: 32px; }
 #welcome-c .wc-splash-text p { text-align: start; }
 #welcome-c .wc-splash-text .wc-link { color: #fff; margin-top: 10px; }
-#welcome-c .wc-splash-text small { display: block; font-size: 11px; color: var(--obc-muted); margin-top: 2px; }
+#welcome-c .wc-splash-text small { display: block; font-size: 13px; color: #c3cacc; margin-top: 4px; }
 
 /* 2: الرئيسية */
 #welcome-c .wc-page[data-wc="2"] { justify-content: flex-end; padding-top: 0; }
@@ -220,7 +220,7 @@ body:has(#welcome-screen.wc-on:not(.hidden)):not(.wc-p2) #lang-btn, body:has(.ob
 html[dir="ltr"] .wc-hero .obc-brand { inset-inline-start: auto; inset-inline-end: 20px; }
 #welcome-c .wc-hero-text { margin-top: -30px; position: relative; z-index: 1; }
 #welcome-c .wc-hero-text h2 { text-align: start; font-size: 24px; }
-#welcome-c .wc-hero-text p { text-align: start; margin-top: 4px; }
+#welcome-c .wc-hero-text p { text-align: start; margin-top: 4px; color: #c3cacc; }
 #welcome-c .wc-roles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 14px 0 0; }
 #welcome-c .wc-roles img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 1px solid #1f4a3a; }
 #welcome-c .wc-roles span { display: block; font-size: 11px; font-weight: 800; margin-top: 4px; }
@@ -340,13 +340,13 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 /* ===== الرئيسية (52) ===== */
 #client-home > .home-hello { order: 0; }
 #client-home > #cd-days { order: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin: 8px 0; }
-#cd-days button { width: auto; min-width: 0; min-height: 0; margin: 0; padding: 7px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: transparent; border: 0; border-radius: 12px; box-shadow: none; color: #f3f5f4; font: 700 11px/1.3 inherit; font-family: inherit; }
+#cd-days button { width: auto; min-width: 0; min-height: 0; margin: 0; padding: 7px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: transparent; border: 0; border-radius: 12px; box-shadow: none; color: #f3f5f4; font: 700 11px/1.3 Cairo, sans-serif; }
 #cd-days button i { width: 7px; height: 7px; border-radius: 50%; border: 2px solid #6b7377; box-sizing: content-box; }
 #cd-days button.on { background: #d9fe4e; color: #0b0e0f; }
 #cd-days button.on i { border-color: #0b0e0f; }
 #cd-days button.rest { color: #8b9496; }
 #client-home > #cd-search { order: 2; display: flex; gap: 6px; margin: 0 0 10px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 2px; }
-#cd-search button { min-height: 36px; margin: 0; box-shadow: none; font: 700 12.5px/1.3 inherit; font-family: inherit; }
+#cd-search button { min-height: 36px; margin: 0; box-shadow: none; font: 700 12.5px/1.3 Cairo, sans-serif; }
 #cd-search .cd-q { flex: 1; min-width: 0; background: transparent; border: 0; color: #8b9496; text-align: start; padding: 0 10px; font-weight: 500; }
 #cd-search .cd-inj { width: auto; flex: 0 0 auto; background: rgba(255,107,107,.08); border: 1px solid rgba(255,107,107,.6); color: #ff8f8f; border-radius: 12px; padding: 0 22px; }
 #client-home > .home-cards { order: 3; }
@@ -400,7 +400,7 @@ body .st-row { display: block; width: 100%; min-height: 0; margin: 12px 0 0; pad
 .st-row small { display: block; font-size: 11.5px; color: #8b9496; font-weight: 400; }
 .st-lead { display: block; margin: 16px 0 8px; font-size: 14px; }
 .st-chips { display: flex; gap: 6px; }
-body .st-chips button, body button.st-chip { width: auto; min-height: 0; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font: 700 12.5px/1.4 inherit; font-family: inherit; }
+body .st-chips button, body button.st-chip { width: auto; min-height: 0; margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font: 700 12.5px/1.4 Cairo, sans-serif; }
 body .st-chips button.on, body button.st-chip.on { background: #d9fe4e; border-color: #d9fe4e; color: #0b0e0f; }
 body button.st-chip { align-self: flex-start; margin-top: 12px; }
 .st-ov .st-field { display: block; margin: 14px 0 0; padding: 8px 14px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; font-size: 11.5px; color: #8b9496; }
