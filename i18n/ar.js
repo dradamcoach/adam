@@ -2608,6 +2608,7 @@ export const AR = {
     fuel_summary: 'أكلت {a} · الخطة {b} · الهدف {c}',
     week_streak_note: 'أنهيت {a} من {b} أيام هذا الأسبوع',
     week_streak_empty: 'لا توجد أيام تمرين هذا الأسبوع بعد',
+    resume_session_btn: 'استكمال التمرين',
     start_session_btn: 'ابدأ التمرين',
     ib_date_label: 'تاريخ القياس',
     set_number: 'المجموعة {n}',

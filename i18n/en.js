@@ -2607,6 +2607,7 @@ export const EN = {
     fuel_summary: 'Eaten {a} · Plan {b} · Goal {c}',
     week_streak_note: '{a} of {b} days done this week',
     week_streak_empty: 'No training days this week yet',
+    resume_session_btn: 'Resume workout',
     start_session_btn: 'Start workout',
     ib_date_label: 'Measurement date',
     set_number: 'Set {n}',

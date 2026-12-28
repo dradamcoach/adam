@@ -19,7 +19,7 @@ import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=11';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
-import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
+import { bioCards, bioCardsWire } from './features/bio-cards.js?v=2';
 import { createTests } from './adam-plus-tests.js';
 import { createTools } from './adam-plus-tools.js?v=office1';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
@@ -940,9 +940,9 @@ function planReady(el) {
     const n = R.n || 12;
     const seen = {};
     let h = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2><p>' + esc(L('اختر التصنيف أو الرياضة.', 'Pick a category or a sport.')) + '</p><div class="ap-prgcats">' +
-      PRG_CATS.map((c) => tile('data-pc="' + c[0] + '"', 'assets/c/prg-c-' + c[0] + '-' + prgSex() + '.webp', L(c[1], c[2]), cat === c[0])).join('') + '</div><div class="ap-prggrid">' +
-      (cat === 'all' || cat === 'strength' ? PRG_MULTI.filter((m) => m.days.every((id) => tplAll.some((x) => x.id === id))).map((m) => tile('data-prg="' + m.id + '"', 'assets/' + m.pic[prgSex()], prgMultiName(m), false)).join('') : '') +
-      list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), nameOf(x), false); }).join('') + '</div>' +
+      PRG_CATS.map((c) => tile('data-pc="' + c[0] + '"', (c[0] === 'all' ? 'assets/c/prg-split-' + prgSex() + '.webp' : 'assets/c/prg-c-' + c[0] + '-' + prgSex() + '.webp'), L(c[1], c[2]), cat === c[0])).join('') + '</div><div class="ap-prggrid">' +
+      (cat === 'all' || cat === 'strength' ? PRG_MULTI.filter((m) => m.days.every((id) => tplAll.some((x) => x.id === id))).map((m) => tile('data-prg="' + m.id + '"', 'assets/' + m.pic[prgSex()], prgMultiName(m), false, (m.days.length === 2 ? L('يومان', '2 days') : m.days.length + L(' أيام', ' days')) + (m.id === 'multi:full' ? L(' · مبتدئ', ' · beginner') : ''))).join('') : '') +
+      list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), nameOf(x), false, L('يوم واحد · ', 'One day · ') + prgItems(x).length + L(' تمارين', ' exercises')); }).join('') + '</div>' +
       (list.length > n ? '<div style="text-align:center"><button type="button" class="ap-link" id="ap-prgmore">' + esc(L('المزيد', 'More')) + '</button></div>' : '') +
       '<button type="button" data-bc-back hidden></button></div>';
     el.innerHTML = h;
@@ -3152,7 +3152,7 @@ function exByEn(en) {
 }
 /* المكتبة (72): رأس وقسم بالصور ثم المحتوى */
 const LIB_TABS = [['ex', 'التمارين', 'Exercises'], ['tpl', 'البرامج', 'Programs'], ['food', 'الأكل', 'Foods'], ['prog', 'برامج الأكل', 'Meal programs']];
-const tile = (attr, pic, label, on) => '<button type="button" class="ap-tile' + (on ? ' on' : '') + '" ' + attr + '><img src="' + pic + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>' + esc(label) + '</span></button>';
+const tile = (attr, pic, label, on, sub) => '<button type="button" class="ap-tile' + (on ? ' on' : '') + '" ' + attr + '><img src="' + pic + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>' + esc(label) + '</span>' + (sub ? '<small class="ap-tsub">' + esc(sub) + '</small>' : '') + '</button>';
 function viewLib(body) {
   const lt = sub.lt || 'ex';
   const title = lt === 'tpl' ? L('البرامج', 'Programs') : lt === 'ex' && sub.lf ? L('مكتبة التمارين', 'Exercise library') : L('المكتبة', 'Library');

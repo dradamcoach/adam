@@ -21,7 +21,7 @@ import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fire
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { renderCompanySubscription } from './features/company-sub.js?v=3';
+import { renderCompanySubscription } from './features/company-sub.js?v=4';
 
 export const COMPANY_PRODUCT_CATEGORIES = ['supplements', 'equipment', 'clothing', 'membership', 'other'];
 
@@ -275,7 +275,7 @@ function dashSection(c, dk) {
     : [[shown(st.plans), 'ov_n_plans'], [st.branches.length, 'ov_n_branches'], [st.services.length, 'ov_n_services']];
   const tiles = store
     ? [['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
-    : [['plans', 'gym-plans', 'd_plans'], ['branches', 'gym-branches', 'd_branches'], ['services', 'gym-classes', 'd_services'], ['photos', 'gym-coaches', 'd_photos'], ['info', 'gym-members', 'd_info']];
+    : [['plans', 'gym-plans', 'd_plans'], ['branches', 'place-gym-f', 'd_branches'], ['services', 'gym-classes', 'd_services'], ['photos', 'gym-coaches', 'd_photos'], ['info', 'gym-members', 'd_info']];
   tiles.push(['sub', 'cosub-1', 'd_sub']);
   const br = st.branches[0] && st.branches[0].name;
   return '<div class="cs-dash"><h1 class="cs-dash-title" id="cs-title">' + esc(T('k_' + dk)) + '</h1>' +

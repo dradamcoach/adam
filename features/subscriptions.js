@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSubscriptions() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { renderCompanyPlansAdmin } from './company-sub.js?v=3';
+import { renderCompanyPlansAdmin } from './company-sub.js?v=4';
 import { doc, deleteField, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';

@@ -62,7 +62,7 @@
     ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'طعامي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['rest', 'مطاعم مصر', 'Egypt restaurants'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
   ];
   function openPlus(tab) {
-    import('./adam-plus.js?v=79').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
+    import('./adam-plus.js?v=80').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
   }
 
   function lang() { return (document.documentElement.lang === 'en') ? 'en' : 'ar'; }
@@ -101,21 +101,24 @@
     var eff = eng ? Math.round(eng.train * 100) : 0;
     var wt = null; try { wt = window.__adamWater && window.__adamWater(); } catch (e) { wt = null; }
     var wat = wt && wt.goal ? Math.min(100, Math.round((wt.done / wt.goal) * 100)) : (eng ? Math.round(eng.water * 100) : 0);
-    var watTxt = wt && wt.goal ? (wt.done + '/' + wt.goal) : (wat + '%');
+    /* كل حلقة بوحدتها وهدفها: دقيقة، سعرة، لتر (الكوب ربع لتر) */
+    var lit = function (cups) { return String(Math.round(cups * 25) / 100); };
+    var watTxt = wt && wt.goal ? lit(wt.done) : (wat + '%');
     var hn = window.__adamHomeNums || null;
     var trainTxt = hn && hn.min !== null ? String(hn.min) : eff + '%';
     if (hn && hn.min !== null) eff = Math.round(hn.frac * 100);
     var foodTxt = hn ? String(hn.kcal) : food + '%';
+    var of = function (goal, unit) { return goal ? (l === 'en' ? 'of ' + goal + ' ' + unit : 'من ' + goal + ' ' + unit) : unit; };
     var items = [
-      ['train', eff, trainTxt, 'var(--adam-green)', 'mytrain'],
-      ['nutri', food, foodTxt, '#ffc83d', 'food'],
-      ['water', wat, watTxt, '#4aa8ff', 'water']
+      ['train', eff, trainTxt, 'var(--adam-green)', 'mytrain', hn && hn.min !== null ? of(hn.minGoal, l === 'en' ? 'min' : 'دقيقة') : ''],
+      ['nutri', food, foodTxt, '#ff9f43', 'food', hn ? of(hn.kcalGoal, l === 'en' ? 'kcal' : 'سعرة') : ''],
+      ['water', wat, watTxt, '#4aa8ff', 'water', wt && wt.goal ? of(lit(wt.goal), l === 'en' ? 'L' : 'لتر') : '']
     ];
     var c = el('div', 'av2-rings');
     items.forEach(function (it) {
       var b = el('button', 'av2-rg'); b.type = 'button';
       var off = Math.round(264 * (1 - Math.max(0, Math.min(100, it[1])) / 100));
-      b.innerHTML = '<div class="av2-rgw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke="' + it[3] + '" stroke-dasharray="264" stroke-dashoffset="' + off + '"/></svg><div class="n">' + it[2] + '</div></div><div class="l">' + rl[it[0]] + '</div>';
+      b.innerHTML = '<div class="av2-rgw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke="' + it[3] + '" stroke-dasharray="264" stroke-dashoffset="' + off + '"/></svg><div class="n">' + it[2] + '</div></div><div class="l">' + rl[it[0]] + '</div>' + (it[5] ? '<div class="u">' + it[5] + '</div>' : '');
       b.addEventListener('click', function () { goTile(it[4]); });
       c.appendChild(b);
       /* +1 كوباية من الدايرة على طول */
@@ -309,7 +312,7 @@
     var now = Date.now();
     if (now - state.sumAt < 30000) return;
     state.sumAt = now;
-    import('./adam-plus.js?v=79').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
+    import('./adam-plus.js?v=80').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
       if (!sm) return;
       var changed = sm.ready !== state.sum.ready || sm.foodCount !== state.sum.foodCount;
       state.sum = sm; if (changed) render();
@@ -355,7 +358,7 @@
         if (qcClosedToday()) return;
         var ik = document.getElementById('client-intake-screen');
         if (ik && ik.offsetParent !== null) { qcDone = false; return; }
-        import('./adam-plus.js?v=79').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
+        import('./adam-plus.js?v=80').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
           var box = document.getElementById('ap-qc');
           if (box && !box.__qcMark) {
             box.__qcMark = true;
@@ -402,7 +405,7 @@
     window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'adam-open-bio') return;
     var c = document.getElementById('bio-close'); if (c) c.click();
-    import('./adam-plus.js?v=79').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
+    import('./adam-plus.js?v=80').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
   });
 document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-adam-open]') : null;
@@ -410,7 +413,7 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     openPlus(t.getAttribute('data-adam-open'));
   });
-  window.adamBio = function (id) { import('./adam-plus.js?v=79').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
+  window.adamBio = function (id) { import('./adam-plus.js?v=80').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
   window.__adamHome = { render: render, setList: function (l) { state.list = l; state.loaded = true; render(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

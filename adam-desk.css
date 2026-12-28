@@ -1,0 +1,54 @@
+/* شاشة الكمبيوتر والتابلت بالعرض: قائمة جانبية ثابتة، وأعمدة أوسع. الموبايل والتابلت بالطول كما هو. */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  body.has-appbar { --side-w: 220px; padding-inline-start: var(--side-w) !important; padding-bottom: 0 !important; }
+  html body.has-appbar #client-appbar.appbar:not(.hidden) {
+    position: fixed; top: 0; bottom: 0; inset-inline: 0 auto; width: var(--side-w); max-width: var(--side-w); height: 100dvh; margin: 0;
+    display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 6px; box-sizing: border-box;
+    padding: 24px 12px; border: 0; border-inline-end: 1px solid var(--line); border-radius: 0; background: #0a0d0e; box-shadow: none; overflow-y: auto;
+  }
+  body.has-appbar #client-appbar.appbar::before { content: 'ADAM'; color: #d9fe4e; font-weight: 900; letter-spacing: 6px; font-size: 18px; padding: 0 12px 18px; }
+  body.has-appbar #client-appbar .appbar-btn { flex: 0 0 auto; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; font-size: 15px; }
+  body.has-appbar #client-appbar .appbar-btn::before { display: none; }
+  body.has-appbar #client-appbar .appbar-btn.on { background: rgba(217, 254, 78, .10); }
+  body.has-appbar #client-appbar .appbar-label { font-size: 15px; }
+  body.has-appbar #adam-explore, body.has-appbar .fd-overlay, body.has-appbar .ds-overlay, body.has-appbar .brand-ov, body.has-appbar .ap, body.has-appbar #adam-plus,
+  body.has-appbar #ap-qc, body.has-appbar .ex-sheet-overlay, body.has-appbar #bio-overlay, body.has-appbar #anat-overlay, body.has-appbar .focus, body.has-appbar .picker,
+  body.has-appbar #adam-gym, body.has-appbar #adam-plate, body.has-appbar #adam-rest, body.has-appbar #adam-scan, body.has-appbar .wd-sheet, body.has-appbar .ash-ov {
+    inset-inline-start: var(--side-w) !important; padding-bottom: 14px;
+  }
+  body.has-topbar.has-appbar .site-tools { width: min(100%, 1000px); }
+  body.has-appbar .card:not(.wa-card):not(#welcome-screen):not(#login-screen):not(#signup-screen):not(#trial-ended-screen) {
+    width: calc(100% - 48px) !important; max-width: 1000px !important; margin-inline: auto !important;
+  }
+  /* رئيسية المتدرب: التمرين في عمود، والحلقات والفريق في عمود */
+  #client-screen:not(.hidden) #client-home { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 24px; align-content: start; grid-auto-flow: row dense; }
+  #client-home > * { min-width: 0; }
+  #client-home > .home-hello, #client-home > #cd-days, #client-home > #cd-search, #client-home > .hv-tiles, #client-home > .chal-row, #client-home > #adam-v2 > .am-tile-wrap, #client-home > #adam-v2 > .av2-grid { grid-column: 1 / -1; }
+  #client-home > #home-cards { grid-column: 1; grid-row: span 3; align-self: start; }
+  #client-home > #adam-v2 > .av2-rings, #client-home > #cd-roles, #client-home > #adam-v2 > .av2-more-btn { grid-column: 2; }
+  /* لوحة المتخصص */
+  #coach-dash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: start; }
+  #coach-dash > * { grid-column: 1 / -1; min-width: 0; }
+  #coach-dash > .cd-stats { grid-column: 1; grid-row: 3; }
+  #coach-dash > h3:has(+ .cd-rows) { grid-column: 1; grid-row: 4; }
+  #coach-dash > .cd-rows { grid-column: 1; grid-row: 5; align-self: start; }
+  #coach-dash > h3:has(+ .cd-tools) { grid-column: 2; grid-row: 3; margin-top: 0; }
+  #coach-dash > .cd-tools { grid-column: 2; grid-row: 4 / span 3; align-self: start; }
+}
+/* لوحة الشركة على الكمبيوتر: عمودان (الأرقام ونظرة سريعة، ثم الإدارة) */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  #company-store-screen .cs-panel { max-width: 1000px; }
+  #company-store-screen .cs-dash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-content: start; }
+  #company-store-screen .cs-dash > * { grid-column: 1 / -1; }
+  #company-store-screen .cs-dash > .cs-dash-stats { grid-column: 1; grid-row: 4; align-self: start; }
+  #company-store-screen .cs-dash > .cs-dash-h { grid-column: 2; grid-row: 3; margin-top: 0; }
+  #company-store-screen .cs-dash > .cs-dash-tiles { grid-column: 2; grid-row: 4; }
+}
+/* الترحيب على الكمبيوتر: الصورة في نصف، والنص والأزرار في النصف الآخر */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  #welcome-screen.wc-on, #welcome-screen.wc-on > #welcome-c { max-width: 1100px !important; width: calc(100% - 48px) !important; margin-inline: auto; }
+  #welcome-c .wc-page.on[data-wc="2"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: center; padding: 14px 0; }
+  #welcome-c .wc-page[data-wc="2"] > .wc-hero { grid-column: 2; grid-row: 1; margin: 0; height: calc(100vh - 28px); border-radius: 24px; }
+  #welcome-c .wc-page[data-wc="2"] > .wc-hero-text { grid-column: 1; grid-row: 1; width: min(100%, 440px); justify-self: center; }
+  #welcome-c .wc-page.on[data-wc="3"] { max-width: 760px; margin-inline: auto; }
+}

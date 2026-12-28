@@ -21,8 +21,8 @@ export const BIO_CARDS = [
   K('elbow', 'joint', 'مفصل الكوع', 'Elbow', 'بايسبس', 'ثني ومد، ومعه دوران الساعد.', '', 'Flexes, extends and rotates the forearm.', 'تقويس أسفل الظهر', 'Arching the lower back', 'الحركة من الظهر لا من الورك', 'Moving from the back, not the hip'),
   K('shoulder', 'joint', 'مفصل الكتف', 'Shoulder', 'كتف', 'أوسع مفاصل الجسم مدى، لذلك يحتاج إلى ثبات.', '', 'The widest range in the body, so it needs stability.', 'ثني الرسغ تحت الحمل', 'Bent wrist under load', 'قبضة أقوى من اللازم', 'Over-gripping'),
   K('ankle', 'joint', 'مفصل الكاحل', 'Ankle', 'سمانة', 'حركته تؤثر في عمق السكوات وثبات الهبوط.', '', 'It limits squat depth and landing stability.', 'الوقوف على قدم بلا تحكم', 'Single-leg balance without control', 'النظر المتحرك', 'Wandering gaze'),
-  K('scapula', 'joint', 'السكابولا (لوح الكتف)', 'Scapula', 'لوح الكتف', 'لوح الكتف أساس حركة الذراع.', '', 'The base of every arm movement.', 'إبعاد الحمل عن الجسم', 'Holding the load far away', 'الحركة السريعة بلا تحكم', 'Fast uncontrolled reps'),
-  K('spine', 'joint', 'مفصل الظهر', 'Spine', 'أسفل الظهر', 'الفقرات تنثني وتنبسط وتلتف، وثباتها مهم تحت الحمل.', '', 'Vertebrae flex, extend and rotate; keep them stable under load.', 'تقليل المدى دائمًا', 'Always cutting the range', 'الإطالة المؤلمة', 'Painful stretching'),
+  K('scapula', 'joint', 'لوح الكتف', 'Scapula', 'لوح الكتف', 'لوح الكتف أساس حركة الذراع.', '', 'The base of every arm movement.', 'إبعاد الحمل عن الجسم', 'Holding the load far away', 'الحركة السريعة بلا تحكم', 'Fast uncontrolled reps'),
+  K('spine', 'joint', 'العمود الفقري', 'Spine', 'أسفل الظهر', 'الفقرات تنثني وتنبسط وتلتف، وثباتها مهم تحت الحمل.', '', 'Vertebrae flex, extend and rotate; keep them stable under load.', 'تقليل المدى دائمًا', 'Always cutting the range', 'الإطالة المؤلمة', 'Painful stretching'),
   K('torque', 'body', 'العزم وذراع العزم', 'Torque and moment arm', 'رفرفة جانبية', 'كلما ابتعد الثقل عن المفصل زاد العزم عليه.', '', 'The farther the load from the joint, the greater the torque.', 'الميل للخلف أثناء السحب', 'Leaning back while pulling', 'السحب بالذراع دون لوح الكتف', 'Pulling with the arm only'),
   K('balance', 'body', 'التوازن', 'Balance', 'توازن', 'يثبت الجسم حين يبقى مركز ثقله فوق قاعدة ارتكازه.', '', 'You are stable when your centre of mass stays over the base.', 'تثبيت النظر على الأرض', 'Staring at the floor', 'قفل الركبة المرتكزة', 'Locking the standing knee'),
   K('valgus', 'body', 'انحراف الركبة للداخل (Valgus)', 'Knee valgus', 'سكوات', 'ميل الركبة للداخل أثناء النزول أو الهبوط.', '', 'The knee falling inward on the way down or on landing.', 'ترك الركبة تميل للداخل', 'Letting the knee cave', 'ضعف التحكم في الورك', 'Weak hip control'),
@@ -59,7 +59,7 @@ export function bioCards(o) {
     html: '<div class="bc-card"><h2>' + esc(L('ميكانيكا الحركة', 'Movement mechanics')) + '</h2><p class="bc-cat">' + esc(o.female ? L('اضغطي على كارت لتقرئيه.', 'Tap a card to read it.') : L('اضغط على كارت لتقرأه.', 'Tap a card to read it.')) + '</p>' +
       '<div class="bc-chips">' + CATS.map(function (c) { return '<button type="button" class="' + (c[0] === cur ? 'on' : '') + '" data-bc-cat="' + c[0] + '">' + esc(L(c[1], c[2])) + '</button>'; }).join('') + '</div>' +
       '<div class="bc-grid">' + BIO_CARDS.filter(function (c) { return c.cat === cur; }).map(function (c) {
-        return '<button type="button" data-bc="' + c.id + '">' + pic('bio-g-' + c.id) + '<span>' + esc(L(c.id === 'valgus' ? 'انحراف الركبة للداخل' : c.id === 'chain' ? 'السلسلة الحركية' : c.id === 'core' ? 'الكور' : c.id === 'scapula' ? 'السكابولا' : c.ar, c.en)) + '</span></button>';
+        return '<button type="button" data-bc="' + c.id + '">' + pic('bio-g-' + c.id) + '<span>' + esc(L(c.id === 'valgus' ? 'انحراف الركبة للداخل' : c.id === 'chain' ? 'السلسلة الحركية' : c.id === 'core' ? 'الكور' : c.ar, c.en)) + '</span></button>';
       }).join('') + '</div></div>'
   };
 }

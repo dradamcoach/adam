@@ -66,7 +66,7 @@ export function createRehab(c) {
   function list(body) {
     const items = filtered();
     const parts = new Set(ALL.map((p) => p.bodyPart)).size;
-    const sub = UI.filter ? (UI.filterName || L((AREA[UI.filter] || AREA.other)[0], (AREA[UI.filter] || AREA.other)[1])) + ' · ' + items.length + L(' برنامج', ' programmes') : L(ALL.length + ' برنامجًا في ' + parts + ' مناطق.', ALL.length + ' programmes in ' + parts + ' areas.');
+    const sub = UI.filter ? (UI.filterName || L((AREA[UI.filter] || AREA.other)[0], (AREA[UI.filter] || AREA.other)[1])) + ' · ' + (items.length === 1 ? L('برنامج واحد', '1 programme') : items.length === 2 ? L('برنامجان', '2 programmes') : items.length + L(items.length <= 10 ? ' برامج' : ' برنامجًا', ' programmes')) : L(ALL.length + ' برنامجًا في ' + parts + ' مناطق.', ALL.length + ' programmes in ' + parts + ' areas.');
     if (!items.some((p) => p.id === UI.sel)) UI.sel = items.length ? items[0].id : '';
     let h = head(L('برامج تأهيل جاهزة', 'Ready rehab programmes'), sub) +
       '<div class="ap-rstrip">' + ['wrist', 'elbow', 'ankle', 'shoulder', 'lower_back', 'knee'].slice().reverse().map((a) => '<button type="button" data-rf="' + a + '" class="' + (UI.filter === a ? 'on' : '') + '"><img src="' + (a === 'wrist' ? 'assets/c/rp-a-wrist.webp' : 'media-rehab/area-' + AREA_PIC[a] + '.jpg') + '" alt=""><span>' + esc(a === 'lower_back' ? L('الظهر', 'Back') : L(AREA[a][0], AREA[a][1])) + '</span></button>').join('') + '</div>' +

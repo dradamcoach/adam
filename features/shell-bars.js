@@ -545,7 +545,8 @@ export function syncAppbar(screen, isOwnProgress) {
   /* مساحة الشريط معروفة للعناصر العائمة (FAB، شريط التمرين المصغّر) عشان مفيش حاجة تغطيه */
   requestAnimationFrame(function () {
     const h = bar.getBoundingClientRect().height;
-    if (h) document.body.style.setProperty('--appbar-space', Math.round(h + 12) + 'px');
+    /* على الكمبيوتر الشريط عمود جانبي فلا يحجز مساحة أسفل الصفحة */
+    if (h) document.body.style.setProperty('--appbar-space', h > window.innerHeight / 2 ? '0px' : Math.round(h + 12) + 'px');
   });
 }
 
@@ -694,8 +695,11 @@ function renderHomeSummary() {
       done >= sets ? 'done' : (done > 0 ? 'fire' : 'train')
     );
     dressTrainCard(trainCard, day);
+    const cta = trainCard.querySelector('.home-card-cta');
+    if (cta && done > 0 && done < sets) cta.textContent = t('resume_session_btn');
     nums.frac = Math.min(1, done / sets);
     nums.min = dayMinutes(day) ? Math.round(dayMinutes(day) * nums.frac) : null;
+    nums.minGoal = dayMinutes(day) || 0;
     getHomeCards().appendChild(trainCard);
   } else {
     getHomeCards().appendChild(homeCard(
@@ -709,6 +713,8 @@ function renderHomeSummary() {
     // eatenTotals بتاخد يوم البرنامج (اللي فيه الوجبات)، مش يوم السجل
     const planDay = getClientNutrition() && getClientNutrition().week && getClientNutrition().week[todayIndex];
     nums.kcal = Math.round(eatenTotals(planDay).kcal);
+    const tg = getClientNutrition() && getClientNutrition().targets;
+    nums.kcalGoal = Math.round((tg && tg.kcal) || 0);
   }
   if (window.__adamHome && window.__adamHome.render) window.__adamHome.render();
 
@@ -816,7 +822,7 @@ function openShortcut() {
   setTimeout(function () {
     if (go === 'training' || go === 'nutrition') goClientMode(go);
     else if (go === 'labs' && window.adamOpenLabs) window.adamOpenLabs();
-    else if (go === 'office') import('../adam-plus.js?v=79').then(function (m) { m.open('office'); }).catch(function () {});
+    else if (go === 'office') import('../adam-plus.js?v=80').then(function (m) { m.open('office'); }).catch(function () {});
   }, 600);
 }
 

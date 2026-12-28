@@ -753,3 +753,9 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #ap-body .pg-tabs .abd-chips{gap:6px;flex-wrap:nowrap}
 #ap-body .pg-tabs .abd-chips button{flex:1 1 auto;padding-inline:6px;font-size:13px;white-space:nowrap}
 #adam-plus #pg-go:disabled{opacity:.4}
+
+#adam-v2 .av2-rg .u { font-size: 11px; color: #8b9496; font-weight: 600; line-height: 1.4; }
+
+/* البطاقة المنفردة في آخر صف تتوسط */
+.bc-grid > button:last-child:nth-child(3n+1) { grid-column: 2; }
+.ap-tile .ap-tsub { display: block; font-size: 11px; color: #8b9496; font-weight: 600; margin-top: 2px; }

@@ -57,7 +57,7 @@ export function renderClientDash(d) {
     const idx = (d.todayIndex + k) % 7;
     const day = d.week && d.week[idx];
     const b = el('button', k === 0 ? 'on' : (day && day.rest ? 'rest' : '')); b.type = 'button';
-    b.append(el('span', '', k === 0 ? d.t('cd_today') : names[idx]), el('i'));
+    b.append(el('span', '', k === 0 ? d.t('cd_today') : (document.documentElement.lang === 'en' ? String(names[idx]).slice(0, 3) : names[idx])), el('i'));
     b.addEventListener('click', function () { d.openDay(idx); });
     days.appendChild(b);
   }

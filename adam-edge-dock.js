@@ -144,7 +144,7 @@
     }
     const appbar = document.getElementById('client-appbar');
     const ab = appbar && !appbar.classList.contains('hidden') && appbar.getBoundingClientRect();
-    document.body.style.setProperty('--appbar-space', Math.ceil(ab && ab.height > 0 ? Math.max(0, window.innerHeight - ab.top) : 0) + 'px');
+    document.body.style.setProperty('--appbar-space', Math.ceil(ab && ab.height > 0 && ab.height < window.innerHeight / 2 ? Math.max(0, window.innerHeight - ab.top) : 0) + 'px');
   }
   function refresh() { if (!pending) pending = requestAnimationFrame(layout); }
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(refresh) : null;
