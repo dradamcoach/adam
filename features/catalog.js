@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCatalog() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { SPORTS } from '../sports.js';
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
 import { normaliseName } from './shapes.js?v=1';
 import { CATEGORY_ICON_PATHS } from './art.js?v=4';
 

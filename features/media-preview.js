@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindMediaPreview() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
 
 let EXERCISE_LIBRARY, IMAGE_BASE, MAX_SOURCE_BYTES, EXERCISE_IMAGE_MAX_SIDE, t, DELETE_ICON_SVG, exerciseLibName, exerciseHasAnatomyDetail, setsSummaryText, findLibraryImage, compressImage, localiseReps, exMediaUpgrade, tr, exerciseText, readLang, getLightbox, getLightboxTitle, getLightboxImages, getEX_TAG_ICON_REST, getEX_TAG_ICON_LOAD, getEX_TAG_ICON_TEMPO, getLibraryData, getUnifiedById;
 

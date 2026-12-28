@@ -1,10 +1,11 @@
+import { renderLoops } from './workout-music.js?v=1';
 import { mountMiniCircle } from './mini-circle.js?v=1';
 /*
  * أدوات وضع التمرين والملخص اليومي واقتراح الأكل.
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindWorkoutTools() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { openZones, openMap, installWatch } from './watch-screens.js?v=38';
+import { openZones, openMap, installWatch } from './watch-screens.js?v=39';
 import { doc, getDocFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=1';
@@ -282,6 +283,7 @@ function fxMusicLink() {
 }
 
 function fxRenderMusic() {
+  renderLoops(document.getElementById('fx-music'), t);
   const frame = document.getElementById('fx-frame');
   const open = document.getElementById('fx-open');
   const input = document.getElementById('fx-link');

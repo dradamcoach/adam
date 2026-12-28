@@ -60,6 +60,15 @@ function pickVoice() {
 
 function restBeep() {
   try {
+    const a = new Audio('assets/sounds/done.mp3');
+    const p = a.play();
+    if (p && p.catch) p.catch(toneBeep);
+    return;
+  } catch (e) { toneBeep(); }
+}
+
+function toneBeep() {
+  try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     const ctx = new Ctx();

@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { HEALTH_CONDITIONS, PREGNANCY } from '../health-conditions.js?v=4';
 import { EXERCISE_LEVELS } from '../library/exercise-levels.js';
 import { MODALITY_VALUES_EN } from '../library/modalities-en.js';
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
 import { fushaAlt } from '../library/ar-fusha.js';
 import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=2';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, makeExercise, normaliseName, blankHealth } from './shapes.js?v=1';

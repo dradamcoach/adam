@@ -795,3 +795,11 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .fx-musicbar > span:nth-child(2) { flex: 1; min-width: 0; } .fx-musicbar b, .fx-musicbar small { display: block; } .fx-musicbar small { font-size: 11px; color: #8b9496; }
 .fx-musicbar img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
 .fx-mb-play { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #d9fe4e; color: #06080a; font-size: 13px; }
+
+/* موسيقى ADAM في لوحة الأغاني */
+#fx-loops { display: grid; gap: 8px; margin-bottom: 10px; }
+.fx-loops-t { color: #d9fe4e; font-size: .9rem; }
+.fx-loop-row { display: grid; grid-template-columns: minmax(64px, 1fr) repeat(3, 1fr); gap: 6px; align-items: center; }
+.fx-loop-row span { color: #8b9496; font-size: .85rem; }
+.fx-loop { min-height: 40px; border: 1px solid #202527; border-radius: 12px; background: #0f1213; color: #fff; font: inherit; cursor: pointer; }
+.fx-loop[aria-pressed="true"] { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; font-weight: 700; }

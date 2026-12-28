@@ -3,11 +3,12 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindClientHome() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { stopLoop } from './workout-music.js?v=1';
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { MEDIA_EXTRA } from '../library/media-extra.js';
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=2';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
 import { dateStamp, todayStamp, SECTION_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, emptyWeek, normalizeWeek, dayCount } from './shapes.js?v=1';
 import { BW_MUSCLES, BW_SPORTS, BW_TOOLS } from './lists.js?v=4';
 
@@ -1302,6 +1303,7 @@ export function syncFocusToList(exKey, isDone) {
 }
 
 export function closeFocus() {
+  stopLoop();
   fxStopAll();
   fxHideMini();
   stopRestTimer();
