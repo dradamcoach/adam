@@ -1045,6 +1045,7 @@ export function planSheetOpen(title) {
   document.getElementById('plan-sheet-title').textContent = title;
   const body = document.getElementById('plan-sheet-body');
   body.innerHTML = '';
+  body.classList.remove('dir-form');
   planSheet.classList.remove('hidden');
   document.body.classList.add('focus-open');
   return body;

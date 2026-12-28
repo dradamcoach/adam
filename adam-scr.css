@@ -645,3 +645,11 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .sl-pick .sl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
 .sl-pick .sl-chips button { width: auto; margin: 0; min-height: 34px; padding: 4px 12px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; font: inherit; font-size: 13px; box-shadow: none; }
 .sl-pick .sl-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; font-weight: 700; }
+
+.dir-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+.dir-form > * { grid-column: 1 / -1; min-width: 0; }
+.dir-form > label.plan-field:not(:has(textarea)) { grid-column: auto; margin: 0; background: #0f1213; border: 1px solid #202527; border-radius: 13px; padding: 8px 10px; font-size: 12px; color: #8b9496; }
+.dir-form > label.plan-field input, .dir-form > label.plan-field select { margin: 4px 0 0; width: 100%; }
+.dir-form .dir-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dir-form .dir-chips button { width: auto; margin: 0; min-height: 34px; padding: 4px 14px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; font: inherit; box-shadow: none; }
+.dir-form .dir-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; font-weight: 700; }

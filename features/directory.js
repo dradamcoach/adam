@@ -77,7 +77,19 @@ export async function openDirectoryRequest() {
   /* حسابات المتخصصين: مدرب أو أخصائي أو عيادة فقط؛ الجيم والنادي والمتجر لها لوحة الشركات */
   const dirKinds = isFullAdminAccount() ? DIR_KINDS : DIR_KINDS.filter(function (k) { return ['coach', 'specialist', 'clinic'].indexOf(k[0]) !== -1; });
   if (!dirKinds.some(function (k) { return k[0] === f.kind; })) f.kind = dirKinds[0][0];
-  field(ar ? 'نوع الصفحة' : 'Listing type', sel(dirKinds, 'kind'));
+  body.classList.add('dir-form');
+  const kindRow = planEl('div', 'dir-chips');
+  const paintKinds = function () {
+    kindRow.textContent = '';
+    dirKinds.forEach(function (k) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = ar ? k[1] : k[2];
+      b.className = f.kind === k[0] ? 'on' : ''; b.setAttribute('aria-pressed', f.kind === k[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { f.kind = k[0]; paintKinds(); });
+      kindRow.appendChild(b);
+    });
+  };
+  paintKinds();
+  body.appendChild(kindRow);
   field(ar ? 'الطلب' : 'Request', sel([['add', 'إضافة صفحة جديدة', 'Add a new listing'], ['update', 'تعديل صفحتي المنشورة', 'Update my listing'], ['remove', 'إزالة صفحتي من الدليل', 'Remove my listing']], 'action'));
   field(ar ? 'الاسم (عربي)' : 'Name (Arabic)', txt('nameAr'));
   field(ar ? 'الاسم (إنجليزي)' : 'Name (English)', txt('nameEn'));
