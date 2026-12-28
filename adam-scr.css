@@ -725,3 +725,31 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #welcome-c .wc-page[data-wc="2"] .wc-hero img { transform: translateY(34px); }
 /* قبل دخول التطبيق لا يظهر أفاتار المدرب والمتدرب في رأس شاشات الحساب */
 .obc-auth .wc-av, #signup-screen .wc-av, #login-screen .wc-av, #verify-screen .wc-av { display: none !important; }
+.pg-progress{border:1px solid #202527;background:#0f1213;border-radius:18px;padding:14px 16px;margin:12px 0}
+.pg-progress div{display:flex;justify-content:space-between;align-items:center}
+.pg-progress span{color:#aab2b5;font-size:13px}
+.pg-progress p{display:flex;gap:5px;margin:12px 0 0}
+.pg-progress p i{flex:1;height:6px;border-radius:99px;background:#202527}
+.pg-progress p i.on{background:#d9fe4e}
+.pg-line{list-style:none;margin:0;padding:0}
+.pg-line li{position:relative}
+.pg-line li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:0;width:2px;background:#202527}
+.pg-line li.done::before,.pg-line li.now::before{background:#5d6e24}
+#adam-plus .pg-line button{display:flex;align-items:flex-start;gap:12px;width:100%;margin:0;padding:0 0 18px;background:none;border:0;box-shadow:none;color:#f3f5f4;text-align:start;font-family:inherit}
+.pg-line i{flex:none;position:relative;width:36px;height:36px;border-radius:50%;border:2px solid #2b3134;background:#06080a;color:#8b9496;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pg-line .done i,.pg-line .now i{background:#d9fe4e;border-color:#d9fe4e;color:#06080a}
+.pg-line span{flex:1;min-width:0;padding-top:4px}
+.pg-line b{display:block;font-size:14.5px;line-height:1.6}
+.pg-line small{display:block;color:#aab2b5;font-size:13px}
+.pg-line img{flex:none;width:75px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #202527}
+.pg-line .now img{border-color:#d9fe4e}
+.pg-safe{border:1px solid #5d6e24;background:#14180c;border-radius:14px;padding:10px 14px;margin:12px 0}
+.pg-safe b{display:block;color:#d9fe4e;font-size:13px}
+.pg-safe p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.pg-safe small{display:block;color:#aab2b5;font-size:12px;margin-top:4px}
+.pg-banner{border-radius:18px;overflow:hidden;border:1px solid #202527;margin:10px 0}
+.pg-banner img{display:block;width:100%;height:auto}
+.pg-or{text-align:center;color:#aab2b5;font-size:13px;margin:6px 0}
+#ap-body .pg-tabs .abd-chips{gap:6px;flex-wrap:nowrap}
+#ap-body .pg-tabs .abd-chips button{flex:1 1 auto;padding-inline:6px;font-size:13px;white-space:nowrap}
+#adam-plus #pg-go:disabled{opacity:.4}
