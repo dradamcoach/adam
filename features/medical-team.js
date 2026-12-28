@@ -6,12 +6,13 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
+import { STR as INJ_STR } from '../injury-map/injury-map-data.js?v=1';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS } from '../providers.js';
 
-let servicesEl, driveFilesBox, loadTeamView, slotWhenText, mapLinkEl, setDoc, updateDoc, MED_LIBRARY_SEED, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, ensureRegionLabels, bodyPartName, coachScreen, clientScreen, providerHomeScreen, providerHomeMessage, providerBioText, teamList, teamMessage, teamBackBtn, teamViewScreen, providerSpecialties, specialtiesHaveFlag, guardLibrary, setSpecialtyLabel, renderSpecialtyChips, problemText, showScreen, paintTrialBannerFor, addFig, addShot, compressImage, iconSvg, sqLeadAndStaff, loadClient, classInfoRow, ratingStatsFor, starsDisplayMarkup, openTeamEditor, resetInjuryForm, openInjuryScreen, injuryMapBack, openCalculators, teamEmailsOf, notify, notifyNewTeamMembers, tr, providerWorkEl, providerDistanceKm, kmText, injuryStaffFor, fetchStaffInjuryReports, teamListOf, readLang, getCalcReturnScreen, getMedLibraryScreen, getMedLibraryList, getMedLibraryMessage, getMedLibraryChips, getMedAuthorBox, getMedCategoryPick, getMedTitle, getMedBody, getMedImageInput, getMedImageLabel, getMedImageBox, getMedImagePreview, getMedRedFlagsList, getBookingsList, getBookingsMessage, getInjuryScreen, getInjuryPartsChips, getInjuryDesc, getInjuryMessage, getInjuryHistoryList, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, readCurrentProviderData, getOnboardingEmail, getSelectedTeam, getSelectedInjuryParts, getInjuryScanImage, getClientsMessage, getLightbox, getLightboxTitle, getLightboxImages, readCurrentClient, getTabInjuriesBadge, getCoachInjuriesList, getCoachInjuriesMessage, readClientEmail, getClientRecord, readClientName, getTeamProviders, getTeamEditEmail, getTeamEditMode, getInjurySquadCtx, getCalcMessage, getBmrActivitySelect, getMacroGoalSelect, getMACRO_GOALS, getTeamBeforeEdit, getTeamNear, getInjuryFilesPicker;
+let servicesEl, driveFilesBox, loadTeamView, slotWhenText, mapLinkEl, setDoc, updateDoc, MED_LIBRARY_SEED, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, ensureRegionLabels, bodyPartName, coachScreen, clientScreen, providerHomeScreen, providerHomeMessage, providerBioText, teamList, teamMessage, teamBackBtn, teamViewScreen, providerSpecialties, specialtiesHaveFlag, guardLibrary, setSpecialtyLabel, renderSpecialtyChips, problemText, showScreen, paintTrialBannerFor, addFig, addShot, compressImage, iconSvg, sqLeadAndStaff, loadClient, classInfoRow, ratingStatsFor, starsDisplayMarkup, openTeamEditor, resetInjuryForm, openInjuryScreen, injuryMapBack, openCalculators, teamEmailsOf, notify, notifyNewTeamMembers, tr, providerWorkEl, providerDistanceKm, kmText, injuryStaffFor, fetchStaffInjuryReports, teamListOf, readLang, getCalcReturnScreen, getMedLibraryScreen, getMedLibraryList, getMedLibraryMessage, getMedLibraryChips, getMedAuthorBox, getMedCategoryPick, getMedTitle, getMedBody, getMedImageInput, getMedImageLabel, getMedImageBox, getMedImagePreview, getMedRedFlagsList, getBookingsList, getBookingsMessage, getInjuryScreen, getInjuryPartsChips, getInjuryDesc, getInjuryMessage, getInjuryHistoryList, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, readCurrentProviderData, getOnboardingEmail, getSelectedTeam, getSelectedInjuryParts, getInjuryScanImage, getClientsMessage, getLightbox, getLightboxTitle, getLightboxImages, readCurrentClient, getTabInjuriesBadge, getCoachInjuriesList, getCoachInjuriesMessage, readClientEmail, getClientRecord, readClientName, getTeamProviders, getTeamEditEmail, getTeamEditMode, getInjurySquadCtx, getCalcMessage, getBmrActivitySelect, getMacroGoalSelect, getMACRO_GOALS, getTeamBeforeEdit, getTeamNear, getInjuryFilesPicker, openChatThread;
 
 export function bindMedicalTeam(deps) {
-  ({ servicesEl, driveFilesBox, loadTeamView, slotWhenText, mapLinkEl, setDoc, updateDoc, MED_LIBRARY_SEED, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, ensureRegionLabels, bodyPartName, coachScreen, clientScreen, providerHomeScreen, providerHomeMessage, providerBioText, teamList, teamMessage, teamBackBtn, teamViewScreen, providerSpecialties, specialtiesHaveFlag, guardLibrary, setSpecialtyLabel, renderSpecialtyChips, problemText, showScreen, paintTrialBannerFor, addFig, addShot, compressImage, iconSvg, sqLeadAndStaff, loadClient, classInfoRow, ratingStatsFor, starsDisplayMarkup, openTeamEditor, resetInjuryForm, openInjuryScreen, injuryMapBack, openCalculators, teamEmailsOf, notify, notifyNewTeamMembers, tr, providerWorkEl, providerDistanceKm, kmText, injuryStaffFor, fetchStaffInjuryReports, teamListOf, readLang, getCalcReturnScreen, getMedLibraryScreen, getMedLibraryList, getMedLibraryMessage, getMedLibraryChips, getMedAuthorBox, getMedCategoryPick, getMedTitle, getMedBody, getMedImageInput, getMedImageLabel, getMedImageBox, getMedImagePreview, getMedRedFlagsList, getBookingsList, getBookingsMessage, getInjuryScreen, getInjuryPartsChips, getInjuryDesc, getInjuryMessage, getInjuryHistoryList, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, readCurrentProviderData, getOnboardingEmail, getSelectedTeam, getSelectedInjuryParts, getInjuryScanImage, getClientsMessage, getLightbox, getLightboxTitle, getLightboxImages, readCurrentClient, getTabInjuriesBadge, getCoachInjuriesList, getCoachInjuriesMessage, readClientEmail, getClientRecord, readClientName, getTeamProviders, getTeamEditEmail, getTeamEditMode, getInjurySquadCtx, getCalcMessage, getBmrActivitySelect, getMacroGoalSelect, getMACRO_GOALS, getTeamBeforeEdit, getTeamNear, getInjuryFilesPicker } = deps);
+  ({ servicesEl, driveFilesBox, loadTeamView, slotWhenText, mapLinkEl, setDoc, updateDoc, MED_LIBRARY_SEED, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, ensureRegionLabels, bodyPartName, coachScreen, clientScreen, providerHomeScreen, providerHomeMessage, providerBioText, teamList, teamMessage, teamBackBtn, teamViewScreen, providerSpecialties, specialtiesHaveFlag, guardLibrary, setSpecialtyLabel, renderSpecialtyChips, problemText, showScreen, paintTrialBannerFor, addFig, addShot, compressImage, iconSvg, sqLeadAndStaff, loadClient, classInfoRow, ratingStatsFor, starsDisplayMarkup, openTeamEditor, resetInjuryForm, openInjuryScreen, injuryMapBack, openCalculators, teamEmailsOf, notify, notifyNewTeamMembers, tr, providerWorkEl, providerDistanceKm, kmText, injuryStaffFor, fetchStaffInjuryReports, teamListOf, readLang, getCalcReturnScreen, getMedLibraryScreen, getMedLibraryList, getMedLibraryMessage, getMedLibraryChips, getMedAuthorBox, getMedCategoryPick, getMedTitle, getMedBody, getMedImageInput, getMedImageLabel, getMedImageBox, getMedImagePreview, getMedRedFlagsList, getBookingsList, getBookingsMessage, getInjuryScreen, getInjuryPartsChips, getInjuryDesc, getInjuryMessage, getInjuryHistoryList, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderSpecialties, readCurrentProviderData, getOnboardingEmail, getSelectedTeam, getSelectedInjuryParts, getInjuryScanImage, getClientsMessage, getLightbox, getLightboxTitle, getLightboxImages, readCurrentClient, getTabInjuriesBadge, getCoachInjuriesList, getCoachInjuriesMessage, readClientEmail, getClientRecord, readClientName, getTeamProviders, getTeamEditEmail, getTeamEditMode, getInjurySquadCtx, getCalcMessage, getBmrActivitySelect, getMacroGoalSelect, getMACRO_GOALS, getTeamBeforeEdit, getTeamNear, getInjuryFilesPicker, openChatThread } = deps);
 }
 
 /* ============================ المكتبة الطبية ============================ */
@@ -1333,6 +1334,69 @@ function injuryStatusOptionsMarkup(currentStatus) {
   }).join('');
 }
 
+/* 310: بلاغ الإصابة كما يراه المتخصص — الصورة والمكان والشدة، ثم الرد أو الاتصال */
+function injuryReportView(report, phone) {
+  const lang = readLang() === 'en' ? 'en' : 'ar';
+  const L = function (ar, en) { return lang === 'en' ? en : ar; };
+  const S = INJ_STR[lang] || INJ_STR.ar;
+  const make = function (tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const map = report.injuryMap || {};
+  const a = map.answers || {};
+  const place = (map.placeLabel && map.placeLabel[lang]) || (report.bodyParts || []).map(bodyPartName).join(L('، ', ', '));
+  const who = String(report.clientName || '').trim().split(/\s+/)[0] || L('العميل', 'client');
+  const box = make('div', 'ir');
+  const isNew = (report.status || 'requested') === 'requested';
+  box.appendChild(make('h3', 'ir-title', isNew ? L('بلاغ إصابة جديد', 'New injury report') : L('بلاغ إصابة', 'Injury report')));
+  let when = '';
+  try { when = new Date(report.createdAt).toLocaleString(lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); } catch (e) { when = ''; }
+  box.appendChild(make('p', 'ir-sub', L('من ' + (report.clientName || who), 'From ' + (report.clientName || who)) + (when ? ' · ' + when : '')));
+
+  const knee = /knee/i.test([map.place].concat(map.regions || [], report.bodyParts || []).join(' '));
+  const hero = make('div', 'ir-hero');
+  const img = make('img'); img.alt = ''; img.src = knee ? 'assets/c/hero-knee.webp' : 'assets/c/train-rehab.webp';
+  const line = [];
+  if (typeof a.pain === 'number') line.push(L('ألم ' + a.pain + ' من 10', 'Pain ' + a.pain + '/10'));
+  if (a.onset) line.push(S['onset_' + a.onset] || '');
+  hero.append(img, make('b', '', place), make('small', '', line.filter(Boolean).join(' · ')));
+  box.appendChild(hero);
+
+  const days = Math.max(0, Math.floor((Date.now() - Date.parse(report.createdAt || '')) / 864e5)) || 0;
+  const flags = Array.isArray(a.flags) ? a.flags : [];
+  if (report.injuryMap) {
+    const boxes = make('div', 'ir-boxes');
+    [[typeof a.pain === 'number' ? a.pain + '/10' : '—', L('شدة الألم', 'Pain'), 'hot'], [String(days), L('أيام منذ البلاغ', 'Days since report')], [String(flags.length), L('علامات مصاحبة', 'Other signs')]].forEach(function (x) {
+      const b = make('div', 'ir-box' + (x[2] ? ' ' + x[2] : ''));
+      b.append(make('b', '', x[0]), make('small', '', x[1]));
+      boxes.appendChild(b);
+    });
+    box.appendChild(boxes);
+  }
+
+  const row = function (title, text) {
+    if (!text) return;
+    const r = make('div', 'ir-row');
+    r.append(make('b', '', title), make('small', '', text));
+    box.appendChild(r);
+  };
+  const happened = [a.mechanism ? S['mech_' + a.mechanism] : '', report.injuryMap ? map.note : report.description].filter(Boolean).join(L('، ', ', '));
+  row(L('ما حدث', 'What happened'), happened);
+  row(L('علامات ذكرها', 'Reported signs'), flags.map(function (f) { return S[f] || ''; }).filter(Boolean).join(L('، ', ', ')));
+
+  const acts = make('div', 'ir-acts');
+  const reply = make('button', 'ir-btn ir-reply', L('رد على ' + who, 'Reply to ' + who));
+  reply.type = 'button';
+  reply.addEventListener('click', function () { openChatThread(report.clientEmail, coachScreen, report.clientName); });
+  acts.appendChild(reply);
+  const tel = String(phone || '').replace(/[^\d+]/g, '');
+  if (tel) {
+    const call = make('a', 'ir-btn ir-call', L('اتصل', 'Call'));
+    call.href = 'tel:' + tel;
+    acts.appendChild(call);
+  }
+  box.appendChild(acts);
+  return box;
+}
+
 export async function loadCoachInjuryReports() {
   if (!readCurrentClient()) return;
   getCoachInjuriesList().innerHTML = '';
@@ -1346,32 +1410,16 @@ export async function loadCoachInjuryReports() {
       return;
     }
 
+    let phone = '';
+    try { const c = await getDoc(doc(db, 'clients', readCurrentClient())); phone = c.exists() ? (c.data() || {}).phone || '' : ''; } catch (e) { phone = ''; }
+    getCoachInjuriesList().innerHTML = '';
+
     reports.forEach(function (report) {
       const item = document.createElement('li');
       item.className = 'injury-report-card status-' + (report.status || 'requested');
 
-      const parts = document.createElement('div');
-      parts.className = 'client-name';
-      parts.textContent = (report.bodyParts || []).map(bodyPartName).join(readLang() === 'ar' ? '، ' : ', ');
-      item.appendChild(parts);
-
-      if (report.createdAt) {
-        const when = document.createElement('div');
-        when.className = 'ex-meta';
-        try {
-          when.textContent = t('reported_on') + ' ' + new Date(report.createdAt).toLocaleDateString(readLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB');
-        } catch (error) {
-          when.textContent = '';
-        }
-        item.appendChild(when);
-      }
-
-      if (report.description) {
-        const desc = document.createElement('div');
-        desc.className = 'client-email';
-        desc.textContent = report.description;
-        item.appendChild(desc);
-      }
+      const parts = { textContent: (report.injuryMap && report.injuryMap.placeLabel && report.injuryMap.placeLabel[readLang() === 'en' ? 'en' : 'ar']) || (report.bodyParts || []).map(bodyPartName).join(readLang() === 'ar' ? '، ' : ', ') };
+      item.appendChild(injuryReportView(report, phone));
 
       if (report.scan) {
         const scanBtn = document.createElement('button');

@@ -945,3 +945,28 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .fr-rank .fr-title, .fr-rank .tt-sub, .fr-rank .sv-h { text-align: start; }
 .fr-rank .tt-row span:not(.fr-av) { flex: 1 1 auto; text-align: start; }
 .fr-rank .tt-row .glyph, .fr-rank .tt-row em svg, .fr-rank .tt-row em img { width: 16px; height: 16px; }
+
+/* ---------- بلاغ الإصابة للمتخصص (310) ---------- */
+#coach-injuries-list { list-style: none; padding: 0; }
+.ir-title { margin: 0; font-size: 22px; }
+.ir-sub { margin: 4px 0 10px; color: #8b9496; font-size: 13px; }
+.ir-hero { position: relative; border-radius: 18px; overflow: hidden; }
+.ir-hero img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
+.ir-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,8,10,0) 45%, rgba(6,8,10,.95)); }
+.ir-hero b, .ir-hero small { position: absolute; inset-inline-start: 14px; z-index: 1; color: #fff; }
+.ir-hero b { bottom: 24px; font-size: 20px; }
+.ir-hero small { bottom: 8px; font-size: 12px; }
+.ir-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.ir-box { border: 1px solid #202527; border-radius: 14px; background: #0f1213; padding: 10px 6px; text-align: center; }
+.ir-box b { display: block; font-size: 20px; }
+.ir-box.hot b { color: #d9fe4e; }
+.ir-box small { color: #8b9496; font-size: 12px; line-height: 1.4; display: block; }
+.ir-row { margin-top: 8px; border: 1px solid #202527; border-radius: 14px; background: #0f1213; padding: 10px 12px; }
+.ir-row b { display: block; font-size: 15px; }
+.ir-row small { color: #8b9496; font-size: 13px; }
+.ir-acts { display: flex; gap: 8px; margin-top: 12px; }
+.ir-acts .ir-btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 16px; border: 1px solid #202527; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: none; }
+.ir-acts .ir-reply { flex: 2; background: #d9fe4e; color: #0b0d0e; border-color: #d9fe4e; }
+.injury-report-card:has(.ir) { display: block; }
+.injury-report-card .ir + * { margin-top: 10px; }
+.injury-report-card:has(.ir) .row select { width: 100%; }
