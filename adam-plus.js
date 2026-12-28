@@ -16,7 +16,7 @@ import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
-import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=2';
+import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=3';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
@@ -227,8 +227,8 @@ function draw() {
   const fn = { music: viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab }[curTab];
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
-  if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide'));
-  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search' || curTab === 'preg') && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
+  if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide, .exs-title'));
+  if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search' || (curTab === 'preg' && !sub.pgx)) && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
 }
 function viewPregTab(body) {

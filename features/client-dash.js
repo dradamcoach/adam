@@ -4,7 +4,7 @@
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { pregAllowed, pregnantNow } from './pregnancy.js?v=2';
+import { pregAllowed, pregnantNow } from './pregnancy.js?v=3';
 
 let noteKey = '', note = null;
 
