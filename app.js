@@ -73,6 +73,7 @@ import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } fr
 import { initExploreReal } from './features/explore-real.js?v=2';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=2';
 import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=3';
+import { initSquadScore, renderSquadScore } from './features/squad-score.js?v=1';
 import { initSquadGroups, sqL, sqGroups, sqPlanViewers, sqCanSeeProgram, renderSquadGroups, renderSquadSeason } from './features/squad-groups.js?v=2';
 import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=6';
 import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex } from './features/plan-print.js?v=3';
@@ -3054,7 +3055,7 @@ function renderSquad() {
   const tabs = document.getElementById('sq-tabs');
   tabs.innerHTML = '';
   const role = sqRole(sq);
-  const list = role === 'player' ? ['today', 'groups', 'tests', 'me'] : (role === 'lead' ? ['today', 'season', 'players', 'attendance', 'groups', 'tests', 'reports', 'talk', 'staff'] : ['today', 'season', 'players', 'attendance', 'groups', 'tests', 'reports', 'talk']);
+  const list = role === 'player' ? ['today', 'score', 'groups', 'tests', 'me'] : (role === 'lead' ? ['today', 'season', 'players', 'attendance', 'score', 'groups', 'tests', 'reports', 'talk', 'staff'] : ['today', 'season', 'players', 'attendance', 'score', 'groups', 'tests', 'reports', 'talk']);
   /* تبويبات إضافية من squad-pro.js (المباريات والأحمال والجاهزية) بعد تبويب الموسم */
   if (window.adamSquadPro) {
     const extra = window.adamSquadPro.tabs(role) || [];
@@ -3068,7 +3069,7 @@ function renderSquad() {
     b.type = 'button';
     b.className = 'sq-tab' + (squadTab === key ? ' on' : '');
     b.setAttribute('data-tab', key);
-    b.textContent = (window.adamSquadPro && window.adamSquadPro.has(key)) ? window.adamSquadPro.label(key) : t('sq_tab_' + key);
+    b.textContent = (window.adamSquadPro && window.adamSquadPro.has(key)) ? window.adamSquadPro.label(key) : (key === 'score' ? sqL('النقاط', 'Score') : t('sq_tab_' + key));
     if (key === 'talk' && pendingN) {
       const badge = document.createElement('span');
       badge.className = 'sq-badge';
@@ -3084,6 +3085,7 @@ function renderSquad() {
   else if (squadTab === 'season') renderSquadSeasonEditor(pane);
   else if (squadTab === 'players') renderSquadPlayers(pane);
   else if (squadTab === 'groups') renderSquadGroups(pane);
+  else if (squadTab === 'score') renderSquadScore(pane);
   else if (squadTab === 'attendance') renderSquadAttendance(pane);
   else if (squadTab === 'reports') renderSquadReports(pane);
   else if (squadTab === 'tests') renderSquadTests(pane);
@@ -3463,6 +3465,7 @@ function renderSquadTests(pane) {
 }
 
 /* مجموعات الفريق ومنافساتها ومن يرى البرنامج — في features/squad-groups.js */
+initSquadScore({ setDoc, db, problemText, sqIsLead, sqIsCoach, sqMe, sqTestName, renderSquad, getLang: function () { return lang; }, getSquadCurrent: function () { return squadCurrent; }, getSquadLogs: function () { return squadLogs; } });
 initSquadGroups({ setDoc, db, t, fill, problemText, sqIsCoach, sqIsLead, sqMe, sqSeasonNow, sqPhaseName, renderSquad, sqLogStatus, planDocId, getLang: function () { return lang; }, getSquadCurrent: function () { return squadCurrent; }, getSquadLogs: function () { return squadLogs; }, getSquadPlan: function () { return squadPlan; } });
 
 /* ---------- اللاعبين (المدرب): الحضور والحمل ---------- */

@@ -517,3 +517,26 @@ img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-
 #labs-view .co-two .co-main { min-height: 52px; margin: 0; }
 #labs-view .co-two .secondary { width: auto; min-width: 84px; margin: 0; border-radius: 16px; }
 #labs-view .ov-inner { min-height: 100%; }
+
+/* نقاط الفريق */
+.sq-score-me { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 4px; text-align: center; }
+.sq-score-me strong { font-size: 44px; line-height: 1.1; color: rgb(var(--adam-green-rgb)); }
+.sq-score-me small { opacity: .75; }
+.sq-score .sq-rank { min-width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; border: 1px solid rgba(var(--adam-green-rgb), .5); flex: none; }
+.sq-score .sq-grow.first .sq-rank { background: rgb(var(--adam-green-rgb)); color: #07110a; }
+.sq-score .sq-grow > span:nth-child(2) { flex: 1; min-width: 0; text-align: start; }
+.sq-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sq-badges .sq-bdg { border: 1px solid rgba(var(--adam-green-rgb), .45); border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
+.sq-move { font-style: normal; font-size: 11px; margin-inline-start: 6px; }
+.sq-move.up { color: rgb(var(--adam-green-rgb)); } .sq-move.down { color: #ff7a7a; }
+.sq-chal { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; flex-direction: column; gap: 6px; }
+.sq-chal-meta { opacity: .7; }
+.sq-chal-row { display: grid; grid-template-columns: minmax(70px, 30%) 1fr 40px; gap: 8px; align-items: center; }
+.sq-chal-row.mine b { color: rgb(var(--adam-green-rgb)); }
+.sq-chal-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.sq-chal-bar i { display: block; height: 100%; background: rgba(var(--adam-green-rgb), .45); }
+.sq-chal-row.first .sq-chal-bar i { background: rgb(var(--adam-green-rgb)); }
+.sq-chal-row em { font-style: normal; font-weight: 800; text-align: end; }
+.sq-score .sq-grow span.sq-rank { flex: none; }
+.sq-score .sq-grow span.sq-badges { display: flex; }
+.sq-score .hint-text { margin-top: 12px; }
