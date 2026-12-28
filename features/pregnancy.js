@@ -2,7 +2,7 @@
  * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشاريب.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=1';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=2';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
@@ -79,7 +79,7 @@ export function viewPreg(body, ui) {
     if (blocked) h += '<div class="ap-warn">' + esc(L('اخترتِ حالة تمنع التمرين أو تستلزم تقييمًا. لا تبدئي أي تمرين قبل أن يحدد طبيبك ما يناسبك.', 'You selected a condition that rules out exercise or needs assessment. Do not start until your doctor tells you what is suitable.')) + '</div>';
     else {
       h += '<p class="ap-note">' + esc(t([m.ar, m.en])) + '</p>';
-      h += m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<div class="ap-card">' + (e.pic ? '<div class="ap-fhero" style="height:230px"><img src="' + e.pic + '" alt="" loading="lazy" style="object-fit:cover;width:100%;height:100%;object-position:50% 0"></div>' : '') + '<div class="ap-row"><b>' + esc(L(e.ar, e.en)) + '</b></div><p class="ap-note">' + esc(t(e.dose)) + '<br>' + esc(t(e.how)) + '</p></div>'; }).join('');
+      h += m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<div class="ap-card">' + (e.pic ? '<div class="ap-fhero" style="height:auto;aspect-ratio:3/2"><img src="' + e.pic + '" alt="" loading="lazy" style="object-fit:cover;width:100%;height:100%"></div>' : '') + '<div class="ap-row"><b>' + esc(L(e.ar, e.en)) + '</b></div><p class="ap-note">' + esc(t(e.dose)) + '<br>' + esc(t(e.how)) + '</p></div>'; }).join('');
       h += sec('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
     }
   } else if (tab === 'food') {
