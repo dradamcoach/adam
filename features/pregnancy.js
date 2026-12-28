@@ -2,7 +2,7 @@
  * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشروبات.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=4';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_NUTRI_UI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=5';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
@@ -44,6 +44,11 @@ export function viewPreg(body, ui) {
   const li = (arr) => '<div class="ap-card">' + arr.map((x) => '<div class="ap-food"><span>' + esc(t(x)) + '</span></div>').join('') + '</div>';
   const sec = (ar, en) => '<div class="ap-sec"><b>' + esc(L(ar, en)) + '</b></div>';
   const chip = (items, cur, attr) => '<div class="abd-chips">' + items.map((x) => '<button type="button" class="' + (String(x[0]) === String(cur) ? 'on' : '') + '" data-' + attr + '="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div>';
+  /* كروت بصور: الاسم وسطر قصير، والتفاصيل تظهر عند الضغط */
+  const tiles = (arr) => '<div class="pg-grid pg-food">' + arr.map((c) => '<button type="button" class="' + c.cls + '" aria-expanded="false"><img src="' + c.img + '" alt="" loading="lazy"><b>' + esc(c.name) + '</b><small>' + esc(c.tag) + '</small><span>' + esc(c.more) + '</span></button>').join('') + '</div>';
+  const avoidTiles = () => tiles(PREG_AVOID.map((x) => ({ cls: 'pg-no', img: x[2], name: L(x[3], x[4]), tag: x[5] ? L('بانتظار التأكيد', 'To be confirmed') : L('ممنوع', 'Avoid'), more: L(x[0], x[1]) })));
+  const essTiles = () => tiles(PREG_NUTRI_UI.map((u, n) => ({ cls: n === PREG_NUTRI_UI.length - 1 ? 'pg-no' : '', img: u[0], name: t(u[1]), tag: t(u[2]), more: t(PREG_NUTRI[n]) })));
+  const fold = (ar, en, html) => '<details class="ap-fold"><summary>' + esc(L(ar, en)) + '</summary>' + html + '</details>';
   const stopBox = () => '<div class="ap-warn"><b>' + esc(L('أوقفي التمرين واتصلي بطبيبك أو بالطوارئ عند:', 'Stop exercising and call your doctor or emergency services if you have:')) + '</b><br>' + PREG_STOP.map((x) => '• ' + esc(t(x))).join('<br>') + '</div>';
   const sources = () => '<details class="ap-fold"><summary>' + esc(L('المصادر', 'Sources')) + '</summary><div class="ap-card">' + PREG_SOURCES.map((s) => '<div class="ap-food"><a href="' + esc(s[1]) + '" target="_blank" rel="noopener" dir="ltr">' + esc(s[0]) + '</a></div>').join('') + '</div></details>';
   const head = '<div class="ap-guide"><h2>' + esc(L('الحمل', 'Pregnancy')) + '</h2><p>' + esc(t(PREG_SOURCES_NOTE)) + '</p></div>' +
@@ -122,12 +127,13 @@ export function viewPreg(body, ui) {
     h += title('الأكل', 'Food');
     if (!(i.eating && /\d/.test(m.eat[0]))) h += '<div class="pg-intro">' + esc(t(m.eat)) + '</div>';
     const day = m.day.map(recipeById).filter(Boolean);
-    h += title('يوم مقترح', 'A suggested day', L(day.length + ' وجبات', day.length + ' meals')) + '<div class="pg-day">' + day.map((r) => '<button type="button" data-rc="' + r.id + '">' + esc(nameOf(r)) + '</button>').join('') + '</div>';
-    h += title('أساسيات كل الأشهر', 'Essentials for every month') + li(PREG_NUTRI) + title('أطعمة ممنوعة', 'Foods to avoid') + li(PREG_AVOID);
-    if (!blocked) h += title('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
+    h += title('يوم مقترح', 'A suggested day', L(day.length + ' وجبات', day.length + ' meals')) + '<div class="pg-grid pg-meals">' + day.map((r) => '<button type="button" data-rc="' + r.id + '"><span class="pg-th">' + recipeArt(r) + '</span><b>' + esc(nameOf(r)) + '</b></button>').join('') + '</div>';
+    h += title('أطعمة ممنوعة', 'Foods to avoid', L('اضغطي للتفاصيل', 'Tap for details')) + avoidTiles();
+    h += title('أساسيات كل الأشهر', 'Essentials for every month') + essTiles();
+    if (!blocked) h += stopBox() + fold('قواعد عامة', 'General rules', li(PREG_RULES));
   } else if (tab === 'drink') {
     const G = [['avoid', 'تجنبيها', 'Avoid'], ['limit', 'بحدود', 'Limit'], ['ok', 'مناسبة', 'Good choices']];
-    h += G.map((g) => sec(g[1], g[2]) + '<div class="ap-card">' + PREG_DRINKS.filter((d) => d.l === g[0]).map((d) => '<div class="ap-food"><span class="ap-exn"><b>' + esc(L(d.ar, d.en)) + '</b><small class="ap-note">' + esc(t(d.why)) + '</small></span></div>').join('') + '</div>').join('');
+    h += G.map((g) => title(g[1], g[2]) + tiles(PREG_DRINKS.filter((d) => d.l === g[0]).map((d) => ({ cls: 'pg-' + (g[0] === 'avoid' ? 'no' : g[0]), img: d.img, name: t(d.short), tag: t(d.tag), more: L(d.ar, d.en) + ': ' + t(d.why) })))).join('');
     h += '<p class="ap-note">' + esc(L('اسألي الصيدلاني أو الطبيب قبل أي عشب أو دواء.', 'Ask a pharmacist or doctor before any herb or medicine.')) + '</p>';
   } else {
     h += stopBox() + sec('موانع التمرين', 'Reasons not to exercise') + li(PREG_CONTRA.map((c) => [c[1], c[2]])) + sec('قواعد عامة', 'General rules') + li(PREG_RULES);
@@ -139,6 +145,7 @@ export function viewPreg(body, ui) {
   body.querySelectorAll('[data-px]').forEach((b) => { const open = () => { sub.pgx = b.dataset.px; draw(); }; b.addEventListener('click', open); b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); });
   body.querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
   body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { sub.pgt = b.dataset.pt; draw(); }));
+  body.querySelectorAll('.pg-food button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.classList.toggle('open')))));
   body.querySelectorAll('[data-rc]').forEach((b) => b.addEventListener('click', () => openRecipe(b.dataset.rc)));
   const ob = body.querySelector('#pg-obgyn');
   if (ob) ob.addEventListener('click', () => { window.ADAM_PLUS.close(); window.__adamOpenTeam(); });

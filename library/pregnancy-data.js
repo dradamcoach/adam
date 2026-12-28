@@ -97,34 +97,45 @@ export const PREG_NUTRI = [
   ['لا تتناولي مكمل فيتامين أ أو زيت كبد الحوت، ولا الكبدة ومنتجاتها.', 'No vitamin A supplements or cod liver oil, and no liver or liver products.']
 ];
 
+/* كارت كل عنصر في PREG_NUTRI بنفس الترتيب: [صورة، اسم، السطر القصير] */
+export const PREG_NUTRI_UI = [
+  ['media-food/spinach.webp', ['حمض الفوليك', 'Folic acid'], ['400 ميكروجرام', '400 mcg']],
+  ['media-food/milk_full.webp', ['فيتامين د', 'Vitamin D'], ['10 ميكروجرام', '10 mcg']],
+  ['media-food/lentils.webp', ['الحديد', 'Iron'], ['27 مجم', '27 mg']],
+  ['media-food/yogurt_plain.webp', ['الكالسيوم', 'Calcium'], ['1000 مجم', '1000 mg']],
+  ['media-food/sardines_canned.webp', ['اليود', 'Iodine'], ['ملح مدعم وسمك', 'Iodised salt, fish']],
+  ['media-food/fish_salmon.webp', ['السمك المطهو', 'Cooked fish'], ['مرتان أسبوعيًا', 'Twice a week']],
+  ['media-food/liver_beef.webp', ['لا لفيتامين أ', 'No vitamin A'], ['ولا كبدة', 'No liver']]
+];
+
 export const PREG_AVOID = [
-  ['الكبدة ومنتجاتها (فيتامين أ مرتفع)', 'Liver and liver products (high vitamin A)'],
-  ['اللحوم والدواجن والمأكولات البحرية النيئة أو غير المستوية', 'Raw or undercooked meat, poultry and seafood'],
-  ['الفسيخ والرنجة والأسماك المملحة أو المدخنة دون طهي', 'Feseekh, herring and other salted or smoked fish eaten uncooked'],
-  ['البيض النيء أو السائل، والمايونيز المنزلي', 'Raw or runny egg, homemade mayonnaise'],
-  ['اللبن والجبن غير المبستر، والمِش، والقشطة البلدي غير المغلية', 'Unpasteurised milk and cheese, mish, unboiled farm cream'],
-  ['اللانشون والبسطرمة دون تسخين حتى البخار', 'Cold cuts and basterma unless heated until steaming'],
-  ['العصائر والقصب من الباعة دون ضمان النظافة والبسترة', 'Street juices and sugarcane juice with no hygiene or pasteurisation guarantee'],
-  ['الكحول', 'Alcohol'],
-  ['الخضروات والفواكه غير المغسولة (بانتظار تأكيد الطبيب والصيدلانية)', 'Unwashed vegetables and fruit (to be confirmed by the doctor and pharmacist)'],
-  ['البراعم النيئة (بانتظار تأكيد الطبيب والصيدلانية)', 'Raw sprouts (to be confirmed by the doctor and pharmacist)'],
-  ['الأجبان المعتّقة بالعفن (بانتظار تأكيد الطبيب والصيدلانية)', 'Mould-ripened cheese (to be confirmed by the doctor and pharmacist)']
+  ['الكبدة ومنتجاتها (فيتامين أ مرتفع)', 'Liver and liver products (high vitamin A)', 'media-food/liver_beef.webp', 'الكبدة', 'Liver'],
+  ['اللحوم والدواجن والمأكولات البحرية النيئة أو غير المستوية', 'Raw or undercooked meat, poultry and seafood', 'assets/preg/food/raw_meat.webp', 'لحم وسمك نيئ', 'Raw meat and fish'],
+  ['الفسيخ والرنجة والأسماك المملحة أو المدخنة دون طهي', 'Feseekh, herring and other salted or smoked fish eaten uncooked', 'media-food/feseekh.webp', 'الفسيخ والرنجة', 'Feseekh, herring'],
+  ['البيض النيء أو السائل، والمايونيز المنزلي', 'Raw or runny egg, homemade mayonnaise', 'media-food/egg_whole.webp', 'البيض النيئ', 'Raw egg'],
+  ['اللبن والجبن غير المبستر، والمِش، والقشطة البلدي غير المغلية', 'Unpasteurised milk and cheese, mish, unboiled farm cream', 'media-food/mish.webp', 'لبن وجبن غير مبستر', 'Unpasteurised dairy'],
+  ['اللانشون والبسطرمة دون تسخين حتى البخار', 'Cold cuts and basterma unless heated until steaming', 'media-food/basterma.webp', 'البسطرمة واللانشون', 'Cold cuts'],
+  ['العصائر والقصب من الباعة دون ضمان النظافة والبسترة', 'Street juices and sugarcane juice with no hygiene or pasteurisation guarantee', 'media-food/sugarcane_juice.webp', 'عصائر الباعة', 'Street juices'],
+  ['الكحول', 'Alcohol', 'assets/preg/food/alcohol.webp', 'الكحول', 'Alcohol'],
+  ['الخضروات والفواكه غير المغسولة (بانتظار تأكيد الطبيب والصيدلانية)', 'Unwashed vegetables and fruit (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/veg_unwashed.webp', 'خضار غير مغسول', 'Unwashed vegetables', 1],
+  ['البراعم النيئة (بانتظار تأكيد الطبيب والصيدلانية)', 'Raw sprouts (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/sprouts.webp', 'البراعم النيئة', 'Raw sprouts', 1],
+  ['الأجبان المعتّقة بالعفن (بانتظار تأكيد الطبيب والصيدلانية)', 'Mould-ripened cheese (to be confirmed by the doctor and pharmacist)', 'assets/preg/food/cheese_mould.webp', 'جبن بالعفن', 'Mould cheese', 1]
 ];
 
 /* المشروبات: l = ok / limit / avoid */
 export const PREG_DRINKS = [
-  { l: 'avoid', ar: 'العرقسوس', en: 'Liquorice root (erk sous)', why: ['تنصح NHS بتجنبه.', 'The NHS advises avoiding it.'] },
-  { l: 'avoid', ar: 'الحلبة', en: 'Fenugreek', why: ['ضمن الأعشاب التي يُنصح بتجنبها في الحمل.', 'On the list of herbs to avoid in pregnancy.'] },
-  { l: 'avoid', ar: 'المرمرية (الميرمية)', en: 'Sage tea', why: ['احتياطًا حتى يقرر الطبيب أو الصيدلاني.', 'As a precaution until your doctor or pharmacist decides.'] },
-  { l: 'avoid', ar: 'الكركديه', en: 'Hibiscus', why: ['لا توجد أدلة كافية على أمانه، فتجنبيه حتى يوافق الطبيب.', 'Not enough safety evidence, so avoid unless your doctor agrees.'] },
-  { l: 'avoid', ar: 'أعشاب التخسيس والديتوكس والملينات (مثل السنا)', en: 'Slimming, detox and laxative herbs (such as senna)', why: ['غير مأمونة ومحتواها غير معروف.', 'Not safe, and their contents are unclear.'] },
-  { l: 'avoid', ar: 'مشروبات الطاقة والكحول', en: 'Energy drinks and alcohol', why: ['كافيين ومنبهات مرتفعة، والكحول يضر الجنين.', 'High caffeine and stimulants; alcohol harms the baby.'] },
-  { l: 'limit', ar: 'القهوة والشاي والشاي الأخضر والكولا', en: 'Coffee, tea, green tea and cola', why: ['الحد 200 مجم كافيين يوميًا من كل المصادر (فنجان قهوة سريعة نحو 100، وكوب شاي نحو 75).', 'Limit 200 mg caffeine a day from all sources (instant coffee about 100, tea about 75).'] },
-  { l: 'limit', ar: 'القرفة', en: 'Cinnamon', why: ['رشة في الطعام لا بأس، أما مشروب القرفة المركز فتجنبيه.', 'A pinch in food is fine; avoid strong cinnamon drinks.'] },
-  { l: 'limit', ar: 'الينسون والنعناع والبابونج', en: 'Anise, mint and chamomile', why: ['لا يزيد المجموع على كوبين يوميًا، والبابونج والينسون بعد سؤال الطبيب.', 'No more than 2 cups a day in total; ask your doctor about chamomile and anise.'] },
-  { l: 'limit', ar: 'الزنجبيل', en: 'Ginger', why: ['يساعد على الغثيان، بنحو جرام واحد يوميًا دون زيادة.', 'May ease nausea, about 1 g a day and no more.'] },
-  { l: 'ok', ar: 'الماء واللبن المبستر والزبادي والعيران', en: 'Water, pasteurised milk, yogurt and ayran', why: ['أفضل المشروبات.', 'The best choices.'] },
-  { l: 'ok', ar: 'عصائر الفاكهة الطازجة في البيت', en: 'Fresh fruit juice made at home', why: ['بفاكهة مغسولة جيدًا، وكوب صغير لأن سكرها مرتفع. ومع سكري الحمل اسألي الطبيب.', 'Wash fruit well and keep to a small glass; with gestational diabetes ask your doctor.'] }
+  { img: 'media-food/erk_sous.webp', short: ['العرقسوس', 'Liquorice'], tag: ['تجنبيه', 'Avoid'], l: 'avoid', ar: 'العرقسوس', en: 'Liquorice root (erk sous)', why: ['تنصح NHS بتجنبه.', 'The NHS advises avoiding it.'] },
+  { img: 'assets/preg/food/fenugreek.webp', short: ['الحلبة', 'Fenugreek'], tag: ['تجنبيها', 'Avoid'], l: 'avoid', ar: 'الحلبة', en: 'Fenugreek', why: ['ضمن الأعشاب التي يُنصح بتجنبها في الحمل.', 'On the list of herbs to avoid in pregnancy.'] },
+  { img: 'assets/preg/food/sage.webp', short: ['المرمرية', 'Sage'], tag: ['تجنبيها', 'Avoid'], l: 'avoid', ar: 'المرمرية (الميرمية)', en: 'Sage tea', why: ['احتياطًا حتى يقرر الطبيب أو الصيدلاني.', 'As a precaution until your doctor or pharmacist decides.'] },
+  { img: 'media-food/karkade.webp', short: ['الكركديه', 'Hibiscus'], tag: ['تجنبيه', 'Avoid'], l: 'avoid', ar: 'الكركديه', en: 'Hibiscus', why: ['لا توجد أدلة كافية على أمانه، فتجنبيه حتى يوافق الطبيب.', 'Not enough safety evidence, so avoid unless your doctor agrees.'] },
+  { img: 'assets/preg/food/senna.webp', short: ['أعشاب التخسيس', 'Slimming herbs'], tag: ['تجنبيها', 'Avoid'], l: 'avoid', ar: 'أعشاب التخسيس والديتوكس والملينات (مثل السنا)', en: 'Slimming, detox and laxative herbs (such as senna)', why: ['غير مأمونة ومحتواها غير معروف.', 'Not safe, and their contents are unclear.'] },
+  { img: 'media-food/energy_drink.webp', short: ['الطاقة والكحول', 'Energy and alcohol'], tag: ['تجنبيها', 'Avoid'], l: 'avoid', ar: 'مشروبات الطاقة والكحول', en: 'Energy drinks and alcohol', why: ['كافيين ومنبهات مرتفعة، والكحول يضر الجنين.', 'High caffeine and stimulants; alcohol harms the baby.'] },
+  { img: 'media-food/coffee_plain.webp', short: ['القهوة والشاي', 'Coffee and tea'], tag: ['200 مجم كافيين', '200 mg caffeine'], l: 'limit', ar: 'القهوة والشاي والشاي الأخضر والكولا', en: 'Coffee, tea, green tea and cola', why: ['الحد 200 مجم كافيين يوميًا من كل المصادر (فنجان قهوة سريعة نحو 100، وكوب شاي نحو 75).', 'Limit 200 mg caffeine a day from all sources (instant coffee about 100, tea about 75).'] },
+  { img: 'assets/preg/food/cinnamon.webp', short: ['القرفة', 'Cinnamon'], tag: ['رشة فقط', 'A pinch only'], l: 'limit', ar: 'القرفة', en: 'Cinnamon', why: ['رشة في الطعام لا بأس، أما مشروب القرفة المركز فتجنبيه.', 'A pinch in food is fine; avoid strong cinnamon drinks.'] },
+  { img: 'media-food/yansoon.webp', short: ['الينسون والنعناع', 'Anise and mint'], tag: ['كوبان يوميًا', '2 cups a day'], l: 'limit', ar: 'الينسون والنعناع والبابونج', en: 'Anise, mint and chamomile', why: ['لا يزيد المجموع على كوبين يوميًا، والبابونج والينسون بعد سؤال الطبيب.', 'No more than 2 cups a day in total; ask your doctor about chamomile and anise.'] },
+  { img: 'assets/preg/food/ginger.webp', short: ['الزنجبيل', 'Ginger'], tag: ['للغثيان', 'For nausea'], l: 'limit', ar: 'الزنجبيل', en: 'Ginger', why: ['يساعد على الغثيان، بنحو جرام واحد يوميًا دون زيادة.', 'May ease nausea, about 1 g a day and no more.'] },
+  { img: 'media-food/milk_full.webp', short: ['الماء واللبن', 'Water and milk'], tag: ['الأفضل', 'Best'], l: 'ok', ar: 'الماء واللبن المبستر والزبادي والعيران', en: 'Water, pasteurised milk, yogurt and ayran', why: ['أفضل المشروبات.', 'The best choices.'] },
+  { img: 'media-food/orange_juice.webp', short: ['عصير طازج', 'Fresh juice'], tag: ['كوب صغير', 'Small glass'], l: 'ok', ar: 'عصائر الفاكهة الطازجة في البيت', en: 'Fresh fruit juice made at home', why: ['بفاكهة مغسولة جيدًا، وكوب صغير لأن سكرها مرتفع. ومع سكري الحمل اسألي الطبيب.', 'Wash fruit well and keep to a small glass; with gestational diabetes ask your doctor.'] }
 ];
 
 export const PREG_SOURCES_NOTE = ['محتوى تعليمي عام، ولا يغني عن طبيبك. راجعي المصادر أسفل الصفحة.', 'General education, not a substitute for your doctor. Sources are listed below.'];
