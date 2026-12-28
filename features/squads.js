@@ -1656,6 +1656,80 @@ export function renderSquadMe(pane) {
 }
 
 /* ---------- كارت «فريقي» في رئيسية اللاعب ---------- */
+const weeksAr = function (n) { return n === 1 ? 'أسبوع' : n === 2 ? 'أسبوعين' : n <= 10 && n > 0 ? n + ' أسابيع' : n + ' أسبوعًا'; };
+
+/* 258: خطة الموسم كما يراها اللاعب (قراءة فقط) */
+export function renderSquadSeasonView(pane, openWeek) {
+  const sq = readSquadCurrent();
+  const make = function (tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  pane.appendChild(make('h3', 'sv-title', sqL('خطة الموسم', 'Season plan')));
+  pane.appendChild(make('p', 'tt-sub', sqL('تقسيم الموسم حتى البطولة.', 'The season, phase by phase.')));
+  const now = sqSeasonNow(sq);
+  const phases = now ? now.phases : [];
+  if (!phases.length) {
+    pane.appendChild(make('p', 'hint-text', sqL('لم يضع المدرب خطة الموسم بعد.', 'Your coach has not set the season plan yet.')));
+    return;
+  }
+  const days = function (ph) { return (Array.isArray(ph.plan) ? ph.plan : []).filter(Boolean).length; };
+  const weeks = [];
+  phases.forEach(function (ph, i) { for (let w = 0; w < Math.max(1, Number(ph.weeks) || 1); w++) weeks.push({ phase: i, n: days(ph) }); });
+  const nowWeek = now.before ? 0 : now.after ? weeks.length - 1 : now.totalWeek - 1;
+
+  /* البطولة: أقرب مباراة قادمة، وإلا آخر الموسم */
+  const next = (Array.isArray(sq.matches) ? sq.matches.slice() : []).filter(function (m) { return m.date >= todayStamp; })
+    .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); })[0];
+  const hero = make('div', 'sv-hero');
+  const img = make('img'); img.src = 'assets/c/lib-p-running.webp'; img.alt = '';
+  const name = next ? (next.comp || next.opponent || sqL('المباراة القادمة', 'Next match')) : sqL('موسم ', 'Season · ') + sq.name;
+  const left = next ? Math.ceil(sqDaysBetween(todayStamp, next.date) / 7) : weeks.length - nowWeek - 1;
+  img.src = 'assets/c/jr-sprint6.webp';
+  hero.append(img, make('b', '', name), make('small', '', next ? sqL('بعد ' + weeksAr(left), 'in ' + left + ' weeks') : sqL('باقي ' + weeksAr(left), left + ' weeks left')));
+  pane.appendChild(hero);
+
+  /* الحمل المخطط: عدد أيام التمرين في كل أسبوع */
+  const from = Math.max(0, Math.min(nowWeek, weeks.length - 8));
+  const shown = weeks.slice(from, from + 8);
+  const box = make('div', 'sv-chart');
+  box.appendChild(make('small', '', sqL('أيام التمرين في الأسبوع', 'Training days per week')));
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 320 90');
+  const rtl = document.documentElement.dir !== 'ltr';
+  const x = function (i) { const v = shown.length > 1 ? 18 + i * (284 / (shown.length - 1)) : 160; return rtl ? 320 - v : v; };
+  const y = function (n) { return 62 - n * 6; };
+  const add = function (tag, attrs, text) { const e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text !== undefined) e.textContent = text; svg.appendChild(e); };
+  add('polyline', { points: shown.map(function (w, i) { return x(i) + ',' + y(w.n); }).join(' '), fill: 'none', stroke: '#d9fe4e', 'stroke-width': 2 });
+  shown.forEach(function (w, i) {
+    add('circle', { cx: x(i), cy: y(w.n), r: from + i === nowWeek ? 5 : 3, fill: '#d9fe4e' });
+    add('text', { x: x(i), y: y(w.n) - 8, 'text-anchor': 'middle', fill: '#f3f5f4', 'font-size': 11 }, String(w.n));
+    add('text', { x: x(i), y: 84, 'text-anchor': 'middle', fill: '#8b9496', 'font-size': 10 }, String(from + i + 1));
+  });
+  box.appendChild(svg);
+  pane.appendChild(box);
+
+  pane.appendChild(make('h3', 'sv-h', sqL('المراحل', 'Phases')));
+  const list = make('div', 'tt-list');
+  const pics = ['lib-c-agility', 'jr-sprint6', 'run-beep', 'lib-p-running'];
+  phases.forEach(function (ph, i) {
+    const n = days(ph);
+    const cur = !now.before && !now.after && now.index === i;
+    const row = make('div', 'tt-row sv-phase' + (cur ? ' first' : ''));
+    const face = make('img'); face.src = 'assets/c/' + pics[i % pics.length] + '.webp'; face.alt = '';
+    const txt = make('span');
+    const w = Math.max(1, Number(ph.weeks) || 1);
+    const load = n >= 6 ? sqL('حمل عالٍ', 'high load') : n >= 4 ? sqL('حمل متوسط', 'medium load') : sqL('حمل خفيف', 'light load');
+    txt.append(make('b', '', sqPhaseName(ph.key)), make('small', '', sqL(weeksAr(w), w + ' weeks') + ' · ' + load));
+    row.append(face, txt, make('em', '', cur ? sqL('الآن', 'Now') : ''));
+    list.appendChild(row);
+  });
+  pane.appendChild(list);
+
+  const go = make('button', 'tt-go sv-go', sqL('افتح هذا الأسبوع', 'Open this week'));
+  go.type = 'button';
+  go.addEventListener('click', openWeek);
+  pane.appendChild(go);
+}
+
 export async function renderSquadHome() {
   const box = document.getElementById('squad-home');
   if (!box || !readClientEmail() || readCurrentProviderEmail()) return;
