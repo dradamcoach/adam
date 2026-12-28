@@ -746,3 +746,5 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .apt-phero b { bottom: 24px; font-size: 24px; font-weight: 800; } .apt-phero small { bottom: 7px; font-size: 12px; }
 #adam-plus .apt-field select { width: 100%; min-height: 0; margin: 0; padding: 2px 0; background: transparent; border: 0; color: #f2f4f4; font-size: 17px; font-weight: 800; font-family: inherit; }
 #adam-plus .apt-field select option { background: #0f1213; }
+#adam-plus .ap-ring.beep { width: 150px; height: 150px; margin-block: 6px; }
+#adam-plus .ap-ring.beep + .ap-note:empty { display: none; }

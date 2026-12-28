@@ -70,7 +70,7 @@ export function createTests(c) {
   function tickBeep() {
     const now = Date.now() - t0; let n = 0; while (n < ev.length && ev[n].at <= now) n++;
     const cur = Math.min(n + 1, ev.length); const inf = lvOf(cur);
-    setT('tt-lv', String(inf.lv)); setT('tt-sh', String(inf.sh)); setT('tt-sp', spd(inf.lv).toFixed(1).replace('.0', '') + L(' كم/س', ' km/h'));
+    setT('tt-lv', String(inf.lv)); setT('tt-next', nextLevel(inf.lv)); setT('tt-sh', String(inf.sh)); setT('tt-sp', spd(inf.lv).toFixed(1).replace('.0', '') + L(' كم/س', ' km/h'));
     const nextAt = ev[Math.min(n, ev.length - 1)].at, prevAt = n > 0 ? ev[n - 1].at : 0;
     setT('tt-left', mmss(Math.ceil(Math.max(0, nextAt - now) / 1000))); setRing((nextAt - now) / Math.max(1, nextAt - prevAt));
     setT('tt-big', L('مستوى ', 'Level ') + inf.lv);
@@ -387,6 +387,7 @@ export function createTests(c) {
   const head = (title, sub) => '<div class="ap-guide ap-trun"><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + esc(sub) + '</p>' : '');
   const tphoto = (n, cls) => '<img class="ap-tphoto' + (cls ? ' ' + cls : '') + '" src="assets/c/' + n + '.webp" alt="" aria-hidden="true">';
   const stats = (list) => '<div class="ap-tstats">' + list.map((x) => '<div><b' + (x[2] ? ' class="hi"' : '') + (x[3] ? ' id="' + x[3] + '"' : '') + '>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join('') + '</div>';
+  const nextLevel = (lv) => L('المرحلة ' + (lv + 1) + ' بعد قليل: نغمتان', 'Level ' + (lv + 1) + ' is next: two tones');
   const srow = (text, label, play) => (play ? '<button type="button" class="ap-srow" data-play="' + play + '">' : '<div class="ap-srow">') + '<span>' + esc(text) + '</span><em>' + esc(label) + SPK + '</em>' + (play ? '</button>' : '</div>');
   const ring = (id, big, small, smallId, cls) => '<div class="ap-ring ' + (cls || '') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="bg"/><circle cx="60" cy="60" r="54" class="fg" id="tt-ring" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><div><b id="' + id + '" role="status">' + esc(big) + '</b>' + (small ? '<span' + (smallId ? ' id="' + smallId + '"' : '') + '>' + esc(small) + '</span>' : '') + '</div></div>';
   const backBtn = '<button type="button" class="ap-gback" id="tt-back" hidden>' + esc(L('رجوع', 'Back')) + '</button>';
@@ -430,8 +431,10 @@ export function createTests(c) {
     if (S.phase === 'run' && t.type === 'beep') {
       return head(L('اختبار البيب جارٍ', 'Beep test running'), L('لا تغلق الشاشة.', 'Keep the screen open.')) + tphoto('run-beep') +
         stats([['1', L('المرحلة', 'Level'), 1, 'tt-lv'], ['1', L('الشوط', 'Shuttle'), 0, 'tt-sh'], [String(spd(1)) + L(' كم/س', ' km/h'), L('السرعة', 'Speed'), 0, 'tt-sp']]) +
-        ring('tt-left', '0:00', L('حتى الصافرة', 'to the beep')) + '<p class="ap-note ap-warn" id="tt-warn" role="status"></p>' + backBtn + '</div>' +
-        bottom(btn('tt-miss', L('فاتني الخط', 'I missed the line')) + btn('tt-stopbeep', L('إيقاف', 'Stop'), true), true);
+        ring('tt-left', '0:00', L('حتى الصافرة', 'to the beep'), '', 'beep') + '<p class="ap-note ap-warn" id="tt-warn" role="status"></p>' +
+        /* شاشة 99: تنبيه المرحلة التالية ومستوى الصوت */
+        '<div class="ap-srow"><span id="tt-next">' + esc(nextLevel(1)) + '</span><em>' + SPK + '</em></div>' + volRow() + backBtn + '</div>' +
+        bottom(btn('tt-miss', L('فاتني الخط', 'I missed the line')) + btn('tt-stopbeep', L('أوقف الاختبار', 'Stop the test'), true), true);
     }
     if (S.phase === 'run' && yoyo) {
       return head(L('اختبار يو-يو جارٍ', 'Yo-Yo test running'), L('لا تغلق الشاشة.', 'Keep the screen open.')) + tphoto('run-yoyo', 'wide') +
