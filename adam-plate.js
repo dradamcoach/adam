@@ -30,6 +30,12 @@ const TX = {
     est_limit: 'وصلت إلى حد التقدير اليومي. أرسل الصورة إلى مدربك.',
     est_fail: 'تعذّر التقدير الآن. أرسل الصورة إلى مدربك.',
     est_add: 'أضف إلى أكل اليوم',
+    est_to_breakfast: 'أضف للفطور',
+    est_to_lunch: 'أضف للغداء',
+    est_to_dinner: 'أضف للعشاء',
+    est_to_snack: 'أضف للوجبة الخفيفة',
+    est_edit: 'عدّل',
+    est_kcal: 'سعرة تقريبًا',
     est_added: 'أُضيف إلى أكل اليوم',
     send_title: 'أرسل صورة الطبق',
     meal: 'الوجبة',
@@ -90,6 +96,12 @@ const TX = {
     est_limit: 'Daily estimate limit reached. Send the photo to your coach.',
     est_fail: 'Could not estimate now. Send the photo to your coach.',
     est_add: 'Add to today\'s food',
+    est_to_breakfast: 'Add to breakfast',
+    est_to_lunch: 'Add to lunch',
+    est_to_dinner: 'Add to dinner',
+    est_to_snack: 'Add to snacks',
+    est_edit: 'Edit',
+    est_kcal: 'kcal (approx.)',
     est_added: 'Added to today\'s food',
     send_title: 'Send your plate photo',
     meal: 'Meal',
@@ -236,6 +248,17 @@ function css() {
     '#adam-plate .apl-mac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}',
     '#adam-plate .apl-mac div{text-align:center;border-radius:10px;background:rgba(255,255,255,.05);padding:6px 2px;font-size:12px}',
     '#adam-plate .apl-mac b{display:block;font-size:15px}',
+    '#adam-plate .apl-hero{aspect-ratio:3/2;object-fit:cover;max-height:none}',
+    '#adam-plate .apl-mac-big div{border:1px solid #202527;background:#0f1213;padding:10px 2px;border-radius:14px;color:#8b9496}',
+    '#adam-plate .apl-mac-big b{font-size:20px;color:#f3f5f4}',
+    '#adam-plate .apl-mac-big .hot b{color:var(--brand,var(--adam-green))}',
+    '#adam-plate .apl-ing{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #202527;background:#0f1213;border-radius:14px;padding:8px 12px;margin-bottom:8px}',
+    '#adam-plate .apl-ing-n{display:flex;align-items:center;gap:10px;min-width:0}',
+    '#adam-plate .apl-ing .apl-fimg{width:36px;height:36px;border-radius:50%;object-fit:cover}',
+    '#adam-plate .apl-ing em{font-style:normal;white-space:nowrap}',
+    '#adam-plate .apl-acts2{display:flex;gap:8px}',
+    '#adam-plate .apl-acts2 .apl-btn{flex:1;min-height:50px;border-radius:16px}',
+    '#adam-plate .apl-acts2 .pri{flex:2}',
     '#adam-plate .apl-two{display:flex;gap:8px}',
     '#adam-plate .apl-two .apl-btn{flex:1}'
   ].join('\n');
@@ -410,17 +433,37 @@ function showEstimate(photo, meal, rows) {
   const h = H();
   const body = shell(T('est_title'),
     '<p class="apl-msg">' + esc(T('est_sub')) + '</p>' +
-    '<img class="apl-photo" alt="" src="' + esc(photo) + '">' +
+    '<img class="apl-photo apl-hero" alt="" src="' + esc(photo) + '">' +
     '<div data-ap="sum"></div><div data-ap="rows"></div>' +
-    '<button type="button" class="apl-btn pri" data-ap="add">' + esc(T('est_add')) + '</button>' +
+    '<div class="apl-acts2"><button type="button" class="apl-btn pri" data-ap="add">' + esc(T('est_to_' + meal) === 'est_to_' + meal ? T('est_add') : T('est_to_' + meal)) + '</button>' +
+    '<button type="button" class="apl-btn" data-ap="edit">' + esc(T('est_edit')) + '</button></div>' +
     '<p class="apl-msg" data-ap="msg"></p>');
   const sum = body.querySelector('[data-ap="sum"]');
   const list = body.querySelector('[data-ap="rows"]');
-  function total() { sum.innerHTML = macroGrid(h.totals(rows)); }
+  let editing = false;
+  function total() {
+    const tt = h.totals(rows);
+    sum.innerHTML = '<div class="apl-mac apl-mac-big">' +
+      '<div class="hot"><b>' + Math.round(tt.kcal || 0) + '</b>' + esc(T('est_kcal')) + '</div>' +
+      '<div><b>' + Math.round(tt.protein || 0) + '</b>' + esc(T('p')) + '</div>' +
+      '<div><b>' + Math.round(tt.carbs || 0) + '</b>' + esc(T('c')) + '</div>' +
+      '<div><b>' + Math.round(tt.fat || 0) + '</b>' + esc(T('f')) + '</div></div>';
+  }
+  /* صورة من مكتبة الأكل إن وُجد صنف بنفس الاسم */
+  function pic(name) {
+    const hit = h.foods ? (h.foods(name)[0] || null) : null;
+    return hit && hit.photo ? '<img class="apl-fimg" src="' + esc(hit.photo) + '" alt="" onerror="this.remove()">' : '';
+  }
   function paint() {
     list.innerHTML = '';
     rows.forEach(function (it, i) {
       const row = document.createElement('div');
+      if (!editing) {
+        row.className = 'apl-ing';
+        row.innerHTML = '<span class="apl-ing-n">' + pic(it.name) + '<b>' + esc(it.name) + '</b></span><em>' + Math.round(it.grams) + ' ' + esc(T('g')) + '</em>';
+        list.appendChild(row);
+        return;
+      }
       row.className = 'apl-row';
       row.innerHTML = '<span class="apl-n">' + esc(it.name) + '</span><input type="number" inputmode="numeric" min="1" max="2000" aria-label="' + esc(it.name + ' · ' + T('g')) + '"><span>' + esc(T('g')) + '</span><button type="button" aria-label="' + esc(T('remove')) + '">×</button>';
       const inp = row.querySelector('input');
@@ -430,6 +473,7 @@ function showEstimate(photo, meal, rows) {
       list.appendChild(row);
     });
   }
+  body.querySelector('[data-ap="edit"]').addEventListener('click', function () { editing = !editing; paint(); });
   const add = body.querySelector('[data-ap="add"]');
   const msg = body.querySelector('[data-ap="msg"]');
   paint();
