@@ -648,10 +648,10 @@ export function renderFuelCard(box, totals, targets, planned) {
   const value = document.createElement('div');
   value.className = 'fuel-kcal';
   if (logging && kcalTarget) {
-    value.textContent = Math.abs(Math.round(left)).toLocaleString();
+    value.textContent = Math.abs(Math.round(left)).toLocaleString('en-US');
     value.classList.toggle('over', left < 0);
   } else {
-    value.textContent = kcal.toLocaleString();
+    value.textContent = kcal.toLocaleString('en-US');
   }
   center.appendChild(value);
 
@@ -660,7 +660,7 @@ export function renderFuelCard(box, totals, targets, planned) {
   if (logging && kcalTarget) {
     unit.textContent = left < 0 ? t('fuel_over') : t('fuel_left');
   } else {
-    unit.textContent = kcalTarget ? (t('fuel_of') + ' ' + kcalTarget.toLocaleString() + ' ' + t('t_kcal')) : t('t_kcal');
+    unit.textContent = kcalTarget ? (t('fuel_of') + ' ' + kcalTarget.toLocaleString('en-US') + ' ' + t('t_kcal')) : t('t_kcal');
   }
   center.appendChild(unit);
 
@@ -685,7 +685,7 @@ export function renderFuelCard(box, totals, targets, planned) {
       const dt = document.createElement('dt');
       dt.textContent = t(pair[0]);
       const dd = document.createElement('dd');
-      dd.textContent = pair[1].toLocaleString();
+      dd.textContent = pair[1].toLocaleString('en-US');
       row.append(dt, dd);
       rows.appendChild(row);
     });

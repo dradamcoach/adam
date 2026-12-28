@@ -517,7 +517,7 @@ function clientCard() {
     card.id = 'apl-client-card';
     card.className = 'add-box apl-card';
     const meals = document.getElementById('cnut-meals');
-    if (meals) box.insertBefore(card, meals); else box.appendChild(card);
+    if (meals) box.insertBefore(card, meals.nextSibling); else box.appendChild(card);
   }
   return card;
 }
