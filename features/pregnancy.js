@@ -93,7 +93,7 @@ export function viewPreg(body, ui) {
     const d = PREG_SHEET[ex.id];
     const rest = d.tiles.find((x) => x[2] === 'rest' && /\d/.test(x[0]));
     body.innerHTML = '<button type="button" class="hidden" id="ap-back"></button>' +
-      '<div class="pg-hero"><img src="' + ex.pic + '" alt="' + esc(L(ex.ar, ex.en)) + '">' + (ex.id === 'pelvic' || ex.id === 'breath' ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
+      '<div class="pg-hero"><img src="' + ex.pic + '" alt="' + esc(L(ex.ar, ex.en)) + '">' + (['pelvic', 'breath', 'walk', 'wallpush', 'sideleg', 'swim', 'bike'].indexOf(ex.id) !== -1 ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
       '<div class="pg-pill">' + esc(triName(ex)) + '</div>' +
       '<h3 class="exs-title pg-title">' + esc(L(ex.ar, ex.en)) + '</h3>' +
       (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
