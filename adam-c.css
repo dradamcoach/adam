@@ -518,25 +518,89 @@ img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-
 #labs-view .co-two .secondary { width: auto; min-width: 84px; margin: 0; border-radius: 16px; }
 #labs-view .ov-inner { min-height: 100%; }
 
-/* نقاط الفريق */
-.sq-score-me { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 4px; text-align: center; }
-.sq-score-me strong { font-size: 44px; line-height: 1.1; color: rgb(var(--adam-green-rgb)); }
-.sq-score-me small { opacity: .75; }
-.sq-score .sq-rank { min-width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; border: 1px solid rgba(var(--adam-green-rgb), .5); flex: none; }
-.sq-score .sq-grow.first .sq-rank { background: rgb(var(--adam-green-rgb)); color: #07110a; }
-.sq-score .sq-grow > span:nth-child(2) { flex: 1; min-width: 0; text-align: start; }
-.sq-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.sq-badges .sq-bdg { border: 1px solid rgba(var(--adam-green-rgb), .45); border-radius: 999px; padding: 1px 8px; font-size: 11px; white-space: nowrap; }
-.sq-move { font-style: normal; font-size: 11px; margin-inline-start: 6px; }
-.sq-move.up { color: rgb(var(--adam-green-rgb)); } .sq-move.down { color: #ff7a7a; }
-.sq-chal { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; flex-direction: column; gap: 6px; }
-.sq-chal-meta { opacity: .7; }
-.sq-chal-row { display: grid; grid-template-columns: minmax(70px, 30%) 1fr 40px; gap: 8px; align-items: center; }
-.sq-chal-row.mine b { color: rgb(var(--adam-green-rgb)); }
-.sq-chal-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
-.sq-chal-bar i { display: block; height: 100%; background: rgba(var(--adam-green-rgb), .45); }
-.sq-chal-row.first .sq-chal-bar i { background: rgb(var(--adam-green-rgb)); }
-.sq-chal-row em { font-style: normal; font-weight: 800; text-align: end; }
-.sq-score .sq-grow span.sq-rank { flex: none; }
-.sq-score .sq-grow span.sq-badges { display: flex; }
-.sq-score .hint-text { margin-top: 12px; }
+/* نقاط الفريق — بشكل التصميم المعتمد: صورة آدم كبيرة، صفوف بصور، زرار ليموني */
+.ts { display: flex; flex-direction: column; gap: 14px; text-align: start; }
+.ts .store-pchips.ts-periods { flex-wrap: nowrap; overflow-x: auto; margin: 0; }
+.ts .ts-periods button { white-space: nowrap; flex: 1 0 auto; }
+.ts .ts-hero { margin: 0; }
+.ts .ts-hero img { aspect-ratio: 5 / 2; object-fit: cover; }
+.ts .ts-hero::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(3, 6, 7, .9)); }
+.ts .ts-hero b, .ts .ts-hero small { z-index: 1; }
+.ts .ts-hero b { font-size: 28px; }
+.ts-rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ts-ring { position: relative; background: #0f1213; border: 1px solid #202527; border-radius: 16px; padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ts-ring svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+.ts-ring circle { fill: none; stroke-width: 7; stroke-linecap: round; }
+.ts-ring circle.bg { stroke: #202527; }
+.ts-ring circle.fg { stroke: rgb(var(--adam-green-rgb)); filter: drop-shadow(0 0 4px rgba(var(--adam-green-rgb), .55)); }
+.ts-ring b { position: absolute; top: 10px; height: 76px; display: flex; align-items: center; font-size: 15px; font-weight: 800; }
+.ts-ring span { font-size: 12px; color: #9aa3a5; }
+.ts-h { margin: 0 0 8px; font-size: 16px; }
+.ts-note { font-size: 12px; color: #9aa3a5; margin: 6px 0 0; line-height: 1.7; }
+.ts-center { text-align: center; margin: 0 0 -8px; }
+.ts-medals { display: flex; gap: 10px; overflow-x: auto; padding: 2px 0 4px; }
+.ts-medal { flex: none; width: 74px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ts-medal span { width: 66px; height: 66px; border-radius: 50%; padding: 3px; background: #262c2e; }
+.ts-medal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; filter: grayscale(1) brightness(.45); }
+.ts-medal.on span { background: conic-gradient(rgb(var(--adam-green-rgb)), #6f8f1c, rgb(var(--adam-green-rgb)), #6f8f1c, rgb(var(--adam-green-rgb))); box-shadow: 0 0 14px rgba(var(--adam-green-rgb), .35); }
+.ts-medal.on img { filter: none; }
+.ts-medal small { font-size: 11px; line-height: 1.3; color: #7d8688; }
+.ts-medal.on small { color: #f2f4f4; }
+.ts-podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; margin: 6px 0 2px; }
+.ts-pod { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.ts-pod > b { font-size: 13px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-av { position: relative; display: block; width: 74px; height: 74px; border-radius: 50%; border: 2px solid #3a4244; }
+.ts-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; }
+.ts-av i { position: absolute; inset-inline-start: 50%; bottom: -8px; width: 22px; height: 22px; margin-inline-start: -11px; border-radius: 50%; background: #262c2e; font-style: normal; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ts-pod.p1 .ts-av { width: 92px; height: 92px; border-color: rgb(var(--adam-green-rgb)); box-shadow: 0 0 22px rgba(var(--adam-green-rgb), .4); }
+.ts-pod.p1 .ts-av i { background: rgb(var(--adam-green-rgb)); color: #07110a; }
+.ts-pod.mine > b { color: rgb(var(--adam-green-rgb)); }
+.ts-step { width: 100%; height: 54px; border-radius: 14px 14px 4px 4px; background: linear-gradient(#1b2123, #0d1011); border: 1px solid #262c2e; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ts-pod.p1 .ts-step { height: 82px; background: linear-gradient(rgba(var(--adam-green-rgb), .28), rgba(var(--adam-green-rgb), .04)); border-color: rgba(var(--adam-green-rgb), .55); }
+.ts-pod.p3 .ts-step { height: 42px; }
+.ts-step em { font-style: normal; font-weight: 800; font-size: 20px; line-height: 1.2; }
+.ts-move { font-style: normal; font-size: 11px; margin-inline-start: 6px; direction: ltr; unicode-bidi: isolate; }
+.ts-step .ts-move { margin: 0; }
+.ts-move.up { color: rgb(var(--adam-green-rgb)); } .ts-move.down { color: #ff7a7a; }
+.ts .sq-grow.ts-row img.ts-face { width: 56px; height: 56px; object-position: top; }
+.ts .sq-grow.ts-row.mine { border-color: rgb(var(--adam-green-rgb)); }
+.ts .sq-grow span.ts-text { flex: 1; min-width: 0; display: block; }
+.ts .sq-grow span.ts-minis { display: flex; gap: 4px; margin-top: 4px; }
+.ts .sq-grow .ts-minis img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid rgb(var(--adam-green-rgb)); }
+.ts .sq-grow em { font-size: 17px; }
+.ts .sq-grow em.ts-plus { color: rgb(var(--adam-green-rgb)); }
+.ts .sq-grow em.ts-plus.minus { color: #ff7a7a; }
+.ts-how summary { font-size: 12px; color: #9aa3a5; margin-top: 10px; cursor: pointer; }
+.ts-chal { border: 1px solid #202527; background: #0f1213; border-radius: 18px; overflow: hidden; margin-bottom: 10px; display: flex; flex-direction: column; }
+.ts-banner { position: relative; height: 132px; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 14px; }
+.ts-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.ts-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(3, 6, 7, .92)); }
+.ts-banner b, .ts-banner small { position: relative; z-index: 1; color: #fff; }
+.ts-banner b { font-size: 19px; font-weight: 800; }
+.ts-banner small { font-size: 12px; opacity: .85; }
+.ts-pill { position: absolute; z-index: 1; top: 10px; inset-inline-end: 10px; background: rgb(var(--adam-green-rgb)); color: #07110a; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; }
+.ts-side { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+.ts-stack { display: flex; width: 66px; flex: none; }
+.ts-stack img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #0f1213; margin-inline-end: -10px; }
+.ts-side .ts-text { flex: 1; min-width: 0; }
+.ts-side b { display: block; font-size: 13px; margin-bottom: 5px; }
+.ts-side.mine b { color: rgb(var(--adam-green-rgb)); }
+.ts-bar { display: block; height: 8px; border-radius: 99px; background: #202527; overflow: hidden; }
+.ts-bar i { display: block; height: 100%; border-radius: 99px; background: #56621f; }
+.ts-side.first .ts-bar i { background: rgb(var(--adam-green-rgb)); }
+.ts-side em { font-style: normal; font-weight: 800; font-size: 18px; min-width: 32px; text-align: end; }
+#squad-screen .ts button.ts-quiet { width: auto; min-height: 0; margin: 0; padding: 6px 10px; background: none; border: 0; box-shadow: none; color: #9aa3a5; font-size: 12px; font-weight: 600; align-self: flex-end; }
+#squad-screen .ts button.ts-wide { width: 100%; margin-top: 4px; }
+.ts-actions { display: flex; gap: 8px; }
+.ts-actions > * { flex: 1; min-width: 0; }
+#squad-screen .ts button.ts-main { width: 100%; margin: 0; background: rgb(var(--adam-green-rgb)); color: #07110a; border: 0; border-radius: 14px; font-weight: 800; }
+#squad-screen .ts .ts-actions button.ts-main { flex: 1.4; }
+#squad-screen .ts button.ts-second { margin: 0; background: #14191a; color: #f2f4f4; border: 1px solid #262c2e; border-radius: 14px; box-shadow: none; }
+.ts-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px; border: 1px solid #202527; background: #0f1213; border-radius: 18px; }
+.ts-form h4 { margin: 4px 0 0; font-size: 13px; }
+.ts-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+#squad-screen .ts button.ts-pick { width: auto; min-height: 0; margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #14191a; border: 1px solid #262c2e; color: #f2f4f4; box-shadow: none; font-size: 13px; }
+#squad-screen .ts button.ts-pick.on { border-color: rgb(var(--adam-green-rgb)); background: rgba(var(--adam-green-rgb), .16); }
+.ts-pick img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: top; }
+.ts-picks.nums button span { direction: ltr; unicode-bidi: isolate; }
+#squad-screen .ts .ts-row button.ts-quiet { align-self: center; flex: none; }

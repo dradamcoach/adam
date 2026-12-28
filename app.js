@@ -73,6 +73,7 @@ import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } fr
 import { initExploreReal } from './features/explore-real.js?v=2';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=2';
 import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=3';
+import { sqWriteLog, SQ_PRIVATE } from './features/squad-private.js?v=1';
 import { initSquadScore, renderSquadScore } from './features/squad-score.js?v=1';
 import { initSquadGroups, sqL, sqGroups, sqPlanViewers, sqCanSeeProgram, renderSquadGroups, renderSquadSeason } from './features/squad-groups.js?v=2';
 import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=6';
@@ -99,7 +100,7 @@ import { bindCoachProgram, runCoachProgram1, runCoachProgram2, runCoachProgram3,
 import { bindTemplates, runTemplates1, runTemplates2, runTemplates3, runTemplates4, runTemplates5, runTemplates6, runTemplates7, rehabPhotosLoad, renderRehabPhotos, addToTarget, sportTemplatePick, templateSectionsForSport, myTemplateMessage, deleteMyTemplateBtn, templateTitle, isMyTemplate, templateById, fillSportTemplatePicker, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, remoteLibraryId, readRemoteLibraryCache, writeRemoteLibraryCache } from './features/templates.js?v=2';
 import { bindCatalog, runCatalog1, runCatalog2, runCatalog3, runCatalog4, runCatalog5, runCatalog6, UNIFIED_LIBRARY_URL, unifiedToLib, buildUnifiedIdMap, loadCautionIndex, linkUnifiedRehab, applyUnifiedCautions, loadLibrary, sportGroupPhotoUrl, sportPhotoUrl, photoTag, adamImgEl, renderMuscleStrip, renderEquipStrip, categoryIconSvg, resetLibPage, renderLibrary, renderMoreBtn, compressImage, clientRehabPanel, clientHomePanel, homeTiles, ctabConsult, ensureClientBackBars, startCoachPreview } from './features/catalog.js?v=5';
 import { bindShellBars, runShellBars1, runShellBars2, brandCall, piTag, mountFieldArt, onbArtUrl, onbTag, applyOnbGrid, brandIconEl, iconSvg, goClientMode, renderAppbar, paintAppbar, appbarRole, renderRoleAppbar, syncAppbar, cmpErrText, homeCard, renderClientHome } from './features/shell-bars.js?v=22';
-import { bindSquads, runSquads1, runSquads2, squadsCache, sqScreen, sqIsCoach, sqRole, sqIsLead, sqCanEdit, sqMe, sqSeasonNow, sqSessionsFor, sqTemplateItems, sqPhaseName, sqLoadStats, sqLoadTalk, sqLoadLogs, sqLoadReadiness, sqMigrateReadiness, SQ_ABSENCE, sqAbsenceName, sqAttendanceTotals, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqTestBoard, sqSaveTestsData, sqRulerEl, sqBuildTestsDoc, renderSquadToday, renderSquadBoard, renderSquadSeasonEditor, sqLeadAndStaff, sqPostTalk, sqDecide, renderSquadStaff, renderSquadMe, renderSquadHome, playlistClean, playlistFill, renderFirst4, renderPushCompatHome, renderSquadsList } from './features/squads.js?v=7';
+import { bindSquads, runSquads1, runSquads2, squadsCache, sqScreen, sqIsCoach, sqRole, sqIsLead, sqCanEdit, sqMe, sqSeasonNow, sqSessionsFor, sqTemplateItems, sqPhaseName, sqLoadStats, sqLoadTalk, sqLoadLogs, sqLoadReadiness, sqMigrateReadiness, SQ_ABSENCE, sqAbsenceName, sqAttendanceTotals, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqTestBoard, sqSaveTestsData, sqRulerEl, sqBuildTestsDoc, renderSquadToday, renderSquadBoard, renderSquadSeasonEditor, sqLeadAndStaff, sqPostTalk, sqDecide, renderSquadStaff, renderSquadMe, renderSquadHome, playlistClean, playlistFill, renderFirst4, renderPushCompatHome, renderSquadsList } from './features/squads.js?v=8';
 import { bindClientHome, runClientHome1, runClientHome2, runClientHome3, runClientHome4, fillClientConsultProviders, loadClientConsult, touchClientActivity, paintPreviewBar, demoExercise, refreshClientConsultBadge, clientDialDescribe, clientPrefix, sessionIsDone, wholeDayDone, firstOpenSession, countDone, totalToday, updateProgress, actualSummaryText, defaultActualSets, liftKey, rememberLift, lastLiftLine, saveActualSets, sectionTint, exerciseFallbackArt, exerciseSetCount, daySetCount, dayMinutes, weekDates, setsDoneFor, renderBeads, renderSessStats, appendOwnBuilder, appendOwnWorkout, ensureOwnLinks, bw, bwDayFromPlan, openBuildWorkout, clientStateCard, syncCardCheck, clientExerciseCard, buildFocusList, focusEntry, renderFocusLogBox, syncFocusToList, closeFocus, sessionClockAt, sessionClockResume, sessionClockStart, sessionClockClear } from './features/client-home.js?v=6';
 import { bindWorkoutTools, runWorkoutTools1, runWorkoutTools2, runWorkoutTools3, fx, fxToast, MINI_KEY, fxMiniSave, fxMiniForget, fxHideMini, fxMiniSync, fxPaintMini, fxOnSet, fxAfterRender, fxStopAll, fw, fwPaint, fwReset, swapsToday, setSwapToday, libEntryForExercise, swapCandidates, focusShownExercise, renderFocusAfter } from './features/workout-tools.js?v=38';
 import { bindRehabNutrition, runRehabNutrition1, runRehabNutrition2, runRehabNutrition3, showClientRehab, mealName, foodCategoryName, foodCategoryIcon, makeFoodItem, foodById, foodDisplayName, nutritionDescribe, renderTotals, readTargets, fillMealPicker, openFoodDetail, showNutrition, allFoods } from './features/rehab-nutrition.js?v=4';
@@ -3021,7 +3022,13 @@ function sqStartLive() {
   try {
     const q = query(collection(db, 'squads', squadCurrent.id, 'logs'), where('date', '==', todayStamp));
     squadUnsub = onSnapshot(q, function (snap) {
-      const todays = snap.docs.map(function (d) { return d.data(); });
+      const todays = snap.docs.map(function (d) {
+        /* التحديث اللحظي من logs مافيهوش الخانات الخاصة: نحتفظ باللي اتحمّل */
+        const row = d.data();
+        const old = squadLogs.filter(function (l) { return l.date === row.date && l.email === row.email; })[0];
+        if (old) SQ_PRIVATE.forEach(function (k) { if (old[k] !== undefined) row[k] = old[k]; });
+        return row;
+      });
       squadLogs = squadLogs.filter(function (l) { return l.date !== todayStamp; }).concat(todays);
       if (squadTab === 'today') renderSquadBoard();
     });
@@ -3155,7 +3162,7 @@ window.__adamSquad = {
   saveLog: async function (date, email, patch) {
     const sq = squadCurrent;
     const data = Object.assign({ date: date, email: email }, patch);
-    await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + email), data, { merge: true });
+    await sqWriteLog(setDoc, db, sq.id, data);
     const ex = squadLogs.filter(function (l) { return l.date === date && l.email === email; })[0];
     if (ex) Object.assign(ex, patch); else squadLogs.push(data);
   },
@@ -3265,8 +3272,8 @@ function renderSquadAttendance(pane) {
       };
       if (!ex.total && !ex.doneCount) { row.doneCount = 0; row.total = 1; row.coachOnly = true; }
       try {
-        await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + email), row, { merge: true });
-        const merged = Object.assign({}, ex, row);
+        await sqWriteLog(setDoc, db, sq.id, row);
+        const merged = Object.assign({}, ex, row, { excused: undefined });
         squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === date); }).concat([merged]);
         msg.textContent = sqL('حُفظ ✓', 'Saved ✓');
         return true;
@@ -3387,7 +3394,7 @@ function renderSquadTests(pane) {
         const row = { email: e, name: nameOf(e), date: date, tests: { [cur.id]: Number(raw) }, updatedAt: new Date().toISOString(), testsBy: sqMe() };
         if (!ex) { row.doneCount = 0; row.total = 1; row.coachOnly = true; row.testOnly = true; }
         try {
-          await setDoc(doc(db, 'squads', sq.id, 'logs', date + '__' + e), row, { merge: true });
+          await sqWriteLog(setDoc, db, sq.id, row);
           const merged = Object.assign({}, ex || {}, row, { tests: Object.assign({}, (ex && ex.tests) || {}, row.tests) });
           squadLogs = squadLogs.filter(function (l) { return !(l.email === e && l.date === date); }).concat([merged]);
           n++;
@@ -3465,7 +3472,7 @@ function renderSquadTests(pane) {
 }
 
 /* مجموعات الفريق ومنافساتها ومن يرى البرنامج — في features/squad-groups.js */
-initSquadScore({ setDoc, db, problemText, sqIsLead, sqIsCoach, sqMe, sqTestName, renderSquad, getLang: function () { return lang; }, getSquadCurrent: function () { return squadCurrent; }, getSquadLogs: function () { return squadLogs; } });
+initSquadScore({ setDoc, db, problemText, sqIsLead, sqIsCoach, sqMe, sqTestName, renderSquad, getLang: function () { return lang; }, getSquadCurrent: function () { return squadCurrent; }, getSquadLogs: function () { return squadLogs; }, viewerFemale: function () { return !currentProviderEmail && !!clientRecord && (clientRecord.gender === 'female' || clientRecord.gender === 'f'); } });
 initSquadGroups({ setDoc, db, t, fill, problemText, sqIsCoach, sqIsLead, sqMe, sqSeasonNow, sqPhaseName, renderSquad, sqLogStatus, planDocId, getLang: function () { return lang; }, getSquadCurrent: function () { return squadCurrent; }, getSquadLogs: function () { return squadLogs; }, getSquadPlan: function () { return squadPlan; } });
 
 /* ---------- اللاعبين (المدرب): الحضور والحمل ---------- */
@@ -3744,7 +3751,7 @@ function sqLogForForm(email, playerName) {
       loggedBy: sqMe(), updatedAt: new Date().toISOString()
     });
     try {
-      await setDoc(doc(db, 'squads', sq.id, 'logs', todayStamp + '__' + email), row, { merge: true });
+      await sqWriteLog(setDoc, db, sq.id, row);
       squadLogs = squadLogs.filter(function (l) { return !(l.email === email && l.date === todayStamp); }).concat([row]);
       document.getElementById('squad-msg').textContent = t('sq_saved');
       renderSquad();

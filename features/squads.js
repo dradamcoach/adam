@@ -7,6 +7,7 @@ import { doc, deleteField, collection, getDocs, query, where } from 'https://www
 import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { glyph, glyphChip } from './glyphs.js?v=2';
+import { sqWriteLog, sqMergePrivate, sqLoadPrivate, sqMigratePrivate } from './squad-private.js?v=1';
 import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=1';
 import { TEMPLATE_LIB_ALIAS } from './lists.js?v=4';
 
@@ -308,7 +309,10 @@ export async function sqLoadTalk(id) {
 export async function sqLoadLogs(id) {
   try {
     const snap = await getDocs(collection(db, 'squads', id, 'logs'));
-    return snap.docs.map(function (d) { return d.data(); });
+    const logs = snap.docs.map(function (d) { return d.data(); });
+    /* النسخة الخام قبل الدمج هي اللي بتقول إيه لسه متخزن مكشوف */
+    if (sqIsCoach()) await sqMigratePrivate(setDoc, updateDoc, db, id, logs.map(function (l) { return Object.assign({}, l); }));
+    return sqMergePrivate(logs, await sqLoadPrivate(db, id, sqMe(), sqIsCoach()));
   } catch (error) { return []; }
 }
 
@@ -491,7 +495,7 @@ export const SQ_ABSENCE = [
   { id: 'none', ar: 'بدون عذر', en: 'No excuse' }
 ];
 
-const SQ_COACH_FIELDS = ['attendance', 'absenceReason', 'coachRating', 'coachNote'];
+const SQ_COACH_FIELDS = ['attendance', 'absenceReason', 'coachRating', 'coachNote', 'excused'];
 
 export function sqAbsenceName(id) { const a = SQ_ABSENCE.filter(function (x) { return x.id === id; })[0]; return a ? a[readLang()] : (id || ''); }
 
@@ -1019,7 +1023,7 @@ async function sqSaveMyLog() {
     SQ_COACH_FIELDS.forEach(function (k) { delete payload[k]; });
     if (payload.coachOnly && (payload.total > 1 || payload.doneCount > 0)) payload.coachOnly = false;
     mirrorSquadLog(readClientEmail(), readSquadCurrent().id, log);
-    await setDoc(doc(db, 'squads', readSquadCurrent().id, 'logs', log.date + '__' + log.email), payload, { merge: true });
+    await sqWriteLog(setDoc, db, readSquadCurrent().id, payload);
   } catch (error) {
     const msg = document.getElementById('squad-msg');
     if (msg) msg.textContent = problemText(error);

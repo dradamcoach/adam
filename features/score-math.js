@@ -105,7 +105,7 @@ function attendancePart(ctx, email, dates, set) {
   dates.forEach(function (d) {
     const l = byDate[d];
     const st = status(l, set.selfLog);
-    if (st === 'absent' && EXCUSED.indexOf(l.absenceReason) !== -1) return;
+    if (st === 'absent' && (l.excused === true || EXCUSED.indexOf(l.absenceReason) !== -1)) return;
     /* جلسة النهارده لسه ماخلصتش: ماتتحسبش غياب */
     if (d === ctx.today && st === 'none') return;
     n++;
