@@ -27,6 +27,7 @@ const TX = {
   ar: {
     ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
     ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
+    bv_title_gym: 'فروع الجيم', bv_title_club: 'فروع النادي', bv_title_store: 'فروع المتجر', bv_count: '{n} فروع', bv_count_1: 'فرع واحد', bv_count_2: 'فرعان', bv_main: 'الفرع الرئيسي', bv_hero: 'فرع {n}', bv_add: '+ أضف فرعًا', bv_back: 'رجوع', bv_none_hint: 'أضف أول فرع ليظهر مكانك للعملاء.',
     ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
     ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
@@ -73,6 +74,7 @@ const TX = {
   en: {
     ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
     ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
+    bv_title_gym: 'Gym branches', bv_title_club: 'Club branches', bv_title_store: 'Store branches', bv_count: '{n} branches', bv_count_1: '1 branch', bv_count_2: '2 branches', bv_main: 'Main branch', bv_hero: '{n} branch', bv_add: '+ Add a branch', bv_back: 'Back', bv_none_hint: 'Add your first branch so customers can find you.',
     ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
     ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
@@ -306,17 +308,11 @@ function photosSection() {
     '<p class="at-hint">' + esc(T(st.branches.length ? 'ph_hint' : 'ph_hint_nob')) + '</p>' + secMsg('photo');
 }
 
-function branchesSection() {
+function branchForm() {
   const placeKind = kind() !== 'store';
-  const list = st.branches.length ? '<div class="cs-list">' + st.branches.map(function (b) {
-    const meta = [b.area, b.hours, statusLabel(b.status)].concat(placeKind && b.visitPoints ? [b.visitPoints + ' ' + T('pts')] : []).filter(Boolean).join(' · ');
-    return '<div class="cs-item"><div class="cs-item-text"><b>' + esc(b.name) + '</b><small>' + esc(b.address || '') + '</small><small>' + esc(meta) + '</small></div>' +
-      rowActs('companyBranches', b.id, '<button type="button" class="ci-opt" data-cs-act="bstatus" data-id="' + esc(b.id) + '">' + esc(T('b_status')) + ': ' + esc(statusLabel(b.status)) + '</button>') + '</div>';
-  }).join('') + '</div>' : '<p class="at-sub">' + esc(T('br_none')) + '</p>';
   const statusSel = '<label class="at-field" for="cs-b_status"><span>' + esc(T('b_status')) + '</span><select class="at-input" id="cs-b_status" data-cs-field="b_status">' +
     ['open', 'soon', 'closed'].map(function (v) { return '<option value="' + v + '"' + ((st.form.b_status || 'open') === v ? ' selected' : '') + '>' + esc(statusLabel(v)) + '</option>'; }).join('') + '</select></label>';
-  return h2('walk', T('br_h')) + list +
-    '<h3 class="cs-h3">' + esc(T('br_add_h')) + '</h3>' +
+  return '<h3 class="cs-h3">' + esc(T('br_add_h')) + '</h3>' +
     '<div class="at-fields">' +
       field('b_name', T('b_name'), 'text', ' maxlength="80"') +
       field('b_address', T('b_address'), 'text', ' maxlength="160"') +
@@ -328,6 +324,39 @@ function branchesSection() {
       statusSel +
     '</div>' +
     '<button type="button" class="ci-opt cs-save-link" data-cs-act="addbranch">' + esc(T('br_add')) + '</button>' + secMsg('branch');
+}
+
+function branchesCount(n) {
+  return n === 1 ? T('bv_count_1') : n === 2 ? T('bv_count_2') : T('bv_count').replace('{n}', n);
+}
+
+function branchesPage() {
+  const dk = displayKind() === 'unknown' ? kind() : displayKind();
+  const main = st.branches[0];
+  const rows = st.branches.map(function (b, i) {
+    const open = st.brOpen === b.id;
+    const state = statusLabel(b.status);
+    const meta = [b.area, b.hours].filter(Boolean).join(' · ') || b.address || '';
+    return '<div class="co-br' + (i === 0 ? ' first' : '') + '">' +
+      '<button type="button" class="co-br-row" data-cs-act="bropen" data-id="' + esc(b.id) + '" aria-expanded="' + open + '">' +
+        '<img src="assets/c/co-br-' + (i % 3 + 1) + '.webp" alt="" aria-hidden="true">' +
+        '<span><b>' + esc(b.name) + '</b><small>' + esc(meta) + '</small></span>' +
+        '<em class="' + (!b.status || b.status === 'open' ? 'open' : '') + '">' + esc(state) + '</em></button>' +
+      (open ? '<div class="co-br-more">' +
+        [b.address, b.phone, kind() !== 'store' && b.visitPoints ? b.visitPoints + ' ' + T('pts') : ''].filter(Boolean).map(function (v) { return '<small dir="auto">' + esc(v) + '</small>'; }).join('') +
+        rowActs('companyBranches', b.id, '<button type="button" class="ci-opt" data-cs-act="bstatus" data-id="' + esc(b.id) + '">' + esc(T('b_status')) + ': ' + esc(state) + '</button>') +
+        '</div>' : '') +
+      '</div>';
+  }).join('');
+  return '<div class="co-page"><button type="button" class="at-back co-back" data-cs-act="brback" aria-label="' + esc(T('bv_back')) + '">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
+    '<h1 id="cs-title">' + esc(T('bv_title_' + dk)) + '</h1>' +
+    '<p class="co-sub">' + esc(st.branches.length ? branchesCount(st.branches.length) : T('bv_none_hint')) + '</p>' +
+    (st.notActive ? '<p class="at-msg cs-warn">' + esc(T('not_active')) + '</p>' : '') +
+    (main ? '<div class="co-br-hero"><img src="assets/c/co-br-hero.webp" alt="" aria-hidden="true"><b>' + esc(/^فرع /.test(main.name) ? main.name : T('bv_hero').replace('{n}', main.name)) + '</b><small>' + esc(T('bv_main')) + '</small></div>' : '') +
+    rows +
+    (st.brForm || !st.branches.length ? '<section class="cs-sec" id="cs-sec-branches">' + branchForm() + '</section>' : secMsg('branch') + '<button type="button" class="co-main" data-cs-act="brform">' + esc(T('bv_add')) + '</button>') +
+    '</div>';
 }
 
 function plansSection() {
@@ -404,8 +433,12 @@ function render() {
   }).join('');
   /* الترتيب: الفروع قبل الصور، لأن الصور تُربط بالفرع */
   const sections = k === 'store'
-    ? [['overview', overviewSection(c)], ['info', infoSection(c)], ['branches', branchesSection()], ['photos', photosSection()], ['products', productsSection(cats)], ['services', servicesSection()], ['link', storeLinkSection()]]
-    : [['overview', overviewSection(c)], ['info', infoSection(c)], ['branches', branchesSection()], ['photos', photosSection()], ['plans', plansSection()], ['services', servicesSection()], ['products', productsSection(cats)], ['link', storeLinkSection()]];
+    ? [['overview', overviewSection(c)], ['info', infoSection(c)], ['photos', photosSection()], ['products', productsSection(cats)], ['services', servicesSection()], ['link', storeLinkSection()]]
+    : [['overview', overviewSection(c)], ['info', infoSection(c)], ['photos', photosSection()], ['plans', plansSection()], ['services', servicesSection()], ['products', productsSection(cats)], ['link', storeLinkSection()]];
+  if (st.view === 'branches') {
+    root.innerHTML = '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="at-body">' + branchesPage() + '</div></div>';
+    return;
+  }
   root.innerHTML =
     '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title">' +
       '<div class="at-top">' +
@@ -551,6 +584,7 @@ async function addBranch() {
     await setDoc(doc(db(), 'companyBranches', id), data);
     st.branches.push(Object.assign({ id: id }, data));
     ['b_name', 'b_address', 'b_area', 'b_hours', 'b_phone', 'b_map', 'b_points'].forEach(function (k) { delete st.form[k]; });
+    st.brForm = false;
     setMsg('branch', T('saved'));
   } catch (e) { fail('branch', e); }
   render();
@@ -720,6 +754,10 @@ async function onClick(e) {
   const coll = b.getAttribute('data-coll');
   if (a !== 'del' && a !== 'delx') st.confirmDel = '';
   if (a === 'ovgo' && b.getAttribute('data-cat')) { readForm(); st.form.cat = b.getAttribute('data-cat'); const s = root && root.querySelector('#cs-cat'); if (s) s.value = st.form.cat; }
+  if (a === 'ovgo' && b.getAttribute('data-to') === 'branches') { readForm(); st.view = 'branches'; st.brForm = false; st.secMsg = {}; render(); root.scrollTop = 0; return; }
+  if (a === 'brback') { readForm(); st.view = ''; render(); return; }
+  if (a === 'brform') { st.brForm = true; st.secMsg = {}; render(); const f = root.querySelector('#cs-b_name'); if (f) f.focus(); return; }
+  if (a === 'bropen') { readForm(); st.brOpen = st.brOpen === id ? '' : id; render(); return; }
   if (a === 'ovgo') { const sec = root && root.querySelector('#cs-sec-' + b.getAttribute('data-to')); if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = sec.querySelector('input, textarea, select'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) { /* اختياري */ } }, 350); } return; }
   if (a === 'saveinfo') { saveInfo(); return; }
   if (a === 'addbranch') { addBranch(); return; }

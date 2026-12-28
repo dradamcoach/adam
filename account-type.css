@@ -686,3 +686,27 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .exs-mistakes { color: #f87171; font-size: 13px; text-align: start; margin: 12px 0; }
 .exs-page .exs-actions { background: #06080a; }
 .ex-sheet-overlay.exs-page h4.exs-h { color: #f2f4f4; }
+
+/* شاشة 302: فروع المكان */
+.co-page { text-align: start; padding-bottom: 24px; }
+.co-page .co-back { margin: 0 0 10px; }
+.co-page h1 { font-size: 25px; font-weight: 800; margin: 0; }
+.co-sub { color: #8b9496; margin: 4px 0 12px; font-size: 13px; }
+.co-br-hero { position: relative; height: 200px; border-radius: 17px; overflow: hidden; }
+.co-br-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.co-br-hero b, .co-br-hero small { position: absolute; inset-inline-start: 16px; color: #fff; text-shadow: 0 1px 8px #000; }
+.co-br-hero b { bottom: 26px; font-size: 22px; font-weight: 800; } .co-br-hero small { bottom: 9px; font-size: 12px; }
+.co-br { margin-top: 8px; border: 1px solid #202527; border-radius: 16px; background: #0f1213; }
+.co-br.first { border-color: #d9fe4e; }
+.co-page button.co-br-row { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 7px 10px; background: none; border: 0; box-shadow: none; color: #f2f4f4; text-align: start; min-height: 0; }
+.co-br-row img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; flex: none; }
+.co-br-row span { flex: 1; min-width: 0; } .co-br-row b { display: block; font-size: 14px; } .co-br-row small { display: block; font-size: 11px; color: #8b9496; }
+.co-br-row em { font-style: normal; font-weight: 800; font-size: 13px; } .co-br-row em.open { color: #f2f4f4; } .co-br.first em.open { color: #d9fe4e; }
+.co-br-more { padding: 0 12px 10px; } .co-br-more small { display: block; color: #8b9496; font-size: 12px; margin-bottom: 4px; }
+.co-page button.co-main { display: block; width: 100%; margin: 18px 0 0; min-height: 52px; border: 0; border-radius: 14px; background: #d9fe4e; color: #06080a; font-weight: 800; font-size: 15px; }
+#company-store-screen .co-page h1 { color: #f2f4f4; }
+.co-page, .co-page button { font-family: inherit; }
+.co-page { display: flex; flex-direction: column; min-height: calc(100dvh - 40px); }
+.co-page .co-back { align-self: flex-end; }
+.co-page button.co-main { margin-top: auto; }
+.co-page .co-br:last-of-type { margin-bottom: 18px; }
