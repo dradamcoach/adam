@@ -510,8 +510,26 @@ export function createDcViews(c) {
     });
   }
 
+  /* حاسبة أقراص البار (التصميم المعتمد 78): كم قرصًا على كل جانب */
+  const PLATES = [[25, 'أحمر', 'Red'], [20, 'أزرق', 'Blue'], [15, 'أصفر', 'Yellow'], [10, 'أخضر', 'Green'], [5, 'أبيض', 'White'], [2.5, 'أسود', 'Black'], [1.25, 'فضي', 'Silver']];
+  const ps = { bar: 20, total: 60 };
+  function plates(body) {
+    focus(body);
+    const side = Math.max(0, (ps.total - ps.bar) / 2);
+    let left = side; const used = [];
+    PLATES.forEach((p) => { const n = Math.floor((left + 1e-9) / p[0]); if (n) { used.push([n, p]); left -= n * p[0]; } });
+    const rest = Math.round(left * 100) / 100;
+    body.innerHTML = head(L('حاسبة الأوزان', 'Plate calculator'), L('كم وزنًا على كل جانب من البار.', 'What to load on each side of the bar.')) +
+      hero('assets/c/plates.webp') + chips('bar', [[20, L('بار 20', 'Bar 20')], [15, L('بار 15', 'Bar 15')], [10, L('بار 10', 'Bar 10')]], ps.bar) +
+      '<div class="dc-fields"><label><span>' + esc(L('الوزن المطلوب (كجم)', 'Target weight (kg)')) + '</span><input type="number" id="dc-pl-w" inputmode="decimal" min="0" max="500" step="2.5" value="' + esc(String(ps.total)) + '"></label><label><span>' + esc(L('على كل جانب', 'Each side')) + '</span><b>' + esc(side + L(' كجم', ' kg')) + '</b></label></div>' +
+      '<div class="dc-plates">' + (used.length ? used.map((u, i) => '<div' + (i === 0 ? ' class="hi"' : '') + '><b><bdi dir="ltr">' + u[0] + ' × ' + u[1][0] + '</bdi></b><small>' + esc(L(u[1][1], u[1][2])) + '</small></div>').join('') : '<p class="ap-note">' + esc(L('البار وحده يكفي.', 'The bar alone is enough.')) + '</p>') + '</div>' +
+      (ps.total < ps.bar ? '<p class="ap-note">' + esc(L('الوزن أقل من وزن البار.', 'Less than the bar itself.')) + '</p>' : rest ? '<p class="ap-note">' + esc(L('يتبقى ' + rest + ' كجم على كل جانب لا يناسب أقراصًا قياسية.', rest + ' kg per side does not fit standard plates.')) + '</p>' : '');
+    on(body, '[data-bar]', (b) => { ps.bar = Number(b.dataset.bar); plates(body); });
+    $('#dc-pl-w', body).addEventListener('change', (e) => { const v = Number(e.target.value); ps.total = v >= 0 && v <= 500 ? v : ps.total; plates(body); });
+  }
+
   return {
-    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname, injsent, myweek: weekly, mylib, story },
+    views: { plates, settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname, injsent, myweek: weekly, mylib, story },
     stop: stopBeat,
   };
 }

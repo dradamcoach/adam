@@ -728,7 +728,7 @@ function renderHomeSummary() {
   const toolsBox = document.createElement('div');
   toolsBox.className = 'cd-dc';
   const en = document.documentElement.lang === 'en';
-  [['myday', 'يومك', 'Your day'], ['readiness', 'جاهزيتك', 'Readiness'], ['recovery', 'عضلاتك', 'Muscles'], ['map', 'خريطة العضلات', 'Muscle map'], ['build', 'صمّم تمرينك', 'Build a workout'], ['mylib', 'مكتبتي', 'My library'], ['office', 'تمارين المكتب', 'Office'], ['myweek', 'أسبوعك', 'Your week'], ['paintrend', 'ألمك مع الوقت', 'Pain trend'], ['parq', 'استمارة الأمان', 'Safety form'], ['story', 'الستوري', 'Story'], ['music', 'الموسيقى', 'Music']].forEach(function (x) {
+  [['myday', 'يومك', 'Your day'], ['readiness', 'جاهزيتك', 'Readiness'], ['recovery', 'عضلاتك', 'Muscles'], ['map', 'خريطة العضلات', 'Muscle map'], ['build', 'صمّم تمرينك', 'Build a workout'], ['plates', 'حاسبة الأوزان', 'Plate calculator'], ['mylib', 'مكتبتي', 'My library'], ['office', 'تمارين المكتب', 'Office'], ['myweek', 'أسبوعك', 'Your week'], ['paintrend', 'ألمك مع الوقت', 'Pain trend'], ['parq', 'استمارة الأمان', 'Safety form'], ['story', 'الستوري', 'Story'], ['music', 'الموسيقى', 'Music']].forEach(function (x) {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('data-adam-open', x[0]);

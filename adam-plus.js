@@ -2504,7 +2504,7 @@ export async function openBio(exId) {
 /* ================================================================ بحث شامل */
 const GS_SEC = [
   ['journeys', 'الرحلات', 'Journeys', 'رحلة هدف خطة journey plan'], ['events', 'الفعاليات', 'Events', 'طلعة الطلعات فعالية ماراثون سباق event race'], ['today', 'سؤال اليوم', 'Daily check-in', 'جاهزية نوم checkin readiness'],
-  ['chal', 'التحديات', 'Challenges', 'تحدي 30 يوم challenge'], ['plan', 'خطتي (تمرين وتغذية)', 'My plan', 'جدول تمرين برنامج plan workout'], ['lib', 'المكتبة (تمارين وقوالب وأكل)', 'Library', 'تمارين مكتبة قوالب library exercises templates'],
+  ['chal', 'التحديات', 'Challenges', 'تحدي 30 يوم challenge'], ['plates', 'حاسبة الأوزان', 'Plate calculator', 'أقراص البار وزن plates barbell calculator'], ['plan', 'خطتي (تمرين وتغذية)', 'My plan', 'جدول تمرين برنامج plan workout'], ['lib', 'المكتبة (تمارين وقوالب وأكل)', 'Library', 'تمارين مكتبة قوالب library exercises templates'],
   ['food', 'طعامي', 'My food', 'اكل اكلي طعام سعرات تسجيل food calories log'], ['recipes', 'الوصفات', 'Recipes', 'وصفات اكل صحي recipe'], ['stretch', 'الإطالة', 'Stretch', 'اطاله مرونه stretching flexibility'],
   ['circ', 'المحطات والمجموعات', 'Circuits and group', 'محطات جروب مجموعات كروس فيت تاباتا tabata emom amrap circuit group class'], ['music', 'الموسيقى', 'Music', 'موسيقى اغاني music playlist spotify'],
   ['rehab', 'تأهيلي', 'My rehab', 'تاهيل الم ألم اصابه rehab pain injury'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics', 'بيوميكانيكس بيوميكانيك biomechanics مفاصل حركة'], ['me', 'ملفي وبياناتي', 'My profile', 'بيانات وزن طول ساعه بلوتوث صوت profile watch bluetooth'],
@@ -2520,7 +2520,7 @@ function gsSection(k) {
   if (k === 'consult') { consult(''); return; }
   if (k === 'daysum') { close(); try { if (window.adamDaySummary) window.adamDaySummary(); } catch (e) { /* تجاهل */ } return; }
   if (['fast', 'nutri', 'tpl'].indexOf(k) !== -1) { open(k); return; }
-  if (['settings', 'myday', 'readiness', 'recovery', 'map', 'build', 'mylib', 'office', 'myweek', 'paintrend', 'parq', 'story', 'logfood'].indexOf(k) !== -1) { open(k); return; }
+  if (['settings', 'myday', 'readiness', 'recovery', 'map', 'build', 'mylib', 'office', 'myweek', 'paintrend', 'parq', 'story', 'logfood', 'plates'].indexOf(k) !== -1) { open(k); return; }
   go(k);
 }
 function gsBuild() {

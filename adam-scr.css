@@ -632,3 +632,11 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #adam-plus .ap-mswap .ap-th { width: 90px; height: 70px; }
 #adam-plus .apm-tabs { margin: 8px 0; }
 #adam-plus .ap-rows > .ap-mrow { border: 0; padding: 0; background: transparent; }
+
+#adam-plus .dc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+#adam-plus .dc-fields label { display: flex; flex-direction: column; gap: 4px; background: #0f1213; border: 1px solid #202527; border-radius: 13px; padding: 8px 10px; margin: 0; }
+#adam-plus .dc-fields label span { color: #8b9496; font-size: 12px; } #adam-plus .dc-fields b { font-size: 18px; line-height: 34px; }
+#adam-plus .dc-fields input { margin: 0; height: 34px; min-height: 0; padding: 0; border: 0; background: transparent; color: #f3f5f4; font: inherit; font-size: 18px; font-weight: 700; width: 100%; }
+#adam-plus .dc-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #adam-plus .dc-plates p { grid-column: 1 / -1; }
+#adam-plus .dc-plates div { background: #0f1213; border: 1px solid #202527; border-radius: 13px; padding: 10px; text-align: center; display: flex; flex-direction: column; }
+#adam-plus .dc-plates b { font-size: 20px; } #adam-plus .dc-plates div.hi b { color: #d9fe4e; } #adam-plus .dc-plates small { color: #8b9496; }
