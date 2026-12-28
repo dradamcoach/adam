@@ -1,7 +1,7 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
 import { detectEnabled, setDetect } from './features/activity-detect.js?v=34';
-import { createBoard } from './adam-board.js?v=4';
+import { createBoard } from './adam-board.js?v=5';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
@@ -65,26 +65,29 @@ export function createTools(c) {
     css();
     const st = S.plate = S.plate || { unit: 'kg', bar: 20, target: '' };
     const u = st.unit === 'kg' ? L('كجم', 'kg') : 'lb';
-    let h = back() + head(L('حاسبة الأوزان', 'Plate calculator'), L('كم وزنًا على كل جانب من البار.', 'How much goes on each side of the bar.'), 'plate');
-    h += '<div class="abd-chips apt-chips">' + BARS[st.unit].map((b) => '<button type="button" class="' + (st.bar === b ? 'on' : '') + '" data-pb="' + b + '">' + esc(L('بار ', 'Bar ')) + b + '</button>').join('') + '</div>';
-    h += '<div class="apt-fields two"><label class="apt-field">' + esc(L('الوزن المطلوب', 'Target weight')) + '<span><input id="apt-pt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="140" value="' + esc(st.target) + '"><em>' + esc(u) + '</em></span></label><div class="apt-field">' + esc(L('على كل جانب', 'Each side')) + '<span><b id="apt-side">—</b></span></div></div><div id="apt-pr"></div>';
+    let h = back() + head(L('حاسبة الأوزان', 'Plate calculator'), L('أدخل الوزن المطلوب ووزن البار فقط.', 'Just enter the target weight and the bar.'));
+    h += '<div class="apt-phero"><img src="assets/c/tool-plate-squat.webp" alt="" aria-hidden="true"><b id="apt-side">—</b><small id="apt-sidet">' + esc(L('على كل جانب', 'Each side')) + '</small></div>';
+    h += '<div class="apt-fields two"><label class="apt-field">' + esc(L('الوزن المطلوب', 'Target weight')) + '<span><input id="apt-pt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="140" value="' + esc(st.target) + '"><em>' + esc(u) + '</em></span></label>' +
+      '<label class="apt-field">' + esc(L('البار', 'Bar')) + '<span><select id="apt-bar">' + BARS[st.unit].map((b) => '<option value="' + b + '"' + (st.bar === b ? ' selected' : '') + '>' + b + ' ' + esc(u) + '</option>').join('') + '</select></span></label></div><div id="apt-pr"></div>';
     h += '<div class="abd-chips apt-chips apt-minor"><button type="button" data-pu="' + (st.unit === 'kg' ? 'lb' : 'kg') + '">' + esc(st.unit === 'kg' ? L('الحساب بالرطل (lb)', 'Use pounds (lb)') : L('الحساب بالكيلو', 'Use kilograms')) + '</button></div>';
     body.innerHTML = h; wireBack(body); focus(body);
     $$('[data-pu]', body).forEach((b) => b.addEventListener('click', () => { st.unit = b.dataset.pu; st.bar = BARS[st.unit][0]; c.draw(); }));
-    $$('[data-pb]', body).forEach((b) => b.addEventListener('click', () => { st.bar = Number(b.dataset.pb); c.draw(); }));
     const inp = $('#apt-pt', body);
     const paint = () => {
-      st.target = inp.value; const t = num(inp.value); const o = $('#apt-pr', body), side = $('#apt-side', body);
-      side.textContent = '—';
+      st.target = inp.value; const t = num(inp.value); const o = $('#apt-pr', body), side = $('#apt-side', body), sidet = $('#apt-sidet', body);
+      side.textContent = '—'; sidet.textContent = L('على كل جانب', 'Each side');
       if (!(t > 0)) { o.innerHTML = ''; return; }
       if (t < st.bar) { o.innerHTML = '<div class="ap-note">' + esc(L('الوزن أقل من وزن البار.', 'Target is lighter than the bar.')) + '</div>'; return; }
       const r = plateCalc(t, st.bar, st.unit);
       side.textContent = r.side + ' ' + u;
+      /* الأقراص قرصًا قرصًا كما في التصميم: 25 + 25 + 10 */
+      const each = []; r.plates.forEach((pn) => { for (let i = 0; i < pn[1]; i++) each.push(pn[0]); });
+      if (each.length) sidet.textContent = L('على كل جانب · ', 'Each side · ') + each.join(' + ');
       let x = '<div class="apt-plates">' + r.plates.map((pn, i) => '<div' + (i ? '' : ' class="hi"') + '><b>' + pn[1] + ' × ' + pn[0] + '</b><span>' + esc(L(PNAME[pn[0]][0], PNAME[pn[0]][1])) + '</span></div>').join('') + '</div>';
       if (r.left > 0.001) x += '<div class="ap-note">' + esc(L('لا يمكن الوصول إلى الوزن بالضبط بهذه الأقراص، والفرق ', 'Not exactly possible with these plates; short by ') + r1(r.left * 2) + ' ' + u) + '</div>';
       o.innerHTML = x;
     };
-    inp.addEventListener('input', paint); paint();
+    inp.addEventListener('input', paint); $('#apt-bar', body).addEventListener('change', (e) => { st.bar = Number(e.target.value); paint(); }); paint();
   }
 
   /* ================================================================ lift log */

@@ -738,3 +738,11 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #pts-sheet.pts-page button.pts-invite { position: sticky; bottom: 0; }
 #pts-sheet.pts-page .message:empty { display: none; }
 #pts-sheet.pts-page button.pts-invite { font-family: inherit; }
+
+/* شاشة 79: حاسبة الأوزان */
+.apt-phero { position: relative; border-radius: 17px; overflow: hidden; }
+.apt-phero img { display: block; width: 100%; }
+.apt-phero b, .apt-phero small { position: absolute; inset-inline-start: 14px; color: #fff; text-shadow: 0 1px 8px #000; }
+.apt-phero b { bottom: 24px; font-size: 24px; font-weight: 800; } .apt-phero small { bottom: 7px; font-size: 12px; }
+#adam-plus .apt-field select { width: 100%; min-height: 0; margin: 0; padding: 2px 0; background: transparent; border: 0; color: #f2f4f4; font-size: 17px; font-weight: 800; font-family: inherit; }
+#adam-plus .apt-field select option { background: #0f1213; }

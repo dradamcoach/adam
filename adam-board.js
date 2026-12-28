@@ -10,7 +10,7 @@ export function createBoard(k) {
 
   // ar/en: الاسم، w×h: أبعاد صورة الملعب من فوق (طولي)
   const COURTS = [
-    { id: 'football', ar: 'ملعب كرة القدم', en: 'Football pitch', card: 'football-3d', w: 700, h: 744, ball: true, gk: true },
+    { id: 'football', ar: 'ملعب كرة القدم', en: 'Football pitch', card: 'football-3d', w: 700, h: 600, head: true, ball: true, gk: true },
     { id: 'basketball', ar: 'ملعب كرة السلة', en: 'Basketball court', card: 'basketball-3d', w: 700, h: 504, head: true, ball: true },
     { id: 'handball', ar: 'ملعب كرة اليد', en: 'Handball court', card: 'handball-3d', w: 700, h: 744, ball: true, gk: true },
     { id: 'volleyball', ar: 'ملعب الكرة الطائرة', en: 'Volleyball court', card: 'volleyball-3d', w: 700, h: 744, ball: true },
