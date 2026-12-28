@@ -1417,6 +1417,7 @@ const SPECIALTY_SESSION_TYPES = {
   physio: ['physio_session', 'assessment'],
   ortho: ['consult_visit', 'assessment'],
   radiology: ['consult_visit'],
+  obgyn: ['consult_visit', 'assessment'],
   sports_medicine: ['consult_visit', 'assessment'],
   massage: ['massage_sports', 'massage_recovery'],
   psychologist: ['consult_visit']

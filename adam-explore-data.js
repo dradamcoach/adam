@@ -41,6 +41,7 @@
     rehab_knee:      { ar: 'تأهيل الركبة',          en: 'Knee rehabilitation',   kinds: ['specialist', 'clinic'] },
     rehab_shoulder:  { ar: 'تأهيل الكتف',           en: 'Shoulder rehabilitation', kinds: ['specialist', 'clinic'] },
     orthopaedics:    { ar: 'جراحة العظام',          en: 'Orthopaedics',          kinds: ['specialist', 'clinic'] },
+    obgyn:           { ar: 'النساء والولادة',       en: 'Obstetrics and gynaecology', kinds: ['specialist', 'clinic'] },
     sports_medicine: { ar: 'الطب الرياضي',          en: 'Sports medicine',       kinds: ['specialist', 'clinic'] },
     massage:         { ar: 'مساج رياضي',            en: 'Sports massage',        kinds: ['specialist', 'clinic'] },
     psychology:      { ar: 'علم النفس الرياضي',     en: 'Sport psychology',      kinds: ['specialist'] },

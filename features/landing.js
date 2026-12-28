@@ -512,6 +512,7 @@ const SPEC_COLORS = {
   ortho:           { c1: '#a78bfa', c2: '#6d28d9', scene: 'doctor' },
   sports_medicine: { c1: '#818cf8', c2: '#4338ca', scene: 'doctor' },
   radiology:       { c1: '#c084fc', c2: '#7e22ce', scene: 'doctor' },
+  obgyn:           { c1: '#f9a8d4', c2: '#be185d', scene: 'doctor' },
   pharmacist:      { c1: '#2dd4bf', c2: '#0f766e', scene: 'doctor' },
   massage:         { c1: '#fbbf24', c2: '#b45309', scene: 'rehab' },
   psychologist:    { c1: '#f472b6', c2: '#be185d', scene: 'psych' }

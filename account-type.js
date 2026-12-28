@@ -11,11 +11,11 @@
 import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { SPECIALTIES, specialtyIconSvg } from './providers.js';
+import { SPECIALTIES, LICENSED_SPECIALTIES, specialtyIconSvg } from './providers.js';
 
 const SEEN_KEY = 'adam-acct-type';
 // التخصصات التي تحتاج ترخيصًا مهنيًا: رقم الترخيص مطلوب فيها
-const LICENSED = ['doctor', 'ortho', 'radiology', 'sports_medicine', 'physio', 'pharmacist', 'psychologist'];
+const LICENSED = LICENSED_SPECIALTIES;
 // منصات المتاجر الشائعة (أسماء علامات، تبقى كما هي)
 const PLATFORMS = ['Shopify', 'WooCommerce', 'Salla', 'Zid', 'Wix', 'other', 'none'];
 
@@ -231,7 +231,7 @@ function markSeen(v) {
 
 
 /* صور آدم على بطاقات الاختيار (assets/acct/{القيمة}.webp) — اللي مالوش صورة بيفضل بأيقونته */
-const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist', 'ortho', 'radiology', 'sports_medicine', 'pharmacist', 'massage'];
+const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coach', 'nutritionist', 'doctor', 'rehab', 'physio', 'psychologist', 'ortho', 'radiology', 'sports_medicine', 'pharmacist', 'massage', 'obgyn'];
 
 function tile(group, val, title, iconInner, on) {
   let src = '';

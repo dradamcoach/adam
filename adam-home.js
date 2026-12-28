@@ -20,14 +20,14 @@
   var GROUPS = [
     ['coach', ['coach'], 'المدربون', 'Coaches'],
     ['nutritionist', ['nutritionist'], 'أخصائيو التغذية', 'Nutritionists'],
-    ['doctor', ['doctor', 'ortho', 'radiology', 'sports_medicine'], 'الأطباء', 'Doctors'],
+    ['doctor', ['doctor', 'ortho', 'radiology', 'obgyn', 'sports_medicine'], 'الأطباء', 'Doctors'],
     ['physio', ['physio', 'massage'], 'العلاج الطبيعي', 'Physiotherapy'],
     ['rehab', ['rehab'], 'التأهيل', 'Rehabilitation'],
     ['psychologist', ['psychologist'], 'الدعم النفسي', 'Psychologists']
   ];
   var SPEC = {
-    ar: { coach: 'مدرب', nutritionist: 'أخصائي تغذية', doctor: 'طبيب', rehab: 'تأهيل رياضي', physio: 'علاج طبيعي', ortho: 'طبيب عظام', radiology: 'طبيب أشعة', sports_medicine: 'طب رياضي', pharmacist: 'صيدلي', massage: 'مساج رياضي', psychologist: 'أخصائي نفسي رياضي' },
-    en: { coach: 'Coach', nutritionist: 'Nutritionist', doctor: 'Doctor', rehab: 'Sports rehab', physio: 'Physiotherapy', ortho: 'Orthopaedic doctor', radiology: 'Radiologist', sports_medicine: 'Sports medicine', pharmacist: 'Pharmacist', massage: 'Sports massage', psychologist: 'Sports psychologist' }
+    ar: { coach: 'مدرب', nutritionist: 'أخصائي تغذية', doctor: 'طبيب', rehab: 'تأهيل رياضي', physio: 'علاج طبيعي', ortho: 'طبيب عظام', radiology: 'طبيب أشعة', obgyn: 'طبيب نساء وولادة', sports_medicine: 'طب رياضي', pharmacist: 'صيدلي', massage: 'مساج رياضي', psychologist: 'أخصائي نفسي رياضي' },
+    en: { coach: 'Coach', nutritionist: 'Nutritionist', doctor: 'Doctor', rehab: 'Sports rehab', physio: 'Physiotherapy', ortho: 'Orthopaedic doctor', radiology: 'Radiologist', obgyn: 'Obstetrician-gynaecologist', sports_medicine: 'Sports medicine', pharmacist: 'Pharmacist', massage: 'Sports massage', psychologist: 'Sports psychologist' }
   };
   var GRAD = ['#17483d', '#274a73', '#6b4527', '#553a76', '#2c5f5a'];
   var state = { moreOpen: false, loaded: false, loading: false, timer: null, idx: 0, list: [], sum: { ready: null }, sumAt: 0 };

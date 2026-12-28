@@ -5,6 +5,13 @@
  *   scopes  : ما يُسمح لهذا التخصص بتعديله في ملف العميل
  *   books   : هل يستقبل حجوزات جلسات (مثل المساج والعلاج الطبيعي)
  *   medical : تخصص طبي — يجب أن يراجع مختصٌّ محتواه قبل النشر
+ *   licensed: يحتاج ترخيصًا مهنيًا، ورقم الترخيص مطلوب في التسجيل
+ *
+ * لإضافة تخصص جديد: سطر هنا وأيقونته في SPECIALTY_ICON_PATHS، وصورته في
+ * assets/acct/{المفتاح}.webp (وPHOTOS في account-type.js)، واسمه ومجموعته في
+ * adam-home.js، وقائمة الإخفاء في iPhone بـ index.html لو طبي، ولونه في
+ * features/landing.js، وأنواع جلساته في features/medical-team.js، والدليل في
+ * adam-explore-data.js.
  */
 
 export const SPECIALTIES = {
@@ -24,7 +31,7 @@ export const SPECIALTIES = {
     ar: 'طبيب', en: 'Doctor',
     icon: '🩺',
     scopes: ['consult'],
-    books: true, medical: true, clears: true
+    books: true, medical: true, licensed: true, clears: true
   },
   rehab: {
     ar: 'أخصائي تأهيل', en: 'Rehabilitation specialist',
@@ -39,31 +46,37 @@ export const SPECIALTIES = {
     /* العلاج الطبيعي تخصص لوحده (تقييم، أجهزة، جلسات، تمارين للبيت) —
        لو الأخصائي بيعمل تأهيل كمان بيضيف تخصص «أخصائي تأهيل» جنبه */
     scopes: ['physio'],
-    books: true, medical: true
+    books: true, medical: true, licensed: true
   },
   ortho: {
     ar: 'طبيب عظام', en: 'Orthopaedic doctor',
     icon: '🦴',
     scopes: ['rehab', 'consult', 'physio'],
-    books: true, medical: true, clears: true
+    books: true, medical: true, licensed: true, clears: true
   },
   radiology: {
     ar: 'طبيب أشعة', en: 'Radiologist',
     icon: '🩻',
     scopes: ['consult'],
-    books: true, medical: true
+    books: true, medical: true, licensed: true
+  },
+  obgyn: {
+    ar: 'طبيب نساء وولادة', en: 'Obstetrician-gynaecologist',
+    icon: '🤰',
+    scopes: ['consult'],
+    books: true, medical: true, licensed: true, clears: true
   },
   sports_medicine: {
     ar: 'طبيب طب رياضي', en: 'Sports medicine doctor',
     icon: '🫀',
     scopes: ['rehab', 'consult', 'physio'],
-    books: true, medical: true, clears: true
+    books: true, medical: true, licensed: true, clears: true
   },
   pharmacist: {
     ar: 'صيدلي', en: 'Pharmacist',
     icon: '💊',
     scopes: ['consult'],
-    books: false, medical: true
+    books: false, medical: true, licensed: true
   },
   massage: {
     ar: 'أخصائي مساج رياضي', en: 'Sports massage therapist',
@@ -75,7 +88,7 @@ export const SPECIALTIES = {
     ar: 'أخصائي نفسي رياضي', en: 'Sports psychologist',
     icon: '🧠',
     scopes: ['consult'],
-    books: true, medical: true
+    books: true, medical: true, licensed: true
   }
 };
 
@@ -161,6 +174,7 @@ const SPECIALTY_ICON_PATHS = {
   physio: '<path d="M9 12V5.5a1.3 1.3 0 0 1 2.6 0V11"></path><path d="M11.6 11V4.8a1.3 1.3 0 0 1 2.6 0V11"></path><path d="M14.2 11V6a1.3 1.3 0 0 1 2.6 0v7.5"></path><path d="M16.8 12.5V8.3a1.3 1.3 0 0 1 2.6 0V15c0 3.9-2.4 6.5-6 6.5-2.5 0-4-1-5.4-3l-2.7-4.3c-.5-.8-.2-1.7.5-2.1.7-.4 1.6-.2 2.1.5L9 15"></path>',
   ortho: '<circle cx="6" cy="6" r="2.4"></circle><circle cx="18" cy="18" r="2.4"></circle><line x1="7.7" y1="7.7" x2="16.3" y2="16.3" stroke-width="3.5"></line>',
   radiology: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"></rect><line x1="8" y1="8" x2="16" y2="16"></line><line x1="16" y1="8" x2="8" y2="16"></line>',
+  obgyn: '<circle cx="12" cy="5" r="2.2"></circle><path d="M10 21v-5H8.6L10 10.5C10.4 9 11 8.5 12 8.5s1.6.6 2 1.8c1.8.6 2.9 2 2.9 3.6 0 1.7-1.3 2.9-3 2.9V21"></path>',
   sports_medicine: '<path d="M3 12h3.5l2-6 3 12 2-9 1.5 3H21"></path>',
   pharmacist: '<rect x="3.5" y="9" width="17" height="6" rx="3" transform="rotate(-30 12 12)"></rect><line x1="12" y1="8" x2="12" y2="16" transform="rotate(-30 12 12)"></line>',
   massage: '<circle cx="12" cy="6" r="2.2"></circle><path d="M6 17c1-3 3-4.5 6-4.5s5 1.5 6 4.5"></path><path d="M7 20c1-1.5 2.5-2 5-2s4 .5 5 2"></path>',
@@ -168,6 +182,8 @@ const SPECIALTY_ICON_PATHS = {
 };
 
 const SPECIALTY_ICON_DEFAULT = '<circle cx="12" cy="12" r="8"></circle>';
+
+export const LICENSED_SPECIALTIES = Object.keys(SPECIALTIES).filter(function (k) { return !!SPECIALTIES[k].licensed; });
 
 export function specialtyIconSvg(key) {
   const inner = SPECIALTY_ICON_PATHS[key] || SPECIALTY_ICON_DEFAULT;
