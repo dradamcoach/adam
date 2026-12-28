@@ -47,7 +47,7 @@ function slotIsFuture(slot) {
 export function slotWhenText(slot) {
   const d = slotDate(slot);
   if (!d) return String(slot.date || '') + ' ' + String(slot.time || '');
-  const loc = getLang() === 'ar' ? 'ar-EG' : 'en-GB';
+  const loc = getLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
   return d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) +
     ' · ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
 }
@@ -549,22 +549,41 @@ export async function myBookedSessionsEl(onChange) {
   return box;
 }
 
-/* قائمة المواعيد المتاحة لمتخصص واحد، داخل كارته في شاشة الفريق */
+/* قائمة المواعيد المتاحة لمتخصص واحد، داخل كارته في شاشة الفريق (التصميم المعتمد 274): اليوم ثم الساعة ثم زر واحد */
 export function openSlotsEl(slots, onChange) {
   const wrap = document.createElement('div');
-  wrap.className = 'open-slots';
-  const title = document.createElement('div');
-  title.className = 'field-label';
-  title.textContent = t('slots_client_title');
-  wrap.appendChild(title);
-  slots.forEach(function (slot) {
+  wrap.className = 'open-slots sl-pick';
+  const loc = getLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+  const dayName = function (slot) { const d = slotDate(slot); return d ? d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric' }) : String(slot.date || ''); };
+  const timeName = function (slot) { const d = slotDate(slot); return d ? d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' }) : String(slot.time || ''); };
+  const days = [];
+  slots.forEach(function (x) { if (days.indexOf(String(x.date)) === -1) days.push(String(x.date)); });
+  let day = days[0];
+  let chosen = slots[0];
+  const draw = function () {
+    wrap.textContent = '';
+    const label = function (text) { const l = document.createElement('div'); l.className = 'field-label'; l.textContent = text; wrap.appendChild(l); };
+    const chips = function (list, isOn, text, pick) {
+      const row = document.createElement('div');
+      row.className = 'sl-chips';
+      list.forEach(function (x) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = isOn(x) ? 'on' : '';
+        b.setAttribute('aria-pressed', isOn(x) ? 'true' : 'false');
+        b.textContent = text(x);
+        b.addEventListener('click', function () { pick(x); draw(); });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row);
+    };
+    label(t('slots_client_title'));
+    chips(days, function (d) { return d === day; }, function (d) { return dayName(slots.filter(function (x) { return String(x.date) === d; })[0]); }, function (d) { day = d; chosen = slots.filter(function (x) { return String(x.date) === d; })[0]; });
+    const today = slots.filter(function (x) { return String(x.date) === day; });
+    chips(today, function (x) { return x === chosen; }, function (x) { return timeName(x) + ' · ' + sessionTypeName(x.sessionType); }, function (x) { chosen = x; });
     const item = document.createElement('div');
     item.className = 'open-slot';
-    const name = document.createElement('div');
-    name.className = 'client-name';
-    name.textContent = sessionTypeName(slot.sessionType);
-    item.appendChild(name);
-    item.appendChild(slotInfoBox(slot));
+    item.appendChild(slotInfoBox(chosen));
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'primary class-book-btn';
@@ -572,10 +591,11 @@ export function openSlotsEl(slots, onChange) {
     btn.addEventListener('click', function () {
       btn.disabled = true;
       btn.textContent = t('class_booking');
-      bookSlot(slot, onChange);
+      bookSlot(chosen, onChange);
     });
     item.appendChild(btn);
     wrap.appendChild(item);
-  });
+  };
+  if (chosen) draw();
   return wrap;
 }
