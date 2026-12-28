@@ -223,6 +223,7 @@ function exerciseTags(exercise) {
   if (exercise.rpe)   items.push({ icon: null,              text: 'RPE ' + exercise.rpe, primary: false });
   if (exercise.rir)   items.push({ icon: null,              text: 'RIR ' + exercise.rir, primary: false });
   if (exercise.zone)  items.push({ icon: null,              text: exercise.zone, primary: false });
+  if (exercise.rom === 'lengthened') items.push({ icon: null, text: (document.documentElement.lang || 'ar') !== 'en' ? 'تكرارات جزئية في وضع الإطالة' : 'Lengthened partials', primary: false });
   if (exercise.tempo) items.push({ icon: getEX_TAG_ICON_TEMPO(), text: exercise.tempo, primary: false });
 
   if (!items.length) return null;
@@ -304,6 +305,16 @@ function buildEditor(exercise, onChange) {
     row3.appendChild(field('RIR', 'rir'));
     box.appendChild(row3);
   }
+  /* المدى الحركي: كامل (الافتراضي) أو تكرارات جزئية في وضع الإطالة */
+  const rom = document.createElement('select');
+  const ar = (document.documentElement.lang || 'ar') !== 'en';
+  rom.add(new Option(ar ? 'المدى الحركي: كامل' : 'Range of motion: full', ''));
+  rom.add(new Option(ar ? 'تكرارات جزئية في وضع الإطالة' : 'Lengthened partials', 'lengthened'));
+  rom.value = exercise.rom || '';
+  rom.addEventListener('click', function (event) { event.stopPropagation(); });
+  rom.addEventListener('change', function () { exercise.rom = rom.value; if (onChange) onChange(); });
+  box.appendChild(rom);
+
   const cuesInput = field(t('exs_cues_for_client'), 'cues');
   cuesInput.className = 'ex-cues-input';
   box.appendChild(cuesInput);

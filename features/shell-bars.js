@@ -12,7 +12,7 @@ import { SCR_ART } from './scr-art.js?v=2';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=1';
 import { daySessions } from './auth-account.js?v=7';
-import { exerciseDisplayName } from './media-preview.js?v=2';
+import { exerciseDisplayName } from './media-preview.js?v=3';
 
 let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getCurrentProviderData, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
 

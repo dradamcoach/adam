@@ -1189,7 +1189,8 @@ export function clientExerciseCard(exercise, sectionKey, order, isWorkout) {
     { text: exercise.rest,  icon: getEX_TAG_ICON_REST() },
     { text: exercise.load,  icon: getEX_TAG_ICON_LOAD() },
     { text: exercise.rpe ? ('RPE ' + exercise.rpe) : '', icon: null },
-    { text: exercise.tempo, icon: getEX_TAG_ICON_TEMPO() }
+    { text: exercise.tempo, icon: getEX_TAG_ICON_TEMPO() },
+    { text: exercise.rom === 'lengthened' ? (readLang() === 'en' ? 'Lengthened partials' : 'تكرارات جزئية في وضع الإطالة') : '', icon: null }
   ].forEach(function (tag) {
     if (!tag.text) return;
     const chip = document.createElement('span');

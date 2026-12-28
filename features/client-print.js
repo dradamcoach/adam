@@ -29,6 +29,7 @@ function cpExNotes(ex) {
   if (ex.tempo) bits.push((getLang() === 'ar' ? 'إيقاع ' : 'Tempo ') + ex.tempo);
   if (ex.rir) bits.push('RIR ' + ex.rir);
   if (ex.zone) bits.push(ex.zone);
+  if (ex.rom === 'lengthened') bits.push(getLang() === 'ar' ? 'تكرارات جزئية في وضع الإطالة' : 'Lengthened partials');
   if (Array.isArray(ex.setDetails) && ex.setDetails.length) {
     bits.push(ex.setDetails.map(function (s, i) {
       return (i + 1) + ': ' + [s.weight ? s.weight : '', s.reps ? '×' + s.reps : ''].join('').trim();

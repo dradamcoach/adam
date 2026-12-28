@@ -112,9 +112,13 @@ export async function fillClientFile(email, name) {
     .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); })[0];
   const pains = parts[2].plus && Array.isArray(parts[2].plus.pain) ? parts[2].plus.pain : [];
   const pain = pains.length ? pains[pains.length - 1] : null;
+  const rehabMap = parts[1].rehabPain || {};
+  const rehabDay = Object.keys(rehabMap).filter(function (d) { return d >= dateStamp(planAddDays(todayStamp, -6)); }).sort().pop();
+  const rehabPain = rehabDay && Number(rehabMap[rehabDay]) >= 4 ? { level: rehabMap[rehabDay], date: rehabDay } : null;
   const recentPain = pain && Number(pain.level) >= 4 && (!pain.date || pain.date >= dateStamp(planAddDays(todayStamp, -6))) ? pain : null;
   let alert = null;
   if (report) alert = { head: t('cf_report'), sub: String(report.description || report.note || '').slice(0, 80), tab: 'tab-injuries' };
+  else if (rehabPain) alert = { head: fill('cf_pain', { n: rehabPain.level }), sub: rehabPain.date, tab: 'tab-rehab' };
   else if (recentPain) alert = { head: fill('cf_pain', { n: recentPain.level }), sub: recentPain.date || '', tab: 'tab-injuries' };
   else if (basics.painFlag && basics.painNote) alert = { head: t('cf_note'), sub: String(basics.painNote).slice(0, 80), tab: 'tab-injuries' };
   if (alert) {
