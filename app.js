@@ -92,6 +92,7 @@ import { initProServices, servicesEl } from './features/pro-services.js?v=1';
 import { initRewardsAdmin, loadRewardsAdmin, approveRedemption } from './features/rewards-admin.js?v=6';
 import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=3';
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
+import { inbodyChart } from './features/dc-progress.js?v=1';
 import { createPrivateData } from './features/private-data.js?v=2';
 import { bindAuthAccount, runAuthAccount1, runAuthAccount2, runAuthAccount3, runAuthAccount4, runAuthAccount5, daySessions, hasManySessions, sessionKeyPrefix, sessionLabel, dayHasPlan, rehabHasContent, trialDaysLeft, isTrialExpired, renderTrialBanner, paintTrialBannerFor, googleSignIn, delAccountButton, wipeOwnAccount, accountPauseDialog, accountPauseConfirm, accountPauseCancel, accountPauseStatus, accountPauseResume, accountPauseResumeStatus, addFig, adamEmptyArt, adamFigure, showEmptyArt, hideEmptyArt, showLoadError, readWithRetry, withReadTimeout } from './features/auth-account.js?v=6';
 import { bindCoachHome, runCoachHome1, runCoachHome2, runCoachHome3, runCoachHome4, clientsList, clientsAdminBox, clientsSearch, openMyProfileBtn, openBookingsBtn, openAdminPanelBtn, CLIENTS_PAGE, paintClientsList, isFullCoachRole, providerTakesBookings, showAdminSection, renderAdminTabs, renderCoachTiles, teamInviteRead, teamInviteClear, teamInviteStyle, teamInvitePaint, teamInviteOverlayBusy } from './features/coach-home.js?v=49';
@@ -7425,6 +7426,7 @@ window.ADAM_OPEN_PLATE = () => {
   if (ctabNutrition) ctabNutrition.click();
   setTimeout(() => { const b = document.querySelector('#apl-client-card .apl-take'); if (b) b.click(); }, 600);
 };
+window.__adamPartName = (p) => bodyPartName(p);
 window.ADAM_OPEN_PRIVACY = () => { window.open('privacy.html', '_blank', 'noopener'); };
 window.__adamHasDoctor = () => { const t = (clientRecord && clientRecord.team) || {}; return !!(t.doctor || t.ortho || t.sports_medicine); };
 window.__adamDayInfo = () => {
@@ -7723,6 +7725,7 @@ ibFile.addEventListener('change', async function () {
 runCalculators5();
 
 function renderInbodyList() {
+  inbodyChart(ibList, inbodyEntries, lang);
   ibList.innerHTML = '';
   if (!inbodyEntries.length) {
     const empty = document.createElement('p');

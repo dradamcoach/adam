@@ -1038,12 +1038,15 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   getInjuryMessage().textContent = t('saving');
   try {
-    const reportedParts = await writeInjuryReport(getSelectedInjuryParts(), getInjuryDesc().value.trim());
+    const desc = getInjuryDesc().value.trim();
+    const reportedParts = await writeInjuryReport(getSelectedInjuryParts(), desc);
     setStatusMessage(getInjuryMessage(), t('injury_saved'), 'success');
+    window.__adamInjSent = { parts: (reportedParts || getSelectedInjuryParts()).slice(), desc: desc };
     notifyInjuryReport(reportedParts);
     resetInjuryForm();
     if (getInjuryFilesPicker()) getInjuryFilesPicker().reset();
     loadInjuryHistory();
+    if (window.ADAM_PLUS) window.ADAM_PLUS.open('injsent');
   } catch (error) {
     getInjuryMessage().textContent = problemText(error);
   }
@@ -1219,6 +1222,11 @@ async function injuryMapSubmit(report) {
   if (getInjuryFilesPicker()) getInjuryFilesPicker().reset();
   loadInjuryHistory();
   injuryHistoryBlockRender();
+  /* شاشة «تم إرسال البلاغ» (189) */
+  const a = (report && report.answers) || {};
+  const label = (report && report.placeLabel) || {};
+  window.__adamInjSent = { place: document.documentElement.lang === 'en' ? label.en : label.ar, pain: a.pain, desc: (report && report.summary) || description, flags: (a.flags || []).length };
+  if (window.ADAM_PLUS) window.ADAM_PLUS.open('injsent');
 }
 
 async function injuryMapLoad() {

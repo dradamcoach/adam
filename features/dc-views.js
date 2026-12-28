@@ -423,8 +423,23 @@ export function createDcViews(c) {
     $('#dc-main', body).addEventListener('click', () => { if (!sel) return; c.addFood(sel, c.guessGrams(q, sel)); c.go('food'); });
   }
 
+  /* ---------- 189 تم إرسال البلاغ ---------- */
+  function injsent(body) {
+    const info = window.__adamInjSent || { parts: [], desc: '' };
+    const names = (info.parts || []).map((p) => c.partName(p)).join(c.lang() === 'en' ? ', ' : '، ');
+    let h = head(L('تم إرسال البلاغ', 'Report sent'), L('وصل لفريقك المتابع.', 'Your care team has it.'));
+    h += hero('assets/c/role-rehab.webp', '', '', true);
+    h += '<p class="dc-note ok">' + esc(L('سيرد عليك الأخصائي في أقرب وقت', 'The specialist will reply as soon as possible')) + '</p>';
+    h += '<div class="dc-list">' + row('assets/c/st-full10.webp', L('المكان', 'Where'), info.place || names || '—', null) + (info.pain != null ? row('assets/c/me-load.webp', L('شدة الألم', 'Pain level'), info.pain + L(' من 10', ' of 10'), null) : row('assets/c/me-load.webp', L('ما حدث', 'What happened'), info.desc || '—', null)) + row('assets/c/role-rehab.webp', L('من سيراه', 'Who sees it'), L('أخصائي التأهيل في فريقك', 'The rehab specialist in your team'), null) + '</div>';
+    h += '<p class="dc-warnline">' + esc(info.flags ? L('اخترت علامة تستدعي الطبيب الآن. لا تنتظر.', 'You picked a warning sign. See a doctor now.') : L('لو الألم شديد أو مفاجئ، لا تنتظر: كلّم الطبيب.', 'If the pain is severe or sudden, do not wait: call a doctor.')) + '</p>';
+    h += bottom(L('الرئيسية', 'Home'), 'dc-main', L('كلّم الطبيب', 'Talk to the doctor'), 'dc-doc');
+    body.innerHTML = h; focus(body);
+    $('#dc-main', body).addEventListener('click', () => c.close());
+    $('#dc-doc', body).addEventListener('click', () => leave(() => click('view-team-btn')));
+  }
+
   return {
-    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname },
+    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname, injsent },
     stop: stopBeat,
   };
 }

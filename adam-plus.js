@@ -1517,7 +1517,7 @@ const TESTS_UI = createTests({ L: L, esc: esc, plus: () => plus, persist: persis
 const DC = createDcViews({
   L: L, esc: esc, lang: lang, plus: () => plus, persist: persist, draw: () => draw(), go: (t) => go(t), open: (t) => open(t), sub: () => sub, stamp: stamp, addDays: addDays, toast: toast,
   close: () => close(), fem: () => !!(window.__adamFem && window.__adamFem()), exercises: () => exAll, exById: (id) => EX_BY_ID[id] || null, thumb: (id) => libThumb(id), nameOf: (n) => nameOf(n),
-  startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, openExercise: (id) => openExercise(id),
+  startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, partName: (p) => (window.__adamPartName ? window.__adamPartName(p) : p), openExercise: (id) => openExercise(id),
   routines: () => ALL_ROUTINES, routineThumb: (r) => (OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : 'assets/c/st-' + r.id + (window.__adamFem && window.__adamFem() ? '-f' : '') + '.webp'),
   libReady: () => !!libEx, loadLib: () => loadLib(),
   matchFoods: (q, n) => (q && q.trim() ? matchFoods(q, n) : foodsAll.slice(0, n)), guessGrams: (q, f) => guessGrams(q, f), addFood: (f, g) => addToToday(f, g), foodArt: (id) => foodThumb(id), foodNutr: (id, g) => foodNutr(id, g), foodById: (id) => FOOD_BY_ID[id] || null, foodToday: () => foodToday(),

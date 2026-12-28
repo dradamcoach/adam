@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindHealthConnect() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { photoCompare } from './dc-progress.js?v=1';
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dateStamp, todayStamp, MEAL_KEYS, makeExercise, dayCount, nutritionDayCount, nutritionHasContent } from './shapes.js?v=1';
@@ -274,6 +275,7 @@ function renderProgressPhotos() {
     pose.appendChild(o);
   });
   pose.value = keep || 'front';
+  const cmpPose = photoCompare(progressPhotos, document.documentElement.lang === 'en' ? 'en' : 'ar', renderProgressPhotos);
   const dates = ppDates();
   list.innerHTML = '';
   document.getElementById('pp-empty').classList.toggle('hidden', dates.length > 0);
@@ -298,6 +300,22 @@ function renderProgressPhotos() {
     sel.value = (!fresh && was && dates.indexOf(was) !== -1) ? was : ((n === 0 ? dates[dates.length - 1] : dates[0]) || '');
   });
   document.getElementById('pp-compare-box').classList.toggle('hidden', dates.length < 2);
+  /* المقارنة تلقائيًا: أول صورة وآخر صورة لنفس الوضع */
+  const out = document.getElementById('pp-compare-out');
+  if (out) {
+    out.innerHTML = '';
+    const posed = dates.filter(function (d) { return progressPhotos.some(function (p) { return p.date === d && p.pose === cmpPose; }); });
+    if (posed.length > 1) {
+      [posed[posed.length - 1], posed[0]].forEach(function (date, k) {
+        const col = document.createElement('div');
+        col.className = 'pp-col' + (k ? ' now' : '');
+        const h = document.createElement('h4');
+        h.textContent = date;
+        col.append(driveFilesBox(progressPhotos.filter(function (p) { return p.date === date && p.pose === cmpPose; })), h);
+        out.appendChild(col);
+      });
+    }
+  }
 }
 
 export function runHealthConnect1() {
