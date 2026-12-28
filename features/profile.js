@@ -7,10 +7,10 @@ import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firesto
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 
-let db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings;
+let fill, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings;
 
 export function bindProfile(deps) {
-  ({ db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings } = deps);
+  ({ fill, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings } = deps);
 }
 
 let cpPhoto;
@@ -206,9 +206,76 @@ async function openClientProfile() {
       cpPhotoLabel.textContent = t('choose_photo');
     }
     cpMessage.textContent = '';
+    profileSummary(data).catch(function () {});
   } catch (error) {
     cpMessage.textContent = problemText(error);
   }
+}
+
+/* شاشة 210: ملخص «ملفي» فوق نموذج التعديل. كل رقم من بيانات العميل، واللي مش مسجّل مابيظهرش. */
+async function profileSummary(data) {
+  let box = document.getElementById('cp-summary');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'cp-summary';
+    clientProfileScreen.querySelector('[data-t="client_profile_hint"]').after(box);
+  }
+  box.innerHTML = '';
+  const email = readClientEmail();
+  const read = function (coll) { return getDoc(doc(db, coll, email)).then(function (s) { return s.exists() ? s.data() : {}; }, function () { return {}; }); };
+  const extra = await Promise.all([read('progress'), read('nutrition')]);
+  if (readClientEmail() !== email) return;
+  const make = function (tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const who = make('div', 'sq-grow');
+  const pic = make('img');
+  pic.src = data.photo || 'assets/c/me-avatar.webp';
+  pic.alt = '';
+  const text = make('span');
+  const year = Number(data.dob && data.dob.year);
+  const age = year > 1900 ? new Date().getFullYear() - year : 0;
+  text.append(make('b', '', data.name || ''), make('small', '', age ? fill('cp_age', { n: age }) : ''));
+  who.append(pic, text);
+  box.appendChild(who);
+
+  const w = Number(data.weight), h = Number(data.height) / 100;
+  const kcal = Number(extra[1].targets && extra[1].targets.kcal);
+  const done = ((extra[0].history || []).length);
+  const top = [];
+  if (w && h) top.push([(w / (h * h)).toFixed(1), t('cp_bmi')]);
+  if (kcal) top.push([String(Math.round(kcal)), t('cp_kcal')]);
+  if (done) top.push([String(done), t('cp_done')]);
+  if (top.length) {
+    const tiles = make('div', 'sq-tiles');
+    top.forEach(function (c) { const cell = make('div'); cell.append(make('b', '', c[0]), make('span', '', c[1])); tiles.appendChild(cell); });
+    box.appendChild(tiles);
+  }
+
+  const cells = [];
+  if (w) cells.push([t('cp_weight'), w + ' ' + t('cp_kg')]);
+  if (h) cells.push([t('cp_height'), Math.round(h * 100) + ' ' + t('cp_cm')]);
+  if (data.goal) cells.push([t('cp_goal'), goalName(data.goal)]);
+  if (data.trainingDaysPref) cells.push([t('cp_days'), trainingDaysName(data.trainingDaysPref)]);
+  if (data.painFlag === true || data.painFlag === false) cells.push([t('cp_health'), data.painFlag ? (data.painNote || t('cp_pain')) : t('cp_nothing')]);
+  if (cells.length) {
+    box.appendChild(make('h3', 'cp-h', t('cp_data')));
+    const grid = make('div', 'cp-grid');
+    cells.forEach(function (c) { const cell = make('div'); cell.append(make('span', '', c[0]), make('b', '', c[1])); grid.appendChild(cell); });
+    box.appendChild(grid);
+  }
+
+  const row = function (title, sub, img, targetId) {
+    const b = make('button', 'sq-grow');
+    b.type = 'button';
+    const i = make('img'); i.src = img; i.alt = '';
+    const s = make('span'); s.append(make('b', '', title), make('small', '', sub));
+    b.append(i, s);
+    b.addEventListener('click', function () { const x = document.getElementById(targetId); if (x) x.click(); });
+    box.appendChild(b);
+  };
+  const settings = document.getElementById('client-account-open');
+  if (settings && !settings.classList.contains('hidden')) row(t('cp_settings'), t('cp_settings_sub'), 'assets/c/pts-r-coach.webp', 'client-account-open');
+  row(t('logout'), '', 'assets/c/ex-coach.webp', 'logout-btn');
+  box.appendChild(make('h3', 'cp-h', t('cp_edit')));
 }
 
 /* شكل الشاشة بيتغيّر حسب: تسجيل جديد ولا تعديل */
