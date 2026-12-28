@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initAdminInbox().
  */
+import { adminDocs } from './doc-upload.js?v=1';
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -578,6 +579,7 @@ export async function loadProviderApplicationsAdmin() {
     statusLine.className = 'ex-meta';
     statusLine.textContent = providerAppStatusLabel(app.status);
     card.appendChild(statusLine);
+    adminDocs(card, db, app.email, getLang());
 
     const rowMessage = document.createElement('p');
     rowMessage.className = 'message';

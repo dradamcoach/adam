@@ -881,3 +881,22 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .rehab-pain-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .rehab-pain-row button { width: auto !important; min-height: 44px; margin: 0 !important; padding: 0 !important; border-radius: 12px; border: 1px solid #202527; background: #0f1213 !important; color: #fff !important; font: inherit; box-shadow: none !important; cursor: pointer; }
 .rehab-pain-row button[aria-pressed="true"] { border-color: #d9fe4e; background: #d9fe4e !important; color: #06080a !important; font-weight: 800; }
+
+/* المستندات (شاشتا 11 و14) */
+.du { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 10px 0; }
+.du.hidden { display: none; }
+.du-h { margin: 0; }
+.du-hint, .du-msg { margin: 0; color: #8b9496; font-size: .9rem; }
+.du-msg { color: #ffb347; }
+.du-pick { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid #202527; border-radius: 16px; background: #0f1213; color: #fff; cursor: pointer; }
+.du-pick img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.du-pick span { display: grid; flex: 1; }
+.du-pick small { color: #8b9496; }
+.du-file { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 1px !important; height: 1px !important; padding: 0 !important; margin: 0 !important; border: 0 !important; opacity: 0; }
+.du-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.du-list li, .du-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.du-row button { width: auto !important; min-height: 40px; margin: 0 !important; }
+.du-st { font-style: normal; font-weight: 700; color: #ffb347; }
+.du-approved { color: #d9fe4e; }
+.du-rejected { color: #ff6b6b; }
+.du-list span, .du-row span { min-width: 0; overflow-wrap: anywhere; }
