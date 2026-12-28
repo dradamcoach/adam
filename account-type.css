@@ -589,6 +589,16 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #provider-home-screen .svc-chips button { width: auto; margin: 0; padding: 6px 14px; min-height: 34px; font-size: 12px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; box-shadow: none; }
 #provider-home-screen .svc-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
 
+/* تقرير الفريق (284) */
+.sq-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sq-tiles div { border: 1px solid #202527; background: #0f1213; border-radius: 14px; padding: 8px; text-align: center; }
+.sq-tiles b { display: block; font-size: 18px; } .sq-tiles div:first-child b { color: #d9fe4e; } .sq-tiles span { display: block; font-size: 11px; color: #8b9496; }
+.sq-rep h4 { margin: 14px 0 0; }
+#squad-screen .sq-rep button.sq-grow { width: 100%; box-shadow: none; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; text-align: start; }
+.sq-rep-acts { display: flex; gap: 8px; margin: 16px 0; }
+#squad-screen .sq-rep-acts button { margin: 0; width: auto; }
+#squad-screen .sq-rep-acts .main { flex: 1; background: #d9fe4e; color: #06080a; font-weight: 800; }
+
 /* المجموعات (285) */
 #squad-screen.sq-groups-view > #sq-season, #squad-screen.sq-groups-view > #squad-role, #squad-screen.sq-report-view > #sq-season { display: none; }
 #squad-screen.sq-groups-view .sq-comp { background: none; border: 0; padding: 0; box-shadow: none; }
@@ -608,3 +618,4 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #squad-screen.sq-groups-view .sq-comp-ctl { margin: 6px 0 0; }
 #squad-screen.sq-groups-view .sq-comp-ctl select { font-size: 12px; min-height: 36px; padding: 4px 10px; width: auto; margin: 0; }
 #squad-screen.sq-groups-view .sq-comp > .hint-text { display: none; }
+#squad-screen.sq-report-view > #squad-role { display: none; }

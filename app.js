@@ -72,7 +72,7 @@ import { initClientPrint, openClientPrint } from './features/client-print.js?v=1
 import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=3';
 import { initExploreReal } from './features/explore-real.js?v=2';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=1';
-import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=2';
+import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=3';
 import { initSquadGroups, sqL, sqGroups, sqPlanViewers, sqCanSeeProgram, renderSquadGroups, renderSquadSeason } from './features/squad-groups.js?v=2';
 import { initChallengesAdmin, loadChalAdmin, giveBonus } from './features/challenges-admin.js?v=6';
 import { initPlanPrint, openPlanPrint, planUsage, planNewSessionKey, planPaintChart, renderPlanPeriods, planWeekdayIndex } from './features/plan-print.js?v=3';
@@ -3080,12 +3080,6 @@ function renderSquad() {
   else if (squadTab === 'season') renderSquadSeasonEditor(pane);
   else if (squadTab === 'players') renderSquadPlayers(pane);
   else if (squadTab === 'groups') renderSquadGroups(pane);
-  /* عنوان التبويب كما في التصميم المعتمد (285 و284) */
-  const squadScreen = document.getElementById('squad-screen');
-  squadScreen.classList.toggle('sq-groups-view', squadTab === 'groups');
-  squadScreen.classList.toggle('sq-report-view', squadTab === 'reports');
-  if (squadTab === 'groups') document.getElementById('squad-title').textContent = sqL('المجموعات', 'Groups');
-  else if (squadTab === 'reports') document.getElementById('squad-title').textContent = sqL('تقرير الفريق', 'Team report');
   else if (squadTab === 'attendance') renderSquadAttendance(pane);
   else if (squadTab === 'reports') renderSquadReports(pane);
   else if (squadTab === 'tests') renderSquadTests(pane);
@@ -3093,6 +3087,12 @@ function renderSquad() {
   else if (squadTab === 'staff') renderSquadStaff(pane);
   else if (window.adamSquadPro && window.adamSquadPro.has(squadTab)) window.adamSquadPro.render(squadTab, pane);
   else renderSquadMe(pane);
+  /* عنوان التبويب كما في التصميم المعتمد (285 و284) */
+  const squadScreen = document.getElementById('squad-screen');
+  squadScreen.classList.toggle('sq-groups-view', squadTab === 'groups');
+  squadScreen.classList.toggle('sq-report-view', squadTab === 'reports');
+  if (squadTab === 'groups') document.getElementById('squad-title').textContent = sqL('المجموعات', 'Groups');
+  else if (squadTab === 'reports') document.getElementById('squad-title').textContent = sqL('تقرير الفريق', 'Team report');
 }
 
 /* جسر لملف squad-pro.js: يقرأ حالة الفريق الحالي ويحفظ بنفس المسارات المستخدمة هنا */

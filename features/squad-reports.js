@@ -155,7 +155,94 @@ function sqBuildReportDoc() {
   return doc;
 }
 
+/* خلاصة آخر 28 يومًا (التصميم المعتمد 284): ثلاثة أرقام، حمل 4 أسابيع، ومن يحتاج متابعة */
+function sqRepSummary(pane) {
+  const sq = getSquadCurrent();
+  const emails = (sq.members || []).slice();
+  if (!emails.length) return;
+  const nameOf = function (e) { return (sq.memberNames || {})[e] || e.split('@')[0]; };
+  const ago = function (n) { return dateStamp(planAddDays(todayStamp, -n)); };
+  const range = { from: ago(27), to: todayStamp };
+  const data = sqRepStats(emails, range);
+  const att = data.rows.length ? Math.round(data.rows.reduce(function (s, x) { return s + x.attPct; }, 0) / data.rows.length) : 0;
+  const injured = data.rows.filter(function (x) { return x.reasons.injury; }).length;
+
+  const box = document.createElement('div');
+  box.className = 'sq-rep';
+  const sub = document.createElement('p');
+  sub.className = 'sq-sub';
+  sub.textContent = sqL('آخر 28 يومًا', 'Last 28 days');
+  box.appendChild(sub);
+  const tiles = document.createElement('div');
+  tiles.className = 'sq-tiles';
+  [[att + '%', sqL('الحضور', 'Attendance')], [String(emails.length), sqL('اللاعبون', 'Players')], [String(injured), sqL('إصابات', 'Injuries')]].forEach(function (c) {
+    const cell = document.createElement('div');
+    cell.append(Object.assign(document.createElement('b'), { textContent: c[0] }), Object.assign(document.createElement('span'), { textContent: c[1] }));
+    tiles.appendChild(cell);
+  });
+  box.appendChild(tiles);
+
+  const sum = function (email, from, to) {
+    return sqRepLogs(email, { from: from, to: to }).reduce(function (s, l) { return s + (sqLogStatus(l) === 'absent' ? 0 : Number(l.load) || 0); }, 0);
+  };
+  const weeks = [3, 2, 1, 0].map(function (w) {
+    return Math.round(emails.reduce(function (s, e) { return s + sum(e, ago(w * 7 + 6), ago(w * 7)); }, 0));
+  });
+  const chart = document.createElement('div');
+  chart.className = 'adh-chart';
+  const hi = Math.max.apply(null, weeks.concat([1])), lo = Math.min.apply(null, weeks);
+  const x = function (i) { return 20 + i * 93; };
+  const y = function (v) { return 22 + 56 * (1 - (v - lo) / ((hi - lo) || 1)); };
+  chart.innerHTML = '<span></span><svg viewBox="0 0 320 110" dir="ltr" role="img"><polyline fill="none" stroke="#d9fe4e" stroke-width="2" points="' +
+    weeks.map(function (v, i) { return x(i) + ',' + y(v).toFixed(1); }).join(' ') + '"/>' + weeks.map(function (v, i) {
+      return '<circle cx="' + x(i) + '" cy="' + y(v).toFixed(1) + '" r="3.5" fill="#d9fe4e"/><text class="v" x="' + x(i) + '" y="' + (y(v) - 9).toFixed(1) + '">' + v + '</text><text x="' + x(i) + '" y="104">' + (4 - i) + '</text>';
+    }).join('') + '</svg>';
+  chart.querySelector('span').textContent = sqL('الحمل التدريبي الأسبوعي', 'Weekly training load');
+  box.appendChild(chart);
+
+  /* يحتاجون متابعة: حمل الأسبوع ارتفع 30% فأكثر عن متوسط الأسابيع السابقة، أو غياب مرتين في أسبوعين */
+  const flags = [];
+  emails.forEach(function (e) {
+    const now = sum(e, ago(6), todayStamp);
+    const before = sum(e, ago(27), ago(7)) / 3;
+    const up = before > 0 ? Math.round((now / before - 1) * 100) : 0;
+    const missed = sqRepLogs(e, { from: ago(13), to: todayStamp }).filter(function (l) { return sqLogStatus(l) === 'absent'; }).length;
+    if (up >= 30) flags.push({ e: e, why: sqL('الحمل ارتفع ' + up + '%', 'Load up ' + up + '%') });
+    else if (missed >= 2) flags.push({ e: e, why: missed === 2 ? sqL('غياب مرتين', 'Absent twice') : sqL('غياب ' + missed + ' مرات', 'Absent ' + missed + ' times') });
+  });
+  box.appendChild(Object.assign(document.createElement('h4'), { textContent: sqL('يحتاجون متابعة', 'Need a follow-up') }));
+  flags.slice(0, 6).forEach(function (fl) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'sq-grow';
+    const pic = document.createElement('img');
+    pic.src = 'assets/c/me-avatar.webp';
+    pic.alt = '';
+    const text = document.createElement('span');
+    text.append(Object.assign(document.createElement('b'), { textContent: nameOf(fl.e) }), Object.assign(document.createElement('small'), { textContent: fl.why }));
+    row.append(pic, text);
+    row.addEventListener('click', function () { squadRepScope = 'player'; squadRepTarget = fl.e; squadRepDays = 28; renderSquad(); });
+    box.appendChild(row);
+  });
+  if (!flags.length) box.appendChild(Object.assign(document.createElement('p'), { className: 'hint-text', textContent: sqL('لا أحد يحتاج متابعة الآن.', 'No one needs a follow-up right now.') }));
+
+  const acts = document.createElement('div');
+  acts.className = 'sq-rep-acts';
+  const open = function () { if (window.ADAM_PRINT) window.ADAM_PRINT.open(sqBuildReportDoc()); };
+  [[sqL('اطبع التقرير', 'Print report'), 'main'], [sqL('صدّر', 'Export'), 'secondary']].forEach(function (a) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = a[1];
+    b.textContent = a[0];
+    b.addEventListener('click', open);
+    acts.appendChild(b);
+  });
+  box.appendChild(acts);
+  pane.appendChild(box);
+}
+
 export function renderSquadReports(pane) {
+  sqRepSummary(pane);
   const sq = getSquadCurrent();
   const nameOf = function (e) { return (sq.memberNames || {})[e] || e.split('@')[0]; };
   const box = document.createElement('div');
