@@ -660,3 +660,33 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .sq-att-more summary { cursor: pointer; color: #8b9496; font-size: 12.5px; padding: 6px 0; }
 .sq-att-saveall { width: 100%; margin-top: 10px; }
 .sq-me-hero { height: 180px; border-radius: 16px; overflow: hidden; background: #0f1213; } .sq-me-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+/* مسار الحمل */
+#adam-plus .pg-head small{display:block;color:#8b9496;font-size:13px}
+#adam-plus .pg-head h2{margin:2px 0;font-size:30px}
+.pg-months{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:12px 0}
+#adam-plus .pg-months button{width:auto;min-width:0;margin:0;padding:10px 0;border-radius:11px;border:1px solid #202527;background:#0f1213;color:#f2f4f4;font-weight:800;font-size:14px;box-shadow:none}
+#adam-plus .pg-months button.on{background:#d9fe4e;border-color:#d9fe4e;color:#06080a}
+#adam-plus .pg-months button[data-off]{color:#4b5255}
+.pg-intro,.pg-dose{border:1px solid #202527;background:#0f1213;border-radius:18px;padding:14px 16px;margin:10px 0;font-weight:700;text-align:start}
+.pg-sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.pg-sec b{border-inline-start:3px solid #d9fe4e;padding-inline-start:10px;font-size:17px}
+.pg-sec span{color:#aab2b5;font-size:13px}
+.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+#adam-plus .pg-grid button{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;width:auto;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;color:#f3f5f4;text-align:start;font-family:inherit}
+.pg-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #202527}
+.pg-grid b{font-size:13.5px;line-height:1.4}
+.pg-grid small{font-size:13px;line-height:1.5;color:#d5dbdd;font-weight:600}
+.pg-day{border:1px solid #202527;background:#0f1213;border-radius:18px;padding:6px 16px}
+#adam-plus .pg-day button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:9px 0;background:none;border:0;box-shadow:none;color:#f3f5f4;text-align:start;font:inherit;font-size:14px}
+#adam-plus .pg-day button::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#d9fe4e}
+.pg-hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid #202527}
+.pg-hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pg-hero .exs-media-hint{position:absolute;bottom:8px;inset-inline-start:10px}
+.pg-pill{display:inline-block;margin:12px 0 0;padding:4px 14px;border-radius:999px;border:1px solid #5d6e24;color:#d9fe4e;font-weight:800;font-size:13px}
+#adam-plus .pg-title{margin:8px 0 4px;font-size:24px;text-align:start}
+.pg-dose small{display:block;color:#aab2b5;font-size:13px}
+.pg-dose b{display:block;color:#d9fe4e;font-size:23px;line-height:1.5}
+.pg-dose em{display:block;font-style:normal;color:#aab2b5;font-size:13px}
+.pg-dose p{margin:10px 0 0;padding-top:10px;border-top:1px solid #202527;font-weight:400;line-height:1.8}
+.pg-text{margin:0;line-height:1.8;text-align:start}

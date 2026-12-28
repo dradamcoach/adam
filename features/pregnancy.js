@@ -1,8 +1,8 @@
 /*
- * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشاريب.
+ * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشروبات.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=1';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=2';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
@@ -16,11 +16,11 @@ export function pregAllowed() {
 
 /* تنبيه الحامل لأي وصفة، حسب مكوناتها (يشمل أي وصفة تُضاف لاحقًا) */
 const ING_FLAG = [
-  [['erk_sous'], 'avoid', 'فيه عرقسوس: تجنبيه في الحمل.', 'Contains liquorice: avoid in pregnancy.'],
+  [['erk_sous'], 'avoid', 'يحتوي على عرقسوس: تجنبيه في الحمل.', 'Contains liquorice: avoid in pregnancy.'],
   [['karkade', 'karkade_sweet'], 'avoid', 'كركديه: تجنبيه حتى يوافق طبيبك.', 'Hibiscus: avoid unless your doctor agrees.'],
-  [['liver_beef', 'chicken_liver', 'liver_alex'], 'avoid', 'فيه كبدة: تجنبيها في الحمل.', 'Contains liver: avoid in pregnancy.'],
+  [['liver_beef', 'chicken_liver', 'liver_alex'], 'avoid', 'يحتوي على الكبدة: تجنبيها في الحمل.', 'Contains liver: avoid in pregnancy.'],
   [['feseekh', 'mish'], 'avoid', 'أكل مملح أو معتق غير مطهو: تجنبيه.', 'Uncooked cured food: avoid.'],
-  [['turkish_coffee_sugar', 'coffee_plain', 'coffee_milk', 'nescafe', 'latte', 'cappuccino', 'tea_plain', 'tea_sugar', 'tea_milk', 'green_tea'], 'limit', 'فيه كافيين: لا يزيد الكل على 200 مجم يوميًا.', 'Has caffeine: keep the daily total to 200 mg.'],
+  [['turkish_coffee_sugar', 'coffee_plain', 'coffee_milk', 'nescafe', 'latte', 'cappuccino', 'tea_plain', 'tea_sugar', 'tea_milk', 'green_tea'], 'limit', 'يحتوي على كافيين: لا يزيد الكل على 200 مجم يوميًا.', 'Has caffeine: keep the daily total to 200 mg.'],
   [['yansoon'], 'limit', 'أعشاب: لا يزيد على كوبين يوميًا، واسألي طبيبك.', 'Herbal: no more than 2 cups a day, ask your doctor.'],
   [['whey', 'casein', 'plant_protein', 'creatine', 'mass_gainer'], 'limit', 'مكمل غذائي: لا تستخدميه إلا بموافقة طبيبك.', 'Supplement: use only if your doctor agrees.'],
   [['fish_tuna_can', 'tuna_oil'], 'limit', 'تونة: لا تزيد على 4 علب أسبوعيًا.', 'Tuna: no more than 4 cans a week.'],
@@ -71,42 +71,54 @@ export function viewPreg(body, ui) {
   const month = sub.pgm || pregMonthOfWeek(week); const tab = sub.pgt || 'ex';
   const m = PREG_MONTHS[month - 1];
   const blocked = (st.contra || []).length > 0;
-  /* شاشة شرح التمرين: نفس ترتيب شاشة أي تمرين في ADAM */
-  const ex = sub.pgx && !blocked && m.ex.indexOf(sub.pgx) !== -1 ? PREG_EX.find((x) => x.id === sub.pgx) : null;
+  /* شاشة شرح التمرين (تصميم «مسار الحمل») */
+  const TRI = [['الثلث الأول', 'First trimester'], ['الثلث الثاني', 'Second trimester'], ['الثلث الثالث', 'Third trimester']];
+  const triName = (e) => (e.t.length === 3 ? L('كل شهور الحمل', 'All of pregnancy') : e.t.map((n) => t(TRI[n - 1])).join(L(' و', ' and ')));
+  const months = (on) => '<div class="pg-months">' + PREG_MONTHS.map((x) => '<button type="button" data-pm="' + x.n + '" class="' + (on(x) ? 'on' : '') + '"' + (on(x) ? '' : ' data-off="1"') + ' aria-label="' + esc(L('الشهر ' + x.n, 'Month ' + x.n)) + '">' + x.n + '</button>').join('') + '</div>';
+  const title = (ar, en, note) => '<div class="pg-sec"><b>' + esc(L(ar, en)) + '</b>' + (note ? '<span>' + esc(note) + '</span>' : '') + '</div>';
+  const found = sub.pgx && !blocked ? PREG_EX.find((x) => x.id === sub.pgx) : null;
+  const ex = found && found.t.indexOf(m.t) !== -1 ? found : null;
   if (ex) {
-    const d = PREG_SHEET[ex.id]; const h4 = (ar, en) => '<h4 class="exs-h">' + esc(L(ar, en)) + '</h4>';
+    const d = PREG_SHEET[ex.id];
+    const rest = d.tiles.find((x) => x[2] === 'rest' && /\d/.test(x[0]));
     body.innerHTML = '<button type="button" class="hidden" id="ap-back"></button>' +
-      '<h3 class="exs-title">' + esc(L(ex.ar, ex.en)) + '</h3><p class="exs-subtitle">' + esc(L('تمارين الحمل · الشهر ' + month, 'Pregnancy exercise · Month ' + month)) + '</p>' +
+      '<div class="pg-hero"><img src="' + ex.pic + '" alt="' + esc(L(ex.ar, ex.en)) + '">' + (ex.id === 'pelvic' || ex.id === 'breath' ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
+      '<div class="pg-pill">' + esc(triName(ex)) + '</div>' +
+      '<h3 class="exs-title pg-title">' + esc(L(ex.ar, ex.en)) + '</h3>' +
       (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
-      '<div class="exs-media exs-photo" style="background:#0f1213;padding:0;overflow:hidden"><img src="' + ex.pic + '" alt="' + esc(L(ex.ar, ex.en)) + '" style="display:block;width:100%;aspect-ratio:3/2;object-fit:cover;max-height:none">' + (ex.id === 'pelvic' || ex.id === 'breath' ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
-      '<div class="sq-tiles exs-dose">' + d.tiles.map((x) => '<div><b>' + esc(L(x[0], x[1])) + '</b><span>' + esc(t(PREG_TILE_LABELS[x[2]])) + '</span></div>').join('') + '</div>' +
-      '<div class="exs-caution">' + esc(t(d.caution)) + '</div>' +
-      h4('العضلات', 'Muscles') + '<p class="exs-text">' + esc(t(d.muscles)) + '</p>' +
-      h4('طريقة الأداء', 'How to do it') + '<ol class="exs-steps">' + d.steps.map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ol>' +
-      h4('التنفس', 'Breathing') + '<p class="exs-text">' + esc(t(d.breath)) + '</p>' +
+      '<div class="pg-dose"><small>' + esc(L('الجرعة', 'Dose')) + '</small><b>' + esc(t(ex.dose)) + '</b>' + (rest ? '<em>' + esc(L('الراحة بين المجموعات: ' + rest[0], 'Rest between sets: ' + rest[1])) + '</em>' : '') + '<p>' + esc(t(ex.how)) + '</p></div>' +
+      title('طريقة الأداء', 'How to do it') + '<ol class="exs-steps">' + d.steps.map((x) => '<li>' + esc(t(x)) + '</li>').join('') + '</ol>' +
+      title('التنفس', 'Breathing') + '<p class="pg-text">' + esc(t(d.breath)) + '</p>' +
+      title('العضلات', 'Muscles') + '<p class="pg-text">' + esc(t(d.muscles)) + '</p>' +
+      title('انتبهي', 'Take care') + '<div class="exs-caution">' + esc(t(d.caution)) + '</div>' +
       '<p class="exs-mistakes">' + esc(L('أخطاء شائعة: ', 'Common mistakes: ')) + esc(t(d.mistakes)) + '</p>' +
+      title('الشهور', 'Months', triName(ex)) + months((x) => ex.t.indexOf(x.t) !== -1) +
       stopBox() + sources();
     body.querySelector('#ap-back').addEventListener('click', () => { sub.pgx = ''; draw(); });
-    body.scrollTop = 0; const sc = body.closest('#adam-plus'); if (sc) sc.scrollTop = 0;
+    body.querySelectorAll('[data-pm]:not([data-off])').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
+    const sc = body.closest('#adam-plus'); body.scrollTop = 0; if (sc) sc.scrollTop = 0;
     return;
   }
 
-  let h = head + (week ? '<p class="ap-note">' + esc(L('أنتِ في الأسبوع ' + week + ' تقريبًا.', 'You are in about week ' + week + '.')) + '</p>' : '') +
-    chip(PREG_MONTHS.map((x) => [x.n, L('الشهر ' + x.n, 'Month ' + x.n)]), month, 'pm') +
-    chip([['ex', L('التمارين', 'Exercise')], ['food', L('الأكل', 'Food')], ['drink', L('المشاريب', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
+  let h = '<div class="ap-guide pg-head"><small>' + esc(L('برنامج الشهر', 'This month')) + '</small><h2>' + esc(L('الشهر ' + month, 'Month ' + month)) + '</h2>' +
+    (week ? '<p>' + esc(L('أنتِ في الأسبوع ' + week + ' تقريبًا.', 'You are in about week ' + week + '.')) + '</p>' : '') + '</div>' +
+    (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
+    months((x) => x.n === month).replace(/ data-off="1"/g, '') +
+    chip([['ex', L('البرنامج', 'Program')], ['drink', L('المشروبات', 'Drinks')], ['stop', L('الأمان', 'Safety')]], tab, 'pt');
 
   if (tab === 'ex') {
+    h += '<div class="pg-intro">' + esc(t([m.ar, m.en])) + '</div>';
     if (blocked) h += '<div class="ap-warn">' + esc(L('اخترتِ حالة تمنع التمرين أو تستلزم تقييمًا. لا تبدئي أي تمرين قبل أن يحدد طبيبك ما يناسبك.', 'You selected a condition that rules out exercise or needs assessment. Do not start until your doctor tells you what is suitable.')) + '</div>';
     else {
-      h += '<p class="ap-note">' + esc(t([m.ar, m.en])) + '</p>';
-      h += m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<div class="ap-card" data-px="' + id + '" role="button" tabindex="0">' + (e.pic ? '<div class="ap-fhero" style="height:auto;aspect-ratio:3/2"><img src="' + e.pic + '" alt="' + esc(L(e.ar, e.en)) + '" loading="lazy" style="object-fit:cover;width:100%;height:100%"></div>' : '') + '<div class="ap-row"><b>' + esc(L(e.ar, e.en)) + '</b></div><p class="ap-note">' + esc(t(e.dose)) + ' · ' + esc(L('اضغطي لشرح التمرين', 'Tap to see how')) + '</p></div>'; }).join('');
-      h += sec('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
+      h += title('التمارين', 'Exercise', L(m.ex.length + ' تمارين', m.ex.length + ' exercises')) + '<div class="pg-grid">' + m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<button type="button" data-px="' + id + '"><img src="' + e.pic + '" alt="" loading="lazy"><b>' + esc(L(e.ar, e.en)) + '</b><small>' + esc(t(e.dose)) + '</small></button>'; }).join('') + '</div>';
     }
-  } else if (tab === 'food') {
     /* لا نعرض أرقام السعرات لمن سجلت اضطراب أكل */
-    if (!(i.eating && /\d/.test(m.eat[0]))) h += '<div class="ap-warn">' + esc(t(m.eat)) + '</div>';
-    h += sec('يوم أكل مقترح', 'A suggested day') + '<div class="ap-rgrid">' + m.day.map((id) => { const r = recipeById(id); return r ? '<button type="button" data-rc="' + r.id + '"><span class="ap-th">' + recipeArt(r) + '</span><b>' + esc(nameOf(r)) + '</b></button>' : ''; }).join('') + '</div>';
-    h += sec('أساسيات كل الشهور', 'Essentials for every month') + li(PREG_NUTRI) + sec('تجنبي', 'Avoid') + li(PREG_AVOID);
+    h += title('الأكل', 'Food');
+    if (!(i.eating && /\d/.test(m.eat[0]))) h += '<div class="pg-intro">' + esc(t(m.eat)) + '</div>';
+    const day = m.day.map(recipeById).filter(Boolean);
+    h += title('يوم مقترح', 'A suggested day', L(day.length + ' وجبات', day.length + ' meals')) + '<div class="pg-day">' + day.map((r) => '<button type="button" data-rc="' + r.id + '">' + esc(nameOf(r)) + '</button>').join('') + '</div>';
+    h += title('أساسيات كل الشهور', 'Essentials for every month') + li(PREG_NUTRI) + title('تجنبي', 'Avoid') + li(PREG_AVOID);
+    if (!blocked) h += title('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
   } else if (tab === 'drink') {
     const G = [['avoid', 'تجنبيها', 'Avoid'], ['limit', 'بحدود', 'Limit'], ['ok', 'مناسبة', 'Good choices']];
     h += G.map((g) => sec(g[1], g[2]) + '<div class="ap-card">' + PREG_DRINKS.filter((d) => d.l === g[0]).map((d) => '<div class="ap-food"><span class="ap-exn"><b>' + esc(L(d.ar, d.en)) + '</b><small class="ap-note">' + esc(t(d.why)) + '</small></span></div>').join('') + '</div>').join('');
