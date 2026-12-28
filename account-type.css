@@ -619,3 +619,19 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #squad-screen.sq-groups-view .sq-comp-ctl select { font-size: 12px; min-height: 36px; padding: 4px 10px; width: auto; margin: 0; }
 #squad-screen.sq-groups-view .sq-comp > .hint-text { display: none; }
 #squad-screen.sq-report-view > #squad-role { display: none; }
+
+/* ملف العميل (287) */
+#client-file { display: none; }
+#coach-screen.cf-file > * { display: none !important; }
+#coach-screen.cf-file > #back-btn, #coach-screen.cf-file > #client-file { display: block !important; }
+#coach-screen.cf-file > #back-btn { display: flex !important; }
+#client-file h2 { text-align: start; margin: 0 0 4px; }
+.cf-sub { color: #8b9496; font-size: 13px; margin: 0 0 10px; }
+.cf-hero { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 17px; margin-bottom: 10px; }
+#client-file h4 { margin: 14px 0 0; }
+#coach-screen #client-file button.sq-grow { width: 100%; background: #0f1213; border: 1px solid #d9fe4e; color: #f2f4f4; box-shadow: none; text-align: start; }
+.cf-chips { margin-top: 12px; }
+#coach-screen .cf-chips button { width: auto; margin: 0; padding: 6px 14px; min-height: 34px; font-size: 12px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; box-shadow: none; }
+#coach-screen .cf-chips button.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
+#coach-screen .sq-rep-acts button { margin: 0; width: auto; }
+#coach-screen .sq-rep-acts .main { flex: 1; background: #d9fe4e; color: #06080a; font-weight: 800; }

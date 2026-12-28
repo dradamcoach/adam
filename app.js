@@ -52,8 +52,8 @@ import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KIN
 /* سجل جلسات التمرين ومؤقت الجلسة (من v6) */
 import { makeSession, appendSession, patchSession, formatClock, muscleKey as sessMuscleKey, weekVolume as sessWeekVolume, exerciseVolume as sessExVolume, topWeight as sessTopWeight, appMuscleKey as sessAppMuscleKey } from './adam-progress.js?v=2';
 /* قواميس الترجمة (app.js بيستوردها، ومفيش ملف منها بيستورد من app.js) */
-import { AR } from './i18n/ar.js?v=48';
-import { EN } from './i18n/en.js?v=43';
+import { AR } from './i18n/ar.js?v=49';
+import { EN } from './i18n/en.js?v=44';
 import { MUSCLES, MUSCLE_NAMES, EQUIPMENT } from './i18n/body-terms.js?v=2';
 import { initDrive, driveUpload, driveFilesBox, injuryFilesPicker, consultFilesPicker } from './features/drive.js?v=1';
 import { initTour, tourMaybe } from './features/tour.js?v=2';
@@ -84,6 +84,7 @@ import { initAdherence, filterMyClients, adhRows, renderAdherence } from './feat
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=3';
 import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=4';
 import { initShareCard, engShare } from './features/share-card.js?v=6';
+import { initClientFile, openClientFile, fillClientFile, leaveClientFile } from './features/client-file.js?v=1';
 import { initProServices, servicesEl } from './features/pro-services.js?v=1';
 import { initRewardsAdmin, loadRewardsAdmin, approveRedemption } from './features/rewards-admin.js?v=6';
 import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=2';
@@ -1959,6 +1960,7 @@ async function openCoachScreen(email, name, sport) {
   renderCoachBasics();
   coachMessage.textContent = t('loading');
   showScreen(coachScreen);
+  openClientFile(email, name);
   const defaultMode = applyCoachScopeTabs();
   // المكتبات المقفولة بتبان مقفولة على الزرار نفسه، مش بس لما يدوس
   applyLibraryLock(document.getElementById('open-library-btn'), 'exercises');
@@ -2016,6 +2018,7 @@ async function openCoachScreen(email, name, sport) {
     refreshInjuryBadge(email);
     refreshConsultBadge(email);
     coachMessage.textContent = '';
+    fillClientFile(email, name);
     setTimeout(function () { tourMaybe('program'); }, 900);
   } catch (error) {
     coachMessage.textContent = (error && error.code === 'permission-denied') ? t('client_not_assigned') : problemText(error);
@@ -4287,6 +4290,7 @@ async function openSelfBuilder(mode) {
   coachWeek = normalizeWeek(selfWeekData);
   coachNutrition = normalizeNutrition(selfNutData);
   coachRehab = emptyRehab();
+  leaveClientFile();
   showScreen(coachScreen);
   tabTraining.classList.remove('hidden');
   tabNutrition.classList.remove('hidden');
@@ -9260,6 +9264,7 @@ runAdminExtras1();
 initChallengesAdmin({ approveRedemption, setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang: function () { return lang; } });
 
 /* لوحة صاحب المنصة: الجوايز والنقط والدعوات — في features/rewards-admin.js */
+initClientFile({ getDoc, doc, db, sqL, fill, t, coachScreen, goalName, getBasics: function () { return coachBasicsData; }, getWeek: function () { return coachWeek; }, dayCount, fetchReports: fetchStaffInjuryReports });
 initProServices({ getDoc, updateDoc, doc, db, t, fill, problemText, setStatusMessage, getData: function () { return currentProviderData; }, getEmail: function () { return currentProviderEmail; }, isAdmin: isFullAdminAccount });
 initRewardsAdmin({ addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, notify, chalL, giveBonus });
 
