@@ -918,7 +918,9 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
 
   getInjuryMessage().textContent = t('saving');
   try {
-    const reportedParts = await writeInjuryReport(getSelectedInjuryParts(), getInjuryDesc().value.trim());
+    const extra = (window.ADAM_P0 && window.ADAM_P0.injuryPayload) ? window.ADAM_P0.injuryPayload() : {};
+    const reportedParts = await writeInjuryReport(getSelectedInjuryParts(), getInjuryDesc().value.trim(), extra);
+    if (window.ADAM_P0 && window.ADAM_P0.markInjuryActive) window.ADAM_P0.markInjuryActive(extra);
     setStatusMessage(getInjuryMessage(), t('injury_saved'), 'success');
     notifyInjuryReport(reportedParts);
     resetInjuryForm();
@@ -1083,6 +1085,9 @@ async function writeInjuryReport(parts, description, extra) {
 async function injuryMapSubmit(report) {
   const parts = ((report && report.bodyParts) || []).slice();
   const description = [report.summary, report.note].filter(Boolean).join('\n');
+  const extra = (window.ADAM_P0 && window.ADAM_P0.injuryPayload) ? window.ADAM_P0.injuryPayload() : {};
+  if (report.answers && report.answers.pain != null && extra.pain == null) extra.pain = report.answers.pain;
+  if (report.answers && report.answers.onset && !extra.onset) extra.onset = report.answers.onset;
   await writeInjuryReport(parts, description, {
     injuryMap: {
       regions: report.regions || [],
@@ -1092,8 +1097,14 @@ async function injuryMapSubmit(report) {
       summary: report.summary || '',
       note: report.note || '',
       clinicalDecision: null
-    }
+    },
+    pain: extra.pain,
+    onset: extra.onset || '',
+    notes: extra.notes || '',
+    routedToSpecialist: true,
+    specialistState: 'queued'
   });
+  if (window.ADAM_P0 && window.ADAM_P0.markInjuryActive) window.ADAM_P0.markInjuryActive(extra);
   notifyInjuryReport(parts);
   resetInjuryForm();
   if (getInjuryFilesPicker()) getInjuryFilesPicker().reset();

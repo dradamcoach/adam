@@ -3173,5 +3173,11 @@ export const EN = {
     notif_t_lib_rejected: 'Your addition was rejected',
     notif_b_lib_rejected: '"{name}" was not published — contact the owner for details.',
     notif_t_test_result: 'New test result',
-    notif_b_test_result: 'Your coach recorded your {name} result — see your rating.'
+    notif_b_test_result: 'Your coach recorded your {name} result — see your rating.',
+    p0_injury_title: 'Injury report',
+    p0_injury_pain: 'Pain severity (0–10)',
+    p0_injury_onset: 'When did the pain start?',
+    p0_injury_notes: 'Notes for the specialist',
+    p0_injury_route: 'This report is routed to your specialist team.',
+    p0_overload_paused: 'Weight increases are paused while an injury is active'
   };

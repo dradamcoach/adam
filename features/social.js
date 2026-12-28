@@ -748,6 +748,10 @@ async function socReport(about, story, reason) {
 }
 
 export function socAskReport(about, story) {
+  if (window.ADAM_P0 && window.ADAM_P0.showReportBlock) {
+    window.ADAM_P0.showReportBlock({ about: about, source: story ? 'story' : 'community' });
+    return;
+  }
   socMenu(t('soc_report_ask'), ['bother', 'photo', 'fake', 'other'].map(function (r) {
     return { label: t('soc_reason_' + r), run: function () { socReport(about, story, r); } };
   }));
@@ -824,6 +828,7 @@ export function renderSocRank(body) {
   const rows = [{ email: socMe(), name: t('soc_you'), pub: socPubPayload(), me: true }];
   socActive().forEach(function (f) {
     const email = socOther(f);
+    if (window.ADAM_P0 && window.ADAM_P0.isBlocked && window.ADAM_P0.isBlocked(email)) return;
     if (getSocPubs()[email]) rows.push({ email: email, name: getSocPubs()[email].name || socOtherName(f), pub: getSocPubs()[email] });
   });
   const stars = function (r) { return r.pub.weekStart === weekStart ? (r.pub.weekStars || 0) : 0; };

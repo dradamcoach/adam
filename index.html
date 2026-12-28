@@ -55,12 +55,13 @@
   <link rel="stylesheet" href="adam-client-polish.css?v=3">
   <link rel="stylesheet" href="adam-consent.css?v=1">
   <link rel="stylesheet" href="features/load.css?v=1">
+  <link rel="stylesheet" href="features/p0-safety.css?v=3">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=158">
-  <link rel="modulepreload" href="i18n/ar.js?v=9">
-  <link rel="modulepreload" href="i18n/en.js?v=4">
+  <link rel="modulepreload" href="app.js?v=159">
+  <link rel="modulepreload" href="i18n/ar.js?v=10">
+  <link rel="modulepreload" href="i18n/en.js?v=5">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=1">
@@ -100,8 +101,9 @@
   <link rel="modulepreload" href="features/templates.js?v=1">
   <link rel="modulepreload" href="features/catalog.js?v=1">
   <link rel="modulepreload" href="features/shell-bars.js?v=2">
+  <link rel="modulepreload" href="features/p0-safety.js?v=3">
   <link rel="modulepreload" href="features/squads.js?v=2">
-  <link rel="modulepreload" href="features/client-home.js?v=1">
+  <link rel="modulepreload" href="features/client-home.js?v=2">
   <link rel="modulepreload" href="features/workout-tools.js?v=1">
   <link rel="modulepreload" href="features/rehab-nutrition.js?v=1">
   <link rel="modulepreload" href="features/client-nutrition.js?v=1">
@@ -110,14 +112,14 @@
   <link rel="modulepreload" href="features/about-page.js?v=3">
   <link rel="modulepreload" href="features/intake.js?v=1">
   <link rel="modulepreload" href="features/coach-card.js?v=1">
-  <link rel="modulepreload" href="features/chat.js?v=1">
+  <link rel="modulepreload" href="features/chat.js?v=2">
   <link rel="modulepreload" href="features/subscriptions.js?v=2">
-  <link rel="modulepreload" href="features/medical-team.js?v=1">
+  <link rel="modulepreload" href="features/medical-team.js?v=2">
   <link rel="modulepreload" href="features/calculators.js?v=2">
   <link rel="modulepreload" href="features/store-notify.js?v=1">
   <link rel="modulepreload" href="features/exercise-sheets.js?v=2">
   <link rel="modulepreload" href="features/health-connect.js?v=1">
-  <link rel="modulepreload" href="features/social.js?v=1">
+  <link rel="modulepreload" href="features/social.js?v=2">
   <link rel="modulepreload" href="features/admin-extras.js?v=1">
   <link rel="modulepreload" href="features/season-plan.js?v=2">
   <link rel="modulepreload" href="features/sport-library.js?v=1">
@@ -1205,6 +1207,18 @@
 
     <label class="field-label" data-t="injury_desc_label">اشرح ما تشعر به</label>
     <textarea id="injury-desc" rows="4" data-t-ph="injury_desc_ph"></textarea>
+    <div id="injury-extra">
+      <h3 data-t="p0_injury_title">بلاغ إصابة</h3>
+      <p class="p0-hint" data-t="p0_injury_pain">شدة الألم (0–10)</p>
+      <div class="p0-scale" id="injury-pain-scale"></div>
+      <div id="injury-pain-value" class="p0-pain-val p0-num" data-value="">— / 10</div>
+      <label class="field-label" data-t="p0_injury_onset">متى بدأ الألم؟</label>
+      <input type="date" id="injury-onset">
+      <label class="field-label" data-t="p0_injury_notes">ملاحظات للمختص</label>
+      <textarea id="injury-notes" rows="3"></textarea>
+      <p class="p0-hint" data-t="p0_injury_route">سيُوجَّه البلاغ إلى فريقك المختص.</p>
+      <div id="injury-route-status"></div>
+    </div>
 
     <label class="file-pick" id="injury-scan-label">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><circle cx="8.5" cy="10" r="1.7"></circle><path d="M4 17l5-5 3.5 3.5L16 12l4 5"></path></svg>
@@ -3011,7 +3025,8 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=1"></script>
-  <script type="module" src="app.js?v=158"></script>
+  <script type="module" src="app.js?v=159"></script>
+  <script type="module" src="features/p0-safety.js?v=3"></script>
   <script type="module" src="adam-role-pill.js?v=3"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

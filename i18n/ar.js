@@ -3174,5 +3174,11 @@ export const AR = {
     notif_t_lib_rejected: 'رُفضت إضافتك',
     notif_b_lib_rejected: 'لم يُنشر «{name}» — تواصل مع صاحب المنصة إن احتجت إلى تفاصيل.',
     notif_t_test_result: 'نتيجة اختبار جديدة',
-    notif_b_test_result: 'سجّل مدربك نتيجتك في {name} — اطّلع على تقديرك.'
+    notif_b_test_result: 'سجّل مدربك نتيجتك في {name} — اطّلع على تقديرك.',
+    p0_injury_title: 'بلاغ إصابة',
+    p0_injury_pain: 'شدة الألم (0–10)',
+    p0_injury_onset: 'متى بدأ الألم؟',
+    p0_injury_notes: 'ملاحظات للمختص',
+    p0_injury_route: 'سيُوجَّه البلاغ إلى فريقك المختص.',
+    p0_overload_paused: 'زيادة الوزن متوقفة بسبب إصابة نشطة'
   };

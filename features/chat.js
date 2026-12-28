@@ -652,13 +652,40 @@ function chatOpenMenu() {
     cancel.className = 'secondary';
     box.append(rep, blk, cancel);
     cancel.addEventListener('click', close);
-    rep.addEventListener('click', function () { close(); chatOpenReport(); });
-    blk.addEventListener('click', function () {
-      chatSetBlocked(getChatThread(), !blocked);
+    rep.addEventListener('click', function () {
       close();
+      const other = (getChatThread() && (getChatThread().providerEmail || getChatThread().clientEmail)) || '';
+      if (window.ADAM_P0 && window.ADAM_P0.showReportBlock) window.ADAM_P0.showReportBlock({ about: other, source: 'chat' });
+      else chatOpenReport();
+    });
+    blk.addEventListener('click', function () {
+      close();
+      if (blocked) {
+        chatSetBlocked(getChatThread(), false);
+        chatApplyBlockState();
+        renderChatMessages(getChatLastMessages() || []);
+        chatMessage.textContent = t('chat_unblocked_toast');
+        return;
+      }
+      const other = (getChatThread() && (getChatThread().providerEmail || getChatThread().clientEmail)) || '';
+      if (window.ADAM_P0 && window.ADAM_P0.showBlockConfirm) {
+        window.ADAM_P0.showBlockConfirm(other, 'chat');
+        const wait = setInterval(function () {
+          if (window.ADAM_P0.isBlocked && window.ADAM_P0.isBlocked(other)) {
+            clearInterval(wait);
+            chatSetBlocked(getChatThread(), true);
+            chatApplyBlockState();
+            renderChatMessages(getChatLastMessages() || []);
+            chatMessage.textContent = t('chat_blocked_toast');
+          }
+        }, 200);
+        setTimeout(function () { clearInterval(wait); }, 20000);
+        return;
+      }
+      chatSetBlocked(getChatThread(), true);
       chatApplyBlockState();
       renderChatMessages(getChatLastMessages() || []);
-      chatMessage.textContent = t(blocked ? 'chat_unblocked_toast' : 'chat_blocked_toast');
+      chatMessage.textContent = t('chat_blocked_toast');
     });
   });
 }

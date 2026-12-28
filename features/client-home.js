@@ -435,6 +435,12 @@ export function lastLiftLine(exercise) {
   const el = document.createElement('div');
   el.className = 'actual-summary lift-last';
   el.textContent = fill('lift_last', { d: phDateText(last.date), s: actualSummaryText(last.sets) });
+  let paused = false;
+  try { paused = !!(window.ADAM_P0 && window.ADAM_P0.injuryActive && window.ADAM_P0.injuryActive()); } catch (e) { paused = false; }
+  if (paused) {
+    el.classList.add('lift-paused');
+    el.textContent += ' — ' + t('p0_overload_paused');
+  }
   return el;
 }
 
