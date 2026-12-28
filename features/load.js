@@ -8,7 +8,7 @@
 import { logList, loadStats, followUp, sessionLoad, stamp } from './load-math.js?v=1';
 import { offlineBox } from './offline.js?v=5';
 import { recoveryCard } from './recovery.js?v=1';
-import { stateScreen } from './state-screens.js?v=1';
+import { stateScreen } from './state-screens.js?v=2';
 
 let ctx; /* { getLang, save(email, patch), removeKey(), ownEmail() } */
 let view = { email: '', data: {} };

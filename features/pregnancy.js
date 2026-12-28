@@ -114,11 +114,15 @@ export function viewPreg(body, ui) {
   } else {
     h += stopBox() + sec('موانع التمرين', 'Reasons not to exercise') + li(PREG_CONTRA.map((c) => [c[1], c[2]])) + sec('قواعد عامة', 'General rules') + li(PREG_RULES);
   }
+  const canTeam = !!(window.__adamCanTeam && window.__adamCanTeam());
+  if (canTeam) h += '<div class="ap-actions"><button type="button" class="ap-btn" id="pg-obgyn">' + esc(L('اختاري طبيب النساء والولادة', 'Choose your obstetrician')) + '</button></div>';
   h += sources() + '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="pg-reset">' + esc(L('حدّثي حالتي أو أسبوعي', 'Update my week or conditions')) + '</button></div>';
   body.innerHTML = h;
   body.querySelectorAll('[data-px]').forEach((b) => { const open = () => { sub.pgx = b.dataset.px; draw(); }; b.addEventListener('click', open); b.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } }); });
   body.querySelectorAll('[data-pm]').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
   body.querySelectorAll('[data-pt]').forEach((b) => b.addEventListener('click', () => { sub.pgt = b.dataset.pt; draw(); }));
   body.querySelectorAll('[data-rc]').forEach((b) => b.addEventListener('click', () => openRecipe(b.dataset.rc)));
+  const ob = body.querySelector('#pg-obgyn');
+  if (ob) ob.addEventListener('click', () => { window.ADAM_PLUS.close(); window.__adamOpenTeam(); });
   body.querySelector('#pg-reset').addEventListener('click', () => { st.ok = 0; st.week = week; save(); draw(); });
 }

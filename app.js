@@ -7412,6 +7412,10 @@ async function loadTeamPicker(prefillTeam) {
 /* features/medical-team.js */
 runMedicalTeam3();
 
+/* قسم الحمل (features/pregnancy.js) يفتح اختيار الفريق لاختيار طبيب النساء والولادة */
+window.__adamCanTeam = () => !!clientEmail;
+window.__adamOpenTeam = () => openTeamEditor();
+
 async function openTeamEditor() {
   teamEditEmail = clientEmail;
   teamEditMode = 'edit';
