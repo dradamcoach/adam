@@ -34,8 +34,8 @@
   var TX = {
     ar: {
       title: 'استكشف ADAM', close: 'إغلاق', back: 'رجوع',
-      h1: 'اعثر على المتخصص أو المكان المناسب لك',
-      lead: 'مدربين وأخصائيين وعيادات ومتاجر وأندية وجيمات في مكان واحد.',
+      h1: 'استكشف', q_more: 'بحث وفلاتر', near: 'أندية قريبة', qc_all: 'الكل', qc_coach: 'مدرب', qc_nutritionist: 'تغذية', qc_physio: 'علاج طبيعي', qc_rehab: 'تأهيل إصابات', qc_doctor: 'طبيب', qc_club: 'نادي',
+      lead: 'متخصصون وأندية معتمدون.',
       sample: 'بيانات تجريبية — كل القوائم هنا مُختلقة لتجربة الشاشة. لا توجد تقييمات ولا مواعيد ولا حجز.',
       search_label: 'بحث', search_ph: 'ابحث بالاسم أو التخصص', search_btn: 'بحث', clear_q: 'مسح البحث',
       city_label: 'المدينة', city_all: 'كل المدن', city_online: 'أونلاين (من أي مكان)',
@@ -78,8 +78,8 @@
     },
     en: {
       title: 'Explore ADAM', close: 'Close', back: 'Back',
-      h1: 'Find the right professional or place for you',
-      lead: 'Coaches, specialists, clinics, stores, clubs and gyms in one place.',
+      h1: 'Explore', q_more: 'Search and filters', near: 'Nearby clubs', qc_all: 'All', qc_coach: 'Coach', qc_nutritionist: 'Nutrition', qc_physio: 'Physiotherapy', qc_rehab: 'Injury rehab', qc_doctor: 'Doctor', qc_club: 'Club',
+      lead: 'Approved specialists and clubs.',
       sample: 'Sample data — every listing here is invented to try out the screen. There are no ratings, availability or booking.',
       search_label: 'Search', search_ph: 'Search by name or specialty', search_btn: 'Search', clear_q: 'Clear search',
       city_label: 'City', city_all: 'All cities', city_online: 'Online (anywhere)',
@@ -282,6 +282,8 @@
         '<div class="ax-scroll" id="ax-scroll"><div class="ax-wrap">' +
           (D.isSample ? '<p class="ax-sample" role="note">' + icon('info-circle') + '<span data-i="sample"></span></p>' : '') +
           '<section class="ax-hero"><h1 id="ax-h1" tabindex="-1" data-i="h1"></h1><p class="ax-lead" data-i="lead"></p></section>' +
+          '<div class="ax-qchips" id="ax-qchips"></div>' +
+          '<details class="ax-more" id="ax-more"><summary data-i="q_more"></summary>' +
           '<form class="ax-search" id="ax-form" role="search" autocomplete="off">' +
             '<label class="ax-field ax-q"><span class="ax-sr" data-i="search_label"></span>' + icon('search') +
               '<input type="search" id="ax-q" class="ax-input" enterkeyhint="search" data-ip="search_ph" aria-controls="ax-results">' +
@@ -304,6 +306,7 @@
               '<span class="ax-sw"><select id="ax-sort" class="ax-mini"><option value="relevance" data-i="sort_rel"></option><option value="name" data-i="sort_name"></option></select>' + icon('chevron-down', 'ax-caret') + '</span></label>' +
               '<button type="button" class="ax-btn ax-quiet" id="ax-reset" data-it="reset"></button></div>' +
           '</div>' +
+          '</details>' +
           '<p class="ax-count" id="ax-count" role="status" aria-live="polite"></p>' +
           '<div id="ax-results" class="ax-results" aria-busy="false"></div>' +
         '</div></div>' +
@@ -351,7 +354,7 @@
     var present = {};
     data.forEach(function (it) { if (S.kind === 'all' || it.kind === S.kind) it.specs.forEach(function (k) { present[k] = 1; }); });
     var keys = Object.keys(present).sort(function (a, b) { return D.SPECIALTIES[a][l].localeCompare(D.SPECIALTIES[b][l], l); });
-    if (S.spec !== 'all' && !present[S.spec]) S.spec = 'all';
+    if (S.spec !== 'all' && !present[S.spec] && QCHIPS.indexOf(S.spec) < 0) S.spec = 'all';
     var sh = '<option value="all">' + esc(tx('spec_all')) + '</option>';
     keys.forEach(function (k) { sh += '<option value="' + k + '">' + esc(D.SPECIALTIES[k][l]) + '</option>'; });
     els.spec.innerHTML = sh; els.spec.value = S.spec;
@@ -480,6 +483,31 @@
       '<ul class="ax-meta"><li>' + icon('map-pin') + '<span>' + esc(placeText(it)) + '</span></li>' + (it.place ? placeMetaHtml(it) : '<li>' + icon(it.modes.length > 1 ? 'world' : (it.modes[0] === 'online' ? 'device-laptop' : 'users')) + '<span>' + esc(formatText(it)) + '</span></li><li>' + icon('language') + '<span>' + esc(langText(it)) + '</span></li>') + '</ul>' +
       '<div class="ax-cf">' + trustHtml(it) + '</div></article>';
   }
+  /* بطاقة بصورة على شاشة 274 */
+  var PEOPLE = { coach: 1, specialist: 1, clinic: 1 };
+  function photoCardHtml(it) {
+    var nm = L(it.name), fav = isFav(it.id), inC = cmp.indexOf(it.id) > -1;
+    var pic = it.specs.indexOf('nutritionist') > -1 ? 'ex-nutri' : 'ex-coach';
+    return '<article class="ax-card ax-photo" data-id="' + esc(it.id) + '">' +
+      '<img src="assets/c/' + pic + '.webp" alt="" aria-hidden="true" loading="lazy">' + actsHtml(it, nm, fav, inC) +
+      '<h2 class="ax-name"><button type="button" class="ax-open" data-open="' + esc(it.id) + '">' + esc(nm) + '</button></h2>' +
+      '<p>' + esc([specLabels(it)[0] || tx('s_' + it.kind), placeText(it)].filter(Boolean).join(' · ')) + '</p></article>';
+  }
+  function listHtml(list) {
+    var people = list.filter(function (it) { return PEOPLE[it.kind]; }), places = list.filter(function (it) { return !PEOPLE[it.kind]; });
+    return (people.length ? '<div class="ax-pgrid">' + people.map(photoCardHtml).join('') + '</div>' : '') +
+      (places.length ? (people.length ? '<h2 class="ax-near">' + esc(tx('near')) + '</h2>' : '') + places.map(cardHtml).join('') : '');
+  }
+  var QCHIPS = ['all', 'coach', 'nutritionist', 'physio', 'rehab', 'doctor', 'club'];
+  function renderQuick() {
+    var box = $('#ax-qchips', els.root);
+    if (!box) return;
+    box.innerHTML = QCHIPS.map(function (k) {
+      var on = k === 'all' ? S.kind === 'all' && S.spec === 'all' : (k === 'club' ? S.kind === 'club' : S.spec === k);
+      return '<button type="button" data-q-chip="' + k + '" aria-pressed="' + on + '">' + esc(tx('qc_' + k)) + '</button>';
+    }).join('');
+  }
+
   function skeleton() {
     var h = '';
     for (var i = 0; i < 6; i++) h += '<div class="ax-card ax-sk" aria-hidden="true"><div class="ax-ch"><span class="ax-tile"></span><div class="ax-cn"><i class="ax-bar w60"></i><i class="ax-bar w30"></i></div></div><i class="ax-bar w90"></i><i class="ax-bar w70"></i><i class="ax-bar w50"></i></div>';
@@ -518,7 +546,7 @@
       return;
     }
     els.res.className = 'ax-results';
-    els.res.innerHTML = list.map(cardHtml).join('');
+    els.res.innerHTML = listHtml(list);
   }
 
   function renderTray() {
@@ -537,7 +565,7 @@
   }
 
   function renderAll() {
-    renderTabs(); renderChips(); renderResults(); renderTray();
+    renderQuick(); renderTabs(); renderChips(); renderResults(); renderTray();
     if (sheet) renderSheet();
     syncUrl();
   }
@@ -726,6 +754,14 @@
   /* ------------------------------------------------------------ events */
   function bind() {
     var r = els.root;
+    $('#ax-qchips', r).addEventListener('click', function (e) {
+      var b = e.target.closest('[data-q-chip]');
+      if (!b) return;
+      var k = b.getAttribute('data-q-chip');
+      S.kind = k === 'club' ? 'club' : 'all';
+      S.spec = k === 'all' || k === 'club' ? 'all' : k;
+      fillSelects(); renderAll();
+    });
     $('#ax-form', r).addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(debTimer); S.q = els.q.value; renderAll(); });
     els.q.addEventListener('input', function () {
       els.qx.hidden = !els.q.value; clearTimeout(debTimer);

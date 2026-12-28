@@ -254,3 +254,29 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 .ax-ph img { display: block; inline-size: 220px; block-size: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--axline); background: var(--axs2); }
 .ax-ph figcaption { color: var(--axmuted); font-size: .88em; margin-block-start: 4px; }
 @media (max-width: 520px) { .ax-ph, .ax-ph img { inline-size: 180px; } .ax-ph img { block-size: 124px; } }
+
+/* شاشة 274: شرائح التصنيف وبطاقات الصور */
+.ax .ax-hero { text-align: start; }
+.ax .ax-hero h1 { font-size: 25px; margin: 8px 0 4px; }
+.ax .ax-hero h1:focus { outline: none; }
+.ax .ax-lead { font-size: 13px; color: #8b9496; margin: 0 0 10px; }
+.ax .ax-qchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ax .ax-qchips button { font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 14px; min-height: 34px; border-radius: 999px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; cursor: pointer; }
+.ax .ax-qchips button[aria-pressed="true"] { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
+.ax .ax-more { margin: 8px 0; }
+.ax .ax-more > summary { cursor: pointer; font-size: 12px; color: #8b9496; padding: 6px 0; }
+.ax .ax-results { display: block; }
+.ax .ax-pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ax .ax-card.ax-photo { position: relative; padding: 0; background: none; border: 0; box-shadow: none; text-align: center; }
+.ax .ax-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.ax .ax-photo .ax-name { font-size: 13px; margin: 5px 0 0; }
+.ax .ax-photo .ax-name button { font: inherit; }
+.ax .ax-photo .ax-name button::after { content: ''; position: absolute; inset: 0; }
+.ax .ax-photo p { font-size: 11px; color: #8b9496; margin: 1px 0 4px; }
+.ax .ax-photo .ax-acts { position: absolute; top: 6px; inset-inline-end: 6px; z-index: 2; display: flex; gap: 4px; }
+.ax .ax-photo .ax-ib { background: rgba(6, 8, 10, .72); }
+.ax .ax-near { font-size: 15px; text-align: start; margin: 14px 0 6px; }
+.ax .ax-near ~ .ax-card { margin-bottom: 8px; }
+.ax .ax-card.ax-photo h2.ax-name { margin: 4px 0 0; line-height: 1.5; min-height: 0; }
+.ax .ax-card.ax-photo p { margin: 0; line-height: 1.5; min-height: 0; }
+.ax .ax-card.ax-photo { gap: 0; min-height: 0; }
