@@ -6,7 +6,7 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
-import { validatePhone } from './shapes.js?v=1';
+import { validatePhone } from './shapes.js?v=2';
 import { UI_ICONS } from './art.js?v=4';
 import { greenHex } from './green.js?v=1';
 

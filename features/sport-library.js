@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from '../library/hub-defs.js';
-import { todayStamp, planWeeksFlat, planToTemplate } from './shapes.js?v=1';
+import { todayStamp, planWeeksFlat, planToTemplate } from './shapes.js?v=2';
 
 let getDocsCached, setDoc, addDoc, updateDoc, deleteDoc, auth, db, t, fill, setStatusMessage, sportName, fillSportSelect, clientsScreen, providerSpecialties, navBack, problemText, showScreen, docTooBig, isFullAdminAccount, notify, pv, planDef, planPeriodType, planEl, planSheetOpen, planSheetClose, readLang, readCurrentProviderEmail, readCurrentProviderData, getClientsAll, readPlanCurrent;
 

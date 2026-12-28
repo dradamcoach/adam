@@ -8,7 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { FOOD_CATEGORIES, FOOD_UNITS, CAT_PORTIONS } from '../food-library.js';
 import { SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from '../supplement-library.js';
 import { foodArt } from '../food-art.js?v=3';
-import { todayStamp, MEAL_KEYS, itemMacros } from './shapes.js?v=1';
+import { todayStamp, MEAL_KEYS, itemMacros } from './shapes.js?v=2';
 
 let setDoc, FOOD_SERVINGS, SUPPLEMENT_LIBRARY, auth, db, t, fill, setStatusMessage, todayIndex, coachScreen, supplementsScreen, guardLibrary, problemText, showScreen, addShot, libraryImageFor, renderMoreBtn, iconSvg, liftKey, renderBeads, mealName, foodCategoryName, makeFoodItem, openFoodDetail, showNutrition, allFoods, loadMyFoods, showClientNutrition, localiseReps, tr, engRefreshSoon, foodPrefDecorate, authEmailLower, readLang, getCoachPreviewOn, readCurrentProviderEmail, readCoachNutrition, getNutDay, getClientNutrition, getCNutDay, getLightbox, getLightboxTitle, getLightboxImages, readCurrentClient, readCurrentClientName, getCoachMessage, getLIB_PAGE, readClientEmail, readClientName, getTargetMeal, getFoodSearch, getFoodList, getFoodMessage, getCfName, getCfCat, getActiveFoodCat, getClientFoodLog, getWATER_GOAL_DEFAULT;
 

@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { glyph } from './glyphs.js?v=2';
-import { todayStamp } from './shapes.js?v=1';
+import { todayStamp } from './shapes.js?v=2';
 import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=4';
 import { ENG_RINGS } from './art.js?v=4';
 import { greenHex } from './green.js?v=1';

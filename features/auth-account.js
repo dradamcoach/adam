@@ -6,7 +6,7 @@
 import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, OAuthProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { dayCount } from './shapes.js?v=1';
+import { dayCount } from './shapes.js?v=2';
 import { stateScreen, stateText, stateEl, statePic, paintTexts } from './state-screens.js?v=2';
 
 let privateData, deleteDoc, auth, db, t, fill, sportName, welcomeScreen, trialBanner, clientProfileScreen, navCanGoBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeSessionOverlays, showScreen, changeOwnAccountPause, routeUser, injuryMapSex, verifyContinueUrl, tr, readLang, getPreviewMode, getAccountPauseEmail, getAccountPausePending, getAccountPauseAvailable, getLoginMessage;

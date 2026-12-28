@@ -4,7 +4,7 @@
  * و .challenges) ويعدّله المدرب الرئيسي فقط، فلا يحتاج قواعد جديدة.
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { todayStamp } from './shapes.js?v=1';
+import { todayStamp } from './shapes.js?v=2';
 import { scoreSettings, countedTests, isHealthTest, periodRange, scoreBoard, badgesFor, challengeBoard, addDays, weekStart } from './score-math.js?v=1';
 
 let setDoc, db, problemText, sqIsLead, sqIsCoach, sqMe, sqTestName, renderSquad, getLang, getSquadCurrent, getSquadLogs, viewerFemale;

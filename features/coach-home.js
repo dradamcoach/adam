@@ -7,7 +7,7 @@ import { collection, query, where, getCountFromServer } from 'https://www.gstati
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
-import { dateStamp, todayStamp } from './shapes.js?v=1';
+import { dateStamp, todayStamp } from './shapes.js?v=2';
 import { ADMIN_TAB_SHORT, COACH_TILES } from './lists.js?v=4';
 import { ADMIN_SECTION_ICONS } from './art.js?v=4';
 

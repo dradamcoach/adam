@@ -7,7 +7,7 @@ import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firesto
 import { getDoc } from './db-read.js?v=1';
 import { formatClock, muscleKey as sessMuscleKey } from '../adam-progress.js?v=2';
 import { MUSCLES } from '../i18n/body-terms.js?v=2';
-import { dateStamp } from './shapes.js?v=1';
+import { dateStamp } from './shapes.js?v=2';
 
 let loadAskBox, sqL, pgFmtKg, renderProgressSummary, setDoc, db, t, setStatusMessage, coachScreen, clientScreen, problemText, showScreen, adamEmptyArt, calcResultLine, saveSessionNote, clearIbPickedImage, openProgress, saveInbodyDoc, saveCheckinsDoc, renderInbodyList, renderCheckinList, ibClearAi, ibAnalyzeEntry, readLang, getProgressReturnScreen, readProgressTargetEmail, readCurrentClient, readClientEmail, getCalcMessage, getBmrActivitySelect, getMacroGoalSelect, getMACRO_GOALS, getIbWeightInput, getIbBodyfatInput, getIbMuscleInput, getIbVisceralInput, getIbWaterInput, getIbMessage, getInbodyEntries, getCheckinEntries, getProgressAppointment, readProgressSessions, getIbPickedImage, getIbAiExtra;
 

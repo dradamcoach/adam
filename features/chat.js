@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from '../library/chat-stickers.js';
-import { dateStamp, daysAgo } from './shapes.js?v=1';
+import { dateStamp, daysAgo } from './shapes.js?v=2';
 
 let filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings;
 

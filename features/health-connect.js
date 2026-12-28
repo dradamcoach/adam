@@ -6,7 +6,7 @@
 import { photoCompare } from './dc-progress.js?v=1';
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { dateStamp, todayStamp, MEAL_KEYS, makeExercise, dayCount, nutritionDayCount, nutritionHasContent } from './shapes.js?v=1';
+import { dateStamp, todayStamp, MEAL_KEYS, makeExercise, dayCount, nutritionDayCount, nutritionHasContent } from './shapes.js?v=2';
 
 let driveUpload, driveFilesBox, libCacheDrop, setDoc, auth, db, t, fill, setStatusMessage, exerciseLibName, days, todayIndex, sportName, problemText, rehabHasContent, libraryEntryById, wholeDayDone, mealName, foodById, supplementById, loadMyFoods, logDay, waterGoal, prettyTime, fetchWelcomeSettings, prepLibEntry, buildLibExercise, templateValues, advEl, advisorEntryAllowed, advisorApply, wearSave, stravaSync, pwMapFill, providerMapHref, providerMapRow, authEmailLower, readLang, readProgressTargetEmail, getClientActivity, getClientNutrition, getClientWeek, getClientRehab, getSessionDay, readClientEmail, getClientRecord, getDoneToday, getRehabDoneToday, getProgressHistory, getClientFoodLog, getCoachBasicsData, getWelcomeSettings, getAdvisorDomain, getAdvisorThreads, getAdvisorBackups, getAdvisorBusy, getWearSessions, getENG_REST, readEngStats, getEngWearDays, getEngRehabHistory, getPwMapState;
 

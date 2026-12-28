@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initShareCard().
  */
 import { glyphImage } from './glyphs.js?v=2';
-import { todayStamp } from './shapes.js?v=1';
+import { todayStamp } from './shapes.js?v=2';
 import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=4';
 import { ENG_RINGS } from './art.js?v=4';
 import { greenHex } from './green.js?v=1';

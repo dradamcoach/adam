@@ -8,7 +8,7 @@ import { mountMiniCircle } from './mini-circle.js?v=1';
 import { openZones, openMap, installWatch } from './watch-screens.js?v=40';
 import { doc, getDocFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=1';
+import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=2';
 import { newStats, addBeat, summarise, mergeSummary, zoneOf } from './live-stats.js?v=2';
 
 let EXERCISE_LIBRARY, auth, db, t, fill, exerciseLibName, today, todayIndex, ctabNutrition, daySessions, sessionKeyPrefix, libraryEntryById, exerciseDisplayName, goClientMode, playlistClean, clientView, clientPrefix, countDone, totalToday, updateProgress, saveProgress, exerciseSetCount, setsDoneFor, syncCardCheck, buildFocusList, focusEntry, renderFocus, openFocus, closeFocus, fxWatchFinish, showClientDay, mealName, foodDisplayName, logDay, eatenTotals, waterGoal, libMediaUrl, readLang, readCurrentProviderEmail, getClientNutrition, getAccountPauseEmail, readCoachWeek, readCurrentClient, readCurrentClientName, getLibraryData, getClientWeek, getClientDay, getSessionDay, getClientSession, readClientEmail, getClientRecord, getSetsDoneToday, getClientTraining, getClientSections, getFinishButton, getResetButton, getFocusMode, getClientWatchToday, getWATER_GOAL_DEFAULT;
