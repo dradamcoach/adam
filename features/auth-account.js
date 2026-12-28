@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindAuthAccount() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, OAuthProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dayCount } from './shapes.js?v=1';
@@ -207,6 +207,9 @@ function openSent(email) {
 }
 document.getElementById('forgot-password-btn').addEventListener('click', function () { openForgot(document.getElementById('email').value.trim()); });
 document.getElementById('login-google-btn').addEventListener('click', function () { googleSignIn(getLoginMessage()); });
+document.querySelectorAll('[data-apple-msg]').forEach(function (b) {
+  b.addEventListener('click', function () { appleSignIn(document.getElementById(b.dataset.appleMsg)); });
+});
 /* داخل تطبيق iPhone: جوجل ترفض صفحة الدخول داخل التطبيق، ووجود زر جوجل يُلزمنا أيضًا
    بزر «تسجيل الدخول باستخدام Apple» (قاعدة أبل 4.8). لذلك نخفي زر جوجل هناك فقط،
    ويبقى الدخول بالبريد وكلمة المرور. الموقع وتطبيق أندرويد كما هما. */
@@ -214,6 +217,7 @@ document.getElementById('login-google-btn').addEventListener('click', function (
   const C = window.Capacitor;
   const ios = !!(C && typeof C.getPlatform === 'function' && C.getPlatform() === 'ios');
   if (!ios) return;
+  const w = document.querySelector('#welcome-c .wc-social'); if (w) w.style.display = 'none';
   ['login-google-btn', 'signup-google-btn'].forEach(function (id) {
     const b = document.getElementById(id);
     if (!b || !b.parentElement) return;
@@ -272,6 +276,24 @@ function inAppBrowser() {
 function nativeGoogle() {
   const n = window.AdamNativeAuth;
   return n && typeof n.available === 'function' && typeof n.google === 'function' && n.available() ? n : null;
+}
+
+/* الدخول بحساب Apple: يعمل بعد تفعيل موفّر Apple في Firebase وربط حساب المطوّر */
+export async function appleSignIn(messageEl) {
+  if (!messageEl) return;
+  if (inAppBrowser()) { messageEl.textContent = t('google_inapp'); return; }
+  const provider = new OAuthProvider('apple.com');
+  provider.addScope('email'); provider.addScope('name');
+  auth.languageCode = readLang();
+  messageEl.textContent = t('logging_in');
+  try {
+    await signInWithPopup(auth, provider);
+    messageEl.textContent = '';
+  } catch (error) {
+    const code = (error && error.code) || '';
+    if (code === 'auth/popup-blocked') { try { await signInWithRedirect(auth, provider); return; } catch (e2) { /* تحت */ } }
+    messageEl.textContent = code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' ? '' : t('apple_unavailable');
+  }
 }
 
 export async function googleSignIn(messageEl) {

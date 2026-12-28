@@ -59,13 +59,13 @@
   <link rel="stylesheet" href="adam-frame.css?v=1">
   <link rel="stylesheet" href="adam-c.css?v=23">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
-  <link rel="stylesheet" href="adam-scr.css?v=21">
+  <link rel="stylesheet" href="adam-scr.css?v=22">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=265">
-  <link rel="modulepreload" href="i18n/ar.js?v=55">
-  <link rel="modulepreload" href="i18n/en.js?v=50">
+  <link rel="modulepreload" href="app.js?v=266">
+  <link rel="modulepreload" href="i18n/ar.js?v=56">
+  <link rel="modulepreload" href="i18n/en.js?v=51">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -100,13 +100,13 @@
   <link rel="modulepreload" href="features/load.js?v=7">
   <link rel="modulepreload" href="features/profile.js?v=3">
   <link rel="modulepreload" href="features/nav.js?v=1">
-  <link rel="modulepreload" href="features/auth-account.js?v=6">
+  <link rel="modulepreload" href="features/auth-account.js?v=7">
   <link rel="modulepreload" href="features/coach-home.js?v=49">
   <link rel="modulepreload" href="features/media-preview.js?v=1">
   <link rel="modulepreload" href="features/coach-program.js?v=7">
   <link rel="modulepreload" href="features/templates.js?v=2">
   <link rel="modulepreload" href="features/catalog.js?v=5">
-  <link rel="modulepreload" href="features/shell-bars.js?v=23">
+  <link rel="modulepreload" href="features/shell-bars.js?v=24">
   <link rel="modulepreload" href="features/squads.js?v=8">
   <link rel="modulepreload" href="features/client-home.js?v=6">
   <link rel="modulepreload" href="features/workout-tools.js?v=39">
@@ -120,10 +120,10 @@
   <link rel="modulepreload" href="features/intake.js?v=9">
   <link rel="modulepreload" href="features/coach-card.js?v=15">
   <link rel="modulepreload" href="features/chat.js?v=4">
-  <link rel="modulepreload" href="features/subscriptions.js?v=13">
+  <link rel="modulepreload" href="features/subscriptions.js?v=14">
   <link rel="modulepreload" href="features/medical-team.js?v=7">
   <link rel="modulepreload" href="features/calculators.js?v=3">
-  <link rel="modulepreload" href="features/store-notify.js?v=15">
+  <link rel="modulepreload" href="features/store-notify.js?v=16">
   <link rel="modulepreload" href="features/exercise-sheets.js?v=10">
   <link rel="modulepreload" href="features/health-connect.js?v=2">
   <link rel="modulepreload" href="features/social.js?v=7">
@@ -143,7 +143,7 @@
   <link rel="modulepreload" href="modalities-library.js">
   <link rel="modulepreload" href="health-conditions.js?v=4">
   <link rel="modulepreload" href="client-intake.js?v=7">
-  <link rel="modulepreload" href="company-store.js?v=15">
+  <link rel="modulepreload" href="company-store.js?v=16">
   <link rel="modulepreload" href="supplement-library.js">
   <link rel="modulepreload" href="sports.js">
   <link rel="modulepreload" href="providers.js">
@@ -205,68 +205,26 @@
 
   <div class="card hidden wc-on" id="welcome-screen">
     <div id="welcome-c">
-    <section class="wc-page" data-wc="1">
-      <img class="wc-splash" src="assets/c/splash.webp" alt="" aria-hidden="true" decoding="async">
-      <div class="wc-splash-text">
-        <h2><span data-t="wc1_a">أقوى نسخة منك</span><br><em data-t="wc1_b">تبدأ من هنا</em></h2>
-        <p data-t="wc1_s">تمرين · تغذية · تأهيل · استشارة طبية · دعم نفسي</p>
-        <button type="button" class="obc-btn wc-pill" data-wc-go="2" data-t="wc1_btn">ابدأ الآن</button>
-        <button type="button" class="wc-link" data-wc-do="login" data-t="wc_login">لديك حساب؟ سجّل الدخول</button>
-        <small data-t="wc1_note">متدرّب أو متخصص أو شركة؟ تختار نوع حسابك في الخطوة التالية</small>
-      </div>
-    </section>
-    <section class="wc-page wc-intro" data-wc="6">
-      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
-      <img class="wc-intro-pic" src="assets/c/intro-1.webp" alt="" aria-hidden="true" decoding="async">
-      <div class="wc-intro-text"><h2 data-t="wci1_h"></h2><p data-t="wci1_s"></p><div class="wc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-        <button type="button" class="obc-btn" data-wc-go="7" data-t="next_btn"></button></div>
-    </section>
-    <section class="wc-page wc-intro" data-wc="7">
-      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
-      <img class="wc-intro-pic" src="assets/c/intro-2.webp" alt="" aria-hidden="true" decoding="async">
-      <div class="wc-intro-text"><h2 data-t="wci2_h"></h2><p data-t="wci2_s"></p><div class="wc-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
-        <button type="button" class="obc-btn" data-wc-go="8" data-t="next_btn"></button></div>
-    </section>
-    <section class="wc-page wc-intro" data-wc="8">
-      <button type="button" class="wc-skip" data-wc-do="skip" data-t="wci_skip">تخطَّ</button>
-      <img class="wc-intro-pic" src="assets/c/intro-3.webp" alt="" aria-hidden="true" decoding="async">
-      <div class="wc-intro-text"><h2 data-t="wci3_h"></h2><p data-t="wci3_s"></p><div class="wc-dots" aria-hidden="true"><i></i><i></i><i class="on"></i></div>
-        <button type="button" class="obc-btn" data-wc-go="2" data-t="wc1_btn"></button></div>
-    </section>
     <section class="wc-page" data-wc="2">
-      <div class="wc-hero"><img class="" src="assets/c/welcome-hero-pair.webp" alt="" aria-hidden="true" decoding="async"><span class="obc-brand">ADAM</span></div>
+      <div class="wc-hero"><img class="" src="assets/c/welcome-hero.webp" alt="" aria-hidden="true" decoding="async"><span class="obc-brand">ADAM</span></div>
       <div class="wc-hero-text">
         <h2><span data-t="wc2_a">مدربك وطبيبك وغذاؤك</span><br><em data-t="wc2_b">في مكان واحد</em></h2>
         <p data-t="wc2_s">برنامج تمرين وتأهيل وتغذية يتابعه معك فريق متخصص.</p>
         <ul class="wc-roles"><li><img class="" src="assets/c/role-coach.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc_r_coach"></span></li><li><img class="" src="assets/c/role-rehab.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc_r_rehab"></span></li><li><img class="" src="assets/c/role-nutrition.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc_r_nutrition"></span></li><li><img class="" src="assets/c/role-doctor.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc_r_doctor"></span></li><li><img class="" src="assets/c/role-psych.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc_r_psych"></span></li></ul>
         <button type="button" class="obc-btn" data-wc-go="3" data-t="wc_journey">ابدأ رحلتك</button>
-        <button type="button" class="obc-btn-2 wc-google" data-wc-do="google"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="wc_google">المتابعة بـ Google</span></button>
+        <div class="wc-social"><button type="button" class="obc-btn-2 wc-google" data-wc-do="google"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="wc_google">المتابعة بـ Google</span></button><button type="button" class="obc-btn-2 wc-apple" data-wc-do="apple"><svg class="a-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.47 2.2-1.23 2.98-.82.85-2.12 1.5-3.2 1.41-.14-1.1.41-2.28 1.16-3.04.83-.86 2.27-1.5 3.27-1.35zM20.8 17.1c-.54 1.24-.8 1.8-1.5 2.9-.97 1.52-2.34 3.42-4.03 3.43-1.5.02-1.89-.98-3.93-.96-2.04.01-2.47.98-3.97.96-1.7-.02-2.99-1.73-3.96-3.25C.7 15.93.42 10.94 2.1 8.3c1.19-1.87 3.07-2.96 4.84-2.96 1.8 0 2.93.99 4.42.99 1.44 0 2.32-.99 4.4-.99 1.57 0 3.24.86 4.43 2.34-3.9 2.14-3.27 7.7.61 9.42z"/></svg><span data-t="wc_apple">المتابعة بـ Apple</span></button></div>
+        <p class="wc-soon" id="wc-apple-msg" role="status"></p>
         <button type="button" class="wc-link" data-wc-do="login" data-t="wc_login">لديك حساب؟ سجّل الدخول</button>
         <div class="wc-more"><button type="button" data-wc-do="guest" data-t="welcome_guest_btn">جرّب دون حساب</button><span>·</span><button type="button" data-wc-do="about" data-t="wc_more">اعرف أكثر</button></div>
       </div>
     </section>
     <section class="wc-page" data-wc="3">
       <div class="wc-top"><span class="obc-brand">ADAM</span><span class="wc-nav"><button type="button" class="obc-back" data-wc-go="2" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button></span></div>
-      <h2 class="wc-title" data-t="wc3_h"></h2>
-      <p class="wc-sub" data-t="wc3_s"></p>
-      <div class="wc-door"><img class="" src="assets/c/why-door.webp" alt="" aria-hidden="true" decoding="async"><b data-t="wc3_door">خطوة أولى</b></div>
-      <p class="wc-para" data-t="wc3_p"></p>
+      <h2 class="wc-title" data-t="wc5_h">كل ما تحتاجه</h2>
+      <p class="wc-sub" data-t="wc3_p"></p>
+      <ul class="wc-feats"><li><img class="" src="assets/c/feat-1.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t1"></span></li><li><img class="" src="assets/c/lib-g-strength.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t2"></span></li><li><img class="" src="assets/c/feat-3.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t3"></span></li><li><img class="" src="assets/c/feat-4.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t4"></span></li><li><img class="" src="assets/c/feat-5.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t5"></span></li><li><img class="" src="assets/c/feat-6.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t6"></span></li></ul>
       <ul class="wc-steps"><li><img class="" src="assets/c/step-1.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t1"></span></li><li><img class="" src="assets/c/step-2-f.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t2"></span></li><li><img class="" src="assets/c/step-3.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t3"></span></li><li><img class="" src="assets/c/step-4-f.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc3_t4"></span></li></ul>
-      <div class="wc-foot"><button type="button" class="obc-btn" data-wc-go="4" data-t="wc_journey">ابدأ رحلتك</button></div>
-    </section>
-    <section class="wc-page" data-wc="4">
-      <div class="wc-top"><span class="obc-brand">ADAM</span><span class="wc-nav"><img class="wc-av" src="assets/c/av-1.webp" alt="" aria-hidden="true" decoding="async"><img class="wc-av" src="assets/c/av-2.webp" alt="" aria-hidden="true" decoding="async"><button type="button" class="obc-back" data-wc-go="3" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button></span></div>
-      <h2 class="wc-title" data-t="wc4_h"></h2>
-      <p class="wc-sub" data-t="wc4_s"></p>
-      <ul class="wc-team"><li><img class="" src="assets/c/team-1.webp" alt="" aria-hidden="true" decoding="async"><div><b data-t="wc4_n1"></b><small data-t="wc4_d1"></small></div></li><li><img class="" src="assets/c/team-2.webp" alt="" aria-hidden="true" decoding="async"><div><b data-t="wc4_n2"></b><small data-t="wc4_d2"></small></div></li><li><img class="" src="assets/c/team-3.webp" alt="" aria-hidden="true" decoding="async"><div><b data-t="wc4_n3"></b><small data-t="wc4_d3"></small></div></li><li><img class="" src="assets/c/team-4.webp" alt="" aria-hidden="true" decoding="async"><div><b data-t="wc4_n4"></b><small data-t="wc4_d4"></small></div></li><li><img class="" src="assets/c/team-5.webp" alt="" aria-hidden="true" decoding="async"><div><b data-t="wc4_n5"></b><small data-t="wc4_d5"></small></div></li></ul>
-      <div class="wc-foot"><button type="button" class="obc-btn" data-wc-go="5" data-t="wc_journey">ابدأ رحلتك</button></div>
-    </section>
-    <section class="wc-page" data-wc="5">
-      <div class="wc-top"><span class="obc-brand">ADAM</span><span class="wc-nav"><img class="wc-av" src="assets/c/av-1.webp" alt="" aria-hidden="true" decoding="async"><img class="wc-av" src="assets/c/av-2.webp" alt="" aria-hidden="true" decoding="async"><button type="button" class="obc-back" data-wc-go="4" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button></span></div>
-      <h2 class="wc-title" data-t="wc5_h"></h2>
-      <p class="wc-sub" data-t="wc5_s"></p>
-      <ul class="wc-feats"><li><img class="" src="assets/c/feat-1.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t1"></span></li><li><img class="" src="assets/c/feat-2.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t2"></span></li><li><img class="" src="assets/c/feat-3.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t3"></span></li><li><img class="" src="assets/c/feat-4.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t4"></span></li><li><img class="" src="assets/c/feat-5.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t5"></span></li><li><img class="" src="assets/c/feat-6.webp" alt="" aria-hidden="true" decoding="async"><span data-t="wc5_t6"></span></li></ul>
-      <div class="wc-foot"><button type="button" class="obc-btn" data-wc-do="signup" data-t="wc_journey">ابدأ رحلتك</button></div>
+      <div class="wc-foot"><button type="button" class="obc-btn" data-wc-do="signup" data-t="wc_create">أنشئ حسابك</button></div>
     </section>
     </div>
     <button type="button" id="wc-back-btn" class="nav-back link" data-t="wc_back">‹ رجوع</button>
@@ -504,6 +462,7 @@
     <p class="message" id="login-message"></p>
     <div class="or-sep"><span data-t="wc_or">أو</span></div>
     <button type="button" id="login-google-btn" class="google-btn obc-btn-2"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="wc_google">المتابعة بـ Google</span></button>
+    <button type="button" class="google-btn obc-btn-2 apple-btn" data-apple-msg="login-message"><svg class="a-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.47 2.2-1.23 2.98-.82.85-2.12 1.5-3.2 1.41-.14-1.1.41-2.28 1.16-3.04.83-.86 2.27-1.5 3.27-1.35zM20.8 17.1c-.54 1.24-.8 1.8-1.5 2.9-.97 1.52-2.34 3.42-4.03 3.43-1.5.02-1.89-.98-3.93-.96-2.04.01-2.47.98-3.97.96-1.7-.02-2.99-1.73-3.96-3.25C.7 15.93.42 10.94 2.1 8.3c1.19-1.87 3.07-2.96 4.84-2.96 1.8 0 2.93.99 4.42.99 1.44 0 2.32-.99 4.4-.99 1.57 0 3.24.86 4.43 2.34-3.9 2.14-3.27 7.7.61 9.42z"/></svg> <span data-t="wc_apple">المتابعة بـ Apple</span></button>
     <button type="button" id="show-signup-btn" class="link" data-t="wc6_signup">ليس لديك حساب؟ أنشئ حسابًا</button>
   </div>
 
@@ -522,6 +481,7 @@
     <button id="signup-btn" class="obc-btn" data-t="signup_btn">إنشاء الحساب</button>
     <p class="message" id="signup-message"></p>
     <button type="button" id="signup-google-btn" class="google-btn obc-btn-2"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="wc_google">المتابعة بـ Google</span></button>
+    <button type="button" class="google-btn obc-btn-2 apple-btn" data-apple-msg="signup-message"><svg class="a-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.47 2.2-1.23 2.98-.82.85-2.12 1.5-3.2 1.41-.14-1.1.41-2.28 1.16-3.04.83-.86 2.27-1.5 3.27-1.35zM20.8 17.1c-.54 1.24-.8 1.8-1.5 2.9-.97 1.52-2.34 3.42-4.03 3.43-1.5.02-1.89-.98-3.93-.96-2.04.01-2.47.98-3.97.96-1.7-.02-2.99-1.73-3.96-3.25C.7 15.93.42 10.94 2.1 8.3c1.19-1.87 3.07-2.96 4.84-2.96 1.8 0 2.93.99 4.42.99 1.44 0 2.32-.99 4.4-.99 1.57 0 3.24.86 4.43 2.34-3.9 2.14-3.27 7.7.61 9.42z"/></svg> <span data-t="wc_apple">المتابعة بـ Apple</span></button>
     <button type="button" id="show-login-btn" class="link" data-t="wc7_login">لديك حساب بالفعل؟ سجّل الدخول</button>
   </div>
 
@@ -3135,7 +3095,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=265"></script>
+  <script type="module" src="app.js?v=266"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>

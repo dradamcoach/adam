@@ -711,3 +711,17 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .pg-time img{display:block;width:100%;aspect-ratio:261/386;object-fit:cover}
 .pg-time span{position:absolute;top:6px;inset-inline-start:6px;min-width:22px;border-radius:999px;background:#06080a;color:#f2f4f4;font-weight:800;font-size:13px}
 .pg-time .on span{background:#d9fe4e;color:#06080a}
+
+/* شاشتا الترحيب بعد الدمج */
+#welcome-c .wc-social { display: flex; gap: 8px; width: 100%; } #welcome-c .wc-social button { flex: 1; min-width: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; }
+#welcome-c .wc-social svg { width: 18px; height: 18px; flex: none; } #welcome-c .wc-soon { margin: 6px 0 0; font-size: 12.5px; color: #d9fe4e; text-align: center; }
+#welcome-c .wc-page[data-wc="3"] .wc-feats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#welcome-c .wc-page[data-wc="3"] .wc-feats img { aspect-ratio: 1; height: auto; width: 100%; object-fit: cover; }
+#welcome-c .wc-page[data-wc="3"] .wc-feats span { font-size: 12px; }
+
+.apple-btn { display: flex; align-items: center; justify-content: center; gap: 8px; } .apple-btn svg { width: 18px; height: 18px; flex: none; }
+#welcome-c .wc-social { margin-top: 14px; }
+#welcome-c .wc-page[data-wc="3"] .wc-steps { margin-top: 18px; }
+#welcome-c .wc-page[data-wc="2"] .wc-hero img { transform: translateY(34px); }
+/* قبل دخول التطبيق لا يظهر أفاتار المدرب والمتدرب في رأس شاشات الحساب */
+.obc-auth .wc-av, #signup-screen .wc-av, #login-screen .wc-av, #verify-screen .wc-av { display: none !important; }
