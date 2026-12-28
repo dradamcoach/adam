@@ -710,3 +710,31 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .co-page .co-back { align-self: flex-end; }
 .co-page button.co-main { margin-top: auto; }
 .co-page .co-br:last-of-type { margin-bottom: 18px; }
+
+/* شاشة 270: نقاطك */
+#pts-sheet.pts-page { align-items: stretch; background: #06080a; }
+#pts-sheet.pts-page .picker-sheet { max-height: none; height: 100%; width: 100%; max-width: 480px; border-radius: 0; background: #06080a; border: 0; }
+#pts-sheet.pts-page .picker-title { visibility: hidden; }
+.pts-page h2 { text-align: start; font-size: 25px; font-weight: 800; margin: 0; }
+.pts-sub { text-align: start; color: #8b9496; font-size: 13px; margin: 4px 0 12px; }
+.pts-hero { position: relative; border-radius: 17px; overflow: hidden; }
+.pts-hero img { display: block; width: 100%; }
+.pts-hero b, .pts-hero small { position: absolute; inset-inline-start: 16px; color: #fff; text-shadow: 0 1px 8px #000; }
+.pts-hero b { bottom: 24px; font-size: 24px; font-weight: 800; } .pts-hero small { bottom: 7px; font-size: 12px; }
+.pts-spent { color: #8b9496; font-size: 11px; text-align: start; margin: 6px 0 0; }
+.pts-page h3 { text-align: start; font-size: 15px; margin: 14px 0 6px; }
+.pts-page .pts-reward { background: #0f1213; border-color: #202527; border-radius: 16px; text-align: start; }
+.pts-page .pts-emoji { width: 50px; flex: none; }
+.pts-page .pts-emoji img { display: block; width: 50px; height: 50px; border-radius: 12px; object-fit: cover; }
+.pts-page .pts-reward .soc-info { flex: 1; }
+.pts-page .pts-reward .soc-yes { background: none; border: 0; box-shadow: none; color: #f2f4f4; font-weight: 800; width: auto; margin: 0; }
+.pts-page .pts-reward .soc-yes:disabled { background: none; color: #f2f4f4; opacity: 1; }
+.pts-page .pts-reward b { font-size: 13px; margin-inline-end: 6px; }
+.pts-page button.pts-invite { display: block; width: 100%; margin: 16px 0 0; min-height: 52px; border: 0; border-radius: 14px; background: #d9fe4e; color: #06080a; font-weight: 800; font-size: 15px; }
+#pts-sheet.pts-page .pts-reward { padding: 6px 10px; margin-bottom: 6px; min-height: 0; }
+#pts-sheet.pts-page .pts-emoji img { width: 46px; height: 46px; }
+#pts-sheet.pts-page .pts-reward .soc-info strong { font-size: 14px; } #pts-sheet.pts-page .pts-reward .soc-info small { font-size: 11px; }
+#pts-sheet.pts-page #pts-body { display: block; }
+#pts-sheet.pts-page button.pts-invite { position: sticky; bottom: 0; }
+#pts-sheet.pts-page .message:empty { display: none; }
+#pts-sheet.pts-page button.pts-invite { font-family: inherit; }

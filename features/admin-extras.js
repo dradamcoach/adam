@@ -11,10 +11,11 @@ import { todayStamp } from './shapes.js?v=1';
 import { ENG_LEVELS } from './lists.js?v=4';
 import { UI_ICONS } from './art.js?v=4';
 
+let openSocSheet;
 let modalityName, modalityById, setDoc, addDoc, updateDoc, deleteDoc, EXERCISE_LIBRARY, MODALITY_PROTOCOLS, db, t, fill, setStatusMessage, sportById, approvedScopes, addFig, iconSvg, allFoods, isFullAdminAccount, askAiConsent, saveInbodyDoc, renderInbodyList, notify, scriptCall, engIsSelf, engShift, engBits, engDaysWord, engDaysBetween, engWeekdayName, engToast, socMe, socPair, socShortName, socMenu, readLang, readProgressTargetEmail, readCurrentProviderEmail, getClientActivity, getClientRecord, readClientName, getCoachBasicsData, getInbodyEntries, getENG_REST, readEngStats, getPH_ROM;
 
 export function bindAdminExtras(deps) {
-  ({ modalityName, modalityById, setDoc, addDoc, updateDoc, deleteDoc, EXERCISE_LIBRARY, MODALITY_PROTOCOLS, db, t, fill, setStatusMessage, sportById, approvedScopes, addFig, iconSvg, allFoods, isFullAdminAccount, askAiConsent, saveInbodyDoc, renderInbodyList, notify, scriptCall, engIsSelf, engShift, engBits, engDaysWord, engDaysBetween, engWeekdayName, engToast, socMe, socPair, socShortName, socMenu, readLang, readProgressTargetEmail, readCurrentProviderEmail, getClientActivity, getClientRecord, readClientName, getCoachBasicsData, getInbodyEntries, getENG_REST, readEngStats, getPH_ROM } = deps);
+  ({ openSocSheet, modalityName, modalityById, setDoc, addDoc, updateDoc, deleteDoc, EXERCISE_LIBRARY, MODALITY_PROTOCOLS, db, t, fill, setStatusMessage, sportById, approvedScopes, addFig, iconSvg, allFoods, isFullAdminAccount, askAiConsent, saveInbodyDoc, renderInbodyList, notify, scriptCall, engIsSelf, engShift, engBits, engDaysWord, engDaysBetween, engWeekdayName, engToast, socMe, socPair, socShortName, socMenu, readLang, readProgressTargetEmail, readCurrentProviderEmail, getClientActivity, getClientRecord, readClientName, getCoachBasicsData, getInbodyEntries, getENG_REST, readEngStats, getPH_ROM } = deps);
 }
 
 /* ---------- لوحة صاحب المنصة ---------- */
@@ -575,24 +576,37 @@ function closePtsSheet() {
   document.body.classList.remove('focus-open');
 }
 
+/* صورة الجائزة من التصميم لما اسمها يطابقها، وإلا رمزها */
+function rewardPic(title) {
+  if (/شيكر|زجاجة|shaker|bottle/i.test(title)) return 'shaker';
+  if (/تيشيرت|قميص|shirt/i.test(title)) return 'shirt';
+  if (/متابعة|اشتراك|استشارة|coach|month|session/i.test(title)) return 'coach';
+  return '';
+}
+
+/* شاشة 270: الرصيد والمستوى، الجوائز، كيف تكسب، ودعوة صديق */
 function renderPtsSheet() {
   const body = document.getElementById('pts-body');
   if (!body) return;
   body.innerHTML = '';
-  const bal = document.createElement('div');
-  bal.className = 'pts-balance';
-  const big = document.createElement('strong');
-  big.textContent = ptsBalance();
-  const lbl = document.createElement('small');
-  lbl.textContent = fill('pts_balance_note', { all: readEngStats() ? readEngStats().xp : 0, spent: ptsSpent() });
-  bal.append(Object.assign(document.createElement('span'), { textContent: t('pts_balance') }), big, lbl);
-  body.appendChild(bal);
+  document.getElementById('pts-sheet').classList.add('pts-page');
+  const stats = readEngStats();
+  body.appendChild(Object.assign(document.createElement('h2'), { textContent: t('pts_title') }));
+  body.appendChild(Object.assign(document.createElement('p'), { className: 'pts-sub', textContent: t('pts_sub') }));
+  const hero = document.createElement('div');
+  hero.className = 'pts-hero';
+  const pic = document.createElement('img');
+  pic.src = 'assets/c/pts-hero.webp';
+  pic.alt = '';
+  hero.append(pic, Object.assign(document.createElement('b'), { textContent: fill('pts_cost', { n: ptsBalance() }) }),
+    Object.assign(document.createElement('small'), { textContent: fill('pts_level', { n: (stats ? stats.level : 0) + 1 }) }));
+  body.appendChild(hero);
+  body.appendChild(Object.assign(document.createElement('p'), { className: 'pts-spent', textContent: fill('pts_balance_note', { all: stats ? stats.xp : 0, spent: ptsSpent() }) }));
 
   const h = document.createElement('h3');
-  h.textContent = t('pts_rewards');
+  h.textContent = t('pts_rewards_h');
   body.appendChild(h);
   if (!rewardsList.length) {
-    addFig(body, 'trophy');
     body.appendChild(Object.assign(document.createElement('p'), { className: 'soc-empty', textContent: t('pts_no_rewards') }));
   }
   const msg = document.createElement('p');
@@ -602,7 +616,13 @@ function renderPtsSheet() {
     row.className = 'pts-reward';
     const em = document.createElement('span');
     em.className = 'pts-emoji';
-    em.innerHTML = glyph(glyphKey(r.emoji, 'gift'));
+    const art = rewardPic(chalL(r.title));
+    if (art) {
+      const img = document.createElement('img');
+      img.src = 'assets/c/pts-r-' + art + '.webp';
+      img.alt = '';
+      em.appendChild(img);
+    } else em.innerHTML = glyph(glyphKey(r.emoji, 'gift'));
     const info = document.createElement('div');
     info.className = 'soc-info';
     const nm = document.createElement('strong');
@@ -617,7 +637,7 @@ function renderPtsSheet() {
     get.className = 'soc-yes';
     const can = !out && ptsBalance() >= r.cost;
     get.disabled = !can;
-    get.textContent = can ? t('pts_get') : fill('pts_need', { n: Math.max(0, r.cost - ptsBalance()) });
+    get.textContent = can ? t('pts_swap') : (out ? t('pts_out') : fill('pts_left', { n: Math.max(0, r.cost - ptsBalance()) }));
     get.addEventListener('click', function () {
       socMenu(fill('pts_confirm', { t: chalL(r.title), n: r.cost }), [{ label: t('pts_get'), run: async function () {
         const red = { email: socMe(), name: socShortName(readClientName()), reward: r.id, title: chalL(r.title), cost: r.cost, status: 'pending', createdAt: new Date().toISOString() };
@@ -653,10 +673,35 @@ function renderPtsSheet() {
       body.appendChild(row);
     });
   }
+  body.appendChild(Object.assign(document.createElement('h3'), { textContent: t('pts_earn_h') }));
+  /* نفس أرقام حساب النقاط في engCompute */
+  [['pts-r-train', 'pts_earn_train', '+10'], ['lib-s-food', 'pts_earn_food', '+5'], ['lib-g-water', 'pts_earn_water', '+5'], ['', 'pts_earn_star', '+10'], ['', 'pts_earn_week', '+20–60']].forEach(function (x) {
+    const row = document.createElement('div');
+    row.className = 'pts-reward';
+    const em = document.createElement('span');
+    em.className = 'pts-emoji';
+    if (x[0]) {
+      const img = document.createElement('img');
+      img.src = 'assets/c/' + x[0] + '.webp';
+      img.alt = '';
+      em.appendChild(img);
+    } else em.innerHTML = glyph(x[1] === 'pts_earn_star' ? 'medal' : 'gift');
+    const info = document.createElement('div');
+    info.className = 'soc-info';
+    info.appendChild(Object.assign(document.createElement('strong'), { textContent: t(x[1]) }));
+    row.append(em, info, Object.assign(document.createElement('b'), { textContent: x[2], dir: 'ltr' }));
+    body.appendChild(row);
+  });
   const how = document.createElement('p');
   how.className = 'soc-safe';
   how.textContent = t('pts_how');
   body.appendChild(how);
+  const invite = document.createElement('button');
+  invite.type = 'button';
+  invite.className = 'pts-invite';
+  invite.textContent = t('pts_invite');
+  invite.addEventListener('click', function () { closePtsSheet(); openSocSheet(); });
+  body.appendChild(invite);
 }
 
 /* ---------- الدعوات: العميل الجديد اللي جه من لينك صاحبه ---------- */
