@@ -985,3 +985,10 @@ body .wa-body .chat-bubble-row.theirs .chat-bubble, body .wa-body .chat-bubble-r
 body .wa-body .chat-bubble-row .chat-bubble::before { display: none; }
 body .wa-body .chat-bubble-sender { color: #d9fe4e !important; }
 body .wa-people button small { color: #8b9496 !important; } body .wa-people button.on small { color: #d9fe4e !important; }
+
+/* ---------- مكالمة الفيديو (219) ---------- */
+.call-who { inset-inline: 0 !important; margin-inline: auto; width: fit-content; top: 12px; }
+.call-report { position: absolute; inset-inline: 24px; bottom: 40px; padding: 8px 12px; border: 1px solid #d9fe4e; border-radius: 999px; background: rgba(6,7,9,.8); text-align: center; font-size: 12.5px; font-weight: 700; }
+.ov .call-btn b, .ov .call-btn small { display: block; }
+.ov .call-btn b { font-size: 14px; }
+.ov .call-btn small { font-weight: 400; font-size: 11px; opacity: .75; }

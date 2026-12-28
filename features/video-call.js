@@ -64,7 +64,34 @@ function screen(name) {
   const bar = el('div', 'call-bar');
   v.append(stage, bar);
   document.body.appendChild(v);
-  return { v: v, remote: remote, local: local, status: status, bar: bar };
+  return { v: v, remote: remote, local: local, status: status, bar: bar, who: who, stage: stage, name: name || '' };
+}
+
+/* «الصوت يعمل» → سطران: الاسم ثم الحالة */
+function twoLine(b, text) {
+  const i = text.indexOf(' ');
+  b.textContent = '';
+  if (i < 0) { b.textContent = text; return b; }
+  b.append(el('b', '', text.slice(0, i)), el('small', '', text.slice(i + 1)));
+  return b;
+}
+/* عدّاد المكالمة بجانب الاسم أعلى الشاشة */
+function startClock(c) {
+  if (c.clock) return;
+  const from = Date.now();
+  const tick = function () {
+    const s = Math.floor((Date.now() - from) / 1000);
+    c.ui.who.textContent = (c.ui.name ? c.ui.name + ' · ' : '') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  tick();
+  c.clock = setInterval(tick, 1000);
+}
+/* تقرير الإصابة المفتوح يظهر للمتخصص — نطمّن العميل */
+function reportPill(c) {
+  if (!d.reportNote || c.th.clientEmail !== d.me()) return;
+  d.reportNote(c.th).then(function (text) {
+    if (text && call === c && !c.ui.stage.querySelector('.call-report')) c.ui.stage.appendChild(el('div', 'call-report', text));
+  }).catch(function () {});
 }
 
 function end(tell) {
@@ -72,6 +99,7 @@ function end(tell) {
   if (!c) return;
   call = null;
   clearTimeout(c.timer);
+  clearInterval(c.clock);
   if (c.stream) c.stream.getTracks().forEach(function (tr) { tr.stop(); });
   if (c.pc) c.pc.close();
   c.ui.v.remove();
@@ -82,17 +110,17 @@ function end(tell) {
 function controls(c) {
   c.ui.bar.innerHTML = '';
   function toggle(kind, onKey, offKey) {
-    const b = btn('call-btn', d.t(onKey), function () {
+    const b = btn('call-btn', '', function () {
       const tracks = c.stream ? c.stream.getTracks().filter(function (x) { return x.kind === kind; }) : [];
       tracks.forEach(function (x) { x.enabled = !x.enabled; });
       const on = tracks.length && tracks[0].enabled;
-      b.textContent = d.t(on ? onKey : offKey);
+      twoLine(b, d.t(on ? onKey : offKey));
       b.classList.toggle('off', !on);
     });
-    return b;
+    return twoLine(b, d.t(onKey));
   }
   c.ui.bar.append(toggle('audio', 'call_mic_on', 'call_mic_off'), toggle('video', 'call_cam_on', 'call_cam_off'),
-    btn('call-btn end', d.t('call_end'), function () { end(true); }));
+    twoLine(btn('call-btn end', '', function () { end(true); }), d.t('call_end')));
 }
 
 async function media(c) {
@@ -108,11 +136,12 @@ async function media(c) {
   pc.addEventListener('connectionstatechange', function () {
     if (call !== c) return;
     const s = pc.connectionState;
-    if (s === 'connected') { clearTimeout(c.timer); c.ui.status.textContent = ''; }
+    if (s === 'connected') { clearTimeout(c.timer); c.ui.status.textContent = ''; startClock(c); }
     else if (s === 'failed') c.ui.status.textContent = d.t('call_no_route');
     else if (s === 'disconnected') c.ui.status.textContent = d.t('call_weak');
   });
   controls(c);
+  reportPill(c);
 }
 
 function failText(error) {
@@ -123,6 +152,7 @@ function failText(error) {
 }
 function failed(c, error) {
   if (call !== c) return;
+  clearInterval(c.clock);
   if (c.stream) c.stream.getTracks().forEach(function (tr) { tr.stop(); });
   if (c.pc) c.pc.close();
   c.ui.status.textContent = failText(error);

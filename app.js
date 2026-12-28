@@ -116,7 +116,7 @@ import { initWelcomeC } from './features/welcome-c.js?v=3';
 import { renderClientDash } from './features/client-dash.js?v=13';
 import { renderCoachDash } from './features/coach-dash.js?v=2';
 import { bindIntake, runIntake1, runIntake2, runIntake3, runIntake4, runIntake5, runIntake6, runIntake7, runIntake8, runIntake9, runIntake10, renderWorkNatureRows, fillWorkNatureSelect, sleepHoursName, sleepBlocksName, renderSleepHoursRows, renderSleepBlocksRows, fillSleepExtraSelects, sleepQualityName, renderSleepQualityRows, fillSleepQualitySelect, trainingDaysName, mealsPerDayName, renderTrainingDaysRows, fillTrainingDaysSelect, renderMealsPerDayRows, fillMealsPerDaySelect, setObMealTimes, readObMealTimes, fillDobSelects, calcAge, activityName, renderActivityTiles, fillActivitySelect, goalName, renderGoalTiles, renderSportGroupTiles, fillGoalSelect, SPORT_GROUP_KEYS, renderSportRows, scheduleFor, toggleInList, renderFocusChips, isValidEmail, phoneErrorText, fillPhoneCodeSelect, renderBodyTypes, OB_FIELDS, OB_BG_STAGES, fill_, obStepsOn, obStepOf, obRenderStep, scrollToFirstMissing, normalizeHealth, healthIsEmpty, activeHealthItems, healthName, needsClearance, clearanceOk, clearanceStatusOf, clearanceTitle, trimesterOf, loadHealthFor, healthIconEl, FEMALE_ONLY_CONDITIONS, cycleDayOf, cyclePhaseOf, cycleActive, renderCycleCard, canClearMedical, CLEARANCE_STATES, clearanceRows, loadClearanceRequests, clearanceIsPending, renderClearanceList, decideClearance, SOURCE_KEYS, sourceName, refProviders, renderExtraChoices, renderTopSports, obDoctor, setObDoctor, obHealthDeclined, setObHealthDeclined } from './features/intake.js?v=10';
-import { bindCalls, startCall, onThreadCall } from './features/video-call.js?v=1';
+import { bindCalls, startCall, onThreadCall } from './features/video-call.js?v=2';
 import { bindLabs, openLabs } from './features/labs.js?v=3';
 import { bindCoachCard, runCoachCard1, runCoachCard2, prettyTime, renderCoachBasics, renderCoachHealth, renderSafetyBanner, renderSafetySheet, safetySheet, healthPayloadFromForm, ratingStatsFor, starsDisplayMarkup, isOwnerEmailNow, isLegacyCoachAccount, mailBase, hideTestProviderFromMe, isFullAdminAccount, accessOverrideActive, isAccessBlocked, fetchPlans, planName, planEffectivePrice, planDurationMonths, fillPlanDurationSelect, paymentInstructionLines, renderPlansInto } from './features/coach-card.js?v=15';
 import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage, chatPanel, chatViewerIsCoach, chatMe, chatThreadRef, chatMsgsRef, chatReadKey, chatHue, chatAvatar, chatPhotoOf, chatTime, chatDayLabel, chatListTime, chatIsMine, chatOtherReadAt, chatSenderName, CHAT_TICK_ONE, CHAT_TICK_TWO, chatMarkRead, chatSenderFields, chatPaintHead, chatReopenCurrent, openChatTeam, openChatDm, openChatThread, askAiConsent, aiChatAvailable, aiClientContext, aiTyping, aiFailed, chatPost, chatReportErrText, chatIsBlocked, chatPanelShow, chatPanelPaint, openChatInbox, loadChatInbox } from './features/chat.js?v=6';
@@ -874,6 +874,13 @@ window.adamFoodAi = {
   }
 };
 bindCalls({ setDoc, t, me: chatMe, threadRef: chatThreadRef,
+  reportNote: async function (th) {
+    const snap = await getDocs(query(collection(db, 'injuryReports'), where('clientEmail', '==', th.clientEmail)));
+    const open = snap.docs.map(function (x) { return x.data(); }).filter(function (r) { return (r.status || 'requested') !== 'done' && (th.kind !== 'dm' || (r.staff || []).indexOf(th.providerEmail) !== -1); });
+    if (!open.length) return '';
+    if (th.kind !== 'dm') return lang === 'en' ? 'Your injury report is visible to your team' : 'تقرير إصابتك ظاهر أمام فريقك';
+    return lang === 'en' ? 'Your injury report is visible to the specialist' : 'تقرير إصابتك ظاهر أمام المتخصص';
+  },
   announce: function (text) { return chatPost({ text: text, call: true }, text); } });
 document.getElementById('chat-call-btn').addEventListener('click', function () {
   if (chatThread) startCall(chatThread, document.getElementById('chat-title-text').textContent);
