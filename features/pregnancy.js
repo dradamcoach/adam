@@ -2,7 +2,7 @@
  * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشروبات.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_NUTRI_UI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=5';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SAFE_ALL, PREG_SAFE_REVIEWED, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_NUTRI_UI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=6';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
@@ -82,6 +82,11 @@ export function viewPreg(body, ui) {
   const month = sub.pgm || pregMonthOfWeek(week); const tab = sub.pgt || 'ex';
   const m = PREG_MONTHS[month - 1];
   const blocked = (st.contra || []).length > 0;
+  /* صورة التمرين. كيجل وهي مستلقية للأشهر 1–3 فقط، وعند عدم معرفة الأسبوع تظهر صورة الجلوس */
+  const en = L('', '-en');
+  const picOf = (e) => e.id === 'breath' ? 'assets/preg/breath' + en + '.webp' : (e.id === 'pelvic' && week && month <= 3 && pregMonthOfWeek(week) <= 3) ? 'assets/preg/kegel-lie' + en + '.webp' : e.pic;
+  const pending = PREG_SAFE_REVIEWED ? '' : '<small>' + esc(L('بانتظار مراجعة الطبيب', 'Awaiting doctor review')) + '</small>';
+  const safeAll = () => '<div class="pg-safe"><b>' + esc(L('لكل التمارين', 'For all exercises')) + '</b><p>' + esc(t(PREG_SAFE_ALL)) + '</p>' + pending + '</div>';
   /* شاشة شرح التمرين (تصميم «مسار الحمل») */
   const TRI = [['الثلث الأول', 'First trimester'], ['الثلث الثاني', 'Second trimester'], ['الثلث الثالث', 'Third trimester']];
   const triName = (e) => (e.t.length === 3 ? L('كل أشهر الحمل', 'All of pregnancy') : e.t.map((n) => t(TRI[n - 1])).join(L(' و', ' and ')));
@@ -93,7 +98,8 @@ export function viewPreg(body, ui) {
     const d = PREG_SHEET[ex.id];
     const rest = d.tiles.find((x) => x[2] === 'rest' && /\d/.test(x[0]));
     body.innerHTML = '<button type="button" class="hidden" id="ap-back"></button>' +
-      '<div class="pg-hero"><img src="' + ex.pic + '" alt="' + esc(L(ex.ar, ex.en)) + '">' + (['pelvic', 'breath', 'walk', 'wallpush', 'sideleg', 'swim', 'bike'].indexOf(ex.id) !== -1 ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
+      '<div class="pg-hero"><img src="' + picOf(ex) + '" alt="' + esc(L(ex.ar, ex.en)) + '">' + (['pelvic', 'breath', 'walk', 'wallpush', 'sideleg', 'swim', 'bike'].indexOf(ex.id) !== -1 ? '' : '<span class="exs-media-hint">' + esc(L('البداية والنهاية', 'Start and finish')) + '</span>') + '</div>' +
+      '<div class="pg-safe"><b>' + esc(L('للأمان', 'Safety')) + '</b><p>' + esc(t(ex.safe)) + '</p>' + pending + '</div>' +
       '<div class="pg-pill">' + esc(triName(ex)) + '</div>' +
       '<h3 class="exs-title pg-title">' + esc(L(ex.ar, ex.en)) + '</h3>' +
       (PREG_REVIEWED ? '' : '<div class="ap-warn">' + esc(L('مسودة: لم يراجعها طبيب بعد.', 'Draft: not yet reviewed by a doctor.')) + '</div>') +
@@ -104,7 +110,7 @@ export function viewPreg(body, ui) {
       title('انتبهي', 'Take care') + '<div class="exs-caution">' + esc(t(d.caution)) + '</div>' +
       '<p class="exs-mistakes">' + esc(L('أخطاء شائعة: ', 'Common mistakes: ')) + esc(t(d.mistakes)) + '</p>' +
       title('الأشهر', 'Months', triName(ex)) + months((x) => ex.t.indexOf(x.t) !== -1) +
-      stopBox() + sources();
+      safeAll() + stopBox() + sources();
     body.querySelector('#ap-back').addEventListener('click', () => { sub.pgx = ''; draw(); });
     body.querySelectorAll('[data-pm]:not([data-off])').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
     const sc = body.closest('#adam-plus'); body.scrollTop = 0; if (sc) sc.scrollTop = 0;
@@ -121,7 +127,7 @@ export function viewPreg(body, ui) {
     h += '<div class="pg-intro">' + esc(t([m.ar, m.en])) + '</div>';
     if (blocked) h += '<div class="ap-warn">' + esc(L('اخترتِ حالة تمنع التمرين أو تستلزم تقييمًا. لا تبدئي أي تمرين قبل أن يحدد طبيبك ما يناسبك.', 'You selected a condition that rules out exercise or needs assessment. Do not start until your doctor tells you what is suitable.')) + '</div>';
     else {
-      h += title('التمارين', 'Exercise', L(m.ex.length + ' تمارين', m.ex.length + ' exercises')) + '<div class="pg-grid">' + m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<button type="button" data-px="' + id + '"><img src="' + e.pic + '" alt="" loading="lazy"><b>' + esc(L(e.ar, e.en)) + '</b><small>' + esc(t(e.dose)) + '</small></button>'; }).join('') + '</div>';
+      h += title('التمارين', 'Exercise', L(m.ex.length + ' تمارين', m.ex.length + ' exercises')) + '<div class="pg-grid">' + m.ex.map((id) => { const e = PREG_EX.find((x) => x.id === id); return '<button type="button" data-px="' + id + '"><img src="' + picOf(e) + '" alt="" loading="lazy"><b>' + esc(L(e.ar, e.en)) + '</b><small>' + esc(t(e.dose)) + '</small></button>'; }).join('') + '</div>' + safeAll();
     }
     /* لا نعرض أرقام السعرات لمن سجلت اضطراب أكل */
     h += title('الأكل', 'Food');

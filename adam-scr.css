@@ -723,3 +723,7 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 .pg-line small{display:block;color:#aab2b5;font-size:13px}
 .pg-line img{flex:none;width:75px;height:100px;object-fit:cover;border-radius:14px;border:2px solid #202527}
 .pg-line .now img{border-color:#d9fe4e}
+.pg-safe{border:1px solid #5d6e24;background:#14180c;border-radius:14px;padding:10px 14px;margin:12px 0}
+.pg-safe b{display:block;color:#d9fe4e;font-size:13px}
+.pg-safe p{margin:4px 0 0;font-size:14.5px;line-height:1.7}
+.pg-safe small{display:block;color:#aab2b5;font-size:12px;margin-top:4px}
