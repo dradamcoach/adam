@@ -69,7 +69,7 @@ import { initMyLibrary, fillMyLibSelects, libCacheGet, libCacheSet, libCacheDrop
 import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complaintTypeLabel, complaintStatusLabel, setComplaintType, openComplaintsScreen, loadClientComplaints } from './features/complaints.js?v=4';
 import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=6';
 import { initClientPrint, openClientPrint } from './features/client-print.js?v=2';
-import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=3';
+import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=4';
 import { initExploreReal } from './features/explore-real.js?v=3';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=3';
 import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=4';

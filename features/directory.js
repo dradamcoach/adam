@@ -100,7 +100,7 @@ export async function openDirectoryRequest() {
   field(ar ? 'المدينة' : 'City', txt('city'));
   field(ar ? 'المنطقة (عربي)' : 'Area (Arabic)', txt('areaAr'));
   field(ar ? 'المنطقة (إنجليزي)' : 'Area (English)', txt('areaEn'));
-  field(ar ? 'الخدمات (افصل بينها بفاصلة أو سطر جديد)' : 'Services (comma or new line)', txt('services', '', true));
+  field(ar ? 'الباقات والخدمات (كل واحدة في سطر، ولإظهار السعر اكتب: جلسة واحدة · 45 دقيقة · 250 ج.م)' : 'Packages and services (one per line; to show a price write: One session · 45 min · EGP 250)', txt('services', '', true));
 
   const checks = function (title, opts, key) {
     const wrap = planEl('div', 'plan-field', title);

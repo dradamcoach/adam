@@ -291,3 +291,26 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 
 /* على الشاشات الضيقة العنوان الكبير تحت كفاية */
 @media (max-width: 380px) { .ax-top .ax-brand { visibility: hidden; } }
+
+/* ---------- صفحة المتخصص (275/276) ---------- */
+#adam-explore .ax-person-hero { margin: 12px 0 0; border-radius: 18px; overflow: hidden; }
+#adam-explore .ax-person-hero img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center top; }
+#adam-explore .ax-h3 { text-align: start; }
+#adam-explore .ax-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+#adam-explore .ax-stat { border: 1px solid #202527; border-radius: 14px; background: #0f1213; padding: 10px 6px; text-align: center; min-width: 0; }
+#adam-explore .ax-stat b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+#adam-explore .ax-stat small { color: #8b9496; font-size: 12px; }
+#adam-explore .ax-h3 { margin: 16px 0 8px; font-size: 16px; }
+#adam-explore .ax-packs { display: grid; gap: 8px; }
+#adam-explore .ax-pack { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #202527; border-radius: 14px; background: #0f1213; padding: 10px 12px; }
+#adam-explore .ax-pack span { min-width: 0; }
+#adam-explore .ax-pack b { display: block; font-size: 15px; }
+#adam-explore .ax-pack small { color: #8b9496; font-size: 12px; }
+#adam-explore .ax-pack em { font-style: normal; font-weight: 800; white-space: nowrap; }
+#adam-explore .ax-sh-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#adam-explore .ax-cta { display: flex; gap: 8px; width: 100%; flex: 1 0 100%; }
+#adam-explore .ax-cta a { display: flex; align-items: center; justify-content: center; text-decoration: none; min-height: 48px; border-radius: 16px; }
+#adam-explore .ax-cta .ax-primary { flex: 2; background: #d9fe4e; color: #0b0d0e; font-weight: 800; }
+#adam-explore .ax-cta a:not(.ax-primary) { flex: 1; }
+/* الشريط السفلي لا يغطي أزرار الصفحة */
+body:has(#client-appbar:not(.hidden)) #adam-explore { bottom: calc(79px + env(safe-area-inset-bottom)); }

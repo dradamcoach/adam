@@ -68,7 +68,7 @@
       d_branches: 'الفروع', d_plans: 'الاشتراكات', d_photos: 'صور المكان', ph_loading: 'جارٍ تحميل الصور…', ph_none: 'لم يُضف المكان صورًا بعد.',
       br_soon: 'يفتح قريبًا', br_map: 'الموقع على الخريطة', br_hours: 'المواعيد', br_count1: 'فرع واحد', br_count2: 'فرعان', br_countN: 'فروع', br_countM: 'فرعًا',
       cur: 'جنيه', plans_from: 'اشتراكات تبدأ من', m1: 'شهر واحد', m2: 'شهران', mN: 'أشهر', mM: 'شهرًا', all_branches: 'كل الفروع',
-      d_about: 'نبذة', d_kind: 'النوع', d_place: 'المكان', d_format: 'الطريقة', d_lang: 'اللغات', d_spec: 'التخصصات', d_serv: 'الخدمات', d_trust: 'حالة المراجعة',
+      d_about: 'نبذة', d_kind: 'النوع', d_place: 'المكان', d_format: 'الطريقة', d_lang: 'اللغات', d_spec: 'التخصصات', d_serv: 'الخدمات', d_trust: 'حالة المراجعة', d_packs: 'الباقات', book_now: 'احجز ميعادًا', send_msg: 'راسل', book_msg: 'مرحبًا، وجدتك على ADAM وأريد حجز ميعاد.',
       d_sample: 'قائمة تجريبية — الاسم والبيانات مُختلقة لتجربة الشاشة.',
       copy: 'انسخ الرابط', copied: 'نُسخ الرابط', copy_fail: 'تعذّر نسخ الرابط — انسخه من هنا:',
       toast_max: 'يمكنك المقارنة بين 3 فقط — احذف واحدًا أولًا', toast_fav_on: 'حُفظ في المفضلة', toast_fav_off: 'حُذف من المفضلة',
@@ -113,7 +113,7 @@
       d_branches: 'Branches', d_plans: 'Memberships', d_photos: 'Photos of the place', ph_loading: 'Loading photos…', ph_none: 'No photos added yet.',
       br_soon: 'Opening soon', br_map: 'Location on the map', br_hours: 'Hours', br_count1: '1 branch', br_count2: '2 branches', br_countN: 'branches', br_countM: 'branches',
       cur: 'EGP', plans_from: 'Memberships from', m1: '1 month', m2: '2 months', mN: 'months', mM: 'months', all_branches: 'All branches',
-      d_about: 'About', d_kind: 'Type', d_place: 'Location', d_format: 'Format', d_lang: 'Languages', d_spec: 'Specialties', d_serv: 'Services', d_trust: 'Review status',
+      d_about: 'About', d_kind: 'Type', d_place: 'Location', d_format: 'Format', d_lang: 'Languages', d_spec: 'Specialties', d_serv: 'Services', d_trust: 'Review status', d_packs: 'Packages', book_now: 'Book a session', send_msg: 'Message', book_msg: 'Hi, I found you on ADAM and would like to book a session.',
       d_sample: 'Sample listing — the name and details are invented to try out the screen.',
       copy: 'Copy link', copied: 'Link copied', copy_fail: 'Could not copy the link — copy it from here:',
       toast_max: 'You can compare up to 3 — remove one first', toast_fav_on: 'Saved to favorites', toast_fav_off: 'Removed from favorites',
@@ -670,13 +670,49 @@
   }
   function row(label, html) { return '<div class="ax-dr"><dt>' + esc(label) + '</dt><dd>' + html + '</dd></div>'; }
   function chipsOf(arr) { return '<span class="ax-tags">' + arr.map(function (s) { return '<span class="ax-badge">' + esc(s) + '</span>'; }).join('') + '</span>'; }
+  /* 275/276: صفحة المتخصص — صورة آدم، حقائق سريعة، الباقات، ثم الحجز والمراسلة */
+  var PERSON_PIC = { coach: 'hero-coach', nutritionist: 'ex-nutri', doctor: 'consent-doctor', ortho: 'consent-doctor', sports_medicine: 'consent-doctor', radiology: 'consent-doctor', obgyn: 'consent-doctor', pharmacist: 'consent-doctor', psychologist: 'spec-psychologist', rehab: 'spec-rehab', physio: 'spec-rehab', massage: 'spec-rehab' };
+  function personPic(it) {
+    var k = it.specs.filter(function (x) { return PERSON_PIC[x]; })[0];
+    return 'assets/c/' + (k ? PERSON_PIC[k] : (it.kind === 'coach' ? 'hero-coach' : 'spec-rehab')) + '.webp';
+  }
+  var PRICE_TAIL = /\s*[·\-—–|:]\s*((?:EGP|LE|L\.E\.)\s*[0-9][0-9,.]*|[0-9٠-٩][0-9٠-٩,.]*\s*(?:ج\.?\s?م\.?|جنيه(?:ًا)?|ج|EGP|LE|L\.E\.))\s*$/i;
+  function packsHtml(it) {
+    if (!it.services.length) return '';
+    return '<h3 class="ax-h3">' + esc(tx('d_packs')) + '</h3><div class="ax-packs">' + it.services.map(function (x) {
+      var full = L(x), m = full.match(PRICE_TAIL), rest = m ? full.slice(0, m.index) : full;
+      var parts = rest.split(/\s*[·|]\s*/), title = parts.shift();
+      return '<div class="ax-pack"><span><b>' + esc(title) + '</b>' + (parts.length ? '<small>' + esc(parts.join(' · ')) + '</small>' : '') + '</span>' + (m ? '<em>' + esc(m[1]) + '</em>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function statHtml(v, label) { return '<div class="ax-stat"><b>' + esc(v) + '</b><small>' + esc(label) + '</small></div>'; }
+  function personCta(it) {
+    var c = it.contact;
+    if (!c) return '';
+    var ph = String(c.phone || '').replace(/[^\d+]/g, ''), wa = String(c.whatsapp || '').replace(/[^\d]/g, '');
+    if (!ph && !wa) return '';
+    var hello = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(tx('book_msg')) : '';
+    var ext = ' target="_blank" rel="noopener"';
+    return '<div class="ax-cta">' +
+      '<a class="ax-btn ax-primary" href="' + esc(wa ? hello : 'tel:' + ph) + '"' + (wa ? ext : '') + '>' + esc(tx('book_now')) + '</a>' +
+      '<a class="ax-btn" href="' + esc(wa ? 'https://wa.me/' + wa : 'sms:' + ph) + '"' + (wa ? ext : '') + '>' + esc(tx('send_msg')) + '</a></div>';
+  }
   function detailHtml(it) {
     var nm = L(it.name), fav = isFav(it.id), inC = cmp.indexOf(it.id) > -1;
+    var person = !it.place && isPerson(it.kind);
+    var cta = person ? personCta(it) : '';
+    var tools =
+        '<button type="button" class="ax-btn ax-toggle" data-fav="' + esc(it.id) + '" aria-pressed="' + fav + '">' + icon('star') + '<span>' + esc(fav ? tx('fav_remove') : tx('fav_add')) + '</span></button>' +
+        '<button type="button" class="ax-btn ax-toggle" data-cmp="' + esc(it.id) + '" aria-pressed="' + inC + '">' + icon('git-compare') + '<span>' + esc(inC ? tx('cmp_remove') : tx('cmp_add')) + '</span></button>' +
+        '<button type="button" class="ax-btn" data-act="copy" data-id="' + esc(it.id) + '">' + icon('link') + '<span>' + esc(tx('copy')) + '</span></button>';
     return '<div class="ax-sh-h">' +
         (sheet.from === 'compare' ? '<button type="button" class="ax-btn ax-quiet" data-act="to-compare">' + icon('arrow-left', 'ax-flip') + esc(tx('cmp_back')) + '</button>' : '<span></span>') +
         '<button type="button" class="ax-ib" data-act="sheet-close" aria-label="' + esc(tx('close')) + '">' + icon('x') + '</button></div>' +
       '<div class="ax-sh-b"><div class="ax-ch" style="--c:' + KIND_HUE[it.kind] + '"><span class="ax-tile">' + icon(KIND_ICON[it.kind]) + '</span><div class="ax-cn"><h2 id="ax-sh-t" class="ax-name ax-lg">' + esc(nm) + '</h2><div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span>' + (D.isSample ? '<span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span>' : '') + '</div></div></div>' +
-      (L(it.headline) && !(it.place && L(it.about)) ? '<p class="ax-hl ax-lg">' + esc(L(it.headline)) + '</p>' : '') +
+      (L(it.headline) && !(it.place && L(it.about)) ? '<p class="ax-hl ax-lg"' + (person ? ' style="text-align:start"' : '') + '>' + esc(L(it.headline)) + '</p>' : '') +
+      (person ? '<div class="ax-person-hero"><img src="' + personPic(it) + '" alt=""></div>' +
+        '<div class="ax-stats">' + statHtml(formatText(it), tx('d_format')) + statHtml(langText(it), tx('d_lang')) + statHtml(placeText(it), tx('d_place')) + '</div>' +
+        packsHtml(it) : '') +
       '<dl class="ax-dl">' +
         (L(it.about) || !it.place ? row(tx('d_about'), esc(L(it.about))) : '') +
         (it.place
@@ -686,19 +722,18 @@
             (it.services.length ? row(tx('d_serv'), servicesHtml(it)) : '') +
             (it.specs.length ? row(tx('d_spec'), chipsOf(specLabels(it))) : '') +
             '<div class="ax-extras" data-x="' + esc(it.id) + '">' + extrasHtml(it) + '</div>'
-          : row(tx('d_place'), esc(placeText(it))) +
+          : (person ? row(tx('d_spec'), chipsOf(specLabels(it))) :
+            row(tx('d_place'), esc(placeText(it))) +
             row(tx('d_format'), esc(formatText(it))) +
             row(tx('d_lang'), esc(langText(it))) +
             row(tx('d_spec'), chipsOf(specLabels(it))) +
-            row(tx('d_serv'), servicesHtml(it))) +
+            row(tx('d_serv'), servicesHtml(it)))) +
         (it.contact ? row(tx('d_contact'), contactHtml(it.contact)) : '') +
         (it.credentials && it.credentials.length ? row(tx('d_creds'), '<ul class="ax-ul">' + it.credentials.map(function (c) { return '<li>' + esc(c.title + (c.issuer ? ' — ' + c.issuer : '') + (c.verified ? ' · ' + tx('d_cred_ok') : '')) + '</li>'; }).join('') + '</ul>') : '') +
         row(tx('d_trust'), trustHtml(it) + '<p class="ax-note">' + esc(it.trust === 'checked' ? tx(isPerson(it.kind) ? 't_explain_checked_p' : 't_explain_checked_o') : tx(isPerson(it.kind) ? 't_explain_reviewed' : 't_explain_reviewed_o')) + '</p>') +
-      '</dl>' + (D.isSample ? '<p class="ax-note ax-smpn">' + icon('info-circle') + esc(tx('d_sample')) + '</p>' : '') + '</div>' +
-      '<div class="ax-sh-f">' +
-        '<button type="button" class="ax-btn ax-toggle" data-fav="' + esc(it.id) + '" aria-pressed="' + fav + '">' + icon('star') + '<span>' + esc(fav ? tx('fav_remove') : tx('fav_add')) + '</span></button>' +
-        '<button type="button" class="ax-btn ax-toggle" data-cmp="' + esc(it.id) + '" aria-pressed="' + inC + '">' + icon('git-compare') + '<span>' + esc(inC ? tx('cmp_remove') : tx('cmp_add')) + '</span></button>' +
-        '<button type="button" class="ax-btn" data-act="copy" data-id="' + esc(it.id) + '">' + icon('link') + '<span>' + esc(tx('copy')) + '</span></button>' +
+      '</dl>' + (D.isSample ? '<p class="ax-note ax-smpn">' + icon('info-circle') + esc(tx('d_sample')) + '</p>' : '') +
+        (cta ? '<div class="ax-sh-tools">' + tools + '</div>' : '') + '</div>' +
+      '<div class="ax-sh-f">' + (cta || tools) +
       '</div><div class="ax-copyfb" id="ax-copyfb" hidden></div>';
   }
   var diffOnly = false;
