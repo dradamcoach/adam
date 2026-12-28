@@ -17,6 +17,7 @@
  * في قواعد Firestore (المسودة: company-dashboard-plan.md). قبل نشرها تظهر رسالة «لم تُفعَّل بعد».
  * التصميم يعيد استخدام تنسيق شاشة اختيار نوع الحساب (account-type.css).
  */
+import { loadClub, clubStats, salesHtml, mountClub } from './features/company-club.js?v=1';
 import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
@@ -30,7 +31,7 @@ const TX = {
     ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
     ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
     bv_title_gym: 'فروع الجيم', bv_title_club: 'فروع النادي', bv_title_store: 'فروع المتجر', bv_count: '{n} فروع', bv_count_1: 'فرع واحد', bv_count_2: 'فرعان', bv_main: 'الفرع الرئيسي', bv_hero: 'فرع {n}', bv_add: '+ أضف فرعًا', bv_back: 'رجوع', bv_none_hint: 'أضف أول فرع ليظهر مكانك للعملاء.',
-    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_sub: 'اشتراكك في ADAM', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
+    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_classes: 'الكلاسات', d_members: 'الأعضاء', d_orders: 'الطلبات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_sub: 'اشتراكك في ADAM', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
     ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
     sub: 'أضف منتجاتك أو اشتراكاتك لتظهر للعملاء في متجر ADAM، ويُكمل العميل الشراء من متجرك.',
@@ -77,7 +78,7 @@ const TX = {
     ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
     ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
     bv_title_gym: 'Gym branches', bv_title_club: 'Club branches', bv_title_store: 'Store branches', bv_count: '{n} branches', bv_count_1: '1 branch', bv_count_2: '2 branches', bv_main: 'Main branch', bv_hero: '{n} branch', bv_add: '+ Add a branch', bv_back: 'Back', bv_none_hint: 'Add your first branch so customers can find you.',
-    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_sub: 'Your ADAM plan', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
+    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_classes: 'Classes', d_members: 'Members', d_orders: 'Orders', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_sub: 'Your ADAM plan', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
     ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
     sub: 'Add your products or memberships so clients see them in the ADAM store and buy from your own store.',
@@ -142,7 +143,7 @@ export function safeHttps(u) {
   try { return new URL(s).protocol === 'https:' ? s : ''; } catch (e) { return ''; }
 }
 
-const st = { company: null, products: [], branches: [], photos: [], plans: [], services: [], form: {}, msg: '', linkMsg: '', secMsg: {}, busy: false, confirmDel: '', min: false, nutOpen: '', notActive: false };
+const st = { company: null, products: [], branches: [], photos: [], plans: [], services: [], form: {}, msg: '', linkMsg: '', secMsg: {}, busy: false, confirmDel: '', club: { classes: [], members: [], orders: [] }, min: false, nutOpen: '', notActive: false };
 const KIND_ICON = { gym: 'training', club: 'trophy', store: 'store', unknown: 'store' };
 const PLACE_COLLS = ['companyBranches', 'companyPhotos', 'companyPlans', 'companyServices'];
 const MAX_PHOTOS = 8;
@@ -270,17 +271,16 @@ function overviewSection(c) {
 function dashSection(c, dk) {
   const store = dk === 'store';
   const shown = function (list) { return list.filter(function (p) { return p.active !== false; }).length; };
-  const nums = store
-    ? [[shown(st.products), 'ov_n_products'], [st.branches.length, 'ov_n_branches'], [st.services.length, 'ov_n_services']]
-    : [[shown(st.plans), 'ov_n_plans'], [st.branches.length, 'ov_n_branches'], [st.services.length, 'ov_n_services']];
+  const nums = clubStats(st.club, store, shown(st.products), lang());
   const tiles = store
-    ? [['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
-    : [['plans', 'gym-plans', 'd_plans'], ['branches', 'place-gym-f', 'd_branches'], ['services', 'gym-classes', 'd_services'], ['photos', 'gym-coaches', 'd_photos'], ['info', 'gym-members', 'd_info']];
+    ? [['orders', 'comp-store', 'd_orders'], ['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
+    : [['classes', 'gym-classes', 'd_classes'], ['members', 'gym-members', 'd_members'], ['plans', 'gym-plans', 'd_plans'], ['branches', 'gym-branches', 'd_branches'], ['photos', 'gym-coaches', 'd_photos'], ['services', 'place-gym-f', 'd_services'], ['info', 'comp-gym', 'd_info']];
   tiles.push(['sub', 'cosub-1', 'd_sub']);
   const br = st.branches[0] && st.branches[0].name;
   return '<div class="cs-dash"><h1 class="cs-dash-title" id="cs-title">' + esc(T('k_' + dk)) + '</h1>' +
     '<p class="cs-dash-sub">' + esc([c.name, br].filter(Boolean).join(' · ')) + '</p>' +
-    '<div class="cs-dash-stats">' + nums.map(function (n) { return '<div><b>' + esc(n[0]) + '</b><span>' + esc(T(n[1])) + '</span></div>'; }).join('') + '</div>' +
+    '<div class="cs-dash-stats">' + nums.map(function (n) { return '<div><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div>' +
+    (store ? salesHtml(st.club, lang()) : '') +
     '<h2 class="cs-dash-h">' + esc(T('d_manage')) + '</h2><div class="cs-dash-tiles">' + tiles.map(function (x) {
       return '<button type="button"' + (x[0] === 'sub' ? ' class="cs-price"' : '') + ' data-cs-act="ovgo" data-to="' + x[0] + '"' + (x[3] ? ' data-cat="' + x[3] + '"' : '') + '><img src="assets/c/' + x[1] + '.webp" alt="" aria-hidden="true"><span>' + esc(T(x[2])) + '</span></button>';
     }).join('') + '</div></div>';
@@ -447,6 +447,13 @@ function render() {
       get: async function (coll, id) { const s = await getDoc(doc(db(), coll, id)); return s.exists() ? s.data() : null; },
       set: function (coll, id, data) { return setDoc(doc(db(), coll, id), data); }
     });
+    return;
+  }
+  if (st.view === 'classes' || st.view === 'members' || st.view === 'orders') {
+    const box = root.querySelector('#cs-club');
+    if (box && box.dataset.view === st.view && box.dataset.lang === lang()) return;
+    root.innerHTML = '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="at-body coc-body" id="cs-club"></div></div>';
+    mountClub(root.querySelector('#cs-club'), st.view, { db: db(), email: me, lang: lang(), name: (st.company && st.company.name) || '', club: st.club });
     return;
   }
   if (st.view === 'branches') {
@@ -770,7 +777,8 @@ async function onClick(e) {
   if (a === 'ovgo' && b.getAttribute('data-cat')) { readForm(); st.form.cat = b.getAttribute('data-cat'); const s = root && root.querySelector('#cs-cat'); if (s) s.value = st.form.cat; }
   if (a === 'ovgo' && b.getAttribute('data-to') === 'sub') { readForm(); st.view = 'sub'; render(); root.scrollTop = 0; return; }
   if (a === 'ovgo' && b.getAttribute('data-to') === 'branches') { readForm(); st.view = 'branches'; st.brForm = false; st.secMsg = {}; render(); root.scrollTop = 0; return; }
-  if (a === 'brback') { readForm(); st.view = ''; render(); return; }
+  if (a === 'brback') { readForm(); st.view = ''; render(); root.scrollTop = 0; return; }
+  if (a === 'ovgo' && ['classes', 'members', 'orders'].indexOf(b.getAttribute('data-to')) !== -1) { readForm(); st.view = b.getAttribute('data-to'); st.secMsg = {}; render(); root.scrollTop = 0; return; }
   if (a === 'brform') { st.brForm = true; st.secMsg = {}; render(); const f = root.querySelector('#cs-b_name'); if (f) f.focus(); return; }
   if (a === 'bropen') { readForm(); st.brOpen = st.brOpen === id ? '' : id; render(); return; }
   if (a === 'ovgo') { const sec = root && root.querySelector('#cs-sec-' + b.getAttribute('data-to')); if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); const f = sec.querySelector('input, textarea, select'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) { /* اختياري */ } }, 350); } return; }
@@ -859,7 +867,7 @@ function closeAll() {
 
 async function check(user) {
   me = '';
-  st.company = null; st.products = []; st.branches = []; st.photos = []; st.plans = []; st.services = []; st.form = {}; st.msg = ''; st.linkMsg = ''; st.secMsg = {}; st.confirmDel = ''; st.notActive = false;
+  st.company = null; st.view = ''; st.club = { classes: [], members: [], orders: [] }; st.products = []; st.branches = []; st.photos = []; st.plans = []; st.services = []; st.form = {}; st.msg = ''; st.linkMsg = ''; st.secMsg = {}; st.confirmDel = ''; st.notActive = false;
   closeAll();
   otherRole = false;
   if (!user || !user.email) return;
@@ -869,7 +877,7 @@ async function check(user) {
     if (!snap.exists() || snap.data().active !== true) return;
     me = email;
     st.company = snap.data();
-    await Promise.all([loadProducts(), loadPlace()]);
+    await Promise.all([loadProducts(), loadPlace(), loadClub(db(), me).then(function (c) { st.club = c; })]);
     /* الحساب ده ممكن يكون عنده متجر ومعه حساب عميل أو متخصص في نفس الوقت
        (زي dr.enany@yahoo.com: عميل ببرنامج، وعنده متجر تجربة معتمد).
        اللوحة كانت بتفتح فوق التطبيق على طول ومفيش مخرج واضح. دلوقتي:
