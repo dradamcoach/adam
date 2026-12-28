@@ -288,3 +288,6 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 .ax-qty b { min-width: 1.5em; text-align: center; }
 .ax-order { display: grid; gap: 8px; margin-top: 8px; }
 .ax-order input { min-height: 44px; border: 1px solid var(--ax-line, #202527); border-radius: 12px; background: transparent; color: inherit; font: inherit; padding: 0 12px; }
+
+/* على الشاشات الضيقة العنوان الكبير تحت كفاية */
+@media (max-width: 380px) { .ax-top .ax-brand { visibility: hidden; } }

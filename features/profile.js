@@ -275,7 +275,10 @@ async function profileSummary(data) {
     box.appendChild(b);
   };
   const settings = document.getElementById('client-account-open');
-  if (settings && !settings.classList.contains('hidden')) row(t('cp_settings'), t('cp_settings_sub'), 'assets/c/pts-r-coach.webp', 'client-account-open');
+  if (settings && !settings.classList.contains('hidden')) {
+    row(t('cp_settings'), t('cp_settings_sub'), 'assets/c/pts-r-coach.webp', 'client-account-open');
+    settings.classList.add('cp-dup'); /* الصف اللي فوق بيفتح نفس الشاشة */
+  }
   row(t('logout'), '', 'assets/c/ex-coach.webp', 'logout-btn');
   box.appendChild(make('h3', 'cp-h', t('cp_edit')));
 }

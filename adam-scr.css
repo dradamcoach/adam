@@ -900,3 +900,4 @@ body > #focus-mini.fx-circle.hidden { display: none; }
 .du-approved { color: #d9fe4e; }
 .du-rejected { color: #ff6b6b; }
 .du-list span, .du-row span { min-width: 0; overflow-wrap: anywhere; }
+#client-profile-screen .cp-dup { display: none !important; }
