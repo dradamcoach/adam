@@ -3362,52 +3362,64 @@ function renderSquadTests(pane) {
   if (!squadTestId || !tests.some(function (x) { return x.id === squadTestId; })) squadTestId = tests[0] ? tests[0].id : '';
   const cur = tests.filter(function (x) { return x.id === squadTestId; })[0];
 
-  const head = document.createElement('div');
-  head.className = 'sq-comp';
-  const h = document.createElement('h3');
-  h.textContent = sqL('اختبارات الفريق', 'Squad tests');
-  head.appendChild(h);
+  /* 283 على التصميم: العنوان، شرائح الاختبارات، صورة، ثم الترتيب */
+  const make = function (tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const pic = function (x) {
+    const n = (pv(x.name) + ' ' + x.id).toLowerCase();
+    return 'assets/c/' + (/beep|بيب|30|sprint|سرعة|عدو/.test(n) ? 'run-beep' : /jump|قفز|وثب|cmj/.test(n) ? 'bio-jump' : /agil|رشاق|shuttle/.test(n) ? 'lib-c-agility' : 'lib-p-running') + '.webp';
+  };
+  const head = make('div', 'tt-head');
+  const rows = cur ? sqTestBoard(cur) : [];
+  head.appendChild(make('h3', 'tt-title', sqL('اختبارات الفريق', 'Squad tests')));
   if (!tests.length) {
-    const p = document.createElement('p'); p.className = 'hint-text';
-    p.textContent = canEdit ? sqL('لا توجد اختبارات بعد. أضف اختبارًا جاهزًا أو أنشئ اختبارًا بمقياسك.', 'No tests yet. Add a ready-made test or build your own ruler.') : sqL('لا توجد اختبارات بعد.', 'No tests yet.');
-    head.appendChild(p);
+    head.appendChild(make('p', 'hint-text', canEdit ? sqL('لا توجد اختبارات بعد. أضف اختبارًا جاهزًا أو أنشئ اختبارًا بمقياسك.', 'No tests yet. Add a ready-made test or build your own ruler.') : sqL('لا توجد اختبارات بعد.', 'No tests yet.')));
   } else {
-    const sel = document.createElement('select');
-    tests.forEach(function (x) { const o = document.createElement('option'); o.value = x.id; o.textContent = sqTestName(x) + ' (' + x.unit + ')'; sel.appendChild(o); });
-    sel.value = squadTestId;
-    sel.addEventListener('change', function () { squadTestId = sel.value; renderSquad(); });
-    head.appendChild(sel);
+    head.appendChild(make('p', 'tt-sub', sqTestName(cur) + sqL(' · آخر قياس', ' · latest')));
+    const chips = make('div', 'tt-chips');
+    tests.forEach(function (x) {
+      const c = make('button', 'tt-chip' + (x.id === squadTestId ? ' on' : ''), sqTestName(x));
+      c.type = 'button';
+      c.setAttribute('aria-pressed', String(x.id === squadTestId));
+      c.addEventListener('click', function () { squadTestId = x.id; renderSquad(); });
+      chips.appendChild(c);
+    });
+    head.appendChild(chips);
+    const hero = make('div', 'tt-hero');
+    const img = make('img'); img.src = pic(cur); img.alt = '';
+    hero.appendChild(img);
+    head.appendChild(hero);
   }
   pane.appendChild(head);
 
   /* النتايج والترتيب (الكل يشوف — تحدّي) */
   if (cur) {
-    const board = document.createElement('div');
-    board.className = 'sq-comp';
-    const bh = document.createElement('h3');
-    bh.textContent = sqL('ترتيب ', 'Ranking · ') + sqTestName(cur);
-    board.appendChild(bh);
-    const rl = document.createElement('p'); rl.className = 'hint-text';
-    rl.textContent = sqL('المسطرة: من ', 'Ruler: from ') + cur.min + sqL(' إلى ', ' to ') + cur.max + ' ' + cur.unit + ' — ' + (cur.better === 'low' ? sqL('الأقل أحسن', 'lower is better') : sqL('الأعلى أحسن', 'higher is better'));
-    board.appendChild(rl);
-    const rows = sqTestBoard(cur);
-    if (!rows.length) { const p = document.createElement('p'); p.className = 'hint-text'; p.textContent = sqL('لا توجد نتائج بعد.', 'No results yet.'); board.appendChild(p); }
+    const board = make('div', 'tt-list');
+    if (!rows.length) board.appendChild(make('p', 'hint-text', sqL('لا توجد نتائج بعد.', 'No results yet.')));
     rows.forEach(function (r) {
-      const row = document.createElement('div');
-      row.className = 'sq-test-row' + (r.email === sqMe() ? ' me' : '');
-      const top = document.createElement('div'); top.className = 'sq-comp-top';
-      const rk = document.createElement('span'); rk.className = 'sq-rank'; rk.textContent = r.rank === 1 ? '🥇' : (r.rank === 2 ? '🥈' : (r.rank === 3 ? '🥉' : String(r.rank)));
-      const nm = document.createElement('strong'); nm.textContent = nameOf(r.email);
-      const val = document.createElement('span'); val.className = 'sq-comp-val'; val.textContent = r.best + ' ' + cur.unit;
-      top.append(rk, nm, val);
+      const row = make('div', 'tt-row' + (r.rank === 1 ? ' first' : '') + (r.email === sqMe() ? ' me' : ''));
+      const face = make('img'); face.src = pic(cur); face.alt = '';
+      const txt = make('span');
+      let move = sqL('أول قياس', 'first result');
+      if (r.delta !== null) move = r.delta === 0 ? sqL('ثابت', 'steady') : (sqTestBetter(cur, r.last, r.prev) ? sqL('تحسّن ', 'improved ') : sqL('تراجع ', 'down ')) + Math.abs(r.delta) + ' ' + cur.unit;
       const lvl = sqTestLevel(cur, r.best);
-      const sub = document.createElement('small');
-      sub.textContent = lvl[lang] + sqL(' · آخر نتيجة ', ' · last ') + r.last + (r.delta !== null ? ' (' + (r.delta > 0 ? '+' : '') + r.delta + ')' : '') + ' · ' + r.n + sqL(' محاولة', ' attempts');
-      sub.style.color = lvl.color;
-      row.append(top, sub, sqRulerEl(cur, r.best));
+      const small = make('small', '', move);
+      const tag = make('i', '', ' · ' + lvl[lang]); tag.style.color = lvl.color;
+      small.appendChild(tag);
+      txt.append(make('b', '', r.rank + ' · ' + nameOf(r.email)), small);
+      row.append(face, txt, make('em', '', r.best + ' ' + cur.unit));
       board.appendChild(row);
     });
     pane.appendChild(board);
+  }
+
+  if (cur && canEdit) {
+    const go = make('button', 'tt-go', sqL('سجّل اختبارًا', 'Record a test'));
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      const rec = document.getElementById('tt-record');
+      if (rec) rec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    pane.appendChild(go);
   }
 
   if (!canEdit) return;
@@ -3416,6 +3428,7 @@ function renderSquadTests(pane) {
   if (cur) {
     const rec = document.createElement('div');
     rec.className = 'sq-comp';
+    rec.id = 'tt-record';
     const rh = document.createElement('h3'); rh.textContent = sqL('سجّل نتايج ', 'Record results · ') + sqTestName(cur); rec.appendChild(rh);
     const dl = document.createElement('label'); dl.className = 'plan-field'; dl.textContent = sqL('تاريخ الاختبار', 'Test date');
     const di = document.createElement('input'); di.type = 'date'; di.max = todayStamp; di.value = squadTestDate || todayStamp;
