@@ -21,6 +21,8 @@ import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fire
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
+import { renderCompanySubscription } from './features/company-sub.js?v=1';
+
 export const COMPANY_PRODUCT_CATEGORIES = ['supplements', 'equipment', 'clothing', 'membership', 'other'];
 
 const TX = {
@@ -28,7 +30,7 @@ const TX = {
     ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
     ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
     bv_title_gym: 'فروع الجيم', bv_title_club: 'فروع النادي', bv_title_store: 'فروع المتجر', bv_count: '{n} فروع', bv_count_1: 'فرع واحد', bv_count_2: 'فرعان', bv_main: 'الفرع الرئيسي', bv_hero: 'فرع {n}', bv_add: '+ أضف فرعًا', bv_back: 'رجوع', bv_none_hint: 'أضف أول فرع ليظهر مكانك للعملاء.',
-    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
+    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_sub: 'اشتراكك في ADAM', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
     ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
     sub: 'أضف منتجاتك أو اشتراكاتك لتظهر للعملاء في متجر ADAM، ويُكمل العميل الشراء من متجرك.',
@@ -75,7 +77,7 @@ const TX = {
     ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
     ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
     bv_title_gym: 'Gym branches', bv_title_club: 'Club branches', bv_title_store: 'Store branches', bv_count: '{n} branches', bv_count_1: '1 branch', bv_count_2: '2 branches', bv_main: 'Main branch', bv_hero: '{n} branch', bv_add: '+ Add a branch', bv_back: 'Back', bv_none_hint: 'Add your first branch so customers can find you.',
-    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
+    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_sub: 'Your ADAM plan', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
     ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
     sub: 'Add your products or memberships so clients see them in the ADAM store and buy from your own store.',
@@ -274,12 +276,13 @@ function dashSection(c, dk) {
   const tiles = store
     ? [['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
     : [['plans', 'gym-plans', 'd_plans'], ['branches', 'gym-branches', 'd_branches'], ['services', 'gym-classes', 'd_services'], ['photos', 'gym-coaches', 'd_photos'], ['info', 'gym-members', 'd_info']];
+  tiles.push(['sub', 'cosub-1', 'd_sub']);
   const br = st.branches[0] && st.branches[0].name;
   return '<div class="cs-dash"><h1 class="cs-dash-title" id="cs-title">' + esc(T('k_' + dk)) + '</h1>' +
     '<p class="cs-dash-sub">' + esc([c.name, br].filter(Boolean).join(' · ')) + '</p>' +
     '<div class="cs-dash-stats">' + nums.map(function (n) { return '<div><b>' + esc(n[0]) + '</b><span>' + esc(T(n[1])) + '</span></div>'; }).join('') + '</div>' +
     '<h2 class="cs-dash-h">' + esc(T('d_manage')) + '</h2><div class="cs-dash-tiles">' + tiles.map(function (x) {
-      return '<button type="button" data-cs-act="ovgo" data-to="' + x[0] + '"' + (x[3] ? ' data-cat="' + x[3] + '"' : '') + '><img src="assets/c/' + x[1] + '.webp" alt="" aria-hidden="true"><span>' + esc(T(x[2])) + '</span></button>';
+      return '<button type="button"' + (x[0] === 'sub' ? ' class="cs-price"' : '') + ' data-cs-act="ovgo" data-to="' + x[0] + '"' + (x[3] ? ' data-cat="' + x[3] + '"' : '') + '><img src="assets/c/' + x[1] + '.webp" alt="" aria-hidden="true"><span>' + esc(T(x[2])) + '</span></button>';
     }).join('') + '</div></div>';
 }
 
@@ -435,6 +438,17 @@ function render() {
   const sections = k === 'store'
     ? [['overview', overviewSection(c)], ['info', infoSection(c)], ['photos', photosSection()], ['products', productsSection(cats)], ['services', servicesSection()], ['link', storeLinkSection()]]
     : [['overview', overviewSection(c)], ['info', infoSection(c)], ['photos', photosSection()], ['plans', plansSection()], ['services', servicesSection()], ['products', productsSection(cats)], ['link', storeLinkSection()]];
+  if (st.view === 'sub') {
+    /* إعادة الرسم من تحميل تاني ماتمسحش خطوة الدفع اللي المستخدم فيها */
+    if (root.querySelector('#cs-sub-box')) return;
+    root.innerHTML = '<div class="at-panel cs-panel" role="dialog" aria-modal="true"><div class="at-body" id="cs-sub-box"></div></div>';
+    renderCompanySubscription(root.querySelector('#cs-sub-box'), {
+      lang: lang(), email: me, company: st.company,
+      get: async function (coll, id) { const s = await getDoc(doc(db(), coll, id)); return s.exists() ? s.data() : null; },
+      set: function (coll, id, data) { return setDoc(doc(db(), coll, id), data); }
+    });
+    return;
+  }
   if (st.view === 'branches') {
     root.innerHTML = '<div class="at-panel cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title"><div class="at-body">' + branchesPage() + '</div></div>';
     return;
@@ -754,6 +768,7 @@ async function onClick(e) {
   const coll = b.getAttribute('data-coll');
   if (a !== 'del' && a !== 'delx') st.confirmDel = '';
   if (a === 'ovgo' && b.getAttribute('data-cat')) { readForm(); st.form.cat = b.getAttribute('data-cat'); const s = root && root.querySelector('#cs-cat'); if (s) s.value = st.form.cat; }
+  if (a === 'ovgo' && b.getAttribute('data-to') === 'sub') { readForm(); st.view = 'sub'; render(); root.scrollTop = 0; return; }
   if (a === 'ovgo' && b.getAttribute('data-to') === 'branches') { readForm(); st.view = 'branches'; st.brForm = false; st.secMsg = {}; render(); root.scrollTop = 0; return; }
   if (a === 'brback') { readForm(); st.view = ''; render(); return; }
   if (a === 'brform') { st.brForm = true; st.secMsg = {}; render(); const f = root.querySelector('#cs-b_name'); if (f) f.focus(); return; }

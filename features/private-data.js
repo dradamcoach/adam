@@ -196,12 +196,20 @@ export function createPrivateData(F, db) {
     touched(F.doc(db, 'providers', email));
   }
 
+  /* دفع شركة: الطلب، ومعاه اشتراكها لو موافقة */
+  async function decideCompanyPayment(email, pendingPayment, companyPatch) {
+    const batch = F.writeBatch(db);
+    if (companyPatch) batch.update(F.doc(db, 'companies', email), companyPatch);
+    batch.set(payRef(email), { pendingPayment: pendingPayment });
+    await batch.commit();
+  }
+
   return {
     loadClasses: loadClasses, roster: roster, migrateClass: migrateClass, migrateClasses: migrateClasses,
     joinClass: joinClass, leaveClass: leaveClass, addMember: addMember, removeMember: removeMember,
     deleteClass: deleteClass, leaveAllClasses: leaveAllClasses,
     submitProviderPayment: submitProviderPayment, loadProviderPayment: loadProviderPayment,
     loadProviderPayments: loadProviderPayments, migrateProviderPayments: migrateProviderPayments,
-    decideProviderPayment: decideProviderPayment
+    decideProviderPayment: decideProviderPayment, decideCompanyPayment: decideCompanyPayment
   };
 }

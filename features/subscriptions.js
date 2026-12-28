@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSubscriptions() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { renderCompanyPlansAdmin } from './company-sub.js?v=1';
 import { doc, deleteField, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -597,6 +598,11 @@ export async function loadAdminPanel() {
 
   await renderAdminPlansList();
   await renderAdminProviderPlansList();
+  await renderCompanyPlansAdmin(document.getElementById('admin-company-plans'), {
+    lang: readLang(),
+    get: async function (coll, id) { const snap = await getDoc(doc(db, coll, id)); return snap.exists() ? snap.data() : null; },
+    set: function (coll, id, data) { return setDoc(doc(db, coll, id), data); }
+  });
   await renderAdminPaymentsList();
 
   fillProductCategorySelect();
@@ -1150,7 +1156,17 @@ async function renderAdminPaymentsList() {
         return data;
       })
       .filter(function (p) { return p.pendingPayment && p.pendingPayment.status === 'submitted'; });
-    pending = pendingClients.concat(pendingProviders);
+    /* طلبات الشركات في نفس مجموعة المتخصصين، والاشتراك نفسه على مستند الشركة */
+    let pendingCompanies = [];
+    const known = {};
+    providersSnapshot.docs.forEach(function (item) { known[item.id] = true; });
+    if (Object.keys(providerPayments).some(function (id) { return !known[id]; })) {
+      const companiesSnapshot = await getDocs(collection(db, 'companies'));
+      pendingCompanies = companiesSnapshot.docs
+        .filter(function (item) { return !known[item.id] && providerPayments[item.id] && providerPayments[item.id].status === 'submitted'; })
+        .map(function (item) { return Object.assign({}, item.data(), { email: item.id, collectionName: 'companies', pendingPayment: providerPayments[item.id] }); });
+    }
+    pending = pendingClients.concat(pendingProviders, pendingCompanies);
   } catch (error) {
     pending = [];
   }
@@ -1283,7 +1299,7 @@ async function renderAdminPaymentsList() {
           return;
         }
         /* التجديد بيكمل من نهاية الاشتراك الحالي لو لسه في المستقبل */
-        const existing = String((account.accessOverride && account.accessOverride.until) || '');
+        const existing = String((account.collectionName === 'companies' ? (account.subscription && account.subscription.until) : (account.accessOverride && account.accessOverride.until)) || '');
         const existingDate = existing ? new Date(existing + 'T00:00:00') : null;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -1304,7 +1320,11 @@ async function renderAdminPaymentsList() {
           subscriptionPlan: payment.planId
         };
         const approved = Object.assign({}, payment, { status: 'approved' });
-        if (account.collectionName === 'providers') {
+        if (account.collectionName === 'companies') {
+          await privateData.decideCompanyPayment(account.email, approved, {
+            subscription: { planId: payment.planId, planName: payment.planName || '', months: months, until: untilStr }
+          });
+        } else if (account.collectionName === 'providers') {
           await privateData.decideProviderPayment(account.email, approved, access);
         } else {
           await updateDoc(doc(db, account.collectionName, account.email), Object.assign({ pendingPayment: approved }, access));
@@ -1325,7 +1345,9 @@ async function renderAdminPaymentsList() {
       rowMessage.textContent = t('saving');
       try {
         const rejected = Object.assign({}, payment, { status: 'rejected' });
-        if (account.collectionName === 'providers') {
+        if (account.collectionName === 'companies') {
+          await privateData.decideCompanyPayment(account.email, rejected, null);
+        } else if (account.collectionName === 'providers') {
           await privateData.decideProviderPayment(account.email, rejected, null);
         } else {
           await setDoc(doc(db, account.collectionName, account.email), { pendingPayment: rejected }, { merge: true });

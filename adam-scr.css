@@ -454,3 +454,33 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #supplements-screen .supp-grid li.supp-tile .supp-jar { width: 100%; }
 #supplements-screen .supp-grid li.supp-card .supp-jar.hero { display: block; width: 240px; max-width: 100%; height: auto; aspect-ratio: 222 / 183; margin: 0 auto 10px; flex: none; }
 #supplements-screen .supp-grid li.supp-bar, #supplements-screen .supp-grid li.supp-tile { border: 0; background: none; box-shadow: none; border-radius: 0; }
+
+/* اشتراك الشركات (308) */
+.cos { display: flex; flex-direction: column; gap: 10px; text-align: start; color: #f3f5f4; }
+.cos .cos-back { align-self: flex-start; width: auto; min-height: 0; margin: 0; padding: 5px 16px; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f3f5f4; box-shadow: none; font-size: 16px; }
+.cos .cos-title { margin: 8px 0 0; word-spacing: normal; letter-spacing: 0; text-align: start; font-size: 25px; font-weight: 800; color: #fff; }
+.cos .cos-sub { margin: 0; color: #8b9496; font-size: 13px; }
+.cos-hero { position: relative; border-radius: 17px; overflow: hidden; background: #06080a; min-height: 178px; }
+.cos-hero img { display: block; width: 100%; height: auto; }
+.cos-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(6,8,10,0) 45%, rgba(6,8,10,.95) 76%); }
+.cos-hero b, .cos-hero span { position: absolute; inset-inline-start: 16px; z-index: 1; color: #fff; }
+.cos-hero b { bottom: 28px; font-size: 22px; font-weight: 800; }
+.cos-hero span { bottom: 10px; font-size: 12.5px; }
+.cos .cos-plan { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 0; margin: 0; padding: 5px 10px; border: 1px solid #202527; border-radius: 15px; line-height: 1.3; background: #0f1213; color: #f3f5f4; box-shadow: none; text-align: start; font-family: inherit; }
+.cos .cos-plan.on { border-color: #d9fe4e; }
+.cos-plan img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; }
+.cos-name { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cos-name b { font-size: 15px; }
+.cos-name small { font-size: 11.5px; color: #8b9496; }
+.cos-name small.cos-offer { color: #d9fe4e; }
+.cos-money { display: flex; flex-direction: column; align-items: flex-end; }
+.cos-money s { font-size: 11.5px; color: #8b9496; }
+.cos-money b { font-size: 15px; }
+.cos-plan.on .cos-money b { color: #d9fe4e; }
+.cos-state { margin: 0; padding: 10px 12px; border: 1px solid #202527; border-radius: 13px; font-size: 13px; font-weight: 700; }
+.cos-state.ok { border-color: #d9fe4e; }
+.cos-state.bad { border-color: #7a3a3a; color: #ff9b9b; }
+.cos .cos-go { width: 100%; margin: 8px 0 0; min-height: 50px; border: 0; border-radius: 15px; background: #d9fe4e; color: #0b0e0f; font-weight: 800; font-size: 15px; box-shadow: none; }
+.cos .cos-go:disabled { opacity: .5; }
+.cos-admin { display: flex; flex-direction: column; gap: 6px; }
+.cos-admin label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
