@@ -70,7 +70,7 @@ import { initComplaints, complaintsScreen, COMPLAINT_STATUSES, cmpType, complain
 import { initTeamRatings, loadTeamView } from './features/team-ratings.js?v=6';
 import { initClientPrint, openClientPrint } from './features/client-print.js?v=1';
 import { initDirectory, openDirectoryRequest, dirHashId, openDirectoryAdmin } from './features/directory.js?v=3';
-import { initExploreReal } from './features/explore-real.js?v=2';
+import { initExploreReal } from './features/explore-real.js?v=3';
 import { initDevices, modalityName, modalityById, renderModalityBox, showRehab } from './features/devices.js?v=2';
 import { initSquadReports, sqLogStatus, renderSquadReports } from './features/squad-reports.js?v=3';
 import { sqWriteLog, SQ_PRIVATE } from './features/squad-private.js?v=1';

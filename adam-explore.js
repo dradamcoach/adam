@@ -64,6 +64,7 @@
       cmp_r_kind: 'النوع', cmp_r_place: 'المكان', cmp_r_format: 'الطريقة', cmp_r_lang: 'اللغات', cmp_r_spec: 'التخصصات', cmp_r_serv: 'الخدمات', cmp_r_trust: 'حالة المراجعة',
       cmp_back: 'رجوع للمقارنة',
       d_contact: 'التواصل', d_creds: 'المستندات', d_cred_ok: 'تمت مراجعته',
+      d_classes: 'الكلاسات', d_products: 'المنتجات', bk_book: 'احجز', bk_cancel: 'إلغاء الحجز', bk_full: 'مكتمل', bk_fail: 'تعذّر الحجز. حاول مرة أخرى.', bk_signin: 'سجّل الدخول لتحجز أو تطلب.', o_phone: 'رقم الموبايل', o_addr: 'عنوان التوصيل', o_send: 'أرسل الطلب', o_note: 'يصل طلبك للمتجر ويتواصل معك لتأكيده.', o_need: 'اختر منتجًا واكتب رقم الموبايل والعنوان.', o_sent: 'وصل طلبك للمتجر.', o_fail: 'تعذّر إرسال الطلب. حاول مرة أخرى.', o_mine: 'طلباتي', st_new: 'طلب جديد', st_preparing: 'قيد التجهيز', st_shipped: 'تم الشحن', st_delivered: 'تم التسليم', st_cancelled: 'ملغي',
       d_branches: 'الفروع', d_plans: 'الاشتراكات', d_photos: 'صور المكان', ph_loading: 'جارٍ تحميل الصور…', ph_none: 'لم يُضف المكان صورًا بعد.',
       br_soon: 'يفتح قريبًا', br_map: 'الموقع على الخريطة', br_hours: 'المواعيد', br_count1: 'فرع واحد', br_count2: 'فرعان', br_countN: 'فروع', br_countM: 'فرعًا',
       cur: 'جنيه', plans_from: 'اشتراكات تبدأ من', m1: 'شهر واحد', m2: 'شهران', mN: 'أشهر', mM: 'شهرًا', all_branches: 'كل الفروع',
@@ -108,6 +109,7 @@
       cmp_r_kind: 'Type', cmp_r_place: 'Location', cmp_r_format: 'Format', cmp_r_lang: 'Languages', cmp_r_spec: 'Specialties', cmp_r_serv: 'Services', cmp_r_trust: 'Review status',
       cmp_back: 'Back to comparison',
       d_contact: 'Contact', d_creds: 'Credentials', d_cred_ok: 'reviewed',
+      d_classes: 'Classes', d_products: 'Products', bk_book: 'Book', bk_cancel: 'Cancel booking', bk_full: 'Full', bk_fail: 'Could not book. Try again.', bk_signin: 'Sign in to book or order.', o_phone: 'Mobile number', o_addr: 'Delivery address', o_send: 'Send order', o_note: 'The store receives your order and contacts you to confirm it.', o_need: 'Pick a product and enter your mobile and address.', o_sent: 'Your order reached the store.', o_fail: 'Could not send the order. Try again.', o_mine: 'My orders', st_new: 'New order', st_preparing: 'Preparing', st_shipped: 'Shipped', st_delivered: 'Delivered', st_cancelled: 'Cancelled',
       d_branches: 'Branches', d_plans: 'Memberships', d_photos: 'Photos of the place', ph_loading: 'Loading photos…', ph_none: 'No photos added yet.',
       br_soon: 'Opening soon', br_map: 'Location on the map', br_hours: 'Hours', br_count1: '1 branch', br_count2: '2 branches', br_countN: 'branches', br_countM: 'branches',
       cur: 'EGP', plans_from: 'Memberships from', m1: '1 month', m2: '2 months', mN: 'months', mM: 'months', all_branches: 'All branches',
@@ -461,6 +463,80 @@
     Promise.resolve(real.photos(it.id)).then(function (arr) { it._photos = Array.isArray(arr) ? arr : []; }, function () { it._photos = []; })
       .then(function () { it._phLoading = false; galleryFill(it); });
   }
+  /* الكلاسات والمنتجات: تُحمّل عند فتح صفحة المكان */
+  var cart = {}, orderForm = { phone: '', addr: '', msg: '' };
+  function whenText(c) {
+    var p = c.day.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]);
+    var h = c.time.split(':').map(Number), t = h.length > 1 ? ((h[0] % 12) || 12) + ':' + String(h[1]).padStart(2, '0') + ' ' + (h[0] >= 12 ? (lang() === 'en' ? 'PM' : 'م') : (lang() === 'en' ? 'AM' : 'ص')) : '';
+    return [new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }).format(d), t, c.coach].filter(Boolean).join(' · ');
+  }
+  function extrasHtml(it) {
+    var x = it._x;
+    if (!x) return '';
+    if (!x.signedIn) return '<p class="ax-note">' + esc(tx('bk_signin')) + '</p>';
+    var h = '';
+    if (x.classes.length) {
+      h += row(tx('d_classes'), '<ul class="ax-ul">' + x.classes.map(function (c) {
+        var full = !c.mine && c.booked >= c.seats;
+        return '<li class="ax-class"><span><strong>' + esc(c.name) + ' · <bdi dir="ltr">' + c.booked + '/' + c.seats + '</bdi></strong><span class="ax-sub">' + esc(whenText(c)) + '</span>' + (c.price > 0 ? '<span class="ax-sub ax-price-li">' + priceHtml(c.price) + '</span>' : '') + '</span>' +
+          '<button type="button" class="ax-btn' + (c.mine ? '' : ' ax-primary') + '" data-bk="' + esc(c.id) + '"' + (full ? ' disabled' : '') + '>' + esc(tx(c.mine ? 'bk_cancel' : full ? 'bk_full' : 'bk_book')) + '</button></li>';
+      }).join('') + '</ul>' + (x.msg ? '<p class="ax-note" aria-live="polite">' + esc(x.msg) + '</p>' : ''));
+    }
+    if (x.products.length) {
+      var any = x.products.some(function (p) { return cart[p.id] > 0; });
+      h += row(tx('d_products'), '<ul class="ax-ul">' + x.products.map(function (p) {
+        var n = cart[p.id] || 0;
+        return '<li class="ax-prod"><span><strong>' + esc(lang() === 'en' && p.nameEn ? p.nameEn : p.name) + '</strong><span class="ax-sub ax-price-li">' + priceHtml(p.price) + '</span></span>' +
+          '<span class="ax-qty"><button type="button" class="ax-ib" data-qty="-1" data-p="' + esc(p.id) + '" aria-label="-"' + (n ? '' : ' disabled') + '>−</button><b>' + n + '</b><button type="button" class="ax-ib" data-qty="1" data-p="' + esc(p.id) + '" aria-label="+">+</button></span></li>';
+      }).join('') + '</ul>' +
+        (any ? '<div class="ax-order"><input id="ax-o-phone" type="tel" dir="ltr" maxlength="20" placeholder="' + esc(tx('o_phone')) + '" value="' + esc(orderForm.phone) + '"><input id="ax-o-addr" type="text" maxlength="200" placeholder="' + esc(tx('o_addr')) + '" value="' + esc(orderForm.addr) + '">' +
+          '<button type="button" class="ax-btn ax-primary" data-act="order">' + esc(tx('o_send')) + '</button><p class="ax-note">' + esc(tx('o_note')) + '</p></div>' : '') +
+        (orderForm.msg ? '<p class="ax-note" aria-live="polite">' + esc(orderForm.msg) + '</p>' : ''));
+    }
+    if (x.orders.length) {
+      h += row(tx('o_mine'), '<ul class="ax-ul">' + x.orders.map(function (o) {
+        return '<li class="ax-myord"><strong>' + esc((o.items || []).map(function (i) { return i.name + ' × ' + i.qty; }).join('، ')) + '</strong><span class="ax-sub">' + esc(tx('st_' + o.status)) + '</span></li>';
+      }).join('') + '</ul>');
+    }
+    return h;
+  }
+  function paintExtras(it) {
+    var el = els.sheet && els.sheet.querySelector('.ax-extras');
+    if (el && el.getAttribute('data-x') === it.id) el.innerHTML = extrasHtml(it);
+  }
+  function loadExtras(it) {
+    var real = window.ADAM_EXPLORE_REAL;
+    if (!real || typeof real.extras !== 'function') return;
+    Promise.resolve(real.extras(it.id)).then(function (x) {
+      if (!x) return;
+      x.msg = it._x && it._x.msg;
+      it._x = x; paintExtras(it);
+    }, function () { /* اختياري */ });
+  }
+  function readOrderForm() {
+    var p = els.sheet && els.sheet.querySelector('#ax-o-phone'), a = els.sheet && els.sheet.querySelector('#ax-o-addr');
+    if (p) orderForm.phone = p.value.trim();
+    if (a) orderForm.addr = a.value.trim();
+  }
+  function toggleBooking(classId) {
+    var it = sheet && byId(sheet.id), real = window.ADAM_EXPLORE_REAL;
+    if (!it || !it._x || it._busy) return;
+    var c = it._x.classes.filter(function (k) { return k.id === classId; })[0];
+    if (!c) return;
+    it._busy = true;
+    Promise.resolve(c.mine ? real.unbook(classId) : real.book(it.id, classId)).then(function () { it._x.msg = ''; }, function () { it._x.msg = tx('bk_fail'); })
+      .then(function () { it._busy = false; loadExtras(it); });
+  }
+  function sendOrder() {
+    var it = sheet && byId(sheet.id), real = window.ADAM_EXPLORE_REAL;
+    if (!it || !it._x || it._busy) return;
+    readOrderForm();
+    var items = it._x.products.filter(function (p) { return cart[p.id] > 0; }).map(function (p) { return { id: p.id, name: p.name, qty: cart[p.id], price: p.price }; });
+    if (!items.length || orderForm.phone.length < 6 || !orderForm.addr) { orderForm.msg = tx('o_need'); paintExtras(it); return; }
+    it._busy = true;
+    Promise.resolve(real.order(it.id, { items: items, phone: orderForm.phone, address: orderForm.addr })).then(function () { cart = {}; orderForm.msg = tx('o_sent'); }, function () { orderForm.msg = tx('o_fail'); })
+      .then(function () { it._busy = false; loadExtras(it); });
+  }
   function formatText(it) {
     var o = it.modes.indexOf('online') > -1, p = it.modes.indexOf('inperson') > -1;
     return o && p ? tx('m_both') : (o ? tx('m_online') : tx('m_inperson'));
@@ -608,7 +684,8 @@
             row(tx('d_photos'), '<div class="ax-gal" data-gal="' + esc(it.id) + '"><p class="ax-note">' + esc(tx('ph_loading')) + '</p></div>') +
             (it.plans && it.plans.length ? '<div class="ax-price-li">' + row(tx('d_plans'), plansHtml(it)) + '</div>' : '') +
             (it.services.length ? row(tx('d_serv'), servicesHtml(it)) : '') +
-            (it.specs.length ? row(tx('d_spec'), chipsOf(specLabels(it))) : '')
+            (it.specs.length ? row(tx('d_spec'), chipsOf(specLabels(it))) : '') +
+            '<div class="ax-extras" data-x="' + esc(it.id) + '">' + extrasHtml(it) + '</div>'
           : row(tx('d_place'), esc(placeText(it))) +
             row(tx('d_format'), esc(formatText(it))) +
             row(tx('d_lang'), esc(langText(it))) +
@@ -659,12 +736,13 @@
       var it = byId(sheet.id);
       if (!it) { closeSheet(); return; }
       els.sheet.className = 'ax-sheet'; els.sheet.innerHTML = detailHtml(it);
-      if (it.place) loadGallery(it);
+      if (it.place) { loadGallery(it); loadExtras(it); }
     } else {
       els.sheet.className = 'ax-sheet ax-wide'; els.sheet.innerHTML = compareHtml();
     }
   }
   function openSheet(s) {
+    if (!sheet || sheet.id !== s.id) { cart = {}; orderForm.msg = ''; }
     var first = !sheet;
     if (first) sheetFocus = document.activeElement;
     sheet = s; renderSheet(); syncUrl();
@@ -793,8 +871,15 @@
       }
       if ((b = t.closest('[data-open]'))) { openSheet({ type: 'detail', id: b.getAttribute('data-open'), from: null }); return; }
       if ((b = t.closest('[data-open-from-cmp]'))) { openSheet({ type: 'detail', id: b.getAttribute('data-open-from-cmp'), from: 'compare' }); return; }
+      if ((b = t.closest('[data-bk]'))) { toggleBooking(b.getAttribute('data-bk')); return; }
+      if ((b = t.closest('[data-qty]'))) {
+        var pid = b.getAttribute('data-p'), it2 = sheet && byId(sheet.id);
+        if (it2) { readOrderForm(); cart[pid] = Math.max(0, Math.min(20, (cart[pid] || 0) + Number(b.getAttribute('data-qty')))); orderForm.msg = ''; paintExtras(it2); }
+        return;
+      }
       if ((b = t.closest('[data-act]'))) {
         var a = b.getAttribute('data-act');
+        if (a === 'order') { sendOrder(); return; }
         if (a === 'retry') load();
         else if (a === 'clear' || a === 'browse') { resetAll(); }
         else if (a === 'cmp-clear') { cmp = []; refreshMarks(); if (sheet && sheet.type === 'compare') renderSheet(); }

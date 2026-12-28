@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initExploreReal().
  */
-import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, collection, getDocs, query, where, writeBatch, setDoc, increment } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
@@ -33,6 +33,53 @@ export function initExploreReal(deps) {
       });
       return list;
     },
+    /* كلاسات المكان ومنتجاته وحجوزاتي وطلباتي — تحتاج تسجيل دخول */
+    extras: async function (id) {
+      const em = companyExploreKeys[id];
+      if (!em) return null;
+      const me = myEmail();
+      if (!me) return { signedIn: false, classes: [], products: [], orders: [] };
+      const read = async function (q) { try { const s = await getDocs(q); return s.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); } catch (e) { return []; } };
+      const got = await Promise.all([
+        read(query(collection(db, 'companyClasses'), where('companyEmail', '==', em))),
+        read(query(collection(db, 'companyProducts'), where('companyEmail', '==', em))),
+        read(query(collection(db, 'classBookings'), where('email', '==', me))),
+        read(query(collection(db, 'companyOrders'), where('clientEmail', '==', me)))
+      ]);
+      const today = dayKey();
+      const mine = {};
+      got[2].forEach(function (b) { mine[b.classId] = true; });
+      return {
+        signedIn: true,
+        classes: got[0].filter(function (c) { return c.day >= today; }).sort(function (a, b) { return (a.day + a.time).localeCompare(b.day + b.time); })
+          .map(function (c) { return { id: c.id, name: String(c.name || ''), coach: String(c.coach || ''), day: c.day, time: String(c.time || ''), seats: Number(c.seats) || 0, booked: Number(c.booked) || 0, price: Number(c.price) || 0, mine: !!mine[c.id] }; }),
+        products: got[1].filter(function (p) { return p.active !== false; }).map(function (p) { return { id: p.id, name: String(p.nameAr || p.nameEn || ''), nameEn: String(p.nameEn || ''), price: Number(p.price) || 0 }; }),
+        orders: got[3].filter(function (o) { return o.companyEmail === em; }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); }).slice(0, 5)
+      };
+    },
+    /* الحجز وعدد المقاعد في عملية واحدة (القواعد بترفض أي واحدة لوحدها) */
+    book: async function (id, classId) {
+      const em = companyExploreKeys[id], me = myEmail();
+      const w = writeBatch(db);
+      w.set(doc(db, 'classBookings', classId + '__' + me), { classId: classId, companyEmail: em, email: me, name: await myName(), createdAt: new Date().toISOString() });
+      w.update(doc(db, 'companyClasses', classId), { booked: increment(1) });
+      await w.commit();
+    },
+    unbook: async function (classId) {
+      const w = writeBatch(db);
+      w.delete(doc(db, 'classBookings', classId + '__' + myEmail()));
+      w.update(doc(db, 'companyClasses', classId), { booked: increment(-1) });
+      await w.commit();
+    },
+    order: async function (id, o) {
+      const em = companyExploreKeys[id], me = myEmail();
+      const items = o.items.slice(0, 20);
+      const total = items.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+      await setDoc(doc(db, 'companyOrders', 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)), {
+        companyEmail: em, clientEmail: me, clientName: await myName(), phone: String(o.phone).slice(0, 20), address: String(o.address).slice(0, 200),
+        items: items, total: total, status: 'new', createdAt: new Date().toISOString()
+      });
+    },
     /* صور المكان تُحمَّل عند فتح صفحته فقط لأنها محفوظة داخل قاعدة البيانات وحجمها كبير */
     photos: async function (id) {
       const em = companyExploreKeys[id];
@@ -48,6 +95,14 @@ export function initExploreReal(deps) {
     }
   };
 }
+
+function myEmail() { return String((auth && auth.currentUser && auth.currentUser.email) || '').toLowerCase(); }
+async function myName() {
+  let n = String((auth.currentUser && auth.currentUser.displayName) || '');
+  if (!n) { try { const s = await getDoc(doc(db, 'clients', myEmail())); if (s.exists()) n = String(s.data().name || ''); } catch (e) { /* بدون اسم */ } }
+  return (n || myEmail().split('@')[0]).slice(0, 60);
+}
+function dayKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
 /* ============================================================
    "استكشف" بالدليل الحقيقي: بيقرأ directory (المنشور بس) من غير ما يحتاج تسجيل دخول.
