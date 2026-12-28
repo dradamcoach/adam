@@ -1180,6 +1180,7 @@ runAuthAccount2();
 logoutButton.addEventListener('click', function () {
   // لو كان بيعدّل بروفايله وخرج، الوضع ما يفضلش متعلّق لحد بعده
   onboardingEditMode = false;
+  clearNativeWidget();
   stopNotifListener();
   brandCall('reset');
   closeSessionOverlays();
@@ -1252,6 +1253,7 @@ delAccountButton.addEventListener('click', function () {
         return;
       }
       onboardingEditMode = false;
+      clearNativeWidget();
       stopNotifListener();
       brandCall('reset');
       try { await signOut(auth); } catch (e) { /* خلاص اتمسح */ }
@@ -8476,6 +8478,40 @@ async function engInit(email) {
   engRefresh();
 }
 
+/* ويدجت الشاشة الرئيسية في تطبيق أندرويد: نرسل ملخص اليوم فقط (التمرين والماء والسلسلة).
+   لا وزن ولا إصابات ولا بيانات طبية، لأن أي شخص يرى شاشة الهاتف يراه. خارج التطبيق لا يحدث شيء. */
+let nativeWidgetLast = '';
+function pushNativeWidget(s) {
+  const w = window.AdamNativeWidget;
+  if (!w || typeof w.set !== 'function') return;
+  try {
+    const day = (clientWeek && clientWeek[sessionDay]) || null;
+    const rest = !!(day && day.rest);
+    const hasWork = !!(day && !rest && dayCount(day) > 0);
+    let title = day ? String(tr(day.title) || '') : '';
+    if (!title && hasWork) title = t('today_workout');
+    const log = isLoggingDay() ? logDay() : null;
+    const data = {
+      lang: lang === 'en' ? 'en' : 'ar',
+      date: dateStamp(new Date()),
+      workout: hasWork ? title.slice(0, 60) : '',
+      workoutDone: hasWork && wholeDayDone(day),
+      rest: rest,
+      water: log ? Math.max(0, Number(log.water) || 0) : 0,
+      waterGoal: waterGoal(),
+      streak: (s && s.streak) || 0
+    };
+    const key = JSON.stringify(data);
+    if (key === nativeWidgetLast) return;
+    nativeWidgetLast = key;
+    w.set(data);
+  } catch (e) { /* الويدجت اختياري */ }
+}
+function clearNativeWidget() {
+  nativeWidgetLast = '';
+  try { if (window.AdamNativeWidget && typeof window.AdamNativeWidget.set === 'function') window.AdamNativeWidget.set(null); } catch (e) { /* اختياري */ }
+}
+
 function engSetWear(sessions) {
   engWearDays = {};
   (sessions || []).forEach(function (w) {
@@ -8497,6 +8533,7 @@ function engRefresh() {
   const s = engCompute();
   const prev = engStats;
   engStats = s;
+  pushNativeWidget(s);
   const seen = Object.assign({ level: 0, star: '', chest: '' }, (engDoc && engDoc.seen) || {});
 
   if (engFirstRun) {
