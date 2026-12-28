@@ -131,6 +131,16 @@ export async function fillClientFile(email, name) {
     view.appendChild(row);
   }
 
+  /* استمارة الأمان الطبي (ADAM+، شاشة 261) */
+  const parq = parts[2].plus && parts[2].plus.parq;
+  if (parq && Array.isArray(parq.a)) {
+    const en = document.documentElement.lang === 'en';
+    const Q = en ? ['Heart problem', 'Chest pain on exertion', 'Fainted in the last 12 months', 'Blood pressure or diabetes medicine'] : ['مشكلة في القلب', 'ألم في الصدر مع المجهود', 'إغماء في آخر 12 شهرًا', 'دواء للضغط أو السكر'];
+    const yes = parq.a.map(function (v, i) { return v === 1 ? Q[i] : ''; }).filter(Boolean);
+    const line = el('p', 'cf-sub cf-parq' + (yes.length ? ' warn' : ''), (en ? 'Medical safety form: ' : 'استمارة الأمان الطبي: ') + (yes.length ? yes.join(en ? ', ' : '، ') + (en ? '. Needs a doctor’s approval.' : '. يلزم موافقة الطبيب.') : (en ? 'no warnings.' : 'لا توجد تحذيرات.')) + (parq.at ? ' (' + parq.at + ')' : ''));
+    view.appendChild(line);
+  }
+
   const chips = el('div', 'store-pchips cf-chips');
   const shown = function (id) { const b = document.getElementById(id); return b && !b.classList.contains('hidden'); };
   [['tab-training', t('cf_train'), function () { build('tab-training'); }],

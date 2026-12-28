@@ -23,6 +23,7 @@ import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
 import { createTests } from './adam-plus-tests.js';
 import { createTools } from './adam-plus-tools.js?v=office1';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
+import { createDcViews } from './features/dc-views.js?v=1';
 import { OFFICE_MOVES, OFFICE_ROUTINES, OFFICE_IDS } from './features/office.js?v=1';
 import { TEAM_DRILLS } from './features/team-drills.js?v=1';
 const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA, OFFICE_MOVES);
@@ -102,6 +103,7 @@ const real = {
     try { const A = await import(FB_APP); const U = await import(FB_AUTH); const u = U.getAuth(A.getApp()).currentUser; return u && u.email ? u.email.toLowerCase() : ''; } catch (e) { return ''; }
   },
   async loadPlus(email) { const db = await this.db(); const F = this._F; const s = await F.getDoc(F.doc(db, 'checkins', email)); return (s.exists() && s.data().plus) || null; },
+  async loadProgress(email) { const db = await this.db(); const F = this._F; const s = await F.getDoc(F.doc(db, 'progress', email)); return s.exists() ? s.data() : null; },
   async savePlus(email, plus) { const db = await this.db(); const F = this._F; await F.setDoc(F.doc(db, 'checkins', email), { plus: plus }, { merge: true }); },
   async providers() { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.collection(db, 'providerPublic')); return s.docs.map((d) => Object.assign({ email: d.id }, d.data())).filter((p) => p.name); },
   async listEvents() {
@@ -187,7 +189,7 @@ export async function open(tab, arg) {
   if (tab === 'watch') { go('me'); sub.mev = 'watch'; draw(); return; }
   if (tab === 'guest') { go(plus.profile || plus.skipProfile ? 'journeys' : 'me'); if (curTab === 'me') { sub.first = true; draw(); } return; }
   if (tab === 'bio') tab = 'biomech';
-  if (tab === 'office') { go('stretch'); sub.sf = 'desk'; draw(); return; }
+  if (tab === 'office') { await loadLib(); go('office'); return; }
   if (tab === 'biolib') { go('biomech'); openBioLib(); return; }
   if (tab === 'circ' || tab === 'circuit' || tab === 'group') { go('circ'); const g = takeGrp(); if (g) { sub.join = g; draw(); } return; }
   const al = { tpl: ['lib', 'lt', 'tpl'], libex: ['lib', 'lt', 'ex'], progs: ['lib', 'lt', 'prog', 'pgrid'], fast: ['food', 'ftab', 'fast'], nutri: ['plan', 'planTab', 'nutri'], challenges: ['chal'], chal: ['chal'], weekly: ['chal'] }[tab];
@@ -198,12 +200,13 @@ export async function openOwn() {
   if (!plus.train) plus.train = { params: { goal: 'fitness', days: 0, equip: 'gym' }, days: [], seed: 0, created: stamp(), custom: true };
   sub.planTab = 'train'; sub.editTrain = false; sub.manual = { wd: dayIdx(new Date()) }; draw();
 }
-export function close() { TESTS_UI.stopTests(); TOOLS_UI.stopTools(); if (PL && !PL.min) { if (PL.finished) { stopPlayer(); } else PL.min = true; } dockRender(); const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); }
+export function close() { TESTS_UI.stopTests(); TOOLS_UI.stopTools(); DC.stop(); if (PL && !PL.min) { if (PL.finished) { stopPlayer(); } else PL.min = true; } dockRender(); const ov = document.getElementById('adam-plus'); if (ov) ov.classList.add('hidden'); document.body.classList.remove('ap-lock'); }
 
 function go(tab) {
   if (PL && !PL.min) { if (PL.finished) { stopPlayer(); } else { PL.min = true; dockRender(); } }
   if (tab !== 'tests') TESTS_UI.stopTests();
   if (tab !== 'tools') TOOLS_UI.stopTools();
+  if (tab !== 'music') DC.stop();
   curTab = tab; sub = {}; lastDrawTab = '';
   const ov = ensureOverlay();
   ov.classList.remove('ap-focus');
@@ -227,7 +230,7 @@ function draw() {
   const body = $('#ap-body'); if (!body) return;
   watchArt(body);
   const keepTop = (KEEP_SCROLL[curTab] && lastDrawTab === curTab && !(PL && !PL.min)) ? body.scrollTop : 0;
-  const fn = { music: viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab }[curTab];
+  const fn = Object.assign({ 'music-lists': viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab }, DC.views)[curTab];
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide, .exs-title'));
@@ -1509,6 +1512,17 @@ function cue(kind) {
 
 /* اختبارات اللياقة (بيب تست، كوبر، ...) في ملف لوحده */
 const TESTS_UI = createTests({ L: L, esc: esc, plus: () => plus, persist: persist, tone: tone, speak: speak, buzz: buzz, toast: toast, stamp: stamp, draw: () => draw() });
+const DC = createDcViews({
+  L: L, esc: esc, lang: lang, plus: () => plus, persist: persist, draw: () => draw(), go: (t) => go(t), open: (t) => open(t), sub: () => sub, stamp: stamp, addDays: addDays, toast: toast,
+  close: () => close(), fem: () => !!(window.__adamFem && window.__adamFem()), exercises: () => exAll, exById: (id) => EX_BY_ID[id] || null, thumb: (id) => libThumb(id), nameOf: (n) => nameOf(n),
+  startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, openExercise: (id) => openExercise(id),
+  routines: () => ALL_ROUTINES, routineThumb: (r) => (OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : 'assets/c/st-' + r.id + (window.__adamFem && window.__adamFem() ? '-f' : '') + '.webp'),
+  libReady: () => !!libEx, loadLib: () => loadLib(),
+  playRoutine: (r) => { if (r) loadLib().then(() => startPlayer(stretchSteps(r), { title: L(r.ar, r.en), done: markStretchDone })); },
+  appSessions: async () => { if (!EMAIL || !fb().loadProgress) return []; const p = await fb().loadProgress(EMAIL); return (p && p.sessions) || []; },
+  dayInfo: async () => (window.__adamDayInfo ? window.__adamDayInfo() : {}),
+  hasDoctor: () => !!(window.__adamHasDoctor && window.__adamHasDoctor()),
+});
 const TOOLS_UI = createTools({ L: L, esc: esc, plus: () => plus, persist: persist, speak: speak, buzz: buzz, toast: toast, stamp: stamp, addDays: addDays, draw: () => draw() });
 
 /* ---------- ساعة / حزام نبض بالبلوتوث (Web Bluetooth) ---------- */
@@ -1618,7 +1632,8 @@ function finishSession(P) {
   plus.sessions = plus.sessions || [];
   const done = Object.keys(P.log || {}).map((k) => P.log[k]);
   const vol = Math.round(done.reduce((a, x) => a + x.kg * x.reps, 0));
-  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0, vol: vol, sets: done.length, ex: new Set(done.map((x) => x.ex)).size });
+  const sx = {}; done.forEach((x) => { if (x.ex) sx[x.ex] = (sx[x.ex] || 0) + 1; });
+  plus.sessions.unshift({ d: stamp(), t: P.opt.title || '', s: P.sum.sec, avg: avg, max: hr.max, r: P.cnt || 0, vol: vol, sets: done.length, ex: new Set(done.map((x) => x.ex)).size, sx: sx });
   plus.sessions = plus.sessions.slice(0, 150);
   persist();
 }

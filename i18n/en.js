@@ -39,6 +39,7 @@ export const EN = {
     export_data_failed: 'Could not prepare the file now. Please try again shortly.',
     delete: 'Delete',
     route_loading: 'Loading your data…',
+    client_settings: 'Settings',
     account_settings: "Account settings",
     pause_options_hint: "Choose whether to pause or permanently delete your account.",
     pause_button: "Pause temporarily",

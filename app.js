@@ -7412,6 +7412,23 @@ async function loadTeamPicker(prefillTeam) {
 /* features/medical-team.js */
 runMedicalTeam3();
 
+/* شاشات التصميم داخل ADAM+ (features/dc-views.js) بتفتح شاشات البرنامج من هنا */
+window.ADAM_OPEN_NOTIF = () => openNotifScreen();
+window.ADAM_OPEN_COMPLAINTS = () => openComplaintsScreen();
+window.ADAM_OPEN_ACCOUNT = () => {
+  const b = document.getElementById('client-account-open');
+  if (b && !b.classList.contains('hidden')) { showScreen(document.getElementById('client-account-screen')); return; }
+  showScreen(clientProfileScreen);
+};
+window.ADAM_OPEN_PRIVACY = () => { window.open('privacy.html', '_blank', 'noopener'); };
+window.__adamHasDoctor = () => { const t = (clientRecord && clientRecord.team) || {}; return !!(t.doctor || t.ortho || t.sports_medicine); };
+window.__adamDayInfo = () => {
+  const day = clientWeek && clientWeek[todayIndex];
+  const list = day && day.sections ? SECTION_KEYS.reduce((a, k) => a.concat(day.sections[k] || []), []) : [];
+  const first = day && day.sessions && day.sessions[0];
+  return { title: (first && first.title) || '', count: list.length, sets: day && day.sections ? daySetCount(day) : 0, weight: (clientRecord && clientRecord.weight) || '' };
+};
+
 /* قسم الحمل (features/pregnancy.js) يفتح اختيار الفريق لاختيار طبيب النساء والولادة */
 window.__adamCanTeam = () => !!clientEmail;
 window.__adamOpenTeam = () => openTeamEditor();

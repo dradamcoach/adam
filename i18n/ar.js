@@ -39,6 +39,7 @@ export const AR = {
     export_data_failed: 'تعذّر تجهيز الملف الآن. حاول مرة أخرى بعد قليل.',
     delete: 'حذف',
     route_loading: 'جارٍ تحميل بياناتك…',
+    client_settings: 'الإعدادات',
     account_settings: "إعدادات الحساب",
     pause_options_hint: "اختر بين إيقاف الحساب مؤقتًا أو حذفه نهائيًا.",
     pause_button: "إيقاف مؤقت",
