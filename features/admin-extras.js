@@ -591,12 +591,15 @@ function renderPtsSheet() {
   body.innerHTML = '';
   document.getElementById('pts-sheet').classList.add('pts-page');
   const stats = readEngStats();
+  /* 271: نسخة المتدربة، صورة بنت وكلام مؤنث */
+  const fem = !!(window.__adamFem && window.__adamFem());
+  const fx = function (key, ar) { return fem && readLang() !== 'en' ? ar : t(key); };
   body.appendChild(Object.assign(document.createElement('h2'), { textContent: t('pts_title') }));
-  body.appendChild(Object.assign(document.createElement('p'), { className: 'pts-sub', textContent: t('pts_sub') }));
+  body.appendChild(Object.assign(document.createElement('p'), { className: 'pts-sub', textContent: fx('pts_sub', 'اكسبي نقاطًا مع كل التزام.') }));
   const hero = document.createElement('div');
   hero.className = 'pts-hero';
   const pic = document.createElement('img');
-  pic.src = 'assets/c/pts-hero.webp';
+  pic.src = 'assets/c/pts-hero' + (fem ? '-f' : '') + '.webp';
   pic.alt = '';
   hero.append(pic, Object.assign(document.createElement('b'), { textContent: fill('pts_cost', { n: ptsBalance() }) }),
     Object.assign(document.createElement('small'), { textContent: fill('pts_level', { n: (stats ? stats.level : 0) + 1 }) }));
@@ -637,7 +640,7 @@ function renderPtsSheet() {
     get.className = 'soc-yes';
     const can = !out && ptsBalance() >= r.cost;
     get.disabled = !can;
-    get.textContent = can ? t('pts_swap') : (out ? t('pts_out') : fill('pts_left', { n: Math.max(0, r.cost - ptsBalance()) }));
+    get.textContent = can ? fx('pts_swap', 'استبدلي') : (out ? t('pts_out') : fill('pts_left', { n: Math.max(0, r.cost - ptsBalance()) }));
     get.addEventListener('click', function () {
       socMenu(fill('pts_confirm', { t: chalL(r.title), n: r.cost }), [{ label: t('pts_get'), run: async function () {
         const red = { email: socMe(), name: socShortName(readClientName()), reward: r.id, title: chalL(r.title), cost: r.cost, status: 'pending', createdAt: new Date().toISOString() };
@@ -673,7 +676,7 @@ function renderPtsSheet() {
       body.appendChild(row);
     });
   }
-  body.appendChild(Object.assign(document.createElement('h3'), { textContent: t('pts_earn_h') }));
+  body.appendChild(Object.assign(document.createElement('h3'), { textContent: fx('pts_earn_h', 'كيف تكسبين النقاط') }));
   /* نفس أرقام حساب النقاط في engCompute */
   [['pts-r-train', 'pts_earn_train', '+10'], ['lib-s-food', 'pts_earn_food', '+5'], ['lib-g-water', 'pts_earn_water', '+5'], ['', 'pts_earn_star', '+10'], ['', 'pts_earn_week', '+20–60']].forEach(function (x) {
     const row = document.createElement('div');
@@ -699,7 +702,7 @@ function renderPtsSheet() {
   const invite = document.createElement('button');
   invite.type = 'button';
   invite.className = 'pts-invite';
-  invite.textContent = t('pts_invite');
+  invite.textContent = fx('pts_invite', 'ادعي صديقة');
   invite.addEventListener('click', function () { closePtsSheet(); openSocSheet(); });
   body.appendChild(invite);
 }

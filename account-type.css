@@ -781,3 +781,7 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .cp-grid div { background: #0f1213; border: 1px solid #202527; border-radius: 14px; padding: 8px 12px; text-align: start; }
 .cp-grid span { display: block; font-size: 11px; color: #8b9496; } .cp-grid b { font-size: 15px; }
+
+.at-screen .at-gender { display: flex; gap: 8px; margin: 10px 0 0; }
+.at-screen .at-gender .at-chip { margin: 0; }
+.at-screen .at-gender .at-chip.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }

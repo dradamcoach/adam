@@ -89,6 +89,8 @@ const TX = {
     done_s: 'سنراجعه ونتواصل معك قريبًا على البريد أو الهاتف الذي كتبته.',
     owner: 'المسؤول',
     spec_s2: 'متخصص: اختر تخصصًا أو أكثر.',
+    spec_s2f: 'متخصصة: اختاري تخصصًا أو أكثر.',
+    g_m: 'متخصص', g_f: 'متخصصة', spf_coach: 'مدربة', spf_doctor: 'طبيبة',
     comp_h2: 'نوع شركتك', comp_s2: 'لكل نوع حقوله ولوحته.',
     train_h: 'تخصص التدريب', more: 'المزيد',
     sp_coach: 'مدرب', sp_rehab: 'تأهيل', sp_nutritionist: 'تغذية', sp_doctor: 'طبيب', sp_psychologist: 'نفسي',
@@ -170,6 +172,8 @@ const TX = {
     done_s: 'We will review it and contact you soon by the email or phone you entered.',
     owner: 'Contact',
     spec_s2: 'Specialist: pick one or more.',
+    spec_s2f: 'Specialist: pick one or more.',
+    g_m: 'Male', g_f: 'Female', spf_coach: 'Coach', spf_doctor: 'Doctor',
     comp_h2: 'Your company type', comp_s2: 'Each type has its own fields and panel.',
     train_h: 'Training specialty', more: 'More',
     sp_coach: 'Coach', sp_rehab: 'Rehab', sp_nutritionist: 'Nutrition', sp_doctor: 'Doctor', sp_psychologist: 'Mind',
@@ -215,7 +219,7 @@ function esc(s) {
   });
 }
 
-const st = { step: 'role', role: '', specs: [], train: [], more: false, comp: '', form: {}, msg: '', busy: false };
+const st = { step: 'role', role: '', female: false, specs: [], train: [], more: false, comp: '', form: {}, msg: '', busy: false };
 /* صور الشاشات المعتمدة (9 و13) */
 const MAIN_SPECS = ['coach', 'rehab', 'nutritionist', 'doctor', 'psychologist'];
 const TRAIN = ['bodybuilding', 'crossfit', 'running', 'calisthenics', 'rehab', 'nutrition'];
@@ -235,8 +239,9 @@ const PHOTOS = ['client', 'specialist', 'company', 'gym', 'club', 'store', 'coac
 
 function tile(group, val, title, iconInner, on) {
   let src = '';
-  if (group === 'spec' && MAIN_SPECS.indexOf(val) !== -1) src = asset('spec-' + val);
-  else if (group === 'train') src = asset('train-' + val);
+  const f = st.female ? '-f' : '';
+  if (group === 'spec' && MAIN_SPECS.indexOf(val) !== -1) src = asset('spec-' + val + f);
+  else if (group === 'train') src = asset('train-' + val + f);
   else if (group === 'comp') src = asset('comp-' + val);
   else if (group === 'role') src = asset('acct-' + val);
   else if (PHOTOS.indexOf(val) !== -1) src = (window.__PI_BASE || '') + 'assets/acct/' + val + '.webp';
@@ -313,11 +318,14 @@ function body() {
       }).join('') + '</div>' + (st.role ? note(T('role_' + st.role + '_d')) : '');
   }
   if (st.step === 'spec') {
-    const names = function (k) { return MAIN_SPECS.indexOf(k) !== -1 ? T('sp_' + k) : (SPECIALTIES[k][lang()] || SPECIALTIES[k].ar); };
+    const names = function (k) { return MAIN_SPECS.indexOf(k) !== -1 ? T((st.female && (k === 'coach' || k === 'doctor') ? 'spf_' : 'sp_') + k) : (SPECIALTIES[k][lang()] || SPECIALTIES[k].ar); };
+    const who = '<div class="at-gender" role="group">' + [[false, 'g_m'], [true, 'g_f']].map(function (x) {
+      return '<button type="button" class="at-chip' + (st.female === x[0] ? ' on' : '') + '" aria-pressed="' + (st.female === x[0]) + '" data-at-act="' + (x[0] ? 'female' : 'male') + '">' + esc(T(x[1])) + '</button>';
+    }).join('') + '</div>';
     const specTile = function (k) { return tile('spec', k, names(k), specialtyIconSvg(k), st.specs.indexOf(k) !== -1); };
     const rest = Object.keys(SPECIALTIES).filter(function (k) { return MAIN_SPECS.indexOf(k) === -1; });
     const openRest = st.more || rest.some(function (k) { return st.specs.indexOf(k) !== -1; });
-    return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T('spec_s2')) + '</p>' +
+    return '<h1 class="at-h1" id="at-title">' + esc(T('spec_h')) + '</h1><p class="at-sub">' + esc(T(st.female ? 'spec_s2f' : 'spec_s2')) + '</p>' + who +
       '<div class="at-choices at-photos">' + MAIN_SPECS.map(specTile).join('') + (openRest ? rest.map(specTile).join('') : '') + '</div>' +
       (openRest ? '' : '<button type="button" class="at-chip" data-at-act="more">' + esc(T('more')) + '</button>') +
       (st.specs.indexOf('coach') === -1 ? '' : '<h2 class="at-q">' + esc(T('train_h')) + '</h2><div class="at-choices at-photos">' +
@@ -515,6 +523,7 @@ function onClick(e) {
   if (!act) return;
   const a = act.getAttribute('data-at-act');
   if (a === 'more') { st.more = true; render(); return; }
+  if (a === 'female' || a === 'male') { st.female = a === 'female'; render(); return; }
   if (a === 'login') { markSeen('login'); close(); clickIfExists(['hero2-login-btn', 'welcome-login-btn']); return; }
   if (a === 'backhome') { close(); return; }
   if (a === 'back') {
