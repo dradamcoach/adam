@@ -438,8 +438,80 @@ export function createDcViews(c) {
     $('#dc-doc', body).addEventListener('click', () => leave(() => click('view-team-btn')));
   }
 
+  /* ---------- 228 كيف كان أسبوعك ---------- */
+  function weekly(body) {
+    const s = c.sub();
+    const q = (attr, items, cur) => chips(attr, items, cur);
+    let h = head(L('كيف كان أسبوعك؟', 'How was your week?'), L(fem() ? 'دقيقة واحدة، وسيرد عليكِ مدربك.' : 'دقيقة واحدة، وسيرد عليك مدربك.', 'One minute, and your coach replies.'));
+    h += hero('assets/c/pts-hero' + (fem() ? '-f' : '') + '.webp', '', '', true);
+    h += '<div class="dc-sec"><b>' + esc(L('التزامك بالأكل', 'Food adherence')) + '</b></div>' + q('adh', [['none', L('ضعيف', 'Low')], ['partial', L('متوسط', 'Medium')], ['full', L('ممتاز', 'Great')]], s.adh);
+    h += '<div class="dc-sec"><b>' + esc(L('طاقتك', 'Your energy')) + '</b></div>' + q('en', [['2', L('قليلة', 'Low')], ['3', L('جيدة', 'Good')], ['5', L('عالية', 'High')]], s.en);
+    h += '<div class="dc-sec"><b>' + esc(L('صورتك ووزنك', 'Your photo and weight')) + '</b></div><div class="dc-fields"><label><small>' + esc(L('الوزن كجم', 'Weight kg')) + '</small><input id="dc-w" type="number" inputmode="decimal" step="0.1" value="' + esc(s.w || '') + '" placeholder="78.4"></label><button type="button" id="dc-photo"><small>' + esc(L('صورة التقدم', 'Progress photo')) + '</small><b>' + esc(L('أضف', 'Add')) + '</b></button></div>';
+    h += '<label class="dc-field"><small>' + esc(L('هل تريد إضافة شيء؟', 'Anything to add?')) + '</small><textarea id="dc-note" rows="2">' + esc(s.note || '') + '</textarea></label>';
+    h += bottom(L('أرسل إلى مدربي', 'Send to my coach'), 'dc-main');
+    body.innerHTML = h; focus(body);
+    const keep = () => { s.w = $('#dc-w', body).value; s.note = $('#dc-note', body).value; };
+    on(body, '[data-adh]', (b) => { keep(); s.adh = b.dataset.adh; c.draw(); });
+    on(body, '[data-en]', (b) => { keep(); s.en = b.dataset.en; c.draw(); });
+    $('#dc-photo', body).addEventListener('click', () => { keep(); leave(() => { click('open-progress-btn'); setTimeout(() => click('pgtab-photos'), 800); }); });
+    $('#dc-main', body).addEventListener('click', () => {
+      keep();
+      if (!s.adh || !s.en) { c.toast(L('اختر التزامك وطاقتك', 'Pick adherence and energy')); return; }
+      const w = Number(s.w) || 0;
+      const note = [w ? L('الوزن ', 'Weight ') + w + L(' كجم', ' kg') : '', (s.note || '').trim()].filter(Boolean).join(' · ');
+      const btn = $('#dc-main', body); btn.disabled = true;
+      c.addWeekly({ id: 'ci_' + Date.now(), date: c.stamp(), period: 'weekly', energy: s.en, sleep: '3', soreness: '1', adherence: s.adh, note: note })
+        .then(() => { c.toast(L('وصل لمدربك', 'Sent to your coach')); Object.assign(s, { adh: '', en: '', w: '', note: '' }); c.close(); })
+        .catch(() => { btn.disabled = false; c.toast(L('لم يُرسل. حاول مرة أخرى.', 'Not sent. Try again.')); });
+    });
+  }
+
+  /* ---------- 257 مكتبتي ---------- */
+  function mylib(body) {
+    needLib();
+    const s = c.sub(); const f = s.f || 'all';
+    const src = c.myExercises();
+    const saved = [];
+    (P().builds || []).forEach((b) => (b.items || []).forEach((x) => { const e = c.exById(x.id); if (e && !saved.some((y) => y.id === x.id)) saved.push({ id: x.id, name: c.nameOf(e.name), from: 'saved' }); }));
+    const all = src.concat(saved);
+    const list = f === 'all' ? all : all.filter((x) => x.from === f);
+    const who = { coach: L('من مدربك', 'From your coach'), physio: L('من أخصائي التأهيل', 'From your rehab specialist'), saved: L('محفوظ', 'Saved') };
+    let h = head(L('مكتبتي', 'My library'), L('تمارين أضافها لك فريقك، وما حفظته.', 'Exercises your team added, and ones you saved.'));
+    h += chips('f', [['all', L('الكل', 'All')], ['coach', L('من المدرب', 'Coach')], ['physio', L('من الأخصائي', 'Specialist')], ['saved', L('محفوظة', 'Saved')]], f);
+    const byName = (name) => { const t = String(name || '').trim().toLowerCase(); const e = t && c.exercises().find((y) => (y.name.en.toLowerCase() === t || y.name.ar === name) && c.thumb(y.id)); return e ? e.id : ''; };
+    list.forEach((x) => { if (!x.id || !c.exById(x.id)) x.id = byName(x.name) || x.id; });
+    h += list.length ? '<div class="dc-list">' + list.map((x, i) => row((x.id && c.thumb(x.id)) || x.img || 'assets/c/ex-coach.webp', x.name, who[x.from], null, 'data-ex="' + i + '"')).join('') + '</div>' : '<p class="dc-note">' + esc(L('لا توجد تمارين هنا بعد.', 'No exercises here yet.')) + '</p>';
+    h += bottom(L('+ أضف تمرينًا', '+ Add an exercise'), 'dc-main');
+    body.innerHTML = h; focus(body);
+    on(body, '[data-f]', (b) => { s.f = b.dataset.f; c.draw(); });
+    on(body, '[data-ex]', (b) => { const x = list[Number(b.dataset.ex)]; if (x.id && c.exById(x.id)) c.openExercise(x.id); });
+    $('#dc-main', body).addEventListener('click', () => c.go('build'));
+  }
+
+  /* ---------- 272 الستوري (قصتك بس: قصص الأصدقاء محتاجة قواعد حماية) ---------- */
+  function story(body) {
+    const s = c.sub();
+    const last = (P().sessions || [])[0];
+    const when = last ? (last.d === c.stamp() ? L('اليوم', 'Today') : fmtDate(last.d)) : '';
+    const title = last ? L('أنهيت ', 'Finished ') + (last.t || L('تمرينك', 'your workout')) : L('قصتك', 'Your story');
+    let h = head(L('الستوري', 'Stories'), L('صورتك وتمرينك، وتشاركها بنفسك.', 'Your photo and workout, shared by you.'));
+    h += chips('who', [['me', L('قصتك', 'Your story')]], 'me');
+    h += '<div class="dc-story"><img src="' + esc(s.pic || pic('sp-fitness')) + '" alt=""><div class="dc-cap"><b>' + esc(title) + '</b><span>' + esc(when) + '</span></div></div>';
+    h += '<input type="file" id="dc-file" accept="image/*" hidden>';
+    h += bottom(L(fem() ? 'أضيفي صورتك' : 'أضف صورتك', 'Add your photo'), 'dc-main', L('شارك', 'Share'), 'dc-share');
+    body.innerHTML = h; focus(body);
+    const file = $('#dc-file', body);
+    file.addEventListener('change', () => { const f = file.files && file.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { s.pic = r.result; s.file = f; c.draw(); }; r.readAsDataURL(f); });
+    $('#dc-main', body).addEventListener('click', () => file.click());
+    $('#dc-share', body).addEventListener('click', () => {
+      const data = { title: 'ADAM', text: title };
+      if (s.file && navigator.canShare && navigator.canShare({ files: [s.file] })) data.files = [s.file];
+      if (navigator.share) navigator.share(data).catch(() => {}); else c.toast(L('المشاركة غير متاحة على هذا الجهاز', 'Sharing is not available on this device'));
+    });
+  }
+
   return {
-    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname, injsent },
+    views: { settings, lang: langView, build, parq, music, map, readiness: readinessView, recovery, paintrend, myday, office, logfood, voice, byname, injsent, myweek: weekly, mylib, story },
     stop: stopBeat,
   };
 }

@@ -7427,6 +7427,22 @@ window.ADAM_OPEN_PLATE = () => {
   setTimeout(() => { const b = document.querySelector('#apl-client-card .apl-take'); if (b) b.click(); }, 600);
 };
 window.__adamPartName = (p) => bodyPartName(p);
+/* شاشة 228: تقرير الأسبوع بيتحفظ مع «تقارير المتابعة» ويشوفه المدرب */
+window.__adamAddWeekly = async (entry) => {
+  if (!clientEmail) throw new Error('no-account');
+  const snap = await getDoc(doc(db, 'checkins', clientEmail));
+  const list = snap.exists() && Array.isArray(snap.data().entries) ? snap.data().entries : [];
+  list.push(entry);
+  await setDoc(doc(db, 'checkins', clientEmail), { entries: keepNewestEntries(list, 600) }, { merge: true });
+};
+/* شاشة 257: تمارين خطة المدرب والتأهيل */
+window.__adamMyExercises = () => {
+  const out = [];
+  const add = (e, from) => { const name = e && (lang === 'en' ? (e.name_en || e.name) : (e.name || e.name_en)); if (name && !out.some((x) => x.name === name)) out.push({ id: e.libId || e.lib || '', name: name, from: from }); };
+  (clientWeek || []).forEach((day) => { if (!day || day.own) return; SECTION_KEYS.forEach((k) => ((day.sections && day.sections[k]) || []).forEach((e) => add(e, 'coach'))); });
+  ((clientRehab && clientRehab.phases) || []).forEach((ph) => (ph.exercises || []).forEach((e) => add(e, 'physio')));
+  return out;
+};
 window.ADAM_OPEN_PRIVACY = () => { window.open('privacy.html', '_blank', 'noopener'); };
 window.__adamHasDoctor = () => { const t = (clientRecord && clientRecord.team) || {}; return !!(t.doctor || t.ortho || t.sports_medicine); };
 window.__adamDayInfo = () => {

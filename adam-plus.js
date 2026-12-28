@@ -1517,7 +1517,8 @@ const TESTS_UI = createTests({ L: L, esc: esc, plus: () => plus, persist: persis
 const DC = createDcViews({
   L: L, esc: esc, lang: lang, plus: () => plus, persist: persist, draw: () => draw(), go: (t) => go(t), open: (t) => open(t), sub: () => sub, stamp: stamp, addDays: addDays, toast: toast,
   close: () => close(), fem: () => !!(window.__adamFem && window.__adamFem()), exercises: () => exAll, exById: (id) => EX_BY_ID[id] || null, thumb: (id) => libThumb(id), nameOf: (n) => nameOf(n),
-  startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, partName: (p) => (window.__adamPartName ? window.__adamPartName(p) : p), openExercise: (id) => openExercise(id),
+  startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, addWeekly: (e) => (window.__adamAddWeekly ? window.__adamAddWeekly(e) : Promise.reject(new Error('no-account'))),
+  myExercises: () => (window.__adamMyExercises ? window.__adamMyExercises() : []), partName: (p) => (window.__adamPartName ? window.__adamPartName(p) : p), openExercise: (id) => openExercise(id),
   routines: () => ALL_ROUTINES, routineThumb: (r) => (OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : 'assets/c/st-' + r.id + (window.__adamFem && window.__adamFem() ? '-f' : '') + '.webp'),
   libReady: () => !!libEx, loadLib: () => loadLib(),
   matchFoods: (q, n) => (q && q.trim() ? matchFoods(q, n) : foodsAll.slice(0, n)), guessGrams: (q, f) => guessGrams(q, f), addFood: (f, g) => addToToday(f, g), foodArt: (id) => foodThumb(id), foodNutr: (id, g) => foodNutr(id, g), foodById: (id) => FOOD_BY_ID[id] || null, foodToday: () => foodToday(),
@@ -2457,6 +2458,7 @@ const GS_SEC = [
   ['rehab', 'تأهيلي', 'My rehab', 'تاهيل الم ألم اصابه rehab pain injury'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics', 'بيوميكانيكس بيوميكانيك biomechanics مفاصل حركة'], ['me', 'ملفي وبياناتي', 'My profile', 'بيانات وزن طول ساعه بلوتوث صوت profile watch bluetooth'],
   ['anat', 'التشريح ثلاثي الأبعاد', '3D anatomy', 'عضلات عظام اربطه تشريح anatomy muscles bones'], ['medlib', 'المكتبة الطبية', 'Medical library', 'مقالات طبيه صحه medical articles'],
   ['fast', 'الصيام المتقطع', 'Fasting', 'صيام fasting intermittent'], ['nutri', 'برامج التغذية', 'Nutrition programs', 'تغذيه دايت nutrition diet'], ['tpl', 'قوالب التمرين', 'Workout templates', 'قوالب تمرين templates'],
+  ['settings', 'الإعدادات', 'Settings', 'اعدادات لغة صوت اشعارات settings'], ['myday', 'هيا نكمل يومك', 'Your day', 'يومي النهاردة today'], ['readiness', 'جاهزيتك اليوم', 'Readiness', 'جاهزية readiness'], ['recovery', 'عضلاتك', 'Your muscles', 'تعافي عضلات recovery'], ['map', 'خريطة العضلات', 'Muscle map', 'خريطة عضلات muscle map'], ['build', 'صمّم تمرينك', 'Build a workout', 'صمم تمرين build workout'], ['mylib', 'مكتبتي', 'My library', 'مكتبتي library'], ['office', 'تمارين المكتب', 'Office exercises', 'مكتب شغل office desk'], ['myweek', 'كيف كان أسبوعك', 'Your week', 'اسبوع تقرير week check-in'], ['paintrend', 'ألمك مع الوقت', 'Pain over time', 'الم pain'], ['parq', 'استمارة الأمان الطبي', 'Medical safety form', 'امان قلب ضغط parq safety'], ['story', 'الستوري', 'Story', 'ستوري قصة story'], ['logfood', 'سجّل أكلك', 'Log food', 'باركود صوت اكل barcode voice food'],
   ['daysum', 'الملخص اليومي', 'Daily summary', 'ملخص يومي summary'], ['consult', 'استشارة متخصص', 'Ask a specialist', 'دكتور مدرب استشاره متخصص consult doctor coach']
 ];
 let gsMed = null;
@@ -2466,6 +2468,7 @@ function gsSection(k) {
   if (k === 'consult') { consult(''); return; }
   if (k === 'daysum') { close(); try { if (window.adamDaySummary) window.adamDaySummary(); } catch (e) { /* تجاهل */ } return; }
   if (['fast', 'nutri', 'tpl'].indexOf(k) !== -1) { open(k); return; }
+  if (['settings', 'myday', 'readiness', 'recovery', 'map', 'build', 'mylib', 'office', 'myweek', 'paintrend', 'parq', 'story', 'logfood'].indexOf(k) !== -1) { open(k); return; }
   go(k);
 }
 function gsBuild() {

@@ -151,7 +151,7 @@ function openSheet() {
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'arp-row' + (isCur ? ' arp-cur' : '');
-    row.innerHTML = '<span class="arp-ico"></span><span class="arp-name">' + pair[1] + '</span>' +
+    row.innerHTML = '<span class="arp-ico"><img src="assets/c/' + (key === 'company' ? 'comp-store' : 'me-avatar') + '.webp" alt="" style="width:40px;height:40px;border-radius:10px;object-fit:cover"></span><span class="arp-name">' + pair[1] + '</span>' +
       (isCur ? '<span class="arp-cur-tag">✓ ' + T('current') + '</span>'
              : (key === 'client' && otherCount > 0 ? '<span class="arp-badge">' + otherCount + '</span>'
                                                     : '<span class="arp-open-tag">' + T('open') + '</span>'));

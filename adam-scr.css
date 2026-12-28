@@ -593,3 +593,18 @@ body:has(#verify-screen:not(.hidden)) .site-tools, body:has(#load-error-screen:n
 #injury-what { align-items: center; margin: 8px 0; }
 #injury-what b { width: 100%; text-align: start; }
 #adam-plus .dc-warnline { color: #ffc21a; font-size: 12.5px; text-align: center; margin: 10px 0 0; }
+
+#adam-plus .dc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#adam-plus .dc-fields label, #adam-plus .dc-fields button, #adam-plus .dc-field { display: flex; flex-direction: column; margin: 0; padding: 7px 12px; background: #0f1213; border: 1px solid #202527; border-radius: 13px; text-align: start; color: #f3f5f4; font: inherit; box-shadow: none; }
+#adam-plus .dc-field { margin-top: 8px; }
+#adam-plus .dc-fields small, #adam-plus .dc-field small { color: #8b9496; font-size: 11.5px; }
+#adam-plus .dc-fields input, #adam-plus .dc-field textarea { margin: 0; border: 0; background: transparent; box-shadow: none; padding: 2px 0; min-height: 0; resize: vertical; }
+#adam-plus .dc-story { position: relative; height: 430px; border-radius: 17px; overflow: hidden; background: #0b0f10; }
+#adam-plus .dc-story img { width: 100%; height: 100%; object-fit: cover; }
+#client-profile-screen .cp-role { border: 1px solid #d9fe4e; border-radius: 999px; padding: 5px 14px; font-size: 12.5px; color: #d9fe4e; text-align: center; margin: 0 0 10px; }
+#complaints-screen #cmp-type-tabs { display: flex; flex-wrap: wrap; gap: 6px; background: transparent; border: 0; padding: 0; }
+#complaints-screen #cmp-type-tabs .tab { flex: none; width: auto; min-height: 34px; margin: 0; border-radius: 999px; border: 1px solid #202527; background: #0f1213; padding: 4px 16px; }
+#complaints-screen #cmp-type-tabs .tab.active { background: #d9fe4e; color: #06080a; border-color: #d9fe4e; }
+
+.cd-dc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.cd-dc button { margin: 0; min-height: 40px; padding: 4px; border-radius: 12px; background: #0f1213; border: 1px solid #202527; color: #f3f5f4; font: inherit; font-size: 12.5px; box-shadow: none; width: 100%; }

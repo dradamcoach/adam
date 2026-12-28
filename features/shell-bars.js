@@ -724,6 +724,19 @@ function renderHomeSummary() {
   const physioCard = physioHomeCard();
   if (physioCard) extra.appendChild(physioCard);
 
+  /* شاشات التصميم: يومك، الجاهزية، العضلات... */
+  const toolsBox = document.createElement('div');
+  toolsBox.className = 'cd-dc';
+  const en = document.documentElement.lang === 'en';
+  [['myday', 'يومك', 'Your day'], ['readiness', 'جاهزيتك', 'Readiness'], ['recovery', 'عضلاتك', 'Muscles'], ['map', 'خريطة العضلات', 'Muscle map'], ['build', 'صمّم تمرينك', 'Build a workout'], ['mylib', 'مكتبتي', 'My library'], ['office', 'تمارين المكتب', 'Office'], ['myweek', 'أسبوعك', 'Your week'], ['paintrend', 'ألمك مع الوقت', 'Pain trend'], ['parq', 'استمارة الأمان', 'Safety form'], ['story', 'الستوري', 'Story'], ['music', 'الموسيقى', 'Music']].forEach(function (x) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-adam-open', x[0]);
+    b.textContent = en ? x[2] : x[1];
+    toolsBox.appendChild(b);
+  });
+  extra.appendChild(toolsBox);
+
   const roles = document.getElementById('cd-roles') || document.createElement('div');
   roles.id = 'cd-roles';
   roles.textContent = '';
