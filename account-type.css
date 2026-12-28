@@ -748,3 +748,19 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 #adam-plus .apt-field select option { background: #0f1213; }
 #adam-plus .ap-ring.beep { width: 150px; height: 150px; margin-block: 6px; }
 #adam-plus .ap-ring.beep + .ap-note:empty { display: none; }
+
+/* شاشة 169: الرحلة */
+.apj-hero { border-radius: 17px; overflow: hidden; }
+.apj-hero img { display: block; width: 100%; height: 190px; object-fit: cover; }
+#adam-plus .apj-row { margin-top: 8px; border: 1px solid #202527; background: #0f1213; border-radius: 16px; text-align: start; }
+#adam-plus .apj-row.now { border-color: #d9fe4e; }
+#adam-plus .apj-row summary { display: flex; align-items: center; gap: 10px; padding: 7px 10px; cursor: pointer; list-style: none; }
+#adam-plus .apj-row summary::-webkit-details-marker { display: none; }
+.apj-row summary img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; flex: none; }
+.apj-row summary span { flex: 1; min-width: 0; } .apj-row summary b { display: block; font-size: 14px; } .apj-row summary small { display: block; font-size: 11px; color: #8b9496; }
+.apj-row summary em { font-style: normal; font-weight: 800; font-size: 12px; } .apj-row.now summary em { color: #d9fe4e; }
+.apj-tasks { padding: 0 12px 10px; }
+.apj-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px; }
+#adam-plus .apj-links .ap-link { width: auto; min-height: 0; margin: 0; }
+#adam-plus .apj-acts { display: flex; gap: 8px; }
+#adam-plus .apj-acts .ap-btn { margin: 0; flex: 1; } #adam-plus .apj-acts .ap-btn.ghost:not(:only-child) { flex: 0 0 auto; }

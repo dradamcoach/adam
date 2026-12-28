@@ -307,37 +307,45 @@ function activeJourneyBlock(jn, j) {
   const w = Math.min(curWeek(jn), j.weeks);
   return '<button type="button" class="ap-active" data-act="open-active"><span class="lbl">' + esc(L('رحلتك الآن', 'Your journey now')) + '</span><b>' + esc(pick(j.title)) + '</b><small>' + esc(L('الأسبوع ', 'Week ') + w + L(' من ', ' of ') + j.weeks + (jn.coachName ? ' · ' + jn.coachName : '')) + '</small><span class="ap-bar"><i style="width:' + jProgress(jn) + '%"></i></span></button>';
 }
+const jPic = (id) => (id === 'r5k' ? 'assets/c/j-r5k.webp' : JPIC[id] ? 'adam-images/' + JPIC[id] + '.jpg' : '');
 function viewJourneyDetail(body, j) {
   if (!j) { sub.openJ = ''; return viewJourneys(body); }
   const mine = plus.journey && plus.journey.id === j.id ? plus.journey : null;
   const w = mine ? curWeek(mine) : 0;
   const cs = mine ? curStepIdx(j, Math.min(w, j.weeks)) : -1;
+  /* شاشة 169: صورة، ثم أسبوع لكل صف، والمهام تظهر عند فتح الأسبوع */
+  const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-scr', 'ap-focus');
   let h = '<button type="button" class="ap-back" id="ap-back">' + esc(L('رجوع', 'Back')) + '</button>';
-  h += '<div class="ap-hero' + (JPIC[j.id] ? ' pic' : '') + '" style="background:' + shade(j.color, JPIC[j.id]) + '"><span class="ap-big">' + esc(j.big) + '</span><h2>' + esc(pick(j.title)) + '</h2><p>' + esc(pick(j.sub)) + '</p><div class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i></div></div>';
+  h += '<div class="ap-guide"><h2>' + esc(pick(j.title)) + '</h2><p>' + esc(pick(j.sub)) + '</p></div>';
+  const pic = jPic(j.id);
+  h += pic ? '<div class="apj-hero"><img src="' + esc(pic) + '" alt="" aria-hidden="true"></div>' : '<div class="ap-hero" style="background:' + shade(j.color) + '"><span class="ap-big">' + esc(j.big) + '</span></div>';
   if (j.note) h += '<div class="ap-warn">' + esc(pick(j.note)) + '</div>';
   if (mine) {
     h += '<div class="ap-card"><div class="ap-row"><b>' + esc(L('تقدمك', 'Your progress')) + '</b><span>' + jProgress(mine) + '%</span></div><div class="ap-bar"><i style="width:' + jProgress(mine) + '%"></i></div><small class="mu">' + esc(L('الأسبوع ', 'Week ') + Math.min(w, j.weeks) + L(' من ', ' of ') + j.weeks + (mine.coachName ? ' · ' + L('الكابتن ', 'Coach ') + mine.coachName : '')) + '</small></div>';
   }
-  h += '<div class="ap-sec"><b>' + esc(L('الترتيب أسبوع بأسبوع', 'Week by week')) + '</b></div><div class="ap-card">';
   j.steps.forEach((s, i) => {
     const now = mine && i === cs;
-    h += '<div class="ap-step' + (now ? ' now' : '') + '"><div class="ap-wk">' + s.w + '</div><div class="ap-st"><b>' + esc(pick(s.t)) + '</b>';
+    const past = mine && (i < cs || s.tasks.every((tk, k) => mine.done && mine.done[s.w + '_' + k]));
+    h += '<details class="apj-row' + (now ? ' now' : '') + '"' + (sub.jw === s.w || (now && sub.jw == null) ? ' open' : '') + ' data-jw="' + s.w + '"><summary>' +
+      (pic ? '<img src="' + esc(pic) + '" alt="" aria-hidden="true">' : '') +
+      '<span><b>' + esc(pick(s.t)) + '</b><small>' + esc(L('الأسبوع ', 'Week ') + s.w) + '</small></span>' +
+      '<em>' + esc(now ? L('الآن', 'Now') : past ? L('خلص', 'Done') : '') + '</em></summary><div class="apj-tasks">';
     s.tasks.forEach((tk, k) => {
       const key = s.w + '_' + k; const done = mine && mine.done && mine.done[key];
       h += mine ? '<label class="ap-task"><input type="checkbox" data-task="' + key + '"' + (done ? ' checked' : '') + '><span>' + esc(pick(tk)) + '</span></label>' : '<div class="ap-task plain"><span>' + esc(pick(tk)) + '</span></div>';
     });
-    h += '</div></div>';
+    h += '</div></details>';
   });
-  h += '</div>';
-  h += '<div class="ap-actions">';
+  h += '<div class="apj-links">';
+  if (j.plan) h += '<button type="button" class="ap-link" id="ap-jplan">' + esc(L('جدول تمرين للرحلة', 'Training schedule for it')) + '</button>';
+  if (j.program) h += '<button type="button" class="ap-link" id="ap-jprog">' + esc(L('خطة الأكل', 'Meal plan')) + '</button>';
+  if (mine) h += '<button type="button" class="ap-link danger" id="ap-quit">' + esc(L('اترك الرحلة', 'Leave journey')) + '</button>';
+  h += '</div><div class="ap-bottom apj-acts">';
   if (!mine) h += '<button type="button" class="ap-btn" id="ap-start">' + esc(L('ابدأ الرحلة', 'Start journey')) + '</button>';
-  if (j.plan) h += '<button type="button" class="ap-btn ghost" id="ap-jplan">' + esc(L('جدول تمرين للرحلة', 'Training schedule for it')) + '</button>';
-  if (j.program) h += '<button type="button" class="ap-btn ghost" id="ap-jprog">' + esc(L('خطة الأكل', 'Meal plan')) + '</button>';
-  h += '<button type="button" class="ap-btn ghost" id="ap-jask">' + esc(L('اسأل المتخصص', 'Ask the specialist')) + '</button>';
-  if (mine) h += '<button type="button" class="ap-btn danger" id="ap-quit">' + esc(L('اترك الرحلة', 'Leave journey')) + '</button>';
-  h += '</div>';
+  h += '<button type="button" class="ap-btn ghost" id="ap-jask">' + esc(L('اسأل المختص', 'Ask the specialist')) + '</button></div>';
   body.innerHTML = h;
-  $('#ap-back', body).addEventListener('click', () => { sub.openJ = ''; draw(); });
+  $('#ap-back', body).addEventListener('click', () => { sub.openJ = ''; sub.jw = null; draw(); });
+  $$('[data-jw]', body).forEach((d) => d.querySelector('summary').addEventListener('click', () => { sub.jw = d.open ? 0 : Number(d.dataset.jw); }));
   $$('[data-task]', body).forEach((c) => c.addEventListener('change', () => { plus.journey.done = plus.journey.done || {}; if (c.checked) plus.journey.done[c.dataset.task] = 1; else delete plus.journey.done[c.dataset.task]; persist(); $$('.ap-bar i', body).forEach((x, n) => { if (n === 0) x.style.width = jProgress(plus.journey) + '%'; }); const sp = $('.ap-card .ap-row span', body); if (sp) sp.textContent = jProgress(plus.journey) + '%'; }));
   const st = $('#ap-start', body); if (st) st.addEventListener('click', () => startJourney(j));
   const qu = $('#ap-quit', body); if (qu) qu.addEventListener('click', () => { if (window.confirm(L('هل تترك هذه الرحلة؟', 'Leave this journey?'))) { plus.journey = null; persist(); sub.openJ = ''; draw(); } });

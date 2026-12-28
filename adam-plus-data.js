@@ -77,7 +77,7 @@ export const JOURNEYS = [
     title: { ar: 'اجرِ أول 5 كم', en: 'Run your first 5K' }, sub: { ar: 'للمبتدئين · 3 مرات في الأسبوع', en: 'For beginners · 3 runs a week' },
     steps: steps([
       [1, 'جري ومشي بالتبادل', 'Run/walk intervals', [['سخّن بمشي سريع 5 دقائق', 'Warm up with 5 minutes of brisk walking'], ['اجرِ دقيقة وامشِ دقيقتين، وكرر ذلك 8 مرات', 'Run 1 min, walk 2 min, repeat 8 times'], ['3 مرات في الأسبوع بينها يوم راحة', '3 sessions with a rest day between']]],
-      [2, 'نزود الجري', 'Longer run intervals', [['اجرِ دقيقتين وامشِ دقيقتين، وكرر ذلك 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تستطيع أن تتكلم خلالها', 'Keep a pace where you can still talk']]],
+      [2, 'زِد الجري', 'Longer run intervals', [['اجرِ دقيقتين وامشِ دقيقتين، وكرر ذلك 6 مرات', 'Run 2 min, walk 2 min, repeat 6 times'], ['حافظ على سرعة تستطيع أن تتكلم خلالها', 'Keep a pace where you can still talk']]],
       [3, 'أربع دقائق جري', 'Four-minute runs', [['اجرِ 4 دقائق وامشِ دقيقتين، وكرر ذلك 4 مرات', 'Run 4 min, walk 2 min, repeat 4 times'], ['اشرب مياه قبل وبعد الجري', 'Drink water before and after']]],
       [4, 'ست دقائق جري', 'Six-minute runs', [['اجرِ 6 دقائق وامشِ دقيقتين، وكرر ذلك 3 مرات', 'Run 6 min, walk 2 min, repeat 3 times'], ['اهتم بحذاء مريح وخطوات قصيرة', 'Wear comfortable shoes and keep strides short']]],
       [5, 'عشر دقائق جري', 'Ten-minute runs', [['اجرِ 10 دقائق وامشِ دقيقتين، وكرر ذلك مرتين', 'Run 10 min, walk 2 min, repeat twice'], ['جري واحد أطول: 15 دقيقة متواصلة', 'One longer run: 15 minutes continuous']]],
