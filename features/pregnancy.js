@@ -2,7 +2,7 @@
  * ADAM — شاشة «الحمل»: تمارين وأكل لكل شهر، علامات الخطر، والمشروبات.
  * المحتوى في library/pregnancy-data.js. موافقة الطبيب تُحفظ على الجهاز فقط (ليست في السحابة).
  */
-import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=2';
+import { PREG_REVIEWED, PREG_SOURCES, PREG_SOURCES_NOTE, PREG_CONTRA, PREG_STOP, PREG_RULES, PREG_EX, PREG_SHEET, PREG_TILE_LABELS, PREG_NUTRI, PREG_AVOID, PREG_DRINKS, PREG_MONTHS, pregMonthOfWeek } from '../library/pregnancy-data.js?v=3';
 
 const WEEK = 7 * 86400000;
 const info = () => { try { return (window.__adamPreg && window.__adamPreg()) || {}; } catch (e) { return {}; } };
@@ -24,7 +24,7 @@ const ING_FLAG = [
   [['yansoon'], 'limit', 'أعشاب: لا يزيد على كوبين يوميًا، واسألي طبيبك.', 'Herbal: no more than 2 cups a day, ask your doctor.'],
   [['whey', 'casein', 'plant_protein', 'creatine', 'mass_gainer'], 'limit', 'مكمل غذائي: لا تستخدميه إلا بموافقة طبيبك.', 'Supplement: use only if your doctor agrees.'],
   [['fish_tuna_can', 'tuna_oil'], 'limit', 'تونة: لا تزيد على 4 علب أسبوعيًا.', 'Tuna: no more than 4 cans a week.'],
-  [['egg_whole', 'egg_white'], 'note', 'اطبخي البيض حتى يتماسك تمامًا.', 'Cook eggs until fully set.'],
+  [['egg_whole', 'egg_white'], 'note', 'اطهي البيض حتى يتماسك تمامًا.', 'Cook eggs until fully set.'],
   [['cheese_feta', 'cheese_white', 'cheese_qarish', 'cheese_halloumi', 'cheese_mozzarella', 'cottage_cheese', 'milk_full', 'milk_skim', 'milk_low_fat', 'cream_whipping'], 'note', 'استخدمي ألبانًا وجبنًا مبسترًا.', 'Use pasteurised milk and cheese.'],
   [['fish_white_raw', 'fish_tilapia', 'shrimp', 'calamari', 'beef_lean_raw', 'beef_mince', 'beef_mince_lean', 'chicken_breast_raw', 'chicken_breast', 'chicken_thigh'], 'note', 'اطهي اللحم والدجاج والسمك تمامًا.', 'Cook meat, poultry and fish thoroughly.']
 ];
@@ -54,15 +54,21 @@ export function viewPreg(body, ui) {
     const sel = st.contra || [];
     body.innerHTML = head + stopBox() + sec('هل عندك أي من هذه الحالات؟', 'Do you have any of these?') +
       '<div class="ap-card">' + PREG_CONTRA.map((c) => '<label class="ap-food"><span>' + esc(L(c[1], c[2])) + '</span><input type="checkbox" data-ct="' + c[0] + '"' + (sel.indexOf(c[0]) !== -1 ? ' checked' : '') + '></label>').join('') + '</div>' +
+      '<div class="ap-search"><small>' + esc(L('موعد الولادة المتوقع (اختياري)', 'Expected due date (optional)')) + '</small><input id="pg-due" type="date" value="' + esc(st.due || '') + '"></div>' +
       '<div class="ap-search"><small>' + esc(L('أسبوع الحمل', 'Pregnancy week')) + '</small><input id="pg-week" type="number" min="1" max="42" inputmode="numeric" value="' + esc(st.week || i.week || '') + '"></div>' +
-      '<div class="ap-card"><label class="ap-food"><span>' + esc(L('طبيبي أو طبيبتي وافق على ممارستي للرياضة واتباع هذه الإرشادات أثناء الحمل.', 'My doctor has cleared me to exercise and to follow this guidance during pregnancy.')) + '</span><input type="checkbox" id="pg-ok"></label></div>' +
-      '<div class="ap-bottom"><button type="button" class="ap-btn" id="pg-go" disabled>' + esc(L('اعرضي الإرشادات', 'Show the guidance')) + '</button></div>' + sources();
+      sec('هل وافق طبيبك؟', 'Has your doctor approved?') +
+      '<div class="ap-card"><label class="ap-food"><span>' + esc(L('نعم، وافق طبيبي أو طبيبتي على ممارستي للرياضة واتباع هذه الإرشادات أثناء الحمل.', 'Yes, my doctor has cleared me to exercise and to follow this guidance during pregnancy.')) + '</span><input type="checkbox" id="pg-ok"></label></div>' +
+      '<div class="ap-bottom"><button type="button" class="ap-btn" id="pg-go" disabled>' + esc(L('ابدئي المسار', 'Start')) + '</button></div>' + sources();
     const ok = body.querySelector('#pg-ok'); const go = body.querySelector('#pg-go');
     ok.addEventListener('change', () => { go.disabled = !ok.checked; });
     go.addEventListener('click', () => {
       if (!ok.checked) return;
       st.contra = Array.from(body.querySelectorAll('[data-ct]:checked')).map((x) => x.dataset.ct);
-      st.week = Math.min(42, Math.max(0, Number(body.querySelector('#pg-week').value) || 0)); st.at = Date.now(); st.ok = 1; save(); draw();
+      st.due = body.querySelector('#pg-due').value || '';
+      let wk = Number(body.querySelector('#pg-week').value) || 0;
+      /* من الموعد المتوقع: الأسبوع 40 يوافق يوم الولادة */
+      if (!wk && st.due) { const w = Math.round(40 - (Date.parse(st.due) - Date.now()) / WEEK); if (w >= 1 && w <= 42) wk = w; }
+      st.week = Math.min(42, Math.max(0, wk)); st.at = Date.now(); st.ok = 1; save(); draw();
     });
     return;
   }
@@ -73,7 +79,7 @@ export function viewPreg(body, ui) {
   const blocked = (st.contra || []).length > 0;
   /* شاشة شرح التمرين (تصميم «مسار الحمل») */
   const TRI = [['الثلث الأول', 'First trimester'], ['الثلث الثاني', 'Second trimester'], ['الثلث الثالث', 'Third trimester']];
-  const triName = (e) => (e.t.length === 3 ? L('كل شهور الحمل', 'All of pregnancy') : e.t.map((n) => t(TRI[n - 1])).join(L(' و', ' and ')));
+  const triName = (e) => (e.t.length === 3 ? L('كل أشهر الحمل', 'All of pregnancy') : e.t.map((n) => t(TRI[n - 1])).join(L(' و', ' and ')));
   const months = (on) => '<div class="pg-months">' + PREG_MONTHS.map((x) => '<button type="button" data-pm="' + x.n + '" class="' + (on(x) ? 'on' : '') + '"' + (on(x) ? '' : ' data-off="1"') + ' aria-label="' + esc(L('الشهر ' + x.n, 'Month ' + x.n)) + '">' + x.n + '</button>').join('') + '</div>';
   const title = (ar, en, note) => '<div class="pg-sec"><b>' + esc(L(ar, en)) + '</b>' + (note ? '<span>' + esc(note) + '</span>' : '') + '</div>';
   const found = sub.pgx && !blocked ? PREG_EX.find((x) => x.id === sub.pgx) : null;
@@ -92,7 +98,7 @@ export function viewPreg(body, ui) {
       title('العضلات', 'Muscles') + '<p class="pg-text">' + esc(t(d.muscles)) + '</p>' +
       title('انتبهي', 'Take care') + '<div class="exs-caution">' + esc(t(d.caution)) + '</div>' +
       '<p class="exs-mistakes">' + esc(L('أخطاء شائعة: ', 'Common mistakes: ')) + esc(t(d.mistakes)) + '</p>' +
-      title('الشهور', 'Months', triName(ex)) + months((x) => ex.t.indexOf(x.t) !== -1) +
+      title('الأشهر', 'Months', triName(ex)) + months((x) => ex.t.indexOf(x.t) !== -1) +
       stopBox() + sources();
     body.querySelector('#ap-back').addEventListener('click', () => { sub.pgx = ''; draw(); });
     body.querySelectorAll('[data-pm]:not([data-off])').forEach((b) => b.addEventListener('click', () => { sub.pgm = Number(b.dataset.pm); draw(); }));
@@ -117,7 +123,7 @@ export function viewPreg(body, ui) {
     if (!(i.eating && /\d/.test(m.eat[0]))) h += '<div class="pg-intro">' + esc(t(m.eat)) + '</div>';
     const day = m.day.map(recipeById).filter(Boolean);
     h += title('يوم مقترح', 'A suggested day', L(day.length + ' وجبات', day.length + ' meals')) + '<div class="pg-day">' + day.map((r) => '<button type="button" data-rc="' + r.id + '">' + esc(nameOf(r)) + '</button>').join('') + '</div>';
-    h += title('أساسيات كل الشهور', 'Essentials for every month') + li(PREG_NUTRI) + title('تجنبي', 'Avoid') + li(PREG_AVOID);
+    h += title('أساسيات كل الأشهر', 'Essentials for every month') + li(PREG_NUTRI) + title('أطعمة ممنوعة', 'Foods to avoid') + li(PREG_AVOID);
     if (!blocked) h += title('قواعد عامة', 'General rules') + li(PREG_RULES) + stopBox();
   } else if (tab === 'drink') {
     const G = [['avoid', 'تجنبيها', 'Avoid'], ['limit', 'بحدود', 'Limit'], ['ok', 'مناسبة', 'Good choices']];
