@@ -821,43 +821,81 @@ export function socMiniRings(pub) {
   return wrap;
 }
 
-export function renderSocRank(body) {
+/* 226: ترتيب الأصدقاء — الأسبوع / الإجمالي / ناديك (الأصدقاء في نفس الفريق) */
+let socRankMode = 'week';
+
+export function renderSocRank(body, ctx) {
+  const box = document.createElement('div');
+  box.className = 'fr-rank';
+  body.appendChild(box);
+  drawSocRank(box, ctx || {});
+}
+
+function drawSocRank(box, ctx) {
+  const L = function (ar, en) { return ctx.lang === 'en' ? en : ar; };
+  const make = function (tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  box.innerHTML = '';
+  box.appendChild(make('h3', 'fr-title', L('أصدقاؤك', 'Your friends')));
+  box.appendChild(make('p', 'tt-sub', socRankMode === 'all' ? L('ترتيب الإجمالي', 'All-time ranking') : socRankMode === 'club' ? L('أصدقاؤك في ناديك هذا الأسبوع', 'Friends in your club this week') : L('ترتيب الأسبوع', 'This week')));
+  const chips = make('div', 'tt-chips');
+  [['week', L('الأسبوع', 'Week')], ['all', L('الإجمالي', 'All time')], ['club', L('ناديك', 'Your club')]].forEach(function (c) {
+    const b = make('button', 'tt-chip' + (socRankMode === c[0] ? ' on' : ''), c[1]);
+    b.type = 'button';
+    b.addEventListener('click', function () { socRankMode = c[0]; drawSocRank(box, ctx); });
+    chips.appendChild(b);
+  });
+  box.appendChild(chips);
+
   const weekStart = engShift(todayStamp, -todayIndex);
   const rows = [{ email: socMe(), name: t('soc_you'), pub: socPubPayload(), me: true }];
   socActive().forEach(function (f) {
     const email = socOther(f);
     if (getSocPubs()[email]) rows.push({ email: email, name: getSocPubs()[email].name || socOtherName(f), pub: getSocPubs()[email] });
   });
-  const stars = function (r) { return r.pub.weekStart === weekStart ? (r.pub.weekStars || 0) : 0; };
-  rows.sort(function (a, b) { return stars(b) - stars(a) || (b.pub.streak || 0) - (a.pub.streak || 0) || (b.pub.xp || 0) - (a.pub.xp || 0); });
-  const h = document.createElement('h3');
-  h.textContent = t('soc_rank_title');
-  body.appendChild(h);
-  const hint = document.createElement('p');
-  hint.className = 'soc-hint';
-  hint.textContent = t('soc_rank_hint');
-  body.appendChild(hint);
-  rows.forEach(function (r, i) {
-    const row = document.createElement('div');
-    row.className = 'soc-rank' + (r.me ? ' me' : '');
-    const pos = document.createElement('b');
-    pos.className = 'soc-pos';
-    if (i < 3) pos.innerHTML = glyph('medal', '', ['#fbbf24', '#cbd5e1', '#d97706'][i]); else pos.textContent = String(i + 1);
-    const nm = document.createElement('span');
-    nm.className = 'soc-name';
-    nm.textContent = r.name;
-    const val = document.createElement('span');
-    val.className = 'soc-val';
-    val.innerHTML = glyph('star') + ' ' + stars(r) + ' &nbsp; ' + glyph('flame') + ' ' + (r.pub.streak || 0);
-    row.append(pos, nm, val);
-    body.appendChild(row);
-  });
-  if (rows.length === 1) {
-    const p = document.createElement('p');
-    p.className = 'soc-empty';
-    p.textContent = t('soc_rank_empty');
-    body.appendChild(p);
+  const list = make('div', 'tt-list');
+  box.appendChild(list);
+  const fill = function (shown) {
+    const score = function (r) { return socRankMode === 'all' ? (r.pub.stars || 0) : (r.pub.weekStart === weekStart ? (r.pub.weekStars || 0) : 0); };
+    shown.sort(function (a, b) { return score(b) - score(a) || (b.pub.streak || 0) - (a.pub.streak || 0) || (b.pub.xp || 0) - (a.pub.xp || 0); });
+    shown.forEach(function (r) {
+      const row = make('div', 'tt-row' + (r.me ? ' first' : ''));
+      const txt = make('span');
+      txt.append(make('b', '', r.name), make('small', '', L('سلسلة ' + (r.pub.streak || 0) + ' يومًا', (r.pub.streak || 0) + '-day streak')));
+      const val = make('em', '', String(score(r)));
+      val.insertAdjacentHTML('beforeend', ' ' + glyph('star'));
+      row.append(socAvatar(r.name, 'fr-av'), txt, val);
+      list.appendChild(row);
+    });
+    if (rows.length === 1) list.appendChild(make('p', 'soc-empty', t('soc_rank_empty')));
+  };
+  if (socRankMode !== 'club') fill(rows.slice());
+  else if (ctx.mates) {
+    ctx.mates().then(function (mates) {
+      if (!list.isConnected) return;
+      const shown = rows.filter(function (r) { return r.me || mates.indexOf(r.email) !== -1; });
+      fill(shown);
+      if (shown.length === 1) list.appendChild(make('p', 'soc-empty', L('لا يوجد أصدقاء في فريقك بعد. يظهر هنا أصدقاؤك الذين في نفس النادي أو الفريق.', 'No friends in your team yet. Friends in the same club or team appear here.')));
+    });
   }
+
+  const act = make('div', 'fr-act');
+  box.appendChild(act);
+  if (ctx.latest) {
+    ctx.latest().then(function (p) {
+      if (!p || !act.isConnected) return;
+      act.appendChild(make('h3', 'sv-h', L('آخر نشاط', 'Latest activity')));
+      const hero = make('div', 'sv-hero');
+      const img = make('img'); img.src = p.photo || 'assets/c/lib-p-running.webp'; img.alt = '';
+      const n = (p.likes || []).length;
+      hero.append(img, make('b', '', p.caption || p.name || ''), make('small', '', (p.name || '') + ' · ' + L(n === 1 ? 'إعجاب واحد' : n === 2 ? 'إعجابان' : n > 2 && n <= 10 ? n + ' إعجابات' : n + ' إعجابًا', n + (n === 1 ? ' like' : ' likes'))));
+      act.appendChild(hero);
+    });
+  }
+
+  const go = make('button', 'tt-go fr-invite', L('ادعُ صديقك', 'Invite a friend'));
+  go.type = 'button';
+  go.addEventListener('click', function () { if (ctx.invite) ctx.invite(); });
+  box.appendChild(go);
 }
 
 function socInviteLink() {

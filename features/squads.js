@@ -1730,6 +1730,12 @@ export function renderSquadSeasonView(pane, openWeek) {
   pane.appendChild(go);
 }
 
+/* إيميلات زملاء فرقك (لترتيب «ناديك») */
+export async function sqMateEmails() {
+  const list = await sqLoadMine();
+  return list.reduce(function (out, sq) { return out.concat(Array.isArray(sq.members) ? sq.members : []); }, []);
+}
+
 export async function renderSquadHome() {
   const box = document.getElementById('squad-home');
   if (!box || !readClientEmail() || readCurrentProviderEmail()) return;

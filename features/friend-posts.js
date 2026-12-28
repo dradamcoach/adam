@@ -74,6 +74,21 @@ async function load(ctx) {
   }));
 }
 
+/* أحدث منشور من صديق (لشاشة الترتيب) */
+export async function latestFriendPost(ctx) {
+  try {
+    const snap = await getDocs(query(collection(ctx.db, 'posts'), where('allow', 'array-contains', ctx.me)));
+    const friends = ctx.friends.map(function (f) { return f.email; });
+    const hidden = hiddenList(ctx.me);
+    const list = snap.docs.map(function (d) { return d.data(); })
+      .filter(function (p) { return friends.indexOf(p.owner) !== -1 && hidden.indexOf(p.owner) === -1; })
+      .sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    const p = list[0];
+    if (!p) return null;
+    return Object.assign({}, p, { photo: isJpeg(p.photo) ? p.photo : '' });
+  } catch (e) { return null; }
+}
+
 export async function renderFeed(body, ctx) {
   const box = el('div', 'fp');
   body.appendChild(box);
