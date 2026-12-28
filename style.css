@@ -10893,3 +10893,12 @@ html.at-open .appbar {
 #boot-splash {
   z-index: 100004 !important;
 }
+
+/* مواعيد العمل لتذكير الحركة */
+.notif-work { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 8px; font-size: 13px; }
+.notif-work > label { flex: 1; min-width: 130px; display: flex; flex-direction: column; gap: 4px; }
+.notif-work-days { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+.notif-work-days button { width: auto; margin: 0; padding: 6px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; }
+.notif-work-days button[aria-pressed="true"] { border-color: var(--adam-green); color: var(--adam-green); }
+.notif-work.hidden { display: none; }
+.notif-work-days button[aria-pressed="false"] { background: transparent !important; color: var(--muted, #9aa) !important; box-shadow: none !important; border: 1px solid var(--line) !important; }

@@ -1,6 +1,9 @@
 // لوحة الملاعب: المدرب يختار الملعب من صورته المجسمة، ثم يشرح على رسمه من فوق:
 // لاعبين وأقماع ومحطات تمارين وأسهم وخط حر، مع وضع شرح بملء الشاشة وحفظ وتصدير صورة.
 // كل شيء على الجهاز؛ اللوحات المحفوظة في حالة ADAM+ (plus.boards) مثل باقي الأدوات.
+import { TEAM_DRILLS, DRILL_CATS } from './features/team-drills.js?v=1';
+import { GEAR, drawCustom } from './features/board-gear.js?v=1';
+
 const ART = 'assets/courts/';
 
 export function createBoard(k) {
@@ -172,7 +175,9 @@ export function createBoard(k) {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     B.items.forEach((it) => {
       const [x, y] = at(it.x, it.y); g.fillStyle = TCOL[it.t] || '#fff'; g.strokeStyle = '#06100c'; g.lineWidth = 2;
-      if (it.t === 'cone') { g.beginPath(); g.moveTo(x, y - R0 * .85); g.lineTo(x + R0 * .8, y + R0 * .7); g.lineTo(x - R0 * .8, y + R0 * .7); g.closePath(); g.fill(); g.stroke(); }
+      if (GEAR[it.t]) { GEAR[it.t].draw(g, x, y, R0); }
+      else if (it.t === 'eq') { drawCustom(g, x, y, R0, it.s); }
+      else if (it.t === 'cone') { g.beginPath(); g.moveTo(x, y - R0 * .85); g.lineTo(x + R0 * .8, y + R0 * .7); g.lineTo(x - R0 * .8, y + R0 * .7); g.closePath(); g.fill(); g.stroke(); }
       else if (it.t === 'ball') { g.beginPath(); g.arc(x, y, R0 * .55, 0, Math.PI * 2); g.fill(); g.stroke(); }
       else if (it.t === 'drill') {
         g.fillRect(x - R0, y - R0, R0 * 2, R0 * 2); g.strokeRect(x - R0, y - R0, R0 * 2, R0 * 2);
@@ -259,6 +264,7 @@ export function createBoard(k) {
         snap(); const t = B.tool; const it = { t: t, x: x, y: y };
         if (t === 'a' || t === 'b' || t === 'gk' || t === 'drill') it.n = B.items.reduce((m, z) => (z.t === t ? Math.max(m, z.n || 0) : m), 0) + 1;
         if (t === 'drill') it.s = B.drill.trim().slice(0, 40);
+        if (t.indexOf('eq:') === 0) { it.t = 'eq'; it.s = t.slice(3); }
         B.items.push(it); if (t === 'drill') stationList();
       }
       draw();
@@ -299,7 +305,7 @@ export function createBoard(k) {
   function openCourt(id) {
     if (B.court) memo[B.court] = { items: B.items, arrows: B.arrows, name: B.name };
     const m = memo[id];
-    B.court = id; B.items = m ? m.items : lineup(id); B.arrows = m ? m.arrows : []; B.name = m ? m.name : ''; B.hist = []; B.tool = 'move'; B.more = false;
+    B.court = id; B.info = ''; B.note = ''; B.items = m ? m.items : lineup(id); B.arrows = m ? m.arrows : []; B.name = m ? m.name : ''; B.hist = []; B.tool = 'move'; B.more = false;
   }
 
   function viewPicker(body) {
@@ -318,8 +324,16 @@ export function createBoard(k) {
     $$('[data-bdel]', body).forEach((b) => b.addEventListener('click', () => { p.boards.splice(Number(b.dataset.bdel), 1); c.persist(); c.draw(); }));
   }
 
+  /* دريل جاهز من برامج الفرق: اللاعبين والأقماع والأسهم على الملعب */
+  function loadDrill(id) {
+    const d = TEAM_DRILLS[id]; if (!d) return;
+    if (B.court !== d.court) openCourt(d.court);
+    B.hist = []; B.items = clone(d.items); B.arrows = clone(d.arrows); B.name = L(d.ar, d.en).slice(0, 40); B.info = id; B.tool = 'move';
+  }
+
   function view(body) {
     css(); const p = k.P(); p.boards = Array.isArray(p.boards) ? p.boards : [];
+    if (window.adamBoardPreset) { loadDrill(window.adamBoardPreset); window.adamBoardPreset = null; }
     B.full = false; home = null; restore(); listen();
     const court = byId(B.court);
     if (!court) { B.cv = null; return viewPicker(body); }
@@ -329,7 +343,8 @@ export function createBoard(k) {
     tools.push(['cone', L('قمع', 'Cone')]);
     if (court.ball) tools.push(['ball', L(court.ballAr || 'كرة', court.ballEn || 'Ball')]);
     tools.push(['drill', L('محطة تمرين', 'Drill station')], ['arrow', L('حركة', 'Run')], ['dash', L('تمريرة', 'Pass')], ['free', L('خط حر', 'Free line')], ['erase', L('مسح', 'Erase')]);
-    if (!tools.some((t) => t[0] === B.tool)) B.tool = 'move';
+    const gear = Object.keys(GEAR).map((id) => [id, L(GEAR[id].ar, GEAR[id].en)]).concat((p.gear || []).map((n) => ['eq:' + n, n]));
+    if (!tools.concat(gear).some((t) => t[0] === B.tool)) B.tool = 'move';
     const chips = (list) => list.map((t) => '<button type="button" class="' + (B.tool === t[0] ? 'on' : '') + '" data-bl="' + t[0] + '">' + esc(t[1]) + '</button>').join('');
 
     const extra = MAIN.indexOf(court.id) < 0;
@@ -340,6 +355,20 @@ export function createBoard(k) {
       (B.more ? ['padel', 'pool', 'track', 'badminton', 'squash', 'boxing', 'training'].map(sport).join('') : '') + '</div>';
     if (court.head) h += '<img class="abd-headpic" src="assets/c/court-' + court.id + '-head.webp" alt="" aria-hidden="true">';
     h += '<div class="abd-stage"><canvas id="abd-cv" role="img" aria-label="' + esc(nameOf(court)) + '"></canvas><div class="abd-bar">' + chips([['move', L('تحريك', 'Move')], ['arrow', L('حركة', 'Run')], ['dash', L('تمريرة', 'Pass')], ['free', L('خط حر', 'Free line')], ['erase', L('مسح', 'Erase')]]) + '<button type="button" id="abd-fundo">' + esc(L('تراجع', 'Undo')) + '</button><button type="button" id="abd-exit">' + esc(L('إنهاء الشرح', 'Close')) + '</button></div></div>';
+    const ready = Object.keys(TEAM_DRILLS).filter((id) => TEAM_DRILLS[id].court === court.id);
+    const mine = p.boards.map((b2, i) => ({ b: b2, i: i })).filter((x) => x.b.cat && courtOf(x.b) === court.id);
+    const info = TEAM_DRILLS[B.info];
+    if (info && info.court === court.id) h += '<div class="ap-card"><b>' + esc(L(info.ar, info.en)) + '</b><p class="ap-note">' + esc(L(info.how.ar, info.how.en)) + '</p></div>';
+    else if (B.note) h += '<div class="ap-card"><b>' + esc(B.name) + '</b><p class="ap-note">' + esc(B.note) + '</p></div>';
+    h += '<div class="ap-sec"><b>' + esc(L('الأدوات على الملعب', 'Equipment')) + '</b></div><div class="abd-chips">' + chips([['move', L('تحريك', 'Move')], ['cone', L('قمع', 'Cone')]].concat(court.ball ? [['ball', L(court.ballAr || 'كرة', court.ballEn || 'Ball')]] : [], gear, [['erase', L('مسح', 'Erase')]])) + '</div>';
+    h += '<div class="ap-actions"><input id="abd-gn" type="text" maxlength="14" placeholder="' + esc(L('أداة جديدة، مثل: كرة سويسرية', 'New equipment, e.g. swiss ball')) + '"><button type="button" class="ap-btn small ghost" id="abd-gadd">' + esc(L('أضف أداة', 'Add equipment')) + '</button></div>';
+    if (ready.length || mine.length) {
+      const cats = DRILL_CATS.filter((x) => ready.some((id) => TEAM_DRILLS[id].cat === x[0]) || mine.some((m) => m.b.cat === x[0]));
+      if (!cats.some((x) => x[0] === B.dcat)) B.dcat = cats.length ? cats[0][0] : '';
+      h += '<div class="ap-sec"><b>' + esc(L('مكتبة الدريلات', 'Drill library')) + '</b></div><div class="abd-chips">' + cats.map((x) => '<button type="button" data-dcat="' + x[0] + '" class="' + (B.dcat === x[0] ? 'on' : '') + '">' + esc(L(x[1], x[2])) + '</button>').join('') + '</div>';
+      h += '<div class="ap-card">' + ready.filter((id) => TEAM_DRILLS[id].cat === B.dcat).map((id) => '<div class="ap-food"><span>' + esc(L(TEAM_DRILLS[id].ar, TEAM_DRILLS[id].en)) + '</span><button type="button" class="ap-btn small ghost" data-tdrill="' + id + '">' + esc(L('ارسمه', 'Draw')) + '</button></div>').join('') +
+        mine.filter((m) => m.b.cat === B.dcat).map((m) => '<div class="ap-food"><span>' + esc(m.b.name) + ' <small class="mu">' + esc(L('من إضافتك', 'yours')) + '</small></span><button type="button" class="ap-btn small ghost" data-mdrill="' + m.i + '">' + esc(L('ارسمه', 'Draw')) + '</button></div>').join('') + '</div>';
+    }
     h += '<div class="abd-chips abd-acts"><button type="button" id="abd-addp">+ ' + esc(L(who[0], who[1])) + '</button><button type="button" id="abd-addc">+ ' + esc(L('قمع', 'Cone')) + '</button><button type="button" data-bl="arrow" class="' + (B.tool === 'arrow' ? 'on' : '') + '">+ ' + esc(L('سهم', 'Arrow')) + '</button><button type="button" id="abd-undo">' + esc(L('تراجع', 'Undo')) + '</button></div>';
     h += '<div class="ap-actions abd-save"><button type="button" class="ap-btn" id="abd-bs">' + esc(L('احفظ', 'Save')) + '</button><button type="button" class="ap-btn ghost" id="abd-be">' + esc(L('صدّر صورة', 'Export image')) + '</button></div>';
     h += '<details class="abd-tools"' + (B.toolsOpen ? ' open' : '') + '><summary>' + esc(L('أدوات الشرح والتمارين', 'Coaching tools')) + '</summary>';
@@ -347,7 +376,7 @@ export function createBoard(k) {
     h += '<div class="ap-card" id="abd-drillbox"' + (B.tool === 'drill' ? '' : ' hidden') + '><label>' + esc(L('اسم التمرين للمحطة', 'Drill for this station')) + '<input id="abd-drill" type="text" maxlength="40" value="' + esc(B.drill) + '" placeholder="' + esc(L('مثلًا: مراوغة بين الأقماع', 'e.g. dribbling through cones')) + '"></label><p class="ap-note">' + esc(L('اكتب التمرين ثم المس مكان المحطة على الملعب.', 'Type the drill, then tap where the station goes.')) + '</p></div>';
     h += '<div class="ap-actions"><button type="button" class="ap-btn ghost" id="abd-full">' + esc(L('وضع الشرح (ملء الشاشة)', 'Explain (full screen)')) + '</button></div>';
     h += '<div class="ap-chips">' + (court.id === 'football' ? Object.keys(FORM).map((f) => '<button type="button" data-bf="' + f + '"><bdi dir="ltr">' + f + '</bdi></button>').join('') : '') + '<button type="button" id="abd-clr">' + esc(L('امسح الكل', 'Clear all')) + '</button></div>';
-    h += '<div class="ap-card"><label>' + esc(L('اسم التمرين أو الخطة', 'Drill or play name')) + '<input id="abd-bn" type="text" maxlength="40" value="' + esc(B.name) + '"></label></div></details>';
+    h += '<div class="ap-card"><label>' + esc(L('اسم التمرين أو الخطة', 'Drill or play name')) + '<input id="abd-bn" type="text" maxlength="40" value="' + esc(B.name) + '"></label><label>' + esc(L('أضفه إلى مكتبتك تحت', 'Add to your library under')) + '<select id="abd-cat"><option value="">' + esc(L('لوحة محفوظة فقط', 'Saved board only')) + '</option>' + DRILL_CATS.map((x) => '<option value="' + x[0] + '">' + esc(L(x[1], x[2])) + '</option>').join('') + '</select></label><label>' + esc(L('طريقة الأداء', 'How to run it')) + '<textarea id="abd-note" maxlength="200" rows="2"></textarea></label></div></details>';
     h += '<div id="abd-stations"></div>';
     body.innerHTML = h; focus(body);
 
@@ -361,6 +390,10 @@ export function createBoard(k) {
     const cv = $('#abd-cv', body); B.cv = cv; wireCanvas(cv);
     requestAnimationFrame(fit); try { new ResizeObserver(() => { if (!B.full) fit(); }).observe(cv.parentElement); } catch (e) { /* ignore */ }
     stationList();
+    $$('[data-tdrill]', body).forEach((b) => b.addEventListener('click', () => { loadDrill(b.dataset.tdrill); c.draw(); }));
+    $$('[data-mdrill]', body).forEach((b) => b.addEventListener('click', () => { const s2 = p.boards[Number(b.dataset.mdrill)]; if (!s2) return; B.items = clone(s2.items || []); B.arrows = clone(s2.arrows || []); B.name = s2.name; B.note = s2.note || ''; B.info = ''; B.hist = []; B.tool = 'move'; c.draw(); }));
+    $$('[data-dcat]', body).forEach((b) => b.addEventListener('click', () => { B.dcat = b.dataset.dcat; c.draw(); }));
+    $('#abd-gadd', body).addEventListener('click', () => { const n = $('#abd-gn', body).value.trim().slice(0, 14); if (!n) return; p.gear = p.gear || []; if (p.gear.indexOf(n) < 0 && p.gear.length < 20) { p.gear.push(n); c.persist(); } B.tool = 'eq:' + n; c.draw(); });
     $$('[data-bl]', body).forEach((b) => b.addEventListener('click', () => { B.tool = b.dataset.bl; markTools(); const d = $('#abd-drillbox', body); if (d) d.hidden = B.tool !== 'drill'; }));
     $('#abd-drill', body).addEventListener('input', (e) => { B.drill = e.target.value; });
     $('#abd-full', body).addEventListener('click', () => setFull(true));
@@ -375,9 +408,9 @@ export function createBoard(k) {
     $('#abd-bn', body).addEventListener('input', (e) => { B.name = e.target.value; });
     $('#abd-bs', body).addEventListener('click', () => {
       const name = ($('#abd-bn', body).value || '').trim().slice(0, 40) || nameOf(court);
-      p.boards.unshift({ id: 'b' + Date.now(), name: name, d: c.stamp(), court: B.court, items: JSON.parse(JSON.stringify(B.items)), arrows: JSON.parse(JSON.stringify(B.arrows)) });
-      if (JSON.stringify(p.boards).length > 150000 || p.boards.length > 20) {
-        if (p.boards.length > 20) p.boards.pop(); else { p.boards.shift(); c.toast(L('امتلأت المساحة، احذف لوحات قديمة', 'Storage is full, delete older boards')); return; }
+      p.boards.unshift({ id: 'b' + Date.now(), cat: $('#abd-cat', body).value, note: $('#abd-note', body).value.trim().slice(0, 200), name: name, d: c.stamp(), court: B.court, items: JSON.parse(JSON.stringify(B.items)), arrows: JSON.parse(JSON.stringify(B.arrows)) });
+      if (JSON.stringify(p.boards).length > 150000 || p.boards.length > 40) {
+        if (p.boards.length > 40) p.boards.pop(); else { p.boards.shift(); c.toast(L('امتلأت المساحة، احذف لوحات قديمة', 'Storage is full, delete older boards')); return; }
       }
       c.persist(); c.toast(L('تم الحفظ', 'Saved'));
     });

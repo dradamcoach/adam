@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="adam-green.css?v=1">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="glass.css?v=3">
   <link rel="stylesheet" href="account-type.css?v=42">
   <link rel="stylesheet" href="adam-home.css?v=15">
@@ -44,8 +44,8 @@
   <link rel="stylesheet" href="adam-explore.css?v=4" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-tasks.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="adam-v5.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="adam-plus.css?v=41" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="adam-explore.css?v=4"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=41"></noscript>
+  <link rel="stylesheet" href="adam-plus.css?v=office1" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="adam-explore.css?v=4"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=office1"></noscript>
   <link rel="stylesheet" href="adam-colors.css?v=20">
   <link rel="stylesheet" href="adam-hero.css?v=5">
   <link rel="stylesheet" href="adam-auth.css?v=6">
@@ -64,8 +64,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="modulepreload" href="app.js?v=260">
-  <link rel="modulepreload" href="i18n/ar.js?v=54">
-  <link rel="modulepreload" href="i18n/en.js?v=49">
+  <link rel="modulepreload" href="i18n/ar.js?v=55">
+  <link rel="modulepreload" href="i18n/en.js?v=50">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -106,7 +106,7 @@
   <link rel="modulepreload" href="features/coach-program.js?v=7">
   <link rel="modulepreload" href="features/templates.js?v=2">
   <link rel="modulepreload" href="features/catalog.js?v=5">
-  <link rel="modulepreload" href="features/shell-bars.js?v=22">
+  <link rel="modulepreload" href="features/shell-bars.js?v=23">
   <link rel="modulepreload" href="features/squads.js?v=8">
   <link rel="modulepreload" href="features/client-home.js?v=6">
   <link rel="modulepreload" href="features/workout-tools.js?v=38">
@@ -124,7 +124,7 @@
   <link rel="modulepreload" href="features/medical-team.js?v=7">
   <link rel="modulepreload" href="features/calculators.js?v=3">
   <link rel="modulepreload" href="features/store-notify.js?v=14">
-  <link rel="modulepreload" href="features/exercise-sheets.js?v=9">
+  <link rel="modulepreload" href="features/exercise-sheets.js?v=10">
   <link rel="modulepreload" href="features/health-connect.js?v=2">
   <link rel="modulepreload" href="features/social.js?v=7">
   <link rel="modulepreload" href="features/admin-extras.js?v=8">
@@ -1597,8 +1597,15 @@
         <div class="notif-push-title" data-t="remind_title">تذكيراتي</div>
         <p class="hint-text" data-t="remind_hint">تصلك في المواعيد المسجلة في «ملفي»، ولا يصلك شيء أثناء نومك.</p>
         <label class="notif-remind-row"><input type="checkbox" data-remind="train"><span data-t="remind_train">التمرين: قبل موعد الحصة بنصف ساعة</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="move"><span data-t="remind_move">الحركة والإطالة: كل ساعة خلال العمل</span></label>
+        <div class="notif-work" id="notif-work">
+          <label><span data-t="remind_work_from">بداية العمل</span><input type="time" id="remind-work-from" value="09:00"></label>
+          <label><span data-t="remind_work_to">نهاية العمل</span><input type="time" id="remind-work-to" value="17:00"></label>
+          <div class="notif-work-days" id="remind-work-days"></div>
+        </div>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="wake"><span data-t="remind_wake">الاستيقاظ: في موعد استيقاظك</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="meals"><span data-t="remind_meals">الوجبات: في موعد كل وجبة</span></label>
-        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">الماء: 3 مرات يوميًا</span></label>
+        <label class="notif-remind-row"><input type="checkbox" data-remind="water"><span data-t="remind_water">الماء: كل ساعتين</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="sleep"><span data-t="remind_sleep">النوم: قبل موعد نومك بنصف ساعة</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="bookings"><span data-t="remind_bookings">الحجوزات: قبلها بيوم وفي صباح يومها</span></label>
         <label class="notif-remind-row"><input type="checkbox" data-remind="rehab"><span data-t="remind_rehab">التأهيل: مرة يوميًا إذا لم تُنهِ تمارينك</span></label>

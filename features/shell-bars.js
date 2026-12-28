@@ -793,7 +793,7 @@ export function renderClientHome() {
   openShortcut();
 }
 
-/* اختصارات أيقونة التطبيق (manifest shortcuts): ?go=training|nutrition|labs */
+/* اختصارات أيقونة التطبيق (manifest shortcuts): ?go=training|nutrition|labs|office */
 let shortcutDone = false;
 function openShortcut() {
   if (shortcutDone) return;
@@ -803,6 +803,7 @@ function openShortcut() {
   setTimeout(function () {
     if (go === 'training' || go === 'nutrition') goClientMode(go);
     else if (go === 'labs' && window.adamOpenLabs) window.adamOpenLabs();
+    else if (go === 'office') import('../adam-plus.js?v=70').then(function (m) { m.open('office'); }).catch(function () {});
   }, 600);
 }
 

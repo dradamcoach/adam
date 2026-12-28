@@ -830,3 +830,8 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 .ap-faq summary::-webkit-details-marker { display: none; }
 .ap-faq summary::after { content: "\2039"; color: #8b9496; font-size: 18px; }
 .ap-faq[open] summary::after { content: "\2304"; }
+
+/* رسوم تمارين المكتب تظهر كاملة دون قص في المشغّل */
+.ap-pl2 .ap-pimg img[src^="gifs/"], .ap-pl2 .ap-pimg img[src^="media-adam/"], .ap-pl2 .ap-pimg img[src^="assets/office/"] { object-fit: contain; }
+.ap-pl2 .ap-pimg:has(img[src^="gifs/"]), .ap-pl2 .ap-pimg:has(img[src^="media-adam/"]), .ap-pl2 .ap-pimg:has(img[src^="assets/office/"]) { aspect-ratio: 3 / 2; }
+#adam-plus .ap-stgrid img[src^="assets/office/"] { object-fit: contain; background: #0a0d0e; }

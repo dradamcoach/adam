@@ -21,10 +21,12 @@ import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=1';
 import { createTests } from './adam-plus-tests.js';
-import { createTools } from './adam-plus-tools.js';
+import { createTools } from './adam-plus-tools.js?v=office1';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
-const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA);
-const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA);
+import { OFFICE_MOVES, OFFICE_ROUTINES, OFFICE_IDS } from './features/office.js?v=1';
+import { TEAM_DRILLS } from './features/team-drills.js?v=1';
+const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA, OFFICE_MOVES);
+const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA, OFFICE_ROUTINES);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS, RECIPES_ARAB);
 import { foodArt, foodPhoto } from './food-art.js?v=3';
 import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=4';
@@ -185,6 +187,7 @@ export async function open(tab, arg) {
   if (tab === 'watch') { go('me'); sub.mev = 'watch'; draw(); return; }
   if (tab === 'guest') { go(plus.profile || plus.skipProfile ? 'journeys' : 'me'); if (curTab === 'me') { sub.first = true; draw(); } return; }
   if (tab === 'bio') tab = 'biomech';
+  if (tab === 'office') { go('stretch'); sub.sf = 'desk'; draw(); return; }
   if (tab === 'biolib') { go('biomech'); openBioLib(); return; }
   if (tab === 'circ' || tab === 'circuit' || tab === 'group') { go('circ'); const g = takeGrp(); if (g) { sub.join = g; draw(); } return; }
   const al = { tpl: ['lib', 'lt', 'tpl'], libex: ['lib', 'lt', 'ex'], progs: ['lib', 'lt', 'prog', 'pgrid'], fast: ['food', 'ftab', 'fast'], nutri: ['plan', 'planTab', 'nutri'], challenges: ['chal'], chal: ['chal'], weekly: ['chal'] }[tab];
@@ -821,9 +824,13 @@ function prgEx(it) {
   const e = exByEn(it.en); return e && EX_BY_ID[e.id] ? EX_BY_ID[e.id] : null;
 }
 function prgRow(it) {
+  if (it.drill && TEAM_DRILLS[it.drill]) {
+    const d = TEAM_DRILLS[it.drill];
+    return '<button type="button" class="ap-frow" data-drill="' + esc(it.drill) + '"><span class="ap-th"><img src="assets/c/court-' + (d.court === 'futsal' ? 'football' : d.court) + '.webp" alt=""></span><b>' + esc(L(d.ar, d.en)) + '<small>' + esc(L(d.how.ar, d.how.en)) + '</small><small>' + esc((it.sets ? it.sets + ' × ' : '') + L(it.repsAr || '', it.reps || '') + ' · ' + L('افتحه على الملعب', 'Open on the board')) + '</small></b></button>';
+  }
   const e = prgEx(it);
   const nm = e ? nameOf(e.name) : (it.en || '');
-  const meta = '<bdi dir="ltr">' + esc((it.sets ? it.sets + ' × ' : '') + (it.reps || '')) + '</bdi>' + (it.rest ? esc(L(' · راحة ', ' · rest ') + it.rest) : '');
+  const meta = '<bdi dir="' + (it.repsAr && lang() === 'ar' ? 'rtl' : 'ltr') + '">' + esc((it.sets ? it.sets + ' × ' : '') + ((lang() === 'ar' && it.repsAr) || it.reps || '')) + '</bdi>' + (it.rest ? esc(L(' · راحة ', ' · rest ') + (lang() === 'ar' ? it.rest.replace(/s$/, ' ث') : it.rest)) : '');
   return e ? '<button type="button" class="ap-frow" data-ex="' + esc(e.id) + '">' + planThumb(e.id) + '<b>' + esc(nm) + '<small>' + meta + '</small></b></button>'
     : '<div class="ap-frow"><span class="ap-th"><img src="assets/c/plan-hero.webp" alt=""></span><b>' + esc(nm) + '<small>' + meta + '</small></b></div>';
 }
@@ -866,11 +873,14 @@ function planReady(el) {
   }
   const t = R.open ? tplAll.find((x) => x.id === R.open) : null;
   const back = (fn) => { const b = $('[data-bc-back]', el); if (b) b.addEventListener('click', fn); };
-  const exClick = () => $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
+  const exClick = () => {
+    $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
+    $$('[data-drill]', el).forEach((x) => x.addEventListener('click', () => { window.adamBoardPreset = x.dataset.drill; open('board'); }));
+  };
   if (!t) {
     const cat = R.cat || 'all';
     const groups = (PRG_CATS.find((c) => c[0] === cat) || PRG_CATS[0])[3];
-    const list = prgOrder(tplAll.filter((x) => !groups || groups.indexOf(x.group) >= 0));
+    const list = prgOrder(tplAll.filter((x) => !groups || groups.indexOf(x.group) >= 0)).sort((a, b) => (cat === 'team' ? (b.session ? 1 : 0) - (a.session ? 1 : 0) : 0));
     const n = R.n || 12;
     const seen = {};
     let h = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2><p>' + esc(L('اختر التصنيف أو الرياضة.', 'Pick a category or a sport.')) + '</p><div class="ap-prgcats">' +
@@ -891,14 +901,14 @@ function planReady(el) {
     const sets = items.reduce((a, x) => a + (Number(x.sets) || 1), 0);
     const nums = []; main.forEach((x) => String(x.reps || '').split(/[-–]/).forEach((v) => { if (/^\d+$/.test(v.trim())) nums.push(Number(v)); }));
     const reps = nums.length ? (Math.min.apply(null, nums) === Math.max.apply(null, nums) ? String(nums[0]) : Math.min.apply(null, nums) + L(' إلى ', ' to ') + Math.max.apply(null, nums)) : '-';
-    const rest = (main.find((x) => x.rest) || {}).rest || (cfg().rest || 60) + L(' ث', ' s');
+    const rest = String((main.find((x) => x.rest) || {}).rest || (cfg().rest || 60) + L(' ث', ' s')).replace(/s$/, lang() === 'ar' ? ' ث' : ' s');
     const grp = SPORT_GROUPS[t.group] ? nameOf(SPORT_GROUPS[t.group]) : '';
     const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + esc(v) + '</b><span>' + esc(label) + '</span></div>';
     const part = (k, label) => { const l = items.filter((x) => x.part === k); return l.length ? '<div class="ap-serv"><b>' + esc(label) + '</b></div><div class="ap-rows">' + l.map(prgRow).join('') + '</div>' : ''; };
     let h = '<div class="ap-guide"><h2>' + esc(nameOf(t)) + '</h2><p>' + esc((grp ? grp + ' · ' : '') + L('يوم واحد · ', 'one day · ') + items.length + L(' تمارين', ' exercises')) + '</p>' +
       '<div class="ap-prghero"><img src="' + esc(R.pic || prgPic(t)) + '" alt=""></div><div class="ap-tstats">' + stat(sets, L('مجموعة', 'sets'), true) + stat(reps, L('العدات', 'reps')) + stat(rest, L('الراحة', 'rest')) + '</div>' +
       (t.note ? '<p class="ap-note">' + esc(pick(t.note)) + '</p>' : '') +
-      part('main', L('الأساسي', 'Main work')) + part('warm', L('الإحماء', 'Warm-up')) + part('cool', L('الإطالة', 'Stretching')) +
+      (t.session ? [['warmup', L('الإحماء', 'Warm-up')], ['skills', L('دريلات المهارة', 'Skill drills')], ['fitness', L('اللياقة', 'Fitness')], ['prevention', L('الوقاية من الإصابات', 'Injury prevention')]].map((s) => '<div class="ap-serv"><b>' + esc(s[1]) + '</b></div><div class="ap-rows">' + (t.sections[s[0]] || []).map(prgRow).join('') + '</div>').join('') : part('main', L('الأساسي', 'Main work')) + part('warm', L('الإحماء', 'Warm-up')) + part('cool', L('الإطالة', 'Stretching'))) +
       '<p class="ap-note">' + esc(L('قالب إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline template. Adjust loads and reps to your level; if you have an injury, ask a specialist first.')) + '</p>' +
       '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-prgday">' + esc(L('حدّد يومه في أسبوعك', 'Choose its day')) + '</button></div>';
     el.innerHTML = h;
@@ -1965,15 +1975,15 @@ function viewStretch(body) {
   if (sub.openR) return viewStretchDetail(body, ALL_ROUTINES.find((r) => r.id === sub.openR));
   /* شبكة صور الروتينات (75) */
   const fem = !!(window.__adamFem && window.__adamFem());
-  const SHOT = { full10: ['الجسم كله', 'Full body'], desk5: ['المكتب', 'Desk'], legs6: ['الرجلين', 'Legs'], chest5: ['الصدر', 'Chest'], back6: ['أسفل الظهر', 'Lower back'], neck4: ['الرقبة', 'Neck'], hips8: ['الوركين', 'Hips'], shoulder6: ['الكتف', 'Shoulders'] };
+  const SHOT = { off_unwind: ['فك القعدة', 'Desk unwind'], off_break: ['إطالة البريك', 'Break stretch'], off_chair: ['قوة على الكرسي', 'Chair strength'], off_eyes: ['العين والرسغ', 'Eyes and wrists'], full10: ['الجسم كله', 'Full body'], desk5: ['المكتب', 'Desk'], legs6: ['الرجلين', 'Legs'], chest5: ['الصدر', 'Chest'], back6: ['أسفل الظهر', 'Lower back'], neck4: ['الرقبة', 'Neck'], hips8: ['الوركين', 'Hips'], shoulder6: ['الكتف', 'Shoulders'] };
   const OTHER = { morning5: 'ad-sec-warmup', upper7: 'ad-cat-warmup', lower8: 'ad-cat-mobility', yoga8: 'ad-sp-yoga', bed6: 'ad-cat-rehab' };
-  const CHIPS = [['all', 'الكل', 'All', null], ['full', 'الجسم كله', 'Full body', ['full10', 'yoga8', 'morning5']], ['desk', 'المكتب', 'Desk', ['desk5', 'neck4', 'shoulder6']], ['run', 'بعد الجري', 'After a run', ['legs6', 'lower8', 'hips8']], ['bed', 'قبل النوم', 'Before bed', ['bed6', 'back6']]];
+  const CHIPS = [['all', 'الكل', 'All', null], ['full', 'الجسم كله', 'Full body', ['full10', 'yoga8', 'morning5']], ['desk', 'المكتب', 'Desk', OFFICE_IDS.concat(['desk5', 'neck4', 'shoulder6'])], ['run', 'بعد الجري', 'After a run', ['legs6', 'lower8', 'hips8']], ['bed', 'قبل النوم', 'Before bed', ['bed6', 'back6']]];
   const f = sub.sf || 'all';
   const keep = CHIPS.find((c) => c[0] === f)[3];
   const order = Object.keys(SHOT);
   const rank = (r) => (order.indexOf(r.id) + 1) || 99;
   const list = ALL_ROUTINES.filter((r) => !keep || keep.indexOf(r.id) > -1).slice().sort((a, b) => rank(a) - rank(b));
-  const src = (r) => SHOT[r.id] ? 'assets/c/st-' + r.id + (fem ? '-f' : '') + '.webp' : 'adam-images/' + (OTHER[r.id] || 'ad-sec-flexibility') + '.jpg';
+  const src = (r) => OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : SHOT[r.id] ? 'assets/c/st-' + r.id + (fem ? '-f' : '') + '.webp' : 'adam-images/' + (OTHER[r.id] || 'ad-sec-flexibility') + '.jpg';
   let h = '<div class="ap-guide"><h2>' + esc(L('الإطالة', 'Stretching')) + '</h2><p>' + esc(fem ? L('اختاري روتينًا.', 'Choose a routine.') : L('اختر روتينًا.', 'Choose a routine.')) + '</p></div>';
   h += '<div class="abd-chips">' + CHIPS.map((c) => '<button type="button" class="' + (f === c[0] ? 'on' : '') + '" data-sf="' + c[0] + '">' + esc(L(c[1], c[2])) + '</button>').join('') + '</div>';
   h += '<div class="ap-stgrid">' + list.map((r) => '<button type="button" data-ropen="' + r.id + '"><img src="' + src(r) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>' + esc(SHOT[r.id] ? L(SHOT[r.id][0], SHOT[r.id][1]) : L(r.ar, r.en)) + ' · ' + r.min + ' ' + esc(L('د', 'min')) + '</span></button>').join('') + '</div>';
@@ -3051,7 +3061,7 @@ function loadLib() {
 }
 function loadTpl() {
   if (tplPromise) return tplPromise;
-  tplPromise = Promise.all(['templates-extra', 'templates-sports-a', 'templates-sports-b'].map((n) => import('./library/' + n + '.js').catch(() => ({})))).then(async (mods) => {
+  tplPromise = Promise.all(['../features/team-drills', 'templates-extra', 'templates-sports-a', 'templates-sports-b'].map((n) => import('./library/' + n + '.js').catch(() => ({})))).then(async (mods) => {
     try { const mr = await import('./library/med-rd.js'); if (mr && mr.TEMPLATES_MED_RD) mods.push({ TEMPLATES_MED_RD: mr.TEMPLATES_MED_RD }); } catch (e) { /* اختياري */ }
     mods.forEach((m) => { Object.keys(m).forEach((k) => { if (Array.isArray(m[k])) m[k].forEach((t) => { if (t && t.id && !tplAll.some((x) => x.id === t.id)) tplAll.push(t); }); }); });
   });

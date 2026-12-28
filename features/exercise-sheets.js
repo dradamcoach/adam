@@ -188,7 +188,7 @@ document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (
     if (!readClientEmail() || readCurrentProviderEmail()) return;
     const prefs = remindPrefs();
     prefs[input.dataset.remind] = input.checked;
-    if (getClientRecord()) getClientRecord().remind = prefs;
+    if (getClientRecord()) getClientRecord().remind = Object.assign({}, getClientRecord().remind, prefs);
     renderRemindBox();
     const missBox = document.getElementById('notif-remind-missing');
     try {
@@ -201,10 +201,14 @@ document.querySelectorAll('#notif-remind input[data-remind]').forEach(function (
     } catch (error) {
       input.checked = !input.checked;
       prefs[input.dataset.remind] = input.checked;
-      if (getClientRecord()) getClientRecord().remind = prefs;
+      if (getClientRecord()) getClientRecord().remind = Object.assign({}, getClientRecord().remind, prefs);
       if (missBox) { missBox.textContent = problemText(error); missBox.classList.remove('hidden'); }
     }
   });
+});
+['remind-work-from', 'remind-work-to'].forEach(function (id) {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', function () { if (el.value) saveWork(id === 'remind-work-from' ? { workFrom: el.value } : { workTo: el.value }); });
 });
 // لغة إشعارات الموبايل بتمشي مع لغة البرنامج
 document.getElementById('lang-btn').addEventListener('click', function () {
@@ -397,6 +401,44 @@ function remindPrefs() {
   return out;
 }
 
+/* مواعيد العمل لتذكير الحركة: السبت = 0 ... الجمعة = 6، والافتراضي الأحد إلى الخميس 9 إلى 5 */
+const WORK_DAYS_DEFAULT = [1, 2, 3, 4, 5];
+
+async function saveWork(patch) {
+  if (!readClientEmail() || readCurrentProviderEmail()) return;
+  const rec = getClientRecord();
+  if (rec) rec.remind = Object.assign({}, rec.remind, patch);
+  const box = document.getElementById('notif-remind-missing');
+  try {
+    await setDoc(doc(db, 'clients', readClientEmail()), { remind: patch }, { merge: true });
+    if (box) { box.textContent = t('remind_saved'); box.classList.remove('hidden'); setTimeout(renderRemindBox, 2500); }
+  } catch (error) {
+    if (box) { box.textContent = problemText(error); box.classList.remove('hidden'); }
+  }
+}
+
+function renderWork(on) {
+  const wrap = document.getElementById('notif-work');
+  if (!wrap) return;
+  wrap.classList.toggle('hidden', !on);
+  const saved = (getClientRecord() && getClientRecord().remind) || {};
+  document.getElementById('remind-work-from').value = saved.workFrom || '09:00';
+  document.getElementById('remind-work-to').value = saved.workTo || '17:00';
+  const chosen = Array.isArray(saved.workDays) ? saved.workDays : WORK_DAYS_DEFAULT;
+  const names = readLang() === 'en' ? ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'] : ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+  const box = document.getElementById('remind-work-days');
+  box.textContent = '';
+  names.forEach(function (name, i) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', String(chosen.indexOf(i) !== -1));
+    b.addEventListener('click', function () {
+      saveWork({ workDays: chosen.indexOf(i) !== -1 ? chosen.filter(function (x) { return x !== i; }) : chosen.concat(i).sort() });
+      renderWork(true);
+    });
+    box.appendChild(b);
+  });
+}
+
 function remindMissing(prefs) {
   const c = getClientRecord() || {};
   const miss = [];
@@ -404,6 +446,7 @@ function remindMissing(prefs) {
   if (prefs.train && !rows.some(function (r) { return r && r.time; })) miss.push(t('remind_miss_train'));
   if (prefs.meals && !c.firstMealTime) miss.push(t('remind_miss_meals'));
   if (prefs.sleep && !c.sleepTime) miss.push(t('remind_miss_sleep'));
+  if (prefs.wake && !c.wakeTime) miss.push(t('remind_miss_wake'));
   return miss;
 }
 
@@ -417,6 +460,7 @@ export function renderRemindBox() {
   box.querySelectorAll('input[data-remind]').forEach(function (input) {
     input.checked = prefs[input.dataset.remind];
   });
+  renderWork(prefs.move);
   const missBox = document.getElementById('notif-remind-missing');
   const miss = remindMissing(prefs);
   missBox.classList.toggle('hidden', !miss.length);

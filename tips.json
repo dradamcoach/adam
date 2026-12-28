@@ -2222,7 +2222,12 @@
    "c": "know",
    "ar": "الفاكهة المجففة تحتوي على سكر الفاكهة نفسه في حجم أصغر، فكميتها الصغيرة تكفي.",
    "en": "Dried fruit has the same sugar in a smaller size, so a small amount goes a long way."
-  }
+  },
+  {"id": "o1", "c": "life", "ar": "اقطع الجلوس الطويل بحركة قصيرة، فأي نشاط أفضل من لا شيء.", "en": "Break up long sitting with short movement. Any activity is better than none.", "src": "WHO guidelines on physical activity and sedentary behaviour (2020), https://www.ncbi.nlm.nih.gov/books/NBK566045/", "rv": 1},
+  {"id": "o2", "c": "life", "ar": "يُنصح البالغون بما لا يقل عن 150 دقيقة من النشاط الهوائي المتوسط أسبوعيًا.", "en": "Adults are advised to get at least 150 minutes of moderate aerobic activity a week.", "src": "WHO guidelines on physical activity and sedentary behaviour (2020), https://www.ncbi.nlm.nih.gov/books/NBK566045/", "rv": 1},
+  {"id": "o3", "c": "train", "ar": "تقوية العضلات الكبرى يومين أو أكثر في الأسبوع تفيد صحتك.", "en": "Strengthening the major muscles on two or more days a week benefits your health.", "src": "WHO guidelines on physical activity and sedentary behaviour (2020), https://www.ncbi.nlm.nih.gov/books/NBK566045/", "rv": 1},
+  {"id": "o4", "c": "life", "ar": "أرح عينيك: كل 20 دقيقة انظر 20 ثانية إلى شيء يبعد نحو 6 أمتار.", "en": "Rest your eyes: every 20 minutes look at something about 6 metres away for 20 seconds.", "src": "American Academy of Ophthalmology, 20-20-20 rule", "rv": 1},
+  {"id": "o5", "c": "life", "ar": "تذكّر أن ترمش أثناء العمل على الشاشة، فالرمش يقل مع التركيز وتجف العين.", "en": "Remember to blink at the screen. Blinking drops when you concentrate and eyes get dry.", "src": "American Academy of Ophthalmology, 20-20-20 rule", "rv": 1}
  ],
  "note": "Each tip keeps its id forever. Add new tips at the end with the next id. Edits made in the admin screen are stored in Firestore settings/tips and applied over this file."
 }
