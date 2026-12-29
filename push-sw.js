@@ -16,6 +16,12 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(self.clients.claim());
 });
 
+/* شرط تثبيت التطبيق على ويندوز/كروم/إيدج: عامل الخدمة يرد على الطلبات.
+   من غير تخزين — أي تحديث للموقع يوصل فورًا زي سياسة الملف دي. */
+self.addEventListener('fetch', function (event) {
+  event.respondWith(fetch(event.request));
+});
+
 self.addEventListener('push', function (event) {
   var payload = {};
   try {

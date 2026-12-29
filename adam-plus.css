@@ -2,7 +2,7 @@
 body.ap-lock { overflow: hidden; }
 body.ap-qc-lock { overflow: hidden; }
 .ap-qc { overscroll-behavior: contain; }
-.ap { position: fixed; inset: 0; z-index: 75; background: radial-gradient(120% 50% at 80% -10%, rgba(34,197,94,.12), transparent 60%), #07090b; color: #f4f6f8; display: flex; flex-direction: column; font-family: 'Cairo', system-ui, sans-serif; text-align: start; }
+.ap { position: fixed; inset: 0; z-index: 75; background: radial-gradient(120% 50% at 80% -10%, rgba(34,197,94,.12), transparent 60%), #07090b; color: #f4f6f8; display: flex; flex-direction: column; font-family: 'Cairo', system-ui, sans-serif; text-align: start; overflow: hidden; max-width: 100vw; }
 .ap.hidden { display: none; }
 .ap * { box-sizing: border-box; }
 .ap button, .ap input, .ap select, .ap textarea { font-family: inherit; }
@@ -12,7 +12,7 @@ body.ap-qc-lock { overflow: hidden; }
 .ap-x::before, .ap-x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%,-50%) rotate(45deg); }
 .ap-x::after { transform: translate(-50%,-50%) rotate(-45deg); }
 .ap-spacer { width: 38px; }
-.ap-tabs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,.05); }
+.ap-tabs { display: flex; gap: 8px; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,.05); max-width: 100%; -webkit-overflow-scrolling: touch; }
 .ap-tabs::-webkit-scrollbar { display: none; }
 .ap-tabs button { flex: none; background: transparent; border: 1px solid rgba(255,255,255,.1); color: #8b97a3; border-radius: 20px; padding: 8px 15px; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .ap-tabs button.on { color: #22c55e; border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.09); }

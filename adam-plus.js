@@ -187,6 +187,14 @@ function ensureOverlay() {
   ov.innerHTML = '<div class="ap-head"><button type="button" class="ap-x" id="ap-close" aria-label="' + L('إغلاق', 'Close') + '"></button><b id="ap-title"></b><span class="ap-spacer"></span></div><div class="ap-tabs" id="ap-tabs"></div><div class="ap-body" id="ap-body"></div><div class="ap-toast" id="ap-toast"></div>';
   document.body.appendChild(ov);
   $('#ap-close', ov).addEventListener('click', close);
+  if (!ensureOverlay._esc) {
+    ensureOverlay._esc = true;
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      const panel = document.getElementById('adam-plus');
+      if (panel && !panel.classList.contains('hidden')) close();
+    });
+  }
   return ov;
 }
 function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
