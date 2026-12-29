@@ -8,6 +8,7 @@ import { getDoc } from './db-read.js?v=1';
 import { MUSCLES } from '../i18n/body-terms.js?v=2';
 import { SECTION_KEYS, makeExercise, dayCount } from './shapes.js?v=2';
 import { BODY_PARTS } from './lists.js?v=4';
+import { heavyPhase } from '../rehab-templates.js';
 
 let driveFilesBox, showRehab, setDoc, updateDoc, REHAB_TEMPLATES, db, t, fill, setStatusMessage, muscleName, days, daysShort, sectionIconSvg, setIconLabel, sectionName, bodyPartName, sportName, clientsScreen, tabNutrition, approvedScopes, problemText, showScreen, hasManySessions, dayHasPlan, loadClients, addShot, coachExerciseItem, setCoachMode, showCoachDays, coachTarget, renderCoachSessions, addToTarget, libraryImageFor, pickLibraryImage, adamImgEl, persistSelf, exitSelfBuilder, showNutrition, prettyTime, loadCoachInjuryReports, notify, notifyProgramChange, tr, readLang, readCurrentProviderEmail, readCurrentProviderData, getLightbox, getLightboxTitle, getLightboxImages, readCoachWeek, readCoachRehab, getCoachDay, getCoachSession, readCurrentClient, readCurrentClientName, readCoachMode, getCoachTitle, getCoachMessage, getTargetSection, getCoachMuscle, getTabTraining, getTargetPhase, getSelfMode;
 
@@ -613,6 +614,18 @@ if (templatePhotoPreview) {
 }
 }
 
+/* مناطق بلاغ العميل: قائمة البرامج تبدأ بها، والاختيار للمختص */
+const REGION_AREA = { 'deltoid-front': 'shoulder', 'deltoid-side': 'shoulder', 'deltoid-rear': 'shoulder', traps: 'neck', neck: 'neck', lowerback: 'lower_back', lats: 'lower_back', midback: 'lower_back', quads: 'knee', hamstrings: 'knee', calves: 'ankle', tibialis: 'ankle', biceps: 'elbow', triceps: 'elbow', forearms: 'wrist', glutes: 'hip', adductors: 'hip', abductors: 'hip' };
+let reportedAreas = [];
+export function setReportedInjury(report) {
+  const place = report && report.injuryMap && report.injuryMap.place;
+  let areas = place && BODY_PARTS[place] ? [place] : [];
+  if (!areas.length) areas = ((report && report.bodyParts) || []).filter(function (x) { return BODY_PARTS[x]; });
+  if (!areas.length) areas = ((report && report.bodyParts) || []).map(function (x) { return REGION_AREA[x]; }).filter(Boolean);
+  reportedAreas = areas.filter(function (x, i) { return areas.indexOf(x) === i; });
+  fillTemplatePicker();
+}
+
 export function fillTemplatePicker() {
   const keep = templatePick.value;
   templatePick.innerHTML = '';
@@ -622,12 +635,25 @@ export function fillTemplatePicker() {
   none.textContent = t('pick_template');
   templatePick.appendChild(none);
 
-  REHAB_TEMPLATES.forEach(function (template) {
+  const add = function (parent, template) {
     const option = document.createElement('option');
     option.value = template.id;
     option.textContent = bodyPartName(template.bodyPart) + ' — ' + template.name[readLang()];
-    templatePick.appendChild(option);
-  });
+    parent.appendChild(option);
+  };
+  const reported = REHAB_TEMPLATES.filter(function (x) { return reportedAreas.indexOf(x.bodyPart) !== -1; });
+  if (reported.length) {
+    const first = document.createElement('optgroup');
+    first.label = (readLang() === 'en' ? 'Matches the client report: ' : 'يناسب بلاغ العميل: ') + reportedAreas.map(bodyPartName).join(readLang() === 'en' ? ', ' : '، ');
+    reported.forEach(function (x) { add(first, x); });
+    templatePick.appendChild(first);
+    const rest = document.createElement('optgroup');
+    rest.label = readLang() === 'en' ? 'Other programmes' : 'بقية البرامج';
+    REHAB_TEMPLATES.filter(function (x) { return reported.indexOf(x) === -1; }).forEach(function (x) { add(rest, x); });
+    templatePick.appendChild(rest);
+  } else {
+    REHAB_TEMPLATES.forEach(function (x) { add(templatePick, x); });
+  }
 
   templatePick.value = keep;
   updateTemplatePhotoPreview();
@@ -663,6 +689,7 @@ export function applyTemplate(template) {
             name: exercise.name[readLang()],
             sets: exercise.sets,
             reps: exercise.reps,
+            rest: heavyPhase(phase) ? (readLang() === 'en' ? '2–3 min' : 'من دقيقتين إلى 3') : '',
             goal: exercise.goal ? exercise.goal[readLang()] : '',
             primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles[readLang()] : '',
             secondaryMuscles: exercise.secondaryMuscles ? exercise.secondaryMuscles[readLang()] : '',

@@ -2,6 +2,7 @@
 // Data: the app's own rehab protocols (rehab-templates.js + library/rehab-extra.js). Progress lives in plus.rehabProg / plus.rehabLog.
 import { REHAB_TEMPLATES } from './rehab-templates.js';
 import { REHAB_TEMPLATES_EXTRA } from './library/rehab-extra.js';
+import { heavyPhase } from './rehab-templates.js';
 
 const ALL = REHAB_TEMPLATES.concat(REHAB_TEMPLATES_EXTRA);
 const PHOTOS = new Set(['ankle_chronic_instability', 'ankle_lateral_sprain', 'ankle_post_fracture_return', 'calf_strain', 'elbow_medial_epicondylalgia', 'groin_adductor_strain', 'hamstring_proximal_tendinopathy', 'hamstring_strain', 'hip_fai_conservative', 'knee_acl_postop', 'knee_itb_syndrome', 'knee_meniscus_nonop', 'knee_oa', 'knee_patellofemoral', 'low_back_nonspecific', 'low_back_radicular_conservative', 'neck_cervicogenic_headache_conservative', 'plantar_fasciitis', 'quad_strain', 'shin_splints', 'shoulder_ac_joint_sprain', 'shoulder_instability_nonop', 'shoulder_subacromial_pain', 'si_joint_dysfunction', 'thoracic_stiffness_posture', 'wrist_carpal_tunnel_conservative', 'wrist_de_quervain']);
@@ -106,7 +107,7 @@ export function createRehab(c) {
       for (let r = 1; r <= sets; r++) {
         out.push({ kind: 'work', manual: true, reps: String(ex.reps), name: tx(ex.name), label: L('المجموعة ' + r + ' من ' + sets, 'Set ' + r + '/' + sets), cue: tx(ex.goal), img: img });
         const last = r === sets && from + k === ph.exercises.length - 1;
-        if (!last) out.push({ kind: 'rest', dur: 30, name: tx(r === sets ? ph.exercises[from + k + 1].name : ex.name), label: L('راحة، التالي:', 'Rest, next:'), cue: '', img: img });
+        if (!last) out.push({ kind: 'rest', dur: heavyPhase(ph) ? 150 : 30, name: tx(r === sets ? ph.exercises[from + k + 1].name : ex.name), label: L('راحة، التالي:', 'Rest, next:'), cue: '', img: img });
       }
     });
     return out;
@@ -115,13 +116,13 @@ export function createRehab(c) {
   function session(body, p) {
     const ph = p.phases[UI.phase] || p.phases[0];
     let h = head(L('جلسة اليوم', 'Today\u2019s session'), tx(ph.name) + ' · ' + L('التمرين 1 من ' + ph.exercises.length, 'exercise 1 of ' + ph.exercises.length)) +
-      exRows(ph, UI.ex) + painRow() + '<p class="ap-note">' + esc(L('المنطقة الآمنة في هذه المرحلة: 0 إلى 3.', 'The safe zone in this phase: 0 to 3.')) + '</p>' +
+      exRows(ph, UI.ex) + painRow() + '<p class="ap-note">' + esc(L('المنطقة الآمنة في هذه المرحلة: 0 إلى ' + (p.safe || 3) + '.', 'The safe zone in this phase: 0 to ' + (p.safe || 3) + '.')) + '</p>' +
       (UI.msg ? '<p class="ap-note ap-warnline" role="status">' + esc(UI.msg) + '</p>' : '') + back +
       '<div class="ap-bottom two"><button type="button" class="ap-btn" id="ap-rplay">' + esc(L('ابدأ التمرين الأول', 'Start the first exercise')) + '</button><button type="button" class="ap-btn ghost" id="ap-rend">' + esc(L('أنهِ الجلسة', 'End session')) + '</button></div>';
     body.innerHTML = h;
     body.querySelectorAll('[data-rpain]').forEach((b) => b.addEventListener('click', () => {
       UI.pain = Number(b.dataset.rpain);
-      UI.msg = UI.pain > 3 ? L('الألم أعلى من المنطقة الآمنة. خفّف المدى أو أوقف الجلسة، وكلّم المتخصص إذا استمر.', 'Pain is above the safe zone. Reduce the range or stop, and ask a specialist if it persists.') : '';
+      UI.msg = UI.pain > (p.safe || 3) ? L('الألم أعلى من المنطقة الآمنة. خفّف المدى أو أوقف الجلسة، وكلّم المتخصص إذا استمر.', 'Pain is above the safe zone. Reduce the range or stop, and ask a specialist if it persists.') : '';
       const t = body.scrollTop; c.draw(); body.scrollTop = t;
     }));
     body.querySelector('#ap-rplay').addEventListener('click', () => {

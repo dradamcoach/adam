@@ -10,6 +10,9 @@
  * accepted rehab principles. Always review and adapt before assigning.
  */
 
+/* مراحل القوة والتحميل الثقيل تحتاج راحة أطول من 30 ثانية */
+export const heavyPhase = (ph) => /قوة|تقوية|ثقيل|تخزين الطاقة|تحميل تدريجي|تحميل كامل|إيكسنتريك/.test((ph.name && ph.name.ar) || '') && !/خفيفة/.test((ph.name && ph.name.ar) || '');
+
 export const REHAB_TEMPLATES = [
 
   /* ==================== الكتف ==================== */
@@ -18,8 +21,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'shoulder',
     name: { ar: 'التهاب أوتار الكفة المدورة', en: 'Rotator cuff tendinopathy' },
     about: {
-      ar: 'إجهاد في أوتار الكفة المدورة، غالبًا من تكرار الحركة فوق مستوى الكتف أو زيادة الحمل بسرعة. الألم يظهر مع الرفع الجانبي والحركات فوق الرأس، وأحيانًا بالليل عند النوم على الجنب المصاب.\n\nالتأهيل يعتمد على تقليل الحمل المؤلم مؤقتًا، وتحسين تحكم لوح الكتف، ثم تقوية تدريجية للأوتار.',
-      en: 'Overload of the rotator cuff tendons, usually from repetitive overhead work or a fast jump in training load. Pain shows up with lateral raises and overhead movement, sometimes at night lying on that side.\n\nRehab means temporarily reducing painful load, improving scapular control, then progressively loading the tendon.'
+      ar: 'إجهاد في أوتار الكفة المدورة، غالبًا من تكرار الحركة فوق مستوى الكتف أو زيادة الحمل بسرعة. الألم يظهر مع الرفع الجانبي والحركات فوق الرأس، وأحيانًا بالليل عند النوم على الجنب المصاب.\n\nالتأهيل يعتمد على تقليل الحمل المؤلم مؤقتًا، وتحسين تحكم لوح الكتف، ثم تقوية تدريجية للأوتار.\n\nراجع الطبيب إذا ظهر ضعف مفاجئ في الذراع بعد إصابة، أو حرارة، أو كان لديك تاريخ أورام، أو كان الألم مصدره الرقبة، أو لم يتحسن بعد 12 أسبوعًا.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Overload of the rotator cuff tendons, usually from repetitive overhead work or a fast jump in training load. Pain shows up with lateral raises and overhead movement, sometimes at night lying on that side.\n\nRehab means temporarily reducing painful load, improving scapular control, then progressively loading the tendon.\n\nSee a doctor if there is sudden arm weakness after an injury, fever, a history of cancer, pain coming from the neck, or no improvement after 12 weeks.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تهدئة وحماية', en: 'Calm and protect' },
@@ -115,13 +118,13 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'shoulder',
     name: { ar: 'الكتف المتجمد', en: 'Frozen shoulder (adhesive capsulitis)' },
     about: {
-      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وممكن يأخذ شهور.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة التي تزيد الالتهاب.',
-      en: 'Progressive stiffening of the shoulder capsule that markedly limits range, especially external rotation. It moves through painful, frozen, then thawing stages and can take months.\n\nRehab is patient and gradual: regular gentle stretching, avoiding aggressive movement that flares it.'
+      ar: 'تيبّس تدريجي في محفظة الكتف يقلل مدى الحركة بشكل واضح، خصوصًا الدوران الخارجي. يمر بمراحل: ألم متزايد، ثم تيبّس، ثم تحسّن تدريجي — وقد يستغرق شهورًا.\n\nالتأهيل صبور وتدريجي: إطالة منتظمة لطيفة، وتجنّب الحركات العنيفة التي تزيد الالتهاب.\n\nيُؤكَّد التشخيص عند الطبيب قبل البدء. وشدة الإطالة حسب تهيّج الكتف: إذا كان الألم 7 من 10 أو أكثر فتحرّك دون ألم فقط.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Progressive stiffening of the shoulder capsule that markedly limits range, especially external rotation. It moves through painful, frozen, then thawing stages and can take months.\n\nRehab is patient and gradual: regular gentle stretching, avoiding aggressive movement that flares it.\n\nConfirm the diagnosis with a doctor before starting. Match stretch intensity to irritability: with pain 7/10 or more, only move without pain.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'مرحلة الألم', en: 'Painful stage' },
         goal: { ar: 'السيطرة على الألم والحفاظ على أي مدى متاح', en: 'Control pain, preserve available range' },
-        criteria: { ar: 'نوم أفضل وألم ليلي أقل', en: 'Better sleep, less night pain' },
+        criteria: { ar: 'ألم 3/10 أو أقل ولا ألم ليلي', en: 'Pain 3/10 or less and no night pain' },
         exercises: [
           { name: { ar: 'بندول الكتف', en: 'Pendulum swings' }, sets: 3, reps: '30 ثانية' },
           { name: { ar: 'إطالة سلبية بالعصا', en: 'Assisted stick stretch' }, sets: 3, reps: '20 ثانية' }
@@ -157,8 +160,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'neck',
     name: { ar: 'شد وآلام الرقبة', en: 'Neck strain / mechanical neck pain' },
     about: {
-      ar: 'ألم وتيبّس في الرقبة غالبًا من وضع الجلوس الطويل، أو النوم بوضع غلط، أو إجهاد عضلي. يصاحبه أحيانًا صداع من قاعدة الجمجمة وشد في الترابيس.\n\nالتأهيل يركز على تحسين وضع الرأس والرقبة، وتقوية العضلات العميقة، وكسر فترات الجلوس الطويلة.',
-      en: 'Neck pain and stiffness, commonly from prolonged sitting, awkward sleeping posture, or muscular overload. Often comes with headaches from the skull base and tight traps.\n\nRehab focuses on head and neck positioning, deep neck flexor strength, and breaking up long sitting bouts.'
+      ar: 'ألم وتيبّس في الرقبة غالبًا من وضع الجلوس الطويل، أو النوم في وضعية خاطئة، أو إجهاد عضلي. يصاحبه أحيانًا صداع من قاعدة الجمجمة وشد في الترابيس.\n\nالتأهيل يركز على تحسين وضع الرأس والرقبة، وتقوية العضلات العميقة، وكسر فترات الجلوس الطويلة.\n\nتوجّه إلى الطبيب عاجلًا إذا بدأ الألم بعد حادث، أو ظهرت دوخة أو ازدواج في الرؤية أو صعوبة في الكلام، أو ضعف أو تنميل في الأطراف، أو اختلال في المشي، أو صداع مفاجئ شديد، أو حرارة.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Neck pain and stiffness, commonly from prolonged sitting, awkward sleeping posture, or muscular overload. Often comes with headaches from the skull base and tight traps.\n\nRehab focuses on head and neck positioning, deep neck flexor strength, and breaking up long sitting bouts.\n\nSeek urgent care if the pain started after an accident, or with dizziness, double vision or speech difficulty, limb weakness or numbness, unsteady walking, a sudden severe headache, or fever.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تهدئة', en: 'Settle symptoms' },
@@ -201,8 +204,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'lower_back',
     name: { ar: 'آلام أسفل الظهر غير النوعية', en: 'Non-specific low back pain' },
     about: {
-      ar: 'أشهر نوع من آلام الظهر، ولا يكون لماذا سبب تركيبي واضح. غالبًا يتحسن مع الحركة التدريجية، والراحة الطويلة بتأخّر التحسن.\n\nالتأهيل يركز على استعادة الثقة في الحركة، وتحكم الجذع، وتحميل تدريجي — ليس على الراحة.',
-      en: 'The most common type of back pain, without a clear structural cause. It usually improves with graded movement; prolonged rest tends to slow recovery.\n\nRehab focuses on restoring confidence in movement, trunk control, and graded loading rather than rest.'
+      ar: 'أشهر نوع من آلام الظهر، وليس له سبب بنيوي واضح. غالبًا يتحسن مع الحركة التدريجية، ووالراحة الطويلة تؤخر التحسن.\n\nالتأهيل يركز على استعادة الثقة في الحركة، وتحكم الجذع، وتحميل تدريجي — ليس على الراحة.\n\nتوجّه إلى الطوارئ فورًا إذا ظهر تنميل في منطقة العجان، أو اضطراب في البول أو البراز أو الوظيفة الجنسية، أو أعراض في الساقين. وراجع الطبيب مع الحرارة، أو نقص الوزن بلا سبب، أو تاريخ أورام، أو إصابة قوية.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'The most common type of back pain, without a clear structural cause. It usually improves with graded movement; prolonged rest tends to slow recovery.\n\nRehab focuses on restoring confidence in movement, trunk control, and graded loading rather than rest.\n\nGo to emergency care at once for numbness in the saddle area, bladder, bowel or sexual problems, or symptoms in the legs. See a doctor for fever, unexplained weight loss, a history of cancer, or major trauma.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حركة مبكرة', en: 'Early movement' },
@@ -231,7 +234,7 @@ export const REHAB_TEMPLATES = [
           { name: { ar: 'حمل جانبي (سوتكيس)', en: 'Suitcase carry' }, sets: 3, reps: '20 متر' }
         ] },
       { name: { ar: 'العودة الكاملة', en: 'Full return' },
-        goal: { ar: 'الرجوع للتمرين والشغل بحمل كامل', en: 'Return to full training and work' },
+        goal: { ar: 'العودة إلى التمرين والعمل بحمل كامل', en: 'Return to full training and work' },
         criteria: { ar: 'تحمّل الحمل الكامل بدون أعراض', en: 'Tolerates full load symptom-free' },
         exercises: [
           { name: { ar: 'ديدليفت تدريجي', en: 'Progressive deadlift' }, sets: 4, reps: '8' },
@@ -247,8 +250,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'elbow',
     name: { ar: 'مرفق لاعب التنس', en: "Tennis elbow (lateral epicondylalgia)" },
     about: {
-      ar: 'ألم على الجانب الخارجي للكوع بسبب إجهاد أوتار العضلات الباسطة للرسغ. يزيد مع القبضة القوية، ورفع الأشياء بكف لأسفل، والمصافحة.\n\nالتأهيل الأساسي فيه هو التحميل التدريجي للوتر — خصوصًا التمارين البطيئة في مرحلة الإطالة تحت المقاومة.',
-      en: 'Pain on the outside of the elbow from overload of the wrist extensor tendons. Worse with gripping, lifting palm-down, and handshakes.\n\nThe core of rehab is progressive tendon loading — especially slow eccentric work.'
+      ar: 'ألم على الجانب الخارجي للكوع بسبب إجهاد أوتار العضلات الباسطة للرسغ. يزيد مع القبضة القوية، ورفع الأشياء بكف لأسفل، والمصافحة.\n\nالتأهيل الأساسي فيه هو التحميل التدريجي للوتر — خصوصًا التمارين البطيئة في مرحلة الإطالة تحت المقاومة.\n\nراجع الطبيب إذا ظهر تنميل أو قفل في الكوع، أو بدأ الألم بعد سقوط، أو لم يتحسن بعد 12 أسبوعًا.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain on the outside of the elbow from overload of the wrist extensor tendons. Worse with gripping, lifting palm-down, and handshakes.\n\nThe core of rehab is progressive tendon loading — especially slow eccentric work.\n\nSee a doctor for numbness or a locking elbow, pain that started after a fall, or no improvement after 12 weeks.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تقليل التهيّج', en: 'Reduce irritability' },
@@ -288,8 +291,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'wrist',
     name: { ar: 'التواء الرسغ', en: 'Wrist sprain' },
     about: {
-      ar: 'إجهاد أو تمزق جزئي في أربطة الرسغ، غالبًا بعد الوقوع على اليد المفرودة. يصاحبه ألم وتورم وصعوبة في تحميل الوزن على اليد.\n\nالتأهيل يبدأ بالحماية، ثم استعادة المدى، وبعدها تحميل تدريجي على الكف.',
-      en: 'Strain or partial tear of the wrist ligaments, often after falling on an outstretched hand. Comes with pain, swelling, and difficulty weight-bearing through the hand.\n\nRehab moves from protection, to restoring range, then graded loading through the palm.'
+      ar: 'إجهاد أو تمزق جزئي في أربطة الرسغ، غالبًا بعد الوقوع على اليد المفرودة. يصاحبه ألم وتورم وصعوبة في تحميل الوزن على اليد.\n\nالتأهيل يبدأ بالحماية، ثم استعادة المدى، وبعدها تحميل تدريجي على الكف.\n\nمهم: بعد السقوط على اليد لا يبدأ البرنامج قبل فحص الطبيب، لأن كسر العظم الزورقي قد يُشخَّص خطأً على أنه التواء. من علاماته ألم عند قاعدة الإبهام، أو تورم، أو ألم مع القبضة، وقد تبدو الأشعة الأولى سليمة مدة 10 إلى 14 يومًا.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Strain or partial tear of the wrist ligaments, often after falling on an outstretched hand. Comes with pain, swelling, and difficulty weight-bearing through the hand.\n\nRehab moves from protection, to restoring range, then graded loading through the palm.\n\nImportant: after a fall on the hand, do not start before a doctor has examined it, because a scaphoid fracture can be mistaken for a sprain. Signs include pain at the base of the thumb, swelling or pain on gripping, and the first X-ray can look normal for 10–14 days.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حماية', en: 'Protection' },
@@ -329,8 +332,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'hip',
     name: { ar: 'التهاب أوتار الألوية', en: 'Gluteal tendinopathy' },
     about: {
-      ar: 'ألم على الجانب الخارجي للورك عند البروز العظمي، يزيد مع النوم على الجنب، والوقوف على رجل واحدة، وصعود السلم.\n\nمهم جدًا تجنّب وضعيات ضغط الوتر (مثل تقاطع الرجلين أو الوقوف بميل الحوض)، مع تحميل إيزومتري ثم تدريجي.',
-      en: 'Pain on the outer hip over the bony point, worse lying on that side, standing on one leg, and climbing stairs.\n\nAvoiding tendon-compressing positions (crossing legs, hanging on one hip) matters a lot, alongside isometric then graded loading.'
+      ar: 'ألم على الجانب الخارجي للورك عند البروز العظمي، يزيد مع النوم على الجنب، والوقوف على رجل واحدة، وصعود السلم.\n\nمهم جدًا تجنّب وضعيات ضغط الوتر (مثل تقاطع الرجلين أو الوقوف بميل الحوض)، مع تحميل إيزومتري ثم تدريجي.\n\nراجع الطبيب إذا لم تستطع التحميل على الرجل، أو كان الألم الليلي شديدًا، أو ظهرت حرارة.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain on the outer hip over the bony point, worse lying on that side, standing on one leg, and climbing stairs.\n\nAvoiding tendon-compressing positions (crossing legs, hanging on one hip) matters a lot, alongside isometric then graded loading.\n\nSee a doctor if you cannot bear weight, night pain is severe, or you have a fever.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تقليل الضغط', en: 'Reduce compression' },
@@ -344,8 +347,8 @@ export const REHAB_TEMPLATES = [
         goal: { ar: 'تحسين تحكم الحوض', en: 'Improve pelvic control' },
         criteria: { ar: 'الوقوف على رجل واحدة 30 ثانية بثبات', en: '30-second steady single-leg stand' },
         exercises: [
-          { name: { ar: 'المحارة (كلام شل)', en: 'Clamshell' }, sets: 3, reps: '15' },
-          { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '15' },
+          { name: { ar: 'إبعاد الورك بالشريط مستلقيًا', en: 'Supine banded hip abduction' }, sets: 3, reps: '15' },
+          { name: { ar: 'إبعاد الورك بالشريط واقفًا', en: 'Standing banded hip abduction' }, sets: 3, reps: '15' },
           { name: { ar: 'مشي جانبي بالشريط المطاطي', en: 'Band lateral walk' }, sets: 3, reps: '15 خطوة' }
         ] },
       { name: { ar: 'تحميل وظيفي', en: 'Functional loading' },
@@ -371,14 +374,15 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'ألم مفصل الرضفة الفخذي', en: 'Patellofemoral pain' },
     about: {
-      ar: 'ألم حول أو خلف صابونة الركبة، يزيد مع نزول السلم، والجلوس الطويل بركبة مثنية، والسكوات العميق.\n\nمعظم الحالات تتحسن بتقوية الفخذ الأمامي والألوية، وتحسين التحكم في اتجاه الركبة أثناء الحركة، مع تعديل الحمل مؤقتًا.',
-      en: 'Pain around or behind the kneecap, worse going downstairs, sitting long with a bent knee, and deep squatting.\n\nMost cases improve with quadriceps and glute strengthening, better knee-tracking control, and temporary load modification.'
+      ar: 'ألم حول أو خلف الرضفة، يزيد مع نزول السلم، والجلوس الطويل بركبة مثنية، والسكوات العميق.\n\nمعظم الحالات تتحسن بتقوية الفخذ الأمامي والألوية، وتحسين التحكم في اتجاه الركبة أثناء الحركة، مع تعديل الحمل مؤقتًا.\n\nزِد التكرارات تدريجيًا. وراجع الطبيب إذا تورمت الركبة أو أُقفلت أو خانتك، أو مع ألم في الورك لدى المراهقين.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain around or behind the kneecap, worse going downstairs, sitting long with a bent knee, and deep squatting.\n\nMost cases improve with quadriceps and glute strengthening, better knee-tracking control, and temporary load modification.\n\nBuild repetitions gradually. See a doctor if the knee swells, locks or gives way, or for hip pain in teenagers.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تقليل الألم', en: 'Reduce pain' },
         goal: { ar: 'تعديل الحمل وتفعيل الفخذ الأمامي', en: 'Modify load, activate the quads' },
         criteria: { ar: 'نزول السلم بألم أقل من 3/10', en: 'Stairs under 3/10 pain' },
         exercises: [
+          { name: { ar: 'إبعاد الورك جانبًا', en: 'Side-lying hip abduction' }, sets: 3, reps: '15' },
           { name: { ar: 'شد الفخذ الأمامي ثابت', en: 'Quad set' }, sets: 4, reps: '10 ثوانٍ' },
           { name: { ar: 'رفع الرجل ممدودة', en: 'Straight leg raise' }, sets: 3, reps: '12' },
           { name: { ar: 'سكوات على الحائط (زاوية صغيرة)', en: 'Wall sit, shallow' }, sets: 3, reps: '20 ثانية' }
@@ -415,8 +419,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'التهاب وتر الرضفة', en: 'Patellar tendinopathy' },
     about: {
-      ar: 'ألم تحت صابونة الركبة مباشرة، شائع في رياضات القفز. الألم يظهر مع القفز والهبوط والسكوات العميق، ويتحسن بالإحماء ويرجع بعد النشاط.\n\nالعلاج الأساسي تحميل تدريجي للوتر: إيزومتري ← بطيء ثقيل ← تخزين طاقة (قفز).',
-      en: 'Pain right below the kneecap, common in jumping sports. It shows with jumping, landing, and deep squats, often warming up during activity and returning after.\n\nThe mainstay is progressive tendon loading: isometric → heavy slow → energy storage (jumping).'
+      ar: 'ألم تحت الرضفة مباشرة، شائع في رياضات القفز. الألم يظهر مع القفز والهبوط والسكوات العميق، ويتحسن بالإحماء ويرجع بعد النشاط.\n\nالعلاج الأساسي تحميل تدريجي للوتر: إيزومتري ← بطيء ثقيل ← تخزين طاقة (قفز).\n\nفي المرحلتين الثانية والثالثة: راحة من دقيقتين إلى 3 دقائق بين المجموعات، و3 مرات في الأسبوع. وتوجّه إلى الطبيب فورًا إذا فقدت القدرة على فرد الركبة.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain right below the kneecap, common in jumping sports. It shows with jumping, landing, and deep squats, often warming up during activity and returning after.\n\nThe mainstay is progressive tendon loading: isometric → heavy slow → energy storage (jumping).\n\nIn phases two and three: rest 2–3 minutes between sets, 3 times a week. See a doctor at once if you lose the ability to straighten the knee.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'إيزومتري', en: 'Isometric' },
@@ -428,7 +432,7 @@ export const REHAB_TEMPLATES = [
         ] },
       { name: { ar: 'تحميل بطيء ثقيل', en: 'Heavy slow loading' },
         goal: { ar: 'بناء تحمّل الوتر', en: 'Build tendon capacity' },
-        criteria: { ar: 'تحمّل التحميل الثقيل بدون ألم لليوم التالي', en: 'Heavy load with no next-day pain' },
+        criteria: { ar: 'تحمّل التحميل الثقيل بألم 3/10 أو أقل ودون زيادة لليوم التالي، وبعدها يبدأ القفز', en: 'Heavy load with no next-day pain' },
         exercises: [
           { name: { ar: 'سكوات بطيء', en: 'Slow tempo squat' }, sets: 4, reps: '8' },
           { name: { ar: 'ليج برس بطيء', en: 'Slow leg press' }, sets: 4, reps: '8' },
@@ -456,8 +460,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'ما بعد إصلاح الرباط الصليبي الأمامي', en: 'ACL reconstruction — post-op' },
     about: {
-      ar: '⚠️ الحالة هذه يجب أن تمشي مع بروتوكول الجرّاح المعالج والتوقيتات التي حدّدها. القالب هذا إطار عام فقط.\n\nالتأهيل يأخذ شهور، ويمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية ليست بالوقت فقط.',
-      en: '⚠️ This must follow the operating surgeon\'s protocol and timelines. This template is a general framework only.\n\nRehab takes months, moving from restoring full extension and muscle control, to strength, then criteria-based (not time-only) return to sport.'
+      ar: '⚠️ يجب أن تتبع هذه الحالة بروتوكول الجرّاح المعالج والتوقيتات التي حدّدها. القالب هذا إطار عام فقط.\n\nالتأهيل يأخذ شهور، ويمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية ليست بالوقت فقط.\n\nلا عودة إلى الرياضة قبل 9 أشهر، ومع قوة فخذ 90% أو أكثر، ونتائج وثب 90% أو أكثر، وموافقة الجرّاح. توجّه إلى الطبيب فورًا مع علامات الجلطة (تورم أو سخونة أو ألم في السمانة) أو العدوى (احمرار أو إفرازات أو حرارة).\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: '⚠️ This must follow the operating surgeon\'s protocol and timelines. This template is a general framework only.\n\nRehab takes months, moving from restoring full extension and muscle control, to strength, then criteria-based (not time-only) return to sport.\n\nNo return to sport before 9 months, and only with 90% or more quadriceps strength, hop tests of 90% or more, and the surgeon’s clearance. See a doctor at once for signs of a clot (calf swelling, warmth or pain) or infection (redness, discharge or fever).\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'ما بعد الجراحة مباشرة', en: 'Early post-op' },
@@ -478,7 +482,7 @@ export const REHAB_TEMPLATES = [
         ] },
       { name: { ar: 'القوة والتحكم', en: 'Strength and control' },
         goal: { ar: 'قوة على رجل واحدة وتحكم في الهبوط', en: 'Single-leg strength and landing control' },
-        criteria: { ar: 'قوة الفخذ 80% من الجهة السليمة', en: 'Quad strength at 80% of the other side' },
+        criteria: { ar: 'قوة الفخذ 80% من الجهة السليمة، ولا يبدأ الجري إلا دون تورم وبموافقة الجرّاح', en: 'Quad strength at 80% of the other side' },
         exercises: [
           { name: { ar: 'سكوات بلغاري', en: 'Bulgarian split squat' }, sets: 3, reps: '10' },
           { name: { ar: 'نزول من صندوق', en: 'Step-down' }, sets: 3, reps: '12' },
@@ -486,7 +490,7 @@ export const REHAB_TEMPLATES = [
         ] },
       { name: { ar: 'العودة للرياضة', en: 'Return to sport' },
         goal: { ar: 'قفز وتغيير اتجاه بمعايير موضوعية', en: 'Hopping and cutting against objective criteria' },
-        criteria: { ar: 'اختبارات الوثب ≥ 90% + موافقة الجرّاح', en: 'Hop tests ≥ 90% + surgeon clearance' },
+        criteria: { ar: 'قوة الفخذ 90% أو أكثر + اختبارات الوثب 90% أو أكثر + 9 أشهر على الأقل + موافقة الجرّاح', en: 'Hop tests ≥ 90% + surgeon clearance' },
         exercises: [
           { name: { ar: 'اختبارات الوثب', en: 'Hop testing' }, sets: 3, reps: '5' },
           { name: { ar: 'تدريب تغيير الاتجاه', en: 'Cutting drills' }, sets: 3, reps: '8' },
@@ -499,10 +503,10 @@ export const REHAB_TEMPLATES = [
   {
     id: 'hamstring_strain',
     bodyPart: 'other',
-    name: { ar: 'شد/تمزق أوتار الركبة', en: 'Hamstring strain' },
+    name: { ar: 'شد أو تمزق العضلات الخلفية للفخذ', en: 'Hamstring strain' },
     about: {
-      ar: 'إصابة شائعة في الجري السريع، تحدث غالبًا في مرحلة الأرجحة الأخيرة قبل ملامسة الأرض. نسبة الارتجاع عالية لو الرجوع للرياضة كان بدري.\n\nالتمارين الإيكسنتريك (مثل النورديك) هي حجر الأساس في الوقاية والتأهيل.',
-      en: 'A common sprinting injury, usually occurring in late swing phase. Re-injury rates are high if return to sport is rushed.\n\nEccentric work (Nordic curls and similar) is the cornerstone of both rehab and prevention.'
+      ar: 'إصابة شائعة في الجري السريع، تحدث غالبًا في مرحلة الأرجحة الأخيرة قبل ملامسة الأرض. نسبة الارتجاع عالية إذا كانت العودة إلى الرياضة مبكرة.\n\nالتمارين الإيكسنتريك (مثل النورديك) هي حجر الأساس في الوقاية والتأهيل.\n\nتوجّه إلى الطبيب عاجلًا إذا شعرت بطقّة مع كدمة واسعة أو عجزت عن المشي، أو كان الألم ممتدًا مع تنميل. تجنّب الحمل العالي في البداية، وابدأ هرولة متدرجة قبل مرحلة العودة للجري.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'A common sprinting injury, usually occurring in late swing phase. Re-injury rates are high if return to sport is rushed.\n\nEccentric work (Nordic curls and similar) is the cornerstone of both rehab and prevention.\n\nSeek urgent care for a pop with wide bruising or inability to walk, or pain spreading with numbness. Avoid heavy loading early, and add graded jogging before the return-to-running phase.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حماية', en: 'Protection' },
@@ -521,7 +525,7 @@ export const REHAB_TEMPLATES = [
         ] },
       { name: { ar: 'إيكسنتريك', en: 'Eccentric loading' },
         goal: { ar: 'تحميل إيكسنتريك في مدى طويل', en: 'Eccentric loading at long length' },
-        criteria: { ar: 'أداء النورديك بتحكم', en: 'Controlled Nordic curl' },
+        criteria: { ar: 'أداء النورديك بتحكم + هرولة متدرجة دون ألم', en: 'Controlled Nordic curl' },
         exercises: [
           { name: { ar: 'نورديك هامسترينج', en: 'Nordic hamstring curl' }, sets: 3, reps: '6' },
           { name: { ar: 'ديدليفت رومانى', en: 'Romanian deadlift' }, sets: 3, reps: '10' },
@@ -543,8 +547,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'ankle',
     name: { ar: 'التواء الكاحل الخارجي', en: 'Lateral ankle sprain' },
     about: {
-      ar: 'أشهر إصابة رياضية على الإطلاق، تحدث مع لَيّ القدم للداخل. التورم والألم يكونوا على الجانب الخارجي.\n\nأهم شيء في التأهيل — والذي بتتنسي كثير — هي تدريب التوازن وحس الوضع، لأنه الذي يمنع تكرار الالتواء.',
-      en: 'The most common sports injury, from the foot rolling inward. Swelling and pain sit on the outer ankle.\n\nThe most important and most often skipped part of rehab is balance and proprioception training — it is what prevents recurrence.'
+      ar: 'أشهر إصابة رياضية على الإطلاق، تحدث مع لَيّ القدم للداخل. يظهر التورم والألم في الجانب الخارجي.\n\nأهم شيء في التأهيل — وكثيرًا ما يُهمَل: تدريب التوازن وحس الوضع، لأنه الذي يمنع تكرار الالتواء.\n\nقبل البدء: إذا عجزت عن المشي 4 خطوات، أو كان هناك ألم في العظم عند الكعبين أو قاعدة المشط الخامس أو العظم الزورقي، فيلزم عمل أشعة. واستخدم دعامة للكاحل مع تمارين التوازن للوقاية.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'The most common sports injury, from the foot rolling inward. Swelling and pain sit on the outer ankle.\n\nThe most important and most often skipped part of rehab is balance and proprioception training — it is what prevents recurrence.\n\nBefore starting: if you cannot walk 4 steps, or have bone tenderness at the ankle bones, the base of the fifth metatarsal or the navicular, get an X-ray. Use an ankle brace along with balance work to prevent another sprain.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حماية وتقليل التورم', en: 'Protect and reduce swelling' },
@@ -586,8 +590,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'ankle',
     name: { ar: 'التهاب وتر أخيل', en: 'Achilles tendinopathy' },
     about: {
-      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح في الصباح الباكر وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومن المهم ألا توقف النشاط تمامًا.',
-      en: 'Pain and stiffness in the Achilles tendon, most noticeable first thing in the morning and at the start of activity. Common after a rapid increase in running volume.\n\nThe mainstay is progressive loading: isometric → heavy slow calf raises → plyometrics. Complete rest is not the answer.'
+      ar: 'ألم وتيبّس في وتر أخيل، يظهر بوضوح في الصباح الباكر وعند بداية النشاط. شائع مع زيادة حجم الجري بسرعة.\n\nالعلاج الأساسي تحميل تدريجي: إيزومتري ← رفع سمانة بطيء ثقيل ← قفز. ومن المهم ألا توقف النشاط تمامًا.\n\nتوجّه إلى الطوارئ إذا شعرت بضربة مفاجئة أو لم تستطع الوقوف على أطراف أصابعك (احتمال قطع). وإذا كان الألم عند اتصال الوتر بالعقب فلا تُنزل الكعب تحت مستوى الدرجة. راحة من دقيقتين إلى 3 دقائق في مراحل القوة.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain and stiffness in the Achilles tendon, most noticeable first thing in the morning and at the start of activity. Common after a rapid increase in running volume.\n\nThe mainstay is progressive loading: isometric → heavy slow calf raises → plyometrics. Complete rest is not the answer.\n\nGo to emergency care for a sudden kick-like feeling or if you cannot rise onto your toes (possible rupture). With pain where the tendon joins the heel, do not drop the heel below the step. Rest 2–3 minutes in strength phases.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'إيزومتري', en: 'Isometric' },
@@ -626,8 +630,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'foot',
     name: { ar: 'التهاب اللفافة الأخمصية', en: 'Plantar fasciitis' },
     about: {
-      ar: 'ألم أسفل الكعب، أوضح ما يكون في أول خطوات بعد النوم أو بعد الجلوس الطويل. يتحسن مع الحركة ويرجع آخر اليوم.\n\nالتأهيل يجمع بين إطالة اللفافة والسمانة، وتقوية عضلات القدم الصغيرة، وتحميل تدريجي بطيء.',
-      en: 'Pain under the heel, sharpest in the first steps after sleeping or long sitting. It eases with movement and returns later in the day.\n\nRehab combines plantar fascia and calf stretching, intrinsic foot strengthening, and slow progressive loading.'
+      ar: 'ألم أسفل الكعب، أوضح ما يكون في أول خطوات بعد النوم أو بعد الجلوس الطويل. يتحسن مع الحركة ويرجع آخر اليوم.\n\nالتأهيل يجمع بين إطالة اللفافة والسمانة، وتقوية عضلات القدم الصغيرة، وتحميل تدريجي بطيء.\n\nراجع الطبيب إذا ظهر تنميل، أو بدأ الألم بعد سقوط، أو كان الألم ليليًا.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain under the heel, sharpest in the first steps after sleeping or long sitting. It eases with movement and returns later in the day.\n\nRehab combines plantar fascia and calf stretching, intrinsic foot strengthening, and slow progressive loading.\n\nSee a doctor for numbness, pain after a fall, or night pain.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تقليل الألم', en: 'Reduce pain' },
@@ -668,8 +672,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد العضلة المقربة (الأربية)', en: 'Adductor / groin strain' },
     about: {
-      ar: 'ألم في الفخذ الداخلي، شائع في رياضات تغيير الاتجاه والركل مثل كرة القدم. يزيد مع ضم الرجلين والحركات الجانبية السريعة.\n\nبرنامج كوبنهاجن للتقريب من أشهر البرامج المثبتة في الوقاية والتأهيل.',
-      en: 'Inner-thigh pain, common in cutting and kicking sports like football. Worse with squeezing the legs together and fast lateral movement.\n\nThe Copenhagen adductor programme is one of the best-established approaches for both prevention and rehab.'
+      ar: 'ألم في الفخذ الداخلي، شائع في رياضات تغيير الاتجاه والركل مثل كرة القدم. يزيد مع ضم الرجلين والحركات الجانبية السريعة.\n\nبرنامج كوبنهاجن للتقريب من أشهر البرامج المثبتة في الوقاية والتأهيل.\n\nراجع الطبيب إذا كان ألم الأربية ليليًا أو يظهر مع التحميل عند العدّائين (احتمال كسر إجهادي)، أو ظهر انتفاخ (احتمال فتق).\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Inner-thigh pain, common in cutting and kicking sports like football. Worse with squeezing the legs together and fast lateral movement.\n\nThe Copenhagen adductor programme is one of the best-established approaches for both prevention and rehab.\n\nSee a doctor for night or load-related groin pain in a runner (possible stress fracture), or a bulge (possible hernia).\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تهدئة', en: 'Settle' },
@@ -708,8 +712,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد عضلة السمانة', en: 'Calf strain' },
     about: {
-      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. يشعر المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل يجب أن يشمل رفع السمانة بالركبة ممدودة (للتوأمية) وبالركبة مثنية (للنعلية) لكي يغطي العضلتين.',
-      en: 'Common in running, jumping, and stop-start sports. Often felt as a sudden strike or pull at the back of the leg.\n\nRehab must include calf raises with the knee straight (gastrocnemius) and bent (soleus) to cover both muscles.'
+      ar: 'إصابة شائعة في الجري والقفز والرياضات المفاجئة. يشعر المصاب بضربة أو شد مفاجئ خلف الساق.\n\nالتأهيل يجب أن يشمل رفع السمانة بالركبة ممدودة (للتوأمية) وبالركبة مثنية (للنعلية) لكي يغطي العضلتين.\n\nطوارئ: تورم أو سخونة أو احمرار في السمانة، خاصةً بلا إصابة واضحة (احتمال جلطة وريدية). ويتأكد الطبيب أيضًا من سلامة وتر أخيل.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Common in running, jumping, and stop-start sports. Often felt as a sudden strike or pull at the back of the leg.\n\nRehab must include calf raises with the knee straight (gastrocnemius) and bent (soleus) to cover both muscles.\n\nEmergency: calf swelling, warmth or redness, especially without a clear injury (possible vein clot). A doctor should also rule out an Achilles rupture.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حماية', en: 'Protection' },
@@ -749,8 +753,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'قطع غضروف هلالي (تأهيل تحفظي)', en: 'Meniscus tear — non-operative' },
     about: {
-      ar: 'مناسب لقطع غضروف هلالي بسيط بدون قفل مفصلي واضح، وبيتقرر مع الطبيب المعالج. التركيز على تقليل التورم أول شيء، ثم بناء قوة الفخذ الأمامي والخلفي تدريجيًا مع تجنب السكوات العميق والاستدارة الحادة في المراحل الأولى.',
-      en: 'Suitable for a minor meniscus tear without clear locking, decided together with the treating physician. Focus on reducing swelling first, then gradually building quadriceps and hamstring strength while avoiding deep squats and sharp twisting in the early phases.'
+      ar: 'مناسب لقطع غضروف هلالي بسيط بدون قفل مفصلي واضح، ويُقرَّر مع الطبيب المعالج. التركيز على تقليل التورم أول شيء، ثم بناء قوة الفخذ الأمامي والخلفي تدريجيًا مع تجنب السكوات العميق والاستدارة الحادة في المراحل الأولى.\n\nتوجّه إلى الطبيب عاجلًا إذا أُقفلت الركبة. وإذا كان العمر أقل من 25 سنة والإصابة حادة، فراجع طبيب العظام مبكرًا.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Suitable for a minor meniscus tear without clear locking, decided together with the treating physician. Focus on reducing swelling first, then gradually building quadriceps and hamstring strength while avoiding deep squats and sharp twisting in the early phases.\n\nSeek urgent care if the knee locks. Under 25 with an acute injury, see an orthopaedic doctor early.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تقليل التورم', en: 'Swelling control' },
@@ -781,10 +785,10 @@ export const REHAB_TEMPLATES = [
   {
     id: 'shin_splints',
     bodyPart: 'other',
-    name: { ar: 'التهاب الساق الأمامي (شين سبلينتس)', en: 'Shin splints (medial tibial stress syndrome)' },
+    name: { ar: 'ألم الساق (شين سبلينتس)', en: 'Shin splints (medial tibial stress syndrome)' },
     about: {
-      ar: 'ألم منتشر على طول عظمة الساق الأمامية، شائع عند زيادة حجم الجري فجأة أو الجري على أرض صلبة. أهم شيء تقليل الحمل مؤقتًا (تقليل مسافة الجري أو التبديل لأنشطة بدون صدمة) قبل الرجوع التدريجي.',
-      en: 'Diffuse pain along the front of the shin, common with a sudden increase in running volume or running on hard surfaces. The priority is temporarily reducing load (cutting running distance or switching to low-impact activity) before a gradual return.'
+      ar: 'ألم منتشر على طول الحافة الداخلية الخلفية لعظمة الساق، شائع عند زيادة حجم الجري فجأة أو الجري على أرض صلبة. أهم شيء تقليل الحمل مؤقتًا (تقليل مسافة الجري أو التبديل لأنشطة بدون صدمة) قبل الرجوع التدريجي.\n\nأوقف البرنامج واطلب أشعة إذا كان الألم في نقطة محددة، أو مع تورم، أو في الراحة (احتمال كسر إجهادي، ومقدمة الساق موضع عالي الخطورة).\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Diffuse pain along the inner back edge of the shin bone, common with a sudden increase in running volume or running on hard surfaces. The priority is temporarily reducing load (cutting running distance or switching to low-impact activity) before a gradual return.\n\nStop and get imaging if the pain is in one precise spot, comes with swelling, or is there at rest (possible stress fracture; the front of the shin is a high-risk site).\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تخفيف الحمل', en: 'Load reduction' },
@@ -817,8 +821,8 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'other',
     name: { ar: 'شد عضلة الفخذ الأمامي', en: 'Quadriceps strain' },
     about: {
-      ar: 'إصابة شائعة في الرياضات التي فيها ركل أو تسارع مفاجئ. مثل شد السمانة، مهم الحفاظ على نطاق الحركة أول شيء قبل بناء القوة، وتجنب الرجوع المبكر للركض السريع.',
-      en: 'Common in sports involving kicking or sudden sprinting. As with calf strains, it is important to maintain range of motion first before rebuilding strength, and to avoid an early return to sprinting.'
+      ar: 'إصابة شائعة في الرياضات التي فيها ركل أو تسارع مفاجئ. مثل شد السمانة، مهم الحفاظ على نطاق الحركة أول شيء قبل بناء القوة، وتجنب الرجوع المبكر للركض السريع.\n\nتوجّه إلى الطوارئ مع كدمة أو فجوة كبيرة، أو ألم شديد متزايد مع تصلب الفخذ. وتجنّب التدليك العنيف في الأيام الأولى.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Common in sports involving kicking or sudden sprinting. As with calf strains, it is important to maintain range of motion first before rebuilding strength, and to avoid an early return to sprinting.\n\nGo to emergency care for a large bruise or gap, or severe, worsening pain with a hard thigh. Avoid deep massage in the first days.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'حماية', en: 'Protection' },
@@ -849,10 +853,10 @@ export const REHAB_TEMPLATES = [
   {
     id: 'si_joint_dysfunction',
     bodyPart: 'lower_back',
-    name: { ar: 'خلل المفصل العجزي الحرقفي', en: 'Sacroiliac (SI) joint dysfunction' },
+    name: { ar: 'ألم المفصل العجزي الحرقفي', en: 'Sacroiliac (SI) joint dysfunction' },
     about: {
-      ar: 'ألم غالبًا على جانب واحد من أسفل الظهر قريب من عظمة الحوض، ويزيد مع الوقوف الطويل على رجل واحدة أو صعود السلم. التأهيل يركز على استقرار الحوض والعضلات المحيطة به.',
-      en: 'Pain usually on one side of the lower back near the pelvis, often worsened by prolonged single-leg standing or climbing stairs. Rehab focuses on pelvic stability and the surrounding musculature.'
+      ar: 'ألم غالبًا على جانب واحد من أسفل الظهر قريب من عظمة الحوض، ويزيد مع الوقوف الطويل على رجل واحدة أو صعود السلم. التأهيل يركز على استقرار الحوض والعضلات المحيطة به.\n\nراجع الطبيب مع تيبّس صباحي طويل في سن صغيرة، أو حرارة. وتوجّه إلى الطوارئ مع تنميل منطقة العجان أو اضطراب البول أو البراز.\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      en: 'Pain usually on one side of the lower back near the pelvis, often worsened by prolonged single-leg standing or climbing stairs. Rehab focuses on pelvic stability and the surrounding musculature.\n\nSee a doctor for long morning stiffness at a young age or fever. Go to emergency care for saddle numbness or bladder or bowel changes.\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [
       { name: { ar: 'تهدئة الأعراض', en: 'Symptom calming' },
