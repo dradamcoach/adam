@@ -8,7 +8,7 @@ import { paintTexts } from './state-screens.js?v=2';
 import { doc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
-import { companyCategoryName, safeHttps } from '../company-store.js?v=25';
+import { companyCategoryName, safeHttps } from '../company-store.js?v=26';
 import { specialtyName } from '../providers.js';
 
 let setDoc, addDoc, updateDoc, deleteDoc, app, auth, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, DELETE_ICON_SVG, setStatusMessage, applyLanguage, clientsScreen, clientScreen, signupScreen, problemText, showScreen, addFig, routeUser, compressImage, iconSvg, isFullAdminAccount, fetchPaymentSettings, paymentInstructionLines, chatViewerIsCoach, chatSenderFields, fetchWelcomeSettings, withLang, refreshNotifCountSoon, refreshNotifCount, goToNotifTarget, renderRemindBox, sendPush, readLang, getCurrentChatEmail, readCurrentProviderEmail, readCurrentClient, readClientEmail, getClientRecord, readClientName, getChatThread, getWelcomeSettings, getTeamEditEmail, getNotifItems, getNotifFor, getNotifUnreadTotal, getJoinPending;
@@ -97,7 +97,8 @@ document.getElementById('store-submit-order-btn').addEventListener('click', asyn
       items: storeCart.map(function (item) {
         return { productId: item.productId, name: item.name, price: item.price, qty: item.qty };
       }),
-      total: cartTotal(),
+      total: cartTotal() + deliveryFee(),
+      delivery: deliveryFee(),
       method: storePayMethod.value,
       reference: storePayReference.value.trim(),
       note: storePayNote.value.trim(),
@@ -643,7 +644,7 @@ function renderMyOrders() {
     row.appendChild(img);
     const text = stEl('div');
     const when = order.createdAt ? new Date(order.createdAt).toLocaleDateString(readLang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' }) : '';
-    text.appendChild(stEl('b', '', t('store_order_word') + ' ' + when));
+    text.appendChild(stEl('b', '', t('store_order_word') + (orderNo(order) ? ' #' + orderNo(order) : '') + ' · ' + when));
     text.appendChild(stEl('small', '', (order.items || []).map(function (i) { return i.name + (i.qty > 1 ? ' ×' + i.qty : ''); }).join(sep) + ' · ' + egp(order.total)));
     row.appendChild(text);
     row.appendChild(stEl('em', '', storeOrderStatusLabel(order.status)));
@@ -669,6 +670,20 @@ function addToCart(product, flavor) {
 
 function cartTotal() {
   return storeCart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+}
+
+/* مصاريف التوصيل: من إعدادات الدفع، بتتقري مرة أول ما السلة تتعرض */
+let storeDelivery = null;
+function deliveryFee() { return storeCart.length ? (storeDelivery || 0) : 0; }
+function loadDeliveryFee() {
+  return Promise.resolve(fetchPaymentSettings()).then(function (s) {
+    storeDelivery = Math.max(0, Number(s && s.deliveryFee) || 0);
+    return storeDelivery;
+  });
+}
+function orderNo(order) {
+  const n = Date.parse((order && order.createdAt) || '');
+  return n ? String(n).slice(-6) : '';
 }
 
 function renderCart() {
@@ -719,10 +734,17 @@ function renderCart() {
   addr.classList.toggle('hidden', !has);
   storeCartTotal.className = 'ap-tstats';
   storeCartTotal.innerHTML = '';
+  if (deliveryFee()) {
+    const fee = stEl('div');
+    fee.appendChild(stEl('b', '', egp(deliveryFee())));
+    fee.appendChild(stEl('span', '', t('store_delivery_label')));
+    storeCartTotal.appendChild(fee);
+  }
   const total = stEl('div');
-  total.appendChild(stEl('b', 'hi', egp(cartTotal())));
+  total.appendChild(stEl('b', 'hi', egp(cartTotal() + deliveryFee())));
   total.appendChild(stEl('span', '', t('store_total_label')));
   storeCartTotal.appendChild(total);
+  if (has && storeDelivery === null) loadDeliveryFee().then(function (fee) { if (fee) renderCart(); }).catch(function () {});
   storeCartTotal.classList.toggle('hidden', !has);
   const go = document.getElementById('store-checkout-btn');
   go.classList.toggle('hidden', !has);
@@ -990,7 +1012,7 @@ function paintStoreOrdersAdmin(orders) {
     img.src = productImage(productById(((order.items || [])[0] || {}).productId));
     img.alt = '';
     const text = stEl('span');
-    text.appendChild(stEl('b', '', t('store_order_word') + ' ' + (order.clientName || order.clientEmail)));
+    text.appendChild(stEl('b', '', t('store_order_word') + (orderNo(order) ? ' #' + orderNo(order) : '') + ' · ' + (order.clientName || order.clientEmail)));
     text.appendChild(stEl('small', '', (order.items || []).map(function (i) { return i.name + (i.qty > 1 ? ' ×' + i.qty : ''); }).join(sep) + (order.note ? ' · ' + order.note : '')));
     row.append(img, text, stEl('em', '', egp(order.total)));
     list.appendChild(row);
@@ -1734,6 +1756,10 @@ export async function renderPushBox() {
   box.classList.remove('hidden');
   btn.classList.add('hidden');
   box.classList.remove('is-on');
+  /* لحد ما العميل يفعّلها يفضل الصندوق فوق القايمة؛ بعد التفعيل ينزل تحت */
+  const list = document.getElementById('notif-list');
+  const onNow = () => { document.getElementById('notif-empty').after(box); box.classList.add('is-on'); text.textContent = t('notif_push_on'); renderRemindBox(); };
+  if (list) list.before(box);
 
   const np = nativePush();
   if (np) {
@@ -1741,7 +1767,7 @@ export async function renderPushBox() {
     let flagOn = false;
     try { flagOn = localStorage.getItem(pushFlagKey()) === '1'; } catch (e) { /* تجاهل */ }
     if (perm === 'granted' && flagOn) {
-      text.textContent = t('notif_push_on'); box.classList.add('is-on'); renderRemindBox();
+      onNow();
       /* عنوان الجهاز قد يتغير بعد تحديث التطبيق؛ نحدّثه مرة في كل فتح دون سؤال */
       if (!nativePushRefreshed) { nativePushRefreshed = true; np.getToken().then(savePushToken).catch(function () {}); }
       return;
@@ -1753,7 +1779,7 @@ export async function renderPushBox() {
   }
   if (isIosDevice() && !isStandaloneApp()) { text.textContent = t('notif_push_ios'); return; }
   if (!pushSupported()) { text.textContent = t('notif_push_unsupported'); return; }
-  if (pushIsOnHere()) { text.textContent = t('notif_push_on'); box.classList.add('is-on'); renderRemindBox(); return; }
+  if (pushIsOnHere()) { onNow(); return; }
   if (Notification.permission === 'denied') { text.textContent = t('notif_push_denied'); return; }
   text.textContent = t('notif_push_hint');
   btn.classList.remove('hidden');

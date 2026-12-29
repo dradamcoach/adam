@@ -32,6 +32,7 @@
       empty: 'لا توجد أصناف في الأيام المختارة.',
       uncooked: 'وزن قبل الطبخ',
       about: 'نحو',
+      tochat: 'أرسلها لمحادثة المتخصص',
       share: 'شارك القائمة',
       copy: 'انسخ',
       print: 'اطبع / PDF',
@@ -57,6 +58,7 @@
       empty: 'No food in the selected days.',
       uncooked: 'uncooked weight',
       about: 'about',
+      tochat: 'Send to my specialist chat',
       share: 'Share list',
       copy: 'Copy',
       print: 'Print / PDF',
@@ -384,6 +386,7 @@
       '<div class="ash-body"></div>' +
       '<div class="ash-foot">' +
       '<button type="button" class="ash-btn main" data-a="share">' + esc(T('share')) + '</button>' +
+      (document.getElementById('open-chat-btn') ? '<button type="button" class="ash-btn" data-a="chat">' + esc(T('tochat')) + '</button>' : '') +
       '<button type="button" class="ash-btn" data-a="print">PDF</button>' +
       '<button type="button" class="ash-btn minor" data-a="copy">' + esc(T('copy')) + '</button>' +
       '<button type="button" class="ash-btn minor" data-a="clear">' + esc(T('clear')) + '</button>' +
@@ -457,6 +460,14 @@
       if (a === 'clear') { ticks = {}; saveTicks(storeKey, ticks); drawList(); return; }
       if (!sections.length) { toast(T('empty')); return; }
       var text = shareText(sections, ticks, daysLine());
+      if (a === 'chat') {
+        /* النص بيتحط في خانة المحادثة، ومفيش إرسال لوحده */
+        window.__adamChatDraft = text;
+        var shut = ov.querySelector('.ash-x'); if (shut) shut.click();
+        if (window.__adamPlusClose) window.__adamPlusClose();
+        var opener = document.getElementById('open-chat-btn'); if (opener) opener.click();
+        return;
+      }
       if (a === 'share') {
         try {
           if (navigator.share) { await navigator.share({ title: T('title'), text: text }); return; }

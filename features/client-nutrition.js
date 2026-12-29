@@ -896,9 +896,16 @@ function unitStep(key) {
 export function foodServings(food) {
   if (!food) return { list: [], approx: false };
   const own = FOOD_SERVINGS[food.id];
-  if (own && own.length) return { list: own, approx: false };
+  if (own && own.length) return { list: withSpoonAndCup(food, own), approx: false };
   const fallback = CAT_PORTIONS[food.cat] || [];
   return { list: fallback, approx: fallback.length > 0 };
+}
+
+/* بروتين بيتقاس بكف اليد: نضيف كمان المعلقة والكوباية للي بيطبخ (لحم أو فراخ مقطعة/مفرومة) */
+function withSpoonAndCup(food, list) {
+  if (food.cat !== 'protein' || !list.some(function (r) { return r[0] === 'palm'; })) return list;
+  const extra = [['cup', 140], ['tbsp', 15]].filter(function (x) { return !list.some(function (r) { return r[0] === x[0]; }); });
+  return list.concat(extra);
 }
 
 /* رقم نضيف: 1 مش 1.0، و1.5 تفضل 1.5 */

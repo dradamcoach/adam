@@ -1027,3 +1027,25 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .ob-finish button { min-height: 38px; margin: 0; width: auto; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; padding: 0 16px; cursor: pointer; }
 .ob-finish-go { background: #d9fe4e; color: #06080a; border: 0; }
 .ob-finish-no { background: #0f1213; color: #f2f4f4; border: 1px solid #202527; }
+
+/* الشكاوى على شكل التصميم: من غير عناوين زيادة، وكل شكوى بصورة وحالتها */
+#complaints-screen .cmp-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+#complaints-screen #cmp-type-tabs { flex-wrap: wrap; justify-content: flex-start; }
+#complaints-screen .cmp-card { display: block; }
+#complaints-screen .cmp-head { display: flex; align-items: center; gap: 10px; }
+#complaints-screen .cmp-head img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; margin: 0; flex: none; }
+#complaints-screen .cmp-head span { display: flex; flex-direction: column; min-width: 0; text-align: start; }
+#complaints-screen .cmp-head small { color: #8b9496; }
+
+/* خانة رقم الاختبار: تحت العنوان بعرض مريح، ومش مقصوصة */
+#adam-plus label.ap-tnum input { display: block; width: 100% !important; max-width: none !important; box-sizing: border-box; min-height: 48px; margin-top: 6px; font-size: 18px; text-align: center; }
+
+/* كارت الحركة: الصورة المتحركة ومؤقت الثبات */
+.bc-card .bc-move { margin: 10px 0 0; }
+.bc-card .bc-move img { width: 100%; border-radius: 14px; display: block; }
+.bc-card .bc-move figcaption { color: #8b9496; font-size: 13px; margin-top: 4px; }
+.bc-card .bc-hold { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; padding: 12px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; }
+.bc-card .bc-hold > div { display: flex; align-items: center; gap: 10px; }
+.bc-card .bc-hold > div button { width: 40px; height: 40px; min-width: 40px; padding: 0; margin: 0; border-radius: 50%; font-size: 20px; }
+.bc-card .bc-hold em { font-style: normal; font-size: 24px; font-weight: 800; color: #D9FE4E; }
+.bc-card .bc-hold > .ap-btn { width: 100%; margin: 0; }

@@ -116,7 +116,7 @@ export function createBoard(k) {
       g.setLineDash([X(.04), X(.03)]); arc(.5, 0, .47, 0, Math.PI); arc(.5, 1, .47, Math.PI, Math.PI * 2); g.setLineDash([]);
     } else if (id === 'tennis') { rect(.13, .058, .86, .937); line(.24, .058, .24, .937); line(.76, .058, .76, .937); line(.13, .5, .86, .5); line(.24, .277, .76, .277); line(.24, .73, .76, .73); line(.5, .277, .5, .73); }
     else if (id === 'padel') { rect(.134, .058, .862, .934); [.28, .5, .72].forEach((y) => line(.134, y, .862, y)); line(.5, .28, .5, .72); }
-    else if (id === 'pool') { for (let i = 1; i < 8; i++) line(i * .125, .03, i * .125, .97); }
+    else if (id === 'pool') { g.lineWidth = Math.max(3, W * .011); for (let i = 1; i < 8; i++) line(i * .125, .03, i * .125, .97); }
     else if (id === 'basketball') {
       line(0, .5, 1, .5); arc(.5, .5, .14, 0, Math.PI * 2);
       rect(.33, 0, .67, .215); rect(.33, .785, .67, 1);

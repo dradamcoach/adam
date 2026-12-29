@@ -198,12 +198,20 @@ async function fetchMyComplaints() {
 function complaintCard(row) {
   const status = COMPLAINT_STATUSES.indexOf(row.status) >= 0 ? row.status : 'new';
   const item = document.createElement('li');
-  item.className = 'injury-report-card ' + ((status === 'replied' || status === 'closed') ? 'status-done' : 'status-requested');
-  item.style.display = 'block';
+  item.className = 'injury-report-card cmp-card ' + ((status === 'replied' || status === 'closed') ? 'status-done' : 'status-requested');
 
   const head = document.createElement('div');
-  head.className = 'client-name';
-  head.textContent = complaintTypeLabel(row.type) + ' — ' + complaintStatusLabel(status);
+  head.className = 'cmp-head';
+  const pic = document.createElement('img');
+  pic.src = 'assets/c/me-coach.webp';
+  pic.alt = '';
+  const title = document.createElement('span');
+  const name = document.createElement('b');
+  name.textContent = complaintTypeLabel(row.type);
+  const state = document.createElement('small');
+  state.textContent = complaintStatusLabel(status);
+  title.append(name, state);
+  head.append(pic, title);
   item.appendChild(head);
 
   if (row.aboutName) {

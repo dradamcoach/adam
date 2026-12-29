@@ -59,14 +59,14 @@
   <link rel="stylesheet" href="adam-frame.css?v=2">
   <link rel="stylesheet" href="adam-c.css?v=25">
   <link rel="stylesheet" href="features/watch-screens.css?v=1">
-  <link rel="stylesheet" href="adam-scr.css?v=40">
+  <link rel="stylesheet" href="adam-scr.css?v=41">
   <link rel="stylesheet" href="adam-desk.css?v=1">
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=296">
-  <link rel="modulepreload" href="i18n/ar.js?v=61">
-  <link rel="modulepreload" href="i18n/en.js?v=56">
+  <link rel="modulepreload" href="app.js?v=297">
+  <link rel="modulepreload" href="i18n/ar.js?v=62">
+  <link rel="modulepreload" href="i18n/en.js?v=57">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=2">
@@ -93,38 +93,38 @@
   <link rel="modulepreload" href="features/challenges-admin.js?v=7">
   <link rel="modulepreload" href="features/plan-print.js?v=4">
   <link rel="modulepreload" href="features/my-library.js?v=4">
-  <link rel="modulepreload" href="features/complaints.js?v=4">
+  <link rel="modulepreload" href="features/complaints.js?v=5">
   <link rel="modulepreload" href="features/team-ratings.js?v=6">
   <link rel="modulepreload" href="features/client-print.js?v=2">
   <link rel="modulepreload" href="features/directory.js?v=4">
   <link rel="modulepreload" href="features/explore-real.js?v=3">
   <link rel="modulepreload" href="features/load.js?v=7">
-  <link rel="modulepreload" href="features/profile.js?v=6">
+  <link rel="modulepreload" href="features/profile.js?v=7">
   <link rel="modulepreload" href="features/nav.js?v=1">
   <link rel="modulepreload" href="features/auth-account.js?v=9">
-  <link rel="modulepreload" href="features/coach-home.js?v=57">
+  <link rel="modulepreload" href="features/coach-home.js?v=58">
   <link rel="modulepreload" href="features/media-preview.js?v=3">
   <link rel="modulepreload" href="features/coach-program.js?v=9">
   <link rel="modulepreload" href="features/templates.js?v=3">
   <link rel="modulepreload" href="features/catalog.js?v=7">
-  <link rel="modulepreload" href="features/shell-bars.js?v=33">
+  <link rel="modulepreload" href="features/shell-bars.js?v=34">
   <link rel="modulepreload" href="features/squads.js?v=11">
   <link rel="modulepreload" href="features/client-home.js?v=8">
-  <link rel="modulepreload" href="features/workout-tools.js?v=48">
+  <link rel="modulepreload" href="features/workout-tools.js?v=49">
   <link rel="modulepreload" href="features/live-stats.js?v=2">
-  <link rel="modulepreload" href="features/watch-screens.js?v=44">
+  <link rel="modulepreload" href="features/watch-screens.js?v=45">
   <link rel="modulepreload" href="features/rehab-nutrition.js?v=6">
-  <link rel="modulepreload" href="features/client-nutrition.js?v=7">
+  <link rel="modulepreload" href="features/client-nutrition.js?v=8">
   <link rel="modulepreload" href="features/meals-activity.js?v=9">
-  <link rel="modulepreload" href="features/classes-specialists.js?v=7">
-  <link rel="modulepreload" href="features/about-page.js?v=55">
-  <link rel="modulepreload" href="features/intake.js?v=10">
+  <link rel="modulepreload" href="features/classes-specialists.js?v=8">
+  <link rel="modulepreload" href="features/about-page.js?v=56">
+  <link rel="modulepreload" href="features/intake.js?v=11">
   <link rel="modulepreload" href="features/coach-card.js?v=15">
   <link rel="modulepreload" href="features/chat.js?v=6">
-  <link rel="modulepreload" href="features/subscriptions.js?v=19">
+  <link rel="modulepreload" href="features/subscriptions.js?v=20">
   <link rel="modulepreload" href="features/medical-team.js?v=9">
   <link rel="modulepreload" href="features/calculators.js?v=4">
-  <link rel="modulepreload" href="features/store-notify.js?v=25">
+  <link rel="modulepreload" href="features/store-notify.js?v=26">
   <link rel="modulepreload" href="features/exercise-sheets.js?v=13">
   <link rel="modulepreload" href="features/health-connect.js?v=4">
   <link rel="modulepreload" href="features/social.js?v=9">
@@ -144,7 +144,7 @@
   <link rel="modulepreload" href="modalities-library.js">
   <link rel="modulepreload" href="health-conditions.js?v=4">
   <link rel="modulepreload" href="client-intake.js?v=7">
-  <link rel="modulepreload" href="company-store.js?v=25">
+  <link rel="modulepreload" href="company-store.js?v=26">
   <link rel="modulepreload" href="supplement-library.js">
   <link rel="modulepreload" href="sports.js">
   <link rel="modulepreload" href="providers.js">
@@ -628,6 +628,7 @@
     <h3 class="welcome-section-title" data-t="payment_settings_title">بيانات استلام الدفع</h3>
     <input id="settings-vodafone" data-t-ph="vodafone_number_ph">
     <input id="settings-instapay" data-t-ph="instapay_handle_ph">
+    <input id="settings-delivery" type="number" min="0" inputmode="numeric" data-t-ph="delivery_fee_ph">
     <textarea id="settings-bank" rows="2" data-t-ph="bank_details_ph"></textarea>
     <button type="button" id="save-settings-btn" class="secondary" data-t="save_settings_btn">حفظ البيانات</button>
     <p class="message" id="settings-message"></p>
@@ -1297,6 +1298,16 @@
     <label class="field-label" data-t="client_name_field_label">اسمك</label>
     <input id="cp-name" data-t-ph="provider_name_ph">
 
+    <label class="field-label" data-t="cp_email_label">بريدك الإلكتروني</label>
+    <input id="cp-email" type="email" dir="ltr" readonly>
+
+    <label class="field-label" data-t="cp_phone_label">رقم الموبايل</label>
+    <div class="obc-phone" dir="ltr"><select id="cp-phone-code" class="phone-code-select"></select><input id="cp-phone" type="tel" autocomplete="tel"></div>
+    <p class="phone-hint" id="cp-phone-hint"></p>
+
+    <label class="field-label" data-t="cp_city_label">المدينة</label>
+    <input id="cp-city" autocomplete="address-level2" maxlength="60">
+
     <label class="field-label" data-t="ob_weight_label">وزنك (كجم)</label>
     <input id="cp-weight" type="number" inputmode="decimal" placeholder="70">
 
@@ -1515,9 +1526,9 @@
       <span data-t="complaints_ack_body">وصلت شكواك وهي مع فريق ADAM الآن، وسنرد عليك خلال يومي عمل هنا في «شكاويي». لا يلزمك اتخاذ أي إجراء آخر.</span>
     </div>
 
-    <h3 class="welcome-section-title" data-t="complaints_new_title">شكوى جديدة</h3>
+    <h3 class="welcome-section-title cmp-hide" data-t="complaints_new_title">شكوى جديدة</h3>
 
-    <label class="field-label" data-t="complaints_type_label">ما موضوع الشكوى؟</label>
+    <label class="field-label cmp-hide" data-t="complaints_type_label">ما موضوع الشكوى؟</label>
     <div class="tabs" id="cmp-type-tabs">
       <button type="button" class="tab active" data-type="coach" data-t="complaints_type_coach">المدرب</button>
       <button type="button" class="tab" data-type="workout" data-t="complaints_type_workout">التمرين</button>
@@ -1538,7 +1549,7 @@
     </label>
     <p class="hint-text" data-t="complaints_medical_hint">إذا كانت الإجابة نعم، فسيقرأها متخصص مؤهل قبل أي رد.</p>
 
-    <label class="field-label" data-t="complaints_text_label">اكتب شكواك</label>
+    <label class="field-label cmp-hide" data-t="complaints_text_label">اكتب شكواك</label>
     <textarea id="cmp-text" rows="5" maxlength="2000" data-t-ph="complaints_text_ph"></textarea>
 
     <button type="button" id="cmp-send-btn" data-t="complaints_send_btn">أرسل الشكوى</button>
@@ -3102,7 +3113,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=2"></script>
-  <script type="module" src="app.js?v=296"></script>
+  <script type="module" src="app.js?v=297"></script>
   <script type="module" src="adam-role-pill.js?v=4"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>
@@ -3111,19 +3122,19 @@
   <script type="module" src="account-type.js?v=15"></script>
   <script src="adam-features.js"></script>
   <script src="adam-explore-data.js?v=3"></script>
-  <script src="adam-explore.js?v=10"></script>
+  <script src="adam-explore.js?v=11"></script>
   <script src="adam-tasks-data.js?v=4"></script>
   <script src="adam-tasks.js?v=4"></script>
   <script src="adam-v5.js?v=2"></script>
   <script src="adam-print.js?v=3"></script>
-  <script src="adam-shopping.js?v=4"></script>
+  <script src="adam-shopping.js?v=5"></script>
   <script src="adam-restaurants.js?v=5" defer></script>
   <script src="library/lib-lazy-images.js"></script>
   <script src="adam-edge-dock.js?v=5" defer></script>
-  <script src="adam-home.js?v=97"></script>
+  <script src="adam-home.js?v=98"></script>
   <script src="squad-pro.js?v=4" defer></script>
   <script src="adam-health-sync.js?v=7" defer></script>
-  <script type="module" src="adam-scan.js?v=65"></script>
+  <script type="module" src="adam-scan.js?v=66"></script>
   <script type="module" src="adam-gympass.js?v=3"></script>
   <!-- شاشة البداية (من v6): بتغطي الشاشة لحد ما نعرف حالة تسجيل الدخول، عشان المسجّل
        ما يشوفش صفحة الهبوط ثواني قبل ما يتحوّل لحسابه. app.js بيشيلها بعد أول توجيه. -->

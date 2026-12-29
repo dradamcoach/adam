@@ -34,6 +34,34 @@ export const BIO_CARDS = [
 ];
 const CATS = [['basic', 'الحركات الأساسية', 'Basic movements'], ['joint', 'المفاصل', 'Joints'], ['body', 'كيف يتحرك جسمك', 'How your body moves']];
 
+/* «جرّب تثبت»: مؤقت ثبات بسيط، والمدة تتغير بخمس ثوانٍ */
+let holdSec = 30, holdTimer = null;
+function holdBox(L, esc, female) {
+  return '<div class="bc-hold"><b>' + esc(female ? L('جرّبي تثبتي', 'Try holding it') : L('جرّب تثبت', 'Try holding it')) + '</b>' +
+    '<div><button type="button" data-hold="-5" aria-label="' + esc(L('أقل خمس ثوانٍ', 'Five seconds less')) + '">−</button><span><em id="bc-hold-n" dir="ltr">' + holdSec + '</em> ' + esc(L('ثانية', 's')) + '</span><button type="button" data-hold="5" aria-label="' + esc(L('زيادة خمس ثوانٍ', 'Five seconds more')) + '">+</button></div>' +
+    '<button type="button" class="ap-btn ghost" id="bc-hold-go" data-start="' + esc(L('ابدأ', 'Start')) + '" data-stop="' + esc(L('إيقاف', 'Stop')) + '" data-done="' + esc(L('أحسنت', 'Well done')) + '">' + esc(L('ابدأ', 'Start')) + '</button></div>';
+}
+function holdWire(body) {
+  if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+  const num = body.querySelector('#bc-hold-n'), go = body.querySelector('#bc-hold-go');
+  if (!num || !go) return;
+  const reset = function (label) { clearInterval(holdTimer); holdTimer = null; num.textContent = holdSec; go.textContent = label; };
+  body.querySelectorAll('[data-hold]').forEach(function (b) {
+    b.addEventListener('click', function () { holdSec = Math.max(5, Math.min(300, holdSec + Number(b.dataset.hold))); reset(go.dataset.start); });
+  });
+  go.addEventListener('click', function () {
+    if (holdTimer) { reset(go.dataset.start); return; }
+    const end = Date.now() + holdSec * 1000;
+    go.textContent = go.dataset.stop;
+    holdTimer = setInterval(function () {
+      if (!num.isConnected) { clearInterval(holdTimer); holdTimer = null; return; }
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      num.textContent = left;
+      if (!left) { reset(go.dataset.done); if (navigator.vibrate) navigator.vibrate(300); }
+    }, 250);
+  });
+}
+
 export function bioCards(o) {
   const L = o.L, esc = o.esc, st = o.state, f = o.female ? '-f' : '';
   const pic = function (n, cls) { return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/c/' + n + f + '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">'; };
@@ -42,11 +70,13 @@ export function bioCards(o) {
     const cat = CATS.find(function (c) { return c[0] === card.cat; });
     const media = card.id === 'chain'
       ? '<div class="bc-two"><figure>' + pic('bio-chain-open') + '<figcaption>' + esc(L('مفتوحة: الطرف حر', 'Open: free limb')) + '</figcaption></figure><figure>' + pic('bio-chain-closed') + '<figcaption>' + esc(L('مقفولة: الطرف ثابت', 'Closed: fixed limb')) + '</figcaption></figure></div>'
-      : '<div class="bc-pic">' + pic('bio-' + card.id) + (card.id === 'valgus' ? '<span class="bc-tag">' + esc(L('ميل الركبة', 'Knee caving')) + '</span>' : '') + '</div>';
+      : '<div class="bc-pic">' + pic('bio-' + card.id) + (card.id === 'valgus' ? '<span class="bc-tag">' + esc(L('ميل الركبة', 'Knee caving')) + '</span>' : '') + '</div>' +
+        /* السحب الرأسي: صورة متحركة من التعليق لحد آخر الحركة */
+        (card.id === 'pullv' && !o.female ? '<figure class="bc-move"><img src="media-adam/ex_pullup.webp" alt="" loading="lazy"><figcaption>' + esc(L('من البداية إلى نهاية الحركة', 'Start to finish')) + '</figcaption></figure>' : '');
     return {
       detail: true,
       html: '<div class="bc-card"><h2>' + esc(L(card.ar, card.en)) + '</h2><p class="bc-cat">' + esc(L(cat[1], cat[2])) + '</p>' + media +
-        '<p class="bc-d">' + esc(L(o.female ? card.df : card.d, card.den)) + '</p><b class="bc-h">' + esc(L('أخطاء شائعة', 'Common mistakes')) + '</b>' +
+        '<p class="bc-d">' + esc(L(o.female ? card.df : card.d, card.den)) + '</p>' + (card.id === 'core' ? holdBox(L, esc, o.female) : '') + '<b class="bc-h">' + esc(L('أخطاء شائعة', 'Common mistakes')) + '</b>' +
         card.err.map(function (e) { return '<div class="bc-err"><span>' + esc(L(e[0], e[1])) + '</span><i aria-hidden="true">✕</i></div>'; }).join('') +
         '<button type="button" class="ap-btn bc-go" data-bc-go="1">' + esc(o.female ? L('اعرضي تمارين الحركة', 'Show the exercises') : L('اعرض تمارين الحركة', 'Show the exercises')) + '</button>' +
         '<button type="button" class="ap-gback" data-bc-back="1">' + esc(L('كل الموضوعات', 'All topics')) + '</button></div>',
@@ -65,6 +95,7 @@ export function bioCards(o) {
 }
 
 export function bioCardsWire(body, o) {
+  holdWire(body);
   body.querySelectorAll('[data-bc-cat]').forEach(function (b) { b.addEventListener('click', function () { o.state.cat = b.dataset.bcCat; o.draw(); }); });
   body.querySelectorAll('[data-bc]').forEach(function (b) { b.addEventListener('click', function () { o.state.card = b.dataset.bc; o.draw(); body.scrollTop = 0; }); });
   const back = body.querySelector('[data-bc-back]');

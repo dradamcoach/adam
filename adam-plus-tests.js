@@ -282,7 +282,7 @@ export function createTests(c) {
       '<div style="height:10px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0;overflow:hidden"><div id="tt-bar" style="height:100%;width:0;background:var(--adam-green)"></div></div><div id="tt-mini" class="mu"></div>' + (extra || '') + '</div>';
   }
   const p = (txt) => '<p class="ap-p">' + esc(txt) + '</p>';
-  const inp = (id, label, val, w, step) => '<label class="ap-p" style="display:block;margin:6px 0">' + esc(label) + ' <input id="' + id + '" type="number" inputmode="decimal" step="' + (step || 'any') + '" value="' + esc(val === undefined ? '' : val) + '" style="width:' + (w || 100) + 'px"></label>';
+  const inp = (id, label, val, w, step) => '<label class="ap-p ap-tnum" style="display:block;margin:6px 0">' + esc(label) + ' <input id="' + id + '" type="number" inputmode="decimal" dir="ltr" step="' + (step || 'any') + '" value="' + esc(val === undefined ? '' : val) + '" style="width:' + (w > 100 ? 100 : (w || 100)) + '%;max-width:' + (w || 100) + 'px"></label>';
   /* صورة ADAM لكل اختبار: حسب الاختبار نفسه، وإلا حسب فئته */
   const TPIC = { aerobic: 'ad-sp-middle_dist', speed: 'ad-cat-speed', power: 'ad-cat-plyometrics', strength: 'ad-eq-pullupbar', flex: 'ad-cat-mobility', swim: 'ad-sp-water_polo', mil: 'ad-cat-tactical', calc: 'ad-cat-testing',
     beep: 'ad-sp-sprint', walk6: 'ad-sp-walking', rock: 'ad-sp-walking', slj: 'ad-sp-long_jump', grip: 'ad-eq-dumbbell', row2k: 'ad-eq-rower', pushups: 'ad-eq-bodyonly', plank: 'ad-cat-core', situps: 'ad-cat-core', sitreach: 'ad-sec-flexibility' };

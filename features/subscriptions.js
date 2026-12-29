@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSubscriptions() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { renderCompanyPlansAdmin } from './company-sub.js?v=8';
+import { renderCompanyPlansAdmin } from './company-sub.js?v=9';
 import { doc, deleteField, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -569,6 +569,7 @@ export async function loadAdminPanel() {
   const settingsBank = document.getElementById('settings-bank');
   settingsVodafone.value = (getPaymentSettings() && getPaymentSettings().vodafoneNumber) || '';
   settingsInstapay.value = (getPaymentSettings() && getPaymentSettings().instapayHandle) || '';
+  document.getElementById('settings-delivery').value = (getPaymentSettings() && getPaymentSettings().deliveryFee) || '';
   await fetchPaymentPrivate();
   if (getPaymentPrivateOk()) {
     settingsBank.value = (getPaymentPrivateSettings() && getPaymentPrivateSettings().bankDetails) || '';
@@ -691,6 +692,7 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
   const vodafoneRaw = document.getElementById('settings-vodafone').value.trim();
   const instapay = document.getElementById('settings-instapay').value.trim();
   const bank = document.getElementById('settings-bank').value.trim();
+  const delivery = Math.max(0, Math.round(Number(document.getElementById('settings-delivery').value) || 0));
   /* الرقم ممكن يتكتب +20 أو بمسافات — بننضفه قبل الفحص */
   const vodafone = vodafoneRaw.replace(/[\s\-()]/g, '').replace(/^\+?20/, '0');
   /* الفحص على الخانات اللي فيها قيمة بس — المالك ممكن يكون عنده طريقة دفع واحدة */
@@ -700,7 +702,8 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
   }
   const preview = [
     vodafone ? (t('payment_method_vodafone') + ': ' + vodafone) : '',
-    instapay ? (t('payment_method_instapay') + ': ' + instapay) : ''
+    instapay ? (t('payment_method_instapay') + ': ' + instapay) : '',
+    delivery ? (t('store_delivery_label') + ': ' + delivery + ' ' + t('currency_egp')) : ''
   ].filter(Boolean).join(' / ');
   /* تأكيد جوّه الشاشة، مش dialog بيوقف الصفحة */
   showSettingsConfirm(fill('payment_confirm_preview', { lines: preview || t('no_payment_settings') }), async function () {
@@ -708,7 +711,8 @@ document.getElementById('save-settings-btn').addEventListener('click', async fun
     try {
       await setDoc(doc(db, 'settings', 'payment'), {
         vodafoneNumber: vodafone,
-        instapayHandle: instapay
+        instapayHandle: instapay,
+        deliveryFee: delivery
       }, { merge: true });
     } catch (error) {
       settingsMessage.textContent = problemText(error);

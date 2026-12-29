@@ -19,7 +19,7 @@ import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=12';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
-import { bioCards, bioCardsWire } from './features/bio-cards.js?v=2';
+import { bioCards, bioCardsWire } from './features/bio-cards.js?v=3';
 import { createTests } from './adam-plus-tests.js';
 import { createTools } from './adam-plus-tools.js?v=office1';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
@@ -85,6 +85,10 @@ let programsAll = NUTRITION_PROGRAMS.slice();
 const WEEKDAYS = [['السبت', 'Saturday'], ['الأحد', 'Sunday'], ['الاثنين', 'Monday'], ['الثلاثاء', 'Tuesday'], ['الأربعاء', 'Wednesday'], ['الخميس', 'Thursday'], ['الجمعة', 'Friday']];
 const SHORT_AR = ['سبت', 'أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة'];
 const dayIdx = (d) => (d.getDay() + 1) % 7; /* السبت = 0 */
+/* أول يوم في أسبوع العميل (0 سبت، 1 أحد، 2 اثنين): ترتيب العرض بس، ومفاتيح الأيام زي ما هي */
+const wStart = () => Number(plus.set && plus.set.wstart) || 0;
+const wOrder = () => [0, 1, 2, 3, 4, 5, 6].map((n) => (n + wStart()) % 7);
+const weekOffset = (d) => (dayIdx(d) - wStart() + 7) % 7;
 
 async function loadExtras() {
   try { const m = await import('./library/food-extra.js?v=f8'); (m.FOOD_LIBRARY_EXTRA || []).forEach((f) => { if (!FOOD_BY_ID[f.id]) { FOOD_BY_ID[f.id] = f; foodsAll.push(f); } }); } catch (e) { /* عادي */ }
@@ -178,6 +182,7 @@ function ensureOverlay() {
   $('#ap-close', ov).addEventListener('click', () => { const back = ov.classList.contains('ap-focus') && ov.querySelector('#ap-body [data-bc-back], #ap-body #tt-back, #ap-body #ap-back, #ap-body #ap-tback, #ap-body #abd-back, #ap-body #apt-back'); if (back) back.click(); else close(); });
   return ov;
 }
+window.__adamPlusClose = () => close();
 function toast(msg) { const t = $('#ap-toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); }
 
 export async function open(tab, arg) {
@@ -757,7 +762,7 @@ function planSchedule(el) {
   if (sub.pv === 'week') {
     const trainDays = plus.train.days.filter((d) => exItems(d).length);
     let h = '<div class="ap-guide"><h2>' + esc(sub.spread ? L('أسبوعك بعد التوزيع', 'Your week after spreading') : L('أسبوعك', 'Your week')) + '</h2><p>' + esc(sub.spread ? (trainDays.length === 1 ? L('يوم تدريب واحد · ', '1 training day · ') : trainDays.length === 2 ? L('يومان تدريب · ', '2 training days · ') : trainDays.length + L(' أيام تدريب · ', ' training days · ')) + trainDays.reduce((n, d) => n + exItems(d).length, 0) + L(' تمرينًا', ' exercises') : planName() + L(' · جلسة على 7 أيام.', ' · across 7 days.')) + '</p>' + (sub.spread ? '' : planStats(planTotals(plus.train.days))) + '<div class="ap-rows">';
-    WEEKDAYS.forEach((w, i) => {
+    wOrder().forEach((i) => {
       const d = planDay(i); const its = exItems(d);
       h += '<button type="button" class="ap-frow' + (i === sub.wd ? ' on' : '') + (d ? '' : ' ap-rest') + '" data-wday="' + i + '">' + (its.length ? planThumb(its[0].id) : '<span class="ap-th"><img src="assets/c/me-avatar.webp" alt=""></span>') +
         '<b>' + esc(wdName(i)) + '<small>' + esc(d ? (d.tpl && tplAll.find((x) => x.id === d.tpl) ? nameOf(tplAll.find((x) => x.id === d.tpl)) : L(SPLIT_NAME[d.kind][0], SPLIT_NAME[d.kind][1])) : L('راحة', 'Rest')) + '</small></b><em>' + esc(d ? (sub.spread ? its.length + L(' تمارين', ' exercises') : planTotals([d]).sets + L(' مجموعة', ' sets')) : L('+ أضف', '+ Add')) + '</em></button>';
@@ -863,7 +868,7 @@ function planWeekly(el) {
   const p = plus.train.params || {};
   const goal = { muscle: ['زيادة عضل', 'Build muscle'], fat: ['حرق دهون', 'Fat loss'], strength: ['قوة', 'Strength'], fitness: ['لياقة عامة', 'Fitness'] }[p.goal];
   const where = { gym: ['جيم', 'Gym'], home: ['المنزل', 'Home'], bodyweight: ['وزن الجسم', 'Bodyweight'] }[p.equip];
-  const days = WEEKDAYS.map((w, i) => ({ i: i, d: planDay(i) })).filter((x) => x.d && exItems(x.d).length);
+  const days = wOrder().map((i) => ({ i: i, d: planDay(i) })).filter((x) => x.d && exItems(x.d).length);
   const n = days.length;
   const wdName = (w) => L(WEEKDAYS[w][0], WEEKDAYS[w][1]);
   const stat = (v, label, hi) => '<div><b' + (hi ? ' class="hi"' : '') + '>' + esc(v) + '</b><span>' + esc(label) + '</span></div>';
@@ -998,7 +1003,7 @@ function planReady(el) {
     return;
   }
   const wdName = (w) => L(WEEKDAYS[w][0], WEEKDAYS[w][1]);
-  const days = [0, 1, 2, 3, 4, 5, 6].map((n) => { const d = new Date(); d.setDate(d.getDate() - dayIdx(d) + n); return d; });
+  const days = [0, 1, 2, 3, 4, 5, 6].map((n) => { const d = new Date(); d.setDate(d.getDate() - weekOffset(d) + n); return d; });
   const fmt = (d) => d.toLocaleDateString(lang() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long' });
   const counts = { warm: items.filter((x) => x.part === 'warm').length, main: main.length, cool: items.filter((x) => x.part === 'cool').length };
   const PARTS = [['warm', 'إحماء', 'Warm-up', 'assets/c/lib-g-athletics.webp'], ['main', 'أساسي', 'Main', R.pic || prgPic(t)], ['cool', 'إطالة', 'Stretch', 'assets/c/hb-stretch.webp']].filter((p) => counts[p[0]]);
@@ -1416,7 +1421,7 @@ function chStats(c, st) {
   }
   return { day: day, active: active, done: done, pct: Math.round(done / active * 100), streak: streak, over: day > 30, complete: done >= active };
 }
-function weekStart() { const d = new Date(); return addDays(stamp(), -dayIdx(d)); }
+function weekStart() { const d = new Date(); return addDays(stamp(), -weekOffset(d)); }
 function ensureWeek() {
   const key = weekStart();
   if (plus.weekly && plus.weekly.key === key) return plus.weekly;
@@ -2855,6 +2860,7 @@ function meSound(body) {
   h += group(L('الاهتزاز', 'Vibration'), [['1', L('مفعّل', 'On')], ['0', L('متوقف', 'Off')]], c.vib === false ? '0' : '1', 'mevb');
   h += group(L('الراحة بين المجموعات', 'Rest between sets'), [30, 45, 60, 90, 120].map((n) => [n, n + L(' ث', 's')]), c.rest, 'mers');
   h += group(L('إحماء قبل كل تمرين', 'Warm-up before every workout'), [['1', L('نعم', 'Yes')], ['0', L('لا', 'No')]], c.warm ? '1' : '0', 'mewm');
+  h += group(L('أسبوعك يبدأ يوم', 'Your week starts on'), [0, 1, 2].map((n) => [String(n), L(WEEKDAYS[n][0], WEEKDAYS[n][1])]), String(wStart()), 'mews');
   h += '<p class="ap-note">' + esc(L('الاهتزاز يعمل على أندرويد، ويمنعه المتصفح على آيفون.', 'Vibration works on Android. iPhone browsers block it.')) + '</p><div class="ap-bottom"><button type="button" class="ap-btn" id="me-test">' + esc(L('جرّب الصوت', 'Test sound')) + '</button></div>';
   meSubHead(body, h, 'menu');
   const upd = (o) => { plus.set = Object.assign({}, plus.set || {}, o); persist(); const top = $('#ap-body').scrollTop; meSound(body); $('#ap-body').scrollTop = top; };
@@ -2862,6 +2868,7 @@ function meSound(body) {
   $$('[data-mevb]', body).forEach((b) => b.addEventListener('click', () => { upd({ vib: b.dataset.mevb === '1' }); buzz(120); }));
   $$('[data-mers]', body).forEach((b) => b.addEventListener('click', () => upd({ rest: Number(b.dataset.mers) })));
   $$('[data-mewm]', body).forEach((b) => b.addEventListener('click', () => upd({ warm: b.dataset.mewm === '1' })));
+  $$('[data-mews]', body).forEach((b) => b.addEventListener('click', () => upd({ wstart: Number(b.dataset.mews) })));
   $('#me-test', body).addEventListener('click', () => { cue('done'); });
 }
 function meWatch(body) {

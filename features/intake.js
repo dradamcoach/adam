@@ -643,6 +643,12 @@ attachPhoneValidation(
   document.getElementById('lead-phone-hint'),
   true
 );
+attachPhoneValidation(
+  document.getElementById('cp-phone-code'),
+  document.getElementById('cp-phone'),
+  document.getElementById('cp-phone-hint'),
+  false
+);
 }
 
 function focusName(key) {
@@ -717,6 +723,7 @@ function fillOnePhoneCodeSelect(select) {
 export function fillPhoneCodeSelect() {
   fillOnePhoneCodeSelect(getObPhoneCode());
   fillOnePhoneCodeSelect(document.getElementById('lead-phone-code'));
+  fillOnePhoneCodeSelect(document.getElementById('cp-phone-code'));
 }
 
 /* ============ أنواع الجسم (Somatotypes) ============ */

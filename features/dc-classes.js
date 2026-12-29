@@ -50,6 +50,7 @@ export function renderClassesView(box, o) {
     box.appendChild(info(cls));
     const acts = el('div', 'dcc-acts');
     acts.append(btn(L('حجوزاتي', 'My bookings'), 'dcc-main', () => go('mine')), btn(L('أضفه للتقويم', 'Add to calendar'), 'secondary', () => downloadIcs(cls)));
+    if (cls.place) acts.appendChild(btn(L('الموقع على الخريطة', 'Open in Maps'), 'secondary', () => window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cls.place), '_blank', 'noopener')));
     box.appendChild(acts);
     return;
   }

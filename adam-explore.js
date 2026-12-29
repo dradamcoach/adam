@@ -182,7 +182,7 @@
   function byId(id) { for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i]; return null; }
 
   /* --------------------------------------------------------------- theme */
-  function getThemePref() { var t = store('get', LS_THEME); return (t === 'light' || t === 'dark' || t === 'system') ? t : 'dark'; }
+  function getThemePref() { return 'dark'; /* التصميم داكن، ومفيش زرار مظهر هنا */ }
   function resolveTheme() {
     if (theme === 'system') return (mqDark && !mqDark.matches) ? 'light' : 'dark';
     return theme;
@@ -273,11 +273,6 @@
           '<button type="button" class="ax-ib" id="ax-close" data-ia="close">' + icon('arrow-left', 'ax-flip') + '</button>' +
           '<div class="ax-brand" data-i="title"></div>' +
           '<div class="ax-ctrl">' +
-            '<div class="ax-seg" role="group" data-ia="theme_group">' +
-              '<button type="button" data-th="dark" data-ia="th_dark" data-it="th_dark">' + icon('moon') + '</button>' +
-              '<button type="button" data-th="light" data-ia="th_light" data-it="th_light">' + icon('sun') + '</button>' +
-              '<button type="button" data-th="system" data-ia="th_system" data-it="th_system">' + icon('device-desktop') + '</button>' +
-            '</div>' +
             '<button type="button" class="ax-lang" id="ax-lang" data-ia="lang_btn"></button>' +
           '</div>' +
         '</header>' +

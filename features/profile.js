@@ -182,6 +182,13 @@ async function openClientProfile() {
     healthSummaryLabel();
     cpAiFill(data);
     cpName.value = data.name || '';
+    document.getElementById('cp-email').value = readClientEmail();
+    const phoneParts = String(data.phone || '').match(/^(\+\d+)\s*(.*)$/);
+    const codeSel = document.getElementById('cp-phone-code');
+    if (phoneParts && [].some.call(codeSel.options, (o) => o.value === phoneParts[1])) codeSel.value = phoneParts[1];
+    document.getElementById('cp-phone').value = phoneParts ? phoneParts[2] : (data.phone || '');
+    document.getElementById('cp-city').value = data.city || '';
+    document.getElementById('cp-phone-hint').textContent = '';
     cpWeight.value = data.weight || '';
     cpHeight.value = data.height || '';
     cpSport.value = data.sport || '';
@@ -255,6 +262,9 @@ async function profileSummary(data) {
   const cells = [];
   if (w) cells.push([t('cp_weight'), w + ' ' + t('cp_kg')]);
   if (h) cells.push([t('cp_height'), Math.round(h * 100) + ' ' + t('cp_cm')]);
+  if (data.city) cells.push([t('cp_city_label'), data.city]);
+  const since = String(data.trialStartedAt || data.createdAt || '').slice(0, 10);
+  if (since) cells.push([t('cp_since'), new Date(since + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })]);
   if (data.goal) cells.push([t('cp_goal'), goalName(data.goal)]);
   if (data.trainingDaysPref) cells.push([t('cp_days'), trainingDaysName(data.trainingDaysPref)]);
   if (data.painFlag === true || data.painFlag === false) cells.push([t('cp_health'), data.painFlag ? (data.painNote || t('cp_pain')) : t('cp_nothing')]);
