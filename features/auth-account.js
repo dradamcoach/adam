@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindAuthAccount() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { dayCount } from './shapes.js?v=1';
 
@@ -175,6 +175,7 @@ document.getElementById('forgot-password-btn').addEventListener('click', async f
   }
 });
 document.getElementById('login-google-btn').addEventListener('click', function () { googleSignIn(getLoginMessage()); });
+document.getElementById('login-apple-btn').addEventListener('click', function () { appleSignIn(getLoginMessage()); });
 /* داخل تطبيق iPhone: جوجل ترفض صفحة الدخول داخل التطبيق، ووجود زر جوجل يُلزمنا أيضًا
    بزر «تسجيل الدخول باستخدام Apple» (قاعدة أبل 4.8). لذلك نخفي زر جوجل هناك فقط،
    ويبقى الدخول بالبريد وكلمة المرور. الموقع وتطبيق أندرويد كما هما. */
@@ -240,6 +241,36 @@ function inAppBrowser() {
 function nativeGoogle() {
   const n = window.AdamNativeAuth;
   return n && typeof n.available === 'function' && typeof n.google === 'function' && n.available() ? n : null;
+}
+
+export async function appleSignIn(messageEl) {
+  if (inAppBrowser()) {
+    messageEl.textContent = t('apple_inapp');
+    return;
+  }
+  const provider = new OAuthProvider('apple.com');
+  provider.addScope('email');
+  provider.addScope('name');
+  auth.languageCode = readLang();
+  messageEl.textContent = t('logging_in');
+  try {
+    await signInWithPopup(auth, provider);
+    messageEl.textContent = '';
+  } catch (error) {
+    const code = (error && error.code) || '';
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(auth, provider); return; } catch (e2) { /* تحت */ }
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      messageEl.textContent = '';
+    } else if (code === 'auth/operation-not-allowed') {
+      messageEl.textContent = t('apple_not_enabled');
+    } else if (code === 'auth/unauthorized-domain') {
+      messageEl.textContent = t('apple_bad_domain');
+    } else {
+      messageEl.textContent = t('apple_failed');
+    }
+  }
 }
 
 export async function googleSignIn(messageEl) {

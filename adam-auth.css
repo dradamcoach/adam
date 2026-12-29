@@ -28,6 +28,15 @@
   background: #12171b; color: var(--ink); border: 1px solid rgba(255,255,255,.10);
   min-height: 54px; border-radius: 16px; font-weight: 700;
 }
+#login-screen button.apple-btn, #signup-screen button.apple-btn {
+  background: #000; color: #fff; border: 1px solid rgba(255,255,255,.16);
+  min-height: 54px; border-radius: 16px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; margin-top: 10px;
+}
+#login-screen button.apple-btn .a-logo, #signup-screen button.apple-btn .a-logo {
+  width: 20px; height: 20px; flex: none;
+}
 #login-screen .or-sep, #signup-screen .or-sep { margin: 18px 0 6px; }
 .auth-label {
   display: block; text-align: center; font-size: 13px; font-weight: 700;

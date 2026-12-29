@@ -6,10 +6,10 @@
 import { createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { specBackdrop, teamFigureSvg } from './art.js?v=2';
 
-let auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor;
+let auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, appleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor;
 
 export function initLanding(deps) {
-  ({ auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor } = deps);
+  ({ auth, t, fill, welcomeScreen, loginScreen, signupScreen, signupMessage, providerSpecialties, specialtiesHaveFlag, specialtyListName, problemText, showScreen, loginMessage, googleSignIn, appleSignIn, iconSvg, IOS_APP, showSpecPage, ratingStatsFor } = deps);
 
   HERO_SLIDES = [
     {
@@ -122,6 +122,7 @@ export function initLanding(deps) {
   });
 
   document.getElementById('signup-google-btn').addEventListener('click', function () { googleSignIn(signupMessage); });
+  document.getElementById('signup-apple-btn').addEventListener('click', function () { appleSignIn(signupMessage); });
 
   document.getElementById('signup-btn').addEventListener('click', async function () {
     const emailInput = document.getElementById('signup-email');

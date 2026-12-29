@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <link rel="stylesheet" href="glass.css?v=2">
   <link rel="stylesheet" href="account-type.css?v=11">
   <link rel="stylesheet" href="adam-home.css?v=12">
@@ -47,7 +47,7 @@
   <noscript><link rel="stylesheet" href="adam-explore.css?v=2"><link rel="stylesheet" href="adam-tasks.css"><link rel="stylesheet" href="adam-v5.css"><link rel="stylesheet" href="adam-plus.css?v=13"></noscript>
   <link rel="stylesheet" href="adam-colors.css?v=19">
   <link rel="stylesheet" href="adam-hero.css?v=4">
-  <link rel="stylesheet" href="adam-auth.css?v=5">
+  <link rel="stylesheet" href="adam-auth.css?v=6">
   <link rel="stylesheet" href="adam-responsive.css?v=2">
   <link rel="stylesheet" href="adam-fit.css?v=2">
   <link rel="stylesheet" href="adam-home-look.css?v=5">
@@ -58,9 +58,9 @@
   <!-- تسريع التحميل: بنطلب ملفات التطبيق كلها مع بعض بدل ما تتحمل ورا بعض -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
-  <link rel="modulepreload" href="app.js?v=160">
-  <link rel="modulepreload" href="i18n/ar.js?v=10">
-  <link rel="modulepreload" href="i18n/en.js?v=5">
+  <link rel="modulepreload" href="app.js?v=161">
+  <link rel="modulepreload" href="i18n/ar.js?v=11">
+  <link rel="modulepreload" href="i18n/en.js?v=6">
   <link rel="modulepreload" href="i18n/body-terms.js?v=2">
   <link rel="modulepreload" href="features/drive.js?v=1">
   <link rel="modulepreload" href="features/tour.js?v=1">
@@ -77,7 +77,7 @@
   <link rel="modulepreload" href="features/rewards-admin.js?v=1">
   <link rel="modulepreload" href="features/complaints-admin.js?v=1">
   <link rel="modulepreload" href="features/spec-pages.js?v=1">
-  <link rel="modulepreload" href="features/landing.js?v=2">
+  <link rel="modulepreload" href="features/landing.js?v=3">
   <link rel="modulepreload" href="features/slots.js?v=1">
   <link rel="modulepreload" href="features/devices.js?v=1">
   <link rel="modulepreload" href="features/squad-reports.js?v=2">
@@ -93,7 +93,7 @@
   <link rel="modulepreload" href="features/load.js?v=1">
   <link rel="modulepreload" href="features/profile.js?v=1">
   <link rel="modulepreload" href="features/nav.js?v=1">
-  <link rel="modulepreload" href="features/auth-account.js?v=3">
+  <link rel="modulepreload" href="features/auth-account.js?v=4">
   <link rel="modulepreload" href="features/coach-home.js?v=2">
   <link rel="modulepreload" href="features/media-preview.js?v=1">
   <link rel="modulepreload" href="features/coach-program.js?v=2">
@@ -378,6 +378,7 @@
     <h2 data-t="login_title">تسجيل الدخول</h2>
     <p class="auth-sub" data-t="login_sub">ادخل إلى حسابك وأكمل برنامجك من حيث توقفت.</p>
     <button type="button" id="login-google-btn" class="google-btn"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="google_btn">تابع بحساب جوجل</span></button>
+    <button type="button" id="login-apple-btn" class="apple-btn"><svg class="a-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.4-.9-2.4-3.9zM14.8 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"/></svg><span data-t="apple_btn">Continue with Apple</span></button>
     <div class="or-sep"><span data-t="or_email">أو بالبريد الإلكتروني وكلمة المرور</span></div>
     <label class="auth-label" for="email" data-t="auth_label_email">البريد الإلكتروني</label>
     <input type="email" id="email" data-t-ph="email">
@@ -395,6 +396,7 @@
     <h2 data-t="signup_title">حساب جديد</h2>
     <p class="auth-sub" data-t="signup_sub">دقيقة واحدة، ثم أسئلة قصيرة عنك ليخرج برنامجك مضبوطًا.</p>
     <button type="button" id="signup-google-btn" class="google-btn"><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-t="google_btn">تابع بحساب جوجل</span></button>
+    <button type="button" id="signup-apple-btn" class="apple-btn"><svg class="a-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.7 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.4-.9-2.4-3.9zM14.8 6.3c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z"/></svg><span data-t="apple_btn">Continue with Apple</span></button>
     <p class="google-hint" data-t="google_hint">أسرع طريقة — دون كلمة مرور ودون رسالة تأكيد</p>
     <div class="or-sep"><span data-t="or_email">أو بالبريد الإلكتروني وكلمة المرور</span></div>
     <label class="auth-label" for="signup-email" data-t="auth_label_email">البريد الإلكتروني</label>
@@ -3011,7 +3013,7 @@
   </script>
   <script src="adam-errors.js?v=3"></script>
   <script src="adam-icons.js?v=1"></script>
-  <script type="module" src="app.js?v=160"></script>
+  <script type="module" src="app.js?v=161"></script>
   <script type="module" src="adam-role-pill.js?v=3"></script>
   <script defer src="adam-overlay-guard.js?v=1"></script>
   <script defer src="adam-layout-guard.js?v=1"></script>
