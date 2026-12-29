@@ -4817,6 +4817,7 @@ body.on-welcome .welcome-team-section {
   width: 7px;
   height: 7px;
   min-width: 7px;
+  min-height: 7px;
   padding: 0;
   margin: 0;
   border-radius: 50%;
@@ -4824,6 +4825,7 @@ body.on-welcome .welcome-team-section {
   background: var(--line);
   transition: width 0.3s ease, background 0.3s ease;
   cursor: pointer;
+  overflow: visible;
 }
 
 /* مساحة لمس 44×44 من غير ما يتغيّر شكل النقطة نفسها */
@@ -5107,6 +5109,7 @@ body.on-welcome .welcome-team-section {
   width: 7px;
   height: 7px;
   min-width: 7px;
+  min-height: 7px;
   padding: 0;
   margin: 0;
   border: none;
@@ -5114,6 +5117,7 @@ body.on-welcome .welcome-team-section {
   background: var(--line);
   transition: width 0.3s ease, background 0.3s ease;
   cursor: pointer;
+  overflow: visible;
 }
 
 .card button.deck-dot.active {
