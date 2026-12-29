@@ -1083,3 +1083,40 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 
 /* زرار Apple مقفول لحد ما حساب المطوّر يتفعّل. امسح السطر ده علشان يرجع. */
 .wc-apple, .apple-btn, #wc-apple-msg { display: none !important; }
+
+/* متابعة الدورة */
+.cyc { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; }
+.cyc-card { background: #0f1213; border: 1px solid #202527; border-radius: 18px; padding: 14px; color: #e9eeef; }
+.cyc-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+.cyc-card p { margin: 4px 0; font-size: 13.5px; line-height: 1.6; }
+.cyc-card ul { margin: 6px 0 0; padding-inline-start: 18px; font-size: 13px; line-height: 1.7; }
+.cyc-muted { color: #8b9496; font-size: 12px !important; }
+.cyc-foot { margin: 0 4px; line-height: 1.6; }
+.cyc-now { display: flex; gap: 14px; align-items: center; }
+.cyc-ring { flex: none; width: 86px; height: 86px; border-radius: 50%; border: 5px solid #d9fe4e; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cyc-ring small { font-size: 11px; color: #8b9496; } .cyc-ring b { font-size: 26px; line-height: 1.1; }
+.cyc-ring.cyc-period, .cyc-ring.cyc-late { border-color: #ff5d7a; } .cyc-ring.cyc-ovulation { border-color: #7fd7ff; }
+.cyc-phase { font-size: 17px; }
+.cyc-mh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cyc-mh button { width: 40px; height: 40px; min-height: 40px; margin: 0; padding: 0; border-radius: 12px; border: 1px solid #202527; background: transparent; color: #e9eeef; font-size: 20px; }
+.cyc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.cyc-grid small { color: #8b9496; font-size: 10px; padding-bottom: 2px; overflow: hidden; white-space: nowrap; }
+.cyc-d { position: relative; width: 100%; aspect-ratio: 1; min-width: 0; min-height: 0; height: auto; margin: 0; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #e9eeef; font-size: 13px; }
+.cyc-d.m-period { background: #ff5d7a; color: #14060a; font-weight: 800; }
+.cyc-d.m-next { border: 1px dashed #ff5d7a; color: #ff9aad; }
+.cyc-d.m-ovu { border: 1px solid #7fd7ff; color: #7fd7ff; }
+.cyc-d.today { font-weight: 800; box-shadow: 0 0 0 1px #8b9496; }
+.cyc-d.sel { box-shadow: 0 0 0 2px #d9fe4e; }
+.cyc-d.has::after { content: ''; position: absolute; bottom: 4px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: #d9fe4e; }
+.cyc-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11.5px; color: #8b9496; }
+.cyc-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 5px; vertical-align: -1px; }
+.cyc-legend .m-period::before { background: #ff5d7a; } .cyc-legend .m-next::before { border: 1px dashed #ff5d7a; } .cyc-legend .m-ovu::before { border: 1px solid #7fd7ff; }
+.cyc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.cyc-btns button { flex: 1; min-width: 130px; height: 44px; min-height: 44px; margin: 0; border-radius: 14px; font-weight: 800; font-size: 13.5px; }
+.cyc-1 { background: #d9fe4e; color: #0b0d0e; border: 0; } .cyc-2 { background: transparent; color: #e9eeef; border: 1px solid #202527; }
+.cyc label { display: block; font-size: 12px; color: #8b9496; margin: 10px 0 6px; }
+.cyc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cyc-chips button { width: auto; min-height: 36px; height: 36px; margin: 0; padding: 0 12px; border-radius: 12px; border: 1px solid #202527; background: transparent; color: #e9eeef; font-size: 12.5px; }
+.cyc-chips button.on { background: rgba(217, 254, 78, .14); border-color: #d9fe4e; color: #d9fe4e; }
+.cyc textarea { width: 100%; box-sizing: border-box; background: #06080a; color: #e9eeef; border: 1px solid #202527; border-radius: 12px; padding: 10px; font: inherit; font-size: 13px; }
+.cyc-hist { list-style: none; padding: 0 !important; } .cyc-hist li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #202527; padding: 8px 0; } .cyc-hist span { color: #8b9496; font-size: 12px; }

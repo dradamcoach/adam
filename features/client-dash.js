@@ -79,6 +79,19 @@ export function renderClientDash(d) {
     b.append(img, txt); pg.appendChild(b);
   }
 
+  /* للعميلة (غير الحامل): متابعة الدورة */
+  const cy = put(home, 'cd-cycle');
+  if (!pregnantNow() && window.__adamFem && window.__adamFem()) {
+    const en = document.documentElement.lang === 'en';
+    import('./cycle-tracker.js?v=1').then((m) => {
+      if (!cy.isConnected) return;
+      const b = el('button', 'cd-note'); b.type = 'button'; b.setAttribute('data-adam-open', 'cycle');
+      const img = el('img'); img.src = 'assets/c/women-cycle.webp'; img.alt = '';
+      const txt = el('span'); txt.append(el('small', '', en ? 'Your cycle' : 'دورتك'), el('b', '', m.cycleLine(en)));
+      b.append(img, txt); cy.replaceChildren(b);
+    }).catch(() => { /* اختياري */ });
+  } else cy.replaceChildren();
+
   put(home, 'cd-note');
   paintNote();
   loadNote(d);

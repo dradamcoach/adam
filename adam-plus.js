@@ -16,6 +16,7 @@ import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=5';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=3';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
+import { viewCycle } from './features/cycle-tracker.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=12';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
@@ -196,11 +197,11 @@ async function loadState() {
 const TABS = [
   ['me', 'ملفي', 'My profile'], ['journeys', 'الرحلات', 'Journeys'], ['events', 'الفعاليات', 'Events'], ['today', 'سؤال اليوم', 'Daily check-in'],
   ['chal', 'تحديات', 'Challenges'], ['plan', 'خطتي', 'My plan'], ['lib', 'المكتبة', 'Library'], ['food', 'طعامي', 'My food'],
-  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'موسيقى', 'Music'], ['rehab', 'تأهيلي', 'My rehab'], ['preg', 'الحمل', 'Pregnancy'],
+  ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['tests', 'اختبارات', 'Tests'], ['tools', 'أدوات', 'Tools'], ['music', 'موسيقى', 'Music'], ['rehab', 'تأهيلي', 'My rehab'], ['preg', 'الحمل', 'Pregnancy'], ['cycle', 'الدورة', 'Cycle'],
   ['biomech', 'ميكانيكا', 'Mechanics'], ['search', 'بحث', 'Search']
 ];
 /* صورة لكل قسم في الشريط (ملاحظة المراجعة 85 و103) */
-const TAB_PICS = { me: 'me-avatar', journeys: 'jr-r5k', events: 'ev-marathon', today: 'me-progress', chal: 'chal-plank', plan: 'plan-hero', lib: 'lib-s-ex', food: 'meal-2', recipes: 'meal-4', stretch: 'st-full10', circ: 'circ-hero', tests: 'tst-g-vjump', tools: 'tool-lift', music: 'me-sound', rehab: 'focus-rehab', preg: 'women-pregnant', biomech: 'bio-squat', search: 'lib-s-tpl' };
+const TAB_PICS = { me: 'me-avatar', journeys: 'jr-r5k', events: 'ev-marathon', today: 'me-progress', chal: 'chal-plank', plan: 'plan-hero', lib: 'lib-s-ex', food: 'meal-2', recipes: 'meal-4', stretch: 'st-full10', circ: 'circ-hero', tests: 'tst-g-vjump', tools: 'tool-lift', music: 'me-sound', rehab: 'focus-rehab', preg: 'women-pregnant', cycle: 'women-cycle', biomech: 'bio-squat', search: 'lib-s-tpl' };
 let curTab = 'journeys';
 let sub = {};
 
@@ -251,7 +252,7 @@ function go(tab) {
   ov.classList.remove('ap-focus');
   ov.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   $('#ap-title').textContent = 'ADAM+'; $('#ap-title').style.direction = 'ltr';
-  $('#ap-tabs').innerHTML = TABS.filter((t) => t[0] !== 'preg' || pregAllowed()).map((t) => '<button type="button" data-tab="' + t[0] + '" class="ap-ptab' + (t[0] === tab ? ' on' : '') + '"><img src="assets/c/' + TAB_PICS[t[0]] + '.webp" alt="" aria-hidden="true"><span>' + esc(L(t[1], t[2])) + '</span></button>').join('');
+  $('#ap-tabs').innerHTML = TABS.filter((t) => (t[0] !== 'preg' || pregAllowed()) && (t[0] !== 'cycle' || cycleAllowed())).map((t) => '<button type="button" data-tab="' + t[0] + '" class="ap-ptab' + (t[0] === tab ? ' on' : '') + '"><img src="assets/c/' + TAB_PICS[t[0]] + '.webp" alt="" aria-hidden="true"><span>' + esc(L(t[1], t[2])) + '</span></button>').join('');
   $$('#ap-tabs button').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
   try { const tb = $('#ap-tabs'), on = $('#ap-tabs button.on'); if (tb && on) { const r1 = tb.getBoundingClientRect(), r2 = on.getBoundingClientRect(); tb.scrollLeft += (r2.left + r2.width / 2) - (r1.left + r1.width / 2); } } catch (e) { /* تجاهل */ }
   draw();
@@ -269,12 +270,18 @@ function draw() {
   const body = $('#ap-body'); if (!body) return;
   watchArt(body);
   const keepTop = (KEEP_SCROLL[curTab] && lastDrawTab === curTab && !(PL && !PL.min)) ? body.scrollTop : 0;
-  const fn = Object.assign({ 'music-lists': viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab }, DC.views)[curTab];
+  const fn = Object.assign({ 'music-lists': viewMusic, me: viewMe, journeys: viewJourneys, events: viewEvents, today: viewToday, chal: viewChal, plan: viewPlan, lib: viewLib, food: viewFood, recipes: viewRecipes, stretch: viewStretch, circ: viewCirc, tests: (b) => TESTS_UI.viewTests(b), tools: (b) => TOOLS_UI.viewTools(b), rehab: viewRehab, biomech: viewBio, search: viewSearch, preg: viewPregTab, cycle: viewCycleTab }, DC.views)[curTab];
   try { if (PL && !PL.min) viewPlayer(body); else { fn(body); if (curTab !== 'me') { const gb = guestBanner(); if (gb && body.firstElementChild) { body.insertAdjacentHTML('afterbegin', gb); wireGuest(body); } } } } catch (e) { body.innerHTML = '<div class="ap-empty">' + esc(L('حدثت مشكلة في عرض الشاشة', 'Something went wrong showing this screen')) + '</div>'; if (window.console) console.error(e); }
   const scr = body.closest('#adam-plus');
   if (scr) scr.classList.toggle('ap-scr', !!body.querySelector('.bc-card, .ap-guide, .exs-title'));
   if (scr && (((curTab === 'chal' || curTab === 'journeys') && !sub.openC && !sub.openJ) || ((curTab === 'tools' || curTab === 'circ' || curTab === 'stretch' || curTab === 'lib' || curTab === 'recipes' || curTab === 'food' || curTab === 'events' || curTab === 'today' || curTab === 'me' || curTab === 'rehab' || curTab === 'search' || (curTab === 'preg' && !sub.pgx)) && !body.querySelector('.ap-guide')))) scr.classList.remove('ap-focus');
   body.scrollTop = keepTop; lastDrawTab = (PL && !PL.min) ? '' : curTab;
+}
+/* متابعة الدورة: للعميلة فقط، وأثناء الحمل يحل قسم الحمل محلها */
+function cycleAllowed() { const p = (window.__adamPreg && window.__adamPreg()) || {}; return !!(window.__adamFem && window.__adamFem()) && !p.active; }
+function viewCycleTab(body) {
+  if (!cycleAllowed()) { go('me'); return; }
+  viewCycle(body, { L: L, esc: esc, sub: sub, draw: draw });
 }
 function viewPregTab(body) {
   if (!pregAllowed()) { go('recipes'); return; }
@@ -2601,6 +2608,7 @@ function gsSection(k) {
 function gsBuild() {
   const g = [];
   const add = (grp, ar, en, kw, act, subt, pic) => g.push({ g: grp, ar: ar, en: en, kw: kw || '', act: act, sub: subt || '', pic: pic || '' });
+  if (cycleAllowed()) add('sec', 'متابعة الدورة الشهرية', 'Cycle tracking', 'دورة الدورة الشهرية تبويض period cycle', () => go('cycle'));
   if (pregAllowed()) add('sec', 'الحمل: تمارين وأكل', 'Pregnancy: exercise and food', 'حامل حمل ولادة pregnancy pregnant', () => go('preg'));
   GS_SEC.forEach((s) => add('sec', s[1], s[2], s[3], () => gsSection(s[0])));
   add('bio', 'مكتبة البيوميكانيك رسومات ومنحنيات', 'Biomechanics library drawings and curves', 'بيوميكانيكس منحنى قوة سرعة روافع ذراع العزم اتزان رسم biomechanics curve lever moment arm force velocity', () => { go('biomech'); openBioLib(); });
