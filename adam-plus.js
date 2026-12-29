@@ -255,6 +255,14 @@ function openExercise(id) { try { window.postMessage({ type: 'adam-open-ex', id:
 
 /* ================================================================ الرحلات */
 const jById = (id) => JOURNEYS.find((j) => j.id === id);
+/* التأهيل والإصابات والعلاج الطبيعي للمتخصص فقط: العميل يبلّغ عن إصابته والمختص يختار له */
+const scopes = () => (window.__adamScopes ? window.__adamScopes() : []);
+const rehabStaff = () => scopes().indexOf('rehab') !== -1;
+const physioStaff = () => scopes().some((x) => x === 'physio' || x === 'physio_view');
+const clientSafe = (list) => (rehabStaff() ? list : list.filter((e) => e.category !== 'rehab'));
+const jShown = () => (rehabStaff() ? JOURNEYS : JOURNEYS.filter((j) => j.goal !== 'rehab'));
+const myJourney = () => { const j = plus.journey && jById(plus.journey.id); return j && jShown().indexOf(j) > -1 ? j : null; };
+const bioIdx = () => bioIndex().filter((it) => rehabStaff() || it.t !== 'injury');
 const goalLabel = (g) => { const x = GOALS.find((a) => a[0] === g); return x ? L(x[1], x[2]) : ''; };
 function jMatches(j) {
   const f = sub.facet || 'all', v = sub.val || '';
@@ -281,11 +289,12 @@ function jCard(j, tag) {
   return '<button type="button" class="ap-jc' + (JPIC[j.id] ? ' pic' : '') + '" data-j="' + j.id + '" style="background:' + shade(j.color, JPIC[j.id]) + '"><span class="ap-big">' + esc(j.big) + '</span><b>' + esc(pick(j.title)) + '</b><small>' + esc(pick(j.sub)) + '</small><span class="ap-meta"><i>' + esc(j.weeks + ' ' + L('أسبوع', 'weeks')) + '</i><i>' + esc(goalLabel(j.goal)) + '</i>' + (tag ? '<i class="hot">' + esc(tag) + '</i>' : '') + '</span></button>';
 }
 function viewJourneys(body) {
-  if (sub.openJ) return viewJourneyDetail(body, jById(sub.openJ));
-  const active = plus.journey && jById(plus.journey.id);
-  const facets = [['all', L('الكل', 'All')], ['goal', L('هدف', 'Goal')], ['sport', L('رياضة', 'Sport')], ['injury', L('إصابة', 'Injury')], ['diet', L('نظام أكل', 'Diet')]];
+  if (sub.openJ) return viewJourneyDetail(body, jShown().find((j) => j.id === sub.openJ));
+  const active = myJourney();
+  if (!rehabStaff() && sub.facet === 'injury') { sub.facet = 'all'; sub.val = ''; }
+  const facets = [['all', L('الكل', 'All')], ['goal', L('هدف', 'Goal')], ['sport', L('رياضة', 'Sport')], ['injury', L('إصابة', 'Injury')], ['diet', L('نظام أكل', 'Diet')]].filter((x) => x[0] !== 'injury' || rehabStaff());
   let h = '';
-  h = '<div class="ap-guide"><h2>' + esc(L('الرحلات', 'Journeys')) + '</h2><p>' + esc(JOURNEYS.length + L(' رحلة جاهزة.', ' ready journeys.')) + '</p></div>';
+  h = '<div class="ap-guide"><h2>' + esc(L('الرحلات', 'Journeys')) + '</h2><p>' + esc(jShown().length + L(' رحلة جاهزة.', ' ready journeys.')) + '</p></div>';
   if (active) h += activeJourneyBlock(plus.journey, active);
   h += '<div class="ap-goalbox"><input id="ap-goal" type="text" maxlength="80" placeholder="' + esc(L('اكتب هدفك: اجرِ 10 كم، ابنِ عضلات، عُد بعد إصابة...', 'Type your goal: run 10K, build muscle, return after injury...')) + '" value="' + esc(plus.goal || '') + '"><button type="button" id="ap-goal-go">' + esc(L('اقترح', 'Suggest')) + '</button></div><div id="ap-goal-res"></div>';
   h += chips(facets, sub.facet || 'all', 'facet');
@@ -297,7 +306,7 @@ function viewJourneys(body) {
     h += '<select id="ap-sport" class="ap-select"><option value="">' + esc(L('كل الرياضات', 'All sports')) + '</option>' +
       Object.keys(SPORT_GROUPS).map((g) => '<optgroup label="' + esc(nameOf(SPORT_GROUPS[g])) + '">' + SPORTS.filter((s) => s.group === g).map((s) => '<option value="' + s.id + '"' + (sub.val === s.id ? ' selected' : '') + '>' + esc(nameOf(s)) + '</option>').join('') + '</optgroup>').join('') + '</select>';
   }
-  const list = JOURNEYS.filter(jMatches);
+  const list = jShown().filter(jMatches);
   /* شبكة الصور (168): الرحلات الست المعتمدة أولًا */
   const first = Object.keys(JSCR);
   const rank = (j) => (first.indexOf(j.id) + 1) || 99;
@@ -312,7 +321,7 @@ function viewJourneys(body) {
   const ak = $('#ap-ask', body); if (ak) ak.addEventListener('click', () => consult(L('رحلة في رياضة', 'a journey for my sport')));
   $('#ap-goal-go', body).addEventListener('click', () => {
     const v = ($('#ap-goal', body).value || '').trim(); plus.goal = v; persist();
-    const hit = GOAL_KEYWORDS.find((k) => k[0].test(v)); const j = hit && jById(hit[1]);
+    const hit = GOAL_KEYWORDS.find((k) => k[0].test(v)); const j = hit && jShown().find((x) => x.id === hit[1]);
     $('#ap-goal-res', body).innerHTML = j ? '<div class="ap-sug">' + esc(L('الأنسب لك:', 'Best match:')) + '</div>' + jCard(j, L('اقتراح', 'Suggested')) : (v ? '<div class="ap-empty small">' + esc(L('لم أجد رحلة مطابقة، جرّب كلمة أخرى أو اختر من الفلاتر.', 'No matching journey. Try another word or use the filters.')) + '</div>' : '');
     $$('#ap-goal-res [data-j]', body).forEach((b) => b.addEventListener('click', () => { sub.openJ = b.dataset.j; draw(); }));
   });
@@ -666,7 +675,7 @@ function makeStory(body) {
   x.fillStyle = '#fff'; x.font = '700 64px system-ui,Arial'; x.fillText(L('أسبوعي مع ADAM', 'My week with ADAM'), W / 2, 330);
   const last = []; for (let i = 6; i >= 0; i--) { const c = plus.checkins[addDays(stamp(), -i)]; if (c && c.score != null) last.push(c.score); }
   const avg = last.length ? Math.round(last.reduce((a, b) => a + b, 0) / last.length) : 0;
-  const act = plus.journey && jById(plus.journey.id);
+  const act = myJourney();
   const rows = [[L('أيام المتابعة', 'Days tracked'), String(last.length) + '/7'], [L('متوسط الجاهزية', 'Avg readiness'), String(avg)], [L('السلسلة', 'Streak'), String(checkStreak())]];
   if (act) rows.push([L('الرحلة', 'Journey'), pick(act.title)]);
   rows.forEach((r, i) => { const y = 520 + i * 190; x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(120, y - 80, W - 240, 150); x.fillStyle = '#9fb3c1'; x.font = '500 38px system-ui,Arial'; x.fillText(r[0], W / 2, y - 20); x.fillStyle = '#fff'; x.font = '700 58px system-ui,Arial'; x.fillText(r[1], W / 2, y + 40); });
@@ -1574,7 +1583,7 @@ function cue(kind) {
 const TESTS_UI = createTests({ L: L, esc: esc, plus: () => plus, persist: persist, tone: tone, speak: speak, buzz: buzz, toast: toast, stamp: stamp, draw: () => draw() });
 const DC = createDcViews({
   L: L, esc: esc, lang: lang, plus: () => plus, persist: persist, draw: () => draw(), go: (t) => go(t), open: (t) => open(t), sub: () => sub, stamp: stamp, addDays: addDays, toast: toast,
-  close: () => close(), fem: () => !!(window.__adamFem && window.__adamFem()), exercises: () => exAll, exById: (id) => EX_BY_ID[id] || null, thumb: (id) => libThumb(id), nameOf: (n) => nameOf(n),
+  close: () => close(), fem: () => !!(window.__adamFem && window.__adamFem()), exercises: () => clientSafe(exAll), exById: (id) => EX_BY_ID[id] || null, thumb: (id) => libThumb(id), nameOf: (n) => nameOf(n),
   startDay: (items, title) => { loadLib().then(() => startDay(items, title)); }, areas: () => INJURY_AREAS, addWeekly: (e) => (window.__adamAddWeekly ? window.__adamAddWeekly(e) : Promise.reject(new Error('no-account'))),
   myExercises: () => (window.__adamMyExercises ? window.__adamMyExercises() : []), partName: (p) => (window.__adamPartName ? window.__adamPartName(p) : p), openExercise: (id) => openExercise(id),
   routines: () => ALL_ROUTINES, routineThumb: (r) => (OFFICE_IDS.indexOf(r.id) > -1 ? 'assets/office/' + r.id + '.webp' : 'assets/c/st-' + r.id + (window.__adamFem && window.__adamFem() ? '-f' : '') + '.webp'),
@@ -2218,7 +2227,7 @@ function viewCircEdit(body) {
   $('#ce-addfree', body).addEventListener('click', () => { const v = ($('#ce-free', body).value || '').trim().slice(0, 40); if (v) addSt({ n: v }); });
   const q = $('#ce-search', body), res = $('#ce-res', body);
   const paint = () => {
-    const k = q.value.trim().toLowerCase(); const pool = libEx || exAll;
+    const k = q.value.trim().toLowerCase(); const pool = clientSafe(libEx || exAll);
     let list = k ? pool.filter((e) => arHit(String(e.name && e.name.ar || '') + ' ' + String(e.name && e.name.en || ''), k)) : [];
     list = list.slice(0, 20);
     res.innerHTML = list.map((e, i) => '<button type="button" class="ap-ex" data-cadd="' + i + '"><span>' + esc(nameOf(e.name)) + '</span><em>+ ' + esc(L('أضف', 'Add')) + '</em></button>').join('');
@@ -2356,12 +2365,13 @@ function viewBio(body) {
   if (ov) ov.classList.toggle('ap-focus', cards.detail);
   if (cards.detail) { body.innerHTML = cards.html; bioCardsWire(body, opts); body.scrollTop = 0; return; }
   const tabs = [['joints', L('المفاصل', 'Joints')], ['patterns', L('أنماط الحركة', 'Movement patterns')], ['ex', L('ميكانيكا تمرين', 'An exercise')], ['gait', L('جري ومشي وسبرنت', 'Run, walk, sprint')], ['posture', L('الوضعية', 'Posture')], ['injury', L('آليات الإصابة', 'Injury mechanisms')], ['principles', L('مبادئ', 'Principles')]];
+  if (!rehabStaff()) { tabs.splice(tabs.findIndex((x) => x[0] === 'injury'), 1); if (b.tab === 'injury') b.tab = 'joints'; }
   let h = cards.html + '<div class="ap-sec"><b>' + esc(L('المزيد من ميكانيكا الحركة', 'More movement mechanics')) + '</b></div>' + '<button type="button" class="ap-card ap-tmb bio-libcard" data-biolib="1"><b>' + esc(L('مكتبة البيوميكانيك: رسومات ومنحنيات', 'Biomechanics library: drawings and curves')) + '</b><small class="mu">' + esc(L('رسومات أصلية للسكوات والديدلفت والروافع وذراع العزم ومنحنيات القوة والسرعة والاتزان والعضلات.', 'Original drawings: squat, hinge, levers, moment arms, force-velocity curves, balance and muscles.')) + '</small></button>';
   h += '<div class="ap-note" style="margin-top:0">' + esc(L('كيف يتحرك الجسم: المفاصل والعضلات وميكانيكا كل تمرين، مرتبطة بالمكتبة والتشريح والتأهيل.', 'How the body moves: joints, muscles and the mechanics of each exercise, linked to the library, anatomy and rehab.')) + '</div>';
   h += '<input type="text" id="bio-q" maxlength="60" placeholder="' + esc(L('ابحث: ركبة، سكوات، هامسترينج، سبرنت...', 'Search: knee, squat, hamstrings, sprint...')) + '" value="' + esc(b.q || '') + '">';
   const q = norm(b.q || '').trim();
   if (q.length >= 2) {
-    const toks = q.split(/\s+/); const idx = bioIndex();
+    const toks = q.split(/\s+/); const idx = bioIdx();
     const hits = idx.filter((it) => { const hay = norm(it.ar + ' ' + it.en + ' ' + it.kw); return toks.every((t) => hay.indexOf(t) !== -1); }).slice(0, 40);
     const TL = { joint: L('مفصل', 'Joint'), move: L('حركة', 'Movement'), muscle: L('عضلة', 'Muscle'), pattern: L('نمط', 'Pattern'), gait: L('جري ومشي', 'Gait'), posture: L('وضعية', 'Posture'), injury: L('إصابة', 'Injury'), principle: L('مبدأ', 'Principle') };
     h += hits.length ? '<div class="ap-card">' + hits.map((it, i) => '<button type="button" class="ap-ex" data-bres="' + i + '"><span>' + esc(L(it.ar, it.en)) + '</span><em>' + esc(TL[it.t]) + '</em></button>').join('') + '</div>' : '<div class="ap-note">' + esc(L('لا توجد نتيجة', 'No results')) + '</div>';
@@ -2391,7 +2401,7 @@ function viewBio(body) {
 function bioExSearch(body) {
   const q = $('#bio-exq', body), res = $('#bio-exres', body);
   const paint = () => {
-    const k = norm(q.value).trim(); const pool = libEx || exAll;
+    const k = norm(q.value).trim(); const pool = clientSafe(libEx || exAll);
     const list = k ? pool.filter((e) => arHit((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || ''), k)).slice(0, 30) : pool.filter((e) => e.category === 'strength').slice(0, 14);
     res.innerHTML = '<div class="ap-card">' + (list.map(exRow).join('') || '<div class="ap-note">' + esc(L('لا توجد نتيجة', 'No results')) + '</div>') + '</div>';
     $$('[data-bex]', res).forEach((x) => x.addEventListener('click', () => bioNav({ k: 'ex', id: x.dataset.bex })));
@@ -2404,7 +2414,7 @@ function bioExList(fn, title) {
 function bioExFill(body, fn) {
   loadLib().then(() => {
     const el = $('#bio-exl', body); if (!el) return;
-    const list = (libEx || []).filter(fn).slice(0, 40);
+    const list = clientSafe(libEx || []).filter(fn).slice(0, 40);
     el.innerHTML = list.map(exRow).join('') || '<div class="ap-note">' + esc(L('لا توجد تمارين مرتبطة', 'No linked exercises')) + '</div>';
     $$('[data-bex]', el).forEach((x) => x.addEventListener('click', () => bioNav({ k: 'ex', id: x.dataset.bex })));
   });
@@ -2537,8 +2547,8 @@ function gsBuild() {
   if (pregAllowed()) add('sec', 'الحمل: تمارين وأكل', 'Pregnancy: exercise and food', 'حامل حمل ولادة pregnancy pregnant', () => go('preg'));
   GS_SEC.forEach((s) => add('sec', s[1], s[2], s[3], () => gsSection(s[0])));
   add('bio', 'مكتبة البيوميكانيك رسومات ومنحنيات', 'Biomechanics library drawings and curves', 'بيوميكانيكس منحنى قوة سرعة روافع ذراع العزم اتزان رسم biomechanics curve lever moment arm force velocity', () => { go('biomech'); openBioLib(); });
-  bioIndex().forEach((it) => add('bio', it.ar, it.en, it.kw, () => { go('biomech'); bioGo(it); }));
-  JOURNEYS.forEach((j) => add('jou', pick(j.title), L(j.title.ar, j.title.en), pick(j.sub) + ' ' + j.title.ar + ' ' + j.title.en, () => { go('journeys'); sub.openJ = j.id; draw(); }, pick(j.sub), JSCR[j.id] ? 'assets/c/jr-' + j.id + '.webp' : ''));
+  bioIdx().forEach((it) => add('bio', it.ar, it.en, it.kw, () => { go('biomech'); bioGo(it); }));
+  jShown().forEach((j) => add('jou', pick(j.title), L(j.title.ar, j.title.en), pick(j.sub) + ' ' + j.title.ar + ' ' + j.title.en, () => { go('journeys'); sub.openJ = j.id; draw(); }, pick(j.sub), JSCR[j.id] ? 'assets/c/jr-' + j.id + '.webp' : ''));
   CHALLENGES.forEach((c) => add('cha', c.ar, c.en, pick(c.sub), () => { go('chal'); sub.openC = c.id; draw(); }, pick(c.sub), chPicUrl(c.id)));
   ALL_RECIPES.forEach((r) => add('rec', nameOf(r), nameOf(r), '', () => { go('recipes'); sub.openRc = r.id; sub.srv = 0; draw(); }, '', rPhoto(r)));
   ALL_ROUTINES.forEach((r) => add('str', r.ar, r.en, pick(r.sub), () => { go('stretch'); sub.openR = r.id; draw(); }, pick(r.sub)));
@@ -2568,7 +2578,7 @@ function viewSearch(body) {
     const match = (hay) => { const h = norm(hay); if (toks.every((t) => h.indexOf(t) !== -1)) return h.indexOf(toks[0]); return ftoks.length && ftoks.every((t) => h.indexOf(t) !== -1) ? h.indexOf(ftoks[0]) : -1; };
     const groups = {};
     gsIdx.forEach((it) => { const s = match(it.ar + ' ' + it.en + ' ' + it.kw); if (s >= 0) (groups[it.g] = groups[it.g] || []).push({ s: s, it: it }); });
-    const exs = (libEx || []).map((e) => { const s = match((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.equipment ? tl(EQL, e.equipment) : '')); return s >= 0 ? { s: s, it: { g: 'ex', ar: nameOf(e.name), en: nameOf(e.name), sub: tl(CATL, e.category), act: () => openExercise(e.id), id: e.id } } : null; }).filter(Boolean);
+    const exs = clientSafe(libEx || []).map((e) => { const s = match((e.name && e.name.ar || '') + ' ' + (e.name && e.name.en || '') + ' ' + (e.primaryMuscles || []).map((m) => tl(MUS, m)).join(' ') + ' ' + (e.equipment ? tl(EQL, e.equipment) : '')); return s >= 0 ? { s: s, it: { g: 'ex', ar: nameOf(e.name), en: nameOf(e.name), sub: tl(CATL, e.category), act: () => openExercise(e.id), id: e.id } } : null; }).filter(Boolean);
     if (exs.length) groups.ex = exs;
     (gsMed || []).forEach((a) => { const s = match(a.title + ' ' + (a.cat || '') + ' ' + (a.body || '').slice(0, 400)); if (s >= 0) (groups.med = groups.med || []).push({ s: s, it: { g: 'med', ar: a.title, en: a.title, sub: a.cat || '', act: () => { close(); try { window.__adamMed.open(a.id); } catch (e) { /* تجاهل */ } } } }); });
     let h = '', n = 0; exList = [];
@@ -3040,12 +3050,17 @@ function viewDevices(body) {
   $('[data-bc-back]', body).addEventListener('click', () => { sub.devs = false; draw(); });
   $('#ap-devbook', body).addEventListener('click', () => rpCtx().mainApp('view-team-btn'));
 }
+/* البلاغ يذهب للمختص، وهو من يختار برنامج التأهيل */
+function sendToSpecialist(note) { window.__adamInjNote = note; rpCtx().mainApp('report-injury-btn'); }
 function viewRehab(body) {
-  if (sub.rp && RP) { RP.view(body); return; }
-  if (sub.devs && DEVS) { viewDevices(body); return; }
+  if (sub.rp && RP && rehabStaff()) { RP.view(body); return; }
+  if (sub.devs && DEVS && physioStaff()) { viewDevices(body); return; }
+  const staff = rehabStaff() || physioStaff();
+  const mineRehab = !!(window.__adamHasRehab && window.__adamHasRehab());
   const d = sub.rd || { area: '', level: 3, since: 'week', flags: {} };
-  let h = '<div class="ap-guide"><h2>' + esc(L('تأهيلي', 'My rehab')) + '</h2><p>' + esc(L('تقييم سريع للألم.', 'A quick pain check.')) + '</p></div>';
-  h += '<div class="ap-rhead"><button type="button" class="ap-link" id="ap-rprogs">' + esc(L('برامج التأهيل الجاهزة', 'Ready rehab programmes')) + '</button><button type="button" class="ap-link" id="ap-rdevs">' + esc(L('أجهزة العلاج الطبيعي', 'Physio devices')) + '</button>' + (plus.rehabProg ? '<button type="button" class="ap-link" id="ap-rcur">' + esc(L('تابِع برنامجك', 'Continue your programme')) + '</button>' : '') + '</div>';
+  let h = '<div class="ap-guide"><h2>' + esc(L('تأهيلي', 'My rehab')) + '</h2><p>' + esc(staff ? L('تقييم سريع للألم.', 'A quick pain check.') : L('أبلغ المختص عن إصابتك، وهو يرد عليك ويختار لك برنامج التأهيل.', 'Report your injury. Your specialist replies and chooses your rehab programme.')) + '</p></div>';
+  if (staff) h += '<div class="ap-rhead"><button type="button" class="ap-link" id="ap-rprogs">' + esc(L('برامج التأهيل الجاهزة', 'Ready rehab programmes')) + '</button><button type="button" class="ap-link" id="ap-rdevs">' + esc(L('أجهزة العلاج الطبيعي', 'Physio devices')) + '</button>' + (plus.rehabProg ? '<button type="button" class="ap-link" id="ap-rcur">' + esc(L('تابِع برنامجك', 'Continue your programme')) + '</button>' : '') + '</div>';
+  else h += '<div class="ap-actions ap-rsendbar"><button type="button" class="ap-btn" id="ap-rreport">' + esc(L('أبلغ عن إصابة', 'Report an injury')) + '</button>' + (mineRehab ? '<button type="button" class="ap-btn ghost" id="ap-rmine">' + esc(L('برنامجك من المختص', 'Your programme from the specialist')) + '</button>' : '') + '</div>';
   h += '<div class="ap-areas" role="group" aria-label="' + esc(L('أين الألم؟', 'Where does it hurt?')) + '">' + INJURY_AREAS.map((a) => '<button type="button" data-ra="' + a[0] + '" class="' + (d.area === a[0] ? 'on' : '') + '" aria-pressed="' + (d.area === a[0]) + '"><img src="media-rehab/area-' + a[0] + '.jpg" alt="" loading="lazy"><span>' + esc(L(a[1], a[2])) + '</span></button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('شدة الألم الآن (0 إلى 10)', 'Pain level now (0 to 10)')) + '</b><div class="ap-scale">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => '<button type="button" data-lv="' + n + '" class="' + (d.level === n ? 'on' : '') + '" aria-pressed="' + (d.level === n) + '">' + n + '</button>').join('') + '</div>';
   h += '<b class="bc-h">' + esc(L('بدأ منذ', 'Since')) + '</b><div class="abd-chips">' + [['days', L('أيام', 'Days')], ['week', L('أسابيع', 'Weeks')], ['month', L('شهور', 'Months')]].map((i) => '<button type="button" data-rs="' + i[0] + '" class="' + (d.since === i[0] ? 'on' : '') + '">' + esc(i[1]) + '</button>').join('') + '</div>';
@@ -3059,8 +3074,10 @@ function viewRehab(body) {
   body.innerHTML = h;
   const ov = body.closest('#adam-plus'); if (ov) ov.classList.add('ap-focus', 'ap-scr');
   const re = () => { const top = body.scrollTop; viewRehab(body); body.scrollTop = top; };
-  $('#ap-rprogs', body).addEventListener('click', () => openRehabPrograms(false));
-  $('#ap-rdevs', body).addEventListener('click', () => loadDevices().then(() => { sub.devs = true; sub.dev = ''; draw(); $('#ap-body').scrollTop = 0; }).catch(() => toast(L('تعذّر فتح الأجهزة، حاول مجددًا', 'Could not open devices, try again'))));
+  const rp = $('#ap-rprogs', body); if (rp) rp.addEventListener('click', () => openRehabPrograms(false));
+  const rr = $('#ap-rreport', body); if (rr) rr.addEventListener('click', () => sendToSpecialist(''));
+  const rm = $('#ap-rmine', body); if (rm) rm.addEventListener('click', () => { close(); if (window.__adamHomeApi) window.__adamHomeApi.mode('rehab'); });
+  const rd = $('#ap-rdevs', body); if (rd) rd.addEventListener('click', () => loadDevices().then(() => { sub.devs = true; sub.dev = ''; draw(); $('#ap-body').scrollTop = 0; }).catch(() => toast(L('تعذّر فتح الأجهزة، حاول مجددًا', 'Could not open devices, try again'))));
   const rcur = $('#ap-rcur', body); if (rcur) rcur.addEventListener('click', () => openRehabPrograms(true));
   $$('[data-lv]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { level: Number(b.dataset.lv) }); sub.rres = ''; re(); }));
   $$('[data-ra]', body).forEach((b) => b.addEventListener('click', () => { sub.rd = Object.assign({}, d, gather(body, d), { area: b.dataset.ra }); sub.rres = ''; re(); }));
@@ -3071,9 +3088,15 @@ function viewRehab(body) {
     if (!cur.area) { toast(L('اختر مكان الألم', 'Choose the pain location')); return; }
     plus.pain = (plus.pain || []).concat([{ d: stamp(), area: cur.area, level: cur.level, since: cur.since, flags: Object.keys(cur.flags).filter((k) => cur.flags[k]) }]).slice(-60); persist();
     const flagged = Object.keys(cur.flags).some((k) => cur.flags[k]) || cur.level >= 8;
-    const j = JOURNEYS.find((x) => x.injury === cur.area);
+    const j = rehabStaff() && JOURNEYS.find((x) => x.injury === cur.area);
     let r = '<div class="ap-card ' + (flagged ? 'ap-alert' : '') + '"><b>' + esc(flagged ? L('الأفضل تكشف عند طبيب أو متخصص في أقرب وقت', 'It is best to see a doctor or specialist soon') : L('التوصية', 'Advice')) + '</b><p class="ap-p">' + esc(flagged ? L('العلامات التي اخترتها تحتاج إلى تقييم شخصي قبل أي تمرين. لا تكمل تمارين مجهدة حتى تتأكد.', 'The signs you selected need an in-person assessment before any exercise. Avoid strenuous exercise until checked.') : L('حرّك المنطقة بخفة دون ألم، وتجنّب الحركات التي تزيده، وراقب الألم كل بضعة أيام. إن زاد أو لم يتحسن خلال أسبوعين، فتحدّث مع متخصص.', 'Move the area gently without pain, avoid what aggravates it and track it every few days. If it worsens or does not improve in two weeks, talk to a specialist.')) + '</p>' + (!flagged && j ? '<button type="button" class="ap-btn small" data-rj="' + j.id + '">' + esc(L('اعرض رحلة: ', 'See journey: ') + pick(j.title)) + '</button> ' : '') + '<button type="button" class="ap-btn small ghost" data-rc="1">' + esc(L('تحدّث مع متخصص', 'Talk to a specialist')) + '</button></div>';
+    if (!staff) r = r.replace(/<\/div>\s*$/, '<div class="ap-actions"><button type="button" class="ap-btn small" id="ap-rsend">' + esc(L('أرسل للمختص', 'Send to my specialist')) + '</button></div></div>');
     sub.rres = r; sub.rd = Object.assign({}, cur); re();
+    const rs = $('#ap-rsend', body); if (rs) rs.addEventListener('click', () => {
+      const a = INJURY_AREAS.find((x) => x[0] === cur.area);
+      const fl = REHAB_FLAGS.filter((f) => cur.flags[f[0]]).map((f) => L(f[1], f[2]));
+      sendToSpecialist(L('من تقييم الألم: ', 'From my pain check: ') + (a ? L(a[1], a[2]) : '') + L('، الشدة ', ', level ') + cur.level + L(' من 10', '/10') + (fl.length ? L('. علامات: ', '. Signs: ') + fl.join(L('، ', ', ')) : ''));
+    });
     $$('[data-rj]', body).forEach((b) => b.addEventListener('click', () => { curTab = 'journeys'; sub = { openJ: b.dataset.rj }; $$('#ap-tabs button').forEach((x) => x.classList.toggle('on', x.dataset.tab === 'journeys')); draw(); }));
     $$('[data-rc]', body).forEach((b) => b.addEventListener('click', () => consult(L('ألم في ', 'pain in ') + ((INJURY_AREAS.find((a) => a[0] === cur.area) || [0, '', ''])[lang() === 'en' ? 2 : 1] || ''))));
   });
@@ -3178,10 +3201,12 @@ function moreBtn(total, shown) {
 async function libExView(el) {
   loadingBox(el); await loadLib();
   if (!el.isConnected) return;
-  libCount(libEx.length + L(' تمرينًا', ' exercises'));
+  libCount(clientSafe(libEx).length + L(' تمرينًا', ' exercises'));
   if (sub.lf) { await loadSportEx(); if (!el.isConnected) return; }
-  const cats = Array.from(new Set(libEx.map((e) => e.category))).filter(Boolean);
-  const eqs = Array.from(new Set(libEx.map((e) => e.equipment))).filter(Boolean);
+  const mine = clientSafe(libEx);
+  if (sub.cat === 'rehab' && !rehabStaff()) sub.cat = '';
+  const cats = Array.from(new Set(mine.map((e) => e.category))).filter(Boolean);
+  const eqs = Array.from(new Set(mine.map((e) => e.equipment))).filter(Boolean);
   const search = sub.lf;
   let h = '';
   if (!search) {
@@ -3229,7 +3254,7 @@ async function loadSportEx() {
 }
 function paintEx(el) {
   const q = sub.lf ? (sub.q || '').trim().toLowerCase() : '';
-  const list = libEx.filter((e) => {
+  const list = clientSafe(libEx).filter((e) => {
     if (sub.cat && e.category !== sub.cat) return false;
     if (sub.lf && sub.mus && (e.primaryMuscles || []).indexOf(sub.mus) === -1) return false;
     if (sub.lf && sub.eqp && e.equipment !== sub.eqp) return false;

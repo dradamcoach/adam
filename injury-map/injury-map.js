@@ -92,6 +92,7 @@ export function mountInjuryMap(root, opts) {
   opts = opts || {};
   const lang = opts.lang || 'ar';
   const T = function (k) { return (opts.t && opts.t(k)) || (STR[lang] && STR[lang][k]) || k; };
+  const startNote = function () { return (opts.getNote && opts.getNote()) || ''; };
   const state = {
     sex: opts.sex === 'female' ? 'female' : 'male',
     view: 'front',
@@ -101,7 +102,7 @@ export function mountInjuryMap(root, opts) {
     mechanism: '',
     pain: null,
     flags: [],
-    note: '',
+    note: startNote(),
     step: 'map',
     sent: false
   };
@@ -224,6 +225,7 @@ export function mountInjuryMap(root, opts) {
       '</div>' +
       '<div class="inj-chips">' + chips + '</div>' +
       '<p class="inj-hint inj-hint-c">' + T('hint_map_multi') + '</p>' +
+      (state.note ? '<p class="inj-hint inj-hint-c inj-prenote">' + esc(state.note) + '</p>' : '') +
       '</div>';
     const cta = '<button type="button" class="inj-cta" data-act="next"' + (state.regions.length ? '' : ' disabled') + '>' + T('continue') + '</button>';
     return { body: body, cta: cta };
@@ -455,7 +457,7 @@ export function mountInjuryMap(root, opts) {
 
   function reset() {
     state.regions = []; state.place = ''; state.onset = ''; state.mechanism = '';
-    state.pain = null; state.flags = []; state.note = ''; state.sent = false; state.error = ''; state.sending = false;
+    state.pain = null; state.flags = []; state.note = startNote(); state.sent = false; state.error = ''; state.sending = false;
     go('map');
   }
 

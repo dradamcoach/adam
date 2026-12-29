@@ -77,7 +77,7 @@ function renderMedCategoryChips() {
   getMedLibraryChips().appendChild(allChip);
 
   Object.keys(MED_CATEGORIES).forEach(function (key) {
-    if (key === 'redflag') return;
+    if (key === 'redflag' || (key === 'imaging' && !readCurrentProviderEmail())) return;
     const chip = document.createElement('span');
     chip.className = 'chip' + (medCategoryFilter === key ? ' active' : '');
     chip.textContent = medCategoryName(key);
@@ -200,12 +200,19 @@ function medItemBody(item) {
   return tr(item.body || item.bodyEn || '');
 }
 
+/* الإصابات والتأهيل والعلاج الطبيعي والأشعة عن طريق المتخصص؛ علامات الخطر تبقى للجميع */
+function medForViewer(item) {
+  if (readCurrentProviderEmail()) return true;
+  if (item.category === 'redflag') return true;
+  return !(['rehab', 'physio', 'radiology'].indexOf(item.specialty) !== -1 || item.category === 'imaging' || (item.specialty === 'ortho' && item.category === 'condition'));
+}
+
 function renderMedLibraryList() {
   getMedLibraryList().innerHTML = '';
   const author = isMedicalAuthor();
 
   let items = medLibraryItems.filter(function (item) {
-    return author || item.status === 'approved';
+    return author || (item.status === 'approved' && medForViewer(item));
   });
   if (medCategoryFilter) {
     items = items.filter(function (item) { return item.category === medCategoryFilter; });
@@ -450,7 +457,7 @@ window.__adamMed = {
         medLibraryItems = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       } catch (err) { return []; }
     }
-    return medLibraryItems.filter(function (it) { return isMedicalAuthor() || it.status === 'approved'; }).map(function (it) {
+    return medLibraryItems.filter(function (it) { return isMedicalAuthor() || (it.status === 'approved' && medForViewer(it)); }).map(function (it) {
       return { id: it.id, title: medItemTitle(it), cat: medCategoryName(it.category), body: medItemBody(it) };
     });
   },
@@ -1042,7 +1049,8 @@ document.getElementById('injury-submit-btn').addEventListener('click', async fun
     const desc = getInjuryDesc().value.trim();
     const reportedParts = await writeInjuryReport(getSelectedInjuryParts(), desc);
     setStatusMessage(getInjuryMessage(), t('injury_saved'), 'success');
-    window.__adamInjSent = { parts: (reportedParts || getSelectedInjuryParts()).slice(), desc: desc };
+    window.__adamInjNote = '';
+  window.__adamInjSent = { parts: (reportedParts || getSelectedInjuryParts()).slice(), desc: desc };
     notifyInjuryReport(reportedParts);
     resetInjuryForm();
     if (getInjuryFilesPicker()) getInjuryFilesPicker().reset();
@@ -1233,7 +1241,7 @@ async function injuryMapSubmit(report) {
 async function injuryMapLoad() {
   let mod = injuryMapModule;
   if (!mod) {
-    try { mod = await import('../injury-map/injury-map.js?v=1'); }
+    try { mod = await import('../injury-map/injury-map.js?v=2'); }
     catch (error) {
       injuryMapSkeleton(false);
       injuryMapRestoreLegacy();
@@ -1248,6 +1256,7 @@ async function injuryMapLoad() {
     injuryMapInstance = mod.mountInjuryMap(injuryMapHost(), {
       lang: readLang(),
       sex: injuryMapSex(),
+      getNote: function () { const n = window.__adamInjNote || ''; window.__adamInjNote = ''; return n; },
       onBack: injuryMapBack,
       onHome: function () { const home = document.querySelector('#client-appbar .appbar-btn[data-mode="home"]'); if (home && !getInjurySquadCtx()) home.click(); else injuryMapBack(); },
       onSubmit: injuryMapSubmit

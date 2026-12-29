@@ -117,20 +117,14 @@ const WP_TRAINING_ICON = '<rect x="2" y="9" width="3" height="6" rx="1"></rect><
 const WP_REHAB_ICON = '<rect x="3" y="9" width="18" height="6" rx="3"></rect><line x1="10" y1="9" x2="10" y2="15"></line><line x1="14" y1="9" x2="14" y2="15"></line>';
 const WP_NUTRITION_ICON = '<path d="M12 8.5c-2.8 0-5 2.3-5 5.8 0 3 2.1 5.7 4 5.7.8 0 1.2-.4 1.9-.4.7 0 1.1.4 1.9.4 1.7 0 3.7-2.4 3.9-5.1.2-2.7-1.5-4.6-3.4-5"></path><path d="M12 8.5V6.3c0-.9.7-1.8 2-2"></path>';
 
+const rehabSteps = () => (getLang() === 'en'
+  ? [['Report your injury', 'On the body map, with your pain level'], ['A specialist replies', 'Chosen for your kind of injury'], ['Your own programme', 'Picked and followed up by the specialist']]
+  : [['تبلّغ عن إصابتك', 'على خريطة الجسم مع شدة الألم'], ['يرد عليك المختص', 'حسب تخصصه ونوع إصابتك'], ['برنامجك الخاص', 'يختاره المختص ويتابع مراحله معك']]);
+
 function welcomeSampleItems(pillarKey) {
   if (pillarKey === 'rehab') {
-    const template = REHAB_TEMPLATES[0];
-    const phase = template && template.phases[0];
-    if (!phase) return [];
-    return phase.exercises.slice(0, 4).map(function (exercise) {
-      return {
-        icon: wpIcon(WP_REHAB_ICON),
-        name: exercise.name[getLang()],
-        detail: exercise.sets + '×' + exercise.reps
-      };
-    });
+    return rehabSteps().map(function (s) { return { icon: wpIcon(WP_REHAB_ICON), name: s[0], detail: s[1] }; });
   }
-
   if (pillarKey === 'nutrition') {
     const picks = ['chicken_breast', 'rice_white', 'banana', 'olive_oil'];
     return picks.map(function (id) {
@@ -172,15 +166,7 @@ function welcomeSampleItems(pillarKey) {
 
 function welcomeProgramPreview(pillarKey) {
   if (pillarKey === 'rehab') {
-    const template = REHAB_TEMPLATES[0];
-    const phase = template && template.phases[0];
-    if (!phase) return { title: '', lines: [] };
-    return {
-      title: template.name[getLang()] + ' — ' + phase.name[getLang()],
-      lines: phase.exercises.slice(0, 4).map(function (exercise) {
-        return exercise.name[getLang()] + ' — ' + exercise.sets + '×' + exercise.reps;
-      })
-    };
+    return { title: getLang() === 'en' ? 'How rehab works' : 'كيف يبدأ التأهيل', lines: rehabSteps().map(function (s) { return s[0] + ': ' + s[1]; }) };
   }
 
   if (pillarKey === 'nutrition') {
