@@ -4813,6 +4813,7 @@ body.on-welcome .welcome-team-section {
 }
 
 .card button.orbit-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   min-width: 7px;
@@ -4823,6 +4824,18 @@ body.on-welcome .welcome-team-section {
   background: var(--line);
   transition: width 0.3s ease, background 0.3s ease;
   cursor: pointer;
+}
+
+/* مساحة لمس 44×44 من غير ما يتغيّر شكل النقطة نفسها */
+.card button.orbit-dot::before,
+.card button.deck-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
 }
 
 .card button.orbit-dot.active {
@@ -5090,6 +5103,7 @@ body.on-welcome .welcome-team-section {
 }
 
 .card button.deck-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   min-width: 7px;

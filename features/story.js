@@ -358,7 +358,7 @@ function storyCardEl() { return document.querySelector('button#story-card'); }
 
 export function storyCardPaint() {
   const card = storyCardEl();
-  if (!card) return;
+  if (!card || !card.querySelector('.sc-scene')) return;
   const ch = STORY_CHAPTERS[storyCardI];
   card.style.setProperty('--c', ch.c);
   const scene = card.querySelector('.sc-scene');
@@ -366,8 +366,11 @@ export function storyCardPaint() {
   scene.innerHTML = storyScene(ch.scene);
   void scene.offsetWidth;
   scene.classList.add('in');
-  card.querySelector('.sc-label').textContent = t('story_' + ch.key + '_label');
-  card.querySelector('.sc-title').textContent = t('story_' + ch.key + '_title');
+  const label = t('story_' + ch.key + '_label');
+  const title = t('story_' + ch.key + '_title');
+  card.querySelector('.sc-label').textContent = label;
+  card.querySelector('.sc-title').textContent = title;
+  card.setAttribute('aria-label', [label, title, t('story_card_open')].filter(Boolean).join('. '));
   card.querySelectorAll('.sc-bars i').forEach(function (bar, i) {
     bar.classList.toggle('done', i < storyCardI);
     bar.classList.toggle('on', i === storyCardI);
