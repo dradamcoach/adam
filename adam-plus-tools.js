@@ -1,7 +1,7 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
-import { detectEnabled, setDetect } from './features/activity-detect.js?v=41';
-import { createBoard } from './adam-board.js?v=6';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=42';
+import { createBoard } from './adam-board.js?v=7';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
 // and a tactics board. Everything runs on the device; data lives in the ADAM+ state (plus.*) like the rest of ADAM+.
@@ -66,10 +66,10 @@ export function createTools(c) {
     const st = S.plate = S.plate || { unit: 'kg', bar: 20, target: '' };
     const u = st.unit === 'kg' ? L('كجم', 'kg') : 'lb';
     let h = back() + head(L('حاسبة الأوزان', 'Plate calculator'), L('أدخل الوزن المطلوب ووزن البار فقط.', 'Just enter the target weight and the bar.'));
+    h += '<div class="abd-chips apt-chips apt-minor apt-unit"><button type="button" data-pu="' + (st.unit === 'kg' ? 'lb' : 'kg') + '">' + esc(st.unit === 'kg' ? L('الحساب بالرطل (lb)', 'Use pounds (lb)') : L('الحساب بالكيلو', 'Use kilograms')) + '</button></div>';
     h += '<div class="apt-phero"><img src="assets/c/tool-plate-squat.webp" alt="" aria-hidden="true"><b id="apt-side">—</b><small id="apt-sidet">' + esc(L('على كل جانب', 'Each side')) + '</small></div>';
     h += '<div class="apt-fields two"><label class="apt-field">' + esc(L('الوزن المطلوب', 'Target weight')) + '<span><input id="apt-pt" type="number" inputmode="decimal" min="0" step="0.5" placeholder="140" value="' + esc(st.target) + '"><em>' + esc(u) + '</em></span></label>' +
       '<label class="apt-field">' + esc(L('البار', 'Bar')) + '<span><select id="apt-bar">' + BARS[st.unit].map((b) => '<option value="' + b + '"' + (st.bar === b ? ' selected' : '') + '>' + b + ' ' + esc(u) + '</option>').join('') + '</select></span></label></div><div id="apt-pr"></div>';
-    h += '<div class="abd-chips apt-chips apt-minor"><button type="button" data-pu="' + (st.unit === 'kg' ? 'lb' : 'kg') + '">' + esc(st.unit === 'kg' ? L('الحساب بالرطل (lb)', 'Use pounds (lb)') : L('الحساب بالكيلو', 'Use kilograms')) + '</button></div>';
     body.innerHTML = h; wireBack(body); focus(body);
     $$('[data-pu]', body).forEach((b) => b.addEventListener('click', () => { st.unit = b.dataset.pu; st.bar = BARS[st.unit][0]; c.draw(); }));
     const inp = $('#apt-pt', body);
@@ -119,6 +119,7 @@ export function createTools(c) {
     const rng = (p.lrange[st.ex] && p.lrange[st.ex].r) || [8, 12], inc = (p.lrange[st.ex] && p.lrange[st.ex].inc) || 2.5;
     css();
     const MUPIC = { chest: 'chest', shoulders: 'chest', triceps: 'chest', biceps: 'back', back: 'back', core: 'back', quads: 'quads', hams: 'quads', glutes: 'quads', calves: 'quads' };
+    if (!st.ex && lifts()[0]) { st.ex = lifts()[0].ex; st.mu = lifts()[0].mu; }
     let h = back() + head(L('سجل الأوزان', 'Lift log'), L('رقمك القياسي واقتراح الوزن القادم.', 'Your record and the next weight.'), 'lift');
     const MAINMU = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads'];
     const muChip = (m) => '<button type="button" class="' + (st.mu === m[0] ? 'on' : '') + '" data-lm="' + m[0] + '">' + esc(m[0] === 'quads' ? L('أرجل', 'Legs') : L(m[1], m[2])) + '</button>';

@@ -838,3 +838,14 @@ button.ap-frow em:empty, div.ap-frow em:empty { display: none; }
 
 /* الزر المعطل في الشريط الثابت ما يبانش اللي تحته */
 #adam-plus .ap-bottom .ap-btn:disabled { opacity: 1 !important; background: #232a12; color: #8b9496; }
+
+/* ملاحظات المراجعة 29 ديسمبر */
+.ap-tabs button.ap-ptab { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 0; min-width: 62px; }
+.ap-tabs button.ap-ptab img { width: 58px; height: 48px; object-fit: cover; border-radius: 13px; border: 2px solid transparent; }
+.ap-tabs button.ap-ptab span { font-size: 11.5px; font-weight: 700; }
+.ap-tabs button.ap-ptab.on { background: none; }
+.ap-tabs button.ap-ptab.on img { border-color: var(--adam-green); }
+.ap-frow.ap-rest { opacity: .5; }
+.ap-chgo { position: sticky; bottom: 0; z-index: 2; padding: 8px 0; background: linear-gradient(transparent, #07090b 30%); }
+#adam-plus:has(.ap-bottom) .ap-toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+#adam-plus .ap-guide:has(~ .ap-bottom) { padding-bottom: 12px; scroll-padding-bottom: 90px; }
