@@ -9,6 +9,7 @@ import { specialtyName } from '../providers.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from '../library/chat-stickers.js';
 import { dateStamp, daysAgo } from './shapes.js?v=3';
 
+import { companyChatList, openCompanyThread } from './company-chat.js?v=1';
 let filterMyClients, setDoc, addDoc, auth, db, t, fill, setStatusMessage, sportName, clientsScreen, coachScreen, clientScreen, chatInboxScreen, navBack, problemText, showScreen, readWithRetry, loadClients, setClientMode, iconSvg, loadClientConsultTeam, clientNameOf, goalName, isFullAdminAccount, stopChatListener, renderChatMessages, startChatListener, openChat, runAiQueue, notifyChat, fetchMyClientDocs, readLang, getChatReturnScreen, readCurrentProviderEmail, readCurrentProviderSpecialty, readCurrentProviderData, readCurrentClient, readCurrentClientName, readClientEmail, getClientRecord, readClientName, readClientConsultTeam, getChatThread, getChatThreadMeta, getChatLastMessages, getChatPhotoCache, getAiReplyPending, getAiQueue, getWelcomeSettings, openFriends;
 
 export function bindChat(deps) {
@@ -980,6 +981,27 @@ export async function loadChatInbox() {
     chatInboxFailed = true;
   }
   paintChatInbox();
+  companyRows = [];
+  if (!coach) companyChatList(db, 'clientEmail', chatMe()).then(function (rows) { companyRows = rows; paintCompanyRows(); }, function () {});
+}
+
+let companyRows = [];
+function paintCompanyRows() {
+  chatInboxList.querySelectorAll('.cch-row').forEach(function (n) { n.remove(); });
+  companyRows.forEach(function (r) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cch-row';
+    const name = document.createElement('b');
+    name.textContent = r.companyEmail.split('@')[0];
+    const last = document.createElement('small');
+    last.textContent = r.lastText || '';
+    b.append(name, last);
+    getDoc(doc(db, 'companies', r.companyEmail)).then(function (s) { if (s.exists() && s.data().name) name.textContent = s.data().name; }, function () {});
+    b.addEventListener('click', function () { openCompanyThread({ db: db, me: chatMe(), company: r.companyEmail, client: chatMe(), companyName: name.textContent, clientName: readClientName() }); });
+    chatInboxList.appendChild(b);
+  });
+  if (companyRows.length) chatInboxEmpty.classList.add('hidden');
 }
 
 function chatPreviewOf(row) {
@@ -995,6 +1017,7 @@ function chatPreviewOf(row) {
 
 function paintChatInbox() {
   chatInboxList.innerHTML = '';
+  if (companyRows.length) queueMicrotask(paintCompanyRows);
   const q = chatInboxSearch ? chatInboxSearch.value.trim().toLowerCase() : '';
 
   /* المدرب بيختار عميل يبدأ معاه محادثة */

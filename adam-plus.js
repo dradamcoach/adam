@@ -114,14 +114,46 @@ const real = {
     const db = await this.db(); const F = this._F;
     const s = await F.getDocs(F.collection(db, 'events'));
     const list = s.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-    await Promise.all(list.slice(0, 60).map(async (ev) => { try { const c = await F.getCountFromServer(F.collection(db, 'events', ev.id, 'joins')); ev.joinCount = c.data().count; } catch (e) { ev.joinCount = 0; } }));
+    /* العدد الأكبر بين الأماكن (من غير أسماء) وقايمة المشتركين: الفعاليات القديمة لسه من غير أماكن */
+    const count = async (id, sub) => { try { const c = await F.getCountFromServer(F.collection(db, 'events', id, sub)); return c.data().count; } catch (e) { return 0; } };
+    await Promise.all(list.slice(0, 60).map(async (ev) => { ev.joinCount = Math.max(await count(ev.id, 'seats'), await count(ev.id, 'joins')); }));
     return list;
   },
-  async createEvent(ev) { const db = await this.db(); const F = this._F; const r = await F.addDoc(F.collection(db, 'events'), ev); return r.id; },
+  async uid() { try { const A = await import(FB_APP); const U = await import(FB_AUTH); const u = U.getAuth(A.getApp()).currentUser; return (u && u.uid) || ''; } catch (e) { return ''; } },
+  async createEvent(ev) {
+    const db = await this.db(); const F = this._F; const uid = await this.uid();
+    if (uid) {
+      const open = Object.assign({}, ev, { organizerUid: uid }); delete open.organizerEmail;
+      try { return (await F.addDoc(F.collection(db, 'events'), open)).id; } catch (e) { if (!e || e.code !== 'permission-denied') throw e; }
+    }
+    return (await F.addDoc(F.collection(db, 'events'), ev)).id;
+  },
   async deleteEvent(id) { const db = await this.db(); const F = this._F; await F.deleteDoc(F.doc(db, 'events', id)); },
-  async join(id, email, name) { const db = await this.db(); const F = this._F; await F.setDoc(F.doc(db, 'events', id, 'joins', email), { email: email, name: name || '', at: new Date().toISOString() }); },
-  async leave(id, email) { const db = await this.db(); const F = this._F; await F.deleteDoc(F.doc(db, 'events', id, 'joins', email)); },
-  async joins(id) { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.collection(db, 'events', id, 'joins')); return s.docs.map((d) => d.id); }
+  /* الاشتراك = joins/{بريدي} + seats/{معرّفي} في كتابة واحدة، ولو القاعدة لسه ماتنشرتش joins لوحدها */
+  async join(id, email, name) {
+    const db = await this.db(); const F = this._F; const uid = await this.uid();
+    const ref = F.doc(db, 'events', id, 'joins', email); const data = { email: email, name: name || '', at: new Date().toISOString() };
+    if (uid) {
+      try { const b = F.writeBatch(db); b.set(ref, data); b.set(F.doc(db, 'events', id, 'seats', uid), { at: data.at }); await b.commit(); return; }
+      catch (e) { if (!e || e.code !== 'permission-denied') throw e; }
+    }
+    await F.setDoc(ref, data);
+  },
+  async leave(id, email) {
+    const db = await this.db(); const F = this._F; const uid = await this.uid();
+    const ref = F.doc(db, 'events', id, 'joins', email);
+    if (uid) {
+      try { const b = F.writeBatch(db); b.delete(ref); b.delete(F.doc(db, 'events', id, 'seats', uid)); await b.commit(); return; }
+      catch (e) { if (!e || e.code !== 'permission-denied') throw e; }
+    }
+    await F.deleteDoc(ref);
+  },
+  /* القايمة كاملة للمنظّم والإدارة، وغيرهم يعرف اشتراكه هو بس */
+  async joins(id, me) {
+    const db = await this.db(); const F = this._F;
+    try { const s = await F.getDocs(F.collection(db, 'events', id, 'joins')); return s.docs.map((d) => d.id); }
+    catch (e) { if (!me) throw e; const s = await F.getDoc(F.doc(db, 'events', id, 'joins', me)); return s.exists() ? [me] : []; }
+  }
 };
 const fb = () => window.__ADAM_FB_MOCK || real;
 
@@ -505,7 +537,7 @@ function viewEventPreview(body) {
   $('#ef-edit', body).addEventListener('click', back);
   $('#ef-publish', body).addEventListener('click', async () => {
     if (!EMAIL) { toast(L('سجّل دخول الأول', 'Please sign in first')); return; }
-    const out = Object.assign({}, sub.evDraft, { organizerEmail: EMAIL, organizerName: plus.name || EMAIL.split('@')[0], createdAt: new Date().toISOString() });
+    const out = Object.assign({}, sub.evDraft, { organizerEmail: EMAIL, organizerName: plus.name || '', createdAt: new Date().toISOString() });
     const btn = $('#ef-publish', body); btn.disabled = true;
     try { out.id = await fb().createEvent(out); try { await fb().join(out.id, EMAIL, out.organizerName); out.joinCount = 1; } catch (e) { out.joinCount = 0; } evCache = (evCache || []).concat([out]); evCacheFor = EMAIL; sub.evDraft = null; sub.evForm = false; sub.evPreview = false; toast(L('نُشرت الفعالية', 'Event published')); draw(); }
     catch (e) { btn.disabled = false; toast(L('تعذّر نشر الفعالية الآن. حاول مرة أخرى بعد قليل.', 'Could not publish right now. Try again later.')); }
@@ -514,11 +546,12 @@ function viewEventPreview(body) {
 async function viewEventDetail(body) {
   const ev = (evCache || []).find((e) => e.id === sub.evOpen);
   if (!ev) { sub.evOpen = ''; return draw(); }
-  let joined = []; try { joined = await fb().joins(ev.id); } catch (e) { joined = []; }
+  let joined = []; try { joined = await fb().joins(ev.id, EMAIL); } catch (e) { joined = []; }
+  const myUid = await fb().uid();
   if (curTab !== 'events' || sub.evOpen !== ev.id) return;
   const me = joined.indexOf(EMAIL) !== -1;
-  ev.joinCount = joined.length;
-  const mine = ev.organizerEmail === EMAIL;
+  ev.joinCount = Math.max(joined.length, ev.joinCount || 0, me ? 1 : 0);
+  const mine = !!((myUid && ev.organizerUid === myUid) || (ev.organizerEmail && ev.organizerEmail === EMAIL));
   let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('تفاصيل الفعالية', 'Event details'), govName(ev.gov) || typeName(ev.type));
   h += evHero(evHeroPic(ev.type), ev.title, typeName(ev.type) + (ev.sport && SPORT_BY_ID[ev.sport] ? ' · ' + nameOf(SPORT_BY_ID[ev.sport]) : ''));
   h += '<div class="ap-rows">' + evRow(evThumb('group_run'), L('الموعد', 'When'), fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + evRow(evThumb('marathon'), L('المكان', 'Where'), [ev.place, govName(ev.gov)].filter(Boolean).join(' · ')) + evRow('assets/c/ev-organize.webp', L('المنظّم', 'Organiser'), organiserName(ev)) + '</div>';

@@ -72,7 +72,7 @@
       d_sample: 'قائمة تجريبية — الاسم والبيانات مُختلقة لتجربة الشاشة.',
       copy: 'انسخ الرابط', copied: 'نُسخ الرابط', copy_fail: 'تعذّر نسخ الرابط — انسخه من هنا:',
       toast_max: 'يمكنك المقارنة بين 3 فقط — احذف واحدًا أولًا', toast_fav_on: 'حُفظ في المفضلة', toast_fav_off: 'حُذف من المفضلة',
-      theme_group: 'المظهر', th_dark: 'داكن', th_light: 'فاتح', th_system: 'حسب الجهاز', lang_btn: 'تغيير اللغة', lang_to: 'EN',
+      theme_group: 'المظهر', th_dark: 'داكن', th_light: 'فاتح', th_system: 'حسب الجهاز', co_chat: 'محادثة الشركة', lang_btn: 'تغيير اللغة', lang_to: 'EN',
       online_place: 'أونلاين', entry_t: 'استكشف ADAM', entry_p: 'مدربين وأخصائيين وعيادات ومتاجر وأندية وجيمات', open_explore: 'افتح الاستكشاف',
       months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
       try_q: ['تأهيل الكتف', 'تغذية علاجية', 'جري', 'قوة']
@@ -117,7 +117,7 @@
       d_sample: 'Sample listing — the name and details are invented to try out the screen.',
       copy: 'Copy link', copied: 'Link copied', copy_fail: 'Could not copy the link — copy it from here:',
       toast_max: 'You can compare up to 3 — remove one first', toast_fav_on: 'Saved to favorites', toast_fav_off: 'Removed from favorites',
-      theme_group: 'Appearance', th_dark: 'Dark', th_light: 'Light', th_system: 'Use device settings', lang_btn: 'Change language', lang_to: 'ع',
+      theme_group: 'Appearance', th_dark: 'Dark', th_light: 'Light', th_system: 'Use device settings', co_chat: 'Chat with the company', lang_btn: 'Change language', lang_to: 'ع',
       online_place: 'Online', entry_t: 'Explore ADAM', entry_p: 'Coaches, specialists, clinics, stores, clubs and gyms', open_explore: 'Open Explore',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       try_q: ['shoulder rehab', 'nutrition', 'running', 'strength']
@@ -476,6 +476,7 @@
     if (!x) return '';
     if (!x.signedIn) return '<p class="ax-note">' + esc(tx('bk_signin')) + '</p>';
     var h = '';
+    if (x.chat) h += '<button type="button" class="ax-btn ax-primary" data-act="cochat" data-id="' + esc(it.id) + '">' + esc(tx('co_chat')) + '</button>';
     if (x.classes.length) {
       h += row(tx('d_classes'), '<ul class="ax-ul">' + x.classes.map(function (c) {
         var full = !c.mine && c.booked >= c.seats;
@@ -924,6 +925,7 @@
         else if (a === 'sheet-close') closeSheet();
         else if (a === 'to-compare') { openSheet({ type: 'compare' }); }
         else if (a === 'copy') copyLink(b.getAttribute('data-id'));
+        else if (a === 'cochat') { var co = byId(b.getAttribute('data-id')); if (co && window.ADAM_EXPLORE_REAL.chat) window.ADAM_EXPLORE_REAL.chat(co.id, L(co.name)); }
         else if (a === 'reset') resetAll();
         return;
       }

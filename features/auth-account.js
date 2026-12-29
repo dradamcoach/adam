@@ -3,7 +3,9 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindAuthAccount() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { deleteMyRatings } from './review-privacy.js?v=1';
 import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, OAuthProvider } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { companyChatList, deleteCompanyChats } from './company-chat.js?v=1';
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { dayCount } from './shapes.js?v=3';
@@ -407,9 +409,13 @@ async function wipeOwnSocial(email, friendCode) {
   await killQuery(query(collection(db, 'notifications'), where('to', '==', email)));
   try {
     const evs = await getDocs(collection(db, 'events'));
+    const uid = (auth.currentUser && auth.currentUser.uid) || '';
     for (const ev of evs.docs) {
-      if (String(ev.data().organizerEmail || '').toLowerCase() === email) await tryKill(ev.ref);
-      else await tryKill(doc(db, 'events', ev.id, 'joins', email));
+      if (String(ev.data().organizerEmail || '').toLowerCase() === email || (uid && ev.data().organizerUid === uid)) await tryKill(ev.ref);
+      else {
+        if (uid) await tryKill(doc(db, 'events', ev.id, 'seats', uid));
+        await tryKill(doc(db, 'events', ev.id, 'joins', email));
+      }
     }
   } catch (e) { /* بيتمسح من عندنا */ }
 }
@@ -433,9 +439,12 @@ export async function wipeOwnAccount(email) {
   let friendCode = '';
   try { const ps = await getDoc(doc(db, 'pub', email)); if (ps.exists()) friendCode = String(ps.data().code || ''); } catch (e) { /* مفيش */ }
   await wipeOwnSocial(email, friendCode);
+  /* محادثات الشركات: لو قاعدتها ماتنشرتش فمفيش محادثات أصلًا، ومش فشل */
+  try { await deleteCompanyChats(db, email); } catch (e) { if (!(e && e.code === 'permission-denied')) failed++; }
   failed += await privateData.leaveAllClasses(email);
   await killSub('chats', 'messages');
   await killSub('inbody', 'scans');
+  try { await deleteMyRatings(db, email); } catch (e) { failed++; }
   for (const col of ['injuryReports', 'consultRequests', 'bookings', 'storeOrders', 'providerReviews']) await killWhere(col);
   for (const n of ['health', 'physio', 'wearables', 'engage', 'progressPhotos', 'pub', 'pushTokens', 'reminders', 'workouts', 'rehab', 'nutrition', 'activity', 'inbody', 'checkins', 'progress', 'foodlog', 'chats']) {
     try { const sn = await getDoc(doc(db, n, email)); if (sn.exists()) await kill(doc(db, n, email)); } catch (e) { if (!(n === 'reminders' && e && e.code === 'permission-denied')) failed++; } // reminders: القواعد بتمنع قراءتها، زي rehabPhotos
@@ -488,6 +497,10 @@ async function collectOwnData(email) {
   await addList('cheers', query(collection(db, 'cheers'), where('from', '==', email)));
   await addList('cheers', query(collection(db, 'cheers'), where('to', '==', email)));
   await addList('friendships', query(collection(db, 'friendships'), where('members', 'array-contains', email)));
+  try {
+    const rows = await companyChatList(db, 'clientEmail', email);
+    if (rows.length) out.lists.companyChats = exportPlain(rows);
+  } catch (e) { if (!(e && e.code === 'permission-denied')) out.notRead.push('companyChats'); }
   return out;
 }
 

@@ -23,6 +23,7 @@ import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/fire
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
+import { companyChatList, openCompanyInbox } from './features/company-chat.js?v=1';
 import { renderCompanySubscription } from './features/company-sub.js?v=10';
 
 export const COMPANY_PRODUCT_CATEGORIES = ['supplements', 'equipment', 'clothing', 'membership', 'other'];
@@ -32,7 +33,7 @@ const TX = {
     ov_h: 'نظرة سريعة', ov_steps: 'أكملت {a} من {b} خطوات لظهور مكانك كاملًا للعملاء', ov_done: 'اكتملت صفحة مكانك. أبقِ الأسعار والمواعيد محدّثة.',
     ov_info: 'نبذة عن المكان', ov_branch: 'فرع واحد على الأقل', ov_photo: 'صورة واحدة على الأقل', ov_plan: 'اشتراك ظاهر للعملاء', ov_service: 'خدمة واحدة على الأقل', ov_product: 'منتج واحد على الأقل', ov_link: 'رابط متجرك',
     bv_title_gym: 'فروع الجيم', bv_title_club: 'فروع النادي', bv_title_store: 'فروع المتجر', bv_count: '{n} فروع', bv_count_1: 'فرع واحد', bv_count_2: 'فرعان', bv_main: 'الفرع الرئيسي', bv_hero: 'فرع {n}', bv_add: '+ أضف فرعًا', bv_back: 'رجوع', bv_none_hint: 'أضف أول فرع ليظهر مكانك للعملاء.',
-    ov_n_branches: 'فروع', d_manage: 'إدارة', d_products: 'المنتجات', d_classes: 'الكلاسات', d_members: 'الأعضاء', d_orders: 'الطلبات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_sub: 'اشتراكك في ADAM', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
+    ov_n_branches: 'فروع', d_manage: 'إدارة', d_chat: 'رسائل العملاء', d_products: 'المنتجات', d_classes: 'الكلاسات', d_members: 'الأعضاء', d_orders: 'الطلبات', d_clothes: 'الملابس', d_offer: 'العروض', d_plans: 'الاشتراكات', d_sub: 'اشتراكك في ADAM', d_branches: 'الفروع', d_services: 'الخدمات', d_photos: 'الصور', d_info: 'بيانات المكان', ov_n_photos: 'صور', ov_n_plans: 'اشتراكات ظاهرة', ov_n_services: 'خدمات', ov_n_products: 'منتجات ظاهرة', ov_go: 'أكمل',
     ph_hint_nob: 'حتى 8 صور للمكان. وبعد إضافة فروعك يمكنك تخصيص صور لكل فرع.',
     kicker: 'لوحة الشركة',
     sub: 'أضف منتجاتك أو اشتراكاتك لتظهر للعملاء في متجر ADAM، ويُكمل العميل الشراء من متجرك.',
@@ -79,7 +80,7 @@ const TX = {
     ov_h: 'At a glance', ov_steps: 'You have done {a} of {b} steps to show your place fully to clients', ov_done: 'Your page is complete. Keep prices and hours up to date.',
     ov_info: 'About the place', ov_branch: 'At least one branch', ov_photo: 'At least one photo', ov_plan: 'A membership visible to clients', ov_service: 'At least one service', ov_product: 'At least one product', ov_link: 'Your store link',
     bv_title_gym: 'Gym branches', bv_title_club: 'Club branches', bv_title_store: 'Store branches', bv_count: '{n} branches', bv_count_1: '1 branch', bv_count_2: '2 branches', bv_main: 'Main branch', bv_hero: '{n} branch', bv_add: '+ Add a branch', bv_back: 'Back', bv_none_hint: 'Add your first branch so customers can find you.',
-    ov_n_branches: 'Branches', d_manage: 'Manage', d_products: 'Products', d_classes: 'Classes', d_members: 'Members', d_orders: 'Orders', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_sub: 'Your ADAM plan', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
+    ov_n_branches: 'Branches', d_manage: 'Manage', d_chat: 'Client messages', d_products: 'Products', d_classes: 'Classes', d_members: 'Members', d_orders: 'Orders', d_clothes: 'Clothing', d_offer: 'Offers', d_plans: 'Memberships', d_sub: 'Your ADAM plan', d_branches: 'Branches', d_services: 'Services', d_photos: 'Photos', d_info: 'About', ov_n_photos: 'Photos', ov_n_plans: 'Visible memberships', ov_n_services: 'Services', ov_n_products: 'Visible products', ov_go: 'Finish',
     ph_hint_nob: 'Up to 8 photos of the place. Once you add branches you can give each branch its own photos.',
     kicker: 'Company panel',
     sub: 'Add your products or memberships so clients see them in the ADAM store and buy from your own store.',
@@ -276,6 +277,7 @@ function dashSection(c, dk) {
   const tiles = store
     ? [['orders', 'comp-store', 'd_orders'], ['products', 'store-products', 'd_products'], ['products', 'store-clothes', 'd_clothes', 'clothing'], ['services', 'store-offer', 'd_offer']]
     : [['classes', 'gym-classes', 'd_classes'], ['members', 'gym-members', 'd_members'], ['plans', 'gym-plans', 'd_plans'], ['branches', 'gym-branches', 'd_branches'], ['photos', 'gym-coaches', 'd_photos'], ['services', 'place-gym-f', 'd_services'], ['info', 'comp-gym', 'd_info']];
+  if (st.chatOk) tiles.push(['chat', 'gym-members', 'd_chat']);
   tiles.push(['sub', 'cosub-1', 'd_sub']);
   const br = st.branches[0] && st.branches[0].name;
   return '<div class="cs-dash"><h1 class="cs-dash-title" id="cs-title">' + esc(T('k_' + dk)) + '</h1>' +
@@ -778,6 +780,7 @@ async function onClick(e) {
   const coll = b.getAttribute('data-coll');
   if (a !== 'del' && a !== 'delx') st.confirmDel = '';
   if (a === 'ovgo' && b.getAttribute('data-cat')) { readForm(); st.form.cat = b.getAttribute('data-cat'); const s = root && root.querySelector('#cs-cat'); if (s) s.value = st.form.cat; }
+  if (a === 'ovgo' && b.getAttribute('data-to') === 'chat') { openCompanyInbox({ db: db(), me: me }); return; }
   if (a === 'ovgo' && b.getAttribute('data-to') === 'sub') { readForm(); st.view = 'sub'; render(); root.scrollTop = 0; return; }
   if (a === 'ovgo' && b.getAttribute('data-to') === 'branches') { readForm(); st.view = 'branches'; st.brForm = false; st.secMsg = {}; render(); root.scrollTop = 0; return; }
   if (a === 'brback') { readForm(); st.view = ''; render(); root.scrollTop = 0; return; }
@@ -880,7 +883,9 @@ async function check(user) {
     if (!snap.exists() || snap.data().active !== true) return;
     me = email;
     st.company = snap.data();
-    await Promise.all([loadProducts(), loadPlace(), loadClub(db(), me).then(function (c) { st.club = c; })]);
+    await Promise.all([loadProducts(), loadPlace(), loadClub(db(), me).then(function (c) { st.club = c; }),
+      /* مربع الرسائل يظهر بس لو قاعدة المحادثة منشورة */
+      companyChatList(db(), 'companyEmail', me).then(function () { st.chatOk = true; }, function () { st.chatOk = false; })]);
     /* الحساب ده ممكن يكون عنده متجر ومعه حساب عميل أو متخصص في نفس الوقت
        (زي dr.enany@yahoo.com: عميل ببرنامج، وعنده متجر تجربة معتمد).
        اللوحة كانت بتفتح فوق التطبيق على طول ومفيش مخرج واضح. دلوقتي:

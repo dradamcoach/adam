@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initTeamRatings().
  */
+import { saveReview } from './review-privacy.js?v=1';
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -267,15 +268,14 @@ export async function loadTeamView() {
         }
         message.textContent = t('saving');
         try {
-          const reviewId = providerEmail + '__' + getClientEmail();
-          await setDoc(doc(db, 'providerReviews', reviewId), {
+          await saveReview(db, {
             providerEmail: providerEmail,
             clientEmail: getClientEmail(),
             clientName: getClientName(),
             rating: myRating,
             comment: comment.value.trim(),
             createdAt: new Date().toISOString()
-          }, { merge: true });
+          });
           message.textContent = t('review_saved');
         } catch (error) {
           message.textContent = problemText(error);

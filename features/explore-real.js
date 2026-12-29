@@ -6,6 +6,7 @@
 import { doc, collection, getDocs, query, where, writeBatch, setDoc, increment } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { SPECIALTIES, specialtyName } from '../providers.js';
+import { companyChatList, openCompanyThread } from './company-chat.js?v=1';
 
 let auth, db, hideTestProviderFromMe, dirHashId;
 
@@ -49,13 +50,21 @@ export function initExploreReal(deps) {
       const today = dayKey();
       const mine = {};
       got[2].forEach(function (b) { mine[b.classId] = true; });
+      /* الزر يظهر بس لو قاعدة المحادثة منشورة (القراءة بتنجح) */
+      const chat = await companyChatList(db, 'clientEmail', me).then(function () { return true; }, function () { return false; });
       return {
         signedIn: true,
+        chat: chat,
         classes: got[0].filter(function (c) { return c.day >= today; }).sort(function (a, b) { return (a.day + a.time).localeCompare(b.day + b.time); })
           .map(function (c) { return { id: c.id, name: String(c.name || ''), coach: String(c.coach || ''), day: c.day, time: String(c.time || ''), seats: Number(c.seats) || 0, booked: Number(c.booked) || 0, price: Number(c.price) || 0, mine: !!mine[c.id] }; }),
         products: got[1].filter(function (p) { return p.active !== false; }).map(function (p) { return { id: p.id, name: String(p.nameAr || p.nameEn || ''), nameEn: String(p.nameEn || ''), price: Number(p.price) || 0 }; }),
         orders: got[3].filter(function (o) { return o.companyEmail === em; }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); }).slice(0, 5)
       };
+    },
+    chat: async function (id, name) {
+      const em = companyExploreKeys[id], me = myEmail();
+      if (!em || !me) return;
+      openCompanyThread({ db: db, me: me, company: em, client: me, companyName: name, clientName: await myName() });
     },
     /* الحجز وعدد المقاعد في عملية واحدة (القواعد بترفض أي واحدة لوحدها) */
     book: async function (id, classId) {

@@ -11,7 +11,7 @@ import { UI_ICONS, ONB_ART, FEMALE_ART, SOURCE_ICONS } from './art.js?v=4';
 import { SCR_ART } from './scr-art.js?v=2';
 import { closeAdamPlusPanel } from './nav.js?v=1';
 import { SECTION_KEYS } from './shapes.js?v=3';
-import { daySessions } from './auth-account.js?v=10';
+import { daySessions } from './auth-account.js?v=11';
 import { exerciseDisplayName } from './media-preview.js?v=4';
 
 let renderClientTiles, runModeLoader, getDocsCached, setDoc, db, t, fill, todayIndex, fillSportSelect, clientsScreen, libraryScreen, clientScreen, adminPanelScreen, progressScreen, ctabNutrition, classesScreen, providerSpecialties, showScreen, rehabHasContent, loadClients, renderAdminTabs, loadLibrary, setClientMode, renderSquadHome, renderFirst4, renderPushCompatHome, daySetCount, dayMinutes, renderWeekStreak, openBuildWorkout, logDay, saveFoodLog, eatenTotals, waterGoal, renderWaterCard, resetClassForm, loadClasses, isFullAdminAccount, openChatInbox, notify, renderTipCard, advisorCall, heatCheck, renderEngCard, renderSocBar, renderChalRow, physioHomeCard, showClientPhysio, readLang, getProgressReturnScreen, readCurrentProviderEmail, getCurrentProviderData, getClientNutrition, getClientWeek, getClientRehab, readClientEmail, getClientRecord, readClientName, getSetsDoneToday, getClientMode, getCtabTraining, getCtabRehab, getHomeHello, getHomeCards, getClientAppbar, getClSport;
@@ -822,7 +822,7 @@ function openShortcut() {
   setTimeout(function () {
     if (go === 'training' || go === 'nutrition') goClientMode(go);
     else if (go === 'labs' && window.adamOpenLabs) window.adamOpenLabs();
-    else if (go === 'office') import('../adam-plus.js?v=88').then(function (m) { m.open('office'); }).catch(function () {});
+    else if (go === 'office') import('../adam-plus.js?v=89').then(function (m) { m.open('office'); }).catch(function () {});
   }, 600);
 }
 

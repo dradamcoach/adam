@@ -239,7 +239,7 @@ html[dir="ltr"] .wc-nav { flex-direction: row; }
 #welcome-c .wc-sub { text-align: start; margin: 4px 0 18px; color: var(--obc-muted); }
 #welcome-c .wc-foot { margin-top: auto; padding-top: 14px; }
 #welcome-c .wc-door { position: relative; border-radius: 17px; overflow: hidden; }
-#welcome-c .wc-door img { display: block; width: 100%; aspect-ratio: 1.06; object-fit: cover; }
+#welcome-c .wc-door img { display: block; width: 100%; aspect-ratio: 1; max-height: 52vh; object-fit: cover; object-position: 50% 60%; }
 #welcome-c .wc-door b { position: absolute; bottom: 10px; inset-inline-start: 16px; font-size: 22px; }
 #welcome-c .wc-para { text-align: start; color: #e6eaeb; font-size: 14px; margin: 12px 0; }
 #welcome-c .wc-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -1054,3 +1054,29 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 #focus-mode button, #focus-mode input, #focus-mode select { font-family: 'Cairo', system-ui, sans-serif; }
 #focus-mode input[type="url"], #focus-mode input[type="text"] { background: #0f1213; border: 1px solid #202527; border-radius: 12px; color: #fff; min-height: 44px; padding: 8px 12px; }
 #focus-mode #focus-swap > button, #focus-mode #focus-log-toggle { border: 1px solid #2a3033; background: #0f1213; border-radius: 14px; color: #cfd6d8; font-weight: 700; }
+
+/* محادثة الشركة */
+.cch { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; background: #07090a; color: #fff; }
+.cch-head { display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid #202527; }
+.cch-head h2 { margin: 0; font-size: 19px; }
+.cch button { font-family: Cairo, system-ui, sans-serif; width: auto; min-height: 44px; margin: 0; }
+.cch-back { border-radius: 999px; padding: 0 18px; }
+.cch-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; }
+.cch-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.cch-msg { align-self: flex-start; max-width: 80%; padding: 8px 12px; border-radius: 14px; background: #15191b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cch-msg.mine { align-self: flex-end; background: #D9FE4E; color: #0b0d0e; }
+.cch-note { margin: 0; color: #8b9496; font-size: 13px; }
+.cch-form { display: flex; gap: 8px; }
+.cch-form input { flex: 1; min-width: 0; margin: 0; }
+.cch .cch-row { width: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; text-align: start; }
+.cch-row small { color: #8b9496; }
+
+/* أرقام المتخصص وخانة سنين الخبرة */
+.ps-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin: 10px 0; }
+.ps-tiles div { display: flex; flex-direction: column; align-items: center; padding: 10px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; }
+.ps-tiles b { font-size: 20px; color: #D9FE4E; } .ps-tiles span { font-size: 12px; color: #8b9496; }
+.ph-years { display: flex; align-items: flex-end; gap: 8px; margin: 8px 0; }
+.ph-years label { flex: 1; font-size: 13px; color: #8b9496; } .ph-years input { display: block; width: 100%; margin: 4px 0 0; }
+.ph-years button { width: auto; margin: 0; }
+
+#welcome-c .wc-door { margin: 0 0 14px; flex: none; } #welcome-c .wc-door b { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }

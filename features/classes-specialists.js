@@ -3,6 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindClassesSpecialists() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
+import { mountYearsField } from './provider-stats.js?v=1';
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
@@ -554,6 +555,7 @@ export async function loadProviderOwnReviews() {
   await fetchAllProviderReviews();
   const stats = ratingStatsFor(readCurrentProviderEmail());
   phRatingSummary.innerHTML = starsDisplayMarkup(stats.avg, stats.count);
+  mountYearsField(db, readCurrentProviderEmail(), phRatingSummary);
 
   const myReviews = readAllProviderReviews().filter(function (review) {
     return review.providerEmail === readCurrentProviderEmail();

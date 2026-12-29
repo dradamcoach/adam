@@ -59,7 +59,7 @@ export function engCompute() {
   const lastWeekStart = engShift(weekStart, -7);
   const s = {
     xp: 0, stars: 0, streak: 0, best: 0, trainDays: 0, foodDays: 0, waterDays: 0, km: 0,
-    comebacks: 0, perfectWeeks: 0, weekStars: 0, weekXp: 0, chests: [], shieldDay: null,
+    comebacks: 0, perfectWeeks: 0, weekStars: 0, monthStars: 0, weekXp: 0, chests: [], shieldDay: null,
     recap: { stars: 0, train: 0, xp: 0, from: lastWeekStart }, days: days, start: start, today: todayInfo
   };
   const weekStars = {};
@@ -111,6 +111,7 @@ export function engCompute() {
     const wk = engShift(stamp, -engWeekIdx(stamp));
     if (star) weekStars[wk] = (weekStars[wk] || 0) + 1;
     if (stamp >= weekStart) { s.weekStars += star ? 1 : 0; s.weekXp += dayXp; }
+    if (star && stamp >= todayStamp.slice(0, 8) + '01') s.monthStars += 1;
     if (stamp >= lastWeekStart && stamp < weekStart) {
       s.recap.stars += star ? 1 : 0;
       s.recap.train += ((m & 1) && !rest) ? 1 : 0;
@@ -604,14 +605,27 @@ function socPubPayload() {
 }
 
 let socLastPub = '';
+/* قاعدة السيرفر لسه ماتعرفش خانات الشهر؟ الكتابة كلها بترترفض، فنبعت من غيرها */
+let socMonthOk = null;
 
 export async function socSyncPub() {
   if (!engIsSelf() || !getSocLoaded()) return;
   const payload = socPubPayload();
   const sig = JSON.stringify(payload);
   if (sig === socLastPub) return;
+  const full = Object.assign({}, payload, { updatedAt: new Date().toISOString() });
   try {
-    await setDoc(doc(db, 'pub', socMe()), Object.assign({}, payload, { updatedAt: new Date().toISOString() }));
+    if (socMonthOk !== false) {
+      const s = readEngStats();
+      try {
+        await setDoc(doc(db, 'pub', socMe()), Object.assign({}, full, { monthStars: s ? s.monthStars || 0 : 0, monthStart: todayStamp.slice(0, 8) + '01' }));
+        socMonthOk = true;
+      } catch (e) {
+        if (!e || e.code !== 'permission-denied') throw e;
+        socMonthOk = false;
+      }
+    }
+    if (socMonthOk === false) await setDoc(doc(db, 'pub', socMe()), full);
     socLastPub = sig;
   } catch (e) { /* المرة الجاية */ }
 }
@@ -836,9 +850,12 @@ function drawSocRank(box, ctx) {
   const make = function (tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   box.innerHTML = '';
   box.appendChild(make('h3', 'fr-title', L('أصدقاؤك', 'Your friends')));
-  box.appendChild(make('p', 'tt-sub', socRankMode === 'all' ? L('ترتيب الإجمالي', 'All-time ranking') : socRankMode === 'club' ? L('أصدقاؤك في ناديك هذا الأسبوع', 'Friends in your club this week') : L('ترتيب الأسبوع', 'This week')));
+  box.appendChild(make('p', 'tt-sub', socRankMode === 'all' ? L('ترتيب الإجمالي', 'All-time ranking') : socRankMode === 'month' ? L('ترتيب هذا الشهر', 'This month’s ranking') : socRankMode === 'club' ? L('أصدقاؤك في ناديك هذا الأسبوع', 'Friends in your club this week') : L('ترتيب الأسبوع', 'This week')));
   const chips = make('div', 'tt-chips');
-  [['week', L('الأسبوع', 'Week')], ['all', L('الإجمالي', 'All time')], ['club', L('ناديك', 'Your club')]].forEach(function (c) {
+  const monthStart = todayStamp.slice(0, 8) + '01';
+  const hasMonth = socMonthOk === true || socActive().some(function (f) { const pb = getSocPubs()[socOther(f)]; return !!(pb && pb.monthStart === monthStart); });
+  if (!hasMonth && socRankMode === 'month') socRankMode = 'week';
+  [['week', L('الأسبوع', 'Week')]].concat(hasMonth ? [['month', L('الشهر', 'Month')]] : [], [['all', L('الإجمالي', 'All time')], ['club', L('ناديك', 'Your club')]]).forEach(function (c) {
     const b = make('button', 'tt-chip' + (socRankMode === c[0] ? ' on' : ''), c[1]);
     b.type = 'button';
     b.addEventListener('click', function () { socRankMode = c[0]; drawSocRank(box, ctx); });
@@ -855,7 +872,11 @@ function drawSocRank(box, ctx) {
   const list = make('div', 'tt-list');
   box.appendChild(list);
   const fill = function (shown) {
-    const score = function (r) { return socRankMode === 'all' ? (r.pub.stars || 0) : (r.pub.weekStart === weekStart ? (r.pub.weekStars || 0) : 0); };
+    const score = function (r) {
+      if (socRankMode === 'all') return r.pub.stars || 0;
+      if (socRankMode === 'month') return r.me ? ((readEngStats() || {}).monthStars || 0) : (r.pub.monthStart === monthStart ? (r.pub.monthStars || 0) : 0);
+      return r.pub.weekStart === weekStart ? (r.pub.weekStars || 0) : 0;
+    };
     shown.sort(function (a, b) { return score(b) - score(a) || (b.pub.streak || 0) - (a.pub.streak || 0) || (b.pub.xp || 0) - (a.pub.xp || 0); });
     shown.forEach(function (r) {
       const row = make('div', 'tt-row' + (r.me ? ' first' : ''));
