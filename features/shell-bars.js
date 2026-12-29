@@ -143,9 +143,65 @@ function paintArt(img) {
   if (img.getAttribute('src') !== url) img.setAttribute('src', url);
 }
 
+/*
+ * صور المسارات المباشرة (assets/c/...): للعميلة بنبدّل صورة الولد بنسخة البنت.
+ * اللي مالوش نسخة "-f" بنفس الاسم ليه بديل من نفس الموضوع هنا. صور المدرب
+ * والمتخصص وخطوات شرح التمرين مش بتتبدّل.
+ */
+var FEM_ALT = {
+  'today-hero': 'cf-hero-f', 'me-avatar': 'act-moderate-f', 'me-progress': 'cf-hero-f', 'me-load': 'sp-running-f',
+  'me-sound': 'sp-yoga-f', 'me-watch': 'tst-g-vjump-f', 'av-1': 'act-moderate-f', 'trial-m': 'trial-f', 'fast-hero': 'focus-nutrition-f',
+  'plan-hero': 'train-crossfit-f', 'np-bulk': 'meal-4-f', 'np-cut_light': 'meal-2-f', 'np-cut_strict': 'meal-1-f',
+  'np-maintain': 'meal-3-f', 'np-vegetarian': 'meal-5-f', 'chal-plank': 'bio-core-f', 'chal-plank-hero': 'bio-core-f',
+  'chal-rope': 'bio-jump-f', 'chal-stretch30': 'hb-stretch-f', 'chal-tenmin': 'bio-pushh-f', 'chal-pullup': 'act-very_active-f',
+  'circ-amrap': 'train-crossfit-f', 'circ-emom': 'train-bodybuilding-f', 'circ-fortime': 'train-running-f',
+  'circ-hero': 'train-crossfit-f', 'circ-tabata': 'act-active-f', 'load-court': 'sp-football-f', 'load-gym': 'level-advanced-f',
+  'load-run': 'sp-running-f', 'load-swim': 'sp-swimming-f', 'jr-build8': 'level-intermediate-f', 'jr-home6': 'place-home-f',
+  'jr-r5k': 'sp-running-f', 'jr-r10k': 'sp-running-f', 'jr-r21k': 'sp-running-f', 'jr-sprint6': 'spg-athletics-f', 'j-r5k': 'sp-running-f',
+  'tool-lift': 'level-advanced-f', 'tool-t-lift': 'level-advanced-f', 'tool-plate-squat': 'level-advanced-f',
+  'tool-plate': 'level-intermediate-f', 'tool-t-plate': 'level-intermediate-f', 'plates': 'level-intermediate-f',
+  'tool-run': 'sp-running-f', 'tool-t-run': 'sp-running-f', 'tool-race': 'sp-running-f', 'tool-t-tests': 'bio-throw-f',
+  'tool-video': 'tst-g-vjump-f', 'tool-t-video': 'tst-g-vjump-f', 'pts-r-train': 'act-active-f',
+  'lib-g-athletics': 'spg-athletics-f', 'lib-g-combat': 'spg-combat-f', 'lib-g-endurance': 'spg-endurance-f',
+  'lib-g-racket': 'spg-racket-f', 'lib-g-team': 'spg-team-f', 'lib-g-water': 'spg-water-f', 'lib-g-strength': 'sp-powerlifting-f',
+  'lib-c-agility': 'act-active-f', 'lib-c-athletic': 'spg-athletics-f', 'lib-c-cardio': 'sp-running-f', 'lib-c-strength': 'sp-bodybuilding-f',
+  'lib-p-basketball': 'spg-team-f', 'lib-p-boxing': 'spg-combat-f', 'lib-p-running': 'sp-running-f', 'lib-p-weightlifting': 'sp-powerlifting-f',
+  'lib-s-ex': 'train-crossfit-f', 'lib-s-tpl': 'level-advanced-f', 'lib-s-food': 'focus-nutrition-f', 'lib-g-other': 'sp-fitness-f'
+};
+/* كل الصور اللي ليها نسخة بنت في assets/c */
+var FEM_TWINS = new Set(('acc-delacc acc-forgot acc-loaderr acc-mailsent acc-offline acc-pause acc-verify act-active act-light act-moderate act-sedentary act-very_active bio-ankle bio-balance bio-chain-closed bio-chain-open bio-contraction bio-core bio-elbow bio-g-ankle bio-g-balance bio-g-chain bio-g-contraction bio-g-core bio-g-elbow bio-g-hinge bio-g-hip bio-g-jump bio-g-knee bio-g-levers bio-g-load bio-g-lunge bio-g-planes bio-g-pullh bio-g-pullv bio-g-pushh bio-g-pushv bio-g-run bio-g-scapula bio-g-shoulder bio-g-spine bio-g-squat bio-g-throw bio-g-torque bio-g-valgus bio-hinge bio-hip bio-jump bio-knee bio-levers bio-load bio-lunge bio-planes bio-pullh bio-pullv bio-pushh bio-pushv bio-run bio-scapula bio-shoulder bio-spine bio-squat bio-throw bio-torque bio-valgus blocks-1 blocks-2 blocks-3plus body-ecto body-endo body-meso cf-hero cond-anemia cond-arthritis cond-asthma cond-chest_pain cond-diabetes_t1 cond-diabetes_t2 cond-disc cond-eating cond-epilepsy cond-faint_dizzy cond-gout cond-heart cond-hypertension cond-ibs cond-kidney cond-liver cond-obesity cond-osteoporosis cond-pcos cond-thyroid contact-app contact-call contact-whatsapp dev-hero ev-class ev-empty ev-group_run ev-hike ev-marathon ev-workout focus-medical focus-nutrition focus-rehab focus-training food-dislike food-like gender goal-build_muscle goal-general_fitness goal-lose_weight goal-performance goal-rehab_recovery hb-sleep hb-steps hb-stretch hours-5_6 hours-6_7 hours-7_8 hours-8_9 hours-gt9 hours-lt5 level-advanced level-beginner level-intermediate meal-1 meal-2 meal-3 meal-4 meal-5 meal-6 mealtime med-back med-bp med-knee med-stop-blur med-stop-chest med-stop-dizzy med-stop-headache med-sugar med-walk place-gym place-home place-multi place-office place-outdoor prg-c-all prg-c-combat prg-c-endurance prg-c-racket prg-c-strength prg-c-team prg-cross prg-max prg-push prg-speed prg-split prg-team prg-water prg-yoga pts-hero sleep-broken sleep-shifts sleep-short sleep-solid sp-beginner sp-bodybuilding sp-fitness sp-football sp-powerlifting sp-running sp-swimming sp-yoga spec-coach spec-doctor spec-nutritionist spec-psychologist spec-rehab spg-athletics spg-combat spg-endurance spg-racket spg-team spg-water st-back6 st-chest5 st-desk5 st-full10 st-hips8 st-legs6 st-neck4 st-shoulder6 step-2 step-4 train-bodybuilding train-calisthenics train-crossfit train-nutrition train-rehab train-running trial tst-g-beep tst-g-mil tst-g-plank tst-g-pushups tst-g-shuttle tst-g-sitreach tst-g-situps tst-g-vjump tst-g-yoyo1 work-desk work-other work-physical work-shift work-student').split(' '));
+var FEM_KEEP = /^(gender|spec|role|team|sup|trm|prv|coach|me-coach|ex-|hero-coach|consent-doctor|gym-|comp-|acct-|cosub-|co-|dash-|rp-|court-|src-)/;
+
+export function femaleName(name) {
+  if (FEM_KEEP.test(name)) return '';
+  if (FEM_ALT[name]) return FEM_ALT[name];
+  var base = name.replace(/-m$/, '');
+  return FEM_TWINS.has(base) ? base + '-f' : '';
+}
+
+function swapSex(img) {
+  if (img.hasAttribute('data-art')) return;
+  var male = img.getAttribute('data-msrc');
+  var src = img.getAttribute('src') || '';
+  if (!artFemale) {
+    if (male) { img.removeAttribute('data-msrc'); img.setAttribute('src', male); }
+    return;
+  }
+  var m = src.match(/assets\/c\/([a-z0-9_+-]+)\.webp/i);
+  if (!m || /-f$/.test(m[1])) return;
+  var to = femaleName(m[1]);
+  if (!to) return;
+  img.setAttribute('data-msrc', src);
+  img.setAttribute('src', src.replace(m[0], 'assets/c/' + to + '.webp'));
+}
+
 function paintArtIn(node) {
   if (node.matches && node.matches('img[data-art]')) paintArt(node);
-  if (node.querySelectorAll) node.querySelectorAll('img[data-art]').forEach(paintArt);
+  if (node.matches && node.matches('img')) swapSex(node);
+  if (node.querySelectorAll) {
+    node.querySelectorAll('img[data-art]').forEach(paintArt);
+    node.querySelectorAll('img').forEach(swapSex);
+  }
 }
 
 window.addEventListener('adam-art-gender', function (e) {
@@ -154,8 +210,11 @@ window.addEventListener('adam-art-gender', function (e) {
 });
 
 new MutationObserver(function (list) {
-  list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) paintArtIn(n); }); });
-}).observe(document.documentElement, { childList: true, subtree: true });
+  list.forEach(function (m) {
+    if (m.type === 'attributes') { if (artFemale && m.target.tagName === 'IMG') swapSex(m.target); return; }
+    m.addedNodes.forEach(function (n) { if (n.nodeType === 1) paintArtIn(n); });
+  });
+}).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
 
 /* أعمدة الصف: أكتر عمود بيخلّي آخر صف أكبر — عشان مفيش مربع لوحده في الآخر */
 /* بنقيس عرض الحاوية نفسها مش الشاشة، عشان الشكل يفضل صح جوه أي عمود أو كارت */
