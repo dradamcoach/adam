@@ -992,3 +992,14 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .ov .call-btn b, .ov .call-btn small { display: block; }
 .ov .call-btn b { font-size: 14px; }
 .ov .call-btn small { font-weight: 400; font-size: 11px; opacity: .75; }
+
+/* Lime glass + new back arrow (review notes Dec 29): sample screens first */
+.obc-social { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+.obc-auth .obc-social .obc-btn-2 { flex: 1; min-width: 0; margin: 0; gap: 8px; font-size: 12.5px; }
+.obc-social svg { width: 18px; height: 18px; flex: none; }
+:is(#welcome-c, .obc-auth) .obc-btn, :is(#welcome-c, .obc-auth) :is(.obc-btn-2, .obc-back) { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+:is(#welcome-c, .obc-auth) .obc-btn.obc-btn { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.82) 48%, rgba(182,222,36,.80)); color: #06080a; border: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -10px 18px rgba(96,128,0,.22), 0 8px 24px rgba(217,254,78,.28); }
+:is(#welcome-c, .obc-auth) :is(.obc-btn-2, .obc-back).obc-btn-2, :is(#welcome-c, .obc-auth) .obc-back.obc-back { background: linear-gradient(180deg, rgba(217,254,78,.22), rgba(217,254,78,.06)); border: 1px solid rgba(217,254,78,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 4px 16px rgba(0,0,0,.35); color: #fff; }
+:is(#welcome-c, .obc-auth) .obc-back.obc-back { width: 40px; height: 40px; border-radius: 50%; color: #d9fe4e; }
+:is(#welcome-c, .obc-auth) .obc-back svg { width: 20px; height: 20px; stroke-width: 2.6; }
+html[dir="ltr"] :is(#welcome-c, .obc-auth) .obc-back svg { transform: none; }

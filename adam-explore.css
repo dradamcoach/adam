@@ -314,3 +314,26 @@ html.ax-lock, html.ax-lock body { overflow: hidden; }
 #adam-explore .ax-cta a:not(.ax-primary) { flex: 1; }
 /* الشريط السفلي لا يغطي أزرار الصفحة */
 body:has(#client-appbar:not(.hidden)) #adam-explore { bottom: calc(79px + env(safe-area-inset-bottom)); }
+
+/* شاشة المكان على تصميم C: صورة، بطاقات بصور، زر ليموني زجاجي */
+.ax .ax-sheet.ax-venue { background: #06080a; }
+.ax .ax-venue .ax-sh-h { border: 0; }
+.ax .ax-venue .ax-sh-b { padding: 4px 16px 16px; }
+.ax .ax-venue .ax-vhero img { display: block; width: 100%; height: 168px; object-fit: cover; border-radius: 20px; border: 1px solid #202527; }
+.ax .ax-venue .ax-ch { margin-top: -46px; padding: 0 14px 4px; position: relative; text-shadow: 0 2px 10px #000; }
+.ax .ax-venue .ax-dr { grid-template-columns: 1fr; border: 0; padding-block: 10px; }
+.ax .ax-venue .ax-dr dt { font-size: 15px; color: #f2f4f4; }
+.ax .ax-venue .ax-ul { padding: 0; list-style: none; gap: 8px; }
+.ax .ax-venue :is(.ax-brs li, .ax-class, .ax-prod, .ax-myord) { background: #0f1213; border: 1px solid #202527; border-radius: 16px; padding: 10px; margin: 0; }
+.ax .ax-venue .ax-thumb { width: 62px; height: 62px; flex: none; object-fit: cover; border-radius: 13px; }
+.ax .ax-venue .ax-class > span, .ax .ax-venue .ax-prod > span:nth-child(2) { flex: 1; min-width: 0; }
+.ax .ax-venue .ax-class strong, .ax .ax-venue .ax-prod strong { font-size: 14px; }
+.ax .ax-venue .ax-sub { font-size: 11.5px; margin-top: 1px; }
+.ax .ax-venue .ax-price-li .ax-price, .ax .ax-venue .ax-price-li { color: #d9fe4e; }
+.ax .ax-venue :is(.ax-btn, .ax-ib) { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); background: linear-gradient(180deg, rgba(217,254,78,.22), rgba(217,254,78,.06)); border: 1px solid rgba(217,254,78,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); color: #fff; }
+.ax .ax-venue .ax-btn.ax-primary { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.82) 48%, rgba(182,222,36,.80)); border-color: rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -8px 14px rgba(96,128,0,.22), 0 6px 18px rgba(217,254,78,.25); color: #06080a; }
+.ax .ax-venue .ax-btn[disabled] { opacity: .45; }
+.ax .ax-venue .ax-glassback { border-radius: 50%; width: 40px; height: 40px; color: #d9fe4e; display: grid; place-items: center; }
+.ax .ax-venue .ax-sh-f .ax-btn { flex: 1; font-size: 12px; padding-inline: 8px; }
+.ax .ax-sheet { max-block-size: min(94vh, calc(100% - 6px)); }
+.ax .ax-venue .ax-vhero img { object-position: 50% 12%; }

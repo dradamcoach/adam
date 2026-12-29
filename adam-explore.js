@@ -465,6 +465,12 @@
   }
   /* الكلاسات والمنتجات: تُحمّل عند فتح صفحة المكان */
   var cart = {}, orderForm = { phone: '', addr: '', msg: '' };
+  /* صور الكلاسات والمنتجات من صور ADAM الموجودة */
+  var CLASS_PICS = [[/كروس|cross/i, 'train-crossfit'], [/ملاكم|box|كيك|kick/i, 'lib-p-boxing'], [/يوج|يوغ|yoga/i, 'sp-yoga'], [/سباح|swim/i, 'sp-swimming'], [/جري|run/i, 'sp-running'], [/حديد|أثقال|قوة|lift|strength/i, 'sp-powerlifting']];
+  function classPic(n) { var m = CLASS_PICS.filter(function (r) { return r[0].test(n); })[0]; return 'assets/c/' + (m ? m[1] : 'gym-classes') + '.webp'; }
+  function prodPic(p) { return 'assets/c/' + (p.category === 'supplements' ? 'supp-whey' : p.category === 'clothes' ? 'store-clothes' : 'store-products') + '.webp'; }
+  var BACK = '<svg class="axi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"></path></svg>';
+  var VENUE_PIC = { gym: 'comp-gym', club: 'comp-club', store: 'comp-store' };
   function whenText(c) {
     var p = c.day.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]);
     var h = c.time.split(':').map(Number), t = h.length > 1 ? ((h[0] % 12) || 12) + ':' + String(h[1]).padStart(2, '0') + ' ' + (h[0] >= 12 ? (lang() === 'en' ? 'PM' : 'م') : (lang() === 'en' ? 'AM' : 'ص')) : '';
@@ -478,7 +484,7 @@
     if (x.classes.length) {
       h += row(tx('d_classes'), '<ul class="ax-ul">' + x.classes.map(function (c) {
         var full = !c.mine && c.booked >= c.seats;
-        return '<li class="ax-class"><span><strong>' + esc(c.name) + ' · <bdi dir="ltr">' + c.booked + '/' + c.seats + '</bdi></strong><span class="ax-sub">' + esc(whenText(c)) + '</span>' + (c.price > 0 ? '<span class="ax-sub ax-price-li">' + priceHtml(c.price) + '</span>' : '') + '</span>' +
+        return '<li class="ax-class"><img class="ax-thumb" src="' + classPic(c.name) + '" alt=""><span><strong>' + esc(c.name) + ' · <bdi dir="ltr">' + c.booked + '/' + c.seats + '</bdi></strong><span class="ax-sub">' + esc(whenText(c)) + '</span>' + (c.price > 0 ? '<span class="ax-sub ax-price-li">' + priceHtml(c.price) + '</span>' : '') + '</span>' +
           '<button type="button" class="ax-btn' + (c.mine ? '' : ' ax-primary') + '" data-bk="' + esc(c.id) + '"' + (full ? ' disabled' : '') + '>' + esc(tx(c.mine ? 'bk_cancel' : full ? 'bk_full' : 'bk_book')) + '</button></li>';
       }).join('') + '</ul>' + (x.msg ? '<p class="ax-note" aria-live="polite">' + esc(x.msg) + '</p>' : ''));
     }
@@ -486,7 +492,7 @@
       var any = x.products.some(function (p) { return cart[p.id] > 0; });
       h += row(tx('d_products'), '<ul class="ax-ul">' + x.products.map(function (p) {
         var n = cart[p.id] || 0;
-        return '<li class="ax-prod"><span><strong>' + esc(lang() === 'en' && p.nameEn ? p.nameEn : p.name) + '</strong><span class="ax-sub ax-price-li">' + priceHtml(p.price) + '</span></span>' +
+        return '<li class="ax-prod"><img class="ax-thumb" src="' + prodPic(p) + '" alt=""><span><strong>' + esc(lang() === 'en' && p.nameEn ? p.nameEn : p.name) + '</strong><span class="ax-sub ax-price-li">' + priceHtml(p.price) + '</span></span>' +
           '<span class="ax-qty"><button type="button" class="ax-ib" data-qty="-1" data-p="' + esc(p.id) + '" aria-label="-"' + (n ? '' : ' disabled') + '>−</button><b>' + n + '</b><button type="button" class="ax-ib" data-qty="1" data-p="' + esc(p.id) + '" aria-label="+">+</button></span></li>';
       }).join('') + '</ul>' +
         (any ? '<div class="ax-order"><input id="ax-o-phone" type="tel" dir="ltr" maxlength="20" placeholder="' + esc(tx('o_phone')) + '" value="' + esc(orderForm.phone) + '"><input id="ax-o-addr" type="text" maxlength="200" placeholder="' + esc(tx('o_addr')) + '" value="' + esc(orderForm.addr) + '">' +
@@ -707,8 +713,9 @@
         '<button type="button" class="ax-btn" data-act="copy" data-id="' + esc(it.id) + '">' + icon('link') + '<span>' + esc(tx('copy')) + '</span></button>';
     return '<div class="ax-sh-h">' +
         (sheet.from === 'compare' ? '<button type="button" class="ax-btn ax-quiet" data-act="to-compare">' + icon('arrow-left', 'ax-flip') + esc(tx('cmp_back')) + '</button>' : '<span></span>') +
-        '<button type="button" class="ax-ib" data-act="sheet-close" aria-label="' + esc(tx('close')) + '">' + icon('x') + '</button></div>' +
-      '<div class="ax-sh-b"><div class="ax-ch" style="--c:' + KIND_HUE[it.kind] + '"><span class="ax-tile">' + icon(KIND_ICON[it.kind]) + '</span><div class="ax-cn"><h2 id="ax-sh-t" class="ax-name ax-lg">' + esc(nm) + '</h2><div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span>' + (D.isSample ? '<span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span>' : '') + '</div></div></div>' +
+        '<button type="button" class="ax-ib' + (it.place ? ' ax-glassback' : '') + '" data-act="sheet-close" aria-label="' + esc(tx('close')) + '">' + (it.place ? BACK : icon('x')) + '</button></div>' +
+      '<div class="ax-sh-b">' + (it.place ? '<div class="ax-vhero"><img src="assets/c/' + (VENUE_PIC[it.kind] || 'comp-gym') + '.webp" alt=""></div>' : '') +
+      '<div class="ax-ch" style="--c:' + KIND_HUE[it.kind] + '">' + (it.place ? '' : '<span class="ax-tile">' + icon(KIND_ICON[it.kind]) + '</span>') + '<div class="ax-cn"><h2 id="ax-sh-t" class="ax-name ax-lg">' + esc(nm) + '</h2><div class="ax-badges"><span class="ax-badge">' + esc(tx('s_' + it.kind)) + '</span>' + (D.isSample ? '<span class="ax-badge ax-smp">' + esc(tx('sample_chip')) + '</span>' : '') + '</div></div></div>' +
       (L(it.headline) && !(it.place && L(it.about)) ? '<p class="ax-hl ax-lg"' + (person ? ' style="text-align:start"' : '') + '>' + esc(L(it.headline)) + '</p>' : '') +
       (person ? '<div class="ax-person-hero"><img src="' + personPic(it) + '" alt=""></div>' +
         '<div class="ax-stats">' + statHtml(formatText(it), tx('d_format')) + statHtml(langText(it), tx('d_lang')) + statHtml(placeText(it), tx('d_place')) + '</div>' +
@@ -770,7 +777,7 @@
     if (sheet.type === 'detail') {
       var it = byId(sheet.id);
       if (!it) { closeSheet(); return; }
-      els.sheet.className = 'ax-sheet'; els.sheet.innerHTML = detailHtml(it);
+      els.sheet.className = 'ax-sheet' + (it.place ? ' ax-venue' : ''); els.sheet.innerHTML = detailHtml(it);
       if (it.place) { loadGallery(it); loadExtras(it); }
     } else {
       els.sheet.className = 'ax-sheet ax-wide'; els.sheet.innerHTML = compareHtml();

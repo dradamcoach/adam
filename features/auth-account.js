@@ -221,7 +221,7 @@ document.querySelectorAll('[data-apple-msg]').forEach(function (b) {
   ['login-google-btn', 'signup-google-btn'].forEach(function (id) {
     const b = document.getElementById(id);
     if (!b || !b.parentElement) return;
-    b.parentElement.querySelectorAll('.google-btn, .google-hint, .or-sep').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
+    (b.closest('.obc-auth') || b.parentElement).querySelectorAll('.google-btn, .google-hint, .or-sep').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
   });
 })();
 /* زر الرجوع في هاتف أندرويد داخل التطبيق: يغلق النافذة المفتوحة أولًا، ومن شاشة
