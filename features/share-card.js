@@ -6,7 +6,7 @@
 import { glyphImage } from './glyphs.js?v=1';
 import { todayStamp } from './shapes.js?v=1';
 import { ENG_LEVELS, ENG_BADGES } from './lists.js?v=1';
-import { ENG_RINGS } from './art.js?v=1';
+import { ENG_RINGS } from './art.js?v=2';
 
 let t, fill, engDaysWord, engToast, getLang, getClientName, getEngStats;
 

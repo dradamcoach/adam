@@ -6,7 +6,7 @@
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
-import { starPickerMarkup } from './art.js?v=1';
+import { starPickerMarkup } from './art.js?v=2';
 import { fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './slots.js?v=1';
 
 let setDoc, db, t, fill, setStatusMessage, clientScreen, providerBioText, teamViewScreen, teamViewList, setSpecialtyLabel, problemText, showScreen, fetchAllProviderReviews, ratingStatsFor, starsDisplayMarkup, openChatDm, sessionTypesForSpecialty, sessionTypeName, notify, providerWorkEl, getLang, getClientEmail, getClientName, getAllProviderReviews;
