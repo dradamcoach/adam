@@ -330,10 +330,7 @@ body:has(#client-appbar:not(.hidden)) #adam-explore { bottom: calc(79px + env(sa
 .ax .ax-venue .ax-class strong, .ax .ax-venue .ax-prod strong { font-size: 14px; }
 .ax .ax-venue .ax-sub { font-size: 11.5px; margin-top: 1px; }
 .ax .ax-venue .ax-price-li .ax-price, .ax .ax-venue .ax-price-li { color: #d9fe4e; }
-.ax .ax-venue :is(.ax-btn, .ax-ib) { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); background: linear-gradient(180deg, rgba(217,254,78,.22), rgba(217,254,78,.06)); border: 1px solid rgba(217,254,78,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); color: #fff; }
-.ax .ax-venue .ax-btn.ax-primary { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.82) 48%, rgba(182,222,36,.80)); border-color: rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -8px 14px rgba(96,128,0,.22), 0 6px 18px rgba(217,254,78,.25); color: #06080a; }
 .ax .ax-venue .ax-btn[disabled] { opacity: .45; }
-.ax .ax-venue .ax-glassback { border-radius: 50%; width: 40px; height: 40px; color: #d9fe4e; display: grid; place-items: center; }
 .ax .ax-venue .ax-sh-f .ax-btn { flex: 1; font-size: 12px; padding-inline: 8px; }
 .ax .ax-sheet { max-block-size: min(94vh, calc(100% - 6px)); }
 .ax .ax-venue .ax-vhero img { object-position: 50% 12%; }

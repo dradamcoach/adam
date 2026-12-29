@@ -107,7 +107,7 @@ export function mountClub(box, view, ctx) {
   box.dataset.view = view;
   box.dataset.lang = lang;
 
-  function head(title, sub) { return '<div class="coc-head"><button type="button" class="ci-opt coc-back" data-cs-act="brback">' + esc(T('back')) + '</button><h1 class="cs-dash-title" id="cs-title">' + esc(title) + '</h1>' + (sub ? '<p class="cs-dash-sub">' + esc(sub) + '</p>' : '') + '</div>'; }
+  function head(title, sub) { return '<div class="coc-head"><button type="button" class="ci-opt coc-back" data-cs-act="brback" aria-label="' + esc(T('back')) + '">←</button><h1 class="cs-dash-title" id="cs-title">' + esc(title) + '</h1>' + (sub ? '<p class="cs-dash-sub">' + esc(sub) + '</p>' : '') + '</div>'; }
   function input(id, label, type, value, extra) { return '<label class="coc-f"><span>' + esc(label) + '</span><input id="' + id + '" type="' + type + '" value="' + esc(value) + '"' + (extra || '') + '></label>'; }
   function msg() { return s.msg ? '<p class="at-msg cs-warn" aria-live="polite">' + esc(s.msg) + '</p>' : ''; }
   function main(label, act) { return '<button type="button" class="co-main coc-main" data-coc="' + act + '">' + esc(label) + '</button>'; }

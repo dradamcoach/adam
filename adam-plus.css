@@ -431,9 +431,9 @@ a.ap-chip { text-decoration: none; display: inline-block; }
 #adam-plus.ap-scr #ap-title { font-size: 0; }
 #adam-plus.ap-scr #ap-title::after { content: 'ADAM'; font-size: 13px; letter-spacing: 4px; font-weight: 800; }
 #adam-plus.ap-scr .ap-x { width: 46px; height: 31px; border-radius: 999px; }
-#adam-plus.ap-scr .ap-x::before { content: '→'; width: auto; height: auto; background: none; transform: translate(-50%, -54%); font-size: 18px; font-weight: 700; }
+#adam-plus.ap-scr .ap-x::before { content: '‹'; width: auto; height: auto; background: none; transform: translate(-50%, -54%); font-size: 18px; font-weight: 700; }
 #adam-plus.ap-scr .ap-x::after { display: none; }
-[dir="ltr"]#adam-plus.ap-scr .ap-x::before { content: '←'; }
+[dir="ltr"]#adam-plus.ap-scr .ap-x::before { content: '‹'; }
 
 /* ===== التحديات (166، 167) والرحلات (168) ===== */
 .ap-chrows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }

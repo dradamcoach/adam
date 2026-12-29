@@ -192,18 +192,10 @@ body .card button#chat-inbox-back-btn::before {
   height: 20px;
   text-indent: 0;
   background: var(--ink, #f3f5f4);
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
-  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>") center / contain no-repeat;
 }
-/* في الإنجليزي السهم بيشاور شمال */
-html[dir="ltr"] body .nav-back::before,
-html[dir="ltr"] body .card button.cp-back-link::before,
-html[dir="ltr"] body .card button.bw-back::before,
-html[dir="ltr"] body .fd-overlay button.fd-back::before,
-html[dir="ltr"] body .ap button.ap-back::before,
-html[dir="ltr"] body #injury-map-root .inj-back::before,
-html[dir="ltr"] body .card button#chat-back-btn::before,
-html[dir="ltr"] body .card button#chat-inbox-back-btn::before { transform: scaleX(-1); }
+/* سهم واحد يشاور شمال في اللغتين (ملاحظة المراجعة 29 ديسمبر) */
 
 /* ---------- 4) الأزرار الثابتة تقف فوق الشريط السفلي ---------- */
 body.has-appbar .bw-cta { bottom: var(--appbar-space, 80px); }

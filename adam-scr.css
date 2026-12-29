@@ -7,7 +7,6 @@ body:has(#onboarding-screen:not(.hidden)) { background: #06080a; }
 #onboarding-screen.obc .obc-brand { color: var(--obc-lime); font-weight: 800; font-size: 13px; letter-spacing: 3px; }
 #onboarding-screen.obc .obc-back { width: 46px; height: 31px; min-height: 0; border-radius: 16px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; display: grid; place-items: center; padding: 0; margin: 0; width: 46px; }
 #onboarding-screen.obc .obc-back svg { width: 18px; height: 18px; }
-html[dir="ltr"] #onboarding-screen.obc .obc-back svg { transform: scaleX(-1); }
 #onboarding-screen.obc .obc-segs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 20px; }
 #onboarding-screen.obc .obc-segs span { height: 3px; border-radius: 3px; background: #262c2e; }
 #onboarding-screen.obc .obc-segs span.on { background: var(--obc-lime); }
@@ -236,7 +235,6 @@ html[dir="ltr"] .wc-nav { flex-direction: row; }
 .wc-av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
 :is(#welcome-c, .obc-auth) .obc-back, #signup-screen .wc-nav .obc-back { width: 46px; height: 31px; min-height: 0; border-radius: 16px; border: 1px solid var(--obc-line); background: var(--obc-card); color: #fff; display: grid; place-items: center; padding: 0; margin: 0; }
 .obc-back svg { width: 18px; height: 18px; }
-html[dir="ltr"] .obc-back svg { transform: scaleX(-1); }
 #welcome-c .wc-title { text-align: start; font-size: 25px; }
 #welcome-c .wc-sub { text-align: start; margin: 4px 0 18px; color: var(--obc-muted); }
 #welcome-c .wc-foot { margin-top: auto; padding-top: 14px; }
@@ -993,13 +991,21 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .ov .call-btn b { font-size: 14px; }
 .ov .call-btn small { font-weight: 400; font-size: 11px; opacity: .75; }
 
-/* Lime glass + new back arrow (review notes Dec 29): sample screens first */
 .obc-social { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
 .obc-auth .obc-social .obc-btn-2 { flex: 1; min-width: 0; margin: 0; gap: 8px; font-size: 12.5px; }
 .obc-social svg { width: 18px; height: 18px; flex: none; }
-:is(#welcome-c, .obc-auth) .obc-btn, :is(#welcome-c, .obc-auth) :is(.obc-btn-2, .obc-back) { -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
-:is(#welcome-c, .obc-auth) .obc-btn.obc-btn { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.82) 48%, rgba(182,222,36,.80)); color: #06080a; border: 1px solid rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -10px 18px rgba(96,128,0,.22), 0 8px 24px rgba(217,254,78,.28); }
-:is(#welcome-c, .obc-auth) :is(.obc-btn-2, .obc-back).obc-btn-2, :is(#welcome-c, .obc-auth) .obc-back.obc-back { background: linear-gradient(180deg, rgba(217,254,78,.22), rgba(217,254,78,.06)); border: 1px solid rgba(217,254,78,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 4px 16px rgba(0,0,0,.35); color: #fff; }
-:is(#welcome-c, .obc-auth) .obc-back.obc-back { width: 40px; height: 40px; border-radius: 50%; color: #d9fe4e; }
-:is(#welcome-c, .obc-auth) .obc-back svg { width: 20px; height: 20px; stroke-width: 2.6; }
-html[dir="ltr"] :is(#welcome-c, .obc-auth) .obc-back svg { transform: none; }
+/* زجاج ليموني لكل الأزرار (adam-glass.js يضيف الفئات) */
+.g-read, .g-read * { transition: none !important; }
+.g-glass:not(#_g1):not(#_g2) { -webkit-backdrop-filter: blur(14px) saturate(160%) !important; backdrop-filter: blur(14px) saturate(160%) !important; }
+.g-pri.g-pri:not(#_g1):not(#_g2) { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.84) 48%, rgba(182,222,36,.82)) !important; color: #06080a !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -8px 14px rgba(96,128,0,.2), 0 6px 18px rgba(217,254,78,.22) !important; }
+.g-pri.g-pri:not(#_g1):not(#_g2) > :is(span, b, strong, small, svg) { color: #06080a !important; }
+.g-sec.g-sec:not(#_g1):not(#_g2) { background-image: linear-gradient(180deg, rgba(217,254,78,.19), rgba(217,254,78,.055)) !important; box-shadow: inset 0 0 0 1px rgba(217,254,78,.38), inset 0 1px 0 rgba(255,255,255,.16), 0 4px 14px rgba(0,0,0,.25) !important; }
+.g-glass:disabled:not(#_g1):not(#_g2) { box-shadow: inset 0 0 0 1px rgba(217,254,78,.2) !important; }
+/* سهم الرجوع الجديد */
+.g-back.g-back.g-back:not(#_g1):not(#_g2) { width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; padding: 0 !important; border-radius: 50% !important; display: inline-grid !important; place-items: center; color: #d9fe4e !important; flex: none; }
+.g-back .g-chev.g-chev { width: 20px; height: 20px; transform: none !important; display: block; }
+.g-back-text .g-chev { width: 16px; height: 16px; transform: none !important; vertical-align: -3px; margin-inline-end: 4px; display: inline-block; }
+.g-back-mask.g-back-mask:not(#_g1):not(#_g2)::before { background: #d9fe4e; }
+.g-back-mask.g-back-mask:not(#_g1):not(#_g2) { border-radius: 999px !important; }
+/* زر داخل بطاقة (مش زر مستقل): نفس الزجاج */
+.home-card-cta, .am-tile-row .am-go { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.84) 48%, rgba(182,222,36,.82)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px rgba(217,254,78,.22) !important; }

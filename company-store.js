@@ -18,7 +18,7 @@
  * التصميم يعيد استخدام تنسيق شاشة اختيار نوع الحساب (account-type.css).
  */
 import { mountDocs } from './features/doc-upload.js?v=1';
-import { loadClub, clubStats, salesHtml, mountClub } from './features/company-club.js?v=1';
+import { loadClub, clubStats, salesHtml, mountClub } from './features/company-club.js?v=2';
 import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
