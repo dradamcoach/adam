@@ -1080,3 +1080,6 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .ph-years button { width: auto; margin: 0; }
 
 #welcome-c .wc-door { margin: 0 0 14px; flex: none; } #welcome-c .wc-door b { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+
+/* زرار Apple مقفول لحد ما حساب المطوّر يتفعّل. امسح السطر ده علشان يرجع. */
+.wc-apple, .apple-btn, #wc-apple-msg { display: none !important; }

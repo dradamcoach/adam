@@ -822,7 +822,7 @@ function openShortcut() {
   setTimeout(function () {
     if (go === 'training' || go === 'nutrition') goClientMode(go);
     else if (go === 'labs' && window.adamOpenLabs) window.adamOpenLabs();
-    else if (go === 'office') import('../adam-plus.js?v=89').then(function (m) { m.open('office'); }).catch(function () {});
+    else if (go === 'office') import('../adam-plus.js?v=90').then(function (m) { m.open('office'); }).catch(function () {});
   }, 600);
 }
 

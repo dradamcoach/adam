@@ -14,7 +14,7 @@ import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=7';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
 import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=5';
-import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
+import { RECIPES_SOUPS } from './adam-plus-soups.js?v=3';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=12';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
