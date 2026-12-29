@@ -219,11 +219,11 @@ document.querySelectorAll('[data-apple-msg]').forEach(function (b) {
   const C = window.Capacitor;
   const ios = !!(C && typeof C.getPlatform === 'function' && C.getPlatform() === 'ios');
   if (!ios) return;
-  const w = document.querySelector('#welcome-c .wc-social'); if (w) w.style.display = 'none';
+  const w = document.querySelector('#welcome-c .wc-social'); if (w) w.style.setProperty('display', 'none', 'important');
   ['login-google-btn', 'signup-google-btn'].forEach(function (id) {
     const b = document.getElementById(id);
     if (!b || !b.parentElement) return;
-    (b.closest('.obc-auth') || b.parentElement).querySelectorAll('.google-btn, .google-hint, .or-sep').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
+    (b.closest('.obc-auth') || b.parentElement).querySelectorAll('.google-btn, .google-hint, .or-sep').forEach(function (el) { el.hidden = true; el.style.setProperty('display', 'none', 'important'); });
   });
 })();
 /* زر الرجوع في هاتف أندرويد داخل التطبيق: يغلق النافذة المفتوحة أولًا، ومن شاشة
@@ -240,7 +240,7 @@ document.querySelectorAll('[data-apple-msg]').forEach(function (b) {
     return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden';
   }
   App.addListener('backButton', function () {
-    const closers = document.querySelectorAll('#ap-qc-x, #ap-close, [aria-label="close"], [aria-label="Close"], [aria-label="إغلاق"]');
+    const closers = document.querySelectorAll('#ap-qc-x, #ap-close, .adam-rem-ok, .st-back, .cch-back, .wd-actions .secondary, [aria-modal="true"] .nav-back, [aria-label="close"], [aria-label="Close"], [aria-label="إغلاق"]');
     for (let i = closers.length - 1; i >= 0; i--) {
       if (shown(closers[i])) { closers[i].click(); return; }
     }

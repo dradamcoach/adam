@@ -1082,7 +1082,7 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 #welcome-c .wc-door { margin: 0 0 14px; flex: none; } #welcome-c .wc-door b { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
 
 /* زرار Apple مقفول لحد ما حساب المطوّر يتفعّل. امسح السطر ده علشان يرجع. */
-.wc-apple, .apple-btn, #wc-apple-msg { display: none !important; }
+#welcome-c .wc-apple, #welcome-c .apple-btn, .obc-auth .wc-apple, .obc-auth .apple-btn, .wc-apple, .apple-btn, #wc-apple-msg { display: none !important; }
 
 /* متابعة الدورة */
 .cyc { display: flex; flex-direction: column; gap: 12px; padding-bottom: 24px; }
@@ -1145,3 +1145,5 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .prov-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .prov-grid > *, .prov-grid > * * { min-width: 0; max-width: 100%; }
 @media (max-width: 340px) { .prov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* المخفي يفضل مخفي حتى لو قاعدة الزرار بتقول flex */
+.obc-auth [hidden], #welcome-c [hidden] { display: none !important; }
