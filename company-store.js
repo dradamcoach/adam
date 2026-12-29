@@ -752,10 +752,41 @@ function landingMode(hasCompany, hasClient, hasProvider) {
   return 'min';
 }
 
+function hideOtherScreens(keepId) {
+  if (typeof window.ADAM_HIDE_SCREENS === 'function') {
+    window.ADAM_HIDE_SCREENS(keepId);
+    return;
+  }
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!keepId || s.id !== keepId) s.classList.add('hidden');
+  });
+}
+
+function currentScreenId() {
+  if (typeof window.ADAM_VISIBLE_SCREEN === 'function') return window.ADAM_VISIBLE_SCREEN() || '';
+  let found = '';
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!s.classList.contains('hidden')) found = s.id;
+  });
+  return found;
+}
+
+function restoreScreen(id) {
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (typeof window.showScreen === 'function') window.showScreen(el);
+  else el.classList.remove('hidden');
+}
+
+let storeReturnScreenId = '';
+
 function open() {
   if (root) return;
   const at = document.getElementById('account-type-screen');
   if (at) at.remove();
+  storeReturnScreenId = currentScreenId();
+  if (storeReturnScreenId === 'company-store-screen') storeReturnScreenId = '';
   root = document.createElement('div');
   root.id = 'company-store-screen';
   root.className = 'at-screen';
@@ -763,17 +794,23 @@ function open() {
   root.addEventListener('change', onChange);
   document.body.appendChild(root);
   document.documentElement.classList.add('at-open');
+  hideOtherScreens('company-store-screen');
   render();
 }
 
 /* الزرار العائم اتشال خلاص: التبديل بقى من حبّة الأدوار فوق.
    الدالة دي بتقفل اللوحة وترجّع المستخدم لتطبيقه. */
-function minimize() {
+function minimize(opts) {
+  const restore = !(opts && opts.restore === false);
+  const back = storeReturnScreenId;
+  storeReturnScreenId = '';
   if (root) { root.remove(); root = null; }
   document.documentElement.classList.remove('at-open');
+  if (restore) restoreScreen(back || 'company-home-screen');
 }
 
 function closeAll() {
+  storeReturnScreenId = '';
   if (root) { root.remove(); root = null; }
   document.documentElement.classList.remove('at-open');
 }

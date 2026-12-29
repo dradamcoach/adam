@@ -14,6 +14,7 @@ import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/10
 import { SPECIALTIES, specialtyIconSvg } from './providers.js';
 
 const SEEN_KEY = 'adam-acct-type';
+let accountTypeReturnScreenId = '';
 // التخصصات التي تحتاج ترخيصًا مهنيًا: رقم الترخيص مطلوب فيها
 const LICENSED = ['doctor', 'ortho', 'radiology', 'sports_medicine', 'physio', 'pharmacist', 'psychologist'];
 // منصات المتاجر الشائعة (أسماء علامات، تبقى كما هي)
@@ -359,9 +360,14 @@ function adamOpenSignup() {
 
 function close() {
   if (!root) return;
+  const back = accountTypeReturnScreenId;
+  accountTypeReturnScreenId = '';
   root.remove();
   root = null;
   document.documentElement.classList.remove('at-open');
+  const el = back ? document.getElementById(back) : document.getElementById('welcome-screen');
+  if (el && typeof window.showScreen === 'function') window.showScreen(el);
+  else if (el) el.classList.remove('hidden');
 }
 
 function clickIfExists(ids) {
@@ -505,14 +511,36 @@ function onClick(e) {
   }
 }
 
+function hideOtherScreens(keepId) {
+  if (typeof window.ADAM_HIDE_SCREENS === 'function') {
+    window.ADAM_HIDE_SCREENS(keepId);
+    return;
+  }
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!keepId || s.id !== keepId) s.classList.add('hidden');
+  });
+}
+
+function currentScreenId() {
+  if (typeof window.ADAM_VISIBLE_SCREEN === 'function') return window.ADAM_VISIBLE_SCREEN() || '';
+  let found = '';
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!s.classList.contains('hidden')) found = s.id;
+  });
+  return found;
+}
+
 function open() {
   if (root) return;
+  accountTypeReturnScreenId = currentScreenId();
+  if (accountTypeReturnScreenId === 'account-type-screen') accountTypeReturnScreenId = '';
   root = document.createElement('div');
   root.id = 'account-type-screen';
   root.className = 'at-screen';
   root.addEventListener('click', onClick);
   document.body.appendChild(root);
   document.documentElement.classList.add('at-open');
+  hideOtherScreens('account-type-screen');
   render();
 }
 

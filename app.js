@@ -9,7 +9,7 @@ import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-progr
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=3';
 import { intakeBits } from './client-intake.js?v=5';
-import { companyCategoryName, safeHttps } from './company-store.js?v=10';
+import { companyCategoryName, safeHttps } from './company-store.js?v=11';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -108,7 +108,7 @@ import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage,
 import { bindSubscriptions, runSubscriptions1, runSubscriptions2, runSubscriptions3, loadSubscriptionScreen, openProviderSubscriptionBtn, refreshProviderSubBanner, currentAccessLockReason, showAccessLocked, newPlanDurationSelect, adminLeadsBadge, paintAdminBadge, refreshPendingSpecsBadge, loadAdminPanel, sendWelcomeMail, newProviderPlanSpecialty, fillProviderPlanSpecialtySelect, newProviderPlanDurationSelect } from './features/subscriptions.js?v=2';
 import { bindMedicalTeam, runMedicalTeam1, runMedicalTeam2, runMedicalTeam3, runMedicalTeam4, runMedicalTeam5, runMedicalTeam6, runMedicalTeam7, runMedicalTeam8, loadMedLibrary, touchProviderActivity, nameParts, providerShortName, providerInitials, providerTint, providerAvatar, renderTeamPicker, openProviderSheet, refreshHotspots, loadInjuryHistory, injuryMapSex, injuryMapHideLegacy, injuryMapSkeleton, injuryHistoryBlockRender, injuryMapAttach, openInjuryFromSquad, fetchClientInjuryReports, refreshInjuryBadge, loadCoachInjuryReports, sessionTypesForSpecialty, sessionTypeName, bookingStatusName, fetchClientBookings, loadProviderBookings, showCalcTab, fillCalcSelects, calcResultLine } from './features/medical-team.js?v=1';
 import { bindCalculators, runCalculators1, runCalculators2, runCalculators3, runCalculators4, runCalculators5, progressForClientLabel, showProgressTab, ibDateInput, paintIbDate, setIbDate, ibFile, ibFileLabel, ibList, ibSummary, ciMessage, ciList, apptDateInput, apptTimeInput, apptNoteInput, apptMessage, showWorkoutDone, renderSessionsPanel, fillCheckinSelects, ibScanCache, ibIsInlineImage, ibWriteScan, ibLoadScan, ibEntryLine, renderAppointment } from './features/calculators.js?v=2';
-import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=1';
+import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=2';
 import { bindExerciseSheets, runExerciseSheets1, runExerciseSheets2, runExerciseSheets3, runExerciseSheets4, renderTipCard, loadTipsAdmin, renderRemindBox, refreshPushSilently, sendPush, saveClientLang, LIB_GROUP_ORDER, SUBCATS, subName, normAr, libQueryTokens, libMediaUrl, exMediaUpgrade, prepLibEntry, expandIndexRow, rehabLibEntries, baseLibrary, ensureExerciseDetails, buildLibExercise, quickAddLibExercise, clientCautionKeys, libLevelText, openExerciseSheet, closeAnatomyViewer, openAnatomyViewer, templateValues, trKey, tr, modalityValueText, exerciseText, ADV_MODE_DOMAIN, ADV_QUICK, ADV_PANEL, advisorAllowed, advEl, advisorCall, advisorCheckAccess, advisorConditionKeys, advisorEntryAllowed, advisorPayload } from './features/exercise-sheets.js?v=2';
 import { bindHealthConnect, runHealthConnect1, runHealthConnect2, runHealthConnect3, advisorRender, advisorBuildExercise, scriptCall, loadProgressPhotos, heatCheck, pwFill, pwRead, providerWorkEl, WEAR_KEEP, renderWearables, stravaRefresh, engIsSelf, engDate, engShift, engWeekIdx, engBits, engHash, engDaysWord, engDaysBetween, engDayFromSource } from './features/health-connect.js?v=1';
 import { bindSocial, runSocial1, runSocial2, engCompute, engNudgeText, engLegendItems, engLevelBlock, renderEngRecap, engSheet, openEngSheet, engWeekdayName, renderEngSheet, engToast, engCelebrate, engConfetti, SOC_CHEERS, SOC_MAX_FRIENDS, socStories, socMyStories, socCheersIn, socCheersOut, socSeenStories, socMe, socPair, socShortName, socOther, socOtherName, socActive, socActiveEmails, socSeenLoad, socMakeCode, socSyncPub, socLoadStories, socLoadCheers, socMenu, socConfirmRemove, socAskReport, socCheer, socStoryOwners, socAvatar, socSheet, openSocSheet, socMiniRings, renderSocRank, renderSocAdd, openStoryComposer, provSocLoad, openStoryViewer } from './features/social.js?v=1';
@@ -1103,6 +1103,24 @@ function ensureRoleLogout(screenEl, id) {
   screenEl.appendChild(box);
 }
 
+/* شاشة واحدة ظاهرة في المرة: كل عنصر idّيه بينتهي بـ -screen بيتخفي،
+   بما فيها لوحة الشركة وشاشة اختيار نوع الحساب اللي بيتبنوا بالجافاسكريبت. */
+function hideAllAppScreens(exceptId) {
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!exceptId || s.id !== exceptId) s.classList.add('hidden');
+  });
+}
+window.ADAM_HIDE_SCREENS = hideAllAppScreens;
+
+function visibleAppScreenId() {
+  let found = '';
+  document.querySelectorAll('[id$="-screen"]').forEach(function (s) {
+    if (!s.classList.contains('hidden')) found = s.id;
+  });
+  return found;
+}
+window.ADAM_VISIBLE_SCREEN = visibleAppScreenId;
+
 function showScreen(screen) {
   /* حارس الصلاحية لازم يكون قبل أي إظهار/إخفاء: لوحة التحكم للأدمن بس. */
   if (screen && screen.id === 'admin-panel-screen' && !isFullAdminAccount() && !isOwnerEmailNow()) screen = document.getElementById('client-screen');
@@ -1110,13 +1128,26 @@ function showScreen(screen) {
   const shownId = (screen && screen.id) || '';
   if (shownId && lastShownScreenId && shownId !== lastShownScreenId) closeAdamPlusPanel();
   if (shownId && shownId !== lastShownScreenId && typeof window.ADAM_ANALYSIS?.close === 'function') window.ADAM_ANALYSIS.close({ soft: true });
+  /* لوحة الشركة طبقة فوق التطبيق: أي انتقال لشاشة تانية بيقفلها،
+     ما عدا شاشة بيت الشركة اللي اللوحة بتتفتح فوقها لصاحب المتجر لوحده. */
+  if (window.ADAM_COMPANY && typeof window.ADAM_COMPANY.isOpen === 'function' && window.ADAM_COMPANY.isOpen()
+      && shownId !== 'company-home-screen' && shownId !== 'company-store-screen') {
+    try { window.ADAM_COMPANY.close({ restore: false }); } catch (e) { /* اللوحة مش محمّلة */ }
+  }
   if (shownId) lastShownScreenId = shownId;
-  [welcomeScreen, trialEndedScreen, loginScreen, signupScreen, onboardingScreen, teamScreen, injuryScreen, teamViewScreen, medLibraryScreen, bookingsScreen, clientsScreen, clearanceScreen, adherenceScreen, classesScreen, classDetailScreen, providersScreen, providerHomeScreen, coachScreen, libraryScreen, mylibScreen, foodScreen, supplementsScreen, clientScreen, clientProfileScreen, subscriptionScreen, providerSubscriptionScreen, adminPanelScreen, chatScreen, chatInboxScreen, calculatorsScreen, progressScreen,
-   // بالـ id مش بمتغيّر — showScreen بتشتغل قبل ما تعريفاتهم توصل
-   document.getElementById('verify-screen'), document.getElementById('load-error-screen'), document.getElementById('client-account-screen'), document.getElementById('account-paused-screen'), document.getElementById('build-screen'), document.getElementById('notif-screen'), document.getElementById('complaints-screen'),
-   document.getElementById('squads-screen'), document.getElementById('squad-screen'), document.getElementById('plan-screen'), document.getElementById('hub-screen'), document.getElementById('company-home-screen')].forEach(function (s) {
-    if (s) s.classList.add('hidden');
-  });
+  hideAllAppScreens();
+  /* صاحب المتجر لوحده: التوجيه بيطلب company-home-screen واللوحة فوقه.
+     نخلي اللوحة هي الشاشة الظاهرة الوحيدة. */
+  if (window.ADAM_COMPANY && typeof window.ADAM_COMPANY.isOpen === 'function' && window.ADAM_COMPANY.isOpen()
+      && shownId === 'company-home-screen') {
+    const store = document.getElementById('company-store-screen');
+    if (store) {
+      store.classList.remove('hidden');
+      lastShownScreenId = 'company-store-screen';
+      try { if (window.ADAM_LAYOUT_GUARD && window.ADAM_LAYOUT_GUARD.apply) window.ADAM_LAYOUT_GUARD.apply(); } catch (e) { /* اختياري */ }
+      return;
+    }
+  }
   screen.classList.remove('hidden');
   /* صف خروج للمدرب (شاشة عملائي) وللإدارة (لوحة التحكم) — كل واحد في شاشته */
   if (screen && screen.id === 'admin-panel-screen') ensureRoleLogout(screen, 'admin-logout');
@@ -1166,6 +1197,7 @@ function showScreen(screen) {
   navRecord(screen, navMode);
   window.scrollTo(0, 0);
 }
+window.showScreen = showScreen;
 
 /* features/auth-account.js */
 runAuthAccount1();
