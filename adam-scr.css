@@ -1009,3 +1009,21 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .g-back-mask.g-back-mask:not(#_g1):not(#_g2) { border-radius: 999px !important; }
 /* زر داخل بطاقة (مش زر مستقل): نفس الزجاج */
 .home-card-cta, .am-tile-row .am-go { background: linear-gradient(180deg, rgba(236,255,150,.96), rgba(217,254,78,.84) 48%, rgba(182,222,36,.82)) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.85), 0 6px 18px rgba(217,254,78,.22) !important; }
+
+/* إضافات التسجيل (ملاحظات المراجعة) */
+.pw-eye { align-self: flex-end; margin: -4px 4px 0; padding: 6px 14px; font-size: 12px; font-weight: 700; border-radius: 999px; border: 1px solid #202527; background: #0f1213; color: #f2f4f4; cursor: pointer; }
+#onboarding-screen.obc .ob-measures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#onboarding-screen.obc .ob-injury-area, #onboarding-screen.obc .ob-fitness { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+#onboarding-screen.obc :is(.ob-injury-area, .ob-fitness) .obc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#onboarding-screen.obc .onb-cap { display: block; font-size: 11px; color: #8b9496; line-height: 1.4; padding: 0 4px 4px; }
+#onboarding-screen.obc #ob-training-days-rows.obc-chips-list .choice-row { min-height: 50px !important; height: 50px; min-width: 70px !important; border-radius: 16px; }
+#onboarding-screen.obc #ob-training-days-rows .choice-label { font-size: 15px; }
+.ob-time-text { display: block; font-size: 12px; color: #d9fe4e; margin-top: 4px; text-align: start; }
+#onboarding-screen.obc .ob-same-time { align-self: flex-start; margin-bottom: 8px; }
+#onboarding-screen.obc .obc-later { order: 3; flex: 1 0 100%; background: none; border: 0; color: #8b9496; font: inherit; font-size: 13px; font-weight: 700; padding: 8px; text-decoration: underline; cursor: pointer; }
+#onboarding-screen.obc .obc-foot { flex-wrap: wrap; }
+.ob-finish { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(217,254,78,.35); background: #0f1213; }
+.ob-finish p { flex: 1 0 100%; margin: 0; font-size: 13.5px; font-weight: 700; color: #f2f4f4; }
+.ob-finish button { min-height: 38px; margin: 0; width: auto; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; padding: 0 16px; cursor: pointer; }
+.ob-finish-go { background: #d9fe4e; color: #06080a; border: 0; }
+.ob-finish-no { background: #0f1213; color: #f2f4f4; border: 1px solid #202527; }

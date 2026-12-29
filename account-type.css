@@ -785,3 +785,7 @@ html[dir="ltr"] .at-nav { flex-direction: row; }
 .at-screen .at-gender { display: flex; gap: 8px; margin: 10px 0 0; }
 .at-screen .at-gender .at-chip { margin: 0; }
 .at-screen .at-gender .at-chip.on { background: #d9fe4e; border-color: #d9fe4e; color: #06080a; }
+
+/* زر «متابعة» ثابت أسفل الشاشة (ملاحظة المراجعة 9) + شرح تحت كل نوع شركة (13) */
+.at-foot { position: sticky; bottom: 0; z-index: 3; background: linear-gradient(rgba(6,8,10,0), #06080a 14px); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.at-cap { display: block; font-size: 11.5px; line-height: 1.45; color: #8b9496; }

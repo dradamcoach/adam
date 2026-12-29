@@ -287,6 +287,8 @@ async function profileSummary(data) {
 export function applyOnboardingMode() {
   const back = document.getElementById('ob-back-btn');
   const next = document.getElementById('ob-next-btn');
+  const screen = document.getElementById('onboarding-screen');
+  if (screen) screen.dataset.edit = getOnboardingEditMode() ? '1' : '';
   if (back) back.classList.toggle('hidden', !getOnboardingEditMode());
   if (next) next.textContent = getOnboardingEditMode() ? t('save_profile_btn') : t('next_btn');
   obRenderStep();

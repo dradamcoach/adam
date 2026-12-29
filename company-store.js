@@ -17,7 +17,7 @@
  * في قواعد Firestore (المسودة: company-dashboard-plan.md). قبل نشرها تظهر رسالة «لم تُفعَّل بعد».
  * التصميم يعيد استخدام تنسيق شاشة اختيار نوع الحساب (account-type.css).
  */
-import { mountDocs } from './features/doc-upload.js?v=1';
+import { mountDocs } from './features/doc-upload.js?v=2';
 import { loadClub, clubStats, salesHtml, mountClub } from './features/company-club.js?v=2';
 import { getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';

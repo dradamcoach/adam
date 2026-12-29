@@ -10,7 +10,7 @@ import { NUTRITION_PROGRAMS as BASE_NUTRITION_PROGRAMS } from './nutrition-progr
 import { MODALITIES as BASE_MODALITIES, MODALITY_PROTOCOLS as BASE_MODALITY_PROTOCOLS } from './modalities-library.js';
 import { HEALTH_CONDITIONS, CONDITION_ORDER, PREGNANCY, POSTPARTUM, CYCLE_PHASES, CYCLE_ORDER, CYCLE_RED_FLAGS } from './health-conditions.js?v=4';
 import { intakeBits } from './client-intake.js?v=7';
-import { companyCategoryName, safeHttps } from './company-store.js?v=24';
+import { companyCategoryName, safeHttps } from './company-store.js?v=25';
 import { SUPPLEMENT_LIBRARY as BASE_SUPPLEMENT_LIBRARY, SUPPLEMENT_CATEGORIES, EVIDENCE_GRADES } from './supplement-library.js';
 import { SPORTS, SPORT_GROUPS, SPORT_METRICS, METRIC_FIELDS, SPORT_TEMPLATES as BASE_SPORT_TEMPLATES } from './sports.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg, MED_CATEGORIES, MED_REVIEW, DEFAULT_RED_FLAGS, SESSION_TYPES, BOOKING_STATUS, specialtyClears } from './providers.js';
@@ -84,13 +84,14 @@ import { initLanding, renderHeroBand, renderHeroSlide, setOrbitToProviders, rend
 import { initSlots, slotWhenText, mapLinkEl, fetchOpenSlotsFor, myBookedSessionsEl, openSlotsEl } from './features/slots.js?v=2';
 import { initAdherence, filterMyClients, adhRows, renderAdherence } from './features/adherence.js?v=9';
 import { initProgressSummary, pgFmtKg, renderProgressSummary } from './features/progress-summary.js?v=4';
-import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=5';
+import { initAdminInbox, loadStoriesAdmin, loadLeadsAdmin, loadProviderApplicationsAdmin } from './features/admin-inbox.js?v=6';
 import { initShareCard, engShare } from './features/share-card.js?v=7';
 import { initBuilderView } from './features/builder-view.js?v=2';
 import { initClientFile, openClientFile, fillClientFile, leaveClientFile } from './features/client-file.js?v=3';
 import { initProServices, servicesEl } from './features/pro-services.js?v=1';
 import { initRewardsAdmin, loadRewardsAdmin, approveRedemption } from './features/rewards-admin.js?v=6';
-import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=5';
+import { stateText } from './features/state-screens.js?v=2';
+import { bindProfile, runProfile1, runProfile2, runProfile3, runProfile4, cpName, cpWeight, cpHeight, cpSport, cpActivity, cpGoal, cpDobDay, cpDobMonth, cpDobYear, cpTrainingDays, cpSleepQuality, cpSleepTime, cpWakeTime, cpMealsPerDay, cpFirstMealTime, cpLastMealTime, cpMessage, cpPickedImage, fillClientProfileSelects, applyOnboardingMode, obBackBtn, cpAiOn, providerSpecialties, specialtiesHaveFlag, providerPendingSpecialties, approvedScopes, libraryLabel, libraryOpenFor, libraryOpen, guardLibrary, applyLibraryLock, fillSpecialtyCheckboxes, readSpecialtyCheckboxes, setSpecialtyLabel, specialtyListName, renderSpecialtyChips } from './features/profile.js?v=6';
 import { bindNav, runNav, navRecord, navCanGoBack, navBack, hideBootSplash, showRouteLoading, hideRouteLoading, closeAdamPlusPanel, problemText, companyHomeScreen, LOGOUT_ON_SCREENS, closeSessionOverlays } from './features/nav.js?v=1';
 import { inbodyChart } from './features/dc-progress.js?v=1';
 import { classCount } from './features/private-data.js?v=2';
@@ -123,11 +124,11 @@ import { bindChat, runChat1, runChat2, chatMessagesList, chatInput, chatMessage,
 import { bindSubscriptions, runSubscriptions1, runSubscriptions2, runSubscriptions3, loadSubscriptionScreen, openProviderSubscriptionBtn, refreshProviderSubBanner, currentAccessLockReason, showAccessLocked, newPlanDurationSelect, adminLeadsBadge, paintAdminBadge, refreshPendingSpecsBadge, loadAdminPanel, sendWelcomeMail, newProviderPlanSpecialty, fillProviderPlanSpecialtySelect, newProviderPlanDurationSelect, loadProviderSubscriptionScreen } from './features/subscriptions.js?v=19';
 import { bindMedicalTeam, runMedicalTeam1, runMedicalTeam2, runMedicalTeam3, runMedicalTeam4, runMedicalTeam5, runMedicalTeam6, runMedicalTeam7, runMedicalTeam8, loadMedLibrary, touchProviderActivity, nameParts, providerShortName, providerInitials, providerTint, providerAvatar, renderTeamPicker, openProviderSheet, refreshHotspots, loadInjuryHistory, injuryMapSex, injuryMapHideLegacy, injuryMapSkeleton, injuryHistoryBlockRender, injuryMapAttach, openInjuryFromSquad, fetchClientInjuryReports, refreshInjuryBadge, loadCoachInjuryReports, sessionTypesForSpecialty, sessionTypeName, bookingStatusName, fetchClientBookings, loadProviderBookings, showCalcTab, fillCalcSelects, calcResultLine } from './features/medical-team.js?v=8';
 import { bindCalculators, runCalculators1, runCalculators2, runCalculators3, runCalculators4, runCalculators5, progressForClientLabel, showProgressTab, ibDateInput, paintIbDate, setIbDate, ibFile, ibFileLabel, ibList, ibSummary, ciMessage, ciList, apptDateInput, apptTimeInput, apptNoteInput, apptMessage, showWorkoutDone, renderSessionsPanel, fillCheckinSelects, ibScanCache, ibIsInlineImage, ibWriteScan, ibLoadScan, ibEntryLine, renderAppointment } from './features/calculators.js?v=4';
-import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=24';
+import { bindStoreNotify, runStoreNotify1, runStoreNotify2, runStoreNotify3, fillStoreCategoryFilter, fillStorePayMethodSelect, showClientStore, fillProductCategorySelect, loadStoreProductsAdmin, loadStoreOrdersAdmin, verifyPending, needsEmailVerify, verifySoftStart, renderVerifyBanner, verifyContinueUrl, paintVerifyText, paintVerifyCooldown, showVerifyScreen, NOTIF_KEEP_DAYS, NOTIF_PAGE, CHAT_PAGE, notifMe, notifFill, teamEmailsOf, notify, notifyProgramChange, notifyChat, notifyNewTeamMembers, paintNotifBell, renderNotifList, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushIsOnHere, pushConfigured, renderPushBox, getPushToken, savePushToken } from './features/store-notify.js?v=25';
 import { bindExerciseSheets, runExerciseSheets1, runExerciseSheets2, runExerciseSheets3, runExerciseSheets4, renderTipCard, loadTipsAdmin, renderRemindBox, refreshPushSilently, sendPush, saveClientLang, LIB_GROUP_ORDER, SUBCATS, subName, normAr, libQueryTokens, libMediaUrl, exMediaUpgrade, prepLibEntry, expandIndexRow, rehabLibEntries, baseLibrary, ensureExerciseDetails, buildLibExercise, quickAddLibExercise, clientCautionKeys, libLevelText, openExerciseSheet, closeAnatomyViewer, openAnatomyViewer, templateValues, trKey, tr, modalityValueText, exerciseText, ADV_MODE_DOMAIN, ADV_QUICK, ADV_PANEL, advisorAllowed, advEl, advisorCall, advisorCheckAccess, advisorConditionKeys, advisorEntryAllowed, advisorPayload } from './features/exercise-sheets.js?v=13';
 import { bindHealthConnect, runHealthConnect1, runHealthConnect2, runHealthConnect3, advisorRender, advisorBuildExercise, scriptCall, loadProgressPhotos, heatCheck, pwFill, pwRead, providerWorkEl, WEAR_KEEP, renderWearables, stravaRefresh, engIsSelf, engDate, engShift, engWeekIdx, engBits, engHash, engDaysWord, engDaysBetween, engDayFromSource } from './features/health-connect.js?v=3';
 import { renderFeed, renderBlocked, stripViewer, latestFriendPost } from './features/friend-posts.js?v=2';
-import { mountDocs } from './features/doc-upload.js?v=1';
+import { mountDocs } from './features/doc-upload.js?v=2';
 import { bindSocial, runSocial1, runSocial2, engCompute, engNudgeText, engLegendItems, engLevelBlock, renderEngRecap, engSheet, openEngSheet, engWeekdayName, renderEngSheet, engToast, engCelebrate, engConfetti, SOC_CHEERS, SOC_MAX_FRIENDS, socStories, socMyStories, socCheersIn, socCheersOut, socSeenStories, socMe, socPair, socShortName, socOther, socOtherName, socActive, socActiveEmails, socSeenLoad, socMakeCode, socSyncPub, socLoadStories, socLoadCheers, socMenu, socConfirmRemove, socAskReport, socCheer, socStoryOwners, socAvatar, socSheet, openSocSheet, socMiniRings, renderSocRank, renderSocAdd, openStoryComposer, provSocLoad, openStoryViewer } from './features/social.js?v=9';
 import { bindAdminExtras, runAdminExtras1, runAdminExtras2, loadSocialAdmin, CHAL_METRICS, chalLoaded, chalL, chalInit, renderChalRow, openChalSheet, chalTargetText, openPtsSheet, socInviterFromLink, IB_EXTRA_KEYS, ibExtraChips, ibAnalyzeEntry, ibAnalysisBlock, foodPrefName, foodPrefWidget, cleanFoodPrefs, foodPrefDecorate, renderNutFoodPrefs, physioHasContent, physioCanEdit, physioCanView, phToday, phDateText, phRomDef, phRomName, phSideText, phProtoName, phEl, phSelect, phSideSelect, phPainOptions, phDelBtn, phEnsureDatalists } from './features/admin-extras.js?v=11';
 import { bindSeasonPlan, runSeasonPlan1, runSeasonPlan2, runSeasonPlan3, runSeasonPlan4, runSeasonPlan5, runSeasonPlan6, physioShow, renderPhProgress, renderPhSessions, physioPersist, physioHomeCard, showClientPhysio, pwValidCoords, pwParseMap, pwMapStatus, pwMapPaint, providerCoords, providerMapHref, providerDistanceKm, kmText, providerMapRow, planLoadTemplates, pv, planDef, planCompName, planPeriodType, planWeekTypeInfo, planLoadLevel, planAlignStart, planItemName, planItemMedia, planBasisText, planItemLine, planSessionItems, planDocId, planFetch, planEl, planInput, planSelect, planChips, planSelectFree, planLoadSlider, paintPlanSaveBar, renderPlan, planSheetOpen, planSheetClose, openPlanDay, PLAN_GROUP_LETTERS, planGroupLabel, planGroupSummary, planGroupsEditor, PLAN_KIND_LIB, PLAN_KIND_PRESETS, planAddBlank, planSessionToDay, renderClientPlanCard } from './features/season-plan.js?v=5';
@@ -940,6 +941,59 @@ async function openProfileEditor() {
   prefillOnboarding(data);
   applyOnboardingMode();
   obResetSteps();
+}
+
+/* «أكملها لاحقًا»: نحفظ الأساسيات ونرجع له بتذكير على الرئيسية */
+document.getElementById('ob-later').addEventListener('click', async function () {
+  const name = obName.value.trim(), gender = obGender.value;
+  const dob = { day: Number(obDobDay.value), month: Number(obDobMonth.value), year: Number(obDobYear.value) };
+  const age = dob.day && dob.month && dob.year ? calcAge(dob.day, dob.month, dob.year) : 0;
+  const weight = Number(obWeight.value), height = Number(obHeight.value);
+  if (!name || !gender || !age || !weight || !height) { onboardingMessage.textContent = t('ob_step_need_basic'); obGoStep(!name || !gender || !age ? 1 : 2); return; }
+  if (age < 13) { onboardingMessage.textContent = t('ob_under_13'); obGoStep(1); return; }
+  if (age < 18 && !(document.getElementById('ob-guardian') || {}).checked) { onboardingMessage.textContent = t('ob_need_guardian'); obGuardianToggle(); obGoStep(1); return; }
+  const phone = validatePhone(obPhoneCode.value, obPhone.value, true);
+  if (!phone.ok) { onboardingMessage.textContent = phoneErrorText(obPhoneCode.value, phone.error); obGoStep(1); obPhone.focus(); return; }
+  const terms = window.__adamConsent && window.__adamConsent.get();
+  const payload = Object.assign({
+    name: name, gender: gender, dob: dob, age: age, weight: weight, height: height,
+    phone: obPhoneCode.value + ' ' + phone.digits, guardianConsent: age < 18,
+    onboarded: true, onboardingPartial: true
+  }, window.__adamObExtra ? window.__adamObExtra() : {}, obPickedImage ? { photo: obPickedImage } : {}, terms ? { termsConsentAt: terms.at, termsVersion: terms.v } : {});
+  if (onboardingIsNewSignup) payload.trialStartedAt = new Date().toISOString().slice(0, 10);
+  onboardingMessage.textContent = t('saving');
+  try {
+    await setDoc(doc(db, 'clients', onboardingEmail), payload, { merge: true });
+    onboardingMessage.textContent = '';
+    showScreen(clientScreen);
+    loadClient(onboardingEmail);
+  } catch (error) {
+    onboardingMessage.textContent = problemText(error);
+  }
+});
+
+function renderFinishBanner(data, email) {
+  const old = document.getElementById('ob-finish-banner');
+  if (old) old.remove();
+  const day = new Date().toISOString().slice(0, 10);
+  if (!data || !data.onboardingPartial || localStorage.getItem('adam-ob-snooze') === day) return;
+  const box = document.createElement('div');
+  box.id = 'ob-finish-banner';
+  box.className = 'ob-finish';
+  const text = document.createElement('p');
+  text.textContent = stateText('أكمل بياناتك ليبني فريقك برنامجك: باقي دقيقتان.', 'أكملي بياناتك ليبني فريقك برنامجك: باقي دقيقتان.', 'Finish your details so your team can build your programme: two minutes left.');
+  const go = document.createElement('button');
+  go.type = 'button';
+  go.className = 'ob-finish-go';
+  go.textContent = stateText('أكمل الآن', 'أكملي الآن', 'Finish now');
+  go.addEventListener('click', function () { openProfileEditor(); });
+  const no = document.createElement('button');
+  no.type = 'button';
+  no.className = 'ob-finish-no';
+  no.textContent = stateText('ليس اليوم', 'ليس اليوم', 'Not today');
+  no.addEventListener('click', function () { localStorage.setItem('adam-ob-snooze', day); box.remove(); });
+  box.append(text, go, no);
+  clientScreen.prepend(box);
 }
 if (obBackBtn) obBackBtn.addEventListener('click', function () {
   onboardingEditMode = false;
@@ -3983,6 +4037,7 @@ async function loadClient(email) {
     clientName = (meData && meData.name) ? meData.name : '';
     // بيانات العميل الأساسية — الرئيسية والمساعد الذكي بيقروا منها
     clientRecord = meData;
+    if (!previewMode) renderFinishBanner(clientRecord, email);
     brandCall('apply', previewMode ? currentProviderEmail : ((clientRecord && clientRecord.coachEmail) || COACH_EMAIL).toLowerCase());
     /* لغة العميل بتتحفظ عشان فريق الذكاء الاصطناعي يكتبله بلغته */
     if (!previewMode && clientRecord && clientRecord.lang !== lang) saveClientLang(email);
@@ -6258,6 +6313,7 @@ function obResetSteps() { obStep = 1; obRenderStep(); }
 runIntake6();
 
 function prefillOnboarding(data) {
+  if (window.__adamObPrefill) window.__adamObPrefill(data);
   renderBodyTypes();
   // نرسم الخلفية وشريط التقدّم من أول لحظة، مش بعد أول كتابة
   obBgStage = -1;
@@ -6523,6 +6579,7 @@ document.getElementById('ob-next-btn').addEventListener('click', async function 
       ...(function () { const c = window.__adamConsent && window.__adamConsent.get(); return c ? { termsConsentAt: c.at, termsVersion: c.v } : {}; })(),
       photo: obPickedImage
     };
+    Object.assign(clientPayload, window.__adamObExtra ? window.__adamObExtra() : {}, { onboardingPartial: false });
     [['ob-level', 'fitnessLevel'], ['ob-place', 'trainingPlace'], ['ob-contact', 'contactPref']].forEach(function (row) {
       const v = (document.getElementById(row[0]) || {}).value;
       if (v) clientPayload[row[1]] = v;

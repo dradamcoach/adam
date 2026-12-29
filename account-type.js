@@ -91,7 +91,7 @@ const TX = {
     spec_s2: 'متخصص: اختر تخصصًا أو أكثر.',
     spec_s2f: 'متخصصة: اختاري تخصصًا أو أكثر.',
     g_m: 'متخصص', g_f: 'متخصصة', spf_coach: 'مدربة', spf_doctor: 'طبيبة',
-    comp_h2: 'نوع شركتك', comp_s2: 'لكل نوع حقوله ولوحته.',
+    comp_h2: 'نوع شركتك', comp_s2: 'لكل نوع حقوله ولوحته.', cap_gym: 'فروع وكلاسات وأعضاء', cap_club: 'فرق وملاعب وأعضاء', cap_store: 'منتجات وطلبات ومبيعات',
     train_h: 'تخصص التدريب', more: 'المزيد',
     sp_coach: 'مدرب', sp_rehab: 'تأهيل', sp_nutritionist: 'تغذية', sp_doctor: 'طبيب', sp_psychologist: 'نفسي',
     f_place_gym: 'اسم الجيم', f_place_club: 'اسم النادي', f_place_store: 'اسم المتجر', cont: 'متابعة',
@@ -174,7 +174,7 @@ const TX = {
     spec_s2: 'Specialist: pick one or more.',
     spec_s2f: 'Specialist: pick one or more.',
     g_m: 'Male', g_f: 'Female', spf_coach: 'Coach', spf_doctor: 'Doctor',
-    comp_h2: 'Your company type', comp_s2: 'Each type has its own fields and panel.',
+    comp_h2: 'Your company type', cap_gym: 'Branches, classes, members', cap_club: 'Teams, courts, members', cap_store: 'Products, orders, sales', comp_s2: 'Each type has its own fields and panel.',
     train_h: 'Training specialty', more: 'More',
     sp_coach: 'Coach', sp_rehab: 'Rehab', sp_nutritionist: 'Nutrition', sp_doctor: 'Doctor', sp_psychologist: 'Mind',
     f_place_gym: 'Gym name', f_place_club: 'Club name', f_place_store: 'Store name', cont: 'Continue',
@@ -335,7 +335,7 @@ function body() {
     return '<h1 class="at-h1" id="at-title">' + esc(T('comp_h2')) + '</h1><p class="at-sub">' + esc(T('comp_s2')) + '</p>' +
       '<div class="at-choices at-photos">' +
       ['gym', 'club', 'store'].map(function (k) {
-        return tile('comp', k, T('comp_' + k), svg(ICONS[k]), st.comp === k);
+        return tile('comp', k, T('comp_' + k), svg(ICONS[k]), st.comp === k).replace(/<\/button>$/, '<small class="at-cap">' + esc(T('cap_' + k)) + '</small></button>');
       }).join('') + '</div>';
   }
   if (st.step === 'form') {

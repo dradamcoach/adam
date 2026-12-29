@@ -8,13 +8,13 @@ import { doc, collection, getDocs, setDoc, updateDoc, getDoc } from 'https://www
 
 const TX = {
   ar: {
-    title: 'المستندات', hint: 'صورة أو PDF. لا يراها إلا أنت وإدارة ADAM.', certificate: 'ارفع الشهادة', register: 'السجل أو الترخيص', photo: 'صورة شخصية',
+    title: 'المستندات', hint: 'صورة أو PDF، تُحفظ بأمان ولا يراها إلا أنت وإدارة ADAM. حالة المراجعة تظهر هنا، ونرد خلال يومي عمل.', certificate: 'ارفع الشهادة', register: 'السجل أو الترخيص', photo: 'صورة شخصية',
     new: 'قيد المراجعة', approved: 'تمت المراجعة', rejected: 'مرفوض، ارفع نسخة أوضح', sending: 'جارٍ الرفع…', big: 'الملف كبير. ارفع صورة أو PDF أصغر من 700 كيلوبايت.',
     bad: 'ارفع صورة أو ملف PDF فقط.', failed: 'تعذّر الرفع. تأكد من تأكيد بريدك ومن الاتصال ثم أعد المحاولة.',
     admin_btn: 'المستندات', admin_none: 'لا توجد مستندات مرفوعة.', approve: 'اعتمد', reject: 'ارفض', view: 'افتح'
   },
   en: {
-    title: 'Documents', hint: 'Image or PDF. Only you and ADAM administration can see them.', certificate: 'Upload certificate', register: 'Registration or licence', photo: 'Personal photo',
+    title: 'Documents', hint: 'Image or PDF, stored safely; only you and ADAM admin see it. The review status shows here, and we reply within two working days.', certificate: 'Upload certificate', register: 'Registration or licence', photo: 'Personal photo',
     new: 'Under review', approved: 'Reviewed', rejected: 'Rejected, upload a clearer copy', sending: 'Uploading…', big: 'File too large. Use an image or a PDF under 700 KB.',
     bad: 'Upload an image or a PDF only.', failed: 'Upload failed. Check that your email is verified and you are online, then try again.',
     admin_btn: 'Documents', admin_none: 'No documents uploaded.', approve: 'Approve', reject: 'Reject', view: 'Open'
