@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindSquads() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, deleteField, collection, getDocs, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { specialtyName } from '../providers.js';
 import { glyph, glyphChip } from './glyphs.js?v=1';
 import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=1';
@@ -280,7 +280,7 @@ async function sqLoadMine() {
     if (!sqIsCoach()) {
       docs = (await getDocs(query(collection(db, 'squads'), where('members', 'array-contains', me)))).docs;
     } else if (isFullAdminAccount()) {
-      docs = (await getDocs(collection(db, 'squads'))).docs;
+      docs = (await getDocs(query(collection(db, 'squads'), limit(200)))).docs;
     } else {
       const parts = await Promise.all([
         getDocs(query(collection(db, 'squads'), where('coachEmail', '==', me))).catch(function () { return { docs: [] }; }),
@@ -298,7 +298,12 @@ async function sqLoadMine() {
 
 export async function sqLoadTalk(id) {
   try {
-    const snap = await getDocs(collection(db, 'squads', id, 'talk'));
+    let snap;
+    try {
+      snap = await getDocs(query(collection(db, 'squads', id, 'talk'), orderBy('createdAt', 'desc'), limit(100)));
+    } catch (e) {
+      snap = await getDocs(query(collection(db, 'squads', id, 'talk'), limit(100)));
+    }
     return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); })
       .sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); });
   } catch (error) { return []; }
@@ -306,7 +311,12 @@ export async function sqLoadTalk(id) {
 
 export async function sqLoadLogs(id) {
   try {
-    const snap = await getDocs(collection(db, 'squads', id, 'logs'));
+    let snap;
+    try {
+      snap = await getDocs(query(collection(db, 'squads', id, 'logs'), orderBy('date', 'desc'), limit(400)));
+    } catch (e) {
+      snap = await getDocs(query(collection(db, 'squads', id, 'logs'), limit(400)));
+    }
     return snap.docs.map(function (d) { return d.data(); });
   } catch (error) { return []; }
 }

@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initDirectory().
  */
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { specialtyName } from '../providers.js';
 
 let getDocsCached, setDoc, addDoc, deleteDoc, db, providerSpecialties, providerFromDoc, isFullAdminAccount, planEl, planSheetOpen, getLang, getCurrentProviderEmail, getCurrentProviderSpecialty, getCurrentProviderSpecialties;
@@ -273,7 +273,7 @@ async function openDirectoryManage(host) {
   host.innerHTML = '';
   const msg = planEl('p', 'message', '');
   let docs = [];
-  try { const snap = await getDocs(collection(db, 'directory')); docs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
+  try { const snap = await getDocs(query(collection(db, 'directory'), limit(200))); docs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }); }
   catch (e) { host.appendChild(planEl('p', 'message', e.message)); return; }
   if (!docs.length) host.appendChild(planEl('p', 'hint-text', ar ? 'لا توجد صفحات في الدليل بعد.' : 'No directory pages yet.'));
   const hiddenDocs = docs.filter(function (d) { return d.status !== 'live'; });
@@ -324,7 +324,7 @@ export async function openDirectoryAdmin() {
     list.innerHTML = '';
     let reqs = [];
     try {
-      const snap = await getDocs(collection(db, 'directoryRequests'));
+      const snap = await getDocs(query(collection(db, 'directoryRequests'), limit(200)));
       reqs = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
     } catch (e) { msg.textContent = (ar ? 'ما قدرتش أقرأ الطلبات: ' : 'Cannot read requests: ') + e.message; return; }
     reqs.sort(function (a, b) { return (a.state === 'pending' ? 0 : 1) - (b.state === 'pending' ? 0 : 1) || String(b.createdAt).localeCompare(String(a.createdAt)); });

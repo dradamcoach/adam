@@ -23,6 +23,23 @@ export function createPrivateData(F, db) {
     return F.getDocs(F.query(F.collection(db, 'classMembers'), F.where(field, '==', value)));
   };
 
+  /* تعارض العدّاد (مستند الكلاس بيتكتب من كذا جهاز في نفس اللحظة) بيتعاد
+     بمحاولة متباعدة. لو كلاس واحد بقى عليه انضمام كثيف جدًا، عدّاد مقسّم
+     (sharded counter) أنسب من مستند واحد — مش مطلوب لحجم الكلاس الحالي. */
+  async function withRetry(fn, tries) {
+    let last;
+    const max = tries || 4;
+    for (let i = 0; i < max; i++) {
+      try { return await fn(); } catch (e) {
+        last = e;
+        const code = (e && e.code) || '';
+        if (code !== 'aborted' && code !== 'unavailable' && code !== 'deadline-exceeded' && code !== 'resource-exhausted' && code !== 'failed-precondition') throw e;
+        await new Promise(function (r) { setTimeout(r, 200 * Math.pow(2, i)); });
+      }
+    }
+    throw last;
+  }
+
   async function roster(classId) {
     const snap = await memberQuery('classId', classId);
     return snap.docs.map(function (d) { return d.data().email; });
@@ -42,7 +59,7 @@ export function createPrivateData(F, db) {
   }
 
   async function migrateClasses() {
-    const snap = await F.getDocs(F.collection(db, 'classes'));
+    const snap = await F.getDocs(F.query(F.collection(db, 'classes'), F.limit(200)));
     for (const d of snap.docs) {
       if (Array.isArray(d.data().members)) await migrateClass(d.id);
     }
@@ -54,7 +71,7 @@ export function createPrivateData(F, db) {
    */
   async function loadClasses(who) {
     const me = low(who.email);
-    const snap = await F.getDocs(F.collection(db, 'classes'));
+    const snap = await F.getDocs(F.query(F.collection(db, 'classes'), F.limit(200)));
     const list = [];
     for (const d of snap.docs) {
       const data = Object.assign({}, d.data(), { id: d.id });
@@ -92,28 +109,38 @@ export function createPrivateData(F, db) {
   }
 
   function joinClass(classId, email) {
-    const batch = F.writeBatch(db);
-    batch.set(memberRef(classId, email), { classId: classId, email: low(email), joinedAt: new Date().toISOString() });
-    batch.update(classRef(classId), { memberCount: F.increment(1) });
-    return batch.commit();
+    return withRetry(function () {
+      return F.runTransaction(db, async function (tx) {
+        const snap = await tx.get(memberRef(classId, email));
+        if (snap.exists()) return;
+        tx.set(memberRef(classId, email), { classId: classId, email: low(email), joinedAt: new Date().toISOString() });
+        tx.update(classRef(classId), { memberCount: F.increment(1) });
+      });
+    });
   }
 
   function leaveClass(classId, email) {
-    const batch = F.writeBatch(db);
-    batch.delete(memberRef(classId, email));
-    batch.update(classRef(classId), { memberCount: F.increment(-1) });
-    return batch.commit();
+    return withRetry(function () {
+      return F.runTransaction(db, async function (tx) {
+        const snap = await tx.get(memberRef(classId, email));
+        if (!snap.exists()) return;
+        tx.delete(memberRef(classId, email));
+        tx.update(classRef(classId), { memberCount: F.increment(-1) });
+      });
+    });
   }
 
   /* للمدرب: الإضافة والمسح بيعدّوا مرة واحدة حتى لو اتكرروا */
   async function setMember(classId, email, wanted) {
     await migrateClass(classId);
-    await F.runTransaction(db, async function (tx) {
-      const snap = await tx.get(memberRef(classId, email));
-      if (snap.exists() === wanted) return;
-      if (wanted) tx.set(memberRef(classId, email), { classId: classId, email: low(email), joinedAt: new Date().toISOString() });
-      else tx.delete(memberRef(classId, email));
-      tx.update(classRef(classId), { memberCount: F.increment(wanted ? 1 : -1) });
+    await withRetry(function () {
+      return F.runTransaction(db, async function (tx) {
+        const snap = await tx.get(memberRef(classId, email));
+        if (snap.exists() === wanted) return;
+        if (wanted) tx.set(memberRef(classId, email), { classId: classId, email: low(email), joinedAt: new Date().toISOString() });
+        else tx.delete(memberRef(classId, email));
+        tx.update(classRef(classId), { memberCount: F.increment(wanted ? 1 : -1) });
+      });
     });
   }
   function addMember(classId, email) { return setMember(classId, email, true); }

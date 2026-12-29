@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindMealsActivity() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { doc, getDoc, deleteField, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { classCount } from './private-data.js?v=1';
+import { classCount } from './private-data.js?v=2';
 import { SPORT_METRICS, METRIC_FIELDS } from '../sports.js';
 import { foodPhoto } from '../food-art.js?v=3';
 import { dateStamp, todayStamp, MEAL_KEYS, dayCount, itemMacros, mealTotals } from './shapes.js?v=1';

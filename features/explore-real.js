@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initExploreReal().
  */
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { SPECIALTIES, specialtyName } from '../providers.js';
 
 let auth, db, hideTestProviderFromMe, dirHashId;
@@ -15,7 +15,7 @@ export function initExploreReal(deps) {
     load: async function () {
       let list = [];
       try {
-        const snap = await getDocs(query(collection(db, 'directory'), where('status', '==', 'live')));
+        const snap = await getDocs(query(collection(db, 'directory'), where('status', '==', 'live'), limit(200)));
         list = snap.docs.map(function (d) { return dirToExplore(d.id, d.data()); }).filter(function (x) { return x.name.ar || x.name.en; });
       } catch (e) { list = []; }
       let cos = [];

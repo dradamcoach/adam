@@ -261,7 +261,7 @@ export function fillStoreCategoryFilter() {
 
 async function loadStoreProducts() {
   try {
-    const snapshot = await getDocs(collection(db, 'storeProducts'));
+    const snapshot = await getDocs(query(collection(db, 'storeProducts'), limit(200)));
     storeProducts = snapshot.docs
       .map(function (item) { return Object.assign({ id: item.id }, item.data()); })
       .filter(function (p) { return p.active !== false; });
@@ -270,7 +270,7 @@ async function loadStoreProducts() {
   }
   // منتجات الشركات المعتمدة (company-store.js): تُعرض كرابط إلى متجر الشركة
   try {
-    const companySnap = await getDocs(query(collection(db, 'companyProducts'), where('active', '==', true)));
+    const companySnap = await getDocs(query(collection(db, 'companyProducts'), where('active', '==', true), limit(200)));
     companySnap.docs.forEach(function (item) {
       const p = Object.assign({ id: item.id, fromCompany: true }, item.data());
       if (safeHttps(p.url)) storeProducts.push(p);
@@ -459,7 +459,7 @@ async function loadMyStoreOrders() {
   storeOrdersList.innerHTML = '';
   let orders = [];
   try {
-    const snapshot = await getDocs(query(collection(db, 'storeOrders'), where('clientEmail', '==', readClientEmail())));
+    const snapshot = await getDocs(query(collection(db, 'storeOrders'), where('clientEmail', '==', readClientEmail()), limit(50)));
     orders = snapshot.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
     orders.sort(function (a, b) { return (b.createdAt || '').localeCompare(a.createdAt || ''); });
   } catch (error) {
@@ -517,7 +517,7 @@ export async function loadStoreProductsAdmin() {
   storeAdminList.innerHTML = '';
   let products = [];
   try {
-    const snapshot = await getDocs(collection(db, 'storeProducts'));
+    const snapshot = await getDocs(query(collection(db, 'storeProducts'), limit(200)));
     products = snapshot.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
   } catch (error) {
     products = [];
@@ -659,7 +659,7 @@ export async function loadStoreOrdersAdmin() {
   storeOrdersAdminList.innerHTML = '';
   let orders = [];
   try {
-    const snapshot = await getDocs(collection(db, 'storeOrders'));
+    const snapshot = await getDocs(query(collection(db, 'storeOrders'), limit(200)));
     orders = snapshot.docs.map(function (item) { return Object.assign({ id: item.id }, item.data()); });
     orders.sort(function (a, b) { return (b.createdAt || '').localeCompare(a.createdAt || ''); });
   } catch (error) {

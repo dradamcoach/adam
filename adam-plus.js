@@ -97,20 +97,42 @@ const real = {
   },
   async loadPlus(email) { const db = await this.db(); const F = this._F; const s = await F.getDoc(F.doc(db, 'checkins', email)); return (s.exists() && s.data().plus) || null; },
   async savePlus(email, plus) { const db = await this.db(); const F = this._F; await F.setDoc(F.doc(db, 'checkins', email), { plus: plus }, { merge: true }); },
-  async providers() { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.collection(db, 'providerPublic')); return s.docs.map((d) => Object.assign({ email: d.id }, d.data())).filter((p) => p.name); },
+  async providers() { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.query(F.collection(db, 'providerPublic'), F.limit(200))); return s.docs.map((d) => Object.assign({ email: d.id }, d.data())).filter((p) => p.name); },
   async listEvents() {
     const db = await this.db(); const F = this._F;
-    const s = await F.getDocs(F.collection(db, 'events'));
+    const s = await F.getDocs(F.query(F.collection(db, 'events'), F.limit(60)));
     const list = s.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-    await Promise.all(list.slice(0, 60).map(async (ev) => { try { const c = await F.getCountFromServer(F.collection(db, 'events', ev.id, 'joins')); ev.joinCount = c.data().count; } catch (e) { ev.joinCount = 0; } }));
+    /* العدد المخزّن على مستند الفعالية يكفي. العدّ التجميعي احتياطي ومخزّن دقيقة،
+       بدل استعلام لكل فعالية في كل فتح للقائمة (كان لحد 60 قراءة زيادة). */
+    await Promise.all(list.map(async (ev) => {
+      if (typeof ev.joinCount === 'number') return;
+      const hit = joinCountCache.get(ev.id);
+      if (hit && Date.now() - hit.at < 60000) { ev.joinCount = hit.n; return; }
+      try {
+        const c = await F.getCountFromServer(F.collection(db, 'events', ev.id, 'joins'));
+        ev.joinCount = c.data().count;
+        joinCountCache.set(ev.id, { at: Date.now(), n: ev.joinCount });
+      } catch (e) { ev.joinCount = 0; }
+    }));
     return list;
   },
-  async createEvent(ev) { const db = await this.db(); const F = this._F; const r = await F.addDoc(F.collection(db, 'events'), ev); return r.id; },
-  async deleteEvent(id) { const db = await this.db(); const F = this._F; await F.deleteDoc(F.doc(db, 'events', id)); },
-  async join(id, email, name) { const db = await this.db(); const F = this._F; await F.setDoc(F.doc(db, 'events', id, 'joins', email), { email: email, name: name || '', at: new Date().toISOString() }); },
-  async leave(id, email) { const db = await this.db(); const F = this._F; await F.deleteDoc(F.doc(db, 'events', id, 'joins', email)); },
-  async joins(id) { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.collection(db, 'events', id, 'joins')); return s.docs.map((d) => d.id); }
+  async createEvent(ev) { const db = await this.db(); const F = this._F; const r = await F.addDoc(F.collection(db, 'events'), Object.assign({ joinCount: 0 }, ev)); return r.id; },
+  async deleteEvent(id) { const db = await this.db(); const F = this._F; await F.deleteDoc(F.doc(db, 'events', id)); joinCountCache.delete(id); },
+  async join(id, email, name) {
+    const db = await this.db(); const F = this._F;
+    await F.setDoc(F.doc(db, 'events', id, 'joins', email), { email: email, name: name || '', at: new Date().toISOString() });
+    try { await F.updateDoc(F.doc(db, 'events', id), { joinCount: F.increment(1) }); } catch (e) { /* القواعد قد ترفض الحقل لحد ما يتضاف */ }
+    joinCountCache.delete(id);
+  },
+  async leave(id, email) {
+    const db = await this.db(); const F = this._F;
+    await F.deleteDoc(F.doc(db, 'events', id, 'joins', email));
+    try { await F.updateDoc(F.doc(db, 'events', id), { joinCount: F.increment(-1) }); } catch (e) { /* نفس الاحتياطي */ }
+    joinCountCache.delete(id);
+  },
+  async joins(id) { const db = await this.db(); const F = this._F; const s = await F.getDocs(F.query(F.collection(db, 'events', id, 'joins'), F.limit(200))); return s.docs.map((d) => d.id); }
 };
+const joinCountCache = new Map();
 const fb = () => window.__ADAM_FB_MOCK || real;
 
 /* ---------------------------------------------------------------- حالة */

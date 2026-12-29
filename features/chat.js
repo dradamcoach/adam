@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindChat() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { doc, getDoc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { doc, getDoc, collection, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { specialtyName } from '../providers.js';
 import { STICKERS, stickerSvg, EMOJI_GROUPS } from '../library/chat-stickers.js';
 import { dateStamp, daysAgo } from './shapes.js?v=1';
@@ -899,7 +899,7 @@ async function chatInboxRowsCoach() {
     const allowAll = isFullAdminAccount();
     let chatDocs = [];
     if (allowAll) {
-      chatDocs = (await getDocs(collection(db, 'chats'))).docs;
+      chatDocs = (await getDocs(query(collection(db, 'chats'), limit(200)))).docs;
     } else {
       const got = await Promise.all(Object.keys(info).map(function (ce) {
         return getDoc(doc(db, 'chats', ce)).catch(function () { return null; });

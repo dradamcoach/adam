@@ -218,7 +218,7 @@
       await init();
       tries = tries || 2;
       try {
-        var snap = await withTimeout(FB.F.getDocs(FB.F.collection(FB.db, name)), 8000);
+        var snap = await withTimeout(FB.F.getDocs(FB.F.query(FB.F.collection(FB.db, name), FB.F.limit(300))), 8000);
         return snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
       } catch (e) {
         if (tries <= 1) throw e;
