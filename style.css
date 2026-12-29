@@ -4727,6 +4727,7 @@ body.on-welcome .welcome-team-section {
   position: relative;
   height: 176px;
   margin: 4px 0 0;
+  overflow: hidden;
   /* الصور تأخذ z-index حتى 100؛ بدون هذا كانت الصورة الأمامية تطفو فوق لوحة ADAM+ (z-index 75) */
   isolation: isolate;
 }

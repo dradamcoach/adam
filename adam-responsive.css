@@ -4,9 +4,53 @@
    الدخول والحساب الجديد بيفضلوا ضيقين (فورمة).
    =================================================================== */
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; max-width: 100%; }
 img, video { max-width: 100%; }
+
+/* الكاروسيل والخلفية المزخرفة ما يوسّعوش الصفحة أفقيًا */
+.orbit, .hero2, .hero-band { overflow: hidden; max-width: 100%; }
+.hero-bg { max-width: none; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.lang-toggle:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-toggle:hover,
+  .card button:hover,
+  .apple-btn:hover,
+  .google-btn:hover {
+    filter: brightness(1.06);
+  }
+}
+
+/* غطاء الفولد والشاشات الضيقة جدًا */
+@media (max-width: 320px) {
+  body { padding: 28px 8px 52px; }
+  .card { padding: 16px 10px; margin-top: 18px; }
+  .band-dot { width: 32px; height: 32px; }
+  .band-dot svg { width: 18px; height: 18px; }
+  .band-label { font-size: 9px; line-height: 1.25; }
+  .hero-band-nodes { padding-top: 22px; }
+  .card button.orbit-fig { width: 70px; height: 70px; }
+  .orbit { height: 148px; }
+  .hero2-title { font-size: 28px; }
+  .lang-toggle { top: 8px; inset-inline-end: 8px; padding: 6px 12px; min-width: 44px; }
+}
+
+/* التابلت العريض والكمبيوتر: صفحة الترحيب ما تتعداش عرض الشاشة */
+@media (min-width: 1100px) {
+  body.on-welcome #welcome-screen {
+    max-width: min(1180px, calc(100vw - 32px));
+  }
+}
 
 /* تابلت (أي باد / تاب) */
 @media (min-width: 700px) {
