@@ -1,4 +1,5 @@
 import './features/a11y.js?v=1';
+import './features/reminder-screen.js?v=1';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { loadReviews } from './features/review-privacy.js?v=1';
 import { syncClientCounts } from './features/provider-stats.js?v=1';

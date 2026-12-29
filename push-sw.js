@@ -167,18 +167,24 @@ self.addEventListener('push', function (event) {
 });
 
 self.addEventListener('notificationclick', function (event) {
-  event.notification.close();
-  var link = new URL((event.notification.data && event.notification.data.link) || './', self.registration.scope).href;
+  var n = event.notification;
+  n.close();
+  var url = new URL((n.data && n.data.link) || './', self.registration.scope);
+  /* نفس الرسالة اللي وصلت: البرنامج يعرضها بصورة ADAM (بعد # يعني مابتروحش للسيرفر) */
+  var info = { t: n.title || '', b: n.body || '', tag: n.tag || '', lang: n.lang || 'ar' };
+  url.hash = 'adam-rem=' + encodeURIComponent(JSON.stringify(info));
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-      // البرنامج مفتوح أصلًا؟ نقدّمه بدل ما نفتح نسخة تانية
+      // البرنامج مفتوح أصلًا؟ نقدّمه ونبعتله الرسالة بدل ما نفتح نسخة تانية
       for (var i = 0; i < list.length; i++) {
         if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) {
-          return list[i].focus();
+          var page = list[i];
+          page.postMessage({ type: 'adam-reminder', info: info });
+          return page.focus();
         }
       }
-      return self.clients.openWindow ? self.clients.openWindow(link) : null;
+      return self.clients.openWindow ? self.clients.openWindow(url.href) : null;
     })
   );
 });
