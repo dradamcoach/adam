@@ -3498,6 +3498,10 @@ export async function quickCheck() {
   /* ما تطلعش فوق شاشة تانية (زي تعديل البيانات) */
   const home = document.getElementById('client-screen');
   if (home && home.classList.contains('hidden')) return;
+  /* لو العميل فاتح أداة أو شباك، مانغطيش عليه: نأجّل للمرة الجاية */
+  if (document.body.classList.contains('ap-lock')) return;
+  const hit = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+  if (home && hit && hit !== document.body && hit !== document.documentElement && !home.contains(hit) && !hit.contains(home)) return;
   const m = document.createElement('div'); m.id = 'ap-qc'; m.className = 'ap-qc'; m.setAttribute('dir', lang() === 'ar' ? 'rtl' : 'ltr');
   document.body.appendChild(m);
   /* نثبّت الصفحة اللي ورا النافذة عشان السحب يحرّك الأسئلة بس من أول لحظة */

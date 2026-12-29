@@ -62,7 +62,7 @@
     ['mytrain', 'برنامج التمرين', 'My program'], ['food', 'طعامي', 'My food'], ['rehab', 'تأهيلي', 'My rehab'], ['chal', 'تحديات', 'Challenges'], ['recipes', 'وصفات', 'Recipes'], ['stretch', 'إطالة', 'Stretch'], ['circ', 'المحطات والمجموعات', 'Circuits and group'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics'], ['fast', 'صيام', 'Fasting'], ['nutri', 'برامج تغذية', 'Nutrition'], ['rest', 'مطاعم مصر', 'Egypt restaurants'], ['music', 'أغاني', 'Music'], ['me', 'ملفي', 'My profile'], ['watch', 'الساعة', 'Watch'], ['daysum', 'ملخص يومي', 'Daily summary']
   ];
   function openPlus(tab) {
-    import('./adam-plus.js?v=91').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
+    import('./adam-plus.js?v=92').then(function (m) { m.open(tab); }).catch(function (e) { if (window.console) console.error(e); });
   }
 
   function lang() { return (document.documentElement.lang === 'en') ? 'en' : 'ar'; }
@@ -120,15 +120,13 @@
       var off = Math.round(264 * (1 - Math.max(0, Math.min(100, it[1])) / 100));
       b.innerHTML = '<div class="av2-rgw"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke="' + it[3] + '" stroke-dasharray="264" stroke-dashoffset="' + off + '"/></svg><div class="n">' + it[2] + '</div></div><div class="l">' + rl[it[0]] + '</div>' + (it[5] ? '<div class="u">' + it[5] + '</div>' : '');
       b.addEventListener('click', function () { goTile(it[4]); });
-      c.appendChild(b);
-      /* +1 كوباية من الدايرة على طول */
+      var cell = el('div', 'av2-rgc'); cell.appendChild(b); c.appendChild(cell);
+      /* +1 كوباية من الدايرة على طول (زر مستقل، مش جوه زر الدايرة) */
       if (it[0] === 'water' && wt && wt.goal && wt.done < wt.goal && window.__adamAddCup) {
-        var plus = el('span', 'av2-plus', '+1'); plus.setAttribute('role', 'button'); plus.setAttribute('tabindex', '0');
-        plus.setAttribute('aria-label', l === 'en' ? 'Add a cup of water' : 'أضف كوب ماء');
-        var add = function (ev) { ev.preventDefault(); ev.stopPropagation(); window.__adamAddCup(); };
-        plus.addEventListener('click', add);
-        plus.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') add(ev); });
-        b.appendChild(plus);
+        var plus = el('button', 'av2-plus', '+1'); plus.type = 'button';
+        plus.setAttribute('aria-label', l === 'en' ? '+1 cup of water' : '+1 كوب ماء');
+        plus.addEventListener('click', function () { window.__adamAddCup(); });
+        cell.appendChild(plus);
       }
     });
     return c;
@@ -312,7 +310,7 @@
     var now = Date.now();
     if (now - state.sumAt < 30000) return;
     state.sumAt = now;
-    import('./adam-plus.js?v=91').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
+    import('./adam-plus.js?v=92').then(function (m) { return m.summary ? m.summary() : null; }).then(function (sm) {
       if (!sm) return;
       var changed = sm.ready !== state.sum.ready || sm.foodCount !== state.sum.foodCount;
       state.sum = sm; if (changed) render();
@@ -358,7 +356,7 @@
         if (qcClosedToday()) return;
         var ik = document.getElementById('client-intake-screen');
         if (ik && ik.offsetParent !== null) { qcDone = false; return; }
-        import('./adam-plus.js?v=91').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
+        import('./adam-plus.js?v=92').then(function (m) { return m.quickCheck ? m.quickCheck() : null; }).then(function () {
           var box = document.getElementById('ap-qc');
           if (box && !box.__qcMark) {
             box.__qcMark = true;
@@ -405,7 +403,7 @@
     window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'adam-open-bio') return;
     var c = document.getElementById('bio-close'); if (c) c.click();
-    import('./adam-plus.js?v=91').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
+    import('./adam-plus.js?v=92').then(function (m) { return m.openBioTarget(e.data.kind, e.data.id); }).catch(function () {});
   });
 document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-adam-open]') : null;
@@ -413,7 +411,7 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     openPlus(t.getAttribute('data-adam-open'));
   });
-  window.adamBio = function (id) { import('./adam-plus.js?v=91').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
+  window.adamBio = function (id) { import('./adam-plus.js?v=92').then(function (m) { m.openBio(id); }).catch(function (e) { if (window.console) console.error(e); }); };
   window.__adamHome = { render: render, setList: function (l) { state.list = l; state.loaded = true; render(); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

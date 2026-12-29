@@ -1120,3 +1120,11 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .cyc-chips button.on { background: rgba(217, 254, 78, .14); border-color: #d9fe4e; color: #d9fe4e; }
 .cyc textarea { width: 100%; box-sizing: border-box; background: #06080a; color: #e9eeef; border: 1px solid #202527; border-radius: 12px; padding: 10px; font: inherit; font-size: 13px; }
 .cyc-hist { list-style: none; padding: 0 !important; } .cyc-hist li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #202527; padding: 8px 0; } .cyc-hist span { color: #8b9496; font-size: 12px; }
+
+/* دوائر اليوم: كل دائرة في خانة، وزر +1 فوقها */
+#adam-v2 .av2-rgc { flex: 1; min-width: 0; position: relative; display: flex; }
+#adam-v2 .av2-rgc > .av2-rg { width: 100%; }
+#adam-v2 .av2-rgc > .av2-plus { min-height: 0; height: auto; width: auto; margin: 0; line-height: 1.6; font-family: inherit; cursor: pointer; }
+
+/* نص ثانوي أوضح (تباين القراءة) */
+.or, .section-empty, .apl-empty, .edit-hint { color: #9ba7a4; }
