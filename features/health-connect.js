@@ -381,7 +381,7 @@ const HEAT_EXTREME = 40;
 
 const HEAT_COOL = 32;          /* الساعات اللي الإحساس فيها أقل من كده = وقت كويس */
 
-const HEAT_INDOOR = ['general', 'swimming', 'water_polo', 'diving', 'bodybuilding', 'powerlifting', 'weightlifting', 'crossfit', 'yoga', 'pilates', 'dance', 'gymnastics', 'ice_skating', 'calisthenics', 'strongman', 'boxing', 'kickboxing', 'mma', 'judo', 'karate', 'taekwondo', 'wrestling', 'fencing', 'table_tennis', 'squash', 'badminton', 'climbing', 'cheerleading', 'gym'];
+const HEAT_INDOOR = ['general', 'swimming', 'water_polo', 'diving', 'bodybuilding', 'powerlifting', 'weightlifting', 'crossfit', 'yoga', 'pilates', 'dance', 'gymnastics', 'ice_skating', 'calisthenics', 'strongman', 'boxing', 'kickboxing', 'mma', 'judo', 'karate', 'taekwondo', 'wrestling', 'fencing', 'table_tennis', 'squash', 'badminton', 'climbing', 'cheerleading', 'racquetball', 'artistic_swimming', 'aerobics', 'zumba', 'spinning', 'sambo', 'aikido', 'arm_wrestling', 'ice_hockey', 'gym'];
 
 function heatPrefs() {
   try { return JSON.parse(localStorage.getItem('adam-heat') || '{}') || {}; } catch (e) { return {}; }

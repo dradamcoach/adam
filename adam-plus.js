@@ -13,7 +13,7 @@ import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js'
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=7';
 import { TIMER_GUIDE } from './adam-plus-guide.js';
-import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=4';
+import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=5';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=2';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=12';
@@ -254,6 +254,7 @@ function consult(topic) {
 function openExercise(id) { try { window.postMessage({ type: 'adam-open-ex', id: id }, location.origin); } catch (e) { /* تجاهل */ } }
 
 /* ================================================================ الرحلات */
+const organiserName = (ev) => { const n = String(ev.organizerName || '').trim(); return n && n !== String(ev.organizerEmail || '').split('@')[0] ? n : L('مستخدم', 'User'); };
 const jById = (id) => JOURNEYS.find((j) => j.id === id);
 /* التأهيل والإصابات والعلاج الطبيعي للمتخصص فقط: العميل يبلّغ عن إصابته والمختص يختار له */
 const scopes = () => (window.__adamScopes ? window.__adamScopes() : []);
@@ -353,7 +354,7 @@ function viewJourneyDetail(body, j) {
     h += '<details class="apj-row' + (now ? ' now' : '') + '"' + (sub.jw === s.w || (now && sub.jw == null) ? ' open' : '') + ' data-jw="' + s.w + '"><summary>' +
       (pic ? '<img src="' + esc(pic) + '" alt="" aria-hidden="true">' : '') +
       '<span><b>' + esc(pick(s.t)) + '</b><small>' + esc(L('الأسبوع ', 'Week ') + s.w) + '</small></span>' +
-      '<em>' + esc(now ? L('الآن', 'Now') : past ? L('خلص', 'Done') : '') + '</em></summary><div class="apj-tasks">';
+      '<em>' + esc(now ? L('الآن', 'Now') : past ? L('اكتمل', 'Done') : '') + '</em></summary><div class="apj-tasks">';
     s.tasks.forEach((tk, k) => {
       const key = s.w + '_' + k; const done = mine && mine.done && mine.done[key];
       h += mine ? '<label class="ap-task"><input type="checkbox" data-task="' + key + '"' + (done ? ' checked' : '') + '><span>' + esc(pick(tk)) + '</span></label>' : '<div class="ap-task plain"><span>' + esc(pick(tk)) + '</span></div>';
@@ -489,7 +490,7 @@ function viewEventPreview(body) {
   const box = (label, value) => '<div class="ap-field"><small>' + esc(label) + '</small><b>' + esc(value || '—') + '</b></div>';
   let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('معاينة الفعالية', 'Event preview'), L('هكذا سيراها الناس.', 'This is how people will see it.'));
   h += evHero(evHeroPic(ev.type), ev.title, fmtDate(ev.date) + (ev.time ? ' ' + ev.time : '') + (ev.place ? ' · ' + ev.place : ''));
-  h += '<div class="ap-fields">' + box(L('النوع', 'Type'), typeName(ev.type)) + box(L('الرياضة', 'Sport'), ev.sport && SPORT_BY_ID[ev.sport] ? nameOf(SPORT_BY_ID[ev.sport]) : L('كل الرياضات', 'All sports')) + box(L('المحافظة', 'Governorate'), govName(ev.gov)) + box(L('عدد المشاركين', 'Places'), ev.cap ? String(ev.cap) : L('مفتوح', 'Open')) + box(L('الرسوم', 'Fee'), ev.fee || L('مجانًا', 'Free')) + box(L('المنظّم', 'Organiser'), plus.name || (EMAIL ? EMAIL.split('@')[0] : L('أنت', 'You'))) + '</div>';
+  h += '<div class="ap-fields">' + box(L('النوع', 'Type'), typeName(ev.type)) + box(L('الرياضة', 'Sport'), ev.sport && SPORT_BY_ID[ev.sport] ? nameOf(SPORT_BY_ID[ev.sport]) : L('كل الرياضات', 'All sports')) + box(L('المحافظة', 'Governorate'), govName(ev.gov)) + box(L('عدد المشاركين', 'Places'), ev.cap ? String(ev.cap) : L('مفتوح', 'Open')) + box(L('الرسوم', 'Fee'), ev.fee || L('مجانًا', 'Free')) + box(L('المنظّم', 'Organiser'), plus.name || L('أنت', 'You')) + '</div>';
   if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
   h += '<p class="ap-note">' + esc(L('لا يظهر رقم هاتفك ولا أي بيانات خاصة.', 'Your phone number and private data are not shown.')) + '</p><div class="ap-bottom two"><button type="button" class="ap-btn" id="ef-publish">' + esc(L('انشر الفعالية', 'Publish')) + '</button><button type="button" class="ap-btn ghost" id="ef-edit">' + esc(L('تعديل', 'Edit')) + '</button></div>';
   body.innerHTML = h;
@@ -515,7 +516,7 @@ async function viewEventDetail(body) {
   const mine = ev.organizerEmail === EMAIL;
   let h = '<button type="button" class="hidden" id="ap-back"></button>' + evHead(L('تفاصيل الفعالية', 'Event details'), govName(ev.gov) || typeName(ev.type));
   h += evHero(evHeroPic(ev.type), ev.title, typeName(ev.type) + (ev.sport && SPORT_BY_ID[ev.sport] ? ' · ' + nameOf(SPORT_BY_ID[ev.sport]) : ''));
-  h += '<div class="ap-rows">' + evRow(evThumb('group_run'), L('الموعد', 'When'), fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + evRow(evThumb('marathon'), L('المكان', 'Where'), [ev.place, govName(ev.gov)].filter(Boolean).join(' · ')) + evRow('assets/c/ev-organize.webp', L('المنظّم', 'Organiser'), ev.organizerName || '—') + '</div>';
+  h += '<div class="ap-rows">' + evRow(evThumb('group_run'), L('الموعد', 'When'), fmtDate(ev.date) + (ev.time ? ' · ' + ev.time : '')) + evRow(evThumb('marathon'), L('المكان', 'Where'), [ev.place, govName(ev.gov)].filter(Boolean).join(' · ')) + evRow('assets/c/ev-organize.webp', L('المنظّم', 'Organiser'), organiserName(ev)) + '</div>';
   if (ev.desc) h += '<p class="ap-p">' + esc(ev.desc) + '</p>';
   h += '<div class="ap-4box three"><div><b class="k">' + joined.length + '</b><small>' + esc(L('مشترك', 'Joined')) + '</small></div><div><b>' + esc(ev.cap ? String(ev.cap) : L('مفتوحة', 'Open')) + '</b><small>' + esc(L('السعة', 'Capacity')) + '</small></div><div><b>' + esc(me ? L('منضم', 'Joined') : L('متاح', 'Available')) + '</b><small>' + esc(L('الحالة', 'Status')) + '</small></div></div>';
   h += '<div class="ap-serv"><button type="button" class="ap-link" id="ap-share">' + esc(L('شارك الفعالية', 'Share the event')) + '</button>' + (mine ? '<button type="button" class="ap-link danger" id="ap-del">' + esc(L('احذف الفعالية', 'Delete')) + '</button>' : '') + '</div>';
@@ -773,13 +774,16 @@ function planSchedule(el) {
     const serv = (t, x) => '<div class="ap-serv"><b>' + esc(t) + '</b><span>' + esc(x || '') + '</span></div>';
     let main = '';
     const flush = () => { if (main) { h += serv(L('التمرين الأساسي', 'Main work')) + rows(main); main = ''; } };
+    const blockView = (blk) => {
+      const steps = (blk === 'warm' ? warmSteps() : coolSteps()).filter((x) => x.kind === 'work');
+      h += serv(blk === 'warm' ? L('إحماء', 'Warm-up') : L('إطالة ختام', 'Cool-down'), Math.round(steps.reduce((n, x) => n + (x.dur || 0), 0) / 60) + L(' دقائق', ' min')) +
+        rows(steps.slice(0, 2).map((x) => '<div class="ap-frow"><span class="ap-th"><img src="' + esc(x.img || 'assets/c/hb-stretch.webp') + '" alt="" loading="lazy"></span><b>' + esc(x.name) + '<small>' + x.dur + L(' ثانية', ' s') + '</small></b></div>').join('')) +
+        (steps.length > 2 ? '<p class="ap-note">' + esc(L('و', 'and ') + (steps.length - 2) + L(' حركات أخرى بعدها', ' more moves')) + '</p>' : '');
+    };
+    if (cfg().warm && !day.tpl && !day.items.some((x) => x.blk === 'warm')) blockView('warm');
     day.items.forEach((it, i) => {
       if (it.blk) {
-        flush();
-        const steps = (it.blk === 'warm' ? warmSteps() : coolSteps()).filter((x) => x.kind === 'work');
-        h += serv(it.blk === 'warm' ? L('إحماء', 'Warm-up') : L('إطالة ختام', 'Cool-down'), Math.round(steps.reduce((n, x) => n + (x.dur || 0), 0) / 60) + L(' دقائق', ' min')) +
-          rows(steps.slice(0, 2).map((x) => '<div class="ap-frow"><span class="ap-th"><img src="' + esc(x.img || 'assets/c/hb-stretch.webp') + '" alt="" loading="lazy"></span><b>' + esc(x.name) + '<small>' + x.dur + L(' ثانية', ' s') + '</small></b></div>').join('')) +
-          (steps.length > 2 ? '<p class="ap-note">' + esc(L('و', 'and ') + (steps.length - 2) + L(' حركات أخرى بعدها', ' more moves')) + '</p>' : '');
+        flush(); blockView(it.blk);
         return;
       }
       const ex = EX_BY_ID[it.id]; if (!ex) return;
@@ -885,6 +889,12 @@ const PRG_MULTI = [
   { id: 'multi:ppl', ar: 'دفع وسحب وأرجل', en: 'Push, pull, legs', arF: 'لياقة وصالة', enF: 'Gym fitness', pic: { m: 'c/prg-push-m.webp', f: 'c/prg-push-f.webp' }, days: ['tpl_x_ppl_push_advanced', 'tpl_x_ppl_pull_advanced', 'tpl_x_ppl_legs_advanced'], tabs: [['يوم الدفع', 'Push day'], ['يوم السحب', 'Pull day'], ['يوم الأرجل', 'Leg day']] },
   { id: 'multi:full', ar: 'جسم كامل للمبتدئ', en: 'Beginner full body', pic: { m: 'c/prg-cross-m.webp', f: 'c/prg-cross-f.webp' }, days: ['tpl_x_fullbody_beginner_a', 'tpl_x_fullbody_beginner_b'], tabs: [['اليوم أ', 'Day A'], ['اليوم ب', 'Day B']] },
 ];
+/* في العربية: الاسم القصير تحت الصورة، بلا إنجليزي */
+const prgShort = (x) => {
+  const n = nameOf(x); if (lang() === 'en') return n;
+  const s = n.replace(/\s*\([^)]*[A-Za-z][^)]*\)/g, '').trim();
+  const cut = s.indexOf(' — '); return cut > 0 && s.indexOf('رياضات') === 0 ? s.slice(cut + 3) : s;
+};
 const prgMultiName = (m) => (prgSex() === 'f' && m.arF ? L(m.arF, m.enF) : L(m.ar, m.en));
 function prgAlts(exId) {
   const e = EX_BY_ID[exId]; if (!e) return [];
@@ -953,7 +963,7 @@ function planReady(el) {
     let h = '<div class="ap-guide"><h2>' + esc(L('برامج جاهزة', 'Ready programs')) + '</h2><p>' + esc(L('اختر التصنيف أو الرياضة.', 'Pick a category or a sport.')) + '</p><div class="ap-prgcats">' +
       PRG_CATS.map((c) => tile('data-pc="' + c[0] + '"', (c[0] === 'all' ? 'assets/c/prg-split-' + prgSex() + '.webp' : 'assets/c/prg-c-' + c[0] + '-' + prgSex() + '.webp'), L(c[1], c[2]), cat === c[0])).join('') + '</div><div class="ap-prggrid">' +
       (cat === 'all' || cat === 'strength' ? PRG_MULTI.filter((m) => m.days.every((id) => tplAll.some((x) => x.id === id))).map((m) => tile('data-prg="' + m.id + '"', 'assets/' + m.pic[prgSex()], prgMultiName(m), false, (m.days.length === 2 ? L('يومان', '2 days') : m.days.length + L(' أيام', ' days')) + (m.id === 'multi:full' ? L(' · مبتدئ', ' · beginner') : ''))).join('') : '') +
-      list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), nameOf(x), false, L('يوم واحد · ', 'One day · ') + prgItems(x).length + L(' تمارين', ' exercises')); }).join('') + '</div>' +
+      list.slice(0, n).map((x) => { const i = seen[x.group] = (seen[x.group] == null ? 0 : seen[x.group] + 1); return tile('data-prg="' + esc(x.id) + '"', prgPic(x, i), prgShort(x), false, L('يوم واحد · ', 'One day · ') + prgItems(x).length + L(' تمارين', ' exercises')); }).join('') + '</div>' +
       (list.length > n ? '<div style="text-align:center"><button type="button" class="ap-link" id="ap-prgmore">' + esc(L('المزيد', 'More')) + '</button></div>' : '') +
       '<button type="button" data-bc-back hidden></button></div>';
     el.innerHTML = h;
@@ -1293,6 +1303,12 @@ function viewFood(body) {
 const foodThumb = (id) => { if (String(id).indexOf('recipe:') === 0) { const r = R_BY_ID[String(id).slice(7)]; return r ? rArt(r) : ''; } const f = FOOD_BY_ID[id]; return f ? foodArt(f) : ''; };
 function addToToday(f, g) { const n = foodNutr(f.id, g); foodToday().push({ id: f.id, name: nameOf(f), g: g, kcal: n.kcal, p: n.p }); persist(); toast(L('سُجّل في طعامي', 'Logged in My food')); }
 function openFoodSheet(f, g, after) { if (window.__adamFoodDetail) window.__adamFoodDetail(f, g, (food, gm) => { addToToday(food, gm); if (after) after(); }); }
+/* أكثر ما سجّلته من قبل، مع آخر كمية */
+function loggedOften() {
+  const n = {}; const last = {};
+  Object.keys(plus.foodq || {}).sort().forEach((d) => (plus.foodq[d] || []).forEach((x) => { if (!FOOD_BY_ID[x.id]) return; n[x.id] = (n[x.id] || 0) + 1; last[x.id] = x.g; }));
+  return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 6).map((id) => Object.assign({}, FOOD_BY_ID[id], { last: last[id] }));
+}
 function logView(el) {
   const list = foodToday();
   const tot = list.reduce((a, x) => { a.kcal += x.kcal; a.p += x.p; return a; }, { kcal: 0, p: 0 });
@@ -1300,6 +1316,8 @@ function logView(el) {
   const SR_API = window.SpeechRecognition || window.webkitSpeechRecognition;
   let h = '<div class="ap-2box"><div><b class="k">' + Math.round(tot.kcal) + esc(L(' سعرة', ' kcal')) + '</b><small>' + esc(L('المسجّل اليوم', 'Logged today')) + '</small></div><div><b>' + Math.round(tot.p) + esc(L(' جم', ' g')) + '</b><small>' + esc(L('بروتين', 'Protein')) + '</small></div></div>';
   if (target) h += '<p class="ap-note">' + esc(L('باقي ', 'Left ') + Math.max(0, target - Math.round(tot.kcal)) + L(' سعرة من هدفك ', ' of your ') + target) + '</p>';
+  const mineFoods = loggedOften();
+  if (mineFoods.length) h += '<b class="bc-h">' + esc(L('من سجلك', 'From your log')) + '</b><div class="abd-chips ap-mine">' + mineFoods.map((f, i) => '<button type="button" data-mine="' + i + '">' + esc(nameOf(f)) + '</button>').join('') + '</div>';
   h += '<div class="ap-search"><small>' + esc(L('ابحث في القائمة', 'Search the list')) + '</small><input id="ap-fq" type="text" placeholder="' + esc(L('دجاج، أرز، تفاح', 'chicken, rice, apple')) + '" autocomplete="off">' + (SR_API ? '<button type="button" id="ap-mic" class="ap-mic" aria-label="' + esc(L('ابحث بالصوت', 'Search by voice')) + '"></button>' : '') + '</div>';
   h += '<details class="ap-fold"' + (sub.fcat && sub.fcat !== 'all' ? ' open' : '') + '><summary>' + esc(L('التصنيف', 'Category')) + '</summary>' + chips([['all', L('الكل', 'All')]].concat(Object.keys(FOOD_CATEGORIES).map((k) => [k, nameOf(FOOD_CATEGORIES[k])])), sub.fcat || 'all', 'fcat') + '</details><div id="ap-fres"></div>';
   h += '<b class="bc-h">' + esc(L('ما أكلته اليوم', 'Eaten today')) + '</b>';
@@ -1308,6 +1326,7 @@ function logView(el) {
   h = '<div class="abd-chips dc-chips">' + [['logfood', L('امسح الباركود', 'Scan barcode')], ['voice', L('سجّل بصوتك', 'Say it')], ['byname', L('ابحث بالاسم', 'Search by name')]].map((x) => '<button type="button" data-how="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '</div>' + h;
   el.innerHTML = h;
   $$('[data-how]', el).forEach((b) => b.addEventListener('click', () => go(b.dataset.how)));
+  $$('[data-mine]', el).forEach((b) => b.addEventListener('click', () => { const f = mineFoods[Number(b.dataset.mine)]; if (f) openFoodSheet(f, f.last, () => draw()); }));
   const run = () => {
     const q = $('#ap-fq', el).value; const cat = sub.fcat || 'all';
     let found = q.trim() ? matchFoods(q, 60) : foodsAll.slice();
@@ -1349,7 +1368,7 @@ function fastView(el) {
     h += '<div class="ap-warn">' + esc(L('الصيام المتقطع لا يناسب حالتك المسجلة في ملفك الصحي (الحمل أو ما بعد الولادة أو السكري). استشر طبيبك أو أخصائي التغذية قبل أي صيام.', 'Intermittent fasting does not suit the condition in your health profile (pregnancy, after birth, or diabetes). Ask your doctor or dietitian before any fasting.')) + '</div>' + done;
   } else {
     const sel = sub.fp || '16:8';
-    h += '<div class="ap-fhero"><img src="assets/c/fast-hero.webp" alt=""></div><div class="ap-protos">' + FAST.map((f) => '<button type="button" class="' + (f[0] === sel ? 'on' : '') + '" data-fp="' + f[0] + '"><b dir="ltr">' + f[0] + '</b><small>' + esc(f[1] + L(' ساعة صيام', ' h fast')) + '</small></button>').join('') + '</div><p class="ap-note">' + esc(L('الصيام المتقطع لا يناسب الجميع (الحمل، السكري، الأدوية، تاريخ اضطرابات الأكل). استشر متخصصًا إن كانت لديك أي حالة.', 'Intermittent fasting is not for everyone (pregnancy, diabetes, medication, eating disorder history). Ask a specialist if any applies.')) + '</p>' + (plus.fastDone ? '<p class="ap-note">' + esc(L('صيامات أتممتها: ', 'Fasts completed: ') + plus.fastDone) + '</p>' : '') + '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-fstart">' + esc(L('ابدأ الصيام الآن', 'Start fasting now')) + '</button></div>';
+    h += '<div class="ap-fhero"><img src="assets/c/fast-hero.webp" alt=""></div><div class="ap-protos">' + FAST.map((f) => '<button type="button" class="' + (f[0] === sel ? 'on' : '') + '" data-fp="' + f[0] + '"><b dir="ltr">' + f[0] + '</b><small>' + esc(f[1] + L(' ساعة صيام', ' h fast')) + (f[0] === '16:8' ? ' · ' + esc(L('للمبتدئين', 'Beginners')) : '') + '</small></button>').join('') + '</div><p class="ap-note">' + esc(L('الصيام المتقطع لا يناسب الجميع (الحمل، السكري، الأدوية، تاريخ اضطرابات الأكل). استشر متخصصًا إن كانت لديك أي حالة.', 'Intermittent fasting is not for everyone (pregnancy, diabetes, medication, eating disorder history). Ask a specialist if any applies.')) + '</p>' + (plus.fastDone ? '<p class="ap-note">' + esc(L('صيامات أتممتها: ', 'Fasts completed: ') + plus.fastDone) + '</p>' : '') + '<div class="ap-bottom"><button type="button" class="ap-btn" id="ap-fstart">' + esc(L('ابدأ الصيام الآن', 'Start fasting now')) + '</button></div>';
   }
   el.innerHTML = h;
   $$('[data-fp]', el).forEach((b) => b.addEventListener('click', () => { sub.fp = b.dataset.fp; fastView(el); }));
@@ -1550,7 +1569,7 @@ function markStretchDone() {
   persist();
 }
 /* ---------- صوت + اهتزاز + صوت التشجيع ---------- */
-const SET_DEF = { snd: 'chime', vib: true, rest: 60, warm: false, vol: 0.7 };
+const SET_DEF = { snd: 'chime', vib: true, rest: 60, warm: true, vol: 0.7 };
 const cfg = () => Object.assign({}, SET_DEF, plus.set || {});
 function tone(f, ms, when) {
   try {
@@ -1789,9 +1808,9 @@ function paintLog() {
 function logSet() {
   const P = PL; if (!P) return; const s = logTarget(P); if (!s) return;
   const kgIn = $('#ap-lkg'); const repsIn = $('#ap-lreps'); if (!kgIn || !repsIn) return;
-  const kg = readNum(kgIn.value); const reps = readNum(repsIn.value);
+  const kg = kgIn.value.trim() ? readNum(kgIn.value) : 0; const reps = repsIn.value.trim() ? readNum(repsIn.value) : (parseInt(String(s.reps || ''), 10) || 0);
   if (!(kg >= 0 && kg <= 1000)) { toast(L('اكتب الوزن بالكيلو، و0 لوزن الجسم', 'Enter the weight in kg, 0 for bodyweight')); kgIn.focus(); return; }
-  if (!(reps >= 1 && reps <= 1000)) { toast(L('اكتب عدد العدات', 'Enter the reps')); repsIn.focus(); return; }
+  if (!(reps >= 0 && reps <= 1000 && (reps >= 1 || !repsIn.value.trim()))) { toast(L('اكتب عدد العدات', 'Enter the reps')); repsIn.focus(); return; }
   const e = EX_BY_ID[s.ex] || {};
   const row = { d: stamp(), sid: P.sid, ex: s.ex, en: (e.name && e.name.en) || '', n: s.set, kg: kg, reps: Math.round(reps) };
   P.log[logKey(s)] = row;
@@ -1806,7 +1825,7 @@ function logBody() {
   return '<div class="ap-guide ap-player ap-pl2 ap-logger"><h2>' + esc(PL.opt.title || L('تمرين اليوم', "Today's workout")) + '</h2>' +
     '<div class="ap-prow"><p id="ap-lsub"></p><button type="button" class="ap-pill" id="ap-pvideo">' + esc(L('صوّر وحلّل التمرين', 'Film and analyse')) + '</button></div>' +
     '<div class="ap-pimg" id="ap-pimg"></div><h3 id="ap-lname"></h3><div class="ap-lgrid" id="ap-lgrid"></div>' +
-    '<p class="ap-lneed">' + esc(L('لا تنس: سجّل الوزن والعدات قبل الانتقال (مطلوب)', 'Remember: log weight and reps before moving on (required)')) + '</p>' +
+    '<p class="ap-lneed">' + esc(L('سجّل الوزن والعدات لتتابع تقدّمك (اختياري)', 'Log weight and reps to track progress (optional)')) + '</p>' +
     '<div class="ap-lrest" id="ap-lrest" hidden><div><small>' + esc(L('وقت الراحة', 'Rest time')) + '</small><b id="ap-psec" dir="ltr">0</b></div><button type="button" data-radj="-15">' + esc(L('-15 ث', '-15 s')) + '</button><button type="button" data-radj="15">' + esc(L('+15 ث', '+15 s')) + '</button><button type="button" id="ap-pskip">' + esc(L('تخطَّ', 'Skip')) + '</button></div>' +
     '<button type="button" class="ap-lmusic" id="ap-pmus"><span>♫</span><b>' + esc(L('الأغاني', 'Music')) + '</b><small>' + esc(link ? L('قائمتك جاهزة', 'Your playlist is ready') : L('اختر قائمتك', 'Pick your playlist')) + '</small></button>' +
     '<div id="ap-php" class="ap-php"></div><div class="ap-bar"><i id="ap-ptot" style="width:0%"></i></div>' +

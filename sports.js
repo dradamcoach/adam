@@ -77,12 +77,16 @@ export const SPORTS = [
   { id: 'triathlon',    group: 'endurance', metric: 'distance_time', ar: 'ترايثلون',          en: 'Triathlon' },
   { id: 'rowing',       group: 'endurance', metric: 'distance_time', ar: 'تجديف',             en: 'Rowing' },
   { id: 'walking',      group: 'endurance', metric: 'distance_time', ar: 'مشي',               en: 'Walking' },
+  { id: 'hiking', group: 'endurance', metric: 'distance_time', ar: 'المشي الجبلي', en: 'Hiking' },
 
   /* مائية */
   { id: 'swimming',     group: 'water',     metric: 'distance_time', ar: 'سباحة',             en: 'Swimming' },
   { id: 'water_polo',   group: 'water',     metric: 'score',         ar: 'كرة ماء',           en: 'Water polo' },
   { id: 'diving',       group: 'water',     metric: 'session',       ar: 'غطس',               en: 'Diving' },
   { id: 'surfing',      group: 'water',     metric: 'session',       ar: 'ركوب الأمواج',      en: 'Surfing' },
+  { id: 'sailing', group: 'water', metric: 'session', ar: 'الشراع', en: 'Sailing' },
+  { id: 'canoe_kayak', group: 'water', metric: 'distance_time', ar: 'الكانوي والكاياك', en: 'Canoe & kayak' },
+  { id: 'artistic_swimming', group: 'water', metric: 'session', ar: 'السباحة التوقيعية', en: 'Artistic swimming' },
 
   /* جماعية */
   { id: 'football',     group: 'team',      metric: 'score',         ar: 'كرة قدم',           en: 'Football' },
@@ -93,6 +97,12 @@ export const SPORTS = [
   { id: 'baseball',     group: 'team',      metric: 'score',         ar: 'بيسبول',            en: 'Baseball' },
   { id: 'hockey',       group: 'team',      metric: 'score',         ar: 'هوكي',              en: 'Hockey' },
   { id: 'futsal',       group: 'team',      metric: 'score',         ar: 'خماسي',             en: 'Futsal' },
+  { id: 'netball', group: 'team', metric: 'score', ar: 'كرة الشبكة', en: 'Netball' },
+  { id: 'softball', group: 'team', metric: 'score', ar: 'السوفتبول', en: 'Softball' },
+  { id: 'american_football', group: 'team', metric: 'score', ar: 'كرة القدم الأمريكية', en: 'American football' },
+  { id: 'ice_hockey', group: 'team', metric: 'score', ar: 'هوكي الجليد', en: 'Ice hockey' },
+  { id: 'beach_soccer', group: 'team', metric: 'score', ar: 'كرة القدم الشاطئية', en: 'Beach soccer' },
+  { id: 'lacrosse', group: 'team', metric: 'score', ar: 'لاكروس', en: 'Lacrosse' },
 
   /* مضرب */
   { id: 'tennis',       group: 'racket',    metric: 'score',         ar: 'تنس',               en: 'Tennis' },
@@ -100,6 +110,10 @@ export const SPORTS = [
   { id: 'squash',       group: 'racket',    metric: 'score',         ar: 'اسكواش',            en: 'Squash' },
   { id: 'badminton',    group: 'racket',    metric: 'score',         ar: 'ريشة طائرة',        en: 'Badminton' },
   { id: 'padel',        group: 'racket',    metric: 'score',         ar: 'بادل',              en: 'Padel' },
+  { id: 'pickleball', group: 'racket', metric: 'score', ar: 'بيكلبول', en: 'Pickleball' },
+  { id: 'beach_tennis', group: 'racket', metric: 'score', ar: 'تنس الشاطئ', en: 'Beach tennis' },
+  { id: 'racquetball', group: 'racket', metric: 'score', ar: 'راكيتبول', en: 'Racquetball' },
+  { id: 'speedball', group: 'racket', metric: 'score', ar: 'الإسبيدبول', en: 'Speedball' },
 
   /* قتالية */
   { id: 'boxing',       group: 'combat',    metric: 'rounds',        ar: 'ملاكمة',            en: 'Boxing' },
@@ -110,6 +124,8 @@ export const SPORTS = [
   { id: 'taekwondo',    group: 'combat',    metric: 'rounds',        ar: 'تايكوندو',          en: 'Taekwondo' },
   { id: 'wrestling',    group: 'combat',    metric: 'rounds',        ar: 'مصارعة',            en: 'Wrestling' },
   { id: 'fencing',      group: 'combat',    metric: 'rounds',        ar: 'مبارزة',            en: 'Fencing' },
+  { id: 'sambo', group: 'combat', metric: 'rounds', ar: 'سامبو', en: 'Sambo' },
+  { id: 'aikido', group: 'combat', metric: 'rounds', ar: 'أيكيدو', en: 'Aikido' },
 
   /* قوة ورفع */
   { id: 'fitness',      group: 'strength',  metric: 'session',       ar: 'فيتنس وصالة',       en: 'Fitness & gym' },
@@ -129,6 +145,11 @@ export const SPORTS = [
   { id: 'shot_put',     group: 'athletics', metric: 'score',         ar: 'دفع الجلة',         en: 'Shot put' },
   { id: 'javelin',      group: 'athletics', metric: 'score',         ar: 'رمي الرمح',         en: 'Javelin' },
   { id: 'hurdles',      group: 'athletics', metric: 'distance_time', ar: 'حواجز',             en: 'Hurdles' },
+  { id: 'triple_jump', group: 'athletics', metric: 'score', ar: 'الوثب الثلاثي', en: 'Triple jump' },
+  { id: 'pole_vault', group: 'athletics', metric: 'score', ar: 'القفز بالزانة', en: 'Pole vault' },
+  { id: 'discus', group: 'athletics', metric: 'score', ar: 'رمي القرص', en: 'Discus' },
+  { id: 'hammer_throw', group: 'athletics', metric: 'score', ar: 'رمي المطرقة', en: 'Hammer throw' },
+  { id: 'decathlon', group: 'athletics', metric: 'score', ar: 'العشاري', en: 'Decathlon' },
 
   /* جمباز ومرونة */
   { id: 'gymnastics',   group: 'gymnastic', metric: 'session',       ar: 'جمباز',             en: 'Gymnastics' },
@@ -136,10 +157,14 @@ export const SPORTS = [
   { id: 'pilates',      group: 'gymnastic', metric: 'session',       ar: 'بيلاتس',            en: 'Pilates' },
   { id: 'dance',        group: 'gymnastic', metric: 'session',       ar: 'رقص',               en: 'Dance' },
   { id: 'cheerleading', group: 'gymnastic', metric: 'session',       ar: 'تشجيع استعراضي',    en: 'Cheerleading' },
+  { id: 'aerobics', group: 'gymnastic', metric: 'session', ar: 'الأيروبيك', en: 'Aerobics' },
+  { id: 'zumba', group: 'gymnastic', metric: 'session', ar: 'زومبا', en: 'Zumba' },
+  { id: 'spinning', group: 'endurance', metric: 'session', ar: 'السبيننج', en: 'Spinning' },
 
   /* شتوية */
   { id: 'skiing',       group: 'winter',    metric: 'session',       ar: 'تزلج على الجليد',   en: 'Skiing' },
   { id: 'ice_skating',  group: 'winter',    metric: 'session',       ar: 'تزحلق على الجليد',  en: 'Ice skating' },
+  { id: 'snowboarding', group: 'winter', metric: 'session', ar: 'التزلج على اللوح', en: 'Snowboarding' },
 
   /* أخرى */
   { id: 'golf',         group: 'other',     metric: 'score',         ar: 'جولف',              en: 'Golf' },
@@ -149,6 +174,8 @@ export const SPORTS = [
   { id: 'shooting',     group: 'other',     metric: 'score',         ar: 'رماية',             en: 'Shooting' },
   { id: 'skating',      group: 'other',     metric: 'session',       ar: 'تزلج بعجل',         en: 'Skateboarding' },
   { id: 'parkour',      group: 'other',     metric: 'session',       ar: 'باركور',            en: 'Parkour' },
+  { id: 'modern_pentathlon', group: 'other', metric: 'score', ar: 'الخماسي الحديث', en: 'Modern pentathlon' },
+  { id: 'arm_wrestling', group: 'strength', metric: 'rounds', ar: 'مصارعة الذراعين', en: 'Arm wrestling' },
   { id: 'kungfu',        group: 'combat',    metric: 'rounds',        ar: 'كونغ فو',           en: 'Kung fu' },
   { id: 'muaythai',      group: 'combat',    metric: 'rounds',        ar: 'مواي تاي',          en: 'Muay Thai' },
   { id: 'bjj',           group: 'combat',    metric: 'rounds',        ar: 'جوجيتسو برازيلي',   en: 'Brazilian jiu-jitsu' },
