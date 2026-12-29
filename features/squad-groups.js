@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initSquadGroups().
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { daysAgo } from './shapes.js?v=2';
+import { daysAgo } from './shapes.js?v=3';
 
 let setDoc, db, t, fill, problemText, sqIsCoach, sqIsLead, sqMe, sqSeasonNow, sqPhaseName, renderSquad, sqLogStatus, planDocId, getLang, getSquadCurrent, getSquadLogs, getSquadPlan;
 

@@ -6,7 +6,7 @@
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { glyph, glyphKey, REWARD_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
-import { REWARD_SEEDS } from './lists.js?v=4';
+import { REWARD_SEEDS } from './lists.js?v=5';
 
 let addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, notify, chalL, giveBonus;
 

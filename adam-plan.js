@@ -979,7 +979,7 @@
     h += '<' + (act ? 'button type="button" data-p6-act="' + act + '"' : 'div') + ' class="p6-hero2' + (act ? '' : ' is-static') + '">' +
       '<span class="p6-h2art">' + heroArt(st) + '</span>' +
       '<span class="p6-h2line">' + line + '</span>' +
-      (act === 'reload' || act === 'templates' ? '<span class="p6-h2cta">' + (act === 'reload' ? L('حاول مرة أخرى', 'Try again') : L('اختر قالبًا', 'Pick a template')) + '</span>' : '') +
+      (act === 'reload' || act === 'templates' ? '<span class="p6-h2cta">' + (act === 'reload' ? L('حاول مرة أخرى', 'Try again') : L('اختر برنامجًا', 'Pick a program')) + '</span>' : '') +
       '</' + (act ? 'button' : 'div') + '>';
 
     if (st !== 'load') {
@@ -1040,8 +1040,8 @@
     }
     if (!plan) {
       return h + '<div class="v6-card">' + emptyCard('tpl', L('لا يوجد مخطط بعد', 'No plan yet'),
-        L('اختر قالبًا جاهزًا أو ابدأ الكتابة بنفسك.', 'Pick a ready template or start writing your own.'),
-        '<div class="p6-actions">' + btn(L('قوالب جاهزة', 'Ready templates'), 'templates', { icon: 'tpl' }) +
+        L('اختر برنامجًا جاهزًا أو ابدأ الكتابة بنفسك.', 'Pick a ready program or start writing your own.'),
+        '<div class="p6-actions">' + btn(L('برامج جاهزة', 'Ready programs'), 'templates', { icon: 'tpl' }) +
         btn(L('ابدأ من الصفر', 'Start blank'), 'blank', { cls: 'ghost', icon: 'plus' }) + '</div>', 'tpl') + '</div>' +
         (M.msg ? msgHtml() : '');
     }
@@ -1065,7 +1065,7 @@
       flatRow('goWeeks', L('الأسابيع والبلوكات', 'Weeks and blocks'),
         fill(L('{n} أسبوع في {p} فترة', '{n} weeks in {p} periods'), { n: d(flat.length), p: d(plan.periods.length) })) +
       flatRow('goProgress', L('التقدّم', 'Progress'), L('شدة الحمل على مدار الموسم', 'Load across the season')) +
-      flatRow('moreSheet', L('المزيد', 'More'), L('بنك التمرينات · طباعة · قوالب · حفظ', 'Session bank · print · templates · save')) +
+      flatRow('moreSheet', L('المزيد', 'More'), L('بنك التمرينات · طباعة · برامج · حفظ', 'Session bank · print · programs · save')) +
       '</div>';
 
     h2 += '<div class="p6-endpad"></div>';
@@ -1186,8 +1186,8 @@
       '<div class="p6-morelist">' +
       menuRow('goBank', 'book', L('بنك التمرينات', 'Session bank'), fill(L('{n} تمرينة', '{n} sessions'), { n: d(Object.keys(plan.sessions || {}).length) })) +
       menuRow('print', 'print', L('طباعة وتصدير', 'Print and export'), L('ملف PDF · Word · Excel', 'PDF · Word · Excel file')) +
-      menuRow('templates', 'tpl', L('قوالب جاهزة', 'Ready templates'), L('ابدأ من قالب واحفظ وقتك', 'Start from a template')) +
-      (lead ? menuRow('saveTpl', 'copy', L('احفظ كقالب', 'Save as template'), L('احفظ هذا الموسم لاستخدامه مرة أخرى', 'Reuse this season later')) : '') +
+      menuRow('templates', 'tpl', L('برامج جاهزة', 'Ready programs'), L('ابدأ من برنامج واحفظ وقتك', 'Start from a program')) +
+      (lead ? menuRow('saveTpl', 'copy', L('احفظ كبرنامج', 'Save as program'), L('احفظ هذا الموسم لاستخدامه مرة أخرى', 'Reuse this season later')) : '') +
       (lead ? menuRow('save', 'save', L('احفظ المخطط', 'Save plan'), L('يحفظ كل التعديلات', 'Saves all changes')) : '') +
       '</div></div>';
   }
@@ -1687,18 +1687,18 @@
     return h;
   }
 
-  /* ---------------- القوالب ---------------- */
+  /* ---------------- البرامج ---------------- */
   function templatesView() {
-    var h = head(L('قوالب مواسم جاهزة', 'Ready season templates'), L('القوالب', 'Templates'), '', 'backPlan');
+    var h = head(L('برامج مواسم جاهزة', 'Ready season programs'), L('البرامج', 'Programs'), '', 'backPlan');
     if (!M.tpl.list && !M.tpl.err) ensureTemplates();
-    if (M.tpl.err) return h + '<div class="v6-card">' + emptyCard('warn', L('تعذّر تحميل القوالب', 'Could not load templates'), esc(M.tpl.err)) + '</div>';
-    if (!M.tpl.list) return h + '<div class="v6-card p6-loading"><span class="p6-spin"></span>' + L('جارٍ تحميل القوالب…', 'Loading templates…') + '</div>';
+    if (M.tpl.err) return h + '<div class="v6-card">' + emptyCard('warn', L('تعذّر تحميل البرامج', 'Could not load programs'), esc(M.tpl.err)) + '</div>';
+    if (!M.tpl.list) return h + '<div class="v6-card p6-loading"><span class="p6-spin"></span>' + L('جارٍ تحميل البرامج…', 'Loading programs…') + '</div>';
 
     var sports = [{ id: '', ar: 'كل الرياضات', en: 'All sports' }];
     var seen = {};
     M.tpl.list.forEach(function (tp) { if (tp.sport && !seen[tp.sport]) { seen[tp.sport] = 1; sports.push({ id: tp.sport, ar: sportName(tp.sport), en: sportName(tp.sport) }); } });
     h += '<div class="p6-row2">' + field(L('الرياضة', 'Sport'), select('tpl', 'sport', sports, M.tpl.sport, { rerender: true })) +
-      field(L('ابحث عن قالب', 'Search templates'), input('tpl', 'q', M.tpl.q, { ph: L('اكتب اسم القالب…', 'Type a template name…') })) + '</div>';
+      field(L('ابحث عن برنامج', 'Search programs'), input('tpl', 'q', M.tpl.q, { ph: L('اكتب اسم البرنامج…', 'Type a program name…') })) + '</div>';
 
     var q = String(M.tpl.q || '').trim().toLowerCase();
     var rows = M.tpl.list.filter(function (tp) {
@@ -1706,7 +1706,7 @@
       if (!q) return true;
       return (pv(tp.title) + ' ' + pv(tp.goal) + ' ' + sportName(tp.sport)).toLowerCase().indexOf(q) !== -1;
     });
-    if (!rows.length) h += '<div class="v6-card">' + emptyCard('tpl', L('لا توجد قوالب مطابقة', 'No matching templates'), L('جرّب رياضة أخرى أو كلمة أبسط.', 'Try another sport or a simpler word.'), '', 'tpl') + '</div>';
+    if (!rows.length) h += '<div class="v6-card">' + emptyCard('tpl', L('لا توجد برامج مطابقة', 'No matching programs'), L('جرّب رياضة أخرى أو كلمة أبسط.', 'Try another sport or a simpler word.'), '', 'tpl') + '</div>';
     rows.forEach(function (tp) {
       var weeks = tplWeeks(tp);
       var phases = (tp.periods || []).map(function (p) {
@@ -1720,7 +1720,7 @@
           fill(L('{n} تمرينات في الأسبوع', '{n} sessions/week'), { n: d(tp.sessionsPerWeek || '') })].filter(Boolean).join(' · ')) + '</p>' +
         '<p class="p6-tpl-goal">' + esc(pv(tp.goal)) + '</p>' +
         '<div class="p6-phases">' + phases + '</div>' +
-        '<div class="p6-actions">' + btn(L('استخدم هذا القالب', 'Use this template'), 'useTpl', { v: tp.id, cls: 'sm p6-primary' }) + '</div></div>';
+        '<div class="p6-actions">' + btn(L('استخدم هذا البرنامج', 'Use this program'), 'useTpl', { v: tp.id, cls: 'sm p6-primary' }) + '</div></div>';
     });
     if (M.msg) h += msgHtml();
     return h;
@@ -1858,7 +1858,7 @@
       return all;
     }).catch(function () {
       M.tpl.loading = false;
-      M.tpl.err = L('لم تُحمّل ملفات القوالب.', 'Template files did not load.');
+      M.tpl.err = L('لم تُحمّل ملفات البرامج.', 'Program files did not load.');
       paint();
       return [];
     });
@@ -1951,11 +1951,11 @@
         var tp = (M.tpl.list || []).filter(function (x) { return x.id === vArg; })[0];
         if (!tp) return;
         if (Object.keys((plan && plan.sessions) || {}).length &&
-          !window.confirm(L('سيحل القالب محل المخطط الحالي. هل أنت متأكد؟', 'The template will replace the current plan. Continue?'))) return;
+          !window.confirm(L('سيحل البرنامج محل المخطط الحالي. هل أنت متأكد؟', 'The program will replace the current plan. Continue?'))) return;
         var start = (plan && plan.start) || TODAY;
         M.plan = fromTemplate(tp, start);
         M.selWeek = -1; M.dirty = true; M.view = 'plan';
-        say(L('طُبّق القالب. عدّل ما تريد واضغط على «احفظ المخطط».', 'Template applied. Edit what you need, then save.'), 'ok');
+        say(L('طُبّق البرنامج. عدّل ما تريد واضغط على «احفظ المخطط».', 'Program applied. Edit what you need, then save.'), 'ok');
         paint(); return;
       }
 
@@ -1968,18 +1968,18 @@
       case 'saveTpl': {
         if (!plan) return;
         if (!weeksFlat(plan).length || !Object.keys(plan.sessions || {}).length) {
-          say(L('لا يمكن حفظ قالب فارغ: أضف أسابيع وتمرينات أولًا.', 'Cannot save an empty template: add weeks and sessions first.'), 'error');
+          say(L('لا يمكن حفظ برنامج فارغ: أضف أسابيع وتمرينات أولًا.', 'Cannot save an empty program: add weeks and sessions first.'), 'error');
           paint(); return;
         }
-        var nm = window.prompt(L('اسم القالب', 'Template name'), pv(plan.title) || '');
+        var nm = window.prompt(L('اسم البرنامج', 'Program name'), pv(plan.title) || '');
         if (nm === null) return;
         if (window.AdamV6PlanData && window.AdamV6PlanData.saveTemplate) {
           window.AdamV6PlanData.saveTemplate(plan, nm.trim() || pv(plan.title)).then(function (ok) {
-            say(ok ? L('أُرسل القالب للمراجعة.', 'Template sent for review.') : L('تعذّر إرسال القالب.', 'Could not send the template.'), ok ? 'ok' : 'error');
+            say(ok ? L('أُرسل البرنامج للمراجعة.', 'Program sent for review.') : L('تعذّر إرسال البرنامج.', 'Could not send the program.'), ok ? 'ok' : 'error');
             paint();
           });
         } else {
-          say(L('حفظ القوالب يعمل داخل التطبيق.', 'Saving templates runs inside the app.'), 'error');
+          say(L('حفظ البرامج يعمل داخل التطبيق.', 'Saving programs runs inside the app.'), 'error');
           paint();
         }
         return;
@@ -3364,7 +3364,7 @@
     setView: function (v) { M.view = v; paint(); },
     journeyCards: journeyCards,
     figures: function (h) { return ['run', 'swim', 'bike'].map(function (p) { return figureSvg(p, h || 96); }).join(''); },
-    /* للمعاينة: يبني مخطط كامل من قالب حقيقي من library/plans-*.js */
+    /* للمعاينة: يبني مخطط كامل من برنامج حقيقي من library/plans-*.js */
     openTemplate: function (id) {
       return ensureTemplates().then(function (list) {
         var tp = (list || []).filter(function (x) { return x.id === id; })[0];

@@ -1585,7 +1585,7 @@
     var list = await DB.all('challenges').catch(function () { return []; });
     list.sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); });
 
-    /* القوالب */
+    /* البرامج */
     var tplCard = el('div', 'adm-card');
     var th = el('div', 'adm-card-h'); th.appendChild(el('b', '', 'مسابقات جاهزة')); tplCard.appendChild(th);
     tplCard.appendChild(el('p', 'adm-note', 'اضغط على واحدة لتملأ النموذج تحتها، ويمكنك تعديل أي شيء قبل النشر.'));

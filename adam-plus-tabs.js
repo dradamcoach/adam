@@ -782,7 +782,7 @@
     sport: function (j) {
       var r = wkRanges(j.weeks, [0.35, 0.4, 0.25]);
       return {
-        idea: L('برنامج رياضي بيبني القدرة العامة الأول، بعدها الحركة الخاصة باللعبة، وبعدها الأداء تحت التعب. الحصص جاية من قوالب الرياضة في المكتبة، والشدة بتتحكم بالـ RPE.',
+        idea: L('برنامج رياضي بيبني القدرة العامة الأول، بعدها الحركة الخاصة باللعبة، وبعدها الأداء تحت التعب. الحصص جاية من برامج الرياضة في المكتبة، والشدة بتتحكم بالـ RPE.',
           'A sport programme: general capacity first, then game-specific movement, then performance under fatigue. Sessions come from the sport templates in the library.'),
         sess: L('3–4 حصص في الأسبوع · حصة منهم خاصة باللعبة', '3-4 sessions a week, one of them sport-specific'),
         suits: [L('تمارس هذه الرياضة أسبوعيًا', 'You play this sport weekly'),
@@ -796,7 +796,7 @@
             'Base strength 3 sets × 8-10 · easy cardio · RPE 6-7'),
             phys: L('القدرة الهوائية والقوة العامة هما الأساس الذي يُبنى عليه الأداء الخاص.',
               'Aerobic capacity and general strength are the floor the specific work is built on.') },
-          { r: r[1], n: L('حركة خاصة', 'Sport-specific'), load: L('قوالب اللعبة من المكتبة + فترات 4×4 بشدة 90–95% (Helgerud) · RPE 8',
+          { r: r[1], n: L('حركة خاصة', 'Sport-specific'), load: L('برامج اللعبة من المكتبة + فترات 4×4 بشدة 90–95% (Helgerud) · RPE 8',
             'Sport templates from the library + 4×4 intervals at 90-95% (Helgerud) · RPE 8'),
             phys: L('الجسم بيبدأ يتأقلم على نمط الحركة نفسه، والقلب بيوصل لأقصى حجم ضربة.',
               'The body adapts to the movement pattern itself and stroke volume peaks.') },
@@ -2226,7 +2226,7 @@
 
 
   /* ============================================================
-     المكتبة — تمارين وقوالب وأكل وبرامج
+     المكتبة — تمارين وبرامج وأكل وبرامج
      ============================================================ */
   var LB = { lt: 'ex', q: '', muscle: '', eq: '', open: '', n: 30, grp: '', openT: '', openP: '', cat: '', xcat: '', musAll: false };
   var CATS = [['', 'الكل', 'All'], ['strength', 'قوة', 'Strength'], ['core', 'بطن وكور', 'Core'], ['conditioning', 'لياقة', 'Conditioning'],
@@ -2309,7 +2309,7 @@
     if (ui.libTab) LB.lt = ui.libTab;
     var h = headBack(L('المكتبة', 'Library'), '', '');
     h += '<div class="v6p-sub">' +
-      [['ex', L('التمارين', 'Exercises')], ['tpl', L('قوالب التمرين', 'Templates')], ['food', L('الأكل', 'Foods')], ['prog', L('البرامج', 'Programmes')]]
+      [['ex', L('التمارين', 'Exercises')], ['tpl', L('برامج التمرين', 'Programs')], ['food', L('الأكل', 'Foods')], ['prog', L('البرامج', 'Programmes')]]
         .map(function (t) { return '<button type="button" data-lbt="' + t[0] + '" class="' + (LB.lt === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     if (LB.lt === 'ex') h += libEx();
     else if (LB.lt === 'tpl') h += libTpl();
@@ -2415,7 +2415,7 @@
     if (LB.openT) {
       var t = all.filter(function (x) { return x.id === LB.openT; })[0];
       if (!t) { LB.openT = ''; return libTpl(); }
-      var h = headBack(tplName(t), L('قالب تمرين', 'Workout template'), '', 'back');
+      var h = headBack(tplName(t), L('برنامج تمرين', 'Workout program'), '', 'back');
       if (t.note) h += '<div class="v6p-note ok">' + ico('check') + '<span>' + esc(L('ar', 'en') === 'en' ? (t.note.en || t.note.ar) : (t.note.ar || t.note.en)) + '</span></div>';
       h += '<div class="v6p-card">' + (t.items || []).map(function (it) {
         var e = exById(it.libId || it.id) || (it.en ? (MOD.ex || []).filter(function (x) { return String(x.en || '').toLowerCase() === String(it.en).toLowerCase(); })[0] : null);
@@ -2425,7 +2425,7 @@
       h += '<div class="v6p-actions"><button type="button" class="v6p-btn" data-lbtpluse="' + esc(t.id) + '">' + L('استخدمه في خطتي', 'Use in my plan') + '</button></div>';
       return h;
     }
-    if (!all.length) { want(['tpl']); return loadingBox(L('بنحمّل القوالب...', 'Loading templates...')); }
+    if (!all.length) { want(['tpl']); return loadingBox(L('بنحمّل البرامج...', 'Loading programs...')); }
     var q = (LB.q || '').trim().toLowerCase();
     var groups = {};
     all.forEach(function (t) { if (t.group) groups[t.group] = (groups[t.group] || 0) + 1; });
@@ -2434,13 +2434,13 @@
       if (!q) return true;
       return (String(t.ar) + ' ' + String(t.en)).toLowerCase().indexOf(q) !== -1;
     });
-    var h = '<input class="v6p-input" data-lbq="1" placeholder="' + L('دوّر في القوالب', 'Search templates') + '" value="' + esc(LB.q) + '" style="margin-bottom:10px">';
+    var h = '<input class="v6p-input" data-lbq="1" placeholder="' + L('دوّر في البرامج', 'Search programs') + '" value="' + esc(LB.q) + '" style="margin-bottom:10px">';
     h += chips([['', L('الكل', 'All')]].concat(Object.keys(groups).map(function (g) {
       var grp = ((MOD.sport && MOD.sport.SPORT_GROUPS) || {})[g];
       return [g, grp ? pick(grp) : g];
     })), LB.grp, 'lbgrp');
-    h += '<div class="v6-sec"><h2>' + L('قوالب التمرين', 'Templates') + '</h2><span style="font-size:12.5px;color:var(--v6-mut)">' + nb(list.length) + '</span></div>';
-    if (!list.length) return h + emptyBox('timer', L('لا يوجد قالب مطابق', 'No matching template'), L('استخدم كلمة أخرى أو اختر مجموعة أخرى.', 'Try another word or group.'));
+    h += '<div class="v6-sec"><h2>' + L('برامج التمرين', 'Programs') + '</h2><span style="font-size:12.5px;color:var(--v6-mut)">' + nb(list.length) + '</span></div>';
+    if (!list.length) return h + emptyBox('timer', L('لا يوجد برنامج مطابق', 'No matching program'), L('استخدم كلمة أخرى أو اختر مجموعة أخرى.', 'Try another word or group.'));
     h += '<div class="v6-list">' + list.slice(0, LB.n).map(function (t) {
       return '<button type="button" class="v6-row" data-lbtpl="' + esc(t.id) + '">' +
         '<span class="v6-av" style="background:rgba(60,232,132,.14);color:#d6f7e6">' + ico('dumbbell') + '</span>' +
@@ -2534,9 +2534,9 @@
           var e = exById(it.libId || it.id);
           return e ? { id: e.id, sets: n2(it.sets) || 3, reps: it.reps || '10' } : null;
         }).filter(Boolean);
-        if (!items.length) { alertBox(L('لم أستطع مطابقة تمارين هذا القالب مع المكتبة', 'Could not match this template\'s exercises to the library')); return; }
+        if (!items.length) { alertBox(L('لم أستطع مطابقة تمارين هذا البرنامج مع المكتبة', 'Could not match this template\'s exercises to the library')); return; }
         ST.s.train.days.push({ kind: 'custom', wd: dayIdx(new Date()), items: items });
-        save(); alertBox(L('أُضيف القالب إلى خطتك', 'Template added to your plan'));
+        save(); alertBox(L('أُضيف البرنامج إلى خطتك', 'Program added to your plan'));
       });
     });
     root.querySelectorAll('[data-lbproguse]').forEach(function (b) {
@@ -3147,7 +3147,7 @@
   });
 
   /* ============================================================
-     تأهيلي — قوالب التأهيل من مكتبة المشروع، بمراحلها وتمارينها
+     تأهيلي — برامج التأهيل من مكتبة المشروع، بمراحلها وتمارينها
      ============================================================ */
   var RH = { open: '' };
   var RH_PARTS = { shoulder: ['الكتف', 'Shoulder'], neck: ['الرقبة', 'Neck'], lower_back: ['أسفل الظهر', 'Lower back'],
@@ -3173,19 +3173,19 @@
   function screenRehab() {
     ensureRehab();
     var list = rhList();
-    if (!list.length) return body(headBack(L('تأهيلي', 'My rehab'), L('قوالب من مكتبة التأهيل', 'From the rehab library'), '') +
-      loadingBox(L('بنحمّل قوالب التأهيل...', 'Loading rehab templates...')));
+    if (!list.length) return body(headBack(L('تأهيلي', 'My rehab'), L('برامج من مكتبة التأهيل', 'From the rehab library'), '') +
+      loadingBox(L('بنحمّل برامج التأهيل...', 'Loading rehab programs...')));
     if (RH.open) return rhDetail(RH.open);
-    var h = headBack(L('تأهيلي', 'My rehab'), L('قوالب من مكتبة التأهيل', 'From the rehab library'), '');
+    var h = headBack(L('تأهيلي', 'My rehab'), L('برامج من مكتبة التأهيل', 'From the rehab library'), '');
     h += '<p class="v6-hint" style="margin:2px 0 12px">' +
-      L('قوالب مبدئية للتأهيل، تُراجع مع مختص قبل الاستخدام.', 'Starting-point rehab templates, reviewed with a professional before use.') + '</p>';
+      L('برامج مبدئية للتأهيل، تُراجع مع مختص قبل الاستخدام.', 'Starting-point rehab programs, reviewed with a professional before use.') + '</p>';
     var order = ['knee', 'shoulder', 'lower_back', 'hip', 'ankle', 'wrist', 'neck', 'elbow', 'foot', 'back', 'other'];
     var groups = {};
     list.forEach(function (t) { (groups[t.bodyPart] = groups[t.bodyPart] || []).push(t); });
     order.forEach(function (k) {
       var g = groups[k]; if (!g || !g.length) return;
       h += '<div class="v6p-sec-row"><h2><span>' + esc(rhPart(k)) + '</span><i class="v6p-cnt">' +
-        nb(g.length) + L(' قوالب', ' templates') + '</i></h2></div>';
+        nb(g.length) + L(' برامج', ' programs') + '</i></h2></div>';
       h += '<div class="v6-list">' + g.map(function (t) {
         return '<button type="button" class="v6-row" data-rhopen="' + esc(t.id) + '">' +
           '<span class="v6-rt"><b>' + esc(L(t.name.ar, t.name.en)) + '</b><small>' +
@@ -3202,7 +3202,7 @@
     var h = headBack(L(t.name.ar, t.name.en), rhPart(t.bodyPart) + L(' · ', ' · ') +
       (t.phases || []).length + L(' مراحل', ' phases'), '', 'back');
     h += '<p class="v6-hint" style="margin:2px 0 12px">' +
-      L('قالب مبدئي، يُراجع مع مختص قبل الاستخدام.', 'Starting-point template, reviewed with a professional before use.') + '</p>';
+      L('برنامج مبدئي، يُراجع مع مختص قبل الاستخدام.', 'Starting-point program, reviewed with a professional before use.') + '</p>';
     if (t.about) {
       String(L(t.about.ar, t.about.en)).split('\n\n').forEach(function (par) {
         if (par.trim()) h += '<p style="margin:0 0 10px;font-size:13.5px;line-height:1.85;color:#dbe9e4">' + esc(rhFix(par.trim())) + '</p>';

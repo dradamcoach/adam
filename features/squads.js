@@ -8,8 +8,8 @@ import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { glyph, glyphChip } from './glyphs.js?v=2';
 import { sqWriteLog, sqMergePrivate, sqLoadPrivate, sqMigratePrivate } from './squad-private.js?v=1';
-import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=2';
-import { TEMPLATE_LIB_ALIAS } from './lists.js?v=4';
+import { dateStamp, todayStamp, SECTION_KEYS, daysAgo, planLocate } from './shapes.js?v=3';
+import { TEMPLATE_LIB_ALIAS } from './lists.js?v=5';
 
 let mirrorSquadLog, sqL, sqPlanViewers, sqCanSeeProgram, renderSquadSeason, filterMyClients, getDocsCached, setDoc, addDoc, updateDoc, deleteDoc, SPORT_TEMPLATES, db, t, fill, exerciseLibName, days, matchLibraryExercise, sportName, fillSportSelect, clientsScreen, clientScreen, problemText, showScreen, isFullCoachRole, libraryEntryById, templateSectionsForSport, templateTitle, isMyTemplate, templateById, setClientMode, sqStopLive, openSquad, renderSquad, isFullAdminAccount, chatSenderFields, openChatInbox, fetchWelcomeSettings, openInjuryFromSquad, openProgress, notify, openNotifScreen, isIosDevice, isStandaloneApp, pushSupported, pushConfigured, libMediaUrl, prepLibEntry, ensureExtraLibrary, openExerciseSheet, pv, planCompName, planPeriodType, planLoadLevel, planSessionItems, openPlan, fetchMyClientDocs, readLang, readCurrentProviderEmail, readCurrentProviderData, readCurrentClient, getMyTemplates, readClientEmail, getClientRecord, readClientName, getProgressHistory, readSquadCurrent, readSquadLogs, getSquadReturn, getSquadTalk, readSquadPlan, getSquadReady, getSquadAvail, getWelcomeSettings;
 
@@ -152,7 +152,7 @@ function sqSessionsItems(list) {
   return out;
 }
 
-/* عنوان جلسة اليوم في القوايم: قالب واحد، أو أسماء الجلسات متجمعة */
+/* عنوان جلسة اليوم في القوايم: برنامج واحد، أو أسماء الجلسات متجمعة */
 function sqTodayTitle(sq) {
   const list = sqSessionsFor(sq);
   if (!list.length) return '';
@@ -177,7 +177,7 @@ export function sqTemplateItems(tpl) {
     (tpl.sections[sec] || []).forEach(function (src) {
       /* libId لو موجود: بنحلّه بالـid، ولو مش موجود بنجرّبه على alias صريح.
          مفيش مطابقة بالاسم التقريبي لحاجة ليها libId — عشان مانجيبش تمرين غلط.
-         القوالب اللي مالهاش libId أصلاً (sports.js) بتفضل على مطابقة الاسم. */
+         البرامج اللي مالهاش libId أصلاً (sports.js) بتفضل على مطابقة الاسم. */
       const entry = src.libId
         ? (libraryEntryById(src.libId) || libraryEntryById(TEMPLATE_LIB_ALIAS[src.libId] || '') || null)
         : matchLibraryExercise(src.en || src.name);
@@ -197,7 +197,7 @@ export function sqTemplateItems(tpl) {
   return out;
 }
 
-/* قالب اليوم: يوم مكتوب بإيد المدرب جوه الموسم (season.custom) أو قالب جاهز */
+/* برنامج اليوم: يوم مكتوب بإيد المدرب جوه الموسم (season.custom) أو برنامج جاهز */
 function sqTplFor(sq, id) {
   if (!id) return null;
   const c = sq && sq.season && sq.season.custom && sq.season.custom[id];
@@ -206,7 +206,7 @@ function sqTplFor(sq, id) {
 
 export function sqPhaseName(key) { return t('sq_phase_' + (SQ_PHASES.indexOf(key) === -1 ? 'off' : key)); }
 
-/* القوالب اللي تنفع للفريق: رياضته + أنواع التدريب + قوالبي */
+/* البرامج اللي تنفع للفريق: رياضته + أنواع التدريب + برامجي */
 function sqTemplateChoices(sq) {
   return templateSectionsForSport(sq.sport || '').concat([{ label: t('my_templates_group'), list: (getMyTemplates() || []).filter(isMyTemplate) }]);
 }
@@ -453,7 +453,7 @@ document.getElementById('sq-create-btn').addEventListener('click', async functio
     const tpl = SPORT_TEMPLATES.filter(function (x) { return x.sport === sport && x.phase === phase; })[0];
     return tpl ? tpl.id : '';
   };
-  /* خطة مبدئية من قوالب الرياضة: ٣ أيام تمرين في الأسبوع، والمدرب يعدّل */
+  /* خطة مبدئية من برامج الرياضة: ٣ أيام تمرين في الأسبوع، والمدرب يعدّل */
   const planFor = function (phase) {
     const main = guess(phase), prevent = guess('prevent') || main;
     return [main, '', prevent, '', main, '', ''];
@@ -670,7 +670,7 @@ export function renderSquadToday(pane) {
     pane.appendChild(lock);
     return;
   }
-  /* فيه مخطط موسمي؟ جلسة النهارده بتيجي منه (إلا لو المدرب غيّرها النهارده بقالب) */
+  /* فيه مخطط موسمي؟ جلسة النهارده بتيجي منه (إلا لو المدرب غيّرها النهارده ببرنامج) */
   const planLoc = readSquadPlan() ? planLocate(readSquadPlan()) : null;
   const usePlan = !!(planLoc && planLoc.entry && (sq.overrides || {})[todayStamp] === undefined);
   const planSess = usePlan ? planLoc.session : null;

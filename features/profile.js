@@ -5,7 +5,7 @@
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { openHealthSummary } from './health-summary.js?v=1';
+import { openHealthSummary } from './health-summary.js?v=2';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
 
 let fill, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fillSportSelect, clientScreen, clientProfileScreen, openProfileEditor, problemText, showScreen, compressImage, iconSvg, sleepQualityName, trainingDaysName, mealsPerDayName, activityName, goalName, obRenderStep, isFullAdminAccount, aiChatAvailable, fetchWelcomeSettings, readLang, readCurrentProviderData, getOnboardingEditMode, readClientEmail, getTRAINING_DAYS_KEYS, getMEALS_PER_DAY_KEYS, getSLEEP_QUALITY_KEYS, getMONTH_NAMES, getACTIVITY_LEVELS, getGOAL_KEYS, getWelcomeSettings;

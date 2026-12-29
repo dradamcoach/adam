@@ -192,7 +192,7 @@ export const SPORTS = [
 ];
 
 /*
- * قوالب تحضير بدني حسب مجموعة الرياضة.
+ * برامج تحضير بدني حسب مجموعة الرياضة.
  * ⚠️ مسودة مبدئية — راجعها وعدّلها حسب اللاعب ومرحلة موسمه.
  * التمارين بأسماء إنجليزية عشان التطبيق يدوّر على صورها في المكتبة.
  */
@@ -486,7 +486,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Hamstring Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — الرياضات الجماعية ===== */
+  /* ===== برامج إضافية — الرياضات الجماعية ===== */
   {
     id: 'tpl_team_preseason',
     group: 'team',
@@ -538,7 +538,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Calf Stretch', sets: 2, reps: '30s' }, { en: 'Hamstring Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — رياضات المضرب ===== */
+  /* ===== برامج إضافية — رياضات المضرب ===== */
   {
     id: 'tpl_racket_offseason',
     group: 'racket',
@@ -573,7 +573,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Cross-Body Shoulder Stretch', sets: 2, reps: '30s' }, { en: 'Calf Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — الرياضات القتالية ===== */
+  /* ===== برامج إضافية — الرياضات القتالية ===== */
   {
     id: 'tpl_combat_camp',
     group: 'combat',
@@ -608,7 +608,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Neck Stretch', sets: 2, reps: '30s' }, { en: 'Hamstring Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — الرياضات المائية ===== */
+  /* ===== برامج إضافية — الرياضات المائية ===== */
   {
     id: 'tpl_water_dryland',
     group: 'water',
@@ -643,7 +643,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Cross-Body Shoulder Stretch', sets: 2, reps: '30s' }, { en: 'Calf Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — الجمباز والمرونة ===== */
+  /* ===== برامج إضافية — الجمباز والمرونة ===== */
   {
     id: 'tpl_gymnastic_strength',
     group: 'gymnastic',
@@ -678,7 +678,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Hamstring Stretch', sets: 2, reps: '40s' }, { en: 'Hip Flexor Stretch', sets: 2, reps: '40s' }, { en: 'Adductor Stretch', sets: 2, reps: '40s' }, { en: 'Quad Stretch', sets: 2, reps: '40s' }, { en: 'Child\'s Pose', sets: 2, reps: '40s' }]
     }
   },
-  /* ===== قوالب إضافية — الرياضات الشتوية ===== */
+  /* ===== برامج إضافية — الرياضات الشتوية ===== */
   {
     id: 'tpl_winter_base',
     group: 'winter',
@@ -713,7 +713,7 @@ export const SPORT_TEMPLATES = [
       flexibility: [{ en: 'Quad Stretch', sets: 2, reps: '30s' }, { en: 'Hip Flexor Stretch', sets: 2, reps: '30s' }]
     }
   },
-  /* ===== قوالب إضافية — لياقة عامة (تنفع أي عميل) ===== */
+  /* ===== برامج إضافية — لياقة عامة (تنفع أي عميل) ===== */
   {
     id: 'tpl_beginner_full',
     group: 'none',

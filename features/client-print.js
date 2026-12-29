@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initClientPrint().
  */
-import { SECTION_KEYS, MEAL_KEYS, itemMacros, dayTotals, nutritionDayCount, nutritionHasContent } from './shapes.js?v=2';
+import { SECTION_KEYS, MEAL_KEYS, itemMacros, dayTotals, nutritionDayCount, nutritionHasContent } from './shapes.js?v=3';
 
 let t, days, sectionName, daySessions, sessionLabel, rehabHasContent, exerciseDisplayName, saveCurrentDay, mealName, foodDisplayName, localiseReps, tr, physioHasContent, phRomName, planEl, planSheetOpen, planSheetClose, getLang, getCoachNutrition, getCoachWeek, getCoachRehab, getCurrentClient, getCurrentClientName, getCoachPhysio;
 

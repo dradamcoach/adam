@@ -125,7 +125,7 @@ export const CLIENT_TILES = [
   { key: 'sub',      icon: 'card',     labelKey: 'nav_sub',       btn: 'open-subscription-btn' }
 ];
 
-/* alias صريح للـ١١ id الميت اللي في القوالب (٦١ إشارة) — id قديم → id موجود
+/* alias صريح للـ١١ id الميت اللي في البرامج (٦١ إشارة) — id قديم → id موجود
    في الكتالوج الموحّد، متأكد بالاسم الإنجليزي لكل واحد. */
 export const TEMPLATE_LIB_ALIAS = {
   ad_a_skip: 'dr_trk_a_skip',

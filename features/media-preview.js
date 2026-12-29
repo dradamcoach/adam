@@ -125,7 +125,7 @@ export function thumbSrc(exercise) {
   if (exercise.image) return IMAGE_BASE + exercise.image;
 
   /*
-   * برامج قديمة (أو قوالب اتطبّقت قبل ما نخزّن الصورة) بتيجي باسم التمرين
+   * برامج قديمة (أو برامج اتطبّقت قبل ما نخزّن الصورة) بتيجي باسم التمرين
    * ومعرّفه بس. بندوّر على صورته في المكتبة بالمعرّف الأول، وبعدين بالاسم
    * الإنجليزي — عشان العميل يشوف صورة الحركة زي ما المدرب بيشوفها
    */
@@ -164,7 +164,7 @@ export function exerciseDisplayName(exercise) {
       if (name) return name;
     }
   }
-  // تمرين محفوظ بلغة واحدة: نسخة اللغة التانية لو اتخزنت معاه، أو من القوالب
+  // تمرين محفوظ بلغة واحدة: نسخة اللغة التانية لو اتخزنت معاه، أو من البرامج
   if (exercise && exercise.i18n && exercise.i18n[readLang()] && exercise.i18n[readLang()].name) return exercise.i18n[readLang()].name;
   return tr((exercise && exercise.name) || '');
 }

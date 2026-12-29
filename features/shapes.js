@@ -98,7 +98,7 @@ export function exerciseVolume(exercise) {
 }
 
 /*
- * بدل ما نخمّن مسارات صور القوالب، بندوّر على التمرين بالاسم داخل
+ * بدل ما نخمّن مسارات صور البرامج، بندوّر على التمرين بالاسم داخل
  * المكتبة الحقيقية وقت التحميل. لو لقيناه بنجيب صورته، ولو لأ بيفضل
  * من غير صورة — فمستحيل تظهر صورة مكسورة.
  */
@@ -163,7 +163,7 @@ export function normalizeDay(day) {
 
 export const MAX_DAY_SESSIONS = 3;
 
-/* اسم القالب اللي اتحمّل على اليوم — بيتحفظ بس لو المدرب اختار يعرضه للعميل */
+/* اسم البرنامج اللي اتحمّل على اليوم — بيتحفظ بس لو المدرب اختار يعرضه للعميل */
 export function normalizeTplTag(t0) {
   return { id: String(t0.id || '').slice(0, 80), ar: String(t0.ar || '').slice(0, 120), en: String(t0.en || '').slice(0, 120), origin: ['intl', 'local', 'coach'].indexOf(t0.origin) !== -1 ? t0.origin : 'local' };
 }

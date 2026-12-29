@@ -30,7 +30,7 @@ const ALL_MOVES = Object.assign({}, STRETCH_MOVES, STRETCH_MOVES_EXTRA, OFFICE_M
 const ALL_ROUTINES = STRETCH_ROUTINES.concat(STRETCH_ROUTINES_EXTRA, OFFICE_ROUTINES);
 const ALL_RECIPES = RECIPES.concat(RECIPES_EXTRA, RECIPES_SOUPS, RECIPES_ARAB);
 import { foodArt, foodPhoto } from './food-art.js?v=3';
-import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=4';
+import { MU, JOINTS, PATTERNS, GAIT, POSTURE, INJURIES, PRINCIPLES, PLANES, derive, bioIndex, norm, jointById, patternById } from './adam-biomech.js?v=5';
 import { arHit, fushaQuery } from './library/ar-fusha.js';
 import { greenHex } from './features/green.js?v=1';
 
@@ -52,7 +52,7 @@ const nameOf = (o) => (lang() === 'en' ? (o.en || o.ar) : (o.ar || o.en)) || '';
 const SPORT_BY_ID = {}; SPORTS.forEach((s) => { SPORT_BY_ID[s.id] = s; });
 const GOV_BY_ID = {}; GOVERNORATES.forEach((g) => { GOV_BY_ID[g[0]] = g; });
 const FOOD_BY_ID = {}; let foodsAll = FOOD_LIBRARY.slice(); foodsAll.forEach((f) => { FOOD_BY_ID[f.id] = f; });
-/* نفس الكتالوج الموحّد اللي المكتبة والبحث والقوالب بيقروا منه — باني الخطة
+/* نفس الكتالوج الموحّد اللي المكتبة والبحث والبرامج بيقروا منه — باني الخطة
    محتاج category/equipment/primaryMuscles/secondaryMuscles بنفس الأسماء،
    فبنحوّل الحقول مرة واحدة هنا بدل ما كل مكان يعمل تحويله. */
 const EX_BY_ID = {};
@@ -921,7 +921,7 @@ function planMulti(el, m) {
   }).join('');
   el.innerHTML = '<div class="ap-guide"><h2>' + esc(prgMultiName(m)) + '</h2><p>' + esc(m.days.length + L(' أيام · ', ' days · ') + total + L(' تمرينًا', ' exercises')) + '</p>' +
     '<div class="ap-prghero"><img src="assets/' + m.pic[prgSex()] + '" alt=""></div><div class="abd-chips apm-tabs">' + m.tabs.map((d, i) => '<button type="button" class="' + (i === di ? 'on' : '') + '" data-mday="' + i + '">' + esc(L(d[0], d[1])) + '</button>').join('') + '</div>' +
-    '<div class="ap-rows">' + rows + '</div><p class="ap-note">' + esc(L('قالب إرشادي. ابدأ بأوزان تتحكم فيها، وإن كانت لديك إصابة فاسأل متخصصًا أولًا.', 'A guideline template. Start with weights you control; if you are injured, ask a specialist first.')) + '</p>' +
+    '<div class="ap-rows">' + rows + '</div><p class="ap-note">' + esc(L('برنامج إرشادي. ابدأ بأوزان تتحكم فيها، وإن كانت لديك إصابة فاسأل متخصصًا أولًا.', 'A guideline program. Start with weights you control; if you are injured, ask a specialist first.')) + '</p>' +
     '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="apm-add">' + esc(L('أضف البرنامج إلى أسبوعك', 'Add to my week')) + '</button></div>';
   $$('[data-ex]', el).forEach((x) => x.addEventListener('click', () => openExercise(x.dataset.ex)));
   $$('[data-mday]', el).forEach((b) => b.addEventListener('click', () => { R.day = Number(b.dataset.mday); R.swapping = null; planReady(el); }));
@@ -994,7 +994,7 @@ function planReady(el) {
       '<div class="ap-prghero"><img src="' + esc(R.pic || prgPic(t)) + '" alt=""></div><div class="ap-tstats">' + stat(sets, L('مجموعة', 'sets'), true) + stat(reps, L('العدات', 'reps')) + stat(rest, L('الراحة', 'rest')) + '</div>' +
       (t.note ? '<p class="ap-note">' + esc(pick(t.note)) + '</p>' : '') +
       (t.session ? [['warmup', L('الإحماء', 'Warm-up')], ['skills', L('دريلات المهارة', 'Skill drills')], ['fitness', L('اللياقة', 'Fitness')], ['prevention', L('الوقاية من الإصابات', 'Injury prevention')]].map((s) => '<div class="ap-serv"><b>' + esc(s[1]) + '</b></div><div class="ap-rows">' + (t.sections[s[0]] || []).map(prgRow).join('') + '</div>').join('') : part('main', L('الأساسي', 'Main work')) + part('warm', L('الإحماء', 'Warm-up')) + part('cool', L('الإطالة', 'Stretching'))) +
-      '<p class="ap-note">' + esc(L('قالب إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline template. Adjust loads and reps to your level; if you have an injury, ask a specialist first.')) + '</p>' +
+      '<p class="ap-note">' + esc(L('برنامج إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline program. Adjust loads and reps to your level; if you have an injury, ask a specialist first.')) + '</p>' +
       '<button type="button" data-bc-back hidden></button></div><div class="ap-bottom"><button type="button" class="ap-btn" id="ap-prgday">' + esc(L('حدّد يومه في أسبوعك', 'Choose its day')) + '</button></div>';
     el.innerHTML = h;
     exClick();
@@ -2546,12 +2546,12 @@ export async function openBio(exId) {
 /* ================================================================ بحث شامل */
 const GS_SEC = [
   ['journeys', 'الرحلات', 'Journeys', 'رحلة هدف خطة journey plan'], ['events', 'الفعاليات', 'Events', 'طلعة الطلعات فعالية ماراثون سباق event race'], ['today', 'سؤال اليوم', 'Daily check-in', 'جاهزية نوم checkin readiness'],
-  ['chal', 'التحديات', 'Challenges', 'تحدي 30 يوم challenge'], ['plates', 'حاسبة الأوزان', 'Plate calculator', 'أقراص البار وزن plates barbell calculator'], ['plan', 'خطتي (تمرين وتغذية)', 'My plan', 'جدول تمرين برنامج plan workout'], ['lib', 'المكتبة (تمارين وقوالب وأكل)', 'Library', 'تمارين مكتبة قوالب library exercises templates'],
+  ['chal', 'التحديات', 'Challenges', 'تحدي 30 يوم challenge'], ['plates', 'حاسبة الأوزان', 'Plate calculator', 'أقراص البار وزن plates barbell calculator'], ['plan', 'خطتي (تمرين وتغذية)', 'My plan', 'جدول تمرين برنامج plan workout'], ['lib', 'المكتبة (تمارين وبرامج وأكل)', 'Library', 'تمارين مكتبة برامج library exercises templates'],
   ['food', 'طعامي', 'My food', 'اكل اكلي طعام سعرات تسجيل food calories log'], ['recipes', 'الوصفات', 'Recipes', 'وصفات اكل صحي recipe'], ['stretch', 'الإطالة', 'Stretch', 'اطاله مرونه stretching flexibility'],
   ['circ', 'المحطات والمجموعات', 'Circuits and group', 'محطات جروب مجموعات كروس فيت تاباتا tabata emom amrap circuit group class'], ['music', 'الموسيقى', 'Music', 'موسيقى اغاني music playlist spotify'],
   ['rehab', 'تأهيلي', 'My rehab', 'تاهيل الم ألم اصابه rehab pain injury'], ['biomech', 'ميكانيكا الحركة', 'Movement mechanics', 'بيوميكانيكس بيوميكانيك biomechanics مفاصل حركة'], ['me', 'ملفي وبياناتي', 'My profile', 'بيانات وزن طول ساعه بلوتوث صوت profile watch bluetooth'],
   ['anat', 'التشريح ثلاثي الأبعاد', '3D anatomy', 'عضلات عظام اربطه تشريح anatomy muscles bones'], ['medlib', 'المكتبة الطبية', 'Medical library', 'مقالات طبيه صحه medical articles'],
-  ['fast', 'الصيام المتقطع', 'Fasting', 'صيام fasting intermittent'], ['nutri', 'برامج التغذية', 'Nutrition programs', 'تغذيه دايت nutrition diet'], ['tpl', 'قوالب التمرين', 'Workout templates', 'قوالب تمرين templates'],
+  ['fast', 'الصيام المتقطع', 'Fasting', 'صيام fasting intermittent'], ['nutri', 'برامج التغذية', 'Nutrition programs', 'تغذيه دايت nutrition diet'], ['tpl', 'برامج التمرين', 'Workout templates', 'برامج تمرين templates'],
   ['settings', 'الإعدادات', 'Settings', 'اعدادات لغة صوت اشعارات settings'], ['myday', 'هيا نكمل يومك', 'Your day', 'يومي النهاردة today'], ['readiness', 'جاهزيتك اليوم', 'Readiness', 'جاهزية readiness'], ['recovery', 'عضلاتك', 'Your muscles', 'تعافي عضلات recovery'], ['map', 'خريطة العضلات', 'Muscle map', 'خريطة عضلات muscle map'], ['build', 'صمّم تمرينك', 'Build a workout', 'صمم تمرين build workout'], ['mylib', 'مكتبتي', 'My library', 'مكتبتي library'], ['office', 'تمارين المكتب', 'Office exercises', 'مكتب شغل office desk'], ['myweek', 'كيف كان أسبوعك', 'Your week', 'اسبوع تقرير week check-in'], ['paintrend', 'ألمك مع الوقت', 'Pain over time', 'الم pain'], ['parq', 'استمارة الأمان الطبي', 'Medical safety form', 'امان قلب ضغط parq safety'], ['story', 'الستوري', 'Story', 'ستوري قصة story'], ['logfood', 'سجّل أكلك', 'Log food', 'باركود صوت اكل barcode voice food'],
   ['daysum', 'الملخص اليومي', 'Daily summary', 'ملخص يومي summary'], ['consult', 'استشارة متخصص', 'Ask a specialist', 'دكتور مدرب استشاره متخصص consult doctor coach']
 ];
@@ -3322,8 +3322,8 @@ function paintTpl(el) {
   const q = (sub.q || '').trim().toLowerCase();
   const list = tplAll.filter((t) => (!sub.grp || t.group === sub.grp) && (!q || (String(t.ar || '') + ' ' + String(t.en || '')).toLowerCase().indexOf(q) !== -1));
   const n = sub.n || 30;
-  $('#ap-lcount', el).textContent = list.length + L(' قالب', ' templates');
-  $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((t) => '<button type="button" class="ap-ex" data-tp="' + esc(t.id) + '"><span class="ap-exn"><b>' + esc(nameOf(t)) + '</b><small>' + esc((SPORT_GROUPS[t.group] ? nameOf(SPORT_GROUPS[t.group]) : '') + (t.phase && PHASEL[t.phase] ? ' · ' + tl(PHASEL, t.phase) : '')) + '</small></span><em>›</em></button>').join('') : '<div class="ap-empty small">' + esc(L('لا يوجد قالب مطابق.', 'No matching template.')) + '</div>';
+  $('#ap-lcount', el).textContent = list.length + L(' برنامج', ' programs');
+  $('#ap-llist', el).innerHTML = list.length ? list.slice(0, n).map((t) => '<button type="button" class="ap-ex" data-tp="' + esc(t.id) + '"><span class="ap-exn"><b>' + esc(nameOf(t)) + '</b><small>' + esc((SPORT_GROUPS[t.group] ? nameOf(SPORT_GROUPS[t.group]) : '') + (t.phase && PHASEL[t.phase] ? ' · ' + tl(PHASEL, t.phase) : '')) + '</small></span><em>›</em></button>').join('') : '<div class="ap-empty small">' + esc(L('لا يوجد برنامج مطابق.', 'No matching program.')) + '</div>';
   $('#ap-lmore', el).innerHTML = moreBtn(list.length, Math.min(n, list.length));
   $$('[data-tp]', el).forEach((b) => b.addEventListener('click', () => { sub.openT = b.dataset.tp; libTplView(el); }));
   const mb = $('#ap-more', el); if (mb) mb.addEventListener('click', () => { sub.n = n + 30; paintTpl(el); });
@@ -3343,7 +3343,7 @@ function tplDetail(el, t) {
     });
     h += '</div>';
   });
-  h += '<div class="ap-note">' + esc(L('قالب إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline template. Adjust loads and reps to your level, and ask a specialist first if you have an injury.')) + '</div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-task">' + esc(L('اسأل متخصص', 'Ask a specialist')) + '</button></div>';
+  h += '<div class="ap-note">' + esc(L('برنامج إرشادي جاهز. عدّل الأوزان والتكرارات حسب مستواك، وإن كانت لديك إصابة فاسأل متخصصًا قبل البدء.', 'A ready guideline program. Adjust loads and reps to your level, and ask a specialist first if you have an injury.')) + '</div><div class="ap-actions"><button type="button" class="ap-btn ghost" id="ap-task">' + esc(L('اسأل متخصص', 'Ask a specialist')) + '</button></div>';
   el.innerHTML = h;
   $('#ap-tback', el).addEventListener('click', () => { sub.openT = null; libTplView(el); });
   $$('[data-ex]', el).forEach((b) => b.addEventListener('click', () => openExercise(b.dataset.ex)));

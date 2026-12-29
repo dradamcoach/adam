@@ -5,7 +5,7 @@
  */
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { dateStamp, todayStamp, lastDates, adherenceFor } from './shapes.js?v=2';
+import { dateStamp, todayStamp, lastDates, adherenceFor } from './shapes.js?v=3';
 import { followUp, followUpEl } from './load.js?v=7';
 
 let openChatThread, socMenu, db, t, fill, clientsScreen, adherenceScreen, problemText, showScreen, isFullCoachRole, renderCoachTiles, openCoachScreen, activeHealthItems, healthName, needsClearance, clearanceOk, loadHealthFor, healthIconEl, isFullAdminAccount, fetchStaffInjuryReports, fetchMyClientDocs, getLang, getCurrentProviderEmail;

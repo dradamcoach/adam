@@ -6,8 +6,8 @@
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { glyph, glyphKey, CHAL_GLYPHS, renderGlyphPick } from './glyphs.js?v=2';
-import { todayStamp } from './shapes.js?v=2';
-import { CHAL_TEMPLATES } from './lists.js?v=4';
+import { todayStamp } from './shapes.js?v=3';
+import { CHAL_TEMPLATES } from './lists.js?v=5';
 
 let approveRedemption, setDoc, addDoc, updateDoc, deleteDoc, db, t, fill, setStatusMessage, fillSportSelect, withLang, notify, scriptCall, engShift, socMenu, CHAL_METRICS, chalL, chalTargetText, getLang;
 
@@ -177,7 +177,7 @@ export async function loadChalAdmin() {
   more.className = 'chal-more';
   box.append(board, more);
 
-  /* القوالب الجاهزة */
+  /* البرامج الجاهزة */
   const tplH = document.createElement('h4');
   tplH.textContent = t('chal_admin_templates');
   more.appendChild(tplH);

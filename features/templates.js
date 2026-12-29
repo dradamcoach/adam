@@ -1,11 +1,11 @@
 /*
- * صور التأهيل وقوالب المدرب وصور المكتبات.
+ * صور التأهيل وبرامج المدرب وصور المكتبات.
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindTemplates() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { SECTION_KEYS, makeExercise, normalizeTplTag } from './shapes.js?v=2';
+import { SECTION_KEYS, makeExercise, normalizeTplTag } from './shapes.js?v=3';
 
 let libCacheGet, libCacheSet, libCacheDrop, showRehab, setDoc, addDoc, SPORT_TEMPLATES, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, fill, setStatusMessage, days, findLibraryImage, matchLibraryExercise, sportName, sportGroupName, sportById, libraryScreen, foodScreen, guardLibrary, problemText, libraryEntryById, coachTarget, saveCurrentDay, showCoachDay, docTooBig, updateTemplatePhotoPreview, openLibrary, ensureRemoteLibrary, sportGroupPhotoUrl, sportPhotoUrl, photoTag, renderLibrary, compressImage, renderFoodList, prepLibEntry, ensureExtraLibrary, ensureExerciseDetails, buildLibExercise, templateValues, tr, phToday, phDateText, authEmailLower, readLang, readCurrentProviderEmail, readCurrentProviderData, readCoachWeek, readCoachRehab, getCoachDay, readCoachMode, getCoachMessage, getTargetSection, getTargetPhase, getCoachSport, getMyTemplates, getLibMessage, getFoodMessage;
 
@@ -236,8 +236,8 @@ sportTemplatePick = document.getElementById('sport-template-pick');
 }
 
 /*
- * القوالب الجاهزة متقسّمة: رياضة العميل نفسها (مراحل الموسم) ← مجموعتها
- * ← أنواع التدريب والدريلز ← لياقة عامة. قوالب الرياضات التانية مابتظهرش
+ * البرامج الجاهزة متقسّمة: رياضة العميل نفسها (مراحل الموسم) ← مجموعتها
+ * ← أنواع التدريب والدريلز ← لياقة عامة. برامج الرياضات التانية مابتظهرش
  * هنا عشان القايمة ماتبقاش ٣٠٠ اختيار.
  */
 const TPL_PHASE_ORDER = { off: 0, pre: 1, in: 2, prevent: 3 };
@@ -264,7 +264,7 @@ export function templateSectionsForSport(sportId) {
 function templatesForSport(sportId) {
   const sport = sportById(sportId);
   const group = sport ? sport.group : 'none';
-  // المجموعات اللي ملهاش قالب مخصص بترجع للقالب العام
+  // المجموعات اللي ملهاش برنامج مخصص بترجع للبرنامج العام
   const own = SPORT_TEMPLATES.filter(function (tpl) { return tpl.group === group; });
   const general = SPORT_TEMPLATES.filter(function (tpl) { return tpl.group === 'none'; });
   return own.length ? own.concat(general) : general.concat(
@@ -360,7 +360,7 @@ export function templateById(id) {
   return getMyTemplates().filter(function (item) { return item.id === id; })[0] || null;
 }
 
-/* أصل القالب: عالمي = أنظمة متعارف عليها (PPL، فول بدي، علوي/سفلي، 5x5، HIIT...)، محلي = قوالب ADAM الخاصة بالرياضة والمرحلة */
+/* أصل البرنامج: عالمي = أنظمة متعارف عليها (PPL، فول بدي، علوي/سفلي، 5x5، HIIT...)، محلي = برامج ADAM الخاصة بالرياضة والمرحلة */
 const INTL_TPL_RE = /(^|_)(ppl|fullbody|upper|lower|5x5|kettlebell|hiit)(_|$)|^tpl_(strength|strength_hypertrophy|strength_power|beginner_full|upper_day|lower_day|t_strength_beginner|t_strength_intermediate|t_hypertrophy_upper|t_hypertrophy_lower)$/;
 
 function tplOrigin(tpl) {
@@ -434,7 +434,7 @@ function refreshMyTemplateButtons() {
   deleteMyTemplateBtn.classList.toggle('hidden', !isMyTemplate(tpl));
 }
 
-/* تحويل اليوم المفتوح لقالب قابل للحفظ — من غير صور عشان حجم المستند */
+/* تحويل اليوم المفتوح لبرنامج قابل للحفظ — من غير صور عشان حجم المستند */
 function currentDayAsTemplateSections() {
   const out = {};
   let count = 0;
@@ -474,10 +474,10 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
   saveCurrentDay();
 
   /*
-   * قوالب التمرين مكتوبة بالاسم الإنجليزي بس من غير صور ولا تفاصيل.
+   * برامج التمرين مكتوبة بالاسم الإنجليزي بس من غير صور ولا تفاصيل.
    * قبل كده كنا بنحاول نجيب الصورة بـ findLibraryImage، وده بقى مش
    * بيرجّع حاجة خالص من يوم ما المكتبة بقت محلية (exercise-library.js
-   * مفيهاش حقل images أصلاً) — فالتمارين الجاية من قالب كانت بتتضاف
+   * مفيهاش حقل images أصلاً) — فالتمارين الجاية من برنامج كانت بتتضاف
    * من غير أي صورة. دلوقتي بنطابق كل تمرين باسمه الإنجليزي على مكتبة
    * التمارين، وناخد منه الاسم العربي وصورته والعضلات وطريقة الأداء —
    * بالظبط زي ما لو المدرب ضافه بإيده من المكتبة.
@@ -487,7 +487,7 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
   // نضمن إن المكتبة الكبيرة (بصورها) متحمّلة قبل المطابقة، حتى لو المدرب
   // ما فتحش شاشة المكتبة في الجلسة دي
   await ensureRemoteLibrary();
-  // قوالب كتير بقت بتشاور على تمارين الفهرس الموسّع بالمعرّف
+  // برامج كتير بقت بتشاور على تمارين الفهرس الموسّع بالمعرّف
   await ensureExtraLibrary();
   await ensureExerciseDetails();
 
@@ -502,7 +502,7 @@ document.getElementById('apply-sport-template').addEventListener('click', async 
         return;
       }
       /*
-       * قالب جاهز فيه الاسم الإنجليزي بس، أما قالب المدرب نفسه فبيحفظ
+       * برنامج جاهز فيه الاسم الإنجليزي بس، أما برنامج المدرب نفسه فبيحفظ
        * libId — فبنجيب التمرين بالمعرف الأول وده أدق، ولو مش موجود
        * (تمرين المدرب كتبه بإيده) بنرجع للمطابقة بالاسم.
        */
@@ -620,7 +620,7 @@ export async function ensureLibraryImagesLoaded() {
   }
 }
 
-// صور جاهزة لقوالب التأهيل (كروت ADAM من الدرايف) — تظهر لو المدرب مرفعش صورة بنفسه
+// صور جاهزة لبرامج التأهيل (كروت ADAM من الدرايف) — تظهر لو المدرب مرفعش صورة بنفسه
 const REHAB_STATIC_PHOTOS = new Set(['ankle_chronic_instability','ankle_lateral_sprain','ankle_post_fracture_return','calf_strain','elbow_medial_epicondylalgia','groin_adductor_strain','hamstring_proximal_tendinopathy','hamstring_strain','hip_fai_conservative','knee_acl_postop','knee_itb_syndrome','knee_meniscus_nonop','knee_oa','knee_patellofemoral','low_back_nonspecific','low_back_radicular_conservative','neck_cervicogenic_headache_conservative','plantar_fasciitis','quad_strain','shin_splints','shoulder_ac_joint_sprain','shoulder_instability_nonop','shoulder_subacromial_pain','si_joint_dysfunction','thoracic_stiffness_posture','wrist_carpal_tunnel_conservative','wrist_de_quervain']);
 
 export function libraryImageFor(key) {

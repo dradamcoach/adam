@@ -1,10 +1,10 @@
 /*
- * ADAM — مكتبة قوالب التأهيل
+ * ADAM — مكتبة برامج التأهيل
  *
- * ⚠️ مهم: دي قوالب مبدئية مبنية على مبادئ التأهيل المتعارف عليها
+ * ⚠️ مهم: دي برامج مبدئية مبنية على مبادئ التأهيل المتعارف عليها
  * (التدرج في التحميل، ومعايير الانتقال بين المراحل).
  * هي نقطة بداية توفّر وقت الكتابة — مش بديل عن تقييمك المهني.
- * راجع وعدّل أي قالب قبل ما تسنده لعميل.
+ * راجع وعدّل أي برنامج قبل ما تسنده لعميل.
  *
  * IMPORTANT: these are starting-point drafts based on generally
  * accepted rehab principles. Always review and adapt before assigning.
@@ -460,7 +460,7 @@ export const REHAB_TEMPLATES = [
     bodyPart: 'knee',
     name: { ar: 'ما بعد إصلاح الرباط الصليبي الأمامي', en: 'ACL reconstruction — post-op' },
     about: {
-      ar: '⚠️ يجب أن تتبع هذه الحالة بروتوكول الجرّاح المعالج والتوقيتات التي حدّدها. القالب هذا إطار عام فقط.\n\nالتأهيل يأخذ شهور، ويمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية ليست بالوقت فقط.\n\nلا عودة إلى الرياضة قبل 9 أشهر، ومع قوة فخذ 90% أو أكثر، ونتائج وثب 90% أو أكثر، وموافقة الجرّاح. توجّه إلى الطبيب فورًا مع علامات الجلطة (تورم أو سخونة أو ألم في السمانة) أو العدوى (احمرار أو إفرازات أو حرارة).\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
+      ar: '⚠️ يجب أن تتبع هذه الحالة بروتوكول الجرّاح المعالج والتوقيتات التي حدّدها. البرنامج هذا إطار عام فقط.\n\nالتأهيل يأخذ شهور، ويمر من استعادة البسط الكامل والتحكم العضلي، لمرحلة القوة، ثم العودة التدريجية للرياضة بمعايير موضوعية ليست بالوقت فقط.\n\nلا عودة إلى الرياضة قبل 9 أشهر، ومع قوة فخذ 90% أو أكثر، ونتائج وثب 90% أو أكثر، وموافقة الجرّاح. توجّه إلى الطبيب فورًا مع علامات الجلطة (تورم أو سخونة أو ألم في السمانة) أو العدوى (احمرار أو إفرازات أو حرارة).\n\nكل أسبوع: تمارين القوة 3 مرات بينها يوم راحة، والإطالة وتمارين المدى يوميًا، والقفز إن وُجد مرتين أو ثلاثًا، ما لم يحدد المختص غير ذلك.',
       en: '⚠️ This must follow the operating surgeon\'s protocol and timelines. This template is a general framework only.\n\nRehab takes months, moving from restoring full extension and muscle control, to strength, then criteria-based (not time-only) return to sport.\n\nNo return to sport before 9 months, and only with 90% or more quadriceps strength, hop tests of 90% or more, and the surgeon’s clearance. See a doctor at once for signs of a clot (calf swelling, warmth or pain) or infection (redness, discharge or fever).\n\nEach week: strength work 3 times with a rest day between, stretching and range-of-motion daily, jumping (if any) 2–3 times, unless your specialist says otherwise.'
     },
     phases: [

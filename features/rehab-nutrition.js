@@ -6,7 +6,7 @@
 import { doc, deleteField } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { FOOD_CATEGORIES } from '../food-library.js';
 import { foodArt, foodDetails } from '../food-art.js?v=3';
-import { MEAL_KEYS, blankMeals, itemMacros, mealTotals, dayTotals, nutritionDayCount, todayStamp, normalizeNutrition } from './shapes.js?v=2';
+import { MEAL_KEYS, blankMeals, itemMacros, mealTotals, dayTotals, nutritionDayCount, todayStamp, normalizeNutrition } from './shapes.js?v=3';
 import { getDoc } from './db-read.js?v=1';
 
 let sqL, NUTRITION_DOC_LIMIT, setDoc, FOOD_LIBRARY, NUTRITION_PROGRAMS, db, t, fill, DELETE_ICON_SVG, setStatusMessage, days, mealIconSvg, setIconLabel, bodyPartName, coachScreen, foodScreen, guardLibrary, problemText, showScreen, rehabHasContent, piTag, iconSvg, actualSummaryText, defaultActualSets, saveRehabProgress, sectionTint, exerciseSetCount, setsDoneFor, renderBeads, persistSelf, clientStateCard, syncCardCheck, clientExerciseCard, showNutritionDays, renderSuppPlan, fillFoodCatSelect, loadMyFoods, unitName, foodServings, notifyProgramChange, tr, renderNutFoodPrefs, readLang, readCoachNutrition, getNutDay, readCurrentClient, getCoachMessage, getClientRehab, getSelfMode, getRehabSetsDoneToday, getRehabDoneToday, getRehabActualSetsToday, getTargetMeal, getMyFoods, readClientEmail, listCoachClients, setCoachNutrition;

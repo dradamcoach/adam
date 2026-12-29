@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initDevices().
  */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import { makeExercise } from './shapes.js?v=2';
+import { makeExercise } from './shapes.js?v=3';
 
 let setDoc, MODALITIES, MODALITY_PROTOCOLS, db, t, DELETE_ICON_SVG, setStatusMessage, problemText, coachExerciseItem, coachMessage, docTooBig, rehabBodyPart, rehabInjury, rehabAbout, rehabCurrent, rehabPhases, readRehabFields, fillPhasePickers, renderRehabPhotos, addToTarget, iconSvg, notifyProgramChange, tr, modalityValueText, physioCanEdit, physioCanView, getLang, getCoachRehab, getCurrentClient, getCoachPhysio;
 

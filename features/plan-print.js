@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initPlanPrint().
  */
 import { PLAN_COMPONENTS, PLAN_PERIOD_TYPES, PLAN_WEEK_TYPES, PLAN_ITEM_KINDS, PLAN_REST_TYPES, PLAN_WOD_FORMATS, PLAN_STROKES } from '../library/plan-defs.js';
-import { dateStamp, todayStamp, planNewWeek, planWeeksFlat, planAddDays, planLocate } from './shapes.js?v=2';
+import { dateStamp, todayStamp, planNewWeek, planWeeksFlat, planAddDays, planLocate } from './shapes.js?v=3';
 
 let t, fill, days, daysShort, pv, planDef, planPeriodType, planWeekTypeInfo, planLoadLevel, planItemName, planBasisText, planTouch, planEl, planInput, planChips, planSelectFree, planLoadSlider, planSheetOpen, planSheetClose, openPlanDay, planGroupLabel, planGroupSummary, planPushWeekToClient, getLang, getPlanCurrent, getPlanCtx, getPlanSel;
 

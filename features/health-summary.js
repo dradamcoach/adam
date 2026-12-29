@@ -2,7 +2,7 @@
    يقرأ مستندات صاحب الحساب فقط، ولا يحفظ ولا يرسل أي شيء. */
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
-import { dateStamp } from './shapes.js?v=2';
+import { dateStamp } from './shapes.js?v=3';
 import { INJURY_AREAS } from '../adam-plus-data.js';
 
 const DAYS = 28;

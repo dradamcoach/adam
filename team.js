@@ -14,7 +14,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from 'https:/
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { firebaseConfig, COACH_EMAIL } from './firebase-config.js';
 import { SPORTS } from './sports.js';
-import { TEAM_EN } from './team-i18n.js?v=4';
+import { TEAM_EN } from './team-i18n.js?v=5';
 import { greenHex } from './features/green.js?v=1';
 
 /* ---------- اللغة: عربي أو إنجليزي ----------
@@ -1440,10 +1440,10 @@ const SOCM_FORMAT = { reel: L('ريل'), post: L('بوست'), carousel: L('كا�
 const SOCM_VISUAL = {
   photo_you: L('صورة لك أو لعميل (بموافقته)، وضع عليها الشعار من الاستوديو'),
   video_you: L('فيديو تصوّره بهاتفك'),
-  template_tip: L('قالب نصيحة جاهز، اضغط «أنشئ الصورة»'),
-  template_quote: L('قالب عبارة جاهز، اضغط «أنشئ الصورة»'),
-  template_stat: L('قالب رقم من ADAM، اضغط «أنشئ الصورة»'),
-  template_champion: L('قالب بطل الأسبوع، اضغط «أنشئ الصورة»'),
+  template_tip: L('برنامج نصيحة جاهز، اضغط «أنشئ الصورة»'),
+  template_quote: L('برنامج عبارة جاهز، اضغط «أنشئ الصورة»'),
+  template_stat: L('برنامج رقم من ADAM، اضغط «أنشئ الصورة»'),
+  template_champion: L('برنامج بطل الأسبوع، اضغط «أنشئ الصورة»'),
   ai_image: L('صورة من Gemini: انسخ الوصف، وافتح Gemini واطلب الصورة، ثم ارفعها في الاستوديو لإضافة الشعار')
 };
 let socmBusy = false;
@@ -1651,7 +1651,7 @@ async function studioDraw() {
     return;
   }
 
-  /* القوالب */
+  /* البرامج */
   const bg = ctx.createLinearGradient(0, 0, W, H);
   const pal = { tip: ['#0b1220', '#0f2a24'], quote: ['#1a1033', '#0b1220'], stat: ['#0b1220', '#102a43'], champion: ['#2a1d05', '#0b1220'], photo: ['#0b1220', '#0f2a24'] }[kind];
   bg.addColorStop(0, pal[0]); bg.addColorStop(1, pal[1]);

@@ -3,7 +3,7 @@
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من initSquadReports().
  */
-import { dateStamp, todayStamp, planAddDays } from './shapes.js?v=2';
+import { dateStamp, todayStamp, planAddDays } from './shapes.js?v=3';
 
 let renderSquad, sqAbsenceName, sqTests, sqTestName, sqTestLevel, sqTestBetter, sqTestResults, sqL, sqGroups, getLang, getSquadCurrent, getSquadLogs;
 

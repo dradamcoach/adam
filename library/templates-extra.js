@@ -1,5 +1,5 @@
 /*
- * ADAM — قوالب أيام تمرين إضافية (SPORT_TEMPLATES_EXTRA).
+ * ADAM — برامج أيام تمرين إضافية (SPORT_TEMPLATES_EXTRA).
  * نفس شكل SPORT_TEMPLATES في sports.js، مع libId لكل تمرين من مكتبة التمارين.
  * مسودة جاهزة للمدرب — راجعها وعدّلها حسب العميل.
  */
@@ -512,7 +512,7 @@ export const SPORT_TEMPLATES_EXTRA = [
     ar: 'في البيت — مبتدئ بدون أي أدوات (يوم B)',
     en: 'At home — Beginner, no equipment (Day B)',
     note: {
-      ar: 'بالتبادل مع يوم A. إذا أصبح الضغط على الحائط سهلًا فانتقل إلى الضغط على الركبتين، وإذا أصبح الصعود سهلًا فزِد ارتفاع الدرجة. لا يوجد قفز في هذا القالب ليناسب الشقق والمبتدئين.',
+      ar: 'بالتبادل مع يوم A. إذا أصبح الضغط على الحائط سهلًا فانتقل إلى الضغط على الركبتين، وإذا أصبح الصعود سهلًا فزِد ارتفاع الدرجة. لا يوجد قفز في هذا البرنامج ليناسب الشقق والمبتدئين.',
       en: 'Alternates with Day A. When wall push-ups get easy, move to knee push-ups; when step-ups get easy, use a higher step. No jumping in this template, so it suits flats and beginners.'
     },
     sections: {

@@ -1,5 +1,5 @@
 /*
- * ADAM — قوالب أيام تمرين إضافية (SPORT_TEMPLATES_EXTRA).
+ * ADAM — برامج أيام تمرين إضافية (SPORT_TEMPLATES_EXTRA).
  * نفس شكل SPORT_TEMPLATES في sports.js، مع libId لكل تمرين من مكتبة التمارين.
  * مسودة جاهزة للمدرب — راجعها وعدّلها حسب العميل.
  */

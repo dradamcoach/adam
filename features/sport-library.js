@@ -7,7 +7,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { TEST_CATEGORIES, TEST_RATINGS, TEST_UNITS, EQUIP_CATEGORIES, TACTIC_KINDS, RULE_SECTIONS } from '../library/hub-defs.js';
-import { todayStamp, planWeeksFlat, planToTemplate } from './shapes.js?v=2';
+import { todayStamp, planWeeksFlat, planToTemplate } from './shapes.js?v=3';
 
 let getDocsCached, setDoc, addDoc, updateDoc, deleteDoc, auth, db, t, fill, setStatusMessage, sportName, fillSportSelect, clientsScreen, providerSpecialties, navBack, problemText, showScreen, docTooBig, isFullAdminAccount, notify, pv, planDef, planPeriodType, planEl, planSheetOpen, planSheetClose, readLang, readCurrentProviderEmail, readCurrentProviderData, getClientsAll, readPlanCurrent;
 
@@ -19,7 +19,7 @@ export function bindSportLibrary(deps) {
    مكتبة الرياضة — الاختبارات بمعاييرها، الأدوات، القوانين
    والمقاسات، والجمل والخطط. المحتوى الأساسي في ملفات library/
    وبيتحمّل لما حد يفتح المكتبة بس. أي مدرب يقدر يضيف (اختبار،
-   أداة، قوانين، جملة، أو قالب مخطط موسمي) — بيتحفظ في customLib
+   أداة، قوانين، جملة، أو برنامج مخطط موسمي) — بيتحفظ في customLib
    ومبيظهرش لباقي المدربين غير بعد موافقة صاحب المنصة.
    ============================================================ */
 
@@ -963,7 +963,7 @@ async function hubSubmit(kind, item, title, msg) {
   }
 }
 
-/* ---------- المخطط: «احفظ كقالب» + القوالب المضافة ---------- */
+/* ---------- المخطط: «احفظ كبرنامج» + البرامج المضافة ---------- */
 
 var PLAN_CUSTOM_CACHE = null;
 
@@ -977,7 +977,7 @@ export async function planSaveAsTemplate() {
   await hubSubmit('plan', planToTemplate(readPlanCurrent(), name), name, document.getElementById('plan-msg'));
 }
 
-/* القوالب المضافة (المعتمدة + بتاعتي) جوه شاشة اختيار القوالب */
+/* البرامج المضافة (المعتمدة + بتاعتي) جوه شاشة اختيار البرامج */
 export async function planCustomTemplates() {
   if (PLAN_CUSTOM_CACHE) return PLAN_CUSTOM_CACHE;
   await hubLoadCustom();

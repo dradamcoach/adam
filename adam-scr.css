@@ -1049,3 +1049,8 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .bc-card .bc-hold > div button { width: 40px; height: 40px; min-width: 40px; padding: 0; margin: 0; border-radius: 50%; font-size: 20px; }
 .bc-card .bc-hold em { font-style: normal; font-size: 24px; font-weight: 800; color: #D9FE4E; }
 .bc-card .bc-hold > .ap-btn { width: 100%; margin: 0; }
+
+/* مشغل التمرين: نفس خط التصميم وخانة الرابط على شكل الباقي */
+#focus-mode button, #focus-mode input, #focus-mode select { font-family: 'Cairo', system-ui, sans-serif; }
+#focus-mode input[type="url"], #focus-mode input[type="text"] { background: #0f1213; border: 1px solid #202527; border-radius: 12px; color: #fff; min-height: 44px; padding: 8px 12px; }
+#focus-mode #focus-swap > button, #focus-mode #focus-log-toggle { border: 1px solid #2a3033; background: #0f1213; border-radius: 14px; color: #cfd6d8; font-weight: 700; }

@@ -5,7 +5,7 @@
  */
 import { SPORTS } from '../sports.js';
 import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
-import { normaliseName } from './shapes.js?v=2';
+import { normaliseName } from './shapes.js?v=3';
 import { CATEGORY_ICON_PATHS } from './art.js?v=4';
 
 let IMAGE_BASE, MAX_STORED_BYTES, t, fill, muscleName, equipName, exerciseLibName, musclesListText, libraryScreen, ctabNutrition, ctabActivity, ctabClasses, ctabStore, ensureLibraryImagesLoaded, libraryImageFor, pickLibraryImage, buildCautionIndex, loadUnifiedLibrary, ensureRemoteLibrary, rebuildLibraryFilters, setClientMode, enterCoachPreview, loadClientConsult, showClientRehab, showClientNutrition, showClientActivity, showClientClasses, isFullAdminAccount, showClientStore, subName, normAr, libQueryTokens, prepLibEntry, rehabLibEntries, ensureExtraLibrary, quickAddLibExercise, clientCautionKeys, libLevelText, openExerciseSheet, readCurrentProviderEmail, getLibraryData, getLibSearch, getLibMuscle, getLibEquip, getActiveCategory, getLibGrid, getLibMessage, getLibraryContext, getUnifiedList, getCautionIndex, getLIB_PAGE, getCtabTraining, getCtabRehab, getLibActiveSub, getLibMediaOnly, getLibSafeOnly;
@@ -77,7 +77,7 @@ export function loadCautionIndex() {
   return cautionPromise;
 }
 
-/* تمارين التأهيل في الكتالوج الموحّد مالهاش _rehab (مصدرها القوالب).
+/* تمارين التأهيل في الكتالوج الموحّد مالهاش _rehab (مصدرها البرامج).
    بنربطها بالاسم الإنجليزي، واللي مالوش تطابق بنسيبه من غير علامة
    ونسجّله في التقرير بدل ما نخمّن. */
 let rehabLinkReport = { linked: 0, unmatched: [] };
@@ -97,7 +97,7 @@ export function linkUnifiedRehab() {
     const hit = en ? byName.get(normaliseName(en)) : null;
     if (hit) { ex._rehab = hit; linked++; }
     else {
-      /* تمرين تأهيلي من غير تفاصيل في القوالب: العلامة بتتحط عشان يفضل
+      /* تمرين تأهيلي من غير تفاصيل في البرامج: العلامة بتتحط عشان يفضل
          في قسم التأهيل وميظهرش كتمرين عادي، لكن من غير تفاصيل مخترعة. */
       ex._rehab = {};
       unmatched.push(en || ex.id);

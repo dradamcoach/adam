@@ -11,7 +11,7 @@ export const MU = {
   lat: ['العريضة الظهرية', 'Latissimus dorsi'], teres_maj: ['المدورة الكبرى', 'Teres major'], teres_min: ['المدورة الصغرى', 'Teres minor'],
   subscap: ['تحت الكتف', 'Subscapularis'], supra: ['فوق الشوكة', 'Supraspinatus'], infra: ['تحت الشوكة', 'Infraspinatus'], coracobr: ['الغرابية العضدية', 'Coracobrachialis'],
   biceps_b: ['ذات الرأسين (الباي)', 'Biceps brachii'], triceps_b: ['ثلاثية الرؤوس (الترايسبس)', 'Triceps brachii'], brachialis: ['العضدية', 'Brachialis'], brachiorad: ['العضدية الكعبرية', 'Brachioradialis'],
-  pron_teres: ['الكابة المدورة', 'Pronator teres'], supinator: ['القالبة للساعد', 'Supinator'],
+  pron_teres: ['الكابة المدورة', 'Pronator teres'], supinator: ['البرنامجة للساعد', 'Supinator'],
   wrist_flex: ['قابضات الرسغ', 'Wrist flexors'], wrist_ext: ['باسطات الرسغ', 'Wrist extensors'],
   trap_u: ['المنحرفة العلوية', 'Upper trapezius'], trap_m: ['المنحرفة الوسطى', 'Middle trapezius'], trap_l: ['المنحرفة السفلية', 'Lower trapezius'],
   rhomb: ['المعينية', 'Rhomboids'], lev_scap: ['رافعة الكتف', 'Levator scapulae'], serratus: ['المسننة الأمامية', 'Serratus anterior'],

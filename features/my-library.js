@@ -5,8 +5,8 @@
  */
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { MUSCLES, EQUIPMENT } from '../i18n/body-terms.js?v=2';
-import { makeExercise } from './shapes.js?v=2';
-import { showRehab } from './devices.js?v=3';
+import { makeExercise } from './shapes.js?v=3';
+import { showRehab } from './devices.js?v=4';
 
 let setDoc, deleteDoc, db, MAX_SOURCE_BYTES, IMAGE_MAX_SIDE, t, DELETE_ICON_SVG, setStatusMessage, muscleName, equipName, exerciseHasAnatomyDetail, coachScreen, mylibScreen, guardLibrary, problemText, showScreen, adamEmptyArt, openPreview, coachMessage, saveCurrentDay, showCoachDay, readRehabFields, addToTarget, compressImage, isFullAdminAccount, exMediaUpgrade, authEmailLower, getCoachMode;
 

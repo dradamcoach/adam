@@ -3,7 +3,7 @@
  * تعرض اليوم أو المرحلة الحالية كصفوف، وتستعمل أزرار المحرّر نفسه للإضافة والإرسال.
  * المحرّر الكامل يبقى بضغطة. مابتستوردش من app.js: اللي محتاجاه بيوصلها من initBuilderView().
  */
-import { SECTION_KEYS, MEAL_KEYS, itemMacros, dayTotals } from './shapes.js?v=2';
+import { SECTION_KEYS, MEAL_KEYS, itemMacros, dayTotals } from './shapes.js?v=3';
 import { foodArt } from '../food-art.js?v=3';
 
 let t, fill, coachScreen, dayNames, getName, getWeek, getDay, setDay, getNutrition, getNutDay, setNutDay, getRehab, thumbSrc, exerciseName, foodName, foodById, bodyPartName;

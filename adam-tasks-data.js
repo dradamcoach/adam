@@ -67,7 +67,7 @@
       { k: 'adh',     t: T('راجع التزام الفريق هذا الأسبوع', 'Review the squad’s adherence this week'), cat: 'clients', pri: 'normal', due: 1, a: T('تمت المراجعة', 'Reviewed') },
       { k: 'page',    t: T('أرسل صفحتك للمراجعة قبل النشر', 'Submit your page for review before publishing'), cat: 'profile', pri: 'normal', due: 3, a: T('تم', 'Done'), n: T('الشهادات اختيارية حاليًا — يمكنك إضافتها لاحقًا.', 'Certificates are optional for now — you can add them later.') },
       { k: 'drills',  t: T('أضف 5 تمارين إلى مكتبة التدريبات الخاصة بك', 'Add 5 exercises to your drills library'), cat: 'programs', pri: 'low', due: null, opt: true, a: T('تم', 'Done') },
-      { k: 'tpl',     t: T('جهّز قالب خطة الشهر القادم', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }
+      { k: 'tpl',     t: T('جهّز برنامج خطة الشهر القادم', 'Prepare next month’s plan template'), cat: 'programs', pri: 'low', due: 10, a: T('تم', 'Done') }
     ],
     specialist: [
       { k: 'clear',   t: T('طلب تصريح: عميل بإصابة ركبة (رجوع للجري)', 'Clearance request: client with a knee injury (return to running)'), cat: 'cases', pri: 'high', due: 0, a: T('قرّر', 'Decide'),

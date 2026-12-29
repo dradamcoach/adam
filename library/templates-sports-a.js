@@ -1,5 +1,5 @@
 /*
- * ADAM — قوالب جلسات لكل رياضة على حدة (جماعية، مضرب، قتالية)
+ * ADAM — برامج جلسات لكل رياضة على حدة (جماعية، مضرب، قتالية)
  * Per-sport session templates by season phase: team, racket and combat sports.
  *
  * phase: 'off'     = خارج الموسم  (قوة عامة/تضخيم + قاعدة هوائية)

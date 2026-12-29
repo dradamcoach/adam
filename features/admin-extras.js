@@ -7,8 +7,8 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { glyph, glyphKey, glyphEl } from './glyphs.js?v=2';
-import { todayStamp } from './shapes.js?v=2';
-import { ENG_LEVELS } from './lists.js?v=4';
+import { todayStamp } from './shapes.js?v=3';
+import { ENG_LEVELS } from './lists.js?v=5';
 import { UI_ICONS } from './art.js?v=4';
 
 let openSocSheet;

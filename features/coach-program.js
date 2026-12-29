@@ -6,8 +6,8 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { MUSCLES } from '../i18n/body-terms.js?v=2';
-import { SECTION_KEYS, makeExercise, dayCount } from './shapes.js?v=2';
-import { BODY_PARTS } from './lists.js?v=4';
+import { SECTION_KEYS, makeExercise, dayCount } from './shapes.js?v=3';
+import { BODY_PARTS } from './lists.js?v=5';
 import { heavyPhase } from '../rehab-templates.js';
 
 let driveFilesBox, showRehab, setDoc, updateDoc, REHAB_TEMPLATES, db, t, fill, setStatusMessage, muscleName, days, daysShort, sectionIconSvg, setIconLabel, sectionName, bodyPartName, sportName, clientsScreen, tabNutrition, approvedScopes, problemText, showScreen, hasManySessions, dayHasPlan, loadClients, addShot, coachExerciseItem, setCoachMode, showCoachDays, coachTarget, renderCoachSessions, addToTarget, libraryImageFor, pickLibraryImage, adamImgEl, persistSelf, exitSelfBuilder, showNutrition, prettyTime, loadCoachInjuryReports, notify, notifyProgramChange, tr, readLang, readCurrentProviderEmail, readCurrentProviderData, getLightbox, getLightboxTitle, getLightboxImages, readCoachWeek, readCoachRehab, getCoachDay, getCoachSession, readCurrentClient, readCurrentClientName, readCoachMode, getCoachTitle, getCoachMessage, getTargetSection, getCoachMuscle, getTabTraining, getTargetPhase, getSelfMode;
@@ -672,7 +672,7 @@ export function updateTemplatePhotoPreview() {
   }
 }
 
-/* ينسخ القالب لبرنامج قابل للتعديل — مش مربوط بالقالب الأصلي */
+/* ينسخ البرنامج لبرنامج قابل للتعديل — مش مربوط بالبرنامج الأصلي */
 export function applyTemplate(template) {
   return {
     bodyPart: template.bodyPart,

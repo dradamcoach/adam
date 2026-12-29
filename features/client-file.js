@@ -3,7 +3,7 @@
  * خلاصة قبل شاشة البناء: الصورة، ثلاثة أرقام، تنبيه الأمان، ثم الأقسام.
  * شاشة البناء نفسها كما هي. مابتستوردش من app.js: اللي محتاجاه بيوصلها من initClientFile().
  */
-import { dateStamp, todayStamp, planAddDays } from './shapes.js?v=2';
+import { dateStamp, todayStamp, planAddDays } from './shapes.js?v=3';
 
 let getDoc, doc, db, sqL, fill, t, coachScreen, goalName, getBasics, getWeek, dayCount, fetchReports;
 let current = '';

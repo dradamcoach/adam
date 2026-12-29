@@ -1,10 +1,10 @@
 /*
- * ADAM — قوالب تأهيل إضافية
+ * ADAM — برامج تأهيل إضافية
  *
- * مهم: دي قوالب مبدئية مبنية على مبادئ التأهيل المتعارف عليها
+ * مهم: دي برامج مبدئية مبنية على مبادئ التأهيل المتعارف عليها
  * (التدرج في التحميل، ومعايير موضوعية للانتقال بين المراحل).
  * هي نقطة بداية توفّر وقت الكتابة — مش بديل عن تقييم المعالج أو الطبيب المعالج.
- * راجع وعدّل أي قالب قبل ما تسنده لعميل، والتزم بتعليمات الطبيب/الجرّاح لو موجودة.
+ * راجع وعدّل أي برنامج قبل ما تسنده لعميل، والتزم بتعليمات الطبيب/الجرّاح لو موجودة.
  *
  * IMPORTANT: these are starting-point drafts based on generally
  * accepted rehab principles. They do not replace the treating
@@ -110,7 +110,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'shoulder',
     name: { ar: 'التواء المفصل الأخرمي الترقوي', en: 'Acromioclavicular (AC) joint sprain' },
     about: {
-      ar: 'إصابة في أربطة المفصل اللي فوق الكتف بين الترقوة والأخرم، غالبًا من وقعة مباشرة على الكتف. الألم بيكون فوق الكتف، وبيزيد مع رفع الذراع فوق الرأس وتقريبها عبر الصدر.\n\nالقالب ده للدرجات البسيطة والمتوسطة. التأهيل بيبدأ بحماية المفصل وتهدئة الألم، وبعدين استعادة المدى، ثم التقوية مع تأجيل التمارين اللي بتضغط على المفصل (زي الديبس والبنش الثقيل والتقريب عبر الصدر).\n\nيتحوّل لطبيب العظام: لو فيه بروز واضح للترقوة أو تشوّه، أو شك في كسر، أو ألم شديد مستمر، أو تنميل في الذراع.',
+      ar: 'إصابة في أربطة المفصل اللي فوق الكتف بين الترقوة والأخرم، غالبًا من وقعة مباشرة على الكتف. الألم بيكون فوق الكتف، وبيزيد مع رفع الذراع فوق الرأس وتقريبها عبر الصدر.\n\nالبرنامج ده للدرجات البسيطة والمتوسطة. التأهيل بيبدأ بحماية المفصل وتهدئة الألم، وبعدين استعادة المدى، ثم التقوية مع تأجيل التمارين اللي بتضغط على المفصل (زي الديبس والبنش الثقيل والتقريب عبر الصدر).\n\nيتحوّل لطبيب العظام: لو فيه بروز واضح للترقوة أو تشوّه، أو شك في كسر، أو ألم شديد مستمر، أو تنميل في الذراع.',
       en: 'An injury to the ligaments of the joint on top of the shoulder between the clavicle and acromion, usually from a direct fall onto the shoulder. Pain sits on top of the shoulder and worsens with overhead reaching and bringing the arm across the chest.\n\nThis template is for mild-to-moderate grades. Rehab starts by protecting the joint and settling pain, then restoring range, then strengthening while delaying exercises that compress the joint (dips, heavy bench press, cross-body adduction).\n\nRefer to orthopaedics if there is a clear step or deformity, a suspected fracture, severe persistent pain, or numbness in the arm.'
     },
     phases: [
@@ -360,7 +360,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'wrist',
     name: { ar: 'متلازمة النفق الرسغي (تأهيل تحفظي)', en: 'Carpal tunnel syndrome — conservative' },
     about: {
-      ar: 'ضغط على العصب الأوسط في الرسغ، بيسبب تنميل ووخز في الإبهام والسبابة والوسطى، وغالبًا بيزيد بالليل أو مع ثني الرسغ لفترة طويلة (موبايل، سواقة، كيبورد).\n\nالقالب ده للحالات البسيطة والمتوسطة. التأهيل بيركز على تقليل الضغط على العصب: جبيرة ليلية بالرسغ في وضع مستقيم، وتعديل الأنشطة، وتمارين انزلاق الأوتار والعصب بلطف، وبعدين تقوية خفيفة. تمارين العصب لازم تكون لطيفة ومتزودش التنميل.\n\nيتحوّل للطبيب: لو التنميل مستمر طول الوقت، أو فيه ضمور في عضلة قاعدة الإبهام، أو ضعف واضح أو وقوع الحاجات من الإيد، أو عدم تحسّن بعد 6–12 أسبوع — عشان تقييم برسم أعصاب واحتمال التدخل.',
+      ar: 'ضغط على العصب الأوسط في الرسغ، بيسبب تنميل ووخز في الإبهام والسبابة والوسطى، وغالبًا بيزيد بالليل أو مع ثني الرسغ لفترة طويلة (موبايل، سواقة، كيبورد).\n\nالبرنامج ده للحالات البسيطة والمتوسطة. التأهيل بيركز على تقليل الضغط على العصب: جبيرة ليلية بالرسغ في وضع مستقيم، وتعديل الأنشطة، وتمارين انزلاق الأوتار والعصب بلطف، وبعدين تقوية خفيفة. تمارين العصب لازم تكون لطيفة ومتزودش التنميل.\n\nيتحوّل للطبيب: لو التنميل مستمر طول الوقت، أو فيه ضمور في عضلة قاعدة الإبهام، أو ضعف واضح أو وقوع الحاجات من الإيد، أو عدم تحسّن بعد 6–12 أسبوع — عشان تقييم برسم أعصاب واحتمال التدخل.',
       en: 'Compression of the median nerve at the wrist, causing numbness and tingling in the thumb, index and middle fingers, often worse at night or with sustained wrist flexion (phone use, driving, keyboard).\n\nThis template is for mild-to-moderate cases. Rehab aims to reduce pressure on the nerve: a night splint holding the wrist in neutral, activity modification, gentle tendon and nerve gliding, then light strengthening. Nerve glides must be gentle and must not increase tingling.\n\nRefer to a doctor if numbness is constant, there is wasting at the base of the thumb, clear weakness or dropping objects, or no improvement after 6–12 weeks, for nerve conduction studies and consideration of intervention.'
     },
     phases: [
@@ -1236,7 +1236,7 @@ export const REHAB_TEMPLATES_EXTRA = [
     bodyPart: 'ankle',
     name: { ar: 'التأهيل بعد كسر الكاحل', en: 'Return after ankle fracture' },
     about: {
-      ar: 'القالب ده يبدأ فقط بعد ما الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات اللي حددها، سواء الكسر اتعالج بجبس أو بجراحة. القالب ده إطار عام بس.\n\nالتأهيل بيمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية مش بالوقت بس.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم بيزيد بشكل واضح مع التحميل.',
+      ar: 'البرنامج ده يبدأ فقط بعد ما الجرّاح أو الطبيب المعالج يسمح بتحميل الوزن على الرجل ويحدد نسبة التحميل المسموحة. لازم الالتزام الكامل بتعليماته وبالتوقيتات اللي حددها، سواء الكسر اتعالج بجبس أو بجراحة. البرنامج ده إطار عام بس.\n\nالتأهيل بيمر من استعادة مدى الحركة والمشي الطبيعي، لتقوية السمانة والتوازن، ثم الرجوع التدريجي للجري والرياضة بمعايير موضوعية مش بالوقت بس.\n\nيتحوّل للطبيب فورًا: لو فيه ورم وألم وسخونة في السمانة أو ضيق نفس (شك في جلطة)، أو احمرار أو إفرازات من الجرح، أو ألم جديد أو متزايد عند مكان الكسر، أو تنميل مستمر، أو تورم بيزيد بشكل واضح مع التحميل.',
       en: 'This template starts only after the surgeon or treating doctor has cleared weight-bearing and set the permitted loading level. Their instructions and timelines must be followed fully, whether the fracture was treated in a cast or surgically. This template is a general framework only.\n\nRehab moves from restoring range and normal walking, to calf strength and balance, then a criteria-based (not time-only) return to running and sport.\n\nRefer to a doctor urgently for calf swelling, pain and warmth or breathlessness (possible blood clot), redness or discharge from the wound, new or increasing pain at the fracture site, persistent numbness, or swelling that clearly increases with loading.'
     },
     phases: [

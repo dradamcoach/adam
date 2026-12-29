@@ -6,7 +6,7 @@
 import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { COACH_EMAIL } from '../firebase-config.js';
 import { SPECIALTIES, specialtyName, specialtyIconSvg } from '../providers.js';
-import { validatePhone } from './shapes.js?v=2';
+import { validatePhone } from './shapes.js?v=3';
 import { UI_ICONS } from './art.js?v=4';
 import { greenHex } from './green.js?v=1';
 
@@ -46,15 +46,15 @@ document.getElementById('welcome-sticky-start-btn').addEventListener('click', fu
 }
 
 function adamOpenGuest() {
-  import('../adam-plus.js?v=87').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('../adam-plus.js?v=88').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 
 /* ---------- عجلة أجزاء البرنامج في صفحة التعريف ---------- */
 
 /*
- * وحدات القياس جوه قوالب التأهيل مكتوبة بالعربي جوه نص التكرارات
+ * وحدات القياس جوه برامج التأهيل مكتوبة بالعربي جوه نص التكرارات
  * نفسه (مثال: reps: '30 ثانية')، مش حقل مترجم. بدل ما نعيد كتابة
- * كل القوالب، بنترجم الكلمات دي وقت العرض بس — فالقالب يفضل زي ما
+ * كل البرامج، بنترجم الكلمات دي وقت العرض بس — فالبرنامج يفضل زي ما
  * هو والزائر الإنجليزي يشوف "30 s".
  */
 const REPS_UNITS_EN = {

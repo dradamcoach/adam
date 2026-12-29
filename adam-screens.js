@@ -490,7 +490,7 @@ var ADAMV6_ND = (function () {
 /* ============================================================
    23 · تاب التأهيل  +  24 · تاب العلاج الطبيعي
    ------------------------------------------------------------
-   البيانات حقيقية من مكتبات آدم: rehab-templates.js (20 قالب)
+   البيانات حقيقية من مكتبات آدم: rehab-templates.js (20 برنامج)
    و modalities-library.js (26 جهاز/بروتوكول). مفيش أي محتوى مخترع،
    ولو المكتبة ماجاتش، الحالة الفاضية بتقول كده بصراحة.
    ============================================================ */
@@ -563,23 +563,23 @@ var ADAMV6_ND = (function () {
     } else {
       var groups = {};
       RT.forEach(function (t) { (groups[t.bodyPart] = groups[t.bodyPart] || []).push(t); });
-      list = '<div class="ag-sec"><span>اختر المنطقة</span><em>' + dg(RT.length) + ' قالب</em></div>' +
+      list = '<div class="ag-sec"><span>اختر المنطقة</span><em>' + dg(RT.length) + ' برنامج</em></div>' +
         '<div class="ag-lines">' + Object.keys(AREAS).filter(function (k) { return groups[k]; }).map(function (k) {
           var n = groups[k].length;
           return '<button type="button" class="ag-line" data-agarea="' + h(k) + '">' +
-            '<span class="ag-line-t"><b>' + h(AREAS[k]) + '</b><em>' + cnt(n, 'قالب واحد', 'قالبين', 'قوالب', 'قالبًا') + '</em></span>' +
+            '<span class="ag-line-t"><b>' + h(AREAS[k]) + '</b><em>' + cnt(n, 'برنامج واحد', 'برنامجين', 'برامج', 'برنامجًا') + '</em></span>' +
             '<span class="ag-line-v">' + CHEV + '</span></button>';
         }).join('') + '</div>';
     }
     return head('خطة التأهيل', 'التأهيل') + top + list;
   }
 
-  /* قائمة قوالب منطقة */
+  /* قائمة برامج منطقة */
   function rehabAreaView() {
     var s = S();
     var area = s.rehabArea || 'knee';
     var items = (RT || []).filter(function (t) { return t.bodyPart === area; });
-    return headBack('قوالب التأهيل', AREAS[area] || area, 'rehab') +
+    return headBack('برامج التأهيل', AREAS[area] || area, 'rehab') +
       '<div class="ag-lines">' + items.map(function (t) {
         return '<button type="button" class="ag-line" data-agtpl="' + h(t.id) + '">' +
           '<span class="ag-line-t"><b>' + h(ar(t.name)) + '</b><em>' + cnt((t.phases || []).length, 'مرحلة واحدة', 'مرحلتين', 'مراحل', 'مرحلة') + '</em></span>' +
@@ -587,12 +587,12 @@ var ADAMV6_ND = (function () {
       }).join('') + '</div>';
   }
 
-  /* تفاصيل قالب تأهيل */
+  /* تفاصيل برنامج تأهيل */
   function rehabTplView() {
     var s = S();
     var t = (RT || []).filter(function (x) { return x.id === s.rehabTpl; })[0];
-    if (!t) return headBack('قوالب التأهيل', 'القالب', 'rehab') +
-      '<div class="ag-empty"><b>القالب غير موجود</b><p>ارجع إلى القائمة واختر قالبًا آخر.</p></div>';
+    if (!t) return headBack('برامج التأهيل', 'البرنامج', 'rehab') +
+      '<div class="ag-empty"><b>البرنامج غير موجود</b><p>ارجع إلى القائمة واختر برنامجًا آخر.</p></div>';
     var about = String(ar(t.about) || '').split('\n\n').filter(Boolean).map(function (p) {
       return '<p class="ag-p">' + h(p) + '</p>';
     }).join('');
@@ -607,7 +607,7 @@ var ADAMV6_ND = (function () {
         (ph.criteria ? '<p class="ag-p ag-crit">الانتقال: ' + h(ar(ph.criteria)) + '</p>' : '') +
         '<div class="ag-lines">' + ex + '</div>';
     }).join('');
-    return headBack('قالب تأهيل', ar(t.name), 'rehab') + about + phases;
+    return headBack('برنامج تأهيل', ar(t.name), 'rehab') + about + phases;
   }
 
   /* ---------------- 24 · العلاج الطبيعي ---------------- */
@@ -654,8 +654,8 @@ var ADAMV6_ND = (function () {
 
   window.ADAMV6_SCREENS = window.ADAMV6_SCREENS || {};
   window.ADAMV6_SCREENS.rehab = { title: 'التأهيل', cta: false, render: rehabView, onMount: wire };
-  window.ADAMV6_SCREENS['rehab-area'] = { title: 'قوالب التأهيل', cta: false, render: rehabAreaView, onMount: wire };
-  window.ADAMV6_SCREENS['rehab-tpl'] = { title: 'قالب تأهيل', cta: false, render: rehabTplView, onMount: wire };
+  window.ADAMV6_SCREENS['rehab-area'] = { title: 'برامج التأهيل', cta: false, render: rehabAreaView, onMount: wire };
+  window.ADAMV6_SCREENS['rehab-tpl'] = { title: 'برنامج تأهيل', cta: false, render: rehabTplView, onMount: wire };
   window.ADAMV6_SCREENS.physio = { title: 'العلاج الطبيعي', cta: false, render: physioView, onMount: wire };
   window.ADAMV6_SCREENS['physio-mod'] = { title: 'بروتوكول', cta: false, render: physioModView, onMount: wire };
 })();

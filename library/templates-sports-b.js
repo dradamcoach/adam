@@ -1,13 +1,13 @@
 /*
- * ADAM — قوالب جلسات لكل رياضة على حدة (تحمل، مائية، قوة، ألعاب قوى، جمباز، شتوية، أخرى)
- * + قوالب حسب نوع التمرين + جلسات دريلز.
+ * ADAM — برامج جلسات لكل رياضة على حدة (تحمل، مائية، قوة، ألعاب قوى، جمباز، شتوية، أخرى)
+ * + برامج حسب نوع التمرين + جلسات دريلز.
  * Per-sport session templates (endurance, water, strength, athletics, gymnastic,
  * winter, other) plus training-type templates and drill sessions.
  *
  * phase: 'off'    = خارج الموسم / أساس        (قوة عامة + قاعدة هوائية)
  *        'pre'    = قبل الموسم / تطوير        (قدرة وتمارين خاصة بالرياضة)
  *        'in'     = أثناء الموسم / قمة وصيانة (حجم قليل، تعب قليل)
- *        'type'   = قالب حسب نوع التمرين (sport: '', group: 'none')
+ *        'type'   = برنامج حسب نوع التمرين (sport: '', group: 'none')
  *        'drills' = جلسة مبنية من مكتبة الدريلز (sport: '', group: 'none')
  * Non-seasonal sports (walking, bodybuilding, calisthenics, yoga, pilates,
  * climbing, skating, parkour) read off/pre/in as foundation / progression /
