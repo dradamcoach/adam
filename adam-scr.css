@@ -1139,3 +1139,9 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 .adam-rem-card button { width: 100%; height: 48px; min-height: 48px; margin: 6px 0 0; border-radius: 16px; font-weight: 800; font-size: 15px; }
 .adam-rem-go { background: #d9fe4e; color: #0b0d0e; border: 0; }
 .adam-rem-ok { background: transparent; color: #e9eeef; border: 1px solid #202527; }
+
+/* موبايل ضيق: أزرار النصائح تنزل لسطر، ومربعات المتخصصين ما تتقصش */
+.tips-actions { flex-wrap: wrap; }
+.prov-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prov-grid > *, .prov-grid > * * { min-width: 0; max-width: 100%; }
+@media (max-width: 340px) { .prov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
