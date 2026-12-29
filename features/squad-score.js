@@ -6,6 +6,7 @@
 import { doc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { todayStamp } from './shapes.js?v=3';
 import { scoreSettings, countedTests, isHealthTest, periodRange, scoreBoard, badgesFor, challengeBoard, addDays, weekStart } from './score-math.js?v=1';
+import { scoreCharts } from './score-charts.js?v=1';
 
 let setDoc, db, problemText, sqIsLead, sqIsCoach, sqMe, sqTestName, renderSquad, getLang, getSquadCurrent, getSquadLogs, viewerFemale;
 
@@ -177,6 +178,7 @@ export function renderSquadScore(pane) {
     ring(src.imp, L('التحسّن', 'Improvement'), (src.gain > 0 ? '+' : '') + Math.round((src.gain || 0) * 1000) / 10 + '%'));
   if (!mine) root.appendChild(el('p', 'ts-note ts-center', L('متوسط الفريق', 'Team average')));
   root.appendChild(rings);
+  root.appendChild(scoreCharts({ ctx: ctx, me: me, lead: sqIsLead(sq), rows: rows, L: L, rtl: L('ع', 'e') === 'ع', name: name, face: face }));
 
   if (mine) {
     const got = badgesFor(ctx, mine, rows);

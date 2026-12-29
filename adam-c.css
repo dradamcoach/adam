@@ -609,3 +609,18 @@ img.icon-photo[src^="adam-icons/"], .av2-ico-photo[src^="adam-icons/"] { border-
 .co input:focus, .co textarea:focus { outline: none; border-color: #d9fe4e; }
 .co button.co-copy { border: 1px solid #202527; border-radius: 999px; background: #16191a; color: #f3f5f4; font: 700 13px Cairo, sans-serif; }
 .co button.link { background: transparent; border: 0; color: #8b9496; font: 700 13px Cairo, sans-serif; }
+
+/* منحنيات نقاط الفريق */
+.ts-charts { display: contents; }
+.ts-chart { width: 100%; height: auto; display: block; }
+.ts-legend { display: flex; gap: 14px; margin-top: 6px; font-size: 11.5px; color: #8b9496; }
+.ts-legend span::before { content: ''; display: inline-block; width: 14px; height: 3px; margin-inline-end: 5px; vertical-align: 2px; background: #8b9496; }
+.ts-legend span.me::before { background: #d9fe4e; }
+.ts-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.ts-stats div { background: #06080a; border: 1px solid #202527; border-radius: 12px; padding: 8px; text-align: center; }
+.ts-stats b { display: block; font-size: 18px; color: #e9eeef; } .ts-stats small { font-size: 11px; color: #8b9496; }
+.ts-trend { display: grid; grid-template-columns: auto minmax(0, 1fr) 90px 34px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #202527; }
+.ts-trend b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-trend .ts-chart { width: 90px; height: 30px; }
+.ts-trend em { font-style: normal; font-size: 12px; color: #8b9496; text-align: center; } .ts-trend em.up { color: #d9fe4e; } .ts-trend em.down { color: #ff8a8a; }
+.ts-trend > :first-child, .ts-trend > :first-child img { width: 34px !important; height: 34px !important; border-radius: 50%; object-fit: cover; margin: 0; }
