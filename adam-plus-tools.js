@@ -1,6 +1,6 @@
 import { greenHex } from './features/green.js?v=1';
 import { SPORTS, SPORT_GROUPS } from './sports.js';
-import { detectEnabled, setDetect } from './features/activity-detect.js?v=50';
+import { detectEnabled, setDetect } from './features/activity-detect.js?v=51';
 import { createBoard } from './adam-board.js?v=8';
 // ADAM+ — Tools tab: plate calculator, lift log with PR alerts / progression hints / weekly sets per muscle,
 // GPS run tracker with splits + pace/race calculators, video analysis (slow motion, frame step, lines, angles, side by side)
@@ -287,6 +287,7 @@ export function createTools(c) {
   }
   function routeSvg(route, w, h) {
     if (!route || route.length < 2) return '';
+    route = route.map((p) => (Array.isArray(p) ? p : [p.a, p.o])); /* saved runs keep {a, o} points */
     const la = route.map((x) => x[0]), lo = route.map((x) => x[1]);
     const mnA = Math.min.apply(null, la), mxA = Math.max.apply(null, la), mnO = Math.min.apply(null, lo), mxO = Math.max.apply(null, lo);
     const k = Math.cos(((mnA + mxA) / 2) * Math.PI / 180);

@@ -46,7 +46,7 @@ document.getElementById('welcome-sticky-start-btn').addEventListener('click', fu
 }
 
 function adamOpenGuest() {
-  import('../adam-plus.js?v=92').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
+  import('../adam-plus.js?v=93').then(function (m) { m.open('guest'); }).catch(function (e) { if (window.console) console.error(e); });
 }
 
 /* ---------- عجلة أجزاء البرنامج في صفحة التعريف ---------- */

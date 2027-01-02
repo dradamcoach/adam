@@ -22,7 +22,7 @@ import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=3';
 import { createTests } from './adam-plus-tests.js';
-import { createTools } from './adam-plus-tools.js?v=office1';
+import { createTools } from './adam-plus-tools.js?v=office2';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
 import { createDcViews } from './features/dc-views.js?v=2';
 import { OFFICE_MOVES, OFFICE_ROUTINES, OFFICE_IDS } from './features/office.js?v=1';
@@ -164,12 +164,23 @@ let plus = { v: 1, ts: 0, checkins: {}, journey: null, train: null, nutri: null,
 let saveTimer = null;
 const lsKey = () => 'adamplus:' + (EMAIL || 'guest');
 
+/* Firestore rejects an array inside an array, and one such value makes the whole ADAM+ save fail:
+ * GPS route points are stored as {a, o}. Also repairs runs already kept on this device. */
+function fixRoutes() {
+  (Array.isArray(plus.runs) ? plus.runs : []).forEach((x) => {
+    if (x && Array.isArray(x.rt)) x.rt = x.rt.map((p) => (Array.isArray(p) ? { a: p[0], o: p[1] } : p));
+  });
+}
 function persist() {
+  fixRoutes();
   plus.ts = Date.now();
   try { localStorage.setItem(lsKey(), JSON.stringify(plus)); } catch (e) { /* مفيش تخزين */ }
   if (!EMAIL) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(async () => { try { await fb().savePlus(EMAIL, plus); } catch (e) { /* محليًا بس */ } }, 1500);
+  saveTimer = setTimeout(async () => { try { await fb().savePlus(EMAIL, plus); } catch (e) {
+      console.warn('ADAM+ save failed', e);
+      toast(L('تعذّر الحفظ في حسابك. بقيت البيانات على هذا الجهاز فقط.', 'Could not save to your account. The data is kept on this device only.'));
+    } }, 1500);
 }
 async function loadState() {
   EMAIL = (await fb().email()) || '';
