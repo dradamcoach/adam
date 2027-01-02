@@ -194,7 +194,7 @@ var BMP=null;function loadBm(){if(!BMP)BMP=fetch('map/bm.json?v=1').then(functio
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function loadEx(m){
  loadBm();
- if(!EXL[m])EXL[m]=fetch('map/ex/'+encodeURIComponent(m)+'.json?v=2').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(l){EX[m]=l;return l}).catch(function(e){delete EXL[m];EX[m]=null;throw e});
+ if(!EXL[m])EXL[m]=fetch('map/ex/'+encodeURIComponent(m)+'.json?v=4').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(l){EX[m]=l;return l}).catch(function(e){delete EXL[m];EX[m]=null;throw e});
  return EXL[m]}
 function thumb(e){return e.sv?'../'+e.img:'map/th/'+e.id+'.webp'}
 function exList(m){

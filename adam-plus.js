@@ -7,8 +7,8 @@
 import { JOURNEYS, GOVERNORATES, EVENT_TYPES, INJURY_AREAS, DIETS, GOALS, GOAL_KEYWORDS } from './adam-plus-data.js';
 import { SPORTS, SPORT_GROUPS, SPORT_TEMPLATES } from './sports.js';
 import { EXERCISE_LIBRARY } from './exercise-library.js';
-import { UNIFIED_EXERCISES } from './library/exercises-unified.js?v=2';
-import { EXERCISE_WEBP } from './library/exercise-webp.js?v=3';
+import { UNIFIED_EXERCISES } from './library/exercises-unified.js?v=3';
+import { EXERCISE_WEBP } from './library/exercise-webp.js?v=4';
 import { FOOD_LIBRARY, FOOD_SERVINGS, FOOD_CATEGORIES } from './food-library.js';
 import { NUTRITION_PROGRAMS } from './nutrition-programs.js';
 import { CHALLENGES, WEEKLY, TENMIN, STRETCH_MOVES, STRETCH_ROUTINES, RECIPES } from './adam-plus-data2.js?v=7';
@@ -22,7 +22,7 @@ import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
 import { bioCards, bioCardsWire } from './features/bio-cards.js?v=3';
 import { createTests } from './adam-plus-tests.js';
-import { createTools } from './adam-plus-tools.js?v=office2';
+import { createTools } from './adam-plus-tools.js?v=office3';
 import { STRETCH_MOVES_EXTRA, STRETCH_ROUTINES_EXTRA } from './adam-plus-stretch2.js';
 import { createDcViews } from './features/dc-views.js?v=2';
 import { OFFICE_MOVES, OFFICE_ROUTINES, OFFICE_IDS } from './features/office.js?v=1';
@@ -3217,8 +3217,8 @@ function loadLib() {
   /* مصدر واحد للمكتبة: نفس الكتالوج الموحّد اللي شاشة المكتبة في app.js بتقراه.
      الفهرس القديم بقى للميديا بس. */
   libPromise = Promise.all([
-    import('./library/exercises-unified.js?v=2'),
-    import('./library/exercises-index.js?v=f9').catch(() => ({}))
+    import('./library/exercises-unified.js?v=3'),
+    import('./library/exercises-index.js?v=f10').catch(() => ({}))
   ]).then(([u, m]) => {
     libMedia = (m && m.LOCAL_MEDIA) || {};
     /* الفهرس فيه m لكل صف (مسار SVG جوه media/)، وLOCAL_MEDIA فيه ٧٩ بس.

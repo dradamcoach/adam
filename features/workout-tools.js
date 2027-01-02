@@ -5,7 +5,7 @@ import { mountMiniCircle } from './mini-circle.js?v=1';
  * اتنقلت من app.js من غير تغيير في الشغل. لو عدّلت هنا زوّد رقم ?v= في app.js و index.html.
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindWorkoutTools() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
-import { openZones, openMap, installWatch } from './watch-screens.js?v=51';
+import { openZones, openMap, installWatch } from './watch-screens.js?v=52';
 import { doc, getDocFromServer } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { getDoc } from './db-read.js?v=1';
 import { todayStamp, SECTION_KEYS, MEAL_KEYS, normaliseName, normalizeNutrition, itemMacros, mealTotals } from './shapes.js?v=3';

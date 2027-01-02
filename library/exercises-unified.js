@@ -1,5 +1,5 @@
 /* ADAM — كتالوج المكتبة الموحّد (مولّد آليًا من مكتبة الموقع + الفهرس + الدريلات + قوالب التأهيل)
- * 1357 تمرين فريد (١٣٣٥ المكتبة + ٢٢ تمرين جديد من دفعة GIF ديسيمبر ٢٠٢٦). ما تعدّلش هنا بإيدك. */
+ * 1409 تمرين فريد (١٣٣٥ المكتبة + ٢٢ من دفعة GIF ديسمبر ٢٠٢٦ + 52 من ملفات الدرايف ٢٩ ديسمبر). ما تعدّلش هنا بإيدك. */
 export const UNIFIED_EXERCISES = [
  {
   "id": "dr_sprint_accel",
@@ -839,7 +839,7 @@ export const UNIFIED_EXERCISES = [
   "level": 3,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0160.webp",
+  "imgPath": "media-adam/ad_kettlebell_sumo_high_pull_wide.webp",
   "ids": [
    "ad_kettlebell_sumo_high_pull"
   ]
@@ -4537,7 +4537,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "gif",
-  "imgPath": "gifs/plank-shoulder-tap.webp",
+  "imgPath": "media-adam/wg_plank_shoulder_tap.webp",
   "ids": [
    "wg_plank_shoulder_tap"
   ]
@@ -12601,16 +12601,15 @@ export const UNIFIED_EXERCISES = [
  },
  {
   "id": "ad_around_the_worlds",
-  "ar": "رفرفة خلفية بالدمبل",
-  "en": "Dumbbell Rear Delt Fly",
+  "ar": "دوران الدمبل (حول العالم)",
+  "en": "Dumbbell Around the World",
   "cat": "strength",
-  "sub": "shoulders",
+  "sub": "chest",
   "pm": [
-   "shoulders"
+   "chest"
   ],
   "sm": [
-   "middle back",
-   "traps"
+   "shoulders"
   ],
   "eq": "dumbbell",
   "level": 2,
@@ -13382,7 +13381,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "gif",
-  "imgPath": "gifs/barbell-bicep-curl.webp",
+  "imgPath": "media-adam/BICEPS-0448.webp",
   "ids": [
    "ek_biceps_curls_with_barbell"
   ]
@@ -14372,7 +14371,7 @@ export const UNIFIED_EXERCISES = [
   "level": 2,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0156.webp",
+  "imgPath": "media-adam/ad_bent_over_two_dumbbell_row_with_palms_in.webp",
   "ids": [
    "ad_bent_over_two_dumbbell_row_with_palms_in"
   ]
@@ -14520,7 +14519,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0170.webp",
+  "imgPath": "gifs/bodyweight-mid-row.webp",
   "ids": [
    "ad_bodyweight_mid_row"
   ]
@@ -15911,7 +15910,7 @@ export const UNIFIED_EXERCISES = [
   "level": 2,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0137.webp",
+  "imgPath": "media-adam/ad_deadlift_with_chains_wide.webp",
   "ids": [
    "ad_deadlift_with_chains"
   ]
@@ -17136,7 +17135,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0164.webp",
+  "imgPath": "media-adam/ek_dumbbell_upright_rows_wide.webp",
   "ids": [
    "ek_dumbbell_upright_rows"
   ]
@@ -18014,7 +18013,7 @@ export const UNIFIED_EXERCISES = [
   "level": 2,
   "src": "index",
   "img": "gif",
-  "imgPath": "gifs/hip-airplane.webp",
+  "imgPath": "media-adam/wg_hip_airplane.webp",
   "ids": [
    "wg_hip_airplane"
   ]
@@ -19405,7 +19404,7 @@ export const UNIFIED_EXERCISES = [
   "level": 2,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/LEGS-0217.webp",
+  "imgPath": "media-adam/ad_leverage_deadlift_wide.webp",
   "ids": [
    "ad_leverage_deadlift"
   ]
@@ -19497,7 +19496,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0113.webp",
+  "imgPath": "media-adam/ad_leverage_shrug_wide.webp",
   "ids": [
    "ad_leverage_shrug"
   ]
@@ -22739,7 +22738,7 @@ export const UNIFIED_EXERCISES = [
   "level": 1,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/NEW-1661.webp",
+  "imgPath": "media-adam/ad_single_arm_cable_press.webp",
   "ids": [
    "ad_single_arm_cable_press"
   ]
@@ -24790,7 +24789,7 @@ export const UNIFIED_EXERCISES = [
   "level": 2,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0152.webp",
+  "imgPath": "media-adam/ex_t_bar_row_wide.webp",
   "ids": [
    "ad_t_bar_row_with_handle"
   ]
@@ -25013,7 +25012,7 @@ export const UNIFIED_EXERCISES = [
   "level": 3,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/CHEST-0095.webp",
+  "imgPath": "gifs/typewriter-push-up.webp",
   "ids": [
    "wg_typewriter_push_up"
   ]
@@ -25098,7 +25097,7 @@ export const UNIFIED_EXERCISES = [
   "level": 3,
   "src": "index",
   "img": "adam",
-  "imgPath": "media-adam/BACK-0198.webp",
+  "imgPath": "gifs/close-neutral-grip-pull-up.webp",
   "ids": [
    "ad_v_bar_pullup"
   ]
@@ -29061,6 +29060,1157 @@ export const UNIFIED_EXERCISES = [
   "imgPath": "media-adam/ex_reverse_band_power_squat.webp",
   "ids": [
    "ex_reverse_band_power_squat"
+  ]
+ },
+ {
+  "id": "ex_aqua_jogging",
+  "ar": "الجري في الماء",
+  "en": "Aqua Jogging",
+  "cat": "conditioning",
+  "sub": "swim",
+  "pm": [
+   "quadriceps"
+  ],
+  "sm": [
+   "hamstrings",
+   "glutes",
+   "calves"
+  ],
+  "eq": "other",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_aqua_jogging.webp",
+  "ids": [
+   "ex_aqua_jogging"
+  ]
+ },
+ {
+  "id": "ex_atlas_stone_load",
+  "ar": "رفع حجر أطلس إلى المنصة",
+  "en": "Atlas Stone Load",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "glutes",
+   "hamstrings"
+  ],
+  "sm": [
+   "lower back",
+   "biceps",
+   "forearms",
+   "quadriceps"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_atlas_stone_load.webp",
+  "ids": [
+   "ex_atlas_stone_load"
+  ]
+ },
+ {
+  "id": "ex_atlas_stone_trainer",
+  "ar": "تدريب حمل كرة أطلس",
+  "en": "Atlas Stone Trainer",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "lower back",
+   "glutes"
+  ],
+  "sm": [
+   "hamstrings",
+   "biceps",
+   "forearms"
+  ],
+  "eq": "other",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_atlas_stone_trainer.webp",
+  "ids": [
+   "ex_atlas_stone_trainer"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_brachialis",
+  "ar": "تدليك العضلة العضدية بالأسطوانة",
+  "en": "Brachialis Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "biceps"
+  ],
+  "sm": [
+   "forearms"
+  ],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_brachialis.webp",
+  "ids": [
+   "ex_foam_roll_brachialis"
+  ]
+ },
+ {
+  "id": "ex_circus_bell_press",
+  "ar": "ضغط الدمبل الضخم بذراع واحدة",
+  "en": "Circus Bell Press",
+  "cat": "functional",
+  "sub": "push",
+  "pm": [
+   "shoulders"
+  ],
+  "sm": [
+   "triceps",
+   "abdominals",
+   "quadriceps"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_circus_bell_press.webp",
+  "ids": [
+   "ex_circus_bell_press"
+  ]
+ },
+ {
+  "id": "ex_conans_wheel",
+  "ar": "عجلة كونان",
+  "en": "Conan's Wheel",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "quadriceps"
+  ],
+  "sm": [
+   "abdominals",
+   "biceps",
+   "forearms",
+   "lower back",
+   "calves"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_conans_wheel.webp",
+  "ids": [
+   "ex_conans_wheel"
+  ]
+ },
+ {
+  "id": "ex_crucifix_hold",
+  "ar": "ثبات الذراعين الممدودتين بالدمبل",
+  "en": "Crucifix Hold",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "shoulders"
+  ],
+  "sm": [
+   "traps",
+   "forearms"
+  ],
+  "eq": "dumbbell",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_crucifix_hold.webp",
+  "ids": [
+   "ex_crucifix_hold"
+  ]
+ },
+ {
+  "id": "ex_finger_curls",
+  "ar": "ثني الأصابع بالبار",
+  "en": "Finger Curls",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "forearms"
+  ],
+  "sm": [],
+  "eq": "barbell",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_finger_curls.webp",
+  "ids": [
+   "ex_finger_curls"
+  ]
+ },
+ {
+  "id": "ex_groiners",
+  "ar": "نقل القدم إلى جانب اليد من وضع الضغط",
+  "en": "Groiners",
+  "cat": "warmup",
+  "sub": "dynamic",
+  "pm": [
+   "abductors",
+   "glutes"
+  ],
+  "sm": [
+   "hamstrings",
+   "abdominals"
+  ],
+  "eq": "body only",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_groiners.webp",
+  "ids": [
+   "ex_groiners"
+  ]
+ },
+ {
+  "id": "ex_half_locust",
+  "ar": "وضعية نصف الجرادة",
+  "en": "Half Locust",
+  "cat": "mobility",
+  "sub": "spine",
+  "pm": [
+   "glutes",
+   "lower back"
+  ],
+  "sm": [
+   "hamstrings"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_half_locust.webp",
+  "ids": [
+   "ex_half_locust"
+  ]
+ },
+ {
+  "id": "ex_heaving_snatch_balance",
+  "ar": "توازن الخطف بدفعة الركبتين",
+  "en": "Heaving Snatch Balance",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "quadriceps",
+   "shoulders"
+  ],
+  "sm": [
+   "glutes",
+   "abdominals",
+   "triceps"
+  ],
+  "eq": "barbell",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_heaving_snatch_balance.webp",
+  "ids": [
+   "ex_heaving_snatch_balance"
+  ]
+ },
+ {
+  "id": "ex_heavy_bag_thrust",
+  "ar": "دفع كيس الملاكمة بذراع واحدة",
+  "en": "Heavy Bag Thrust",
+  "cat": "plyometrics",
+  "sub": "upper_body",
+  "pm": [
+   "chest"
+  ],
+  "sm": [
+   "shoulders",
+   "triceps",
+   "abdominals"
+  ],
+  "eq": "other",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_heavy_bag_thrust.webp",
+  "ids": [
+   "ex_heavy_bag_thrust"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_it_band",
+  "ar": "تدليك جانب الفخذ بالأسطوانة",
+  "en": "IT Band Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "abductors"
+  ],
+  "sm": [
+   "quadriceps"
+  ],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_it_band.webp",
+  "ids": [
+   "ex_foam_roll_it_band"
+  ]
+ },
+ {
+  "id": "ex_isometric_chest_squeeze",
+  "ar": "ضغط الكفين الثابت للصدر",
+  "en": "Isometric Chest Squeeze",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "chest"
+  ],
+  "sm": [
+   "triceps",
+   "shoulders"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_isometric_chest_squeeze.webp",
+  "ids": [
+   "ex_isometric_chest_squeeze"
+  ]
+ },
+ {
+  "id": "ex_jerk_balance",
+  "ar": "توازن النتر",
+  "en": "Jerk Balance",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "shoulders"
+  ],
+  "sm": [
+   "quadriceps",
+   "glutes",
+   "triceps"
+  ],
+  "eq": "barbell",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_jerk_balance.webp",
+  "ids": [
+   "ex_jerk_balance"
+  ]
+ },
+ {
+  "id": "ex_keg_load",
+  "ar": "رفع البرميل إلى المنصة",
+  "en": "Keg Load",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "glutes",
+   "lower back"
+  ],
+  "sm": [
+   "hamstrings",
+   "biceps",
+   "forearms"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_keg_load.webp",
+  "ids": [
+   "ex_keg_load"
+  ]
+ },
+ {
+  "id": "ex_kneeling_arm_drill",
+  "ar": "تمرين ذراع الرمي من وضع نصف الركوع",
+  "en": "Kneeling Arm Drill",
+  "cat": "warmup",
+  "sub": "activation",
+  "pm": [
+   "shoulders"
+  ],
+  "sm": [
+   "abdominals"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_kneeling_arm_drill.webp",
+  "ids": [
+   "ex_kneeling_arm_drill"
+  ]
+ },
+ {
+  "id": "ex_kneeling_forearm_stretch",
+  "ar": "إطالة الساعد من وضع الركوع",
+  "en": "Kneeling Forearm Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "forearms"
+  ],
+  "sm": [],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_kneeling_forearm_stretch.webp",
+  "ids": [
+   "ex_kneeling_forearm_stretch"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_lats",
+  "ar": "تدليك العضلة الظهرية العريضة بالأسطوانة",
+  "en": "Lat Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "lats"
+  ],
+  "sm": [],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_lats.webp",
+  "ids": [
+   "ex_foam_roll_lats"
+  ]
+ },
+ {
+  "id": "ex_log_lift",
+  "ar": "رفع الجذع فوق الرأس",
+  "en": "Log Lift",
+  "cat": "functional",
+  "sub": "push",
+  "pm": [
+   "shoulders"
+  ],
+  "sm": [
+   "triceps",
+   "quadriceps",
+   "glutes",
+   "abdominals"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_log_lift.webp",
+  "ids": [
+   "ex_log_lift"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_lower_back",
+  "ar": "تدليك أسفل الظهر بالأسطوانة",
+  "en": "Lower Back Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "lower back"
+  ],
+  "sm": [],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_lower_back.webp",
+  "ids": [
+   "ex_foam_roll_lower_back"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_neck",
+  "ar": "تدليك مؤخرة الرقبة بالأسطوانة",
+  "en": "Neck Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "neck"
+  ],
+  "sm": [
+   "traps"
+  ],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_neck.webp",
+  "ids": [
+   "ex_foam_roll_neck"
+  ]
+ },
+ {
+  "id": "ex_wall_lat_stretch_one_arm",
+  "ar": "إطالة الظهرية على الحائط بذراع واحدة",
+  "en": "One Arm Against Wall Lat Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "lats"
+  ],
+  "sm": [
+   "shoulders"
+  ],
+  "eq": "wall",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_wall_lat_stretch_one_arm.webp",
+  "ids": [
+   "ex_wall_lat_stretch_one_arm"
+  ]
+ },
+ {
+  "id": "ex_overhead_lat_stretch",
+  "ar": "إطالة الظهرية العريضة والذراعان فوق الرأس",
+  "en": "Overhead Lat Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "lats"
+  ],
+  "sm": [
+   "shoulders"
+  ],
+  "eq": "other",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_overhead_lat_stretch.webp",
+  "ids": [
+   "ex_overhead_lat_stretch"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_peroneals",
+  "ar": "تدليك جانب الساق بالأسطوانة",
+  "en": "Peroneals Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "calves"
+  ],
+  "sm": [],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_peroneals.webp",
+  "ids": [
+   "ex_foam_roll_peroneals"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_piriformis",
+  "ar": "تدليك العضلة الكمثرية بالأسطوانة",
+  "en": "Piriformis Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "glutes"
+  ],
+  "sm": [
+   "abductors"
+  ],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_piriformis.webp",
+  "ids": [
+   "ex_foam_roll_piriformis"
+  ]
+ },
+ {
+  "id": "ex_power_jerk",
+  "ar": "النتر بالقوة",
+  "en": "Power Jerk",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "shoulders",
+   "quadriceps"
+  ],
+  "sm": [
+   "glutes",
+   "triceps",
+   "calves"
+  ],
+  "eq": "barbell",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_power_jerk.webp",
+  "ids": [
+   "ex_power_jerk"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_quadriceps",
+  "ar": "تدليك العضلة الأمامية للفخذ بالأسطوانة",
+  "en": "Quadriceps Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "quadriceps"
+  ],
+  "sm": [],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_quadriceps.webp",
+  "ids": [
+   "ex_foam_roll_quadriceps"
+  ]
+ },
+ {
+  "id": "ex_rack_delivery",
+  "ar": "تمرين استلام البار على الكتفين",
+  "en": "Rack Delivery",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "traps",
+   "shoulders"
+  ],
+  "sm": [
+   "biceps",
+   "forearms"
+  ],
+  "eq": "barbell",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_rack_delivery.webp",
+  "ids": [
+   "ex_rack_delivery"
+  ]
+ },
+ {
+  "id": "ex_return_push_from_stance",
+  "ar": "دفع الكرة الطبية من وقفة الطعن",
+  "en": "Return Push from Stance",
+  "cat": "plyometrics",
+  "sub": "throws",
+  "pm": [
+   "chest"
+  ],
+  "sm": [
+   "shoulders",
+   "triceps",
+   "abdominals"
+  ],
+  "eq": "medicine ball",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_return_push_from_stance.webp",
+  "ids": [
+   "ex_return_push_from_stance"
+  ]
+ },
+ {
+  "id": "ex_foam_roll_rhomboids",
+  "ar": "تدليك أعلى الظهر بالأسطوانة",
+  "en": "Rhomboids Foam Roll",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "middle back"
+  ],
+  "sm": [
+   "traps"
+  ],
+  "eq": "foam roll",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_foam_roll_rhomboids.webp",
+  "ids": [
+   "ex_foam_roll_rhomboids"
+  ]
+ },
+ {
+  "id": "ex_scissor_kick",
+  "ar": "رفرفة الرجلين المتقاطعة",
+  "en": "Scissor Kick",
+  "cat": "core",
+  "sub": "anti_extension",
+  "pm": [
+   "abdominals"
+  ],
+  "sm": [
+   "adductors"
+  ],
+  "eq": "body only",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_scissor_kick.webp",
+  "ids": [
+   "ex_scissor_kick"
+  ]
+ },
+ {
+  "id": "ex_side_triceps_stretch",
+  "ar": "إطالة ثلاثية الرؤوس مع الميل الجانبي",
+  "en": "Side Triceps Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "triceps"
+  ],
+  "sm": [
+   "lats"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_side_triceps_stretch.webp",
+  "ids": [
+   "ex_side_triceps_stretch"
+  ]
+ },
+ {
+  "id": "ex_side_lying_lat_stretch",
+  "ar": "إطالة الظهرية من الاستلقاء الجانبي",
+  "en": "Side-Lying Lat Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "lats"
+  ],
+  "sm": [
+   "shoulders"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_side_lying_lat_stretch.webp",
+  "ids": [
+   "ex_side_lying_lat_stretch"
+  ]
+ },
+ {
+  "id": "ex_skating",
+  "ar": "حركة التزلج",
+  "en": "Skating",
+  "cat": "conditioning",
+  "sub": "circuit",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "adductors",
+   "abductors",
+   "calves"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_skating.webp",
+  "ids": [
+   "ex_skating"
+  ]
+ },
+ {
+  "id": "ex_sledgehammer_swings",
+  "ar": "ضربات المطرقة الثقيلة على الإطار",
+  "en": "Sledgehammer Swings",
+  "cat": "conditioning",
+  "sub": "circuit",
+  "pm": [
+   "abdominals",
+   "lats"
+  ],
+  "sm": [
+   "shoulders",
+   "forearms",
+   "glutes"
+  ],
+  "eq": "other",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_sledgehammer_swings.webp",
+  "ids": [
+   "ex_sledgehammer_swings"
+  ]
+ },
+ {
+  "id": "ex_snatch_balance",
+  "ar": "توازن الخطف",
+  "en": "Snatch Balance",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "quadriceps",
+   "shoulders"
+  ],
+  "sm": [
+   "glutes",
+   "abdominals",
+   "triceps"
+  ],
+  "eq": "barbell",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_snatch_balance.webp",
+  "ids": [
+   "ex_snatch_balance"
+  ]
+ },
+ {
+  "id": "ex_split_clean",
+  "ar": "الكلين بفتح الرجلين",
+  "en": "Split Clean",
+  "cat": "athletic",
+  "sub": "olympic",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "hamstrings",
+   "traps",
+   "shoulders"
+  ],
+  "eq": "barbell",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_split_clean.webp",
+  "ids": [
+   "ex_split_clean"
+  ]
+ },
+ {
+  "id": "ex_standing_lateral_stretch",
+  "ar": "الإطالة الجانبية من الوقوف",
+  "en": "Standing Lateral Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "abdominals"
+  ],
+  "sm": [
+   "lats"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_standing_lateral_stretch.webp",
+  "ids": [
+   "ex_standing_lateral_stretch"
+  ]
+ },
+ {
+  "id": "ex_stomach_vacuum",
+  "ar": "تمرين سحب البطن",
+  "en": "Stomach Vacuum",
+  "cat": "core",
+  "sub": "stability",
+  "pm": [
+   "abdominals"
+  ],
+  "sm": [],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_stomach_vacuum.webp",
+  "ids": [
+   "ex_stomach_vacuum"
+  ]
+ },
+ {
+  "id": "ex_straddle_stretch",
+  "ar": "إطالة الجلوس بفتح الرجلين",
+  "en": "Straddle Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "adductors",
+   "hamstrings"
+  ],
+  "sm": [
+   "lower back"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_straddle_stretch.webp",
+  "ids": [
+   "ex_straddle_stretch"
+  ]
+ },
+ {
+  "id": "ex_tire_flip",
+  "ar": "قلب الإطار",
+  "en": "Tire Flip",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "hamstrings",
+   "lower back",
+   "chest",
+   "shoulders"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_tire_flip.webp",
+  "ids": [
+   "ex_tire_flip"
+  ]
+ },
+ {
+  "id": "ex_standing_triceps_stretch",
+  "ar": "إطالة العضلة ثلاثية الرؤوس",
+  "en": "Triceps Stretch",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "triceps"
+  ],
+  "sm": [
+   "shoulders"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_standing_triceps_stretch.webp",
+  "ids": [
+   "ex_standing_triceps_stretch"
+  ]
+ },
+ {
+  "id": "ex_yoke_walk",
+  "ar": "المشي بنير الأثقال",
+  "en": "Yoke Walk",
+  "cat": "functional",
+  "sub": "carry",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "traps",
+   "abdominals",
+   "calves",
+   "lower back"
+  ],
+  "eq": "other",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_yoke_walk.webp",
+  "ids": [
+   "ex_yoke_walk"
+  ]
+ },
+ {
+  "id": "ex_clap_push_up",
+  "ar": "تمرين الضغط مع التصفيق",
+  "en": "Clap Push-up",
+  "cat": "plyometrics",
+  "sub": "upper_body",
+  "pm": [
+   "chest"
+  ],
+  "sm": [
+   "triceps",
+   "shoulders",
+   "abdominals"
+  ],
+  "eq": "body only",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_clap_push_up.webp",
+  "ids": [
+   "ex_clap_push_up"
+  ]
+ },
+ {
+  "id": "ex_front_lever_raise",
+  "ar": "رفع الجسم المستقيم من التعلّق (الرافعة الأمامية)",
+  "en": "Front Lever Raise",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "lats"
+  ],
+  "sm": [
+   "abdominals",
+   "lower back",
+   "forearms"
+  ],
+  "eq": "pullup bar",
+  "level": 3,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_front_lever_raise.webp",
+  "ids": [
+   "ex_front_lever_raise"
+  ]
+ },
+ {
+  "id": "ex_lying_neck_flexion",
+  "ar": "ثني الرقبة من الاستلقاء",
+  "en": "Lying Neck Flexion",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "neck"
+  ],
+  "sm": [],
+  "eq": "bench",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_lying_neck_flexion.webp",
+  "ids": [
+   "ex_lying_neck_flexion"
+  ]
+ },
+ {
+  "id": "ex_reverse_nordic_curl",
+  "ar": "النورديك العكسي للفخذ الأمامية",
+  "en": "Reverse Nordic Curl",
+  "cat": "strength",
+  "sub": "",
+  "pm": [
+   "quadriceps"
+  ],
+  "sm": [
+   "abdominals",
+   "glutes"
+  ],
+  "eq": "body only",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_reverse_nordic_curl.webp",
+  "ids": [
+   "ex_reverse_nordic_curl"
+  ]
+ },
+ {
+  "id": "ex_star_jumps",
+  "ar": "قفزة النجمة",
+  "en": "Star Jumps",
+  "cat": "plyometrics",
+  "sub": "jumps",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "calves",
+   "shoulders",
+   "abductors"
+  ],
+  "eq": "body only",
+  "level": 2,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_star_jumps.webp",
+  "ids": [
+   "ex_star_jumps"
+  ]
+ },
+ {
+  "id": "ex_yoga_tree_pose",
+  "ar": "وضعية الشجرة",
+  "en": "Tree Pose",
+  "cat": "mobility",
+  "sub": "hip",
+  "pm": [
+   "glutes",
+   "abductors"
+  ],
+  "sm": [
+   "abdominals",
+   "calves"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_yoga_tree_pose.webp",
+  "ids": [
+   "ex_yoga_tree_pose"
+  ]
+ },
+ {
+  "id": "ex_yoga_triangle_pose",
+  "ar": "وضعية المثلث",
+  "en": "Triangle Pose",
+  "cat": "mobility",
+  "sub": "stretching",
+  "pm": [
+   "adductors",
+   "abdominals"
+  ],
+  "sm": [
+   "hamstrings",
+   "shoulders"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_yoga_triangle_pose.webp",
+  "ids": [
+   "ex_yoga_triangle_pose"
+  ]
+ },
+ {
+  "id": "ex_yoga_warrior_two",
+  "ar": "وضعية المحارب الثانية",
+  "en": "Warrior II",
+  "cat": "mobility",
+  "sub": "hip",
+  "pm": [
+   "quadriceps",
+   "glutes"
+  ],
+  "sm": [
+   "adductors",
+   "shoulders"
+  ],
+  "eq": "body only",
+  "level": 1,
+  "src": "drive-2026-12-29",
+  "img": "adam",
+  "imgPath": "media-adam/ex_yoga_warrior_two.webp",
+  "ids": [
+   "ex_yoga_warrior_two"
   ]
  }
 ];

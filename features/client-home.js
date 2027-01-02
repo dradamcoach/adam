@@ -8,7 +8,7 @@ import { doc, collection, getDocs, query, where } from 'https://www.gstatic.com/
 import { getDoc } from './db-read.js?v=1';
 import { specialtyName } from '../providers.js';
 import { MEDIA_EXTRA } from '../library/media-extra.js';
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=4';
 import { dateStamp, todayStamp, SECTION_KEYS, makeExercise, parseNum, exerciseVolume, normaliseName, blankSections, normalizeDay, emptyWeek, normalizeWeek, dayCount } from './shapes.js?v=3';
 import { BW_MUSCLES, BW_SPORTS, BW_TOOLS } from './lists.js?v=5';
 

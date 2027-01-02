@@ -4,7 +4,7 @@
  * مابتستوردش من app.js: اللي محتاجاه بيوصلها من bindCatalog() (الدوال get*() بترجّع القيمة الحالية من app.js).
  */
 import { SPORTS } from '../sports.js';
-import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=3';
+import { EXERCISE_WEBP } from '../library/exercise-webp.js?v=4';
 import { normaliseName } from './shapes.js?v=3';
 import { CATEGORY_ICON_PATHS } from './art.js?v=4';
 
@@ -18,7 +18,7 @@ export function bindCatalog(deps) {
    الملف ده هو المكتبة الجديدة: ١٣٥٧ تمرين بأسماء عربي وإنجليزي وصور ADAM،
    ومولّد من مكتبة الموقع + الفهرس + الدريلات + التأهيل. قبل كده كانت الشاشة
    بتقرا exercise-library.js (١٠٢) + فهرس موسّع + free-exercise-db الأجنبي. */
-export const UNIFIED_LIBRARY_URL = 'library/exercises-unified.js?v=2';
+export const UNIFIED_LIBRARY_URL = 'library/exercises-unified.js?v=3';
 
 export function unifiedToLib(u) {
   if (!u || !u.id) return null;
@@ -68,7 +68,7 @@ let cautionPromise = null;
 export function loadCautionIndex() {
   if (getCautionIndex()) return Promise.resolve(getCautionIndex());
   if (cautionPromise) return cautionPromise;
-  cautionPromise = import('../library/exercises-index.js?v=f9').then(function (mod) {
+  cautionPromise = import('../library/exercises-index.js?v=f10').then(function (mod) {
     return buildCautionIndex(mod.EXERCISE_INDEX || []);
   }).catch(function () {
     cautionPromise = null;
