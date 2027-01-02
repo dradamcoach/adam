@@ -1043,7 +1043,9 @@ function renderExMuscles(body, ex) {
   }
 }
 
-export async function openExerciseSheet(ex) {
+/* view: للمتدرب وهو بيتمرن — شرح بس، من غير أزرار الإضافة للبرنامج */
+export async function openExerciseSheet(ex, opts) {
+  const view = !!(opts && opts.view);
   prepLibEntry(ex);
   const body = openExSheetShell();
   body.appendChild(el('p', 'hint-text', t('exs_loading')));
@@ -1076,7 +1078,7 @@ export async function openExerciseSheet(ex) {
     cell.append(el('b', '', String(dose[f[0]]).replace(/(\d)s$/, '$1 ' + t('exs_sec')).replace(/(\d)min$/, '$1 ' + t('exs_min')).replace(/(\d)m$/, '$1 ' + t('exs_meter'))), el('span', '', t(f[1])));
     tiles.appendChild(cell);
   });
-  body.appendChild(tiles);
+  if (!view) body.appendChild(tiles);
 
   // الاحتياطات قبل الخطوات، زي أجهزة العلاج الطبيعي
   const cautions = ex.cautions || [];
@@ -1139,7 +1141,7 @@ export async function openExerciseSheet(ex) {
     body.appendChild(videoBtn);
   }
   /* رمز QR يُلصق على الجهاز: مسحه يفتح التمرين ويسجّل المجموعة */
-  if (readCurrentProviderEmail() && window.ADAM_SCAN && window.ADAM_SCAN.printLabels) {
+  if (!view && readCurrentProviderEmail() && window.ADAM_SCAN && window.ADAM_SCAN.printLabels) {
     const qrBtn = el('button', 'link exs-bio-btn', readLang() === 'ar' ? 'رمز QR للجهاز' : 'QR code for the machine');
     qrBtn.type = 'button';
     qrBtn.addEventListener('click', function () { window.ADAM_SCAN.printLabels([{ kind: 'x', id: ex.id, name: exerciseLibName(ex) }]); });
@@ -1168,7 +1170,7 @@ export async function openExerciseSheet(ex) {
     alts.forEach(function (alt) {
       const b = el('button', 'exs-alt', exerciseLibName(alt));
       b.type = 'button';
-      b.addEventListener('click', function () { openExerciseSheet(alt); });
+      b.addEventListener('click', function () { openExerciseSheet(alt, opts); });
       row.appendChild(b);
     });
     body.appendChild(row);
@@ -1190,7 +1192,7 @@ export async function openExerciseSheet(ex) {
     openPrescription(ex);
   });
   actions.appendChild(addBtn);
-  body.appendChild(actions);
+  if (!view) body.appendChild(actions);
 }
 
 /* ---------- الشيت: الوصفة ---------- */

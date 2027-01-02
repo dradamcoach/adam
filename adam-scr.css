@@ -1150,3 +1150,42 @@ body .wa-people button small { color: #8b9496 !important; } body .wa-people butt
 @media (max-width: 340px) { .prov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* المخفي يفضل مخفي حتى لو قاعدة الزرار بتقول flex */
 .obc-auth [hidden], #welcome-c [hidden] { display: none !important; }
+
+/* اختيار البرنامج بالصور */
+select.pp-native { display: none !important; }
+.card button.pp-trigger, .pp-trigger { display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 10px; padding: 8px; border-radius: 16px; background: #0f1213; border: 1px solid #202527; color: #f2f4f4; text-align: start; box-shadow: none; }
+.pp-trigger img { width: 72px; height: 54px; object-fit: cover; border-radius: 10px; flex: none; }
+.pp-trigger .pp-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.pp-trigger .pp-go { flex: none; font-size: 22px; color: #D9FE4E; }
+body.pp-open { overflow: hidden; }
+.pp-sheet { position: fixed; inset: 0; z-index: 100002; font-family: 'Cairo', sans-serif; background: #06080a; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.pp-box { max-width: 900px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: start; }
+.pp-top { display: flex; align-items: center; gap: 12px; }
+.pp-top h2 { margin: 0; font-size: 22px; font-weight: 800; color: #f2f4f4; text-align: start; }
+.pp-top button.pp-back { width: 40px; height: 40px; min-width: 40px; margin: 0; padding: 0; flex: none; font-size: 22px; border-radius: 50%; background: #0f1213; border: 1px solid #2b3134; color: #D9FE4E; box-shadow: none; }
+.pp-hint { color: #8b9496; font-size: 13px; margin: 8px 0; }
+.pp-cats { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; }
+.pp-sheet button { font-family: 'Cairo', sans-serif; }
+.pp-cats button.pp-cat { width: auto; flex: none; margin: 0; padding: 8px 16px; font-size: 13px; font-weight: 700; border-radius: 99px; background: #0f1213; border: 1px solid #2b3134; color: #f2f4f4; box-shadow: none; }
+.pp-cats button.pp-cat.on { background: #D9FE4E; color: #0b0d0e; border-color: #D9FE4E; }
+.pp-h { margin: 16px 0 8px; font-size: 15px; font-weight: 800; color: #f2f4f4; text-align: start; }
+.pp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 700px) { .pp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pp-grid button.pp-card { display: flex; flex-direction: column; align-items: stretch; width: 100%; margin: 0; padding: 0; gap: 6px; background: none; border: 0; box-shadow: none; color: #f2f4f4; }
+.pp-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 2px solid transparent; }
+.pp-card.on img { border-color: #D9FE4E; }
+.pp-card span { font-size: 12.5px; font-weight: 700; line-height: 1.5; text-align: center; white-space: normal; }
+
+/* وضع التمرين: الحركة كلها تبان (من غير قص)، والصورة ما تتضغطش لما الشاشة تزحم */
+.focus .focus-media { flex-shrink: 0; aspect-ratio: 3 / 2; max-width: 420px; cursor: pointer; background: #07090a; }
+.focus-body:has(.fx-live:not(.hidden)) .focus-media { max-width: 270px; }
+.focus .focus-media img { object-fit: contain; background: transparent; }
+.fm-hint { position: absolute; inset-inline-start: 8px; bottom: 8px; z-index: 1; padding: 5px 12px; border-radius: 99px; background: rgba(6, 8, 10, .82); border: 1px solid rgba(217, 254, 78, .55); color: #D9FE4E; font-size: 12px; font-weight: 700; pointer-events: none; }
+.exs-page .exs-photo img { height: auto; max-height: 60vh; aspect-ratio: 3 / 2; object-fit: contain; }
+/* الشرح يفتح فوق وضع التمرين */
+body.focus-open .ex-sheet-overlay, body.focus-open #bio-overlay, body.focus-open #anat-overlay, body.focus-open #adam-plus { z-index: 100002 !important; }
+
+/* المكتبة: على الموبايل التمارين الأول، والتصفية مطوية */
+#lib-fold-btn { width: 100%; margin: 6px 0 4px; font-size: 13px; }
+@media (max-width: 899px) { #library-screen.lib-folded #lib-mu-strip, #library-screen.lib-folded #lib-eq-strip, #library-screen.lib-folded .filters.three, #library-screen.lib-folded .lib-toggles { display: none !important; } }
+@media (min-width: 900px) { #lib-fold-btn { display: none; } }

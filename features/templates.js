@@ -375,6 +375,7 @@ function addTemplateGroup(label, list) {
   list.forEach(function (tpl) {
     const option = document.createElement('option');
     option.value = tpl.id;
+    option.dataset.group = tpl.group || (sportById(tpl.sport) || {}).group || '';
     option.textContent = (tplOrigin(tpl) === 'intl' ? '🌍 ' : '') + templateTitle(tpl)
       + (tpl.custom && !isMyTemplate(tpl) && tpl.ownerName ? ' — ' + tpl.ownerName : '');
     group.appendChild(option);

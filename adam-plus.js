@@ -17,6 +17,7 @@ import { RECIPES_EXTRA } from './adam-plus-recipes2.js?v=5';
 import { RECIPES_SOUPS } from './adam-plus-soups.js?v=3';
 import { RECIPES_ARAB } from './library/recipes-arab.js?v=1';
 import { viewCycle } from './features/cycle-tracker.js?v=1';
+import { PRG_CATS, programPic } from './features/program-art.js?v=1';
 import { viewPreg, pregAllowed, pregFlags, pregnantNow } from './features/pregnancy.js?v=12';
 import { CIRC_EXTRA } from './adam-plus-circuits2.js';
 import { MUSIC_LISTS, MUSIC_MOODS } from './adam-plus-music2.js';
@@ -875,18 +876,8 @@ function planSchedule(el) {
   if (ov) ov.classList.add('ap-focus');
 }
 /* ---------- برامج جاهزة (التصميم المعتمد 58 و60 و61 و62 و64) ---------- */
-const PRG_CATS = [['all', 'الكل', 'All', null], ['strength', 'قوة', 'Strength', ['strength', 'gymnastic']], ['endurance', 'تحمّل', 'Endurance', ['endurance', 'water', 'athletics']], ['team', 'جماعية', 'Team', ['team']], ['racket', 'مضرب', 'Racket', ['racket']], ['combat', 'قتالية', 'Combat', ['combat']]];
 function prgSex() { return document.body.dataset.adamSex === 'f' ? 'f' : 'm'; }
-function prgPic(t, i) {
-  const f = prgSex() === 'f';
-  const own = (n) => 'assets/c/prg-' + n + '-' + (f ? 'f' : 'm') + '.webp';
-  const lib = (n) => 'assets/c/lib-g-' + n + '.webp';
-  const POOL = f
-    ? { strength: [own('max')], gymnastic: [own('yoga')], team: [own('team')], water: [own('water')], endurance: [own('speed'), 'assets/c/prg-c-endurance-f.webp'], athletics: [own('speed')], winter: [own('speed')], racket: ['assets/c/prg-c-racket-f.webp'], combat: ['assets/c/prg-c-combat-f.webp'], other: [own('push'), own('split'), own('cross')] }
-    : { strength: [own('max'), own('split')], gymnastic: [own('split')], team: [lib('team')], water: [lib('water')], endurance: [lib('endurance')], athletics: [own('speed')], winter: [own('speed')], racket: [own('racket')], combat: [lib('combat')], other: [own('push'), own('cross')] };
-  const list = POOL[t.group] || POOL.other;
-  return list[(i || 0) % list.length];
-}
+function prgPic(t, i) { return programPic(t.group, i, prgSex() === 'f'); }
 /* بنبدّل بين المجموعات عشان البطاقات المتجاورة ما تتكررش صورها */
 function prgOrder(list) {
   const order = ['strength', 'other', 'endurance', 'team', 'racket', 'combat', 'athletics', 'water', 'gymnastic', 'winter', 'none'];

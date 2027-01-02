@@ -48,7 +48,9 @@ const press = function (id) { const b = document.getElementById(id); if (b) b.cl
 function advanced(targetId) {
   coachScreen.classList.remove('bv-simple');
   paintBuilderView();
-  const target = targetId && document.getElementById(targetId);
+  let target = targetId && document.getElementById(targetId);
+  /* القايمة المستبدلة بالصور: نروح لزرارها */
+  if (target && target.classList.contains('pp-native')) target = target.nextElementSibling;
   if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
@@ -138,6 +140,7 @@ function train() {
   if (day.rest) box.appendChild(el('p', 'hint-text', t('rest_day')));
   exList(box, list, function () { advanced('coach-sections'); });
   addRow(box, t('bv_add_ex'), t('bv_add_ex_sub'), function () { press('open-library-btn'); });
+  addRow(box, t('bv_all_ex'), t('bv_all_ex_sub'), function () { press('open-library-all-btn'); });
 
   const sets = list.reduce(function (s, ex) { return s + (Number(ex.sets) || 3); }, 0);
   /* تقدير: كل مجموعة 40 ثانية مع راحتها (90 ثانية إن لم تُحدَّد) */

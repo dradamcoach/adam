@@ -642,6 +642,7 @@ export function fillTemplatePicker() {
   const add = function (parent, template) {
     const option = document.createElement('option');
     option.value = template.id;
+    option.dataset.part = template.bodyPart || '';
     option.textContent = bodyPartName(template.bodyPart) + ' — ' + template.name[readLang()];
     parent.appendChild(option);
   };
