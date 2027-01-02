@@ -329,6 +329,20 @@ function portionText(item) {
   return [grams + t('fuel_g')];
 }
 
+function putFoodPhoto(icon) {
+  const src = foodPhoto({ id: icon.getAttribute('data-food') });
+  if (!src || icon.querySelector('img.food-photo')) return;
+  const img = document.createElement('img');
+  img.className = 'food-photo'; img.src = src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+  img.addEventListener('error', function () { img.remove(); icon.classList.remove('has-photo'); });
+  icon.classList.add('has-photo');
+  icon.appendChild(img);
+}
+/* قائمة الصور ممكن توصل بعد رسم الوجبات */
+window.addEventListener('adam-food-photos', function () {
+  document.querySelectorAll('.meal-food-icon[data-food]').forEach(putFoodPhoto);
+});
+
 function loggedFoodRow(item, opts) {
   const li = document.createElement('li');
   li.className = 'log-row';
@@ -339,6 +353,8 @@ function loggedFoodRow(item, opts) {
   const icon = document.createElement('span');
   icon.className = 'meal-food-icon';
   icon.appendChild(iconSvg(source ? foodCategoryIcon(source.cat) : 'plate', 'ui-icon'));
+  /* صورة الصنف من media-food فوق الأيقونة؛ تبقى الأيقونة لو مفيش صورة */
+  if (source) { icon.setAttribute('data-food', source.id); putFoodPhoto(icon); }
   li.appendChild(icon);
 
   const info = document.createElement('div');

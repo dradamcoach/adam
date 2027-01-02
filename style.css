@@ -6280,6 +6280,9 @@ body.on-welcome .hero2-cta {
 
 #cnut-meals .meal-block li:last-child { margin-bottom: 0; }
 
+#cnut-meals .log-row .meal-food-icon.has-photo { position: relative; overflow: hidden; width: 60px; height: 60px; flex: none; padding: 0; border-radius: 14px; }
+#cnut-meals .log-row .meal-food-icon.has-photo .food-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
 #cnut-meals .meal-food-icon {
   width: 36px;
   height: 36px;
