@@ -169,7 +169,11 @@ async function sharedBarcode(code) {
     if (!snap.exists()) return null;
     const d = snap.data() || {};
     const c = num(d.c100);
-    if (!(c > 0)) return null;
+    /* منتج معروف بالاسم والصورة بس، من غير سعرات */
+    if (!(c > 0)) {
+      const known = String(d.name || '').slice(0, 120);
+      return known ? { partial: true, name: known, img: safeHttps(d.img || '') } : null;
+    }
     return {
       name: String(d.name || '').slice(0, 120),
       c: c,
@@ -212,11 +216,13 @@ async function lookupBarcode(input) {
   const n = gtinForms(input);
   if (!n) return { state: 'missing', code: digitsOf(input) };
   let incomplete = null;
+  let ownName = null;
   let trouble = '';
   for (let i = 0; i < n.forms.length; i++) {
     const form = n.forms[i];
     const shared = await sharedBarcode(form);
-    if (shared) return { state: 'found', src: 'shared', food: shared, code: form };
+    if (shared && !shared.partial) return { state: 'found', src: 'shared', food: shared, code: form };
+    if (shared && !ownName) ownName = { state: 'incomplete', name: shared.name, img: shared.img, label: '', link: '', code: form };
     /* Open Food Facts الأول لوحده؛ وباقي العائلة بس لو مالقيش */
     const results = [await fetchSource(OFF_SOURCES[0], form)];
     if (results[0].state !== 'found') {
@@ -233,7 +239,11 @@ async function lookupBarcode(input) {
     }
     if (incomplete && incomplete.state === 'incomplete') break;
   }
-  if (incomplete) return incomplete;
+  if (incomplete) {
+    if (ownName && !incomplete.name) { incomplete.state = 'incomplete'; incomplete.name = ownName.name; incomplete.img = incomplete.img || ownName.img; }
+    return incomplete;
+  }
+  if (ownName) return ownName;
   return { state: trouble || 'missing', code: n.store };
 }
 
