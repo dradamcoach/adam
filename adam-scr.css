@@ -1189,3 +1189,30 @@ body.focus-open .ex-sheet-overlay, body.focus-open #bio-overlay, body.focus-open
 #lib-fold-btn { width: 100%; margin: 6px 0 4px; font-size: 13px; }
 @media (max-width: 899px) { #library-screen.lib-folded #lib-mu-strip, #library-screen.lib-folded #lib-eq-strip, #library-screen.lib-folded .filters.three, #library-screen.lib-folded .lib-toggles { display: none !important; } }
 @media (min-width: 900px) { #lib-fold-btn { display: none; } }
+
+/* الرئيسية أقصر: دواير اليوم وسلسلتك في صف واحد، وشريط أيام واحد (طلب أحمد) */
+#client-home:has(#cd-days button) > .week-streak { display: none; }
+@media (max-width: 1023px), (max-aspect-ratio: 999/1000) {
+  #client-screen:not(.hidden) #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; align-content: start; }
+  #client-screen #client-home:has(> .eng-card:not(.hidden)) > *, #client-screen #client-home:has(> .eng-card:not(.hidden)) > #adam-v2 > * { grid-column: 1 / -1; min-width: 0; }
+  #client-screen #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) > #adam-v2 > .av2-rings { grid-column: 1; order: 4; align-self: stretch; flex-direction: column; justify-content: space-around; gap: 6px; margin: 8px 0 0; padding: 10px 8px; }
+  #client-screen #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) > .eng-card { grid-column: 2; order: 4; align-self: stretch; margin: 8px 0 0; padding: 10px; border-radius: 16px; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rgc { position: relative; width: 100%; flex: 0 0 auto; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rg { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 8px; align-items: center; width: 100%; padding: 0; text-align: start; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rgw { grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; margin: 0; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rgw svg { width: 40px; height: 40px; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rgw .n { font-size: 11px; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rg .l { grid-column: 2; font-size: 12px; line-height: 1.4; margin: 0; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rg .l:last-child { grid-row: 1 / span 2; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-rg .u { grid-column: 2; font-size: 10px; line-height: 1.3; margin: 0; white-space: nowrap; }
+  #client-home:has(> .eng-card:not(.hidden)):not(:has(.eng-welcome)) #adam-v2 .av2-plus { top: 50%; transform: translateY(-50%); inset-inline-end: 0; }
+  #client-home:not(:has(.eng-welcome)) > .eng-card .eng-rings, #client-home:not(:has(.eng-welcome)) > .eng-card .eng-legend, #client-home:not(:has(.eng-welcome)) > .eng-card .eng-nudge { display: none; }
+  #client-home:not(:has(.eng-welcome)) > .eng-card .eng-main { display: flex; height: 100%; }
+  #client-home > .eng-card .eng-side { gap: 5px; justify-content: center; }
+  #client-home > .eng-card .eng-streak strong { font-size: 26px; }
+  #client-home > .eng-card .eng-week { font-size: 12px; }
+  #client-home > .eng-card .eng-level-top { flex-wrap: wrap; gap: 4px; }
+  #client-home > .eng-card .eng-lv-chip { font-size: 11px; padding: 0 7px; }
+  #client-home > .eng-card .eng-xp { font-size: 11px; }
+  #client-home > .eng-card .eng-next { font-size: 10.5px; }
+}
