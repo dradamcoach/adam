@@ -186,7 +186,7 @@ getClientConsultSendBtn().addEventListener('click', async function () {
  * أهم رقم في المتابعة: العميل اللي وقف يفتح هو اللي بيسيب بعد كده
  */
 export function touchClientActivity(email) {
-  if (getPreviewMode()) return;
+  if (getPreviewMode() || !email) return;
   setDoc(doc(db, 'clients', email), { lastActiveAt: new Date().toISOString() }, { merge: true })
     .catch(function () {
       // مش مشكلة لو فشلت — مجرد إشارة نشاط، مش بيانات أساسية

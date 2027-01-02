@@ -76,6 +76,8 @@ body.has-topbar .site-tools .top-brand {
   overflow: hidden;
 }
 .top-brand b { font-family: Cairo, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* الاسم كان بيتقص «…AM» على آيفون الصغير: بكسل واحد ناقص */
+.top-brand b { flex: none; overflow: visible; }
 .top-brand img { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; flex: none; }
 
 body.has-topbar .site-tools button.top-team { display: inline-flex !important; width: auto; padding-inline: 12px; }

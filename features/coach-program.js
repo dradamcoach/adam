@@ -208,6 +208,10 @@ document.getElementById('add-btn').addEventListener('click', function () {
 document.getElementById('save-btn').addEventListener('click', async function () {
   saveCurrentDay();
   if (getSelfMode()) { await persistSelf(true); return; }
+  if (!readCurrentClient()) {
+    getCoachMessage().textContent = document.documentElement.lang === 'en' ? 'Open a client from your list first, then save their programme.' : 'افتح عميلًا من قائمتك أولًا، ثم احفظ برنامجه.';
+    return;
+  }
   if (docTooBig({ week: readCoachWeek() }, getCoachMessage())) return;
   getCoachMessage().textContent = t('saving');
   try {
