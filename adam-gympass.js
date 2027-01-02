@@ -626,8 +626,10 @@ async function checkIn(a, body) {
     const leftNow = Math.max(0, monthly - used);
     if (!res) {
       const vref = doc(f.db, 'gymVisits', gym.id + '__' + pass.code + '__' + day);
-      const vs = await getDoc(vref);
-      if (vs.exists()) res = 'already';
+      /* القواعد ترفض قراءة زيارة لم تُسجَّل بعد، والرفض هنا معناه أنه لا توجد زيارة اليوم */
+      let done = false;
+      try { done = (await getDoc(vref)).exists(); } catch (e) { if (!e || e.code !== 'permission-denied') throw e; }
+      if (done) res = 'already';
       else if (leftNow < cost) { body.innerHTML = resultHtml('bad', '✕', pd.name || '', T('no_credit', { left: leftNow, c: cost })); return 'no_credit'; }
       else {
         const b = writeBatch(f.db);
