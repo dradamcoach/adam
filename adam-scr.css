@@ -347,6 +347,9 @@ body:has(#welcome-screen.wc-on:not(.hidden)) #welcome-screen { margin-top: 0 !im
 #cd-search button { min-height: 36px; margin: 0; box-shadow: none; font: 700 12.5px/1.3 Cairo, sans-serif; }
 #cd-search .cd-q { flex: 1; min-width: 0; background: transparent; border: 0; color: #8b9496; text-align: start; padding: 0 10px; font-weight: 500; }
 #cd-search .cd-inj { width: auto; flex: 0 0 auto; background: rgba(255,107,107,.08); border: 1px solid rgba(255,107,107,.6); color: #ff8f8f; border-radius: 12px; padding: 0 22px; }
+#client-home > #cd-tools { order: 2; display: flex; gap: 8px; margin: 0 0 10px; }
+#cd-tools .cd-tool { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: 0; padding: 6px 8px; background: #0f1213; border: 1px solid #202527; border-radius: 14px; box-shadow: none; color: #f3f5f4; font: 700 12.5px/1.3 Cairo, sans-serif; }
+#cd-tools .cd-tool img { width: 24px; height: 24px; flex: 0 0 auto; }
 #client-home > .home-cards { order: 3; }
 #client-home #adam-v2 > .av2-rings { order: 4; margin: 10px 0 0; border-radius: 16px; background: #0f1213; border: 1px solid #202527; box-shadow: none; }
 #adam-v2 .av2-rgw, #adam-v2 .av2-rgw svg { width: 58px; height: 58px; }

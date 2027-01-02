@@ -397,6 +397,8 @@ const TX = {
     queue: 'جاهز للطباعة',
     label_hint: 'امسح الرمز بكاميرا هاتفك',
     scan_btn: 'امسح باركود',
+    search_scan: 'مسح QR أو باركود',
+    search_video: 'تحليل الفيديو',
     none: 'لا شيء بعد'
   },
   en: {
@@ -520,6 +522,8 @@ const TX = {
     queue: 'Ready to print',
     label_hint: 'Scan with your phone camera',
     scan_btn: 'Scan barcode',
+    search_scan: 'Scan QR / barcode',
+    search_video: 'Video analysis',
     none: 'Nothing yet'
   }
 };
@@ -652,6 +656,9 @@ function css() {
     '#adam-scan .as-q{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}',
     '.as-inline-scan{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;cursor:pointer;margin-inline-end:6px}',
     '.as-inline-scan svg,.as-home-scan svg{width:18px;height:18px}',
+    '.as-search-tools{display:flex;gap:8px;margin:8px 0}',
+    '.as-search-tools button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;margin:0}',
+    '.as-search-tools svg,.as-search-tools img{width:20px;height:20px}',
     '#adam-v2 .av2-search{position:relative}',
     /* الزر شفاف زي النسخة الإنجليزية: أيقونة بس من غير دايرة خضرا */
     '.as-home-scan{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;padding:0;border:0;cursor:pointer}',
@@ -1427,6 +1434,23 @@ function decorate() {
   }
   const hs = document.querySelector('#adam-v2 .as-home-scan');
   if (hs) { hs.setAttribute('aria-label', T('scan_btn')); hs.title = T('scan_btn'); }
+
+  /* شاشة البحث الشامل: مسح الرمز وتحليل الفيديو تحت خانة البحث */
+  const gq = document.getElementById('gs-q');
+  const box = gq && gq.closest('.ap-search');
+  if (box) {
+    css();
+    let row = box.parentNode.querySelector('.as-search-tools');
+    if (!row) {
+      row = document.createElement('div');
+      row.className = 'as-search-tools';
+      row.innerHTML = '<button type="button" class="ap-btn small ghost" data-adam-scan="1">' + ICON_SCAN + '<span></span></button>' +
+        '<button type="button" class="ap-btn small ghost" data-am-open="1"><img src="icons-t/camera.webp" alt=""><span></span></button>';
+      box.parentNode.insertBefore(row, box.nextSibling);
+    }
+    const labels = [T('search_scan'), T('search_video')];
+    row.querySelectorAll('span').forEach(function (s, i) { if (s.textContent !== labels[i]) s.textContent = labels[i]; });
+  }
 
   const food = document.getElementById('food-screen');
   if (food && !document.getElementById('as-studio-btn')) {

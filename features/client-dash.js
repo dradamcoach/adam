@@ -69,6 +69,19 @@ export function renderClientDash(d) {
   inj.addEventListener('click', function () { const go = document.getElementById('report-injury-btn'); if (go) go.click(); });
   row.append(s, inj);
 
+  /* مسح QR وتحليل الفيديو: كانا تحت شريط البحث القديم المخفي في التصميم الجديد */
+  const tools = put(home, 'cd-tools');
+  const enT = document.documentElement.lang === 'en';
+  const tool = function (attr, icon, label) {
+    const b = el('button', 'cd-tool'); b.type = 'button'; b.setAttribute(attr, '1');
+    let i;
+    if (icon) { i = el('img'); i.src = icon; i.alt = ''; }
+    else { i = el('span', 'cd-scanic'); i.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#d9fe4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>'; }
+    b.append(i, el('span', '', label)); tools.appendChild(b);
+  };
+  tool('data-adam-scan', '', enT ? 'Scan QR / barcode' : 'مسح QR أو باركود');
+  tool('data-am-open', 'icons-t/camera.webp', enT ? 'Video analysis' : 'تحليل الفيديو');
+
   /* للحامل فقط: مدخل قسم الحمل */
   const pg = put(home, 'cd-preg');
   if (pregnantNow() && pregAllowed()) {
